@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "cpp",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
+  "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f",
+  "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-milvus-clouddescribeimportrequest-7d84216b",
+      "page": "Milvus/CloudDescribeImportRequest.md",
+      "kind": "update_cloud_page",
+      "target_file": "clouddescribeimportrequest.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "7bb2be87ceaed7a08b8c60b057f47debcc3bc4544f33e70b659dd6255270d461",
+      "matched_by": "discovered: discovered: JobId @ src/include/milvus/request/import/CloudDescribeImportRequest.h:104",
+      "summary": "Complete clouddescribeimportrequest.md draft derived from the cloud-describe-import-request source change.",
+      "evidence": [
+        {
+          "source": "sdk-source",
+          "ref": "src/include/milvus/request/import/CloudDescribeImportRequest.h:CloudDescribeImportRequest"
+        },
+        {
+          "source": "manual-cloud-pages",
+          "ref": "Milvus/CloudDescribeImportRequest.md"
+        }
+      ],
+      "gate": "build-proven in the sandbox; content staged, manual.yaml registration pending",
+      "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
+      "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f"
+    },
+    {
+      "id": "cp-milvus-cloudimportrequest-fc602cd6",
+      "page": "Milvus/CloudImportRequest.md",
+      "kind": "update_cloud_page",
+      "target_file": "cloudimportrequest.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "59f69cbb1fdbc486c02c586adf7fea244d3650453c68eefc6c7c1c7cf638fd13",
+      "matched_by": "path-only",
+      "summary": "Complete cloudimportrequest.md draft derived from the cloud-import-request source change.",
+      "evidence": [
+        {
+          "source": "sdk-source",
+          "ref": "src/include/milvus/request/import/CloudImportRequest.h:CloudImportRequest"
+        },
+        {
+          "source": "manual-cloud-pages",
+          "ref": "Milvus/CloudImportRequest.md"
+        }
+      ],
+      "gate": "build-proven in the sandbox; content staged, manual.yaml registration pending",
+      "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
+      "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f"
+    },
+    {
+      "id": "cp-milvus-cloudlistimportjobsrequest-47c09a7e",
+      "page": "Milvus/CloudListImportJobsRequest.md",
+      "kind": "update_cloud_page",
+      "target_file": "cloudlistimportjobsrequest.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "81fd065aa7ab5abb6c7fa62de3ea4120f3513bc12f1460303e0f40e2554e694d",
+      "matched_by": "path-only",
+      "summary": "Complete cloudlistimportjobsrequest.md draft derived from the cloud-list-import-jobs-request source change.",
+      "evidence": [
+        {
+          "source": "sdk-source",
+          "ref": "src/include/milvus/request/import/CloudListImportJobsRequest.h:CloudListImportJobsRequest"
+        },
+        {
+          "source": "manual-cloud-pages",
+          "ref": "Milvus/CloudListImportJobsRequest.md"
+        }
+      ],
+      "gate": "build-proven in the sandbox; content staged, manual.yaml registration pending",
+      "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
+      "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f"
+    },
+    {
+      "id": "cp-milvus-volumeimportrequest-377d9903",
+      "page": "Milvus/VolumeImportRequest.md",
+      "kind": "update_cloud_page",
+      "target_file": "volumeimportrequest.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "43c548b9eeb5277d3f525515e6b8d1fb25a209c776c53adb3c4a87809e5f8ca0",
+      "matched_by": "path-only",
+      "summary": "Complete volumeimportrequest.md draft derived from the volume-import-request source change.",
+      "evidence": [
+        {
+          "source": "sdk-source",
+          "ref": "src/include/milvus/request/import/VolumeImportRequest.h:VolumeImportRequest"
+        },
+        {
+          "source": "manual-cloud-pages",
+          "ref": "Milvus/VolumeImportRequest.md"
+        }
+      ],
+      "gate": "build-proven in the sandbox; content staged, manual.yaml registration pending",
+      "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
+      "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f"
+    }
+  ],
+  "advisory": [],
+  "proposed_content": {
+    "cp-milvus-clouddescribeimportrequest-7d84216b": "# CloudDescribeImportRequest\n\n`CloudDescribeImportRequest` is a Zilliz Cloud-only request object for describing, committing, or aborting an import job. It carries the cluster, project, region, and job identifiers used to identify the operation.\n\n## Constructor\n\n### `CloudDescribeImportRequest()`\n\nCreates an empty request. Set the identifiers with the `Set*` or `With*` methods before serializing the request.\n\n## Methods\n\n| Method | Returns | Description |\n| --- | --- | --- |\n| `const std::string& ClusterId() const` | `const std::string&` | Returns the cluster ID. |\n| `void SetClusterId(const std::string& cluster_id)` | `void` | Sets the cluster ID. |\n| `CloudDescribeImportRequest& WithClusterId(const std::string& cluster_id)` | `CloudDescribeImportRequest&` | Sets the cluster ID and returns the request for chaining. |\n| `const std::string& ProjectId() const` | `const std::string&` | Returns the project ID used for project database deployments. |\n| `void SetProjectId(const std::string& project_id)` | `void` | Sets the project ID used for project database deployments. |\n| `CloudDescribeImportRequest& WithProjectId(const std::string& project_id)` | `CloudDescribeImportRequest&` | Sets the project ID used for project database deployments and returns the request for chaining. |\n| `const std::string& RegionId() const` | `const std::string&` | Returns the region ID used for project database deployments. |\n| `void SetRegionId(const std::string& region_id)` | `void` | Sets the region ID used for project database deployments. |\n| `CloudDescribeImportRequest& WithRegionId(const std::string& region_id)` | `CloudDescribeImportRequest&` | Sets the region ID used for project database deployments and returns the request for chaining. |\n| `const std::string& JobId() const` | `const std::string&` | Returns the import job ID. |\n| `void SetJobId(const std::string& job_id)` | `void` | Sets the import job ID. |\n| `CloudDescribeImportRequest& WithJobId(const std::string& job_id)` | `CloudDescribeImportRequest&` | Sets the import job ID and returns the request for chaining. |\n| `nlohmann::json ToJson() const override` | `nlohmann::json` | Serializes the request into the REST import job payload. |\n\n## Example\n\n```cpp\nmilvus::CloudDescribeImportRequest request;\nrequest.WithClusterId(\"YOUR_CLUSTER_ID\")\n       .WithProjectId(\"YOUR_PROJECT_ID\")\n       .WithRegionId(\"YOUR_REGION_ID\")\n       .WithJobId(\"YOUR_IMPORT_JOB_ID\");\n\nauto payload = request.ToJson();\n```\n\n## See also\n\n- [CreateImportJobs](CreateImportJobs.md)\n- [CommitImport](CommitImport.md)\n- [AbortImport](AbortImport.md)\n- [ListImportJobs](ListImportJobs.md)\n- [GetImportJobProgress](GetImportJobProgress.md)\n",
+    "cp-milvus-cloudimportrequest-fc602cd6": "# CloudImportRequest\n\n`CloudImportRequest` is a Zilliz Cloud-only request object for importing data from a storage bucket into a Zilliz Cloud instance. It inherits from `BaseImportRequest<CloudImportRequest>` and provides chainable `With...()` methods for configuring the request.\n\nUse `CloudImportRequest` with [CreateImportJobs](CreateImportJobs.md) to submit an import job. Use [GetImportJobProgress](GetImportJobProgress.md) or [ListImportJobs](ListImportJobs.md) to check the status of submitted jobs.\n\n## Constructor\n\n### CloudImportRequest()\n\n```cpp\nCloudImportRequest() = default;\n```\n\nCreates an empty cloud import request.\n\n## Cluster and project settings\n\n### ClusterId\n\n```cpp\nconst std::string& ClusterId() const;\nvoid SetClusterId(const std::string& cluster_id);\nCloudImportRequest& WithClusterId(const std::string& cluster_id);\n```\n\nReturns or sets the cluster ID. `WithClusterId()` sets the value and returns the request so that additional settings can be chained.\n\n### ProjectId\n\n```cpp\nconst std::string& ProjectId() const;\nvoid SetProjectId(const std::string& project_id);\nCloudImportRequest& WithProjectId(const std::string& project_id);\n```\n\nReturns or sets the project ID used for project database deployments. `WithProjectId()` sets the value and returns the request for chaining.\n\n### RegionId\n\n```cpp\nconst std::string& RegionId() const;\nvoid SetRegionId(const std::string& region_id);\nCloudImportRequest& WithRegionId(const std::string& region_id);\n```\n\nReturns or sets the region ID used for project database deployments. `WithRegionId()` sets the value and returns the request for chaining.\n\n## Object storage\n\n### ObjectUrls\n\n```cpp\nconst std::vector<std::vector<std::string>>& ObjectUrls() const;\nvoid SetObjectUrls(std::vector<std::vector<std::string>>&& object_urls);\nCloudImportRequest& WithObjectUrls(std::vector<std::vector<std::string>>&& object_urls);\n```\n\nReturns or sets the object URLs to import. `WithObjectUrls()` sets the value and returns the request for chaining.\n\n### ObjectUrl\n\n```cpp\n[[deprecated(\"Use ObjectUrls() instead\")]] const std::string& ObjectUrl() const;\n[[deprecated(\"Use SetObjectUrls() instead\")]] void SetObjectUrl(const std::string& object_url);\n[[deprecated(\"Use WithObjectUrls() instead\")]] CloudImportRequest& WithObjectUrl(const std::string& object_url);\n```\n\nProvides the deprecated single-object URL accessors. Use the corresponding `ObjectUrls` methods instead.\n\n### AccessKey\n\n```cpp\nconst std::string& AccessKey() const;\nvoid SetAccessKey(const std::string& access_key);\nCloudImportRequest& WithAccessKey(const std::string& access_key);\n```\n\nReturns or sets the access key for the storage bucket. `WithAccessKey()` sets the value and returns the request for chaining.\n\n### SecretKey\n\n```cpp\nconst std::string& SecretKey() const;\nvoid SetSecretKey(const std::string& secret_key);\nCloudImportRequest& WithSecretKey(const std::string& secret_key);\n```\n\nReturns or sets the secret key for the storage bucket. `WithSecretKey()` sets the value and returns the request for chaining.\n\n### Token\n\n```cpp\nconst std::string& Token() const;\nvoid SetToken(const std::string& token);\nCloudImportRequest& WithToken(const std::string& token);\n```\n\nReturns or sets the token used for short-term credentials. `WithToken()` sets the value and returns the request for chaining.\n\n## Serialization\n\n### ToJson\n\n```cpp\nnlohmann::json ToJson() const override;\n```\n\nSerializes the request into the REST import job payload.\n",
+    "cp-milvus-cloudlistimportjobsrequest-47c09a7e": "# CloudListImportJobsRequest\n\nZilliz Cloud only. `CloudListImportJobsRequest` is a request object for listing import jobs on a Zilliz Cloud instance. It inherits from `BaseListImportJobsRequest<CloudListImportJobsRequest>` and carries the cluster, project, region, and pagination settings needed to build the request.\n\n## Constructor\n\n```cpp\nCloudListImportJobsRequest() = default;\n```\n\nCreates a request with empty cluster, project, and region identifiers and zero-valued pagination settings.\n\n## Methods\n\n| Method | Return type | Description |\n|---|---|---|\n| `ClusterId()` | `const std::string&` | Returns the cluster ID. |\n| `SetClusterId(const std::string& cluster_id)` | `void` | Sets the cluster ID. |\n| `WithClusterId(const std::string& cluster_id)` | `CloudListImportJobsRequest&` | Sets the cluster ID and returns the request for method chaining. |\n| `ProjectId()` | `const std::string&` | Returns the project ID used for project database deployments. |\n| `SetProjectId(const std::string& project_id)` | `void` | Sets the project ID used for project database deployments. |\n| `WithProjectId(const std::string& project_id)` | `CloudListImportJobsRequest&` | Sets the project ID used for project database deployments and returns the request for method chaining. |\n| `RegionId()` | `const std::string&` | Returns the region ID used for project database deployments. |\n| `SetRegionId(const std::string& region_id)` | `void` | Sets the region ID used for project database deployments. |\n| `WithRegionId(const std::string& region_id)` | `CloudListImportJobsRequest&` | Sets the region ID used for project database deployments and returns the request for method chaining. |\n| `PageSize()` | `int64_t` | Returns the page size. |\n| `SetPageSize(int64_t page_size)` | `void` | Sets the page size. |\n| `WithPageSize(int64_t page_size)` | `CloudListImportJobsRequest&` | Sets the page size and returns the request for method chaining. |\n| `CurrentPage()` | `int64_t` | Returns the current page number. |\n| `SetCurrentPage(int64_t current_page)` | `void` | Sets the current page number. |\n| `WithCurrentPage(int64_t current_page)` | `CloudListImportJobsRequest&` | Sets the current page number and returns the request for method chaining. |\n| `ToJson()` | `nlohmann::json` | Serializes the request into the REST import-job payload. |\n\n## Example\n\n```cpp\n#include \"milvus/request/import/CloudListImportJobsRequest.h\"\n\nmilvus::CloudListImportJobsRequest request;\nrequest.WithClusterId(\"YOUR_CLUSTER_ID\")\n       .WithProjectId(\"YOUR_PROJECT_ID\")\n       .WithRegionId(\"YOUR_REGION_ID\")\n       .WithPageSize(20)\n       .WithCurrentPage(1);\n\nnlohmann::json payload = request.ToJson();\n```\n",
+    "cp-milvus-volumeimportrequest-377d9903": "# VolumeImportRequest\n\n`VolumeImportRequest` describes an import job that reads data from a Zilliz volume into a Zilliz Cloud instance. This request type is for Zilliz Cloud only.\n\nThe request stores the target cluster ID, source volume name, and data paths to import. Call `ToJson()` to serialize those values into the REST payload used for an import job. A default-constructed request has an empty cluster ID, volume name, and data-path collection.\n\n```cpp\nclass VolumeImportRequest : public BaseImportRequest<VolumeImportRequest>\n```\n\n## Constructor\n\n### `VolumeImportRequest()`\n\nCreates an empty volume import request.\n\n## Cluster ID\n\nThe cluster ID identifies the Zilliz Cloud cluster that receives the imported data.\n\n### `const std::string& ClusterId() const`\n\nReturns the configured cluster ID.\n\n### `void SetClusterId(const std::string& cluster_id)`\n\nSets the cluster ID.\n\n**Parameters**\n\n- `cluster_id`: The ID of the target Zilliz Cloud cluster.\n\n### `VolumeImportRequest& WithClusterId(const std::string& cluster_id)`\n\nSets the cluster ID and returns the request for method chaining.\n\n**Parameters**\n\n- `cluster_id`: The ID of the target Zilliz Cloud cluster.\n\n## Volume name\n\nThe volume name identifies the Zilliz volume that contains the data to import.\n\n### `const std::string& VolumeName() const`\n\nReturns the configured volume name.\n\n### `void SetVolumeName(const std::string& volume_name)`\n\nSets the volume name.\n\n**Parameters**\n\n- `volume_name`: The name of the source Zilliz volume.\n\n### `VolumeImportRequest& WithVolumeName(const std::string& volume_name)`\n\nSets the volume name and returns the request for method chaining.\n\n**Parameters**\n\n- `volume_name`: The name of the source Zilliz volume.\n\n## Data paths\n\nThe data paths identify the data to import from the volume. Paths are represented as a collection of path groups.\n\n### `const std::vector<std::vector<std::string>>& DataPaths() const`\n\nReturns the configured data paths.\n\n### `void SetDataPaths(std::vector<std::vector<std::string>>&& data_paths)`\n\nSets the data paths. The request takes ownership of the supplied collection through move semantics.\n\n**Parameters**\n\n- `data_paths`: The data paths to import.\n\n### `VolumeImportRequest& WithDataPaths(std::vector<std::vector<std::string>>&& data_paths)`\n\nSets the data paths and returns the request for method chaining. The request takes ownership of the supplied collection through move semantics.\n\n**Parameters**\n\n- `data_paths`: The data paths to import.\n\n## Serialization\n\n### `nlohmann::json ToJson() const override`\n\nSerializes the request into the REST import job payload. The payload contains the configured cluster ID, volume name, and data paths.\n\n## Example\n\n```cpp\n#include \"milvus/request/import/VolumeImportRequest.h\"\n\nVolumeImportRequest request;\nrequest.WithClusterId(\"YOUR_CLUSTER_ID\")\n       .WithVolumeName(\"YOUR_VOLUME_NAME\")\n       .WithDataPaths({\n           {\"YOUR_DATA_PATH_1\", \"YOUR_DATA_PATH_2\"}\n       });\n\nnlohmann::json payload = request.ToJson();\n```\n\n## Related topics\n\n- [CreateImportJobs](CreateImportJobs.md)\n"
+  },
+  "not_proposed": []
+}
