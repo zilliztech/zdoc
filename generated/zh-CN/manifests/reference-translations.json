@@ -67,41 +67,6 @@
   ],
   "pendingRecords": [
     {
-      "manual": "cpp",
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md"
-    },
-    {
       "manual": "rust",
       "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
       "sourceHash": "87db3cd4d9d3b9ba5c4aa26174d5a431d169a33772bf11edc10a7585fcce1d86",
@@ -464,11 +429,11 @@
     },
     {
       "manual": "cpp",
-      "sourceCommit": "5f9e8022d1705416ea22c54e1d499489870b8bd3",
-      "sourceHash": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "18acd054504ea2fc71f4bf1c14db7d4e35efac24f86e1422393bfbd845f475f8",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
       "status": "translated",
-      "targetHash": "80f98610146251fddc7d73392515ca95e4629705890620a2f2c267bf8f8aea55",
+      "targetHash": "a6e11e955f23b389f5f622021c964bf12323ed403f54f2ae8ea7aff022db8ac2",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-Status.md"
     },
     {
@@ -734,6 +699,15 @@
     },
     {
       "manual": "cpp",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
+      "status": "translated",
+      "targetHash": "785246a43aa826c91f7b36832d42224a934c6a85b80373799e4bcf0316bdae25",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md"
+    },
+    {
+      "manual": "cpp",
       "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "8f717dce2ae461a34fe44d35968ea0d3b18ff041099971f460c8bcf2c7a239fa",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-HasCollection.md",
@@ -758,6 +732,42 @@
       "status": "translated",
       "targetHash": "22c36f0176a0951f723cbfb9395a0cf8b845e061c15da46ef2c2f0a4d1eb1e7e",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-ListCollections.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
+      "status": "translated",
+      "targetHash": "338ee1926dafae3377b188d222ff22fc9c6ab7a67859eef1b069462c9dfe3169",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md",
+      "status": "translated",
+      "targetHash": "c70a10373615838201e4a05fb030626f2523b580312cdf32ce7b5c7ff317cb28",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "status": "translated",
+      "targetHash": "a49d2b100973c99230aaeea59b843542de87580f2b5010cbbea8dba6d87a16c2",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+      "sourceHash": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
+      "status": "translated",
+      "targetHash": "a428dd2be203ebe1e99cbcdeaf157628153bfe2592d4d51d0ce37fa90ce5bcea",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md"
     },
     {
       "manual": "cpp",
@@ -1112,19 +1122,6 @@
     },
     {
       "manual": "cpp",
-      "retirementEvidence": {
-        "checkpointSha": "c8b53c6189fb0a314768da72c5c91b9173a900c8",
-        "kind": "checkpoint-deletion"
-      },
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-      "status": "retired",
-      "targetHash": "d13e8d92736cac5fccffec8e0939eb9860a66ecda0575db47b64c193c8ee4f47",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md"
-    },
-    {
-      "manual": "cpp",
       "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "842004fc0b42204dbf94f58a74db62a5161a5f3649c141c06d020abec75bfd9c",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexDesc.md",
@@ -1188,19 +1185,6 @@
     },
     {
       "manual": "cpp",
-      "retirementEvidence": {
-        "checkpointSha": "c8b53c6189fb0a314768da72c5c91b9173a900c8",
-        "kind": "checkpoint-deletion"
-      },
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-      "status": "retired",
-      "targetHash": "f173b203a988f3c4b63272d22ea8cf6860e1828f2ab510571873d5bac0d4d001",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md"
-    },
-    {
-      "manual": "cpp",
       "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "6d5b87cc3290f1d82020dfe72fed95d96e8da89d39808a02839d3fccc54b8ce3",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-LoadCollection.md",
@@ -1225,45 +1209,6 @@
       "status": "translated",
       "targetHash": "12c718e8dfe09c08a1a350cd0a1de2b232458952966226f157b14bfad14029ba",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-Optimize.md"
-    },
-    {
-      "manual": "cpp",
-      "retirementEvidence": {
-        "checkpointSha": "c8b53c6189fb0a314768da72c5c91b9173a900c8",
-        "kind": "checkpoint-deletion"
-      },
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollection.md",
-      "status": "retired",
-      "targetHash": "23bbc826e1870ccef98794435b5785dbc84b08f938aaf7c73c880e96705c0ca6",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-RefreshExternalCollection.md"
-    },
-    {
-      "manual": "cpp",
-      "retirementEvidence": {
-        "checkpointSha": "c8b53c6189fb0a314768da72c5c91b9173a900c8",
-        "kind": "checkpoint-deletion"
-      },
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "status": "retired",
-      "targetHash": "16b321409dbc56a870848c2e9b97d05e337a1ad2e12d7362f1d4fb5d28133401",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md"
-    },
-    {
-      "manual": "cpp",
-      "retirementEvidence": {
-        "checkpointSha": "c8b53c6189fb0a314768da72c5c91b9173a900c8",
-        "kind": "checkpoint-deletion"
-      },
-      "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
-      "status": "retired",
-      "targetHash": "412bcfe3d8f4a27455fc696a82c14781ea99d329f1415e9b1b09da3328f977c5",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md"
     },
     {
       "manual": "cpp",

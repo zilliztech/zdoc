@@ -1,36 +1,36 @@
 ---
 title: "RefreshExternalCollectionJobInfo | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionJobInfo
+slug: /cpp/cpp/Collections-RefreshExternalCollectionJobInfo
 sidebar_label: "RefreshExternalCollectionJobInfo"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "此类保存外部 Collection 刷新作业的信息，这些信息由 `ListRefreshExternalCollectionJobs()` 和 `GetRefreshExternalCollectionProgress()` 返回。每个字段都有对应的 `Set*()` setter。 | C++"
+description: "此类保存外部 Collection 刷新任务的信息，这些信息由 `ListRefreshExternalCollectionJobs()` 和 `GetRefreshExternalCollectionProgress()` 返回。每个字段都有一个对应的 `Set*()` setter。 | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionJobInfo
+token: shared-Collections-RefreshExternalCollectionJobInfo
 displayed_sidebar: cppSidebar
 
 ---
 
 # RefreshExternalCollectionJobInfo
 
-此类保存外部 Collection 刷新作业的信息，这些信息由 `ListRefreshExternalCollectionJobs()` 和 `GetRefreshExternalCollectionProgress()` 返回。每个字段都有对应的 `Set*()` setter。
+此类保存外部 Collection 刷新任务的信息，这些信息由 `ListRefreshExternalCollectionJobs()` 和 `GetRefreshExternalCollectionProgress()` 返回。每个字段都有一个对应的 `Set*()` setter。
 
 **方法：**
 
 - `int64_t JobID() const`
 
-    刷新作业的标识符。
+    刷新任务的标识符。
 
 - `const std::string& CollectionName() const`
 
-    正在刷新的 Collection 名称。
+    正在刷新的 Collection 的名称。
 
 - `RefreshExternalCollectionStateCode State() const`
 
-    刷新作业的当前状态。请参见 [RefreshExternalCollectionStateCode](./Management-RefreshExternalCollectionStateCode)。
+    刷新任务的当前状态。请参见 [RefreshExternalCollectionStateCode](./Collections-RefreshExternalCollectionStateCode)。
 
 - `int32_t Progress() const`
 
@@ -38,7 +38,7 @@ displayed_sidebar: cppSidebar
 
 - `const std::string& Reason() const`
 
-    刷新作业的失败原因，作业未失败时为空。
+    刷新任务的失败原因；如果任务未失败，则为空。
 
 - `const std::string& ExternalSource() const`
 
@@ -46,11 +46,11 @@ displayed_sidebar: cppSidebar
 
 - `uint64_t StartTime() const`
 
-    刷新作业的开始时间戳。
+    刷新任务的开始时间戳。
 
 - `uint64_t EndTime() const`
 
-    刷新作业的结束时间戳。
+    刷新任务的结束时间戳。
 
 - `const nlohmann::json& ExternalSpec() const`
 

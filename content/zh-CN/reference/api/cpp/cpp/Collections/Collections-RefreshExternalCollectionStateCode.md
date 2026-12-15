@@ -1,22 +1,22 @@
 ---
 title: "RefreshExternalCollectionStateCode | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionStateCode
+slug: /cpp/cpp/Collections-RefreshExternalCollectionStateCode
 sidebar_label: "RefreshExternalCollectionStateCode"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "此枚举描述外部 Collection 刷新任务的状态。刷新任务会从 `IN_PROGRESS` 转换为 `COMPLETED` 或 `FAILED`。 | C++"
+description: "该枚举描述外部 Collection 刷新任务的状态。刷新任务会从 `IN_PROGRESS` 转变为 `COMPLETED` 或 `FAILED`。 | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionStateCode
+token: shared-Collections-RefreshExternalCollectionStateCode
 displayed_sidebar: cppSidebar
 
 ---
 
 # RefreshExternalCollectionStateCode
 
-此枚举描述外部 Collection 刷新任务的状态。刷新任务会从 `IN_PROGRESS` 转换为 `COMPLETED` 或 `FAILED`。
+该枚举描述外部 Collection 刷新任务的状态。刷新任务会从 `IN_PROGRESS` 转变为 `COMPLETED` 或 `FAILED`。
 
 ```cpp
 enum class RefreshExternalCollectionStateCode {
@@ -29,21 +29,21 @@ enum class RefreshExternalCollectionStateCode {
 
 **常量：**
 
-- **PENDING** （0）
+- **PENDING** (0)
 
-    刷新任务处于等待状态。
+    刷新任务处于待处理状态。
 
-- **IN_PROGRESS** （1）
+- **IN_PROGRESS** (1)
 
     刷新任务正在运行。
 
-- **COMPLETED** （2）
+- **COMPLETED** (2)
 
     刷新任务已完成。
 
-- **FAILED** （3）
+- **FAILED** (3)
 
-    刷新任务失败。
+    刷新任务已失败。
 
 ## 示例\{#example}
 

@@ -1,16 +1,16 @@
 ---
 title: "ListRefreshExternalCollectionJobs() | C++"
-slug: /cpp/cpp/Management-ListRefreshExternalCollectionJobs
+slug: /cpp/cpp/Collections-ListRefreshExternalCollectionJobs
 sidebar_label: "ListRefreshExternalCollectionJobs()"
 beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会列出外部 Collection 的刷新任务。可用于检查历史或正在进行中的外部 Collection 刷新活动。 | C++"
+description: "此操作会列出外部 Collection 的刷新作业。您可以使用此操作检查历史或正在进行的外部 Collection 刷新活动。 | C++"
 type: docx
 token: M9b1dFp2ioszBwxqFKUcs6gYn2e
-sidebar_position: 24
+sidebar_position: 40
 keywords: 
   - Milvus Database
   - Milvus 向量 Database
@@ -27,7 +27,7 @@ displayed_sidebar: cppSidebar
 
 # ListRefreshExternalCollectionJobs()
 
-此操作会列出外部 Collection 的刷新任务。可用于检查历史或正在进行中的外部 Collection 刷新活动。
+此操作会列出外部 Collection 的刷新作业。您可以使用此操作检查历史或正在进行的外部 Collection 刷新活动。
 
 ```cpp
 Status ListRefreshExternalCollectionJobs(const ListRefreshExternalCollectionJobsRequest& request, ListRefreshExternalCollectionJobsResponse& response)
@@ -49,29 +49,29 @@ auto request = milvus::ListRefreshExternalCollectionJobsRequest()
 
 - `SetDatabaseName(const std::string& db_name)`
 
-    设置目标 Database 名称。如果为空，则使用默认 Database。
+    设置目标 Database 名称；如果为空，则使用默认 Database。
 
 - `WithCollectionName(const std::string& collection_name)`
 
-    设置要列出刷新任务的 Collection 名称。
+    设置要列出其刷新作业的 Collection 名称。
 
 - `SetCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
 
-**返回值：**
+**返回：**
 
 *[Status](./Client-Status)*
 
-返回一个 [Status](./Client-Status)，用于指示操作是否成功。刷新任务列表包含在响应对象中。
+返回一个 [Status](./Client-Status)，指示操作是否成功。刷新作业列表包含在响应对象中。
 
 - **response** (*ListRefreshExternalCollectionJobsResponse*)
 
     - **Jobs** (*const std::vector&lt;RefreshExternalCollectionJobInfo&gt;&*)
 
-        获取刷新任务。每个条目都是一个 `RefreshExternalCollectionJobInfo`，其成员记录在各自的页面上。
-        请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
-**ERROR HANDLING:**
+        获取刷新作业。每个条目都是一个 `RefreshExternalCollectionJobInfo`，其成员记录在该条目自己的页面上。
+        请参见 [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)。
+**错误处理：**
 
 - **[Status](./Client-Status)**
 
