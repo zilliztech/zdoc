@@ -1879,4 +1879,66 @@ client = "byoc-sdk"
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('propagates pageConfig.metadata.displayed_sidebar (releasesSidebar) into assembled front matter and defaults to default when omitted', async () => {
+    const root = tempRoot()
+    try {
+      const preprocessAdapter = createLocalizedPreprocessAdapter({ groupRoot: root, hasFragmentsDir: false })
+      const releasePage = await assembleLocalizedPage({
+        pageId: 'release-notes-2612',
+        sourceMd: `# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Service Accounts\\{#manage-service-accounts}
+
+        Manage application identities independently.
+
+    </div>
+
+</Grid>
+`,
+        groupVariables: {},
+        pageConfig: {
+          schema_version: 1,
+          mode: 'incremental',
+          en_source: { manual: 'guides', cloud_page: 'release-notes-2612' },
+          metadata: { displayed_sidebar: 'releasesSidebar' },
+        },
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+      })
+      expect('errors' in releasePage).toBe(false)
+      if ('errors' in releasePage) return
+      expect(releasePage.mdx).toContain('displayed_sidebar: releasesSidebar')
+      expect(releasePage.mdx).not.toContain('displayed_sidebar: default')
+      expect(releasePage.mdx).toContain("import Grid from '@site/src/components/Grid';")
+
+      const defaultPage = await assembleLocalizedPage({
+        pageId: 'plain-guide',
+        sourceMd: '# Plain Guide\n\nPlain body.\n',
+        groupVariables: {},
+        pageConfig: {
+          schema_version: 1,
+          mode: 'incremental',
+          en_source: { manual: 'guides', cloud_page: 'plain-guide' },
+        },
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+      })
+      expect('errors' in defaultPage).toBe(false)
+      if ('errors' in defaultPage) return
+      expect(defaultPage.mdx).toContain('displayed_sidebar: default')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })

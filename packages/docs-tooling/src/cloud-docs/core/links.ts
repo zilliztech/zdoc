@@ -1,15 +1,18 @@
 import MarkdownIt from 'markdown-it'
-import {
-  analysisMarkdown,
-  cloudAnchor,
-  collectExplicitAnchors,
-  headingText,
-} from '../../shared-docs/core/links/anchors.ts'
+import { prepareMdxHeadingMarkdown } from '../../localized-docs/core/review-gate.ts'
+import { cloudAnchor, collectExplicitAnchors, headingText } from '../../shared-docs/core/links/anchors.ts'
 import { collectReferences } from '../../shared-docs/core/links/references.ts'
 import type { CloudDocsError, CloudManual, DiagnosticContext, ZdocSiteIndex } from './types.ts'
 import { cloudError } from './types.ts'
 
+export { prepareMdxHeadingMarkdown }
+
 const EXPLICIT_HEADING_ID_RE = /\s*\\?\{#([A-Za-z0-9_.:-]+)\}\s*$/u
+const mdxHeadingParser = new MarkdownIt({ html: false }).disable('code')
+
+export function parseMdxHeadingTokens(markdown: string, env: Record<string, unknown> = {}) {
+  return mdxHeadingParser.parse(prepareMdxHeadingMarkdown(markdown), env)
+}
 
 function safeDecodeFragment(fragment: string): string {
   try {
@@ -39,10 +42,7 @@ export function pageRouteForManual(manual: CloudManual, pageId: string): string 
  * - Explicit `<a id="...">` and `<details id="...">` elements (including legacy/channel aliases)
  */
 export function collectPageAnchors(markdown: string): Set<string> {
-  const env = {}
-  const md = new MarkdownIt({ html: false })
-  const masked = analysisMarkdown(markdown)
-  const tokens = md.parse(masked, env)
+  const tokens = parseMdxHeadingTokens(markdown, {})
   const used = new Set<string>()
   const anchors = new Set<string>()
 

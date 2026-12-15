@@ -1,11 +1,10 @@
-import MarkdownIt from 'markdown-it'
 import { validateChannelTags } from '../../localized-docs/core/assemble.ts'
-import { analysisMarkdown, cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
+import { cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { customEditUrlForPage } from './compile.ts'
 import { rewriteFeishuLinks, type FeishuLinkIndex } from './feishu-link-rewriter.ts'
 import { extractImageReferences } from './images.ts'
-import { collectPageAnchors } from './links.ts'
+import { collectPageAnchors, parseMdxHeadingTokens } from './links.ts'
 import { projectCurrentNext } from './project-channel.ts'
 import { devOutputPathForTarget } from './receipt.ts'
 import type { Channel, CloudManual } from './types.ts'
@@ -78,7 +77,7 @@ export interface EquivalenceManualInput {
   cloudMdx: string
 }
 
-const HEADING_ANCHOR_RE = /^( {0,3}#{1,6}[ \t]+.+?)[ \t]*\\?\{#([A-Za-z0-9_.:-]+)\}[ \t]*$/u
+const HEADING_ANCHOR_RE = /^([ \t]*#{1,6}[ \t]+.+?)[ \t]*\\?\{#([A-Za-z0-9_.:-]+)\}[ \t]*$/u
 const DOUBLE_SITE_SUFFIX_RE = /\|[ \t]*(?:Cloud|BYOC|PRIVATE)[ \t]*\|[ \t]*(?:Cloud|BYOC|PRIVATE)[ \t]*$/i
 const SITE_SUFFIX_CASE_RE = /([ \t]*\|[ \t]*)(CLOUD|BYOC|PRIVATE|Cloud)$/i
 const EXPECTED_FM_DIFF_REASONS: Readonly<Record<string, string>> = {
@@ -317,7 +316,7 @@ function normalizeProseSafely(
             )
           ) {
             bump('channel-heading-aliasing')
-            const contentText = nextHeading[1].replace(/^ {0,3}#{1,6}[ \t]+/, '')
+            const contentText = nextHeading[1].replace(/^[ \t]*#{1,6}[ \t]+/, '')
             const defaultAnchor = cloudAnchor(headingText(contentText))
             if (aliasId === defaultAnchor) {
               bump('implicit-default-heading-anchor')
@@ -353,7 +352,7 @@ function normalizeProseSafely(
     if (headingMatch) {
       const prefixAndText = headingMatch[1]
       const anchorId = headingMatch[2]
-      const contentText = prefixAndText.replace(/^ {0,3}#{1,6}[ \t]+/, '')
+      const contentText = prefixAndText.replace(/^[ \t]*#{1,6}[ \t]+/, '')
       const defaultAnchor = cloudAnchor(headingText(contentText))
       if (anchorId === defaultAnchor) {
         bump('implicit-default-heading-anchor')
@@ -436,16 +435,35 @@ function extractNormalizedHeadings(
   projectedMarkdown: string,
   channel: Channel,
 ): { headings: ExtractedHeading[]; anchors: Set<string>; syntheticChannelAliases: Set<string> } {
-  const md = new MarkdownIt({ html: false })
-  const masked = analysisMarkdown(projectedMarkdown)
-  const tokens = md.parse(masked, {})
+  const tokens = parseMdxHeadingTokens(projectedMarkdown, {})
   const lines = projectedMarkdown.replace(/\r\n|\r/g, '\n').split('\n')
 
   const syntheticChannelAliases = new Set<string>()
   const aliasedLineToPublicId = new Map<number, string>()
 
   if (channel === 'next') {
+    let fenceChar: string | null = null
+    let fenceLen = 0
     for (let i = 0; i < lines.length; i += 1) {
+      const fenceMatch = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(lines[i])
+      if (!fenceChar && fenceMatch && !(fenceMatch[1][0] === '`' && fenceMatch[2].includes('`'))) {
+        fenceChar = fenceMatch[1][0]
+        fenceLen = fenceMatch[1].length
+        continue
+      }
+      if (
+        fenceChar &&
+        fenceMatch &&
+        fenceMatch[1][0] === fenceChar &&
+        fenceMatch[1].length >= fenceLen &&
+        /^[ \t]*$/.test(fenceMatch[2])
+      ) {
+        fenceChar = null
+        fenceLen = 0
+        continue
+      }
+      if (fenceChar) continue
+
       const m = /^[ \t]*<a\s+id="([A-Za-z0-9_.:-]+)"\s*(?:\/>|><\/a>)[ \t]*$/.exec(lines[i])
       if (!m) continue
       const aliasId = m[1]
@@ -465,7 +483,7 @@ function extractNormalizedHeadings(
   }
 
   const headings: ExtractedHeading[] = []
-  const usedDefaultAnchors = new Set<string>()
+  const usedAnchors = new Set<string>()
   for (let i = 0; i < tokens.length; i += 1) {
     const token = tokens[i]
     if (token.type !== 'heading_open' || !token.map) continue
@@ -475,19 +493,25 @@ function extractNormalizedHeadings(
     const stripped = raw.replace(/\s*\\?\{#[^}]*\}\s*$/u, '')
     const text = headingText(stripped)
     const lineIdx = token.map[0]
-    let anchor: string | null = aliasedLineToPublicId.get(lineIdx) ?? anchorMatch?.[1] ?? null
-    if (anchor === null && level !== 1) {
+    const rawExplicit = aliasedLineToPublicId.get(lineIdx) ?? anchorMatch?.[1] ?? null
+    let anchor: string | null = rawExplicit
+    if (anchor !== null && level !== 1) {
+      let resolved = anchor
+      for (let suffix = 1; usedAnchors.has(resolved); suffix += 1) {
+        resolved = `${anchor}-${suffix}`
+      }
+      anchor = resolved
+      usedAnchors.add(anchor)
+    } else if (anchor === null && level !== 1) {
       const base = cloudAnchor(text)
       if (base) {
         let resolved = base
-        for (let suffix = 1; usedDefaultAnchors.has(resolved); suffix += 1) {
+        for (let suffix = 1; usedAnchors.has(resolved); suffix += 1) {
           resolved = `${base}-${suffix}`
         }
         anchor = resolved
+        usedAnchors.add(anchor)
       }
-    }
-    if (anchor && level !== 1) {
-      usedDefaultAnchors.add(anchor)
     }
     headings.push({
       level,
@@ -602,6 +626,12 @@ function normalizeBoolLike(value: unknown): string {
   if (value === undefined || value === null) return 'FALSE'
   if (typeof value === 'boolean') return value ? 'true' : 'false'
   return String(value).trim()
+}
+
+function normalizeDisplayedSidebar(value: unknown): string {
+  if (value === undefined || value === null) return 'default'
+  const trimmed = String(value).trim()
+  return trimmed || 'default'
 }
 
 export function compareMigrationEquivalence(input: {
@@ -738,6 +768,16 @@ export function compareMigrationEquivalence(input: {
         axis: 'front-matter',
         manual: item.manual,
         message: `Front matter beta mismatch: dev=${JSON.stringify(devParts.frontMatter.beta)} vs cloud=${JSON.stringify(cloudParts.frontMatter.beta)}`,
+      })
+    }
+
+    const devDisplayedSidebar = normalizeDisplayedSidebar(devParts.frontMatter.displayed_sidebar)
+    const cloudDisplayedSidebar = normalizeDisplayedSidebar(cloudParts.frontMatter.displayed_sidebar)
+    if (devDisplayedSidebar !== cloudDisplayedSidebar) {
+      failures.push({
+        axis: 'front-matter',
+        manual: item.manual,
+        message: `Front matter displayed_sidebar mismatch: dev=${JSON.stringify(devDisplayedSidebar)} vs cloud=${JSON.stringify(cloudDisplayedSidebar)}`,
       })
     }
 

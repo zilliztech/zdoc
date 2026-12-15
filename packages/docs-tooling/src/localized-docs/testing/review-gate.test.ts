@@ -399,4 +399,124 @@ Inline \`<NextChannel action="include">code</NextChannel>\` stays literal.
 `
     expect(validateProjectedChannelView(commentedAndFenced, 'current').errors).toEqual([])
   })
+
+  it('extracts 8-space indented headings inside <Grid><div>, detects duplicate anchors among them, and ignores indented fenced code headings', () => {
+    const validGrid = `# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## Service Accounts\\{#manage-service-accounts}
+
+        ## Heading Without Explicit Id
+
+        \`\`\`markdown
+        ## Service Accounts\\{#manage-service-accounts}
+        \`\`\`
+
+        ~~~markdown
+        ## Heading Without Explicit Id
+        ~~~
+
+    </div>
+
+</Grid>
+`
+    const validView = validateProjectedChannelView(validGrid, 'current')
+    expect(validView.errors).toEqual([])
+    expect(validView.headings.map(h => ({ level: h.level, anchor: h.anchor, explicit: h.explicit }))).toEqual([
+      { level: 1, anchor: '', explicit: false },
+      { level: 2, anchor: 'manage-service-accounts', explicit: true },
+      { level: 2, anchor: 'heading-without-explicit-id', explicit: false },
+    ])
+
+    const duplicateGrid = `# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## First Entry\\{#dup-grid-anchor}
+
+        ## Second Entry\\{#dup-grid-anchor}
+
+    </div>
+
+</Grid>
+`
+    const dupView = validateProjectedChannelView(duplicateGrid, 'current')
+    expect(dupView.errors).toHaveLength(1)
+    expect(dupView.errors[0].code).toBe('DUPLICATE_HEADING_ANCHOR')
+  })
+
+  it('does not create phantom headings from masked comments/HTML prefixes and preserves headings after <pre> fences and indented blockquotes', () => {
+    const mdx = `# Overview
+
+<!-- note --> ## Not a Heading HTML
+
+{/* note */} ## Not a Heading MDX
+
+<code>x</code> ## Not a Heading Code
+
+{/* spaced */ }
+
+<pre>
+\`\`\`js
+## Fake Inside Pre
+</pre>
+
+## Real Heading After Pre
+
+        > ## Quoted Heading
+`
+    const view = validateProjectedChannelView(mdx, 'current')
+    expect(view.errors).toEqual([])
+    expect(view.headings.map(h => ({ level: h.level, anchor: h.anchor, text: h.text }))).toEqual([
+      { level: 1, anchor: '', text: 'Overview' },
+      { level: 2, anchor: 'real-heading-after-pre', text: 'Real Heading After Pre' },
+      { level: 2, anchor: 'quoted-heading', text: 'Quoted Heading' },
+    ])
+
+    const bodyWithThematicRules = `---
+title: "Rules"
+---
+---
+
+## Between Rules
+
+---
+
+\`\`\`foo\`\`\`
+
+## After Inline Backticks
+
+<Demo label={flag ? "<pre>" : "ok"} />
+
+## After JSX Pre Expr
+
+{/* unclosed comment
+## Fake After Unclosed Comment
+`
+    const rulesView = validateProjectedChannelView(bodyWithThematicRules, 'current')
+    expect(rulesView.errors).toEqual([])
+    expect(rulesView.headings.map(h => ({ level: h.level, anchor: h.anchor, text: h.text }))).toEqual([
+      { level: 2, anchor: 'between-rules', text: 'Between Rules' },
+      { level: 2, anchor: 'after-inline-backticks', text: 'After Inline Backticks' },
+      { level: 2, anchor: 'after-jsx-pre-expr', text: 'After JSX Pre Expr' },
+    ])
+
+    const unclosedJsxFenceView = validateProjectedChannelView(
+      `# Title
+
+<Grid>
+  <div>
+    \`\`\`md
+    ## Fake Inside Unclosed JSX Fence
+`,
+      'current',
+    )
+    expect(unclosedJsxFenceView.errors).toEqual([])
+    expect(unclosedJsxFenceView.headings.map(h => h.text)).toEqual(['Title'])
+  })
 })

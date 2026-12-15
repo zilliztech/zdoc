@@ -1,9 +1,17 @@
 import MarkdownIt from 'markdown-it'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
-import { analysisMarkdown, collectExplicitAnchors, headingText } from '../../shared-docs/core/links/anchors.ts'
+import { collectExplicitAnchors, headingText, withoutFrontMatter } from '../../shared-docs/core/links/anchors.ts'
 import type { DiagnosticContext, LocalizedDocsError } from './types.ts'
 import { localizedError } from './types.ts'
-import { computeLineStarts, maskCodeAndCommentsWithRanges, stripBlockquotePrefix } from './ui-tags.ts'
+import {
+  computeLineStarts,
+  createJsExpressionScanCache,
+  isEscapedAt,
+  maskCodeAndCommentsWithRanges,
+  scanJsExpression,
+  scanJsxOpenTag,
+  stripBlockquotePrefix,
+} from './ui-tags.ts'
 
 export const REVIEW_TODOS_START_MARKER = '<!-- localized-docs:review-todos:start -->'
 export const REVIEW_TODOS_END_MARKER = '<!-- localized-docs:review-todos:end -->'
@@ -82,7 +90,7 @@ const ZERO_WIDTH_RE = /[\u200B-\u200D\u2060\uFEFF]/g
 const EMPTY_HEADING_ANCHOR_RE = /\s*\\?\{#\s*\}$/
 const EXPLICIT_HEADING_ANCHOR_RE = /\s*\\?\{#(?<id>(?:.(?!\{#|\}))*.)\\?\}$/
 
-const mdParser = new MarkdownIt({ html: false })
+const mdParser = new MarkdownIt({ html: false }).disable('code')
 
 function lineNumberAt(lineStarts: readonly number[], offset: number): number {
   let low = 0
@@ -678,24 +686,233 @@ export function githubHeadingSlug(text: string): string {
     .replace(/ /g, '-')
 }
 
-function buildHeadingAnalysisSource(projectedBody: string): string {
-  // Mask blockquote-nested fences and MDX `{/* ... */}` prose comments before analysisMarkdown
-  // so headings inside `{/* ... */}` or `> ``` ` never produce false heading/anchor collisions.
-  const { fenceRanges, proseCommentRanges } = maskCodeAndCommentsWithRanges(projectedBody)
-  const chars = Array.from(projectedBody)
-  const lineStarts = computeLineStarts(projectedBody)
-  const lines = markdownLines(projectedBody)
+const OPAQUE_HTML_TAG_RE = /^(?:pre|code|script|style)$/i
+const OPAQUE_HTML_PREFIX_RE = /^<(?:pre|code|script|style)(?=[\s/>])/i
+const RAW_ATX_HEADING_RE = /^([ \t]*)(#{1,6})(?:[ \t]|$)/
+const RAW_BQ_HEADING_RE = /^([ \t]*(?:>[ \t]*)+)(#{1,6})(?:[ \t]|$)/
+const PHANTOM_HEADING_RE = /^[ \t]*(?:>[ \t]*)*#{1,6}(?:[ \t]|$)/
+
+/**
+ * Mask opaque HTML blocks (`<pre>`, `<code>`, `<script>`, `<style>`) to spaces while preserving
+ * exact `\n` offsets, skipping fenced code blocks, HTML/MDX comments, inline backtick spans, and
+ * non-opaque JSX opening tags (so literal triple-backticks inside `<pre>...</pre>` cannot open
+ * phantom fences, while `<pre>` inside fenced code or attributes cannot open opaque blocks).
+ */
+function maskOpaqueHtmlBlocksOutsideCode(source: string): string {
+  if (!source.includes('<')) return source
+
+  const opaqueRanges: [number, number][] = []
+  const jsCache = createJsExpressionScanCache()
+  const failedTickLens = new Set<number>()
+  let openFence: { char: string; len: number; bqDepth: number } | null = null
+  let i = 0
+
+  while (i < source.length) {
+    const atLineStart = i === 0 || source[i - 1] === '\n'
+    if (atLineStart) {
+      const nl = source.indexOf('\n', i)
+      const lineEnd = nl >= 0 ? nl : source.length
+      const line = source.slice(i, lineEnd)
+
+      if (openFence) {
+        const { bqDepth } = stripBlockquotePrefix(line)
+        if (bqDepth < openFence.bqDepth) {
+          openFence = null
+        } else {
+          const { rest: closeRest } = stripBlockquotePrefix(line, openFence.bqDepth)
+          const closeMatch = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(closeRest)
+          if (closeMatch && closeMatch[1][0] === openFence.char && closeMatch[1].length >= openFence.len) {
+            openFence = null
+          }
+          i = nl >= 0 ? nl + 1 : source.length
+          continue
+        }
+      }
+
+      const { bqDepth, rest } = stripBlockquotePrefix(line)
+      if (/^[ \t]*$/.test(rest)) {
+        failedTickLens.clear()
+        i = nl >= 0 ? nl + 1 : source.length
+        continue
+      }
+
+      const openMatch = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
+      if (openMatch && !(openMatch[1][0] === '`' && openMatch[2].includes('`'))) {
+        failedTickLens.clear()
+        openFence = { char: openMatch[1][0], len: openMatch[1].length, bqDepth }
+        i = nl >= 0 ? nl + 1 : source.length
+        continue
+      }
+    }
+
+    const ch = source[i]
+    if (ch === '\n') {
+      i += 1
+      continue
+    }
+
+    if (source.startsWith('<!--', i)) {
+      const end = source.indexOf('-->', i + 4)
+      i = end >= 0 ? end + 3 : source.length
+      continue
+    }
+
+    if (ch === '{' && !isEscapedAt(source, i)) {
+      const expr = scanJsExpression(source, i, jsCache)
+      if (expr.hasUnclosedBlockComment) break
+      if (expr.end >= 0) {
+        i = expr.end
+        continue
+      }
+    }
+
+    if (ch === '`') {
+      let tickLen = 0
+      while (i + tickLen < source.length && source[i + tickLen] === '`') tickLen += 1
+      if (isEscapedAt(source, i) || failedTickLens.has(tickLen)) {
+        i += tickLen
+        continue
+      }
+      let cursor = i + tickLen
+      let matchedEnd = -1
+      while (cursor < source.length) {
+        if (source[cursor] === '\n') {
+          let ws = cursor + 1
+          while (ws < source.length && (source[ws] === ' ' || source[ws] === '\t')) ws += 1
+          if (ws >= source.length || source[ws] === '\n') break
+          cursor += 1
+          continue
+        }
+        if (source[cursor] === '`') {
+          let closeLen = 0
+          while (cursor + closeLen < source.length && source[cursor + closeLen] === '`') closeLen += 1
+          if (closeLen === tickLen) {
+            matchedEnd = cursor + closeLen
+            break
+          }
+          cursor += closeLen
+          continue
+        }
+        cursor += 1
+      }
+      if (matchedEnd >= 0) {
+        i = matchedEnd
+      } else {
+        failedTickLens.add(tickLen)
+        i += tickLen
+      }
+      continue
+    }
+
+    if (
+      ch === '<' &&
+      !isEscapedAt(source, i) &&
+      (i === 0 || !/[A-Za-z0-9_$]/.test(source[i - 1]) || OPAQUE_HTML_PREFIX_RE.test(source.slice(i, i + 10)))
+    ) {
+      const openTag = scanJsxOpenTag(source, i, jsCache)
+      if (openTag) {
+        if (OPAQUE_HTML_TAG_RE.test(openTag.tagName) && !openTag.selfClosing) {
+          const closeRe = new RegExp(`</${openTag.tagName}\\s*>`, 'gi')
+          closeRe.lastIndex = openTag.end
+          const closeMatch = closeRe.exec(source)
+          const closeEnd = closeMatch ? closeMatch.index + closeMatch[0].length : source.length
+          opaqueRanges.push([i, closeEnd])
+          i = closeEnd
+          continue
+        }
+        i = openTag.end
+        continue
+      }
+    }
+
+    i += 1
+  }
+
+  if (opaqueRanges.length === 0) return source
+  const chars = source.split('')
+  for (const [start, end] of opaqueRanges) {
+    maskRangePreservingNewlines(chars, start, end)
+  }
+  return chars.join('')
+}
+
+/**
+ * Prepare MDX/Markdown for heading extraction while preserving exact 1-based line numbers:
+ * - Masks front matter (when `stripFrontMatter` is true), opaque HTML blocks (`<pre>`, `<code>`,
+ *   `<script>`, `<style>`), fenced code blocks at any indentation (including inside JSX containers
+ *   and blockquotes), HTML comments, and MDX `{/* ... *\/}` comments (using the JSX-aware scanner).
+ * - Dedents ATX headings (and indented blockquote headings such as `        > ## Quoted`) ONLY
+ *   when the original unmasked line itself starts with the heading/blockquote prefix and the `#`
+ *   marker at that exact column remains unmasked, preventing masked leading comments or opaque
+ *   HTML (`<!-- note --> ## x`, `{/* note *\/} ## x`, `<code>x</code> ## x`) from becoming
+ *   phantom headings.
+ */
+export function prepareMdxHeadingMarkdown(
+  markdown: string,
+  options: { stripFrontMatter?: boolean } = {},
+): string {
+  const normalized = markdown.replace(/\r\n|\r/g, '\n')
+  const body = options.stripFrontMatter === false ? normalized : withoutFrontMatter(normalized)
+  const opaqueMasked = maskOpaqueHtmlBlocksOutsideCode(body)
+  const { fenceRanges, proseCommentRanges, htmlCommentRanges, unclosedOpaqueRanges } =
+    maskCodeAndCommentsWithRanges(opaqueMasked)
+  const chars = opaqueMasked.split('')
+  const lineStarts = computeLineStarts(opaqueMasked)
+  const lines = markdownLines(opaqueMasked)
 
   for (const fence of fenceRanges) {
     const startOffset = lineStarts[fence.start]
-    const endOffset = fence.end < lines.length ? lineStarts[fence.end] + lines[fence.end].length : projectedBody.length
+    const endOffset = fence.end < lines.length ? lineStarts[fence.end] + lines[fence.end].length : opaqueMasked.length
     maskRangePreservingNewlines(chars, startOffset, endOffset)
   }
   for (const [cStart, cEnd] of proseCommentRanges) {
     maskRangePreservingNewlines(chars, cStart, cEnd)
   }
+  for (const [hStart, hEnd] of htmlCommentRanges) {
+    maskRangePreservingNewlines(chars, hStart, hEnd)
+  }
+  for (const [uStart, uEnd] of unclosedOpaqueRanges) {
+    maskRangePreservingNewlines(chars, uStart, uEnd)
+  }
 
-  return analysisMarkdown(chars.join(''))
+  const masked = chars.join('')
+  const rawLines = body.split('\n')
+  const maskedLines = masked.split('\n')
+  return maskedLines
+    .map((maskedLine, idx) => {
+      const rawLine = rawLines[idx] ?? ''
+
+      const rawAtx = RAW_ATX_HEADING_RE.exec(rawLine)
+      if (rawAtx) {
+        const hashCol = rawAtx[1].length
+        const hashRun = rawAtx[2]
+        if (maskedLine.slice(hashCol, hashCol + hashRun.length) !== hashRun) {
+          return ''
+        }
+        return hashCol > 0 ? maskedLine.slice(hashCol) : maskedLine
+      }
+
+      const rawBq = RAW_BQ_HEADING_RE.exec(rawLine)
+      if (rawBq) {
+        const hashCol = rawBq[1].length
+        const hashRun = rawBq[2]
+        if (maskedLine.slice(hashCol, hashCol + hashRun.length) !== hashRun) {
+          return ''
+        }
+        const normalizedBq = rawBq[1].replace(/[ \t]*>[ \t]*/g, '> ')
+        return `${normalizedBq}${maskedLine.slice(hashCol)}`
+      }
+
+      if (PHANTOM_HEADING_RE.test(maskedLine)) {
+        return `x ${maskedLine.trimStart()}`
+      }
+      return maskedLine
+    })
+    .join('\n')
+}
+
+function buildHeadingAnalysisSource(projectedBody: string): string {
+  return prepareMdxHeadingMarkdown(projectedBody, { stripFrontMatter: false })
 }
 
 export function validateProjectedChannelView(
