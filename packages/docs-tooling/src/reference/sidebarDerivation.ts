@@ -394,14 +394,22 @@ export function deriveReferenceSidebarPublicationEntries(
       : excludedDocIds;
     englishEntries.push([`generated/en/sidebars/${name}.sidebar.js`, serializeSidebar(normalized)]);
     if (!ZH_REFERENCE_SIDEBARS.has(name)) continue;
-    // A zh sidebar that its manual's publication already wrote (publish-group
-    // zh lanes, e.g. terraform since P3) is a generator product: the generator
-    // localizes category and landing labels from its own i18n overlay, which
-    // the content-metadata derivation below cannot reproduce. Mirror the
-    // English path — keep the generator's bytes and only re-anchor the landing
+    // Only generator-owned zh sidebars (specGenerated manuals, e.g. terraform
+    // since P3) keep their published bytes here: the generator localizes
+    // category and landing labels from its own i18n overlay, which the
+    // content-metadata derivation below cannot reproduce. Mirror the English
+    // path — keep the generator's bytes and only re-anchor the landing
     // document — so the reference reconciliation stays a byte-level no-op for
     // the sync candidate and the Fetch lane preserves the localized labels.
-    const publishedZhTemplate = loadPublishedZhTemplate(repositoryRoot, name);
+    // Content-metadata manuals (cpp, rust, go, ...) must keep re-deriving even
+    // once their zh sidebar is published: an upstream navigation restructure
+    // changes the English template, and preserved bytes would leave the stale
+    // structure on dev, failing the zh-CN locale-structure validation in the
+    // Fetch reference reconciliation and deadlocking the translation
+    // dispatcher's Reference checkpoint gate (2026-12-14 fetch run 49357906097).
+    const publishedZhTemplate = GENERATOR_OWNED_ZH_REFERENCE_SIDEBARS.has(name)
+      ? loadPublishedZhTemplate(repositoryRoot, name)
+      : null;
     if (publishedZhTemplate) {
       chineseEntries.push([
         `generated/zh-CN/sidebars/${name}.sidebar.js`,
