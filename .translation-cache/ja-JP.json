@@ -3171,39 +3171,39 @@
       "translatedAt": "2026-12-14T19:34:03.433Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md": {
-      "sourceHash": "3daaa9fdbb6ce742ba4f80655e9c66dbd5053a8549b2b01f2c58f3518ca6aa45",
+      "sourceHash": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
-      "translatedAt": "2026-11-05T15:06:20.053Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md": {
-      "sourceHash": "a477dc26b0b4d91f896f7bc4ba704c1f0db83655fc1ed390af94639d4b40c807",
+      "sourceHash": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
-      "sourceHash": "0333c700e6ab74a485d0f1d0a4bd0036ca91a91e87dedc3f8dd768863dab73fe",
+      "sourceHash": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "9f2de9802a9b1d70c06188ceb0e606302d7c7092844f598915baa779fd649cf9",
+      "sourceHash": "0d32f16a42668de7d172b9f5fccf26b26f33daf19a647d9c7643259c7c1994ac",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
-      "sourceHash": "34f6e8ddee9e9f1733da5c49d1a49f8b7062c6fcc944bae4fb289825219e8ec4",
+      "sourceHash": "841c1898e1c9fd2a885a322cc99bf4d7de16ccbc89b31a870ba7ae4858a70ae6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "translatedAt": "2026-11-05T15:06:20.053Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "1b1e44ca4777f1e65d0d91266818db279a448de7e857fe4d4c6aec1d2316956a",
+      "sourceHash": "b2365fb3dfe5b947f945f1d30ba5b821a572c34fe03f5de6220368fa14ef3ddd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
-      "sourceHash": "510a38202b5c0a13be6a0f883fba3ee2b2329c7407ac1d63cf3cfd177be88d60",
+      "sourceHash": "d66ab5c44356cb42b41ee167f72183eb3acd8342337e26378a79f30c8baa7e93",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-platform-users.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md": {
       "sourceHash": "1d61b9abae1260c8eb548e2ce668150f817421838b96f6ef571354d7a0f1e7ae",
@@ -3226,9 +3226,9 @@
       "translatedAt": "2026-09-19T14:23:03.631Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md": {
-      "sourceHash": "4ef115e9d9c313ddbf830985b95c3ae5e0ce5cbfde595650a1ec487147b9e2c7",
+      "sourceHash": "2882349c17fdfd8c7cf21c546f91a108e5d83b4956b40a05fa4ab0f8a9f7c725",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
-      "translatedAt": "2026-10-10T05:59:09.018Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/openid-connect.md": {
       "sourceHash": "cdb84bba7cd25410e1eee898ac1f8cc168e00b8ff641b52267eea473b2e9ec18",
@@ -3266,19 +3266,19 @@
       "translatedAt": "2026-09-19T14:24:19.670Z"
     },
     "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md": {
-      "sourceHash": "56d8ed1cbb945a8eef053d2b149e9533ab3d3428e2c22da45505093632c106d1",
+      "sourceHash": "13d0f2f87b01c532606d1229f820e96f1c28f0ea076d10d4bfe9c71e2798f14e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "translatedAt": "2026-12-03T04:52:48.226Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md": {
-      "sourceHash": "90aaafbeb95019ee8d6774404689882bf9cd4cf0536d034124a50c41051e81f5",
+      "sourceHash": "9e9a6dd9bd468b818c6b4cafa33c223a47d879c646c666f43fda47d59cf5ebfb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/ip-allowlists/setup-whitelist.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/limits/limits.md": {
-      "sourceHash": "f67943a4c2ab28f86ddb2332592a55d80cdf0ddae8b9befd9d0bef66681b18b1",
+      "sourceHash": "b73649eaa9447d5ba3aff25847373aab04d7500232ebd1d667d662fa93789895",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/limits/limits.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md": {
       "sourceHash": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2",
@@ -3326,9 +3326,9 @@
       "translatedAt": "2026-08-04T05:07:56.962Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md": {
-      "sourceHash": "2d5fb3c5e43b3495d8504e12ef6f24498f26e07bfebda21e4cb92950b970874b",
+      "sourceHash": "738e52e2baf46b0490b4c9d5642141bb14471764acc64769643683e0dc3e85f1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "translatedAt": "2026-11-24T11:59:48.651Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md": {
       "sourceHash": "2a0064c0536dcdb34fb98b7add1b67e017e8a314472a531edb0e9fbeafc5aa58",
@@ -3336,9 +3336,9 @@
       "translatedAt": "2026-10-19T15:32:03.235Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md": {
-      "sourceHash": "bae95116ef02853b95222a2ff37d4b2a71f994f9dc8b5739009333ff06eeb6ea",
+      "sourceHash": "e2d0edda2176b8240c4a92362360c2cf89bac2edb62763da6291e2854eda93d3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md": {
       "sourceHash": "54d03e338a65df9db187ebdbf5af3359a3b71eec012789e9117b3c20f6fefbd1",
@@ -3391,14 +3391,14 @@
       "translatedAt": "2026-12-14T18:01:30.429Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md": {
-      "sourceHash": "3f7200498d7c3dba04c4b0f3306bd11b826e72597311147fceb96a9a6070108e",
+      "sourceHash": "8583b8af6a8406ef100c8b8bbaa77923a8d17dc3c1e5fc149e7f3707c09065a1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md": {
-      "sourceHash": "edb2318d48e9fb97d1cad99ddae82fd59e7f41eedefef3e873e08be8d436d3b4",
+      "sourceHash": "a28c21f80ef3ed4fa55c44ad02d52449a99fd5a296514ed859b9092a4607de45",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
       "sourceHash": "a17711420948c99d7135f85917595567c335736161601c90f2c406a657f88010",

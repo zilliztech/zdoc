@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することでデータセキュリティを確保できます。 | Cloud"
+description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。 | Cloud"
 type: origin
 token: CWT2wh5YriZfPZkGlgCcWxVnnAf
 sidebar_position: 1
@@ -22,11 +22,11 @@ import Procedures from '@site/src/components/Procedures';
 
 # クラスターユーザーの管理（コンソール）
 
-Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することでデータセキュリティを確保できます。
+Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。
 
-クラスター作成時に、`db_admin` という名前のデフォルトユーザーが自動生成されます。このユーザーは削除できません。デフォルトユーザーに加えて、よりきめ細かいアクセス制御を行うためのクラスターユーザーを追加で作成できます。
+クラスターを作成すると、`db_admin` という名前のデフォルトユーザーが自動的に生成されます。このユーザーは削除できません。このデフォルトユーザーに加えて、きめ細かなアクセス制御のためにクラスターユーザーを追加作成できます。
 
-クラスターユーザーを管理するには、**Organization Owner** または **Project Admin** であるか、**Cluster_Admin** 権限を持つロールが必要です。
+クラスターユーザーを管理するには、**Organization Owner** または **Project Admin** であるか、**Cluster_Admin** 権限を持つロールが割り当てられている必要があります。
 
 <Admonition type="info" title="Notes">
 
@@ -34,27 +34,27 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 </Admonition>
 
-## クラスターユーザーの作成\{#create-a-cluster-user}
+## クラスターユーザーを作成する\{#create-a-cluster-user}
 
-![クラスターユーザーの作成ダイアログ（ユーザー、ロール、パスワードの各フィールド）](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "クラスターユーザーの作成ダイアログ（ユーザー、ロール、パスワードの各フィールド）")
+![ユーザー、ロール、パスワードの各フィールドがあるクラスターユーザー作成ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "ユーザー、ロール、パスワードの各フィールドがあるクラスターユーザー作成ダイアログ")
 
 <Procedures>
 
 1. 対象のクラスターに移動します。
 
-1. **Users** タブを選択します。
+1. **Users** タブに切り替えます。
 
 1. **+ User** をクリックします。
 
 1. ユーザー設定を構成します。
 
-    - ユーザー名を入力します。
+    - ユーザーの名前を入力します。
 
     - （任意）ユーザーの説明を入力します。
 
-    - ユーザーに組み込みクラスターロールまたは[カスタムクラスターロール](./cluster-roles)のいずれかを付与します。
+    - このユーザーに、組み込みのクラスターロールまたは[カスタムクラスターロール](/docs/cluster-roles)を付与します。
 
-    - クラスターユーザーのパスワードを設定します。このパスワードは[認証](./cluster-credentials)に使用されます。
+    - このクラスターユーザーのパスワードを設定します。このパスワードは[認証](/docs/cluster-credentials)に使用されます。
 
 1. **Create** をクリックします。
 
@@ -62,33 +62,33 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 <Admonition type="info" title="Notes">
 
-各クラスターには最大500のクラスターユーザーを作成できます。
+各クラスターに設定できるクラスターユーザーは最大 500 件です。
 
 </Admonition>
 
-## クラスターユーザーのロールまたは説明の編集\{#edit-the-role-or-desrciption-of-a-cluster-user}
+## クラスターユーザーのロールまたは説明を編集する\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
-![ユーザーロールの編集ダイアログ（ドロップダウンに組み込みロールと role_01 が表示）](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "ユーザーロールの編集ダイアログ（ドロップダウンに組み込みロールと role_01 が表示）")
+![組み込みロールとドロップダウン内の role_01 があるユーザーロール編集ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "組み込みロールとドロップダウン内の role_01 があるユーザーロール編集ダイアログ")
 
 <Procedures>
 
 1. 対象のクラスターに移動します。
 
-1. **Users** タブを選択します。
+1. **Users** タブに切り替えます。
 
-1. 対象ユーザーの横にある **Edit** ボタンをクリックします。
+1. 対象のユーザーの横にある **Edit** ボタンをクリックします。
 
 1. ユーザー設定を編集します。
 
     - （任意）ユーザーの説明を入力します。
 
-    - ユーザーに組み込みクラスターロールまたは[カスタムクラスターロール](./cluster-roles)のいずれかを付与します。
+    - このユーザーに、組み込みのクラスターロールまたは[カスタムクラスターロール](/docs/cluster-roles)を付与します。
 
 1. **Confirm** をクリックします。
 
 </Procedures>
 
-## クラスターユーザーの削除\{#drop-a-cluster-user}
+## クラスターユーザーを削除する\{#drop-a-cluster-user}
 
 <Admonition type="info" title="Notes">
 
@@ -96,13 +96,13 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 </Admonition>
 
-![user_01 行の Actions メニュー（Reset Password と Drop のオプション）](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-the-user01-row-with-reset-password-and-drop-options.png "user_01 行の Actions メニュー（Reset Password と Drop のオプション）")
+![user_01 行のアクションメニューにある「パスワードのリセット」と「削除」のオプション](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-the-user01-row-with-reset-password-and-drop-options.png "user_01 行のアクションメニューにある「パスワードのリセット」と「削除」のオプション")
 
 <Procedures>
 
 1. 対象のクラスターに移動します。
 
-1. **Users** タブを選択します。
+1. **Users** タブに切り替えます。
 
 1. **Actions** の下にある **...** をクリックします。
 
@@ -110,6 +110,6 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 1. 確認のためにクラスターユーザー名を入力し、**Drop** をクリックします。
 
-    ![クラスターユーザーの削除確認ダイアログ（確認のため user_01 を入力）](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-cluster-user-confirmation-dialog-type-user01-to-confirm.png "クラスターユーザーの削除確認ダイアログ（確認のため user_01 を入力）")
+    ![user_01 を入力して確認するクラスターユーザー削除の確認ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-cluster-user-confirmation-dialog-type-user01-to-confirm.png "user_01 を入力して確認するクラスターユーザー削除の確認ダイアログ")
 
 </Procedures>

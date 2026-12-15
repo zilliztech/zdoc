@@ -1,22 +1,20 @@
 ---
 title: "ストレージコスト | Cloud"
 slug: /storage-cost
-sidebar_label: "ストレージ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、クラスターが稼働しているかどうかにかかわらず、データまたはバックアップファイルを保存するとストレージコストが発生します。 | Cloud"
 type: origin
-token: PNj2w5fY9ifr82kbX8ucKgXAn0r
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-storage-cost
+sidebar_label: "ストレージ"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/storage-cost/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # ストレージコスト
 
@@ -46,11 +44,11 @@ Zilliz Cloud では、クラスターが稼働しているかどうかにかか�
 Storage Cost = Storage Unit Price x Data Size x Duration
 ```
 
-- Storage Unit Price: クラウドリージョンとクラスタータイプによって決まります。詳細な料金については、[Zilliz Cloud Pricing](https://zilliz.com/pricing) を参照してください。
+- ストレージ単価: クラウドリージョンとクラスタータイプによって決まります。詳細な料金については、[Zilliz Cloud Pricing](https://zilliz.com/pricing) を参照してください。
 
-- Data Size: 保存されているすべてのデータのサイズ、またはバックアップファイルのサイズで、GB 単位で測定されます。
+- データサイズ: 保存されているすべてのデータのサイズ、またはバックアップファイルのサイズで、GB 単位で測定されます。
 
-- Duration: データまたはバックアップファイルが Zilliz Cloud に保存されている期間です。
+- 保存期間: データまたはバックアップファイルが Zilliz Cloud に保存されている期間です。
 
 ## 請求ルール\{#billing-rules}
 
@@ -68,13 +66,13 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 
 ベクトルデータベースの構成が次のとおりであるとします。
 
-- **Cloud Provider & Region**: AWS us-east-1 (Virginia)
+- **クラウドプロバイダーとリージョン**: AWS us-east-1（バージニア）
 
-- **クラスター Type**: Performance-optimized
+- **クラスタータイプ**: Performance-optimized
 
-- **Data Size**: 500 GB
+- **データサイズ**: 500 GB
 
-- **Storage Duration**: 29 日 23 時間 30 分
+- **保存期間**: 29 日 23 時間 30 分
 
 クラウドプロバイダーとリージョン、およびクラスタータイプの情報から、[Pricing Page](https://zilliz.com/pricing) でストレージ単価が **&#36;0.025/GB per month** であることを確認できます。
 
@@ -86,13 +84,13 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 
 クラスターの構成が次のとおりであるとします。
 
-- **Cloud Provider & Region**: AWS us-east-1 (Virginia)
+- **クラウドプロバイダーとリージョン**: AWS us-east-1（バージニア）
 
-- **クラスター Type**: Performance-optimized
+- **クラスタータイプ**: Performance-optimized
 
-- **Backup File Size**: 20 GB
+- **バックアップファイルサイズ**: 20 GB
 
-- **Backup File Retention Period**: 44 日 6 時間
+- **バックアップファイルの保持期間**: 44 日 6 時間
 
 クラウドプロバイダーとリージョン、およびクラスタータイプの情報から、[Pricing Page](https://zilliz.com/pricing) でストレージ単価が **&#36;0.025/GB per month** であることを確認できます。
 
@@ -102,7 +100,7 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 
 ### 例 3: マネージドボリュームのストレージコスト\{#example-3-managed-volume-storage-cost}
 
-インポート用にボリュームに **10 GB** のデータをアップロードし、それを **1 か月** 保持した場合、単価が **&#36;0.04/GB per month** であれば、コストは `$0.04 × 10 × 1 = $0.40` です。
+インポート用にボリュームへ **10 GB** のデータをアップロードし、それを **1 か月** 保持した場合、単価が **&#36;0.04/GB per month** であれば、コストは `$0.04 × 10 × 1 = $0.40` です。
 
 ## よくある質問\{#faqs}
 

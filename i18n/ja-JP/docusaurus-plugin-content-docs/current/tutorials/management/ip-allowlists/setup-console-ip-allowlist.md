@@ -1,13 +1,13 @@
 ---
-title: "Console IP Allowlist を設定する | Cloud"
+title: "コンソール IP 許可リストを設定する | Cloud"
 slug: /setup-console-ip-allowlist
-sidebar_label: "Console IP Allowlist を設定する"
+sidebar_label: "コンソール IP 許可リストを設定する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "デフォルトでは、組織の web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、console IP allowlist を設定し、オフィスネットワークの IP など、指定したアドレスからのみ web コンソールにアクセスできるようにします。 | Cloud"
+description: "デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、ユーザーがオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。 | Cloud"
 type: origin
 token: E1BCwXVouiDrtpkWp5ecvdXHnAb
 sidebar_position: 1
@@ -22,43 +22,43 @@ import Supademo from '@site/src/components/Supademo';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Console IP Allowlist を設定する
+# コンソール IP 許可リストを設定する
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Enterprise プラン以上、および BYOC デプロイメントでのみ使用できます。
+この機能は、Enterprise プラン以上または BYOC デプロイでのみ利用できます。
 
 </FeatureNote>
 
-デフォルトでは、組織の web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、console IP allowlist を設定し、オフィスネットワークの IP など、指定したアドレスからのみ web コンソールにアクセスできるようにします。
+デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、ユーザーがオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。
 
-The console IP allowlist applies only to the organization web console. It does not control access to project クラスター. To restrict access to クラスター, see [Set up クラスター IP Allowlist](./setup-whitelist).
+コンソール IP 許可リストは、組織の Web コンソールにのみ適用されます。プロジェクトのクラスターへのアクセスは制御しません。クラスターへのアクセスを制限するには、[クラスター IP 許可リストを設定する](./setup-whitelist) を参照してください。
 
-## 制限事項\{#limits}
+## 制限\{#limits}
 
-- Your Zilliz Cloud organization should have at least one **running Dedicated** クラスター in an **Enterprise** project.
+- Zilliz Cloud 組織では、**Enterprise** プロジェクト内に **実行中の Dedicated** クラスターを少なくとも 1 つ用意する必要があります。
 
 - 組織には有効な支払い方法が必要です。
 
-- あなたが Organization Owner である必要があります。
+- Organization Owner である必要があります。
 
-- console allowlist に追加できる IP は最大 100 個までです。
+- コンソール IP 許可リストに追加できる IP アドレスは、最大 100 個です。
 
 ## IP アドレスを追加する\{#add-ip-address}
 
-allowlist には、IPv4 アドレス（例: `192.168.0.0`）または CIDR ブロック（`192.168.0.0/24`）を追加できます。 
+許可リストには、IPv4 アドレス（例：`192.168.0.0`）または CIDR ブロック（`192.168.0.0/24`）を追加できます。
 
-ロックアウトを避けるため、現在の IP と頻繁に使用する IP を追加することを推奨します。 
+ロックアウトを避けるため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することをお勧めします。
 
 <Admonition type="info" title="Notes">
 
-`0.0.0.0/0` は任意の IP からのアクセスを許可します。
+`0.0.0.0/0` を指定すると、任意の IP アドレスからアクセスできます。
 
-console IP allowlist への更新は 30 秒以内に反映されます。
+コンソール IP 許可リストへの更新は、30 秒以内に反映されます。
 
 </Admonition>
 
-以下のデモは、allowlist に IP アドレスを追加する方法を示しています。 
+次のデモでは、許可リストに IP アドレスを追加する方法を示します。
 
 <Supademo id="cmi79l9ih4slqb7b4yi1x32r1" title=""  />
 
@@ -68,9 +68,9 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
 1. **Console IP Allowlist** カードで **+ IP Address** をクリックします。
 
-1. **+ Use Current IP** をクリックして、現在の IP アドレスを allowlist に追加します。
+1. **+ Use Current IP** をクリックして、現在の IP アドレスを許可リストに追加します。
 
-1. **+ Add New IP** をクリックして、allowlist に IP アドレスを追加します。
+1. **+ Add New IP** をクリックして、許可リストに IP アドレスをさらに追加します。
 
 1. IP アドレスまたは CIDR を入力します。
 
@@ -80,9 +80,9 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
 ## IP アドレスを表示する\{#view-ip-address}
 
-allowlist を設定した後は、いつでも IP を確認できます。
+許可リストを構成した後は、いつでも IP アドレスを確認できます。
 
-以下のデモは、allowlist 内の IP アドレスを表示する方法を示しています。
+次のデモでは、許可リスト内の IP アドレスを表示する方法を示します。
 
 <Supademo id="cmi79trxa4tbsb7b44fnxlgik" title=""  />
 
@@ -92,21 +92,21 @@ allowlist を設定した後は、いつでも IP を確認できます。
 
 1. **Console IP Allowlist** カードで、**\{n\} IP Address** ラベルをクリックします。
 
-1. allowlist 内の IP を確認します。
+1. 許可リスト内の IP アドレスを確認します。
 
 </Procedures>
 
 ## IP アドレスを削除する\{#delete-ip-address}
 
-IP または CIDR エントリを削除して、その送信元からのコンソールアクセスを拒否できます。すべてのエントリを削除すると、コンソールは任意の IP からアクセス可能になります。
+IP または CIDR のエントリを削除することで、そのソースからのコンソールアクセスを拒否できます。すべてのエントリを削除すると、任意の IP からコンソールにアクセスできるようになります。
 
 <Admonition type="info" title="Notes">
 
-console IP allowlist への更新は 30 秒以内に反映されます。
+コンソール IP 許可リストへの更新は、30 秒以内に反映されます。
 
 </Admonition>
 
-以下のデモは、allowlist から IP アドレスを削除する方法を示しています。
+次のデモでは、許可リストから IP アドレスを削除する方法を示します。
 
 <Supademo id="cmi79zr2500s6z20jewbtd5xb" title=""  />
 
@@ -120,11 +120,11 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
 1. **Delete** をクリックします。
 
-1. 確認のため IP アドレスまたは CIDR を入力し、**Delete** をクリックします。
+1. 確認のために IP アドレスまたは CIDR を入力し、**Delete** をクリックします。
 
 </Procedures>
 
-## FAQ\{#faqs}
+## よくある質問\{#faqs}
 
 1. **ロックアウトされた場合はどうすればよいですか？**
 
@@ -132,27 +132,27 @@ console IP allowlist への更新は 30 秒以内に反映されます。
 
     ![YGKLbTmW7oYJkIxuyx2cf6cvnwh](https://zdoc-images.s3.us-west-2.amazonaws.com/ygklbtmw7oyjkixuyx2cf6cvnwh.png "YGKLbTmW7oYJkIxuyx2cf6cvnwh")
 
-    次の復旧方法をお試しください。
+    次の復旧オプションを試してください。
 
-    - allowlist に含まれている IP のネットワークから接続する（例: オフィス VPN）。
+    - IP アドレスが許可リストに含まれているネットワーク（例：オフィス VPN）から接続します。
 
-    - まだアクセスできる Organization Owner に依頼して、新しい IP を追加してもらう。
+    - 引き続きアクセス権を持つ Organization Owner に、新しい IP アドレスの追加を依頼します。
 
-    - どの owner もコンソールにアクセスできない場合は、サポートを受けるために [support に連絡](http://support.zilliz.com) してください。
+    - オーナーが誰もコンソールにアクセスできない場合は、[サポート](http://support.zilliz.com) に問い合わせて支援を依頼してください。
 
-1. **console IP allowlist を更新すると、現在サインインしているユーザーにはどう影響しますか？**
+1. **コンソール IP 許可リストを更新すると、現在サインインしているユーザーはどうなりますか？**
 
-    更新は新しいサインインに適用されます。既存のセッションは通常、有効期限が切れるかユーザーがサインアウトするまで継続します。allowlist をすぐに適用するには、組織のユーザーにログアウトして再度ログインするよう依頼してください。
+    更新内容は新規サインインに適用されます。既存のセッションは通常、有効期限が切れるか、ユーザーがサインアウトするまで継続します。許可リストを直ちに適用するには、組織のユーザーにログアウトして再ログインするよう依頼してください。
 
-1. **SSO または MFA は console IP allowlist をバイパスしますか？**
+1. **SSO または MFA はコンソール IP 許可リストをバイパスしますか？**
 
-    いいえ。[SSO](./single-sign-on)、[MFA](./multi-factor-auth)、および組織の console IP allowlist は、それぞれ独立した制御です。 
+    いいえ。[SSO](./single-sign-on)、[MFA](/docs/multi-factor-auth)、組織のコンソール IP 許可リストは別々の制御です。
 
-1. **Does the organization console IP allowlist affect クラスター access?**
+1. **組織のコンソール IP 許可リストは、クラスターへのアクセスに影響しますか？**
 
-    No. The console IP allowlist only restricts access to the web console. To restrict access to クラスター, configure the [クラスター IP allowlist](./setup-whitelist).
+    いいえ。コンソール IP 許可リストは、Web コンソールへのアクセスのみを制限します。クラスターへのアクセスを制限するには、[クラスター IP 許可リスト](./setup-whitelist) を構成してください。
 
-1. **動的 IP を使用している場合はどうなりますか？**
+1. **動的 IP を使用している場合はどうすればよいですか？**
 
-    インターネットサービスプロバイダー（ISP）がアドレスをローテーションする場合は、その範囲をカバーする小さな CIDR（例: `/29` または `/28`）の許可を検討してください。
+    インターネットサービスプロバイダー（ISP）が IP アドレスをローテーションする場合は、対象範囲をカバーする小さな CIDR（例：`/29` または `/28`）を許可することを検討してください。
 
