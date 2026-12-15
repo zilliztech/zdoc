@@ -440,3 +440,8 @@ allow:
   - "without copying it into Milvus. Milvus manages schema, indexes, and query execution only."
   - "Milvus automatically computes signatures during insert"
   - "Zilliz Cloud now supports Milvus' new RESTful API v2"
+
+  # FAQ references to Attu (multi-product tool), the Milvus NodeJS SDK, and cluster restore engine versions.
+  - "open-source visual management tool for Milvus and Zilliz Cloud"
+  - "latest version of Milvus NodeJS SDK"
+  - "Can I choose the Milvus version when restoring a cluster backup?"
