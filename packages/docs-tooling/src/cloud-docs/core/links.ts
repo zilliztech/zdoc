@@ -4,12 +4,176 @@ import {
   cloudAnchor,
   collectExplicitAnchors,
   headingText,
+  withoutFrontMatter,
 } from '../../shared-docs/core/links/anchors.ts'
 import { collectReferences } from '../../shared-docs/core/links/references.ts'
 import type { CloudDocsError, CloudManual, DiagnosticContext, ZdocSiteIndex } from './types.ts'
 import { cloudError } from './types.ts'
 
 const EXPLICIT_HEADING_ID_RE = /\s*\\?\{#([A-Za-z0-9_.:-]+)\}\s*$/u
+const mdxHeadingParser = new MarkdownIt({ html: false }).disable('code')
+
+function stripBlockquoteMarkers(line: string, maxDepth = Number.POSITIVE_INFINITY): { bqDepth: number; rest: string } {
+  let cursor = 0
+  let bqDepth = 0
+  while (cursor < line.length && bqDepth < maxDepth) {
+    let ws = cursor
+    while (ws < line.length && (line[ws] === ' ' || line[ws] === '\t')) ws += 1
+    if (line[ws] === '>') {
+      bqDepth += 1
+      cursor = ws + 1
+      if (line[cursor] === ' ') cursor += 1
+      continue
+    }
+    break
+  }
+  return { bqDepth, rest: line.slice(cursor) }
+}
+
+function blankSpanPreservingNewlines(chars: string[], start: number, end: number): void {
+  const limit = Math.min(end, chars.length)
+  for (let i = Math.max(0, start); i < limit; i += 1) {
+    if (chars[i] !== '\n') chars[i] = ' '
+  }
+}
+
+/**
+ * Prepare MDX/Markdown for heading extraction while preserving exact 1-based line numbers:
+ * - Masks front matter, fenced code blocks at ANY indentation (including inside JSX containers
+ *   such as `<Grid><div>` and blockquotes), HTML comments, MDX `{/* ... *\/}` comments, and
+ *   opaque HTML code/script/style blocks.
+ * - Dedents ATX heading lines outside those masked regions so `>=4`-space indented headings
+ *   inside MDX JSX containers are parsed as live headings rather than CommonMark code blocks.
+ */
+export function prepareMdxHeadingMarkdown(markdown: string): string {
+  const normalized = withoutFrontMatter(markdown.replace(/\r\n|\r/g, '\n'))
+  const lines = normalized.split('\n')
+  const lineStarts: number[] = []
+  let offset = 0
+  for (const line of lines) {
+    lineStarts.push(offset)
+    offset += line.length + 1
+  }
+
+  const chars = normalized.split('')
+  let openFence: { char: string; len: number; bqDepth: number } | null = null
+  let openComment: '-->' | '*/}' | null = null
+
+  for (let lineIdx = 0; lineIdx < lines.length; lineIdx += 1) {
+    const line = lines[lineIdx]
+    const lineStart = lineStarts[lineIdx]
+    const lineEnd = lineStart + line.length
+
+    if (openFence) {
+      const { bqDepth } = stripBlockquoteMarkers(line)
+      if (bqDepth < openFence.bqDepth) {
+        openFence = null
+      } else {
+        blankSpanPreservingNewlines(chars, lineStart, lineEnd)
+        const { rest: closeRest } = stripBlockquoteMarkers(line, openFence.bqDepth)
+        const closeMatch = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(closeRest)
+        if (closeMatch && closeMatch[1][0] === openFence.char && closeMatch[1].length >= openFence.len) {
+          openFence = null
+        }
+        continue
+      }
+    }
+
+    let col = 0
+    if (openComment) {
+      const closeIdx = line.indexOf(openComment)
+      if (closeIdx < 0) {
+        blankSpanPreservingNewlines(chars, lineStart, lineEnd)
+        continue
+      }
+      const closeEnd = closeIdx + openComment.length
+      blankSpanPreservingNewlines(chars, lineStart, lineStart + closeEnd)
+      openComment = null
+      col = closeEnd
+    }
+
+    if (col === 0) {
+      const { bqDepth, rest } = stripBlockquoteMarkers(line)
+      const openMatch = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
+      if (openMatch && !(openMatch[1][0] === '`' && openMatch[2].includes('`'))) {
+        openFence = { char: openMatch[1][0], len: openMatch[1].length, bqDepth }
+        blankSpanPreservingNewlines(chars, lineStart, lineEnd)
+        continue
+      }
+    }
+
+    while (col < line.length) {
+      const ch = line[col]
+      if (ch === '\\') {
+        col += 2
+        continue
+      }
+      if (ch === '`') {
+        let tickLen = 0
+        while (col + tickLen < line.length && line[col + tickLen] === '`') tickLen += 1
+        let cursor = col + tickLen
+        let matchedEnd = -1
+        while (cursor < line.length) {
+          if (line[cursor] === '`') {
+            let closeLen = 0
+            while (cursor + closeLen < line.length && line[cursor + closeLen] === '`') closeLen += 1
+            if (closeLen === tickLen) {
+              matchedEnd = cursor + closeLen
+              break
+            }
+            cursor += closeLen
+            continue
+          }
+          cursor += 1
+        }
+        col = matchedEnd >= 0 ? matchedEnd : col + tickLen
+        continue
+      }
+      if (line.startsWith('<!--', col)) {
+        const endCol = line.indexOf('-->', col + 4)
+        if (endCol >= 0) {
+          blankSpanPreservingNewlines(chars, lineStart + col, lineStart + endCol + 3)
+          col = endCol + 3
+          continue
+        }
+        blankSpanPreservingNewlines(chars, lineStart + col, lineEnd)
+        openComment = '-->'
+        break
+      }
+      if (line.startsWith('{/*', col)) {
+        const endCol = line.indexOf('*/}', col + 3)
+        if (endCol >= 0) {
+          blankSpanPreservingNewlines(chars, lineStart + col, lineStart + endCol + 3)
+          col = endCol + 3
+          continue
+        }
+        blankSpanPreservingNewlines(chars, lineStart + col, lineEnd)
+        openComment = '*/}'
+        break
+      }
+      col += 1
+    }
+  }
+
+  const masked = analysisMarkdown(chars.join(''))
+  return masked
+    .split('\n')
+    .map(line => {
+      if (/^[ \t]+#{1,6}(?:[ \t]|$)/.test(line)) {
+        return line.replace(/^[ \t]+/, '')
+      }
+      const bqHeading = /^([ \t]*(?:>[ \t]?)+)[ \t]+(#{1,6}(?:[ \t].*)?)$/.exec(line)
+      if (bqHeading) {
+        return `${bqHeading[1]}${bqHeading[2]}`
+      }
+      return line
+    })
+    .join('\n')
+}
+
+export function parseMdxHeadingTokens(markdown: string, env: Record<string, unknown> = {}) {
+  return mdxHeadingParser.parse(prepareMdxHeadingMarkdown(markdown), env)
+}
 
 function safeDecodeFragment(fragment: string): string {
   try {
@@ -39,10 +203,7 @@ export function pageRouteForManual(manual: CloudManual, pageId: string): string 
  * - Explicit `<a id="...">` and `<details id="...">` elements (including legacy/channel aliases)
  */
 export function collectPageAnchors(markdown: string): Set<string> {
-  const env = {}
-  const md = new MarkdownIt({ html: false })
-  const masked = analysisMarkdown(markdown)
-  const tokens = md.parse(masked, env)
+  const tokens = parseMdxHeadingTokens(markdown, {})
   const used = new Set<string>()
   const anchors = new Set<string>()
 

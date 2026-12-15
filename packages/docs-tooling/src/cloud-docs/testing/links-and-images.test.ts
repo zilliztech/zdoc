@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findForbiddenImageFiles, validateMarkdownImages } from '../core/images.ts'
-import { validateInternalLinks } from '../core/links.ts'
+import { collectPageAnchors, validateInternalLinks } from '../core/links.ts'
 import type { ZdocSiteIndex } from '../core/types.ts'
 import { verifyImageUrlsReachable } from '../adapters/image-reachability.ts'
 import { buildZdocSiteIndex } from '../adapters/zdoc-site-index.ts'
@@ -156,5 +156,100 @@ slug: /rbac
     } finally {
       rmSync(tempDir, { recursive: true, force: true })
     }
+  })
+
+  it('extracts 8-space indented headings inside <Grid><div> while ignoring headings inside fenced code blocks and comments', () => {
+    const releaseNoteMdx = `---
+title: "December 2026 Release Notes | Cloud"
+slug: /release-notes-2612
+displayed_sidebar: releasesSidebar
+---
+
+# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Manage Service Accounts\\{#manage-service-accounts}
+
+        See [plain section](#heading-without-explicit-id).
+
+        ## Heading Without Explicit Id
+
+        ## Custom Alias Title{#custom-alias-anchor}
+
+        Release highlight \u{1F680} with a non-BMP character before code blocks.
+
+        \`\`\`markdown
+        ## Indented Backtick Fenced Heading{#fenced-backtick-id}
+        \`\`\`
+
+\`\`\`markdown
+        ## Unindented Backtick Fenced Heading{#unindented-fenced-id}
+\`\`\`
+
+        ~~~markdown
+        ## Indented Tilde Fenced Heading{#fenced-tilde-id}
+        ~~~
+
+        <!--
+        ## Commented HTML Heading{#html-comment-id}
+        -->
+
+        {/*
+        ## Commented MDX Heading{#mdx-comment-id}
+        */}
+
+    </div>
+
+</Grid>
+`
+    const anchors = collectPageAnchors(releaseNoteMdx)
+    expect(anchors.has('manage-service-accounts')).toBe(true)
+    expect(anchors.has('heading-without-explicit-id')).toBe(true)
+    expect(anchors.has('custom-alias-anchor')).toBe(true)
+    expect(anchors.has('fenced-backtick-id')).toBe(false)
+    expect(anchors.has('unindented-fenced-id')).toBe(false)
+    expect(anchors.has('fenced-tilde-id')).toBe(false)
+    expect(anchors.has('html-comment-id')).toBe(false)
+    expect(anchors.has('mdx-comment-id')).toBe(false)
+
+    // Cross-page anchor validation from changelogs -> ./release-notes-2612#...
+    const releaseIndex: ZdocSiteIndex = {
+      routes: new Map([['/docs/release-notes-2612', { route: '/docs/release-notes-2612', anchors }]]),
+    }
+    expect(
+      validateInternalLinks({
+        markdown: `# Changelogs
+
+- [Service Accounts](./release-notes-2612#manage-service-accounts)
+- [Plain](./release-notes-2612#heading-without-explicit-id)
+- [Custom](./release-notes-2612#custom-alias-anchor)
+`,
+        manual: 'guides',
+        pageId: 'changelogs',
+        siteIndex: releaseIndex,
+      }),
+    ).toEqual([])
+
+    const fencedLinkErrors = validateInternalLinks({
+      markdown: `# Changelogs
+
+- [Bad Backtick](./release-notes-2612#fenced-backtick-id)
+- [Bad Tilde](./release-notes-2612#fenced-tilde-id)
+`,
+      manual: 'guides',
+      pageId: 'changelogs',
+      siteIndex: releaseIndex,
+    })
+    expect(fencedLinkErrors).toHaveLength(2)
+    expect(fencedLinkErrors.every(e => e.code === 'CLOUD_BROKEN_LINK')).toBe(true)
   })
 })

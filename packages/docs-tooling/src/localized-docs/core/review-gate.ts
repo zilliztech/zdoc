@@ -82,7 +82,7 @@ const ZERO_WIDTH_RE = /[\u200B-\u200D\u2060\uFEFF]/g
 const EMPTY_HEADING_ANCHOR_RE = /\s*\\?\{#\s*\}$/
 const EXPLICIT_HEADING_ANCHOR_RE = /\s*\\?\{#(?<id>(?:.(?!\{#|\}))*.)\\?\}$/
 
-const mdParser = new MarkdownIt({ html: false })
+const mdParser = new MarkdownIt({ html: false }).disable('code')
 
 function lineNumberAt(lineStarts: readonly number[], offset: number): number {
   let low = 0
@@ -682,7 +682,7 @@ function buildHeadingAnalysisSource(projectedBody: string): string {
   // Mask blockquote-nested fences and MDX `{/* ... */}` prose comments before analysisMarkdown
   // so headings inside `{/* ... */}` or `> ``` ` never produce false heading/anchor collisions.
   const { fenceRanges, proseCommentRanges } = maskCodeAndCommentsWithRanges(projectedBody)
-  const chars = Array.from(projectedBody)
+  const chars = projectedBody.split('')
   const lineStarts = computeLineStarts(projectedBody)
   const lines = markdownLines(projectedBody)
 
@@ -695,7 +695,20 @@ function buildHeadingAnalysisSource(projectedBody: string): string {
     maskRangePreservingNewlines(chars, cStart, cEnd)
   }
 
-  return analysisMarkdown(chars.join(''))
+  const masked = analysisMarkdown(chars.join(''))
+  return masked
+    .split('\n')
+    .map(line => {
+      if (/^[ \t]+#{1,6}(?:[ \t]|$)/.test(line)) {
+        return line.replace(/^[ \t]+/, '')
+      }
+      const bqHeading = /^([ \t]*(?:>[ \t]?)+)[ \t]+(#{1,6}(?:[ \t].*)?)$/.exec(line)
+      if (bqHeading) {
+        return `${bqHeading[1]}${bqHeading[2]}`
+      }
+      return line
+    })
+    .join('\n')
 }
 
 export function validateProjectedChannelView(

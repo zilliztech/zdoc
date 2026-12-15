@@ -1,10 +1,22 @@
 import { createHash } from 'node:crypto'
-import type { Channel, DiagnosticContext, PageMetadata, SharedDocsError, Variables } from '../../shared-docs/core/types.ts'
+import type {
+  Channel,
+  DiagnosticContext,
+  PageMetadata as SharedPageMetadata,
+  SharedDocsError,
+  Variables,
+} from '../../shared-docs/core/types.ts'
 import type { AdaptedPage, TabsRules } from '../../shared-docs/core/site/types.ts'
 import type { ProductNameRules } from '../../shared-docs/core/product-names/types.ts'
 import type { PreprocessDependencySummary, UiTagMatch } from '../../localized-docs/core/types.ts'
 
-export type { Channel, DiagnosticContext, PageMetadata, SharedDocsError, Variables }
+export type { Channel, DiagnosticContext, SharedDocsError, Variables }
+
+export type CloudDisplayedSidebar = 'default' | 'releasesSidebar'
+
+export interface PageMetadata extends SharedPageMetadata {
+  displayed_sidebar?: CloudDisplayedSidebar
+}
 
 export type CloudManual = 'guides' | 'guides-byoc'
 

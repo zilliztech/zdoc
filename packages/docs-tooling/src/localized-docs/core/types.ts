@@ -43,8 +43,11 @@ export interface PublishTarget {
   path: string
 }
 
+export type DisplayedSidebar = 'default' | 'releasesSidebar'
+
 export interface PageConfigMetadata {
   beta?: string
+  displayed_sidebar?: DisplayedSidebar
 }
 
 export interface PageConfig {

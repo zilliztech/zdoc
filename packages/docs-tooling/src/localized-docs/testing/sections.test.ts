@@ -164,4 +164,51 @@ print("zh")
       'paragraph',
     ])
   })
+
+  it('parses 8-space indented headings inside <Grid><div> while ignoring indented headings inside fenced code blocks', () => {
+    const releaseMd = `# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Service Accounts\\{#manage-service-accounts}
+
+        Service accounts paragraph.
+
+        ## Heading Without Explicit Id
+
+        Auto-slugged paragraph.
+
+        \`\`\`markdown
+        ## Fake Heading In Backticks\\{#fake-backtick}
+        \`\`\`
+
+        ~~~markdown
+        ## Fake Heading In Tildes\\{#fake-tilde}
+        ~~~
+
+    </div>
+
+</Grid>
+`
+    const res = parseStructuredDocument({ kind: 'zh', text: releaseMd })
+    expect('doc' in res).toBe(true)
+    if (!('doc' in res)) return
+
+    expect(res.doc.sections.map(s => ({ level: s.headingLevel, anchor: s.anchor, text: s.headingText }))).toEqual([
+      { level: 1, anchor: '__h1__', text: 'Release Notes 2026/12' },
+      { level: 2, anchor: 'manage-service-accounts', text: 'Service Accounts' },
+      { level: 2, anchor: 'heading-without-explicit-id', text: 'Heading Without Explicit Id' },
+    ])
+    expect(`${res.doc.frontMatterRaw}${res.doc.leadingRaw}${res.doc.sections.map(s => s.raw).join('')}`).toBe(
+      releaseMd,
+    )
+  })
 })

@@ -1,9 +1,8 @@
-import MarkdownIt from 'markdown-it'
 import { extractFirstH1, extractFirstParagraph, validateChannelTags, validateSourceShell } from '../../localized-docs/core/assemble.ts'
 import { scanUiTags } from '../../localized-docs/core/ui-tags.ts'
 import type { PreprocessDependencySummary } from '../../localized-docs/core/types.ts'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
-import { analysisMarkdown, cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
+import { cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
 import { mergeMarkdown } from '../../shared-docs/core/merge/index.ts'
 import type { MergeOrigin } from '../../shared-docs/core/merge/types.ts'
 import { checkProductNames } from '../../shared-docs/core/product-names/index.ts'
@@ -14,12 +13,13 @@ import { filterContent } from '../../shared-docs/core/transforms/filter.ts'
 import type { MappedLine } from '../../shared-docs/core/transforms/types.ts'
 import { parseCloudPageConfig, parseCloudProductNames, parseCloudVariables } from './config.ts'
 import { validateMarkdownImages } from './images.ts'
-import { validateInternalLinks } from './links.ts'
+import { parseMdxHeadingTokens, validateInternalLinks } from './links.ts'
 import { projectCurrentNext } from './project-channel.ts'
 import { buildCloudPageReceipt, devOutputPathForTarget } from './receipt.ts'
 import type {
   Channel,
   CloudCompiledManualOutput,
+  CloudDisplayedSidebar,
   CloudDocsError,
   CloudManual,
   CompileCloudPageInput,
@@ -57,7 +57,7 @@ languages:
 `
 
 const EXPLICIT_HEADING_ID_RE = /\s*\\?\{#([A-Za-z0-9_.:-]+)\}\s*$/u
-const TRAILING_HEADING_ID_RE = /\{#([A-Za-z0-9_.:-]+)\}\s*$/u
+const TRAILING_HEADING_ID_RE = /\\?\{#([A-Za-z0-9_.:-]+)\}\s*$/u
 
 export function customEditUrlForPage(pageId: string): string {
   return `https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/${pageId}/source.md`
@@ -67,11 +67,11 @@ function productTargetForManual(manual: CloudManual): string {
   return manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'
 }
 
-function presentationForManual(manual: CloudManual) {
+function presentationForManual(manual: CloudManual, displayedSidebar?: CloudDisplayedSidebar) {
   return {
     titleSuffix: manual === 'guides-byoc' ? 'BYOC' : 'Cloud',
     slugPrefix: '',
-    displayedSidebar: 'default',
+    displayedSidebar: displayedSidebar ?? 'default',
   }
 }
 
@@ -80,7 +80,7 @@ function presentationForManual(manual: CloudManual) {
  */
 function collectExplicitHeadingIdsByLine(markdown: string): Map<number, string> {
   const result = new Map<number, string>()
-  const tokens = new MarkdownIt({ html: false }).parse(analysisMarkdown(markdown), {})
+  const tokens = parseMdxHeadingTokens(markdown, {})
   for (let i = 0; i < tokens.length; i += 1) {
     const token = tokens[i]
     if (token.type !== 'heading_open' || token.tag === 'h1' || !token.map) continue
@@ -104,8 +104,7 @@ function preserveExplicitHeadingAnchors(
   if (!explicitByInputLine.size) return adapted
 
   const outputLines = adapted.markdown.split('\n')
-  const masked = analysisMarkdown(adapted.markdown)
-  const tokens = new MarkdownIt({ html: false }).parse(masked, {})
+  const tokens = parseMdxHeadingTokens(adapted.markdown, {})
   const headingOutputIndices: number[] = []
   for (let i = 0; i < tokens.length; i += 1) {
     const token = tokens[i]
@@ -121,9 +120,26 @@ function preserveExplicitHeadingAnchors(
   for (const outIdx of headingOutputIndices) {
     const lineText = updatedLines[outIdx] ?? ''
     const emittedMatch = TRAILING_HEADING_ID_RE.exec(lineText)
-    if (!emittedMatch) continue
     const inputLine = adapted.provenance.outputLines[outIdx]
     const explicitId = inputLine !== null && inputLine !== undefined ? explicitByInputLine.get(inputLine) : undefined
+    if (!emittedMatch) {
+      // Indented headings inside MDX JSX containers are passed through verbatim by
+      // shared-docs adaptPage without an emitted `{#...}` suffix; still reserve their
+      // implicit default anchor in `used` and restore any explicit ID if stripped.
+      const strippedLine = lineText.replace(/^[ \t]*(?:>[ \t]?)*[ \t]*#{1,6}[ \t]+/, '').replace(/[ \t]+#+[ \t]*$/, '')
+      const implicitBase = explicitId ?? cloudAnchor(headingText(strippedLine))
+      if (!implicitBase) continue
+      let resolvedId = implicitBase
+      for (let suffix = 1; used.has(resolvedId); suffix += 1) {
+        resolvedId = `${implicitBase}-${suffix}`
+      }
+      used.add(resolvedId)
+      if (explicitId) {
+        updatedLines[outIdx] = `${lineText.trimEnd()}{#${resolvedId}}`
+        changed = true
+      }
+      continue
+    }
     const desiredBase = explicitId ?? emittedMatch[1]
     let resolvedId = desiredBase
     for (let suffix = 1; used.has(resolvedId); suffix += 1) {
@@ -328,8 +344,9 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
       config.metadata?.description ?? shell.sourceDescription ?? extractFirstParagraph(expandedBody) ?? ''
     const keywords = config.metadata?.keywords ?? shell.sourceKeywords
 
+    const { displayed_sidebar: displayedSidebar, ...pageMetadata } = config.metadata ?? {}
     const effectiveMetadata = {
-      ...config.metadata,
+      ...pageMetadata,
       ...(title !== undefined ? { title } : {}),
       description,
       ...(keywords !== undefined ? { keywords } : {}),
@@ -344,7 +361,7 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
       markdown: expandedBody,
       pageId,
       manual,
-      presentation: presentationForManual(manual),
+      presentation: presentationForManual(manual, displayedSidebar),
       metadata: effectiveMetadata,
       tabsRules,
       betaValues: input.betaValues,

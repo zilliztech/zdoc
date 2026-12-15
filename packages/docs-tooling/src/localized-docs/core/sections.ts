@@ -114,7 +114,7 @@ export interface ParsedDocStructure {
   sections: SectionNode[]
 }
 
-const HEADING_RE = /^(#{1,6})[ \t]+(.+?)[ \t]*$/
+const HEADING_RE = /^[ \t]*(#{1,6})[ \t]+(.+?)[ \t]*$/
 const EXPLICIT_ANCHOR_RE = /\s*(?:\\)?\{#([A-Za-z0-9][\w.-]*)\}\s*$/
 const NEXT_CHANNEL_OPEN_RE = /^<NextChannel\s+action=(?:"(include|exclude)"|'(include|exclude)')\s*>$/
 const NEXT_CHANNEL_CLOSE_RE = /^<\/NextChannel>$/
@@ -415,7 +415,7 @@ export function parseStructuredDocument(
     const headingMatch = HEADING_RE.exec(maskedLine)
     if (headingMatch) {
       const level = headingMatch[1].length
-      const rawContent = rawLine.replace(/^#{1,6}[ \t]+/, '').trim()
+      const rawContent = rawLine.replace(/^[ \t]*#{1,6}[ \t]+/, '').trim()
       const anchorMatch = EXPLICIT_ANCHOR_RE.exec(rawContent)
       let baseAnchor: string
       let cleanHeadingText: string

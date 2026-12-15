@@ -423,4 +423,176 @@ See [BYOC Target](https://zilliverse.feishu.cn/wiki/ByocTargetToken1234567890).
     expect(diffReport.ok, JSON.stringify(diffReport.failures, null, 2)).toBe(true)
     expect(diffReport.failures).toEqual([])
   })
+
+  it('verifies release-notes displayed_sidebar and 8-space indented <Grid><div> headings (including duplicate Enhancements and indented fences) and catches displayed_sidebar drift', async () => {
+    const devReleaseNoteMdx = `---
+title: "June 2026 Release Notes | Cloud"
+slug: /release-notes-2606
+sidebar_label: "Jun, 2026"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "June 2026 highlights. | Cloud"
+type: origin
+token: ReleaseNotesToken2606
+sidebar_position: 8
+displayed_sidebar: releasesSidebar
+
+---
+
+import Grid from '@site/src/components/Grid';
+
+# June 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-06-24**
+
+    </div>
+
+    <div>
+
+        ## Enhancements\\{#enhancements}
+
+        First enhancements block.
+
+        ## Custom Feature\\{#custom-feature-id}
+
+        Custom anchor block.
+
+        \`\`\`markdown
+        ## Ignored Inside Indented Fence\\{#ignored-fence-id}
+        \`\`\`
+
+        ~~~markdown
+        ## Ignored Inside Tilde Fence\\{#ignored-tilde-id}
+        ~~~
+
+    </div>
+
+</Grid>
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-06-17**
+
+    </div>
+
+    <div>
+
+        ## Enhancements\\{#enhancements}
+
+        Second enhancements block.
+
+    </div>
+
+</Grid>
+`
+
+    const imported = importSingleFeishuPage({
+      pageId: 'release-notes-2606',
+      docToken: 'ReleaseNotesToken2606',
+      migratedFromDevSha: 'e'.repeat(40),
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/release-notes/release-notes-2606',
+          rawMdx: devReleaseNoteMdx,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+    expect('errors' in imported).toBe(false)
+    if ('errors' in imported) return
+
+    const compiled = await compileCloudPage({
+      pageId: 'release-notes-2606',
+      pageYamlText: imported.pageYamlText,
+      sourceMdText: imported.sourceMdText,
+      variablesJsonText: '{}',
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+    expect('errors' in compiled).toBe(false)
+    if ('errors' in compiled) return
+
+    const compiledMdx = compiled.outputs[0].mdx
+    expect(compiledMdx).toContain('displayed_sidebar: releasesSidebar')
+
+    // Positive match: both displayed_sidebar and all 8-space indented headings/anchors pass
+    const okReport = compareMigrationEquivalence({
+      pageId: 'release-notes-2606',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2606',
+          devMdx: devReleaseNoteMdx,
+          cloudMdx: compiledMdx,
+        },
+      ],
+    })
+    expect(okReport.ok, JSON.stringify(okReport.failures, null, 2)).toBe(true)
+    expect(okReport.manuals[0].channelSummaries[0].devHeadingCount).toBe(4)
+    expect(okReport.manuals[0].channelSummaries[0].cloudHeadingCount).toBe(4)
+
+    // Negative check: displayed_sidebar drift (releasesSidebar vs default) MUST fail front-matter axis
+    const sidebarDrift = compareMigrationEquivalence({
+      pageId: 'release-notes-2606',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2606',
+          devMdx: devReleaseNoteMdx,
+          cloudMdx: compiledMdx.replace('displayed_sidebar: releasesSidebar', 'displayed_sidebar: default'),
+        },
+      ],
+    })
+    expect(sidebarDrift.ok).toBe(false)
+    expect(
+      sidebarDrift.failures.some(
+        f => f.axis === 'front-matter' && f.message.includes('displayed_sidebar mismatch'),
+      ),
+    ).toBe(true)
+
+    // Negative check: omitted displayed_sidebar on dev matches explicit default on cloud
+    const omittedDefaultDev = devReleaseNoteMdx.replace('displayed_sidebar: releasesSidebar\n', '')
+    const defaultCloud = compiledMdx.replace('displayed_sidebar: releasesSidebar', 'displayed_sidebar: default')
+    const defaultParity = compareMigrationEquivalence({
+      pageId: 'release-notes-2606',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2606',
+          devMdx: omittedDefaultDev,
+          cloudMdx: defaultCloud,
+        },
+      ],
+    })
+    expect(defaultParity.ok, JSON.stringify(defaultParity.failures, null, 2)).toBe(true)
+
+    // Negative check: tampered 8-space indented heading anchor MUST fail headings-and-anchors axis
+    const indentedAnchorDrift = compareMigrationEquivalence({
+      pageId: 'release-notes-2606',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2606',
+          devMdx: devReleaseNoteMdx,
+          cloudMdx: compiledMdx.replace('custom-feature-id', 'wrong-feature-id'),
+        },
+      ],
+    })
+    expect(indentedAnchorDrift.ok).toBe(false)
+    expect(indentedAnchorDrift.failures.some(f => f.axis === 'headings-and-anchors')).toBe(true)
+  })
 })

@@ -399,4 +399,54 @@ Inline \`<NextChannel action="include">code</NextChannel>\` stays literal.
 `
     expect(validateProjectedChannelView(commentedAndFenced, 'current').errors).toEqual([])
   })
+
+  it('extracts 8-space indented headings inside <Grid><div>, detects duplicate anchors among them, and ignores indented fenced code headings', () => {
+    const validGrid = `# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## Service Accounts\\{#manage-service-accounts}
+
+        ## Heading Without Explicit Id
+
+        \`\`\`markdown
+        ## Service Accounts\\{#manage-service-accounts}
+        \`\`\`
+
+        ~~~markdown
+        ## Heading Without Explicit Id
+        ~~~
+
+    </div>
+
+</Grid>
+`
+    const validView = validateProjectedChannelView(validGrid, 'current')
+    expect(validView.errors).toEqual([])
+    expect(validView.headings.map(h => ({ level: h.level, anchor: h.anchor, explicit: h.explicit }))).toEqual([
+      { level: 1, anchor: '', explicit: false },
+      { level: 2, anchor: 'manage-service-accounts', explicit: true },
+      { level: 2, anchor: 'heading-without-explicit-id', explicit: false },
+    ])
+
+    const duplicateGrid = `# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## First Entry\\{#dup-grid-anchor}
+
+        ## Second Entry\\{#dup-grid-anchor}
+
+    </div>
+
+</Grid>
+`
+    const dupView = validateProjectedChannelView(duplicateGrid, 'current')
+    expect(dupView.errors).toHaveLength(1)
+    expect(dupView.errors[0].code).toBe('DUPLICATE_HEADING_ANCHOR')
+  })
 })
