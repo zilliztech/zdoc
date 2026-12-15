@@ -40,13 +40,13 @@ import Grid from '@site/src/components/Grid';
 
         - **Custom project roles:** Build a role from a predefined template, combine platform, compute, and data-access permissions, and scope compute and data access to all clusters or to specific clusters in the project. For details, refer to [Manage Platform Roles](/docs/manage-platform-roles) and [Platform Resource Privilege Reference](/docs/platform-privileges).
 
-        - **Group-based role assignment:** Assign organization and project roles to groups synced from your identity provider, so access follows team membership. For details, refer to [View SCIM-Synced Groups](./view-scim-synced-groups).
+        - **Group-based role assignment:** Assign organization and project roles to groups synced from your identity provider, so access follows team membership. For details, refer to [View SCIM-Synced Groups](/docs/view-scim-synced-groups).
 
-        - **SCIM provisioning with Okta and Microsoft Entra:** Provision users, groups, and group memberships from your identity provider. SCIM syncs identities only; you assign roles in Zilliz Cloud. For details, refer to [SCIM Provisioning Overview](./scim-provisioning-overview), [Configure SCIM Provisioning with Okta](./configure-scim-provisioning-with-okta), and [Configure SCIM Provisioning with Microsoft Entra](./configure-scim-provisioning-with-microsoft-entra).
+        - **SCIM provisioning with Okta and Microsoft Entra:** Provision users, groups, and group memberships from your identity provider. SCIM syncs identities only; you assign roles in Zilliz Cloud. For details, refer to [SCIM Provisioning Overview](/docs/scim-provisioning-overview), [Configure SCIM Provisioning with Okta](/docs/configure-scim-provisioning-with-okta), and [Configure SCIM Provisioning with Microsoft Entra](/docs/configure-scim-provisioning-with-microsoft-entra).
 
         - **Role management through the RESTful API:** List roles, create custom project roles, and grant or revoke roles for members and groups programmatically, so automation workflows can use the same model as the console. For details, refer to the [Role Management API Reference](/reference/restful/list-cloud-roles-v2).
 
-        - **Redesigned Access Control pages:** Members, Groups, and Project Roles tabs, plus an Invite Member flow that sets the organization role and optional project access in one step. For details, refer to [Manage Platform Users](./manage-platform-users).
+        - **Redesigned Access Control pages:** Members, Groups, and Project Roles tabs, plus an Invite Member flow that sets the organization role and optional project access in one step. For details, refer to [Manage Platform Users](/docs/manage-platform-users).
 
         <Admonition type="info" title="Notes">
 
@@ -80,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Global Clusters:** Configure autoscaling on the primary cluster and set a different replica count for the primary and each secondary cluster, in the console or through the Create Global Cluster API.
 
-        For details, refer to [Create Cluster](./create-cluster) and [Create Global Cluster](./create-global-cluster).
+        For details, refer to [Create Cluster](/docs/create-cluster) and [Create Global Cluster](/docs/create-global-cluster).
 
         ## Region-aware project navigation\{#region-aware-project-navigation}
 
@@ -98,13 +98,13 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Resize Lake-Search in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Lake-Search from the console or the Update Lake-Search API. For details, refer to [Manage Lake-Search](./manage-lake-search-clusters).
+        - **Resize Lake-Search in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Lake-Search from the console or the Update Lake-Search API. For details, refer to [Manage Lake-Search](/docs/manage-lake-search-clusters).
 
         - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](/docs/manage-projects).
 
         - **Manage collection aliases in the console** — The collection list and Overview pages now show aliases, and you can create, alter, and delete aliases from the Actions menu without SDK calls. For details, refer to [Manage Collections (Console)](/docs/manage-collections-console).
 
-        - **Clearer source and target selection for migration** — The cross-cluster migration wizard now filters clusters by the project selected on each side, so only valid source and target clusters are shown. For details, refer to [Offline Migration](./offline-migration).
+        - **Clearer source and target selection for migration** — The cross-cluster migration wizard now filters clusters by the project selected on each side, so only valid source and target clusters are shown. For details, refer to [Offline Migration](/docs/offline-migration).
 
         - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts)
 

@@ -1,25 +1,23 @@
 ---
 title: "External Migration Basics | Cloud"
 slug: /external-migration-basics
-sidebar_label: "External Migration Basics"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "External migration simplifies the process of moving your vector databases and search systems to Zilliz Cloud. Whether you're migrating from vector databases like Pinecone and Qdrant, or from search engines with vector capabilities like Elasticsearch and OpenSearch, Zilliz Cloud provides migration tools to ensure data integrity while minimizing migration complexity. | Cloud"
 type: origin
-token: WZe4w7lNji6RVHkR5alcrTw8nQ2
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-external-migration-basics
+sidebar_label: "External Migration Basics"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-migration-basics/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # External Migration Basics
@@ -171,7 +169,7 @@ Once configuration is complete, execute the migration and track progress:
 
 After the migration completes successfully, follow the steps below before running searches or queries. If you skipped index creation, the job details show **Indexes skipped**.
 
-1. **Check indexes.** If you left **Create indexes after migration** on, verify that automatic index creation succeeded. If you turned it off, manually create indexes on all vector fields. Create scalar indexes as needed for your workload. For index configuration, see [AUTOINDEX Explained](/docs/autoindex-explained).
+1. **Check indexes.** If you left **Create indexes after migration** on, verify that automatic index creation succeeded. If you turned it off, manually create indexes on all vector fields. Create scalar indexes as needed for your workload. For index configuration, see [AUTOINDEX Explained](./autoindex-explained).
 
 1. **Load the collection.** Once index creation is complete, manually load the collection and wait until it is loaded. This step is required whether indexes were created automatically or manually. See [Load & Release](./load-release-collections).
 
@@ -246,4 +244,3 @@ For source-specific prerequisites, data type mappings, and handling rules, see t
 - [Migrate from OpenSearch to Zilliz Cloud](./migrate-from-opensearch)
 
 - [Migrate from Chroma to Zilliz Cloud](./migrate-from-chroma)
-

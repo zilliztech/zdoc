@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-tencent-cloud",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "c0880292662e9aad5c6525f56a2668c73c00559ee35aa3b17d911c2d29c84d20",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
+      "sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d",
+      "channels": {
+        "current_sha256": "39cf801fc4ce50cddf97e1ba4deee7c4ce7b46e5e2e9ea186521ef9520b89c5c",
+        "next_sha256": "39cf801fc4ce50cddf97e1ba4deee7c4ce7b46e5e2e9ea186521ef9520b89c5c"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "SwgXwdHG6iqpbUknXrHcOPd7nRe"
+}

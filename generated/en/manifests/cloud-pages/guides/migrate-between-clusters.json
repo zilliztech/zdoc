@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-between-clusters",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "c3e2005e02ac62b0b83583ba1451b44cac444b76f0d2ebecfdd1cd96d4a6fb65",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
+      "sha256": "982721f9fd829a425ea93f065c67ea320f2de9f54b56459ba7be61334bd66697",
+      "channels": {
+        "current_sha256": "60407bca8b410712fb7d076f548480e5d4db1d21e53050b24a661dd0930977a4",
+        "next_sha256": "60407bca8b410712fb7d076f548480e5d4db1d21e53050b24a661dd0930977a4"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
+      "sha256": "2d11567f381fa02e765352d3f17c7598b1f338accbba3d5f48c554d0bc23f14e",
+      "channels": {
+        "current_sha256": "e073fc1858ec5e2483039765d85c3d6b4991e05d2b9965384199290e3f83a622",
+        "next_sha256": "e073fc1858ec5e2483039765d85c3d6b4991e05d2b9965384199290e3f83a622"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "CEJrwt9sYizQgtkPlBBcJXvRnff"
+}

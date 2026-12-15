@@ -1,40 +1,42 @@
 ---
 title: "Schedule Automatic Backups | Cloud"
 slug: /schedule-automatic-backups
-sidebar_label: "Schedule Automatic Backups"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud allows you to enable automatic backups for your clusters, helping ensure data recovery in case of unexpected issues. Automatic backups apply to the entire cluster—backing up individual collections automatically is not supported. | Cloud"
 type: origin
-token: HDmKwGeGLi2P67kGdNXcigXDn3e
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-schedule-automatic-backups
+sidebar_label: "Schedule Automatic Backups"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schedule-automatic-backups/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Schedule Automatic Backups
 
 Zilliz Cloud allows you to enable **automatic backups** for your clusters, helping ensure data recovery in case of unexpected issues. Automatic backups apply to the **entire cluster**—backing up individual collections automatically is not supported.
 
+
 Backup creation incurs additional [charges](/docs/storage-cost), with pricing based on the cloud region where the backup is stored. All backup files are stored in the same cloud region as the source cluster. For example, a cluster in `AWS us-west-2` will have its backups stored in `AWS us-west-2`.
 
+
 This guide walks you through how to schedule automatic backups on Zilliz Cloud. To create on-demand backups, see [Create Backup](./create-backup).
+
 
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
+
 
 ## Limits\{#limits}
 
@@ -62,13 +64,16 @@ This feature is available only to **Dedicated** clusters.
 
 Automatic backup settings are cluster-specific and **disabled by default**. Because backups incur storage costs, you can control when and how Zilliz Cloud creates them. Once automatic backup is enabled, Zilliz Cloud generates an initial backup immediately, followed by recurring backups based on your specified schedule.
 
+
 If you need to copy your backup file to other cloud regions for disaster recover, you can configure the copy policies while enabling automatic bakcup. For details, refer to [Copy To Other Regions](./backup-to-other-regions).
+
 
 ### Via web console\{#via-web-console}
 
 The following demo shows how to enable and configure automatic backups:
 
 <Supademo id="cmcsqvpfk0gns9st8bd3faaje" title=""  />
+
 
 <Procedures>
 
@@ -94,6 +99,8 @@ The following demo shows how to enable and configure automatic backups:
 
 </Procedures>
 
+
+
 ### Via RESTful API\{#via-restful-api}
 
 The following example enables automatic backup for a cluster. For details about the RESTful API, see [Set Backup Policy](/reference/restful/set-backup-policy-v2).
@@ -114,6 +121,7 @@ curl --request POST \
     "enabled": true
 }'
 ```
+
 
 To also create cross-region copies for any backups created using the above policy, do as follows:
 
@@ -142,6 +150,7 @@ curl --request POST \
 }'
 ```
 
+
 The following is an example output. A backup job is immediately generated once automatic backup is enabled. You can check the progress in the [project job center](/docs/job-center).
 
 ```bash
@@ -158,7 +167,7 @@ The following is an example output. A backup job is immediately generated once a
 
 When automatic backup is enabled, you can check its schedule.
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-1}
 
 The following demo shows how to check automatic backup schedule on the Zilliz Cloud web console.
 
@@ -174,7 +183,7 @@ The following demo shows how to check automatic backup schedule on the Zilliz Cl
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-1}
 
 The following example checks the automatic backup policy of a cluster. For details about the RESTful API, see [Get Backup Policy](/reference/restful/get-backup-policy-v2).
 
@@ -185,7 +194,7 @@ curl --request GET \
 --header "Content-Type: application/json"
 ```
 
-The following is an example output. 
+The following is an example output.
 
 ```bash
 {
@@ -216,7 +225,7 @@ The following is an example output.
 
 You can also disable automatic backup for a cluster.
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-2}
 
 The following demo shows how to check automatic backup schedule on the Zilliz Cloud web console.
 
@@ -234,7 +243,7 @@ The following demo shows how to check automatic backup schedule on the Zilliz Cl
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-2}
 
 The following example disables automatic backup for a cluster. For details about the RESTful API, see [Set Backup Policy](/reference/restful/set-backup-policy-v2).
 
@@ -248,7 +257,7 @@ curl --request POST \
 }'
 ```
 
-The following is an example output. 
+The following is an example output.
 
 ```bash
 {
@@ -275,4 +284,3 @@ The default retention period for automatic backups is 7 days, and you can adjust
 **Will backup files be deleted if the original cluster is dropped?**
 
 This depends on the creation method of the backup file. All automatic backups are deleted along with the original cluster. But [manual cluster backups](./create-backup) are retained permanently and will not be deleted when the cluster is deleted. You must delete them manually if no longer needed.
-

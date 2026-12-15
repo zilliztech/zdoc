@@ -1,23 +1,22 @@
 ---
 title: "Set up a PrivateLink (AWS) | Cloud"
 slug: /setup-a-private-link-aws
-sidebar_label: "Set up a PrivateLink (AWS)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide demonstrates the procedure for setting up a private link from a Zilliz Cloud cluster to your service hosted in different AWS VPCs. | Cloud"
 type: origin
-token: GBY6wbUmwi9lLjkXSuKccODgnne
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-setup-a-private-link-aws
+sidebar_label: "Set up a PrivateLink (AWS)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-aws/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Set up a PrivateLink (AWS)
@@ -48,9 +47,9 @@ Zilliz Cloud offers you an intuitive web console to add a private endpoint. Navi
 
 ### Step 1: Select a cloud provider and region\{#step-1-select-a-cloud-provider-and-region}
 
-To create a private endpoint for a cluster deployed in an AWS region, select **AWS** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**. 
+To create a private endpoint for a cluster deployed in an AWS region, select **AWS** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**.
 
-For more information on available cloud providers and regions, see [Cloud Providers & Regions](/docs/cloud-providers-and-regions). 
+For more information on available cloud providers and regions, see [Cloud Providers & Regions](./cloud-providers-and-regions).
 
 ![NxuFbXh41oA53VxB4sPcfR9snVg](https://zdoc-images.s3.us-west-2.amazonaws.com/nxufbxh41oa53vxb4spcfr9snvg.png "NxuFbXh41oA53VxB4sPcfR9snVg")
 
@@ -71,9 +70,9 @@ You need to complete this step on your cloud provider console using either the U
         <Admonition type="info" title="Notes">
 
         You should always use the region where your service that needs access to your Zilliz Cloud cluster is located.
-        
+
         - If your service runs in the same region as the one hosting your Zilliz Cloud cluster, use the region.
-        
+
         - If your service runs in a different region than the one hosting your Zilliz Cloud cluster, use the region where your service runs.
 
         </Admonition>
@@ -90,10 +89,10 @@ You need to complete this step on your cloud provider console using either the U
 
         <Admonition type="info" title="Notes">
 
-        If your service operates in a different region than where your Zilliz Cloud cluster is hosted, ensure you select **Enable Cross Region endpoint** and choose the region where your Zilliz Cloud cluster runs. Then click **Verify service**. 
-        
+        If your service operates in a different region than where your Zilliz Cloud cluster is hosted, ensure you select **Enable Cross Region endpoint** and choose the region where your Zilliz Cloud cluster runs. Then click **Verify service**.
+
         In the following diagram, your Zilliz Cloud cluster is assumed to be running in **Europe (Frankfurt)**, and your service is running in another region.
-        
+
         ![NX2AbfqBfokf1axbn4LchJfZnqS](https://zdoc-images.s3.us-west-2.amazonaws.com/nx2abfqbfokf1axbn4lchjfznqs.png "NX2AbfqBfokf1axbn4LchJfZnqS")
 
         </Admonition>
@@ -112,7 +111,7 @@ You need to complete this step on your cloud provider console using either the U
 
     1. Switch to the **Via CLI** tab.
 
-    1. Enter the **VPC ID**. 
+    1. Enter the **VPC ID**.
 
         To view your VPCs, navigate to the [Amazon VPC console](https://console.aws.amazon.com/vpc/). In the navigation pane, choose **Your VPCs**. Find the VPC of your desire and copy its ID. Enter this ID in **VPC ID** on Zilliz Cloud.
 
@@ -120,7 +119,7 @@ You need to complete this step on your cloud provider console using either the U
 
     1. Enter the **Subnet IDs**.
 
-        Subnets are sub-divisions of your VPC. You need to have a subnet that resides in the same region as the private endpoint to be created. To view your subnets, navigate to the [Amazon VPC console](https://console.aws.amazon.com/vpc/). Change the current region to the one specified for creating the private link. In the navigation pane, choose **Subnets**. Find the subnet of your desire and copy its ID. Enter this ID in **Subnet IDs** on Zilliz Cloud. 
+        Subnets are sub-divisions of your VPC. You need to have a subnet that resides in the same region as the private endpoint to be created. To view your subnets, navigate to the [Amazon VPC console](https://console.aws.amazon.com/vpc/). Change the current region to the one specified for creating the private link. In the navigation pane, choose **Subnets**. Find the subnet of your desire and copy its ID. Enter this ID in **Subnet IDs** on Zilliz Cloud.
 
         To create a subnet, see [Create a Subnet in Your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#create-subnets).
 
@@ -165,7 +164,7 @@ Paste the endpoint ID you obtained from the AWS console into the **Endpoint ID**
 
 ## Obtain a private link\{#obtain-a-private-link}
 
-After verifying and accepting the VPC endpoint you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes. 
+After verifying and accepting the VPC endpoint you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes.
 
 When the private link is ready, you can view it on the **Private Link** page on Zilliz Cloud.
 
@@ -274,7 +273,7 @@ A timeout usually occurs for the following reasons:
 
     <Admonition type="info" title="Notes">
 
-    If the IP address of the VPC endpoint has been resolved correctly in the output of the ping request, the DNS record works. 
+    If the IP address of the VPC endpoint has been resolved correctly in the output of the ping request, the DNS record works.
 
     </Admonition>
 
@@ -303,4 +302,3 @@ A timeout usually occurs for the following reasons:
 ### Can I create a private endpoint for an existing cluster?\{#can-i-create-a-private-endpoint-for-an-existing-cluster}
 
 Yes. When you create a private endpoint, it will take effect on all existing and future Dedicated (Enterprise) clusters that reside in the same region and project. All you need to do is to add different DNS records for different clusters.
-

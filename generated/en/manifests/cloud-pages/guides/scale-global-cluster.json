@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "scale-global-cluster",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "f89f05ca07a295b120746b3d0eeffeef0bafa6c0d27935b32e9cb176b822eb28",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+      "sha256": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5",
+      "channels": {
+        "current_sha256": "d35b64b8186165d52f471a42e0d87c326f74953be7db28bdc2c0ff2f70983160",
+        "next_sha256": "d35b64b8186165d52f471a42e0d87c326f74953be7db28bdc2c0ff2f70983160"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+      "sha256": "4474ce4389bc5d794d0963b95a8f5ff0d51ef617f584d298985f9aaf2f7821f0",
+      "channels": {
+        "current_sha256": "0755533f5c69289164007369ae5eeab4bc436c34e45fbe693b4c6c96d6ea2ff3",
+        "next_sha256": "0755533f5c69289164007369ae5eeab4bc436c34e45fbe693b4c6c96d6ea2ff3"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "G6xpwyghRitwbqkwl86cpb3Gn2g"
+}

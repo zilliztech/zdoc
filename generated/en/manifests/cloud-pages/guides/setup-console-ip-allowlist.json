@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-console-ip-allowlist",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "83347be90a125b0249f0a42ea8855480857e194e767b15fadb4a9400c32e0f6a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+      "sha256": "6dbbd4750e51342d87d780d15728b9e74671d01f46c2b3e914e43072a127f8f0",
+      "channels": {
+        "current_sha256": "5e8d0a11b5edc750928de6687c5fae6d30414851405990af310065368354df72",
+        "next_sha256": "5e8d0a11b5edc750928de6687c5fae6d30414851405990af310065368354df72"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+      "sha256": "93421a004741f2f2ae7c69d2d42ee2dc2b432aa7a8e202c00f95df5fed640db1",
+      "channels": {
+        "current_sha256": "f52c71fd535dd35dca33dff1ee33128259190d68c6112b47bfa3f592e9c02fb9",
+        "next_sha256": "f52c71fd535dd35dca33dff1ee33128259190d68c6112b47bfa3f592e9c02fb9"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "E1BCwXVouiDrtpkWp5ecvdXHnAb"
+}

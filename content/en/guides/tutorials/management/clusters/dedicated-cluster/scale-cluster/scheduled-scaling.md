@@ -1,25 +1,23 @@
 ---
 title: "Scheduled Scaling | Cloud"
 slug: /scheduled-scaling
-sidebar_label: "Scheduled Scaling"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Scheduled scaling lets you resize a Dedicated vector database at predefined times. Use it when your workload has recurring patterns, such as weekday business-hour traffic, weekend low-traffic periods, or predictable batch/query windows. | Cloud"
 type: origin
-token: ZACVwXqTbiCqR3kS9YAccuaQnId
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-scheduled-scaling
+sidebar_label: "Scheduled Scaling"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scheduled-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Scheduled Scaling
@@ -62,7 +60,7 @@ Scheduled scaling is different from [dynamic scaling](./auto-scaling). Scheduled
 
 ## Configure scheduled scaling via web console\{#configure-scheduled-scaling-via-web-console}
 
-The interval between schedules should be greater than 30 minutes. 
+The interval between schedules should be greater than 30 minutes.
 
 ### Query CU scheduled scaling\{#query-cu-scheduled-scaling}
 
@@ -171,4 +169,3 @@ The interval between schedules should be greater than 30 minutes. Avoid creating
 **What timezone does cron use?**
 
 Cron schedules are evaluated in the timezone you select when configuring scheduled scaling.
-

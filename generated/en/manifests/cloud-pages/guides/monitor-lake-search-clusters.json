@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "monitor-lake-search-clusters",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "27b450833503b64c659f501887d4f81bdc3e1c7bf424d33fa6db86804685d3fa",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+      "sha256": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",
+      "channels": {
+        "current_sha256": "30ad76bfaa0aefdeac3f133bdc28d7b971b3d4c4d117961babe4ffc6afd836f4",
+        "next_sha256": "30ad76bfaa0aefdeac3f133bdc28d7b971b3d4c4d117961babe4ffc6afd836f4"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+      "sha256": "e20ecdf8216899a1e29eb6c50b07fa63f8ad23bb4e5703f5e4c65d08a74bd147",
+      "channels": {
+        "current_sha256": "98575de37f41ecc1ebcd093497da14c7b7ef0f1b647d3d916a185fe48fad6709",
+        "next_sha256": "98575de37f41ecc1ebcd093497da14c7b7ef0f1b647d3d916a185fe48fad6709"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "NcIMw9y7Wi8O6BkRc7HcBbbrnPg"
+}

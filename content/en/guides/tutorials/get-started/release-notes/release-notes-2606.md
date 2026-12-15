@@ -40,7 +40,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Advanced Cron Scheduling:** Move beyond basic daily routines. Utilize industry-standard Cron syntax (e.g., `0 9 * * 1-5`) to define intricate backup policies, such as executing backups exclusively at month-end.
 
-        For details, refer to [Schedule Automatic Backups](./schedule-automatic-backups).
+        For details, refer to [Schedule Automatic Backups](/docs/schedule-automatic-backups).
 
     </div>
 
@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Restore to a specific major version** — When restoring a cluster from a backup created within the last 30 days, you can now choose which Milvus major version to restore to. For example, restore a 2.5.x backup to a new 2.5.x cluster instead of being forced to upgrade to 2.6.x — critical for disaster recovery scenarios where version consistency matters. For details, refer to [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
+        - **Restore to a specific major version** — When restoring a cluster from a backup created within the last 30 days, you can now choose which Milvus major version to restore to. For example, restore a 2.5.x backup to a new 2.5.x cluster instead of being forced to upgrade to 2.6.x — critical for disaster recovery scenarios where version consistency matters. For details, refer to [Restore from Backup Files](/docs/restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
 
         - **Description field for clusters, projects, and API keys** — You can now add and update descriptions for your clusters and projects through both the web console and REST API. API key descriptions are currently supported through the web console only, making it easier to organize and identify resources at scale.
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Lake-Search supports Private Endpoint** — Lake-Search now supports Private Endpoint for secure, private network access to your Search in Lake-Search workloads. The setup follows the same workflow as Serving Clusters. For details, refer to [Set up a PrivateLink (AWS)](./setup-a-private-link-aws).
+        - **Lake-Search supports Private Endpoint** — Lake-Search now supports Private Endpoint for secure, private network access to your Search in Lake-Search workloads. The setup follows the same workflow as Serving Clusters. For details, refer to [Set up a PrivateLink (AWS)](/docs/setup-a-private-link-aws).
 
         - **Enhanced Data Preview** — The Data Preview page now supports upsert for editing individual records in place, one-click insertion of 10, 50, or 100 sample records, and infinite paging for smoother navigation through large datasets.
 

@@ -1,25 +1,22 @@
 ---
 title: "Configure Slow Logs | BYOC"
 slug: /configure-slow-logs
-sidebar_label: "Configure Slow Logs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use slow logs to investigate Search, HybridSearch, and Query requests that take longer than expected. Set an execution-time threshold, then forward matching requests to object storage or an HTTPS service for analysis. | BYOC"
 type: origin
-token: QoEpwKGbEirQl1kh3W3c0zdinAd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-configure-slow-logs
+sidebar_label: "Configure Slow Logs"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-slow-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure Slow Logs
@@ -36,7 +33,10 @@ Use slow logs to investigate Search, HybridSearch, and Query requests that take 
 
     - **To store logs in a bucket or container:** Set up an [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration for your cluster's region.
 
+
+
     - **To send logs to your logging system:** Prepare a service that receives logs over HTTPS and configure an [HTTPS Endpoint integration](/docs/byoc/integrate-with-https-endpoint) with its URL and authentication settings.
+
 
 Slow logging is configured independently of audit and access logging. You do not need to turn either off to configure slow logs. Creating an integration prepares the destination; the steps below enable forwarding from the cluster.
 

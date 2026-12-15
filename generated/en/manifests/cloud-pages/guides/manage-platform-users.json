@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-platform-users",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "d200ff8d5a241a4bd8b8cbf8c8976e1b1cf2cc0dcbf966e0a3312b335681c938",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
+      "sha256": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",
+      "channels": {
+        "current_sha256": "b410f76f1ae91057d1a3c1af62287accc1795ccf291e7587da83567105132cc6",
+        "next_sha256": "b410f76f1ae91057d1a3c1af62287accc1795ccf291e7587da83567105132cc6"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md",
+      "sha256": "f174b99021d3f810fe0b8b0b131eca25d8f6f9048a91ccf74db9927e4639a511",
+      "channels": {
+        "current_sha256": "2e4edd844b13c236966ebdaf3cb5e4eda1dda7096ecf4fd6501afd335425abea",
+        "next_sha256": "2e4edd844b13c236966ebdaf3cb5e4eda1dda7096ecf4fd6501afd335425abea"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "XvTLwH1TEiEHdJksnyIcMCixnic"
+}

@@ -208,7 +208,7 @@ Based on the **Bucket Permission** selected in [Step 1](./integrate-with-azure-b
 
 </Procedures>
 
-Your Azure Blob Storage is now integrated with Zilliz Cloud for exporting backup files. For more information, refer to  [Export Backup Files](./export-backup-files).
+Your Azure Blob Storage is now integrated with Zilliz Cloud for exporting backup files. For more information, refer to  [Export Backup Files](/docs/export-backup-files).
 
 ## Create storage integration programmatically\{#create-storage-integration-programmatically}
 

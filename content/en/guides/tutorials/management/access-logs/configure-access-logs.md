@@ -1,25 +1,22 @@
 ---
 title: "Configure Access Logs | Cloud"
 slug: /configure-access-logs
-sidebar_label: "Configure Access Logs"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use access logs to understand how applications search and query your data. Choose which operations and fields to record, then forward the logs to object storage or an HTTPS service for analysis. | Cloud"
 type: origin
-token: E2X9wUPLpi3pQxkJzBpcpZ4snHg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-configure-access-logs
+sidebar_label: "Configure Access Logs"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-access-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure Access Logs
@@ -36,10 +33,13 @@ Use access logs to understand how applications search and query your data. Choos
 
 - Prepare a destination integration in the **same project as the cluster**:
 
+
     | If you want to… | Prepare… |
     | --- | --- |
     | Store logs in a bucket or container | An [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration. |
     | Send logs to your logging system | A service that accepts logs over HTTPS and an [HTTPS Endpoint integration](/docs/integrate-with-https-endpoint) with its URL and authentication settings. |
+
+
 
 ## Enable access log forwarding\{#enable-access-log-forwarding}
 
@@ -106,4 +106,3 @@ A successful integration test confirms acceptance of the test event. Check a rea
     - For object storage, check write permissions and look in the configured directory.
 
     - For HTTPS, check the receiver's availability, authentication settings, and ingestion errors.
-

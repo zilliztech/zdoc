@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-whitelist",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "f922b7875a22bb3ce928589c839933bd4835b0048f104e0a3d1377df8bfd8e5a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
+      "sha256": "c337b70c7f35d7856d66778c1be18e9925fa48b60e9efbb96f2d6b08c57ab265",
+      "channels": {
+        "current_sha256": "6c69e73d49a391a879c8b41161d3be236e2e3681ba216e38efdc53ef209abac1",
+        "next_sha256": "6c69e73d49a391a879c8b41161d3be236e2e3681ba216e38efdc53ef209abac1"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "FnS1wY0iuia4qgkMycVclZyHnOf"
+}

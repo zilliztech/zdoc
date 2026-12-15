@@ -38,7 +38,7 @@ We are pleased to announce the general availability of a significant update to Z
 
     To set up a database connection with a private link, you need to register your VPC endpoint with Zilliz Cloud to create a private link and map the link to the DNS name of the endpoint. 
 
-    For details, refer to [Set up a PrivateLink (AWS)](./setup-a-private-link-aws).
+    For details, refer to [Set up a PrivateLink (AWS)](/docs/setup-a-private-link-aws).
 
 - Data import from large files
 

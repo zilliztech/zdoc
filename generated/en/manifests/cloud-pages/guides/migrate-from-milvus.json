@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-milvus",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "b2c4d65ace17bd4f0ec3440e0f2efe4a00bf8ee042218b5ec1313681cebbca1a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
+      "sha256": "39539a48bc3de9e02106f815e3eed28d893f17dd7a7401d34f49f67ff43b0cbd",
+      "channels": {
+        "current_sha256": "04e42917a90288edc8d34b71ceef9df2baceb3c05951378472be364bbfbeb8ed",
+        "next_sha256": "04e42917a90288edc8d34b71ceef9df2baceb3c05951378472be364bbfbeb8ed"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
+      "sha256": "ada34a2b5be29297a08d7f2a8328936d88040a48b31132beec77c469ec6a5a6e",
+      "channels": {
+        "current_sha256": "85bfd944a540fd5ca4a2ded8bdc85836a78dd3f67656b877b7efc05e65f1c174",
+        "next_sha256": "85bfd944a540fd5ca4a2ded8bdc85836a78dd3f67656b877b7efc05e65f1c174"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "TDkbwhwMyi7bPykZAoUc5PFfnIb"
+}

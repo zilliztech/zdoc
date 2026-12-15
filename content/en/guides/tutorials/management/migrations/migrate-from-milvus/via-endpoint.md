@@ -1,30 +1,28 @@
 ---
 title: "Migrate from Milvus to Zilliz Cloud Via Endpoint | Cloud"
 slug: /via-endpoint
-sidebar_label: "Via Endpoint"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers Milvus as a fully managed, cloud-hosted solution for users who want to use the Milvus vector database without the need to manage the infrastructure themselves. This topic describes how to migrate from Milvus via the database endpoint. | Cloud"
 type: origin
-token: PlX3wo82Di6oWVkg2ercRWCUnvV
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-via-endpoint
+sidebar_label: "Via Endpoint"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-endpoint/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Migrate from Milvus to Zilliz Cloud Via Endpoint
 
-Zilliz Cloud offers [Milvus](https://milvus.io/) as a fully managed, cloud-hosted solution for users who want to use the Milvus vector database without the need to manage the infrastructure themselves. This topic describes how to migrate from Milvus via the database endpoint. 
+Zilliz Cloud offers [Milvus](https://milvus.io/) as a fully managed, cloud-hosted solution for users who want to use the Milvus vector database without the need to manage the infrastructure themselves. This topic describes how to migrate from Milvus via the database endpoint.
 
 ## Prerequisites\{#prerequisites}
 
@@ -114,7 +112,7 @@ If you skip index creation, the job details show **Indexes skipped** after a suc
 
 After the migration job completes successfully, prepare the target collections for searches and queries:
 
-- **Automatic index creation enabled:** The migration job creates [AUTOINDEX](/docs/autoindex-explained) according to the existing Milvus migration rules. Verify that index creation succeeded in the job details.
+- **Automatic index creation enabled:** The migration job creates [AUTOINDEX](./autoindex-explained) according to the existing Milvus migration rules. Verify that index creation succeeded in the job details.
 
 - **Index creation skipped:** The migration job creates neither vector nor scalar indexes. Manually create indexes on all vector fields, and create scalar indexes as needed for your workload. For a REST API example, see [Create Index (V2)](/reference/restful/create-index-v2).
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-a-private-link-aws",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "d235e9b8d476e5b7e34f7e47722b7fcda56f909788dbdb6cd09b6f9cf680bc59",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
+      "sha256": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28",
+      "channels": {
+        "current_sha256": "fd9eb7440ca87a104e742153e2e21ee2e6bf258a4bbca5d116767aa7a3903d8d",
+        "next_sha256": "fd9eb7440ca87a104e742153e2e21ee2e6bf258a4bbca5d116767aa7a3903d8d"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "GBY6wbUmwi9lLjkXSuKccODgnne"
+}

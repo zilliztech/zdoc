@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-a-private-link-gcp",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "857f639b2e69755e3caa58fd28b648d459e79d0711ec9b5ba6adcf7c58e10ced",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
+      "sha256": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638",
+      "channels": {
+        "current_sha256": "34bc0d393eb103da25049cf96a1fb8d7d9b46b7d05dd4cea73e4e6fb94dbfbd5",
+        "next_sha256": "34bc0d393eb103da25049cf96a1fb8d7d9b46b7d05dd4cea73e4e6fb94dbfbd5"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IojuwADAwiRK0hkl4pgcvC2QnQd"
+}

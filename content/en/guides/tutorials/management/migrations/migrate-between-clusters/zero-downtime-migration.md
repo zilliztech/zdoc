@@ -1,23 +1,22 @@
 ---
 title: "Zero Downtime Migration | Cloud"
 slug: /zero-downtime-migration
-sidebar_label: "Zero Downtime Migration"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zero Downtime Migration keeps the source cluster available while copying existing data and syncing incremental changes to a target cluster. Completing the migration requires stopping source services and writes before switching your application. It consists of these stages | Cloud"
 type: origin
-token: XDoSwZodyigAEVkjkWfc9nsfnCg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-zero-downtime-migration
+sidebar_label: "Zero Downtime Migration"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zero-downtime-migration/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
 
 # Zero Downtime Migration

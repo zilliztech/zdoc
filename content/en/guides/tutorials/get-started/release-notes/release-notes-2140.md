@@ -52,9 +52,9 @@ Once you enable this feature, Zilliz Cloud will stream the audit logs to your de
 
 This feature is now in **PRIVATE PREVIEW**. [Contact us](https://support.zilliz.com/hc/en-us) to learn about pricing or request this feature if you are interested.
 
-For details about the procedure to enable audit logging in your clusters, refer to [Audit Logging](./audit-logs). To gain deeper insights into the collected audit logs using third-party data warehouse services like Snowflake, refer to [Automating Snowpipe for Amazon S3](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-auto-s3). 
+For details about the procedure to enable audit logging in your clusters, refer to [Audit Logging](./undefined). To gain deeper insights into the collected audit logs using third-party data warehouse services like Snowflake, refer to [Automating Snowpipe for Amazon S3](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-auto-s3). 
 
-Zilliz Cloud now supports logging over 70 types of actions and events related to Collections, Databases, Entities (Search, HybridSearch, Insert, Upsert, Delete), Indexes, Partitions, and Aliases. More events will be included in future releases. For details on applicable actions and events, refer to [Audit Log Reference](./audit-logs-ref).
+Zilliz Cloud now supports logging over 70 types of actions and events related to Collections, Databases, Entities (Search, HybridSearch, Insert, Upsert, Delete), Indexes, Partitions, and Aliases. More events will be included in future releases. For details on applicable actions and events, refer to [Audit Log Reference](./undefined).
 
 ## Other Enhancements\{#other-enhancements}
 

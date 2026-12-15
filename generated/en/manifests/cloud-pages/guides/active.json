@@ -3151,6 +3151,236 @@
       ]
     },
     {
+      "page_url": "tutorials/management/access-logs/access-log-overview",
+      "page": "access-log-overview",
+      "feishu_doc_token": "KiCTwoFPCiVWCUkJtSecFryfn7g",
+      "feishu_aliases": [
+        "KiCTwoFPCiVWCUkJtSecFryfn7g"
+      ],
+      "anchors": {
+        "Access Logs Overview": "access-logs-overview",
+        "access-logs-overview": "access-logs-overview",
+        "When to use access logs": "when-to-use-access-logs",
+        "when-to-use-access-logs": "when-to-use-access-logs",
+        "How access logs work": "how-access-logs-work",
+        "how-access-logs-work": "how-access-logs-work",
+        "What to consider": "what-to-consider",
+        "what-to-consider": "what-to-consider",
+        "Billing": "billing",
+        "billing": "billing",
+        "Get started": "get-started",
+        "get-started": "get-started"
+      },
+      "last_seen_record_id": "recvlW0XqrCpP4",
+      "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-logs/access-log-overview"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-logs/access-log-overview"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-logs/access-log-reference",
+      "page": "access-log-reference",
+      "feishu_doc_token": "XWjpwaGdTi3PM9kST46cU7mpnLg",
+      "feishu_aliases": [
+        "XWjpwaGdTi3PM9kST46cU7mpnLg"
+      ],
+      "anchors": {
+        "Access Log Reference": "access-log-reference",
+        "access-log-reference": "access-log-reference",
+        "Log formats": "log-formats",
+        "log-formats": "log-formats",
+        "Log fields": "log-fields",
+        "log-fields": "log-fields",
+        "Common fields": "common-fields",
+        "common-fields": "common-fields",
+        "Request and execution fields": "request-and-execution-fields",
+        "request-and-execution-fields": "request-and-execution-fields",
+        "Result fields": "result-fields",
+        "result-fields": "result-fields",
+        "Query field differences": "query-field-differences",
+        "query-field-differences": "query-field-differences",
+        "Format mappings": "format-mappings",
+        "format-mappings": "format-mappings",
+        "Examples": "examples",
+        "examples": "examples",
+        "JSON example": "json-example",
+        "json-example": "json-example",
+        "ECS example": "ecs-example",
+        "ecs-example": "ecs-example",
+        "OTel example": "otel-example",
+        "otel-example": "otel-example"
+      },
+      "last_seen_record_id": "recvlW11C3ppzo",
+      "record": "generated/en/manifests/cloud-pages/guides/access-log-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-logs/access-log-reference"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-logs/access-log-reference"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-logs/configure-access-logs",
+      "page": "configure-access-logs",
+      "feishu_doc_token": "E2X9wUPLpi3pQxkJzBpcpZ4snHg",
+      "feishu_aliases": [
+        "E2X9wUPLpi3pQxkJzBpcpZ4snHg"
+      ],
+      "anchors": {
+        "Configure Access Logs": "configure-access-logs",
+        "configure-access-logs": "configure-access-logs",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Enable access log forwarding": "enable-access-log-forwarding",
+        "enable-access-log-forwarding": "enable-access-log-forwarding",
+        "Verify that logs arrive": "verify-that-logs-arrive",
+        "verify-that-logs-arrive": "verify-that-logs-arrive",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW0ZJIlsqj",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-logs/configure-access-logs"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-logs/configure-access-logs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/auditing/audit-logs",
+      "page": "audit-logs",
+      "feishu_doc_token": "FrKYwyBXKiktPzkQcFXco2qUnYd",
+      "feishu_aliases": [
+        "FrKYwyBXKiktPzkQcFXco2qUnYd"
+      ],
+      "anchors": {
+        "VectorDB Audit Logs": "vectordb-audit-logs",
+        "vectordb-audit-logs": "vectordb-audit-logs",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Enable audit log forwarding": "enable-audit-log-forwarding",
+        "enable-audit-log-forwarding": "enable-audit-log-forwarding",
+        "Verify that logs arrive": "verify-that-logs-arrive",
+        "verify-that-logs-arrive": "verify-that-logs-arrive",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW0B32Y5js",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/auditing/audit-logs"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/auditing/audit-logs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/auditing/audit-logs-ref",
+      "page": "audit-logs-ref",
+      "feishu_doc_token": "IrxCwX9Hoi2BYckqDdjcSN7ynkh",
+      "feishu_aliases": [
+        "IrxCwX9Hoi2BYckqDdjcSN7ynkh"
+      ],
+      "anchors": {
+        "VectorDB Audit Logs Reference": "vectordb-audit-logs-reference",
+        "vectordb-audit-logs-reference": "vectordb-audit-logs-reference",
+        "Log formats": "log-formats",
+        "log-formats": "log-formats",
+        "Log fields": "log-fields",
+        "log-fields": "log-fields",
+        "Common fields": "common-fields",
+        "common-fields": "common-fields",
+        "Result and execution time fields": "result-and-execution-time-fields",
+        "result-and-execution-time-fields": "result-and-execution-time-fields",
+        "Connection and SDK fields": "connection-and-sdk-fields",
+        "connection-and-sdk-fields": "connection-and-sdk-fields",
+        "Request and response records": "request-and-response-records",
+        "request-and-response-records": "request-and-response-records",
+        "Format mappings": "format-mappings",
+        "format-mappings": "format-mappings",
+        "Examples": "examples",
+        "examples": "examples",
+        "JSON example": "json-example",
+        "json-example": "json-example",
+        "ECS example": "ecs-example",
+        "ecs-example": "ecs-example",
+        "OTel example": "otel-example",
+        "otel-example": "otel-example"
+      },
+      "last_seen_record_id": "recvlW0BCEIdAX",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/auditing/audit-logs-ref"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/auditing/audit-logs-ref"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/auditing/view-activities",
+      "page": "view-activities",
+      "feishu_doc_token": "PynkwpI6Qi7zL9kiTBfchREknOc",
+      "feishu_aliases": [
+        "PynkwpI6Qi7zL9kiTBfchREknOc"
+      ],
+      "anchors": {
+        "Platform Audit Logs": "platform-audit-logs",
+        "platform-audit-logs": "platform-audit-logs",
+        "View platform audit logs": "view-platform-audit-logs",
+        "view-platform-audit-logs": "view-platform-audit-logs",
+        "Download platform audit logs": "download-platform-audit-logs",
+        "download-platform-audit-logs": "download-platform-audit-logs",
+        "Forward platform audit logs": "forward-platform-audit-logs",
+        "forward-platform-audit-logs": "forward-platform-audit-logs",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configure forwarding": "configure-forwarding",
+        "configure-forwarding": "configure-forwarding",
+        "Confirm that logs arrive": "confirm-that-logs-arrive",
+        "confirm-that-logs-arrive": "confirm-that-logs-arrive",
+        "Stop forwarding": "stop-forwarding",
+        "stop-forwarding": "stop-forwarding",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW0ETSBp1j",
+      "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/auditing/view-activities"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/auditing/view-activities"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/authentication/cluster-credentials",
       "page": "cluster-credentials",
       "feishu_doc_token": "YmsVwIzOBinv4OklCfmc2nyznAe",
@@ -3317,6 +3547,236 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/authentication/multi-factor-auth"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
+      "page": "backup-to-other-regions",
+      "feishu_doc_token": "ESVGwTkn8iLfUakSSrkc5dWJnye",
+      "feishu_aliases": [
+        "ESVGwTkn8iLfUakSSrkc5dWJnye"
+      ],
+      "anchors": {
+        "Cross-Region Backup": "cross-region-backup",
+        "cross-region-backup": "cross-region-backup",
+        "Limits": "limits",
+        "limits": "limits",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Billing implications": "billing-implications",
+        "billing-implications": "billing-implications",
+        "Example": "example",
+        "example": "example",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlVWa2ZEEkX",
+      "record": "generated/en/manifests/cloud-pages/guides/backup-to-other-regions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/backup-to-other-regions"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/create-backup",
+      "page": "create-backup",
+      "feishu_doc_token": "HHXewT7wTiM1zqkySjHcMNX5n9b",
+      "feishu_aliases": [
+        "HHXewT7wTiM1zqkySjHcMNX5n9b"
+      ],
+      "anchors": {
+        "Create Backup": "create-backup",
+        "create-backup": "create-backup",
+        "Limits": "limits",
+        "limits": "limits",
+        "Create cluster backup": "create-cluster-backup",
+        "create-cluster-backup": "create-cluster-backup",
+        "Via web console": "via-web-console-1",
+        "via-web-console": "via-web-console",
+        "Via RESTful API": "via-restful-api-1",
+        "via-restful-api": "via-restful-api",
+        "Create collection backup": "create-collection-backup",
+        "create-collection-backup": "create-collection-backup",
+        "via-web-console-1": "via-web-console-1",
+        "via-restful-api-1": "via-restful-api-1",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "How long does a backup job take?": "how-long-does-a-backup-job-take",
+        "how-long-does-a-backup-job-take": "how-long-does-a-backup-job-take",
+        "Can I perform DDL (Data Definition Language) operations during a backup?": "can-i-perform-ddl-data-definition-language-operations-during-a-backup",
+        "can-i-perform-ddl-data-definition-language-operations-during-a-backup": "can-i-perform-ddl-data-definition-language-operations-during-a-backup",
+        "Will backup files be deleted if the original cluster is dropped?": "will-backup-files-be-deleted-if-the-original-cluster-is-dropped",
+        "will-backup-files-be-deleted-if-the-original-cluster-is-dropped": "will-backup-files-be-deleted-if-the-original-cluster-is-dropped",
+        "What will happen if I back up an encrypted cluster?": "what-will-happen-if-i-back-up-an-encrypted-cluster",
+        "what-will-happen-if-i-back-up-an-encrypted-cluster": "what-will-happen-if-i-back-up-an-encrypted-cluster"
+      },
+      "last_seen_record_id": "recvlVVZCZr8lP",
+      "record": "generated/en/manifests/cloud-pages/guides/create-backup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/create-backup"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/backup-and-restore/create-backup"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/export-backup-files",
+      "page": "export-backup-files",
+      "feishu_doc_token": "QUTDwkbTTiA2UlkWYDlc796ensf",
+      "feishu_aliases": [
+        "QUTDwkbTTiA2UlkWYDlc796ensf"
+      ],
+      "anchors": {
+        "Export Backup Files": "export-backup-files",
+        "export-backup-files": "export-backup-files",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Export via Zilliz Cloud console": "export-via-zilliz-cloud-console",
+        "export-via-zilliz-cloud-console": "export-via-zilliz-cloud-console",
+        "Export through RESTful API": "export-through-restful-api",
+        "export-through-restful-api": "export-through-restful-api",
+        "Monitor export progress": "monitor-export-progress",
+        "monitor-export-progress": "monitor-export-progress",
+        "Cancel export job": "cancel-export-job",
+        "cancel-export-job": "cancel-export-job"
+      },
+      "last_seen_record_id": "recvlVWd7SWHbe",
+      "record": "generated/en/manifests/cloud-pages/guides/export-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/export-backup-files"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
+      "page": "manage-backup-files",
+      "feishu_doc_token": "Ml6dwBPTfiQOY9koK24cT1Sznge",
+      "feishu_aliases": [
+        "Ml6dwBPTfiQOY9koK24cT1Sznge"
+      ],
+      "anchors": {
+        "Manage Backup Files": "manage-backup-files",
+        "manage-backup-files": "manage-backup-files",
+        "Limits": "limits",
+        "limits": "limits",
+        "View backup files": "view-backup-files",
+        "view-backup-files": "view-backup-files",
+        "Via web console": "via-web-console-1",
+        "via-web-console": "via-web-console",
+        "Via RESTful API": "via-restful-api-1",
+        "via-restful-api": "via-restful-api",
+        "Rename backup files": "rename-backup-files",
+        "rename-backup-files": "rename-backup-files",
+        "Delete backup files": "delete-backup-files",
+        "delete-backup-files": "delete-backup-files",
+        "via-web-console-1": "via-web-console-1",
+        "via-restful-api-1": "via-restful-api-1"
+      },
+      "last_seen_record_id": "recvlVWf0C2jG7",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/manage-backup-files"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/backup-and-restore/manage-backup-files"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
+      "page": "restore-from-backup-files",
+      "feishu_doc_token": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g",
+      "feishu_aliases": [
+        "Dd6jwYIGiiz6HWkEPJqcpMA3n6g"
+      ],
+      "anchors": {
+        "Restore from Backup Files": "restore-from-backup-files",
+        "restore-from-backup-files": "restore-from-backup-files",
+        "Limits": "limits",
+        "limits": "limits",
+        "Restore a full cluster": "restore-a-full-cluster",
+        "restore-a-full-cluster": "restore-a-full-cluster",
+        "Via web console": "via-web-console-1",
+        "via-web-console": "via-web-console",
+        "Via RESTful API": "via-restful-api-1",
+        "via-restful-api": "via-restful-api",
+        "Restore with a specific Milvus version": "restore-with-a-specific-milvus-version",
+        "restore-with-a-specific-milvus-version": "restore-with-a-specific-milvus-version",
+        "Restore a partial cluster": "restore-a-partial-cluster",
+        "restore-a-partial-cluster": "restore-a-partial-cluster",
+        "via-web-console-1": "via-web-console-1",
+        "via-restful-api-1": "via-restful-api-1",
+        "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
+        "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlVWbzPeqAs",
+      "record": "generated/en/manifests/cloud-pages/guides/restore-from-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/restore-from-backup-files"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/backup-and-restore/restore-from-backup-files"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
+      "page": "schedule-automatic-backups",
+      "feishu_doc_token": "HDmKwGeGLi2P67kGdNXcigXDn3e",
+      "feishu_aliases": [
+        "HDmKwGeGLi2P67kGdNXcigXDn3e"
+      ],
+      "anchors": {
+        "Schedule Automatic Backups": "schedule-automatic-backups",
+        "schedule-automatic-backups": "schedule-automatic-backups",
+        "Limits": "limits",
+        "limits": "limits",
+        "Enable automatic backup": "enable-automatic-backup",
+        "enable-automatic-backup": "enable-automatic-backup",
+        "Via web console": "via-web-console-2",
+        "via-web-console": "via-web-console",
+        "Via RESTful API": "via-restful-api-2",
+        "via-restful-api": "via-restful-api",
+        "Check backup schedule": "check-backup-schedule",
+        "check-backup-schedule": "check-backup-schedule",
+        "via-web-console-1": "via-web-console-1",
+        "via-restful-api-1": "via-restful-api-1",
+        "Disable automatic backup": "disable-automatic-backup",
+        "disable-automatic-backup": "disable-automatic-backup",
+        "via-web-console-2": "via-web-console-2",
+        "via-restful-api-2": "via-restful-api-2",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlVW8qzzuLi",
+      "record": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/backup-and-restore/schedule-automatic-backups"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/backup-and-restore/schedule-automatic-backups"
         }
       ]
     },
@@ -4010,6 +4470,839 @@
       ]
     },
     {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
+      "page": "connect-to-clusters",
+      "feishu_doc_token": "ZWwJwKjeDi7SJGkzUQ0c7XfBnqh",
+      "feishu_aliases": [
+        "ZWwJwKjeDi7SJGkzUQ0c7XfBnqh"
+      ],
+      "anchors": {
+        "Connect to Clusters": "connect-to-clusters",
+        "connect-to-clusters": "connect-to-clusters",
+        "Endpoint formats": "endpoint-formats",
+        "endpoint-formats": "endpoint-formats",
+        "Before you begin": "before-you-begin",
+        "before-you-begin": "before-you-begin",
+        "Install SDKs": "install-sdks",
+        "install-sdks": "install-sdks",
+        "Connect to a Dedicated cluster": "connect-to-a-dedicated-cluster",
+        "connect-to-a-dedicated-cluster": "connect-to-a-dedicated-cluster",
+        "Verify the connection": "verify-the-connection",
+        "verify-the-connection": "verify-the-connection",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlVUCtGcPVF",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
+      "page": "create-cluster",
+      "feishu_doc_token": "KrbjwFhy3iojF3k97XmcvvXMnW7",
+      "feishu_aliases": [
+        "KrbjwFhy3iojF3k97XmcvvXMnW7"
+      ],
+      "anchors": {
+        "Create Cluster": "create-cluster",
+        "create-cluster": "create-cluster",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Create a Dedicated cluster": "create-a-dedicated-cluster",
+        "create-a-dedicated-cluster": "create-a-dedicated-cluster",
+        "Create an encrypted cluster": "create-an-encrypted-cluster",
+        "create-an-encrypted-cluster": "create-an-encrypted-cluster",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Create a cluster": "create-a-cluster",
+        "create-a-cluster": "create-a-cluster"
+      },
+      "last_seen_record_id": "recvlVUzSLcB1y",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/create-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/create-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
+      "page": "manage-cluster",
+      "feishu_doc_token": "PharwAysCiBzvgkuqqecmNzunQf",
+      "feishu_aliases": [
+        "PharwAysCiBzvgkuqqecmNzunQf"
+      ],
+      "anchors": {
+        "Manage Cluster": "manage-cluster",
+        "manage-cluster": "manage-cluster",
+        "Rename": "rename",
+        "rename": "rename",
+        "Edit description": "edit-description",
+        "edit-description": "edit-description",
+        "Suspend": "suspend",
+        "suspend": "suspend",
+        "Resume": "resume",
+        "resume": "resume",
+        "Upgrade cluster for preview features": "upgrade-cluster-for-preview-features",
+        "upgrade-cluster-for-preview-features": "upgrade-cluster-for-preview-features",
+        "Convert to a global cluster": "convert-to-a-global-cluster",
+        "convert-to-a-global-cluster": "convert-to-a-global-cluster",
+        "Drop": "drop",
+        "drop": "drop"
+      },
+      "last_seen_record_id": "recvlVUEVTk9b3",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/manage-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/manage-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
+      "page": "auto-scaling",
+      "feishu_doc_token": "I5qmw4fxDiBxBQksrNwcLHQpnTc",
+      "feishu_aliases": [
+        "I5qmw4fxDiBxBQksrNwcLHQpnTc"
+      ],
+      "anchors": {
+        "Auto-scaling": "auto-scaling",
+        "auto-scaling": "auto-scaling",
+        "Understand auto-scaling behavior": "understand-auto-scaling-behavior",
+        "understand-auto-scaling-behavior": "understand-auto-scaling-behavior",
+        "Calculate the target size": "calculate-the-target-size",
+        "calculate-the-target-size": "calculate-the-target-size",
+        "Avoid scaling oscillation": "avoid-scaling-oscillation",
+        "avoid-scaling-oscillation": "avoid-scaling-oscillation",
+        "Handle query CU and replica Conflicts": "handle-query-cu-and-replica-conflicts",
+        "handle-query-cu-and-replica-conflicts": "handle-query-cu-and-replica-conflicts",
+        "Set the scaling range": "set-the-scaling-range",
+        "set-the-scaling-range": "set-the-scaling-range",
+        "Configure auto-scaling": "configure-auto-scaling",
+        "configure-auto-scaling": "configure-auto-scaling",
+        "Via web console": "via-web-console",
+        "via-web-console": "via-web-console",
+        "Via RESTful API": "via-restful-api",
+        "via-restful-api": "via-restful-api",
+        "View scaling progress": "view-scaling-progress",
+        "view-scaling-progress": "view-scaling-progress",
+        "Troubleshoot auto-scaling": "troubleshoot-auto-scaling",
+        "troubleshoot-auto-scaling": "troubleshoot-auto-scaling",
+        "Limits and considerations": "limits-and-considerations",
+        "limits-and-considerations": "limits-and-considerations"
+      },
+      "last_seen_record_id": "recvnkLOI9f0wz",
+      "record": "generated/en/manifests/cloud-pages/guides/auto-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
+      "page": "canary-upgrade",
+      "feishu_doc_token": "JzapwWCp7iRPDhky5qWczpTonZf",
+      "feishu_aliases": [
+        "JzapwWCp7iRPDhky5qWczpTonZf"
+      ],
+      "anchors": {
+        "Canary Upgrade Approach for Scaling": "canary-upgrade-approach-for-scaling",
+        "canary-upgrade-approach-for-scaling": "canary-upgrade-approach-for-scaling",
+        "Why canary upgrade matters": "why-canary-upgrade-matters",
+        "why-canary-upgrade-matters": "why-canary-upgrade-matters",
+        "How it works": "how-it-works",
+        "how-it-works": "how-it-works",
+        "Canary upgrade and cloud-native storage": "canary-upgrade-and-cloud-native-storage",
+        "canary-upgrade-and-cloud-native-storage": "canary-upgrade-and-cloud-native-storage",
+        "What you may notice during scaling": "what-you-may-notice-during-scaling",
+        "what-you-may-notice-during-scaling": "what-you-may-notice-during-scaling"
+      },
+      "last_seen_record_id": "recvnkMjrnQhLx",
+      "record": "generated/en/manifests/cloud-pages/guides/canary-upgrade.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
+      "page": "cron-expression",
+      "feishu_doc_token": "QUe4wFnNvifiufkXD9xcs0AAnSc",
+      "feishu_aliases": [
+        "QUe4wFnNvifiufkXD9xcs0AAnSc"
+      ],
+      "anchors": {
+        "Understand Cron Expressions": "understand-cron-expressions",
+        "understand-cron-expressions": "understand-cron-expressions",
+        "Supported operators": "supported-operators",
+        "supported-operators": "supported-operators",
+        "Common cron templates": "common-cron-templates",
+        "common-cron-templates": "common-cron-templates",
+        "Example schedules": "example-schedules",
+        "example-schedules": "example-schedules"
+      },
+      "last_seen_record_id": "recvnkM3VTdkVH",
+      "record": "generated/en/manifests/cloud-pages/guides/cron-expression.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
+      "page": "manual-scaling",
+      "feishu_doc_token": "ByBTwOfgIie7e2k090Mc1EPknSf",
+      "feishu_aliases": [
+        "ByBTwOfgIie7e2k090Mc1EPknSf"
+      ],
+      "anchors": {
+        "Manual Scaling": "manual-scaling",
+        "manual-scaling": "manual-scaling",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Manual scaling via web console": "manual-scaling-via-web-console",
+        "manual-scaling-via-web-console": "manual-scaling-via-web-console",
+        "Scale Query CU manually": "scale-query-cu-manually",
+        "scale-query-cu-manually": "scale-query-cu-manually",
+        "Scale Replica manually": "scale-replica-manually",
+        "scale-replica-manually": "scale-replica-manually",
+        "Manual scaling via RESTful API": "manual-scaling-via-restful-api",
+        "manual-scaling-via-restful-api": "manual-scaling-via-restful-api",
+        "View scaling progress": "view-scaling-progress",
+        "view-scaling-progress": "view-scaling-progress",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvnkLHmY6gSp",
+      "record": "generated/en/manifests/cloud-pages/guides/manual-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
+      "page": "plan-cluster-scaling",
+      "feishu_doc_token": "GOCJwJktXizGTXkRfCEc9GGLnsb",
+      "feishu_aliases": [
+        "GOCJwJktXizGTXkRfCEc9GGLnsb"
+      ],
+      "anchors": {
+        "Plan Cluster Scaling": "plan-cluster-scaling",
+        "plan-cluster-scaling": "plan-cluster-scaling",
+        "Understand what to scale": "understand-what-to-scale",
+        "understand-what-to-scale": "understand-what-to-scale",
+        "Identify scaling signals": "identify-scaling-signals",
+        "identify-scaling-signals": "identify-scaling-signals",
+        "Use metrics to guide scaling": "use-metrics-to-guide-scaling",
+        "use-metrics-to-guide-scaling": "use-metrics-to-guide-scaling",
+        "Choose a scaling method": "choose-a-scaling-method",
+        "choose-a-scaling-method": "choose-a-scaling-method",
+        "Understand scaling behavior": "understand-scaling-behavior",
+        "understand-scaling-behavior": "understand-scaling-behavior",
+        "Understand billing during scaling": "understand-billing-during-scaling",
+        "understand-billing-during-scaling": "understand-billing-during-scaling",
+        "Review limits and requirements": "review-limits-and-requirements",
+        "review-limits-and-requirements": "review-limits-and-requirements",
+        "Validate scaling results": "validate-scaling-results",
+        "validate-scaling-results": "validate-scaling-results",
+        "Plan global cluster scaling": "plan-global-cluster-scaling",
+        "plan-global-cluster-scaling": "plan-global-cluster-scaling"
+      },
+      "last_seen_record_id": "recvnkLuMYIWeN",
+      "record": "generated/en/manifests/cloud-pages/guides/plan-cluster-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
+      "page": "scheduled-scaling",
+      "feishu_doc_token": "ZACVwXqTbiCqR3kS9YAccuaQnId",
+      "feishu_aliases": [
+        "ZACVwXqTbiCqR3kS9YAccuaQnId"
+      ],
+      "anchors": {
+        "Scheduled Scaling": "scheduled-scaling",
+        "scheduled-scaling": "scheduled-scaling",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "How scheduled scaling works": "how-scheduled-scaling-works",
+        "how-scheduled-scaling-works": "how-scheduled-scaling-works",
+        "When to use scheduled scaling": "when-to-use-scheduled-scaling",
+        "when-to-use-scheduled-scaling": "when-to-use-scheduled-scaling",
+        "Configure scheduled scaling via web console": "configure-scheduled-scaling-via-web-console",
+        "configure-scheduled-scaling-via-web-console": "configure-scheduled-scaling-via-web-console",
+        "Query CU scheduled scaling": "query-cu-scheduled-scaling",
+        "query-cu-scheduled-scaling": "query-cu-scheduled-scaling",
+        "Replica scheduled scaling": "replica-scheduled-scaling",
+        "replica-scheduled-scaling": "replica-scheduled-scaling",
+        "Configure scheduled scaling via RESTful API": "configure-scheduled-scaling-via-restful-api",
+        "configure-scheduled-scaling-via-restful-api": "configure-scheduled-scaling-via-restful-api",
+        "View scaling progress": "view-scaling-progress",
+        "view-scaling-progress": "view-scaling-progress",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvsD4J9r6PiT",
+      "record": "generated/en/manifests/cloud-pages/guides/scheduled-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
+      "page": "free-and-serverless-clusters",
+      "feishu_doc_token": "EO58wVRLpiTBXQkceRjccN28nrh",
+      "feishu_aliases": [
+        "EO58wVRLpiTBXQkceRjccN28nrh"
+      ],
+      "anchors": {
+        "Free & Serverless Clusters": "free-and-serverless-clusters",
+        "free-and-serverless-clusters": "free-and-serverless-clusters",
+        "Create": "create",
+        "create": "create",
+        "Create a Free cluster": "create-a-free-cluster",
+        "create-a-free-cluster": "create-a-free-cluster",
+        "Create a Serverless cluster": "create-a-serverless-cluster",
+        "create-a-serverless-cluster": "create-a-serverless-cluster",
+        "Connect": "connect",
+        "connect": "connect",
+        "Manage": "manage",
+        "manage": "manage",
+        "Drop": "drop",
+        "drop": "drop"
+      },
+      "last_seen_record_id": "recvlVTB9Z37Yp",
+      "record": "generated/en/manifests/cloud-pages/guides/free-and-serverless-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/free-and-serverless-clusters"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/free-and-serverless-clusters"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+      "page": "connect-to-global-cluster",
+      "feishu_doc_token": "DknbwaLS3iAAiUk9ifPc1Vmvnze",
+      "feishu_aliases": [
+        "DknbwaLS3iAAiUk9ifPc1Vmvnze"
+      ],
+      "anchors": {
+        "Connect to Global Cluster": "connect-to-global-cluster",
+        "connect-to-global-cluster": "connect-to-global-cluster",
+        "Choose an endpoint type": "choose-an-endpoint-type",
+        "choose-an-endpoint-type": "choose-an-endpoint-type",
+        "Get your endpoint and token": "get-your-endpoint-and-token",
+        "get-your-endpoint-and-token": "get-your-endpoint-and-token",
+        "Connect using the global endpoint": "connect-using-the-global-endpoint",
+        "connect-using-the-global-endpoint": "connect-using-the-global-endpoint",
+        "Check SDK Version": "check-sdk-version",
+        "check-sdk-version": "check-sdk-version",
+        "Connection guide": "connection-guide",
+        "connection-guide": "connection-guide",
+        "Connect using a public endpoint": "connect-using-a-public-endpoint",
+        "connect-using-a-public-endpoint": "connect-using-a-public-endpoint",
+        "Routing behavior": "routing-behavior",
+        "routing-behavior": "routing-behavior",
+        "During normal operation": "during-normal-operation",
+        "during-normal-operation": "during-normal-operation",
+        "During and after switchover / failover": "during-and-after-switchover-failover",
+        "during-and-after-switchover-failover": "during-and-after-switchover-failover",
+        "SDK automatic reconnection": "sdk-automatic-reconnection",
+        "sdk-automatic-reconnection": "sdk-automatic-reconnection"
+      },
+      "last_seen_record_id": "recvlVU8oclC54",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/connect-to-global-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/connect-to-global-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
+      "page": "create-global-cluster",
+      "feishu_doc_token": "MZ2WwklE5ifX4hkO4ZOcXz0indc",
+      "feishu_aliases": [
+        "MZ2WwklE5ifX4hkO4ZOcXz0indc"
+      ],
+      "anchors": {
+        "Create Global Cluster": "create-global-cluster",
+        "create-global-cluster": "create-global-cluster",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a global cluster": "create-a-global-cluster",
+        "create-a-global-cluster": "create-a-global-cluster"
+      },
+      "last_seen_record_id": "recvlVU6HDfP71",
+      "record": "generated/en/manifests/cloud-pages/guides/create-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/create-global-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/create-global-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
+      "page": "global-cluster-explained",
+      "feishu_doc_token": "AICcwQ55yiNqEPkjdV6cb2i8nqe",
+      "feishu_aliases": [
+        "AICcwQ55yiNqEPkjdV6cb2i8nqe"
+      ],
+      "anchors": {
+        "Global Cluster Explained": "global-cluster-explained",
+        "global-cluster-explained": "global-cluster-explained",
+        "Overview": "overview",
+        "overview": "overview",
+        "Typical use cases": "typical-use-cases",
+        "typical-use-cases": "typical-use-cases",
+        "Switchover and failover": "switchover-and-failover",
+        "switchover-and-failover": "switchover-and-failover",
+        "Billing": "billing",
+        "billing": "billing",
+        "Considerations": "considerations",
+        "considerations": "considerations"
+      },
+      "last_seen_record_id": "recvlVU56EIavu",
+      "record": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/global-cluster-explained"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/global-cluster-explained"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
+      "page": "manage-global-cluster",
+      "feishu_doc_token": "DW9wwFlgAiwOhBk2PgucY4URnke",
+      "feishu_aliases": [
+        "DW9wwFlgAiwOhBk2PgucY4URnke"
+      ],
+      "anchors": {
+        "Manage Global Cluster": "manage-global-cluster",
+        "manage-global-cluster": "manage-global-cluster",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Add secondary cluster": "add-secondary-cluster",
+        "add-secondary-cluster": "add-secondary-cluster",
+        "Drop secondary cluster": "drop-secondary-cluster",
+        "drop-secondary-cluster": "drop-secondary-cluster",
+        "Convert a global cluster to a regular cluster": "convert-a-global-cluster-to-a-regular-cluster",
+        "convert-a-global-cluster-to-a-regular-cluster": "convert-a-global-cluster-to-a-regular-cluster",
+        "Drop global cluster": "drop-global-cluster",
+        "drop-global-cluster": "drop-global-cluster"
+      },
+      "last_seen_record_id": "recvlVUfCc7RKM",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/manage-global-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/manage-global-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
+      "page": "monitor-global-cluster",
+      "feishu_doc_token": "ZQqowpu4Oi0xIPkyRSTconB6nnb",
+      "feishu_aliases": [
+        "ZQqowpu4Oi0xIPkyRSTconB6nnb"
+      ],
+      "anchors": {
+        "Monitor Global Cluster": "monitor-global-cluster",
+        "monitor-global-cluster": "monitor-global-cluster",
+        "Global topology": "global-topology",
+        "global-topology": "global-topology",
+        "Cluster status": "cluster-status",
+        "cluster-status": "cluster-status",
+        "Synchronization lag": "synchronization-lag",
+        "synchronization-lag": "synchronization-lag",
+        "Cluster metrics and alerts": "cluster-metrics-and-alerts",
+        "cluster-metrics-and-alerts": "cluster-metrics-and-alerts"
+      },
+      "last_seen_record_id": "recvlVUdKfqVbt",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/monitor-global-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/monitor-global-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+      "page": "scale-global-cluster",
+      "feishu_doc_token": "G6xpwyghRitwbqkwl86cpb3Gn2g",
+      "feishu_aliases": [
+        "G6xpwyghRitwbqkwl86cpb3Gn2g"
+      ],
+      "anchors": {
+        "Scale Global Cluster": "scale-global-cluster",
+        "scale-global-cluster": "scale-global-cluster",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Scaling behavior overview": "scaling-behavior-overview",
+        "scaling-behavior-overview": "scaling-behavior-overview",
+        "Scale query CUs": "scale-query-cus",
+        "scale-query-cus": "scale-query-cus",
+        "Considerations": "considerations-1",
+        "considerations": "considerations",
+        "Scale replicas": "scale-replicas",
+        "scale-replicas": "scale-replicas",
+        "considerations-1": "considerations-1",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlVUc5CZukz",
+      "record": "generated/en/manifests/cloud-pages/guides/scale-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/scale-global-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/scale-global-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
+      "page": "switchover-and-failover",
+      "feishu_doc_token": "D7F1wYcfVinn92kK0l5cTZDLnLf",
+      "feishu_aliases": [
+        "D7F1wYcfVinn92kK0l5cTZDLnLf"
+      ],
+      "anchors": {
+        "Switchover and Failover": "switchover-and-failover",
+        "switchover-and-failover": "switchover-and-failover",
+        "Overview": "overview",
+        "overview": "overview",
+        "Switchover vs. failover": "switchover-vs-failover",
+        "switchover-vs-failover": "switchover-vs-failover",
+        "Cluster status transitions": "cluster-status-transitions",
+        "cluster-status-transitions": "cluster-status-transitions",
+        "Perform a switchover": "perform-a-switchover",
+        "perform-a-switchover": "perform-a-switchover",
+        "Before you start": "before-you-start-1",
+        "before-you-start": "before-you-start",
+        "Procedures": "procedures-1",
+        "procedures": "procedures",
+        "After the switchover": "after-the-switchover",
+        "after-the-switchover": "after-the-switchover",
+        "Perform a failover": "perform-a-failover",
+        "perform-a-failover": "perform-a-failover",
+        "before-you-start-1": "before-you-start-1",
+        "procedures-1": "procedures-1",
+        "After the failover": "after-the-failover",
+        "after-the-failover": "after-the-failover",
+        "Routing behavior": "routing-behavior",
+        "routing-behavior": "routing-behavior",
+        "Impact on in-progress tasks": "impact-on-in-progress-tasks",
+        "impact-on-in-progress-tasks": "impact-on-in-progress-tasks"
+      },
+      "last_seen_record_id": "recvlVUaa06jGP",
+      "record": "generated/en/manifests/cloud-pages/guides/switchover-and-failover.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/global-cluster/switchover-and-failover"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/global-cluster/switchover-and-failover"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+      "page": "create-lake-search-cluster",
+      "feishu_doc_token": "RoxawNJhki1vXXkFsEEc7laMnxe",
+      "feishu_aliases": [
+        "RoxawNJhki1vXXkFsEEc7laMnxe"
+      ],
+      "anchors": {
+        "Create a Lake-Search Cluster": "create-a-lake-search-cluster",
+        "create-a-lake-search-cluster": "create-a-lake-search-cluster",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Limitations": "limitations",
+        "limitations": "limitations",
+        "Via RESTful API": "via-restful-api",
+        "via-restful-api": "via-restful-api",
+        "Via web console": "via-web-console",
+        "via-web-console": "via-web-console",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlVUuLjtEkf",
+      "record": "generated/en/manifests/cloud-pages/guides/create-lake-search-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+      "page": "lake-search-metrics-reference",
+      "feishu_doc_token": "Yvpwwtoywix0B6k3phVc5pQ0nSf",
+      "feishu_aliases": [
+        "Yvpwwtoywix0B6k3phVc5pQ0nSf"
+      ],
+      "anchors": {
+        "Lake-Search Metrics Reference": "lake-search-metrics-reference",
+        "lake-search-metrics-reference": "lake-search-metrics-reference",
+        "Lake-search database and collection metrics": "lake-search-database-and-collection-metrics",
+        "lake-search-database-and-collection-metrics": "lake-search-database-and-collection-metrics",
+        "Performance": "performance",
+        "performance": "performance",
+        "Data": "data",
+        "data": "data",
+        "Lake-Search metrics": "lake-search-metrics",
+        "lake-search-metrics": "lake-search-metrics",
+        "Readiness and request performance": "readiness-and-request-performance",
+        "readiness-and-request-performance": "readiness-and-request-performance",
+        "Request outcomes and throughput": "request-outcomes-and-throughput",
+        "request-outcomes-and-throughput": "request-outcomes-and-throughput",
+        "Compute resources and lifecycle": "compute-resources-and-lifecycle",
+        "compute-resources-and-lifecycle": "compute-resources-and-lifecycle"
+      },
+      "last_seen_record_id": "reczz28brpPAKIVD",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-metrics-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+      "page": "manage-lake-search-clusters",
+      "feishu_doc_token": "L11Mw0GRTiKALikJaEycwj1wnKg",
+      "feishu_aliases": [
+        "L11Mw0GRTiKALikJaEycwj1wnKg"
+      ],
+      "anchors": {
+        "Manage Lake-Search Clusters": "manage-lake-search-clusters",
+        "manage-lake-search-clusters": "manage-lake-search-clusters",
+        "View all Lake-Search": "view-all-lake-search",
+        "view-all-lake-search": "view-all-lake-search",
+        "Via RESTful API": "via-restful-api-3",
+        "via-restful-api": "via-restful-api",
+        "Via web console": "via-web-console-3",
+        "via-web-console": "via-web-console",
+        "Check the details of a Lake-Search cluster": "check-the-details-of-a-lake-search-cluster",
+        "check-the-details-of-a-lake-search-cluster": "check-the-details-of-a-lake-search-cluster",
+        "via-restful-api-1": "via-restful-api-1",
+        "via-web-console-1": "via-web-console-1",
+        "Understand cluster status": "understand-cluster-status",
+        "understand-cluster-status": "understand-cluster-status",
+        "Rename a Lake-Search cluster": "rename-a-lake-search-cluster",
+        "rename-a-lake-search-cluster": "rename-a-lake-search-cluster",
+        "Edit the description of a Lake-Search cluster": "edit-the-description-of-a-lake-search-cluster",
+        "edit-the-description-of-a-lake-search-cluster": "edit-the-description-of-a-lake-search-cluster",
+        "Modify a Lake-Search cluster": "modify-a-lake-search-cluster",
+        "modify-a-lake-search-cluster": "modify-a-lake-search-cluster",
+        "Configure a keep-warm schedule": "configure-a-keep-warm-schedule",
+        "configure-a-keep-warm-schedule": "configure-a-keep-warm-schedule",
+        "via-restful-api-2": "via-restful-api-2",
+        "Create a keep-warm schedule": "create-a-keep-warm-schedule",
+        "create-a-keep-warm-schedule": "create-a-keep-warm-schedule",
+        "View a keep-warm schedule": "view-a-keep-warm-schedule",
+        "view-a-keep-warm-schedule": "view-a-keep-warm-schedule",
+        "Update a keep-warm schedule": "update-a-keep-warm-schedule",
+        "update-a-keep-warm-schedule": "update-a-keep-warm-schedule",
+        "Disable a keep-warm schedule": "disable-a-keep-warm-schedule",
+        "disable-a-keep-warm-schedule": "disable-a-keep-warm-schedule",
+        "Delete a keep-warm schedule": "delete-a-keep-warm-schedule",
+        "delete-a-keep-warm-schedule": "delete-a-keep-warm-schedule",
+        "via-web-console-2": "via-web-console-2",
+        "Drop a Lake-Search cluster": "drop-a-lake-search-cluster",
+        "drop-a-lake-search-cluster": "drop-a-lake-search-cluster",
+        "via-restful-api-3": "via-restful-api-3",
+        "via-web-console-3": "via-web-console-3",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics"
+      },
+      "last_seen_record_id": "recvmj2HcIj79t",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-lake-search-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+      "page": "monitor-lake-search-clusters",
+      "feishu_doc_token": "NcIMw9y7Wi8O6BkRc7HcBbbrnPg",
+      "feishu_aliases": [
+        "NcIMw9y7Wi8O6BkRc7HcBbbrnPg"
+      ],
+      "anchors": {
+        "Monitor Lake-Search Clusters": "monitor-lake-search-clusters",
+        "monitor-lake-search-clusters": "monitor-lake-search-clusters",
+        "View cluster activity": "view-cluster-activity",
+        "view-cluster-activity": "view-cluster-activity",
+        "Inspect a request": "inspect-a-request",
+        "inspect-a-request": "inspect-a-request",
+        "Understand request phases": "understand-request-phases",
+        "understand-request-phases": "understand-request-phases",
+        "Inspect a run": "inspect-a-run",
+        "inspect-a-run": "inspect-a-run",
+        "Interpret readiness and missing data": "interpret-readiness-and-missing-data",
+        "interpret-readiness-and-missing-data": "interpret-readiness-and-missing-data"
+      },
+      "last_seen_record_id": "reczz28brpObPLan",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-lake-search-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+      "page": "understand-lake-search-usage",
+      "feishu_doc_token": "EOApwoWKPipHLHk7VKdci4QlnPc",
+      "feishu_aliases": [
+        "EOApwoWKPipHLHk7VKdci4QlnPc"
+      ],
+      "anchors": {
+        "Understand Lake-Search Usage": "understand-lake-search-usage",
+        "understand-lake-search-usage": "understand-lake-search-usage",
+        "Lake-Search usage": "lake-search-usage",
+        "lake-search-usage": "lake-search-usage",
+        "Download usage details": "download-usage-details",
+        "download-usage-details": "download-usage-details",
+        "Understand Query CU usage": "understand-query-cu-usage",
+        "understand-query-cu-usage": "understand-query-cu-usage",
+        "Understand Indexing CU usage": "understand-indexing-cu-usage",
+        "understand-indexing-cu-usage": "understand-indexing-cu-usage",
+        "Troubleshoot downloads": "troubleshoot-downloads",
+        "troubleshoot-downloads": "troubleshoot-downloads"
+      },
+      "last_seen_record_id": "reczz28brpPpcRhF",
+      "record": "generated/en/manifests/cloud-pages/guides/understand-lake-search-usage.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/cmek/aws-kms",
       "page": "aws-kms",
       "feishu_doc_token": "FOamwIi07ia7kpkBPW8cEuIpniu",
@@ -4511,6 +5804,842 @@
       ]
     },
     {
+      "page_url": "tutorials/management/identity-management/identity-management-overview",
+      "page": "identity-management-overview",
+      "feishu_doc_token": "Eez3wXKnPii2DekIQ76c9jbtnWd",
+      "feishu_aliases": [
+        "Eez3wXKnPii2DekIQ76c9jbtnWd"
+      ],
+      "anchors": {
+        "Identity Management Overview": "identity-management-overview",
+        "identity-management-overview": "identity-management-overview",
+        "Identity and access model": "identity-and-access-model",
+        "identity-and-access-model": "identity-and-access-model",
+        "Principals": "principals",
+        "principals": "principals",
+        "How principal types relate to each other": "how-principal-types-relate-to-each-other",
+        "how-principal-types-relate-to-each-other": "how-principal-types-relate-to-each-other",
+        "Groups": "groups",
+        "groups": "groups",
+        "Service accounts": "service-accounts",
+        "service-accounts": "service-accounts"
+      },
+      "last_seen_record_id": "recvsCWL9Rgyid",
+      "record": "generated/en/manifests/cloud-pages/guides/identity-management-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/identity-management-overview"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/identity-management-overview"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
+      "page": "cluster-users",
+      "feishu_doc_token": "CWT2wh5YriZfPZkGlgCcWxVnnAf",
+      "feishu_aliases": [
+        "CWT2wh5YriZfPZkGlgCcWxVnnAf"
+      ],
+      "anchors": {
+        "Manage Cluster Users (Console)": "manage-cluster-users-console",
+        "manage-cluster-users-console": "manage-cluster-users-console",
+        "Create a cluster user": "create-a-cluster-user",
+        "create-a-cluster-user": "create-a-cluster-user",
+        "Edit the role or desrciption of a cluster user": "edit-the-role-or-desrciption-of-a-cluster-user",
+        "edit-the-role-or-desrciption-of-a-cluster-user": "edit-the-role-or-desrciption-of-a-cluster-user",
+        "Drop a cluster user": "drop-a-cluster-user",
+        "drop-a-cluster-user": "drop-a-cluster-user"
+      },
+      "last_seen_record_id": "recvsCXcDn9alW",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/manage-cluster-users/cluster-users"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/manage-cluster-users/cluster-users"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
+      "page": "cluster-users-sdk",
+      "feishu_doc_token": "I2CHwfDHKilTMukoZ13cR2M4nzb",
+      "feishu_aliases": [
+        "I2CHwfDHKilTMukoZ13cR2M4nzb"
+      ],
+      "anchors": {
+        "Manage Cluster User (SDK)": "manage-cluster-user-sdk",
+        "manage-cluster-user-sdk": "manage-cluster-user-sdk",
+        "Create a user": "create-a-user",
+        "create-a-user": "create-a-user",
+        "List users": "list-users",
+        "list-users": "list-users",
+        "Grant a role to a user": "grant-a-role-to-a-user",
+        "grant-a-role-to-a-user": "grant-a-role-to-a-user",
+        "Describe user": "describe-user",
+        "describe-user": "describe-user",
+        "Revoke a role": "revoke-a-role",
+        "revoke-a-role": "revoke-a-role",
+        "Drop user": "drop-user",
+        "drop-user": "drop-user"
+      },
+      "last_seen_record_id": "recvsCXeckT6wm",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-users-sdk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-platform-users",
+      "page": "manage-platform-users",
+      "feishu_doc_token": "XvTLwH1TEiEHdJksnyIcMCixnic",
+      "feishu_aliases": [
+        "XvTLwH1TEiEHdJksnyIcMCixnic"
+      ],
+      "anchors": {
+        "Manage Platform Users": "manage-platform-users",
+        "manage-platform-users": "manage-platform-users",
+        "Organization members": "organization-members",
+        "organization-members": "organization-members",
+        "Invite organization members": "invite-organization-members",
+        "invite-organization-members": "invite-organization-members",
+        "Revoke or resend an invitation": "revoke-or-resend-an-invitation",
+        "revoke-or-resend-an-invitation": "revoke-or-resend-an-invitation",
+        "Edit the roles of organization members": "edit-the-roles-of-organization-members",
+        "edit-the-roles-of-organization-members": "edit-the-roles-of-organization-members",
+        "View organization member details": "view-organization-member-details",
+        "view-organization-member-details": "view-organization-member-details",
+        "Remove organization members": "remove-organization-members",
+        "remove-organization-members": "remove-organization-members",
+        "Leave an organization": "leave-an-organization",
+        "leave-an-organization": "leave-an-organization",
+        "Project users": "project-users",
+        "project-users": "project-users",
+        "Invite project members": "invite-project-members",
+        "invite-project-members": "invite-project-members",
+        "Edit the roles of project members": "edit-the-roles-of-project-members",
+        "edit-the-roles-of-project-members": "edit-the-roles-of-project-members",
+        "Remove project members": "remove-project-members",
+        "remove-project-members": "remove-project-members",
+        "Leave a project": "leave-a-project",
+        "leave-a-project": "leave-a-project"
+      },
+      "last_seen_record_id": "recvsCWYizu2TS",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-platform-users.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/manage-platform-users"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/manage-platform-users"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra",
+      "page": "configure-scim-provisioning-with-microsoft-entra",
+      "feishu_doc_token": "TqR1wKJMni2xCkkwNf4c52eKnKd",
+      "feishu_aliases": [
+        "TqR1wKJMni2xCkkwNf4c52eKnKd"
+      ],
+      "anchors": {
+        "Configure SCIM Provisioning with Microsoft Entra": "configure-scim-provisioning-with-microsoft-entra",
+        "configure-scim-provisioning-with-microsoft-entra": "configure-scim-provisioning-with-microsoft-entra",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Get the SCIM Base URL and API Token in Zilliz Cloud": "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud",
+        "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud": "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud",
+        "Step 2: Create a SCIM app in Microsoft Entra": "step-2-create-a-scim-app-in-microsoft-entra",
+        "step-2-create-a-scim-app-in-microsoft-entra": "step-2-create-a-scim-app-in-microsoft-entra",
+        "Step 3: Configure SCIM provisioning in Microsoft Entra": "step-3-configure-scim-provisioning-in-microsoft-entra",
+        "step-3-configure-scim-provisioning-in-microsoft-entra": "step-3-configure-scim-provisioning-in-microsoft-entra",
+        "Step 4: Provision users and groups from Microsoft Entra": "step-4-provision-users-and-groups-from-microsoft-entra",
+        "step-4-provision-users-and-groups-from-microsoft-entra": "step-4-provision-users-and-groups-from-microsoft-entra",
+        "Step 5: Verify provisioning in Zilliz Cloud": "step-5-verify-provisioning-in-zilliz-cloud",
+        "step-5-verify-provisioning-in-zilliz-cloud": "step-5-verify-provisioning-in-zilliz-cloud",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvs44Cg6HIEG",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-microsoft-entra.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta",
+      "page": "configure-scim-provisioning-with-okta",
+      "feishu_doc_token": "DBrAwCfu3ids0Okxhlbcz12KnPc",
+      "feishu_aliases": [
+        "DBrAwCfu3ids0Okxhlbcz12KnPc"
+      ],
+      "anchors": {
+        "Configure SCIM Provisioning with Okta": "configure-scim-provisioning-with-okta",
+        "configure-scim-provisioning-with-okta": "configure-scim-provisioning-with-okta",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Get the SCIM Base URL and API Token in Zilliz Cloud": "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud",
+        "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud": "step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud",
+        "Step 2: Create a SCIM app in Okta Admin": "step-2-create-a-scim-app-in-okta-admin",
+        "step-2-create-a-scim-app-in-okta-admin": "step-2-create-a-scim-app-in-okta-admin",
+        "Step 3: Configure SCIM provisioning in Okta Admin": "step-3-configure-scim-provisioning-in-okta-admin",
+        "step-3-configure-scim-provisioning-in-okta-admin": "step-3-configure-scim-provisioning-in-okta-admin",
+        "Step 4: Provision users and groups from Okta": "step-4-provision-users-and-groups-from-okta",
+        "step-4-provision-users-and-groups-from-okta": "step-4-provision-users-and-groups-from-okta",
+        "4.1 Assign users or groups to the Okta SCIM app": "41-assign-users-or-groups-to-the-okta-scim-app",
+        "41-assign-users-or-groups-to-the-okta-scim-app": "41-assign-users-or-groups-to-the-okta-scim-app",
+        "4.2 Push groups to Zilliz Cloud": "42-push-groups-to-zilliz-cloud",
+        "42-push-groups-to-zilliz-cloud": "42-push-groups-to-zilliz-cloud",
+        "Step 5: Verify provisioning in Zilliz Cloud": "step-5-verify-provisioning-in-zilliz-cloud",
+        "step-5-verify-provisioning-in-zilliz-cloud": "step-5-verify-provisioning-in-zilliz-cloud",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvs44ibqtfTw",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-okta.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview",
+      "page": "scim-provisioning-overview",
+      "feishu_doc_token": "KhJhw2lOBirGhekK8jbcZkb2nVg",
+      "feishu_aliases": [
+        "KhJhw2lOBirGhekK8jbcZkb2nVg"
+      ],
+      "anchors": {
+        "SCIM Provisioning Overview": "scim-provisioning-overview",
+        "scim-provisioning-overview": "scim-provisioning-overview",
+        "About SCIM provisioning in Zilliz Cloud": "about-scim-provisioning-in-zilliz-cloud",
+        "about-scim-provisioning-in-zilliz-cloud": "about-scim-provisioning-in-zilliz-cloud",
+        "What SCIM syncs from your IdP to Zilliz Cloud": "what-scim-syncs-from-your-idp-to-zilliz-cloud",
+        "what-scim-syncs-from-your-idp-to-zilliz-cloud": "what-scim-syncs-from-your-idp-to-zilliz-cloud",
+        "Supported identity providers": "supported-identity-providers",
+        "supported-identity-providers": "supported-identity-providers"
+      },
+      "last_seen_record_id": "recvs43L1HW6b9",
+      "record": "generated/en/manifests/cloud-pages/guides/scim-provisioning-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups",
+      "page": "view-scim-synced-groups",
+      "feishu_doc_token": "Er7Yw6Qnuiy8CBkDkH3cetOHnDf",
+      "feishu_aliases": [
+        "Er7Yw6Qnuiy8CBkDkH3cetOHnDf"
+      ],
+      "anchors": {
+        "View SCIM-Synced Groups": "view-scim-synced-groups",
+        "view-scim-synced-groups": "view-scim-synced-groups",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "View synced groups": "view-synced-groups",
+        "view-synced-groups": "view-synced-groups"
+      },
+      "last_seen_record_id": "recvs454feGPAG",
+      "record": "generated/en/manifests/cloud-pages/guides/view-scim-synced-groups.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization",
+      "page": "enforce-sso-in-your-organization",
+      "feishu_doc_token": "MvE5wUlFli3gJOk0MkeclZCqnib",
+      "feishu_aliases": [
+        "MvE5wUlFli3gJOk0MkeclZCqnib"
+      ],
+      "anchors": {
+        "Enforce SSO in Your Organization": "enforce-sso-in-your-organization",
+        "enforce-sso-in-your-organization": "enforce-sso-in-your-organization",
+        "Owner exemption": "owner-exemption",
+        "owner-exemption": "owner-exemption",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Enable SSO enforcement": "enable-sso-enforcement",
+        "enable-sso-enforcement": "enable-sso-enforcement",
+        "Disable SSO enforcement": "disable-sso-enforcement",
+        "disable-sso-enforcement": "disable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlVZL9YcR5M",
+      "record": "generated/en/manifests/cloud-pages/guides/enforce-sso-in-your-organization.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/openid-connect",
+      "page": "openid-connect",
+      "feishu_doc_token": "OQ2ZwpH9ki5EZIkwK21cghexnOh",
+      "feishu_aliases": [
+        "OQ2ZwpH9ki5EZIkwK21cghexnOh"
+      ],
+      "anchors": {
+        "Okta (OIDC)": "okta-oidc",
+        "okta-oidc": "okta-oidc",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access SP details in Zilliz Cloud console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "step-1-access-sp-details-in-zilliz-cloud-console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "Step 2: Set up an OIDC app in Okta console": "step-2-set-up-an-oidc-app-in-okta-console",
+        "step-2-set-up-an-oidc-app-in-okta-console": "step-2-set-up-an-oidc-app-in-okta-console",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Assign OIDC app to users": "task-1-assign-oidc-app-to-users",
+        "task-1-assign-oidc-app-to-users": "task-1-assign-oidc-app-to-users",
+        "Task 2: Invite users to your project": "task-2-invite-users-to-your-project",
+        "task-2-invite-users-to-your-project": "task-2-invite-users-to-your-project",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "What role is assigned to users who log in via SSO for the first time?": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "How do users access projects after SSO login?": "how-do-users-access-projects-after-sso-login",
+        "how-do-users-access-projects-after-sso-login": "how-do-users-access-projects-after-sso-login",
+        "What happens if a user already has a Zilliz Cloud account before logging in with SSO?": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvlVZAkCYY3Q",
+      "record": "generated/en/manifests/cloud-pages/guides/openid-connect.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/openid-connect"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/openid-connect"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on",
+      "page": "single-sign-on",
+      "feishu_doc_token": "SXBNw91txiJhL6kq2ARcvYbRntg",
+      "feishu_aliases": [
+        "SXBNw91txiJhL6kq2ARcvYbRntg"
+      ],
+      "anchors": {
+        "Single Sign-on (SSO)": "single-sign-on-sso",
+        "single-sign-on-sso": "single-sign-on-sso"
+      },
+      "last_seen_record_id": "recvlVZy1Zsv8g",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace",
+      "page": "single-sign-on-with-google-workspace",
+      "feishu_doc_token": "OLAEwETZtitiNFkkA9JcE5YZnXf",
+      "feishu_aliases": [
+        "OLAEwETZtitiNFkkA9JcE5YZnXf"
+      ],
+      "anchors": {
+        "Google Workspace (SAML 2.0)": "google-workspace-saml-20",
+        "google-workspace-saml-20": "google-workspace-saml-20",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access SP details in Zilliz Cloud console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "step-1-access-sp-details-in-zilliz-cloud-console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "Step 2: Create a custom SAML app in Google Admin console": "step-2-create-a-custom-saml-app-in-google-admin-console",
+        "step-2-create-a-custom-saml-app-in-google-admin-console": "step-2-create-a-custom-saml-app-in-google-admin-console",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Assign SAML app to users (Google Admin console)": "task-1-assign-saml-app-to-users-google-admin-console",
+        "task-1-assign-saml-app-to-users-google-admin-console": "task-1-assign-saml-app-to-users-google-admin-console",
+        "Task 2: Invite users to your project": "task-2-invite-users-to-your-project",
+        "task-2-invite-users-to-your-project": "task-2-invite-users-to-your-project",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "What role is assigned to users who log in via SSO for the first time?": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "How do users access projects after SSO login?": "how-do-users-access-projects-after-sso-login",
+        "how-do-users-access-projects-after-sso-login": "how-do-users-access-projects-after-sso-login",
+        "What happens if a user already has a Zilliz Cloud account before logging in with SSO?": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvlVZEFLgABN",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-google-workspace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra",
+      "page": "single-sign-on-with-microsoft-entra",
+      "feishu_doc_token": "Qkm3wPF9Titu1MkQ0fgcENs4nZc",
+      "feishu_aliases": [
+        "Qkm3wPF9Titu1MkQ0fgcENs4nZc"
+      ],
+      "anchors": {
+        "Microsoft Entra (SAML 2.0)": "microsoft-entra-saml-20",
+        "microsoft-entra-saml-20": "microsoft-entra-saml-20",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access SP details in Zilliz Cloud console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "step-1-access-sp-details-in-zilliz-cloud-console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "Step 2: Set up an application in Microsoft Entra admin center": "step-2-set-up-an-application-in-microsoft-entra-admin-center",
+        "step-2-set-up-an-application-in-microsoft-entra-admin-center": "step-2-set-up-an-application-in-microsoft-entra-admin-center",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Assign Microsoft Entra application to users": "task-1-assign-microsoft-entra-application-to-users",
+        "task-1-assign-microsoft-entra-application-to-users": "task-1-assign-microsoft-entra-application-to-users",
+        "Task 2: Invite users to your project": "task-2-invite-users-to-your-project",
+        "task-2-invite-users-to-your-project": "task-2-invite-users-to-your-project",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "What role is assigned to users who log in via SSO for the first time?": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "How do users access projects after SSO login?": "how-do-users-access-projects-after-sso-login",
+        "how-do-users-access-projects-after-sso-login": "how-do-users-access-projects-after-sso-login",
+        "What happens if a user already has a Zilliz Cloud account before logging in with SSO?": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvlVZGN2tLnh",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-microsoft-entra.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta",
+      "page": "single-sign-on-with-okta",
+      "feishu_doc_token": "QUC4wfVYTi73ctkMzEec17oVnjh",
+      "feishu_aliases": [
+        "QUC4wfVYTi73ctkMzEec17oVnjh"
+      ],
+      "anchors": {
+        "Okta (SAML 2.0)": "okta-saml-20",
+        "okta-saml-20": "okta-saml-20",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access SP details in Zilliz Cloud console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "step-1-access-sp-details-in-zilliz-cloud-console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "Step 2: Create a SAML app in Okta Admin Console": "step-2-create-a-saml-app-in-okta-admin-console",
+        "step-2-create-a-saml-app-in-okta-admin-console": "step-2-create-a-saml-app-in-okta-admin-console",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Assign SAML app to users": "task-1-assign-saml-app-to-users",
+        "task-1-assign-saml-app-to-users": "task-1-assign-saml-app-to-users",
+        "Task 2: Invite users to your project": "task-2-invite-users-to-your-project",
+        "task-2-invite-users-to-your-project": "task-2-invite-users-to-your-project",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "What role is assigned to users who log in via SSO for the first time?": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "How do users access projects after SSO login?": "how-do-users-access-projects-after-sso-login",
+        "how-do-users-access-projects-after-sso-login": "how-do-users-access-projects-after-sso-login",
+        "What happens if a user already has a Zilliz Cloud account before logging in with SSO?": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvlVZCHye36S",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-okta.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp",
+      "page": "single-sign-on-with-other-idp",
+      "feishu_doc_token": "WDOJwtKkAijW4gkUpQhcAL0Rn1d",
+      "feishu_aliases": [
+        "WDOJwtKkAijW4gkUpQhcAL0Rn1d"
+      ],
+      "anchors": {
+        "Other IdP (SAML 2.0)": "other-idp-saml-20",
+        "other-idp-saml-20": "other-idp-saml-20",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access service provider details in Zilliz Cloud console": "step-1-access-service-provider-details-in-zilliz-cloud-console",
+        "step-1-access-service-provider-details-in-zilliz-cloud-console": "step-1-access-service-provider-details-in-zilliz-cloud-console",
+        "Step 2: Create a SAML app in your IdP console": "step-2-create-a-saml-app-in-your-idp-console",
+        "step-2-create-a-saml-app-in-your-idp-console": "step-2-create-a-saml-app-in-your-idp-console",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Assign SAML app to users in your IdP": "task-1-assign-saml-app-to-users-in-your-idp",
+        "task-1-assign-saml-app-to-users-in-your-idp": "task-1-assign-saml-app-to-users-in-your-idp",
+        "Task 2: Invite users to your project": "task-2-invite-users-to-your-project",
+        "task-2-invite-users-to-your-project": "task-2-invite-users-to-your-project",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "What role is assigned to users who log in via SSO for the first time?": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time": "what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time",
+        "How do users access projects after SSO login?": "how-do-users-access-projects-after-sso-login",
+        "how-do-users-access-projects-after-sso-login": "how-do-users-access-projects-after-sso-login",
+        "What happens if a user already has a Zilliz Cloud account before logging in with SSO?": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso": "what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvlVZIvULAED",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-other-idp.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one",
+      "page": "single-sign-on-with-ping-one",
+      "feishu_doc_token": "KIPiw0RqSieKkjkACwGcvgfLnSe",
+      "feishu_aliases": [
+        "KIPiw0RqSieKkjkACwGcvgfLnSe"
+      ],
+      "anchors": {
+        "PingOne (SAML 2.0)": "pingone-saml-20",
+        "pingone-saml-20": "pingone-saml-20",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configuration steps": "configuration-steps",
+        "configuration-steps": "configuration-steps",
+        "Step 1: Access SP details in Zilliz Cloud console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "step-1-access-sp-details-in-zilliz-cloud-console": "step-1-access-sp-details-in-zilliz-cloud-console",
+        "Step 2: Create a SAML app in PingOne": "step-2-create-a-saml-app-in-pingone",
+        "step-2-create-a-saml-app-in-pingone": "step-2-create-a-saml-app-in-pingone",
+        "Step 3: Configure IdP settings in Zilliz Cloud console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "step-3-configure-idp-settings-in-zilliz-cloud-console": "step-3-configure-idp-settings-in-zilliz-cloud-console",
+        "Post-configuration tasks": "post-configuration-tasks",
+        "post-configuration-tasks": "post-configuration-tasks",
+        "Task 1: Configure user access in PingOne": "task-1-configure-user-access-in-pingone",
+        "task-1-configure-user-access-in-pingone": "task-1-configure-user-access-in-pingone",
+        "Task 2: Test SSO and grant project access": "task-2-test-sso-and-grant-project-access",
+        "task-2-test-sso-and-grant-project-access": "task-2-test-sso-and-grant-project-access",
+        "Task 3: (Optional) Enable SSO enforcement": "task-3-optional-enable-sso-enforcement",
+        "task-3-optional-enable-sso-enforcement": "task-3-optional-enable-sso-enforcement",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Why does importing the metadata URL fail?": "why-does-importing-the-metadata-url-fail",
+        "why-does-importing-the-metadata-url-fail": "why-does-importing-the-metadata-url-fail",
+        "What should I check if a user cannot sign in?": "what-should-i-check-if-a-user-cannot-sign-in",
+        "what-should-i-check-if-a-user-cannot-sign-in": "what-should-i-check-if-a-user-cannot-sign-in",
+        "Why can a user sign in but not access a project?": "why-can-a-user-sign-in-but-not-access-a-project",
+        "why-can-a-user-sign-in-but-not-access-a-project": "why-can-a-user-sign-in-but-not-access-a-project",
+        "What happens if the user already has a Zilliz Cloud account?": "what-happens-if-the-user-already-has-a-zilliz-cloud-account",
+        "what-happens-if-the-user-already-has-a-zilliz-cloud-account": "what-happens-if-the-user-already-has-a-zilliz-cloud-account",
+        "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
+        "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
+      },
+      "last_seen_record_id": "recvvrT0u0GSJy",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-ping-one.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
+      "page": "setup-console-ip-allowlist",
+      "feishu_doc_token": "E1BCwXVouiDrtpkWp5ecvdXHnAb",
+      "feishu_aliases": [
+        "E1BCwXVouiDrtpkWp5ecvdXHnAb"
+      ],
+      "anchors": {
+        "Set Up Console IP Allowlist": "set-up-console-ip-allowlist",
+        "set-up-console-ip-allowlist": "set-up-console-ip-allowlist",
+        "Limits": "limits",
+        "limits": "limits",
+        "Add IP address": "add-ip-address",
+        "add-ip-address": "add-ip-address",
+        "View IP address": "view-ip-address",
+        "view-ip-address": "view-ip-address",
+        "Delete IP address": "delete-ip-address",
+        "delete-ip-address": "delete-ip-address",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlW0h717mnD",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-console-ip-allowlist.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/ip-allowlists/setup-console-ip-allowlist"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/ip-allowlists/setup-console-ip-allowlist"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
+      "page": "setup-whitelist",
+      "feishu_doc_token": "FnS1wY0iuia4qgkMycVclZyHnOf",
+      "feishu_aliases": [
+        "FnS1wY0iuia4qgkMycVclZyHnOf"
+      ],
+      "anchors": {
+        "Set up Cluster IP Allowlist": "set-up-cluster-ip-allowlist",
+        "set-up-cluster-ip-allowlist": "set-up-cluster-ip-allowlist",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics"
+      },
+      "last_seen_record_id": "recvlW0nCs5nX6",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-whitelist.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/ip-allowlists/setup-whitelist"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/limits/api-comparison",
+      "page": "api-comparison",
+      "feishu_doc_token": "DAk8w3GCJiuUTTkms6IcMtnAnMf",
+      "feishu_aliases": [
+        "DAk8w3GCJiuUTTkms6IcMtnAnMf"
+      ],
+      "anchors": {
+        "API Availability": "api-availability",
+        "api-availability": "api-availability",
+        "Scenario-specific privileges": "scenario-specific-privileges",
+        "scenario-specific-privileges": "scenario-specific-privileges"
+      },
+      "last_seen_record_id": "recvlW2PXMDhRo",
+      "record": "generated/en/manifests/cloud-pages/guides/api-comparison.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/limits/api-comparison"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/limits/api-comparison"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/limits/limits",
+      "page": "limits",
+      "feishu_doc_token": "PuxkwMWvbiHxvTkHsVkcMZP9n5f",
+      "feishu_aliases": [
+        "PuxkwMWvbiHxvTkHsVkcMZP9n5f"
+      ],
+      "anchors": {
+        "Zilliz Cloud Limits": "zilliz-cloud-limits",
+        "zilliz-cloud-limits": "zilliz-cloud-limits",
+        "Organizations & Projects": "organizations-and-projects",
+        "organizations-and-projects": "organizations-and-projects",
+        "Users & Roles": "users-and-roles",
+        "users-and-roles": "users-and-roles",
+        "Service Accounts": "service-accounts",
+        "service-accounts": "service-accounts",
+        "API Keys": "api-keys",
+        "api-keys": "api-keys",
+        "Console IP Allowlist": "console-ip-allowlist",
+        "console-ip-allowlist": "console-ip-allowlist",
+        "Volumes": "volumes",
+        "volumes": "volumes",
+        "Clusters": "clusters",
+        "clusters": "clusters",
+        "Number of clusters": "number-of-clusters",
+        "number-of-clusters": "number-of-clusters",
+        "CUs": "cus",
+        "cus": "cus",
+        "vCUs": "vcus",
+        "vcus": "vcus",
+        "Capacity": "capacity",
+        "capacity": "capacity",
+        "Replicas": "replicas",
+        "replicas": "replicas",
+        "Databases": "databases",
+        "databases": "databases",
+        "Collections": "collections",
+        "collections": "collections",
+        "Fields": "fields",
+        "fields": "fields",
+        "Dimensions": "dimensions",
+        "dimensions": "dimensions",
+        "Shards": "shards",
+        "shards": "shards",
+        "Rate limit": "rate-limit",
+        "rate-limit": "rate-limit",
+        "Partitions": "partitions",
+        "partitions": "partitions",
+        "Operations": "operations",
+        "operations": "operations",
+        "Insert and Upsert": "insert-and-upsert",
+        "insert-and-upsert": "insert-and-upsert",
+        "Index": "index",
+        "index": "index",
+        "Flush": "flush",
+        "flush": "flush",
+        "Load": "load",
+        "load": "load",
+        "Search": "search",
+        "search": "search",
+        "Query": "query",
+        "query": "query",
+        "Delete": "delete",
+        "delete": "delete",
+        "Drop": "drop",
+        "drop": "drop",
+        "Data import": "data-import",
+        "data-import": "data-import",
+        "Backup on Console": "backup-on-console",
+        "backup-on-console": "backup-on-console",
+        "Restore on Console": "restore-on-console",
+        "restore-on-console": "restore-on-console",
+        "IP Access List": "ip-access-list",
+        "ip-access-list": "ip-access-list",
+        "Migration": "migration",
+        "migration": "migration",
+        "Private Endpoints": "private-endpoints",
+        "private-endpoints": "private-endpoints"
+      },
+      "last_seen_record_id": "recvlW2LRPor2A",
+      "record": "generated/en/manifests/cloud-pages/guides/limits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/limits/limits"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/limits/limits"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
       "page": "manage-notification-channels",
       "feishu_doc_token": "ARpTwYXlIi7ZLtkEHx5ciUK6nuc",
@@ -4823,6 +6952,570 @@
       ]
     },
     {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
+      "page": "migrate-between-clusters",
+      "feishu_doc_token": "CEJrwt9sYizQgtkPlBBcJXvRnff",
+      "feishu_aliases": [
+        "CEJrwt9sYizQgtkPlBBcJXvRnff"
+      ],
+      "anchors": {
+        "Zilliz to Zilliz Migrations": "zilliz-to-zilliz-migrations",
+        "zilliz-to-zilliz-migrations": "zilliz-to-zilliz-migrations"
+      },
+      "last_seen_record_id": "recvm110fDjU6D",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-between-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
+      "page": "offline-migration",
+      "feishu_doc_token": "MTqjwwUKhiyns4kGV7Lc7PRlnwb",
+      "feishu_aliases": [
+        "MTqjwwUKhiyns4kGV7Lc7PRlnwb"
+      ],
+      "anchors": {
+        "Offline Migration": "offline-migration",
+        "offline-migration": "offline-migration",
+        "Migration capabilities": "migration-capabilities",
+        "migration-capabilities": "migration-capabilities",
+        "Cluster compatibility": "cluster-compatibility",
+        "cluster-compatibility": "cluster-compatibility",
+        "Migration scope options": "migration-scope-options",
+        "migration-scope-options": "migration-scope-options",
+        "Direct data transfer": "direct-data-transfer",
+        "direct-data-transfer": "direct-data-transfer",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "General requirements": "general-requirements",
+        "general-requirements": "general-requirements",
+        "Cross-project or organization migration requirements": "cross-project-or-organization-migration-requirements",
+        "cross-project-or-organization-migration-requirements": "cross-project-or-organization-migration-requirements",
+        "Plan the cutover": "plan-the-cutover",
+        "plan-the-cutover": "plan-the-cutover",
+        "Getting started": "getting-started",
+        "getting-started": "getting-started"
+      },
+      "last_seen_record_id": "recvm10dPTS5Uw",
+      "record": "generated/en/manifests/cloud-pages/guides/offline-migration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-between-clusters/offline-migration"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/migrations/migrate-between-clusters/offline-migration"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration",
+      "page": "zero-downtime-migration",
+      "feishu_doc_token": "XDoSwZodyigAEVkjkWfc9nsfnCg",
+      "feishu_aliases": [
+        "XDoSwZodyigAEVkjkWfc9nsfnCg"
+      ],
+      "anchors": {
+        "Zero Downtime Migration": "zero-downtime-migration",
+        "zero-downtime-migration": "zero-downtime-migration",
+        "Migration capabilities": "migration-capabilities",
+        "migration-capabilities": "migration-capabilities",
+        "Cluster compatibility": "cluster-compatibility",
+        "cluster-compatibility": "cluster-compatibility",
+        "Migration scope options": "migration-scope-options",
+        "migration-scope-options": "migration-scope-options",
+        "Direct data transfer": "direct-data-transfer",
+        "direct-data-transfer": "direct-data-transfer",
+        "Limits": "limits",
+        "limits": "limits",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "General requirements": "general-requirements",
+        "general-requirements": "general-requirements",
+        "Authentication and AutoID requirements": "authentication-and-autoid-requirements",
+        "authentication-and-autoid-requirements": "authentication-and-autoid-requirements",
+        "Getting started": "getting-started",
+        "getting-started": "getting-started",
+        "Phase 1: Initialize": "phase-1-initialize",
+        "phase-1-initialize": "phase-1-initialize",
+        "Phase 2: Monitor": "phase-2-monitor",
+        "phase-2-monitor": "phase-2-monitor",
+        "Phase 3: Switch": "phase-3-switch",
+        "phase-3-switch": "phase-3-switch",
+        "Cancel a migration": "cancel-a-migration",
+        "cancel-a-migration": "cancel-a-migration"
+      },
+      "last_seen_record_id": "recvxZ1O6mrDil",
+      "record": "generated/en/manifests/cloud-pages/guides/zero-downtime-migration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
+      "page": "external-migration-basics",
+      "feishu_doc_token": "WZe4w7lNji6RVHkR5alcrTw8nQ2",
+      "feishu_aliases": [
+        "WZe4w7lNji6RVHkR5alcrTw8nQ2"
+      ],
+      "anchors": {
+        "External Migration Basics": "external-migration-basics",
+        "external-migration-basics": "external-migration-basics",
+        "Supported data sources": "supported-data-sources",
+        "supported-data-sources": "supported-data-sources",
+        "Core capabilities": "core-capabilities",
+        "core-capabilities": "core-capabilities",
+        "Migration process": "migration-process",
+        "migration-process": "migration-process",
+        "Phase 1: Connect & configure": "phase-1-connect-and-configure",
+        "phase-1-connect-and-configure": "phase-1-connect-and-configure",
+        "Phase 2: Review & configure": "phase-2-review-and-configure",
+        "phase-2-review-and-configure": "phase-2-review-and-configure",
+        "Schema mapping": "schema-mapping",
+        "schema-mapping": "schema-mapping",
+        "Shard setting": "shard-setting",
+        "shard-setting": "shard-setting",
+        "Index settings": "index-settings",
+        "index-settings": "index-settings",
+        "Phase 3: Migrate & verify": "phase-3-migrate-and-verify",
+        "phase-3-migrate-and-verify": "phase-3-migrate-and-verify",
+        "Post-migration": "post-migration",
+        "post-migration": "post-migration",
+        "Limitations": "limitations",
+        "limitations": "limitations",
+        "Getting started": "getting-started",
+        "getting-started": "getting-started",
+        "Access migration portal": "access-migration-portal",
+        "access-migration-portal": "access-migration-portal",
+        "Configure Full Text Search for text data": "configure-full-text-search-for-text-data",
+        "configure-full-text-search-for-text-data": "configure-full-text-search-for-text-data",
+        "Platform-specific migration guides": "platform-specific-migration-guides",
+        "platform-specific-migration-guides": "platform-specific-migration-guides"
+      },
+      "last_seen_record_id": "recvlVWtAOvPUk",
+      "record": "generated/en/manifests/cloud-pages/guides/external-migration-basics.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma",
+      "page": "migrate-from-chroma",
+      "feishu_doc_token": "JaTxw9EtHivMv9kMSAnckG0vn1b",
+      "feishu_aliases": [
+        "JaTxw9EtHivMv9kMSAnckG0vn1b"
+      ],
+      "anchors": {
+        "Migrate from Chroma to Zilliz Cloud": "migrate-from-chroma-to-zilliz-cloud",
+        "migrate-from-chroma-to-zilliz-cloud": "migrate-from-chroma-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Chroma requirements": "chroma-requirements",
+        "chroma-requirements": "chroma-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "Metadata field conversion": "metadata-field-conversion",
+        "metadata-field-conversion": "metadata-field-conversion",
+        "Chroma-specific handling rules": "chroma-specific-handling-rules",
+        "chroma-specific-handling-rules": "chroma-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules",
+        "Embeddings and distance metrics": "embeddings-and-distance-metrics",
+        "embeddings-and-distance-metrics": "embeddings-and-distance-metrics"
+      },
+      "last_seen_record_id": "reczz28SlxSSioWU",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-chroma.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
+      "page": "migrate-from-elasticsearch",
+      "feishu_doc_token": "Y8nwwbi0KiwtVZkMaSQcsPcwnkf",
+      "feishu_aliases": [
+        "Y8nwwbi0KiwtVZkMaSQcsPcwnkf"
+      ],
+      "anchors": {
+        "Migrate from Elasticsearch to Zilliz Cloud": "migrate-from-elasticsearch-to-zilliz-cloud",
+        "migrate-from-elasticsearch-to-zilliz-cloud": "migrate-from-elasticsearch-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Elasticsearch requirements": "elasticsearch-requirements",
+        "elasticsearch-requirements": "elasticsearch-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "Elasticsearch-specific handling rules": "elasticsearch-specific-handling-rules",
+        "elasticsearch-specific-handling-rules": "elasticsearch-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules",
+        "Migration considerations": "migration-considerations",
+        "migration-considerations": "migration-considerations"
+      },
+      "last_seen_record_id": "recvlVXnUqnsA5",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-elasticsearch.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
+      "page": "migrate-from-opensearch",
+      "feishu_doc_token": "VFMLwxpsniVGKYkE3DecmpQ2nrg",
+      "feishu_aliases": [
+        "VFMLwxpsniVGKYkE3DecmpQ2nrg"
+      ],
+      "anchors": {
+        "Migrate from OpenSearch to Zilliz Cloud": "migrate-from-opensearch-to-zilliz-cloud",
+        "migrate-from-opensearch-to-zilliz-cloud": "migrate-from-opensearch-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "OpenSearch requirements": "opensearch-requirements",
+        "opensearch-requirements": "opensearch-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "OpenSearch-specific handling rules": "opensearch-specific-handling-rules",
+        "opensearch-specific-handling-rules": "opensearch-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules",
+        "Migration considerations": "migration-considerations",
+        "migration-considerations": "migration-considerations"
+      },
+      "last_seen_record_id": "recvlVXvwf4TrN",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-opensearch.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
+      "page": "migrate-from-pgvector",
+      "feishu_doc_token": "CiVHwbwPwipX5SkFkqVcLpESnfe",
+      "feishu_aliases": [
+        "CiVHwbwPwipX5SkFkqVcLpESnfe"
+      ],
+      "anchors": {
+        "Migrate from PostgreSQL to Zilliz Cloud": "migrate-from-postgresql-to-zilliz-cloud",
+        "migrate-from-postgresql-to-zilliz-cloud": "migrate-from-postgresql-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "PostgreSQL requirements": "postgresql-requirements",
+        "postgresql-requirements": "postgresql-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "PostgreSQL-specific handling rules": "postgresql-specific-handling-rules",
+        "postgresql-specific-handling-rules": "postgresql-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules",
+        "Migration considerations": "migration-considerations",
+        "migration-considerations": "migration-considerations"
+      },
+      "last_seen_record_id": "recvlVXrKgEFx2",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pgvector.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone",
+      "page": "migrate-from-pinecone",
+      "feishu_doc_token": "R33EwQchxiO3HKk4vPnce6vkntc",
+      "feishu_aliases": [
+        "R33EwQchxiO3HKk4vPnce6vkntc"
+      ],
+      "anchors": {
+        "Migrate from Pinecone to Zilliz Cloud": "migrate-from-pinecone-to-zilliz-cloud",
+        "migrate-from-pinecone-to-zilliz-cloud": "migrate-from-pinecone-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Pinecone requirements": "pinecone-requirements",
+        "pinecone-requirements": "pinecone-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "Metadata field conversion": "metadata-field-conversion",
+        "metadata-field-conversion": "metadata-field-conversion",
+        "Pinecone-specific handling rules": "pinecone-specific-handling-rules",
+        "pinecone-specific-handling-rules": "pinecone-specific-handling-rules",
+        "Namespace processing": "namespace-processing",
+        "namespace-processing": "namespace-processing",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules"
+      },
+      "last_seen_record_id": "recvlVXk6Nl4BS",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pinecone.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
+      "page": "migrate-from-qdrant",
+      "feishu_doc_token": "LqMIw1DXyiHUjAk9TEAcqHp6nDd",
+      "feishu_aliases": [
+        "LqMIw1DXyiHUjAk9TEAcqHp6nDd"
+      ],
+      "anchors": {
+        "Migrate from Qdrant to Zilliz Cloud": "migrate-from-qdrant-to-zilliz-cloud",
+        "migrate-from-qdrant-to-zilliz-cloud": "migrate-from-qdrant-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Qdrant requirements": "qdrant-requirements",
+        "qdrant-requirements": "qdrant-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "Payload field conversion": "payload-field-conversion",
+        "payload-field-conversion": "payload-field-conversion",
+        "Array type support": "array-type-support",
+        "array-type-support": "array-type-support",
+        "Qdrant-specific handling rules": "qdrant-specific-handling-rules",
+        "qdrant-specific-handling-rules": "qdrant-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules"
+      },
+      "last_seen_record_id": "recvlVXman137y",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-qdrant.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
+      "page": "migrate-from-tencent-cloud",
+      "feishu_doc_token": "SwgXwdHG6iqpbUknXrHcOPd7nRe",
+      "feishu_aliases": [
+        "SwgXwdHG6iqpbUknXrHcOPd7nRe"
+      ],
+      "anchors": {
+        "Migrate from Tencent Cloud to Zilliz Cloud": "migrate-from-tencent-cloud-to-zilliz-cloud",
+        "migrate-from-tencent-cloud-to-zilliz-cloud": "migrate-from-tencent-cloud-to-zilliz-cloud",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Tencent Cloud VectorDB requirements": "tencent-cloud-vectordb-requirements",
+        "tencent-cloud-vectordb-requirements": "tencent-cloud-vectordb-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Data type mapping": "data-type-mapping",
+        "data-type-mapping": "data-type-mapping",
+        "JSON field conversion": "json-field-conversion",
+        "json-field-conversion": "json-field-conversion",
+        "Tencent Cloud VectorDB-specific handling rules": "tencent-cloud-vectordb-specific-handling-rules",
+        "tencent-cloud-vectordb-specific-handling-rules": "tencent-cloud-vectordb-specific-handling-rules",
+        "Collection naming rules": "collection-naming-rules",
+        "collection-naming-rules": "collection-naming-rules"
+      },
+      "last_seen_record_id": "recvlVXtLt0snn",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-tencent-cloud.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
+      "page": "zilliz-cloud-ips",
+      "feishu_doc_token": "KfgvwJKPDi8uDekl2aHcPOvgnSb",
+      "feishu_aliases": [
+        "KfgvwJKPDi8uDekl2aHcPOvgnSb"
+      ],
+      "anchors": {
+        "Zilliz Cloud IPs": "zilliz-cloud-ips",
+        "zilliz-cloud-ips": "zilliz-cloud-ips",
+        "Zilliz Cloud service IP addresses": "zilliz-cloud-service-ip-addresses",
+        "zilliz-cloud-service-ip-addresses": "zilliz-cloud-service-ip-addresses",
+        "Target cluster region IP addresses": "target-cluster-region-ip-addresses",
+        "target-cluster-region-ip-addresses": "target-cluster-region-ip-addresses",
+        "AWS": "aws",
+        "aws": "aws",
+        "GCP": "gcp",
+        "gcp": "gcp",
+        "Azure": "azure",
+        "azure": "azure"
+      },
+      "last_seen_record_id": "recvlVXBVpkIcX",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-cloud-ips.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
+      "page": "migrate-from-milvus",
+      "feishu_doc_token": "TDkbwhwMyi7bPykZAoUc5PFfnIb",
+      "feishu_aliases": [
+        "TDkbwhwMyi7bPykZAoUc5PFfnIb"
+      ],
+      "anchors": {
+        "Migrate from Milvus to Zilliz Cloud": "migrate-from-milvus-to-zilliz-cloud",
+        "migrate-from-milvus-to-zilliz-cloud": "migrate-from-milvus-to-zilliz-cloud"
+      },
+      "last_seen_record_id": "recvlVWmEweOTS",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-milvus.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
+      "page": "via-backup-files",
+      "feishu_doc_token": "IO4fwm5fJiroaoktKeIcbdkDnRb",
+      "feishu_aliases": [
+        "IO4fwm5fJiroaoktKeIcbdkDnRb"
+      ],
+      "anchors": {
+        "Migrate from Milvus to Zilliz Cloud Via Backup Files": "migrate-from-milvus-to-zilliz-cloud-via-backup-files",
+        "migrate-from-milvus-to-zilliz-cloud-via-backup-files": "migrate-from-milvus-to-zilliz-cloud-via-backup-files",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Prepare backup files for migration": "prepare-backup-files-for-migration",
+        "prepare-backup-files-for-migration": "prepare-backup-files-for-migration",
+        "Migrate data to Zilliz Cloud": "migrate-data-to-zilliz-cloud",
+        "migrate-data-to-zilliz-cloud": "migrate-data-to-zilliz-cloud",
+        "Monitor the migration process": "monitor-the-migration-process",
+        "monitor-the-migration-process": "monitor-the-migration-process",
+        "Post-migration": "post-migration",
+        "post-migration": "post-migration",
+        "Cancel migration job": "cancel-migration-job",
+        "cancel-migration-job": "cancel-migration-job",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvm10eCrSmx8",
+      "record": "generated/en/manifests/cloud-pages/guides/via-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-milvus/via-backup-files"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/migrations/migrate-from-milvus/via-backup-files"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
+      "page": "via-endpoint",
+      "feishu_doc_token": "PlX3wo82Di6oWVkg2ercRWCUnvV",
+      "feishu_aliases": [
+        "PlX3wo82Di6oWVkg2ercRWCUnvV"
+      ],
+      "anchors": {
+        "Migrate from Milvus to Zilliz Cloud Via Endpoint": "migrate-from-milvus-to-zilliz-cloud-via-endpoint",
+        "migrate-from-milvus-to-zilliz-cloud-via-endpoint": "migrate-from-milvus-to-zilliz-cloud-via-endpoint",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Milvus requirements": "milvus-requirements",
+        "milvus-requirements": "milvus-requirements",
+        "Zilliz Cloud requirements": "zilliz-cloud-requirements",
+        "zilliz-cloud-requirements": "zilliz-cloud-requirements",
+        "Getting started": "getting-started",
+        "getting-started": "getting-started",
+        "Index settings": "index-settings",
+        "index-settings": "index-settings",
+        "Monitor the migration process": "monitor-the-migration-process",
+        "monitor-the-migration-process": "monitor-the-migration-process",
+        "Post-migration": "post-migration",
+        "post-migration": "post-migration",
+        "Cancel migration job": "cancel-migration-job",
+        "cancel-migration-job": "cancel-migration-job"
+      },
+      "last_seen_record_id": "recvm10edNRApC",
+      "record": "generated/en/manifests/cloud-pages/guides/via-endpoint.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-milvus/via-endpoint"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
+      "page": "via-stage",
+      "feishu_doc_token": "IxO5wZ1meiYrTckUPkQca9JOnbS",
+      "feishu_aliases": [
+        "IxO5wZ1meiYrTckUPkQca9JOnbS"
+      ],
+      "anchors": {
+        "Migrate from Milvus to Zilliz Cloud Via Backup Tool": "migrate-from-milvus-to-zilliz-cloud-via-backup-tool",
+        "migrate-from-milvus-to-zilliz-cloud-via-backup-tool": "migrate-from-milvus-to-zilliz-cloud-via-backup-tool",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Monitor the migration process": "monitor-the-migration-process",
+        "monitor-the-migration-process": "monitor-the-migration-process",
+        "Post-migration": "post-migration",
+        "post-migration": "post-migration",
+        "Cancel migration job": "cancel-migration-job",
+        "cancel-migration-job": "cancel-migration-job"
+      },
+      "last_seen_record_id": "recvm10eKnXUKF",
+      "record": "generated/en/manifests/cloud-pages/guides/via-stage.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/migrations/migrate-from-milvus/via-stage"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/organizations/organization-settings",
       "page": "organization-settings",
       "feishu_doc_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
@@ -4883,6 +7576,146 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/organizations/use-recycle-bin"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
+      "page": "setup-a-private-link-aws",
+      "feishu_doc_token": "GBY6wbUmwi9lLjkXSuKccODgnne",
+      "feishu_aliases": [
+        "GBY6wbUmwi9lLjkXSuKccODgnne"
+      ],
+      "anchors": {
+        "Set up a PrivateLink (AWS)": "set-up-a-privatelink-aws",
+        "set-up-a-privatelink-aws": "set-up-a-privatelink-aws",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create private endpoint": "create-private-endpoint",
+        "create-private-endpoint": "create-private-endpoint",
+        "Step 1: Select a cloud provider and region": "step-1-select-a-cloud-provider-and-region",
+        "step-1-select-a-cloud-provider-and-region": "step-1-select-a-cloud-provider-and-region",
+        "Step 2: Create an Endpoint": "step-2-create-an-endpoint",
+        "step-2-create-an-endpoint": "step-2-create-an-endpoint",
+        "Step 3: Authorize your endpoint": "step-3-authorize-your-endpoint",
+        "step-3-authorize-your-endpoint": "step-3-authorize-your-endpoint",
+        "Obtain a private link": "obtain-a-private-link",
+        "obtain-a-private-link": "obtain-a-private-link",
+        "Set up a DNS record": "set-up-a-dns-record",
+        "set-up-a-dns-record": "set-up-a-dns-record",
+        "Manage internet access to your clusters": "manage-internet-access-to-your-clusters",
+        "manage-internet-access-to-your-clusters": "manage-internet-access-to-your-clusters",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Why does it always report a timeout when connecting to the private link on AWS?": "why-does-it-always-report-a-timeout-when-connecting-to-the-private-link-on-aws",
+        "why-does-it-always-report-a-timeout-when-connecting-to-the-private-link-on-aws": "why-does-it-always-report-a-timeout-when-connecting-to-the-private-link-on-aws",
+        "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
+        "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
+      },
+      "last_seen_record_id": "recvlW0qbWwYt7",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-aws.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/private-endpoint/setup-a-private-link-aws"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-azure",
+      "page": "setup-a-private-link-azure",
+      "feishu_doc_token": "W2fZwrrhVibvpGkd0MbcQGJQnib",
+      "feishu_aliases": [
+        "W2fZwrrhVibvpGkd0MbcQGJQnib"
+      ],
+      "anchors": {
+        "Set up a Private Link (Azure)": "set-up-a-private-link-azure",
+        "set-up-a-private-link-azure": "set-up-a-private-link-azure",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create private endpoint": "create-private-endpoint",
+        "create-private-endpoint": "create-private-endpoint",
+        "Step 1: Select a cloud provider and region": "step-1-select-a-cloud-provider-and-region",
+        "step-1-select-a-cloud-provider-and-region": "step-1-select-a-cloud-provider-and-region",
+        "Step 2: Establish an endpoint service": "step-2-establish-an-endpoint-service",
+        "step-2-establish-an-endpoint-service": "step-2-establish-an-endpoint-service",
+        "Step 3: Create an endpoint": "step-3-create-an-endpoint",
+        "step-3-create-an-endpoint": "step-3-create-an-endpoint",
+        "Step 4: Authorize your endpoint": "step-4-authorize-your-endpoint",
+        "step-4-authorize-your-endpoint": "step-4-authorize-your-endpoint",
+        "Obtain a private link": "obtain-a-private-link",
+        "obtain-a-private-link": "obtain-a-private-link",
+        "Set up DNS": "set-up-dns",
+        "set-up-dns": "set-up-dns",
+        "Step 1: Create a Private DNS Zone on the Azure portal": "step-1-create-a-private-dns-zone-on-the-azure-portal",
+        "step-1-create-a-private-dns-zone-on-the-azure-portal": "step-1-create-a-private-dns-zone-on-the-azure-portal",
+        "Step 2: Link the Private DNS Zone to your virtual network.": "step-2-link-the-private-dns-zone-to-your-virtual-network",
+        "step-2-link-the-private-dns-zone-to-your-virtual-network": "step-2-link-the-private-dns-zone-to-your-virtual-network",
+        "Manage internet access to your clusters": "manage-internet-access-to-your-clusters",
+        "manage-internet-access-to-your-clusters": "manage-internet-access-to-your-clusters",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
+        "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
+      },
+      "last_seen_record_id": "recvlW0w6UGmh5",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-azure.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/private-endpoint/setup-a-private-link-azure"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-gcp",
+      "page": "setup-a-private-link-gcp",
+      "feishu_doc_token": "IojuwADAwiRK0hkl4pgcvC2QnQd",
+      "feishu_aliases": [
+        "IojuwADAwiRK0hkl4pgcvC2QnQd"
+      ],
+      "anchors": {
+        "Set up a Private Service Connect (GCP)": "set-up-a-private-service-connect-gcp",
+        "set-up-a-private-service-connect-gcp": "set-up-a-private-service-connect-gcp",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create private endpoint": "create-private-endpoint",
+        "create-private-endpoint": "create-private-endpoint",
+        "Select a cloud provider and region": "select-a-cloud-provider-and-region",
+        "select-a-cloud-provider-and-region": "select-a-cloud-provider-and-region",
+        "Create an endpoint": "create-an-endpoint",
+        "create-an-endpoint": "create-an-endpoint",
+        "Via UI console": "via-ui-console",
+        "via-ui-console": "via-ui-console",
+        "Via CLI": "via-cli",
+        "via-cli": "via-cli",
+        "Authorize your endpoint": "authorize-your-endpoint",
+        "authorize-your-endpoint": "authorize-your-endpoint",
+        "Obtain a private link": "obtain-a-private-link",
+        "obtain-a-private-link": "obtain-a-private-link",
+        "Set up firewall rules and a DNS record": "set-up-firewall-rules-and-a-dns-record",
+        "set-up-firewall-rules-and-a-dns-record": "set-up-firewall-rules-and-a-dns-record",
+        "Create firewall rules": "create-firewall-rules",
+        "create-firewall-rules": "create-firewall-rules",
+        "Create a hosted zone using Cloud DNS": "create-a-hosted-zone-using-cloud-dns",
+        "create-a-hosted-zone-using-cloud-dns": "create-a-hosted-zone-using-cloud-dns",
+        "Create a record in the hosted zone": "create-a-record-in-the-hosted-zone",
+        "create-a-record-in-the-hosted-zone": "create-a-record-in-the-hosted-zone",
+        "Manage internet access to your clusters": "manage-internet-access-to-your-clusters",
+        "manage-internet-access-to-your-clusters": "manage-internet-access-to-your-clusters",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Why does it always report Name or service not known when I ping the private link on GCP?": "why-does-it-always-report-name-or-service-not-known-when-i-ping-the-private-link-on-gcp",
+        "why-does-it-always-report-name-or-service-not-known-when-i-ping-the-private-link-on-gcp": "why-does-it-always-report-name-or-service-not-known-when-i-ping-the-private-link-on-gcp",
+        "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
+        "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
+      },
+      "last_seen_record_id": "recvlW0tzzRPIz",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/private-endpoint/setup-a-private-link-gcp"
         }
       ]
     },
@@ -4961,6 +7794,82 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/projects/manage-projects"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/slow-logs/configure-slow-logs",
+      "page": "configure-slow-logs",
+      "feishu_doc_token": "QoEpwKGbEirQl1kh3W3c0zdinAd",
+      "feishu_aliases": [
+        "QoEpwKGbEirQl1kh3W3c0zdinAd"
+      ],
+      "anchors": {
+        "Configure Slow Logs": "configure-slow-logs",
+        "configure-slow-logs": "configure-slow-logs",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Enable slow log forwarding": "enable-slow-log-forwarding",
+        "enable-slow-log-forwarding": "enable-slow-log-forwarding",
+        "Verify that logs arrive": "verify-that-logs-arrive",
+        "verify-that-logs-arrive": "verify-that-logs-arrive",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvobbtOtXv8f",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/slow-logs/configure-slow-logs"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/slow-logs/configure-slow-logs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/slow-logs/slow-log-reference",
+      "page": "slow-log-reference",
+      "feishu_doc_token": "QvqMw06F7iI6oKkXiD4cjV33nCd",
+      "feishu_aliases": [
+        "QvqMw06F7iI6oKkXiD4cjV33nCd"
+      ],
+      "anchors": {
+        "Slow Logs Reference": "slow-logs-reference",
+        "slow-logs-reference": "slow-logs-reference",
+        "Log formats": "log-formats",
+        "log-formats": "log-formats",
+        "Log fields": "log-fields",
+        "log-fields": "log-fields",
+        "Execution time and result": "execution-time-and-result",
+        "execution-time-and-result": "execution-time-and-result",
+        "Request context": "request-context",
+        "request-context": "request-context",
+        "Operation parameters": "operation-parameters",
+        "operation-parameters": "operation-parameters",
+        "Format mappings": "format-mappings",
+        "format-mappings": "format-mappings",
+        "Examples": "examples",
+        "examples": "examples",
+        "JSON example": "json-example",
+        "json-example": "json-example",
+        "ECS example": "ecs-example",
+        "ecs-example": "ecs-example",
+        "OTel example": "otel-example",
+        "otel-example": "otel-example"
+      },
+      "last_seen_record_id": "recvobbu8h8iaO",
+      "record": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/slow-logs/slow-log-reference"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/slow-logs/slow-log-reference"
         }
       ]
     },

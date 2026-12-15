@@ -1,23 +1,22 @@
 ---
 title: "Set up a Private Link (Azure) | Cloud"
 slug: /setup-a-private-link-azure
-sidebar_label: "Set up a Private Link (Azure)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide demonstrates the procedure for setting up a private link from a Zilliz Cloud cluster to your service hosted in different Microsoft Azure VPCs. | Cloud"
 type: origin
-token: W2fZwrrhVibvpGkd0MbcQGJQnib
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-setup-a-private-link-azure
+sidebar_label: "Set up a Private Link (Azure)"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-azure/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Set up a Private Link (Azure)
@@ -48,9 +47,9 @@ Zilliz Cloud offers you an intuitive web console to add a private endpoint. Navi
 
 ### Step 1: Select a cloud provider and region\{#step-1-select-a-cloud-provider-and-region}
 
-To create a private endpoint for a cluster deployed in an Azure region, select **Azure** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**. 
+To create a private endpoint for a cluster deployed in an Azure region, select **Azure** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**.
 
-For more information on available cloud providers and regions, see [Cloud Providers & Regions](/docs/cloud-providers-and-regions). 
+For more information on available cloud providers and regions, see [Cloud Providers & Regions](./cloud-providers-and-regions).
 
 ![CguAbg90loxAJ4x0cl6c58rqnvO](https://zdoc-images.s3.us-west-2.amazonaws.com/cguabg90loxaj4x0cl6c58rqnvo.png "CguAbg90loxAJ4x0cl6c58rqnvO")
 
@@ -94,11 +93,11 @@ You need to complete this step on your cloud provider console.
 
 1. Click **Go to resource** and see the overview page of the created Private Endpoint.
 
-1. Click **JSON View** in the upper right corner on the **Overview** page. Note that the **Connection Status** is displayed as **Pending**. 
+1. Click **JSON View** in the upper right corner on the **Overview** page. Note that the **Connection Status** is displayed as **Pending**.
 
     ![YYrobZKr4oFJJ8xNRYicL2PZnde](https://zdoc-images.s3.us-west-2.amazonaws.com/yyrobzkr4ofjj8xnryicl2pznde.png "YYrobZKr4oFJJ8xNRYicL2PZnde")
 
-    In the **Resource JSON** panel, copy the values of `name` and `properties.resourceGuid`. Your endpoint ID should be these two values joined by a period (`.`). 
+    In the **Resource JSON** panel, copy the values of `name` and `properties.resourceGuid`. Your endpoint ID should be these two values joined by a period (`.`).
 
     ![Vm7pbEGggo2tx6xirE3c9ZyRnSg](https://zdoc-images.s3.us-west-2.amazonaws.com/vm7pbegggo2tx6xire3c9zyrnsg.png "Vm7pbEGggo2tx6xirE3c9ZyRnSg")
 
@@ -112,7 +111,7 @@ Paste the endpoint ID you obtained from the Azure console into the **Endpoint ID
 
 ## Obtain a private link\{#obtain-a-private-link}
 
-After verifying and accepting the preceding attributes you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes. 
+After verifying and accepting the preceding attributes you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes.
 
 When the private link is ready, you can view it on the **Private Link** page on Zilliz Cloud.
 
@@ -176,7 +175,7 @@ Before you can access your cluster via the private link allocated by Zilliz Clou
 
     ![YWSZbd4qEoAW64xf9gHcamC8nyd](https://zdoc-images.s3.us-west-2.amazonaws.com/ywszbd4qeoaw64xf9ghcamc8nyd.png "YWSZbd4qEoAW64xf9gHcamC8nyd")
 
-1. Go back to the Overview page of the created Private Endpoint on the Azure portal, and you will see that the **Connection Status** of the Private Endpoint turns from **Pending** to **Approved**. 
+1. Go back to the Overview page of the created Private Endpoint on the Azure portal, and you will see that the **Connection Status** of the Private Endpoint turns from **Pending** to **Approved**.
 
     ![CqAEbOjDUogQGdxl3gjclaPAn1e](https://zdoc-images.s3.us-west-2.amazonaws.com/cqaebojduogqgdxl3gjclapan1e.png "CqAEbOjDUogQGdxl3gjclaPAn1e")
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "understand-lake-search-usage",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "637495f600d57937e95fb114569494f68d9e509c1c14aae4654973752f2c8b5e",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+      "sha256": "9c7409decf8e0432f5a0347fe8a0b3a54497f94763b7cb3c607deb2f6ad3bcf0",
+      "channels": {
+        "current_sha256": "18d4af358eef1dd494f99f89e595f1c2a652844e0f7590486977a2e5fa62f540",
+        "next_sha256": "18d4af358eef1dd494f99f89e595f1c2a652844e0f7590486977a2e5fa62f540"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+      "sha256": "6efc44ddf21f3488aa68d0402fa9373c2f9b3931eb5c4e090ac67aa9763a33fa",
+      "channels": {
+        "current_sha256": "660baebfa7269100ff74998088c691a49cb2330d9e45d70cb295ed54e21e0d06",
+        "next_sha256": "660baebfa7269100ff74998088c691a49cb2330d9e45d70cb295ed54e21e0d06"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "EOApwoWKPipHLHk7VKdci4QlnPc"
+}

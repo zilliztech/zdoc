@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "single-sign-on-with-google-workspace",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "0ef8e9f075309ee961936d33a492c274ed39348ba10040cf3aa9792ce7c92cac",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
+      "sha256": "ed2c0858832c1b688a6931bf665a899f95a4793ec6b0080a1a11c722cb8fec86",
+      "channels": {
+        "current_sha256": "139123af521e35b9849caff4646d2a85c33c84f30c92e48f3a6ac15699c75691",
+        "next_sha256": "139123af521e35b9849caff4646d2a85c33c84f30c92e48f3a6ac15699c75691"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
+      "sha256": "94e8b1c2d3fb7b39ab86c6e78eed2e8d87fdbc8e7d397bf647843aaa5f91a2a1",
+      "channels": {
+        "current_sha256": "9b1ebd7da345ca083c20dc009d167dda5d03607059f4a70628013b070b106592",
+        "next_sha256": "9b1ebd7da345ca083c20dc009d167dda5d03607059f4a70628013b070b106592"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "OLAEwETZtitiNFkkA9JcE5YZnXf"
+}

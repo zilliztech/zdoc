@@ -38,15 +38,15 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 
 ### How many collections are allowed in a single cluster?\{#how-many-collections-are-allowed-in-a-single-cluster}
 
-A free cluster can have up to 5 collections.  If you have reached the upper limit and need to create more collections, please [upgrade](./manage-cluster) the cluster deployment option.
+A free cluster can have up to 5 collections.  If you have reached the upper limit and need to create more collections, please [upgrade](/docs/manage-cluster) the cluster deployment option.
 
 A Serverless cluster can have up to 100 collections.
 
-The number of collections allowed in a Dedicated cluster varies with the cluster CU size. For more information, please refer to [Zilliz Cloud Limits](./limits#collections).
+The number of collections allowed in a Dedicated cluster varies with the cluster CU size. For more information, please refer to [Zilliz Cloud Limits](/docs/limits).
 
 If you have reached the maximum number of collections allowed in a vector database, you can:
 
-1. [Scale](./manage-cluster) your vector database to larger numbers of query CUs.
+1. [Scale](/docs/manage-cluster) your vector database to larger numbers of query CUs.
 
 1. [Drop](./drop-collection) unused collections.
 
@@ -90,7 +90,7 @@ Currently, the rate limit for loading collection requests on Zilliz Cloud is 1 p
 
 ### Why do I fail to load collections? What can I do?\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
-The failure is caused due to insufficient memory in your cluster. Please try [scaling up](./auto-scaling) your cluster to larger CU sizes.
+The failure is caused due to insufficient memory in your cluster. Please try [scaling up](/docs/auto-scaling) your cluster to larger CU sizes.
 
 ### Is there any limit to the number of fields I can add in a collection?\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 

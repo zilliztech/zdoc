@@ -1,25 +1,23 @@
 ---
 title: "Set Up Console IP Allowlist | Cloud"
 slug: /setup-console-ip-allowlist
-sidebar_label: "Set Up Console IP Allowlist"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "By default, your organization’s web console is accessible from any IP address. To restrict access and enhance security, configure a console IP allowlist so that uses can access the web console only from specified addresses, such as the IP of your office network. | Cloud"
 type: origin
-token: E1BCwXVouiDrtpkWp5ecvdXHnAb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-setup-console-ip-allowlist
+sidebar_label: "Set Up Console IP Allowlist"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-console-ip-allowlist/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Set Up Console IP Allowlist
@@ -32,13 +30,18 @@ This feature is available only with the Enterprise plan or higher, and BYOC depl
 
 By default, your organization’s web console is accessible from any IP address. To restrict access and enhance security, configure a console IP allowlist so that uses can access the web console only from specified addresses, such as the IP of your office network.
 
+
 The console IP allowlist applies only to the organization web console. It does not control access to project clusters. To restrict access to clusters, see [Set up Cluster IP Allowlist](./setup-whitelist).
 
+
+
 ## Limits\{#limits}
+
 
 - Your Zilliz Cloud organization should have at least one **running Dedicated** cluster in an **Enterprise** project.
 
 - Your organization should have a valid payment method.
+
 
 - You are an Organization Owner.
 
@@ -46,9 +49,9 @@ The console IP allowlist applies only to the organization web console. It does n
 
 ## Add IP address\{#add-ip-address}
 
-You can add an IPv4 address (eg. `192.168.0.0`) or a CIDR block (`192.168.0.0/24`) to the allowlist. 
+You can add an IPv4 address (eg. `192.168.0.0`) or a CIDR block (`192.168.0.0/24`) to the allowlist.
 
-It is recommended to add your current IP and frequently used IPs to avoid lockouts. 
+It is recommended to add your current IP and frequently used IPs to avoid lockouts.
 
 <Admonition type="info" title="Notes">
 
@@ -58,7 +61,7 @@ Updates to the console IP allowlist take effect within 30 seconds.
 
 </Admonition>
 
-The following demo shows how to add an IP address to the allowlist. 
+The following demo shows how to add an IP address to the allowlist.
 
 <Supademo id="cmi79l9ih4slqb7b4yi1x32r1" title=""  />
 
@@ -146,13 +149,18 @@ The following demo shows how to delete an IP address from the allowlist.
 
 1. **Does SSO or MFA bypass the console IP allowlist?**
 
-    No. [SSO](./single-sign-on), [MFA](/docs/multi-factor-auth) and organization console IP allowlists are separate controls. 
+
+    No. [SSO](./single-sign-on), [MFA](/docs/multi-factor-auth) and organization console IP allowlists are separate controls.
+
+
 
 1. **Does the organization console IP allowlist affect cluster access?**
 
+
     No. The console IP allowlist only restricts access to the web console. To restrict access to clusters, configure the [cluster IP allowlist](./setup-whitelist).
+
+
 
 1. **What if I am using dynamic IPs?**
 
     If your Internet service provider (ISP) rotates addresses, consider allowing a small CIDR (e.g., `/29` or `/28`) that covers your range.
-

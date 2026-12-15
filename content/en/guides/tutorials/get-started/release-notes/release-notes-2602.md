@@ -36,7 +36,7 @@ import Grid from '@site/src/components/Grid';
 
         We have added the ability for Organization owners to mandate SSO for all members. Once enforced, all non-SSO authentication methods are restricted. This update allows for centralized identity management and ensures compliance with corporate security policies. 
 
-        For details, refer to [Enforce SSO in Your Organization](./enforce-sso-in-your-organization)
+        For details, refer to [Enforce SSO in Your Organization](/docs/enforce-sso-in-your-organization)
 
         ## Cluster access control\{#cluster-access-control}
 
@@ -48,7 +48,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Seamless Migration:** Existing users are automatically migrated with "All Resources" access, preserving their current project roles. No manual action is required.
 
-        For details, refer to [Manage Platform Users](./manage-platform-users).
+        For details, refer to [Manage Platform Users](/docs/manage-platform-users).
 
     </div>
 

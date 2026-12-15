@@ -1,22 +1,22 @@
 ---
 title: "Canary Upgrade Approach for Scaling | BYOC"
 slug: /canary-upgrade
-sidebar_label: "Canary Upgrade"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud uses a canary upgrade approach for scaling operations. The platform validates the target configuration on a limited scope first, then progressively rolls it out after health checks pass. | BYOC"
 type: origin
-token: JzapwWCp7iRPDhky5qWczpTonZf
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-canary-upgrade
+sidebar_label: "Canary Upgrade"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/canary-upgrade/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Canary Upgrade Approach for Scaling
 
@@ -96,6 +96,7 @@ During a canary upgrade-based scaling operation:
 - The new configuration takes effect only after the scaling job completes successfully.
 
 - If the canary or later rollout stage cannot be completed successfully, the cluster continues using the previous available configuration.
+
 
 <Admonition type="info" title="Note">
 

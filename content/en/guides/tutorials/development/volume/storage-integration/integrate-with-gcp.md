@@ -166,7 +166,7 @@ Once you grant access to the bucket, go back to the Zilliz Cloud console and do 
 
 </Procedures>
 
-Your Google Cloud Storage is now integrated with Zilliz Cloud for exporting audit logs or backup files. For more information, refer to [Audit Logging](./audit-logs) or [Export Backup Files](./export-backup-files).
+Your Google Cloud Storage is now integrated with Zilliz Cloud for exporting audit logs or backup files. For more information, refer to [Audit Logging](./undefined) or [Export Backup Files](/docs/export-backup-files).
 
 ## Create storage integration programmatically\{#create-storage-integration-programmatically}
 

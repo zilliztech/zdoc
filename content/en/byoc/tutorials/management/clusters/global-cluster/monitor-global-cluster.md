@@ -1,22 +1,20 @@
 ---
 title: "Monitor Global Cluster | BYOC"
 slug: /monitor-global-cluster
-sidebar_label: "Monitor Global Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to monitor the health, replication status, and performance of your global cluster. | BYOC"
 type: origin
-token: ZQqowpu4Oi0xIPkyRSTconB6nnb
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-monitor-global-cluster
+sidebar_label: "Monitor Global Cluster"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Monitor Global Cluster
 
@@ -36,7 +34,7 @@ This page explains how to monitor the health, replication status, and performanc
 
 ## Global topology\{#global-topology}
 
-The **Global Topology** card on the global cluster page provides a real-time view of your global cluster's structure and health. 
+The **Global Topology** card on the global cluster page provides a real-time view of your global cluster's structure and health.
 
 ![GbpRw8cuyhmqKLbVHmUcUugenNb](https://zdoc-images.s3.us-west-2.amazonaws.com/GbpRw8cuyhmqKLbVHmUcUugenNb.png)
 
@@ -81,6 +79,8 @@ The following table explains Synchronization lag levels and recommended actions.
 If you perform a [failover](./switchover-and-failover#perform-a-failover) while synchronization lag is high, the new primary cluster may be missing recent writes. The amount of potential data loss (RPO) equals the synchronization lag at the time of failover.
 
 ## Cluster metrics and alerts\{#cluster-metrics-and-alerts}
+
+
 
 Each cluster in a global cluster — both primary and secondary — exposes the same metrics as a regular Dedicated cluster. You can view these metrics on the cluster details page, create alerts for these metrics, or export them to an external monitoring system. For details, see [Metrics Reference](/docs/byoc/metrics-alerts-reference).
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "export-backup-files",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "462ad8e2924143ac7b21a974ebae653ae7c521c58a4078497306bb5e21f6e741",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md",
+      "sha256": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c",
+      "channels": {
+        "current_sha256": "705b270fef20b8727d28ac2f0f0aaf34aefae7178ac6f8c33cb33e5bab0dff79",
+        "next_sha256": "705b270fef20b8727d28ac2f0f0aaf34aefae7178ac6f8c33cb33e5bab0dff79"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "QUTDwkbTTiA2UlkWYDlc796ensf"
+}

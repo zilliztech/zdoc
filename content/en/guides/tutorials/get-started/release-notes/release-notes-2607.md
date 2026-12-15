@@ -90,9 +90,9 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to the following docs:
 
-        - [Manage Cluster Users (Console)](./cluster-users)
+        - [Manage Cluster Users (Console)](/docs/cluster-users)
 
-        - [Manage Cluster User (SDK)](./cluster-users-sdk)
+        - [Manage Cluster User (SDK)](/docs/cluster-users-sdk)
 
         - [Manage Cluster Roles (Console)](/docs/cluster-roles)
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Expanded Azure availability for Search in Lake-Search:** Search in Lake-Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions) and [Lake-Search](/docs/on-demand-cluster).
 
-        - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](./limits).
+        - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](/docs/limits).
 
         - **Customize auto-suspend for Lake-Search:** You can now update a Lake-Search's auto-suspend interval after the cluster is created. This gives you more control over the balance between query readiness and idle compute cost as workload patterns change. For details, refer to [Lake-Search](/docs/on-demand-cluster).
 

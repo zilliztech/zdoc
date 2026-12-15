@@ -1,25 +1,23 @@
 ---
 title: "Other IdP (SAML 2.0) | Cloud"
 slug: /single-sign-on-with-other-idp
-sidebar_label: "Other IdP (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how to configure single sign-on (SSO) in Zilliz Cloud with any identity provider (IdP) that supports the SAML 2.0 protocol. | Cloud"
 type: origin
-token: WDOJwtKkAijW4gkUpQhcAL0Rn1d
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-single-sign-on-with-other-idp
+sidebar_label: "Other IdP (SAML 2.0)"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-other-idp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Other IdP (SAML 2.0)

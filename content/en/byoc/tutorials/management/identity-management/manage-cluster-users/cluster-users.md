@@ -1,23 +1,22 @@
 ---
 title: "Manage Cluster Users (Console) | BYOC"
 slug: /cluster-users
-sidebar_label: "Manage Cluster Users (Console)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In Zilliz Cloud, you can create cluster users and assign them cluster roles to define the privileges, achieving data security. | BYOC"
 type: origin
-token: CWT2wh5YriZfPZkGlgCcWxVnnAf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-cluster-users
+sidebar_label: "Manage Cluster Users (Console)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Cluster Users (Console)
@@ -28,9 +27,12 @@ Upon the creation of a cluster, a default user named `db_admin` is automatically
 
 To manage cluster users, you must be an **Organization Owner** or a **Project Admin** or have a role with **Cluster_Admin** privileges.
 
+
 ## Create a cluster user\{#create-a-cluster-user}
 
 ![Create Cluster User dialog with user, role, and password fields](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "Create Cluster User dialog with user, role, and password fields")
+
+
 
 <Procedures>
 
@@ -54,6 +56,7 @@ To manage cluster users, you must be an **Organization Owner** or a **Project Ad
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
 Each cluster can have up to 500 cluster users.
@@ -63,6 +66,8 @@ Each cluster can have up to 500 cluster users.
 ## Edit the role or desrciption of a cluster user\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
 ![Edit User Role dialog with built-in roles and role_01 in the dropdown](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "Edit User Role dialog with built-in roles and role_01 in the dropdown")
+
+
 
 <Procedures>
 
@@ -81,6 +86,7 @@ Each cluster can have up to 500 cluster users.
 1. Click on **Confirm**.
 
 </Procedures>
+
 
 ## Drop a cluster user\{#drop-a-cluster-user}
 

@@ -1,25 +1,23 @@
 ---
 title: "VectorDB Audit Logs | Cloud"
 slug: /audit-logs
-sidebar_label: "VectorDB Audit Logs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use VectorDB audit logs to investigate operations on your cluster, such as searches, queries, and changes to collections, indexes, and data. Forward these logs to object storage for retention or to an HTTPS endpoint for processing in your logging system. | Cloud"
 type: origin
-token: FrKYwyBXKiktPzkQcFXco2qUnYd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-audit-logs
+sidebar_label: "VectorDB Audit Logs"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # VectorDB Audit Logs
@@ -38,10 +36,13 @@ For administrative activities such as cluster backups, restores, and migrations,
 
 - Create a destination integration in the **same project as your cluster**. Choose the destination according to where you want to use the logs.
 
+
     | Destination | What to prepare |
     | --- | --- |
     | Object storage | A bucket or container for retaining logs, and its project integration. Follow [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) setup instructions. |
     | HTTPS endpoint | A service that accepts logs over HTTPS, and an integration with its URL and authentication settings. Follow [Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint) to prepare the service and test the integration. |
+
+
 
 <Admonition type="info" title="Notes">
 
@@ -51,7 +52,10 @@ For the existing BYOC audit logging setup, logs are written to the object storag
 
 ## Enable audit log forwarding\{#enable-audit-log-forwarding}
 
+
 **Performance and cost:** Audit logging may affect query and write performance and incurs audit log CU costs. Review [Audit Logs Cost](/docs/audit-log-cost) before enabling it.
+
+
 
 <Supademo id="cmwa2w2pm068rqmfqew7gz7kh" title=""  />
 

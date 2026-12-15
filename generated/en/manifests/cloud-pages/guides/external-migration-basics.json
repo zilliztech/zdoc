@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "external-migration-basics",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "a84e1533aaa99498a05a4fcd8e401410f6c3c562bf37c23b2201d92f437792eb",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
+      "sha256": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af",
+      "channels": {
+        "current_sha256": "90f23f3ca4666cd7a2604a27a0ea31c3a39ab655b014757f6f2192bbb9ec2044",
+        "next_sha256": "90f23f3ca4666cd7a2604a27a0ea31c3a39ab655b014757f6f2192bbb9ec2044"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "WZe4w7lNji6RVHkR5alcrTw8nQ2"
+}

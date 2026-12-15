@@ -1,22 +1,22 @@
 ---
 title: "Migrate from Qdrant to Zilliz Cloud | Cloud"
 slug: /migrate-from-qdrant
-sidebar_label: "Qdrant"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how Zilliz Cloud handles data type mapping, payload field conversion, and collection naming rules when migrating from Qdrant. | Cloud"
 type: origin
-token: LqMIw1DXyiHUjAk9TEAcqHp6nDd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-migrate-from-qdrant
+sidebar_label: "Qdrant"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-qdrant/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Migrate from Qdrant to Zilliz Cloud
 

@@ -56,7 +56,7 @@ In this initial release (**Private Preview**), users can:
 
 - **Use Stage as a shared staging layer** for both **Migration** and **Import** services to streamline data onboarding:
 
-    - **Migration**: Seamlessly migrate data from local Milvus environments to Zilliz Cloud in a single step. Previously, users had to manually create backups, upload files to S3, and trigger import jobs separately. With Stage, the process is unified, faster, and far less error-prone. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Stage](./via-stage).
+    - **Migration**: Seamlessly migrate data from local Milvus environments to Zilliz Cloud in a single step. Previously, users had to manually create backups, upload files to S3, and trigger import jobs separately. With Stage, the process is unified, faster, and far less error-prone. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Stage](/docs/via-stage).
 
     - **Import**: Import jobs now accept Stage as a staging backend, reducing dependency on object storage, avoiding token expiration, and helping users without direct cloud storage access move data into Zilliz Cloud with ease. For details, refer to [Create Import Jobs](/reference/restful/create-import-jobs-v2) and select **Use Stage** in **Request Body**.
 
@@ -76,7 +76,7 @@ Zilliz Cloud now supports **scheduled scaling** at the **cluster level**, giving
 
 - **Proactive Auditing:** We provide a transparent email noticing system and audit trail, which gives you peace of mind for resource delivery and cost.
 
-For details, refer to [Cluster Auto-scaling](./auto-scaling).
+For details, refer to [Cluster Auto-scaling](/docs/auto-scaling).
 
 ## Partial Restore from Cluster-level Backups with Cross-Database Selection\{#partial-restore-from-cluster-level-backups-with-cross-database-selection}
 
@@ -84,7 +84,7 @@ You can now selectively restore specific **databases** and **collections** from 
 
 ![Sd5PbeR5poupNlx6nM6cCrdxnTd](https://zdoc-images.s3.us-west-2.amazonaws.com/sd5pber5poupnlx6nm6ccrdxntd.png "Sd5PbeR5poupNlx6nM6cCrdxnTd")
 
-For details, refer to [Restore a Partial Cluster](./restore-from-backup-files#restore-a-partial-cluster).
+For details, refer to [Restore a Partial Cluster](/docs/restore-from-backup-files).
 
 ## Create JSON Path Indexes on Zilliz Cloud Console\{#create-json-path-indexes-on-zilliz-cloud-console}
 

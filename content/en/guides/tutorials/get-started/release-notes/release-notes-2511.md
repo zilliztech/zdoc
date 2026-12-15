@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Migration Support enabling Full text search** - Now you can enable BM25 function to best leverage full text search functionalities powered by Milvus when migrating from popular vector databases. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](./via-endpoint#getting-started) and [External Migration Basics](./external-migration-basics#configure-full-text-search-for-text-data).
+        - **Migration Support enabling Full text search** - Now you can enable BM25 function to best leverage full text search functionalities powered by Milvus when migrating from popular vector databases. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](/docs/via-endpoint) and [External Migration Basics](/docs/external-migration-basics).
 
         - <strong>Alert Support Interval Setting -</strong> You can customize the notification interval for ongoing alerts to ensure they remain noticeable without becoming disruptive. New alerts default to a one-hour interval. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts).
 

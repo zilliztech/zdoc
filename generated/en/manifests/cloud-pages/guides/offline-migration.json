@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "offline-migration",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "10a0f5b89521ce97497c4fdfec81fff6c7dabb9462e3c97f1ad81fdeaccad348",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
+      "sha256": "7c0af4128a34e5995bfbfe15b497138c047dbbebac2a33036e1d111d29082da5",
+      "channels": {
+        "current_sha256": "ab663112ce9d0b5aa66f16734794bdfe97e74b5ed5dc6b3296ed7394598216c9",
+        "next_sha256": "ab663112ce9d0b5aa66f16734794bdfe97e74b5ed5dc6b3296ed7394598216c9"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
+      "sha256": "8e4d02263da163a40317c2a9e72d6a2a728cc91492587ed7dd14075d12ca9e46",
+      "channels": {
+        "current_sha256": "cb6db6c9c6ce89dddf23d7f3aeb6382f78122e0e6133e4704e42ad35b79c721c",
+        "next_sha256": "cb6db6c9c6ce89dddf23d7f3aeb6382f78122e0e6133e4704e42ad35b79c721c"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MTqjwwUKhiyns4kGV7Lc7PRlnwb"
+}

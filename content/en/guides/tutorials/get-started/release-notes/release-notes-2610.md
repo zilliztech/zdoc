@@ -34,7 +34,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Milvus v3.0.x Public Preview\{#milvus-v30x-public-preview}
 
-        Milvus v3.0.x is now available in Public Preview for Dedicated clusters on Zilliz Cloud. This release brings more flexible schema changes, stronger text processing, and server-side sorting and aggregation for queries and searches. To try it, deploy or use a Dedicated cluster running Milvus v2.6.x and select **Try Preview Features** on the Cluster Overview page. For details, refer to [Upgrade cluster for preview features](./manage-cluster#upgrade-cluster-for-preview-features).
+        Milvus v3.0.x is now available in Public Preview for Dedicated clusters on Zilliz Cloud. This release brings more flexible schema changes, stronger text processing, and server-side sorting and aggregation for queries and searches. To try it, deploy or use a Dedicated cluster running Milvus v2.6.x and select **Try Preview Features** on the Cluster Overview page. For details, refer to [Upgrade cluster for preview features](/docs/manage-cluster).
 
         **Search and retrieval**
 
@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Version requirement:** Both clusters must run the latest Milvus v2.6.x versions.
 
-        This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Zero Downtime Migration](./zero-downtime-migration).
+        This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Zero Downtime Migration](/docs/zero-downtime-migration).
 
         ## Data Backfill | ON REQUEST\{#data-backfill}
 
@@ -138,13 +138,13 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Choose whether Organization Owners are exempt from SSO enforcement** — When you enforce SSO, the **Enable SSO Enforcement** dialog now lets you decide whether Organization Owners may still log in without SSO. Owner exemption stays on by default, so organizations that already enforce SSO see no change. Turn off **Allow Organization Owners to log in without SSO** to require SSO for every member, including Organization Owners. For details, refer to [Enforce SSO in Your Organization](./enforce-sso-in-your-organization).
+        - **Choose whether Organization Owners are exempt from SSO enforcement** — When you enforce SSO, the **Enable SSO Enforcement** dialog now lets you decide whether Organization Owners may still log in without SSO. Owner exemption stays on by default, so organizations that already enforce SSO see no change. Turn off **Allow Organization Owners to log in without SSO** to require SSO for every member, including Organization Owners. For details, refer to [Enforce SSO in Your Organization](/docs/enforce-sso-in-your-organization).
 
-        - **Ping Identity (with PingOne platform) using SAML 2.0 for SSO** — The **Configure Single Sign-On (SSO)** dialog now offers a dedicated **Ping Identity (SAML 2.0)** option, with a step-by-step guide for setting up SSO with PingOne. For details, refer to [PingOne (SAML 2.0)](./single-sign-on-with-ping-one).
+        - **Ping Identity (with PingOne platform) using SAML 2.0 for SSO** — The **Configure Single Sign-On (SSO)** dialog now offers a dedicated **Ping Identity (SAML 2.0)** option, with a step-by-step guide for setting up SSO with PingOne. For details, refer to [PingOne (SAML 2.0)](/docs/single-sign-on-with-ping-one).
 
-        - **Keep-warm schedules for Lake-Search** — Set weekly time windows in which a Lake-Search stays running. When a window starts, Zilliz Cloud resumes the cluster if it is suspended and pauses auto-suspend until the window ends, after which the usual auto-suspend setting applies again. A schedule holds up to 10 rules in your organization's system time zone, and you can manage it in the console or through the `keepWarm` object of the Lake-Search APIs. For details, refer to [Manage Lake-Search](./manage-lake-search-clusters).
+        - **Keep-warm schedules for Lake-Search** — Set weekly time windows in which a Lake-Search stays running. When a window starts, Zilliz Cloud resumes the cluster if it is suspended and pauses auto-suspend until the window ends, after which the usual auto-suspend setting applies again. A schedule holds up to 10 rules in your organization's system time zone, and you can manage it in the console or through the `keepWarm` object of the Lake-Search APIs. For details, refer to [Manage Lake-Search](/docs/manage-lake-search-clusters).
 
-        - **Skip index creation when migrating from Milvus** — When you migrate from Milvus via endpoint, you can now turn on **Skip Index Creation** for individual collections in **Advanced Settings** to migrate the schema and data without building indexes, then create indexes and load the collections when you are ready. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](./via-endpoint).
+        - **Skip index creation when migrating from Milvus** — When you migrate from Milvus via endpoint, you can now turn on **Skip Index Creation** for individual collections in **Advanced Settings** to migrate the schema and data without building indexes, then create indexes and load the collections when you are ready. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](/docs/via-endpoint).
 
     </div>
 

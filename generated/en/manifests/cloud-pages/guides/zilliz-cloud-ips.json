@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-cloud-ips",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "361db8dff1c6c12ac29df1485d60687a4c1e15ed8438d3aad3e140578fa5690c",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
+      "sha256": "a06e0001c97b3b396eaab8f6471fda69a0d352d6750be8c0006de00005d3079c",
+      "channels": {
+        "current_sha256": "2597d976e8b3a5baa7250cc679eae1c80b6287cbfe8196afb2bbae0906f99f4d",
+        "next_sha256": "2597d976e8b3a5baa7250cc679eae1c80b6287cbfe8196afb2bbae0906f99f4d"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KfgvwJKPDi8uDekl2aHcPOvgnSb"
+}

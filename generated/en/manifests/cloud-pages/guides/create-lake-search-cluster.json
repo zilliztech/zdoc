@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "create-lake-search-cluster",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "2b360efbc29c40490fb74a912d820843b48be1cbbfe1dc6f9d16e70128838062",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+      "sha256": "379dd98390d5f148f231987339c5e106abe2bfc847050fcafc1c5af18e006c9a",
+      "channels": {
+        "current_sha256": "d69ded29fdc2c3a48b13c1b588c6b8f69070a4ebcfccb90b0c4653dc5c71e749",
+        "next_sha256": "d69ded29fdc2c3a48b13c1b588c6b8f69070a4ebcfccb90b0c4653dc5c71e749"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+      "sha256": "9cc14d7b191d9008e91313c608b6f9e62a571e304a24ffda8a3525d2e20dbad5",
+      "channels": {
+        "current_sha256": "00aca59d34f9dc723e41a0d9718470e4b09bbe6ca319144c3355a3dfd8c664e0",
+        "next_sha256": "00aca59d34f9dc723e41a0d9718470e4b09bbe6ca319144c3355a3dfd8c664e0"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "RoxawNJhki1vXXkFsEEc7laMnxe"
+}

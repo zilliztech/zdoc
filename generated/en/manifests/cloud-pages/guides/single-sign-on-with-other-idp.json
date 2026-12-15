@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "single-sign-on-with-other-idp",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "0871a87f60268c55ebb6709be8c6ef7cac212d35f59a75c09b4a086e8dbf6181",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
+      "sha256": "6fe4f2d8b0cd50e299c682a0ef12033dc8411c084d2003aa10ffd5d8912037bb",
+      "channels": {
+        "current_sha256": "a2287c39c4ee93485493b25e5053d481b263456936a494dd191cebfc2bf416ac",
+        "next_sha256": "a2287c39c4ee93485493b25e5053d481b263456936a494dd191cebfc2bf416ac"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
+      "sha256": "839ae69a71ac2d88d5505dbfd3788bf4610ded1d410e5be2c6c1bf52fc836e7d",
+      "channels": {
+        "current_sha256": "348a7aacaef22a364167a30d8f4d62597fdf2420ac848a653403ccc77b561ad7",
+        "next_sha256": "348a7aacaef22a364167a30d8f4d62597fdf2420ac848a653403ccc77b561ad7"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "WDOJwtKkAijW4gkUpQhcAL0Rn1d"
+}

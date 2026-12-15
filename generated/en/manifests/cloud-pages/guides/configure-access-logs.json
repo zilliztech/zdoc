@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "configure-access-logs",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "d1ca3027913e2822d227827c2bf824030d9f54869a618a442531394fcfa3b984",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/access-logs/configure-access-logs.md",
+      "sha256": "80a2b757c17da8e7b917db548256e4f50953d7846cec5163218ce1772935c5fe",
+      "channels": {
+        "current_sha256": "cb02effe764eec78ec93a24edf2aa1aa8a553adc514e43c234389d92473e1af3",
+        "next_sha256": "cb02effe764eec78ec93a24edf2aa1aa8a553adc514e43c234389d92473e1af3"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/access-logs/configure-access-logs.md",
+      "sha256": "cc4410ee8758c192cd4da89a4e1a860f27500a23da47012a6b60c7b22d8a5be3",
+      "channels": {
+        "current_sha256": "fac6fb83048d47a0541801d5400e219f896ed8397373ef8d6f01df6dea7ef2a4",
+        "next_sha256": "fac6fb83048d47a0541801d5400e219f896ed8397373ef8d6f01df6dea7ef2a4"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "E2X9wUPLpi3pQxkJzBpcpZ4snHg"
+}

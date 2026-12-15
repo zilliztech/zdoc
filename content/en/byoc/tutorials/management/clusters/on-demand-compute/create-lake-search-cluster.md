@@ -1,25 +1,22 @@
 ---
 title: "Create a Lake-Search Cluster | BYOC"
 slug: /create-lake-search-cluster
-sidebar_label: "Create a Lake-Search Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A Lake-Search provides compute resources for Search in Lake-Search and query workloads. It spins up when requests arrive and scales back to zero when idle, so it is a good fit for batch search, validation, exploration, and workloads that do not require always-on serving. | BYOC"
 type: origin
-token: RoxawNJhki1vXXkFsEEc7laMnxe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-lake-search-cluster
+sidebar_label: "Create a Lake-Search Cluster"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-lake-search-cluster/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create a Lake-Search Cluster
@@ -36,7 +33,10 @@ A Lake-Search provides compute resources for Search in Lake-Search and query wor
 
 Before you create a Lake-Search cluster, ensure that:
 
+
+
 - You are a **Project Admin** in the target project. For details about the roles and permissions, see [Manage Platform Roles](/docs/byoc/manage-platform-roles).
+
 
 - You have the project ID where the Lake-Search will be created.
 
@@ -61,7 +61,7 @@ You can create a Lake-Search cluster from the Zilliz Cloud console or by calling
 
 ### Via RESTful API\{#via-restful-api}
 
-The following example creates a Lake-Search cluster. For details, see [Create Lake-Search](https://docs-test.cloud-uat3.zilliz.com/reference/restful/create-on-demand-cluster-v2).
+The following example creates a Lake-Search cluster. For details, see [Create Lake-Search](https://docs.zilliz.com/reference/restful/create-lake-search-cluster-v2).
 
 ```bash
 export BASE_URL="https://api.cloud.zilliz.com"
@@ -132,6 +132,6 @@ The following is an example output.
 
 ## Next steps\{#next-steps}
 
-After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](/docs/byoc/connect-for-lake-search).
+After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
 To list, inspect, or drop Lake-Search, see [Manage Lake-Search](./manage-lake-search-clusters).

@@ -1,25 +1,23 @@
 ---
 title: "Manual Scaling | BYOC"
 slug: /manual-scaling
-sidebar_label: "Manual Scaling"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Manual scaling lets you resize a Dedicated vector database when you know the target resource configuration you need. You can increase or decrease Query CU to adjust cluster capacity, or increase or decrease replicas to adjust query throughput and availability. | BYOC"
 type: origin
-token: ByBTwOfgIie7e2k090Mc1EPknSf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manual-scaling
+sidebar_label: "Manual Scaling"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manual-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manual Scaling
@@ -62,9 +60,10 @@ Before you start, read [Plan Cluster Scaling](./plan-cluster-scaling) to underst
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
-When clicking **Save** in the **Scale Query Node CU** dialog box, you will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete, otherwise, you can 
+When clicking **Save** in the **Scale Query Node CU** dialog box, you will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete, otherwise, you can
 
 - Click **Go To Project Resource Settings** to edit resource settings for the project, or
 
@@ -73,6 +72,7 @@ When clicking **Save** in the **Scale Query Node CU** dialog box, you will be pr
 During the process, some additional resources will be required for rolling; these resources will be released after use.
 
 </Admonition>
+
 
 ### Scale Replica manually\{#scale-replica-manually}
 
@@ -90,9 +90,10 @@ During the process, some additional resources will be required for rolling; thes
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
-When clicking **Save** in the **Scale Cluster Replicas** dialog box, you will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete, otherwise, you can 
+When clicking **Save** in the **Scale Cluster Replicas** dialog box, you will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete, otherwise, you can
 
 - Click **Go To Project Resource Settings** to edit resource settings for the project, or
 
@@ -101,6 +102,7 @@ When clicking **Save** in the **Scale Cluster Replicas** dialog box, you will be
 During the process, some additional resources will be required for rolling; these resources will be released after use.
 
 </Admonition>
+
 
 ## Manual scaling via RESTful API\{#manual-scaling-via-restful-api}
 
@@ -153,4 +155,3 @@ A scale-down request may fail if the target Query CU size cannot support the cur
 **Should I use manual scaling, scheduled scaling, or dynamic scaling?**
 
 Use manual scaling when you know exactly when and how much to scale. Use scheduled scaling for recurring traffic patterns. Use dynamic scaling for unpredictable workloads where Zilliz Cloud should adjust resources automatically within a configured range.
-

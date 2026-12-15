@@ -1,23 +1,22 @@
 ---
 title: "Migrate from Milvus to Zilliz Cloud Via Backup Tool | Cloud"
 slug: /via-stage
-sidebar_label: "Via Backup Tool"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud provides a backup tool for data migration from Milvus. This backup tool allows users to perform data migration more easily and efficiently, without needing to handle complex details manually, thus greatly enhancing usability and success rates. | Cloud"
 type: origin
-token: IxO5wZ1meiYrTckUPkQca9JOnbS
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-via-stage
+sidebar_label: "Via Backup Tool"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-stage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Migrate from Milvus to Zilliz Cloud Via Backup Tool
@@ -77,7 +76,7 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
 
         - `cloud.apikey`
 
-            A valid Zilliz Cloud API key with sufficient permissions to operate the target cluster of the migration. For details, refer to [API Keys](./undefined).
+            A valid Zilliz Cloud API key with sufficient permissions to operate the target cluster of the migration. For details, refer to [API Keys](./manage-api-keys).
 
     1. Check whether the following configuration items are correct:
 
@@ -88,7 +87,7 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
           address: localhost
           port: 19530
           ...
-          
+
         # Related configuration of minio, which is responsible for data persistence for Milvus.
         minio:
           # Milvus storage configs, make them the same with milvus config
@@ -105,7 +104,7 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
     <Admonition type="info" title="Notes">
 
     - For a Milvus instance installed using Docker Compose, `minio.bucketName` defaults to `a-bucket` and `rootPath` defaults to `files`.
-    
+
     - For a Milvus instance installed on Kubernetes, `minio.bucketName` defaults to `milvus-bucket` and `rootPath` defaults to `file`.
 
     </Admonition>
@@ -114,8 +113,8 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
 
     ```bash
     ./milvus-backup --config backup.yaml create -n my_backup
-    
-    # my_backup is the name of the backup file 
+
+    # my_backup is the name of the backup file
     # and will be used in the migrate command
     ```
 
@@ -123,10 +122,10 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
 
     ```bash
     ./milvus-backup migrate --cluster_id inxx-xxxxxxxxxxxxxxx -n my_backup
-    
+
     # cluster_id is the ID of the target Zilliz Cloud cluster
     # my_backup is the name of the backup file created in the above command
-    
+
     # The command output is similar to the following:
     # Successfully triggered migration with backup name: my_backup target cluster: inxx-xxxxxxxxxxxxxxx migration job id: job-xxxxxxxxxxxxxxxxxxx.
     # You can check the progress of the migration job in Zilliz Cloud console.
@@ -158,7 +157,7 @@ After migration, verify that the number of collections and entities in the targe
 
 After the migration job is completed, note the following:
 
-- **Index Creation**: The migration process automatically creates [AUTOINDEX](/docs/autoindex-explained) for migrated collections.
+- **Index Creation**: The migration process automatically creates [AUTOINDEX](./autoindex-explained) for migrated collections.
 
 - **Manual Loading Required**: Despite automatic indexing, the migrated collections are not immediately available for search or query operations. You must manually load the collections in Zilliz Cloud to enable search and query functionalities. For details, refer to [Load & Release](./load-release-collections).
 

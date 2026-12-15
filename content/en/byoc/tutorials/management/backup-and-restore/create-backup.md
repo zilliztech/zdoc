@@ -1,32 +1,31 @@
 ---
 title: "Create Backup | BYOC"
 slug: /create-backup
-sidebar_label: "Create Backup"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In Zilliz Cloud, a backup is a copy of the data that allows you to restore the entire cluster or specific collections in the event of data loss or system failure. | BYOC"
 type: origin
-token: HHXewT7wTiM1zqkySjHcMNX5n9b
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-backup
+sidebar_label: "Create Backup"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-backup/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create Backup
 
 In Zilliz Cloud, a backup is a copy of the data that allows you to restore the entire cluster or specific collections in the event of data loss or system failure.
 
+
 This guide explains how to **manually create backups**. To automate backup creation, see [Schedule Automatic Backups](./schedule-automatic-backups).
+
 
 ## Limits\{#limits}
 
@@ -56,7 +55,10 @@ This guide explains how to **manually create backups**. To automate backup creat
 
 ## Create cluster backup\{#create-cluster-backup}
 
-You can create a backup of an entire cluster and later restore either the whole cluster or selected collections. 
+
+
+You can create a backup of an entire cluster and later restore either the whole cluster or selected collections.
+
 
 ### Via web console\{#via-web-console}
 
@@ -98,7 +100,10 @@ curl --request POST \
       }'
 ```
 
+
+
 The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/byoc/job-center).
+
 
 ```bash
 {
@@ -113,9 +118,12 @@ The following is an example output. A backup job is generated and you can check 
 
 ## Create collection backup\{#create-collection-backup}
 
-To back up a specific collection or a subset of collections in a cluster, create a collection-level backup. 
 
-### Via web console\{#via-web-console}
+
+To back up a specific collection or a subset of collections in a cluster, create a collection-level backup.
+
+
+### Via web console\{#via-web-console-1}
 
 The following demo shows how to create a collection backup on the web console.
 
@@ -137,7 +145,7 @@ The following demo shows how to create a collection backup on the web console.
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-1}
 
 The following example creates a backup for the collection `medium_articles` in the cluster `in01-xxxxxxxxxxxxxx`. For details about the RESTful API, see [Create Backup](/reference/restful/create-backup-v2).
 
@@ -158,7 +166,10 @@ curl --request POST \
 }'
 ```
 
+
+
 The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/byoc/job-center).
+
 
 ```bash
 {

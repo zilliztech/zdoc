@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "free-and-serverless-clusters",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "065d46209cbc841201412f3ecf6d279fc600777083843e99cca4f96cadc564df",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
+      "sha256": "436c0e93bbba36a9178c6d96b1b23088a262e0e29fa8a27750cae531dfa527d3",
+      "channels": {
+        "current_sha256": "0b9a5dda5062d073728ceb97da6d04785adc18af1a8157efe5cfda0e010b4ae4",
+        "next_sha256": "0b9a5dda5062d073728ceb97da6d04785adc18af1a8157efe5cfda0e010b4ae4"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
+      "sha256": "10755d457640562e6e8a5d884f5283f8cd43622467169e06da2f3d846537e4ed",
+      "channels": {
+        "current_sha256": "32bdb8448070bd0468d04c6aae00ed565a37d07efa432b9dbb24a4aad2250f41",
+        "next_sha256": "32bdb8448070bd0468d04c6aae00ed565a37d07efa432b9dbb24a4aad2250f41"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "EO58wVRLpiTBXQkceRjccN28nrh"
+}

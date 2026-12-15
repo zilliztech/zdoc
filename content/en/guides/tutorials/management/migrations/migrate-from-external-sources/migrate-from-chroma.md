@@ -1,22 +1,20 @@
 ---
 title: "Migrate from Chroma to Zilliz Cloud | Cloud"
 slug: /migrate-from-chroma
-sidebar_label: "Chroma"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how Zilliz Cloud handles data type mapping, metadata field conversion, and collection naming rules when migrating from Chroma. | Cloud"
 type: origin
-token: JaTxw9EtHivMv9kMSAnckG0vn1b
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-migrate-from-chroma
+sidebar_label: "Chroma"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-chroma/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Migrate from Chroma to Zilliz Cloud
 

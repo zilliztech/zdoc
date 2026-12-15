@@ -1,24 +1,24 @@
 ---
 title: "Create Cluster | BYOC"
 slug: /create-cluster
-sidebar_label: "Create Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A Dedicated cluster provides isolated, reserved environments for production workloads that demand consistent and predictable performance. This option is ideal for sustained high-throughput and latency-sensitive applications. | BYOC"
 type: origin
-token: KrbjwFhy3iojF3k97XmcvvXMnW7
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-cluster
+sidebar_label: "Create Cluster"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create Cluster
@@ -31,27 +31,34 @@ This topic describes how to create a Dedicated cluster. To create a Free or Serv
 
 </Admonition>
 
+
 <Admonition type="info" title="Note">
 
-By default, all Dedicated clusters in a BYOC data plane share the same storage bucket provisioned at deployment. To bind a pre-created storage container to each cluster at creation time, see [Use Custom Buckets](/docs/byoc/use-custom-bucket-azure).
+By default, all Dedicated clusters in a BYOC data plane share the same storage bucket provisioned at deployment. To bind a pre-created storage container to each cluster at creation time, see [Use Custom Buckets](./use-custom-bucket-azure).
 
 </Admonition>
+
 
 ## Prerequisites\{#prerequisites}
 
 Ensure:
 
+
+
 - A BYOC project. For details, refer to the following pages:
 
-    - [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws)
+    - [Deploy BYOC on AWS](./deploy-byoc-aws)
 
-    - [Deploy BYOC-I on AWS](/docs/byoc/deploy-byoc-i-aws)
+    - [Deploy BYOC-I on AWS](./deploy-byoc-i-aws)
 
-    - [Deploy BYOC on GCP](/docs/byoc/deploy-byoc-gcp)
+    - [Deploy BYOC on GCP](./deploy-byoc-gcp)
 
-    - [Deploy BYOC-I on Microsoft Azure](/docs/byoc/deploy-byoc-i-azure)
+    - [Deploy BYOC-I on Microsoft Azure](./deploy-byoc-i-azure)
+
 
 - Ownership of the organization or project where the cluster is to be established. For details on roles and permissions, see Access Control Explained.
+
+
 
 ## Create a cluster\{#create-a-cluster}
 
@@ -79,7 +86,7 @@ Ensure:
 
     - **Cluster Settings**:
 
-        - **Cluster Type**: Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right CU](/docs/byoc/cu-types-explained).
+        - **Cluster Type**: Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right CU](./cu-types-explained).
 
         - **Query CU**: Select the number of query CUs of the cluster.
 
@@ -95,9 +102,9 @@ Ensure:
 
     - (Optional) **Backup Policy**: Decide the automatic backup policy for the cluster to create. For more details about the backup policy, see [Schedule Automatic Backups](./schedule-automatic-backups).
 
-1. Click **Create Cluster**. 
+1. Click **Create Cluster**.
 
-    You will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete. Otherwise, you can 
+    You will be prompted to check the resource quota for your project. If the resources are sufficient, the dialog box will disappear after the check is complete. Otherwise, you can
 
     - Click **Go To Project Resource Settings** to edit resource settings for the project, or
 
@@ -176,6 +183,7 @@ The following is an example output.
 
 </Tabs>
 
+
 ## FAQ\{#faq}
 
 **Can I specify the Milvus version when creating a cluster?**
@@ -185,4 +193,3 @@ Yes. When multiple Milvus versions are available, you can select a version when 
 Version selection is not available for Free or Serverless clusters.
 
 To upgrade an existing Dedicated cluster for public preview features, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
-

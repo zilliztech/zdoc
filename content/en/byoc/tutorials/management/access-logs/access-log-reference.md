@@ -1,22 +1,20 @@
 ---
 title: "Access Log Reference | BYOC"
 slug: /access-log-reference
-sidebar_label: "Access Log Reference"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use this reference to identify an access-log operation, check its execution time, and inspect its results. It covers JSON, Elastic Common Schema (ECS), and OpenTelemetry (OTel) output. To enable forwarding and select fields, see Configure Access Logs. | BYOC"
 type: origin
-token: XWjpwaGdTi3PM9kST46cU7mpnLg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-access-log-reference
+sidebar_label: "Access Log Reference"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Access Log Reference
 

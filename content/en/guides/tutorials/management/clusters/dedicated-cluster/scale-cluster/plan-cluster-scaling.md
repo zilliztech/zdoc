@@ -1,22 +1,22 @@
 ---
 title: "Plan Cluster Scaling | Cloud"
 slug: /plan-cluster-scaling
-sidebar_label: "Plan Cluster Scaling"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Scaling helps you keep a Dedicated vector database healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons | Cloud"
 type: origin
-token: GOCJwJktXizGTXkRfCEc9GGLnsb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-plan-cluster-scaling
+sidebar_label: "Plan Cluster Scaling"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Plan Cluster Scaling
 
@@ -26,7 +26,7 @@ Scaling helps you keep a Dedicated vector database healthy as your data volume, 
 
 - **Query compute pressure**: The cluster can hold the data, but query concurrency, QPS, or latency requires more parallel serving capabilities.
 
-For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling. 
+For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling.
 
 Lake-Search scale automatically and do not require manual scaling.
 
@@ -115,6 +115,7 @@ Scaling operations may cause temporary service jitter.
 
 You can track progress on the Jobs page. After the job completes, the cluster status returns to Running.
 
+
 ## Understand billing during scaling\{#understand-billing-during-scaling}
 
 During a scaling job, Zilliz Cloud continues billing the cluster based on the configuration before scaling.
@@ -124,6 +125,7 @@ The new Query CU or replica configuration is used for billing only after the sca
 If the scaling job is still in progress or does not complete, billing remains based on the previous configuration.
 
 In other words, you are not billed for the target configuration until the scaling job completes successfully.
+
 
 ## Review limits and requirements\{#review-limits-and-requirements}
 
@@ -149,6 +151,7 @@ After scaling, check the following signals to confirm that the change worked as 
 | Job status | The scaling job completed successfully. |
 | Cluster status | The cluster returned from **Modifying** to **Running**. |
 | Billing or usage data | Billing switched to the new configuration after the job completed. |
+
 
 ## Plan global cluster scaling\{#plan-global-cluster-scaling}
 

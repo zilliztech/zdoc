@@ -1,25 +1,22 @@
 ---
 title: "View SCIM-Synced Groups | Cloud"
 slug: /view-scim-synced-groups
-sidebar_label: "View SCIM-Synced Groups"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "After SCIM provisioning is configured, groups provisioned from your identity provider (IdP) appear in Zilliz Cloud as synced groups. You can view these groups in Access Control. | Cloud"
 type: origin
-token: Er7Yw6Qnuiy8CBkDkH3cetOHnDf
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-view-scim-synced-groups
+sidebar_label: "View SCIM-Synced Groups"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-scim-synced-groups/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # View SCIM-Synced Groups

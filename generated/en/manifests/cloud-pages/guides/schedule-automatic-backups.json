@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "schedule-automatic-backups",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "9ebc6777475847d8335d435edb0678afe8162667c65c5f70cccb395de0129eff",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
+      "sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",
+      "channels": {
+        "current_sha256": "e5f18bd76aca43ff98134a3e99c75121d200ff18795caa3ac13dda5fb4480b2e",
+        "next_sha256": "e5f18bd76aca43ff98134a3e99c75121d200ff18795caa3ac13dda5fb4480b2e"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
+      "sha256": "15cea764a04b4018062a378226665b6d5b00b9c389368a53fd779ca1422d65d4",
+      "channels": {
+        "current_sha256": "19b03d2621c322e5d1d836dd1cd355e8236d6b3ef58f863a653b6ef14b440fc6",
+        "next_sha256": "19b03d2621c322e5d1d836dd1cd355e8236d6b3ef58f863a653b6ef14b440fc6"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "HDmKwGeGLi2P67kGdNXcigXDn3e"
+}

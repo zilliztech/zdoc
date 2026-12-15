@@ -1,17 +1,18 @@
 ---
 title: "Manage Cluster User (SDK) | Cloud"
 slug: /cluster-users-sdk
-sidebar_label: "Manage Cluster User (SDK)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In Zilliz Cloud, you can create cluster users and assign them cluster roles to define the privileges, achieving data security. | Cloud"
 type: origin
-token: I2CHwfDHKilTMukoZ13cR2M4nzb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-cluster-users-sdk
+sidebar_label: "Manage Cluster User (SDK)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users-sdk/source.md"
 
 ---
 
@@ -23,7 +24,10 @@ import TabItem from '@theme/TabItem';
 
 In Zilliz Cloud, you can create cluster users and assign them cluster roles to define the privileges, achieving data security.
 
+
 This guide will walk you through how to create a cluster user, grant a role to a user, revoke a role from a user, and finally drop a user. For details about cluster roles, refer to [Manage Cluster Roles (Console)](/docs/cluster-roles).
+
+
 
 ## Create a user\{#create-a-user}
 
@@ -219,7 +223,7 @@ curl --request POST \
     "userName": "user_1",
     "password": "P@ssw0rd",
     "description": "a new user in the developers team"
-}' 
+}'
 ```
 
 </TabItem>
@@ -642,7 +646,7 @@ curl --request POST \
 
 ## Drop user\{#drop-user}
 
-The following example demonstrates how to drop the user `user_1`. 
+The following example demonstrates how to drop the user `user_1`.
 
 <Admonition type="info" title="Notes">
 
@@ -745,7 +749,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-Once the user is dropped, you can list all existing users to check if the drop operation is successful. 
+Once the user is dropped, you can list all existing users to check if the drop operation is successful.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -833,4 +837,3 @@ Below is an example output. There is no `user_1` in the list. The drop operation
 ```bash
 ['root']
 ```
-

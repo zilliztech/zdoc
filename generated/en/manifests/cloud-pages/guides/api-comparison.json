@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "api-comparison",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "ce094acf75eb271d4d20faae1eaf49cc9544510ea5b4b0c71d1788d456014b8e",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/limits/api-comparison.md",
+      "sha256": "f889d11e9cafcfefa08b3b0e5b24d34946fa2225c018a66e76bc653cdc11f047",
+      "channels": {
+        "current_sha256": "8ccfec9c46ad679027a3f9764522380e6123af6dc042378d33318342a3761601",
+        "next_sha256": "8ccfec9c46ad679027a3f9764522380e6123af6dc042378d33318342a3761601"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/limits/api-comparison.md",
+      "sha256": "f67da1687b08a02a3015bc69ddc8b7bf6d972a37e9cdb22d19fdee686884cd37",
+      "channels": {
+        "current_sha256": "3eb950f5c98d0ccb91dd52b3ff9c5bf21b6a20ac3e78c97b3f3f813a2f2ef567",
+        "next_sha256": "3eb950f5c98d0ccb91dd52b3ff9c5bf21b6a20ac3e78c97b3f3f813a2f2ef567"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "DAk8w3GCJiuUTTkms6IcMtnAnMf"
+}

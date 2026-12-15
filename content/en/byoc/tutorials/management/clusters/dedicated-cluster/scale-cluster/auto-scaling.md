@@ -1,25 +1,23 @@
 ---
 title: "Auto-scaling | BYOC"
 slug: /auto-scaling
-sidebar_label: "Auto-scaling"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Auto-scaling automatically adjusts a Dedicated vector database within the minimum and maximum limits that you configure. It helps protect query performance during workload spikes and reduce resource usage when traffic decreases. | BYOC"
 type: origin
-token: I5qmw4fxDiBxBQksrNwcLHQpnTc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-auto-scaling
+sidebar_label: "Auto-scaling"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/auto-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Auto-scaling
@@ -230,4 +228,3 @@ During a scaling job, Zilliz Cloud continues to bill the cluster based on the pr
 - Scale-down succeeds only when the current data volume and the current number of collections and partitions fit within the target specification.
 
 - Scheduled scaling requires schedule intervals greater than 30 minutes.
-

@@ -1,22 +1,20 @@
 ---
 title: "Migrate from OpenSearch to Zilliz Cloud | Cloud"
 slug: /migrate-from-opensearch
-sidebar_label: "OpenSearch"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how Zilliz Cloud handles data type mapping, collection naming rules, and considerations when migrating from OpenSearch. | Cloud"
 type: origin
-token: VFMLwxpsniVGKYkE3DecmpQ2nrg
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-migrate-from-opensearch
+sidebar_label: "OpenSearch"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-opensearch/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Migrate from OpenSearch to Zilliz Cloud
 

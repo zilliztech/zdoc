@@ -1,22 +1,20 @@
 ---
 title: "SCIM Provisioning Overview | Cloud"
 slug: /scim-provisioning-overview
-sidebar_label: "SCIM Provisioning Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In an enterprise environment, the list of people who should access Zilliz Cloud changes constantly. New employees join, users move between teams, and others leave the company. Without automated provisioning, organization administrators need to keep Zilliz Cloud aligned with these changes manually by inviting users, updating user records, maintaining group membership, and making sure access assignments still match the current team structure. | Cloud"
 type: origin
-token: KhJhw2lOBirGhekK8jbcZkb2nVg
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-scim-provisioning-overview
+sidebar_label: "SCIM Provisioning Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scim-provisioning-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # SCIM Provisioning Overview
 

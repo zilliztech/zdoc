@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "audit-logs",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "9d3d7455cbec80f27ad2944bd42d8476b01faf208a6558f85f4af9da793e8d53",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/auditing/audit-logs.md",
+      "sha256": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4",
+      "channels": {
+        "current_sha256": "8ce8a66bad88264daebe994220566c7ff379aca3ef16641b2bff7eb39aae2478",
+        "next_sha256": "8ce8a66bad88264daebe994220566c7ff379aca3ef16641b2bff7eb39aae2478"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/auditing/audit-logs.md",
+      "sha256": "f5bb0cb862e8bea854e2a401f8867bf2e480fcf869a00ccc9fd11c81c44706b5",
+      "channels": {
+        "current_sha256": "8c654605a7db891a73b9e436ed745fe9b72825685944e6c9b481b8aa16402177",
+        "next_sha256": "8c654605a7db891a73b9e436ed745fe9b72825685944e6c9b481b8aa16402177"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "FrKYwyBXKiktPzkQcFXco2qUnYd"
+}

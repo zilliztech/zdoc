@@ -54,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         - **RESTful API.** List the available versions for the target region, then pass the selected `milvusVersion` and `channel` in the `version` object when you create the Dedicated cluster.
 
-        For details, refer to [Create Cluster](./create-cluster).
+        For details, refer to [Create Cluster](/docs/create-cluster).
 
         ## Download and forward platform audit logs\{#download-and-forward-platform-audit-logs}
 
@@ -80,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Download usage details.** Export Query CU or Indexing CU usage for an invoice as CSV.
 
-        For details, refer to [Monitor Lake-Search Clusters](./monitor-lake-search-clusters) and [Understand Lake-Search Usage](./understand-lake-search-usage).
+        For details, refer to [Monitor Lake-Search Clusters](/docs/monitor-lake-search-clusters) and Understand Lake-Search Usage.
 
         ## Nested arrays and schema changes for StructArray subfields (Public Preview)\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
 
@@ -118,7 +118,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Import data into a Global Cluster.** Run the import on the primary cluster. Zilliz Cloud replicates the imported data to secondary clusters. For details, refer to [Global Cluster Explained](./global-cluster-explained).
+        - **Import data into a Global Cluster.** Run the import on the primary cluster. Zilliz Cloud replicates the imported data to secondary clusters. For details, refer to [Global Cluster Explained](/docs/global-cluster-explained).
 
         - **Upload files to a Managed Volume from the console.** On the volume's **Files** tab, click **Upload Files** to upload local files or a folder. For details, refer to [Managed Volumes](/docs/managed-volume).
 

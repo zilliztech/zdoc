@@ -1,22 +1,20 @@
 ---
 title: "Migrate from PostgreSQL to Zilliz Cloud | Cloud"
 slug: /migrate-from-pgvector
-sidebar_label: "PostgreSQL"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how Zilliz Cloud handles data type mapping, collection naming rules, and considerations when migrating from PostgreSQL. | Cloud"
 type: origin
-token: CiVHwbwPwipX5SkFkqVcLpESnfe
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-migrate-from-pgvector
+sidebar_label: "PostgreSQL"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-pgvector/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Migrate from PostgreSQL to Zilliz Cloud
 
@@ -133,4 +131,3 @@ The following features are **not supported** for PostgreSQL migration:
 | --- | --- | --- |
 | Dynamic to fixed field conversion | Cannot convert existing dynamic fields to fixed types | Fields maintain their original dynamic nature |
 | Add more fields | Cannot add new fields during migration | Only existing Elasticsearch fields are migrated |
-

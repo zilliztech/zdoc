@@ -1,22 +1,22 @@
 ---
 title: "Access Logs Overview | Cloud"
 slug: /access-log-overview
-sidebar_label: "Access Logs Overview"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Access logs record search and query activity on a cluster. Use them with your own analytics tools to understand request performance and how applications use your data. | Cloud"
 type: origin
-token: KiCTwoFPCiVWCUkJtSecFryfn7g
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-access-log-overview
+sidebar_label: "Access Logs Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-overview/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Access Logs Overview
 
@@ -61,4 +61,3 @@ This feature is currently in public preview and is free of charge.
 - [Configure Access Logs](./configure-access-logs) — Check prerequisites, set up forwarding, and verify that logs arrive.
 
 - [Access Log Reference](./access-log-reference) — Look up log fields and their meanings.
-

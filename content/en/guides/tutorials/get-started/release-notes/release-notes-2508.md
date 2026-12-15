@@ -50,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
         Starting from GA, Audit Log will be a **paid feature**. To enable it, please select a **dedicated cluster** under the **Enterprise Plan**.
 
-        - For usage details, see [VectorDB Audit Logs User Guide](./audit-logs).
+        - For usage details, see [VectorDB Audit Logs User Guide](./undefined).
 
         - For pricing information, see [Audit Log Cost](/docs/audit-log-cost).
 
@@ -60,7 +60,7 @@ import Grid from '@site/src/components/Grid';
 
         **Highlights:**
 
-        - **IdP-specific flow**: Tailored guidance for **Okta**(OIDC, SAML 2.0), **Microsoft Entra**(SAML 2.0), and **Google Workspace**(SAML 2.0), both on Console and in [Documentation](./single-sign-on).
+        - **IdP-specific flow**: Tailored guidance for **Okta**(OIDC, SAML 2.0), **Microsoft Entra**(SAML 2.0), and **Google Workspace**(SAML 2.0), both on Console and in [Documentation](/docs/single-sign-on).
 
         - **Better UX**: Clearer field mappings and certificate upload validation help prevent misconfigurations.
 

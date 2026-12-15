@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "backup-to-other-regions",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "e91a5980751915d302aae5dfe5f7d7b467b9fb6fa69599f1015b94b99c50252c",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
+      "sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",
+      "channels": {
+        "current_sha256": "dcf36987ddcaf53059e1b24822a10d373c2650e953acf7bb88f376a927be3dfc",
+        "next_sha256": "dcf36987ddcaf53059e1b24822a10d373c2650e953acf7bb88f376a927be3dfc"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "ESVGwTkn8iLfUakSSrkc5dWJnye"
+}

@@ -43,7 +43,7 @@ This behavior is normal and does not impact system performance.
 
 You can try the following two methods.
 
-1. [Scale up](./manage-cluster) your cluster to a larger CU size. Clusters with larger CU sizes can handle more data.
+1. [Scale up](/docs/byoc/manage-cluster) your cluster to a larger CU size. Clusters with larger CU sizes can handle more data.
 
 1. Release loaded collections that are not frequently used to save memory usage.
 

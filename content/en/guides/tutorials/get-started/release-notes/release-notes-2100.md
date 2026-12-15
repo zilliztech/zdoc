@@ -88,17 +88,17 @@ Multi-replica is now available in Zilliz Cloud, enabling cluster-level replicati
 
 - **Enhanced Availability**: Multi-replica strengthens availability by distributing replicas across multiple Availability Zones (AZs). This setup ensures continuous access to data, even in the event of an AZ outage, offering greater reliability for mission-critical applications.
 
-Currently, the multi-replica feature is in public preview and is available on the Enterprise Plan. To find more, read [Plan Cluster Scaling](./plan-cluster-scaling).
+Currently, the multi-replica feature is in public preview and is available on the Enterprise Plan. To find more, read [Plan Cluster Scaling](/docs/plan-cluster-scaling).
 
 ### Migration Service\{#migration-service}
 
 Zilliz Cloud now offers a comprehensive Migration Service, allowing users to complete migration tasks at ease. Currently, three types of migrations are supported:
 
-- Migrate from open-source Milvus to Zilliz Cloud. The migration target can be a Free Plan instance, Serverless instance, or Dedicated Cluster. For details, refer to [Migrate from Milvus to Zilliz Cloud](./migrate-from-milvus).
+- Migrate from open-source Milvus to Zilliz Cloud. The migration target can be a Free Plan instance, Serverless instance, or Dedicated Cluster. For details, refer to [Migrate from Milvus to Zilliz Cloud](/docs/migrate-from-milvus).
 
-- Migrate from other open-source databases to Zilliz Cloud, with current support for migrations from pgvector and Elasticsearch. The migration target can be a Free Plan instance, Serverless instance, or Dedicated Cluster. For details, refer to [Migrate from Elasticsearch to Zilliz Cloud](./migrate-from-elasticsearch) and [Migrate from pgvector to Zilliz Cloud](./migrate-from-pgvector).
+- Migrate from other open-source databases to Zilliz Cloud, with current support for migrations from pgvector and Elasticsearch. The migration target can be a Free Plan instance, Serverless instance, or Dedicated Cluster. For details, refer to [Migrate from Elasticsearch to Zilliz Cloud](/docs/migrate-from-elasticsearch) and [Migrate from pgvector to Zilliz Cloud](/docs/migrate-from-pgvector).
 
-- Migrate data within Zilliz Cloud, supporting both intra-organization and cross-organization data migrations. For details, refer to [Cross-Cluster Migrations](./offline-migration).
+- Migrate data within Zilliz Cloud, supporting both intra-organization and cross-organization data migrations. For details, refer to [Cross-Cluster Migrations](/docs/offline-migration).
 
 ### Backup/Restore/Migration/Jobs RESTful API\{#backuprestoremigrationjobs-restful-api}
 

@@ -100,7 +100,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Zero-Touch Reliability**: With simple resource guardrails, the system automatically handles unpredictable traffic spikes, ensuring consistent performance without manual intervention.
 
-        For details, refer to [Auto-scaling](./auto-scaling).
+        For details, refer to [Auto-scaling](/docs/auto-scaling).
 
         ## Advanced Scheduled Scaling with Cron\{#advanced-scheduled-scaling-with-cron}
 
@@ -110,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Multi-Schedule Logic:** Configure independent, layered schedules for the same cluster, enabling you to adjust resource profiles for peak weekdays and off-peak weekends, optimizing efficiency in line with your business realities.
 
-        For details, refer to [Auto-scaling](./auto-scaling) and [Scheduled Scaling](./scheduled-scaling).
+        For details, refer to [Auto-scaling](/docs/auto-scaling) and [Scheduled Scaling](/docs/scheduled-scaling).
 
         ## Global Cluster\{#global-cluster}
 
@@ -127,7 +127,7 @@ import Grid from '@site/src/components/Grid';
         **Coming Soon:**
         We are expanding our resilience toolkit. The next phase will introduce Failover for automatic switching during region-level outages, and a Global Endpoint that reroutes SDK traffic, significantly reducing Recovery Time Objectives (RTO).
 
-        For details, refer to [Global Cluster Explained](./global-cluster-explained), [Create Global Cluster](./create-global-cluster), and [Manage Global Cluster](./manage-global-cluster).
+        For details, refer to [Global Cluster Explained](/docs/global-cluster-explained), [Create Global Cluster](/docs/create-global-cluster), and [Manage Global Cluster](/docs/manage-global-cluster).
 
         ## BYOC - Full Autoscaling Suite aligns with SaaS\{#byoc-full-autoscaling-suite-aligns-with-saas}
 
@@ -137,7 +137,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Scheduled Scaling:</strong> Full support for the new Advanced Mode. Users can now leverage standard Cron expressions and multi-schedule logic to automate precise resource adjustments for complex, predictable business cycles.
 
-        For details, refer to [Manual Scaling](./manual-scaling), [Auto-scaling](./auto-scaling), and [Scheduled Scaling](./scheduled-scaling).
+        For details, refer to [Manual Scaling](/docs/manual-scaling), [Auto-scaling](/docs/auto-scaling), and [Scheduled Scaling](/docs/scheduled-scaling).
 
         ## BYOC - Support & Troubleshooting Access Control\{#byoc-support-and-troubleshooting-access-control}
 

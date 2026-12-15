@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         - Easy Conversion: You can now seamlessly convert between a Global Cluster and a regular dedicated cluster.
 
-        - Audit Logging: All Global Cluster topology changes — including creation, switchover, failover, and secondary management — are now recorded in the audit log. For details, refer to [Global Cluster Explained](./global-cluster-explained) and [Switchover and Failover](./switchover-and-failover).
+        - Audit Logging: All Global Cluster topology changes — including creation, switchover, failover, and secondary management — are now recorded in the audit log. For details, refer to Global Cluster Explained and [Switchover and Failover](/docs/switchover-and-failover).
 
         ## Collection-Level Metrics\{#collection-level-metrics}
 
@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Hot data identification** — analyze returned primary keys to find frequently accessed records.
 
-        - **Structured JSON Lines format** — ready for any analytics pipeline. For details, refer to [Access Logs Overview](./access-log-overview).
+        - **Structured JSON Lines format** — ready for any analytics pipeline. For details, refer to [Access Logs Overview](./undefined).
 
         ## Maintenance Window\{#maintenance-window}
 

@@ -1,22 +1,20 @@
 ---
 title: "API Availability | Cloud"
 slug: /api-comparison
-sidebar_label: "API Availability"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud operates slightly differently from Milvus in order to provide a better user experience. This article aims to clarify the differences between the two platforms in terms of APIs. | Cloud"
 type: origin
-token: DAk8w3GCJiuUTTkms6IcMtnAnMf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-api-comparison
+sidebar_label: "API Availability"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/api-comparison/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # API Availability
 
@@ -26,7 +24,10 @@ If you are planning to migrate from Milvus to Zilliz Cloud, you may need to make
 
 ## Scenario-specific privileges\{#scenario-specific-privileges}
 
+
 The table below compares API availability across service tiers. Note that the API availability for the [Bring Your Own Cloud (BYOC)](/docs/byoc/byoc-intro) solution is consistent with that of the **Standard and Enterprise** tiers.
+
+
 
 <table>
    <tr>

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "restore-from-backup-files",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "07ec67e029f8e7f41d01f71b740365ce8cbdd3c4942ebd0052ddda0198450627",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+      "sha256": "a38d60675c8a34fae7fb1a7b6c6f9583bea02f282713dd62920092a5086f102c",
+      "channels": {
+        "current_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66",
+        "next_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+      "sha256": "ab5e6d3c62a6187a1c9221b9da8257db8f7d090763216b174cc7d3017927be3a",
+      "channels": {
+        "current_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30",
+        "next_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g"
+}

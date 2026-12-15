@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-chroma",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "2a1a16c56800ec8504e8136b1ab70b32682b2e042a5d74146a941db3924a6fee",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md",
+      "sha256": "22d6aa49eef9ac21b44d9086896f20e53bd0a7ba30cabcfbc921e030b33a3dc1",
+      "channels": {
+        "current_sha256": "1653bde3153c2f3cbacf49ef0f6008b3be4ca23cf511021366899e4630529e7a",
+        "next_sha256": "1653bde3153c2f3cbacf49ef0f6008b3be4ca23cf511021366899e4630529e7a"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "JaTxw9EtHivMv9kMSAnckG0vn1b"
+}

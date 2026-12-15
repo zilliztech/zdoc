@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "cron-expression",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "e4a0f6bbc59774c2f945fa4613b3b1cf5eac43c01bb91e3906504e0dfb632082",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
+      "sha256": "ca80b6853e3a7b1e1124fd8fb6b6b6e6a666b3ea3a7e7a48cac78915bf0a36bc",
+      "channels": {
+        "current_sha256": "813283704a119deb98507dd54eb4f25396dd8115ada43e5a6e285f4e08c1a95f",
+        "next_sha256": "813283704a119deb98507dd54eb4f25396dd8115ada43e5a6e285f4e08c1a95f"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
+      "sha256": "bf26a2d90df14364e907140359b78073e2540ec54eacf330f75ea70d0641d2af",
+      "channels": {
+        "current_sha256": "ced668776bb59a6644e4f979c3410427b5db93325a0d61194e6a1588474ea2f2",
+        "next_sha256": "ced668776bb59a6644e4f979c3410427b5db93325a0d61194e6a1588474ea2f2"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "QUe4wFnNvifiufkXD9xcs0AAnSc"
+}

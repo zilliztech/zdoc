@@ -1,25 +1,22 @@
 ---
 title: "Platform Audit Logs | BYOC"
 slug: /view-activities
-sidebar_label: "Platform Audit Logs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Platform audit logs record administrative operations on your Zilliz Cloud resources and organization settings, such as creating, resuming, or deleting a cluster, managing organization users, and configuring integrations. Each log identifies the operation, when it occurred, and the user or system that performed it. Use these records to investigate changes and review administrative activity. | BYOC"
 type: origin
-token: PynkwpI6Qi7zL9kiTBfchREknOc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-view-activities
+sidebar_label: "Platform Audit Logs"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-activities/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Platform Audit Logs
@@ -88,7 +85,10 @@ Enable automatic forwarding when you need an ongoing copy of administrative acti
 
     - **Object storage:** Use a bucket or container to keep log files for archiving or later processing. Create an [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration with the access required to write logs.
 
+
+
     - **HTTPS endpoint:** Use a receiving service to ingest logs into your processing system. Prepare the service's HTTPS URL and authentication details, then follow [Integrate with an HTTPS Endpoint](/docs/byoc/integrate-with-https-endpoint). Creating the integration connects Zilliz Cloud to an existing receiver; it does not create that service or start forwarding.
+
 
 ### Configure forwarding\{#configure-forwarding}
 

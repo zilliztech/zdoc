@@ -1,25 +1,23 @@
 ---
 title: "Cross-Region Backup | Cloud"
 slug: /backup-to-other-regions
-sidebar_label: "Cross-Region Backup"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Cross-region backup in Zilliz Cloud enhances data protection by copying backups to multiple cloud regions. It safeguards against regional outages and supports disaster recovery, business continuity, and high availability by minimizing risks from localized failures. | Cloud"
 type: origin
-token: ESVGwTkn8iLfUakSSrkc5dWJnye
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-backup-to-other-regions
+sidebar_label: "Cross-Region Backup"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/backup-to-other-regions/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Cross-Region Backup
@@ -38,7 +36,7 @@ This feature is available in all AWS regions and in all Google Cloud regions. It
 
 Cross-region backup in Zilliz Cloud enhances data protection by copying backups to multiple cloud regions. It safeguards against regional outages and supports disaster recovery, business continuity, and high availability by minimizing risks from localized failures.
 
-This guide walks you through how to use cross-region backup on Zilliz Cloud. 
+This guide walks you through how to use cross-region backup on Zilliz Cloud.
 
 ## Limits\{#limits}
 
@@ -156,7 +154,7 @@ Suppose your cluster is deployed in **GCP us-west1 (Oregon)** and you need to co
 
 - **Retention Period of Copied Backups**: 1 Month
 
-- **Unit Price**: 
+- **Unit Price**:
 
     - The unit price of backup storage on GCP is **&#36;0.02/GB per month**.
 

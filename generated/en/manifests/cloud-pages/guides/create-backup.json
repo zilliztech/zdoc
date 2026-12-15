@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "create-backup",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "870389f996e7e1b789c6b90c64433eefec887e55b03279d6c15341825718ba54",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
+      "sha256": "ff42335e65a1d7548c8770197616f11a2245436e1bacaf3544b1883dfb9c0eef",
+      "channels": {
+        "current_sha256": "0587e86e0563c799e788ccdff85bc71e246d80465d3c52092bf1692af121946e",
+        "next_sha256": "0587e86e0563c799e788ccdff85bc71e246d80465d3c52092bf1692af121946e"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/backup-and-restore/create-backup.md",
+      "sha256": "73a2d099e8b01c0675e9fc1e114bbe46d349c0eed3dae962dd5f347b91754657",
+      "channels": {
+        "current_sha256": "9efdd3c1640947572ba80cc336ed29cbf0f66afb0dcb0785887d28779838631b",
+        "next_sha256": "9efdd3c1640947572ba80cc336ed29cbf0f66afb0dcb0785887d28779838631b"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "HHXewT7wTiM1zqkySjHcMNX5n9b"
+}

@@ -1,36 +1,36 @@
 ---
 title: "Manage Backup Files | Cloud"
 slug: /manage-backup-files
-sidebar_label: "Manage Backup Files"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide walks you through how to view, rename, and delete existing backup files. | Cloud"
 type: origin
-token: Ml6dwBPTfiQOY9koK24cT1Sznge
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-manage-backup-files
+sidebar_label: "Manage Backup Files"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Backup Files
 
 This guide walks you through how to view, rename, and delete existing backup files.
 
+
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
+
 
 ## Limits\{#limits}
 
@@ -55,7 +55,7 @@ To view all backups files and their details on the Zilliz Cloud web console, cli
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/backups" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -73,7 +73,7 @@ The following is an example output.
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="your-cluster-id"
     export BACKUP_ID="your-backup-id"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/clusters/${CLUSTER_ID}/backups/${BACKUP_ID}" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -103,7 +103,7 @@ The following is an example output.
                "description": "Sample collection",
                "status": "LOADED" // LOADED/UNLOADED
            }
-         ],     
+         ],
          "dbCollections": [
             {
               "dbName": "",
@@ -153,7 +153,7 @@ Zilliz Cloud handles deletion differently based on how the backup was created:
 
 - **Automatic backups** are deleted automatically after their retention period ends or when the associated cluster is deleted. You can also delete them manually at any time.
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-1}
 
 The following demo shows how to delete a back file on the Zilliz Cloud web console.
 
@@ -171,7 +171,7 @@ The following demo shows how to delete a back file on the Zilliz Cloud web conso
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-1}
 
 The following example deletes a backup file. For details about the RESTful API, see [Delete Backup](/reference/restful/delete-backup-v2).
 

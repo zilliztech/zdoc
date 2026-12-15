@@ -1,22 +1,20 @@
 ---
 title: "VectorDB Audit Logs Reference | Cloud"
 slug: /audit-logs-ref
-sidebar_label: "VectorDB Audit Logs Reference"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use this reference to identify who performed a database operation, check its recorded outcome, and correlate its audit records. It covers JSON, Elastic Common Schema (ECS), and OpenTelemetry (OTel) output. For setup instructions, see VectorDB Audit Logs. | Cloud"
 type: origin
-token: IrxCwX9Hoi2BYckqDdjcSN7ynkh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-audit-logs-ref
+sidebar_label: "VectorDB Audit Logs Reference"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs-ref/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # VectorDB Audit Logs Reference
 

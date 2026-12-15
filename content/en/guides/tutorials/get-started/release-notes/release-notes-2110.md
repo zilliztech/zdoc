@@ -42,7 +42,7 @@ In this release, Zilliz Cloud has upgraded its data migration feature to support
 
 - Tencent VectorDB
 
-With these enhancements, you can easily migrate your data from these vendors to Zilliz Cloud, leveraging the unique features and capabilities that Zilliz Cloud offers. For detailed instructions on migrating data from these sources, read [Migrate from Qdrant to Zilliz Cloud](./migrate-from-qdrant), [Migrate from Pinecone to Zilliz Cloud](./migrate-from-pinecone), and [Migrate from Tencent Cloud to Zilliz Cloud](./migrate-from-tencent-cloud).
+With these enhancements, you can easily migrate your data from these vendors to Zilliz Cloud, leveraging the unique features and capabilities that Zilliz Cloud offers. For detailed instructions on migrating data from these sources, read [Migrate from Qdrant to Zilliz Cloud](/docs/migrate-from-qdrant), [Migrate from Pinecone to Zilliz Cloud](/docs/migrate-from-pinecone), and [Migrate from Tencent Cloud to Zilliz Cloud](/docs/migrate-from-tencent-cloud).
 
 ## Improved Payment Process and Redesigned Invoice Page\{#improved-payment-process-and-redesigned-invoice-page}
 

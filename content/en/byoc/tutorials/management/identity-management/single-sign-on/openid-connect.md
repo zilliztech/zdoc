@@ -1,25 +1,23 @@
 ---
 title: "Okta (OIDC) | BYOC"
 slug: /openid-connect
-sidebar_label: "Okta (OIDC)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how to configure single sign-on (SSO) with Okta using the OpenID Connect (OIDC) protocol. | BYOC"
 type: origin
-token: OQ2ZwpH9ki5EZIkwK21cghexnOh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-openid-connect
+sidebar_label: "Okta (OIDC)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/openid-connect/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Okta (OIDC)
@@ -84,7 +82,7 @@ In this step, you configure Okta (the IdP) with the SP details obtained from Zil
 
 1. In the **Create a new app integration** dialog box, select **OIDC - OpenID Connect** as the sign-in method, then select **Web Application** as the application type. Click **Next**.
 
-1. Set up the new Web App integration with the following settings: 
+1. Set up the new Web App integration with the following settings:
 
     - **App integration name**: Customize your app integration name (e.g. **zilliz**).
 

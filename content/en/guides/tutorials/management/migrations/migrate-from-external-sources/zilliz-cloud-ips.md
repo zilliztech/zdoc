@@ -1,22 +1,20 @@
 ---
 title: "Zilliz Cloud IPs | Cloud"
 slug: /zilliz-cloud-ips
-sidebar_label: "Zilliz Cloud IP Addresses"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud pulls data from your data sources and sends it to target clusters using a set of fixed IP addresses. To ensure that Zilliz Cloud can do this, you must safelist these IP addresses in your firewall | Cloud"
 type: origin
-token: KfgvwJKPDi8uDekl2aHcPOvgnSb
-sidebar_position: 9
 displayed_sidebar: default
+token: cloud-zilliz-cloud-ips
+sidebar_label: "Zilliz Cloud IP Addresses"
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-cloud-ips/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Cloud IPs
 
@@ -45,4 +43,3 @@ Safelist the IP addresses corresponding to the cloud service provider and region
 ### Azure\{#azure}
 
 <RegionIps provider="azure" />
-

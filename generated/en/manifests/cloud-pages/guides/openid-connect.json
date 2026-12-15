@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "openid-connect",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "3b27cd2382b863e740de503912bb75de3ae65b9e72858bb0007203772456f933",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/openid-connect.md",
+      "sha256": "bb72db20fff4dc8e5d39be2ed482537c2c9dfa5fb0244739197e98b2cce89628",
+      "channels": {
+        "current_sha256": "488e09f965c1efa310f08db5bbb32d775ea257cbb417732212a988aec54e09d1",
+        "next_sha256": "488e09f965c1efa310f08db5bbb32d775ea257cbb417732212a988aec54e09d1"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/openid-connect.md",
+      "sha256": "a7fd386e4c2f022793b9a0bbbe11a4e226681c9f814dacb4207d6aa276a093c7",
+      "channels": {
+        "current_sha256": "6056f3eada507f24ef117bfc04af9fdfc3bd0164340a15527332c37449184d70",
+        "next_sha256": "6056f3eada507f24ef117bfc04af9fdfc3bd0164340a15527332c37449184d70"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "OQ2ZwpH9ki5EZIkwK21cghexnOh"
+}

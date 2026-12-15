@@ -1,22 +1,22 @@
 ---
 title: "Export Backup Files | Cloud"
 slug: /export-backup-files
-sidebar_label: "Export Backup Files"
 beta: PRIVATE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can export backup files to object storage using the Zilliz Cloud console. | Cloud"
 type: origin
-token: QUTDwkbTTiA2UlkWYDlc796ensf
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-export-backup-files
+sidebar_label: "Export Backup Files"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Export Backup Files
 
@@ -36,7 +36,7 @@ This feature is in **Private Preview** for **Dedicated** clusters in **Enterpris
 
 ## Procedure\{#procedure}
 
-You can export backup files from Zilliz Cloud either via the Zilliz Cloud console or through the RESTful API. 
+You can export backup files from Zilliz Cloud either via the Zilliz Cloud console or through the RESTful API.
 
 ### Export via Zilliz Cloud console\{#export-via-zilliz-cloud-console}
 
@@ -122,4 +122,3 @@ If your job remains in the **IN PROGRESS** status and you decide not to proceed,
 Canceling midway will not remove data already uploaded to your bucket.
 
 </Admonition>
-

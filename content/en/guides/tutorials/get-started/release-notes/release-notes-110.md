@@ -32,7 +32,7 @@ We're thrilled to unveil the newest Zilliz Cloud update, featuring a pricing cal
 
     With this release, our platform now supports database backup and restore on Google Cloud Platform (GCP). This latest release enables our users to easily backup and restore their databases on GCP, ensuring data recovery and business continuity.
 
-    For details, refer to [Create Backup](./create-backup) and [Restore from Backup Files](./restore-from-backup-files).
+    For details, refer to [Create Backup](/docs/create-backup) and [Restore from Backup Files](/docs/restore-from-backup-files).
 
 - Custom Timezone
 

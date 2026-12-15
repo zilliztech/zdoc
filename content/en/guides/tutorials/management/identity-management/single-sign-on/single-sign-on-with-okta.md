@@ -1,25 +1,23 @@
 ---
 title: "Okta (SAML 2.0) | Cloud"
 slug: /single-sign-on-with-okta
-sidebar_label: "Okta (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how to configure single sign-on (SSO) with Okta using the SAML 2.0 protocol. | Cloud"
 type: origin
-token: QUC4wfVYTi73ctkMzEec17oVnjh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-single-sign-on-with-okta
+sidebar_label: "Okta (SAML 2.0)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-okta/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Okta (SAML 2.0)
@@ -98,7 +96,7 @@ In this step, you configure Okta (the IdP) with the SP details obtained from Zil
 
 1. Click **Next**, then click **Finish**. You will be redirected to the app page.
 
-1. Back to the **Sign On** tab of the app page, 
+1. Back to the **Sign On** tab of the app page,
 
     1. Navigate to the **Attribute statements** area, expand the **Show legacy configuration**, click **Edit** next to **Profile attribute statements**, then add an attribute statement with the following settings:
 
@@ -113,9 +111,9 @@ In this step, you configure Okta (the IdP) with the SP details obtained from Zil
     <Admonition type="info" title="Notes">
 
     Alternatively, click **More details** to get the following details:
-    
+
     - **Sign on URL**: Copy the URL. It will be required in Zilliz Cloud console if the **Manual** mode is selected in [Step 3](./single-sign-on-with-okta#step-3-configure-idp-settings-in-zilliz-cloud-console).
-    
+
     - **Signing Certificate**: Click **Download** to save the certificate to your local computer. It will be required in Zilliz Cloud console if the **Manual** mode is selected in [Step 3](./single-sign-on-with-okta#step-3-configure-idp-settings-in-zilliz-cloud-console).
 
     </Admonition>
@@ -137,9 +135,9 @@ In this step, you provide Okta’s IdP details back to Zilliz Cloud to complete 
     <Admonition type="info" title="Notes">
 
     Alternatively, if you select the **Manual** mode for IdP detail configuration, configure:
-    
+
     - **Sign On URL**: Paste the **Sign on URL** you copied from Okta Admin Console in [Step 2](./single-sign-on-with-okta#step-2-create-a-saml-app-in-okta-admin-console) here.
-    
+
     - **Signing Certificate**: Upload the certificate you downloaded from Okta Admin Console in [Step 2](./single-sign-on-with-okta#step-2-create-a-saml-app-in-okta-admin-console) here. Make sure the entire certificate content, including the lines beginning with `-----BEGIN CERTIFICATE-----` and ending with `-----END CERTIFICATE-----`, is provided.
 
     </Admonition>

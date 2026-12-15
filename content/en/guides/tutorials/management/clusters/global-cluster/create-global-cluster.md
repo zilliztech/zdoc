@@ -1,22 +1,20 @@
 ---
 title: "Create Global Cluster | Cloud"
 slug: /create-global-cluster
-sidebar_label: "Create Global Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide explains how to create a global cluster. | Cloud"
 type: origin
-token: MZ2WwklE5ifX4hkO4ZOcXz0indc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-global-cluster
+sidebar_label: "Create Global Cluster"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -34,7 +32,7 @@ This feature is available in all supported AWS regions. It is also available in 
 
 </FeatureNote>
 
-This guide explains how to create a global cluster. 
+This guide explains how to create a global cluster.
 
 If you need to enable the global cluster feature for an existing cluster, see [Manage Cluster](./manage-cluster#convert-to-a-global-cluster).
 
@@ -54,7 +52,7 @@ If you need to enable the global cluster feature for an existing cluster, see [M
 
     1. Turn on the switch next to **Global Cluster** in **Cluster Settings**.
 
-    1. Provide a name for the global cluster. 
+    1. Provide a name for the global cluster.
 
         ![C33Vw8MCshNOoAbDTbjcegOIndd](https://zdoc-images.s3.us-west-2.amazonaws.com/C33Vw8MCshNOoAbDTbjcegOIndd.png)
 
@@ -106,7 +104,7 @@ If you need to enable the global cluster feature for an existing cluster, see [M
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \

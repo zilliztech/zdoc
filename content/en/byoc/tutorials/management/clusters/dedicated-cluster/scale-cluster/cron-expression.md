@@ -1,22 +1,20 @@
 ---
 title: "Understand Cron Expressions | BYOC"
 slug: /cron-expression
-sidebar_label: "Cron Expression"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A cron expression defines when a scheduled scaling task runs. Zilliz Cloud uses the standard five-field Unix cron format with minute-level granularity. Cron schedules are evaluated in the timezone you select. | BYOC"
 type: origin
-token: QUe4wFnNvifiufkXD9xcs0AAnSc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-cron-expression
+sidebar_label: "Cron Expression"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cron-expression/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Understand Cron Expressions
 
@@ -77,4 +75,3 @@ Create one schedule to scale down on Saturday and one schedule to restore capaci
 | --- | --- | --- |
 | Scale down every Saturday at 00:00 | `0 0 * * 6` | Set Query CU or replica to the weekend target. |
 | Restore every Monday at 09:00 | `0 9 * * 1` | Set Query CU or replica to the weekday target. |
-

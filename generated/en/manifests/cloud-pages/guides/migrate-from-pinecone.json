@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-pinecone",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "c00c9a9de2067bd2fce2fb254bd5999275556f685d6f9ce1aeee12a155df53f2",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone.md",
+      "sha256": "35e5bfa7ea18def7c1812c2344bcd8aefce4a421fbbf961ccc2ee545d42963fc",
+      "channels": {
+        "current_sha256": "064fde3392c7d7222fa51d567d3187f2edb31ffc4b68c6fe9e1a7c2eec3c4dbe",
+        "next_sha256": "064fde3392c7d7222fa51d567d3187f2edb31ffc4b68c6fe9e1a7c2eec3c4dbe"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "R33EwQchxiO3HKk4vPnce6vkntc"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "limits",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "4a3455b8eafc908cfd82ecf33696223975ab53d706635bf5155a26ae6f2e7381",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/limits/limits.md",
+      "sha256": "9a7d3ad07d9f518a280dc2599d3bfba471b23eea24dc2ee94e1e8583dd9eef9d",
+      "channels": {
+        "current_sha256": "999ed8b88a023f000009fdb0d68f6a75fb660cb0bd88187f62cb93341f9f699e",
+        "next_sha256": "999ed8b88a023f000009fdb0d68f6a75fb660cb0bd88187f62cb93341f9f699e"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/limits/limits.md",
+      "sha256": "5a843ca77e4f76369b49a5b8114b0559f4c260a3649c3cda688e8c3dbcc10e0a",
+      "channels": {
+        "current_sha256": "579da5104f5fd1c59e30e0ae5434b8254d205ff4b3084b089c0d12fff19ecede",
+        "next_sha256": "579da5104f5fd1c59e30e0ae5434b8254d205ff4b3084b089c0d12fff19ecede"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "PuxkwMWvbiHxvTkHsVkcMZP9n5f"
+}

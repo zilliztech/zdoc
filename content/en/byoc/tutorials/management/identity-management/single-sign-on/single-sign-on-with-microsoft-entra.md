@@ -1,25 +1,23 @@
 ---
 title: "Microsoft Entra (SAML 2.0) | BYOC"
 slug: /single-sign-on-with-microsoft-entra
-sidebar_label: "Microsoft Entra (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how to configure single sign-on (SSO) with Microsoft Entra using the SAML 2.0 protocol. | BYOC"
 type: origin
-token: Qkm3wPF9Titu1MkQ0fgcENs4nZc
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-single-sign-on-with-microsoft-entra
+sidebar_label: "Microsoft Entra (SAML 2.0)"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-microsoft-entra/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Microsoft Entra (SAML 2.0)
@@ -101,9 +99,9 @@ In this step, you configure Microsoft Entra (the IdP) with the SP details obtain
     <Admonition type="info" title="Notes">
 
     Alternatively, get the following details:
-    
+
     - In the **SAML Certificates** section, click **Download** to save **Certificate (Base64)**. It will be required in Zilliz Cloud console if the **Manual** mode is selected in [Step 3](./single-sign-on-with-microsoft-entra#step-3-configure-idp-settings-in-zilliz-cloud-console).
-    
+
     - In the **Set up zilliz** section, copy the **Login URL**. It will be required in Zilliz Cloud console if the **Manual** mode is selected in [Step 3](./single-sign-on-with-microsoft-entra#step-3-configure-idp-settings-in-zilliz-cloud-console).
 
     </Admonition>
@@ -125,9 +123,9 @@ In this step, you provide Microsoft Entra’s IdP details back to Zilliz Cloud t
     <Admonition type="info" title="Notes">
 
     Alternatively, if you select the **Manual** mode for IdP detail configuration, configure:
-    
+
     - **Login URL**: Paste the Login URL you copied from Microsoft Entra admin center in [Step 2](./single-sign-on-with-microsoft-entra#step-2-set-up-an-application-in-microsoft-entra-admin-center) here.
-    
+
     - **Certificate (Base64)**: Upload the certificate you downloaded from Microsoft Entra admin center in [Step 2](./single-sign-on-with-microsoft-entra#step-2-set-up-an-application-in-microsoft-entra-admin-center) here. Make sure the entire certificate content, including the lines beginning with `-----BEGIN CERTIFICATE-----` and ending with `-----END CERTIFICATE-----`, is provided.
 
     </Admonition>

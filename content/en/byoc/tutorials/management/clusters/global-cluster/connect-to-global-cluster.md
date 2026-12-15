@@ -1,24 +1,24 @@
 ---
 title: "Connect to Global Cluster | BYOC"
 slug: /connect-to-global-cluster
-sidebar_label: "Connect to Global Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "After your global cluster is running, connect to it using an endpoint and an authentication token. This page covers the two endpoint types, when to use each, and how routing behaves during switchover and failover. | BYOC"
 type: origin
-token: DknbwaLS3iAAiUk9ifPc1Vmvnze
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-connect-to-global-cluster
+sidebar_label: "Connect to Global Cluster"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-global-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Connect to Global Cluster
@@ -63,6 +63,8 @@ It is recommended to use the global endpoint for production workloads. It elimin
 
 ## Get your endpoint and token\{#get-your-endpoint-and-token}
 
+
+
 <Procedures>
 
 1. Navigate to your global cluster or target cluster:
@@ -75,13 +77,14 @@ It is recommended to use the global endpoint for production workloads. It elimin
 
     ![OPCTbMaYIoUXHKxDf0ycdMNBnze](https://zdoc-images.s3.us-west-2.amazonaws.com/opctbmayiouxhkxdf0ycdmnbnze.png "OPCTbMaYIoUXHKxDf0ycdMNBnze")
 
-1. Prepare your authentication token. This can be either an [API key](./undefined) or a [cluster credential](/docs/byoc/cluster-credentials) (`username:password`).
+1. Prepare your authentication token. This can be either an [API key](./manage-api-keys) or a [cluster credential](/docs/byoc/cluster-credentials) (`username:password`).
 
 </Procedures>
 
+
 ## Connect using the global endpoint\{#connect-using-the-global-endpoint}
 
-The global endpoint is a single URL that always routes requests to the current primary cluster in the global cluster. 
+The global endpoint is a single URL that always routes requests to the current primary cluster in the global cluster.
 
 If a switchover or failover occurs, Zilliz Cloud automatically updates the global endpoint to point to the new primary cluster. This lets your application continue using the same endpoint without manually changing the cluster URI.
 
@@ -110,7 +113,7 @@ The following table compares SDK connection with RESTful API connection.
 
 Before connecting to a global cluster, install an SDK compatible with the cluster’s Milvus version.
 
-For a global cluster compatible with Milvus 3.0.x, the following SDK versions are listed in the [SDK compatibility table](/docs/byoc/install-sdks):
+For a global cluster compatible with Milvus 3.0.x, the following SDK versions are listed in the [SDK compatibility table](./install-sdks):
 
 | SDK | Compatible version |
 | --- | --- |

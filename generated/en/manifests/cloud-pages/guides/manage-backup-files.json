@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-backup-files",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "fc32a288e6d260ad0f1913171fcd9defa86ec84f420311510888cafa56044c49",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
+      "sha256": "8305271acb8fb1d65c5c7bc3fd1365888157203eb99dbe616c25b2d62337c56c",
+      "channels": {
+        "current_sha256": "75c7f08a9a78418d4db25b08535b75d6169fd360b9aab7716be3ecdfa89c734b",
+        "next_sha256": "75c7f08a9a78418d4db25b08535b75d6169fd360b9aab7716be3ecdfa89c734b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
+      "sha256": "117d8d808efc89cbf5b904a34a51a74f5d5c2901c46aa2a41e17778d66ca272a",
+      "channels": {
+        "current_sha256": "a2b503f77db898ddc29fabd05238156708f5abcc115c3c3c16445b20071017d2",
+        "next_sha256": "a2b503f77db898ddc29fabd05238156708f5abcc115c3c3c16445b20071017d2"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Ml6dwBPTfiQOY9koK24cT1Sznge"
+}

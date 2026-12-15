@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "ffdfe3c9348f63d4096b4defea5803ec74bf657c",
-  "dev_baseline_commit": "aea077900e7cd588a2df399dac9b7394bec2d30b",
+  "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_baseline_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
   "cache_eligible": true,
   "pages": [
     {
@@ -1418,6 +1418,120 @@
       "inputs_sha256": "60639326818667bcb51d1387f72a18cb8de3b6e0a922d6352d14b0d81e20a2ad"
     },
     {
+      "page_url": "tutorials/management/access-logs/access-log-overview",
+      "page": "access-log-overview",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-logs/access-log-overview.md",
+          "sha256": "8831fe29483ca6217c24816f993f46e8d828d8422b57a34c69956a5799bb5474"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-logs/access-log-overview.md",
+          "sha256": "129b61cb33ef7344add4de47556c27cfbf61aa1003a02c147d56c5d3e73f46b7"
+        }
+      ],
+      "inputs_sha256": "ee95f4f13e0942518060c81a187079108fa1197a863186764f35d3f410385c76"
+    },
+    {
+      "page_url": "tutorials/management/access-logs/access-log-reference",
+      "page": "access-log-reference",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/access-log-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-logs/access-log-reference.md",
+          "sha256": "974560dbbcf053db199eb494535c0d10f9e1de256cf4e0b0dbc45b0f89309144"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-logs/access-log-reference.md",
+          "sha256": "664b606b106fb58694538c6fec01d293f4c496d88b8133146879c408100a20fe"
+        }
+      ],
+      "inputs_sha256": "1706203bb3a1cb5ecd840023d101c811a1027013e0be159d7dd58d813fb3bf1e"
+    },
+    {
+      "page_url": "tutorials/management/access-logs/configure-access-logs",
+      "page": "configure-access-logs",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-logs/configure-access-logs.md",
+          "sha256": "80a2b757c17da8e7b917db548256e4f50953d7846cec5163218ce1772935c5fe"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-logs/configure-access-logs.md",
+          "sha256": "cc4410ee8758c192cd4da89a4e1a860f27500a23da47012a6b60c7b22d8a5be3"
+        }
+      ],
+      "inputs_sha256": "b74104faf72c4ba2b708bc548128e0784757c13a4734a2e8ddf5aa62e75d0a52"
+    },
+    {
+      "page_url": "tutorials/management/auditing/audit-logs",
+      "page": "audit-logs",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/auditing/audit-logs.md",
+          "sha256": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/auditing/audit-logs.md",
+          "sha256": "f5bb0cb862e8bea854e2a401f8867bf2e480fcf869a00ccc9fd11c81c44706b5"
+        }
+      ],
+      "inputs_sha256": "7f20d7a05d0ac7fe485244ee47d541cff006ce2df254924d2a48d3de9f847b25"
+    },
+    {
+      "page_url": "tutorials/management/auditing/audit-logs-ref",
+      "page": "audit-logs-ref",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/auditing/audit-logs-ref.md",
+          "sha256": "c253b836358aca35098538527cef01b425a1ca107eb965db71de74831a55a0ca"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/auditing/audit-logs-ref.md",
+          "sha256": "8735f838679c40f6a1d23d5aa45f409e697e41766c54e63ac7da2eeeb206fbf2"
+        }
+      ],
+      "inputs_sha256": "e3bd4b4a332327e736cf008b7a45012b8e37fdc1c994113dbb5de884542cc49d"
+    },
+    {
+      "page_url": "tutorials/management/auditing/view-activities",
+      "page": "view-activities",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/auditing/view-activities.md",
+          "sha256": "6ee27bba87fe44627f8797153c964b51cb477e0e39a612de06dda8bd3d7bb43f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/auditing/view-activities.md",
+          "sha256": "022281458bbd3c51a78dd6a241d317288cff5fddff00c01ee4da027ac4822cb9"
+        }
+      ],
+      "inputs_sha256": "053098a6b20360f23bebb9da76f71e74ada816b4cd39f46bdca344110f706b49"
+    },
+    {
       "page_url": "tutorials/management/authentication/cluster-credentials",
       "page": "cluster-credentials",
       "status": "published",
@@ -1492,6 +1606,110 @@
         }
       ],
       "inputs_sha256": "57e149aa2ba3fbbf61b8f16d08ff346dfb1416280957f9b1f4d80b5e9cc470d0"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
+      "page": "backup-to-other-regions",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/backup-to-other-regions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
+          "sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450"
+        }
+      ],
+      "inputs_sha256": "25df83934ee9a4f59bbc31c6d8c69b6acec566fa65cadc5e0a238e11c9a787fb"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/create-backup",
+      "page": "create-backup",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-backup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
+          "sha256": "ff42335e65a1d7548c8770197616f11a2245436e1bacaf3544b1883dfb9c0eef"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/backup-and-restore/create-backup.md",
+          "sha256": "73a2d099e8b01c0675e9fc1e114bbe46d349c0eed3dae962dd5f347b91754657"
+        }
+      ],
+      "inputs_sha256": "831811e18ea712b59f62884825b672ac658ad30b0fc5988786bc8b78067c6ef5"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/export-backup-files",
+      "page": "export-backup-files",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/export-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md",
+          "sha256": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c"
+        }
+      ],
+      "inputs_sha256": "42c29b26ffb08dcb7bbbb5d78c6e00ce0c838bccceb788bab11ac925622a5519"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
+      "page": "manage-backup-files",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
+          "sha256": "8305271acb8fb1d65c5c7bc3fd1365888157203eb99dbe616c25b2d62337c56c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
+          "sha256": "117d8d808efc89cbf5b904a34a51a74f5d5c2901c46aa2a41e17778d66ca272a"
+        }
+      ],
+      "inputs_sha256": "d88b2e77515ba077b022c4e08973c5728d56914bbfb0f97c400ef848283c8245"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
+      "page": "restore-from-backup-files",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/restore-from-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+          "sha256": "a38d60675c8a34fae7fb1a7b6c6f9583bea02f282713dd62920092a5086f102c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+          "sha256": "ab5e6d3c62a6187a1c9221b9da8257db8f7d090763216b174cc7d3017927be3a"
+        }
+      ],
+      "inputs_sha256": "3efa5a3c4c7547edaf0a1d7fa0f65a4f441bcaa45f61f2e73de9816553fe3f6f"
+    },
+    {
+      "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
+      "page": "schedule-automatic-backups",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
+          "sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
+          "sha256": "15cea764a04b4018062a378226665b6d5b00b9c389368a53fd779ca1422d65d4"
+        }
+      ],
+      "inputs_sha256": "e4de621466bf01e0248ef8735797e14a97dd935ab8dd76b21db032fc4732b3a9"
     },
     {
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
@@ -1844,6 +2062,424 @@
       "inputs_sha256": "cacf9504f73c0c4f089bec3cf1fd458de2945a43ae14dd996a5e49dfe14f9218"
     },
     {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
+      "page": "connect-to-clusters",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
+          "sha256": "a0c1d195a4c62ecb4011b25e0bf7639f950feb9ce502bbb34f045f00e4481ae6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
+          "sha256": "9d000712798c8e0ac72005da1b696c6237c479be1a40c5f6e134a354c7258887"
+        }
+      ],
+      "inputs_sha256": "3cdd662a4ce248a69303543db0f9b6241f206c6669cae707613aef56cdff0374"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
+      "page": "create-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
+          "sha256": "ad1ae6bfe2449415845a9bcd724e77bc13ea5513f3e0c5a75a121b956d546415"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
+          "sha256": "8544f553653d880bb23842fcb952b99effa33332c6c34e032372a08d51b8d904"
+        }
+      ],
+      "inputs_sha256": "cb3255e94cc31e24fad57d3a9fd34454e36e2abe862ef849d360785463dabbc9"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
+      "page": "manage-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
+          "sha256": "7b5854acea9604df08fe570f683b964574deaaa51836be5fc80ec37e6af3f81e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
+          "sha256": "92d326e6df7f4783c7810e14836eaa7095af741d57946d6408c4f85b107af369"
+        }
+      ],
+      "inputs_sha256": "d6a9f75ce3781f3cc94ce8d4a16beab0b7b87229df5ad1e6f4421dd564d4ec35"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
+      "page": "auto-scaling",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/auto-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+          "sha256": "295d94e2ca82d838e4904f0d1404449a578bb8dad1920bc6c1c8a74025d68d40"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+          "sha256": "4037c2ee8632efcd8f2266564030e02bb2253d843d2ff0c3e6c2f0aaad6344f3"
+        }
+      ],
+      "inputs_sha256": "a087c3a65af402c2558e4822d41685601ec2f160a6ef358e4c764edb4fa1da62"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
+      "page": "canary-upgrade",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/canary-upgrade.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
+          "sha256": "22d4ebd4dcf935cd7808117fb2f022efe4761ca2bba9a830016335b3c5a82c60"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
+          "sha256": "c8500e290275508f247a9855a59f1ce3ce18a61afa84a5ec3eff4e5f857a3fe5"
+        }
+      ],
+      "inputs_sha256": "77ae46ba2ff36649beeb79c41f45f38bdddc0188515a6969bcbe5db01c5e0969"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
+      "page": "cron-expression",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cron-expression.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
+          "sha256": "ca80b6853e3a7b1e1124fd8fb6b6b6e6a666b3ea3a7e7a48cac78915bf0a36bc"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
+          "sha256": "bf26a2d90df14364e907140359b78073e2540ec54eacf330f75ea70d0641d2af"
+        }
+      ],
+      "inputs_sha256": "47f1bccce43a2d6c446acb7f2979f238037b2a6c1a3d801de2ec44da5a644a7d"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
+      "page": "manual-scaling",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manual-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
+          "sha256": "49f00b2f6e0472e529bd737ef04451a61ec836312a26997dc0a21b616c92291e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
+          "sha256": "922de34a8a5e22ac18b56f7432f8c64ee23974a366a2fc2efca21c41de090536"
+        }
+      ],
+      "inputs_sha256": "77ef36400bc0f3d972608b91bad80c352420078027c0078b029034dcc7e079fb"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
+      "page": "plan-cluster-scaling",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/plan-cluster-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+          "sha256": "020d900bbddeafc0eff8b0d9f763090467628eb905100e620b87fc3966a612d1"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+          "sha256": "5283e2745516f6655b8de6762dae1fa0c6b18b3010c3d7bf88956012af885bbe"
+        }
+      ],
+      "inputs_sha256": "744eb75e19d4ded741da0149cdb76738a4547385222eb331814927b35d2c9298"
+    },
+    {
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
+      "page": "scheduled-scaling",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/scheduled-scaling.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+          "sha256": "2730809b3059d4df7b3232204c3ea8b5f38bd981ea604428d9ebd9d3404ceec8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+          "sha256": "3e56127506312fbf5daebbb6b86dcafddeebb3585f00f1b7a476818fc2a37c98"
+        }
+      ],
+      "inputs_sha256": "8d1a9dce82ede69f87a1f3ec27e8d2b81d134d50159b88da7f640923b3102025"
+    },
+    {
+      "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
+      "page": "free-and-serverless-clusters",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/free-and-serverless-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
+          "sha256": "436c0e93bbba36a9178c6d96b1b23088a262e0e29fa8a27750cae531dfa527d3"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
+          "sha256": "10755d457640562e6e8a5d884f5283f8cd43622467169e06da2f3d846537e4ed"
+        }
+      ],
+      "inputs_sha256": "2ac5f24fb6cee0e940998874e36b067696d83faeb0496e808e072114c11b6a38"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+      "page": "connect-to-global-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
+          "sha256": "752a9264baaf4fa0b23dbeca882e8ff9d457e082ca53afa06327d7415a010a98"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
+          "sha256": "985ede2d49daadd32cb2e7132d70db1d782538ffe935698ea703917a0fc3142b"
+        }
+      ],
+      "inputs_sha256": "29b9c4124f341635e9ca8dc50dae903e0dcf7743a1c5c821c639e750fe82fce6"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
+      "page": "create-global-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+          "sha256": "dd82e5e946efa5cf32c0fd98d2f5b46343a5ce02b5231941dc1698c1441a536a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+          "sha256": "95611e126f9ff083f3f2c85fe7cce30911f2d3fa8a56594aa516a62aca99aa52"
+        }
+      ],
+      "inputs_sha256": "1921f4caf5840c442238fd586c31169579d106bce2fc8a837cc1bb5ef3c3f330"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
+      "page": "global-cluster-explained",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
+          "sha256": "744c11f662ef65c51d6bf7f3768f85a6b9a51cf2bad741b7118ef2126eeac44a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
+          "sha256": "663edc9955e0f4e24346bf803e7ad3e9c5f65f486c31ae7c1a5743d9395eb799"
+        }
+      ],
+      "inputs_sha256": "c85c5a5014c36ef3c064108bd768bdeeffd0c0c0c27eed65bb6a3150885e8328"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
+      "page": "manage-global-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
+          "sha256": "3781071a9e2827b7c8f1092a2f2fb31fddc69ceca72ff86c1f864a782111e3ef"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
+          "sha256": "81c79b5b98a6870be3b4ee69950fbea52a5185ace08c3503a3e47fb31386f6e5"
+        }
+      ],
+      "inputs_sha256": "78f22c1c8d5e5183cd42265fa5dd14c08d927cc7b6b240322d0c9a21d71781fc"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
+      "page": "monitor-global-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
+          "sha256": "b01d437f78d5ba44e8518d8eeff4413455bba93c31e817145385406810a93a15"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
+          "sha256": "5e52f345d289e1c0904163ee6a9c58322387eca1c9707fa5ba712022e90f32f3"
+        }
+      ],
+      "inputs_sha256": "9f73d31c27a7964167978e8fafbd95a8c038cfe6d38fd013003c988400fbe7f9"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+      "page": "scale-global-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/scale-global-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+          "sha256": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+          "sha256": "4474ce4389bc5d794d0963b95a8f5ff0d51ef617f584d298985f9aaf2f7821f0"
+        }
+      ],
+      "inputs_sha256": "768991965b07410f73f101eaaaeaf789062405ba2bc4beda8c5a8879956c14b5"
+    },
+    {
+      "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
+      "page": "switchover-and-failover",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/switchover-and-failover.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
+          "sha256": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
+          "sha256": "da806b05e14d39cffa30955a78b38ce95748b371e26d466fa271e2fbf7e93bb7"
+        }
+      ],
+      "inputs_sha256": "cc5f8897e48db8fe6837c52bb63e61e264eca91b162b02092d2c05de98915f22"
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+      "page": "create-lake-search-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-lake-search-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+          "sha256": "379dd98390d5f148f231987339c5e106abe2bfc847050fcafc1c5af18e006c9a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+          "sha256": "9cc14d7b191d9008e91313c608b6f9e62a571e304a24ffda8a3525d2e20dbad5"
+        }
+      ],
+      "inputs_sha256": "cb8cafa28dbfde307f05873e884b3dd5cdbcab35ccd33d24ab8b0937d7dc0267"
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+      "page": "lake-search-metrics-reference",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-metrics-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+          "sha256": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+          "sha256": "5e85265077a5c46399b0c9691f52958d7b6ababea3b8e5a5720d28842a56f1f3"
+        }
+      ],
+      "inputs_sha256": "4f3f0c13148915b80a8949cae9e69a7e9185021bab355bd09f08c9f356149355"
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+      "page": "manage-lake-search-clusters",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-lake-search-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+          "sha256": "fa21b94b1e750d5eb8d65147caa167eb709756f33d680f483d06b1591ea23615"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+          "sha256": "32c2297925907d542f35d43e6b0252ed60681d5f0c50717ccbf7dbf2fbe98bc6"
+        }
+      ],
+      "inputs_sha256": "a09ad9d2b96e880bfe04795afa08c81cbb1b5229191dc084040545ae5dfaf5de"
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+      "page": "monitor-lake-search-clusters",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-lake-search-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+          "sha256": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+          "sha256": "e20ecdf8216899a1e29eb6c50b07fa63f8ad23bb4e5703f5e4c65d08a74bd147"
+        }
+      ],
+      "inputs_sha256": "51267d70204dca2ec823d2cd9d8d35fb1dfee77d85fb117c85789a21b44c6a10"
+    },
+    {
+      "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+      "page": "understand-lake-search-usage",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/understand-lake-search-usage.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+          "sha256": "9c7409decf8e0432f5a0347fe8a0b3a54497f94763b7cb3c607deb2f6ad3bcf0"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+          "sha256": "6efc44ddf21f3488aa68d0402fa9373c2f9b3931eb5c4e090ac67aa9763a33fa"
+        }
+      ],
+      "inputs_sha256": "9c291848d727d4bd176c56a3604d9c7038b7389c7dfe96dac6b470ad7d22eb1f"
+    },
+    {
       "page_url": "tutorials/management/cmek/aws-kms",
       "page": "aws-kms",
       "status": "published",
@@ -2051,6 +2687,381 @@
       "inputs_sha256": "dbd9626e2e3a3829a376d63863e729ce7b262fec2f6995ba8251b28be750ed6f"
     },
     {
+      "page_url": "tutorials/management/identity-management/identity-management-overview",
+      "page": "identity-management-overview",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/identity-management-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/identity-management-overview.md",
+          "sha256": "0dca2431309de2fc5f83501e4e54b1e2d9e09a630a36fcbb35323d28a9a79876"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md",
+          "sha256": "7e1d82c3374dea944f52e9f132fdc346b924562eed781b1e0066926b1b09d7b4"
+        }
+      ],
+      "inputs_sha256": "36d203db953665a62664a5ef3b53c6ea894f89f746869c2d30e5c68a025ce940"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
+      "page": "cluster-users",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
+          "sha256": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
+          "sha256": "629e933b1664bc3a4eaea120ee3fdd81cca5a26a51ea072d5d31bd9da2712c5c"
+        }
+      ],
+      "inputs_sha256": "8117bfcda4307bbaa7435a3974273c728c67e86516c7646c8a657e609bd642e1"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
+      "page": "cluster-users-sdk",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-users-sdk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
+          "sha256": "866078e1f675343130f18eb7e4a6cea3371577669aa9567597bf859ea3253d3e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
+          "sha256": "4846bcd7999565e221c374ef05c6d4f1efe1f1c0794de00dac1875092d313817"
+        }
+      ],
+      "inputs_sha256": "dbcd569f6d76eb3e2bd73e50f27b40455a99bb3636fbf0dc4b3fa3058e8575a7"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/manage-platform-users",
+      "page": "manage-platform-users",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-platform-users.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
+          "sha256": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md",
+          "sha256": "f174b99021d3f810fe0b8b0b131eca25d8f6f9048a91ccf74db9927e4639a511"
+        }
+      ],
+      "inputs_sha256": "363ffa8f7b3a5674e755b5642451b5d4efa5a5b624dfef35542afd8569a3236e"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra",
+      "page": "configure-scim-provisioning-with-microsoft-entra",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-microsoft-entra.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
+          "sha256": "22c4b5c6528f20e488f0dfd827e18bfefebe40abdb8bed8b538906c35345e2ca"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
+          "sha256": "de069a939bfbb2e4e0d756144ac1d9da07ec66b51f1eec746fb78ac62eabab0b"
+        }
+      ],
+      "inputs_sha256": "105f447e174b61ffa8651befe4897cbe9d817d62a3b22fec21100fa904e86984"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta",
+      "page": "configure-scim-provisioning-with-okta",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-okta.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
+          "sha256": "8421b7fdf8b9fe30dfdd16dcb6a49f08d2b7837d36c805888235e2a91b177ab2"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
+          "sha256": "6426062edf11dfa0887786d98497d9520755afd1120d40d192667c130eb6fe00"
+        }
+      ],
+      "inputs_sha256": "06e126a8de2f5e0155c037a95024950256754338df1f1cac902059afca1350ed"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview",
+      "page": "scim-provisioning-overview",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/scim-provisioning-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md",
+          "sha256": "c70418bca3483f113e3ea399571fcdb0baaa0686647fb0cf7ee11b435b7653c0"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md",
+          "sha256": "94a89aa4b660c219e4b360f826f1d30c434344901f547b93445e69b5b570ab3e"
+        }
+      ],
+      "inputs_sha256": "04eb707c4ab52953036bc742a176c70233368e30354877c5f0dc2e8e6c2a7839"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups",
+      "page": "view-scim-synced-groups",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/view-scim-synced-groups.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
+          "sha256": "7d7dec4eaa60993e3f3344fdeb18dfb9f8a5dd3958bf05da0c2952d50cee34e6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
+          "sha256": "ed8953c7f5b0e38dcf1e8416603649dda2573da254d3095e828e7f4c3faf7169"
+        }
+      ],
+      "inputs_sha256": "43cff9f7075f486b0da1cd28b39412862b619b0dd2a229812a9b9db9433805de"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization",
+      "page": "enforce-sso-in-your-organization",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/enforce-sso-in-your-organization.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
+          "sha256": "a08a4a2e133da676b4f80592cdd609ff0d52338775f0072cf34183d2122617d9"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
+          "sha256": "5f9de43f2d0f7fbbd76f84ee201dcfe6f10170833b03a9167c907ba8309389fd"
+        }
+      ],
+      "inputs_sha256": "6aa7ca45bf64c37bd9cb01ce3cf3010ddd206c4b8f953cb8d99000ece0d18cda"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/openid-connect",
+      "page": "openid-connect",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/openid-connect.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/openid-connect.md",
+          "sha256": "bb72db20fff4dc8e5d39be2ed482537c2c9dfa5fb0244739197e98b2cce89628"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/openid-connect.md",
+          "sha256": "a7fd386e4c2f022793b9a0bbbe11a4e226681c9f814dacb4207d6aa276a093c7"
+        }
+      ],
+      "inputs_sha256": "ec4182fe56659770ee413cb8fcf90c90a92e5b5c8b12ea667b4fe75bb8515e30"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on",
+      "page": "single-sign-on",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on.md",
+          "sha256": "c8ce31c5e4d984529ef7b0a9e80f5501838232f353be069c0a3fdb1836b1cd76"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on.md",
+          "sha256": "97f06ba36266f73e453298fe646a350e76f532f07bed7b171e6e970177ba5c2f"
+        }
+      ],
+      "inputs_sha256": "ca56bdfd997d4f904ddfa88c7a846b8d49e991e5b68d3b9ed3d890addba679b8"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace",
+      "page": "single-sign-on-with-google-workspace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-google-workspace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
+          "sha256": "ed2c0858832c1b688a6931bf665a899f95a4793ec6b0080a1a11c722cb8fec86"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
+          "sha256": "94e8b1c2d3fb7b39ab86c6e78eed2e8d87fdbc8e7d397bf647843aaa5f91a2a1"
+        }
+      ],
+      "inputs_sha256": "86dd5d4077f8f5710230ca92e7fce61f8751a8c6bc5584bc08cfd76cb0ae4485"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra",
+      "page": "single-sign-on-with-microsoft-entra",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-microsoft-entra.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
+          "sha256": "9bb2ae2881454e02fe7f9fdc5349c429a5b44cb3ff2c490781173ea26af8f307"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
+          "sha256": "262d543dedbf1930240f2ef9918c7e2efd2aa213268f7f7ca2802c990eff91c2"
+        }
+      ],
+      "inputs_sha256": "db2fb134d6ed9709f1cb46520c45c4d33b8d35e5c3362b979da63c0fc51f0b5c"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta",
+      "page": "single-sign-on-with-okta",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-okta.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
+          "sha256": "25c5ccb7ab6609a5f50053fa1a6d20d954d3ce25103e3e0701c89e1c23d52288"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
+          "sha256": "2fa29da9c563f037d8b300eebf0117d0cf8d3121c24ba1619b12d47404d5164d"
+        }
+      ],
+      "inputs_sha256": "915892428e97b423a717a6ef6b25d64afa8fc63e713dd606527f6af64c5d8c4a"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp",
+      "page": "single-sign-on-with-other-idp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-other-idp.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
+          "sha256": "6fe4f2d8b0cd50e299c682a0ef12033dc8411c084d2003aa10ffd5d8912037bb"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
+          "sha256": "839ae69a71ac2d88d5505dbfd3788bf4610ded1d410e5be2c6c1bf52fc836e7d"
+        }
+      ],
+      "inputs_sha256": "45b3aff4ef26db923e1fc0e6099f73caa568bca59ff205ebd606453e542b33be"
+    },
+    {
+      "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one",
+      "page": "single-sign-on-with-ping-one",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-ping-one.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
+          "sha256": "04fb55e34bf49b645e0c8e92caca85990c4a2a2bec9d90e5b10dbce0b14d9b74"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
+          "sha256": "6784ae44b59a96ebe9542bf30a2a73ef45411b4772e3dc32a22567a8596d45aa"
+        }
+      ],
+      "inputs_sha256": "6f7df7dc31a209ecec4be8364eeee62c453099a9ce292edd6c33a389e7545802"
+    },
+    {
+      "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
+      "page": "setup-console-ip-allowlist",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-console-ip-allowlist.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+          "sha256": "6dbbd4750e51342d87d780d15728b9e74671d01f46c2b3e914e43072a127f8f0"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+          "sha256": "93421a004741f2f2ae7c69d2d42ee2dc2b432aa7a8e202c00f95df5fed640db1"
+        }
+      ],
+      "inputs_sha256": "64ed7510f8a6f360f169b21cd6cc5b431da5f643491092dd86450087d2b9bf9a"
+    },
+    {
+      "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
+      "page": "setup-whitelist",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-whitelist.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
+          "sha256": "c337b70c7f35d7856d66778c1be18e9925fa48b60e9efbb96f2d6b08c57ab265"
+        }
+      ],
+      "inputs_sha256": "e35db9a40139c16bcecca64128e1a4ca3c01710908c7b948fcf4e40e16d2ef7f"
+    },
+    {
+      "page_url": "tutorials/management/limits/api-comparison",
+      "page": "api-comparison",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/api-comparison.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/limits/api-comparison.md",
+          "sha256": "f889d11e9cafcfefa08b3b0e5b24d34946fa2225c018a66e76bc653cdc11f047"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/limits/api-comparison.md",
+          "sha256": "f67da1687b08a02a3015bc69ddc8b7bf6d972a37e9cdb22d19fdee686884cd37"
+        }
+      ],
+      "inputs_sha256": "074713c62347f7d2d43d774a0e4ebfa5bffdaedc6416cc36348935a4d99f051f"
+    },
+    {
+      "page_url": "tutorials/management/limits/limits",
+      "page": "limits",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/limits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/limits/limits.md",
+          "sha256": "9a7d3ad07d9f518a280dc2599d3bfba471b23eea24dc2ee94e1e8583dd9eef9d"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/limits/limits.md",
+          "sha256": "5a843ca77e4f76369b49a5b8114b0559f4c260a3649c3cda688e8c3dbcc10e0a"
+        }
+      ],
+      "inputs_sha256": "db62a841de91c23ca01d6648d122f4d55ba040de0351d4138ff31b5c0bf32e7a"
+    },
+    {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
       "page": "manage-notification-channels",
       "status": "published",
@@ -2198,6 +3209,250 @@
       "inputs_sha256": "bae82cddc579aa1ca764d99ea622426736424cf869e0de17826b8ef7b0923771"
     },
     {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
+      "page": "migrate-between-clusters",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-between-clusters.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
+          "sha256": "982721f9fd829a425ea93f065c67ea320f2de9f54b56459ba7be61334bd66697"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
+          "sha256": "2d11567f381fa02e765352d3f17c7598b1f338accbba3d5f48c554d0bc23f14e"
+        }
+      ],
+      "inputs_sha256": "bcb234bd187a11b32d5a1ddf2cbe7fd50203d2736f061e502612973267b802b4"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
+      "page": "offline-migration",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/offline-migration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
+          "sha256": "7c0af4128a34e5995bfbfe15b497138c047dbbebac2a33036e1d111d29082da5"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
+          "sha256": "8e4d02263da163a40317c2a9e72d6a2a728cc91492587ed7dd14075d12ca9e46"
+        }
+      ],
+      "inputs_sha256": "061e5db615a318d3c11d2385274bab125069310b4f3efb5c94a498fcfcea2b34"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration",
+      "page": "zero-downtime-migration",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zero-downtime-migration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md",
+          "sha256": "edfbeb87049b29e40e253105d5688f52f9fac6c94471d6f9e6609e6275484e07"
+        }
+      ],
+      "inputs_sha256": "e4d74a70e15a60f7c633a3104ed5898c4f39f6030c6f78c081f0e7a382cf05ea"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
+      "page": "external-migration-basics",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/external-migration-basics.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
+          "sha256": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af"
+        }
+      ],
+      "inputs_sha256": "ba2088adf6b03e062a181d5bb426e803d4f725d957e7d3b35fe3c9834543c316"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma",
+      "page": "migrate-from-chroma",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-chroma.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md",
+          "sha256": "22d6aa49eef9ac21b44d9086896f20e53bd0a7ba30cabcfbc921e030b33a3dc1"
+        }
+      ],
+      "inputs_sha256": "e2f77a707dbc543a925f4787f4861f26f89b21e32534b34dd78d2dc05d3e5834"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
+      "page": "migrate-from-elasticsearch",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-elasticsearch.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
+          "sha256": "bc9c05f088ad058458e45e153f5642a63be0b345fdda3a19eb893c0bfee4ee54"
+        }
+      ],
+      "inputs_sha256": "db2746b3ac060936e16614079c63170897530e0ee1c8ebcaf656e54550a2862d"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
+      "page": "migrate-from-opensearch",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-opensearch.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
+          "sha256": "46929411e2fdfb3eaa30314472199334d607f0f7c558c22acaf5bd2469d88114"
+        }
+      ],
+      "inputs_sha256": "96e4af41c206a6e02ca7a721d768f654fe0cbbb093fd410cd91055f9ea3b0513"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
+      "page": "migrate-from-pgvector",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pgvector.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
+          "sha256": "d21a67530d5642cf52f0e4a52216c340e68716a93cb8dc4b22c8cefbc06446ae"
+        }
+      ],
+      "inputs_sha256": "5f101ba1cd06a55e5e9ec4d455365433066dcfac731bbe213643ba951c5e3e23"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone",
+      "page": "migrate-from-pinecone",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pinecone.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone.md",
+          "sha256": "35e5bfa7ea18def7c1812c2344bcd8aefce4a421fbbf961ccc2ee545d42963fc"
+        }
+      ],
+      "inputs_sha256": "b56e0d9d485a791df79381a9aaa0b87ba2048bfe88d30a2a0a83661af828d22b"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
+      "page": "migrate-from-qdrant",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-qdrant.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
+          "sha256": "ffff4466ddf3ff69329cb1575da9282113ddcb41de0ff488640bfb7a7effdf6d"
+        }
+      ],
+      "inputs_sha256": "0f032e23a80c61edfa813dfc00768e36eeed416b82afd4e99ded068e2222bd5d"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
+      "page": "migrate-from-tencent-cloud",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-tencent-cloud.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
+          "sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d"
+        }
+      ],
+      "inputs_sha256": "6cb1c0a55c18a30ae6c0472105ec8358baecedcb6a3f8fe9f20bf35f2ff2c6c6"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
+      "page": "zilliz-cloud-ips",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-cloud-ips.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
+          "sha256": "a06e0001c97b3b396eaab8f6471fda69a0d352d6750be8c0006de00005d3079c"
+        }
+      ],
+      "inputs_sha256": "b49105e1f749f9bb3e7d04f493c987e836980136704d2515a433e8dddb6d0766"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
+      "page": "migrate-from-milvus",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-from-milvus.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
+          "sha256": "39539a48bc3de9e02106f815e3eed28d893f17dd7a7401d34f49f67ff43b0cbd"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
+          "sha256": "ada34a2b5be29297a08d7f2a8328936d88040a48b31132beec77c469ec6a5a6e"
+        }
+      ],
+      "inputs_sha256": "b6a21a3e1fca1a9e978af5bd95de7ad6158c572177ba4cee2ab728b592c4e6f3"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
+      "page": "via-backup-files",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/via-backup-files.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
+          "sha256": "03118a2c4d34f39b1c82a62798926ad03e2b52e7a0bd22a787fe57dbb94586b6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
+          "sha256": "37ba0121feade4312a5a1db0834bb2f71bac646b9bedb03d5dcd3843506e6913"
+        }
+      ],
+      "inputs_sha256": "e5bdc4a0d2c90837afd5cef5ac503711d7ef2f38dd1e2d0c200bc26cd84c509c"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
+      "page": "via-endpoint",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/via-endpoint.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
+          "sha256": "67919931fd14c5d3f42547241fbf3a8ef6a1da03c255ecb70477c7f29e627422"
+        }
+      ],
+      "inputs_sha256": "7ed64e768819be664a9d8ef9c9ebd9f83ec739f2115cdb0c38a4021a001fe5f0"
+    },
+    {
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
+      "page": "via-stage",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/via-stage.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
+          "sha256": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82"
+        }
+      ],
+      "inputs_sha256": "069de385d6d5e007e2511348867f73501bf86575f87293e41c9f0cc14b14a41f"
+    },
+    {
       "page_url": "tutorials/management/organizations/organization-settings",
       "page": "organization-settings",
       "status": "published",
@@ -2236,6 +3491,48 @@
       "inputs_sha256": "dbed624b96b97780ac783b01c3cb6048b8ba4c4519be477091913d26d7151391"
     },
     {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
+      "page": "setup-a-private-link-aws",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-aws.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
+          "sha256": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28"
+        }
+      ],
+      "inputs_sha256": "b6ed8d15d33614fc08562c6af752f27ad79c6f2ebcffb69bdff105c9c8ed55d6"
+    },
+    {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-azure",
+      "page": "setup-a-private-link-azure",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-azure.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
+          "sha256": "fc969a96005bd17fa2bfa4f2307a6cc1bf64aab0aeeedc95d692df1e912dda58"
+        }
+      ],
+      "inputs_sha256": "de49e83b0372057e350bae19d638f3c13b532efa13291d76314984cfb598a69d"
+    },
+    {
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-gcp",
+      "page": "setup-a-private-link-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
+          "sha256": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638"
+        }
+      ],
+      "inputs_sha256": "73e486e34b1f81d53440049befaf25d5fb41127ab922d1bfd0a45fa6e18bc30e"
+    },
+    {
       "page_url": "tutorials/management/projects/job-center",
       "page": "job-center",
       "status": "published",
@@ -2272,6 +3569,44 @@
         }
       ],
       "inputs_sha256": "0e45563617ed44af62af153f64f380b43eb270b301e0aa7cd00182dd8b802905"
+    },
+    {
+      "page_url": "tutorials/management/slow-logs/configure-slow-logs",
+      "page": "configure-slow-logs",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md",
+          "sha256": "57b3f1fa1acbb14105d60a716cbc750f5bba68aaad4d390e34f63f67f1162c4c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
+          "sha256": "721b3754a0ea6dab0111619e763a7f5efda072d56c85d599d0aaeb8149b03367"
+        }
+      ],
+      "inputs_sha256": "113e85b0cf910e0cbf8743d49c906b450b16c4e595da36d0e391664866f5de2d"
+    },
+    {
+      "page_url": "tutorials/management/slow-logs/slow-log-reference",
+      "page": "slow-log-reference",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md",
+          "sha256": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/slow-logs/slow-log-reference.md",
+          "sha256": "bc75df6d78ee2cfc4e37a93b319583a7fab2a6dc8ae57fac21f3583de3cee7e3"
+        }
+      ],
+      "inputs_sha256": "1e78a211e97d75f25228c562118fbbd2bfa6000cb893d72e14d64063c3c1f3ec"
     },
     {
       "page_url": "tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model",

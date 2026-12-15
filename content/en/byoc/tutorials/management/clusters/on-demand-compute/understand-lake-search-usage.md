@@ -1,22 +1,20 @@
 ---
 title: "Understand Lake-Search Usage | BYOC"
 slug: /understand-lake-search-usage
-sidebar_label: "Understand Lake-Search Usage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice. | BYOC"
 type: origin
-token: EOApwoWKPipHLHk7VKdci4QlnPc
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-understand-lake-search-usage
+sidebar_label: "Understand Lake-Search Usage"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/understand-lake-search-usage/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -32,7 +30,7 @@ Lake-Search includes two types of compute usage:
 
 - **Indexing CU usage** measures the compute resources consumed by index-building workloads for managed and external collections.
 
-Usage details are expressed in CU-minutes. Charges depend on usage and applicable unit prices. For the cost calculation and billing rules, see [Lake-Search Cost](/docs/on-demand-compute-cost).
+Usage details are expressed in CU-minutes. Charges depend on usage and applicable unit prices. For the cost calculation and billing rules, see [Lake-Search Cost](/docs/lake-search-cost).
 
 ## Download usage details\{#download-usage-details}
 

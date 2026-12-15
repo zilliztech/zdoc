@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "scheduled-scaling",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "cf5ff9a6bd58fd4a0ea849bcfaba4a15d3a748f132168714dbe5fa8d8fc24910",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+      "sha256": "2730809b3059d4df7b3232204c3ea8b5f38bd981ea604428d9ebd9d3404ceec8",
+      "channels": {
+        "current_sha256": "2b0049f10e3206ebfff1feea3a6881bef388bf5811d4a8013e554356b3dbfe1f",
+        "next_sha256": "2b0049f10e3206ebfff1feea3a6881bef388bf5811d4a8013e554356b3dbfe1f"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+      "sha256": "3e56127506312fbf5daebbb6b86dcafddeebb3585f00f1b7a476818fc2a37c98",
+      "channels": {
+        "current_sha256": "bb9503ddd04be8876bf80c10385e4b7c5effad829babf0047f6dc6b48f6ed7ce",
+        "next_sha256": "bb9503ddd04be8876bf80c10385e4b7c5effad829babf0047f6dc6b48f6ed7ce"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "ZACVwXqTbiCqR3kS9YAccuaQnId"
+}

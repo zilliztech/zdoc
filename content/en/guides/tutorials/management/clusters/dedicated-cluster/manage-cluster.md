@@ -1,26 +1,25 @@
 ---
 title: "Manage Cluster | Cloud"
 slug: /manage-cluster
-sidebar_label: "Manage Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide describes the lifecycle of a cluster so that you can make full use of your Zilliz Cloud console to achieve your goals. | Cloud"
 type: origin
-token: PharwAysCiBzvgkuqqecmNzunQf
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-cluster
+sidebar_label: "Manage Cluster"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Cluster
@@ -110,7 +109,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "Successfully Submitted. The cluster will not incur any computing costs when suspended. You will only be billed for the storage costs during this time."
 #     }
-# }     
+# }
 ```
 
 In the command above,
@@ -174,7 +173,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "successfully Submitted. Cluster is being resumed, which is expected to takes several minutes. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK."
 #     }
-# }     
+# }
 ```
 
 In the command above,
@@ -225,17 +224,27 @@ If you are creating a new Dedicated cluster, you can select a public preview Mil
 
 If you need to convert an existing cluster to a [global cluster](./global-cluster-explained), follow the steps below.
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 - Global clusters are compatible with Milvus 3.0.x.
 
-<NextChannel action="include">
-
-- Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+</Admonition>
 
 </NextChannel>
 
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+- Global clusters are compatible with Milvus 3.0.x.
+
+- Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
 </Admonition>
+
+</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
@@ -296,7 +305,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "The cluster has been deleted. If you consider this action to be an error, you have the option to restore the deleted cluster from the recycle bin within a 30-day period."
 #     }
-# }     
+# }
 ```
 
 In the command above,
@@ -310,4 +319,3 @@ For details, refer to [Drop Cluster](/reference/restful/drop-cluster-v2).
 </TabItem>
 
 </Tabs>
-

@@ -1,22 +1,22 @@
 ---
 title: "Migrate from Pinecone to Zilliz Cloud | Cloud"
 slug: /migrate-from-pinecone
-sidebar_label: "Pinecone"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This topic describes how Zilliz Cloud handles data type mapping, field conversion, namespace processing, and collection naming rules when migrating from Pinecone. | Cloud"
 type: origin
-token: R33EwQchxiO3HKk4vPnce6vkntc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-migrate-from-pinecone
+sidebar_label: "Pinecone"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-pinecone/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Migrate from Pinecone to Zilliz Cloud
 
@@ -127,4 +127,3 @@ Pinecone index names are automatically processed for Zilliz Cloud compatibility:
 - Choose a different target database, or
 
 - Rename the target collection during migration configuration
-

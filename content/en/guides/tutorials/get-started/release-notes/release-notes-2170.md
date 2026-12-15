@@ -30,13 +30,13 @@ All Zilliz Cloud clusters created after this release are compatible with **Milvu
 
 - **New console user interface:** Quickly locate data sources and select the proper migration method with a clean, intuitive GUI.
 
-    Zilliz Cloud supports migrations between Zilliz Cloud clusters, from Milvus instances, and from several external sources. For details on the possible data sources, refer to [Zilliz to Zilliz Migrations](./migrate-between-clusters).
+    Zilliz Cloud supports migrations between Zilliz Cloud clusters, from Milvus instances, and from several external sources. For details on the possible data sources, refer to [Zilliz to Zilliz Migrations](/docs/migrate-between-clusters).
 
 - <strong>Advanced collection & configuration tools:</strong> Confidently handle complex collection and field mappings with improved data type support, dynamic-to-fixed field conversion, and intuitive controls for configuring field and shard settings — all within a responsive, user-friendly interface.
 
     ![O3AebUiCjonYFSxLrbucDp5SnOb](https://zdoc-images.s3.us-west-2.amazonaws.com/o3aebuicjonyfsxlrbucdp5snob.png "O3AebUiCjonYFSxLrbucDp5SnOb")
 
-    You can read [External Migration Basics](./external-migration-basics) for guidance on general procedures for migrations from external sources, and learn about the requirements and common issues handling rules for specific external sources, including [Pinecone](./migrate-from-pinecone), [Qdrant](./migrate-from-qdrant), [Elasticsearch](./migrate-from-elasticsearch), [PostgreSQL](./migrate-from-pgvector), [Tencent Cloud](./migrate-from-tencent-cloud), and [OpenSearch](./migrate-from-opensearch).
+    You can read [External Migration Basics](/docs/external-migration-basics) for guidance on general procedures for migrations from external sources, and learn about the requirements and common issues handling rules for specific external sources, including [Pinecone](/docs/migrate-from-pinecone), [Qdrant](/docs/migrate-from-qdrant), [Elasticsearch](/docs/migrate-from-elasticsearch), [PostgreSQL](/docs/migrate-from-pgvector), [Tencent Cloud](/docs/migrate-from-tencent-cloud), and [OpenSearch](/docs/migrate-from-opensearch).
 
 ## Policy-based alerts for granular and flexible monitoring\{#policy-based-alerts-for-granular-and-flexible-monitoring}
 

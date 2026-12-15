@@ -1,25 +1,23 @@
 ---
 title: "Migrate from Milvus to Zilliz Cloud Via Backup Files | BYOC"
 slug: /via-backup-files
-sidebar_label: "Via Backup Files"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers Milvus as a fully managed, cloud-hosted solution for users who want to use the Milvus vector database without the need to manage the infrastructure themselves. This topic describes how to migrate from Milvus by uploading backup files directly. | BYOC"
 type: origin
-token: IO4fwm5fJiroaoktKeIcbdkDnRb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-via-backup-files
+sidebar_label: "Via Backup Files"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Migrate from Milvus to Zilliz Cloud Via Backup Files
@@ -41,6 +39,7 @@ Make sure the following prerequisites are met:
         You are advised to use a bucket or a blob container from the same provider and in the same region as the target cluster to ensure a low-latency, stable experience.
 
         </Admonition>
+
 
 - You have been granted the **Organization Owner** or **Project Admin** role. If you do not have the necessary permissions, contact your Zilliz Cloud Organization Owner.
 
@@ -78,7 +77,7 @@ To prepare migration data for Milvus 2.x,
       address: localhost
       port: 19530
       ...
-      
+
     # Related configuration of minio, which is responsible for data persistence for Milvus.
     minio:
       # Milvus storage configs, make them the same with milvus config
@@ -95,7 +94,7 @@ To prepare migration data for Milvus 2.x,
     <Admonition type="info" title="Notes">
 
     - For a Milvus instance installed using Docker Compose, `minio.bucketName` defaults to `a-bucket` and `rootPath` defaults to `files`.
-    
+
     - For a Milvus instance installed on Kubernetes, `minio.bucketName` defaults to `milvus-bucket` and `rootPath` defaults to `file`.
 
     </Admonition>
@@ -116,7 +115,7 @@ To prepare migration data for Milvus 2.x,
 
     - If you set `minio.address` and `minio.port` to an S3 bucket, your backup file are already in the S3 bucket.
 
-    - If you set `minio.address` and `minio.port` to a Minio bucket, you can download them using Minio Console or the **mc** client. 
+    - If you set `minio.address` and `minio.port` to a Minio bucket, you can download them using Minio Console or the **mc** client.
 
         - To download from [Minio Console](https://min.io/docs/minio/kubernetes/upstream/administration/minio-console.html), log into Minio Console, locate the bucket specified in `minio.address`, select the files in the bucket, and click **Download** to download them.
 
@@ -125,10 +124,10 @@ To prepare migration data for Milvus 2.x,
             ```plaintext
             # configure a Minio host
             mc alias set my_minio https://<minio_endpoint> <accessKey> <secretKey>
-            
+
             # List the available buckets
             mc ls my_minio
-            
+
             # Download a file from the bucket
             mc cp --recursive my_minio/<your-bucket-path> <local_dir_path>
             ```
@@ -139,7 +138,10 @@ To prepare migration data for Milvus 2.x,
 
 ## Migrate data to Zilliz Cloud\{#migrate-data-to-zilliz-cloud}
 
+
+
 With backup files ready, you can migrate the data from local files.
+
 
 <Supademo id="cmbhd2wj85jktsn1rnjmi4t5o" title=""  />
 
@@ -173,7 +175,10 @@ If full text search is already enabled for the source collection, Zilliz Cloud w
 
 ## Monitor the migration process\{#monitor-the-migration-process}
 
+
+
 Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](/docs/byoc/job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
+
 
 <Supademo id="cme9my2nn4b64h3pyiyvsakqb" title=""  />
 
@@ -199,13 +204,15 @@ After migration, verify that the number of collections and entities in the targe
 
 After the migration job is completed, note the following:
 
-- **Index Creation**: The migration process automatically creates [AUTOINDEX](/docs/byoc/autoindex-explained) for the migrated collections.
+- **Index Creation**: The migration process automatically creates [AUTOINDEX](./autoindex-explained) for the migrated collections.
 
 - **Manual Loading Required**: Despite automatic indexing, the migrated collections are not immediately available for search or query operations. You must manually load the collections in Zilliz Cloud to enable search and query functionalities. For details, refer to [Load & Release](./load-release-collections).
 
 ## Cancel migration job\{#cancel-migration-job}
 
 If the migration process encounters any issues, you can take the following steps to troubleshoot and resume the migration:
+
+
 
 <Procedures>
 
@@ -214,6 +221,7 @@ If the migration process encounters any issues, you can take the following steps
 1. Click **View Details** in the **Actions** column to access the error log.
 
 </Procedures>
+
 
 ## FAQ\{#faq}
 

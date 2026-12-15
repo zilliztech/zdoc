@@ -1,22 +1,22 @@
 ---
 title: "Plan Cluster Scaling | BYOC"
 slug: /plan-cluster-scaling
-sidebar_label: "Plan Cluster Scaling"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Scaling helps you keep a Dedicated vector database healthy as your data volume, collection count, traffic, or availability requirements grow. In Zilliz Cloud, you usually scale for two reasons | BYOC"
 type: origin
-token: GOCJwJktXizGTXkRfCEc9GGLnsb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-plan-cluster-scaling
+sidebar_label: "Plan Cluster Scaling"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Plan Cluster Scaling
 
@@ -26,7 +26,7 @@ Scaling helps you keep a Dedicated vector database healthy as your data volume, 
 
 - **Query compute pressure**: The cluster can hold the data, but query concurrency, QPS, or latency requires more parallel serving capabilities.
 
-For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling. 
+For Dedicated vector databases, you can scale Query CUs or replicas manually, or configure auto-scaling or scheduled scaling.
 
 Lake-Search scale automatically and do not require manual scaling.
 
@@ -114,6 +114,7 @@ During the scaling job:
 Scaling operations may cause temporary service jitter.
 
 You can track progress on the Jobs page. After the job completes, the cluster status returns to Running.
+
 
 ## Review limits and requirements\{#review-limits-and-requirements}
 

@@ -1,25 +1,22 @@
 ---
 title: "Configure SCIM Provisioning with Microsoft Entra | Cloud"
 slug: /configure-scim-provisioning-with-microsoft-entra
-sidebar_label: "Configure SCIM Provisioning with Microsoft Entra"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide describes how to configure SCIM provisioning from Microsoft Entra to Zilliz Cloud. With SCIM provisioning, Microsoft Entra can provision organization users to your Zilliz Cloud organization. | Cloud"
 type: origin
-token: TqR1wKJMni2xCkkwNf4c52eKnKd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-configure-scim-provisioning-with-microsoft-entra
+sidebar_label: "Configure SCIM Provisioning with Microsoft Entra"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-microsoft-entra/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure SCIM Provisioning with Microsoft Entra

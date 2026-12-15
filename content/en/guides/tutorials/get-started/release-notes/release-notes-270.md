@@ -60,4 +60,4 @@ Key Metrics Cover:
 
 Now, Zilliz Cloud users can effortlessly import or migrate their data from AWS S3, Google Cloud Storage, and Azure Blob Storage into any vector database instance on Zilliz Cloud, regardless of where it resides.
 
-For more details, see [Data Import Hands-On](/docs/data-import-zero-to-hero) and [Zilliz to Zilliz Migrations](./migrate-between-clusters) in Zilliz Cloud docs.
+For more details, see [Data Import Hands-On](/docs/data-import-zero-to-hero) and [Zilliz to Zilliz Migrations](/docs/migrate-between-clusters) in Zilliz Cloud docs.

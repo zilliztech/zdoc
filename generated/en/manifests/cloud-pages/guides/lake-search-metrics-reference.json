@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "lake-search-metrics-reference",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "a6a9a2cac7a863eb1dbf3ac192c45172fe909e4ee398a820fee305a46c1ef893",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+      "sha256": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f",
+      "channels": {
+        "current_sha256": "b13d47eb847e76a0c1903965168102db7de6f92c49c60f2aa035cdc3325e3408",
+        "next_sha256": "b13d47eb847e76a0c1903965168102db7de6f92c49c60f2aa035cdc3325e3408"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+      "sha256": "5e85265077a5c46399b0c9691f52958d7b6ababea3b8e5a5720d28842a56f1f3",
+      "channels": {
+        "current_sha256": "519e916139b737dfb154fde3eb4a3b611071e7710d7b7363b5f0cf4ac4c43385",
+        "next_sha256": "519e916139b737dfb154fde3eb4a3b611071e7710d7b7363b5f0cf4ac4c43385"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Yvpwwtoywix0B6k3phVc5pQ0nSf"
+}

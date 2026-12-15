@@ -1,22 +1,20 @@
 ---
 title: "Slow Logs Reference | Cloud"
 slug: /slow-log-reference
-sidebar_label: "Slow Logs Reference"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use this reference to check a slow request’s duration, result, and execution context. It covers JSON, Elastic Common Schema (ECS), and OpenTelemetry (OTel) output. To set the threshold and destination, see Configure Slow Logs. | Cloud"
 type: origin
-token: QvqMw06F7iI6oKkXiD4cjV33nCd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-slow-log-reference
+sidebar_label: "Slow Logs Reference"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/slow-log-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Slow Logs Reference
 

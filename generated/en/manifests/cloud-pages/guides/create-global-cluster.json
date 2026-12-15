@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "create-global-cluster",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "db29813937fa26aa6337574bd9130a81d501ea0cad867811cec76f27b7a3009e",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+      "sha256": "dd82e5e946efa5cf32c0fd98d2f5b46343a5ce02b5231941dc1698c1441a536a",
+      "channels": {
+        "current_sha256": "d1232064d2749ac1631e56c8466b378eb0542b4f568b5c546fe82a6a08cebe40",
+        "next_sha256": "d1232064d2749ac1631e56c8466b378eb0542b4f568b5c546fe82a6a08cebe40"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+      "sha256": "95611e126f9ff083f3f2c85fe7cce30911f2d3fa8a56594aa516a62aca99aa52",
+      "channels": {
+        "current_sha256": "f9df03c864a1a0fd3a468ce806b1f95fd7f7d8692539df2a5a76435ba9f1f0e0",
+        "next_sha256": "f9df03c864a1a0fd3a468ce806b1f95fd7f7d8692539df2a5a76435ba9f1f0e0"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MZ2WwklE5ifX4hkO4ZOcXz0indc"
+}

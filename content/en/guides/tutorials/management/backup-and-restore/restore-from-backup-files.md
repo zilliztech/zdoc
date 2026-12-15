@@ -1,25 +1,23 @@
 ---
 title: "Restore from Backup Files | Cloud"
 slug: /restore-from-backup-files
-sidebar_label: "Restore from Backup Files"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The restore feature in Zilliz Cloud lets you recover data from backup files in cases of accidental loss, corruption, or system failure—ensuring business continuity. It is a reliable way to recover from incidents, revert unintended changes, or clone a cluster for testing with minimal disruption. | Cloud"
 type: origin
-token: Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-restore-from-backup-files
+sidebar_label: "Restore from Backup Files"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/restore-from-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Restore from Backup Files
@@ -28,11 +26,13 @@ The restore feature in Zilliz Cloud lets you recover data from backup files in c
 
 This guide walks you through how to restore a full or partial cluster from backup files.
 
+
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
+
 
 ## Limits\{#limits}
 
@@ -52,7 +52,10 @@ During restoration, you may also configure the followings:
 
     - The original version is available only if the backup is within the supported restore window and meets compatibility requirements.
 
+
 - Select whether to enable encryption at rest with CMEK. For details, see [Customer-Managed Encryption Keys](/docs/cmek).
+
+
 
 After the restore, **a new password** is generated for the `db_admin` user. Use this password to connect to the restored cluster.
 
@@ -129,7 +132,10 @@ The following table explains the parameters.
    </tr>
 </table>
 
+
 The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
+
+
 
 ```bash
 {
@@ -188,7 +194,7 @@ The `ORIGIN` channel restores the exact Milvus version recorded in the backup. O
 
 You can also select to only restore specific databases and collections to **an existing cluster**.
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-1}
 
 The following demo shows how to restore specific databases and collections in a cluster on the Zilliz Cloud web console.
 
@@ -208,7 +214,7 @@ The following demo shows how to restore specific databases and collections in a 
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-1}
 
 The following example restores a collection from backup file to an existing cluster `inxx-xxxxxxxxxxxxxxx`. For details about the RESTful API, see [Restore Collection Backup](/reference/restful/restore-collection-backup-v2).
 
@@ -233,7 +239,10 @@ curl --request POST \
 }'
 ```
 
+
 The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
+
+
 
 ```bash
 {
@@ -244,9 +253,10 @@ The following is an example output. A restore job is generated and you can check
 }
 ```
 
+
 ## Restore from an encrypted backup file\{#restore-from-an-encrypted-backup-file}
 
-When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption. 
+When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption.
 
 <Admonition type="info" title="Notes">
 
@@ -264,9 +274,9 @@ The restoration procedure from an encrypted backup is almost the same as a norma
 
 - When this option is disabled, the cluster created after the restoration is unencrypted.
 
+
 ## FAQ\{#faq}
 
 **What Milvus version will a restored cluster run?**
 
 The restored cluster’s Milvus version depends on the restore policy or explicit version selection. To select a specific version through the API, query the available options for your backup and include the selected option in your restore request. For details, see [Restore a full cluster](./restore-from-backup-files#restore-a-full-cluster).
-

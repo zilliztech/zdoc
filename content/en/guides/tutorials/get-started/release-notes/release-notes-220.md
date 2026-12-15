@@ -40,11 +40,11 @@ In this release, users are empowered with a streamlined ability to migrate data 
 
 - Real-time Monitoring: An intuitive UI for users to monitor migration progress and receive status updates instantaneously.
 
-See details at [Migrate Between Clusters](./offline-migration).
+See details at [Migrate Between Clusters](/docs/offline-migration).
 
 ## Easy Migration from ElasticSearch to Zilliz Cloud\{#easy-migration-from-elasticsearch-to-zilliz-cloud}
 
-Transitioning from ElasticSearch to Zilliz Cloud has never been easier. We've crafted a pathway, supplemented with comprehensive documentation and built-in tools, ensuring you experience a smooth switch and consistent data post-migration. See details at [Migrate from Elasticsearch](./migrate-from-elasticsearch).
+Transitioning from ElasticSearch to Zilliz Cloud has never been easier. We've crafted a pathway, supplemented with comprehensive documentation and built-in tools, ensuring you experience a smooth switch and consistent data post-migration. See details at [Migrate from Elasticsearch](/docs/migrate-from-elasticsearch).
 
 ## New Ticket System Go-Live\{#new-ticket-system-go-live}
 

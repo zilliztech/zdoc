@@ -1,25 +1,23 @@
 ---
 title: "Manage Global Cluster | Cloud"
 slug: /manage-global-cluster
-sidebar_label: "Manage Global Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to add and delete secondary clusters, convert a global cluster to a regular cluster, and drop a global cluster entirely. | Cloud"
 type: origin
-token: DW9wwFlgAiwOhBk2PgucY4URnke
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-global-cluster
+sidebar_label: "Manage Global Cluster"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-global-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Global Cluster
@@ -82,7 +80,7 @@ Once you add a new secondary cluster, Zilliz Cloud provisions it and begins repl
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/secondaryClusters" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -145,7 +143,7 @@ You can drop a secondary cluster either via the web console or RESTful API.
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request DELETE \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/clusters/in01-xxxxxxxxxxxxxxx" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -167,7 +165,7 @@ You can drop a secondary cluster either via the web console or RESTful API.
 
 ## Convert a global cluster to a regular cluster\{#convert-a-global-cluster-to-a-regular-cluster}
 
-If you no longer need multi-region capabilities but want to keep the primary cluster and its data, you can convert a global cluster back to a regular Dedicated cluster. 
+If you no longer need multi-region capabilities but want to keep the primary cluster and its data, you can convert a global cluster back to a regular Dedicated cluster.
 
 To convert a global cluster to a regular cluster, you need to:
 
@@ -194,6 +192,7 @@ curl --request POST \
 
 Once the global endpoint is removed, any application connected via the global endpoint will be disconnected immediately. Please ensure to update the connection endpoint in your application code. The following table shows what happens after the conversion.
 
+
 | **Item** | **Behavior** |
 | --- | --- |
 | Global endpoint | Deleted immediately. Clients using it are disconnected. |
@@ -203,7 +202,8 @@ Once the global endpoint is removed, any application connected via the global en
 | Backup policy | Remains on the former primary cluster, unchanged. |
 | Billing | [Data transfer](/docs/data-transfer-cost) charges stop. The remaining cluster is billed as a regular [Dedicated cluster](/docs/dedicated-cluster-cost). |
 
+
+
 ## Drop global cluster\{#drop-global-cluster}
 
 To drop a global cluster entirely, [drop all secondary clusters](./manage-global-cluster#drop-secondary-cluster) first, then drop the primary cluster. The global cluster is automatically removed when the primary cluster is deleted.
-

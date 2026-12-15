@@ -110,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
             All allowlist lifecycle events (enable, disable, rule changes) are recorded in Platform Audit Logs.
 
-        For details, refer to [Set Up Console IP Allowlist](./setup-console-ip-allowlist).
+        For details, refer to [Set Up Console IP Allowlist](/docs/setup-console-ip-allowlist).
 
         ## MFA Security Upgrade:\{#mfa-security-upgrade}
 

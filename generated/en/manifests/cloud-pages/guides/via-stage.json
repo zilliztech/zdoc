@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "via-stage",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "4cc3e6dc41bf01fff5459ced05a7763a089e92c2e9e1c8e5fcfc11266a4566d4",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
+      "sha256": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82",
+      "channels": {
+        "current_sha256": "0a8ee7e90d006672e78f1a341d7339eac587505b86b2c98224dbe352ad4b1337",
+        "next_sha256": "0a8ee7e90d006672e78f1a341d7339eac587505b86b2c98224dbe352ad4b1337"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IxO5wZ1meiYrTckUPkQca9JOnbS"
+}

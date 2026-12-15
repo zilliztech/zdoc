@@ -61,7 +61,7 @@ Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon 
         | **Permission** | **Description** |
         | --- | --- |
         | Read only | Zilliz Cloud can only read files from the bucket. Use for [external volumes](/docs/external-volume) that back external collections. |
-        | Read write | Zilliz Cloud can both read from and write to the bucket. Use for [backup export](./export-backup-files), [audit log forwarding](./audit-logs), or [access log forwarding](./configure-access-logs). |
+        | Read write | Zilliz Cloud can both read from and write to the bucket. Use for [backup export](/docs/export-backup-files), [audit log forwarding](./undefined), or [access log forwarding](./undefined). |
 
 1. Click **Next**. You'll be redirected to the **Create Amazon S3 Bucket** step:
 
@@ -285,7 +285,7 @@ Once that's done, do the following to create an IAM role:
 
 </Procedures>
 
-You can now use this integration to export backup files or forward audit logs to your Amazon S3 bucket. For more information, refer to [Export Backup Files](./export-backup-files) or [Audit Logging](./audit-logs).
+You can now use this integration to export backup files or forward audit logs to your Amazon S3 bucket. For more information, refer to [Export Backup Files](/docs/export-backup-files) or [Audit Logging](./undefined).
 
 ## Create storage integration programmatically\{#create-storage-integration-programmatically}
 

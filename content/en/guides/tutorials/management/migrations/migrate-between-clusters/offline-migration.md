@@ -1,25 +1,23 @@
 ---
 title: "Offline Migration | Cloud"
 slug: /offline-migration
-sidebar_label: "Offline Migration"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Offline Migration transfers all existing data from a source Zilliz Cloud cluster to a target Zilliz Cloud cluster. This method supports migrations both within the same organization and across different organizations. It is ideal for scenarios where temporary write interruptions are acceptable, such as during planned maintenance or smaller-scale database transitions. | Cloud"
 type: origin
-token: MTqjwwUKhiyns4kGV7Lc7PRlnwb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-offline-migration
+sidebar_label: "Offline Migration"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/offline-migration/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Offline Migration
@@ -34,9 +32,10 @@ If your application keeps writing to the source cluster during cutover, the targ
 
 ## Migration capabilities\{#migration-capabilities}
 
+
 ### Cluster compatibility\{#cluster-compatibility}
 
-The following table outlines the migration capabilities and constraints between clusters of different deployment options: 
+The following table outlines the migration capabilities and constraints between clusters of different deployment options:
 
 <table>
    <tr>
@@ -67,6 +66,7 @@ The following table outlines the migration capabilities and constraints between 
      <td><p>Supported</p></td>
    </tr>
 </table>
+
 
 ### Migration scope options\{#migration-scope-options}
 
@@ -138,7 +138,7 @@ The following demo shows how to run an offline migration between two Zilliz Clou
 
 1. Open **Select Target Location** and choose the target cluster and database. Review the selected collections, then click **Next**.
 
-1. On the **Index Build Level** page, select a collection to review its indexes. You can choose **Capacity-first**, **Balanced**, or **Precision-first** for each indexed FloatVector, Float16Vector, or BFloat16Vector field. To compare the storage capacity and search recall of the three levels, see [Tune Index Build Level](/docs/tune-index-build-level). The wizard shows the source build level when available. To use the default migration rules, leave the selection unchanged. Other indexes follow those rules automatically.
+1. On the **Index Build Level** page, select a collection to review its indexes. You can choose **Capacity-first**, **Balanced**, or **Precision-first** for each indexed FloatVector, Float16Vector, or BFloat16Vector field. To compare the storage capacity and search recall of the three levels, see [Tune Index Build Level](./tune-index-build-level). The wizard shows the source build level when available. To use the default migration rules, leave the selection unchanged. Other indexes follow those rules automatically.
 
 1. Click **Migrate** to start the migration. Open **Jobs** to track its progress.
 
@@ -149,4 +149,3 @@ The following demo shows how to run an offline migration between two Zilliz Clou
 The migrated collections are not immediately available for search or query operations. You must manually load the collections in Zilliz Cloud to enable search and query functionalities. For details, refer to [Load & Release](./load-release-collections).
 
 </Admonition>
-

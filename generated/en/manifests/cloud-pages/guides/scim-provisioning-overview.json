@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "scim-provisioning-overview",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "e2e644b62bfb16dde8ab00b0a2d70281cd29f1bfcd4b31a4e5735ff84bcbe37e",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md",
+      "sha256": "c70418bca3483f113e3ea399571fcdb0baaa0686647fb0cf7ee11b435b7653c0",
+      "channels": {
+        "current_sha256": "bf993610cbf2a6bc62c3bf491773e55094072e879a3fda4414a44b552d2da84b",
+        "next_sha256": "bf993610cbf2a6bc62c3bf491773e55094072e879a3fda4414a44b552d2da84b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md",
+      "sha256": "94a89aa4b660c219e4b360f826f1d30c434344901f547b93445e69b5b570ab3e",
+      "channels": {
+        "current_sha256": "ca2be34939a20613d5cc129792a3bcd28ef5f257a01096c2ab3822adb0716a17",
+        "next_sha256": "ca2be34939a20613d5cc129792a3bcd28ef5f257a01096c2ab3822adb0716a17"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KhJhw2lOBirGhekK8jbcZkb2nVg"
+}

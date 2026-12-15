@@ -1,25 +1,23 @@
 ---
 title: "Enforce SSO in Your Organization | BYOC"
 slug: /enforce-sso-in-your-organization
-sidebar_label: "Enforce SSO in Your Organization"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "If your organization requires members to sign in through its identity provider (IdP), configuring single sign-on (SSO) alone does not meet that requirement. Members can still log in to Zilliz Cloud with email/password or third-party accounts such as Google and GitHub. | BYOC"
 type: origin
-token: MvE5wUlFli3gJOk0MkeclZCqnib
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-enforce-sso-in-your-organization
+sidebar_label: "Enforce SSO in Your Organization"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enforce-sso-in-your-organization/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Enforce SSO in Your Organization
@@ -91,7 +89,10 @@ Before enabling SSO enforcement, complete the following checks:
 
 - Prepare to provision organization members through your IdP. Enabling enforcement disables direct organization member invitations. Project-level invitations are limited to existing organization members.
 
+
+
 - If you require multi-factor authentication (MFA), configure it in your IdP. Any [MFA](/docs/byoc/multi-factor-auth) enabled for your organization on Zilliz Cloud is automatically disabled when you enable SSO enforcement.
+
 
 ## Enable SSO enforcement\{#enable-sso-enforcement}
 

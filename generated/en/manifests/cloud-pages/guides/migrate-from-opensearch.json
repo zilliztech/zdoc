@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-opensearch",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "a73e82ecb9febe55ff2c646979e99bdd9dd6ad97e1d0acc394d9fedd4cd7ea12",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
+      "sha256": "46929411e2fdfb3eaa30314472199334d607f0f7c558c22acaf5bd2469d88114",
+      "channels": {
+        "current_sha256": "576860b5457d500228fcf2ddac13048cdad3b9373f1ec3b1c205692105a012eb",
+        "next_sha256": "576860b5457d500228fcf2ddac13048cdad3b9373f1ec3b1c205692105a012eb"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "VFMLwxpsniVGKYkE3DecmpQ2nrg"
+}

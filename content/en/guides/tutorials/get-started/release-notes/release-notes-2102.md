@@ -44,7 +44,7 @@ Multi-replica is now generally available in Zilliz Cloud, enabling cluster-level
 
 - **Enhanced Availability**: Multi-replica strengthens availability by distributing replicas across multiple Availability Zones (AZs). This setup ensures continuous access to data, even in the event of an AZ outage, offering greater reliability for mission-critical applications.
 
-- For details on configuring multi-replica, refer to [Plan Cluster Scaling](./plan-cluster-scaling).
+- For details on configuring multi-replica, refer to [Plan Cluster Scaling](/docs/plan-cluster-scaling).
 
 ### New Region Available: AWS Tokyo\{#new-region-available-aws-tokyo}
 
@@ -64,7 +64,7 @@ In this release, Zilliz Cloud has revamped its authentication and login system u
 
 - Quick login via GitHub or Google authentication.
 
-- SSO login for enterprise customers. For more details, visit [Single Sign-on with Okta](./single-sign-on).
+- SSO login for enterprise customers. For more details, visit [Single Sign-on with Okta](/docs/single-sign-on).
 
 ### AWS Marketplace Free Trial\{#aws-marketplace-free-trial}
 

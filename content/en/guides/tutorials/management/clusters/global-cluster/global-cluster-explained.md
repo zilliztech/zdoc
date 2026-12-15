@@ -1,22 +1,22 @@
 ---
 title: "Global Cluster Explained | Cloud"
 slug: /global-cluster-explained
-sidebar_label: "Global Cluster Explained"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud global cluster lets you deploy a primary cluster and multiple read-only secondary clusters across multiple regions on the same cloud provider. | Cloud"
 type: origin
-token: AICcwQ55yiNqEPkjdV6cb2i8nqe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-global-cluster-explained
+sidebar_label: "Global Cluster Explained"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/global-cluster-explained/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Global Cluster Explained
 
@@ -32,7 +32,7 @@ This feature is available in all supported AWS regions. It is also available in 
 
 </FeatureNote>
 
-Zilliz Cloud **global cluster** lets you deploy a primary cluster and multiple read-only secondary clusters across multiple regions on the same cloud provider. 
+Zilliz Cloud **global cluster** lets you deploy a primary cluster and multiple read-only secondary clusters across multiple regions on the same cloud provider.
 
 This feature is designed for globally distributed, mission-critical applications and helps you achieve resilience against regional outage and low-latency local reads for users around the world.
 
@@ -44,7 +44,7 @@ A Zilliz Cloud **global cluster** consists of one **primary cluster** and up to 
 
 - Secondary clusters: These are geographically distributed followers. They serve two critical purposes: acting as a standby for disaster recovery and serving local read-only traffic to users in that region.
 
-All writes are directed to the primary cluster. Zilliz Cloud then automatically replicates data changes from the primary cluster to all secondary clusters. 
+All writes are directed to the primary cluster. Zilliz Cloud then automatically replicates data changes from the primary cluster to all secondary clusters.
 
 The following diagram shows how a global cluster works in Zilliz Cloud.
 
@@ -72,9 +72,10 @@ Zilliz Cloud global clusters support switchover and failover. Both operations ch
 
 For details, see [Switchover and Failover](./switchover-and-failover).
 
+
 ## Billing\{#billing}
 
-In a global cluster, both the primary and secondary clusters are billed as regular Zilliz Cloud [Dedicated clusters](/docs/dedicated-cluster-cost) for their compute and storage usage, plus additional [data transfer](/docs/data-transfer-cost) charges for data replication between clusters. 
+In a global cluster, both the primary and secondary clusters are billed as regular Zilliz Cloud [Dedicated clusters](/docs/dedicated-cluster-cost) for their compute and storage usage, plus additional [data transfer](/docs/data-transfer-cost) charges for data replication between clusters.
 
 Suppose your global cluster configuration is as follows:
 
@@ -102,9 +103,13 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
 </Admonition>
 
+
 ## Considerations\{#considerations}
 
+
 - **Project plan availability**: You need to have a multi-regional project on the Business Critical plan to access the global cluster feature. In addition, secondary cluster regions in a Global Cluster are limited to the regions supported by your [project](/docs/manage-projects).
+
+
 
 - **Access Control**: You need to be a Project Admin to configure a global cluster
 
@@ -140,11 +145,13 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
     - Setting up a private global endpoint is not supported. The global endpoint requires public internet access.
 
+
     - Customer-managed encryption key ([CMEK](/docs/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
+
+
 
     <NextChannel action="include">
 
     - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 
     </NextChannel>
-

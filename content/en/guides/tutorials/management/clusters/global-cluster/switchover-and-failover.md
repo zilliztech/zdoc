@@ -1,25 +1,23 @@
 ---
 title: "Switchover and Failover | Cloud"
 slug: /switchover-and-failover
-sidebar_label: "Switchover and Failover"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A Zilliz Cloud global cluster supports two operations that change which region hosts the primary cluster | Cloud"
 type: origin
-token: D7F1wYcfVinn92kK0l5cTZDLnLf
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-switchover-and-failover
+sidebar_label: "Switchover and Failover"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/switchover-and-failover/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Switchover and Failover
@@ -49,6 +47,7 @@ This page explains when to use each operation, how to perform them, and what to 
 ### Switchover vs. failover\{#switchover-vs-failover}
 
 The following table compares the two operations.
+
 
 <table>
    <tr>
@@ -92,6 +91,8 @@ The following table compares the two operations.
      <td><p>None if using the global endpoint. Routing updates automatically. For details, see <a href="./connect-to-global-cluster">Connect to Global Cluster</a></p></td>
    </tr>
 </table>
+
+
 
 ### Cluster status transitions\{#cluster-status-transitions}
 
@@ -153,7 +154,7 @@ For planned regional rotation, you can perform a switchover to promote a seconda
 
     </Procedures>
 
-    Once you initiate the switchover, Zilliz Cloud waits for the target secondary to fully synchronize with the current primary, then promotes it to the new primary. 
+    Once you initiate the switchover, Zilliz Cloud waits for the target secondary to fully synchronize with the current primary, then promotes it to the new primary.
 
 - **Via RESTful API**
 
@@ -163,7 +164,7 @@ For planned regional rotation, you can perform a switchover to promote a seconda
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export globalClusterId="glo-xxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/globalClusters/${globalClusterId}/switchover" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -203,13 +204,13 @@ Use a failover when the primary region experiences an outage and the primary clu
 
 Failover is an emergency operation. Unlike a switchover, it does not wait for full data synchronization. Any writes that were committed on the primary but not yet replicated to the target secondary will be lost. The amount of data loss equals the synchronization lag at the time of failover.
 
-### Before you start\{#before-you-start}
+### Before you start\{#before-you-start-1}
 
 - Confirm that the primary cluster is unreachable and in ABNORMAL status.
 
 - Identify which secondary cluster to promote. If multiple secondaries are available, choose the one with the lowest synchronization lag (closest to the primary's latest state).
 
-### Procedures\{#procedures}
+### Procedures\{#procedures-1}
 
 - **Via web console**
 
@@ -237,7 +238,7 @@ Failover is an emergency operation. Unlike a switchover, it does not wait for fu
 
     </Admonition>
 
-- **Via RESTful API** 
+- **Via RESTful API**
 
     The following example performs a failover so that the cluster `in01-secondary` was promoted to the primary by force. For details about the API , see [Failover Global Cluster](/reference/restful/failover-global-cluster-v2).
 

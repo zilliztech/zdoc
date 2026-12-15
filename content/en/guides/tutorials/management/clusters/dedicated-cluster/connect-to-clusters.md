@@ -1,17 +1,18 @@
 ---
 title: "Connect to Clusters | Cloud"
 slug: /connect-to-clusters
-sidebar_label: "Connect to Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use a Dedicated cluster endpoint when your application needs the full Collection API, including schema management, insert, upsert, delete, search, query, and hybrid search. | Cloud"
 type: origin
-token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-connect-to-clusters
+sidebar_label: "Connect to Clusters"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-clusters/source.md"
 
 ---
 
@@ -25,7 +26,7 @@ Use a Dedicated cluster endpoint when your application needs the full Collection
 
 <Admonition type="info" title="Note">
 
-This page demonstrates how to connect to a Dedicated vector database. To connect to a Free or Serverless cluster, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search over a project endpoint, see [Connect for Search in Lake-Search](/docs/connect-for-lake-search).
+This page demonstrates how to connect to a Dedicated vector database. To connect to a Free or Serverless cluster, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search over a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
 </Admonition>
 
@@ -39,11 +40,14 @@ This page demonstrates how to connect to a Dedicated vector database. To connect
 
 Before connecting to a Dedicated cluster, ensure that:
 
+
 - You have registered an account with Zilliz Cloud. For details, see Register with Zilliz Cloud.
 
 - You have created a Dedicated cluster.
 
-- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](/docs/install-sdks).
+
+
+- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](./install-sdks).
 
 - You have the cluster public endpoint.
 
@@ -51,7 +55,10 @@ Before connecting to a Dedicated cluster, ensure that:
 
 You can obtain the cluster public endpoint from the Zilliz Cloud console. Navigate to the **Cluster Details** page of the target cluster. On the **Connect** card, copy the cluster public endpoint.
 
+
 For production applications, use an API key associated with a [service account](/docs/manage-service-accounts) that has the access required for the target cluster. Create and save the key as described in [API Keys](/docs/manage-api-keys). For BYOC, use cluster credentials in `username:password` format for cluster data operations.
+
+
 
 <Admonition type="info" title="Note">
 
@@ -214,4 +221,4 @@ print(collections)
 
 Once connected, use the same client instance to create collections, load data, and run real-time search or query operations against the Dedicated cluster.
 
-For Free or Serverless vector databases, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](/docs/connect-for-lake-search).
+For Free or Serverless vector databases, see [Free & Serverless Clusters](./free-and-serverless-clusters). For Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).

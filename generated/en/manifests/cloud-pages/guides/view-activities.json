@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "view-activities",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "3fd1a68b71d013af38dcc686885a3c8293aea94157d23428e67b7632bff48b34",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/auditing/view-activities.md",
+      "sha256": "6ee27bba87fe44627f8797153c964b51cb477e0e39a612de06dda8bd3d7bb43f",
+      "channels": {
+        "current_sha256": "87156ae307f05aa48776f00b5cf0e316147fe204c502dd804e2321df061000d8",
+        "next_sha256": "87156ae307f05aa48776f00b5cf0e316147fe204c502dd804e2321df061000d8"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/auditing/view-activities.md",
+      "sha256": "022281458bbd3c51a78dd6a241d317288cff5fddff00c01ee4da027ac4822cb9",
+      "channels": {
+        "current_sha256": "6572a18f44ffbf033aecb60966cbc45bb2d2ae14bb997e2cf636c5885b677ad1",
+        "next_sha256": "6572a18f44ffbf033aecb60966cbc45bb2d2ae14bb997e2cf636c5885b677ad1"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "PynkwpI6Qi7zL9kiTBfchREknOc"
+}

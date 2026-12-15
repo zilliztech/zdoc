@@ -1,17 +1,18 @@
 ---
 title: "Free & Serverless Clusters | Cloud"
 slug: /free-and-serverless-clusters
-sidebar_label: "Free & Serverless Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Free and Serverless clusters are vector databases. Use this page for the basic lifecycle create, connect, and manage. | Cloud"
 type: origin
-token: EO58wVRLpiTBXQkceRjccN28nrh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-free-and-serverless-clusters
+sidebar_label: "Free & Serverless Clusters"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/free-and-serverless-clusters/source.md"
 
 ---
 
@@ -25,7 +26,7 @@ Free and Serverless clusters are vector databases. Use this page for the basic l
 
 <Admonition type="info" title="Note">
 
-For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For Search in Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](/docs/connect-for-lake-search).
+For Dedicated clusters, see [Dedicated Cluster](./manage-cluster). For Search in Lake-Search through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).
 
 </Admonition>
 

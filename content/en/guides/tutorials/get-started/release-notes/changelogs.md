@@ -158,7 +158,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 🚚 [Zero Downtime Migration](./zero-downtime-migration) migrates collections into an existing Dedicated cluster with no downtime, syncing incremental changes for up to 7 days before cutover.
+        - 🚚 [Zero Downtime Migration](/docs/zero-downtime-migration) migrates collections into an existing Dedicated cluster with no downtime, syncing incremental changes for up to 7 days before cutover.
 
         - 📥 [Data Backfill](/docs/data-backfill) bulk-updates selected fields of existing entities from Parquet files by primary key, with `coalesce`, `overwrite`, and `replace` modes plus a no-change precheck.
 
@@ -166,11 +166,11 @@ Last updated: Dec 7, 2026
 
         - 🌍 Two [more BYOC regions](/docs/cloud-providers-and-regions): Google Cloud europe-west9 (Paris) and AWS ap-southeast-7 (Thailand).
 
-        - 🔑 SSO enforcement can now [exempt Organization Owners](./enforce-sso-in-your-organization), and [Ping Identity (PingOne)](./single-sign-on-with-ping-one) joins the SSO options via SAML 2.0.
+        - 🔑 SSO enforcement can now [exempt Organization Owners](/docs/enforce-sso-in-your-organization), and [Ping Identity (PingOne)](/docs/single-sign-on-with-ping-one) joins the SSO options via SAML 2.0.
 
-        - ⏱️ [Keep-warm schedules for Lake-Search](./manage-lake-search-clusters) hold weekly running windows, managed in the console or through the `keepWarm` API object.
+        - ⏱️ [Keep-warm schedules for Lake-Search](/docs/manage-lake-search-clusters) hold weekly running windows, managed in the console or through the `keepWarm` API object.
 
-        - 📦 [Migrating from Milvus](./via-endpoint) can now skip index creation per collection and build the indexes later.
+        - 📦 [Migrating from Milvus](/docs/via-endpoint) can now skip index creation per collection and build the indexes later.
 
     </div>
 
@@ -218,11 +218,11 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 🔐 **Enhanced [access control](/docs/access-control-overview)** — Separate organization and project roles, create custom project roles, assign roles to IdP-synced groups, [provision users and groups with SCIM](./scim-provisioning-overview), and manage roles through APIs.
+        - 🔐 **Enhanced [access control](/docs/access-control-overview)** — Separate organization and project roles, create custom project roles, assign roles to IdP-synced groups, [provision users and groups with SCIM](/docs/scim-provisioning-overview), and manage roles through APIs.
 
         - 🐢 **Slow logs for Dedicated clusters** — Capture slow Search, Hybrid Search, and Query requests and deliver the logs to your own object storage for analysis.
 
-        - 📈 **Configure replicas and autoscaling at cluster creation** — Set [replica counts and Query CU](./create-cluster) autoscaling ranges when creating Dedicated or Global Clusters.
+        - 📈 **Configure replicas and autoscaling at cluster creation** — Set [replica counts and Query CU](/docs/create-cluster) autoscaling ranges when creating Dedicated or Global Clusters.
 
         - 🌎 **Region-aware project navigation** — [Manage project](/docs/manage-projects) resources by region, add or remove regions more easily, and streamline cluster creation in multi-region projects.
 
@@ -310,7 +310,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 💾 You can now orchestrate highly customized backup cycles. For details, see [Schedule Automatic Backups](./schedule-automatic-backups).
+        - 💾 You can now orchestrate highly customized backup cycles. For details, see [Schedule Automatic Backups](/docs/schedule-automatic-backups).
 
     </div>
 
@@ -326,7 +326,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 💾 You can now specify the compatible Milvus version when you restore a cluster. For details, see [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
+        - 💾 You can now specify the compatible Milvus version when you restore a cluster. For details, see [Restore from Backup Files](/docs/restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
 
     </div>
 
@@ -438,11 +438,11 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - [🌎 Global cluster](./global-cluster-explained) now fully supports regional disaster recovery failure with refined platform capabilities.
+        - [🌎 Global cluster](/docs/global-cluster-explained) now fully supports regional disaster recovery failure with refined platform capabilities.
 
         - 📈 More fine-grained [metrics are available at the collection level](/docs/metrics-alerts-reference).
 
-        - 📋 [Access logs](./access-log-overview) are available in Public Preview.
+        - 📋 [Access logs](./undefined) are available in Public Preview.
 
         - ⚙️ The [maintenance window](/docs/organization-settings) has been redesigned to provide more predictable upgrade scheduling and proactive notifications.
 
@@ -464,7 +464,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 🔐 [SSO enforcement](./enforce-sso-in-your-organization) to restrict access from non-SSO authentication.
+        - 🔐 [SSO enforcement](/docs/enforce-sso-in-your-organization) to restrict access from non-SSO authentication.
 
         - 👥 Cluster-level access control configured at the [organization-](/docs/manage-platform-roles)[ and ](/docs/manage-platform-roles)[project-level](/docs/manage-platform-roles) for fine-grained data access.
 
@@ -530,15 +530,15 @@ Last updated: Dec 7, 2026
 
         - 🤖 Hosted models for private preview.
 
-        - 🛠️ [Dynamic replica autoscaling](./auto-scaling) with intelligence.
+        - 🛠️ [Dynamic replica autoscaling](/docs/auto-scaling) with intelligence.
 
-        - 📅 Advanced [scheduled scaling](./scheduled-scaling) with familiar cron settings.
+        - 📅 Advanced [scheduled scaling](/docs/scheduled-scaling) with familiar cron settings.
 
-        - 🌎 [Global cluster](./global-cluster-explained) becomes alive. [Contact us](https://support.zilliz.com/hc/en-us) to access.
+        - 🌎 [Global cluster](/docs/global-cluster-explained) becomes alive. [Contact us](https://support.zilliz.com/hc/en-us) to access.
 
         - ☁️ BYOC becomes more user-friendly with the following enhancements:
 
-            - Full autoscaling capabilities, such as [Manual Scaling](./manual-scaling), [Auto-scaling](./auto-scaling), and [Scheduled Scaling](./scheduled-scaling).
+            - Full autoscaling capabilities, such as [Manual Scaling](/docs/manual-scaling), [Auto-scaling](/docs/auto-scaling), and [Scheduled Scaling](/docs/scheduled-scaling).
 
             - [Technical support access control](/docs/byoc/deploy-byoc-aws#technical-support-access)
 
@@ -576,7 +576,7 @@ Last updated: Dec 7, 2026
 
         - 📦  Stage has been renamed to [Volume](/docs/managed-volume), and becomes GA
 
-        - [🔐  Organization-level IP Whitelist](./setup-console-ip-allowlist) becomes available
+        - [🔐  Organization-level IP Whitelist](/docs/setup-console-ip-allowlist) becomes available
 
         - [🔐  TOTP-based MFA](/docs/multi-factor-auth) becomes available
 
@@ -600,7 +600,7 @@ Last updated: Dec 7, 2026
 
             - [Array of Structs](./use-array-of-structs)
 
-        - 🔍  Full-text search capabilities are now available during [migrations](./via-endpoint#getting-started).
+        - 🔍  Full-text search capabilities are now available during [migrations](/docs/via-endpoint).
 
         - ⏰  Customizing the [notification interval](/docs/manage-project-alerts) to suppress repeated alerts.
 
@@ -636,7 +636,7 @@ Last updated: Dec 7, 2026
 
         - 💾  Tiered storage upgrade for extended capacity clusters
 
-        - [🔄 Cross-region backup](./backup-to-other-regions) for business continuity strategy
+        - [🔄 Cross-region backup](/docs/backup-to-other-regions) for business continuity strategy
 
         - [⚙️  Index build levels](/docs/tune-index-build-level) for you to tailor index settings for scenarios
 
@@ -656,11 +656,11 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 📈  [Autoscaling upgrade](./auto-scaling) with simplified configuration
+        - 📈  [Autoscaling upgrade](/docs/auto-scaling) with simplified configuration
 
-        - [📋  Audit logs](./audit-logs) become generally available
+        - [📋  Audit logs](./undefined) become generally available
 
-        - [🔐  SSO](./single-sign-on) experience improved
+        - [🔐  SSO](/docs/single-sign-on) experience improved
 
     </div>
 
@@ -696,9 +696,9 @@ Last updated: Dec 7, 2026
 
         - 📦  [Stage](/docs/managed-volume) as a shared staging layer for migration and data import
 
-        - 📅  [Schedule-based cluster autoscaling](./scheduled-scaling)
+        - 📅  [Schedule-based cluster autoscaling](/docs/scheduled-scaling)
 
-        - [🔄  Partial restoration](./restore-from-backup-files#restore-a-partial-cluster) of a cluster
+        - [🔄  Partial restoration](/docs/restore-from-backup-files) of a cluster
 
         - [⚙️  JSON index](./json-indexing) settings on the Zilliz Cloud console
 
@@ -720,7 +720,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 📚  [Migration docs and best practices](./migrate-between-clusters) refactored
+        - 📚  [Migration docs and best practices](/docs/migrate-between-clusters) refactored
 
         - [🚨  Policy-based alerts](/docs/manage-project-alerts) for granular and flexible monitoring
 
@@ -766,7 +766,7 @@ Last updated: Dec 7, 2026
 
         - 🔒 BYOC-I provides complete data sovereignty
 
-        - [📋  Audit logs for your clusters](./audit-logs) become available
+        - [📋  Audit logs for your clusters](./undefined) become available
 
     </div>
 
@@ -786,7 +786,7 @@ Last updated: Dec 7, 2026
 
         - [🔍  Full Text Search](./full-text-search) complements existing semantic search capability
 
-        - [📋  Audit logs for your clusters](./audit-logs) become available
+        - [📋  Audit logs for your clusters](./undefined) become available
 
         - [☁️  BYOC on AWS](/docs/byoc/deploy-byoc-aws) with enhanced security
 
@@ -836,11 +836,11 @@ Last updated: Dec 7, 2026
 
         - 🔄  Data migration with expanded sources: 
 
-            - [Qdrant](./migrate-from-qdrant),
+            - [Qdrant](/docs/migrate-from-qdrant),
 
-            - [Pinecone](./migrate-from-pinecone), and
+            - [Pinecone](/docs/migrate-from-pinecone), and
 
-            - [Tencent Cloud](./migrate-from-tencent-cloud)
+            - [Tencent Cloud](/docs/migrate-from-tencent-cloud)
 
         - 💳  Improved payment process and redesigned [invoice page](/docs/view-invoice)
 
@@ -862,13 +862,13 @@ Last updated: Dec 7, 2026
 
         - ⚡  Performance-optimized clusters with expanded capacity
 
-        - 🔄  [Multi-replica](./auto-scaling) becomes generally available
+        - 🔄  [Multi-replica](/docs/auto-scaling) becomes generally available
 
         - **New Region**: 🇯🇵 AWS Tokyo (ap-northeast-1)
 
         - [📊  Integrate with Prometheus](/docs/prometheus-monitoring)
 
-        - [🔑  Single sign-on (SSO)](./single-sign-on) with Auth0
+        - [🔑  Single sign-on (SSO)](/docs/single-sign-on) with Auth0
 
         - 🎁  Free trail using AWS Marketplace
 
@@ -888,17 +888,17 @@ Last updated: Dec 7, 2026
 
         - ☁️  Serverless clusters become generally available
 
-        - 🔄  [Multi-replica](./auto-scaling) becomes available for public preview
+        - 🔄  [Multi-replica](/docs/auto-scaling) becomes available for public preview
 
         - 📦  Migration service for you to migrate data to Zilliz Cloud:
 
-            - [Milvus](./migrate-from-milvus)
+            - [Milvus](/docs/migrate-from-milvus)
 
-            - [Elasticsearch](./migrate-from-elasticsearch)
+            - [Elasticsearch](/docs/migrate-from-elasticsearch)
 
-            - [PostgreSQL](./migrate-from-pgvector), and
+            - [PostgreSQL](/docs/migrate-from-pgvector), and
 
-            - [Across Zilliz Cloud clusters](./offline-migration)
+            - [Across Zilliz Cloud clusters](/docs/offline-migration)
 
         - 🛠️  RESTful API endpoints for backup, restore, migration, and job management
 
@@ -922,7 +922,7 @@ Last updated: Dec 7, 2026
 
         - [📋  One-stop job monitoring](/docs/job-center) for backup, restore, migration, and data import
 
-        - [📈  Autoscaling](./manage-cluster) becomes available for private preview
+        - [📈  Autoscaling](/docs/manage-cluster) becomes available for private preview
 
         - 🖼️  Pipelines enhanced with image searches
 
@@ -1000,7 +1000,7 @@ Last updated: Dec 7, 2026
 
         - [📊  Metric monitoring through RESTful API](/reference/restful/query-metrics) is available
 
-        - 🌐  Cross-cloud [data import](/docs/data-import-zero-to-hero) and [migration](./migrate-between-clusters)
+        - 🌐  Cross-cloud [data import](/docs/data-import-zero-to-hero) and [migration](/docs/migrate-between-clusters)
 
     </div>
 
@@ -1130,9 +1130,9 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - [🔄  Data migration across Zilliz Cloud clusters](./offline-migration)
+        - [🔄  Data migration across Zilliz Cloud clusters](/docs/offline-migration)
 
-        - [🚀  Easy migration from Elasticsearch](./migrate-from-elasticsearch)
+        - [🚀  Easy migration from Elasticsearch](/docs/migrate-from-elasticsearch)
 
         - [📥  Data import enhancements](/docs/prepare-data-import)
 
@@ -1200,7 +1200,7 @@ Last updated: Dec 7, 2026
 
         - [💰  Pricing calculator](https://zilliz.com/pricing#calculator)
 
-        - 💾  [Back & restore](./create-backup) on GCP
+        - 💾  [Back & restore](/docs/create-backup) on GCP
 
         - [⏰  Custom timezone](/docs/organization-settings)
 
@@ -1224,11 +1224,11 @@ Last updated: Dec 7, 2026
 
         - ☁️  Zilliz Cloud becomes available on the [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio)
 
-        - [💾  Backup & Restore](./create-backup) becomes available on AWS
+        - [💾  Backup & Restore](/docs/create-backup) becomes available on AWS
 
         - [🗑️  Recycle bin](/docs/use-recycle-bin) for data continuity strategy
 
-        - 🔄  [Migration from Milvus](./migrate-from-milvus)
+        - 🔄  [Migration from Milvus](/docs/migrate-from-milvus)
 
     </div>
 
@@ -1286,7 +1286,7 @@ Last updated: Dec 7, 2026
 
         - **New Region**: 🇺🇸 AWS Ohio (us-east-2)
 
-        - 🔐  [Private Link](./setup-a-private-link-aws) becomes available
+        - 🔐  [Private Link](/docs/setup-a-private-link-aws) becomes available
 
         - 📥  [Data import](/docs/data-import-zero-to-hero) becomes available
 

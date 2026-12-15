@@ -1,22 +1,22 @@
 ---
 title: "Single Sign-on (SSO) | BYOC"
 slug: /single-sign-on
-sidebar_label: "Single Sign-on (SSO)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Single sign-on (SSO) is a feature that allows users to log in to multiple applications or services with a single set of credentials, rather than requiring separate logins for each. | BYOC"
 type: origin
-token: SXBNw91txiJhL6kq2ARcvYbRntg
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-single-sign-on
+sidebar_label: "Single Sign-on (SSO)"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Single Sign-on (SSO)
 
@@ -29,9 +29,5 @@ Zilliz Cloud allows you to enable SSO via the OpenID Connect ([OIDC](https://hel
 This feature is available only with the Enterprise plan or higher, and BYOC deployments.
 
 </FeatureNote>
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

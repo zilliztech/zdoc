@@ -1,23 +1,22 @@
 ---
 title: "Manage Lake-Search Clusters | Cloud"
 slug: /manage-lake-search-clusters
-sidebar_label: "Manage Lake-Search Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide describes how to view, inspect, and drop Lake-Search in Zilliz Cloud. | Cloud"
 type: origin
-token: L11Mw0GRTiKALikJaEycwj1wnKg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-lake-search-clusters
+sidebar_label: "Manage Lake-Search Clusters"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-lake-search-clusters/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Lake-Search Clusters
@@ -106,7 +105,7 @@ Example response:
 
 View the status and configuration of a Lake-Search cluster.
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-1}
 
 ```bash
 curl --request GET \
@@ -128,7 +127,7 @@ Example response:
 }
 ```
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-1}
 
 ![XiWTwTJ3mhgjHBbS5dycYi4bn4c](https://zdoc-images.s3.us-west-2.amazonaws.com/XiWTwTJ3mhgjHBbS5dycYi4bn4c.png)
 
@@ -158,7 +157,7 @@ When a request arrives for a suspended Lake-Search cluster, Zilliz Cloud spins u
 
 - **Via RESTful API**
 
-    The following example modifies the cluster name. For details, see [Update Lake-Search](/reference/restful/update-on-demand-cluster-v2).
+    The following example modifies the cluster name. For details, see [Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2).
 
     ```bash
     curl --request PATCH \
@@ -187,7 +186,7 @@ When a request arrives for a suspended Lake-Search cluster, Zilliz Cloud spins u
 
     <Procedures>
 
-    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console).
+    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console-1).
 
     1. Open **Actions** and select **Edit**.
 
@@ -203,7 +202,7 @@ When a request arrives for a suspended Lake-Search cluster, Zilliz Cloud spins u
 
 - **Via RESTful API**
 
-    The following example modifies the cluster description. For details, see [Update Lake-Search](/reference/restful/update-on-demand-cluster-v2).
+    The following example modifies the cluster description. For details, see [Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2).
 
     ```bash
     curl --request PATCH \
@@ -232,7 +231,7 @@ When a request arrives for a suspended Lake-Search cluster, Zilliz Cloud spins u
 
     <Procedures>
 
-    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console).
+    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console-1).
 
     1. Open **Actions** and select **Edit**.
 
@@ -250,12 +249,12 @@ You can modify the settings, such as the name, description, and auto-suspend set
 
 - **Via RESTful API**
 
-    You can modify the name, description, auto-suspend time, and the number of query CUs of an existing Lake-Search cluster. For details, see [Update Lake-Search](/reference/restful/update-on-demand-cluster-v2).
+    You can modify the name, description, auto-suspend time, and the number of query CUs of an existing Lake-Search cluster. For details, see [Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2).
 
     ```bash
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="inxx-xxxxxxxxxxxxxxx"
-    
+
     curl --request PATCH \
          --url "https://${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
          --header "Authorization: Bearer ${API_KEY}" \
@@ -289,7 +288,7 @@ You can modify the settings, such as the name, description, and auto-suspend set
 
     <Procedures>
 
-    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console).
+    1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console-1).
 
     1. Open **Actions** and select **Edit**.
 
@@ -321,7 +320,7 @@ To suspend a Lake-Search cluster during a keep-warm window, disable or delete th
 
 Each Lake-Search cluster can have one keep-warm schedule. A schedule can contain 1 to 10 weekly rules. Each rule uses the organization's system time zone and includes the days of the week, a start time, and an end time.
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-2}
 
 Use the existing Lake-Search APIs to configure keep-warm schedules. The keep-warm configuration is carried by the `keepWarm` object in the create, describe, and update APIs.
 
@@ -521,13 +520,13 @@ Example response:
 }
 ```
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-2}
 
 ![EnHUwxZCUhT8hlbvMJRchiAQnfY](https://zdoc-images.s3.us-west-2.amazonaws.com/EnHUwxZCUhT8hlbvMJRchiAQnfY.png)
 
 <Procedures>
 
-1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console).
+1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console-1).
 
 1. Open **Actions** and select **Edit Keep-warm**.
 
@@ -561,7 +560,7 @@ Once you drop a Lake-Search cluster, it is removed immediately and cannot be rec
 
 </Admonition>
 
-### Via RESTful API\{#via-restful-api}
+### Via RESTful API\{#via-restful-api-3}
 
 ```bash
 curl --request DELETE \
@@ -582,13 +581,13 @@ Example response:
 }
 ```
 
-### Via web console\{#via-web-console}
+### Via web console\{#via-web-console-3}
 
 ![H9p9wioiohNX3Ub6evBcWGTBnse](https://zdoc-images.s3.us-west-2.amazonaws.com/H9p9wioiohNX3Ub6evBcWGTBnse.png)
 
 <Procedures>
 
-1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console).
+1. Open the cluster’s [Overview page](./manage-lake-search-clusters#via-web-console-1).
 
 1. Open **Actions** and select **Drop**.
 
@@ -602,5 +601,4 @@ Example response:
 
 - To create a Lake-Search cluster, see [Create Lake-Search](./create-lake-search-cluster).
 
-- To connect through a project endpoint, see [Connect for Search in Lake-Search](/docs/connect-for-lake-search).
-
+- To connect through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).

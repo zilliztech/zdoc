@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "configure-scim-provisioning-with-okta",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "2929f62d41d925020627fa764e859dd0729d9462ab4038d12ab8cad5f8e9036e",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
+      "sha256": "8421b7fdf8b9fe30dfdd16dcb6a49f08d2b7837d36c805888235e2a91b177ab2",
+      "channels": {
+        "current_sha256": "061e653091adf80bfd9b928fc5b432292d9770243c0747ce992b5a8341ede1a6",
+        "next_sha256": "061e653091adf80bfd9b928fc5b432292d9770243c0747ce992b5a8341ede1a6"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
+      "sha256": "6426062edf11dfa0887786d98497d9520755afd1120d40d192667c130eb6fe00",
+      "channels": {
+        "current_sha256": "c9473680fd2accf1672b95da4fcd2136f333f48ec932ce836672ac27711d71ba",
+        "next_sha256": "c9473680fd2accf1672b95da4fcd2136f333f48ec932ce836672ac27711d71ba"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "DBrAwCfu3ids0Okxhlbcz12KnPc"
+}

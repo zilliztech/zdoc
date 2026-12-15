@@ -1,23 +1,22 @@
 ---
 title: "Manage Platform Users | BYOC"
 slug: /manage-platform-users
-sidebar_label: "Manage Platform Users"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide introduces the two types of platform users inn Zilliz Cloud organization members and project users, and explains how to manage them. | BYOC"
 type: origin
-token: XvTLwH1TEiEHdJksnyIcMCixnic
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-platform-users
+sidebar_label: "Manage Platform Users"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-users/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Platform Users
@@ -26,7 +25,7 @@ This guide introduces the two types of platform users inn Zilliz Cloud: organiza
 
 ## Organization members\{#organization-members}
 
-Organization members are users who belong to a Zilliz Cloud organization. They can sign in to the console and may be assigned organization roles, project access, or other permissions based on their responsibilities. 
+Organization members are users who belong to a Zilliz Cloud organization. They can sign in to the console and may be assigned organization roles, project access, or other permissions based on their responsibilities.
 
 <Admonition type="info" title="Note">
 
@@ -128,11 +127,14 @@ This is useful when checking why a member can access a project or why they canno
 
 Remove a member when they should no longer belong to the organization. Removing an organization member removes organization membership and direct role assignments in the organization.
 
+
+
 <Admonition type="danger" title="Notes">
 
 Removing a member invalidates their personal API key, preventing applications that use it from authenticating. Before removing the member, update affected applications to use another valid credential. For production applications and automated workloads, use a [service account](/docs/byoc/manage-service-accounts) and its API key. Removing a member cannot be undone.
 
 </Admonition>
+
 
 The following image demonstrates how to remove an organization user.
 

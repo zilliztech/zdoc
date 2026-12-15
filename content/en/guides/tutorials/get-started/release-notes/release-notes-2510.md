@@ -74,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Rapid Recovery:** Quickly restore data from a cross-region backup to a new cluster, minimizing downtime and significantly improving your Recovery Time Objective (RTO).
 
-        For details, refer to [Copy To Other Regions](./backup-to-other-regions).
+        For details, refer to [Copy To Other Regions](/docs/backup-to-other-regions).
 
         ## Index Build Level\{#index-build-level}
 

@@ -1,22 +1,20 @@
 ---
 title: "Scale Global Cluster | BYOC"
 slug: /scale-global-cluster
-sidebar_label: "Scale Global Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Scaling a global cluster works differently from scaling a regular Dedicated cluster. Some resource settings are controlled centrally from the primary cluster, while others are configured independently per cluster. | BYOC"
 type: origin
-token: G6xpwyghRitwbqkwl86cpb3Gn2g
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-scale-global-cluster
+sidebar_label: "Scale Global Cluster"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scale-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Scale Global Cluster
 
@@ -34,7 +32,7 @@ This feature is available in all supported AWS regions. It is also available in 
 
 Scaling a global cluster works differently from scaling a regular Dedicated cluster. Some resource settings are controlled centrally from the primary cluster, while others are configured independently per cluster.
 
-This page explains the scaling behavior for global clusters and how to scale each resource type. 
+This page explains the scaling behavior for global clusters and how to scale each resource type.
 
 ## Before you start\{#before-you-start}
 
@@ -75,7 +73,7 @@ Scaling the query CU of a primary cluster follows the same procedure as a regula
 
 ## Scale replicas\{#scale-replicas}
 
-Replica scaling is controlled independently per cluster. Each cluster in the global cluster — primary and secondary — can have a different replica count tailored to its regional workload. This allows you to allocate more resources in high-traffic regions without over-provisioning in others. 
+Replica scaling is controlled independently per cluster. Each cluster in the global cluster — primary and secondary — can have a different replica count tailored to its regional workload. This allows you to allocate more resources in high-traffic regions without over-provisioning in others.
 
 Configure replica auto-scaling and scheduled scaling policies independently for each primary or secondary cluster. For general configuration guidance, see [Auto-scaling](./auto-scaling) and [Scheduled Scaling](./scheduled-scaling).
 
@@ -97,7 +95,7 @@ Scaling the replica of a primary or secondary cluster follows the same procedure
 
 - [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2) (RESTful API)
 
-### Considerations\{#considerations}
+### Considerations\{#considerations-1}
 
 - The same [replica limits](./limits#replicas) apply as for regular Dedicated clusters:
 
@@ -124,4 +122,3 @@ Scaling the replica of a primary or secondary cluster follows the same procedure
 1. **What happens to scaling settings after a switchover?**
 
     After a switchover, query CU scaling targets the new primary cluster. Replica configurations on each cluster remain unchanged.
-

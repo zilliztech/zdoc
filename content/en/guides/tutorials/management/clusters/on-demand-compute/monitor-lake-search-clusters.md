@@ -1,22 +1,20 @@
 ---
 title: "Monitor Lake-Search Clusters | Cloud"
 slug: /monitor-lake-search-clusters
-sidebar_label: "Monitor Lake-Search Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use the Zilliz Cloud console to monitor a Lake-Search cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request. | Cloud"
 type: origin
-token: NcIMw9y7Wi8O6BkRc7HcBbbrnPg
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-monitor-lake-search-clusters
+sidebar_label: "Monitor Lake-Search Clusters"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-lake-search-clusters/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -112,7 +110,7 @@ A run groups the requests associated with one compute activation. It starts when
 
 A request is associated with the first run it actually enters or waits for. An internal retry that reaches another run is marked as a cross-run retry and is not counted again in the original request's run statistics. A request without a reliable run association is not included in a run's request count. A run created by prewarming can have no associated requests.
 
-Run counts reflect recorded, associated requests. They are not billing figures. A billing session ID identifies a billing interval and is different from a run ID. For billing details, see [Lake-Search Cost](/docs/on-demand-compute-cost).
+Run counts reflect recorded, associated requests. They are not billing figures. A billing session ID identifies a billing interval and is different from a run ID. For billing details, see [Lake-Search Cost](/docs/lake-search-cost).
 
 ## Interpret readiness and missing data\{#interpret-readiness-and-missing-data}
 

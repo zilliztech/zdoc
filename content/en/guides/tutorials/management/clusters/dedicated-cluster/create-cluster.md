@@ -1,26 +1,25 @@
 ---
 title: "Create Cluster | Cloud"
 slug: /create-cluster
-sidebar_label: "Create Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A Dedicated cluster provides isolated, reserved environments for production workloads that demand consistent and predictable performance. This option is ideal for sustained high-throughput and latency-sensitive applications. | Cloud"
 type: origin
-token: KrbjwFhy3iojF3k97XmcvvXMnW7
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-cluster
+sidebar_label: "Create Cluster"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create Cluster
@@ -33,13 +32,18 @@ This topic describes how to create a Dedicated cluster. To create a Free or Serv
 
 </Admonition>
 
+
 ## Prerequisites\{#prerequisites}
 
 Ensure:
 
+
 - Registration with Zilliz Cloud. Refer to Register with Zilliz Cloud.
 
+
+
 - Ownership of the organization or project where the cluster is to be established. For details on roles and permissions, see Access Control Explained.
+
 
 ## Create a Dedicated cluster\{#create-a-dedicated-cluster}
 
@@ -66,7 +70,7 @@ The following demo shows how to create a **Dedicated** cluster.
     | **Cluster Name** | Assign a unique identifier for your cluster. |
     | **Cluster Description (optional)** | Enter the description of your cluster, up to 255 characters. |
     | **Milvus Version** | Select a Milvus version for your Dedicated cluster. The stable (**GA**) version is selected by default and is recommended for production workloads. To try new features, select a version labeled **Public Preview**, which is suitable for evaluation and non-critical production workloads. Features may change before general availability. |
-    | **Cluster Type** | Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right Cluster Type](/docs/cu-types-explained). |
+    | **Cluster Type** | Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right Cluster Type](./cu-types-explained). |
     | **Query CU** | Select the number of query CUs of the cluster. For organizations created with a personal email address, the maximum query CU size for a Dedicated cluster is 32, even if a payment method is configured.<br/>If you are creating a cluster in an Enterprise project, auto-scaling is enabled by default. You can configure the minimum and maximum number of Query CUs for auto-scaling by entering values in the input boxes or dragging the slider. For details about auto-scaling, see [Auto-scaling](./auto-scaling). |
     | **Backup Policy (optional)** | Decide the automatic backup policy for the cluster to create. For more details about the backup policy, see [Schedule Automatic Backups](./schedule-automatic-backups). |
     | **Replica** | The number of replicas of the cluster. |
@@ -74,11 +78,11 @@ The following demo shows how to create a **Dedicated** cluster.
     <Admonition type="info" title="Notes">
 
     - The stable (GA) Milvus version is selected by default. To try new features, select a public preview version. After creation, the cluster cannot be downgraded to an earlier Milvus version.
-    
-    - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](/docs/install-sdks).
-    
+
+    - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
+
     - Milvus 3.0 clusters cannot be converted to [global clusters](./global-cluster-explained). If you plan to convert the cluster to a global cluster, select Milvus 2.6.
-    
+
     - Public preview versions are suitable for evaluation and non-critical production workloads. Features may change before general availability.
 
     </Admonition>
@@ -87,7 +91,7 @@ The following demo shows how to create a **Dedicated** cluster.
 
 </Procedures>
 
-While the cluster is being created, you need to save the cluster credentials (user and password) which will be shown only once. 
+While the cluster is being created, you need to save the cluster credentials (user and password) which will be shown only once.
 
 When the cluster status turns into "Running", the cluster is created successfully. You can then copy the cluster endpoint and token and use them to [connect](./connect-to-clusters) to the cluster.
 
@@ -104,7 +108,7 @@ When the cluster status turns into "Running", the cluster is created successfull
     ```json
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/clusters/createDedicated" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -154,7 +158,7 @@ When the cluster status turns into "Running", the cluster is created successfull
 
 - **Create a Dedicated cluster with a specific Milvus version**
 
-    To try new features available in a public preview version or match the Milvus version of a source cluster for data migration, you can select a specific Milvus version when creating a Dedicated cluster. 
+    To try new features available in a public preview version or match the Milvus version of a source cluster for data migration, you can select a specific Milvus version when creating a Dedicated cluster.
 
     <Procedures>
 
@@ -162,7 +166,7 @@ When the cluster status turns into "Running", the cluster is created successfull
 
         ```bash
         export TOKEN="YOUR_API_KEY"
-        
+
         curl --request GET \
              --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
              --header "Authorization: Bearer ${TOKEN}" \
@@ -217,11 +221,11 @@ When the cluster status turns into "Running", the cluster is created successfull
     <Admonition type="info" title="Notes">
 
     - The stable (GA) Milvus version is selected by default. To try new features, select a public preview version. After creation, the cluster cannot be downgraded to an earlier Milvus version.
-    
-    - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](/docs/install-sdks).
-    
+
+    - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
+
     - Milvus 3.0 clusters cannot be converted to [global clusters](./global-cluster-explained). If you plan to convert the cluster to a global cluster, select Milvus 2.6.
-    
+
     - Public preview versions are suitable for evaluation and non-critical production workloads. Features may change before general availability.
 
     </Admonition>
@@ -266,6 +270,8 @@ Once you have added a KMS key, you can create an encrypted cluster as follows:
 
 </Procedures>
 
+
+
 ## FAQ\{#faq}
 
 **Can I specify the Milvus version when creating a cluster?**
@@ -275,4 +281,3 @@ Yes. When multiple Milvus versions are available, you can select a version when 
 Version selection is not available for Free or Serverless clusters.
 
 To upgrade an existing Dedicated cluster for public preview features, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
-

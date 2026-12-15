@@ -1,30 +1,31 @@
 ---
 title: "Identity Management Overview | Cloud"
 slug: /identity-management-overview
-sidebar_label: "Identity Management Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud uses identities to represent the people, groups, and applications that access its resources. Identity management controls how these identities are created, invited, synchronized, removed, or authenticated. Access Control Explained determines what each identity can access and which actions it can perform. | Cloud"
 type: origin
-token: Eez3wXKnPii2DekIQ76c9jbtnWd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-identity-management-overview
+sidebar_label: "Identity Management Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/identity-management-overview/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Identity Management Overview
+
 
 Zilliz Cloud uses identities to represent the people, groups, and applications that access its resources. Identity management controls how these identities are created, invited, synchronized, removed, or authenticated. [Access Control Explained](/docs/access-control-overview) determines what each identity can access and which actions it can perform.
 
+
+
 # Identity and access model\{#identity-and-access-model}
 
-The access control model in Zilliz Cloud is built around two concepts: **principals** and **roles**. A principal is an identity that can be authorized. A role is a named set of permissions. Assigning a role to a principal grants the permissions in that role within the role's scope. 
+The access control model in Zilliz Cloud is built around two concepts: **principals** and **roles**. A principal is an identity that can be authorized. A role is a named set of permissions. Assigning a role to a principal grants the permissions in that role within the role's scope.
 
 | Concept | Meaning | Examples |
 | --- | --- | --- |
@@ -73,5 +74,7 @@ Applications authenticate as a service account using its API keys. All API keys 
 
 You can create a service account at the organization or project level. An organization service account can be assigned access to selected projects, while a project service account is limited to the project where it was created.
 
+
 For instructions, see [Manage Service Accounts](/docs/manage-service-accounts) and [API Keys](/docs/manage-api-keys).
+
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "zero-downtime-migration",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "00ae73a428dbb2c413873c29344681e018cd08cef84c13358f831a85fbe5c577",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md",
+      "sha256": "edfbeb87049b29e40e253105d5688f52f9fac6c94471d6f9e6609e6275484e07",
+      "channels": {
+        "current_sha256": "c965954a88c0084abb317f3311a0625ea88aa376d008dbbd023f41349cc36cbc",
+        "next_sha256": "c965954a88c0084abb317f3311a0625ea88aa376d008dbbd023f41349cc36cbc"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "XDoSwZodyigAEVkjkWfc9nsfnCg"
+}

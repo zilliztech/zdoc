@@ -1,23 +1,22 @@
 ---
 title: "Set up a Private Service Connect (GCP) | Cloud"
 slug: /setup-a-private-link-gcp
-sidebar_label: "Set up a Private Service Connect (GCP)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide demonstrates the procedure for setting up a private link from a Zilliz Cloud cluster to your service hosted in different GCP VPCs. | Cloud"
 type: origin
-token: IojuwADAwiRK0hkl4pgcvC2QnQd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-setup-a-private-link-gcp
+sidebar_label: "Set up a Private Service Connect (GCP)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Set up a Private Service Connect (GCP)
@@ -48,9 +47,9 @@ Zilliz Cloud offers you an intuitive web console to add a private endpoint. Navi
 
 ### Select a cloud provider and region\{#select-a-cloud-provider-and-region}
 
-To create a private endpoint for a cluster deployed in a GCP region, select **GCP** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**. 
+To create a private endpoint for a cluster deployed in a GCP region, select **GCP** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**.
 
-For more information on available cloud providers and regions, see [Cloud Providers & Regions](/docs/cloud-providers-and-regions). 
+For more information on available cloud providers and regions, see [Cloud Providers & Regions](./cloud-providers-and-regions).
 
 ![F8jBbJcdnoqMBBxMQZZcJfvKnny](https://zdoc-images.s3.us-west-2.amazonaws.com/f8jbbjcdnoqmbbxmqzzcjfvknny.png "F8jBbJcdnoqMBBxMQZZcJfvKnny")
 
@@ -98,7 +97,7 @@ Click **Copy and Go** on the Zilliz Cloud console to open the Private Service Co
 
 1. Switch to the **Via CLI** tab.
 
-1. Enter the **Project ID**. 
+1. Enter the **Project ID**.
 
     To obtain a Google Cloud project ID,
 
@@ -146,7 +145,7 @@ Click **Copy and Go** on the Zilliz Cloud console to open the Private Service Co
 
     ![vpc_networks_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/vpcnetworksgcp.png "vpc_networks_gcp")
 
-    When the endpoint is created, navigate to the [Google Cloud Private Service Connect page](https://console.cloud.google.com/net-services/psc/list/consumers) and copy the name of the endpoint you just created. 
+    When the endpoint is created, navigate to the [Google Cloud Private Service Connect page](https://console.cloud.google.com/net-services/psc/list/consumers) and copy the name of the endpoint you just created.
 
 </Procedures>
 
@@ -158,7 +157,7 @@ Paste the endpoint ID and project ID you obtained from the Google Cloud console 
 
 ## Obtain a private link\{#obtain-a-private-link}
 
-After verifying and accepting the preceding attributes you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes. 
+After verifying and accepting the preceding attributes you have submitted, Zilliz Cloud allocates a private link for this endpoint. This process takes about 5 minutes.
 
 When the private link is ready, you can view it on the **Private Link** page on Zilliz Cloud.
 

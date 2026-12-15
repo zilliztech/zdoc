@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "single-sign-on-with-ping-one",
+  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "channel": null,
+  "source_sha256": "820caa8371264a71bb657c28bc3e175a23980f2b9dc6c7835fd88c2287b11f04",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
+      "sha256": "04fb55e34bf49b645e0c8e92caca85990c4a2a2bec9d90e5b10dbce0b14d9b74",
+      "channels": {
+        "current_sha256": "c7675a64f134e07bd99398c37094ca531742e6eaf9e48cd5a4252c6503399213",
+        "next_sha256": "c7675a64f134e07bd99398c37094ca531742e6eaf9e48cd5a4252c6503399213"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
+      "sha256": "6784ae44b59a96ebe9542bf30a2a73ef45411b4772e3dc32a22567a8596d45aa",
+      "channels": {
+        "current_sha256": "c1676685f7ef8b5d6c4ec0c268fad38284e616a7643528a7510c6a9f329980a1",
+        "next_sha256": "c1676685f7ef8b5d6c4ec0c268fad38284e616a7643528a7510c6a9f329980a1"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KIPiw0RqSieKkjkACwGcvgfLnSe"
+}

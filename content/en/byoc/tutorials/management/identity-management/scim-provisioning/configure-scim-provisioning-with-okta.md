@@ -1,25 +1,22 @@
 ---
 title: "Configure SCIM Provisioning with Okta | BYOC"
 slug: /configure-scim-provisioning-with-okta
-sidebar_label: "Configure SCIM Provisioning with Okta"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide describes how to configure SCIM provisioning from Okta to Zilliz Cloud. With SCIM provisioning, Okta can push users, groups, and group memberships to your Zilliz Cloud organization. | BYOC"
 type: origin
-token: DBrAwCfu3ids0Okxhlbcz12KnPc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-configure-scim-provisioning-with-okta
+sidebar_label: "Configure SCIM Provisioning with Okta"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-okta/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure SCIM Provisioning with Okta
