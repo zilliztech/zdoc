@@ -1,22 +1,20 @@
 ---
 title: "Lake-Search クラスターの監視 | Cloud"
 slug: /monitor-lake-search-clusters
-sidebar_label: "Lake-Search クラスターの監視"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud コンソールを使用して Lake-Search クラスターのアクティビティを監視し、個々のリクエストを調査し、コンピュート実行に関連するリクエストを確認します。これらのビューは、リソースの準備に費やされた時間とリクエストの処理に費やされた時間を区別するのに役立ちます。 | Cloud"
 type: origin
-token: NcIMw9y7Wi8O6BkRc7HcBbbrnPg
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-monitor-lake-search-clusters
+sidebar_label: "Lake-Search クラスターの監視"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-lake-search-clusters/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -112,7 +110,7 @@ Zilliz Cloud コンソールを使用して、Lake-Search クラスターのア�
 
 リクエストは、実際に入ったか待機した最初の実行に関連付けられます。別の実行に到達する内部リトライは実行間リトライとしてマークされ、元のリクエストの実行統計では再度カウントされません。信頼できる実行の関連付けがないリクエストは、実行のリクエスト数に含まれません。プリウォーミングによって作成された実行には、関連するリクエストがない場合があります。
 
-実行のカウントは、記録された関連リクエストを反映しています。これらは請求の数値ではありません。請求セッション ID は請求間隔を識別し、実行 ID とは異なります。請求の詳細については、[Lake-Search のコスト](/docs/on-demand-compute-cost) を参照してください。
+実行のカウントは、記録された関連リクエストを反映します。これらは請求の数値ではありません。請求セッション ID は請求期間を識別し、実行 ID とは異なります。請求の詳細については、[Lake-Search Cost](/docs/lake-search-cost) を参照してください。
 
 ## 準備状況と欠損データを解釈する\{#interpret-readiness-and-missing-data}
 

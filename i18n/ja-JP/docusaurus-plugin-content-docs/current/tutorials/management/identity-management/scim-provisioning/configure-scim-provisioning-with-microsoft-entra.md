@@ -1,25 +1,22 @@
 ---
 title: "Microsoft Entra を使用した SCIM プロビジョニングの構成 | Cloud"
 slug: /configure-scim-provisioning-with-microsoft-entra
-sidebar_label: "Microsoft Entra を使用した SCIM プロビジョニングの構成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Microsoft Entra から Zilliz Cloud への SCIM プロビジョニングを構成する方法について説明します。SCIM プロビジョニングを使用すると、Microsoft Entra は組織のユーザーを Zilliz Cloud 組織にプロビジョニングできます。 | Cloud"
 type: origin
-token: TqR1wKJMni2xCkkwNf4c52eKnKd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-configure-scim-provisioning-with-microsoft-entra
+sidebar_label: "Microsoft Entra を使用した SCIM プロビジョニングの構成"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-microsoft-entra/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Microsoft Entra を使用した SCIM プロビジョニングの構成

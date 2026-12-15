@@ -1,25 +1,23 @@
 ---
 title: "スイッチオーバーとフェイルオーバー | Cloud"
 slug: /switchover-and-failover
-sidebar_label: "スイッチオーバーとフェイルオーバー"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud グローバルクラスターは、プライマリクラスターをホストするリージョンを変更する 2つの操作をサポートしています | Cloud"
 type: origin
-token: D7F1wYcfVinn92kK0l5cTZDLnLf
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-switchover-and-failover
+sidebar_label: "スイッチオーバーとフェイルオーバー"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/switchover-and-failover/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # スイッチオーバーとフェイルオーバー
@@ -49,6 +47,7 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
 ### スイッチオーバーとフェイルオーバーの比較\{#switchover-vs-failover}
 
 次の表は、2つの操作を比較したものです。
+
 
 <table>
    <tr>
@@ -92,6 +91,8 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
      <td><p>グローバルエンドポイントを使用している場合は不要です。ルーティングは自動的に更新されます。詳細は、<a href="./connect-to-global-cluster">グローバルクラスターへの接続</a>を参照してください。</p></td>
    </tr>
 </table>
+
+
 
 ### クラスターステータスの遷移\{#cluster-status-transitions}
 
@@ -153,7 +154,7 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
 
     </Procedures>
 
-    スイッチオーバーを開始すると、Zilliz Cloud はターゲットのセカンダリクラスターが現在のプライマリクラスターと完全に同期するまで待機してから、新しいプライマリクラスターに昇格します。
+    スイッチオーバーを開始すると、Zilliz Cloud はターゲットのセカンダリクラスターが現在のプライマリクラスターと完全に同期するまで待機し、その後、そのクラスターを新しいプライマリクラスターに昇格させます。
 
 - **RESTful API 経由**
 
@@ -163,7 +164,7 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export globalClusterId="glo-xxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/globalClusters/${globalClusterId}/switchover" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -203,13 +204,13 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
 
 フェイルオーバーは緊急操作用です。スイッチオーバーとは異なり、完全なデータ同期を待機しません。プライマリクラスターでコミットされたものの、ターゲットのセカンダリクラスターにまだレプリケートされていない書き込みは失われます。データ損失量は、フェイルオーバー時点の同期ラグと同じです。
 
-### 事前準備\{#before-you-start}
+### 事前準備\{#before-you-start-1}
 
 - プライマリクラスターに到達できず、ABNORMAL ステータスであることを確認してください。
 
 - 昇格するセカンダリクラスターを特定してください。複数のセカンダリクラスターが利用可能な場合は、同期ラグが最も小さい（プライマリクラスターの最新状態に最も近い）ものを選択してください。
 
-### 手順\{#procedures}
+### 手順\{#procedures-1}
 
 - **Web コンソール経由**
 
@@ -237,7 +238,7 @@ Zilliz Cloud グローバルクラスターは、プライマリクラスター�
 
     </Admonition>
 
-- **RESTful API 経由** 
+- **RESTful API 経由**
 
     次の例では、クラスター `in01-secondary` を強制的にプライマリクラスターに昇格させるためにフェイルオーバーを実行します。API の詳細は、[Failover Global Cluster](/reference/restful/failover-global-cluster-v2) を参照してください。
 

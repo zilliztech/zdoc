@@ -1,25 +1,22 @@
 ---
 title: "Lake-Search クラスターを作成する | Cloud"
 slug: /create-lake-search-cluster
-sidebar_label: "Lake-Search クラスターを作成する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search は、Search in Lake-Search とクエリワークロード向けのコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル時にはゼロまでスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービングを必要としないワークロードに適しています。 | Cloud"
 type: origin
-token: RoxawNJhki1vXXkFsEEc7laMnxe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-lake-search-cluster
+sidebar_label: "Lake-Search クラスターを作成する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-lake-search-cluster/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Lake-Search クラスターを作成する
@@ -36,7 +33,10 @@ Lake-Search は、Search in Lake-Search とクエリワークロード向けの�
 
 Lake-Search クラスターを作成する前に、以下の条件を満たしていることを確認してください。
 
+
 - 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](/docs/manage-platform-roles) を参照してください。
+
+
 
 - Lake-Search を作成するプロジェクトの ID を保有していること。
 
@@ -61,7 +61,7 @@ Lake-Search クラスターは、Zilliz Cloud コンソールから作成する�
 
 ### RESTful API 経由\{#via-restful-api}
 
-次の例では、Lake-Search クラスターを作成します。詳細については、[Create Lake-Search](https://docs-test.cloud-uat3.zilliz.com/reference/restful/create-on-demand-cluster-v2) を参照してください。
+次の例では、Lake-Search クラスターを作成します。詳細については、[Create Lake-Search](https://docs.zilliz.com/reference/restful/create-lake-search-cluster-v2) を参照してください。
 
 ```bash
 export BASE_URL="https://api.cloud.zilliz.com"
@@ -132,6 +132,6 @@ curl --request POST \
 
 ## 次のステップ\{#next-steps}
 
-クラスターの作成後、Search in Lake-Search のプロジェクトエンドポイントに接続する際に、クラスター ID を使用します。詳細については、[Search in Lake-Search への接続](/docs/connect-for-lake-search) を参照してください。
+クラスターの作成後、Search in Lake-Search 用のプロジェクトエンドポイントに接続する際は、クラスター ID を使用します。詳細については、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。
 
 Lake-Search の一覧表示、詳細確認、削除を行うには、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。

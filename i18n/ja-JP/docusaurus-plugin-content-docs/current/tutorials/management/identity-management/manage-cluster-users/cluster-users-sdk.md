@@ -1,17 +1,18 @@
 ---
 title: "クラスターユーザーの管理（SDK） | Cloud"
 slug: /cluster-users-sdk
-sidebar_label: "クラスターユーザーの管理（SDK）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。 | Cloud"
 type: origin
-token: I2CHwfDHKilTMukoZ13cR2M4nzb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-cluster-users-sdk
+sidebar_label: "クラスターユーザーの管理（SDK）"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users-sdk/source.md"
 
 ---
 
@@ -23,7 +24,10 @@ import TabItem from '@theme/TabItem';
 
 Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。
 
+
 このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、およびユーザーの削除の手順について説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](/docs/cluster-roles) を参照してください。
+
+
 
 ## ユーザーを作成する\{#create-a-user}
 
@@ -219,7 +223,7 @@ curl --request POST \
     "userName": "user_1",
     "password": "P@ssw0rd",
     "description": "a new user in the developers team"
-}' 
+}'
 ```
 
 </TabItem>
@@ -833,4 +837,3 @@ curl --request POST \
 ```bash
 ['root']
 ```
-

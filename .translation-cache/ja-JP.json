@@ -3096,49 +3096,49 @@
       "translatedAt": "2026-12-15T10:36:46.272Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
-      "sourceHash": "c5800a0b2a49baae48aecb9b53c45e66733a8c824629042b6b8893d8f21cf943",
+      "sourceHash": "3781071a9e2827b7c8f1092a2f2fb31fddc69ceca72ff86c1f864a782111e3ef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md": {
-      "sourceHash": "2bbc3a5cd561b4370f828ef138b418ff599b89a696b306906415ae7698e9a0b0",
+      "sourceHash": "b01d437f78d5ba44e8518d8eeff4413455bba93c31e817145385406810a93a15",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
-      "sourceHash": "6ba7e7b2c2f306575b990b73c7c121f22ff651b5a46f8b2dae6bae10c94e4ea4",
+      "sourceHash": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md": {
-      "sourceHash": "dc9f35ee9f8126fddd94c5cd7129cfcf897998363a31a17f4b3e08207f656e65",
+      "sourceHash": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "836ff93b2d649636f6bf18795e5df664b8d21be1b60e2548da6f3aa25484fa5a",
+      "sourceHash": "379dd98390d5f148f231987339c5e106abe2bfc847050fcafc1c5af18e006c9a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
-      "sourceHash": "33badc5a32fa4edf00ce61599007f26feeea80b6f5e722230ddfd6d5b70dc7fe",
+      "sourceHash": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "16dbbf992aa30eed6492903b7c918f6f2c6e293ac13ac3cc06f73d49c7138998",
+      "sourceHash": "fa21b94b1e750d5eb8d65147caa167eb709756f33d680f483d06b1591ea23615",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
-      "sourceHash": "8d5c4ac203aad543438d85f3d8f71017998c04ce5801312b69553371ed002129",
+      "sourceHash": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md": {
-      "sourceHash": "9cd897a0b5cdecf0ad5bdffcad9852a467025585e8d47d4d252893e59c264100",
+      "sourceHash": "9c7409decf8e0432f5a0347fe8a0b3a54497f94763b7cb3c607deb2f6ad3bcf0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "a095ecd3e92285191c99ef2969421e65274c82ac1215da0c22f4114009df4742",
@@ -3206,34 +3206,34 @@
       "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "0d32f16a42668de7d172b9f5fccf26b26f33daf19a647d9c7643259c7c1994ac",
+      "sourceHash": "0dca2431309de2fc5f83501e4e54b1e2d9e09a630a36fcbb35323d28a9a79876",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
-      "sourceHash": "841c1898e1c9fd2a885a322cc99bf4d7de16ccbc89b31a870ba7ae4858a70ae6",
+      "sourceHash": "866078e1f675343130f18eb7e4a6cea3371577669aa9567597bf859ea3253d3e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "b2365fb3dfe5b947f945f1d30ba5b821a572c34fe03f5de6220368fa14ef3ddd",
+      "sourceHash": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
-      "sourceHash": "d66ab5c44356cb42b41ee167f72183eb3acd8342337e26378a79f30c8baa7e93",
+      "sourceHash": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-platform-users.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md": {
-      "sourceHash": "1d61b9abae1260c8eb548e2ce668150f817421838b96f6ef571354d7a0f1e7ae",
+      "sourceHash": "22c4b5c6528f20e488f0dfd827e18bfefebe40abdb8bed8b538906c35345e2ca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
-      "translatedAt": "2026-09-19T14:23:03.631Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md": {
-      "sourceHash": "fe835ae2ae50e7b6540a6926d6a3322c57df74126e54638190e2f6cb00579847",
+      "sourceHash": "8421b7fdf8b9fe30dfdd16dcb6a49f08d2b7837d36c805888235e2a91b177ab2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
-      "translatedAt": "2026-09-19T14:23:03.631Z"
+      "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md": {
       "sourceHash": "34ae30cd55b907c24be1c5e2c84632e2c565e76b555d641f8ba3bee7d9b9da84",

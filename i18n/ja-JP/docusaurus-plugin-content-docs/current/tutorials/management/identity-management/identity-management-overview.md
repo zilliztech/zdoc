@@ -1,30 +1,31 @@
 ---
 title: "アイデンティティ管理の概要 | Cloud"
 slug: /identity-management-overview
-sidebar_label: "アイデンティティ管理の概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、アイデンティティを使用して、リソースにアクセスするユーザー、グループ、アプリケーションを表します。アイデンティティ管理は、これらのアイデンティティを作成、招待、同期、削除、認証する方法を制御します。アクセス制御の説明では、各アイデンティティがアクセスできる対象と、実行できるアクションを決定します。 | Cloud"
 type: origin
-token: Eez3wXKnPii2DekIQ76c9jbtnWd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-identity-management-overview
+sidebar_label: "アイデンティティ管理の概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/identity-management-overview/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # アイデンティティ管理の概要
+
 
 Zilliz Cloud は、アイデンティティを使用して、リソースにアクセスするユーザー、グループ、アプリケーションを表します。アイデンティティ管理は、これらのアイデンティティを作成、招待、同期、削除、認証する方法を制御します。[アクセス制御の説明](/docs/access-control-overview) では、各アイデンティティがアクセスできる対象と、実行できるアクションを決定します。
 
+
+
 # アイデンティティとアクセスのモデル\{#identity-and-access-model}
 
-Zilliz Cloud のアクセス制御モデルは、**プリンシパル**と**ロール**という 2 つの概念に基づいて構築されています。プリンシパルは、認可の対象となるアイデンティティです。ロールは、名前付きの権限セットです。プリンシパルにロールを割り当てると、そのロールのスコープ内で、ロールに含まれる権限が付与されます。
+Zilliz Cloud のアクセス制御モデルは、**プリンシパル**と**ロール**という 2つの概念に基づいて構築されています。プリンシパルは、認可の対象となるアイデンティティです。ロールは、名前付きの権限セットです。プリンシパルにロールを割り当てると、そのロールのスコープ内で、ロールに含まれる権限が付与されます。
 
 | 概念 | 意味 | 例 |
 | --- | --- | --- |
@@ -73,4 +74,6 @@ Zilliz Cloud はグループベースのアクセス割り当てをサポート�
 
 サービスアカウントは、組織レベルまたはプロジェクトレベルで作成できます。組織のサービスアカウントには選択したプロジェクトへのアクセスを割り当てることができますが、プロジェクトのサービスアカウントは作成されたプロジェクトに制限されます。
 
+
 手順については、[サービスアカウントの管理](/docs/manage-service-accounts) と [API キー](/docs/manage-api-keys) を参照してください。
+

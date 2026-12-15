@@ -1,23 +1,22 @@
 ---
 title: "Lake-Search クラスターの管理 | Cloud"
 slug: /manage-lake-search-clusters
-sidebar_label: "Lake-Search クラスターの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud で Lake-Search を表示、確認、削除する方法について説明します。 | Cloud"
 type: origin
-token: L11Mw0GRTiKALikJaEycwj1wnKg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-lake-search-clusters
+sidebar_label: "Lake-Search クラスターの管理"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-lake-search-clusters/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Lake-Search クラスターの管理
@@ -106,7 +105,7 @@ curl --request GET \
 
 Lake-Search クラスターのステータスと構成を表示します。
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-1}
 
 ```bash
 curl --request GET \
@@ -128,7 +127,7 @@ curl --request GET \
 }
 ```
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソールを使用する\{#via-web-console-1}
 
 ![XiWTwTJ3mhgjHBbS5dycYi4bn4c](https://zdoc-images.s3.us-west-2.amazonaws.com/XiWTwTJ3mhgjHBbS5dycYi4bn4c.png)
 
@@ -158,7 +157,7 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
 - **RESTful API を使用する**
 
-    次の例では、クラスター名を変更します。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+    次の例では、クラスター名を変更します。詳細については、[Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2) を参照してください。
 
     ```bash
     curl --request PATCH \
@@ -187,7 +186,7 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
     <Procedures>
 
-    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console-1) を開きます。
 
     1. **Actions** を開き、**Edit** を選択します。
 
@@ -203,7 +202,7 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
 - **RESTful API を使用する**
 
-    次の例では、クラスターの説明を変更します。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+    次の例では、クラスターの説明を変更します。詳細については、[Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2) を参照してください。
 
     ```bash
     curl --request PATCH \
@@ -232,7 +231,7 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
     <Procedures>
 
-    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console-1) を開きます。
 
     1. **Actions** を開き、**Edit** を選択します。
 
@@ -250,12 +249,12 @@ Lake-Search クラスターの名前、説明、自動サスペンド設定な�
 
 - **RESTful API を使用する**
 
-    既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数を変更できます。詳細については、[Update Lake-Search](/reference/restful/update-on-demand-cluster-v2) を参照してください。
+    既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数を変更できます。詳細については、[Update Lake-Search](https://docs.zilliz.com/reference/restful/update-lake-search-cluster-v2) を参照してください。
 
     ```bash
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="inxx-xxxxxxxxxxxxxxx"
-    
+
     curl --request PATCH \
          --url "https://${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
          --header "Authorization: Bearer ${API_KEY}" \
@@ -289,7 +288,7 @@ Lake-Search クラスターの名前、説明、自動サスペンド設定な�
 
     <Procedures>
 
-    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+    1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console-1) を開きます。
 
     1. **Actions** を開き、**Edit** を選択します。
 
@@ -321,7 +320,7 @@ keep-warm ウィンドウ中に Lake-Search クラスターをサスペンドす
 
 各 Lake-Search クラスターには、keep-warm スケジュールを 1 つ設定できます。スケジュールには 1～10 個の週次ルールを含めることができます。各ルールは組織のシステムタイムゾーンを使用し、曜日、開始時刻、終了時刻を含みます。
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-2}
 
 既存の Lake-Search API を使用して、keep-warm スケジュールを構成します。keep-warm 構成は、作成、詳細取得、更新の各 API で `keepWarm` オブジェクトによって渡されます。
 
@@ -521,13 +520,13 @@ curl --request PATCH \
 }
 ```
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソールを使用する\{#via-web-console-2}
 
 ![EnHUwxZCUhT8hlbvMJRchiAQnfY](https://zdoc-images.s3.us-west-2.amazonaws.com/EnHUwxZCUhT8hlbvMJRchiAQnfY.png)
 
 <Procedures>
 
-1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console-1) を開きます。
 
 1. **Actions** を開き、**Edit Keep-warm** を選択します。
 
@@ -561,7 +560,7 @@ Lake-Search クラスターを削除すると、直ちに削除されて復元�
 
 </Admonition>
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-3}
 
 ```bash
 curl --request DELETE \
@@ -582,13 +581,13 @@ curl --request DELETE \
 }
 ```
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソールを使用する\{#via-web-console-3}
 
 ![H9p9wioiohNX3Ub6evBcWGTBnse](https://zdoc-images.s3.us-west-2.amazonaws.com/H9p9wioiohNX3Ub6evBcWGTBnse.png)
 
 <Procedures>
 
-1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console) を開きます。
+1. クラスターの [Overview ページ](./manage-lake-search-clusters#via-web-console-1) を開きます。
 
 1. **Actions** を開き、**Drop** を選択します。
 
@@ -602,4 +601,4 @@ curl --request DELETE \
 
 - Lake-Search クラスターを作成するには、[Lake-Search の作成](./create-lake-search-cluster) を参照してください。
 
-- プロジェクトエンドポイント経由で接続するには、[Lake-Search で検索するための接続](/docs/connect-for-lake-search) を参照してください。
+- プロジェクトエンドポイント経由で接続するには、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。

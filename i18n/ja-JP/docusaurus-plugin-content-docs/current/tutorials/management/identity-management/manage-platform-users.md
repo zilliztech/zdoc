@@ -1,23 +1,22 @@
 ---
 title: "プラットフォームユーザーの管理 | Cloud"
 slug: /manage-platform-users
-sidebar_label: "プラットフォームユーザーの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud の 2 種類のプラットフォームユーザーである組織メンバーとプロジェクトユーザーを紹介し、その管理方法を説明します。 | Cloud"
 type: origin
-token: XvTLwH1TEiEHdJksnyIcMCixnic
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-platform-users
+sidebar_label: "プラットフォームユーザーの管理"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-users/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # プラットフォームユーザーの管理
@@ -128,11 +127,14 @@ import Procedures from '@site/src/components/Procedures';
 
 メンバーが組織に所属する必要がなくなったら、そのメンバーを削除します。組織メンバーを削除すると、組織のメンバーシップと、組織内での直接ロール割り当てが削除されます。
 
+
 <Admonition type="danger" title="Notes">
 
 メンバーを削除すると、その個人用 API キーが無効になり、そのキーを使用するアプリケーションは認証できなくなります。メンバーを削除する前に、影響を受けるアプリケーションを更新して別の有効な認証情報を使用するようにしてください。本番アプリケーションと自動化ワークロードには、[サービスアカウント](/docs/manage-service-accounts) とその API キーを使用してください。メンバーの削除は元に戻せません。
 
 </Admonition>
+
+
 
 次の画像は、組織ユーザーを削除する方法を示しています。
 

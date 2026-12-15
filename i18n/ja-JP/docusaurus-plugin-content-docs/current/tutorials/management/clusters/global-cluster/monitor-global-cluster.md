@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターを監視する | Cloud"
 slug: /monitor-global-cluster
-sidebar_label: "グローバルクラスターを監視する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、グローバルクラスターのヘルス、レプリケーション状態、パフォーマンスを監視する方法について説明します。 | Cloud"
 type: origin
-token: ZQqowpu4Oi0xIPkyRSTconB6nnb
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-monitor-global-cluster
+sidebar_label: "グローバルクラスターを監視する"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # グローバルクラスターを監視する
 
@@ -36,7 +34,7 @@ import Admonition from '@theme/Admonition';
 
 ## グローバルトポロジー\{#global-topology}
 
-グローバルクラスターのページにある **Global Topology** カードでは、グローバルクラスターの構造とヘルスをリアルタイムで確認できます。 
+グローバルクラスターページの **Global Topology** カードでは、グローバルクラスターの構造とヘルスをリアルタイムで表示します。
 
 ![GbpRw8cuyhmqKLbVHmUcUugenNb](https://zdoc-images.s3.us-west-2.amazonaws.com/GbpRw8cuyhmqKLbVHmUcUugenNb.png)
 
@@ -82,4 +80,7 @@ import Admonition from '@theme/Admonition';
 
 ## クラスターメトリクスとアラート\{#cluster-metrics-and-alerts}
 
+
 グローバルクラスター内の各クラスター（プライマリとセカンダリの両方）は、通常の Dedicated クラスターと同じメトリクスを公開します。これらのメトリクスは、クラスターの詳細ページで表示したり、アラートを作成したり、外部の監視システムにエクスポートしたりできます。詳細は、[Metrics Reference](/docs/metrics-alerts-reference) を参照してください。
+
+

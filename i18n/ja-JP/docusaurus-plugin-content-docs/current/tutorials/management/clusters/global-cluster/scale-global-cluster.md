@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターのスケーリング | Cloud"
 slug: /scale-global-cluster
-sidebar_label: "グローバルクラスターのスケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "グローバルクラスターのスケーリングは、通常の Dedicated クラスターのスケーリングとは動作が異なります。一部のリソース設定はプライマリクラスターから一元的に制御され、その他の設定はクラスターごとに個別に構成されます。 | Cloud"
 type: origin
-token: G6xpwyghRitwbqkwl86cpb3Gn2g
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-scale-global-cluster
+sidebar_label: "グローバルクラスターのスケーリング"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scale-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # グローバルクラスターのスケーリング
 
@@ -34,7 +32,7 @@ import Admonition from '@theme/Admonition';
 
 グローバルクラスターのスケーリングは、通常の Dedicated クラスターのスケーリングとは動作が異なります。一部のリソース設定はプライマリクラスターから一元的に制御されますが、その他の設定はクラスターごとに個別に構成されます。
 
-このページでは、グローバルクラスターのスケーリング動作と、各リソースタイプをスケーリングする方法について説明します。
+このページでは、グローバルクラスターのスケーリング動作と、各リソースタイプのスケーリング方法について説明します。
 
 ## 事前準備\{#before-you-start}
 
@@ -63,7 +61,7 @@ Query CU のオートスケーリングポリシーとスケジュール済み�
 
 - [スケジュール済みスケーリング](./scheduled-scaling#query-cu-scheduled-scaling)（Web コンソール）
 
-- [Modify Global Cluster CU](/reference/restful/modify-global-cluster-cu-v2)（RESTful API）
+-  [Modify Global Cluster CU](/reference/restful/modify-global-cluster-cu-v2) (RESTful API)
 
 ### 考慮事項\{#considerations}
 
@@ -75,7 +73,7 @@ Query CU のオートスケーリングポリシーとスケジュール済み�
 
 ## レプリカのスケーリング\{#scale-replicas}
 
-レプリカのスケーリングは、クラスターごとに個別に制御されます。グローバルクラスター内の各クラスター（プライマリおよびセカンダリ）は、リージョンのワークロードに合わせて異なるレプリカ数を設定できます。これにより、他のリージョンで過剰にプロビジョニングすることなく、トラフィックの多いリージョンにより多くのリソースを割り当てることができます。
+レプリカのスケーリングは、クラスターごとに個別に制御されます。グローバルクラスター内の各クラスター（プライマリとセカンダリ）は、リージョンのワークロードに合わせて異なるレプリカ数を設定できます。これにより、トラフィックの多いリージョンにはより多くのリソースを割り当て、他のリージョンでは過剰なプロビジョニングを避けられます。
 
 レプリカのオートスケーリングポリシーとスケジュール済みスケーリングポリシーは、プライマリクラスターまたはセカンダリクラスターごとに個別に構成します。一般的な構成手順については、[オートスケーリング](./auto-scaling) および [スケジュール済みスケーリング](./scheduled-scaling) を参照してください。
 
@@ -95,9 +93,9 @@ Query CU のオートスケーリングポリシーとスケジュール済み�
 
 - [スケジュール済みスケーリング](./scheduled-scaling#replica-scheduled-scaling)（Web コンソール）
 
-- [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2)（RESTful API）
+- [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2) (RESTful API)
 
-### 考慮事項\{#considerations}
+### 考慮事項\{#considerations-1}
 
 - 通常の Dedicated クラスターと同じ[レプリカ制限](./limits#replicas) が適用されます：
 
