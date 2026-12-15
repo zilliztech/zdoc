@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: tune-recall-rate
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/tune-recall-rate
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/tune-recall-rate

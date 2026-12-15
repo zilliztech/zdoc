@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "page_id": "anomaly-detection",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "anomaly-detection",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/anomaly-detection.json",
+    "file_sha256": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb",
+    "channels": {
+      "current_sha256": "6924149bd14695f4e82347611732fc15d7c2df599be72409998d6aa87882aba9",
+      "next_sha256": "6924149bd14695f4e82347611732fc15d7c2df599be72409998d6aa87882aba9"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "14be8bf4c0c89b2d925fda5c0e639be6dee00ff805f7d8f6a0762d29b61c53a4",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:07.655Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "637c62a3b55047b9cf2c06f6b153836d23e6f9edd7363a569f8aa4c2ab2e9354",
+      "zh_sha256": "9a1c4ec5f73740dd21c08be5907175eec5b0ec7f2e1be8d1de2425f3d803281c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "66847fc8dacf71e6cb8ec97e4937bdba63b9bfd03484d3ce81e30709dfafe2ee",
+      "zh_sha256": "c8483dbbf615b3e2338568c95501cb720fd09e575692e5db8f7a33ccbe79ae54",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-anomalies-are-identified",
+      "en_sha256": "7a6c27e9de65074eec38ad0ae92411a90ead9639259f17f749b7c35eedf3a1ba",
+      "zh_sha256": "09dc8dbb286e2b83d5ca1eb5caca02ebda1bb8915ef356f23521bd145c191aec",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-the-anomaly-score",
+      "en_sha256": "b62cb5f64601ad7678feb8db3e263661f29ba68b36f06c079b12df149143627b",
+      "zh_sha256": "3b7bd7796fb0181c352f4a4e1daec59f2747aaf37b9add97aa5a3fa331259dfa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-how-many-records-to-return",
+      "en_sha256": "1e19173630840f0fc5efadda49a641b8bc1c2f5329af14e8809b296619917940",
+      "zh_sha256": "1c372158ee952329d69cbaf3eae1c28a491ec4844bba81a669dd411044f0bc4a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-whether-to-retain-the-vector-field",
+      "en_sha256": "e780d5ee43955a77d4b7a31a37b9fe89e6265e09896e1e95e0d3ed18cc519fde",
+      "zh_sha256": "816426a15e8e93e7c5d482c493ecf068179e01d47dd61c97b88f74560740fcea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "c03c39038396d045428dbd7ee426a6ab9e38c75fa6a00006975105390cd78c5a",
+      "zh_sha256": "4bb455d98b5f37c00c1b90a2c9fc47d08273454918e758ffb9af9e037debb323",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-anomaly-detection-job",
+      "en_sha256": "72b7ecab42aba84c8ca5b99efac364d266aaf2bcdfa5255b9e93f84479a48142",
+      "zh_sha256": "3e1b6581bb85a2ba09ad273297dfc9cb1c26b16a432b232619f1aa9d037d4d75",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "734e00a0f708145ffae6cdf3e1f3159c932c45909ae76ed17a1eea47fb0a7adb"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "7ec89ca7ba58f4197cd589b9a3e3f0c63b0ceae8d6a4bca2e04dd586d8e53d4a"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "07755aab940cbd333e31831290e41cb9e323af46003b4a84f88934dfc6e6caa3"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-the-job",
+      "en_sha256": "20859c195be425489d08efdf41b693e536245d8f5d72e04853042c51961e863b",
+      "zh_sha256": "574dace51faf317077b344fdac3a354a3bffd6590f4112046007fbdf17654d75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-and-validate-the-output",
+      "en_sha256": "8d662280f27d720bac9890e974383b63224879b5415cd48a596b32ba096b2aa3",
+      "zh_sha256": "65023559e1181e33617ae4e76e9e077bd8e6e47011c95b516c5ca4dad3a138fc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "dcaa44f77c3a28d85b9efc076a22d3575dc5335cbaf58ef721dc02a9c48b4190",
+      "zh_sha256": "c82d77fb68d35556c4e9440ea025f4d78ceaab79cacdb80acf6c8f0a3d1b2e34",
+      "code_blocks": []
+    }
+  ]
+}

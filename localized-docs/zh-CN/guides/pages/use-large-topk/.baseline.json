@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "page_id": "use-large-topk",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "use-large-topk",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/collection/use-large-topk.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/use-large-topk.json",
+    "file_sha256": "abf074ac49de7312939131e17748071e2886ec50bb3880a43957cf83062e3b73",
+    "channels": {
+      "current_sha256": "a664da2274705f2451797503e60647e864854baaf9f8e42ee2a72e3dbf825b40",
+      "next_sha256": "a664da2274705f2451797503e60647e864854baaf9f8e42ee2a72e3dbf825b40"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "625164f3ac535505dddc84de4de5e1cf6e5850b528a7fddba82afe0a63af5ed2",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.181Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c21178729ea27691db38aed47c0b3c0c3eb5515441b1ea3b9e42b54facc5cbed",
+      "zh_sha256": "0166c0406c1492adc53c30bfbd1bee4015d77b534a4f058b536ddc796c54cfd3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "b3c2e725b6721a61aa48edef95d471577a4b73e2c3e79b18c9e4defa2173988b",
+      "zh_sha256": "febd23021b3f22ff80d992066e7323ce2ff9d369b2b0855c7b2eab30abbf28a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "when-to-use-large-topk",
+      "en_sha256": "07d7e0855e91e017f3d6fd44d8898029beeb9884d5d96702b60f4b9d117f5396",
+      "zh_sha256": "c48efb82fc2d7a45fa8be81d35eaca7744ee06416a542948962a4ab1d39406ff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prerequisites-and-trade-offs",
+      "en_sha256": "6dfb554fc63f1df2f8f66320683711add6c09abdeb612144efc8bbdfca579983",
+      "zh_sha256": "49c9b802bce443e4de8220a44be2b35306befe4c2979bf676708ec29915cce54",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-large-topk",
+      "en_sha256": "5e98495927adc8e789373baf97c6b5caa7ce5d8b9470a208293c7501379e6f6f",
+      "zh_sha256": "0e159a4978e0d5da73b0274cff67ba6677fdf928b442f127f9eeadb8d4f6c31a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "during-collection-creation-recommended",
+      "en_sha256": "d2bb1d8d88405f8a2fc0cf0d439d31b5f153b9daecd3aae4313c7e607c58017f",
+      "zh_sha256": "c7fafea59cfc2ac528359653f23bab2f025c84e5a4b5632c9a971dd2d141d820",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "1a81336f7a58a64f2cd1ddc726d06324a5d200ab93177bf1af511be8cfae0f96"
+        }
+      ]
+    },
+    {
+      "anchor": "on-an-existing-collection",
+      "en_sha256": "8a6f1f6518dc79844be91d1fc4d8fe0787c0bd7acb1d8c33f2751342294ab000",
+      "zh_sha256": "fbbfd3a1b67e98ddee64eebcdb76beabf95d8055c2b4885f922abe416c6b1152",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "a6ccc4539091ac0cf8d76f19cf8561cfafbf80edf65f06817784a4b83030fe35"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "b05ec13096eb6484596366b07796101388278ec1a508101296e891bdc32be57f"
+        }
+      ]
+    },
+    {
+      "anchor": "check-current-query-mode",
+      "en_sha256": "e53542afef4c2076049fbf3bfefc22dc0659956c1d2977df3ef4c216936dc4ba",
+      "zh_sha256": "be281b8d4c885e9a97fe663439c9f9b0d6a9bb7aa1d9be2bc9b87e224d1d6c5f",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "51cc99d80aaf277994baa9f6b8ed30197321500b4865d43a524fcb72b00a4fed"
+        }
+      ]
+    },
+    {
+      "anchor": "disable-large-topk",
+      "en_sha256": "c069f6e8092c1a0b1c86ef218d92a5db1c4f65cc714374f888ac37ec4d2fb892",
+      "zh_sha256": "b39b33949e8d7e669954c79f840c1eba23297a2e44d28b34c016571d5e901c4e",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "24df459b1fc2385f96367332213a8d1a4d7961e61f799f52dfcf06b2bcb5a161"
+        }
+      ]
+    },
+    {
+      "anchor": "perform-a-large-topk-search",
+      "en_sha256": "44ba98ed60cd0418815867b777ce2567cfdb1354c828052b64adc2d7d50b1dc1",
+      "zh_sha256": "4872f2099dcb9a0f16439b5809e3784da0372c7822d79d1cbd25ab75ccf43904",
+      "code_blocks": []
+    },
+    {
+      "anchor": "online-search-serving-cluster",
+      "en_sha256": "6e1bb09d52c100be56eb8a6a4c58d77fc0749cf57f699fc60d6cc59a898f39b1",
+      "zh_sha256": "e7933aefbb9e1181fb022c378412f47cbba17dccdb63917fac9745ba31d0fa11",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "6c3b61ec4b85634635dc958e8da9e3379892655fb0af365aebd7281c0397a8ac"
+        }
+      ]
+    },
+    {
+      "anchor": "offline-search-lake-search",
+      "en_sha256": "4044613d60fd9a4ccfd10505ef179ba037c4fd3dcdaaff7cf43220e8d82e80bf",
+      "zh_sha256": "df3b102653442d70f031ae630d944fcf6ee0d9a3c5722ea93016975bf682a29d",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ea072c965f2f2033c180b4c64489719c0767bad2de26e3d3b68772b7b985e928"
+        }
+      ]
+    },
+    {
+      "anchor": "export-search-results",
+      "en_sha256": "63302c7cc18461dd9feca071c81a328b5ce3d764f2f78650d35979a57404fcc8",
+      "zh_sha256": "177ae5855658d8cfc1c6ad979a3518ab6d07ca81f3c4c6c0e07c7ad9c4854522",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "eb49bc89ed4f970e46ed1db2006d66824500999a892fe4d96442bca06e2f135d"
+        }
+      ]
+    },
+    {
+      "anchor": "performance-expectations",
+      "en_sha256": "a0e808c672fdb867ecc2fb1118fe462e45a487fc484db52e3f2cd6e3973ed50b",
+      "zh_sha256": "9a02488dee618c0e157700ac6b94c8088c605f6197432f859c20e0d43cb5a90c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "b55397279db5ffe911697067de5879e94bbe670c924c62bd78c8ec2c6a53892a",
+      "zh_sha256": "88c3fe4cdadf03310c0d6ffdd2331652c85647b3287246596feb9acb8a6a627d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "bc4a9d38a0ee16d7e8ae2e50e3d1c001f303a5fe90826fb6816e7b2da87c4909",
+      "zh_sha256": "3eead4e50e8a3b2424044c9d855c642db4442f24a80671e061753917953e5637",
+      "code_blocks": []
+    }
+  ]
+}

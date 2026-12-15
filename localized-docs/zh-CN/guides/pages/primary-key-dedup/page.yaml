@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: primary-key-dedup
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/batch-jobs/primary-key-dedup
+metadata:
+  beta: "ON REQUEST"

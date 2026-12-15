@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "page_id": "truncate-collection",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "truncate-collection",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/truncate-collection.json",
+    "file_sha256": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba",
+    "channels": {
+      "current_sha256": "e7f01dbf7414a947f4abc5ad68c92f8129c6f6c60fdd457b508b7ac1e57931fd",
+      "next_sha256": "e7f01dbf7414a947f4abc5ad68c92f8129c6f6c60fdd457b508b7ac1e57931fd"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3e4b55cd5d23c4fd031f7dae5a7de2d1fc8e4a58f3a406fb5b8fae1d0dffe3ed",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:05.610Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5d95a4ec712168d17ef762dc95db09bbd624b42c48e5c16ae1e8e0cfd4c6df6e",
+      "zh_sha256": "50888fbbaa42fd787b68ff907109224877c1f5651337d90a80b0712d171f08a2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "f112e75a0fdf3b930d3b6577dabecdddd06a98989852be2fda881a4afc55be8b",
+      "zh_sha256": "adbec6694910b564abc07cf32a1ef67cec47deb150c3ae5fde791acca6a1b0a0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "b6e542f927fa70f761f63348f6eff97378833f06c72592832f9e1fe3566d1995",
+      "zh_sha256": "8521d2a9d62f5de8313ae4b6b4c26d7a2685d70613fb69495514589b543deac7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "491dfd5d39cb73a13816d602031334d8c3f1b6cbba6654110cb661ba662e614e"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "11ddbbfae04364f7f89e92ff6278d821eda4a4a0e4c005b7493c5bd7fd34f6fe"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "2c586d9e57f09e316676c376d006c45a19065e4098dd0112de646ba9f1d67bdf"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "2457d83bafbcfe05e77baf17c157d650ed5e274bc7c2bb2a292563e3274847b8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "a62444ab84ee4d0f2c06f29b5dfde4e7d954b3dcf1624f65c43bc2a9086621ee"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "855bc927058d8604f8871cccbdb99889b30717a1f141ac3df7897b50d22a4628"
+        }
+      ]
+    }
+  ]
+}
