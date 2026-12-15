@@ -1,28 +1,26 @@
 ---
 title: "PostgreSQL から Zilliz Cloud への移行 | Cloud"
 slug: /migrate-from-pgvector
-sidebar_label: "PostgreSQL"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このトピックでは、PostgreSQL から移行する際に Zilliz Cloud がデータ型マッピング、コレクションの命名規則、および考慮事項をどのように処理するかについて説明します。 | Cloud"
+description: "このトピックでは、PostgreSQL から移行する際の Zilliz Cloud によるデータ型のマッピング、コレクションの命名規則、考慮事項について説明します。 | Cloud"
 type: origin
-token: CiVHwbwPwipX5SkFkqVcLpESnfe
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-migrate-from-pgvector
+sidebar_label: "PostgreSQL"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-pgvector/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # PostgreSQL から Zilliz Cloud への移行
 
-このトピックでは、[PostgreSQL](https://www.postgresql.org/) から移行する際に Zilliz Cloud がデータ型マッピング、コレクションの命名規則、および考慮事項をどのように処理するかについて説明します。
+このトピックでは、[PostgreSQL](https://www.postgresql.org/) から移行する際に、Zilliz Cloud がデータ型のマッピング、コレクションの命名規則、考慮事項をどのように処理するかについて説明します。
 
-インデックス設定と移行後の手順については、[External Migration Basics](./external-migration-basics#index-settings) を参照してください。
+インデックス設定と移行後の手順については、[外部移行の基本](./external-migration-basics#index-settings) を参照してください。
 
 ## 事前準備\{#prerequisites}
 
@@ -44,11 +42,11 @@ PostgreSQL から Zilliz Cloud への移行を開始する前に、以下の要�
 | --- | --- |
 | ユーザーロール | Organization Owner または Project Admin |
 | クラスター容量 | 十分なストレージとコンピューティングリソース（CU サイズを見積もるには [CU 計算ツール](https://zilliz.com/pricing#calculator) を使用） |
-| ネットワークアクセス | ネットワーク制限を使用する場合は、[Zilliz Cloud IPs](./zilliz-cloud-ips) を許可リストに追加してください。 |
+| ネットワークアクセス | ネットワーク制限を使用する場合は、[Zilliz Cloud の IP アドレス](./zilliz-cloud-ips) を許可リストに追加してください。 |
 
-## データ型マッピング\{#data-type-mapping}
+## データ型のマッピング\{#data-type-mapping}
 
-PostgreSQL のデータ型が Zilliz Cloud にどのようにマッピングされるかを理解することは、移行を計画するうえで重要です：
+PostgreSQL のデータ型が Zilliz Cloud にどのようにマッピングされるかを理解することは、移行を計画するうえで重要です。
 
 <table>
    <tr>
@@ -117,7 +115,7 @@ PostgreSQL のデータ型が Zilliz Cloud にどのようにマッピングさ�
 
 ### コレクションの命名規則\{#collection-naming-rules}
 
-PostgreSQL のテーブル名は、以下の考慮事項を踏まえて Zilliz Cloud に転送されます：
+PostgreSQL のテーブル名は、以下の考慮事項を踏まえて Zilliz Cloud に転送されます。
 
 | シナリオ | 影響 | 解決策 |
 | --- | --- | --- |
@@ -127,10 +125,9 @@ PostgreSQL のテーブル名は、以下の考慮事項を踏まえて Zilliz C
 
 ### 移行時の考慮事項\{#migration-considerations}
 
-PostgreSQL の移行では、以下の機能は**サポートされていません**：
+PostgreSQL の移行では、以下の機能は**サポートされていません**。
 
 | 制限事項 | 影響 | 代替方法 |
 | --- | --- | --- |
 | 動的フィールドから固定フィールドへの変換 | 既存の動的フィールドを固定型に変換できません。 | フィールドは元の動的な性質を維持します。 |
 | フィールドの追加 | 移行中に新しいフィールドを追加できません。 | 既存の Elasticsearch フィールドのみが移行されます。 |
-

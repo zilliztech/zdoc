@@ -1,22 +1,20 @@
 ---
 title: "Elasticsearch から Zilliz Cloud への移行 | Cloud"
 slug: /migrate-from-elasticsearch
-sidebar_label: "Elasticsearch"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、Elasticsearch から移行する際に、Zilliz Cloud がデータ型マッピング、コレクションの命名規則、および考慮事項をどのように扱うかを説明します。 | Cloud"
 type: origin
-token: Y8nwwbi0KiwtVZkMaSQcsPcwnkf
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-migrate-from-elasticsearch
+sidebar_label: "Elasticsearch"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-elasticsearch/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Elasticsearch から Zilliz Cloud への移行
 
@@ -35,25 +33,25 @@ Elasticsearch から Zilliz Cloud への移行を開始する前に、以下の�
 | バージョン互換性 | Elasticsearch 7.x 以降 |
 | ネットワークアクセス | ソースクラスターはパブリックインターネットからアクセス可能である必要があります |
 | API アクセス | 適切な認証情報を持つ有効なクラスターエンドポイントまたはクラウド ID |
-| ベクトルフィールド要件 | 各ソースインデックスには、少なくとも 1 つの dense ベクトルフィールドが含まれている必要があります |
+| ベクトルフィールドの要件 | 各ソースインデックスには、少なくとも 1 つの密ベクトルフィールドが含まれている必要があります。 |
 
 ### Zilliz Cloud の要件\{#zilliz-cloud-requirements}
 
 | 要件 | 詳細 |
 | --- | --- |
 | ユーザーロール | Organization Owner または Project Admin |
-| クラスター容量 | 十分なストレージおよびコンピュートリソース（CU サイズの見積もりには [CU calculator](https://zilliz.com/pricing#calculator) を使用してください） |
-| ネットワークアクセス | ネットワーク制限を使用している場合は、許可リストに [Zilliz Cloud IPs](./zilliz-cloud-ips) を追加してください |
+| クラスター容量 | 十分なストレージおよびコンピュートリソース（CU サイズの見積もりには [CU 計算ツール](https://zilliz.com/pricing#calculator) を使用してください） |
+| ネットワークアクセス | ネットワーク制限を使用している場合は、[Zilliz Cloud IP アドレス](./zilliz-cloud-ips) を許可リストに追加してください。 |
 
 ## データ型マッピング\{#data-type-mapping}
 
-Elasticsearch のデータ型が Zilliz Cloud にどのようにマッピングされるかを理解することは、移行の計画において重要です。
+移行を計画するには、Elasticsearch のデータ型が Zilliz Cloud にどのようにマッピングされるかを理解することが重要です。
 
-| **Elasticsearch フィールド型** | **Zilliz Cloud フィールド型** | **説明** |
+| **Elasticsearch のフィールド型** | **Zilliz Cloud のフィールド型** | **説明** |
 | --- | --- | --- |
 | Primary key | Primary key | 自動的にマッピングされます。新しい ID を生成するには Auto ID を有効にします（元の値は破棄されます）。 |
-| dense_vector | FLOAT_VECTOR | ベクトルの次元は変更されません。メトリックタイプとして **L2** または **IP** を指定します。 |
-| text, string, keyword, ip, date, timestamp | VARCHAR | 最大長を設定します（1 ～ 65,535 バイト）。制限を超える文字列は移行エラーを引き起こす可能性があります。 |
+| dense_vector | FLOAT_VECTOR | ベクトルの次元は変更されません。メトリクスタイプとして **L2** または **IP** を指定します。 |
+| text, string, keyword, ip, date, timestamp | VARCHAR | 最大長を設定します（1 ～ 65,535 バイト）。制限を超える文字列は、移行エラーを引き起こす可能性があります。 |
 | long | INT64 | - |
 | integer | INT32 | - |
 | short | INT16 | - |
@@ -68,20 +66,20 @@ Elasticsearch のデータ型が Zilliz Cloud にどのようにマッピング�
 
 ### コレクションの命名規則\{#collection-naming-rules}
 
-Elasticsearch のインデックス名は、以下の点を考慮して Zilliz Cloud に移行されます。
+Elasticsearch のインデックス名は、次の考慮事項を踏まえて Zilliz Cloud に引き継がれます。
 
 | シナリオ | 影響 | 解決策 |
 | --- | --- | --- |
-| デフォルトの命名 | コレクション名はソースインデックス名と完全に一致します | 名前は OpenSearch からそのまま保持されます |
-| 特殊文字 | ハイフン（-）またはドット（.）を含むインデックス名はエラーの原因となり、ジョブを送信できなくなります | インデックス名を手動で変更し、アンダースコアまたはその他の有効な文字を使用してください |
-| 命名の競合 | 同じ名前のコレクションがすでに存在する場合、ジョブを送信できません | 既存のコレクションを削除するか、別のデータベースを選択するか、移行設定時に名前を変更してください |
+| デフォルトの命名 | コレクション名はソースインデックス名と完全に一致します。 | 名前は OpenSearch からそのまま保持されます。 |
+| 特殊文字 | ハイフン（-）またはドット（.）を含むインデックス名はエラーの原因となり、ジョブを送信できなくなります。 | インデックス名を手動で変更し、アンダースコアまたはその他の有効な文字を使用してください。 |
+| 命名の競合 | 同じ名前のコレクションがすでに存在する場合、ジョブを送信できません。 | 既存のコレクションを削除するか、別のデータベースを選択するか、移行設定時に名前を変更してください。 |
 
 ### 移行時の考慮事項\{#migration-considerations}
 
-以下の機能は、Elasticsearch の移行では **サポートされていません**。
+Elasticsearch からの移行では、次の機能は **サポートされていません**。
 
-| 制限事項 | 影響 | 代替案 |
+| 制限 | 影響 | 代替案 |
 | --- | --- | --- |
-| 動的フィールドから固定フィールドへの変換 | 既存の動的フィールドを固定型に変換することはできません | フィールドは元の動的な性質を維持します |
-| フィールドの追加 | 移行中に新しいフィールドを追加することはできません | 既存の Elasticsearch フィールドのみが移行されます |
-| sparse ベクトル | 現在のリリースではサポートされていません | dense ベクトルの代替案を検討するか、ロードマップについてサポートにお問い合わせください |
+| 動的フィールドから固定フィールドへの変換 | 既存の動的フィールドを固定型に変換できません。 | フィールドは元の動的な性質を維持します。 |
+| フィールドの追加 | 移行中に新しいフィールドを追加できません。 | 既存の Elasticsearch フィールドのみが移行されます。 |
+| スパースベクトル | 現在のリリースではサポートされていません。 | 密ベクトルによる代替を検討するか、ロードマップについてサポートにお問い合わせください。 |

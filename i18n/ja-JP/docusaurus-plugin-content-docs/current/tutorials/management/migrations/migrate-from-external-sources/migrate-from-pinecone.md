@@ -1,26 +1,26 @@
 ---
 title: "Pinecone から Zilliz Cloud への移行 | Cloud"
 slug: /migrate-from-pinecone
-sidebar_label: "Pinecone"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このトピックでは、Pinecone から移行する際に、Zilliz Cloud がデータ型マッピング、フィールド変換、Namespace の処理、コレクションの命名規則をどのように扱うかについて説明します。 | Cloud"
+description: "このトピックでは、Pinecone から移行する際に、Zilliz Cloud がデータ型のマッピング、フィールド変換、Namespace の処理、コレクションの命名規則をどのように扱うかについて説明します。 | Cloud"
 type: origin
-token: R33EwQchxiO3HKk4vPnce6vkntc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-migrate-from-pinecone
+sidebar_label: "Pinecone"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-pinecone/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Pinecone から Zilliz Cloud への移行
 
-このトピックでは、[Pinecone](https://www.pinecone.io/) から移行する際に、Zilliz Cloud がデータ型マッピング、フィールド変換、Namespace の処理、コレクションの命名規則をどのように扱うかについて説明します。
+このトピックでは、[Pinecone](https://www.pinecone.io/) から移行する際に、Zilliz Cloud がデータ型のマッピング、フィールド変換、Namespace の処理、コレクションの命名規則をどのように扱うかについて説明します。
 
 インデックス設定と移行後の手順については、[外部移行の基本](./external-migration-basics#index-settings) を参照してください。
 
@@ -33,21 +33,21 @@ Pinecone から Zilliz Cloud への移行を開始する前に、以下の要件
 | 要件 | 詳細 |
 | --- | --- |
 | インデックスタイプ | Pinecone Serverless インデックスからの移行のみをサポートします。 |
-| API アクセス | アクセス権限のある Pinecone API キー |
+| API アクセス | アクセス権限を持つ Pinecone API キー |
 | データの可用性 | Pinecone のソースインデックスにはデータが含まれている必要があります。空のインデックスは移行できません。 |
-| ベクトル次元 | 次元は 1 より大きい必要があります。単一次元のベクトルは移行失敗の原因になります。 |
+| ベクトル次元 | 次元は 1 より大きい必要があります。1 次元のベクトルは移行失敗の原因になります。 |
 
 ### Zilliz Cloud の要件\{#zilliz-cloud-requirements}
 
 | 要件 | 詳細 |
 | --- | --- |
-| ユーザーロール | Organization Owner または Project Admin |
-| クラスター容量 | 十分なストレージとコンピューティングリソース（CU サイズを見積もるには [CU 計算ツール](https://zilliz.com/pricing#calculator) を使用します） |
-| ネットワークアクセス | ネットワーク制限を使用している場合は、許可リストに [Zilliz Cloud の IP](./zilliz-cloud-ips) を追加します。 |
+| ユーザーロール | **Organization Owner** または **Project Admin** |
+| クラスター容量 | 十分なストレージとコンピューティングリソース（CU サイズを見積もるには、[CU 計算ツール](https://zilliz.com/pricing#calculator) を使用します） |
+| ネットワークアクセス | ネットワーク制限を使用している場合は、許可リストに [Zilliz Cloud の IP アドレス](./zilliz-cloud-ips) を追加してください。 |
 
-## データ型マッピング\{#data-type-mapping}
+## データ型のマッピング\{#data-type-mapping}
 
-Pinecone のデータ型が Zilliz Cloud でどのようにマッピングされるかを理解することは、移行を計画するうえで重要です。
+移行を計画するには、Pinecone のデータ型が Zilliz Cloud にどのようにマッピングされるかを理解することが重要です。
 
 | Pinecone のフィールド型 | Zilliz Cloud のフィールド型 | 備考 |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ Pinecone のメタデータは、最大限の柔軟性を実現するために�
 
 - 一貫したデータ管理を実現する構造化スキーマ
 
-メタデータを固定フィールドに変換すると、次のようにマッピングされます。
+メタデータを固定フィールドに変換する場合、次のようにマッピングされます。
 
 | Pinecone のメタデータ型 | Zilliz の固定フィールド型 | 備考 |
 | --- | --- | --- |

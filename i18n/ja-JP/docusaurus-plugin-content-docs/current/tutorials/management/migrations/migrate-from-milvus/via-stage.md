@@ -1,54 +1,53 @@
 ---
 title: "バックアップツールを使用した Milvus から Zilliz Cloud への移行 | Cloud"
 slug: /via-stage
-sidebar_label: "バックアップツールを使用"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、Milvus からのデータ移行用のバックアップツールを提供しています。このバックアップツールを使用すると、複雑な詳細を手動で処理することなく、データ移行をより簡単かつ効率的に実行できるため、使いやすさと成功率が大幅に向上します。 | Cloud"
+description: "Zilliz Cloud は、Milvus からデータを移行するためのバックアップツールを提供しています。このバックアップツールを使用すると、ユーザーは複雑な詳細を手動で処理することなく、データ移行をより簡単かつ効率的に実行できます。これにより、使いやすさと成功率が大幅に向上します。 | Cloud"
 type: origin
-token: IxO5wZ1meiYrTckUPkQca9JOnbS
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-via-stage
+sidebar_label: "バックアップツール経由"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-stage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップツールを使用した Milvus から Zilliz Cloud への移行
 
-Zilliz Cloud は、Milvus からのデータ移行用のバックアップツールを提供しています。このバックアップツールを使用すると、複雑な詳細を手動で処理することなく、データ移行をより簡単かつ効率的に実行できるため、使いやすさと成功率が大幅に向上します。
+Zilliz Cloud は、Milvus からデータを移行するためのバックアップツールを提供しています。このバックアップツールを使用すると、ユーザーは複雑な詳細を手動で処理することなく、データ移行をより簡単かつ効率的に実行できます。これにより、使いやすさと成功率が大幅に向上します。
 
-この機能により、次のようなさまざまな移行シナリオにおける運用上の複雑さが解消されます。
+この機能により、次のようなさまざまな移行シナリオにおける運用上の複雑さを解消します。
 
-- ローカルバックアップファイルを使用した移行では、ファイルサイズに制限があります。
+- ローカルバックアップファイルを使用した移行時のファイルサイズ制限。
 
-- バケットベースの移行を使用する場合、さまざまなクラウドプロバイダーのクラウドストレージバケット設定を理解する必要があります。
+- バケットベースの移行を使用する際の、クラウドプロバイダーごとに異なるクラウドストレージバケット構成の把握。
 
-- エンドポイントベースの移行を実行する場合、Milvus インスタンスのエンドポイントにネットワーク経由でアクセスできることを確認する必要があります。
+- エンドポイントベースの移行を実行する際の、Milvus インスタンスエンドポイントへのネットワークアクセス確保。
 
 ## 事前準備\{#before-you-start}
 
-- **Organization Owner** または **Project Admin** ロールが付与されていること。必要な権限がない場合は、Zilliz Cloud 組織の Organization Owner に連絡してください。
+- **Organization Owner** または **Project Admin** のロールが付与されていること。必要な権限がない場合は、Zilliz Cloud の Organization Owner に連絡してください。
 
-- ターゲットクラスターのクエリ CU 数がソースデータを収容できること。必要なクエリ CU 数を見積もるには、[計算ツール](https://zilliz.com/pricing?_gl=1*qro801*_ga*MzkzNTY1NDM0LjE3Mjk1MDExNzQ.*_ga_Q1F8R2NWDP*MTc0NTQ4MzY1Ni4zMDEuMS4xNzQ1NDg0MTEzLjAuMC4w*_ga_KKMVYG8YF2*MTc0NTQ4MzY1Ni4yNTIuMS4xNzQ1NDg0MTEzLjAuMC4w#calculator) を使用してください。
+- 移行先クラスターのクエリ CU 数がソースデータを収容できること。必要なクエリ CU 数を見積もるには、[計算ツール](https://zilliz.com/pricing?_gl=1*qro801*_ga*MzkzNTY1NDM0LjE3Mjk1MDExNzQ.*_ga_Q1F8R2NWDP*MTc0NTQ4MzY1Ni4zMDEuMS4xNzQ1NDg0MTEzLjAuMC4w*_ga_KKMVYG8YF2*MTc0NTQ4MzY1Ni4yNTIuMS4xNzQ1NDg0MTEzLjAuMC4w#calculator) を使用してください。
 
 ## 手順\{#procedure}
 
-この手順では、Milvus Backup を使用してバックアップファイルを準備し、Zilliz Cloud にアップロードして、指定したターゲットの Zilliz Cloud クラスターに移行します。
+この手順では、Milvus Backup を使用してバックアップファイルを準備し、Zilliz Cloud にアップロードしたうえで、指定した移行先の Zilliz Cloud クラスターに移行します。
 
 <Procedures>
 
 1. **[milvus-backup](https://github.com/zilliztech/milvus-backup/releases)** をダウンロードします。常に最新リリースを使用してください。
 
-    現在、Milvus 2.2 以降のバージョンから Zilliz Cloud クラスターにデータを移行できます。互換性のある移行元と移行先の Milvus バージョンの詳細については、[Milvus Backup の概要](https://milvus.io/docs/milvus_backup_overview.md) を参照してください。
+    現在、Milvus 2.2 以降のバージョンから Zilliz Cloud クラスターにデータを移行できます。互換性のある移行元と移行先の Milvus バージョンの詳細については、[Milvus Backup Overview](https://milvus.io/docs/milvus_backup_overview.md) を参照してください。
 
-1. ダウンロードしたバイナリと同じ階層に **configs** フォルダーを作成し、**[backup.yaml](https://raw.githubusercontent.com/zilliztech/milvus-backup/master/configs/backup.yaml)** を **configs** フォルダーにダウンロードします。
+1. ダウンロードしたバイナリと同じ場所に **configs** フォルダーを作成し、**[backup.yaml](https://raw.githubusercontent.com/zilliztech/milvus-backup/master/configs/backup.yaml)** を **configs** フォルダーにダウンロードします。
 
     この手順を完了すると、ワークスペースフォルダーの構造は次のようになります。
 
@@ -61,7 +60,7 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
 
 1. **backup.yaml** をカスタマイズします。
 
-    1. 次の設定項目を設定します。
+    1. 次の構成項目を設定します。
 
         ```yaml
         ...
@@ -73,13 +72,13 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
 
         - `cloud.address`
 
-            Zilliz Cloud コントロールプレーンのエンドポイントです。これは `https://api.cloud.zilliz.com` です。
+            Zilliz Cloud のコントロールプレーンエンドポイントです。値は `https://api.cloud.zilliz.com` です。
 
         - `cloud.apikey`
 
-            移行対象のクラスターを操作するための十分な権限を持つ、有効な Zilliz Cloud API キーです。詳細については、[API Keys](./undefined) を参照してください。
+            移行先クラスターを操作するのに十分な権限を持つ、有効な Zilliz Cloud API キーです。詳細については、[API キー](./manage-api-keys) を参照してください。
 
-    1. 次の設定項目が正しいことを確認します。
+    1. 次の構成項目が正しいことを確認します。
 
         ```yaml
         ...
@@ -88,7 +87,7 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
           address: localhost
           port: 19530
           ...
-          
+
         # Related configuration of minio, which is responsible for data persistence for Milvus.
         minio:
           # Milvus storage configs, make them the same with milvus config
@@ -104,9 +103,9 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
 
     <Admonition type="info" title="Notes">
 
-    - Docker Compose を使用してインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `a-bucket`、`rootPath` のデフォルトは `files` です。
-    
-    - Kubernetes にインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `milvus-bucket`、`rootPath` のデフォルトは `file` です。
+    - Docker Compose を使用してインストールされた Milvus インスタンスでは、`minio.bucketName` のデフォルト値は `a-bucket`、`rootPath` のデフォルト値は `files` です。
+
+    - Kubernetes にインストールされた Milvus インスタンスでは、`minio.bucketName` のデフォルト値は `milvus-bucket`、`rootPath` のデフォルト値は `file` です。
 
     </Admonition>
 
@@ -114,25 +113,25 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
 
     ```bash
     ./milvus-backup --config backup.yaml create -n my_backup
-    
-    # my_backup is the name of the backup file 
+
+    # my_backup is the name of the backup file
     # and will be used in the migrate command
     ```
 
-1. ターゲットの Zilliz Cloud クラスターを作成し、クラスター ID をメモして、次のコマンドを実行して移行を開始します。
+1. 移行先の Zilliz Cloud クラスターを作成し、クラスター ID を控えてから、次のコマンドを実行して移行を開始します。
 
     ```bash
     ./milvus-backup migrate --cluster_id inxx-xxxxxxxxxxxxxxx -n my_backup
-    
+
     # cluster_id is the ID of the target Zilliz Cloud cluster
     # my_backup is the name of the backup file created in the above command
-    
+
     # The command output is similar to the following:
     # Successfully triggered migration with backup name: my_backup target cluster: inxx-xxxxxxxxxxxxxxx migration job id: job-xxxxxxxxxxxxxxxxxxx.
     # You can check the progress of the migration job in Zilliz Cloud console.
     ```
 
-    このコマンドを実行すると、Milvus Backup は準備したバックアップファイルを Zilliz Cloud プラットフォームにアップロードし、移行ジョブを作成して、コマンド出力としてジョブ ID を返します。
+    このコマンドを実行すると、Milvus Backup は準備したバックアップファイルを Zilliz Cloud プラットフォームにアップロードし、移行ジョブを作成して、ジョブ ID をコマンド出力として返します。
 
     <Admonition type="info" title="Notes">
 
@@ -144,27 +143,27 @@ Zilliz Cloud は、Milvus からのデータ移行用のバックアップツー
 
 ## 移行プロセスの監視\{#monitor-the-migration-process}
 
-**Migrate** をクリックすると、移行ジョブが生成されます。[Jobs](/docs/job-center) ページで移行の進行状況を確認できます。ジョブのステータスが **In Progress** から **Successful** に切り替わると、移行は完了です。
+**Migrate** をクリックすると、移行ジョブが生成されます。[Jobs](/docs/job-center) ページで移行の進行状況を確認できます。ジョブのステータスが **In Progress** から **Successful** に切り替わると、移行は完了します。
 
 <Admonition type="info" title="Notes">
 
-移行後に、ターゲットクラスター内のコレクション数とエンティティ数がデータソースと一致していることを確認してください。不一致が見つかった場合は、エンティティが不足しているコレクションを削除し、再移行してください。
+移行後、移行先クラスター内のコレクション数とエンティティ数がデータソースと一致していることを確認してください。不一致が見つかった場合は、エンティティが欠落しているコレクションを削除して再移行してください。
 
 </Admonition>
 
-![コレクションの確認](https://zdoc-images.s3.us-west-2.amazonaws.com/verifycollection.png "verify_collection")
+![verify_collection](https://zdoc-images.s3.us-west-2.amazonaws.com/verifycollection.png "verify_collection")
 
 ## 移行後\{#post-migration}
 
 移行ジョブが完了したら、次の点に注意してください。
 
-- **インデックスの作成**: 移行プロセスでは、移行されたコレクションに対して [AUTOINDEX](/docs/autoindex-explained) が自動的に作成されます。
+- **インデックス作成**: 移行プロセスは、移行されたコレクションに対して [AUTOINDEX](./autoindex-explained) を自動的に作成します。
 
-- **手動でのロードが必要**: インデックスが自動的に作成されても、移行されたコレクションはすぐに検索やクエリの操作に使用できるわけではありません。検索機能とクエリ機能を有効にするには、Zilliz Cloud でコレクションを手動でロードする必要があります。詳細については、[コレクションのロードとリリース](./load-release-collections) を参照してください。
+- **手動でのロードが必要**: 自動インデックス作成が行われるにもかかわらず、移行されたコレクションはすぐには検索またはクエリ操作に使用できません。Zilliz Cloud でコレクションを手動でロードして、検索およびクエリ機能を有効にする必要があります。詳細については、[ロードとリリース](./load-release-collections) を参照してください。
 
 ## 移行ジョブのキャンセル\{#cancel-migration-job}
 
-移行プロセスで問題が発生した場合は、次の手順でトラブルシューティングを行い、移行を再開できます。
+移行プロセスで問題が発生した場合は、次の手順を実行してトラブルシューティングを行い、移行を再開できます。
 
 <Procedures>
 

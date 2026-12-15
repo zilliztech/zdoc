@@ -1,22 +1,20 @@
 ---
 title: "Chroma から Zilliz Cloud への移行 | Cloud"
 slug: /migrate-from-chroma
-sidebar_label: "Chroma"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、Chroma から移行する際に Zilliz Cloud がデータ型マッピング、メタデータフィールドの変換、コレクションの命名ルールをどのように処理するかについて説明します。 | Cloud"
 type: origin
-token: JaTxw9EtHivMv9kMSAnckG0vn1b
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-migrate-from-chroma
+sidebar_label: "Chroma"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-chroma/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Chroma から Zilliz Cloud への移行
 

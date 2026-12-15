@@ -1,26 +1,24 @@
 ---
 title: "OpenSearch から Zilliz Cloud への移行 | Cloud"
 slug: /migrate-from-opensearch
-sidebar_label: "OpenSearch"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このトピックでは、OpenSearch から移行する際に Zilliz Cloud がデータ型マッピング、コレクションの命名規則、および考慮事項について説明します。 | Cloud"
+description: "このトピックでは、OpenSearch から移行する際に、Zilliz Cloud がデータ型のマッピング、コレクションの命名規則、および考慮事項をどのように処理するかについて説明します。 | Cloud"
 type: origin
-token: VFMLwxpsniVGKYkE3DecmpQ2nrg
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-migrate-from-opensearch
+sidebar_label: "OpenSearch"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-opensearch/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # OpenSearch から Zilliz Cloud への移行
 
-このトピックでは、[OpenSearch](https://opensearch.org/) から移行する際に、Zilliz Cloud がデータ型マッピング、コレクションの命名規則、および考慮事項をどのように扱うかについて説明します。
+このトピックでは、[OpenSearch](https://opensearch.org/) から移行する際に、Zilliz Cloud がデータ型のマッピング、コレクションの命名規則、および考慮事項をどのように扱うかについて説明します。
 
 インデックス設定と移行後の手順については、[External Migration Basics](./external-migration-basics#index-settings) を参照してください。
 
@@ -32,9 +30,9 @@ OpenSearch から Zilliz Cloud への移行を開始する前に、以下の要�
 
 | 要件 | 詳細 |
 | --- | --- |
-| ネットワークアクセス | ソース OpenSearch クラスターはパブリックインターネットからアクセス可能である必要があります |
+| ネットワークアクセス | ソース OpenSearch クラスターはパブリックインターネットからアクセス可能である必要があります。 |
 | 認証 | 必要な権限を持つ有効なクラスターエンドポイント、ユーザー名、およびパスワード |
-| ベクトルフィールド要件 | 各ソースインデックスには少なくとも 1 つの k-NN ベクトルフィールドが含まれている必要があります |
+| ベクトルフィールド要件 | 各ソースインデックスには少なくとも 1 つの k-NN ベクトルフィールドが含まれている必要があります。 |
 | データ可用性 | ソースインデックスにはデータが含まれている必要があります。空のインデックスは移行できません。 |
 
 ### Zilliz Cloud の要件\{#zilliz-cloud-requirements}
@@ -42,10 +40,10 @@ OpenSearch から Zilliz Cloud への移行を開始する前に、以下の要�
 | 要件 | 詳細 |
 | --- | --- |
 | ユーザーロール | Organization Owner または Project Admin |
-| クラスター容量 | 十分なストレージおよびコンピュートリソース（CU サイズの見積もりには [CU calculator](https://zilliz.com/pricing#calculator) を使用してください） |
-| ネットワークアクセス | ネットワーク制限を使用している場合は、[Zilliz Cloud IPs](./zilliz-cloud-ips) を許可リストに追加してください |
+| クラスター容量 | 十分なストレージおよびコンピュートリソース（CU サイズの見積もりには [CU calculator](https://zilliz.com/pricing#calculator) を使用してください。） |
+| ネットワークアクセス | ネットワーク制限を使用している場合は、[Zilliz Cloud IPs](./zilliz-cloud-ips) を許可リストに追加してください。 |
 
-## データ型マッピング\{#data-type-mapping}
+## データ型のマッピング\{#data-type-mapping}
 
 次の表は、OpenSearch のフィールド型が Zilliz Cloud のフィールド型にどのようにマッピングされるかを、カスタマイズオプションの詳細とあわせてまとめたものです。
 
@@ -97,9 +95,9 @@ OpenSearch のインデックス名は、以下の点を考慮して Zilliz Clou
 
 | シナリオ | 影響 | 解決策 |
 | --- | --- | --- |
-| デフォルトの命名 | コレクション名はソースインデックス名と完全に一致します | 名前は OpenSearch からそのまま保持されます |
-| 特殊文字 | ハイフン（-）またはドット（.）を含むインデックス名はエラーの原因となり、ジョブを送信できません | インデックス名を手動で変更して、アンダースコアまたはその他の有効な文字を使用してください |
-| 命名の競合 | 同じ名前のコレクションがすでに存在する場合、ジョブを送信できません | 既存のコレクションを削除するか、別のデータベースを選択するか、移行設定時に名前を変更してください |
+| デフォルトの命名 | コレクション名はソースインデックス名と完全に一致します。 | 名前は OpenSearch からそのまま保持されます。 |
+| 特殊文字 | ハイフン（-）またはドット（.）を含むインデックス名はエラーの原因となり、ジョブを送信できません。 | インデックス名を手動で変更して、アンダースコアまたはその他の有効な文字を使用してください。 |
+| 命名の競合 | 同じ名前のコレクションがすでに存在する場合、ジョブを送信できません。 | 既存のコレクションを削除するか、別のデータベースを選択するか、移行設定時に名前を変更してください。 |
 
 ### 移行時の考慮事項\{#migration-considerations}
 
@@ -107,6 +105,6 @@ OpenSearch のインデックス名は、以下の点を考慮して Zilliz Clou
 
 | 制限事項 | 影響 | 代替案 |
 | --- | --- | --- |
-| Dynamic から fixed フィールドへの変換 | 既存の dynamic フィールドを fixed 型に変換できません | フィールドは元の dynamic な性質を維持します |
-| フィールドの追加 | 移行中に新しいフィールドを追加できません | 既存の Elasticsearch フィールドのみが移行されます |
-| Sparse ベクトル | 現在のリリースではサポートされていません | dense ベクトルの代替を検討するか、ロードマップについてサポートにお問い合わせください |
+| 動的フィールドから固定フィールドへの変換 | 既存の動的フィールドを固定型に変換できません。 | フィールドは元の動的な性質を維持します。 |
+| フィールドの追加 | 移行中に新しいフィールドを追加できません。 | 既存の Elasticsearch フィールドのみが移行されます。 |
+| スパースベクトル | 現在のリリースではサポートされていません。 | 密ベクトルの代替案を検討するか、ロードマップについてサポートに問い合わせてください。 |

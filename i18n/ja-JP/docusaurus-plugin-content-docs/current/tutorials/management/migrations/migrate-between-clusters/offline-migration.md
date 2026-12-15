@@ -1,25 +1,23 @@
 ---
 title: "オフライン移行 | Cloud"
 slug: /offline-migration
-sidebar_label: "オフライン移行"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "オフライン移行は、ソース Zilliz Cloud クラスターからターゲット Zilliz Cloud クラスターへ既存のすべてのデータを転送します。この方法は、同一組織内および異なる組織間の移行の両方をサポートします。計画メンテナンス中や小規模なデータベース移行など、一時的な書き込み中断を許容できるシナリオに最適です。 | Cloud"
 type: origin
-token: MTqjwwUKhiyns4kGV7Lc7PRlnwb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-offline-migration
+sidebar_label: "オフライン移行"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/offline-migration/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # オフライン移行
@@ -28,15 +26,16 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-カットオーバー中にアプリケーションがソースクラスターへの書き込みを継続すると、ターゲットクラスターで新しいエンティティが欠落する可能性があります。特に、移行ジョブの完了後に挿入されたエンティティは欠落する可能性があります。ターゲットのデータを完全に保つには、カットオーバー時間帯を設定し、ソースクラスターへの書き込みを一時停止し、移行ジョブの完了を待ち、ターゲットクラスターを検証してから、ターゲットクラスターでのみ書き込みを再開してください。
+カットオーバー中にアプリケーションがソースクラスターへの書き込みを継続すると、ターゲットクラスターで新しいエンティティが欠落する可能性があります。特に、移行ジョブの完了後に挿入されたエンティティが該当します。ターゲットのデータを完全に保つには、カットオーバー時間帯を設定し、ソースクラスターへの書き込みを一時停止し、移行ジョブの完了を待ち、ターゲットクラスターを検証してから、ターゲットクラスターでのみ書き込みを再開してください。
 
 </Admonition>
 
 ## 移行機能\{#migration-capabilities}
 
+
 ### クラスターの互換性\{#cluster-compatibility}
 
-次の表は、異なるデプロイオプションのクラスター間における移行機能と制約を示しています。 
+次の表は、異なるデプロイオプションのクラスター間における移行機能と制約を示しています。
 
 <table>
    <tr>
@@ -67,6 +66,7 @@ import Procedures from '@site/src/components/Procedures';
      <td><p>サポートされています</p></td>
    </tr>
 </table>
+
 
 ### 移行範囲のオプション\{#migration-scope-options}
 
@@ -124,23 +124,23 @@ import Procedures from '@site/src/components/Procedures';
 
 ## はじめに\{#getting-started}
 
-次のデモでは、2 つの Zilliz Cloud クラスター間でオフライン移行を実行する方法を示します。
+次のデモでは、2つの Zilliz Cloud クラスター間でオフライン移行を実行する方法を示します。
 
 <Supademo id="cmwudj94u04byqmmgbmfjzjd5" title=""  />
 
 <Procedures>
 
-1. プロジェクトサイドバーの **Management** で **Migrations** を選択します。
+1. プロジェクトのサイドバーで、**Management** の下にある **Migrations** を選択します。
 
-1. **Zilliz to Zilliz Migration** カードで **Offline** を選択します。
+1. **Zilliz to Zilliz Migration** カードで、**Offline** を選択します。
 
 1. **Select Source Location** を開き、ソースの組織、プロジェクト、クラスター、データベースを選択します。移行するコレクションを選択します。
 
 1. **Select Target Location** を開き、ターゲットのクラスターとデータベースを選択します。選択したコレクションを確認し、**Next** をクリックします。
 
-1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックス付きの各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3 つのレベルのストレージ容量と検索再現率を比較するには、[インデックス構築レベルの調整](/docs/tune-index-build-level) を参照してください。利用可能な場合、ウィザードにはソースの構築レベルが表示されます。デフォルトの移行ルールを使用するには、選択内容を変更しないでください。他のインデックスには、これらのルールが自動的に適用されます。
+1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックス付けされた各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3つのレベルのストレージ容量と検索再現率を比較するには、[インデックスのビルドレベルを調整する](./tune-index-build-level) を参照してください。利用可能な場合、ウィザードにはソースのビルドレベルが表示されます。デフォルトの移行ルールを使用するには、選択内容を変更しないでください。他のインデックスには、これらのルールが自動的に適用されます。
 
-1. **Migrate** をクリックして移行を開始します。**Jobs** を開き、進行状況を追跡します。
+1. **Migrate** をクリックして移行を開始します。**Jobs** を開いて進捗を追跡します。
 
 </Procedures>
 
