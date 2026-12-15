@@ -3436,19 +3436,19 @@
       "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md": {
-      "sourceHash": "09eba7b8b71f356d9eb0f44d2b2bfc5e0cd1fb45f9386b354b66d1bd3db5cc8f",
+      "sourceHash": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-15T12:13:34.113Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md": {
-      "sourceHash": "e2e1975779f3fcc5b1296a4f96614b17dcebc6a8b21672b18ddf46ad4ebfb1d6",
+      "sourceHash": "fc969a96005bd17fa2bfa4f2307a6cc1bf64aab0aeeedc95d692df1e912dda58",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-15T12:13:34.113Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md": {
-      "sourceHash": "e9d3311af1d2cca3acba8fccc28589f1bf0960153457c146699b2312889844e5",
+      "sourceHash": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-15T12:13:34.113Z"
     },
     "content/en/guides/tutorials/management/projects/job-center.md": {
       "sourceHash": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740",
@@ -3461,14 +3461,14 @@
       "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
-      "sourceHash": "96115d9f5a315403b7f61533508539bf01b4e833943a14d896583a0ef2362800",
+      "sourceHash": "57b3f1fa1acbb14105d60a716cbc750f5bba68aaad4d390e34f63f67f1162c4c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/configure-slow-logs.md",
-      "translatedAt": "2026-12-09T19:45:41.153Z"
+      "translatedAt": "2026-12-15T12:13:34.113Z"
     },
     "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md": {
-      "sourceHash": "9d02e03fa3db9aeecf53cf53634e8db7f739a2c99db40680dd373fad6988c428",
+      "sourceHash": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/slow-log-reference.md",
-      "translatedAt": "2026-11-18T13:09:46.230Z"
+      "translatedAt": "2026-12-15T12:13:34.113Z"
     },
     "content/en/guides/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md": {
       "sourceHash": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5",

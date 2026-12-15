@@ -1,32 +1,29 @@
 ---
 title: "Slow Logs の設定 | Cloud"
 slug: /configure-slow-logs
-sidebar_label: "Slow Logs の設定"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "スローログを使用して、想定より時間がかかる Search、HybridSearch、Query リクエストを調査します。実行時間のしきい値を設定し、該当するリクエストをオブジェクトストレージまたは HTTPS サービスに転送して分析できます。 | Cloud"
 type: origin
-token: QoEpwKGbEirQl1kh3W3c0zdinAd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-configure-slow-logs
+sidebar_label: "Slow Logs の設定"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-slow-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Slow Logs の設定
 
 スローログを使用して、想定より時間がかかる Search、HybridSearch、Query リクエストを調査します。実行時間のしきい値を設定し、該当するリクエストをオブジェクトストレージまたは HTTPS サービスに転送して分析できます。
 
-## 開始する前に\{#before-you-start}
+## 事前準備\{#before-you-start}
 
 - Enterprise プラン以上の稼働中の Dedicated クラスターを使用していること。
 
@@ -36,7 +33,10 @@ import Procedures from '@site/src/components/Procedures';
 
     - **バケットまたはコンテナーにログを保存する場合：** [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合を、クラスターのリージョンに設定すること。
 
+
     - **ログをログ管理システムに送信する場合：** HTTPS 経由でログを受信するサービスを準備し、その URL と認証設定を指定して [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) を構成すること。
+
+
 
 スローログは、監査ログおよびアクセスログとは独立して構成します。スローログを構成するために、監査ログまたはアクセスログを無効にする必要はありません。統合を作成すると転送先が準備されます。以下の手順では、クラスターからの転送を有効にします。
 
