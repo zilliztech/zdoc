@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-snapshots-console",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-snapshots-console",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
+    "file_sha256": "b722a47e5be3fd90a99274d816b05326636a87b2ff394e10b53d37229cc894a4",
+    "channels": {
+      "current_sha256": "68f588a42fc0c0f426efa89655113ab5dd969ff8a8af022b2db2523290cbf92c",
+      "next_sha256": "2d88870a931eec600fe464a43cfb439cf64a6597f829c0b5e76ea90e536aa6f5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3f889a990f4d02256e8bf7997867810a9db687d40cbc937ad30d5c24f75bd88e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.233Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "642457d6cbc691edc05f6bddd446bcd87bbde20fcacaba442f0e8741fe2a6cae",
+      "zh_sha256": "d7acd976fa07588d3e6cbbfc31ee911d2bb3ac0bf4d2de6034e0f46283c35eb7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-snapshot",
+      "en_sha256": "7934d029292203799cf2edd8fb1744f7b23728e25e22aab5336740621a333a43",
+      "zh_sha256": "cd86ff27fdc858af60d792fecab6fbc251d7d1684ce82a6ba7e72a796e893195",
+      "code_blocks": []
+    },
+    {
+      "anchor": "restore-a-snapshot",
+      "en_sha256": "19bc8ae3e3cdd7949a6ed6ca4315e66b07a443c7412a40939f430e12531d2721",
+      "zh_sha256": "114a31466c3a2d78c9c1252834a2d7e442c20bdc7a601be5f84f61725219177e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-a-snapshot",
+      "en_sha256": "4c5d6972ae3b71929d76f95ec5a4cf4d4261ba01f639677f28e9dbdb19779161",
+      "zh_sha256": "c5f50550c7be24659eda77484648a9ea93fb757f533a43a41a154faa25badd6c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-schedule-policies",
+      "en_sha256": "8d85d37816f71f7ec76632ca4c6c167cb8e65447bdfcb9df885916630f4132e3",
+      "zh_sha256": "7d3df24756467d806b60de1a0421d3d56a01afd2926917b9fcf5b53a9945be64",
+      "code_blocks": []
+    }
+  ]
+}

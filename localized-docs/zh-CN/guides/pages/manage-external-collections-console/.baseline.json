@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-external-collections-console",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-external-collections-console",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
+    "file_sha256": "c1734011482d13c28a276c25cfc9ec07ea69490e86c0b172fd5e81e88ec18fcc",
+    "channels": {
+      "current_sha256": "a2d83315a9633d9df22134fa40a478ef02bd2959f82916519be8449cd3fc8ea1",
+      "next_sha256": "a2d83315a9633d9df22134fa40a478ef02bd2959f82916519be8449cd3fc8ea1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ae9c14b6ea323795e102b22acab79e2dc4db73a11a5e9cab8dcb197458b77618",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.051Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2ea03ed9e4c006f819a771ecd900af1b22775d7865d164227e6dfd45f51112db",
+      "zh_sha256": "18ce851fe1d10f6de246ea42f74baf68afe78de4be07d86f95abd8d229ddeefd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-external-collection",
+      "en_sha256": "ab308ff9d1d52cb87caf1594bb47865104827a85b52fc6aaa276191bf45e91a8",
+      "zh_sha256": "8d51b56eb989a3808787b3362b8d287dc35a85aa96fe15c126d5bb45f2e9a167",
+      "code_blocks": []
+    },
+    {
+      "anchor": "refresh-data",
+      "en_sha256": "20ac9366b31cff18375c2998f5051b1e34b55a36556494196ca598bc9685d207",
+      "zh_sha256": "d6abbc1263f4806e39a2742cc406e501193ae5a60252eb86b2194974040046d8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-query-mode",
+      "en_sha256": "f73d9d170cfbb2f3e3907480da631619c9c7b6d660cc3916bfea8e5834edad2a",
+      "zh_sha256": "e4ed6aca467e7e65f0b7585f3f86a5ab1fd0e1ff4780059116bfa17c5aafbd07",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-an-external-collection",
+      "en_sha256": "56dd46ab9d91e42d50e5d84cf4c1785fe3b26f2d9a8b5250e7f046c951227a2b",
+      "zh_sha256": "27963a5cc41707e119664a3d5bd27f32889be4372e40d8777f7cb1c807c4e5e1",
+      "code_blocks": []
+    }
+  ]
+}

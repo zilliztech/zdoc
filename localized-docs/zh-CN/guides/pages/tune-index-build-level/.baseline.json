@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "page_id": "tune-index-build-level",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "tune-index-build-level",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/tune-index-build-level.json",
+    "file_sha256": "4f76d5c73a2eb66f97dd7d58775a626b5f562f0f4159e41f2cbd4e1f7879dd64",
+    "channels": {
+      "current_sha256": "3159f9426c1423830309d77aa8ec1e9353ab21b02a983c0d8cca84c3723c3349",
+      "next_sha256": "3159f9426c1423830309d77aa8ec1e9353ab21b02a983c0d8cca84c3723c3349"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "a2195a6ed5a343b32e778013ccb9ffdf735557e7481fbc3864ebcde8d326616b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:08.259Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ee574ecbcb8d5dfa23183dda830452e908391b8389f5ef06c57b1ffa6c694b1f",
+      "zh_sha256": "2643248dd3e655636f841acdf6d267f37a2c506beca432dbc4f667756c11befc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "11be20beda276ecc6b5241ea73cde1ecd537fcc806e4baec2067333fc79addd4",
+      "zh_sha256": "cf55676ff16db4f3edbb2af2b6fd8dd7541f1081816e2c1df76f064bf696611e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance-optimized-clusters",
+      "en_sha256": "66eb636c767f3f2c310be308264f7fbf9b7cb0cb9bacf2cae1a4e19c6539aa0f",
+      "zh_sha256": "efaaa640742c0dc6e9afbe313fbcc61a020b9baa13f7c20eb4f00c8f415d966a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "capacity-optimized-clusters",
+      "en_sha256": "3e9d4e90889a755eaaf29f1df290268755ab8e8ff63898cbc947ab133a754131",
+      "zh_sha256": "a011955c1874ee5fb91eebe9377204d3e0e3c6218467f87974618c5c30aee2a3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "a887dd401cbfdedaf05110e11e0750692ef749781c3acb27ab1061cd5039473e",
+      "zh_sha256": "890acf71529d28a96777801ca4b4373eef83d1ebf9bd981375f306551431a240",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedure",
+      "en_sha256": "54a22157b2f618e37956a8a52bf873b8d01afb9cc88c96d65484651992b2395d",
+      "zh_sha256": "1a761f55e1de0262abfaf3da5426eef727a1055522d32e83c8099c5991df8ffc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "set-build_level-programmatically",
+      "en_sha256": "154291f38ad9d7dffeeff3ad45e7e047b351571060bd31b1b201f7eebd8514da",
+      "zh_sha256": "725ece58fe3257da1f99295df9b89c3a37cd651852d51fb54440f18fb4256459",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ed67ce64fdaf37fa32390def3c23b66e920fa11e07c38dc36ad5f46eea5846f6"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "423d47d3755398f12dda7168914063efef613a8b6756908abc5672dbd2116261"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "56300fbe9057a6b5d5043df65e831da23e8559831b6c17b087f00dda89a576d6"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "a2dc9483e6ed26565690b528aaa3d5a1ad373d0874651be34dd244f277fe4900"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "91f1f95cd4b63618f52da58d899a12c6dca03187b41816e6bcc7957c9b810811"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "3ce524cde7cce51afae37dee19d873d6911e9b50919f30b2682e7f3bc6d26957"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "6c92408ec60f06622eea2a4e52e15d528948b1fce63013f0b2be06e844988fe5"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "c136a8cd01dba83939e739dd93658143cc115239eec5fdb93820fb3054ab7de0"
+        }
+      ]
+    },
+    {
+      "anchor": "set-build_level-one-the-zilliz-cloud-console",
+      "en_sha256": "09fdadae816fe9433667635f26c5368be071bb4f13a69cf86639b4debbbab621",
+      "zh_sha256": "4eb783302b361ea5bf43b32432d93cbf13558d1181dfca723180c1023ace380b",
+      "code_blocks": []
+    }
+  ]
+}
