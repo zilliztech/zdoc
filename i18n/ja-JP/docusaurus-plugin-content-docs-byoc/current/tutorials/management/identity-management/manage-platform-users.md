@@ -1,23 +1,22 @@
 ---
 title: "プラットフォームユーザーの管理 | BYOC"
 slug: /manage-platform-users
-sidebar_label: "プラットフォームユーザーの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud の 2 種類のプラットフォームユーザー（組織メンバーとプロジェクトユーザー）を紹介し、その管理方法について説明します。 | BYOC"
 type: origin
-token: XvTLwH1TEiEHdJksnyIcMCixnic
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-platform-users
+sidebar_label: "プラットフォームユーザーの管理"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-users/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # プラットフォームユーザーの管理
@@ -26,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 組織メンバー\{#organization-members}
 
-組織メンバーは、Zilliz Cloud 組織に所属するユーザーです。コンソールにサインインでき、役割に応じて組織ロール、プロジェクトアクセス、その他の権限が割り当てられる場合があります。
+組織メンバーは、Zilliz Cloud 組織に所属するユーザーです。コンソールにサインインでき、その責務に応じて組織ロール、プロジェクトアクセス、またはその他の権限が割り当てられる場合があります。
 
 <Admonition type="info" title="Note">
 
@@ -128,11 +127,14 @@ import Procedures from '@site/src/components/Procedures';
 
 メンバーが組織に所属する必要がなくなった場合は、そのメンバーを削除します。組織メンバーを削除すると、組織のメンバーシップと組織内の直接ロール割り当てが削除されます。
 
+
+
 <Admonition type="danger" title="Notes">
 
 メンバーを削除すると、そのメンバーの個人 API キーが無効になり、そのキーを使用するアプリケーションは認証できなくなります。メンバーを削除する前に、影響を受けるアプリケーションを別の有効な認証情報を使用するように更新してください。本番アプリケーションと自動化ワークロードには、[サービスアカウント](/docs/byoc/manage-service-accounts) とその API キーを使用してください。メンバーの削除は元に戻せません。
 
 </Admonition>
+
 
 次の画像は、組織ユーザーを削除する方法を示しています。
 

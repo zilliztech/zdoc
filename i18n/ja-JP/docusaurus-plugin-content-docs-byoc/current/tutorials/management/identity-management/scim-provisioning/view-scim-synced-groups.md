@@ -1,25 +1,22 @@
 ---
 title: "SCIM 同期グループの表示 | BYOC"
 slug: /view-scim-synced-groups
-sidebar_label: "SCIM 同期グループの表示"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "SCIM プロビジョニングを設定すると、ID プロバイダー（IdP）からプロビジョニングされたグループが同期グループとして Zilliz Cloud に表示されます。これらのグループは Access Control で確認できます。 | BYOC"
 type: origin
-token: Er7Yw6Qnuiy8CBkDkH3cetOHnDf
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-view-scim-synced-groups
+sidebar_label: "SCIM 同期グループの表示"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-scim-synced-groups/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # SCIM 同期グループの表示

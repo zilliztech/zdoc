@@ -1,23 +1,22 @@
 ---
 title: "クラスターユーザーの管理（コンソール） | BYOC"
 slug: /cluster-users
-sidebar_label: "クラスターユーザーの管理（コンソール）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。 | BYOC"
 type: origin
-token: CWT2wh5YriZfPZkGlgCcWxVnnAf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-cluster-users
+sidebar_label: "クラスターユーザーの管理（コンソール）"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # クラスターユーザーの管理（コンソール）
@@ -28,9 +27,12 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 クラスターユーザーを管理するには、**Organization Owner** または **Project Admin** であるか、**Cluster_Admin** 権限を持つロールが必要です。
 
+
 ## クラスターユーザーの作成\{#create-a-cluster-user}
 
 ![クラスターユーザーの作成ダイアログ（ユーザー、ロール、パスワードの各フィールド）](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-user-dialog-with-user-role-and-password-fields.png "クラスターユーザーの作成ダイアログ（ユーザー、ロール、パスワードの各フィールド）")
+
+
 
 <Procedures>
 
@@ -54,6 +56,7 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
 各クラスターには最大 500 人のクラスターユーザーを作成できます。
@@ -63,6 +66,8 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 ## クラスターユーザーのロールまたは説明の編集\{#edit-the-role-or-desrciption-of-a-cluster-user}
 
 ![ユーザーロールの編集ダイアログ（ドロップダウンに組み込みロールと role_01 が表示）](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-user-role-dialog-with-built-in-roles-and-role01-in-the-dropdown.png "ユーザーロールの編集ダイアログ（ドロップダウンに組み込みロールと role_01 が表示）")
+
+
 
 <Procedures>
 
@@ -81,6 +86,7 @@ Zilliz Cloud では、クラスターユーザーを作成してクラスター�
 1. **Confirm** をクリックします。
 
 </Procedures>
+
 
 ## クラスターユーザーの削除\{#drop-a-cluster-user}
 

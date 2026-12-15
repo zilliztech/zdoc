@@ -1,22 +1,20 @@
 ---
 title: "SCIM Provisioning の概要 | BYOC"
 slug: /scim-provisioning-overview
-sidebar_label: "SCIM Provisioning の概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "エンタープライズ環境では、Zilliz Cloud にアクセスする必要があるユーザーのリストは常に変化します。新しい従業員の入社、ユーザーのチーム間の異動、退職などが発生するためです。自動プロビジョニングがない場合、組織管理者は、ユーザーの招待、ユーザーレコードの更新、グループメンバーシップの維持、アクセス権の割り当てが現在のチーム構成と一致していることの確認を手動で行うことで、Zilliz Cloud をこれらの変化に合わせて維持する必要があります。 | BYOC"
 type: origin
-token: KhJhw2lOBirGhekK8jbcZkb2nVg
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-scim-provisioning-overview
+sidebar_label: "SCIM Provisioning の概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scim-provisioning-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # SCIM Provisioning の概要
 

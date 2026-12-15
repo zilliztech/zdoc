@@ -1,22 +1,20 @@
 ---
 title: "Lake-Search の使用量を理解する | BYOC"
 slug: /understand-lake-search-usage
-sidebar_label: "Lake-Search の使用量を理解する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search の使用量の詳細は、請求書に含まれるクエリコンピュートとインデックス構築コンピュートの使用量を理解するのに役立ちます。既存の請求書の使用量の詳細を CSV ファイルとしてダウンロードし、請求書と並べて確認できます。 | BYOC"
 type: origin
-token: EOApwoWKPipHLHk7VKdci4QlnPc
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-understand-lake-search-usage
+sidebar_label: "Lake-Search の使用量を理解する"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/understand-lake-search-usage/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -32,7 +30,7 @@ Lake-Search には、2 種類のコンピュート使用量があります。
 
 - **Indexing CU 使用量**は、マネージドコレクションと外部コレクションのインデックス構築ワークロードが消費するコンピュートリソースを測定します。
 
-使用量の詳細は CU-分で表されます。料金は使用量と適用される単価によって異なります。コストの計算方法と請求規則については、[Lake-Search のコスト](/docs/on-demand-compute-cost) を参照してください。
+使用量の詳細は CU-分単位で表示されます。料金は使用量と適用される単価によって異なります。コストの計算方法と請求ルールについては、[Lake-Search のコスト](/docs/lake-search-cost) を参照してください。
 
 ## 使用量の詳細をダウンロードする\{#download-usage-details}
 

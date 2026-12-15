@@ -1,25 +1,22 @@
 ---
 title: "Okta を使用した SCIM プロビジョニングの設定 | BYOC"
 slug: /configure-scim-provisioning-with-okta
-sidebar_label: "Okta を使用した SCIM プロビジョニングの設定"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Okta から Zilliz Cloud への SCIM プロビジョニングの設定方法について説明します。SCIM プロビジョニングを使用すると、Okta から Zilliz Cloud 組織へユーザー、グループ、およびグループメンバーシップをプッシュできます。 | BYOC"
 type: origin
-token: DBrAwCfu3ids0Okxhlbcz12KnPc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-configure-scim-provisioning-with-okta
+sidebar_label: "Okta を使用した SCIM プロビジョニングの設定"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-okta/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Okta を使用した SCIM プロビジョニングの設定

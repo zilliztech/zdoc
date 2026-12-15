@@ -1,17 +1,18 @@
 ---
 title: "クラスターユーザーの管理（SDK） | BYOC"
 slug: /cluster-users-sdk
-sidebar_label: "クラスターユーザーの管理（SDK）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。 | BYOC"
 type: origin
-token: I2CHwfDHKilTMukoZ13cR2M4nzb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-cluster-users-sdk
+sidebar_label: "クラスターユーザーの管理（SDK）"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users-sdk/source.md"
 
 ---
 
@@ -23,7 +24,10 @@ import TabItem from '@theme/TabItem';
 
 Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。
 
+
+
 このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、最後にユーザーの削除の手順を説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](/docs/byoc/cluster-roles) を参照してください。
+
 
 ## ユーザーを作成する\{#create-a-user}
 
@@ -219,7 +223,7 @@ curl --request POST \
     "userName": "user_1",
     "password": "P@ssw0rd",
     "description": "a new user in the developers team"
-}' 
+}'
 ```
 
 </TabItem>
@@ -642,7 +646,7 @@ curl --request POST \
 
 ## ユーザーを削除する\{#drop-user}
 
-次の例では、ユーザー `user_1` を削除する方法を示します。
+次の例では、`user_1` ユーザーを削除する方法を示します。
 
 <Admonition type="info" title="Notes">
 
@@ -745,7 +749,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-ユーザーを削除した後、既存のすべてのユーザーを一覧表示して、削除操作が成功したかどうかを確認できます。
+ユーザーを削除した後、既存のユーザーをすべて一覧表示して、削除操作が成功したかどうかを確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -833,4 +837,3 @@ curl --request POST \
 ```bash
 ['root']
 ```
-

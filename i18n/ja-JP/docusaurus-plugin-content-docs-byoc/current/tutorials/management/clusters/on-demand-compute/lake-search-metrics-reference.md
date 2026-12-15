@@ -1,22 +1,22 @@
 ---
 title: "Lake-Search メトリクスリファレンス | BYOC"
 slug: /lake-search-metrics-reference
-sidebar_label: "Lake-Search メトリクスリファレンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Lake-Search データベースと Lake-Search クラスターのメトリクスについて説明します。これらのメトリクスを使用して、コレクションのアクティビティ、コンピュートの準備状況、リクエストのパフォーマンス、リソースのアクティビティを監視できます。 | BYOC"
 type: origin
-token: Yvpwwtoywix0B6k3phVc5pQ0nSf
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-lake-search-metrics-reference
+sidebar_label: "Lake-Search メトリクスリファレンス"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-metrics-reference/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Lake-Search メトリクスリファレンス
 
