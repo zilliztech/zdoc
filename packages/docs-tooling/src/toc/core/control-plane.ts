@@ -267,6 +267,7 @@ export interface BuildTocControlPlaneViewInput {
   readonly compiled: TocCompileResult
   readonly idFactory: TocControlPlaneIdFactory
   readonly recordIdOverrides?: ReadonlyMap<string, string>
+  readonly pageUrlOverrides?: ReadonlyMap<string, string>
 }
 
 interface PlacementOrderInfo {
@@ -449,7 +450,7 @@ function resolveEffectivePageChannel(bindings: readonly TocCompiledPageBinding[]
 export function buildTocControlPlaneView(
   input: BuildTocControlPlaneViewInput,
 ): TocGuidesControlPlaneView {
-  const { tree, inventory, compiled, idFactory, recordIdOverrides } = input
+  const { tree, inventory, compiled, idFactory, recordIdOverrides, pageUrlOverrides } = input
   const site = tree.site
 
   const sections: TocControlPlaneSection[] = []
@@ -530,7 +531,8 @@ export function buildTocControlPlaneView(
       .sort((left, right) => compareCodePoints(left.manual, right.manual))
 
     const pageUrl = normalizePageUrl(
-      docIdsByManual.guides
+      pageUrlOverrides?.get(pageId)
+        ?? docIdsByManual.guides
         ?? docIdsByManual['guides-byoc']
         ?? publish[0]?.path
         ?? `tutorials/${pageId}`,
@@ -905,7 +907,8 @@ export function toVirtualSourceStubs(
       slug: string
       title: string
       has_child: boolean
-      children: Array<{ node_token: string; title: string; obj_type?: string }>
+      dirChildren: Array<{ node_token: string; title: string; obj_type?: string }>
+      leafChildren: Array<{ node_token: string; title: string; obj_type?: string }>
     }
   >()
 
@@ -915,7 +918,8 @@ export function toVirtualSourceStubs(
     slug: '',
     title: 'Guides',
     has_child: true,
-    children: [],
+    dirChildren: [],
+    leafChildren: [],
   })
 
   const ensureDirectoryChain = (dirSegments: readonly string[]): string => {
@@ -931,9 +935,10 @@ export function toVirtualSourceStubs(
           slug: segment,
           title: segment,
           has_child: true,
-          children: [],
+          dirChildren: [],
+          leafChildren: [],
         })
-        parentNode.children.push({
+        parentNode.dirChildren.push({
           node_token: nodeToken,
           title: segment,
           obj_type: 'docx',
@@ -950,37 +955,63 @@ export function toVirtualSourceStubs(
 
   const stubs: TocVirtualSourceStub[] = []
 
-  // Group shared pages by virtual parent directory so sibling positions can be preserved.
-  const sharedByParentDir = new Map<string, TocControlPlanePage[]>()
+  // Group shared pages by virtual parent directory using active manual publish paths so
+  // sibling positions remain exact even when subdirectories exist in the same parent.
+  const sharedByParentDir = new Map<
+    string,
+    Array<{
+      page: TocControlPlanePage
+      publishPathsByManual: Partial<Record<TocManual, string>>
+      primaryPublishPath: string
+    }>
+  >()
   for (const page of sharedPages) {
-    const publishPath = page.publish[0]?.path ?? page.pageUrl
-    const stripped = normalizePageUrl(publishPath).replace(/^tutorials\//, '')
+    const activeManualSet = new Set(page.manuals)
+    const activePublish = page.publish.filter(entry => activeManualSet.has(entry.manual))
+    const publishPathsByManual: Partial<Record<TocManual, string>> = {}
+    for (const entry of activePublish) {
+      publishPathsByManual[entry.manual] = normalizePageUrl(entry.path)
+    }
+    const distinctPaths = [...new Set(Object.values(publishPathsByManual).filter(Boolean))]
+    if (distinctPaths.length > 1) {
+      throw new Error(
+        `TOC_SHARED_MANUAL_PATH_DIVERGENCE: shared-page "${page.pageId}" declares distinct active publish paths across manuals (${distinctPaths.join(', ')})`,
+      )
+    }
+    const primaryPublishPath =
+      publishPathsByManual.guides
+      ?? publishPathsByManual['guides-byoc']
+      ?? normalizePageUrl(page.pageUrl)
+    const stripped = primaryPublishPath.replace(/^tutorials\//, '')
     const segments = stripped.split('/').filter(Boolean)
     const dirSegments = segments.slice(0, -1)
     const dirPath = ensureDirectoryChain(dirSegments)
+    const entry = { page, publishPathsByManual, primaryPublishPath }
     const bucket = sharedByParentDir.get(dirPath)
-    if (bucket) bucket.push(page)
-    else sharedByParentDir.set(dirPath, [page])
+    if (bucket) bucket.push(entry)
+    else sharedByParentDir.set(dirPath, [entry])
   }
 
   for (const [dirPath, bucket] of [...sharedByParentDir.entries()].sort(([a], [b]) => compareCodePoints(a, b))) {
     const parentNode = dirNodes.get(dirPath)!
     const sorted = [...bucket].sort(
-      (left, right) => left.order - right.order || compareCodePoints(left.pageId, right.pageId),
+      (left, right) =>
+        left.page.order - right.page.order || compareCodePoints(left.page.pageId, right.page.pageId),
     )
-    for (const page of sorted) {
+    for (const { page, publishPathsByManual } of sorted) {
       const leafToken = `vsh${digest(`vshared:${view.site}:${page.recordId}`).slice(0, 21)}`
-      // Pad parent.children with placeholder entries when order exceeds current length so
-      // `parent.children.findIndex(c => c.node_token === leafToken) + 1` matches `page.order`.
-      while (parentNode.children.length < Math.max(0, page.order - 1)) {
-        const slotIndex = parentNode.children.length + 1
-        parentNode.children.push({
+      // Place leaf stubs at their exact 1-based `page.order` slot before any subdirectory
+      // (`vdir`) entries so `parent.children.findIndex(c => c.node_token === leafToken) + 1`
+      // equals `page.order` even when subdirectories exist in the same directory.
+      while (parentNode.leafChildren.length < Math.max(0, page.order - 1)) {
+        const slotIndex = parentNode.leafChildren.length + 1
+        parentNode.leafChildren.push({
           node_token: `vpad${digest(`vpad:${dirPath}:${slotIndex}`).slice(0, 20)}`,
           title: `slot-${slotIndex}`,
           obj_type: 'docx',
         })
       }
-      parentNode.children.push({
+      parentNode.leafChildren.push({
         node_token: leafToken,
         title: page.title,
         obj_type: 'docx',
@@ -1002,6 +1033,7 @@ export function toVirtualSourceStubs(
           base_slug: page.slug,
           base_targets: [...page.publishTargets],
           base_channel: page.channel,
+          publish_paths_by_manual: publishPathsByManual,
           children: [],
         },
       })
@@ -1011,9 +1043,9 @@ export function toVirtualSourceStubs(
   // Ensure root node always has at least one child entry so `sourceCompleteness.js`
   // recognizes a valid non-empty source directory even when 0 shared-pages exist (e.g. zh-CN).
   const rootNode = dirNodes.get('')!
-  if (rootNode.children.length === 0) {
+  if (rootNode.leafChildren.length === 0 && rootNode.dirChildren.length === 0) {
     const placeholderToken = `vdir${digest(`vdir:${view.site}:guides-root`).slice(0, 20)}`
-    rootNode.children.push({
+    rootNode.dirChildren.push({
       node_token: placeholderToken,
       title: 'Guides',
       obj_type: 'docx',
@@ -1021,6 +1053,8 @@ export function toVirtualSourceStubs(
   }
 
   for (const [, dirNode] of [...dirNodes.entries()].sort(([a], [b]) => compareCodePoints(a, b))) {
+    // Leaf slots precede subdirectory entries so subdirectories never shift sibling positions.
+    const children = [...dirNode.leafChildren, ...dirNode.dirChildren]
     stubs.push({
       fileName: `${dirNode.node_token}.json`,
       payload: {
@@ -1030,7 +1064,7 @@ export function toVirtualSourceStubs(
         title: dirNode.title,
         has_child: dirNode.has_child,
         obj_type: 'docx',
-        children: dirNode.children,
+        children,
       },
     })
   }

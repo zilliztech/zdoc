@@ -678,3 +678,149 @@ test('required zero-diff Fetch reconciliation fails closed when exact target val
   assert.equal(git(setup.repository, ['ls-remote', '--heads', 'origin', 'dev']).split(/\s+/)[0], setup.baseline)
   assertNoFetchReconciliationWorktrees(setup)
 })
+
+test('reconciles localization-inputs.inventory.json when EN Guides publishes newly added releases.sidebar.js (P0-1)', async t => {
+  const setup = transactionFixture(t)
+  // Seed initial inventory without releases.sidebar.js, then simulate EN Guides publishing releases.sidebar.js onto dev.
+  const initialInventory = JSON.stringify({
+    schemaVersion: 1,
+    paths: ['generated/en/sidebars/guides.sidebar.js'],
+  }, null, 2) + '\n'
+  fs.writeFileSync(path.join(setup.repository, LOCALIZATION_INPUT_INVENTORY_PATH), initialInventory)
+  git(setup.repository, ['add', LOCALIZATION_INPUT_INVENTORY_PATH])
+  git(setup.repository, ['commit', '-m', 'seed inventory without releases sidebar'])
+  git(setup.repository, ['push', 'origin', 'dev'])
+  const toolingSha = git(setup.repository, ['rev-parse', 'HEAD'])
+
+  const releasesPath = 'generated/en/sidebars/releases.sidebar.js'
+  fs.mkdirSync(path.join(setup.repository, path.dirname(releasesPath)), {recursive: true})
+  fs.writeFileSync(path.join(setup.repository, releasesPath), 'module.exports = []\n')
+  git(setup.repository, ['add', releasesPath])
+  git(setup.repository, ['commit', '-m', 'publish EN guides with releases.sidebar.js'])
+  git(setup.repository, ['push', 'origin', 'dev'])
+  const guidesPublishedSha = git(setup.repository, ['rev-parse', 'HEAD'])
+
+  const guidesUnit = {
+    unitKey: 'source/guides-en',
+    producerJob: 'produce_guides',
+    strategy: 'checkpoint',
+    site: 'en',
+    group: 'guides',
+    translationSourceGroup: 'guides',
+    toolingSha,
+    sourceBaselineSha: toolingSha,
+    targetBranch: 'dev',
+    artifacts: {checkpoint: 'checkpoint-guides-en', baseline: null},
+    commitMessage: 'publish guides en',
+    validationCommands: ['node validate.js'],
+    environment: {ZDOC_SITE: 'en'},
+  }
+  const selection = finalizePublicationSelection({
+    schemaVersion: 1,
+    document: 'publication-selection',
+    workflow: 'fetch',
+    repository: 'zilliztech/zdoc',
+    runId: 31587351099,
+    runAttempt: 1,
+    toolingSha,
+    targetBranch: 'dev',
+    initialTargetSha: toolingSha,
+    sourceBaselineSha: toolingSha,
+    inputs: {selectedGroup: 'guides', publish: true, runTranslations: false},
+    units: [guidesUnit],
+  })
+  const results = validatePublicationResults({
+    schemaVersion: 1,
+    document: 'publication-results',
+    workflow: 'fetch',
+    repository: selection.repository,
+    runId: selection.runId,
+    runAttempt: selection.runAttempt,
+    selectionSha256: selection.selectionSha256,
+    mode: 'publish',
+    targetBranch: 'dev',
+    initialTargetSha: toolingSha,
+    finalTargetSha: guidesPublishedSha,
+    startedAt: '2026-08-12T01:00:00.000Z',
+    completedAt: '2026-08-12T02:00:00.000Z',
+    overallStatus: 'success',
+    units: [{
+      unitKey: 'source/guides-en',
+      producerJobId: 1,
+      producerCompletedAt: '2026-08-12T01:00:01.000Z',
+      readyAt: '2026-08-12T01:01:01.000Z',
+      sequence: 1,
+      publishStartedAt: '2026-08-12T01:02:01.000Z',
+      publishCompletedAt: '2026-08-12T01:03:01.000Z',
+      baseSha: toolingSha,
+      resultSha: guidesPublishedSha,
+      commitShas: [guidesPublishedSha],
+      attempts: 1,
+      status: 'published',
+      failure: null,
+      reconciled: null,
+    }],
+    orchestratorFailure: null,
+  }, {selection})
+
+  const calls = []
+  const runCommand = ({cwd, executable, args}) => {
+    calls.push({executable, args: [...args]})
+    if (executable === 'bash' && args[0].endsWith('restore-generated-state.sh')) {
+      const ref = args[args.indexOf('--ref') + 1]
+      for (const relative of [LOCALIZATION_INPUT_INVENTORY_PATH, releasesPath]) {
+        const shown = git(cwd, ['show', `${ref}:${relative}`], {result: true, allowFailure: true})
+        if (shown.status === 0) {
+          fs.mkdirSync(path.join(cwd, path.dirname(relative)), {recursive: true})
+          fs.writeFileSync(path.join(cwd, relative), shown.stdout)
+        }
+      }
+      return {status: 0, stdout: '', stderr: ''}
+    }
+    if (executable === 'pnpm' && args[0] === 'generate:localization-input-inventory') {
+      const updated = JSON.stringify({
+        schemaVersion: 1,
+        paths: ['generated/en/sidebars/guides.sidebar.js', releasesPath],
+      }, null, 2) + '\n'
+      fs.writeFileSync(path.join(cwd, LOCALIZATION_INPUT_INVENTORY_PATH), updated)
+      return {status: 0, stdout: '', stderr: ''}
+    }
+    if (executable === 'pnpm' && args[0] === 'check:localization-input-inventory') {
+      const current = JSON.parse(fs.readFileSync(path.join(cwd, LOCALIZATION_INPUT_INVENTORY_PATH), 'utf8'))
+      assert.ok(current.paths.includes(releasesPath))
+      return {status: 0, stdout: '', stderr: ''}
+    }
+    throw new Error(`Unexpected command: ${executable} ${args.join(' ')}`)
+  }
+
+  const outcome = await reconcileFetchReferencePublication({
+    selection,
+    results,
+    repositoryRoot: setup.repository,
+    runnerTemp: setup.runnerTemp,
+    transactionContext: {dependencies: {runCommand}},
+  })
+
+  assert.equal(outcome.status, 'published')
+  const changed = git(setup.repository, ['diff-tree', '--no-commit-id', '--name-only', '-r', outcome.resultSha]).split('\n')
+  assert.deepEqual(changed, [LOCALIZATION_INPUT_INVENTORY_PATH])
+  const committedInventory = JSON.parse(git(setup.repository, ['show', `${outcome.resultSha}:${LOCALIZATION_INPUT_INVENTORY_PATH}`]))
+  assert.ok(committedInventory.paths.includes(releasesPath))
+  assert.equal(calls.some(call => call.executable === 'pnpm' && call.args[0] === 'check:localization-input-inventory'), true)
+  assertNoFetchReconciliationWorktrees(setup)
+
+  // A subsequent run once localization-inputs.inventory.json already includes releases.sidebar.js is a zero-worktree no_changes!
+  const steadyCalls = []
+  const steady = await reconcileFetchReferencePublication({
+    selection,
+    results: {
+      ...results,
+      finalTargetSha: outcome.resultSha,
+    },
+    repositoryRoot: setup.repository,
+    runnerTemp: setup.runnerTemp,
+    transactionContext: {dependencies: {runCommand: call => { steadyCalls.push(call); return {status: 0, stdout: '', stderr: ''} }}},
+  })
+  assert.equal(steady.status, 'no_changes')
+  assert.equal(steadyCalls.length, 0)
+})

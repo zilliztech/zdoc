@@ -336,6 +336,45 @@ test('guides-shared-publication --operation stage stages success/reused/fallback
       }),
       /digest mismatch/i,
     )
+    // Missing or invalid output.sha256 must fail closed (P2-3)
+    assert.throws(
+      () => stageSharedOutputs({
+        workspace,
+        masterSha,
+        devBaselineSha,
+        loadBundleImpl: () => ({
+          ...fakeHandoff,
+          bundle: {
+            ...fakeHandoff.bundle,
+            outcomes: [{
+              record_id: 'recNoSha',
+              page: 'active-page',
+              status: 'success',
+              outputs: [{ path: 'content/en/guides/tutorials/get-started/active-page.md', file: 'pages/recSuccess1/guides.md' }],
+            }],
+          },
+        }),
+      }),
+      /missing or invalid.*sha256/i,
+    )
+
+    // CLI --operation stage must require valid 40-hex --master-sha and --dev-baseline-sha (P1-9)
+    const stageScript = path.join(repoRoot, 'scripts/docs-workflow/guides-shared-publication.js')
+    const missingSha = spawnSync(
+      process.execPath,
+      [stageScript, '--operation', 'stage', '--workspace', workspace],
+      { cwd: repoRoot, encoding: 'utf8' },
+    )
+    assert.notEqual(missingSha.status, 0)
+    assert.match(missingSha.stderr, /--master-sha must be a 40-character/)
+
+    const invalidDevSha = spawnSync(
+      process.execPath,
+      [stageScript, '--operation', 'stage', '--workspace', workspace, '--master-sha', masterSha, '--dev-baseline-sha', 'not-a-sha'],
+      { cwd: repoRoot, encoding: 'utf8' },
+    )
+    assert.notEqual(invalidDevSha.status, 0)
+    assert.match(invalidDevSha.stderr, /--dev-baseline-sha must be a 40-character/)
   } finally {
     fs.rmSync(workspace, { recursive: true, force: true })
   }
@@ -376,7 +415,77 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
 
     assert.notEqual(fpBefore, fpAfter)
     assert.equal(fpFeishuBefore, fpFeishuAfter)
+
+    // Editing any newly covered TOC runtime module (P1-8) invalidates git fingerprint without touching feishu
+    for (const relModule of [
+      'packages/docs-tooling/src/toc/core/schema.ts',
+      'packages/docs-tooling/src/toc/adapters/page-inventory.ts',
+      'scripts/docs-workflow/guides-toc-control-plane.js',
+    ]) {
+      const fpModBefore = generatorFingerprint({ repositoryRoot: copyRoot, masterSha, guidesTocSource: 'git', site: 'en' })
+      const fpFeishuModBefore = generatorFingerprint({ repositoryRoot: copyRoot, masterSha, guidesTocSource: 'feishu', site: 'en' })
+      fs.appendFileSync(path.join(copyRoot, relModule), '\n// cache-invalidation-check\n')
+      const fpModAfter = generatorFingerprint({ repositoryRoot: copyRoot, masterSha, guidesTocSource: 'git', site: 'en' })
+      const fpFeishuModAfter = generatorFingerprint({ repositoryRoot: copyRoot, masterSha, guidesTocSource: 'feishu', site: 'en' })
+      assert.notEqual(fpModBefore, fpModAfter, `Editing ${relModule} must invalidate git generator fingerprint`)
+      assert.equal(fpFeishuModBefore, fpFeishuModAfter, `Editing ${relModule} must not affect feishu fingerprint`)
+    }
   } finally {
     fs.rmSync(copyRoot, { recursive: true, force: true })
+  }
+})
+
+test('generate-guides-sidebars CLI resolves staged MDX titles for shared-docs omitting metadata.title (P0-2)', () => {
+  const workspace = makeTempDir('toc-sidebar-cli-ws-')
+  const baseline = makeTempDir('toc-sidebar-cli-base-')
+  try {
+    writeTree(workspace, {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Development, file: development.yaml, key: category:tutorials/development }\n',
+      'toc/en/guides/development.yaml': 'pages:\n  - bm25-function\n',
+      'shared-docs/guides/pages/bm25-function/page.yaml': [
+        'schema_version: 1',
+        'source: { file: site/en/userGuide/bm25.md }',
+        'publish:',
+        '  - { manual: guides, path: tutorials/development/bm25-function }',
+        '  - { manual: guides-byoc, path: tutorials/development/bm25-function }',
+        '',
+      ].join('\n'),
+      'tmp/docs-tooling/en/guides/content/en/guides/tutorials/development/bm25-function.mdx': [
+        '---',
+        'title: "BM25 Full-Text Search | Zilliz Cloud"',
+        'slug: /bm25-function',
+        '---',
+        '# BM25 Full-Text Search',
+        '',
+      ].join('\n'),
+      'packages/docs-tooling/src/lark/meta/media-cache/guides.json': '{}\n',
+    })
+
+    const cliScript = path.join(repoRoot, 'scripts/docs-workflow/generate-guides-sidebars.js')
+    const run = spawnSync(
+      process.execPath,
+      [
+        cliScript,
+        '--media-manifest', 'packages/docs-tooling/src/lark/meta/media-cache/guides.json',
+      ],
+      {
+        cwd: workspace,
+        env: cleanLarkEnv({
+          ZDOC_SITE: 'en',
+          GUIDES_TOC_SOURCE: 'git',
+          DOCS_TOOLING_BASELINE_ROOT: baseline,
+          DOCS_TOOLING_STAGED_ROOT: path.join(workspace, 'tmp/docs-tooling'),
+        }),
+        encoding: 'utf8',
+      },
+    )
+    assert.equal(run.status, 0, run.stderr)
+    const saasPath = path.join(workspace, 'tmp/docs-tooling/en/guides/generated/en/sidebars/guides.sidebar.js')
+    delete require.cache[require.resolve(saasPath)]
+    const saasSidebar = require(saasPath)
+    assert.equal(saasSidebar[0].items[0].label, 'BM25 Full-Text Search')
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+    fs.rmSync(baseline, { recursive: true, force: true })
   }
 })

@@ -31,7 +31,7 @@ import type {
   TocSite,
   TocTreeDocument,
 } from '../core/types.ts'
-import { hasInlineChannelDirectives } from '../core/validate.ts'
+import { hasInlineChannelDirectives, validateToc } from '../core/validate.ts'
 import {
   assertNoSymlinkedComponents,
   formatSidebarJsModule,
@@ -136,7 +136,9 @@ export interface LoadTocGuidesControlPlaneOptions {
   readonly repositoryRoot: string
   readonly tocRoot?: string
   readonly devRoot?: string
+  readonly stagedRoot?: string
   readonly baselineActiveRoot?: string
+  readonly checkOrphans?: boolean
 }
 
 export interface LoadTocGuidesControlPlaneFromGitOptions {
@@ -146,6 +148,87 @@ export interface LoadTocGuidesControlPlaneFromGitOptions {
   readonly devRepository?: string
   readonly devCommit?: string
   readonly devRoot?: string
+  readonly stagedRoot?: string
+  readonly checkOrphans?: boolean
+}
+
+async function canonicalizeExistingRootDir(dirPath: string, label: string): Promise<string> {
+  const canonical = await realpath(resolve(dirPath))
+  const stat = await lstat(canonical)
+  if (stat.isSymbolicLink() || !stat.isDirectory()) {
+    throw new Error(`${label} must be a real directory: ${dirPath}`)
+  }
+  return canonical
+}
+
+async function assertNoSymlinkedRelativeComponents(
+  canonicalRoot: string,
+  relativePath: string,
+  label: string,
+): Promise<string> {
+  const segments = relativePath.split(/[\\/]+/).filter(Boolean)
+  let current = canonicalRoot
+  for (const segment of segments) {
+    if (segment === '.' || segment === '..') {
+      throw new Error(`Unsafe ${label} path: ${relativePath}`)
+    }
+    current = join(current, segment)
+    try {
+      const stat = await lstat(current)
+      if (stat.isSymbolicLink()) {
+        throw new Error(`${label} must not use symlinks: ${current}`)
+      }
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') break
+      throw error
+    }
+  }
+  return resolve(canonicalRoot, ...segments)
+}
+
+async function writeAtomicExternalFile(
+  targetPath: string,
+  content: string,
+  label: string,
+): Promise<string> {
+  const resolved = resolve(targetPath)
+  const missing: string[] = []
+  let cursor = resolved
+  while (true) {
+    try {
+      const stat = await lstat(cursor)
+      if (stat.isSymbolicLink() && missing.length === 0) {
+        throw new Error(`${label} must not be a symlink: ${resolved}`)
+      }
+      break
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+      const parent = dirname(cursor)
+      if (parent === cursor) throw error
+      missing.unshift(cursor.slice(parent.length).replace(/^[\\/]+/, ''))
+      cursor = parent
+    }
+  }
+  const canonicalAncestor = await realpath(cursor)
+  const canonicalTarget = missing.length > 0 ? join(canonicalAncestor, ...missing) : canonicalAncestor
+  if (missing.length > 0) {
+    await assertNoSymlinkedRelativeComponents(canonicalAncestor, missing.join('/'), label)
+    await mkdir(dirname(canonicalTarget), { recursive: true })
+  } else {
+    const stat = await lstat(canonicalTarget)
+    if (stat.isSymbolicLink() || !stat.isFile()) {
+      throw new Error(`${label} must be a regular non-symlink file: ${resolved}`)
+    }
+  }
+  const tmp = `${canonicalTarget}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`
+  await writeFile(tmp, content, { encoding: 'utf8', flag: 'wx' })
+  try {
+    await rename(tmp, canonicalTarget)
+  } catch (error) {
+    await rm(tmp, { force: true }).catch(() => undefined)
+    throw error
+  }
+  return canonicalTarget
 }
 
 function formatDiagnosticsError(prefix: string, diagnostics: readonly TocDiagnostic[]): Error {
@@ -170,7 +253,8 @@ function frameHashEntries(entries: ReadonlyArray<readonly [string, Buffer | stri
 }
 
 export async function computeTocTreeSha256(tocRoot: string, site: TocSite): Promise<string> {
-  const dir = resolveTocSiteDir(tocRoot, site)
+  const canonicalTocRoot = await canonicalizeExistingRootDir(tocRoot, 'TOC root')
+  const dir = resolveTocSiteDir(canonicalTocRoot, site)
   await assertNoSymlinkedComponents(dir, `TOC directory (${site})`)
   const realDir = await realpath(dir)
   const dirEntries = await readdir(realDir, { withFileTypes: true })
@@ -312,6 +396,39 @@ function readActiveSharedStateFromGit(
   return parsed
 }
 
+function parseActiveLocalizedPageUrls(rawText: string): Map<string, string> {
+  const overrides = new Map<string, string>()
+  try {
+    const parsed = JSON.parse(rawText) as { pages?: Array<{ page?: unknown; page_url?: unknown }> }
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.pages)) return overrides
+    for (const entry of parsed.pages) {
+      if (typeof entry?.page === 'string' && entry.page && typeof entry?.page_url === 'string' && entry.page_url) {
+        overrides.set(entry.page, entry.page_url)
+      }
+    }
+  } catch {
+    // Ignore malformed baseline active state; downstream localized validation handles integrity checks.
+  }
+  return overrides
+}
+
+async function readActiveLocalizedPageUrlsFromDir(rootDir: string | undefined): Promise<Map<string, string>> {
+  if (!rootDir) return new Map()
+  const activePath = join(resolve(rootDir), 'generated/zh-CN/manifests/localized-pages/guides/active.json')
+  if (!existsSync(activePath)) return new Map()
+  const stat = await lstat(activePath)
+  if (stat.isSymbolicLink() || !stat.isFile()) {
+    throw new Error(`Active localized-pages manifest must be a regular non-symlink file: ${activePath}`)
+  }
+  return parseActiveLocalizedPageUrls(await readFile(activePath, 'utf8'))
+}
+
+function readActiveLocalizedPageUrlsFromGit(repository: string, commit: string): Map<string, string> {
+  const bytes = readGitBlobIfExists(repository, commit, 'generated/zh-CN/manifests/localized-pages/guides/active.json')
+  if (!bytes) return new Map()
+  return parseActiveLocalizedPageUrls(bytes.toString('utf8'))
+}
+
 function buildRecordIdOverrides(
   site: TocSite,
   baselineActive: TocActiveSharedState | null,
@@ -328,17 +445,37 @@ function buildRecordIdOverrides(
 
 function assertTreeSectionCompleteness(tree: TocTreeDocument): void {
   const missing: string[] = []
+  const referenced = new Set<string>(['index.yaml'])
   for (const section of tree.index.sections) {
+    referenced.add(section.file)
     if (!tree.sections.has(section.file)) {
       missing.push(section.file)
     }
   }
   const releases = tree.index.extra_sidebars?.releasesSidebar
-  if (releases && !tree.extraSidebars.has(releases.file)) {
-    missing.push(releases.file)
+  if (releases) {
+    referenced.add(releases.file)
+    if (!tree.extraSidebars.has(releases.file)) {
+      missing.push(releases.file)
+    }
   }
-  if (missing.length > 0) {
-    throw new Error(`TOC_INDEX_FILE_MISMATCH: missing section YAML file(s) for site "${tree.site}": ${missing.join(', ')}`)
+  const unreferenced = tree.allYamlFiles.filter(file => !referenced.has(file))
+  if (missing.length > 0 || unreferenced.length > 0) {
+    const parts: string[] = []
+    if (missing.length > 0) parts.push(`missing section YAML file(s): ${missing.join(', ')}`)
+    if (unreferenced.length > 0) parts.push(`unreferenced section YAML file(s): ${unreferenced.join(', ')}`)
+    throw new Error(`TOC_INDEX_FILE_MISMATCH: invalid TOC files for site "${tree.site}": ${parts.join('; ')}`)
+  }
+}
+
+function assertValidTocControlPlane(
+  tree: TocTreeDocument,
+  inventory: TocPageInventory,
+  checkOrphans: boolean,
+): void {
+  const validation = validateToc({ tree, inventory, checkOrphans })
+  if (validation.errors.length > 0) {
+    throw formatDiagnosticsError(`TOC validation failed for site "${tree.site}"`, validation.errors)
   }
 }
 
@@ -385,14 +522,20 @@ export function assertZeroUnmigratedPages(view: TocGuidesControlPlaneView): void
 export async function loadTocGuidesControlPlane(
   options: LoadTocGuidesControlPlaneOptions,
 ): Promise<LoadedTocGuidesControlPlane> {
-  const { site, repositoryRoot, devRoot, baselineActiveRoot } = options
-  const resolvedRepo = resolve(repositoryRoot)
-  await assertNoSymlinkedComponents(resolvedRepo, 'Repository root')
-  const tocRoot = options.tocRoot ? resolve(options.tocRoot) : join(resolvedRepo, 'toc')
-  await assertNoSymlinkedComponents(tocRoot, 'TOC root')
-  if (devRoot) {
-    await assertNoSymlinkedComponents(resolve(devRoot), 'Dev baseline root')
+  const { site, repositoryRoot, devRoot, stagedRoot, baselineActiveRoot, checkOrphans = true } = options
+  const resolvedRepo = await canonicalizeExistingRootDir(repositoryRoot, 'Repository root')
+  let tocRoot: string
+  if (options.tocRoot) {
+    tocRoot = await canonicalizeExistingRootDir(options.tocRoot, 'TOC root')
+  } else {
+    tocRoot = await assertNoSymlinkedRelativeComponents(resolvedRepo, 'toc', 'TOC root')
+    await assertNoSymlinkedComponents(tocRoot, 'TOC root')
   }
+  const resolvedDevRoot = devRoot ? await canonicalizeExistingRootDir(devRoot, 'Dev baseline root') : undefined
+  const resolvedStagedRoot = stagedRoot ? await canonicalizeExistingRootDir(stagedRoot, 'Staged root') : undefined
+  const resolvedBaselineActiveRoot = baselineActiveRoot
+    ? await canonicalizeExistingRootDir(baselineActiveRoot, 'Baseline active root')
+    : resolvedDevRoot
 
   const readResult = await readTocSite(tocRoot, site)
   if (readResult.errors.length > 0 || !readResult.tree) {
@@ -404,9 +547,15 @@ export async function loadTocGuidesControlPlane(
   const inventory = await loadTocPageInventory({
     site,
     repositoryRoot: resolvedRepo,
-    ...(devRoot ? { devRoot: resolve(devRoot) } : {}),
+    ...(resolvedDevRoot ? { devRoot: resolvedDevRoot } : {}),
+    ...(resolvedStagedRoot ? { stagedRoot: resolvedStagedRoot } : {}),
   })
-  const baselineActive = await readActiveSharedStateFromDir(baselineActiveRoot ?? devRoot)
+  assertValidTocControlPlane(readResult.tree, inventory, checkOrphans)
+
+  const baselineActive = await readActiveSharedStateFromDir(resolvedBaselineActiveRoot)
+  const pageUrlOverrides = site === 'zh-CN'
+    ? await readActiveLocalizedPageUrlsFromDir(resolvedBaselineActiveRoot)
+    : new Map<string, string>()
   const compiled = compileToc({ tree: readResult.tree, inventory })
   const view = buildTocControlPlaneView({
     tree: readResult.tree,
@@ -414,6 +563,7 @@ export async function loadTocGuidesControlPlane(
     compiled,
     idFactory: createTocIdFactory(),
     recordIdOverrides: buildRecordIdOverrides(site, baselineActive),
+    pageUrlOverrides,
   })
   assertMountedPagesResolvable(view, inventory)
 
@@ -585,25 +735,31 @@ function readTocTreeFromGit(
 export async function loadTocGuidesControlPlaneFromGit(
   options: LoadTocGuidesControlPlaneFromGitOptions,
 ): Promise<LoadedTocGuidesControlPlane> {
-  const { site, masterRepository, masterCommit, devRepository, devCommit, devRoot } = options
-  const resolvedMaster = resolve(masterRepository)
-  await assertNoSymlinkedComponents(resolvedMaster, 'Master repository')
+  const { site, masterRepository, masterCommit, devRepository, devCommit, devRoot, stagedRoot, checkOrphans = true } = options
+  const resolvedMaster = await canonicalizeExistingRootDir(masterRepository, 'Master repository')
   assertValidCommitSha(masterCommit, 'masterCommit')
   runGit(resolvedMaster, ['cat-file', '-e', `${masterCommit}^{commit}`])
 
-  if (devRepository) {
-    await assertNoSymlinkedComponents(resolve(devRepository), 'Dev repository')
-  }
+  const resolvedDevRepo = devRepository
+    ? await canonicalizeExistingRootDir(devRepository, 'Dev repository')
+    : undefined
   if (devCommit) {
     assertValidCommitSha(devCommit, 'devCommit')
   }
-  if (devRoot) {
-    await assertNoSymlinkedComponents(resolve(devRoot), 'Dev baseline root')
-  }
+  const resolvedDevRoot = devRoot
+    ? await canonicalizeExistingRootDir(devRoot, 'Dev baseline root')
+    : undefined
+  const resolvedStagedRoot = stagedRoot
+    ? await canonicalizeExistingRootDir(stagedRoot, 'Staged root')
+    : undefined
 
   const { tree, tocTreeSha256 } = readTocTreeFromGit(resolvedMaster, masterCommit, site)
-  const devFallbackInventory = devRoot
-    ? await loadTocPageInventory({ site, devRoot: resolve(devRoot) })
+  const devFallbackInventory = resolvedDevRoot || resolvedStagedRoot
+    ? await loadTocPageInventory({
+        site,
+        ...(resolvedDevRoot ? { devRoot: resolvedDevRoot } : {}),
+        ...(resolvedStagedRoot ? { stagedRoot: resolvedStagedRoot } : {}),
+      })
     : { site, pages: new Map<string, TocPageMetadata>() }
 
   const pages = new Map<string, TocPageMetadata>()
@@ -677,7 +833,7 @@ export async function loadTocGuidesControlPlaneFromGit(
         } else if (entry.info.enSource?.cloud_page && enCloud.has(entry.info.enSource.cloud_page)) {
           publish = enCloud.get(entry.info.enSource.cloud_page)!.info.publish
         } else {
-          publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: pageId }]
+          publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: `tutorials/${pageId}` }]
         }
       }
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
@@ -704,9 +860,16 @@ export async function loadTocGuidesControlPlaneFromGit(
   }
 
   const inventory: TocPageInventory = { site, pages }
-  const baselineActive = devRepository && devCommit
-    ? readActiveSharedStateFromGit(resolve(devRepository), devCommit)
-    : await readActiveSharedStateFromDir(devRoot)
+  assertValidTocControlPlane(tree, inventory, checkOrphans)
+
+  const baselineActive = resolvedDevRepo && devCommit
+    ? readActiveSharedStateFromGit(resolvedDevRepo, devCommit)
+    : await readActiveSharedStateFromDir(resolvedDevRoot)
+  const pageUrlOverrides = site === 'zh-CN'
+    ? (resolvedDevRepo && devCommit
+        ? readActiveLocalizedPageUrlsFromGit(resolvedDevRepo, devCommit)
+        : await readActiveLocalizedPageUrlsFromDir(resolvedDevRoot))
+    : new Map<string, string>()
   const compiled = compileToc({ tree, inventory })
   const view = buildTocControlPlaneView({
     tree,
@@ -714,6 +877,7 @@ export async function loadTocGuidesControlPlaneFromGit(
     compiled,
     idFactory: createTocIdFactory(),
     recordIdOverrides: buildRecordIdOverrides(site, baselineActive),
+    pageUrlOverrides,
   })
   assertMountedPagesResolvable(view, inventory)
 
@@ -759,6 +923,7 @@ export interface WriteStagedSidebarsOptions {
   readonly workspace: string
   readonly tocRoot?: string
   readonly devRoot?: string
+  readonly stagedRoot?: string
   readonly baselineRoot?: string
   readonly requireZeroUnmigrated?: boolean
 }
@@ -779,17 +944,30 @@ export async function writeStagedSidebars(
     workspace,
     tocRoot,
     devRoot,
+    stagedRoot,
     baselineRoot,
     requireZeroUnmigrated = true,
   } = options
-  const resolvedWorkspace = resolve(workspace)
-  await assertNoSymlinkedComponents(resolvedWorkspace, 'Workspace')
+  const resolvedWorkspace = await canonicalizeExistingRootDir(workspace, 'Workspace')
+
+  let effectiveStagedRoot = stagedRoot
+  if (!effectiveStagedRoot) {
+    const defaultStageDir = join(resolvedWorkspace, 'tmp', 'docs-tooling')
+    if (existsSync(defaultStageDir)) {
+      await assertNoSymlinkedRelativeComponents(resolvedWorkspace, 'tmp/docs-tooling', 'Default staged root')
+      const stat = await lstat(defaultStageDir)
+      if (!stat.isSymbolicLink() && stat.isDirectory()) {
+        effectiveStagedRoot = defaultStageDir
+      }
+    }
+  }
 
   const loaded = await loadTocGuidesControlPlane({
     site,
     repositoryRoot: resolvedWorkspace,
     tocRoot,
     devRoot: devRoot ?? baselineRoot,
+    stagedRoot: effectiveStagedRoot,
     baselineActiveRoot: baselineRoot ?? devRoot,
   })
 
@@ -896,10 +1074,8 @@ export async function synthesizeFetchInputs(
   assertValidCommitSha(masterSha, 'masterSha')
   assertValidCommitSha(devBaselineSha, 'devBaselineSha')
 
-  const resolvedWorkspace = await realpath(resolve(workspace))
-  const resolvedBaseline = await realpath(resolve(baselineRoot))
-  await assertNoSymlinkedComponents(resolvedWorkspace, 'Workspace')
-  await assertNoSymlinkedComponents(resolvedBaseline, 'Baseline root')
+  const resolvedWorkspace = await canonicalizeExistingRootDir(workspace, 'Workspace')
+  const resolvedBaseline = await canonicalizeExistingRootDir(baselineRoot, 'Baseline root')
 
   const defaultIdentity = site === 'zh-CN' ? 'guides-zh-CN' : 'guides'
   const sourceDirRel = options.sourceDir ?? `packages/docs-tooling/src/lark/meta/sources/${defaultIdentity}`
@@ -987,11 +1163,12 @@ export async function synthesizeFetchInputs(
 
     if (sharedPreparationPath) {
       const resolvedPrep = resolve(sharedPreparationPath)
-      await assertNoSymlinkedComponents(resolvedPrep, 'Shared preparation file')
       if (prepared) {
-        await mkdir(dirname(resolvedPrep), { recursive: true })
-        await writeFile(resolvedPrep, `${JSON.stringify(prepared.data, null, 2)}\n`, 'utf8')
-        writtenPreparationPath = resolvedPrep
+        writtenPreparationPath = await writeAtomicExternalFile(
+          resolvedPrep,
+          `${JSON.stringify(prepared.data, null, 2)}\n`,
+          'Shared preparation file',
+        )
       } else if (existsSync(resolvedPrep)) {
         const stat = await lstat(resolvedPrep)
         if (stat.isSymbolicLink() || !stat.isFile()) {
@@ -1014,6 +1191,35 @@ export async function synthesizeFetchInputs(
         records: rawRecords,
         routingContext: prepared.context,
       })
+      // Enforce TOC-narrowed targets and publish manuals over raw page.yaml defaults
+      // populated by sharedPageFetch/createSourceSnapshot (P1-6).
+      const pagesByRecordId = new Map(loaded.view.pages.map(page => [page.recordId, page]))
+      if (Array.isArray(built.records)) {
+        for (const rec of built.records as Array<Record<string, unknown>>) {
+          const tocPage =
+            pagesByRecordId.get(String(rec.record_id ?? ''))
+            ?? loaded.view.pagesById.get(String(rec.slug ?? ''))
+          if (!tocPage) continue
+          if ('targets' in rec) {
+            rec.targets = [...tocPage.publishTargets]
+          }
+          rec.publish_targets = [...tocPage.publishTargets]
+          if (rec.cloud_page && typeof rec.cloud_page === 'object') {
+            const cloudMeta = rec.cloud_page as Record<string, unknown>
+            cloudMeta.publish = tocPage.publish.map(entry => ({ manual: entry.manual, path: entry.path }))
+          }
+        }
+      }
+      if (Array.isArray(built.navigation_records)) {
+        for (const navRow of built.navigation_records as Array<Record<string, unknown>>) {
+          if (navRow.placement_type !== 'canonical') continue
+          const tocPage =
+            pagesByRecordId.get(String(navRow.record_id ?? ''))
+            ?? loaded.view.pagesById.get(String(navRow.slug ?? ''))
+          if (!tocPage) continue
+          navRow.targets = [...tocPage.publishTargets]
+        }
+      }
       const liveSharedPages = new Set(
         loaded.view.pages
           .filter(page => !page.hidden && page.owner === 'shared-docs')

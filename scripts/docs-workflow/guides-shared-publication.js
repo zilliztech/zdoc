@@ -11,6 +11,15 @@ const {hashSnapshot} = require('../../packages/docs-tooling/src/lark/sourceCompl
 const {promoteCandidateSnapshot, writeSnapshot} = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
 
 const GUIDES_OUTPUT_PATTERN = outputPathPattern('guides')
+const SHA40_RE = /^[0-9a-f]{40}$/u
+const SHA256_RE = /^[0-9a-f]{64}$/u
+
+function requireSha40(value, flagName) {
+  if (typeof value !== 'string' || !SHA40_RE.test(value)) {
+    throw new Error(`${flagName} must be a 40-character lowercase hexadecimal Git SHA`)
+  }
+  return value
+}
 
 function sha256(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex')
@@ -65,10 +74,12 @@ function writeStagedFile(workspace, stagedRelPath, bytes, label) {
 }
 
 function stageSharedOutputs({workspace, bundleRoot = path.join(workspace, ROOT), masterSha = null, devBaselineSha = null, loadBundleImpl = loadBundle}) {
+  const verifiedMasterSha = requireSha40(masterSha, '--master-sha')
+  const verifiedDevBaselineSha = requireSha40(devBaselineSha, '--dev-baseline-sha')
   if (!fs.existsSync(bundleRoot)) return {staged: [], removed: []}
   const handoff = loadBundleImpl(bundleRoot, {
-    ...(masterSha ? {masterSha} : {}),
-    ...(devBaselineSha ? {devBaselineSha} : {}),
+    masterSha: verifiedMasterSha,
+    devBaselineSha: verifiedDevBaselineSha,
   })
   const staged = []
   const removed = []
@@ -77,7 +88,10 @@ function stageSharedOutputs({workspace, bundleRoot = path.join(workspace, ROOT),
     const stagedRel = stagedPathForSharedOutput(output.path)
     const bytes = handoff.files.get(output.file)
     if (!bytes) throw new Error(`Missing bundled ${label} file: ${output.file}`)
-    if (output.sha256 && sha256(bytes) !== output.sha256) {
+    if (typeof output.sha256 !== 'string' || !SHA256_RE.test(output.sha256)) {
+      throw new Error(`Missing or invalid bundled ${label} sha256 digest: ${output.path}`)
+    }
+    if (sha256(bytes) !== output.sha256) {
       throw new Error(`Bundled ${label} digest mismatch: ${output.path}`)
     }
     writeStagedFile(workspace, stagedRel, bytes, label)
@@ -135,11 +149,13 @@ function main(argv) {
     return
   }
   if (operation === 'stage') {
+    const verifiedMasterSha = requireSha40(args['master-sha'], '--master-sha')
+    const verifiedDevBaselineSha = requireSha40(args['dev-baseline-sha'], '--dev-baseline-sha')
     return stageSharedOutputs({
       workspace,
       bundleRoot,
-      masterSha: args['master-sha'] || null,
-      devBaselineSha: args['dev-baseline-sha'] || null,
+      masterSha: verifiedMasterSha,
+      devBaselineSha: verifiedDevBaselineSha,
     })
   }
   if (!fs.existsSync(bundleRoot)) return

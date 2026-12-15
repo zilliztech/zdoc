@@ -212,7 +212,16 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
         (item.type === 'doc' && item.id === id && !String(item.key || '').startsWith('ref:')) ||
         (item.type === 'category' && item.link?.type === 'doc' && item.link.id === id)
       )
-      if (matches.length !== 1) errors.push(`canonical ${record.record_id} missing navigation or duplicated: ${id}`)
+      const isPairedCategoryChannelSwap =
+        isGitToc &&
+        matches.length === 2 &&
+        matches.every(item => item.type === 'category' && item.customProps?.navOnly === true) &&
+        new Set(matches.map(item => item.customProps?.channel)).size === 2 &&
+        matches.some(item => item.customProps?.channel === 'retire-in-next') &&
+        matches.some(item => item.customProps?.channel === 'next')
+      if (matches.length !== 1 && !isPairedCategoryChannelSwap) {
+        errors.push(`canonical ${record.record_id} missing navigation or duplicated: ${id}`)
+      }
       continue
     }
     const key = `${record.placement_type === 'section' ? 'category' : record.placement_type}:${navPath}`

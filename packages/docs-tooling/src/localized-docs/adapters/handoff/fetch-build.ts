@@ -77,6 +77,7 @@ export interface BuildLocalizedFetchPageInput {
   /** Optional reference-only Feishu Base record ID; never used as primary key. */
   referenceRecordId?: string | null
   outputExtension?: '.md' | '.mdx'
+  allowedManuals?: readonly ManualId[]
   promote?: LocalizedPromoteOption | null
 }
 
@@ -493,19 +494,43 @@ export async function buildLocalizedFetchPage(
     const hasPublish = Boolean(extracted.pageConfig.publish?.length)
     const defaultManual: ManualId = extracted.pageConfig.en_source?.manual ?? 'guides'
     const defaultOutputPath = resolveLocalizedOutputPath(defaultManual, normalizedUrl, input.outputExtension ?? '.md')
-    const targets: { manual: ManualId; outputPath: string; slug: string }[] = hasPublish
+    const allowedManualSet = Array.isArray(input.allowedManuals) && input.allowedManuals.length > 0
+      ? new Set<ManualId>(input.allowedManuals)
+      : null
+    const rawTargets: { manual: ManualId; outputPath: string; slug: string }[] = hasPublish
       ? extracted.pageConfig.publish!.map(target => ({
           manual: target.manual,
           outputPath: resolveLocalizedOutputPath(target.manual, target.path, input.outputExtension ?? '.md'),
           slug: navigation.slug ?? `/${target.path.split('/').at(-1) ?? input.page}`,
         }))
-      : [
-          {
-            manual: defaultManual,
-            outputPath: defaultOutputPath,
+      : allowedManualSet
+        ? [...allowedManualSet].map(manual => ({
+            manual,
+            outputPath: resolveLocalizedOutputPath(manual, normalizedUrl, input.outputExtension ?? '.md'),
             slug: navigation.slug ?? `/${slugSegment}`,
-          },
-        ]
+          }))
+        : [
+            {
+              manual: defaultManual,
+              outputPath: defaultOutputPath,
+              slug: navigation.slug ?? `/${slugSegment}`,
+            },
+          ]
+    const targets = allowedManualSet
+      ? rawTargets.filter(target => allowedManualSet.has(target.manual))
+      : rawTargets
+    if (targets.length === 0) {
+      const message = `Localized page "${input.page}" has no publish target matching allowed manuals (${[...(allowedManualSet ?? [])].join(', ')})`
+      return {
+        ok: false,
+        code: 'OWNERSHIP_TARGET_EMPTY',
+        message,
+        page: input.page,
+        pageUrl: normalizedUrl,
+        errors: [{ code: 'OWNERSHIP_TARGET_EMPTY', message, page: input.page }],
+      }
+    }
+    const emitOutputsArray = hasPublish || targets.length > 1
 
     const compiledOutputs: {
       manual: ManualId
@@ -596,7 +621,7 @@ export async function buildLocalizedFetchPage(
         path: primary.outputPath,
         sha256: primary.sha256,
       },
-      ...(hasPublish
+      ...(emitOutputsArray
         ? {
             outputs: compiledOutputs.map(item => ({
               manual: item.manual,
@@ -626,7 +651,7 @@ export async function buildLocalizedFetchPage(
       outputPath: primary.outputPath,
       mdx: primary.mdx,
       outputSha256: primary.sha256,
-      ...(hasPublish
+      ...(emitOutputsArray
         ? {
             outputs: compiledOutputs.map(item => ({
               manual: item.manual,

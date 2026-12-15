@@ -4456,13 +4456,18 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
   const cases = [
     [
       'fetch-docs.yml',
+      objectMutation(w => { w.on.workflow_dispatch.inputs.guides_toc_source.default = 'feishu' }),
+      'guides_toc_source dispatch input must default to default',
+    ],
+    [
+      'fetch-docs.yml',
       objectMutation(w => { w.on.workflow_dispatch.inputs.guides_toc_source.default = 'git' }),
-      'guides_toc_source must default to feishu',
+      'guides_toc_source dispatch input must default to default',
     ],
     [
       'fetch-docs.yml',
       objectMutation(w => { delete w.jobs.produce_zh_guides.with.guides_toc_source }),
-      'guides_toc_source must default to feishu',
+      'guides_toc_source dispatch input must default to default',
     ],
     [
       '_fetch-guides-sources.yml',
@@ -4501,7 +4506,15 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
         const step = w.jobs.assemble.steps.find(item => item.name === 'Generate combined Guides sidebars offline')
         delete step.env.GUIDES_TOC_SOURCE
       }),
-      'Guides assembly must pass GUIDES_TOC_SOURCE via env',
+      'Guides assembly must pass GUIDES_TOC_SOURCE plus baseline/staged roots via env',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => {
+        const step = w.jobs.assemble.steps.find(item => item.name === 'Generate combined Guides sidebars offline')
+        delete step.env.DOCS_TOOLING_STAGED_ROOT
+      }),
+      'Guides assembly must pass GUIDES_TOC_SOURCE plus baseline/staged roots via env',
     ],
     [
       '_assemble-guides.yml',
@@ -4509,7 +4522,7 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
         const step = w.jobs.assemble.steps.find(item => item.id === 'stage_shared_guides')
         step.if = "${{ inputs.site == 'en' && inputs.guides_toc_source == 'git' }}"
       }),
-      'Git TOC shared English staging must stay unconditional in the observe-only interval',
+      'Git TOC shared English staging must precede sidebar generation',
     ],
     [
       '_assemble-guides.yml',
@@ -4518,6 +4531,11 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
         delete step.env.GUIDES_TOC_SOURCE
       }),
       'Git TOC English releases sidebar provenance tracking must precede validation',
+    ],
+    [
+      '_assemble-guides.yml',
+      s => s.replace('--releases-sidebar "$releases"', ''),
+      'finalize must compare optional releases.sidebar.js on reuse',
     ],
   ]
   try {

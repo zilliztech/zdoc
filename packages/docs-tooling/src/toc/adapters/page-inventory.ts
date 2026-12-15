@@ -19,11 +19,13 @@ export interface LoadTocPageInventoryOptions {
   site: TocSite
   repositoryRoot?: string
   devRoot?: string
+  stagedRoot?: string
   snapshotRecords?: readonly DevSnapshotRecord[]
 }
 
 interface ParsedFrontmatter {
   title?: string
+  sidebarLabel?: string
   slug?: string
   token?: string
   channel?: string
@@ -44,6 +46,9 @@ export function extractMarkdownTitleAndMeta(markdown: string): ParsedFrontmatter
       const record = parsed.document.value as Record<string, unknown>
       if (typeof record.title === 'string' && record.title.trim()) {
         result.title = stripSiteTitleSuffix(record.title)
+      }
+      if (typeof record.sidebar_label === 'string' && record.sidebar_label.trim()) {
+        result.sidebarLabel = record.sidebar_label.trim()
       }
       if (typeof record.slug === 'string' && record.slug.trim()) {
         result.slug = record.slug.trim().replace(/^\/+/, '')
@@ -160,24 +165,18 @@ interface DevScannedPage {
   pageId: string
   publish: Map<TocManual, string>
   title?: string
+  sidebarLabel?: string
   token?: string
   hasNextChannel: boolean
   anchorsByManual: Map<TocManual, ReadonlySet<string>>
 }
 
-async function scanDevContentTree(
-  devRoot: string,
-  site: TocSite,
-  providedSnapshotRecords?: readonly DevSnapshotRecord[],
+async function scanMarkdownManualDirs(
+  manuals: ReadonlyArray<{ manual: TocManual; baseDir: string }>,
 ): Promise<Map<string, DevScannedPage>> {
   const scanned = new Map<string, DevScannedPage>()
-  const manuals: Array<{ manual: TocManual; subdir: string }> = [
-    { manual: 'guides', subdir: join('content', site, 'guides') },
-    { manual: 'guides-byoc', subdir: join('content', site, 'byoc') },
-  ]
 
-  for (const { manual, subdir } of manuals) {
-    const baseDir = join(resolve(devRoot), subdir)
+  for (const { manual, baseDir } of manuals) {
     if (!existsSync(baseDir)) continue
     const baseStat = await lstat(baseDir)
     if (baseStat.isSymbolicLink() || !baseStat.isDirectory()) continue
@@ -214,6 +213,7 @@ async function scanDevContentTree(
         }
         existing.publish.set(manual, publishPath)
         if (!existing.title && meta.title) existing.title = meta.title
+        if (!existing.sidebarLabel && meta.sidebarLabel) existing.sidebarLabel = meta.sidebarLabel
         if (!existing.token && meta.token) existing.token = meta.token
         if (hasNext) existing.hasNextChannel = true
         existing.anchorsByManual.set(manual, anchors)
@@ -222,6 +222,31 @@ async function scanDevContentTree(
 
     await walk(baseDir, '')
   }
+
+  return scanned
+}
+
+async function scanStagedContentTree(
+  stagedRoot: string,
+  site: TocSite,
+): Promise<Map<string, DevScannedPage>> {
+  const root = resolve(stagedRoot)
+  return scanMarkdownManualDirs([
+    { manual: 'guides', baseDir: join(root, site, 'guides', 'content', site, 'guides') },
+    { manual: 'guides-byoc', baseDir: join(root, site, 'guides-byoc', 'content', site, 'byoc') },
+  ])
+}
+
+async function scanDevContentTree(
+  devRoot: string,
+  site: TocSite,
+  providedSnapshotRecords?: readonly DevSnapshotRecord[],
+): Promise<Map<string, DevScannedPage>> {
+  const resolvedDevRoot = resolve(devRoot)
+  const scanned = await scanMarkdownManualDirs([
+    { manual: 'guides', baseDir: join(resolvedDevRoot, 'content', site, 'guides') },
+    { manual: 'guides-byoc', baseDir: join(resolvedDevRoot, 'content', site, 'byoc') },
+  ])
 
   // Enrich with snapshot records for any pages not present as rendered markdown in devRoot
   const snapshotRecords = providedSnapshotRecords ?? (await loadDevSnapshotRecords(devRoot, site))
@@ -268,10 +293,13 @@ async function scanDevContentTree(
 export async function loadTocPageInventory(
   options: LoadTocPageInventoryOptions,
 ): Promise<TocPageInventory> {
-  const { site, repositoryRoot, devRoot, snapshotRecords } = options
+  const { site, repositoryRoot, devRoot, stagedRoot, snapshotRecords } = options
   const pages = new Map<string, TocPageMetadata>()
   const devPages = devRoot
     ? await scanDevContentTree(devRoot, site, snapshotRecords)
+    : new Map<string, DevScannedPage>()
+  const stagedPages = stagedRoot
+    ? await scanStagedContentTree(stagedRoot, site)
     : new Map<string, DevScannedPage>()
 
   if (repositoryRoot) {
@@ -283,10 +311,14 @@ export async function loadTocPageInventory(
 
       for (const [pageId, entry] of sharedMap) {
         const dev = devPages.get(pageId)
-        const title = entry.info.title ?? dev?.title
+        const staged = stagedPages.get(pageId)
+        const title = entry.info.title ?? staged?.title ?? dev?.title ?? staged?.sidebarLabel ?? dev?.sidebarLabel
         const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
         for (const pub of entry.info.publish) {
-          anchorsByManual.set(pub.manual, dev?.anchorsByManual.get(pub.manual) ?? null)
+          anchorsByManual.set(
+            pub.manual,
+            staged?.anchorsByManual.get(pub.manual) ?? dev?.anchorsByManual.get(pub.manual) ?? null,
+          )
         }
         pages.set(pageId, {
           pageId,
@@ -294,21 +326,25 @@ export async function loadTocPageInventory(
           publish: entry.info.publish,
           ...(title !== undefined ? { title, defaultLabel: title } : {}),
           ...(entry.info.unlisted ? { unlisted: true } : {}),
-          hasNextChannel: dev?.hasNextChannel ?? false,
-          ...(dev?.token ? { token: dev.token } : {}),
+          hasNextChannel: staged?.hasNextChannel ?? dev?.hasNextChannel ?? false,
+          ...(staged?.token ?? dev?.token ? { token: staged?.token ?? dev?.token } : {}),
           anchorsByManual,
         })
       }
 
       for (const [pageId, entry] of cloudMap) {
         const dev = devPages.get(pageId)
+        const staged = stagedPages.get(pageId)
         const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMeta(entry.sourceMd) : {}
-        const title = entry.info.title ?? mdMeta.title ?? dev?.title
+        const title = entry.info.title ?? mdMeta.title ?? staged?.title ?? dev?.title ?? staged?.sidebarLabel ?? dev?.sidebarLabel
         const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
-        const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
+        const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (staged?.hasNextChannel ?? dev?.hasNextChannel ?? false)
         const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
         for (const pub of entry.info.publish) {
-          anchorsByManual.set(pub.manual, sourceAnchors ?? dev?.anchorsByManual.get(pub.manual) ?? null)
+          anchorsByManual.set(
+            pub.manual,
+            sourceAnchors ?? staged?.anchorsByManual.get(pub.manual) ?? dev?.anchorsByManual.get(pub.manual) ?? null,
+          )
         }
 
         const existing = pages.get(pageId)
@@ -325,7 +361,7 @@ export async function loadTocPageInventory(
           ...(title !== undefined ? { title, defaultLabel: title } : {}),
           ...(entry.info.unlisted ? { unlisted: true } : {}),
           hasNextChannel: hasNext,
-          ...(dev?.token ? { token: dev.token } : {}),
+          ...(staged?.token ?? dev?.token ? { token: staged?.token ?? dev?.token } : {}),
           anchorsByManual,
         })
       }
@@ -346,27 +382,33 @@ export async function loadTocPageInventory(
 
       for (const [pageId, entry] of localizedMap) {
         const dev = devPages.get(pageId)
+        const staged = stagedPages.get(pageId)
         const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMeta(entry.sourceMd) : {}
-        const title = entry.info.title ?? mdMeta.title ?? dev?.title
+        const title = entry.info.title ?? mdMeta.title ?? staged?.title ?? dev?.title ?? staged?.sidebarLabel ?? dev?.sidebarLabel
         const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
-        const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
+        const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (staged?.hasNextChannel ?? dev?.hasNextChannel ?? false)
 
         let publish: TocPagePublishEntry[] = entry.info.publish
         if (!entry.info.hasExplicitPublish) {
-          if (dev && dev.publish.size > 0) {
+          if (staged && staged.publish.size > 0) {
+            publish = [...staged.publish.entries()].map(([manual, path]) => ({ manual, path }))
+          } else if (dev && dev.publish.size > 0) {
             publish = [...dev.publish.entries()].map(([manual, path]) => ({ manual, path }))
           } else if (entry.info.enSource?.shared_page && enShared.has(entry.info.enSource.shared_page)) {
             publish = enShared.get(entry.info.enSource.shared_page)!.info.publish
           } else if (entry.info.enSource?.cloud_page && enCloud.has(entry.info.enSource.cloud_page)) {
             publish = enCloud.get(entry.info.enSource.cloud_page)!.info.publish
           } else {
-            publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: pageId }]
+            publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: `tutorials/${pageId}` }]
           }
         }
 
         const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
         for (const pub of publish) {
-          anchorsByManual.set(pub.manual, sourceAnchors ?? dev?.anchorsByManual.get(pub.manual) ?? null)
+          anchorsByManual.set(
+            pub.manual,
+            sourceAnchors ?? staged?.anchorsByManual.get(pub.manual) ?? dev?.anchorsByManual.get(pub.manual) ?? null,
+          )
         }
 
         pages.set(pageId, {
@@ -376,34 +418,37 @@ export async function loadTocPageInventory(
           ...(title !== undefined ? { title, defaultLabel: title } : {}),
           ...(entry.info.unlisted ? { unlisted: true } : {}),
           hasNextChannel: hasNext,
-          ...(dev?.token ? { token: dev.token } : {}),
+          ...(staged?.token ?? dev?.token ? { token: staged?.token ?? dev?.token } : {}),
           anchorsByManual,
         })
       }
     }
   }
 
-  // Add remaining unmigrated Feishu pages from devRoot as `dev-fallback`
-  for (const [pageId, dev] of devPages) {
-    if (pages.has(pageId)) continue
-    if (dev.publish.size === 0) continue
-    const publish: TocPagePublishEntry[] = [...dev.publish.entries()].map(([manual, path]) => ({
-      manual,
-      path,
-    }))
-    const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
-    for (const [manual, anchors] of dev.anchorsByManual) {
-      anchorsByManual.set(manual, anchors)
+  // Add remaining pages from stagedRoot (when repositoryRoot was not provided) and devRoot as `dev-fallback`
+  for (const sourceMap of [stagedPages, devPages]) {
+    for (const [pageId, scannedPage] of sourceMap) {
+      if (pages.has(pageId)) continue
+      if (scannedPage.publish.size === 0) continue
+      const publish: TocPagePublishEntry[] = [...scannedPage.publish.entries()].map(([manual, path]) => ({
+        manual,
+        path,
+      }))
+      const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
+      for (const [manual, anchors] of scannedPage.anchorsByManual) {
+        anchorsByManual.set(manual, anchors)
+      }
+      const title = scannedPage.title ?? scannedPage.sidebarLabel
+      pages.set(pageId, {
+        pageId,
+        owner: 'dev-fallback',
+        publish,
+        ...(title !== undefined ? { title, defaultLabel: title } : {}),
+        hasNextChannel: scannedPage.hasNextChannel,
+        ...(scannedPage.token ? { token: scannedPage.token } : {}),
+        anchorsByManual,
+      })
     }
-    pages.set(pageId, {
-      pageId,
-      owner: 'dev-fallback',
-      publish,
-      ...(dev.title !== undefined ? { title: dev.title, defaultLabel: dev.title } : {}),
-      hasNextChannel: dev.hasNextChannel,
-      ...(dev.token ? { token: dev.token } : {}),
-      anchorsByManual,
-    })
   }
 
   return { site, pages }

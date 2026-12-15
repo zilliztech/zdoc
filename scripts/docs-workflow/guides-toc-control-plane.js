@@ -14,6 +14,7 @@ const ALLOWED_FLAGS = new Set([
   'workspace',
   'baseline',
   'dev-root',
+  'staged-root',
   'master-sha',
   'dev-baseline-sha',
   'toc-root',
@@ -69,6 +70,7 @@ async function main(argv = process.argv.slice(2), env = process.env) {
       workspace,
       ...(args['toc-root'] ? { tocRoot: path.resolve(args['toc-root']) } : {}),
       ...(args['dev-root'] ? { devRoot: path.resolve(args['dev-root']) } : {}),
+      ...(args['staged-root'] ? { stagedRoot: path.resolve(args['staged-root']) } : {}),
       ...(args.baseline ? { baselineRoot: path.resolve(args.baseline) } : {}),
     })
     const summary = {

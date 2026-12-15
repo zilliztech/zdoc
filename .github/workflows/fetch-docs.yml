@@ -40,10 +40,10 @@ on:
         type: boolean
         default: false
       guides_toc_source:
-        description: "Guides control plane source: feishu (default) or git (Git-native TOC)"
+        description: "Guides control plane source: default (defers to vars.GUIDES_TOC_SOURCE or feishu), feishu, or git (Git-native TOC)"
         type: choice
-        options: [feishu, git]
-        default: feishu
+        options: [default, feishu, git]
+        default: default
   schedule:
     - cron: "0 2,10,18 * * *"
 
@@ -141,6 +141,9 @@ jobs:
           [[ "$tooling_sha" =~ ^[0-9a-f]{40}$ && "$source_sha" =~ ^[0-9a-f]{40}$ && "$initial_target_sha" =~ ^[0-9a-f]{40}$ ]]
           case "$SELECTED_GROUP" in all|guides|python|java|node|go|cli|rest|cpp|rust|terraform|*,*) ;; *) exit 2 ;; esac
           case "$MEDIA_UPLOAD_MODE" in write|skip) ;; *) exit 2 ;; esac
+          if [[ "$GUIDES_TOC_SOURCE_INPUT" == "default" ]]; then
+            GUIDES_TOC_SOURCE_INPUT=""
+          fi
           guides_toc_source="${GUIDES_TOC_SOURCE_INPUT:-${GUIDES_TOC_SOURCE_VAR:-feishu}}"
           case "$guides_toc_source" in feishu|git) ;; *) echo "Invalid guides_toc_source: $guides_toc_source" >&2; exit 2 ;; esac
           if [[ "$MEDIA_UPLOAD_MODE" == skip ]]; then

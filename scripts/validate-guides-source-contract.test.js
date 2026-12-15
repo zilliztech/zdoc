@@ -578,3 +578,117 @@ test('git-toc snapshots include optional releases.sidebar.js for SaaS and tolera
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('git-toc source contract accepts paired category-index retire-in-next + next channel swap while rejecting true duplicates (P2-4)', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-source-contract-paired-cat-'))
+  try {
+    const outputDir = path.join(root, 'content/en/guides/tutorials')
+    fs.mkdirSync(path.join(outputDir, 'management'), { recursive: true })
+    fs.writeFileSync(
+      path.join(outputDir, 'management/overview.md'),
+      '---\ntitle: Overview\nslug: /overview\ntoken: cloud-overview\n---\n# Overview\n',
+    )
+
+    const snapshot = {
+      schema_version: 3,
+      manual: 'guides',
+      control_plane_source: 'git-toc',
+      build_env: 'uat',
+      records: [{
+        record_id: 'toc000000000000000000000099',
+        table_id: 'toctbl000000000000000099',
+        table_name: 'Manage',
+        placement_type: 'canonical',
+        title: 'Overview',
+        slug: 'overview',
+        doc_token: null,
+        source_file: null,
+        publish_targets: ['zilliz.saas'],
+        publish_status: 'Published',
+        source_kind: 'cloud-page',
+        cloud_page: {
+          group: 'guides',
+          page: 'overview',
+          page_url: 'tutorials/management/overview',
+          record: 'generated/en/manifests/cloud-pages/guides/overview.json',
+          publish: [{ manual: 'guides', path: 'tutorials/management/overview' }],
+        },
+      }],
+      navigation_records: [{
+        record_id: 'toc000000000000000000000099',
+        table_id: 'toctbl000000000000000099',
+        table_name: 'Manage',
+        placement_type: 'canonical',
+        parent_record_ids: [],
+        order: 1,
+        title: 'Overview',
+        slug: 'overview',
+        targets: ['zilliz.saas'],
+        progress: 'Published',
+        doc_token: null,
+      }],
+    }
+
+    const pairedSidebar = [
+      {
+        type: 'category',
+        label: 'Old Group',
+        key: 'category:tutorials/management/old-group',
+        link: { type: 'doc', id: 'tutorials/management/overview' },
+        customProps: { channel: 'retire-in-next', navOnly: true },
+        items: [],
+      },
+      {
+        type: 'category',
+        label: 'New Group',
+        key: 'category:tutorials/management/new-group',
+        link: { type: 'doc', id: 'tutorials/management/overview' },
+        customProps: { channel: 'next', navOnly: true },
+        items: [],
+      },
+    ]
+
+    assert.equal(
+      validateGuidesSourceContract({
+        snapshot,
+        site: 'en',
+        target: 'zilliz.saas',
+        outputDir,
+        idPrefix: 'tutorials',
+        sidebar: pairedSidebar,
+      }).checkedRecords,
+      1,
+    )
+
+    // Genuine duplicate (same channel, non-paired) must still fail!
+    const duplicateSidebar = [
+      {
+        type: 'category',
+        label: 'Dup A',
+        key: 'category:tutorials/management/dup-a',
+        link: { type: 'doc', id: 'tutorials/management/overview' },
+        items: [],
+      },
+      {
+        type: 'category',
+        label: 'Dup B',
+        key: 'category:tutorials/management/dup-b',
+        link: { type: 'doc', id: 'tutorials/management/overview' },
+        items: [],
+      },
+    ]
+    assert.throws(
+      () => validateGuidesSourceContract({
+        snapshot,
+        site: 'en',
+        target: 'zilliz.saas',
+        outputDir,
+        idPrefix: 'tutorials',
+        sidebar: duplicateSidebar,
+      }),
+      /missing navigation or duplicated/,
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

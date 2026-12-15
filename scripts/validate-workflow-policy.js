@@ -2498,17 +2498,21 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         errors.push(`${file}: guides_toc_source input must default to feishu`)
       }
       if (generatorStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
+          generatorStep?.env?.DOCS_TOOLING_BASELINE_ROOT !== '${{ runner.temp }}/baseline' ||
+          generatorStep?.env?.DOCS_TOOLING_STAGED_ROOT !== 'tmp/docs-tooling' ||
           validationStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
           finalizeStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}') {
-        errors.push(`${file}: Guides assembly must pass GUIDES_TOC_SOURCE via env to sidebar generation, validation, and identity finalization`)
+        errors.push(`${file}: Guides assembly must pass GUIDES_TOC_SOURCE plus baseline/staged roots via env to sidebar generation, and GUIDES_TOC_SOURCE to validation and identity finalization`)
       }
       const stageSharedIndex = stepIndex('Stage shared English Guides outputs for publication')
       const cloudStageIndex = stepIndex('Stage cloud English Guides outputs for publication')
       const stageSharedStep = steps[stageSharedIndex]
       const stageSharedRun = String(stageSharedStep?.run || '')
       if (stageSharedIndex < 0 ||
-          stageSharedIndex <= generateIndex ||
+          stageSharedIndex <= decisionIndex ||
           stageSharedIndex >= cloudStageIndex ||
+          cloudStageIndex >= localizedStageIndex ||
+          localizedStageIndex >= generateIndex ||
           stageSharedStep?.if !== undefined ||
           stageSharedStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
           stageSharedStep?.env?.TOC_MASTER_SHA !== '${{ inputs.master_sha }}' ||
@@ -2516,7 +2520,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           /\$\{\{/.test(stageSharedRun) ||
           !/\$ZDOC_SITE" == "en" && "\$GUIDES_TOC_SOURCE" == "git"/.test(stageSharedRun) ||
           !/guides-shared-publication\.js[\s\S]*--operation stage/.test(stageSharedRun)) {
-        errors.push(`${file}: Git TOC shared English staging must stay unconditional in the observe-only interval, isolate inputs in env, guard on en+git, and invoke guides-shared-publication --operation stage`)
+        errors.push(`${file}: Git TOC shared English staging must precede sidebar generation in the observe-only interval, isolate inputs in env, guard on en+git, and invoke guides-shared-publication --operation stage`)
+      }
+      if (!/releases=generated\/\$\{\{ inputs\.site \}\}\/sidebars\/releases\.sidebar\.js[\s\S]*--releases-sidebar "\$releases"[\s\S]*cmp -s[^\n]*\$releases[\s\S]*write-descriptor[\s\S]*releases_args[\s\S]*verify-descriptor[\s\S]*releases_args/.test(finalizeStep?.run || '')) {
+        errors.push(`${file}: finalize must compare optional releases.sidebar.js on reuse and pass --releases-sidebar when present`)
       }
       const trackReleasesIndex = stepIndex('Track newly emitted English releases sidebar for build provenance')
       const trackReleasesStep = steps[trackReleasesIndex]
@@ -2597,15 +2604,16 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       )
       if (!dispatchTocInput ||
           dispatchTocInput.type !== 'choice' ||
-          dispatchTocInput.default !== 'feishu' ||
-          JSON.stringify(dispatchTocInput.options) !== JSON.stringify(['feishu', 'git']) ||
+          dispatchTocInput.default !== 'default' ||
+          JSON.stringify(dispatchTocInput.options) !== JSON.stringify(['default', 'feishu', 'git']) ||
           workflow.jobs?.prepare?.outputs?.guides_toc_source !== '${{ steps.refs.outputs.guides_toc_source }}' ||
           prepareRefsStep?.env?.GUIDES_TOC_SOURCE_INPUT !== "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.guides_toc_source || '' }}" ||
           prepareRefsStep?.env?.GUIDES_TOC_SOURCE_VAR !== "${{ vars.GUIDES_TOC_SOURCE || '' }}" ||
+          !/if \[\[ "\$GUIDES_TOC_SOURCE_INPUT" == "default" \]\]; then[\s\S]*GUIDES_TOC_SOURCE_INPUT=""/.test(prepareRefsStep?.run || '') ||
           !/guides_toc_source="\$\{GUIDES_TOC_SOURCE_INPUT:-\$\{GUIDES_TOC_SOURCE_VAR:-feishu\}\}"/.test(prepareRefsStep?.run || '') ||
           !/case "\$guides_toc_source" in feishu\|git\)/.test(prepareRefsStep?.run || '') ||
           missingGuidesTocPlumbing) {
-        errors.push(`${file}: guides_toc_source must default to feishu, validate feishu|git in prepare, and plumb symmetrically into en/zh-CN Guides source and assembly jobs`)
+        errors.push(`${file}: guides_toc_source dispatch input must default to default (deferring to vars.GUIDES_TOC_SOURCE or feishu), validate feishu|git in prepare, and plumb symmetrically into en/zh-CN Guides source and assembly jobs`)
       }
     }
 

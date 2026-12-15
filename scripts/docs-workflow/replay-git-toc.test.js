@@ -356,40 +356,50 @@ async function runFullPureGitSiteRound({ fx, site, runId, workspaceName }) {
       },
     )
 
-    // 5. Generate combined sidebars offline using GUIDES_TOC_SOURCE=git (0 Lark calls)
-    generateGuidesSidebars({
-      workspace,
-      site,
-      mediaManifest: mediaManifestRel,
-      baselineRoot: fx.devRoot,
-      env: cleanLarkEnv({
-        ZDOC_SITE: site,
-        GUIDES_TOC_SOURCE: 'git',
-        DOCS_TOOLING_SHARED_MASTER_SHA: fx.masterCommit,
-        DOCS_TOOLING_SHARED_DEV_SHA: fx.devCommit,
-      }),
-    })
-
-    // 6. Stage shared, cloud, and localized outputs into canonical publication stage
+    // 5. Stage shared, cloud, and localized outputs BEFORE sidebar generation (matches _assemble-guides.yml P0-2 order)
     let sharedStaged = null
+    let cloudStaged = null
+    let localizedStaged = null
     if (site === 'en') {
       sharedStaged = stageSharedOutputs({
         workspace,
         masterSha: fx.masterCommit,
         devBaselineSha: fx.devCommit,
       })
-      cloudSources.stageCloudOutputs({
+      cloudStaged = cloudSources.stageCloudOutputs({
         workspace,
         masterSha: fx.masterCommit,
         devBaselineSha: fx.devCommit,
       })
     } else {
-      localizedSources.stageLocalizedOutputs({
+      localizedStaged = localizedSources.stageLocalizedOutputs({
         workspace,
         masterSha: fx.masterCommit,
         devBaselineSha: fx.devCommit,
       })
     }
+
+    // 6. Generate combined sidebars offline via the ACTUAL generate-guides-sidebars.js CLI entrypoint (P0-2)
+    const sidebarCli = spawnSync(
+      process.execPath,
+      [
+        path.join(repoRoot, 'scripts/docs-workflow/generate-guides-sidebars.js'),
+        '--media-manifest', mediaManifestRel,
+      ],
+      {
+        cwd: workspace,
+        env: cleanLarkEnv({
+          ZDOC_SITE: site,
+          GUIDES_TOC_SOURCE: 'git',
+          DOCS_TOOLING_BASELINE_ROOT: fx.devRoot,
+          DOCS_TOOLING_STAGED_ROOT: 'tmp/docs-tooling',
+          DOCS_TOOLING_SHARED_MASTER_SHA: fx.masterCommit,
+          DOCS_TOOLING_SHARED_DEV_SHA: fx.devCommit,
+        }),
+        encoding: 'utf8',
+      },
+    )
+    assert.equal(sidebarCli.status, 0, `generate-guides-sidebars CLI failed: ${sidebarCli.stderr}\n${sidebarCli.stdout}`)
 
     // 7. Validate and publish assembled stage through docs-tooling
     const zhValidatorDep = site === 'zh-CN'
@@ -479,6 +489,8 @@ async function runFullPureGitSiteRound({ fx, site, runId, workspaceName }) {
       cloudBundle,
       localizedBundle,
       sharedStaged,
+      cloudStaged,
+      localizedStaged,
       snapshotPath,
       validationSnapshotPath,
       planPath,
@@ -526,6 +538,7 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
         'pages:',
         '  - shared-intro',
         '  - cloud-guide',
+        '  - { page: narrowed-cloud, targets: [saas] }',
         '  - { label: Release notes, link: /docs/changelogs, key: link:tutorials/get-started/release-notes }',
         '',
       ].join('\n'),
@@ -569,6 +582,17 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
         '',
       ].join('\n'),
       'cloud-docs/guides/pages/cloud-guide/source.md': '---\ntitle: Cloud Guide\nsummary: Pure Git cloud guide.\n---\n# Cloud Guide\n\nPure Git authored cloud content.\n',
+      // Dual-manual cloud-docs page narrowed by TOC targets: [saas] (P1-6)
+      'cloud-docs/guides/pages/narrowed-cloud/page.yaml': [
+        'schema_version: 1',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/get-started/narrowed-cloud',
+        '  - manual: guides-byoc',
+        '    path: tutorials/get-started/narrowed-cloud',
+        '',
+      ].join('\n'),
+      'cloud-docs/guides/pages/narrowed-cloud/source.md': '---\ntitle: Narrowed Cloud\nsummary: Narrowed by TOC to SaaS only.\n---\n# Narrowed Cloud\n\nSaaS only via TOC.\n',
       'cloud-docs/guides/pages/byoc-only-cloud/page.yaml': [
         'schema_version: 1',
         'publish:',
@@ -602,6 +626,7 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
       'toc/zh-CN/guides/get-started.yaml': [
         'pages:',
         '  - quick-start',
+        '  - zh-single-output',
         '  - { label: 版本说明书, link: /docs/changelogs, key: link:tutorials/get-started/release-notes }',
         '',
       ].join('\n'),
@@ -637,6 +662,13 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
         '',
       ].join('\n'),
       'localized-docs/zh-CN/guides/pages/quick-start/source.md': '---\ntitle: 快速开始\nsummary: 中文快速开始。\n---\n# 快速开始\n\n中文内容。\n',
+      // Single-output zh-CN localized-docs page omitting explicit `publish:` (P0-3)
+      'localized-docs/zh-CN/guides/pages/zh-single-output/page.yaml': [
+        'schema_version: 1',
+        'mode: zh_only',
+        '',
+      ].join('\n'),
+      'localized-docs/zh-CN/guides/pages/zh-single-output/source.md': '---\ntitle: 单输出中文页\nsummary: 无显式 publish 数组。\n---\n# 单输出中文页\n\n单输出页面正文。\n',
       'localized-docs/zh-CN/guides/pages/terraform-provider/page.yaml': [
         'schema_version: 1',
         'mode: incremental',
@@ -682,10 +714,13 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
   // --- EN pure-Git assembly ---
   const en = await runFullPureGitSiteRound({ fx, site: 'en', runId: '1001', workspaceName: 'ws-en' })
   assert.equal(en.sharedBundle.outcomes.find(o => o.page === 'shared-intro')?.status, 'success')
-  assert.equal(en.cloudBundle.bundle.outcomes.length, 3)
+  assert.equal(en.cloudBundle.bundle.outcomes.length, 4)
   assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/guides/tutorials/get-started/shared-intro.mdx')))
   assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/byoc/tutorials/get-started/shared-intro.mdx')))
   assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/guides/tutorials/get-started/cloud-guide.md')))
+  // P1-6: narrowed-cloud declared both manuals in page.yaml, but TOC narrowed it to [saas] -> no unreferenced BYOC file!
+  assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/guides/tutorials/get-started/narrowed-cloud.md')))
+  assert.equal(fs.existsSync(path.join(en.workspace, 'content/en/byoc/tutorials/get-started/narrowed-cloud.md')), false)
   assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/byoc/tutorials/management/byoc-only-cloud.md')))
   assert.ok(fs.existsSync(path.join(en.workspace, 'content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md')))
   assert.ok(fs.existsSync(path.join(en.workspace, 'generated/en/sidebars/guides.sidebar.js')))
@@ -696,6 +731,9 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
   const enGuidesRaw = require(path.join(en.workspace, 'generated/en/sidebars/guides.sidebar.js'))
   const enByocRaw = require(path.join(en.workspace, 'generated/en/sidebars/guides-byoc.sidebar.js'))
   const enReleasesRaw = require(path.join(en.workspace, 'generated/en/sidebars/releases.sidebar.js'))
+  // P0-2: shared-intro omitted metadata.title and had no source.md -> CLI sidebar must resolve rendered MDX title, NOT slug!
+  const sharedSidebarEntry = enGuidesRaw[0].items.find(item => item.id === 'tutorials/get-started/shared-intro')
+  assert.equal(sharedSidebarEntry?.label, 'Shared Intro')
   const enRuntime = buildEnglishGuidesSidebars(enGuidesRaw, enReleasesRaw)
   assert.equal(enRuntime.releasesSidebar.length, 1)
   assert.equal(enRuntime.releasesSidebar[0].id, 'tutorials/get-started/release-notes/release-notes-2604')
@@ -717,14 +755,27 @@ test('[TOC-WP3a-1] Full EN and zh-CN pure-Git TOC assembly runs end-to-end with 
 
   // --- zh-CN pure-Git assembly ---
   const zh = await runFullPureGitSiteRound({ fx, site: 'zh-CN', runId: '1002', workspaceName: 'ws-zh' })
-  assert.equal(zh.localizedBundle.bundle.outcomes.length, 4)
+  assert.equal(zh.localizedBundle.bundle.outcomes.length, 5)
   assert.ok(fs.existsSync(path.join(zh.workspace, 'content/zh-CN/guides/tutorials/get-started/quick-start.md')))
+  // P0-3: single-output zh-CN localized-docs page (no explicit `publish:`) was staged & published cleanly!
+  assert.ok(
+    zh.localizedStaged.staged.includes('tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/zh-single-output.md'),
+    `Expected single-output zh-CN page in staged list: ${JSON.stringify(zh.localizedStaged.staged)}`,
+  )
+  assert.ok(fs.existsSync(path.join(zh.workspace, 'content/zh-CN/guides/tutorials/zh-single-output.md')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'content/zh-CN/guides/tutorials/tools/terraform-provider.md')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'content/zh-CN/byoc/tutorials/management/byoc-zh-only.md')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'generated/zh-CN/sidebars/guides.sidebar.js')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'generated/zh-CN/sidebars/guides-byoc.sidebar.js')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'generated/zh-CN/sidebars/releases.sidebar.js')))
   assert.ok(fs.existsSync(path.join(zh.workspace, 'generated/zh-CN/sidebars/tools.sidebar.js')))
+
+  // P2-2: navigation_records localized_page identity stays in sync with records
+  const zhEffective = JSON.parse(fs.readFileSync(zh.validationSnapshotPath, 'utf8'))
+  const zhQuickRec = zhEffective.records.find(r => r.slug === 'quick-start')
+  const zhQuickNav = zhEffective.navigation_records.find(r => r.slug === 'quick-start')
+  assert.ok(zhQuickRec?.localized_page?.inputs_sha256)
+  assert.equal(zhQuickNav?.localized_page?.inputs_sha256, zhQuickRec.localized_page.inputs_sha256)
 
   // Verify zh-CN runtime preserves YAML-declared Tools position (index 1, NOT hardcoded index 4!)
   const zhGuidesRaw = require(path.join(zh.workspace, 'generated/zh-CN/sidebars/guides.sidebar.js'))
@@ -851,6 +902,9 @@ test('[TOC-WP3a-3] Cache identity invalidation on YAML edit & source flip, fail-
   const byocSidebarSha256 = crypto.createHash('sha256').update(
     fs.readFileSync(path.join(round1.workspace, 'generated/en/sidebars/guides-byoc.sidebar.js')),
   ).digest('hex')
+  const releasesSidebarSha256 = crypto.createHash('sha256').update(
+    fs.readFileSync(path.join(round1.workspace, 'generated/en/sidebars/releases.sidebar.js')),
+  ).digest('hex')
   const descriptor = {
     schemaVersion: 1,
     semanticSourceGraphSha256: decision1.semanticSourceGraphSha256,
@@ -858,6 +912,7 @@ test('[TOC-WP3a-3] Cache identity invalidation on YAML edit & source flip, fail-
     generatorFingerprintSha256: decision1.generatorFingerprintSha256,
     saasSidebarSha256,
     byocSidebarSha256,
+    releasesSidebarSha256,
   }
   writeCommittedDescriptor({
     repositoryRoot: round1.workspace,
@@ -901,6 +956,28 @@ test('[TOC-WP3a-3] Cache identity invalidation on YAML edit & source flip, fail-
     site: 'en',
   })
   assert.equal(decisionWarm.mode, 'reuse')
+
+  // P2-1: mutating baseline releases.sidebar.js invalidates git reuse
+  const origReleases = fs.readFileSync(path.join(fx.devRoot, 'generated/en/sidebars/releases.sidebar.js'), 'utf8')
+  fs.writeFileSync(path.join(fx.devRoot, 'generated/en/sidebars/releases.sidebar.js'), `${origReleases}// drift\n`)
+  const decisionReleasesDrift = decideAssembly({
+    repositoryRoot: round1.workspace,
+    baselineRoot: fx.devRoot,
+    candidateSnapshot: effectiveSnapshotObj,
+    incrementalPlan: incrementalPlanObj,
+    baselineDescriptorPath: descriptorRel,
+    baselineSaasSidebarPath: 'generated/en/sidebars/guides.sidebar.js',
+    baselineByocSidebarPath: 'generated/en/sidebars/guides-byoc.sidebar.js',
+    masterSha: fx.masterCommit,
+    devBaselineSha: fx.devCommit,
+    baselineSourceSha: fx.devCommit,
+    tableCount: 0,
+    guidesTocSource: 'git',
+    site: 'en',
+  })
+  assert.equal(decisionReleasesDrift.mode, 'regenerate')
+  assert.ok(decisionReleasesDrift.reasons.includes('releases-sidebar-hash-mismatch'))
+  fs.writeFileSync(path.join(fx.devRoot, 'generated/en/sidebars/releases.sidebar.js'), origReleases)
 
   // Switching git -> feishu invalidates reuse via generatorFingerprintSha256
   const fpGit = generatorFingerprint({ repositoryRoot: round1.workspace, masterSha: fx.masterCommit, guidesTocSource: 'git', site: 'en' })
@@ -1066,4 +1143,115 @@ test('[TOC-WP3a-4] Active shared-page legacy record_id continuity prevents OWNER
     fs.readFileSync(path.join(r2.workspace, 'generated/en/manifests/shared-pages/guides/active.json'), 'utf8'),
   )
   assert.deepEqual(finalActive.pages.map(p => [p.page, p.record]), [['shared-keep', legacyKeepRecordId]])
+})
+
+test('[TOC-WP3a-5] Path moves and manual drops prune superseded cloud-docs and localized-docs outputs under table_count=0 (P1-11 + P1-6)', { timeout }, async t => {
+  const fx = createIsolatedReplayFixture(t, {
+    upstreamFiles: { 'site/en/userGuide/placeholder.md': '# Placeholder\n' },
+    masterFiles: {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+      'toc/en/guides/get-started.yaml': 'pages:\n  - movable-cloud\n',
+      'cloud-docs/guides/pages/movable-cloud/page.yaml': [
+        'schema_version: 1',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/get-started/old-dir/movable-cloud',
+        '  - manual: guides-byoc',
+        '    path: tutorials/get-started/old-dir/movable-cloud',
+        '',
+      ].join('\n'),
+      'cloud-docs/guides/pages/movable-cloud/source.md': '---\ntitle: Movable Cloud\nsummary: Movable.\n---\n# Movable Cloud\n\nBody.\n',
+      'toc/zh-CN/guides/index.yaml': [
+        'sections:',
+        '  - { group: 从这里开始, file: get-started.yaml, key: category:tutorials/get-started }',
+        '  - { group: 工具, file: tools.yaml, key: category:tutorials/tools }',
+        '',
+      ].join('\n'),
+      'toc/zh-CN/guides/get-started.yaml': 'pages:\n  - movable-zh\n',
+      'toc/zh-CN/guides/tools.yaml': 'pages:\n  - zh-tool\n',
+      'localized-docs/zh-CN/guides/pages/movable-zh/page.yaml': [
+        'schema_version: 1',
+        'mode: incremental',
+        'en_source: { manual: guides, cloud_page: movable-cloud }',
+        'sync_policy: independent',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/get-started/old-dir/movable-zh',
+        '  - manual: guides-byoc',
+        '    path: tutorials/get-started/old-dir/movable-zh',
+        '',
+      ].join('\n'),
+      'localized-docs/zh-CN/guides/pages/movable-zh/source.md': '---\ntitle: 可移动中文页\nsummary: 可移动。\n---\n# 可移动中文页\n\n正文。\n',
+      'localized-docs/zh-CN/guides/pages/zh-tool/page.yaml': [
+        'schema_version: 1',
+        'mode: incremental',
+        'en_source: { manual: guides, cloud_page: movable-cloud }',
+        'sync_policy: independent',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/tools/zh-tool',
+        '',
+      ].join('\n'),
+      'localized-docs/zh-CN/guides/pages/zh-tool/source.md': '---\ntitle: 工具页\nsummary: 工具。\n---\n# 工具页\n\n工具正文。\n',
+    },
+  })
+
+  // Round 1: publish initial dual-manual EN + zh-CN outputs into devRoot
+  const enR1 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '5001', workspaceName: 'ws-move-en-r1' })
+  const zhR1 = await runFullPureGitSiteRound({ fx, site: 'zh-CN', runId: '5002', workspaceName: 'ws-move-zh-r1' })
+  assert.ok(fs.existsSync(path.join(enR1.workspace, 'content/en/guides/tutorials/get-started/old-dir/movable-cloud.md')))
+  assert.ok(fs.existsSync(path.join(enR1.workspace, 'content/en/byoc/tutorials/get-started/old-dir/movable-cloud.md')))
+  assert.ok(fs.existsSync(path.join(zhR1.workspace, 'content/zh-CN/guides/tutorials/get-started/old-dir/movable-zh.md')))
+  assert.ok(fs.existsSync(path.join(zhR1.workspace, 'content/zh-CN/byoc/tutorials/get-started/old-dir/movable-zh.md')))
+
+  for (const [ws, dirs] of [[enR1.workspace, ['content/en', 'generated/en']], [zhR1.workspace, ['content/zh-CN', 'generated/zh-CN']]]) {
+    for (const dir of dirs) {
+      fs.cpSync(path.join(ws, dir), path.join(fx.devRoot, dir), { recursive: true })
+    }
+  }
+  fx.devCommit = commitAll(fx.devRoot, 'promote round 1 outputs before move + drop')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+
+  // Round 2: move SaaS publish.path to new-dir/ AND drop guides-byoc via TOC targets: [saas]
+  writeRel(fx.masterRoot, 'toc/en/guides/get-started.yaml', 'pages:\n  - { page: movable-cloud, targets: [saas] }\n')
+  writeRel(fx.masterRoot, 'cloud-docs/guides/pages/movable-cloud/page.yaml', [
+    'schema_version: 1',
+    'publish:',
+    '  - manual: guides',
+    '    path: tutorials/get-started/new-dir/movable-cloud',
+    '  - manual: guides-byoc',
+    '    path: tutorials/get-started/new-dir/movable-cloud',
+    '',
+  ].join('\n'))
+  writeRel(fx.masterRoot, 'toc/zh-CN/guides/get-started.yaml', 'pages:\n  - { page: movable-zh, targets: [saas] }\n')
+  writeRel(fx.masterRoot, 'localized-docs/zh-CN/guides/pages/movable-zh/page.yaml', [
+    'schema_version: 1',
+    'mode: incremental',
+    'en_source: { manual: guides, cloud_page: movable-cloud }',
+    'sync_policy: independent',
+    'publish:',
+    '  - manual: guides',
+    '    path: tutorials/get-started/new-dir/movable-zh',
+    '  - manual: guides-byoc',
+    '    path: tutorials/get-started/new-dir/movable-zh',
+    '',
+  ].join('\n'))
+  fx.masterCommit = commitAll(fx.masterRoot, 'move cloud/localized paths and narrow targets to saas')
+  git(fx.masterRoot, 'push', 'replay', 'master')
+
+  const enR2 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '5003', workspaceName: 'ws-move-en-r2' })
+  assert.ok(fs.existsSync(path.join(enR2.workspace, 'content/en/guides/tutorials/get-started/new-dir/movable-cloud.md')))
+  assert.equal(fs.existsSync(path.join(enR2.workspace, 'content/en/guides/tutorials/get-started/old-dir/movable-cloud.md')), false)
+  assert.equal(fs.existsSync(path.join(enR2.workspace, 'content/en/byoc/tutorials/get-started/old-dir/movable-cloud.md')), false)
+  assert.equal(fs.existsSync(path.join(enR2.workspace, 'content/en/byoc/tutorials/get-started/new-dir/movable-cloud.md')), false)
+  assert.ok(enR2.cloudStaged.removed.includes('tmp/docs-tooling/en/guides/content/en/guides/tutorials/get-started/old-dir/movable-cloud.md'))
+  assert.ok(enR2.cloudStaged.removed.includes('tmp/docs-tooling/en/guides-byoc/content/en/byoc/tutorials/get-started/old-dir/movable-cloud.md'))
+
+  const zhR2 = await runFullPureGitSiteRound({ fx, site: 'zh-CN', runId: '5004', workspaceName: 'ws-move-zh-r2' })
+  assert.ok(fs.existsSync(path.join(zhR2.workspace, 'content/zh-CN/guides/tutorials/get-started/new-dir/movable-zh.md')))
+  assert.equal(fs.existsSync(path.join(zhR2.workspace, 'content/zh-CN/guides/tutorials/get-started/old-dir/movable-zh.md')), false)
+  assert.equal(fs.existsSync(path.join(zhR2.workspace, 'content/zh-CN/byoc/tutorials/get-started/old-dir/movable-zh.md')), false)
+  assert.equal(fs.existsSync(path.join(zhR2.workspace, 'content/zh-CN/byoc/tutorials/get-started/new-dir/movable-zh.md')), false)
+  assert.ok(zhR2.localizedStaged.removed.includes('tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/get-started/old-dir/movable-zh.md'))
+  assert.ok(zhR2.localizedStaged.removed.includes('tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/get-started/old-dir/movable-zh.md'))
 })

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -59,7 +59,7 @@ function initGitCommit(root: string, message = 'init'): string {
     git(['init', '-b', 'master'])
   }
   git(['add', '-A'])
-  git(['commit', '-m', message])
+  git(['commit', '--allow-empty', '-m', message])
   return git(['rev-parse', 'HEAD'])
 }
 
@@ -157,6 +157,14 @@ function buildEnFixture(root: string): void {
       '',
     ].join('\n'),
     'cloud-docs/guides/pages/nav-only-page/source.md': '---\ntitle: Nav Only Page\n---\n# Nav Only\n',
+    'cloud-docs/guides/pages/hidden-fallback/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/hidden-fallback',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/hidden-fallback/source.md': '---\ntitle: Hidden Fallback\n---\n# Hidden Fallback\n',
     'cloud-docs/guides/pages/byoc-only-cloud/page.yaml': [
       'schema_version: 1',
       'publish:',
@@ -309,9 +317,10 @@ describe('toc control-plane', () => {
     const repo = makeTempDir('toc-cp-unmigrated-')
     const dev = makeTempDir('toc-cp-unmigrated-dev-')
     buildEnFixture(repo)
+    const originalGetStarted = readFileSync(join(repo, 'toc/en/guides/get-started.yaml'), 'utf8')
     writeFileSync(
       join(repo, 'toc/en/guides/get-started.yaml'),
-      'pages:\n  - shared-intro\n  - unmigrated-feishu-page\n',
+      `${originalGetStarted}  - unmigrated-feishu-page\n`,
       'utf8',
     )
     // Present only in dev content tree (not migrated to shared-docs or cloud-docs)
@@ -429,5 +438,156 @@ describe('toc control-plane', () => {
     expect(existsSync(prepOut)).toBe(true)
     const preparation = JSON.parse(readFileSync(prepOut, 'utf8'))
     expect(Object.keys(preparation.inputs)).toEqual(['recLegacySharedActive123'])
+  })
+
+  it('preserves exact 1-based sidebar_position in virtual stubs when parent directories also contain subdirectories', async () => {
+    const repo = makeTempDir('toc-cp-vstub-order-')
+    writeFileTree(repo, {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Develop, file: development.yaml, key: category:tutorials/development }\n',
+      'toc/en/guides/development.yaml': [
+        'pages:',
+        '  - shared-root-first',
+        '  - group: Subtopic',
+        '    key: category:tutorials/development/subtopic',
+        '    pages:',
+        '      - shared-nested',
+        '  - shared-root-third',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/shared-root-first/page.yaml': [
+        'schema_version: 1',
+        'source: { file: site/en/userGuide/a.md }',
+        'publish:',
+        '  - { manual: guides, path: tutorials/development/shared-root-first }',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/shared-nested/page.yaml': [
+        'schema_version: 1',
+        'source: { file: site/en/userGuide/b.md }',
+        'publish:',
+        '  - { manual: guides, path: tutorials/development/subtopic/shared-nested }',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/shared-root-third/page.yaml': [
+        'schema_version: 1',
+        'source: { file: site/en/userGuide/c.md }',
+        'publish:',
+        '  - { manual: guides, path: tutorials/development/shared-root-third }',
+        '',
+      ].join('\n'),
+    })
+
+    const loaded = await loadTocGuidesControlPlane({ site: 'en', repositoryRoot: repo })
+    const stubs = toVirtualSourceStubs(loaded.view, {
+      rootToken: 'Tg6mwbRGDitPQ3kLUQzc44I7nth',
+      digest: createTocIdFactory().digest,
+    })
+    const byToken = new Map(stubs.map(s => [String(s.payload.node_token), s.payload]))
+    const firstLeaf = stubs.find(s => s.payload.slug === 'shared-root-first')!.payload
+    const thirdLeaf = stubs.find(s => s.payload.slug === 'shared-root-third')!.payload
+    const parent = byToken.get(String(firstLeaf.parent_node_token))!
+    const children = parent.children as Array<{ node_token: string; obj_type?: string }>
+    const nonBitable = children.filter(c => c && c.obj_type !== 'bitable')
+    const firstPos = nonBitable.findIndex(c => c.node_token === firstLeaf.node_token) + 1
+    const thirdPos = nonBitable.findIndex(c => c.node_token === thirdLeaf.node_token) + 1
+
+    expect(firstPos).toBe(loaded.view.pagesById.get('shared-root-first')!.order)
+    expect(thirdPos).toBe(loaded.view.pagesById.get('shared-root-third')!.order)
+    // Subdirectory `subtopic` must appear AFTER leaf positions so it never shifts sibling positions
+    const subtopicIdx = nonBitable.findIndex(c => String(c.node_token).startsWith('vdir'))
+    expect(subtopicIdx).toBeGreaterThan(nonBitable.findIndex(c => c.node_token === thirdLeaf.node_token))
+  })
+
+  it('fails closed on stray YAML files and validateToc static errors in both filesystem and Git loaders', async () => {
+    const repo = makeTempDir('toc-cp-validate-fail-')
+    buildEnFixture(repo)
+    // Add an unreferenced/stray YAML file not listed in index.yaml
+    writeFileSync(join(repo, 'toc/en/guides/stray-section.yaml'), 'pages:\n  - cloud-guide\n', 'utf8')
+    const strayCommit = initGitCommit(repo, 'add stray yaml')
+
+    await expect(
+      loadTocGuidesControlPlane({ site: 'en', repositoryRoot: repo }),
+    ).rejects.toThrow(/TOC_INDEX_FILE_MISMATCH.*stray-section\.yaml/)
+
+    await expect(
+      loadTocGuidesControlPlaneFromGit({ site: 'en', masterRepository: repo, masterCommit: strayCommit }),
+    ).rejects.toThrow(/TOC_INDEX_FILE_MISMATCH.*stray-section\.yaml/)
+
+    // Remove stray file and introduce duplicate slug mount -> validateToc fails closed
+    rmSync(join(repo, 'toc/en/guides/stray-section.yaml'))
+    writeFileSync(
+      join(repo, 'toc/en/guides/management.yaml'),
+      'pages:\n  - page: byoc-only-cloud\n    targets: [paas]\n  - cloud-guide\n',
+      'utf8',
+    )
+    const dupCommit = initGitCommit(repo, 'duplicate cloud-guide mount')
+
+    await expect(
+      loadTocGuidesControlPlane({ site: 'en', repositoryRoot: repo }),
+    ).rejects.toThrow(/TOC_DUPLICATE_SLUG.*cloud-guide/)
+
+    await expect(
+      loadTocGuidesControlPlaneFromGit({ site: 'en', masterRepository: repo, masterCommit: dupCommit }),
+    ).rejects.toThrow(/TOC_DUPLICATE_SLUG.*cloud-guide/)
+  })
+
+  it('canonicalizes symlinked root directories while rejecting internal symlinks, and resolves staged MDX titles for shared-docs', async () => {
+    const outer = makeTempDir('toc-cp-symlink-root-')
+    const realWorkspace = join(outer, 'real-ws')
+    const realBaseline = join(outer, 'real-base')
+    const linkWorkspace = join(outer, 'link-ws')
+    const linkBaseline = join(outer, 'link-base')
+    mkdirSync(realWorkspace, { recursive: true })
+    mkdirSync(realBaseline, { recursive: true })
+    buildEnFixture(realWorkspace)
+    // Stage a freshly rendered shared-docs MDX file (shared-intro omits metadata.title and has no source.md)
+    writeFileTree(realWorkspace, {
+      'tmp/docs-tooling/en/guides/content/en/guides/tutorials/get-started/shared-intro.mdx': [
+        '---',
+        'title: "BM25 Full-Text Search | Zilliz Cloud"',
+        'slug: /shared-intro',
+        'sidebar_label: "shared-intro"',
+        '---',
+        '# BM25 Full-Text Search',
+        '',
+      ].join('\n'),
+    })
+    const masterSha = initGitCommit(realWorkspace, 'seed workspace')
+    const devSha = initGitCommit(realBaseline, 'seed baseline')
+
+    symlinkSync(realWorkspace, linkWorkspace)
+    symlinkSync(realBaseline, linkBaseline)
+
+    // Calling via symlinked root paths (analogous to macOS /tmp -> /private/tmp) must succeed
+    const sidebars = await writeStagedSidebars({
+      site: 'en',
+      workspace: linkWorkspace,
+      baselineRoot: linkBaseline,
+    })
+    const saasItem = (sidebars.view.compiled.guidesSidebar[0] as { items: Array<{ label: string; id?: string }> }).items
+      .find(item => item.id === 'tutorials/get-started/shared-intro')
+    expect(saasItem?.label).toBe('BM25 Full-Text Search')
+
+    // Synthesize with sharedPreparationPath under a symlinked parent dir writes atomically
+    const prepOut = join(linkWorkspace, 'tmp/nested-prep/shared-preparation.json')
+    const synth = await synthesizeFetchInputs({
+      site: 'en',
+      workspace: linkWorkspace,
+      baselineRoot: linkBaseline,
+      masterSha,
+      devBaselineSha: devSha,
+      sharedPreparationPath: prepOut,
+    })
+    expect(existsSync(synth.snapshotPath)).toBe(true)
+
+    // Symlink INSIDE the workspace (`toc` replaced by symlink) must still fail closed!
+    const badWs = makeTempDir('toc-cp-inner-symlink-')
+    const externalToc = makeTempDir('toc-cp-ext-toc-')
+    buildEnFixture(badWs)
+    rmSync(join(badWs, 'toc'), { recursive: true, force: true })
+    symlinkSync(externalToc, join(badWs, 'toc'))
+    await expect(
+      loadTocGuidesControlPlane({ site: 'en', repositoryRoot: badWs }),
+    ).rejects.toThrow(/must not use symlinks/)
   })
 })

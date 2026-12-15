@@ -52,10 +52,28 @@ function writeChineseToolsSidebar(workspace, guidesSidebarPath, toolsSidebarPath
 }
 
 function parseArgs(argv) {
-  if (argv.length !== 2) throw new Error('Exactly one --media-manifest argument is required')
-  if (argv[0] !== '--media-manifest') throw new Error(`Unknown argument: ${argv[0]}`)
-  if (!argv[1]) throw new Error('--media-manifest requires a path')
-  return { mediaManifest: argv[1] }
+  if (!Array.isArray(argv) || argv.length === 0 || argv.length % 2 !== 0) {
+    throw new Error('Exactly one --media-manifest argument is required')
+  }
+  const allowed = new Map([
+    ['--media-manifest', 'mediaManifest'],
+    ['--baseline', 'baselineRoot'],
+    ['--dev-root', 'devRoot'],
+    ['--staged-root', 'stagedRoot'],
+    ['--toc-root', 'tocRoot'],
+  ])
+  const parsed = {}
+  for (let index = 0; index < argv.length; index += 2) {
+    const flag = argv[index]
+    const value = argv[index + 1]
+    const key = allowed.get(flag)
+    if (!key) throw new Error(`Unknown argument: ${flag}`)
+    if (!value || value.startsWith('--')) throw new Error(`${flag} requires a path`)
+    if (Object.hasOwn(parsed, key)) throw new Error(`Duplicate argument: ${flag}`)
+    parsed[key] = value
+  }
+  if (!parsed.mediaManifest) throw new Error('Exactly one --media-manifest argument is required')
+  return parsed
 }
 
 function requireRepoRelativeRegularFile(workspace, relativePath, label, fsImpl = fs) {
@@ -306,6 +324,7 @@ function generateGuidesSidebars({
   guidesTocSource = undefined,
   tocRoot = undefined,
   devRoot = undefined,
+  stagedRoot = undefined,
   baselineRoot = undefined,
 }) {
   if (!workspace) throw new Error('workspace is required')
@@ -313,6 +332,10 @@ function generateGuidesSidebars({
   const resolvedSource = guidesTocSource !== undefined
     ? resolveGuidesTocSource({ GUIDES_TOC_SOURCE: guidesTocSource })
     : resolveGuidesTocSource(env)
+  const effectiveTocRoot = tocRoot ?? (env?.DOCS_TOOLING_TOC_ROOT || undefined)
+  const effectiveDevRoot = devRoot ?? (env?.DOCS_TOOLING_DEV_ROOT || undefined)
+  const effectiveStagedRoot = stagedRoot ?? (env?.DOCS_TOOLING_STAGED_ROOT || undefined)
+  const effectiveBaselineRoot = baselineRoot ?? (env?.DOCS_TOOLING_BASELINE_ROOT || undefined)
   let identity
   let quarantined = []
   let primaryError = null
@@ -329,9 +352,10 @@ function generateGuidesSidebars({
         '--site', site,
         '--workspace', workspace,
       ]
-      if (tocRoot) args.push('--toc-root', tocRoot)
-      if (devRoot) args.push('--dev-root', devRoot)
-      if (baselineRoot) args.push('--baseline', baselineRoot)
+      if (effectiveTocRoot) args.push('--toc-root', effectiveTocRoot)
+      if (effectiveDevRoot) args.push('--dev-root', effectiveDevRoot)
+      if (effectiveStagedRoot) args.push('--staged-root', effectiveStagedRoot)
+      if (effectiveBaselineRoot) args.push('--baseline', effectiveBaselineRoot)
     } else {
       args = [
         path.join(workspace, 'packages/docs-tooling/src/lark/standalone-cli.js'),
@@ -405,8 +429,15 @@ function generateGuidesSidebars({
 
 if (require.main === module) {
   try {
-    const { mediaManifest } = parseArgs(process.argv.slice(2))
-    generateGuidesSidebars({ workspace: process.cwd(), mediaManifest })
+    const { mediaManifest, baselineRoot, devRoot, stagedRoot, tocRoot } = parseArgs(process.argv.slice(2))
+    generateGuidesSidebars({
+      workspace: process.cwd(),
+      mediaManifest,
+      ...(baselineRoot ? { baselineRoot } : {}),
+      ...(devRoot ? { devRoot } : {}),
+      ...(stagedRoot ? { stagedRoot } : {}),
+      ...(tocRoot ? { tocRoot } : {}),
+    })
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1
