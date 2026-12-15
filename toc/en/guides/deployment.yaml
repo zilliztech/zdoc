@@ -1,0 +1,36 @@
+pages:
+  - byoc-intro
+  - group: Deploy BYOC on AWS
+    key: category:tutorials/deployment/deploy-byoc-aws
+    index: deploy-byoc-aws
+    pages:
+      - create-bucket-and-role
+      - create-eks-role
+      - create-cross-account-role
+      - configure-vpc
+      - permissions-in-roles
+      - enable-tiered-storage-aws
+  - group: Deploy BYOC-I on AWS
+    key: category:tutorials/deployment/deploy-byoc-i-aws
+    index: deploy-byoc-i-aws
+    pages:
+      - remove-aws-byoc-i-project
+  - group: Deploy BYOC on GCP
+    key: category:tutorials/deployment/deploy-byoc-gcp
+    index: deploy-byoc-gcp
+    pages:
+      - create-bucket-and-service-account
+      - create-gke-service-account
+      - create-cross-account-sa
+      - configure-vpc-gcp
+      - required-permissions-gcp
+      - required-api-services-gcp
+  - deploy-byoc-i-gcp
+  - group: Deploy BYOC-I on Microsoft Azure
+    key: category:tutorials/deployment/deploy-byoc-i-azure
+    index: deploy-byoc-i-azure
+    pages:
+      - use-custom-bucket-azure
+  - prepare-for-cluster-connection
+  - license-usage
+  - shared-responsibilities

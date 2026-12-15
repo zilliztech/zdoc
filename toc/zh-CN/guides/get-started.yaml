@@ -1,0 +1,33 @@
+pages:
+  - byoc-intro
+  - register-with-zilliz-cloud
+  - group: 快速开始
+    key: category:tutorials/get-started/quickstarts
+    pages:
+      - cli-and-agent-integration-guide
+      - quick-start
+      - quick-start-to-lake-search
+      - quick-start-to-external-data-lake-search
+  - shared-responsibilities
+  - select-zilliz-cloud-service-plans
+  - cu-types-explained
+  - cloud-providers-and-regions
+  - feature-availability
+  - group: 常见问题
+    key: category:tutorials/get-started/faqs
+    pages:
+      - faq-get-started
+      - faq-cluster
+      - faq-collection
+      - faq-data-import
+      - faq-migration
+      - faq-resource-planning
+      - faq-backup-and-restore
+      - faq-users-and-roles
+      - faq-monitors-and-metrics
+      - faq-account
+      - faq-authentication
+      - faq-payment-and-billing
+      - faq-integrations
+      - faq-security
+  - { label: 版本说明书, link: /docs/changelogs, targets: [saas] }

@@ -1,0 +1,36 @@
+pages:
+  - group: Agents & Prompts
+    key: category:tutorials/tools/agents-and-prompts
+    index: agents-and-prompts
+    pages:
+      - zilliz-skill
+      - { page: zilliz-codex-plugin, label: Codex Plugin }
+      - group: Claude Code Plugin
+        key: category:tutorials/tools/agents-and-prompts/zilliz-plugin
+        index: zilliz-plugin
+        pages:
+          - { page: zilliz-plugin-setup, label: Setup }
+          - { page: zilliz-plugin-capabilities, label: Core Capabilities }
+          - { page: zilliz-plugin-examples, label: More Examples }
+      - { page: zilliz-gemini-extension, label: Gemini CLI Extension }
+      - { page: google-antigravity-plugin, label: Google Antigravity Plugin, channel: next }
+      - group: AI Prompts
+        key: category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts
+        index: zilliz-ai-prompts
+        pages:
+          - zilliz-base-prompts
+          - zilliz-resource-planning-prompts
+          - zilliz-pricing-prompts
+          - zilliz-cluster-connection-prompts
+          - zilliz-schema-design-prompts
+          - zilliz-search-prompts
+          - zilliz-import-prompts
+          - zilliz-migration-prompts
+          - zilliz-access-control-prompts
+          - zilliz-integrations-prompts
+          - search-in-lake-search
+          - backfill-and-schema-iteration
+          - indexes
+          - agent-plugins-and-extensions
+  - terraform-provider
+  - { label: Zilliz CLI, link: /reference/cli/cli/overview, key: link:tutorials/tools/zilliz-cli }

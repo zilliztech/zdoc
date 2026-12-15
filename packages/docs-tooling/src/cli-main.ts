@@ -780,7 +780,24 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       });
       return true;
     }
-    process.stderr.write('Error: toc action must be validate, build, or export-feishu\n');
+    if (argv[1] === 'shadow-compare') {
+      let options: import('./toc/commands/shadow-compare.ts').TocShadowCompareOptions;
+      try {
+        const {parseTocShadowCompareArgs} = await import('./toc/commands/shadow-compare.ts');
+        options = parseTocShadowCompareArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runTocShadowCompare} = await import('./toc/commands/shadow-compare.ts');
+      process.exitCode = await runTocShadowCompare({
+        repositoryRoot,
+        ...options,
+      });
+      return true;
+    }
+    process.stderr.write('Error: toc action must be validate, build, export-feishu, or shadow-compare\n');
     process.exitCode = 2;
     return true;
   }

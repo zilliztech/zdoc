@@ -14,6 +14,12 @@ export interface DevSnapshotRecord {
   release_channel?: string
   placement_type?: string
   output_paths?: readonly string[]
+  source_kind?: string
+  doc_link?: string | null
+  doc_token?: string | null
+  shared_page?: { page?: string; page_url?: string }
+  cloud_page?: { page?: string; page_url?: string }
+  localized_page?: { page?: string; page_url?: string }
 }
 
 export interface DevSidebarBundle {
@@ -25,7 +31,7 @@ export interface DevSidebarBundle {
   legacyOverrides?: LegacyOverrideData
 }
 
-async function resolveSafeRootDir(rootPath: string, label: string): Promise<string> {
+export async function resolveSafeRootDir(rootPath: string, label: string): Promise<string> {
   const resolved = resolve(rootPath)
   const state = await assertNoSymlinkedComponents(resolved, label)
   if (state === 'absent') {
@@ -38,7 +44,7 @@ async function resolveSafeRootDir(rootPath: string, label: string): Promise<stri
   return realpath(resolved)
 }
 
-async function readRegularFileContained(
+export async function readRegularFileContained(
   filePath: string,
   allowedRealRoot?: string,
 ): Promise<string> {
@@ -117,6 +123,17 @@ export async function loadSidebarJsFile(
   return parseSidebarJsModuleText(code, filePath)
 }
 
+export async function loadSnapshotRecordsFromFile(
+  filePath: string,
+  allowedRealRoot?: string,
+): Promise<DevSnapshotRecord[]> {
+  if (!existsSync(filePath)) return []
+  const raw = await readRegularFileContained(filePath, allowedRealRoot)
+  const parsed = JSON.parse(raw) as { records?: unknown }
+  if (!parsed || !Array.isArray(parsed.records)) return []
+  return parsed.records as DevSnapshotRecord[]
+}
+
 export async function loadDevSnapshotRecords(
   devRoot: string,
   site: TocSite,
@@ -125,11 +142,7 @@ export async function loadDevSnapshotRecords(
   const fileName =
     site === 'zh-CN' ? 'guides-zh-CN-uat-last-success.json' : 'guides-uat-last-success.json'
   const filePath = join(realDevRoot, 'packages/docs-tooling/src/lark/meta/snapshots', fileName)
-  if (!existsSync(filePath)) return []
-  const raw = await readRegularFileContained(filePath, realDevRoot)
-  const parsed = JSON.parse(raw) as { records?: unknown }
-  if (!parsed || !Array.isArray(parsed.records)) return []
-  return parsed.records as DevSnapshotRecord[]
+  return loadSnapshotRecordsFromFile(filePath, realDevRoot)
 }
 
 interface LegacyOverrideCategoryEntry {
