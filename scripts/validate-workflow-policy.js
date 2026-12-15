@@ -1722,6 +1722,17 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         if (/git(?:\s+-C\s+\S+)?\s+push\b/.test(JSON.stringify(job))) {
           directPushJobs.push(jobName)
           if (!allowed.has(jobName)) errors.push(`${file}: git push is forbidden outside the declared Git writer inventory: ${jobName}`)
+          // A declared writer that authenticates its push with the built-in GITHUB_TOKEN must
+          // effectively hold the contents write ceiling: the job's own pin overrides the
+          // workflow ceiling, and a read-only pin makes every delivery push fail with 403.
+          // Writers that push through a PAT or a GitHub App token carry their own scope and
+          // are exempt.
+          if (/x-access-token:\$\{GITHUB_TOKEN\}/.test(JSON.stringify(job))) {
+            const effectiveContents = job?.permissions?.contents ?? workflow.permissions?.contents
+            if (effectiveContents !== 'write') {
+              errors.push(`${file}: Git writer job ${jobName} pushes with the built-in GITHUB_TOKEN but does not hold contents: write`)
+            }
+          }
         }
       }
       if (file === 'sync-master-tooling-to-dev.yml' && JSON.stringify(directPushJobs) !== JSON.stringify(['sync'])) {
