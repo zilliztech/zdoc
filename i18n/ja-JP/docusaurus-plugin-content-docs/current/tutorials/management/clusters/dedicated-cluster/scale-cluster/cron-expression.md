@@ -1,22 +1,20 @@
 ---
 title: "Cron 式の理解 | Cloud"
 slug: /cron-expression
-sidebar_label: "Cron 式"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Cron 式は、スケジュールされたスケーリングタスクの実行タイミングを定義します。Zilliz Cloud は、分単位の粒度を持つ標準的な 5 フィールドの Unix cron 形式を使用します。Cron スケジュールは、選択したタイムゾーンに基づいて評価されます。 | Cloud"
 type: origin
-token: QUe4wFnNvifiufkXD9xcs0AAnSc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-cron-expression
+sidebar_label: "Cron 式"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cron-expression/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Cron 式の理解
 

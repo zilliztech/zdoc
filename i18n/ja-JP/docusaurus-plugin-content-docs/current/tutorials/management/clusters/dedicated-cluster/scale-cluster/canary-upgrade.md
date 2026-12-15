@@ -1,22 +1,22 @@
 ---
 title: "スケーリングにおける Canary Upgrade アプローチ | Cloud"
 slug: /canary-upgrade
-sidebar_label: "Canary Upgrade"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、スケーリング操作に Canary Upgrade アプローチを採用しています。プラットフォームはまず限定的な範囲でターゲット構成を検証し、ヘルスチェック通過後に段階的にロールアウトします。 | Cloud"
 type: origin
-token: JzapwWCp7iRPDhky5qWczpTonZf
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-canary-upgrade
+sidebar_label: "Canary Upgrade"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/canary-upgrade/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # スケーリングにおける Canary Upgrade アプローチ
 
@@ -97,7 +97,9 @@ Canary Upgrade を用いたスケーリング操作中は、以下の現象が�
 
 - Canary またはその後のロールアウトステージが正常に完了できなかった場合、クラスターは以前の利用可能な構成での稼働を継続します。
 
+
 - スケーリングジョブ中、Zilliz Cloud は以前の構成に基づいてクラスターへの課金を継続します。新しい Query CU またはレプリカ構成が課金に使用されるのは、スケーリングジョブが正常に完了した後のみです。
+
 
 <Admonition type="info" title="Note">
 

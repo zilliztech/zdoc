@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターを作成する | Cloud"
 slug: /create-global-cluster
-sidebar_label: "グローバルクラスターを作成する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、グローバルクラスターを作成する方法について説明します。 | Cloud"
 type: origin
-token: MZ2WwklE5ifX4hkO4ZOcXz0indc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-global-cluster
+sidebar_label: "グローバルクラスターを作成する"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -66,9 +64,9 @@ import Procedures from '@site/src/components/Procedures';
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | クラスター Name | プライマリクラスターの名前です。 |
+        | クラスター名 | プライマリクラスターの名前です。 |
         | Region | プライマリクラスターがデプロイされるリージョンです。 |
-        | Cluster Type | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターは、プライマリクラスターと同じクラスタータイプを使用します。 |
+        | クラスタータイプ | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターは、プライマリクラスターと同じクラスタータイプを使用します。 |
         | Query CU | オートスケーリングはデフォルトで有効になっています。入力ボックスに値を入力するか、スライダーをドラッグして、オートスケーリングの最小および最大 Query CU 数を構成できます。オートスケーリングの詳細については、[オートスケーリング](./auto-scaling) を参照してください。<br/>オートスケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数は、プライマリクラスターに従います。 |
         | Replica | プライマリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
@@ -80,7 +78,7 @@ import Procedures from '@site/src/components/Procedures';
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | Cluster Name | セカンダリクラスターの名前です。 |
+        | クラスター名 | セカンダリクラスターの名前です。 |
         | Region | セカンダリクラスターがデプロイされるリージョンです。 |
         | Replica | セカンダリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
@@ -96,17 +94,17 @@ import Procedures from '@site/src/components/Procedures';
 
     1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** 状態で表示され、データレプリケーションをサポートします。
 
-    データ同期の状態と遅延は、**Global Cluster** ページの **Global Topology** タブで監視できます。
+    **Global Cluster** ページの **Global Topology** タブで、データ同期のステータスとラグを監視できます。
 
     ![CLpZwH1e3hd3F1bIXisc6u7GnDg](https://zdoc-images.s3.us-west-2.amazonaws.com/CLpZwH1e3hd3F1bIXisc6u7GnDg.png)
 
 - **RESTful API 経由**
 
-    次の例では、AWS us-west-2 にデプロイされた 1 個のプライマリクラスターと、AWS eu-west-1 にデプロイされた 1 個のセカンダリクラスターを含むグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
+    次の例では、AWS us-west-2 にデプロイされた 1 つのプライマリクラスターと、AWS eu-west-1 にデプロイされた 1 つのセカンダリクラスターを含むグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \

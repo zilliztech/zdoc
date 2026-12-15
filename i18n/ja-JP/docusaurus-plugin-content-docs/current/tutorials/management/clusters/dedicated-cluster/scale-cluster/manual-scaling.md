@@ -1,25 +1,23 @@
 ---
 title: "手動スケーリング | Cloud"
 slug: /manual-scaling
-sidebar_label: "手動スケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "手動スケーリングを使用すると、必要なターゲットリソース構成がわかっている場合に、Dedicated ベクトルデータベースのサイズを変更できます。Query CU を増減してクラスター容量を調整するか、レプリカを増減してクエリのスループットと可用性を調整できます。 | Cloud"
 type: origin
-token: ByBTwOfgIie7e2k090Mc1EPknSf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manual-scaling
+sidebar_label: "手動スケーリング"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manual-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 手動スケーリング
@@ -62,6 +60,7 @@ Before you start, read [Plan クラスター Scaling](./plan-cluster-scaling) to
 
 </Procedures>
 
+
 ### Replica を手動でスケーリングする\{#scale-replica-manually}
 
 <Supademo id="cmd2rwczv35ktc4kjyxwa5xwr" title=""  />
@@ -77,6 +76,7 @@ Before you start, read [Plan クラスター Scaling](./plan-cluster-scaling) to
 1. **Save** をクリックします。
 
 </Procedures>
+
 
 ## RESTful API による手動スケーリング\{#manual-scaling-via-restful-api}
 
@@ -129,4 +129,3 @@ A scale-down request may fail if the target Query CU size cannot support the cur
 **手動スケーリング、スケジュールスケーリング、動的スケーリングのどれを使うべきですか？**
 
 いつ、どの程度スケーリングするかが正確に分かっている場合は手動スケーリングを使用してください。繰り返し発生するトラフィックパターンにはスケジュールスケーリングを使用してください。予測不能なワークロードで、設定した範囲内で Zilliz Cloud に自動的にリソース調整を行わせたい場合は動的スケーリングを使用してください。
-

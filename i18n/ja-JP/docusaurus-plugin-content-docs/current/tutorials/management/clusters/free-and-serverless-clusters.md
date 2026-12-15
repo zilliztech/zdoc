@@ -1,17 +1,18 @@
 ---
 title: "Free & Serverless クラスター | Cloud"
 slug: /free-and-serverless-clusters
-sidebar_label: "Free & Serverless クラスター"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Free および Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。 | Cloud"
 type: origin
-token: EO58wVRLpiTBXQkceRjccN28nrh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-free-and-serverless-clusters
+sidebar_label: "Free & Serverless クラスター"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/free-and-serverless-clusters/source.md"
 
 ---
 
@@ -25,7 +26,7 @@ Free および Serverless クラスターはベクトルデータベースです
 
 <Admonition type="info" title="Note">
 
-Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイント経由で Lake-Search で検索するには、[Connect for Search in Lake-Search](/docs/connect-for-lake-search) を参照してください。
+Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイント経由で Lake-Search の Search に接続する方法については、[Connect for Search in Lake-Search](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 

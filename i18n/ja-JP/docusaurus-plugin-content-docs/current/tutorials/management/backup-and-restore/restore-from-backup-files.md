@@ -1,25 +1,23 @@
 ---
 title: "バックアップファイルから復元する | Cloud"
 slug: /restore-from-backup-files
-sidebar_label: "バックアップファイルから復元する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の復元機能を使用すると、偶発的なデータ損失、破損、システム障害が発生した場合にバックアップファイルからデータを復旧でき、ビジネスの継続性を確保できます。インシデントからの復旧、意図しない変更の取り消し、テスト用クラスターの複製を最小限の中断で行える信頼性の高い方法です。 | Cloud"
 type: origin
-token: Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-restore-from-backup-files
+sidebar_label: "バックアップファイルから復元する"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/restore-from-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップファイルから復元する
@@ -28,11 +26,13 @@ Zilliz Cloud の復元機能を使用すると、偶発的なデータ損失、�
 
 このガイドでは、バックアップファイルからクラスター全体または一部を復元する方法について説明します。
 
+
 <Admonition type="info" title="Notes">
 
 この機能は、**Dedicated** クラスターでのみ使用できます。
 
 </Admonition>
+
 
 ## 制限事項\{#limits}
 
@@ -52,7 +52,10 @@ Zilliz Cloud の復元機能を使用すると、偶発的なデータ損失、�
 
     - 元のバージョンは、バックアップがサポート対象の復元期間内にあり、互換性要件を満たしている場合にのみ使用できます。
 
+
 - CMEK による保存時の暗号化を有効にするかどうかを選択します。詳細については、[顧客管理暗号キー](/docs/cmek) を参照してください。
+
+
 
 復元後、`db_admin` ユーザーに対して**新しいパスワード**が生成されます。このパスワードを使用して、復元されたクラスターに接続します。
 
@@ -129,7 +132,10 @@ curl --request POST \
    </tr>
 </table>
 
+
 以下は出力例です。復元ジョブが生成され、[プロジェクトのジョブセンター](/docs/job-center) で進行状況を確認できます。
+
+
 
 ```bash
 {
@@ -188,7 +194,7 @@ curl --request GET \
 
 特定のデータベースとコレクションのみを**既存のクラスター**に復元するように選択することもできます。
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソールを使用する\{#via-web-console-1}
 
 次のデモでは、Zilliz Cloud Web コンソールでクラスター内の特定のデータベースとコレクションを復元する方法を示します。
 
@@ -208,7 +214,7 @@ curl --request GET \
 
 </Procedures>
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-1}
 
 次の例では、バックアップファイルから既存のクラスター `inxx-xxxxxxxxxxxxxxx` にコレクションを復元します。RESTful API の詳細については、[Restore コレクション Backup](/reference/restful/restore-collection-backup-v2) を参照してください。
 
@@ -233,7 +239,10 @@ curl --request POST \
 }'
 ```
 
+
 以下は出力例です。復元ジョブが生成され、[プロジェクトのジョブセンター](/docs/job-center) で進行状況を確認できます。
+
+
 
 ```bash
 {
@@ -244,9 +253,10 @@ curl --request POST \
 }
 ```
 
+
 ## 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
-暗号化されたバックアップを新規クラスターに復元すると、Zilliz Cloud は復元前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。そのため、バックアップは暗号化の有無にかかわらず新規クラスターに復元できます。
+暗号化されたバックアップを新規クラスターに復元すると、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元前にデータを復号します。そのため、暗号化を有効にするかどうかにかかわらず、バックアップを新規クラスターに復元できます。
 
 <Admonition type="info" title="Notes">
 
@@ -263,6 +273,7 @@ curl --request POST \
 - このオプションを有効にすると、復元後に作成されるクラスターは、以下で指定する KMS キーを使用して暗号化されます。
 
 - このオプションを無効にすると、復元後に作成されるクラスターは暗号化されません。
+
 
 ## FAQ\{#faq}
 

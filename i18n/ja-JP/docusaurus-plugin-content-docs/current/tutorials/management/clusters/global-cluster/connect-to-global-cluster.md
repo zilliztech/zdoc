@@ -1,24 +1,24 @@
 ---
 title: "グローバルクラスターに接続する | Cloud"
 slug: /connect-to-global-cluster
-sidebar_label: "グローバルクラスターに接続する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "グローバルクラスターが稼働したら、エンドポイントと認証トークンを使用して接続します。このページでは、2 種類のエンドポイント、それぞれの使用場面、およびスイッチオーバーとフェイルオーバー時のルーティング動作について説明します。 | Cloud"
 type: origin
-token: DknbwaLS3iAAiUk9ifPc1Vmvnze
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-connect-to-global-cluster
+sidebar_label: "グローバルクラスターに接続する"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-global-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # グローバルクラスターに接続する
@@ -63,6 +63,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## エンドポイントとトークンを取得する\{#get-your-endpoint-and-token}
 
+
 <Procedures>
 
 1. グローバルクラスターまたはターゲットクラスターに移動します。
@@ -75,13 +76,15 @@ import Procedures from '@site/src/components/Procedures';
 
     ![OPCTbMaYIoUXHKxDf0ycdMNBnze](https://zdoc-images.s3.us-west-2.amazonaws.com/opctbmayiouxhkxdf0ycdmnbnze.png "OPCTbMaYIoUXHKxDf0ycdMNBnze")
 
-1. 認証トークンを準備します。認証トークンには、[API キー](./undefined) または [クラスター認証情報](/docs/cluster-credentials)（`username:password`）を使用できます。
+1. 認証トークンを準備します。認証トークンとしては、[API キー](./manage-api-keys) または [クラスター認証情報](/docs/cluster-credentials)（`username:password`）のいずれかを使用できます。
 
 </Procedures>
 
+
+
 ## グローバルエンドポイントを使用して接続する\{#connect-using-the-global-endpoint}
 
-グローバルエンドポイントは、リクエストを常にグローバルクラスター内の現在のプライマリクラスターにルーティングする単一の URL です。
+グローバルエンドポイントは単一の URL で、常にグローバルクラスター内の現在のプライマリクラスターにリクエストをルーティングします。
 
 スイッチオーバーまたはフェイルオーバーが発生すると、Zilliz Cloud はグローバルエンドポイントを自動的に更新し、新しいプライマリクラスターを指すようにします。これにより、クラスター URI を手動で変更することなく、アプリケーションは同じエンドポイントを引き続き使用できます。
 
@@ -110,7 +113,7 @@ SDK クライアントは、エンドポイントのリスト、プライマリ�
 
 グローバルクラスターに接続する前に、クラスターの Milvus バージョンと互換性のある SDK をインストールします。
 
-Milvus 3.0.x と互換性のあるグローバルクラスターの場合、[SDK 互換性表](/docs/install-sdks) に次の SDK バージョンが記載されています：
+Milvus 3.0.x と互換性のあるグローバルクラスターでは、[SDK 互換性テーブル](./install-sdks) に次の SDK バージョンが記載されています。
 
 | SDK | 互換性のあるバージョン |
 | --- | --- |

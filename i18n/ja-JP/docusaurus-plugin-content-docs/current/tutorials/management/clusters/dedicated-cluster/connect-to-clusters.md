@@ -1,17 +1,18 @@
 ---
 title: "クラスターへの接続 | Cloud"
 slug: /connect-to-clusters
-sidebar_label: "クラスターへの接続"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
 type: origin
-token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-connect-to-clusters
+sidebar_label: "クラスターへの接続"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-clusters/source.md"
 
 ---
 
@@ -25,7 +26,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースに接続する方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Connect for Search in Lake-Search](/docs/connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search の場合は、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -39,11 +40,14 @@ import TabItem from '@theme/TabItem';
 
 Dedicated クラスターに接続する前に、以下を確認してください。
 
+
 - Zilliz Cloud のアカウントを登録していること。詳細は、Zilliz Cloud への登録を参照してください。
 
 - Dedicated クラスターを作成していること。
 
-- ユースケースに合った Milvus SDK をインストールしていること。詳細は、[Install SDKs](/docs/install-sdks) を参照してください。
+
+
+- 用途に応じた Milvus SDK をインストールしていること。詳細は、[SDK をインストールする](./install-sdks) を参照してください。
 
 - クラスターのパブリックエンドポイントを取得していること。
 
@@ -51,7 +55,10 @@ Dedicated クラスターに接続する前に、以下を確認してくださ�
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
+
 本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](/docs/manage-service-accounts) に関連付けられた API キーを使用してください。[API Keys](/docs/manage-api-keys) の説明に従ってキーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用します。
+
+
 
 <Admonition type="info" title="Note">
 
@@ -214,4 +221,4 @@ print(collections)
 
 接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データのロード、リアルタイムの検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Connect for Search in Lake-Search](/docs/connect-for-lake-search) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。

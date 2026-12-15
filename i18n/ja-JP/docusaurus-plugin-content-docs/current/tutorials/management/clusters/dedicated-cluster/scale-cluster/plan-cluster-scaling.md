@@ -1,22 +1,22 @@
 ---
 title: "クラスターのスケーリングを計画する | Cloud"
 slug: /plan-cluster-scaling
-sidebar_label: "クラスターのスケーリングを計画する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "スケーリングは、データ量、コレクション数、トラフィック、または可用性の要件が増大するにつれて、Dedicated ベクトルデータベースを正常な状態に保つのに役立ちます。Zilliz Cloud では、通常、次の 2 つの理由でスケーリングします | Cloud"
 type: origin
-token: GOCJwJktXizGTXkRfCEc9GGLnsb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-plan-cluster-scaling
+sidebar_label: "クラスターのスケーリングを計画する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # クラスターのスケーリングを計画する
 
@@ -26,7 +26,7 @@ import Admonition from '@theme/Admonition';
 
 - **クエリコンピュートの逼迫**: クラスターはデータを保持できますが、クエリの同時実行数、QPS、またはレイテンシの要件を満たすには、より高い並列サービス提供能力が必要です。
 
-Dedicated ベクトルデータベースでは、Query CU またはレプリカを手動でスケーリングするか、オートスケーリングまたはスケジュールスケーリングを構成できます。 
+Dedicated ベクトルデータベースでは、Query CU またはレプリカを手動でスケールするか、オートスケーリングまたはスケジュールスケーリングを構成できます。
 
 Lake-Search は自動的にスケーリングされるため、手動でスケーリングする必要はありません。
 
@@ -115,6 +115,7 @@ Zilliz Cloud は、Query CU とレプリカのどちらをスケールすべき�
 
 進行状況は Jobs ページで確認できます。ジョブが完了すると、クラスターのステータスは Running に戻ります。
 
+
 ## スケーリング中の課金を理解する\{#understand-billing-during-scaling}
 
 スケーリングジョブの実行中、Zilliz Cloud はスケーリング前の構成に基づいてクラスターへの課金を継続します。
@@ -124,6 +125,7 @@ Zilliz Cloud は、Query CU とレプリカのどちらをスケールすべき�
 スケーリングジョブがまだ進行中の場合、または完了しない場合、課金は引き続き以前の構成に基づきます。
 
 つまり、スケーリングジョブが正常に完了するまで、ターゲット構成に対して課金されることはありません。
+
 
 ## 制限事項と要件を確認する\{#review-limits-and-requirements}
 
@@ -149,6 +151,7 @@ Zilliz Cloud は、Query CU とレプリカのどちらをスケールすべき�
 | ジョブのステータス | スケーリングジョブが正常に完了しました。 |
 | クラスターのステータス | クラスターが **Modifying** から **Running** に戻りました。 |
 | 課金または使用量データ | ジョブの完了後、課金が新しい構成に切り替わりました。 |
+
 
 ## グローバルクラスターのスケーリングを計画する\{#plan-global-cluster-scaling}
 

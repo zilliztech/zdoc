@@ -1,22 +1,22 @@
 ---
 title: "グローバルクラスターの概要 | Cloud"
 slug: /global-cluster-explained
-sidebar_label: "グローバルクラスターの概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のグローバルクラスターを使用すると、同じクラウドプロバイダー上の複数のリージョンに、プライマリクラスターと複数の読み取り専用セカンダリクラスターをデプロイできます。 | Cloud"
 type: origin
-token: AICcwQ55yiNqEPkjdV6cb2i8nqe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-global-cluster-explained
+sidebar_label: "グローバルクラスターの概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/global-cluster-explained/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # グローバルクラスターの概要
 
@@ -44,7 +44,7 @@ Zilliz Cloud の**グローバルクラスター**は、同じクラウドプロ
 
 - セカンダリクラスター: 地理的に分散したフォロワーです。これらには、災害復旧用のスタンバイとして機能することと、そのリージョンのユーザーにローカルの読み取り専用トラフィックを提供することという 2 つの重要な目的があります。
 
-すべての書き込みはプライマリクラスターに送信されます。その後、Zilliz Cloud により、プライマリクラスターからすべてのセカンダリクラスターへデータ変更が自動的にレプリケートされます。
+すべての書き込みはプライマリクラスターに送信されます。その後、Zilliz Cloud は、プライマリクラスターからすべてのセカンダリクラスターにデータ変更を自動的にレプリケートします。
 
 次の図は、Zilliz Cloud でグローバルクラスターがどのように動作するかを示しています。
 
@@ -72,9 +72,10 @@ Zilliz Cloud のグローバルクラスターは、スイッチオーバーと�
 
 詳細については、[スイッチオーバーとフェイルオーバー](./switchover-and-failover) を参照してください。
 
+
 ## 課金\{#billing}
 
-グローバルクラスターでは、プライマリクラスターとセカンダリクラスターの両方について、コンピューティングとストレージの使用量に基づき通常の Zilliz Cloud の [Dedicated クラスター](/docs/dedicated-cluster-cost) として課金され、さらにクラスター間のデータレプリケーションに対して追加の [データ転送](/docs/data-transfer-cost) 料金が発生します。
+グローバルクラスターでは、プライマリクラスターとセカンダリクラスターの両方が、コンピューティングおよびストレージの使用量に対して通常の Zilliz Cloud [Dedicated クラスター](/docs/dedicated-cluster-cost) として課金され、さらにクラスター間のデータレプリケーションに伴う[データ転送](/docs/data-transfer-cost)料金が追加で発生します。
 
 グローバルクラスターの構成が次のとおりであるとします。
 
@@ -102,9 +103,13 @@ Zilliz Cloud のグローバルクラスターは、スイッチオーバーと�
 
 </Admonition>
 
+
 ## 考慮事項\{#considerations}
 
+
 - **プロジェクトプランの可用性**: グローバルクラスター機能を利用するには、Business Critical プランのマルチリージョンプロジェクトが必要です。また、グローバルクラスターのセカンダリクラスターのリージョンは、[プロジェクト](/docs/manage-projects) でサポートされているリージョンに限定されます。
+
+
 
 - **アクセス制御**: グローバルクラスターを構成するには、Project Admin である必要があります。
 
@@ -140,7 +145,10 @@ Zilliz Cloud のグローバルクラスターは、スイッチオーバーと�
 
     - プライベートグローバルエンドポイントの設定はサポートされていません。グローバルエンドポイントにはパブリックインターネットアクセスが必要です。
 
+
     - グローバルクラスターでは、顧客管理の暗号化キー（[CMEK](/docs/cmek)）はサポートされていません。クラスターで CMEK が有効になっている場合、そのクラスターをグローバルクラスターに変換することはできません。
+
+
 
     <NextChannel action="include">
 

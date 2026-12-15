@@ -1,25 +1,23 @@
 ---
 title: "オートスケーリング | Cloud"
 slug: /auto-scaling
-sidebar_label: "オートスケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "オートスケーリングは、設定した最小値と最大値の範囲内で Dedicated ベクトルデータベースを自動的に調整します。ワークロードの急増時にクエリパフォーマンスを保護し、トラフィックが減少したときのリソース使用量の削減に役立ちます。 | Cloud"
 type: origin
-token: I5qmw4fxDiBxBQksrNwcLHQpnTc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-auto-scaling
+sidebar_label: "オートスケーリング"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/auto-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # オートスケーリング
@@ -230,4 +228,3 @@ curl --request POST \
 - スケールダウンが成功するのは、現在のデータ量と、現在のコレクション数およびパーティション数がターゲット仕様に収まる場合だけです。
 
 - スケジュールスケーリングには、30 分より長いスケジュール間隔が必要です。
-

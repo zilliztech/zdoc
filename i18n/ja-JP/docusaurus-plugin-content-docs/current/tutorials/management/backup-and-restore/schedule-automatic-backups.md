@@ -1,40 +1,42 @@
 ---
 title: "自動バックアップのスケジュール | Cloud"
 slug: /schedule-automatic-backups
-sidebar_label: "自動バックアップのスケジュール"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、クラスターの自動バックアップを有効にして、予期しない問題が発生した場合のデータ復旧を支援できます。自動バックアップはクラスター全体に適用されます。個々のコレクションの自動バックアップはサポートされていません。 | Cloud"
 type: origin
-token: HDmKwGeGLi2P67kGdNXcigXDn3e
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-schedule-automatic-backups
+sidebar_label: "自動バックアップのスケジュール"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schedule-automatic-backups/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 自動バックアップのスケジュール
 
 Zilliz Cloud では、クラスターの**自動バックアップ**を有効にすることで、予期しない問題が発生した場合のデータ復旧を支援できます。自動バックアップは**クラスター全体**に適用されます。個々のコレクションの自動バックアップはサポートされていません。
 
+
 バックアップを作成すると、追加の [料金](/docs/storage-cost) が発生します。料金は、バックアップが保存されるクラウドリージョンに基づいて決まります。すべてのバックアップファイルは、ソースクラスターと同じクラウドリージョンに保存されます。たとえば、`AWS us-west-2` のクラスターのバックアップは、`AWS us-west-2` に保存されます。
 
+
 このガイドでは、Zilliz Cloud で自動バックアップをスケジュールする方法を説明します。オンデマンドバックアップを作成するには、[バックアップの作成](./create-backup) を参照してください。
+
 
 <Admonition type="info" title="Notes">
 
 この機能は、**Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
+
 
 ## 制限\{#limits}
 
@@ -62,13 +64,16 @@ Zilliz Cloud では、クラスターの**自動バックアップ**を有効に
 
 自動バックアップ設定はクラスター固有で、**デフォルトでは無効**になっています。バックアップにはストレージコストがかかるため、Zilliz Cloud がバックアップを作成するタイミングと方法を制御できます。自動バックアップを有効にすると、Zilliz Cloud は直ちに初回バックアップを生成し、その後は指定したスケジュールに基づいて定期的なバックアップを生成します。
 
+
 ディザスタリカバリのためにバックアップファイルを他のクラウドリージョンにコピーする必要がある場合は、自動バックアップを有効にするときにコピーポリシーを構成できます。詳細については、[他のリージョンへのコピー](./backup-to-other-regions) を参照してください。
+
 
 ### Web コンソールから\{#via-web-console}
 
 次のデモでは、自動バックアップを有効にして構成する方法を示します。
 
 <Supademo id="cmcsqvpfk0gns9st8bd3faaje" title=""  />
+
 
 <Procedures>
 
@@ -94,6 +99,8 @@ Zilliz Cloud では、クラスターの**自動バックアップ**を有効に
 
 </Procedures>
 
+
+
 ### RESTful API から\{#via-restful-api}
 
 次の例では、クラスターの自動バックアップを有効にします。RESTful API の詳細については、[Set Backup Policy](/reference/restful/set-backup-policy-v2) を参照してください。
@@ -114,6 +121,7 @@ curl --request POST \
     "enabled": true
 }'
 ```
+
 
 上記のポリシーを使用して作成されたすべてのバックアップのクロスリージョンコピーも作成するには、次のようにします。
 
@@ -142,6 +150,7 @@ curl --request POST \
 }'
 ```
 
+
 出力例は次のとおりです。自動バックアップを有効にすると、バックアップジョブが直ちに生成されます。[プロジェクトのジョブセンター](/docs/job-center) で進捗を確認できます。
 
 ```bash
@@ -158,7 +167,7 @@ curl --request POST \
 
 自動バックアップが有効になっている場合は、そのスケジュールを確認できます。
 
-### Web コンソールから\{#via-web-console}
+### Web コンソールから\{#via-web-console-1}
 
 次のデモでは、Zilliz Cloud の Web コンソールで自動バックアップスケジュールを確認する方法を示します。
 
@@ -174,7 +183,7 @@ curl --request POST \
 
 </Procedures>
 
-### RESTful API から\{#via-restful-api}
+### RESTful API から\{#via-restful-api-1}
 
 次の例では、クラスターの自動バックアップポリシーを確認します。RESTful API の詳細については、[Get Backup Policy](/reference/restful/get-backup-policy-v2) を参照してください。
 
@@ -216,7 +225,7 @@ curl --request GET \
 
 クラスターの自動バックアップを無効にすることもできます。
 
-### Web コンソールから\{#via-web-console}
+### Web コンソールから\{#via-web-console-2}
 
 次のデモでは、Zilliz Cloud の Web コンソールで自動バックアップスケジュールを確認する方法を示します。
 
@@ -234,7 +243,7 @@ curl --request GET \
 
 </Procedures>
 
-### RESTful API から\{#via-restful-api}
+### RESTful API から\{#via-restful-api-2}
 
 次の例では、クラスターの自動バックアップを無効にします。RESTful API の詳細については、[Set Backup Policy](/reference/restful/set-backup-policy-v2) を参照してください。
 
