@@ -1,0 +1,36 @@
+pages:
+  - group: 智能体与提示词
+    key: category:tutorials/tools/agents-and-prompts
+    index: agents-and-prompts
+    pages:
+      - zilliz-skill
+      - zilliz-codex-plugin
+      - group: Claude Code 插件
+        key: category:tutorials/tools/agents-and-prompts/zilliz-plugin
+        index: zilliz-plugin
+        pages:
+          - zilliz-plugin-setup
+          - zilliz-plugin-capabilities
+          - zilliz-plugin-examples
+      - zilliz-gemini-extension
+      - { page: google-antigravity-plugin, channel: next }
+      - group: AI 提示词
+        key: category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts
+        index: zilliz-ai-prompts
+        pages:
+          - zilliz-base-prompts
+          - zilliz-resource-planning-prompts
+          - zilliz-pricing-prompts
+          - zilliz-cluster-connection-prompts
+          - zilliz-schema-design-prompts
+          - zilliz-search-prompts
+          - zilliz-import-prompts
+          - zilliz-migration-prompts
+          - zilliz-access-control-prompts
+          - zilliz-integrations-prompts
+          - search-in-lake-search
+          - backfill-and-schema-iteration
+          - indexes
+          - agent-plugins-and-extensions
+  - terraform-provider
+  - { label: Zilliz CLI, link: /reference/cli/cli/overview, key: link:tutorials/tools/zilliz-cli }

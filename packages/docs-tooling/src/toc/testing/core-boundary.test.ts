@@ -72,6 +72,7 @@ describe('toc core purity boundary', () => {
         'export-feishu.ts',
         'ja-labels.ts',
         'schema.ts',
+        'shadow-compare.ts',
         'types.ts',
         'validate.ts',
       ]),

@@ -1,0 +1,15 @@
+pages:
+  - { page: integrate-with-model-providers, label: Model Providers }
+  - group: Text Embedding Models
+    key: category:tutorials/ai-models/text-embedding-models
+    pages:
+      - { label: OpenAI, link: openai, key: ref:tutorials/ai-models/text-embedding-models/openai }
+      - { label: Voyage AI, link: voyage-ai, key: ref:tutorials/ai-models/text-embedding-models/voyage-ai }
+      - { label: Cohere, link: cohere, key: ref:tutorials/ai-models/text-embedding-models/cohere }
+      - { label: Hugging Face, link: hugging-face, key: ref:tutorials/ai-models/text-embedding-models/hugging-face }
+  - group: Reranking Models
+    key: category:tutorials/ai-models/reranking-models
+    pages:
+      - { label: Cohere Ranker, link: cohere-model-ranker, key: ref:tutorials/ai-models/reranking-models/cohere-model-ranker }
+      - { label: Voyage AI Ranker, link: voyage-ai-model-ranker, key: ref:tutorials/ai-models/reranking-models/voyage-ai-model-ranker }
+      - { label: Hugging Face Ranker, link: hugging-face-ranker, key: ref:tutorials/ai-models/reranking-models/hugging-face-ranker }
