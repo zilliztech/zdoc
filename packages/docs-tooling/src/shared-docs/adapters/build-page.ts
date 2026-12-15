@@ -62,7 +62,7 @@ export interface BuiltPage { manual: string; path: string; mdx: string; images: 
 export type BuildPageResult = { pages: BuiltPage[]; planned: boolean } | { errors: SharedDocsError[] }
 export interface BuildReader extends InspectionReader, LinkInputReader { dispose(): Promise<void> }
 
-/** Manuals whose release-channel evidence comes from the Guides Feishu snapshot. */
+/** Manuals whose release-channel evidence comes from the Guides control plane (Git TOC or Feishu snapshot). */
 const isGuidesManual = (manual: string): boolean => manual === 'guides' || manual === 'guides-byoc'
 
 /** WP3's snapshot lifetime and WP5's bulk reads stay local to this invocation. */
@@ -409,10 +409,10 @@ async function generatePage(input: BuildPageInput, adaptChannel: ChannelAdapter,
       continue
     }
     const existing = pages.find(candidate => candidate.slug === pageId && candidate.path.replace(/\.mdx?$/, '') === target.path)
-    // The Guides snapshot is a guides-manual evidence source; other manuals only need the dev page.
+    // The Guides control plane is a guides-manual evidence source; other manuals only need the dev page.
     if (!existing || (isGuidesManual(target.manual) && !records.some(record => record.slug === existing.slug))) {
       errors.push({ ...context, code: 'CONFIG_PATH_UNKNOWN', line: yamlLine(page.pageYaml, ['publish', index, 'path']),
-        message: !existing ? `No dev page for ${pageId} at ${target.manual}/${target.path}` : `No Guides snapshot record for ${existing.slug}` })
+        message: !existing ? `No dev page for ${pageId} at ${target.manual}/${target.path}` : `No Guides control-plane record for ${existing.slug}` })
       continue
     }
     const front = await dev.readFrontMatter(existing.path)

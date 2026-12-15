@@ -300,7 +300,9 @@ const batchMasterProtectedExact = new Set([
 const batchMasterProtectedPrefixes = [
   'shared-docs/guides/',
   'config/guides/en/',
+  'toc/en/guides/',
   'packages/docs-tooling/src/shared-docs/',
+  'packages/docs-tooling/src/toc/',
   'scripts/docs-workflow/shared-guides-update/',
 ]
 // Non-Guides / non-runtime files under packages/docs-tooling/src/shared-docs/

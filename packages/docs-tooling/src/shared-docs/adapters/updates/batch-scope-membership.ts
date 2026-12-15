@@ -14,6 +14,7 @@ import {referencesPage, selectedAdoptionScope} from '../../core/updates/units'
 import type {AnchorRelation, PageIdentity, PageObservation} from '../../core/updates/types'
 import {GitShaSchema} from '../../core/updates/envelope'
 import {guidesSnapshotPath} from '../guides-snapshot'
+import {GUIDES_SHARED_ACTIVE_PATH, GUIDES_TOC_DIR} from '../toc-guides'
 import {createHistoricalMdxFinalizer} from '../mdx'
 import {createHistoricalCandidateCollector, readReportConfiguration} from './candidate'
 import {observeGuidesPage} from './runner'
@@ -176,8 +177,8 @@ export async function inspectBatchScopePage(options: {pins: Pins; pageId: string
   const temporary = await mkdtemp(join(tmpdir(), 'guides-scope-page-'))
   try {
     const master = join(temporary, 'master'), dev = join(temporary, 'dev')
-    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot, 'config/guides/en'], master, temporary)
-    await exportBatchTree(zdocRepository, pins.dev, ['content/en/guides', 'content/en/byoc', guidesSnapshotPath], dev, temporary)
+    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot, 'config/guides/en', GUIDES_TOC_DIR, 'cloud-docs/guides/pages'], master, temporary)
+    await exportBatchTree(zdocRepository, pins.dev, ['content/en/guides', 'content/en/byoc', guidesSnapshotPath, GUIDES_SHARED_ACTIVE_PATH], dev, temporary)
     const registry = join(master, guidesRegistryRoot), ids = (await readdir(join(registry, 'pages'))).sort()
     if (!ids.includes(pageId)) throw Error('SCOPE_PAGE_NOT_REGISTERED')
     const loaded = await readReportConfiguration(registry, master, ids)
@@ -199,7 +200,7 @@ export async function inspectBatchScopePage(options: {pins: Pins; pageId: string
       productionQualified: false as const}
     const versions = {master: pins.master, dev: pins.dev, tools: {zdoc: toolsRevision}}
     const fetcher = {async fetch(): Promise<Uint8Array> {throw Error('SCOPE_REMOTE_IMAGE_UNAVAILABLE')}}
-    const common = {repo: sourceRepository, dev, pageId, configuration, fetcher}
+    const common = {repo: sourceRepository, dev, repositoryRoot: master, pageId, configuration, fetcher}
     const inputs = await observeGuidesPage({...common, previousConfiguration: configuration, current, oldNext, target, versions})
     const fixed = inputs.pages[0]
     if (inputs.pages.length !== 1 || fixed.pageId !== pageId) throw Error('SCOPE_PAGE_BINDING')

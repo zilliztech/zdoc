@@ -8,6 +8,7 @@ import test from 'node:test'
 import { deflateRawSync } from 'node:zlib'
 import yaml from 'js-yaml'
 import {
+  buildIsolatedCliEnv,
   classifyWorkflowSelection,
   formatPromotionSummary,
   parsePromotionDispatchInputs,
@@ -817,4 +818,29 @@ test('workflow YAML input validator rejects trailing commas, empty segments, mul
   assert.equal(runValidator('first\nsecond'), false)
   assert.equal(runValidator('first,first'), false)
   assert.equal(runValidator('active'), false)
+})
+
+test('promotion workflow wires GUIDES_TOC_SOURCE via env with feishu default and buildIsolatedCliEnv allowlists and validates it', () => {
+  const workflow = yaml.load(readFileSync(new URL('../../../.github/workflows/shared-docs-promote-guides.yml', import.meta.url), 'utf8'))
+  const prepareStep = workflow.jobs.prepare_promotion.steps.find(step => step.id === 'prepare')
+  assert.equal(prepareStep?.env?.GUIDES_TOC_SOURCE, "${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}")
+  assert.equal(prepareStep?.run?.includes('vars.GUIDES_TOC_SOURCE'), false)
+
+  const defaultEnv = buildIsolatedCliEnv({ PATH: '/usr/bin', UNRELATED_SECRET: 'nope' }, 'uat-build', '')
+  assert.equal('GUIDES_TOC_SOURCE' in defaultEnv, false)
+  assert.equal('UNRELATED_SECRET' in defaultEnv, false)
+
+  const gitEnv = buildIsolatedCliEnv({ PATH: '/usr/bin', GUIDES_TOC_SOURCE: 'git' }, 'uat-build', '')
+  assert.equal(gitEnv.GUIDES_TOC_SOURCE, 'git')
+
+  const feishuEnv = buildIsolatedCliEnv({ PATH: '/usr/bin', GUIDES_TOC_SOURCE: 'feishu' }, 'uat-build', '')
+  assert.equal(feishuEnv.GUIDES_TOC_SOURCE, 'feishu')
+
+  const blankEnv = buildIsolatedCliEnv({ PATH: '/usr/bin', GUIDES_TOC_SOURCE: '   ' }, 'uat-build', '')
+  assert.equal('GUIDES_TOC_SOURCE' in blankEnv, false)
+
+  assert.throws(
+    () => buildIsolatedCliEnv({ PATH: '/usr/bin', GUIDES_TOC_SOURCE: 'invalid' }, 'uat-build', ''),
+    /Invalid GUIDES_TOC_SOURCE/,
+  )
 })

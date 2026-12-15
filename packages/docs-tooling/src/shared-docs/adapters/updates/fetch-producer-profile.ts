@@ -89,6 +89,7 @@ const NON_GUIDES_FETCH_EXACT = new Set([
 const NON_GUIDES_FETCH_TREES = [
   '.claude',
   'runbook',
+  'toc/zh-CN',
   'packages/docs-tooling/src/reference/cli',
   'packages/docs-tooling/src/reference/common',
   'packages/docs-tooling/src/shared-docs/adapters/updates',

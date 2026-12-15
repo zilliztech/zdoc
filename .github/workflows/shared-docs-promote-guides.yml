@@ -158,6 +158,7 @@ jobs:
           UAT_BUILD: ${{ inputs.uat_build }}
           PAGES: ${{ inputs.pages }}
           DRY_RUN: ${{ inputs.dry_run }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
           UPSTREAM_REPO: ${{ steps.baselines.outputs.upstream_repo }}
           DEV_REPO: ${{ steps.baselines.outputs.dev_repo }}
           PROMOTE_WORK_DIR: ${{ runner.temp }}/shared-guides-promote-prepare-${{ github.run_id }}-${{ github.run_attempt }}

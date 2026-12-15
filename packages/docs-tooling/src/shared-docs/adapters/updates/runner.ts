@@ -12,6 +12,7 @@ import { classifyLifecycle, defaultLifecyclePolicy, type LifecycleEvidence, type
 import type { FixedPageInput, FixedVersions } from '../../core/updates/types'
 import type { SharedDocsError } from '../../core/types'
 import type { ImageFetcher } from '../images'
+import { detectGuidesControlPlaneSource, GUIDES_TOC_DIR, tocBaseAppToken } from '../toc-guides'
 import { collectCandidate, readReportConfiguration } from './candidate'
 import { exportTree, resolveCommit, requireOrdered, sourceEndpoints, gitRead } from './git'
 import type { FetchProducerContext } from './trusted-fetch-producer'
@@ -44,7 +45,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     const master = await resolveCommit(repositoryRoot, options.masterSha)
     pins.master = master
     const masterRoot = join(temporary, 'master'), devRoot = join(temporary, 'dev'), oldRoot = join(temporary, 'previous')
-    await exportTree(repositoryRoot, master, ['shared-docs/guides', 'config/guides/en'], masterRoot)
+    await exportTree(repositoryRoot, master, ['shared-docs/guides', 'config/guides/en', GUIDES_TOC_DIR, 'cloud-docs/guides/pages'], masterRoot)
     const configuredIds = (await readdir(join(masterRoot, 'shared-docs/guides/pages'), { withFileTypes: true }))
       .filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
     for (const pageId of configuredIds) inventory.push({ pageId, selected: !options.pages || options.pages.split(',').includes(pageId), status: 'analysis-unavailable' })
@@ -60,8 +61,8 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     }
     const dev = await resolveCommit(options.dev, options.devSha), previous = await resolveCommit(repositoryRoot, options.comparisonMasterSha ?? master)
     Object.assign(pins, { dev, comparisonMaster: previous })
-    await exportTree(options.dev, dev, ['content/en/guides', 'content/en/byoc', 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'], devRoot)
-    await exportTree(repositoryRoot, previous, ['shared-docs/guides', 'config/guides/en'], oldRoot)
+    await exportTree(options.dev, dev, ['content/en/guides', 'content/en/byoc', 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', 'generated/en/manifests/shared-pages/guides/active.json'], devRoot)
+    await exportTree(repositoryRoot, previous, ['shared-docs/guides', 'config/guides/en', GUIDES_TOC_DIR, 'cloud-docs/guides/pages'], oldRoot)
     const oldIds = (await readdir(join(oldRoot, 'shared-docs/guides/pages'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
     const oldLoaded = await readReportConfiguration(join(oldRoot, 'shared-docs/guides'), oldRoot, oldIds)
     if ('errors' in oldLoaded) throw new ConfigurationContentError(oldLoaded.errors)
@@ -84,9 +85,16 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     if (options.evidenceRun) {
       const directory = join(temporary, 'evidence'); await mkdir(directory)
       try {
-        const baseline = JSON.parse(await readFile(join(devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'), 'utf8'))
+        const controlPlaneSource = detectGuidesControlPlaneSource({ repositoryRoot: masterRoot, devRoot })
+        let expectedBase: string
+        if (controlPlaneSource === 'git-toc') {
+          expectedBase = tocBaseAppToken('en')
+        } else {
+          const baseline = JSON.parse(await readFile(join(devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'), 'utf8'))
+          expectedBase = baseline.base_app_token
+        }
         const lifecyclePage = options.lifecyclePage ?? (options.pages && !options.pages.includes(',') ? options.pages : undefined)
-        evidence = await readLifecycle(dependencies.github ?? new GitHubReads(), Number(options.evidenceRun), directory, options.evidenceZip, baseline.base_app_token,
+        evidence = await readLifecycle(dependencies.github ?? new GitHubReads(), Number(options.evidenceRun), directory, options.evidenceZip, expectedBase,
           lifecyclePage ? { page: lifecyclePage, producerRepo: repositoryRoot, devRepo: options.dev, dev } : undefined, dependencies.fetchProducerContext)
         const { GitMilvusDocsReader } = await import('../git-milvus-docs-reader')
         for (const [repo, ancestor, head] of [[repositoryRoot, evidence.identity.masterSha, master], [options.dev, evidence.identity.devSha, dev]] as const) {
@@ -125,7 +133,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
         const lock = parseLock(page.lockYaml)
         if ('errors' in lock) { item.status = 'content-failure'; item.errors = lock.errors; continue }
         await requireOrdered(endpoints.reader, lock.lock.current, lock.lock.next, endpoints.target)
-        const collected = await observeGuidesPage({ repo: options.repo, dev: devRoot, pageId: item.pageId, current: lock.lock.current,
+        const collected = await observeGuidesPage({ repo: options.repo, dev: devRoot, repositoryRoot: masterRoot, pageId: item.pageId, current: lock.lock.current,
           oldNext: lock.lock.next, target: endpoints.target, configuration, previousConfiguration: configuration, versions, fetcher: dependencies.fetcher, invalidPageIds: [...pageErrors.keys()] })
         observations.push(...collected.pages)
         const impact = analyzeUpdates(collected).pages[0]

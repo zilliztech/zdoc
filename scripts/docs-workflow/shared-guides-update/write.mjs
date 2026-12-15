@@ -779,7 +779,7 @@ async function main() {
     const closeRetiredPhase = async api => {
       const history = await inspectBatchWriterHistory({token,master:ctx.master,event:ctx.event,runId:ctx.run,runNumber:number(process.env.GITHUB_RUN_NUMBER)})
       need(history.historyVerified, 'Retirement writer paused: ' + history.reasons.join(','))
-      const retired = await findRetiredOpenPulls({token})
+      const retired = await findRetiredOpenPulls({token, master: ctx.master})
       const closeApi = contract.createRetiredPullCloseApi({repositoryFullName:repo,token})
       const closed = await closeRetiredDrafts({api,contract,pages:retired.pages,pulls:retired.pulls,journal,closeApi})
       write('retirement.json',contract.canonicalBytes({status:closed.status,dev:retired.dev,decision:closed.decision,outcome:closed.outcome}))

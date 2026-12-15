@@ -9,7 +9,7 @@ import type {
   TocSiteAnchorIndex,
   TocTreeDocument,
 } from '../core/types.ts'
-import { hasInlineChannelDirectives, validateToc } from '../core/validate.ts'
+import { hasInlineChannelDirectives, hasInlineChannelDirectivesLite, validateToc } from '../core/validate.ts'
 
 function buildTree(
   site: TocSite,
@@ -366,13 +366,21 @@ pages:
   })
 
   it('detects RETIRE_IN_NEXT_WITH_NEXT_CHANNEL for prose <NextChannel> and fenced code directives while ignoring inline backticks and handling CommonMark fences', () => {
-    expect(hasInlineChannelDirectives('# Title\n\n<NextChannel action="include">\nNew\n</NextChannel>\n')).toBe(true)
-    expect(hasInlineChannelDirectives('# Title\n\n```python\n# next-channel-next-line\nx = 1\n```\n')).toBe(true)
-    expect(hasInlineChannelDirectives('# Title\n\n```js\n// current-channel-start\ny = 2\n// current-channel-end\n```\n')).toBe(true)
-    // CommonMark: a fence line with trailing non-whitespace text does NOT close the fence
-    expect(hasInlineChannelDirectives('# Title\n\n```python\n``` not-a-closing-fence\n# next-channel-next-line\nx = 1\n```\n')).toBe(true)
-    // Inline backticks, code fences mentioning <NextChannel>, and HTML comments must not trigger false positive
-    expect(hasInlineChannelDirectives('# Title\n\nUse `<NextChannel action="include">` in docs.\n\n```mdx\n<NextChannel action="include" />\n```\n<!-- <NextChannel> -->\n')).toBe(false)
+    const samples: Array<[string, boolean]> = [
+      ['# Title\n\n<NextChannel action="include">\nNew\n</NextChannel>\n', true],
+      ['# Title\n\n```python\n# next-channel-next-line\nx = 1\n```\n', true],
+      ['# Title\n\n```js\n// current-channel-start\ny = 2\n// current-channel-end\n```\n', true],
+      // CommonMark: a fence line with trailing non-whitespace text does NOT close the fence
+      ['# Title\n\n```python\n``` not-a-closing-fence\n# next-channel-next-line\nx = 1\n```\n', true],
+      // Blockquote fence with directive
+      ['# Title\n\n> ```python\n> # next-channel-next-line\n> x = 1\n> ```\n', true],
+      // Inline backticks, code fences mentioning <NextChannel>, and HTML/JSX comments must not trigger false positive
+      ['# Title\n\nUse `<NextChannel action="include">` in docs.\n\n```mdx\n<NextChannel action="include" />\n```\n<!-- <NextChannel> -->\n{/* <NextChannel /> */}\n', false],
+    ]
+    for (const [markdown, expected] of samples) {
+      expect(hasInlineChannelDirectives(markdown)).toBe(expected)
+      expect(hasInlineChannelDirectivesLite(markdown)).toBe(expected)
+    }
 
     const tree = buildTree(
       'en',
