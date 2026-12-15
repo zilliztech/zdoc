@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "database-concept",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "database-concept",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/database/database-concept.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/database-concept.json",
+    "file_sha256": "b71feb2eeaf4d55ebc356b080f5ccdedf358ceda4a3a54371c947b2c357a84ff",
+    "channels": {
+      "current_sha256": "661200aa02d482aaf42899df3eb4304234dfbb40ecac83ab46eb4ddd12c58cb8",
+      "next_sha256": "661200aa02d482aaf42899df3eb4304234dfbb40ecac83ab46eb4ddd12c58cb8"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "f7c4c2b47f809a425bcdb805decb74f4904ac327f7999d2dc6c5d22621762025",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:05.497Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "1ca0ba93562a2b687d2908b6d073086e3a225f36a3fa15831622c0137db261c3",
+      "zh_sha256": "04dc97b2e5c9188c0f6d1a8f613861022a549c87862f427716f47c0eed34d9e5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "database-in-serving-cluster",
+      "en_sha256": "1c4f5e0db9e1301a2ceffdce15c088cfd935442de5bae96dc557fc0e012abffa",
+      "zh_sha256": "7ff93d26e66fd8207ad5e32b95cefaba28c09306902ad09527b0499332e4a472",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "ecb995cc681cf0d9d93173634211b089749709621e02f0735581c06b3be738e7"
+        }
+      ]
+    },
+    {
+      "anchor": "database-for-search-in-lake-search",
+      "en_sha256": "3ed695cac3ce26270a43b4c660e4dec8501b0716ef696faf3ed4d5b67c355d25",
+      "zh_sha256": "b09538607540d0763872c5a3ee82e3d879ffe841a63bda6b347f9f93c54e69c6",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "975a85edc48e6cc11b7197ed297b28d6e14e00a3efb951e2f61eff51c6377dbf"
+        }
+      ]
+    },
+    {
+      "anchor": "comparison",
+      "en_sha256": "f0ac6f9c0a1580e1c7f14abf60cf6def4930501a18b35472cd1c434538784d16",
+      "zh_sha256": "5ceaf411c42f31f4f3b6fb61f91d0d55a4b8feb59a141d059824d65d8e66c428",
+      "code_blocks": []
+    }
+  ]
+}

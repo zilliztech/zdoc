@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-batch-jobs",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-batch-jobs",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-batch-jobs.json",
+    "file_sha256": "b50488bb357ed52155ce6dcbac18f30147511539ac002f4e259d04c995f37004",
+    "channels": {
+      "current_sha256": "d604cb45cd8b6aa59560f95ba33cba2ef1843ae1847df978844a8f04a09e5c2b",
+      "next_sha256": "d604cb45cd8b6aa59560f95ba33cba2ef1843ae1847df978844a8f04a09e5c2b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "30387815fff3b5141937e36c900bf27701f571cf5ffc1b9522c8020fb5189d99",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:24:22.849Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "1189c258b217aeace925b9ada0ccea9f5cf81683da58360f94dbb496f4ea6c8b",
+      "zh_sha256": "f2bfc5897706be018edfc64723cc58ec8d5be0540ae7de7ea996bb4945bb49c9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-job-states",
+      "en_sha256": "b3d0d77a12aa61ecf83a441b5a02668ec5103f3fdf41616d9496aff8c95b52af",
+      "zh_sha256": "b4c11a2c3c7d0088243caff04f55d73bb8353be54bd07a400b33837e20736d9d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "list-spark-batch-jobs-in-a-region",
+      "en_sha256": "caa6943eacede7cedfcb29f7ee8a3d4c9152eccccbf4a150f4e24176fa42870a",
+      "zh_sha256": "d1b4a4c09560c0ec414f8329c04d24f8c0fd9a6a83b3f31f8a0cc2769d1482bc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-syntax",
+      "en_sha256": "55a5b111657a1a611588196149dc259dbecf58bf60b6d4bba664f29859d30d24",
+      "zh_sha256": "ab657e4335ad7e5a776be96445d9ea1febe132bb0579f72d3f4da44ca3bfdb98",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "6e9cfd472e5a7901b3baad0b30a6e3080c6f2853a42a94d0350d70ef46a1275d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "6eb0ca90aa3779a7c587a0003ff75331dabc2887c645474c561f6b016b6203c7"
+        }
+      ]
+    },
+    {
+      "anchor": "filter-the-results",
+      "en_sha256": "b31a53652b92676da1a1aa22a3ec0a1019dc182e425a84c1cbad0e13a908a340",
+      "zh_sha256": "a7a49733f3aad0d09f7783fedfdba1692c4d8cc8ee414cd455502af96dbc9b69",
+      "code_blocks": []
+    },
+    {
+      "anchor": "paginate-through-the-results",
+      "en_sha256": "f973942fa217544585a9ede716d84b020e8d74e57c5842260db8fbb3ffd37a27",
+      "zh_sha256": "39d2a04cab900115b1f2a57623adf9a5533b952bcf3e7de81f61a88f8503fdde",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "d3a1620a3dcc990ed6c452d68a6bad4a9817aa5a433ce95b4221bc7e378b5d0f"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-the-response",
+      "en_sha256": "5f6ebe0cb4a22c3ae28988299585fcce4aa0815a2e05fbf7a3bb14729d6e2b29",
+      "zh_sha256": "1ba905c73dfaaa8c772265b1d894cec139663cfb6faf2142e3213ac30104403e",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "5158609889f0204bdf4bcf89b88a3ef837b69e0f4220a12335583dd40bfdc448"
+        }
+      ]
+    },
+    {
+      "anchor": "view-a-spark-batch-job-details-in-a-project",
+      "en_sha256": "227d21f4f0dc7cfa357fbc01ca93c6b2fc903d22610457be22cd0ddb10a578e1",
+      "zh_sha256": "8078589a4bfb15c34b816f7f4a22063b04febe4049107b4d226e81c8d840933b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-syntax-1",
+      "en_sha256": "ed2a4d061aa0ad19841437a51b977de7310457d2f7f4d3eee3e78fa0ef58b53d",
+      "zh_sha256": "b7db92ca58713e500e6417180d410237d69404220a165bd871eebf78faa20864",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "475ae9e4d154013f74c36bb3fe70e985fd2d23b3664521410e7d05c550210b57"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-the-response-1",
+      "en_sha256": "532c116f7a671504e9ad9547dbbefb1dd0d8d2dc532cd8e7232f42eedc08582a",
+      "zh_sha256": "b615431e5885f8d9f73cfdd464378b55efee7fd8bdbc945af1fd01fe0c66246e",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "b28079d4485e06c1e25d418d3eef0b6565a15034a5fb156b27402924d28c7721"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-the-output-contract",
+      "en_sha256": "a7355dd19902b60556c0c75aac4483835ab5de011e161cd4468fe1b8bb7a99da",
+      "zh_sha256": "c98bc5fc639fcd42de3bdb226cb88f0c90f0f5661383b47c8621a7085ae5d7d0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cancel-a-spark-batch-job",
+      "en_sha256": "dd524153fa23945e461ad203f22ddd1cdda14cf427d0a2a675eb7bda984afb32",
+      "zh_sha256": "50871cd1c11cbb59ab741ed8d517894f11a226b26a22a590ed770ad77e69c7f3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-syntax-2",
+      "en_sha256": "adc43a3af2250191cd7b48e1022d698cbb1ccd64b25ed8b737edb51ba388d151",
+      "zh_sha256": "e27127580dc1dce060fd119b87ea4d87ece91ed4c95928b2d48183fdd0f1e371",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "3d5c42994209c9d8a929ca91002c33b504fbfb642bb10c53bab7d02305d063f6"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-the-cancel-request-behaviors",
+      "en_sha256": "04fb5ac4cc2fa182bc59de5a90678c289982028d32a9429a88f214f1584b67e3",
+      "zh_sha256": "8f7e5450abf292078c1ae6fba320066c0209b4556fab9ae3b57ebfdaca9d861b",
+      "code_blocks": []
+    }
+  ]
+}

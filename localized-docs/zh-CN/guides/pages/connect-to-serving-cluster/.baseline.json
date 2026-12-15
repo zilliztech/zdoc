@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "page_id": "connect-to-serving-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "connect-to-serving-cluster",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/connect-to-serving-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/connect-to-serving-cluster.json",
+    "file_sha256": "520886c760ebef8f86ea611ca8f365b9d3164d4643a774b25aec1c97fc2771cb",
+    "channels": {
+      "current_sha256": "0280ef37f209fe6b9151b6fbbd2d0181680b2519c2422087622622e768aba4d3",
+      "next_sha256": "0280ef37f209fe6b9151b6fbbd2d0181680b2519c2422087622622e768aba4d3"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d70efad6fd80a992b0d0eaa0774929d39f91ed92d564ff2dae767cd5ff41a9f7",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:02.799Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "811ffda99c366b9fe8a155d0ab5c060c4c731b32031ea9eb7560ebc7703c5e1f",
+      "zh_sha256": "be0ea7c167f3c19f1ebaa4dfb894bbbe56a48f415a75d55b331eedeea6a11bf1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "endpoint-formats",
+      "en_sha256": "4c9f56bfdd724ee73930c29ba5c52b18dfe1a55c2d70ee9c9a5a4f4006bd8bc0",
+      "zh_sha256": "a6c204c1d2cfdc958fc4435be5a8c881503def81b4274fa4db91d3a431e9c27b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "connect-to-freeserverless-clusters",
+      "en_sha256": "38125e8d886fd56d59964b79fb7c8d4de313c4df81052d287e2fb1f2a937e240",
+      "zh_sha256": "a6ed9387fae7839c2636369a8268ba863b8b4d4ec8c7de7a4923f12abc981acd",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "facfe26bbfe9b5f995aed5d71bb571f3b98cfd2530cf231bf615dd00492aab7a"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "0d09c019f27144148b8c2221a568c29c5f7d1fd0ab7ab60186244c8d4fc25abf"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "e6b05204cab2fde0dbd85e29f41ddffc06caae1b1a9312ec823fc15fd82956dc"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "3af9ebeb8f43c653366965e2f8464fdb4e9429711c4c6c8ec34f57b4ea304a9d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "2ad8cc4c83b2f7dcb196d4bb0daa89b610d7fa1041302dc02826cd29c217543f"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "2c89c73dee8ee3d46941ab32ff621fe1d45a1ec4a45ee4ceb85446e062ddc7ee"
+        }
+      ]
+    },
+    {
+      "anchor": "connect-to-dedicated-clusters",
+      "en_sha256": "332900c45c879936a22d5afa411741de984c88450e34c11019b67d00b46ad609",
+      "zh_sha256": "53c0f48fcbd3339ff6be1abd477ac8f3796faebf9f2e82e5a03fa7a8410cbe60",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "facfe26bbfe9b5f995aed5d71bb571f3b98cfd2530cf231bf615dd00492aab7a"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "0d09c019f27144148b8c2221a568c29c5f7d1fd0ab7ab60186244c8d4fc25abf"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "e992dbf5399c3f7d0e69ccd902f05703458d6c4624bb491d899ae37422fcc88b"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "3af9ebeb8f43c653366965e2f8464fdb4e9429711c4c6c8ec34f57b4ea304a9d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "2ad8cc4c83b2f7dcb196d4bb0daa89b610d7fa1041302dc02826cd29c217543f"
+        }
+      ]
+    },
+    {
+      "anchor": "verify-the-connection",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "f52076c965c3c479066e4a2da11b4a785507fb1fca61c44c6c71563699ac93cc",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "2c89c73dee8ee3d46941ab32ff621fe1d45a1ec4a45ee4ceb85446e062ddc7ee"
+        }
+      ]
+    }
+  ]
+}

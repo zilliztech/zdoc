@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "page_id": "import-data-via-sdks",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "import-data-via-sdks",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
+    "file_sha256": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da",
+    "channels": {
+      "current_sha256": "f089d7362e6fd6a4a59e682106d6c9bd3c8bb6928b91a7ab9dd22281ae1b1d25",
+      "next_sha256": "f089d7362e6fd6a4a59e682106d6c9bd3c8bb6928b91a7ab9dd22281ae1b1d25"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b552f271d24560efffcecad3c2c7416152e4416ca3a15d44dd9e10484118125e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.058Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3b03455d2e0702503560c86b4909cd1d52e99d07e33d2c7e5d9f710294c58334",
+      "zh_sha256": "263358cbfdd0e7ff51b12f8eaca2d8af8626ce6ac17dd2580fbfee0dc7119602",
+      "code_blocks": []
+    },
+    {
+      "anchor": "install-denpendencies",
+      "en_sha256": "f5f9375b6894d7e5e9922297de0bb838f166f7d4df1c206f399ff1174dcb71ce",
+      "zh_sha256": "ddb055b88a809efc27e23e1ed37c833ab8cbf4737e5891c25db209c5eb885562",
+      "code_blocks": [
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "6ccfc2851fc7ef8d0a2b4c3502be9aa501d4c5d89ccf647fb06a7c1aa475c3f1"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "0a81dc0dddc94e383a430bee03e128efca7155be87c7bbb9fdaa850affc5c754"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "6e8e2a9c3128230ee0e7f0902071bafe974c0342ed2ca086472329fe3418fc2b"
+        }
+      ]
+    },
+    {
+      "anchor": "check-prepared-data",
+      "en_sha256": "8c3d447fa3795bf12aca332307ea412826464a487da05c5e18fb8552c91a97a0",
+      "zh_sha256": "a9f2ab35a88dc0edcfa561304f98c6a03783d8bee8f833825a43341763d72fde",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "d60792355b8e8f4d2561b4f67ad75ff32e4e8ff4c9226d11015f73434207308e"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "bf2fd9e99d244155011dd283503e66dac43187b6118304715dd3f00c8bce23a7"
+        }
+      ]
+    },
+    {
+      "anchor": "structarray-fields-in-source-files",
+      "en_sha256": "b347b24c2f9e4b4fdf63403a315fa783d366218d5ac8eaa129650dfd2e767cfc",
+      "zh_sha256": "1969d251a421e6eecb40aac5f0f8eaf445bceb7022d8f060cd13bc98f05e25a8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-data",
+      "en_sha256": "de2cfb3bb4792bc56ef6344c08fe1804ceeceaaa711e35316be801f777e58831",
+      "zh_sha256": "6cea33fb8ca56cad14bacdc830e7b100cd451c9b1c2748bf438f27300db36374",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-data-via-Volume",
+      "en_sha256": "34e8e2ee7b637bc45a0ae99bdbd2df3043d501014868ef082df47e482d061ae2",
+      "zh_sha256": "4b70f237fdc70b6ab6de95ef30b14a5b1485f04b8e74968381ab152b0470adb6",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "9831f680a6bc9fbf191fdb800cc3a02fb96221af03ba80b47eac0b80d4fdd916"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "5dfc9f37acd065c89aee3e7c80c336d5021290334f274d829e0298dcf5ebe4aa"
+        }
+      ]
+    },
+    {
+      "anchor": "import-data-via-external-storage",
+      "en_sha256": "4f43fbfa1a0a3df9ca50c00073b99978a88d0894efbfa4a1c0bf0f16bd262386",
+      "zh_sha256": "8932947e20c28433ee68771e3e63f55f517e055a291a17158503fe6a4508dc77",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "490eed52c64cc71cf8dced61173f6170aa01cee2cff09269f7fd7b60abb3d32d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "2c431c8919509e046ac41af88328ccb601cd3f10aa0c3d73413c6298e749ad6e"
+        }
+      ]
+    },
+    {
+      "anchor": "check-import-progress",
+      "en_sha256": "c4b9a3a42371cda2baa3c091f8a48c35156d4e61b697bec3000d92edf649fbb8",
+      "zh_sha256": "892c524840f4da931f19cf0e3e444c101e0e56af62c5983f3788e304f60b0922",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "c60beba5111fd0ae01f745b73b7006a0f7b2ed7187dc59730023cc1d5b3a0d1d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "ae8339bc70626ec33a2fd74dd577941f2060e93824fb7258ce87689d29339aac"
+        }
+      ]
+    },
+    {
+      "anchor": "list-all-import-jobs",
+      "en_sha256": "46115531a5ca8a254e91734918865c22c1a1d51bcb6beb8e61f845b7d35936eb",
+      "zh_sha256": "2cff48a9448e1d375cf7699d96fc9d15a27e84eaf045b2917e89e151b2245586",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "52b68a51326522bc64d42ce214d4f7b94ab419bbfe64e2e54593bd1a1b8ef059"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "52db2cd71fdf26236fdde1798eab766c7f621e0da6d1e8af4207e989ccdf4287"
+        }
+      ]
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "ebb63073396e8ba126893389f1a9026390209f0517be3ca25be3734218b25c80",
+      "zh_sha256": "dbc71d4e60b91164535de5c2a90b7ab79d39c829b8c899b382ada5acc22a2ef4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-topics",
+      "en_sha256": "33ed5918ef7f5698e5d1c8d27d03d014a6b27a56ce583e2606b123e3188be6ca",
+      "zh_sha256": "78273e7f725a0e7db55a3560c776462b382b1cdd4acd81896d6ce2c2ed6e14c4",
+      "code_blocks": []
+    }
+  ]
+}

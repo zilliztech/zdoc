@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: count-entities
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/insert-and-delete/count-entities
+  - manual: guides-byoc
+    path: tutorials/development/insert-and-delete/count-entities

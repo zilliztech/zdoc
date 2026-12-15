@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "import-data-on-web-ui",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "import-data-on-web-ui",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/import-data-on-web-ui.json",
+    "file_sha256": "4f546cc33ea785fc2d9ad00cc26a1d38c67927536de7164c613e60b3090fec7c",
+    "channels": {
+      "current_sha256": "1b8663a899a0e7b14e5222278ba16a42a1c9fa3115628c740c721957f638fde2",
+      "next_sha256": "1b8663a899a0e7b14e5222278ba16a42a1c9fa3115628c740c721957f638fde2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6e97bf0a5b95247c8576b9c26b2279986b8a9b9a6bc44ec7fc85d2521678c350",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.225Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "cd3e1083394739e7f81d4e0f9df1b96c1b24212115990a6d2877af6b3db26288",
+      "zh_sha256": "eac72918fd72b197b929d476f22783810a596b940c11f14b1166f7f11baa58ef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "16955fa2752f426da7d584e8ba6a8b50493c5f3188d253ba1a8265eb5512ed53",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-data-on-the-web-ui",
+      "en_sha256": "1a3a61089e3326e541439d4d1f82975909c384129d80aea18567b4b88879ab03",
+      "zh_sha256": "11dd843910a06145c6ef1d808990023b37836bcbf0e71a65a265a9a0a30987a8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "local-file",
+      "en_sha256": "76c00cba64c9e0a4f3ff8e253076c78d986c2699c790f7e02db9ecd81c014d21",
+      "zh_sha256": "eabe897bb984ec356b474d5703ef14aba4d57887746ca3a47a527104a1a0aac0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "remote-files-from-an-object-storage-bucket",
+      "en_sha256": "e0f11e2bf789f5c2907c6c59999a94e2d7942ec408118c39e82bd3c7d1244f38",
+      "zh_sha256": "ca0d0993d4a7e9306b8be27b6466ec4a48781c136636cc89d0baf5f83c38bf1a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "files-uploaded-to-a-volume",
+      "en_sha256": "a48872ade99a90e2677d93f576d61bcec290d936887eba9b6a4213fc4e454146",
+      "zh_sha256": "89e18bdb03db8fc0f839a09bae7d54a1bf8046e61337d386a8897196acd4dfc0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-the-result",
+      "en_sha256": "08928c8199a3f419b7153b685f9fb786c8c2f6b1e089a27d31410eaad9010df5",
+      "zh_sha256": "8fdd080ae018670364309799f1d10624dec9fc9abbe76d75ecf62a52ac50f719",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-object-paths",
+      "en_sha256": "96364c11029d8e03ba5994b3f61ef75236fb7333c5cd426be93a713da3d751c4",
+      "zh_sha256": "87c9e4a2d714da49dad05ec70e43f20b8061c2a9cca8cc34f9e36953ba8a0248",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "ebb63073396e8ba126893389f1a9026390209f0517be3ca25be3734218b25c80",
+      "zh_sha256": "80073d04044730c8da246a952ad84aed760eeaac01daa0c3e77411fd1e1e8f04",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-topics",
+      "en_sha256": "9b2c5e56845240b54907e7d5cbb5d19dee5750828b6a03147bcb07c580f67b84",
+      "zh_sha256": "26551b4f267d7687c119b8d46a01355cb552f5272afa7bbc0473ec4644b0b329",
+      "code_blocks": []
+    }
+  ]
+}
