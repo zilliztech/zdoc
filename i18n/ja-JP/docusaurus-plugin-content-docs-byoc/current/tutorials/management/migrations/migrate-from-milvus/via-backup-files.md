@@ -1,25 +1,23 @@
 ---
 title: "バックアップファイル経由で Milvus から Zilliz Cloud へ移行 | BYOC"
 slug: /via-backup-files
-sidebar_label: "バックアップファイル経由"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、インフラストラクチャを自ら管理することなく Milvus ベクトルデータベースを利用したいユーザー向けに、Milvus をフルマネージドのクラウドホスト型ソリューションとして提供しています。このトピックでは、バックアップファイルを直接アップロードして Milvus から移行する方法について説明します。 | BYOC"
 type: origin
-token: IO4fwm5fJiroaoktKeIcbdkDnRb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-via-backup-files
+sidebar_label: "バックアップファイル経由"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップファイル経由で Milvus から Zilliz Cloud へ移行
@@ -41,6 +39,7 @@ Zilliz Cloud は、インフラストラクチャを自ら管理することな�
         低レイテンシで安定したエクスペリエンスを確保するため、ターゲットクラスターと同じプロバイダーかつ同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
 
         </Admonition>
+
 
 - **Organization Owner** または **Project Admin** のロールが付与されていること。必要な権限がない場合は、Zilliz Cloud の Organization Owner に連絡してください。
 
@@ -78,7 +77,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
       address: localhost
       port: 19530
       ...
-      
+
     # Related configuration of minio, which is responsible for data persistence for Milvus.
     minio:
       # Milvus storage configs, make them the same with milvus config
@@ -95,7 +94,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
     <Admonition type="info" title="Notes">
 
     - Docker Compose を使用してインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `a-bucket`、`rootPath` のデフォルトは `files` です。
-    
+
     - Kubernetes にインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `milvus-bucket`、`rootPath` のデフォルトは `file` です。
 
     </Admonition>
@@ -116,7 +115,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
     - `minio.address` と `minio.port` を S3 バケットに設定した場合、バックアップファイルはすでに S3 バケット内にあります。
 
-    - `minio.address` と `minio.port` を Minio バケットに設定した場合、Minio Console または **mc** クライアントを使用してダウンロードできます。 
+    - `minio.address` と `minio.port` を Minio バケットに設定した場合、Minio Console または **mc** クライアントを使用してダウンロードできます。
 
         - [Minio Console](https://min.io/docs/minio/kubernetes/upstream/administration/minio-console.html) からダウンロードするには、Minio Console にログインし、`minio.address` で指定したバケットを特定し、バケット内のファイルを選択して、**Download** をクリックしてダウンロードします。
 
@@ -125,10 +124,10 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
             ```plaintext
             # configure a Minio host
             mc alias set my_minio https://<minio_endpoint> <accessKey> <secretKey>
-            
+
             # List the available buckets
             mc ls my_minio
-            
+
             # Download a file from the bucket
             mc cp --recursive my_minio/<your-bucket-path> <local_dir_path>
             ```
@@ -139,7 +138,10 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 ## Zilliz Cloud へデータを移行する\{#migrate-data-to-zilliz-cloud}
 
+
+
 バックアップファイルの準備ができたら、ローカルファイルからデータを移行できます。
+
 
 <Supademo id="cmbhd2wj85jktsn1rnjmi4t5o" title=""  />
 
@@ -173,7 +175,10 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 ## 移行プロセスを監視する\{#monitor-the-migration-process}
 
+
+
 **Migrate** をクリックすると、移行ジョブが生成されます。[Jobs](/docs/byoc/job-center) ページで移行の進行状況を確認できます。ジョブステータスが **In Progress** から **Successful** に切り替わると、移行は完了です。
+
 
 <Supademo id="cme9my2nn4b64h3pyiyvsakqb" title=""  />
 
@@ -199,13 +204,15 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 移行ジョブが完了したら、次の点に注意してください。
 
-- **インデックスの作成**: 移行プロセスでは、移行されたコレクションに対して [AUTOINDEX](/docs/byoc/autoindex-explained) を自動的に作成します。
+- **インデックスの作成**: 移行プロセスでは、移行されたコレクションに対して [AUTOINDEX](./autoindex-explained) が自動的に作成されます。
 
 - **手動でのロードが必要**: 自動インデックス作成が行われても、移行されたコレクションはすぐには検索またはクエリ操作に使用できません。検索およびクエリ機能を有効にするには、Zilliz Cloud でコレクションを手動でロードする必要があります。詳細については、[Load & Release](./load-release-collections) を参照してください。
 
 ## 移行ジョブをキャンセルする\{#cancel-migration-job}
 
 移行プロセスで問題が発生した場合は、次の手順でトラブルシューティングを行い、移行を再開できます。
+
+
 
 <Procedures>
 
@@ -214,6 +221,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 1. **Actions** 列の **View Details** をクリックして、エラーログにアクセスします。
 
 </Procedures>
+
 
 ## FAQ\{#faq}
 

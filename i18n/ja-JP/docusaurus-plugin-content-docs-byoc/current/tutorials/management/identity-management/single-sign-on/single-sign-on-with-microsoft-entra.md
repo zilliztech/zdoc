@@ -1,25 +1,23 @@
 ---
 title: "Microsoft Entra (SAML 2.0) | BYOC"
 slug: /single-sign-on-with-microsoft-entra
-sidebar_label: "Microsoft Entra (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、SAML 2.0 プロトコルを使用して Microsoft Entra でシングルサインオン（SSO）を構成する方法について説明します。 | BYOC"
 type: origin
-token: Qkm3wPF9Titu1MkQ0fgcENs4nZc
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-single-sign-on-with-microsoft-entra
+sidebar_label: "Microsoft Entra (SAML 2.0)"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-microsoft-entra/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Microsoft Entra (SAML 2.0)
@@ -101,9 +99,9 @@ SP である Zilliz Cloud は、Microsoft Entra で SAML アプリケーショ�
     <Admonition type="info" title="Notes">
 
     または、以下の情報を取得します。
-    
+
     - **SAML Certificates** セクションで **Download** をクリックして **Certificate (Base64)** を保存します。[手順 3](./single-sign-on-with-microsoft-entra#step-3-configure-idp-settings-in-zilliz-cloud-console) で **Manual** モードを選択した場合は、Zilliz Cloud コンソールで必要になります。
-    
+
     - **Set up zilliz** セクションで **Login URL** をコピーします。[手順 3](./single-sign-on-with-microsoft-entra#step-3-configure-idp-settings-in-zilliz-cloud-console) で **Manual** モードを選択した場合は、Zilliz Cloud コンソールで必要になります。
 
     </Admonition>
@@ -125,9 +123,9 @@ SP である Zilliz Cloud は、Microsoft Entra で SAML アプリケーショ�
     <Admonition type="info" title="Notes">
 
     または、IdP 詳細の構成で **Manual** モードを選択する場合は、以下を設定します。
-    
+
     - **Login URL**: [手順 2](./single-sign-on-with-microsoft-entra#step-2-set-up-an-application-in-microsoft-entra-admin-center) で Microsoft Entra 管理センターからコピーした Login URL をここに貼り付けます。
-    
+
     - **Certificate (Base64)**: [手順 2](./single-sign-on-with-microsoft-entra#step-2-set-up-an-application-in-microsoft-entra-admin-center) で Microsoft Entra 管理センターからダウンロードした証明書をここにアップロードします。`-----BEGIN CERTIFICATE-----` で始まり `-----END CERTIFICATE-----` で終わる行を含め、証明書の内容全体を提供するようにしてください。
 
     </Admonition>

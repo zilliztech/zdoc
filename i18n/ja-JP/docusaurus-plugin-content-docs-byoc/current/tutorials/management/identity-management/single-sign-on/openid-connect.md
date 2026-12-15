@@ -1,25 +1,23 @@
 ---
 title: "Okta (OIDC) | BYOC"
 slug: /openid-connect
-sidebar_label: "Okta (OIDC)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、OpenID Connect（OIDC）プロトコルを使用して Okta とのシングルサインオン（SSO）を構成する方法について説明します。 | BYOC"
 type: origin
-token: OQ2ZwpH9ki5EZIkwK21cghexnOh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-openid-connect
+sidebar_label: "Okta (OIDC)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/openid-connect/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Okta (OIDC)
@@ -84,7 +82,7 @@ SP である Zilliz Cloud は、Okta で OIDC アプリを設定する際に必�
 
 1. **Create a new app integration** ダイアログボックスで、サインイン方法として **OIDC - OpenID Connect** を選択し、アプリケーションタイプとして **Web Application** を選択します。次に、**Next** をクリックします。
 
-1. 新しい Web App インテグレーションを次の設定で構成します。
+1. 以下の設定で新しい Web App インテグレーションをセットアップします：
 
     - **App integration name**: アプリインテグレーションの名前を任意に設定します（例: **zilliz**）。
 

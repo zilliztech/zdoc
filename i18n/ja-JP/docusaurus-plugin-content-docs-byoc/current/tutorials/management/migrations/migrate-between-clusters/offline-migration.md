@@ -1,25 +1,23 @@
 ---
 title: "オフライン移行 | BYOC"
 slug: /offline-migration
-sidebar_label: "オフライン移行"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "オフライン移行は、ソース Zilliz Cloud クラスターからターゲット Zilliz Cloud クラスターへ既存のすべてのデータを転送します。この方法は、同一組織内および異なる組織間の移行の両方をサポートします。計画メンテナンス時や小規模なデータベース移行など、一時的な書き込み中断を許容できるシナリオに最適です。 | BYOC"
 type: origin
-token: MTqjwwUKhiyns4kGV7Lc7PRlnwb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-offline-migration
+sidebar_label: "オフライン移行"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/offline-migration/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # オフライン移行
@@ -33,6 +31,7 @@ import Procedures from '@site/src/components/Procedures';
 </Admonition>
 
 ## 移行機能\{#migration-capabilities}
+
 
 ### 移行範囲のオプション\{#migration-scope-options}
 
@@ -104,7 +103,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Select Target Location** を開き、ターゲットクラスターとデータベースを選択します。選択したコレクションを確認し、**Next** をクリックします。
 
-1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックス付きの各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3 つのレベルのストレージ容量と検索再現率を比較するには、[Tune Index Build Level](/docs/byoc/tune-index-build-level) を参照してください。利用可能な場合は、ウィザードにソースのビルドレベルが表示されます。デフォルトの移行ルールを使用するには、選択内容を変更しないでください。他のインデックスには、これらのルールが自動的に適用されます。
+1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックス付きの各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3 つのレベルのストレージ容量と検索再現率を比較するには、[インデックス構築レベルの調整](./tune-index-build-level) を参照してください。利用可能な場合、ウィザードにはソースの構築レベルが表示されます。デフォルトの移行ルールを使用するには、選択内容を変更しないでください。他のインデックスには、これらのルールが自動的に適用されます。
 
 1. **Migrate** をクリックして移行を開始します。**Jobs** を開いて進行状況を追跡します。
 

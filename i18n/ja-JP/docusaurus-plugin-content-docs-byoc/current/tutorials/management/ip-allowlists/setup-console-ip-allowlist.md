@@ -1,25 +1,23 @@
 ---
 title: "コンソール IP 許可リストを設定する | BYOC"
 slug: /setup-console-ip-allowlist
-sidebar_label: "コンソール IP 許可リストを設定する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、自社のオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。 | BYOC"
 type: origin
-token: E1BCwXVouiDrtpkWp5ecvdXHnAb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-setup-console-ip-allowlist
+sidebar_label: "コンソール IP 許可リストを設定する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-console-ip-allowlist/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # コンソール IP 許可リストを設定する
@@ -32,9 +30,13 @@ import Procedures from '@site/src/components/Procedures';
 
 デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、自社のオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。
 
+
+
 コンソール IP 許可リストは、組織の Web コンソールにのみ適用されます。プロジェクトのクラスターへのアクセスは制御しません。
 
+
 ## 制限\{#limits}
+
 
 - **Organization Owner** である必要があります。
 
@@ -44,7 +46,7 @@ import Procedures from '@site/src/components/Procedures';
 
 許可リストには、IPv4 アドレス（例：`192.168.0.0`）または CIDR ブロック（`192.168.0.0/24`）を追加できます。
 
-ロックアウトを防ぐため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することを推奨します。
+ロックアウトを防ぐため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することをお勧めします。
 
 <Admonition type="info" title="Notes">
 
@@ -142,11 +144,17 @@ IP または CIDR のエントリを削除すると、その送信元からの�
 
 1. **SSO または MFA はコンソール IP 許可リストをバイパスしますか？**
 
-    いいえ。[SSO](./single-sign-on)、[MFA](/docs/byoc/multi-factor-auth)、組織のコンソール IP 許可リストは別々の制御です。
+
+
+    いいえ。[SSO](./single-sign-on)、[MFA](/docs/byoc/multi-factor-auth)、組織のコンソール IP 許可リストは、それぞれ別のコントロールです。
+
 
 1. **組織のコンソール IP 許可リストは、クラスターへのアクセスに影響しますか？**
 
+
+
     いいえ。コンソール IP 許可リストは、Web コンソールへのアクセスのみを制限します。
+
 
 1. **動的 IP アドレスを使用している場合はどうすればよいですか？**
 

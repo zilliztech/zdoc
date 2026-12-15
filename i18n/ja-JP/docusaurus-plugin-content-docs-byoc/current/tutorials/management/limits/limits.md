@@ -1,43 +1,53 @@
 ---
 title: "Zilliz Cloud の制限 | BYOC"
 slug: /limits
-sidebar_label: "Zilliz Cloud の制限"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud プラットフォームの制限について説明します。このページで説明するほとんどの設定は、Zilliz が提供する OPS システムを使用して調整できます。さらにサポートが必要な場合は、お問い合わせください。 | BYOC"
 type: origin
-token: PuxkwMWvbiHxvTkHsVkcMZP9n5f
-sidebar_position: 19
 displayed_sidebar: default
+token: cloud-limits
+sidebar_label: "Zilliz Cloud の制限"
+sidebar_position: 19
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/limits/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Zilliz Cloud の制限
 
-このページでは、Zilliz Cloud プラットフォームの制限について説明します。このページで説明するほとんどの設定は、Zilliz が提供する OPS システムを使用して調整できます。さらにサポートが必要な場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
+
+
+このページでは、Zilliz Cloud プラットフォームの制限について説明します。このページで説明するほとんどの設定は、Zilliz が提供する OPS システムを使用して調整できます。さらにサポートが必要な場合は、<a href="https://support.zilliz.com/hc/en-us">お問い合わせください</a>。
+
 
 ## 組織とプロジェクト\{#organizations-and-projects}
 
 次の表は、1 人のユーザーに許可される組織とプロジェクトの最大数の制限を示しています。
 
+
+
 | **項目** | **最大数** | **備考** |
 | --- | --- | --- |
 | プロジェクト | 100 | 各ユーザーは、1 つの組織内に最大 100 個のプロジェクトを作成できます。 |
+
 
 ## ユーザーとロール\{#users-and-roles}
 
 次の表は、Zilliz Cloud で許可されるユーザーとロールの最大数の制限を示しています。
 
+
+
 | **項目** | **最大数** | **備考** |
 | --- | --- | --- |
 | クラスターユーザー | 500 | 1 つのクラスターには、合計で最大 500 ユーザーを含めることができます。 |
 | クラスターカスタムロール | 500 | 1 つのクラスターには、合計で最大 500 個のカスタムロールを含めることができます。[この制限を解除するには、お問い合わせください](http://support.zilliz.com)。 |
+
 
 ## サービスアカウント\{#service-accounts}
 
@@ -57,22 +67,28 @@ import Admonition from '@theme/Admonition';
 | --- | --- | --- |
 | 組織のコンソール IP 許可リスト内の IP | 100 | 各組織のコンソール IP 許可リストには、最大 100 個の IP または CIDR ブロックを含めることができます。 |
 
+
 ## クラスター\{#clusters}
+
 
 ### CU\{#cus}
 
 CU は、データを並列処理するために使用されるコンピューティングリソースの基本単位であり、CU タイプごとに CPU、メモリ、ストレージの組み合わせが異なります。CU の概念は Dedicated クラスターにのみ適用されます。
+
+
 
 | **プロジェクトプランとクラスターデプロイオプション** | **制限** | **備考** |
 | --- | --- | --- |
 | Standard プロジェクトの Dedicated ベクトルデータベース | CU サイズ &lt;=32 | コンソールでは、単一のクラスターに最大 32 CU を作成できます。 |
 | Enterprise プロジェクトの Dedicated ベクトルデータベース | CU サイズ x レプリカ数 &lt;=204,800 | コンソールでは、単一のクラスターに最大 2,048 CU を作成できます。<br/>ただし、レプリカを追加する場合、制限は CU サイズ x レプリカ数 &lt;=204,800 です。 |
 
-次の場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
+
+次のいずれかに該当する場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
 
 - Standard プロジェクトの Dedicated クラスターで 32 CU を超える必要がある場合
 
 - Enterprise プロジェクトの Dedicated クラスターで 1,024 CU を超える必要がある場合
+
 
 ## レプリカ\{#replicas}
 
@@ -85,7 +101,7 @@ CU は、データを並列処理するために使用されるコンピュー�
 
 <Admonition type="info" title="Notes">
 
-以前の Milvus リリースと互換性のある特定のクラスターでは、レプリカを追加するために少なくとも 12 CU が必要になる場合があります。
+以前の Milvus リリースと互換性のある一部のクラスターでは、レプリカを追加するために少なくとも 12 CU が必要になる場合があります。
 
 Query CU が少ないクラスターにレプリカを追加するには、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
 
@@ -94,6 +110,7 @@ Query CU が少ないクラスターにレプリカを追加するには、[お�
 ## データベース\{#databases}
 
 - 各 Serving-Dedicated クラスターには最大 1024 個のデータベースを含めることができます。
+
 
 - デフォルトのデータベースは削除できません。
 
@@ -111,7 +128,10 @@ Zilliz Cloud クラスター内のコレクションとパーティションの�
 
 - 両方の条件を満たす必要があります。
 
+
 ### フィールド\{#fields}
+
+
 
 <table>
    <tr>
@@ -128,6 +148,7 @@ Zilliz Cloud クラスター内のコレクションとパーティションの�
    </tr>
 </table>
 
+
 各 StructArray フィールドは、1 にサブフィールドの数を加えたものとしてカウントされます。動的フィールド（`$meta`）はカウントされません。この制限は、既存のコレクションにフィールドを追加する場合にも適用されます。
 
 フィールドに関するその他の制限:
@@ -140,6 +161,8 @@ Zilliz Cloud クラスター内のコレクションとパーティションの�
 
 ### シャード\{#shards}
 
+
+
 許可されるシャードの最大数は、クラスターの CU サイズによって異なります。
 
 | CU サイズ | 最大数 |
@@ -148,6 +171,7 @@ Zilliz Cloud クラスター内のコレクションとパーティションの�
 | 4 - 8 CU | 4 |
 | 12 - 64 CU | 8 |
 | \> 64 CU | 16 |
+
 
 ### レート制限\{#rate-limit}
 
@@ -172,11 +196,14 @@ Zilliz Cloud では、コレクションやパーティションのデータ定�
 
 ### Insert と Upsert\{#insert-and-upsert}
 
-Insert および Upsert 操作のレート制限は、クラスターのデプロイオプションと使用中の CU 数によって異なります。
+Insert 操作と Upsert 操作のレート制限は、クラスターのデプロイオプションと使用中の CU 数によって異なります。
+
+
 
 |  | **Insert および Upsert の最大レート制限** |
 | --- | --- |
 | Dedicated クラスター | 16 MB/s + 1 MB/s × CU<br/>最大 256 MB/s まで。 |
+
 
 例:
 
@@ -213,7 +240,10 @@ Insert および Upsert 操作のレート制限は、クラスターのデプ�
 
 ### Flush\{#flush}
 
+
+
 Flush リクエストのレート制限は 1 秒あたり 0.1 リクエストで、特定のクラスタータイプではコレクションレベルで適用されます。このレート制限は、Milvus v2.4.x 以降と互換性のあるクラスターに適用されます。
+
 
 <Admonition type="info" title="Notes">
 
@@ -235,7 +265,10 @@ Load リクエストのレート制限は、クラスターあたり **20** req/
 
 各検索の request/response は **64** MB 以下である必要があります。
 
+
+
 各検索リクエストに含まれるクエリベクトルの数（通常 **nq** と呼ばれます）は **16,384** 以下であり、各検索レスポンスに含まれる数（通常 **topK** と呼ばれます）は、返されるエンティティ数が **16,384** 以下である必要があります。
+
 
 ### Query\{#query}
 
@@ -259,19 +292,22 @@ Drop リクエストのレート制限は、クラスターあたり **20** req/
 
 Zilliz Cloud では、Web コンソールでインポートするファイルにも制限を課しています。
 
+
+
 | ファイルの種類 | ローカルアップロード | オブジェクトストレージから |
 | --- | --- | --- |
 | JSON | 1 GB | インポートの合計最大サイズは 1 TB で、最大 1,000 ファイルまで、各ファイルの最大サイズは 10 GB です。 |
 | Parquet | 1 GB | インポートの合計最大サイズは 1 TB で、最大 1,000 ファイルまで、各ファイルの最大サイズは 10 GB です。 |
 | Numpy | サポート対象外 | インポートの合計最大サイズは 1 TB で、最大 1,000 サブディレクトリまで、各サブディレクトリの最大サイズは 10 GB です。 |
 
-詳細については、[Storage Options](/docs/byoc/data-import-storage-options) と [Format Options](/docs/byoc/data-import-format-options) を参照してください。
+
+詳細については、[Storage Options](./data-import-storage-options) および [Format Options](./data-import-format-options) を参照してください。
 
 ## コンソールでのバックアップ\{#backup-on-console}
 
 手動で作成したバックアップは永久に保持されます。
 
-自動作成されたバックアップの最大保持期間は 30 日です。
+自動で作成されるバックアップの最大保持期間は 30 日です。
 
 ## コンソールでのリストア\{#restore-on-console}
 
@@ -279,16 +315,18 @@ Zilliz Cloud では、Web コンソールでインポートするファイルに
 
 ## IP アクセスリスト\{#ip-access-list}
 
+
+
 | **項目** | **最大数** | **備考** |
 | --- | --- | --- |
 | コンソール IP アクセス | 100 | コンソール IP 許可リストには最大 100 個の IP アドレスを追加できます。 |
 
+
 ## 移行\{#migration}
+
+
 
 他のベンダーから Zilliz Cloud クラスターにデータを移行できます。移行ごとの最大コレクション数は、Zilliz Cloud クラスターによって異なります。移行中は、毎回最大 **10** 個のコレクションを移行できます。
 
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

@@ -1,25 +1,22 @@
 ---
 title: "Slow Logs を設定する | BYOC"
 slug: /configure-slow-logs
-sidebar_label: "Slow Logs を設定する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "予想以上に時間がかかる Search、HybridSearch、Query リクエストを調査するには、スローログを使用します。実行時間のしきい値を設定し、しきい値を超えるリクエストをオブジェクトストレージまたは HTTPS サービスに転送して分析します。 | BYOC"
 type: origin
-token: QoEpwKGbEirQl1kh3W3c0zdinAd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-configure-slow-logs
+sidebar_label: "Slow Logs を設定する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-slow-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Slow Logs を設定する
@@ -36,7 +33,10 @@ import Procedures from '@site/src/components/Procedures';
 
     - **バケットまたはコンテナにログを保存する場合：** クラスターのリージョン用に、[Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合を設定すること。
 
+
+
     - **ログをログ管理システムに送信する場合：** HTTPS 経由でログを受信するサービスを準備し、その URL と認証設定を使用して [HTTPS Endpoint 統合](/docs/byoc/integrate-with-https-endpoint) を構成すること。
+
 
 スローログは、監査ログやアクセスログとは独立して設定されます。スローログを設定するために、いずれも無効にする必要はありません。統合を作成すると送信先が準備されます。以下の手順では、クラスターからの転送を有効にします。
 
