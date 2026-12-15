@@ -17,11 +17,17 @@ import { LifecycleHttpError } from './guides-lifecycle-transport'
 import { parseFetchSelectionZip, parseRemoteZip } from './remote-github'
 import { parseStrictJson } from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
+import { sharedReceiptPath, validateSharedReceipt, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
+import { parseYaml } from '../../core/yaml'
+import { loadTocGuidesControlPlaneFromGit } from '../../../toc/adapters/control-plane'
+import type { TocGuidesControlPlaneView } from '../../../toc/core/control-plane'
+import { tocBaseAppToken, tocRecordId } from '../toc-guides'
 
 const require = createRequire(import.meta.url)
 const { validatePublicationResults, validatePublicationSelection } = require('../../../../../../scripts/docs-workflow/publication-contracts.js')
 const sharedBundle = require('../../../lark/sharedPageBundle.js')
 const { validatePublishedReceipt } = require('../../../lark/sharedPagePublication.js')
+const renderIdentity = require('../../../lark/sharedPageRenderIdentity.js')
 const { validateCandidateSnapshot } = require('../../../lark/sourceSnapshot.js')
 const apiRoot = 'repos/zilliztech/zdoc'
 const publishedSnapshot = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
@@ -117,8 +123,64 @@ function during(time: string, window: ReturnType<typeof stepWindow>) {
   return window !== undefined && instant >= window.start && instant < window.end + 1000
 }
 
-export function observedRecord(bundle: Row, snapshot: Row, page: string) {
+function resolveObservedControlPlane(bundle: Row, snapshot: Row): 'git-toc' | 'feishu-snapshot' | null {
+  const snapSrc = snapshot?.control_plane_source
+  const bundleSrc = bundle?.preparation?.control_plane_source
+  if (snapSrc !== undefined && snapSrc !== 'git-toc' && snapSrc !== 'feishu-snapshot') return null
+  if (bundleSrc !== undefined && bundleSrc !== 'git-toc' && bundleSrc !== 'feishu-snapshot') return null
+  if (snapSrc === 'git-toc' || bundleSrc === 'git-toc') {
+    if (snapSrc !== 'git-toc') return null
+    if (bundleSrc !== undefined && bundleSrc !== 'git-toc') return null
+    if (snapshot?.base_app_token !== tocBaseAppToken('en')) return null
+    return 'git-toc'
+  }
+  return 'feishu-snapshot'
+}
+
+export function observedRecord(bundle: Row, snapshot: Row, page: string, options?: { tocView?: TocGuidesControlPlaneView }) {
   const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${page}`
+  const controlPlane = resolveObservedControlPlane(bundle, snapshot)
+  if (!controlPlane) return undefined
+  const isGitToc = controlPlane === 'git-toc'
+  if (isGitToc) {
+    const record = exactlyOne(snapshot.records, r => r.slug === page || r.shared_page?.page === page)
+    if (!record || record.doc_link !== link || record.slug !== page ||
+      record.source_kind !== 'shared-page' || record.placement_type !== 'canonical' ||
+      record.shared_page?.group !== 'guides' || record.shared_page?.page !== page ||
+      !['current', 'next', 'retire-in-next'].includes(record.release_channel) ||
+      typeof record.record_id !== 'string' || !/^[a-zA-Z0-9]+$/.test(record.record_id) ||
+      typeof record.table_id !== 'string' || !/^[a-zA-Z0-9]+$/.test(record.table_id) ||
+      !Array.isArray(record.publish_targets) || record.publish_targets.some((t: unknown) => typeof t !== 'string')) {
+      return undefined
+    }
+    if (options?.tocView) {
+      const tocPage = options.tocView.pagesById.get(page)
+      if (!tocPage || tocPage.hidden || tocPage.owner !== 'shared-docs' || tocPage.channel !== record.release_channel ||
+        tocPage.tableId !== record.table_id ||
+        (record.record_id !== tocPage.recordId && record.record_id !== tocRecordId('en', page))) {
+        return undefined
+      }
+      const expectedTargets = [...tocPage.publishTargets].map(t => t.toLowerCase()).sort()
+      const actualTargets = record.publish_targets.map((t: string) => t.toLowerCase()).sort()
+      if (!equal(expectedTargets, actualTargets)) return undefined
+    }
+    if (Array.isArray(bundle.preparation?.records) && bundle.preparation.records.length > 0) {
+      const rawMatches = bundle.preparation.records.filter((row: Row) =>
+        row.record_id === record.record_id || row.fields?.Docs?.link === link || row.fields?.Slug === page)
+      if (rawMatches.length > 1) return undefined
+      if (rawMatches.length === 1) {
+        const raw = rawMatches[0]
+        if (raw.record_id !== record.record_id || raw.base_table_id !== record.table_id) return undefined
+      }
+    }
+    const outcome = exactlyOne(bundle.outcomes, row => row.record_id === record.record_id || row.page === page)
+    const validStatus = record.release_channel === 'retire-in-next'
+      ? ['success', 'reused', 'retired'].includes(outcome?.status)
+      : ['success', 'reused'].includes(outcome?.status)
+    if (!outcome || outcome.record_id !== record.record_id || outcome.page !== page || !validStatus ||
+      (outcome.status !== 'retired' && !equal(outcome.identity, record.shared_page))) return undefined
+    return { record, outcome }
+  }
   const raw = exactlyOne(bundle.preparation.records, row => row.fields?.Docs?.link === link || row.fields?.Slug === page)
   const record = exactlyOne(snapshot.records, r => r.slug === page || r.shared_page?.page === page)
   if (!raw || !record || raw.fields['Placement Type'] !== 'canonical' || raw.fields.Docs?.link !== link ||
@@ -165,8 +227,12 @@ async function readOptionalGitJson(reader: GitLinkInputReader, commit: string, p
 export async function selectedObservation(api: ReadonlyGitHub, facts: Metadata, manifest: Row, snapshot: Row, payload: string, selected: SelectedPage, fetchProducerContext?: FetchProducerContext,
   batch?: {context: MeasuredBatchContext; grant: PageGrant; common: ReviewedCommon}) {
   const { run } = facts
+  const isGitTocSnapshot = snapshot.control_plane_source === 'git-toc'
+  const validBaseToken = isGitTocSnapshot
+    ? snapshot.base_app_token === tocBaseAppToken('en')
+    : snapshot.base_app_token === 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh'
   if (!sha(run.head_sha) || run.head_repository?.id !== 660446555 || run.workflow_id !== 83360731 ||
-    snapshot.base_app_token !== 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh') return unknown('BASE_SCAN_PRODUCER_UNPROVEN')
+    !validBaseToken) return unknown('BASE_SCAN_PRODUCER_UNPROVEN')
   // Explicit measured v2 branch precedes every historical/pilot lookup. Neither
   // a method JSON object nor a replayed lifecycle identity is a grant.
   if (batch) {
@@ -231,12 +297,45 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   if (cached?.source && (cached.source.payload !== payload || !equal(cached.source.manifest, manifest) || !equal(cached.source.snapshot, snapshot))) throw Error('BATCH_COMMON_BINDING_INVALID')
   const bundleBytes = cached?.source?.bundleBytes ?? await readFile(join(payload, bundlePath))
   const bundle = cached?.source?.bundle ?? JSON.parse(bundleBytes.toString())
-  const membership = recordMembership(bundle.preparation.records)
+  const controlPlane = resolveObservedControlPlane(bundle, snapshot)
+  if (!controlPlane) return unknown('BASE_SCAN_PRODUCER_UNPROVEN')
+  const isGitToc = controlPlane === 'git-toc'
+  let tocControlPlane: Awaited<ReturnType<typeof loadTocGuidesControlPlaneFromGit>> | undefined
+  if (isGitToc) {
+    try {
+      tocControlPlane = await loadTocGuidesControlPlaneFromGit({
+        site: 'en',
+        masterRepository: selected.producerRepo,
+        masterCommit: run.head_sha,
+        devRepository: selected.devRepo,
+        devCommit: manifest.devBaselineSha,
+        checkOrphans: false,
+      })
+    } catch {
+      return unknown('BASE_SCAN_PRODUCER_UNPROVEN')
+    }
+    if (typeof snapshot.toc_tree_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(snapshot.toc_tree_sha256) ||
+      snapshot.toc_tree_sha256 !== tocControlPlane.tocTreeSha256) {
+      return unknown('BASE_SCAN_PRODUCER_UNPROVEN')
+    }
+  }
+  const membershipRows = Array.isArray(bundle.preparation?.records) && bundle.preparation.records.length > 0
+    ? bundle.preparation.records
+    : tocControlPlane
+      ? tocControlPlane.view.pages.filter(p => !p.hidden).map(p => ({ record_id: p.recordId, base_table_id: p.tableId }))
+      : []
+  const membership = recordMembership(membershipRows)
   if (!membership) return unknown('BASE_SCAN_CENSUS_UNPROVEN')
-  const observation = observedRecord(bundle, snapshot, selected.page)
+  const observation = observedRecord(bundle, snapshot, selected.page, tocControlPlane ? { tocView: tocControlPlane.view } : undefined)
   const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${selected.page}`
+  const tocHasActivePage = Boolean(
+    tocControlPlane?.view.pagesById.get(selected.page) &&
+    !tocControlPlane.view.pagesById.get(selected.page)!.hidden &&
+    tocControlPlane.view.pagesById.get(selected.page)!.owner === 'shared-docs',
+  )
   const hasAnyActiveRecord =
-    bundle.preparation.records.some((row: Row) => row.fields?.Docs?.link === link || row.fields?.Slug === selected.page) ||
+    tocHasActivePage ||
+    (Array.isArray(bundle.preparation?.records) && bundle.preparation.records.some((row: Row) => row.fields?.Docs?.link === link || row.fields?.Slug === selected.page)) ||
     snapshot.records.some((row: Row) => row.slug === selected.page || row.shared_page?.page === selected.page)
   if (!observation && hasAnyActiveRecord) return unknown('BASE_SCAN_RECORD_UNPROVEN')
   const retiredDeletionCandidate = !observation && !hasAnyActiveRecord
@@ -266,24 +365,49 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
 
   const reader = new GitLinkInputReader(selected.devRepo)
   if (!await reader.isAncestor(manifest.devBaselineSha, unit.resultSha) || !await reader.isAncestor(unit.resultSha, selected.dev)) return unknown('PUBLICATION_ANCESTRY_UNPROVEN')
-  const effectiveBytes = await reader.readBytes(unit.resultSha, publishedSnapshot)
-  const effective = validateCandidateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(effectiveBytes)), { manual: 'guides', buildEnv: 'uat', baseAppToken: snapshot.base_app_token })
+  const readOptionalBytes = async (commit: string, filePath: string): Promise<Uint8Array | null> => {
+    try { return await reader.readBytes(commit, filePath) }
+    catch (error) {
+      if (error instanceof MilvusDocsReaderError && error.code === 'MISSING_FILE') return null
+      throw error
+    }
+  }
+  const effectiveBytes = isGitToc
+    ? await readOptionalBytes(unit.resultSha, publishedSnapshot)
+    : await reader.readBytes(unit.resultSha, publishedSnapshot)
+  if (!effectiveBytes && !isGitToc) return unknown('PUBLISHED_RECORD_MISMATCH')
+  const devEffectiveBytes = isGitToc
+    ? await readOptionalBytes(selected.dev, publishedSnapshot)
+    : await reader.readBytes(selected.dev, publishedSnapshot)
+  if (Boolean(effectiveBytes) !== Boolean(devEffectiveBytes)) return unknown('PUBLISHED_RECORD_MISMATCH')
+  const effective = effectiveBytes
+    ? validateCandidateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(effectiveBytes)), { manual: 'guides', buildEnv: 'uat', baseAppToken: snapshot.base_app_token })
+    : null
+  const publicationSnapshotSha256 = effectiveBytes ? sha256(effectiveBytes) : tocControlPlane!.tocTreeSha256
   // On a zero-drift replay round, sharedPagePublication.effectiveSnapshot intentionally
   // keeps previous_snapshot.generated_at so the published snapshot stays byte-identical
   // to devBaselineSha. Accept that exact replayed stamp only when the published snapshot
   // at unit.resultSha is byte-for-byte identical to manifest.devBaselineSha.
-  const baselineSnapshotEqual = (reused || retiredDeletionCandidate || retiredOutcome) &&
+  const baselineSnapshotEqual = Boolean(effectiveBytes && effective) && (reused || retiredDeletionCandidate || retiredOutcome) &&
     typeof bundle.preparation.previous_snapshot?.generated_at === 'string' &&
     effective.generated_at === bundle.preparation.previous_snapshot.generated_at &&
     equal(effectiveBytes, await reader.readBytes(manifest.devBaselineSha, publishedSnapshot))
-  const timestampMatches = effective.generated_at === snapshot.generated_at || baselineSnapshotEqual
+  const timestampMatches = !effective || effective.generated_at === snapshot.generated_at || baselineSnapshotEqual
 
   if (retiredDeletionCandidate || retiredOutcome) {
-    const retiredList = Array.isArray(effective.retired_shared_pages) ? effective.retired_shared_pages : []
-    const stillInEffective = effective.records.some((row: Row) => row.slug === selected.page || row.shared_page?.page === selected.page)
-    if (!timestampMatches || stillInEffective || !retiredList.includes(selected.page) ||
-      !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) {
-      return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
+    if (effective && effectiveBytes) {
+      const retiredList = Array.isArray(effective.retired_shared_pages) ? effective.retired_shared_pages : []
+      const stillInEffective = effective.records.some((row: Row) => row.slug === selected.page || row.shared_page?.page === selected.page)
+      if (!timestampMatches || stillInEffective || !retiredList.includes(selected.page) ||
+        !equal(effectiveBytes, devEffectiveBytes)) {
+        return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
+      }
+    } else {
+      const receiptAtResult = await readOptionalBytes(unit.resultSha, sharedReceiptPath('guides', selected.page))
+      const receiptAtDev = await readOptionalBytes(selected.dev, sharedReceiptPath('guides', selected.page))
+      if (receiptAtResult !== null || receiptAtDev !== null) {
+        return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
+      }
     }
     const pubAtResult = await readOptionalGitJson(reader, unit.resultSha, publicationManifestPath)
     const pubAtDev = await readOptionalGitJson(reader, selected.dev, publicationManifestPath)
@@ -292,16 +416,20 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
       (pubAtResult.status === 'ok' && pubAtDev.status === 'ok' && !Buffer.from(pubAtResult.bytes).equals(Buffer.from(pubAtDev.bytes)))) {
       return unknown('PUBLISHED_RECORD_MISMATCH')
     }
-    if (pubAtResult.status !== 'ok' || !Array.isArray(pubAtResult.json.retired_pages)) {
+    if (pubAtResult.status !== 'ok') {
       return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
     }
-    const pubRetired = pubAtResult.json.retired_pages as Row[]
+    const pubRetired = Array.isArray(pubAtResult.json.retired_pages) ? (pubAtResult.json.retired_pages as Row[]) : []
     const pubEntry = pubRetired.find((entry: Row) =>
       entry && typeof entry === 'object' && entry.page === selected.page &&
       (!retiredOutcome || !record || entry.record === record.record_id),
     )
-    if (!pubEntry) {
-      return unknown('PUBLISHED_RECORD_MISMATCH')
+    const cumulativeRetired = Array.isArray(pubAtResult.json.retired_shared_pages)
+      ? (pubAtResult.json.retired_shared_pages as unknown[]).filter((value): value is string => typeof value === 'string' && value.length > 0)
+      : []
+    const inCumulativeRetired = cumulativeRetired.includes(selected.page)
+    if (retiredOutcome ? !pubEntry : (!pubEntry && !inCumulativeRetired)) {
+      return unknown(retiredDeletionCandidate ? 'BASE_SCAN_RECORD_UNPROVEN' : 'PUBLISHED_RECORD_MISMATCH')
     }
     const activeAtResult = await readOptionalGitJson(reader, unit.resultSha, activeStatePath)
     const activeAtDev = await readOptionalGitJson(reader, selected.dev, activeStatePath)
@@ -321,7 +449,7 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
       const outcomeOutputs = Array.isArray(outcome.removed_outputs)
         ? [...outcome.removed_outputs].filter((p: unknown): p is string => typeof p === 'string' && p.length > 0).sort()
         : []
-      const pubOutputs = Array.isArray(pubEntry.removed_outputs)
+      const pubOutputs = pubEntry && Array.isArray(pubEntry.removed_outputs)
         ? [...pubEntry.removed_outputs].filter((p: unknown): p is string => typeof p === 'string' && p.length > 0).sort()
         : []
       if (!outcomeOutputs.length || (pubOutputs.length > 0 && !equal(outcomeOutputs, pubOutputs))) {
@@ -348,25 +476,80 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
         publicationArtifactId: publication.id,
         publicationZipSha256: sha256(archive),
         publicationResultSha: unit.resultSha,
-        publicationSnapshotSha256: sha256(effectiveBytes),
+        publicationSnapshotSha256,
         latestRunId: run.id,
         sampledDev: selected.dev,
       },
     }
   }
 
-  const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
   const outputPaths = outcome.outputs.map((o: Row) => o.path).sort()
-  if (!timestampMatches || !equal(published, { ...record, output_paths: outputPaths }) ||
-    !equal(effectiveBytes, await reader.readBytes(selected.dev, publishedSnapshot))) return unknown('PUBLISHED_RECORD_MISMATCH')
-
   const receiptPath = record.shared_page.record
   const receiptBytes = await reader.readBytes(unit.resultSha, receiptPath)
   const receipt = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(receiptBytes))
-  validatePublishedReceipt(receipt, published, {snapshot: effective})
+  if (effective && effectiveBytes) {
+    const published = exactlyOne(effective.records, row => row.record_id === record.record_id || row.slug === selected.page || row.shared_page?.page === selected.page)
+    if (!timestampMatches || !equal(published, { ...record, output_paths: outputPaths }) ||
+      !equal(effectiveBytes, devEffectiveBytes)) return unknown('PUBLISHED_RECORD_MISMATCH')
+    validatePublishedReceipt(receipt, published, {snapshot: effective})
+  } else {
+    try {
+      validateSharedSnapshotRecord(record)
+      validateSharedReceipt(receipt, { group: 'guides', page: selected.page })
+    } catch {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    const receiptNav = receipt.inputs?.fetch?.navigation
+    if (!receiptNav || typeof receiptNav !== 'object' || Array.isArray(receiptNav) ||
+      !Array.isArray(receiptNav.navigationRecords) || !receiptNav.tableDigests || typeof receiptNav.tableDigests !== 'object' || Array.isArray(receiptNav.tableDigests)) {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    const navOwners = reused
+      ? receiptNav.navigationRecords.filter((row: Row) =>
+          row && typeof row === 'object' && row.source_kind === 'shared-page' && row.slug === record.slug &&
+          row.shared_page?.group === 'guides' && row.shared_page?.page === selected.page && row.doc_link === record.doc_link)
+      : receiptNav.navigationRecords.filter((row: Row) => row && typeof row === 'object' && row.record_id === record.record_id)
+    if (navOwners.length !== 1) return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    const navOwner = navOwners[0]
+    if (navOwner.source_kind !== 'shared-page' || navOwner.shared_page?.group !== 'guides' || navOwner.shared_page?.page !== selected.page ||
+      navOwner.doc_link !== record.doc_link || navOwner.slug !== record.slug ||
+      typeof navOwner.record_id !== 'string' || !/^[a-zA-Z0-9]+$/.test(navOwner.record_id) ||
+      typeof navOwner.table_id !== 'string' || !/^[a-zA-Z0-9]+$/.test(navOwner.table_id)) {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    if (!reused && (navOwner.record_id !== record.record_id || navOwner.table_id !== record.table_id)) {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    if (reused && navOwner.record_id !== record.record_id && record.record_id !== tocRecordId('en', selected.page)) {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    if (Object.hasOwn(receipt.inputs.fetch, 'active')) {
+      const { current, legacy } = renderIdentity.retainedReceiptIdentity(receipt.inputs, selected.page, 'guides')
+      if (current !== record.shared_page.inputs_sha256 && legacy !== record.shared_page.inputs_sha256) {
+        return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+      }
+    } else if (renderIdentity.legacyReceiptInputsDigest(receipt) !== record.shared_page.inputs_sha256) {
+      return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+    }
+    const renderTargets = receipt.inputs.fetch.render_targets?.targets
+    if (!Array.isArray(renderTargets) || renderTargets.length !== record.publish_targets.length) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    const expectedTargets = [...record.publish_targets].map((t: string) => t.trim().toLowerCase()).sort()
+    const actualTargets = renderTargets
+      .map((t: Row) => (t.manual === 'guides' ? 'zilliz.saas' : t.manual === 'guides-byoc' ? 'zilliz.paas' : ''))
+      .sort()
+    if (!equal(expectedTargets, actualTargets)) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+    if (!equal(receipt.outputs.map((o: Row) => o.path).sort(), [...outputPaths].sort())) {
+      return unknown('PUBLISHED_RECORD_MISMATCH')
+    }
+  }
   const outputs = outcome.outputs.map(({manual, path, sha256}: Row) => ({ manual, path, sha256 }))
+  if ((receipt.channel ?? 'current') !== record.release_channel) return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
   if (reused) {
-    if ((receipt.channel ?? 'current') !== record.release_channel || !Buffer.from(receiptBytes).equals(archivedReceipt) ||
+    if (!Buffer.from(receiptBytes).equals(archivedReceipt) ||
       !Buffer.from(await reader.readBytes(manifest.devBaselineSha, receiptPath)).equals(archivedReceipt)) return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
   } else if (receipt.inputs.zdoc.commit !== run.head_sha || receipt.inputs.tools.zdoc !== run.head_sha ||
     receipt.inputs.dev.commit !== manifest.devBaselineSha) return unknown('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
@@ -376,6 +559,13 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
     for (const commit of new Set([...(reused ? [manifest.devBaselineSha] : []), unit.resultSha, selected.dev])) {
       const bytes = await reader.readBytes(commit, output.path)
       if (sha256(bytes) !== output.sha256 || (reused && !Buffer.from(bytes).equals(archived))) return unknown('PUBLISHED_OUTPUT_MISMATCH')
+      if (!effective) {
+        const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(new TextDecoder('utf-8', {fatal: true}).decode(bytes))
+        const parsedFront = front ? parseYaml(front[1], 'CONFIG_SYNTAX_INVALID', {file: output.path}) : null
+        const frontObj = parsedFront && !('errors' in parsedFront) ? parsedFront.document?.value : null
+        const token = frontObj && typeof frontObj === 'object' && !Array.isArray(frontObj) ? (frontObj as Record<string, unknown>).token : undefined
+        if (String(token) !== receipt.token || receipt.token !== `shared-${selected.page}`) return unknown('PUBLISHED_OUTPUT_MISMATCH')
+      }
     }
   }
   if (!cached) {
@@ -385,7 +575,7 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   return { outputPaths, recordId: record.record_id, observedAt: new Date(scan.start).toISOString(), identity: {
     observedPage: selected.page, observedRecordId: record.record_id, observedTableId: record.table_id, sourceJobId: job!.id, ...membership,
     bundleSha256: sha256(bundleBytes), publicationArtifactId: publication.id, publicationZipSha256: sha256(archive),
-    publicationResultSha: unit.resultSha, publicationSnapshotSha256: sha256(effectiveBytes), publicationReceiptSha256: sha256(receiptBytes),
+    publicationResultSha: unit.resultSha, publicationSnapshotSha256, publicationReceiptSha256: sha256(receiptBytes),
     latestRunId: run.id, sampledDev: selected.dev, publishedOutputsSha256: sha256(JSON.stringify(outputs)),
   } }
 }

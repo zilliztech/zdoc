@@ -231,6 +231,7 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   const remainingActivePageSet = new Set(active.pages.filter(entry => !retired.some(item => item.record_id === entry.record)).map(entry => entry.page))
   const retiredPageNames = [...new Set([
     ...(previousSnapshot?.retired_shared_pages || []),
+    ...(previousPublication?.retired_shared_pages || []),
     ...((previousPublication?.retired_pages || []).map(item => item.page)),
     ...retired.map(item => item.page),
   ])].filter(page => page && !selectedPageSet.has(page) && !remainingActivePageSet.has(page)).sort()

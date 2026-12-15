@@ -449,7 +449,7 @@ function validateSharedDocsWorkflow(workflow, source, file, errors) {
     const dev = step('validate', 'Check out read-only upstream dev snapshot')
     if (dev?.with?.repository !== 'zilliztech/zdoc' || dev?.with?.ref !== '${{ steps.dev.outputs.sha }}' ||
         dev?.with?.['sparse-checkout-cone-mode'] !== false ||
-        String(dev?.with?.['sparse-checkout'] || '').trim() !== '/content/en/guides/\n/content/en/byoc/\n/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json\n/content/en/reference/' ||
+        String(dev?.with?.['sparse-checkout'] || '').trim() !== '/content/en/guides/\n/content/en/byoc/\n/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json\n/generated/en/manifests/shared-pages/guides/\n/content/en/reference/' ||
         !run('validate', 'Resolve exact upstream dev snapshot').includes('git ls-remote --exit-code https://github.com/zilliztech/zdoc.git refs/heads/dev')) fail('must sparsely read upstream dev at an exact resolved SHA')
     const generation = run('validate', 'Generate all shared pages')
     if (!generation.includes('while IFS= read -r group; do') || !generation.includes('--shared-docs \"shared-docs/$group\"') ||

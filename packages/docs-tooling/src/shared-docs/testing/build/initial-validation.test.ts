@@ -161,3 +161,57 @@ it('does not require a Guides snapshot for PRs without newly added Guides config
   expect(prepareInitialValidation({...f, base: f.head, devSha: git(f.dev, 'rev-parse', 'HEAD')})).toMatchObject({fixture: false});
   expect(existsSync(f.out)).toBe(false);
 });
+
+it('[git-toc] allows same-PR page.yaml + toc/en/guides onboarding without guides-uat-last-success.json (Design 13 §7.1 Scenario 2)', () => {
+  const f = fixture()
+  // Register the brand-new page in head:toc/en/guides/ in the SAME PR as page.yaml
+  put(f.repository, 'toc/en/guides/index.yaml', 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n')
+  put(f.repository, 'toc/en/guides/get-started.yaml', 'pages:\n  - existing\n  - new-page\n')
+  f.head = f.commit()
+  // Remove guides-uat-last-success.json from dev to simulate pure git-toc dev state
+  unlinkSync(join(f.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))
+  git(f.dev, 'add', '-u'); git(f.dev, 'commit', '-qm', 'remove legacy snapshot')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+
+  const result = prepareInitialValidation(f)
+  expect(result).toMatchObject({fixture: true, initialPages: ['new-page'], relocatedPages: []})
+  expect(readFileSync(join(f.out, 'content/en/guides/tutorials/new-page.mdx'), 'utf8')).toContain('slug: /new-page')
+  expect(readFileSync(join(f.out, 'content/en/byoc/tutorials/new-page.mdx'), 'utf8')).toContain('slug: /new-page')
+  // Must NOT fabricate guides-uat-last-success.json in git-toc mode
+  expect(existsSync(join(f.out, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))).toBe(false)
+  expect(JSON.parse(readFileSync(join(f.out, 'initial-validation.json'), 'utf8'))).toMatchObject({
+    publication: false,
+    controlPlaneSource: 'git-toc',
+  })
+
+  // Still rejects when a dev receipt already exists for the page
+  put(f.dev, 'generated/en/manifests/shared-pages/guides/new-page.json', JSON.stringify({schema_version: 1, page: 'new-page'}))
+  git(f.dev, 'add', '.'); git(f.dev, 'commit', '-qm', 'add dev receipt')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+  expect(() => prepareInitialValidation({...f, out: f.out + '-receipt'})).toThrow(/existing or partially/)
+
+  // Still rejects when the slug already exists on dev at a DIFFERENT path (P1-3)
+  unlinkSync(join(f.dev, 'generated/en/manifests/shared-pages/guides/new-page.json'))
+  put(f.dev, 'content/en/guides/tutorials/legacy-dir/new-page.mdx', '---\nslug: /new-page\nsidebar_label: New Page\nsidebar_position: 1\n---\n')
+  git(f.dev, 'add', '-A'); git(f.dev, 'commit', '-qm', 'add existing dev page at different path')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+  expect(() => prepareInitialValidation({...f, out: f.out + '-other-path'})).toThrow(/existing or partially/)
+})
+
+it('[git-toc] fabricates in-flight path relocations using head:toc/en/guides without guides-uat-last-success.json', () => {
+  const f = fixture({to: 'manage/new-page'})
+  put(f.repository, 'toc/en/guides/index.yaml', 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n')
+  put(f.repository, 'toc/en/guides/get-started.yaml', 'pages:\n  - existing\n  - new-page\n')
+  f.head = f.commit()
+  put(f.dev, 'content/en/guides/tutorials/new-page.md', '---\nslug: /new-page\ntitle: New\n---\nExisting bytes.')
+  put(f.dev, 'content/en/byoc/tutorials/new-page.mdx', '---\nslug: /new-page\ntitle: New\n---\nByoc bytes.')
+  unlinkSync(join(f.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))
+  git(f.dev, 'add', '-A'); git(f.dev, 'commit', '-qm', 'dev without snapshot')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+
+  const result = prepareInitialValidation(f)
+  expect(result).toMatchObject({fixture: true, initialPages: [], relocatedPages: ['new-page']})
+  expect(readFileSync(join(f.out, 'content/en/guides/manage/new-page.md'), 'utf8')).toContain('Existing bytes.')
+  expect(readFileSync(join(f.out, 'content/en/byoc/manage/new-page.mdx'), 'utf8')).toContain('Byoc bytes.')
+  expect(existsSync(join(f.out, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))).toBe(false)
+})

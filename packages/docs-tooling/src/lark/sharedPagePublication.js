@@ -239,10 +239,32 @@ function finalizePublication({workspace, handoff, candidate}) {
   const replayPublication = replayAuthority && JSON.parse(replayAuthority)
   if (replayAuthority) check(replayPublication?.schema_version === 1
     && replayPublication.effective_sha256 === hashSnapshot(bundle.preparation.previous_snapshot), 'reused baseline authority mismatch')
+  let previousPublication = null
+  if (files.has('baseline/publication.json')) {
+    previousPublication = JSON.parse(files.get('baseline/publication.json').toString('utf8'))
+  } else {
+    let hasDevCommit = false
+    try {
+      git(workspace, ['cat-file', '-e', `${bundle.dev_commit}^{tree}`])
+      hasDevCommit = true
+    } catch {
+      hasDevCommit = false
+    }
+    if (hasDevCommit && git(workspace, ['ls-tree', bundle.dev_commit, '--', `${manifestDir}/_publication.json`]).length) {
+      previousPublication = JSON.parse(git(workspace, ['show', `${bundle.dev_commit}:${manifestDir}/_publication.json`]).toString('utf8'))
+    }
+  }
+  const liveSharedPages = new Set(snapshot.records.filter(row => row.source_kind === 'shared-page').map(row => row.shared_page.page))
+  const cumulativeRetiredSharedPages = [...new Set([
+    ...(bundle.preparation.previous_snapshot?.retired_shared_pages || []),
+    ...(Array.isArray(previousPublication?.retired_shared_pages) ? previousPublication.retired_shared_pages : []),
+    ...((Array.isArray(previousPublication?.retired_pages) ? previousPublication.retired_pages : []).map(item => item?.page)),
+    ...retiredPages.map(item => item.page),
+  ])].filter(page => typeof page === 'string' && page.length > 0 && !liveSharedPages.has(page)).sort()
   const publication = {schema_version: 1, dev_commit: bundle.dev_commit, observed_sha256: hashSnapshot(candidate),
     effective_sha256: hashSnapshot(snapshot), active: bundle.effective_active, cache_eligible: bundle.outcomes.every(row => ['success', 'reused', 'retired'].includes(row.status)),
     baseline_snapshot: bundle.previous_snapshot_file ? files.get(bundle.previous_snapshot_file).toString('utf8') : null,
-    fallbacks, ...(retiredPages.length ? {retired_pages: retiredPages} : {}), alias_evidence: bundle.preparation.alias_evidence, regeneration}
+    fallbacks, ...(retiredPages.length ? {retired_pages: retiredPages} : {}), ...(cumulativeRetiredSharedPages.length ? {retired_shared_pages: cumulativeRetiredSharedPages} : {}), alias_evidence: bundle.preparation.alias_evidence, regeneration}
   // A clean assembly checkout has no dev-owned receipt directory. The bundle
   // binds these exact bytes to the pinned baseline; never reserialize old receipts.
   for (const [file, bytes] of baselineReceipts) {
@@ -337,6 +359,18 @@ function publishedEvidence(workspace, snapshot, {verifyFiles = true, files = nul
         }
       }
       retiredByRecord.set(retired.record, retired)
+    }
+    if (authority.retired_shared_pages !== undefined) {
+      check(Array.isArray(authority.retired_shared_pages) && authority.retired_shared_pages.every(page => typeof page === 'string' && page.length > 0), 'invalid cumulative retired shared pages')
+      const sortedUnique = [...new Set(authority.retired_shared_pages)].sort()
+      check(equal(authority.retired_shared_pages, sortedUnique), 'cumulative retired shared pages must be sorted and unique')
+      const liveShared = new Set((snapshot.records || []).filter(row => row.source_kind === 'shared-page').map(row => row.shared_page.page))
+      for (const page of authority.retired_shared_pages) {
+        check(!liveShared.has(page), `cumulative retired page is live in snapshot: ${page}`)
+      }
+      for (const retired of retiredList) {
+        check(authority.retired_shared_pages.includes(retired.page), `retired page missing from cumulative retired_shared_pages: ${retired.page}`)
+      }
     }
     for (const old of oldActive.pages) {
       if (retiredByRecord.has(old.record)) continue

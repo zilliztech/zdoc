@@ -1153,6 +1153,112 @@ class AuthorityMethodTest(unittest.TestCase):
             (root / "units").symlink_to(root / "nonexistent-target")
             self.assertEqual(p.held_diagnostic_codes(root), ["B2_DIAGNOSTICS_UNAVAILABLE"])
 
+    def test_guides_toc_source_env_forwards_valid_and_rejects_invalid(self):
+        self.assertEqual(p._guides_toc_source_env({}), {})
+        self.assertEqual(p._guides_toc_source_env({"GUIDES_TOC_SOURCE": "   "}), {})
+        self.assertEqual(p._guides_toc_source_env({"GUIDES_TOC_SOURCE": "git"}), {"GUIDES_TOC_SOURCE": "git"})
+        self.assertEqual(p._guides_toc_source_env({"GUIDES_TOC_SOURCE": "feishu"}), {"GUIDES_TOC_SOURCE": "feishu"})
+        with self.assertRaisesRegex(RuntimeError, "INVALID_GUIDES_TOC_SOURCE"):
+            p._guides_toc_source_env({"GUIDES_TOC_SOURCE": "invalid"})
+
+    def test_batch_git_toc_receipt_navigation_handles_success_and_cross_cutover_reused(self):
+        toc_rec_id = p._toc_record_id_en("alpha-page")
+        toc_tbl_id = "toctbl" + "a" * 18
+        git_row = {
+            "pageId": "alpha-page",
+            "recordId": toc_rec_id,
+            "tableId": toc_tbl_id,
+            "outcomeKind": "success",
+            "controlPlaneSource": "git-toc",
+        }
+        git_nav = [{
+            "record_id": toc_rec_id,
+            "table_id": toc_tbl_id,
+            "slug": "alpha-page",
+            "shared_page": {"group": "guides", "page": "alpha-page"},
+        }]
+        self.assertEqual(p._batch_verify_receipt_navigation(git_nav, git_row, "git-toc"), git_nav[0])
+
+        # Per-row spoofing: row claims git-toc inside a feishu-snapshot batch must fail closed (P0-7).
+        with self.assertRaisesRegex(p.Hold, "BATCH_ROW_BINDING_INVALID"):
+            p._batch_verify_receipt_navigation(git_nav, git_row, "feishu-snapshot")
+        # Non-toctbl tableId under git-toc must fail closed.
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(git_nav, {**git_row, "tableId": "tblNotGitToc"}, "git-toc")
+
+        # Success under git-toc must still reject mismatched record_id / table_id.
+        legacy_nav = [{
+            "record_id": "recLegacyFeishu123",
+            "table_id": "tblLegacyFeishu",
+            "slug": "alpha-page",
+            "shared_page": {"group": "guides", "page": "alpha-page"},
+        }]
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav, git_row, "git-toc")
+
+        # Cross-cutover reused receipt under git-toc authenticates unique slug + shared_page
+        # when recordId is deterministic tocRecordId or matches preserved owner record_id.
+        reused_git_row = {**git_row, "outcomeKind": "reused"}
+        self.assertEqual(p._batch_verify_receipt_navigation(legacy_nav, reused_git_row, "git-toc"), legacy_nav[0])
+        preserved_reused_row = {**reused_git_row, "recordId": "recLegacyFeishu123"}
+        self.assertEqual(p._batch_verify_receipt_navigation(legacy_nav, preserved_reused_row, "git-toc"), legacy_nav[0])
+        # Arbitrary spoofed recordId that matches neither owner nor tocRecordId fails closed.
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav, {**reused_git_row, "recordId": "recSpoofed999"}, "git-toc")
+        # Owner with missing/malformed record_id or table_id fails closed.
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation([{**legacy_nav[0], "record_id": "bad/id"}], reused_git_row, "git-toc")
+
+        # Duplicate slug/shared_page entries or mismatched pageId fail closed even for reused.
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav + git_nav, reused_git_row, "git-toc")
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(
+                [{**legacy_nav[0], "shared_page": {"group": "guides", "page": "other-page"}}],
+                reused_git_row,
+                "git-toc",
+            )
+
+        # Legacy feishu-snapshot (or omitted controlPlaneSource) preserves exact record_id/table_id matching.
+        legacy_row = {
+            "pageId": "alpha-page",
+            "recordId": "recLegacyFeishu123",
+            "tableId": "tblLegacyFeishu",
+            "outcomeKind": "reused",
+        }
+        self.assertEqual(p._batch_verify_receipt_navigation(legacy_nav, legacy_row, "feishu-snapshot"), legacy_nav[0])
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(git_nav, legacy_row, "feishu-snapshot")
+        with self.assertRaisesRegex(p.Hold, "BATCH_ROW_BINDING_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav, legacy_row, "git-toc")
+
+    def test_batch_namespace_accepts_optional_control_plane_source_and_rejects_invalid(self):
+        # Verify batch_exact + allowlist used for optional controlPlaneSource on namespace/receiptsRoot/row.
+        for valid in ("git-toc", "feishu-snapshot"):
+            ns = {
+                "commit": DEV,
+                "activeRef": {"path": "blobs/" + "1" * 64, "sha256": "1" * 64, "bytes": 1},
+                "snapshotRef": {"path": "blobs/" + "2" * 64, "sha256": "2" * 64, "bytes": 1},
+                "outputs": [],
+                "controlPlaneSource": valid,
+            }
+            self.assertEqual(
+                p.batch_exact(ns, "commit activeRef snapshotRef outputs controlPlaneSource"),
+                ns,
+            )
+        with self.assertRaises(p.Hold):
+            p.batch_exact(
+                {
+                    "commit": DEV,
+                    "activeRef": {"path": "blobs/" + "1" * 64, "sha256": "1" * 64, "bytes": 1},
+                    "snapshotRef": {"path": "blobs/" + "2" * 64, "sha256": "2" * 64, "bytes": 1},
+                    "outputs": [],
+                    "controlPlaneSource": "git-toc",
+                    "unexpected": True,
+                },
+                "commit activeRef snapshotRef outputs controlPlaneSource",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

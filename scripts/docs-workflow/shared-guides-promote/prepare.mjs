@@ -275,7 +275,7 @@ export function formatPromotionSummary(summary) {
   return lines.join('\n')
 }
 
-function buildIsolatedCliEnv(env, source, capturedJenkinsToken) {
+export function buildIsolatedCliEnv(env, source, capturedJenkinsToken) {
   const clean = {
     PATH: env.PATH || '/usr/local/bin:/usr/bin:/bin',
     HOME: env.HOME || '/tmp',
@@ -285,6 +285,11 @@ function buildIsolatedCliEnv(env, source, capturedJenkinsToken) {
     GIT_CONFIG_GLOBAL: '/dev/null',
     GIT_TERMINAL_PROMPT: '0',
     GIT_ALLOW_PROTOCOL: '',
+  }
+  const rawTocSource = env.GUIDES_TOC_SOURCE === undefined ? '' : String(env.GUIDES_TOC_SOURCE).trim()
+  if (rawTocSource !== '') {
+    need(rawTocSource === 'git' || rawTocSource === 'feishu', `Invalid GUIDES_TOC_SOURCE: ${rawTocSource}`)
+    clean.GUIDES_TOC_SOURCE = rawTocSource
   }
   if (source === 'jenkins') {
     if (env.VDC_JENKINS_PREVIEW_ORIGIN) clean.VDC_JENKINS_PREVIEW_ORIGIN = env.VDC_JENKINS_PREVIEW_ORIGIN

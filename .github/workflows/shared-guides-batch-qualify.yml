@@ -84,6 +84,7 @@ jobs:
       - name: Collect and qualify the observed batch
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
           BATCH_DIRECTORY: ${{ steps.stage.outputs.directory }}
         run: node scripts/docs-workflow/shared-guides-update/batch-qualify-workflow.mjs collect "$BATCH_DIRECTORY"
       - name: Retain the sanitized qualification summary

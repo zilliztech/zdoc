@@ -315,7 +315,7 @@ describe('source and snapshot setup shell contracts', () => {
     const checkout = validate.jobs.validate.steps.find(step => step.name === 'Check out read-only upstream dev snapshot')!
     expect(checkout.with?.repository).toBe('zilliztech/zdoc'); expect(checkout.with?.ref).toBe('${{ steps.dev.outputs.sha }}')
     expect(checkout.with?.['sparse-checkout-cone-mode']).toBe(false)
-    expect(String(checkout.with?.['sparse-checkout']).trim().split('\n')).toEqual(['/content/en/guides/', '/content/en/byoc/', '/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', '/content/en/reference/'])
+    expect(String(checkout.with?.['sparse-checkout']).trim().split('\n')).toEqual(['/content/en/guides/', '/content/en/byoc/', '/packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', '/generated/en/manifests/shared-pages/guides/', '/content/en/reference/'])
   })
   it.each(['', 'invalid\trefs/heads/dev\n', 'a'.repeat(40) + '\trefs/heads/master\n'])('fails closed on malformed upstream identity %j', text => {
     const setup = fixture(); put(setup.dir, 'ref-response', text); stub(setup, 'git', '#!/bin/sh\ncat "$RUNNER_TEMP/ref-response"\n')

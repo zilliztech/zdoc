@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto'
 import * as z from 'zod'
 import { resolveManualPublication } from '../../../manuals/registry'
 import { validateCloudSnapshotRecord } from '../../../cloud-docs/core/handoff/source-state'
-import { validateActiveState, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
+import { sharedReceiptPath, validateActiveState, validateSharedReceipt, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
 import { parseLock } from '../../core/lock'
 import { canonicalBytes, parseStrictJson, compareUtf8 } from '../../core/updates/canonical'
 import { discoverBatches, type BatchDiscoveryInput, type BatchPageObservation, type BatchInterval, type BatchPathChange,
   type BatchSeedObservation } from '../../core/updates/batch-discovery'
 import { GitShaSchema, RepoPathSchema } from '../../core/updates/envelope'
 import { guidesSnapshotPath } from '../guides-snapshot'
+import { detectGuidesControlPlaneSource, GUIDES_TOC_INDEX_PATH, loadTocGuidesControlPlaneFromStore } from '../toc-guides-store'
 import { BATCH_ASSOCIATION_WINDOW, createBatchGitHub, type BatchGitHubReply, type BatchGitHubTestSeam, type BatchPullFile } from './batch-github'
 import { guidesNextOutputPaths, guidesVariantNames, validateGuidesPage, validateGuidesSource, type AuthenticatedRegistryPage } from './guides-batch-registry'
 import { BatchGitStore, batchDiscoveryBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
@@ -64,7 +65,136 @@ const publishedRecord = z.object({ shared_page: z.object({ group: z.literal('gui
 export type BatchPublishedOutput = {path: string; oid: string}
 export async function readBatchPublicationInventory(store: BatchGitStore, input: Pick<BatchDiscoveryInput, 'pins' | 'pages' | 'reasons'>,
   outputs?: Map<string, BatchPublishedOutput[]>) {
-  const { dev } = input.pins, byPage = new Map(input.pages.map(p => [p.pageId, p]))
+  const { dev, master } = input.pins, byPage = new Map(input.pages.map(p => [p.pageId, p]))
+  const devSnapshotProbe = await store.optionalFile(dev, guidesSnapshotPath).catch(() => null)
+  const masterTocProbe = devSnapshotProbe === null
+    ? await store.optionalFile(master, GUIDES_TOC_INDEX_PATH).catch(() => null)
+    : null
+  const controlPlaneSource = detectGuidesControlPlaneSource({
+    hasDevSnapshot: devSnapshotProbe !== null,
+    hasMasterTocIndex: masterTocProbe !== null,
+  })
+  if (controlPlaneSource === 'git-toc') {
+    let loaded: Awaited<ReturnType<typeof loadTocGuidesControlPlaneFromStore>>
+    try {
+      loaded = await loadTocGuidesControlPlaneFromStore({
+        store,
+        masterCommit: master,
+        devCommit: dev,
+        checkOrphans: false,
+      })
+    } catch {
+      input.reasons.push('PUBLISHED_INVENTORY_UNAVAILABLE')
+      return
+    }
+    for (const p of input.pages) p.evidence.push('toc:' + loaded.tocTreeSha256)
+    if (loaded.baselineActive) {
+      for (const row of loaded.baselineActive.pages) {
+        if (!byPage.has(row.page)) add(input.reasons, 'UNCONFIGURED_ACTIVE_PAGE')
+      }
+    }
+    const currentStemOwners = new Map<string, Set<string>>()
+    const allStemOwners = new Map<string, Set<string>>()
+    for (const tocPage of loaded.view.pages) {
+      if (tocPage.hidden) continue
+      if (tocPage.owner === 'shared-docs' && !byPage.has(tocPage.pageId)) {
+        add(input.reasons, 'UNCONFIGURED_PUBLISHED_PAGE')
+      }
+      for (const pub of tocPage.publish) {
+        const stem = resolveManualPublication(pub.manual, 'en').publication.contentRoot + '/' + pub.path
+        const allOwners = allStemOwners.get(stem) ?? new Set<string>()
+        allOwners.add(tocPage.pageId); allStemOwners.set(stem, allOwners)
+        if (tocPage.channel === 'current') {
+          const owners = currentStemOwners.get(stem) ?? new Set<string>()
+          owners.add(tocPage.pageId); currentStemOwners.set(stem, owners)
+        }
+      }
+    }
+    for (const p of input.pages) {
+      const tocPage = loaded.view.pagesById.get(p.pageId)
+      if (!tocPage || tocPage.hidden || tocPage.owner !== 'shared-docs') {
+        p.active = false
+        p.published = false
+        continue
+      }
+      const receiptBlob = await store.optionalFile(dev, sharedReceiptPath('guides', p.pageId)).catch(() => null)
+      if (!receiptBlob) {
+        p.active = false
+        p.published = false
+        continue
+      }
+      p.active = true
+      p.evidence.push('receipt:' + receiptBlob.oid)
+      let receipt: ReturnType<typeof validateSharedReceipt>
+      try {
+        receipt = validateSharedReceipt(parseStrictJson(receiptBlob.bytes), { group: 'guides', page: p.pageId })
+      } catch {
+        p.published = false
+        add(p.reasons, 'PUBLISHED_RECORD_MISMATCH')
+        continue
+      }
+      const expected = p.publish.map(t => ({ target: t, publication: resolveManualPublication(t.manual, 'en').publication }))
+      const tocTargets = tocPage.publishTargets.map(t => t.toLowerCase())
+      const targetSet = expected.map(t => t.publication.generatorTarget)
+      const tocPublishMatches = tocPage.publish.length === expected.length && expected.every(({ target, publication }) =>
+        tocTargets.includes(publication.generatorTarget) &&
+        tocPage.publish.some(entry => entry.manual === target.manual && entry.path === target.path))
+      const receiptOutputsMatch = receipt.outputs.length === expected.length && expected.every(({ target, publication }) => {
+        const stem = publication.contentRoot + '/' + target.path
+        return receipt.outputs.filter(o => o.manual === target.manual && (o.path === stem + '.md' || o.path === stem + '.mdx')).length === 1
+      })
+      if (!tocPublishMatches || !receiptOutputsMatch || new Set(targetSet).size !== expected.length) {
+        p.published = false
+        add(p.reasons, 'PUBLISHED_RECORD_MISMATCH')
+        continue
+      }
+      if (tocPage.channel === 'next') {
+        const duplicateNext = expected.some(({ target, publication }) => {
+          const stem = publication.contentRoot + '/' + target.path
+          return allStemOwners.get(stem)?.size !== 1
+        })
+        if (receipt.channel !== 'next' || duplicateNext) {
+          p.published = false
+          add(p.reasons, 'PUBLISHED_RECORD_MISMATCH')
+          continue
+        }
+        try {
+          const verified: BatchPublishedOutput[] = []
+          for (const { target, publication } of expected) {
+            const stem = publication.contentRoot + '/' + target.path
+            const output = receipt.outputs.find(o => o.manual === target.manual && (o.path === stem + '.md' || o.path === stem + '.mdx'))!
+            verified.push({ path: output.path, oid: await store.regularOid(dev, output.path) })
+          }
+          outputs?.set(p.pageId, verified)
+          p.published = false
+        } catch { p.published = null; add(p.reasons, 'PUBLISHED_OUTPUT_UNAVAILABLE') }
+        continue
+      }
+      if (tocPage.channel !== 'current' || receipt.channel !== null) {
+        p.published = false
+        add(p.reasons, 'PUBLISHED_RECORD_MISMATCH')
+        continue
+      }
+      if (expected.some(({ target, publication }) => currentStemOwners.get(publication.contentRoot + '/' + target.path)?.size !== 1)) {
+        p.published = null
+        add(p.reasons, 'PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS')
+        continue
+      }
+      try {
+        const verified: BatchPublishedOutput[] = []
+        for (const { target, publication } of expected) {
+          const stem = publication.contentRoot + '/' + target.path
+          const output = receipt.outputs.find(o => o.manual === target.manual && (o.path === stem + '.md' || o.path === stem + '.mdx'))!
+          const oid = await store.regularOid(dev, output.path)
+          p.evidence.push(['output', target.manual, output.path.slice(stem.length + 1), oid].join(':'))
+          verified.push({ path: output.path, oid })
+        }
+        outputs?.set(p.pageId, verified)
+        p.published = true
+      } catch { p.published = null; p.reasons.push('PUBLISHED_OUTPUT_UNAVAILABLE') }
+    }
+    return
+  }
   const activeIds = new Map<string, string>()
   try {
     const blob = await store.file(dev, activePath)

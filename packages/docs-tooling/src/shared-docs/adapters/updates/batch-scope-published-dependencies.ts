@@ -1,11 +1,13 @@
 import {createRequire} from 'node:module'
 import {resolveManualPublication} from '../../../manuals/registry'
-import {sharedReceiptPath, type SharedReceipt} from '../../core/handoff/source-state'
+import {sharedReceiptPath, validateSharedReceipt, type SharedReceipt} from '../../core/handoff/source-state'
 import {collectReferences} from '../../core/links/references'
+import {parseYaml} from '../../core/yaml'
 import {compareUtf8} from '../../core/updates/canonical'
 import type {BatchPageObservation} from '../../core/updates/batch-discovery'
 import type {ScopePage, ScopePins} from '../../core/updates/batch-scope'
 import {guidesSnapshotPath} from '../guides-snapshot'
+import {detectGuidesControlPlaneSource, GUIDES_TOC_INDEX_PATH} from '../toc-guides-store'
 import {batchSha256} from './batch-collection-contract'
 import {readBatchPublicationInventory, type BatchPublishedOutput} from './batch-discovery'
 import {BatchGitStore, batchBudget} from './batch-source'
@@ -68,7 +70,15 @@ export async function collectBatchPublishedDependencies(options: {zdocRepository
     intervals: [], seedKeys: [], evidence: [], reasons: []}))
   const inventory = new Map<string, BatchPublishedOutput[]>(), publicationReasons: string[] = []
   await readBatchPublicationInventory(store, {pins, pages: inventoryPages, reasons: publicationReasons}, inventory)
-  const snapshotBlob = !publicationReasons.length ? await store.file(pins.dev, guidesSnapshotPath) : undefined
+  const devSnapshotProbe = await store.optionalFile(pins.dev, guidesSnapshotPath).catch(() => null)
+  const masterTocProbe = devSnapshotProbe === null
+    ? await store.optionalFile(pins.master, GUIDES_TOC_INDEX_PATH).catch(() => null)
+    : null
+  const controlPlaneSource = detectGuidesControlPlaneSource({
+    hasDevSnapshot: devSnapshotProbe !== null,
+    hasMasterTocIndex: masterTocProbe !== null,
+  })
+  const snapshotBlob = controlPlaneSource === 'feishu-snapshot' && !publicationReasons.length ? await store.file(pins.dev, guidesSnapshotPath) : undefined
   const snapshot = snapshotBlob && snapshotBlob.bytes.length <= snapshotLimit ? JSON.parse(utf8.decode(snapshotBlob.bytes)) as Snapshot : undefined
   const recordByPage = new Map((snapshot?.records ?? []).filter(row => row.shared_page?.group === 'guides').map(row => [row.shared_page!.page, row]))
 
@@ -105,6 +115,29 @@ export async function collectBatchPublishedDependencies(options: {zdocRepository
   // settlement are independent of the exact D document observations.
   const receiptStore = await BatchGitStore.open(options.zdocRepository, batchBudget()).catch(() => undefined)
   async function publishedReceipt(page: Page, outputs: readonly ReadOutput[]): Promise<ReceiptEvidence> {
+    if (controlPlaneSource === 'git-toc') {
+      if (!outputs.length || outputs.length !== page.publish.length) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_OUTPUT_COVERAGE_UNAVAILABLE'}
+      if (!outputs.some(output => output.references.images.length)) return {state: 'not-read', reason: 'NO_PUBLISHED_IMAGE_REFERENCES'}
+      const blob = await receiptStore?.file(pins.dev, sharedReceiptPath('guides', page.pageId)).catch(() => undefined)
+      if (!blob || blob.bytes.length > receiptLimit) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_BLOB_UNAVAILABLE'}
+      try {
+        const receipt = validateSharedReceipt(JSON.parse(utf8.decode(blob.bytes)), {group: 'guides', page: page.pageId})
+        if (receipt.outputs.length !== outputs.length) throw Error('PUBLISHED_RECEIPT_MANUAL_MISMATCH')
+        for (const output of receipt.outputs) {
+          const row = outputs.find(entry => entry.path === output.path && entry.target.manual === output.manual)
+          if (!row || batchSha256(row.bytes) !== output.sha256) throw Error('PUBLISHED_RECEIPT_OUTPUT_MISMATCH')
+          const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(utf8.decode(row.bytes))
+          if (!front) throw Error('PUBLISHED_RECEIPT_TOKEN_MISMATCH')
+          const parsedFront = parseYaml(front[1], 'CONFIG_SYNTAX_INVALID', {file: row.path})
+          if ('errors' in parsedFront) throw Error('PUBLISHED_RECEIPT_TOKEN_MISMATCH')
+          const frontObj = parsedFront.document?.value
+          const token = frontObj && typeof frontObj === 'object' && !Array.isArray(frontObj)
+            ? (frontObj as Record<string, unknown>).token : undefined
+          if (String(token) !== receipt.token || receipt.token !== `shared-${page.pageId}`) throw Error('PUBLISHED_RECEIPT_TOKEN_MISMATCH')
+        }
+        return {state: 'verified', oid: blob.oid, receipt}
+      } catch { return {state: 'invalid', reason: 'PUBLISHED_RECEIPT_BINDING_INVALID', oid: blob.oid} }
+    }
     const record = recordByPage.get(page.pageId)
     if (!record || !outputs.length || outputs.length !== page.publish.length) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_OUTPUT_COVERAGE_UNAVAILABLE'}
     if (!outputs.some(output => output.references.images.length)) return {state: 'not-read', reason: 'NO_PUBLISHED_IMAGE_REFERENCES'}

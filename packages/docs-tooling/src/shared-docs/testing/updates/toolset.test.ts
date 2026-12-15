@@ -786,6 +786,10 @@ describe('manifest and launcher contract', () => {
   it('bypasses trusted dotenv and rejects ambient Node/package/loader settings and wrong cwd', async () => {
     const a = await fixture(); await put(a.root, '.env', 'SECRET=should-not-load')
     expect((await trustedLauncherEnvironment(a.root, a.root, { SECRET: 'ambient' }, [])).SECRET).toBeUndefined()
+    expect((await trustedLauncherEnvironment(a.root, a.root, { GUIDES_TOC_SOURCE: 'git' }, [])).GUIDES_TOC_SOURCE).toBe('git')
+    expect((await trustedLauncherEnvironment(a.root, a.root, { GUIDES_TOC_SOURCE: 'feishu' }, [])).GUIDES_TOC_SOURCE).toBe('feishu')
+    expect((await trustedLauncherEnvironment(a.root, a.root, { GUIDES_TOC_SOURCE: '   ' }, [])).GUIDES_TOC_SOURCE).toBeUndefined()
+    await expect(trustedLauncherEnvironment(a.root, a.root, { GUIDES_TOC_SOURCE: 'invalid' }, [])).rejects.toThrow(/GUIDES_TOC_SOURCE/)
     for (const name of ['NODE_OPTIONS', 'NODE_PATH', 'LD_PRELOAD', 'DYLD_INSERT_LIBRARIES', 'npm_config_userconfig', 'DEVELOPER_DIR', 'SDKROOT', 'GIT_EXEC_PATH', 'PYTHONPATH', 'PYTHONHOME']) await expect(trustedLauncherEnvironment(a.root, a.root, { [name]: 'bad' }, [])).rejects.toThrow()
     await expect(trustedLauncherEnvironment(a.root, dirname(a.root), {}, [])).rejects.toThrow()
     await expect(trustedLauncherEnvironment(a.root, a.root, {}, ['--import=evil'])).rejects.toThrow()
