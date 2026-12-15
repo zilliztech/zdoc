@@ -71,6 +71,7 @@ describe('toc core purity boundary', () => {
         'compile.ts',
         'control-plane.ts',
         'export-feishu.ts',
+        'incremental-plan.ts',
         'ja-labels.ts',
         'schema.ts',
         'shadow-compare.ts',

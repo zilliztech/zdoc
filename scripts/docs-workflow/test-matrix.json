@@ -2468,7 +2468,9 @@
         "toc/**",
         "scripts/docs-workflow/guides-toc-control-plane*",
         "scripts/docs-workflow/guides-toc-shadow-compare*",
+        "scripts/docs-workflow/pure-git-guides-publish*",
         "scripts/docs-workflow/replay-git-toc.test.js",
+        "scripts/docs-workflow/replay-pure-git-publish.test.js",
         "scripts/typescript-runtime-boundary.test.js"
       ],
       "focusedTests": [
@@ -2476,7 +2478,8 @@
         "node --test scripts/docs-workflow/guides-toc-control-plane.test.js scripts/docs-workflow/guides-toc-shadow-compare.test.js"
       ],
       "harnesses": [
-        "pnpm test:replay:git-toc"
+        "pnpm test:replay:git-toc",
+        "pnpm test:replay:pure-git-publish"
       ],
       "gates": [
         "pnpm test:typescript-runtime-boundary",
@@ -2485,7 +2488,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Declarative Git TOC engine, checked-in toc/{en,zh-CN}/guides/ baseline, shared Git TOC control-plane adapter (GUIDES_TOC_SOURCE=feishu|git, deterministic alphanumeric IDs, zero-Lark fetch synthesis, staged sidebar emission, and optional releases.sidebar.js ownership), read-only Shadow Mode 6-axis comparison engine, and hermetic pure-Git Guides replay harness."
+      "reason": "Declarative Git TOC engine, checked-in toc/{en,zh-CN}/guides/ baseline, shared Git TOC control-plane adapter (GUIDES_TOC_SOURCE=feishu|git, deterministic alphanumeric IDs, zero-Lark fetch synthesis, staged sidebar emission, and optional releases.sidebar.js ownership), read-only Shadow Mode 6-axis comparison engine, pure dependency-graph incremental publish planner (toc/core/incremental-plan.ts), offline pure-Git incremental Guides publisher (pure-git-guides-publish.js), and hermetic pure-Git Guides replay harnesses."
     },
     {
       "id": "toc-pr-workflow",
