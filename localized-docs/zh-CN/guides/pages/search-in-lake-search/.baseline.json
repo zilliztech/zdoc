@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "search-in-lake-search",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "search-in-lake-search",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/search-in-lake-search.json",
+    "file_sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4",
+    "channels": {
+      "current_sha256": "b73122af012742f2e6d924dd59ec8729126e6467cca85872bee99b254045d622",
+      "next_sha256": "b73122af012742f2e6d924dd59ec8729126e6467cca85872bee99b254045d622"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "14a1190710340c7256dd2fc9828bd607e098d36da3e1acccd2b70d293b647251",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:12.658Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "e97cd289176533481798d36f980028c1031f0b6f1871b34091349186f851d4b5",
+      "zh_sha256": "28bf708d57bb98788cc40e496ae5073420302bb7ee6dc939a46150b742215895",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "2264fa09cb348da286ad6c25af33e3a493855e44fd0d05cd99ff24e92acce12a",
+      "zh_sha256": "38404dc62cb8107f20ce78f40f19224549ed703eb04d323acfc22ab54c2b196e",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "7047fea40a7b9af0a2f9e7824fd3644806873099b349847c14f1d1389eb36f5e"
+        }
+      ]
+    }
+  ]
+}

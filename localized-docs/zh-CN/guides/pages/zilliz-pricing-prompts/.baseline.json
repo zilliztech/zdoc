@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-pricing-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-pricing-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-pricing-prompts.json",
+    "file_sha256": "a56e2276720cea05ff7a0dadbbd4fad9a1e132b060f9c8fe8bafe77502fba1fd",
+    "channels": {
+      "current_sha256": "a656325d99d85cb95ff1a7f4b4c212349ae8c318dae59135df97c0009dc5f735",
+      "next_sha256": "a656325d99d85cb95ff1a7f4b4c212349ae8c318dae59135df97c0009dc5f735"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "41a75eb19c8ed87f1abcea80cd084e846bc6ca70a16347fe0e0f1540dd18308e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:13.189Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "b23b830117ce6eaa6f25825f92bb2895f5871227e77dd7edf243b6ecc10052f1",
+      "zh_sha256": "141c33d962e332fbcb1e05d7b3577fb7b8389d6179669f10d49d154b0ae5ebf5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "d8de56870037a235b652123335ed7dce2a5f2093621da42099b0592fe60ff65e",
+      "zh_sha256": "62fc7ca4c62d357c0245145b8bb6127a3d0dcc2cd3fd72c438dae6c054cf0ac0",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "06ddb8fc378413dfd6b9f0d57696bbd446d0f317b4113449da129fcadee07573"
+        }
+      ]
+    }
+  ]
+}

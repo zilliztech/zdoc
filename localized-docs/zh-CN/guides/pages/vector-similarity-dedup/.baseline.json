@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "page_id": "vector-similarity-dedup",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "vector-similarity-dedup",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/vector-similarity-dedup.json",
+    "file_sha256": "31683d73c5cff398a5c40f6255da1d29dfbb19d82344088fa7331527bc632738",
+    "channels": {
+      "current_sha256": "27503e1833e984e79f49a10d3fa1a6d964f9ec4a4f12d05df143d541d6712ff0",
+      "next_sha256": "27503e1833e984e79f49a10d3fa1a6d964f9ec4a4f12d05df143d541d6712ff0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c4eba8e99ef828b116a7324b728ede632d6ed897235f6fc5b3b8ed7ad0c78a55",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:07.595Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d720f1ddd5aa4a090c06d22d0794adea3dacdc89a9689114fe37745424cd6683",
+      "zh_sha256": "0de3a696597b86f976d6002e12cbf68f450371f2767e932102e197573266ef97",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "04857937bcc831e047b597da84f89154192567726219e2aa698a97b743b8b977",
+      "zh_sha256": "d9ff4b090dbac355881a49032b74af16ee742bb6b56363d4e3b6d7e0852199da",
+      "code_blocks": []
+    },
+    {
+      "anchor": "decide-what-counts-as-a-duplicate",
+      "en_sha256": "2c0c68e9072a4084679f809e7fb093e8a3439d153d3cf386c5fcf663aaaede01",
+      "zh_sha256": "a0240f45f7afb51f498b1160961f1c6fa4ca209e75d073e72a992080a902f44c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "which-record-is-retained",
+      "en_sha256": "a6f5996971cbafa7dbbce31be55b16fee1daf0cceb613ca93ea4abb02f271964",
+      "zh_sha256": "375ae8c8a25f35d424d22bcdbacbb8f19d354679cd96b48a241aae6a1c4ba932",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "920aa41e7b148f914c95cc36203887c24a2e76a94d4ea5b53db8b114f3c3bf3f"
+        }
+      ]
+    },
+    {
+      "anchor": "choose-a-distance-metric",
+      "en_sha256": "01a6a91388c46755460b66e56ebf7eaae04aac810eed99d7c21edcdc75d4dc3f",
+      "zh_sha256": "f7ca798b5d0571d3dcdd070cc389380e5d116b153045ce2e41f47c5f947352d1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-an-output-mode",
+      "en_sha256": "55d4d9615a8538ebfaa3d823dea2f6465d30f7dc32fff53cc8b6110f54edff0d",
+      "zh_sha256": "7bc3f35c79d738a9383016a69c31414efa59df4a125159ff8fbe1db3b506bcc1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "dc6a24fd6d0da66d6276619c108118fc39160e157d8dfb767377db0e836794dd",
+      "zh_sha256": "71564602f21e276ed3cd5158a1e94d4ff96b03f9311611a586dae388e93201a7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-vector-similarity-deduplication-job",
+      "en_sha256": "eaf75040c9d329b7c25d5be87a5e5a1d866c0ff91b48753757e41963644060df",
+      "zh_sha256": "1d8c27976cd750bcc9e64e2e68b8fd3a00878b3065f4acf0eb4ff4dd5aa663ba",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "093240d09bec184eb6026a5077677367483d68a0ace9564c0dbf687c9541eb65"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "c48c3015d08fb0a3e455dff072612bc439c4a7fd631e312b7b84060b1960ff7d"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "dca6ed94b03c5d4e7d8fe286c8ab2b9009a6c7e633ea253459b11950488dffd5"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-the-job",
+      "en_sha256": "20859c195be425489d08efdf41b693e536245d8f5d72e04853042c51961e863b",
+      "zh_sha256": "574dace51faf317077b344fdac3a354a3bffd6590f4112046007fbdf17654d75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-the-output",
+      "en_sha256": "f05dcffc0b8a808fb672e011570375be90ab095a13abcd9ef104a5efe6658b12",
+      "zh_sha256": "38cd03931b41a6e7e8dd7a2dbf6656b8e1095b8c0ec2a3f5c8fa725c7b0d0e2e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "4791773491f3084b629e22637db76268a04ebf9e194fa09a58aac3df682056ce",
+      "zh_sha256": "58bf4714aa113059b4d41f4f7d3ac043a0addf426d806f7ed2045a4c0a2af824",
+      "code_blocks": []
+    }
+  ]
+}

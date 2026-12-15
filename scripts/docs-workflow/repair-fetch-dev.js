@@ -43,10 +43,18 @@ function validateGroups(value) {
 // identity the publication coordinator publishes against) — the `HEAD`
 // shorthand would instead resolve to the generation worktree's detached HEAD,
 // which is the tooling SHA and mismatches the reference content provenance.
+// `--authorize-checkpoint-deletions` matches the reference reconciliation the
+// same repair mirrors: after an upstream restructure deletes or moves English
+// sources whose Chinese translations still exist (2026-12-14 fetch run
+// 49357906097), generation fails closed on the retirement gate unless the
+// deletions are authorized from the checkpoint evidence between the previous
+// manifest's source commit and the target tip — exactly what
+// `resolveCheckpointDeletionEvidence` derives on the content branch, so the
+// repair can authorize them without any fetch-run-specific context.
 function repairCommands({latestDevSha}) {
   return Object.freeze([
     Object.freeze(['pnpm', ['generate:localization-input-inventory']]),
-    Object.freeze(['pnpm', ['docs-tooling', 'reference-manifest', '--source', 'content/en/reference', '--target', 'content/zh-CN/reference', '--source-commit', latestDevSha, '--write']]),
+    Object.freeze(['pnpm', ['docs-tooling', 'reference-manifest', '--source', 'content/en/reference', '--target', 'content/zh-CN/reference', '--source-commit', latestDevSha, '--authorize-checkpoint-deletions', '--write']]),
   ])
 }
 

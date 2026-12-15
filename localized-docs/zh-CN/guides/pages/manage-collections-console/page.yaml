@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: manage-collections-console
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/collection/collection-on-console/manage-collections-console
+  - manual: guides-byoc
+    path: tutorials/development/collection/collection-on-console/manage-collections-console

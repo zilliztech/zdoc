@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-storage-options",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-import-storage-options",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/data-import-storage-options.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-import-storage-options.json",
+    "file_sha256": "b8d5b52621c9f2e560d92048842df4dba325554c3da8746f2d7244fdcfad56b4",
+    "channels": {
+      "current_sha256": "eba983aa13dda29b22c362598017aa39ac158731525105b3022f346da5cc474b",
+      "next_sha256": "eba983aa13dda29b22c362598017aa39ac158731525105b3022f346da5cc474b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "cb3068ae6233392a69151e69f5fec7ba5f5292d551fde346439c36adffefb9fc",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:05.592Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "bf4fcdddd5cd20597082f687297dd07fa1157f06927f1db385a42aeaa63087cd",
+      "zh_sha256": "1cc94bf4d50712cdddcc56ba2b98384d6f1e2b2cc02bf2ddc0f8bf68335e9eb6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "aliyun-oss",
+      "en_sha256": "5dc27d41a245c86babc162de1a7d99a0de5aa4e85683cb3016b5fc899c4bb0df",
+      "zh_sha256": "425116b2ef30e0b544527d0c28dda2cf8ebc0ff2c6a231117d511f795e39f550",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tencent-cloud-cos",
+      "en_sha256": "ef9a3e4a02232a1b0dd369cb8003a01bb8cde978b40141b8937a514121dee33e",
+      "zh_sha256": "0ee58278371d1a84741d21220e849a798e8d6e44d6a4dcea8906d1288148b4bf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "amazon-cn-s3",
+      "en_sha256": "f06598a6ba470e0e6d1a9123b2f5cfa79e61cd660df9d6c8e3361b433c3a1d31",
+      "zh_sha256": "d02d843eab6c77502bfa2ba89550feb9caf1df92c49b85b2238fbba491f8eb5b",
+      "code_blocks": []
+    }
+  ]
+}

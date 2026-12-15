@@ -85,10 +85,6 @@ const FORBIDDEN_GUIDES_HOME_PATHS = new Set([
   'content/zh-CN/byoc/byoc.md',
   'content/zh-CN/byoc/byoc.mdx',
 ])
-const FORBIDDEN_TOOLS_PREFIXES = [
-  'content/zh-CN/guides/tutorials/tools/',
-  'content/zh-CN/byoc/tutorials/tools/',
-]
 const SAFE_RUN_ID_RE = /^[^\s\x00-\x1f\x7f]+$/
 
 function assertCondition(condition: unknown, message: string): asserts condition {
@@ -178,7 +174,6 @@ export function localizedReceiptPath(
  * Verifies strict write-boundary isolation for zh-CN Guides / BYOC localized outputs:
  * - Must be a safe repository-relative `.md` or `.mdx` path under `content/zh-CN/guides/` or `content/zh-CN/byoc/`
  * - Must NOT be the Guides / BYOC home page (`home.md`, `index.md`, `guides.md`, `byoc.md`, or `.mdx` variants)
- * - Must NOT fall under `content/zh-CN/{guides,byoc}/tutorials/tools/`
  * - Never permits `content/en/...`, `content/zh-CN/reference/...`, or traversal paths
  */
 export function isAllowedLocalizedGuidesOutputPath(outputPath: unknown): outputPath is string {
@@ -186,7 +181,6 @@ export function isAllowedLocalizedGuidesOutputPath(outputPath: unknown): outputP
   if (!outputPath.startsWith(GUIDES_CONTENT_ROOT) && !outputPath.startsWith(BYOC_CONTENT_ROOT)) return false
   if (!/\.mdx?$/.test(outputPath)) return false
   if (FORBIDDEN_GUIDES_HOME_PATHS.has(outputPath)) return false
-  if (FORBIDDEN_TOOLS_PREFIXES.some(prefix => outputPath.startsWith(prefix))) return false
   return true
 }
 

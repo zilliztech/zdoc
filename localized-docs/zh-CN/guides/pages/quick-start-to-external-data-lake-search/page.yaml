@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: quick-start-to-external-data-lake-search
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search
+  - manual: guides-byoc
+    path: tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search

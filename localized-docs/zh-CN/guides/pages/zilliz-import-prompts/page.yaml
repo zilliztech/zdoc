@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: zilliz-import-prompts
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts
+  - manual: guides-byoc
+    path: tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-skill",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-skill",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-skill.json",
+    "file_sha256": "93b388b845b631207aab15b90d24e6adab5dc628bd70009351b6f4b7627c2d76",
+    "channels": {
+      "current_sha256": "b23a403efd54f51f0356a3f9e9a53050847568711a80b499cbe17c615ebbbe21",
+      "next_sha256": "b23a403efd54f51f0356a3f9e9a53050847568711a80b499cbe17c615ebbbe21"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b8e8a3b73517cdc3cede88e11c476adfa6aa718ca7cf5fa57e2384099f4e8e2c",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:10.581Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "135700d383f50216a6eab2034d36dd4c35792912df1191728194438187352ec0",
+      "zh_sha256": "5e09f1bc893cb31c2ff38ee73ea685cfc13b7796c106563ceda202a3d9c36029",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-are-zilliz-skills",
+      "en_sha256": "ca28e91491dd644ead56c6c6af325f312ed8bef10b9e230a8b6ce778a3fce3e0",
+      "zh_sha256": "ac0acc84c4c2573db9818cf74f04099067b8b042163287a5b67027df90949457",
+      "code_blocks": []
+    },
+    {
+      "anchor": "setup",
+      "en_sha256": "e9901888dee41df5a68e65715f10dc64d9af46ec8239dd3ef0bd4e5c52934a94",
+      "zh_sha256": "e2655036da999f9f3f52c180689e42b7cd62abf6ca6dde104af08656038515ca",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7e2c36cdf8564e592a4a164f494471db33f551f13b68de606bad399d96ead134"
+        }
+      ]
+    },
+    {
+      "anchor": "available-skills",
+      "en_sha256": "b6729c392c860783dfe7a1e9b531c0f7d41e18b32b8c0ffacf66755f22671b19",
+      "zh_sha256": "d0420e26008c8c3cd551490201f5c8e15e61248a80963f52349a8c90e4278189",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-use",
+      "en_sha256": "ade730cd3142414eaf12efd7a5c0c7105b7d197113521c4761726c2d52f257cf",
+      "zh_sha256": "dbe73b9375b194e60063441590c05d2933e759981ae3240924da9cdb8832f36d",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "cd605a06386c6d652e60abd4c51fbf1da714fb0d8f780761a09ab87c5de0079f"
+        }
+      ]
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "a8561a0617b1d4cab2a9d382ce6a4db3e636900eff95766d06eb1d6db886846a",
+      "zh_sha256": "0ec3440df01118984cfb32d14adbad87282a80dbda55b69acd86cb02ea54e024",
+      "code_blocks": []
+    }
+  ]
+}

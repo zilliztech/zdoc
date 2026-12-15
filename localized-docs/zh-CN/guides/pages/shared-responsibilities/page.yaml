@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides-byoc
+  cloud_page: shared-responsibilities
+sync_policy: independent
+publish:
+  - manual: guides-byoc
+    path: tutorials/get-started/shared-responsibilities
+metadata:
+  beta: "CONTACT SALES"

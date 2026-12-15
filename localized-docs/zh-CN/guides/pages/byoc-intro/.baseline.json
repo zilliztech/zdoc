@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "byoc-intro",
+  "en_baseline": {
+    "manual": "guides-byoc",
+    "cloud_page": "byoc-intro",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/byoc/tutorials/deployment/byoc-intro.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/byoc-intro.json",
+    "file_sha256": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2",
+    "channels": {
+      "current_sha256": "6ddfa6a36d834ac6cf4d2a9bd903fd39f80c2bd82fadbb610e77458b496df248",
+      "next_sha256": "6ddfa6a36d834ac6cf4d2a9bd903fd39f80c2bd82fadbb610e77458b496df248"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7cf6559a5f9e7f8fe9690b21384d3455ebbfab12e041f93fc65e784cc4f01cb7",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:13.372Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "90a77e227dafcd11e01524c778034be1c38a6ae8ca743d75c6fb92114ee23ba8",
+      "zh_sha256": "62d481be3cc0e0e22f2b4e2589952cb8064f14aa238d8314eafd179991ecd404",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-use-zilliz-byoc",
+      "en_sha256": "9008217873128f76b0b889bdaf9608549904bf0a379d6e348ccb1d35a8d97ba6",
+      "zh_sha256": "8d8019b776bfceb8dec0c23d22f1d8a7aef402429bfbee8dd5c7a88fd31c0baf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-it-works",
+      "en_sha256": "3a37299687b5fc056bfdb9f58631baece98443300acc06799698e1bf1b6e50d5",
+      "zh_sha256": "d0d35876b4e6668285e2828a650f764daecff3d988f43c0a625c0b3ca905b9c4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "security-assurance",
+      "en_sha256": "04136614a98f9317627d6fe4623779a47fec5e47e984a80d33425d6bb40aff08",
+      "zh_sha256": "f6fcd5fd29710a0182b54018f0ada67a1892f00bc49681b40fc6896afd73b327",
+      "code_blocks": []
+    },
+    {
+      "anchor": "network-security",
+      "en_sha256": "fc0ae5751a4688063095a612e86782a4ac6abba271f89ff569e2337d9a92db23",
+      "zh_sha256": "921864b6245d84f84b5d9f397060b6f5c8e3b7f24b0b9cd9b4355eaa77c8396d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "access-control",
+      "en_sha256": "33939ea381f4cc480b2a0aad3f90fa43ba48eefd3feb06026f61a560505831fa",
+      "zh_sha256": "3b6e168e4b017991a06487003362bfd3ed822b2173cc948b39eb53fb91e49143",
+      "code_blocks": []
+    },
+    {
+      "anchor": "encryption-in-transit",
+      "en_sha256": "3e68acda83c5bd241e02465adc09e1a61227ab2a5d4789214cb79f8761f6d55d",
+      "zh_sha256": "c25f6177d3214187bd1467b93177e692fb124146d94f0bbf31b5cdc8ddf2ebf9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "encryption-at-rest",
+      "en_sha256": "9b6f216b26398c2395ac3363712f860ce1dbd5f93ea7f64ac52057de4fc67677",
+      "zh_sha256": "810c3411136afed8de70dd71349133e98c842faa341c42571b33d14e8eb82e2f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-management",
+      "en_sha256": "05b73a1bf0a178c5beab9f9052e2dbbd43551c5a2278a6c4b942e89e997dda97",
+      "zh_sha256": "8c90c4182bacde589418d18b96b78a5000f747dba6414195175bb2321f525276",
+      "code_blocks": []
+    }
+  ]
+}

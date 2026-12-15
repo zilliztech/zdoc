@@ -1676,13 +1676,14 @@
         "config/reference-navigation.json"
       ],
       "focusedTests": [
-        "pnpm vitest run packages/docs-tooling/src/reference/sidebarDerivation.test.ts packages/docs-tooling/src/reference/translationManifest.integration.test.ts"
+        "pnpm vitest run packages/docs-tooling/src/reference/sidebarDerivation.test.ts packages/docs-tooling/src/reference/translationManifest.integration.test.ts",
+        "node --test scripts/docs-workflow/regenerate-sync-candidate.test.js deploy/contracts/master-tooling-sync-workflow.test.mjs"
       ],
       "harnesses": [],
       "gates": [
         "git diff --check"
       ],
-      "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot. The derivation is also consumed by the landing integration suite, so its changes run that suite too: the #2144 landing-preservation ruling (22557eea0b) changed normalizeLandingDocument while only the unit test was selected, leaving a stale sibling assertion in translationManifest.integration.test.ts red for days."
+      "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot. The derivation is also consumed by the landing integration suite, so its changes run that suite too: the #2144 landing-preservation ruling (22557eea0b) changed normalizeLandingDocument while only the unit test was selected, leaving a stale sibling assertion in translationManifest.integration.test.ts red for days. The derivation also feeds the sync candidate's reference reconcile phase, whose RECONCILE_DERIVED_PATHS allowlist is where the 2026-12-14 keep-bytes scoping regression (#2260, fixed in #2306) surfaced, so derivation changes run the sync-candidate contract suite too."
     },
     {
       "id": "release-channel-gating",

@@ -355,8 +355,8 @@ describe('Reference manifest executable security boundary', () => {
           expect(contents).toContain('English Landing');
         } else {
           // The zh fallback derivation rewrites labels from zh content
-          // metadata; a published zh sidebar is preserved verbatim, which the
-          // byte-identical idempotence check below covers.
+          // metadata; translated zh sidebars re-derive deterministically, so
+          // the byte-identical idempotence check below covers them.
           expect(contents).toContain('中文首页');
         }
       }

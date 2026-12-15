@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: search-in-lake-search
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search

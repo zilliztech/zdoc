@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-ai-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-ai-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-ai-prompts.json",
+    "file_sha256": "44530368c4f6ca52c44c6e312acdf145e33af80931e52c5a4c6f9f0b676bd4ba",
+    "channels": {
+      "current_sha256": "35ee9afaa19d5b458a8faeb7714a380e8f3e77b22fb137ba4b6a21a60962034d",
+      "next_sha256": "35ee9afaa19d5b458a8faeb7714a380e8f3e77b22fb137ba4b6a21a60962034d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6d6def64b67ee4d79d4c513e8aae68f174cec6faadeda1e12d635be8cfdb2d89",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:31.039Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "481111cf0e776112a4461848e424c0a9f24cda9357e110dc3970f0d5703b5d12",
+      "zh_sha256": "ce38f087287a23058a4af3637cc939295e2f5cc18ad5658dc0aa8f1281540ad9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-use-these-prompts",
+      "en_sha256": "b986e1052092c7562ef3fbe8944a5971502bd9aba3756c65e791fd0287c4b10d",
+      "zh_sha256": "747095ca1acd71c89da74692c7776f4637ab12b740ea021c72585b9526f017f1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "best-practices",
+      "en_sha256": "295679853abc645b23cef99acd9e75e56be972c339f6444d19515634c2584417",
+      "zh_sha256": "bbcaa10c55d33cf2912cf085503752dcd26d663c867ba1163bdfb000ca80f4b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompts",
+      "en_sha256": "31f9e816fe81160e7157a564fbc566866fe7ecb71b87611ba0c6cec836b91252",
+      "zh_sha256": "3e43351dabeb988d48d1f2edc59414d45db5d0ee19b0164e173aefc662514083",
+      "code_blocks": []
+    }
+  ]
+}

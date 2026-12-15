@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-plugin-capabilities",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-plugin-capabilities",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-capabilities.json",
+    "file_sha256": "374c190c764e1b1540893ff8a79030227d406cfa65b5c82efe633c5df99a3b1b",
+    "channels": {
+      "current_sha256": "cb95d3ae4f94eda9feaff55255851b310d8b14a1473b732adbb1ea27a5b14183",
+      "next_sha256": "cb95d3ae4f94eda9feaff55255851b310d8b14a1473b732adbb1ea27a5b14183"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c63b058196b2315b1e546f5f9a838eb6b2cf8065a2956be10b7a69431dba8fb1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.053Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "fcc4da19bea5b13312856c01b08de77436d54548acdf812dc93d96d4bc7a09af",
+      "zh_sha256": "caaed09d9389c0a20653ce879b3a388926e42ce6d64df83eef3ae9d26b2bdc34",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-management",
+      "en_sha256": "3150c490b6d360c11ac2ef623424795338da9816b9c5bd7497a711e4d8294dc2",
+      "zh_sha256": "a4320cac95f84ad227ca30da20551e782138699fa324e89426e67262d5ba620b",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "12c89fc034bbfe0a386d9958db93fd1577028538ef5d26fe7bbaca1c4e5d2b4c"
+        }
+      ]
+    },
+    {
+      "anchor": "collection-management",
+      "en_sha256": "b4ee56bad4f6d67ac4e6ee588f5a3aa8bf2744af2cd3613a57c71c29931f7107",
+      "zh_sha256": "e2a81210626b35349d4b202848eed0a1dada120e6759c14791eaf1943c8b2196",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "62f69b7c71fa67a05ac2de34e81d13cf0fe7d204f36638cca31acf676afbb7b4"
+        }
+      ]
+    },
+    {
+      "anchor": "vector-operations",
+      "en_sha256": "65a64b44b5d28538e0e6a52e5af2a36e97ffe56bd66f7a03d764cfbb9d053720",
+      "zh_sha256": "22cfe540ef157324b16d8248252cb4382e9a1e987f68e93cc1a84c99bbb697b5",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "b41b9862825187892e1d335180dd4db3a29c3d0fdac3e6aa39f58c62cc2a7ab7"
+        }
+      ]
+    }
+  ]
+}

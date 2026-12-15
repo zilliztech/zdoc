@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-gemini-extension",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-gemini-extension",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-gemini-extension.json",
+    "file_sha256": "3da663b6665a4c52e4d5cdd4595b31af7217cb9747df6ad6ae97166d619a8b6b",
+    "channels": {
+      "current_sha256": "fa8aab7297e54896aa231b7b5a089acf4bc2d8b5dbccef46232f67a602c1beff",
+      "next_sha256": "fa8aab7297e54896aa231b7b5a089acf4bc2d8b5dbccef46232f67a602c1beff"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8b34995c676a373cf4cfc351ba1e5fbf289303d8260756680d7929bd26a74ea3",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:10.409Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "298604d4034680ab9c95bc5df65618c78134ea7539f2eb30446a74f11058264a",
+      "zh_sha256": "f34e0b2244164e95ea57205f304a5491c991eac47091b3a7c89e9133550b673c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-it-does",
+      "en_sha256": "2963d3dc4b756ca0750147eeb3ebf29422c18ff4010b1b47a5b889e734ac1ae8",
+      "zh_sha256": "af01dc8ad781b67d785855fa1f8320f182c0f8ade99ffab5dbd3b2b1435ee9c9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prerequisites",
+      "en_sha256": "36e075f4216d74be26abe84290ee3e6fd9d919942554ba7f517acb95ffcd3ac8",
+      "zh_sha256": "a42d0bcfd951e780a3391e615e4927c80bc4d177f8d97c8731cfec10611e522b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "setup-procedure",
+      "en_sha256": "abbd953b7d37db6f2757d20ca556ac4cbc2908c3873a536a98ba77a67aa160a1",
+      "zh_sha256": "1028528dced0634f5bdff222b96b2125e8e8fc7f98c72c755e7e87da4c56d19b",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ee501ae586b79eda619b2b81bf4d8a937594b25f23fc62d4939ccb912e75a3a9"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "dd22a79489e28931c54d39f81227217729e3d6415ba7a03354c1559d7de7dfce"
+        }
+      ]
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "987800ecb90684bc994c1924333134c27a7f5077d580de76842a46e0e11e5347",
+      "zh_sha256": "d08501f4206f644a92e1f6fcb0bb8984963c617facf744203564c6a051f49b3b",
+      "code_blocks": []
+    }
+  ]
+}

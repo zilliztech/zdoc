@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-numpy",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-import-numpy",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-import-numpy.json",
+    "file_sha256": "58ef975de5ab73c58b994c5873cbe65bece288f381de65397597423c207b4420",
+    "channels": {
+      "current_sha256": "bd1939f843dbf36c53d6ea3935304af28288495701e7100b8a205911ce6e9e44",
+      "next_sha256": "bd1939f843dbf36c53d6ea3935304af28288495701e7100b8a205911ce6e9e44"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8da55b56b5a8dcc374cdfeda00dfbb56d70bf7a7217c4f6e253395d3b3fdf356",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.755Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "e1c37ad2953e484573c9cf41ddb64037dc6e4397bf35eff765f6b70dc3ee9b06",
+      "zh_sha256": "5632ce0dcf2ee5d845e46c5fdc2414a062eb9ec00b4ce2ce3085e3cb1cf16dc2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "directory-structure",
+      "en_sha256": "7b178b04707dd40fda03fc4ea499983bbf84b5db3eaa370e1fb82d4ea657e465",
+      "zh_sha256": "83c6bd5f8a0b93351e02eee174d93a0de1960b2c3e1eb16713e6bfb5882a2ee0",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2fecdd26f837dfb75f7b4b73e492e265b8df9494dbcf81fc282ad2ba9a166a2c"
+        }
+      ]
+    },
+    {
+      "anchor": "import-data",
+      "en_sha256": "9c80a6047c07ed85ce975b58e97ada5fec386010b53ac3958d347b0fce31c37f",
+      "zh_sha256": "e49a22c875d857178d755cade0498a52754278e890e0a2bce7984952f6b6a37a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-files-from-a-list-of-numpy-file-folders-recommended",
+      "en_sha256": "de604686119660516b51242ee62ef9bfea7e9d118f945af213f1e6811986a8ec",
+      "zh_sha256": "c44256281f3499c82d6592d4794a8f32f22ea11f231798aff2a360b78d367a38",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9252d713f608ee0b865388a1688e20f31c7c45eb7737642834207698a775f53b"
+        }
+      ]
+    },
+    {
+      "anchor": "import-files-from-a-numpy-file-folder",
+      "en_sha256": "2d96d9aa182a2849d488907ca56b61a0830c6b879d8128d52e3357470ccaa9dd",
+      "zh_sha256": "2770d96c3ac64d17d3b065a59604e3f252814a3e2615d002b7f7949fe21d2c3e",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "06c397a87260441e2bc03d0797f7d5af0b8dd99e08844c6cb633246709c3d464"
+        }
+      ]
+    },
+    {
+      "anchor": "storage-paths",
+      "en_sha256": "f8f52d06a8e1a00e9ea160deac21819eb75aa731369afd0d8edce11e7e178a56",
+      "zh_sha256": "f68e8d94606605f516cbacf599c99fbd5df65ba9349546afd86642c1afd3b5bc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "c547e4b8c30a3046bfe41e47ac76d9c7a392272e791edfdaf039c2b6180fba0b",
+      "zh_sha256": "35d77a849fbc865a2f9d51a0affc42417e9a67a63a37cc4454950d332ff77ba6",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "page_id": "quick-start",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "quick-start",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/quickstarts/quick-start.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/quick-start.json",
+    "file_sha256": "16012fe713913731d9c5d407032d9f773239d6f3af08613d8358faf6611e1b6e",
+    "channels": {
+      "current_sha256": "05b7191d4aef4839ff884b5b330b0f1830cc67e5fdb7d0c0efa4e4d0b18fd74c",
+      "next_sha256": "05b7191d4aef4839ff884b5b330b0f1830cc67e5fdb7d0c0efa4e4d0b18fd74c"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "83cdea219f5708f1fffff1118e3244a4effbf71be9e3bec5b19de00ebbefec06",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.186Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "889b51f51ecf7de72a194d5293a37acd479b4de28c1c7d33f685854e26aaeee4",
+      "zh_sha256": "30ad103d967fa15b4e6ec363b1683abae787089f2142c35dcef50afe201718c6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "67b87903747e21d1f1032d14a26358bb8a4ba2e5831638b13576fa7c34cbd885",
+      "zh_sha256": "36414048ce5bf72ceb053e492c0c992c27765e5b5894ebab687cb5597b47d137",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-set-up-connection",
+      "en_sha256": "095f3c0649937303cdeb79c6175a8cb567c8e1958a69e33971602be90b09feb9",
+      "zh_sha256": "f0f97d9237051dd6b2dfb0335f1e46a130c5124e0f60990f8d9f763576ab0f85",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "1dabcaae80792c0bef76156db4a61f886988e25dda33fe1c72eafb107ea9ea8a"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "8b4bff2c5bbaa615cd20dca898ac40018a2f2542bae09b5b0f14a0b2fcd6f364"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "8dca51bdec2629fe9a37f19d9d1917716e78c6b7345c658c262fec865bd98fc8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "c31d6022902e106389d53f059717a02b8d7f8133965007e04911891b7eac0e87"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-optional-create-a-database",
+      "en_sha256": "b54861b93656b2faeb45a09110b6be9b818091248907357783728d8f7ac0a113",
+      "zh_sha256": "5a75f9d2f543e90e0180e400a15bd0dbe0d4016f393523a54eb2c802789f6c12",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "aa0925520b381bc973f2814403e9c2c43f904db7525b35bc42907c271b50ca56"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "11db2f16cd58478ea053a990632625a10d40b81db3313ee6d4b0a24dbda902e0"
+        }
+      ]
+    },
+    {
+      "anchor": "step-3-create-a-collection",
+      "en_sha256": "4e3bd3a393346623c32465cfd2a99c30ecf02f78ef04f893cff25bceb2e3ddb9",
+      "zh_sha256": "d3a6f413832ab67089bcc7778e8ad56b688e6c12144a1bce7d5a590be3de5a95",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ada9e460527bbb47120cbf8586b564b8850ea52665058223f8b6da6804299908"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "cf39ce5c613dc4e4d6e6b96f16d890149c3fef6b13bea6276422587f2cd47c6c"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ad4914cd1a436d078e053b5280aef39fefa3a758a036ca6027e9e587e20a2bab"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "8859cc616223b4edf00447179244c5788f21336abe0a696d17df4b92f55a1c3d"
+        }
+      ]
+    },
+    {
+      "anchor": "step-4-create-indexes",
+      "en_sha256": "eb5d87168ccc7519669aad85e67aab3c453d5dbec86c48ee6a031945d5d63ee7",
+      "zh_sha256": "ad0620ab5438aff5f891af596a6bb91da781e158efc4eaf61a47d89c070c0f31",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "987bb6730c3bd996e6179ed2cfb5c9340b443e47aa668d4cef80bd63f6fb4518"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "9f84572efd0eabb0a2f3007f2cb8a052c5adf0e8b82a206ddf99154d9ea4c17f"
+        }
+      ]
+    },
+    {
+      "anchor": "step-5-load-the-collection",
+      "en_sha256": "0b305e56b91b2e9124d7d412e789aa62f68047394c4a9c0c270b2bd567be3ec3",
+      "zh_sha256": "3d4a979a7bdcf4080a316bd4a6604f4a6b04349acead9d72a219f9d6f5769f94",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "862e2d764a2089a764f73a075e31cd305caa595df206b45ed8502c12aa416a86"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "06a5e7c16af8d508c543b07ef0bac99810e9627e1d1917a2cb446edf08f85eab"
+        }
+      ]
+    },
+    {
+      "anchor": "step-6-import-data",
+      "en_sha256": "b41ae5594f155cdb09be870cf0b9d4eaff0eb5d43d3e2bb485e081d5c157d90f",
+      "zh_sha256": "9c356ddeb3543fa09fe681822acaa81889236d81dea56dc78bca480bc5debc84",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "1ad02e89d491a1afa7b92dbe5dcbc68c184c318fe937ecd69f0437d614fd2cc2"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "fc375a0588c5730fa9ce23b3d185399bd3c111dc456684cd7cbabe724045432b"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "2f404aef68c8455da8ebf37fcdb2182432408204f09173b2ef4e5eee4f7d9a0b"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "ee56b0796c5ecf7cd0ca62c3f54edc1ea55eae607755b77585201ccceb546755"
+        }
+      ]
+    },
+    {
+      "anchor": "step-6-conduct-searches",
+      "en_sha256": "779609ef8257e6b4b43e56258529ba64f9ba1b3e8f719940f297e97d04db607d",
+      "zh_sha256": "5d10e483d54fff48fce2a8144215146d669f843372f97030c9b2dd7272f761ad",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "9785890a242c163bcc3fdbe2398098c2d9396ccc92c56d211f37e4c4d2b690b9"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "579b046388b474524e45af18c8c2e6c8b6bcef2f3b6470e830c2b8d9d0f23efe"
+        }
+      ]
+    }
+  ]
+}

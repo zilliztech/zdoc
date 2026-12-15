@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "select-zilliz-cloud-service-plans",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "select-zilliz-cloud-service-plans",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/select-zilliz-cloud-service-plans.json",
+    "file_sha256": "80595b87de05c942a2a91c298e8a216b242fb23b0830be2df87973c005dc74be",
+    "channels": {
+      "current_sha256": "4652660db59a533bb556a2ab86339e8088c3b6fd1300be97a1a4ede4dae37901",
+      "next_sha256": "4652660db59a533bb556a2ab86339e8088c3b6fd1300be97a1a4ede4dae37901"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "82802cab954046d97ff66f8a675be0083617480c5b9cba132fd8d2ff54c1d84d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:03.509Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0c5ac5e50c4ca44a12977697f5ae7bb9e7e96e3de814d43d21e2ee3b15de6664",
+      "zh_sha256": "159209c605b0555efe0b8c04cfe5ebbe901a060bbcbc142985e4afcc35ca4492",
+      "code_blocks": []
+    },
+    {
+      "anchor": "plan-overview",
+      "en_sha256": "42f38e77659af0eefb766ced32c38e74f365759550ee0dd1df5a2e569183f61d",
+      "zh_sha256": "580daaded9bdbad8321798cb1f74a1d6bc6bed60927688c689127dba313f20fb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "select-a-cluster-plan",
+      "en_sha256": "1467504fcd52ff90f7583fd5cff71937ec6cc7a7fd5ad655e03bc1cf116b4718",
+      "zh_sha256": "f2330395ba1a194b5b8475b8ae99476a6a51cac438d5edf5a66dc3ce01d4a3d2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deployment",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c4f11d1a3d2ed1269d5af4581109d61d85be6d9d12ab13a221faba9bae650942",
+      "code_blocks": []
+    },
+    {
+      "anchor": "high-availability",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "8e98a9eb7cea47fe7759b31f25ba1c522d575f1365d74f964dda68ee506b782a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-management",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "24e1aa879fe6c45c3716ad2fa6c0873f9fff58d82ef35e8f527ee304feb95068",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-security-and-compliance",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "4628d77fa34912092885454d440335f8ae609e6468e4bfc0814d2e784437f2f7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "observability",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "7c86f05f0404c78e19ae95b90a05a854ffd776a3ee534d1678668b21bb214d26",
+      "code_blocks": []
+    },
+    {
+      "anchor": "role-based-access-control",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "b66b56087f582da76f2a4c3dd8486d94bf25edecf970d6387df96b098e198129",
+      "code_blocks": []
+    },
+    {
+      "anchor": "integrations-and-tools",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "7452ae9569f32e9e22100c0568562739107748e7b4c3a89e70e2aa75f14717d1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "technical-support",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "cd7d35fc1d92fa1732a8cebf8ae215cd49b7a7b438f641776832890f5383734e",
+      "code_blocks": []
+    }
+  ]
+}

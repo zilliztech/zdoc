@@ -1,0 +1,13 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: data-import-numpy
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/data-import/data-import-format-options/data-import-numpy
+  - manual: guides-byoc
+    path: tutorials/development/data-import/data-import-format-options/data-import-numpy
+metadata:
+  beta: "NEAR DEPRECATE"

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "lake-search-database",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "lake-search-database",
+    "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+    "en_path": "content/en/guides/tutorials/development/database/lake-search-database.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
+    "file_sha256": "7e945dceb2f75f889b27fe92f47e3e2afd16b6d9295c2fba989bc20f8e960a48",
+    "channels": {
+      "current_sha256": "ca16a81fb18e19395fd7032538d0e3567941fe74046f4356d8e43f7116de2df1",
+      "next_sha256": "ca16a81fb18e19395fd7032538d0e3567941fe74046f4356d8e43f7116de2df1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6ad19f526cd83295c70c44eb5ac343ac7e0f84bb8bad90385aef6bfad30675fd",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.966Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d3291c6ada899719d662fc6c5c94d32c813d9d9b5c025a218fea8234e0ac7488",
+      "zh_sha256": "89c16d338e17a04aa46bb077edd2e8da8a5bbf2ec928e27691681669169bc4c8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "f9e2f4e0dc4af475b3666ca600a74403cd842f680674d9b2fe7d7bbf69fb6f88",
+      "zh_sha256": "d405dc7e2111ee6d00e30958b42e83e5f5f0b84842c268f7c2950639a79f90d9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-database",
+      "en_sha256": "0c7a6d11967ee9389b6216eb978ef961c6cb3809a7ea1990bf98d31f3fdde184",
+      "zh_sha256": "a536a77f2a339bd5808a8ab12df8e431005947d78f713727881f1c03182d9ee0",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "51bbd59291537d6364ad2a58a5ec274a80c5c3e7cd4f202dc10f7f4225a5c40f"
+        }
+      ]
+    },
+    {
+      "anchor": "view-databases",
+      "en_sha256": "8ed66e50e46a67d686f82f489c6835eeec94d5e7ad5601681886ae1822dbc344",
+      "zh_sha256": "a702c1df7dfc85efbfee35cc91b03a5ed0be9ba016c1ca8c889f8eee63fa1778",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "b4515f853b19323a4a0763d48350a70dbeedb848e09e669ce2fab938037f9747"
+        }
+      ]
+    },
+    {
+      "anchor": "drop-database",
+      "en_sha256": "27ea2729d914334141d7b0e413bb130c05c5951fc279214953db8015a5143912",
+      "zh_sha256": "d56373f305e50af2b66c416d6621fb37274986b59582b762b9034083c47f2b40",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "24cab77f30567a0d4e47a32e7808e5a1c6278b41bcc428c1664c13baeb1a398b"
+        }
+      ]
+    }
+  ]
+}

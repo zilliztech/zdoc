@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "page_id": "cli-and-agent-integration-guide",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cli-and-agent-integration-guide",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cli-and-agent-integration-guide.json",
+    "file_sha256": "241ace75d1ee49d839dfb21a39c566212b3acc0ae21f493f70eeee35ca04faa7",
+    "channels": {
+      "current_sha256": "1bb311e8b745c947e2edc44b2dff176f495d41e2f6984fdf88c7c347b492777e",
+      "next_sha256": "1bb311e8b745c947e2edc44b2dff176f495d41e2f6984fdf88c7c347b492777e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "af6bfd76dd96efa138b55341eb3958c585375cbc7b525d6beb91e1563e46c39b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.242Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5e6b38b6c242a57105eb6e0f3d7d597d0b5cdfb0acd0afc8a4c02ca7885fd163",
+      "zh_sha256": "9ba57de4a047a6e08ae6870a00d8cb31938bac3ed2754034a5024e686190f860",
+      "code_blocks": []
+    },
+    {
+      "anchor": "installation",
+      "en_sha256": "0eef9253346a659e6713dce192221fd8a6fa3d4546caedb0b893172165ed0456",
+      "zh_sha256": "293e3acdb3f0cefc0e347677d48b36d30c221e713e4527306a69e09c77856be3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "install-zilliz-plugin-for-openai-codex",
+      "en_sha256": "2dbddac3e1a17e81e6e50492ffb4192061f500b0e1207b518c40671bbab51079",
+      "zh_sha256": "f97ec4253552fc13c4bdca61a8f46a2bba60ae592a6f763043eead76c4377445",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "12b4cde6baff5e2d8c6b1d2115763831c5e8418c2d5c46245416f5e3997af1cc"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "0dac29ea2b433baddbb873789f2866546a533524e43cb8e80a33dd97c42687a5"
+        }
+      ]
+    },
+    {
+      "anchor": "install-zilliz-plugin-for-claude-code",
+      "en_sha256": "9f06e551dc6b9f048b0a6c6186237200b99c99c18d2b3a0813eea16c22499f18",
+      "zh_sha256": "ce1f7f0c4dbe7892c4734261cb54c3b2c2c5b6b50fdb26faa2c54700f372caf7",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "fc86c087efdc25ea002cb0d5b13992f3c2d91eeddef7ac2e28cef1d0b3c833d4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "70fb466fda770e3dcc1a5aa0cfecc2e74c46c9cdba0ab36285c17e729c58e126"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "ef2557a91db237a0c282194b9bfd2ac816fde6825e061ea06fa629488d4a371c"
+        }
+      ]
+    },
+    {
+      "anchor": "install-zilliz-skill-for-common-agent-frameworks",
+      "en_sha256": "524e13a44cbebac6dec035a5d315c559256444881c271a97ab219e1965e7a25a",
+      "zh_sha256": "e568f16185eee3b110d220136546b59bb2e0dab7528f26354569e4bac30399cc",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7e2c36cdf8564e592a4a164f494471db33f551f13b68de606bad399d96ead134"
+        }
+      ]
+    },
+    {
+      "anchor": "install-zilliz-cli",
+      "en_sha256": "f00212c2f51f2261623d24a91175795dba9f298663d0468531db021478ebd2ef",
+      "zh_sha256": "0deeebda4534bff9c252ec470869e77cd062fbf9748d3975c61761edd4811bc5",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "641bac7dcb46874d7be1d251678e757dda1d88a5f85ab4734b1c4c7cfff2559d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7e0faa7b0e9fc8d3895f742224cb1ce27a8d84a808e9ccee062556a9cfde9140"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "9a7f7541aa572273d29165fe20e5e26d3865e7afd78bd723d2961add895f5f90"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "0557693bc3e9f75bbf042eb974f049eb8b4d08107eba825a6980562f2f9a9ffb"
+        }
+      ]
+    },
+    {
+      "anchor": "when-to-use-cli-plugin-or-skill",
+      "en_sha256": "91096bc415ddcf550e8efc215011b7b9356fabe89051a87de89bd5ff7a0b2b34",
+      "zh_sha256": "30c4d8c2184972c9d047bb776a145c5c07eb5f8adddd18d0be821d8918dba0cd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tool-comparison",
+      "en_sha256": "d23e830fd032c0133d554c3988ef3bf7cb16bd70028ce71f74cbaf4e5f411881",
+      "zh_sha256": "2a08b26fdb675d4b4db3a72eb54627728b3b7a5f177f58bdd35b34ea6ffc926e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-capabilities",
+      "en_sha256": "7ec7c842bc5a436488c1f4708480a34dbeb9d78e7a50bcaa4430eb2fbf4bbcb1",
+      "zh_sha256": "219b0361743b3e70fed7274c2269a795be19065b72209abfb7e1b4e0fd97130e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "可以让-agent-做什么what-you-can-ask-your-agent-to-do",
+      "en_sha256": "77c6262e3b59aa6ea3ef8958f37d90b44077c34961679f8ef37e61932c8a5e26",
+      "zh_sha256": "b66fa055d1ff9fb800e9ef61cd544ea04bf19361d73a09df1c157008bc7703ce",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "4316e0fd8b42eba1ba63f1e0fa36c53785ee25f01ff9aaf041ab46fc157fb446"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2f75b2f168da82852f70d2a53df62c1b41509454fe287be65555dcc71b798eeb"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "8fd313d38c33bd7315692ae6ede2c5e4560b0b3c78cae9801af9592e9fa8b835"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "494199ba3ea1317ee6586b8af81257599c880a8e364735389e1a6af7fc387085"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "70b43b0e1297c76a4d153c0d57f8021ed96f8912bcd6806d6260711269761d1e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "5bfa5d408868d095e3c44052bd2be41c77637a61569179da9dd992526b09f08d"
+        }
+      ]
+    }
+  ]
+}
