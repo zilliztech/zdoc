@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "slow-log-reference",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "slow-log-reference",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
+    "file_sha256": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501",
+    "channels": {
+      "current_sha256": "1583f3a5c198b7bcae666f73c4ac3b91ec6225c784d9f04e1abc18ae132a3725",
+      "next_sha256": "1583f3a5c198b7bcae666f73c4ac3b91ec6225c784d9f04e1abc18ae132a3725"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d4497331ae7aa9243507fd4442ee31baf963bab98870f478f1fea5bc7514d41f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:07.137Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3005cc65b3cc295d8affbed1b2d22a4682617b66a7768d34431e67b2470e27ca",
+      "zh_sha256": "864dc82f5aa9fdfa6d216d16383642be820fbcce3313f722f549f86ec49a9e2d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "log-formats",
+      "en_sha256": "030ec769ee076000afcc1eb7177831877b29f9a535459148c4288a2ee1f4639e",
+      "zh_sha256": "8cf7cc367436fee4ca2127bdfdca0d7772daf9d36abf56de03f917602df73114",
+      "code_blocks": []
+    },
+    {
+      "anchor": "log-fields",
+      "en_sha256": "a71974e2f9db583f6c636101b2244e8dbe00ed9084f1c923e0005caec50709b6",
+      "zh_sha256": "d477d0b73d9fb6abfc0b536e043ca4c9a1f41e455e88f78d793a2377cba6e682",
+      "code_blocks": []
+    },
+    {
+      "anchor": "execution-time-and-result",
+      "en_sha256": "a71b5c8a0faca7c0f3810eabe809dea5a26dc3701c17c40568866dc583f7a7d1",
+      "zh_sha256": "ea5a0353b86b9a27507b3a27cfef1aac160b2afb8305a51c3b6f900e84986f48",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-context",
+      "en_sha256": "5eabb4933ed199841476af8a1941f673e2f262d3ea4dbc7fdda35bfa32b8dd02",
+      "zh_sha256": "f33c44acfac687221ca7cf2054106a50de48976658fcbd576e34173a4561d1d5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "operation-parameters",
+      "en_sha256": "85120e9513fdd1ea57b519c89d09057c4cfa0299305210111d7bcd508a468ba4",
+      "zh_sha256": "04f53cf1aabfbf796607039771e1537ea63f67e13b125c2b6f79d91d121971e7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "examples",
+      "en_sha256": "929e3a323b824cbc4f9b9ab2c0a01c018dbcad3c08720176f6d1350dab387b02",
+      "zh_sha256": "5671e97526a24d79e53e76a79107a724671f3f8b8624e71968d348fa27ba4964",
+      "code_blocks": []
+    },
+    {
+      "anchor": "json-example",
+      "en_sha256": "62f6e5a3939e740aac72c039c9b98f471dabf92ad5294459c8ed2fbb3a16eb22",
+      "zh_sha256": "e88a08f8834f19ad0c698ee715debd46d5f54dd7feae2006a7fbe9aee51b3145",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "9852d4b1115fb2556b65a6156c392ef9be7c7101c8091f66933ea0f84303a3cf"
+        }
+      ]
+    }
+  ]
+}

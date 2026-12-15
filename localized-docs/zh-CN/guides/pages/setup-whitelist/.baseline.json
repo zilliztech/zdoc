@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-whitelist",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "setup-whitelist",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/setup-whitelist.json",
+    "file_sha256": "c337b70c7f35d7856d66778c1be18e9925fa48b60e9efbb96f2d6b08c57ab265",
+    "channels": {
+      "current_sha256": "0ba0d57f0f090031f81603ff8b512ff207746288d3db2ec5914df7fdb0632497",
+      "next_sha256": "0ba0d57f0f090031f81603ff8b512ff207746288d3db2ec5914df7fdb0632497"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "15b5b97bdca9beb33781d9844da3b19ab9c6f6c998b7c19b66ceeff0e845ed0e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:06.543Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ce458cb19cc5b6844e9e59800fd08e178f8420593f516d386ffbacca3505a97f",
+      "zh_sha256": "b10c2b81a1c9874e0f4ca0d5abd9adac98d714ab572ee8b4050c79df5514fb17",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "fbf72f7bd096ce8f57d0c7cde5963a79f5675aebf7212c8bf942619912cf7abd",
+      "zh_sha256": "c450e3b443fabdff3210696a309d99dc5ac502462e90244db154d82ac0bd87dc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedure",
+      "en_sha256": "3369ff3b1daa4be9e1b4bde4fa5f19ec6e3bb8df746d3aad049b5f126891e0fd",
+      "zh_sha256": "a4438847c47aa807f5cf85c1784b4a4e9c73ae1c267336ac0d824caf582e248f",
+      "code_blocks": []
+    }
+  ]
+}

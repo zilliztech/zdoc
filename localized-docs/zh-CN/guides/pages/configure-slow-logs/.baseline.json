@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "configure-slow-logs",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "configure-slow-logs",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
+    "file_sha256": "57b3f1fa1acbb14105d60a716cbc750f5bba68aaad4d390e34f63f67f1162c4c",
+    "channels": {
+      "current_sha256": "b062c5b3ec855968a969477dba3b6e069b1bd694e0b98b24121781f252a58fdb",
+      "next_sha256": "b062c5b3ec855968a969477dba3b6e069b1bd694e0b98b24121781f252a58fdb"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8f43da93f78dd6ec25e1b7e782383054272afffcb9ea6657bdcba89a05853d59",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:07.137Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a0cf2414573307d0302e08063e75265101b3ca37733c7c28918e11387cd8b621",
+      "zh_sha256": "880caff19ce4c35f4995b9c0f88dc10340db67ab1f7c7f97e5673b64d665674c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "42f30bae1765b9ce8f49a9d62d964dde26b74f87023b610dfb0aaa28ff7fad46",
+      "zh_sha256": "15794f495b22889249048dd5f87ca61bdc253355b2338345bcb1ff588c7dcc76",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-slow-log-forwarding",
+      "en_sha256": "259c279867199734a14a8bc628702529ca293156795fb2a9ef4f2296cc1ca4ea",
+      "zh_sha256": "1acf707e74c9a0ab894ab31b193b1a5baeaff065df822ecfba2a973c984fea8e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-that-logs-arrive",
+      "en_sha256": "7ab5d4fa0ef306a51e58d6f9897c0236096201b192d7e7f214ef9a605e3882e5",
+      "zh_sha256": "d2096271d9b8a68fb4c8c9222f32dfcd2794111fbb65ae3ca755b76aae882c92",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "2851dd6792e5acc010f427c08525e54a092a0f2701c288e19c994f3c105621f8",
+      "zh_sha256": "fc8878ef86d404b5afc4d1ac5a37d02649467d6155cad9b9e770ae5f7224d7ff",
+      "code_blocks": []
+    }
+  ]
+}

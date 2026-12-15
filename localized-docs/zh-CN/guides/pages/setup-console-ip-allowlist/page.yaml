@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: setup-console-ip-allowlist
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/ip-allowlists/setup-console-ip-allowlist
+  - manual: guides-byoc
+    path: tutorials/management/ip-allowlists/setup-console-ip-allowlist

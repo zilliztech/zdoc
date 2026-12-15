@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-a-private-link-aws",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "setup-a-private-link-aws",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-aws.json",
+    "file_sha256": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28",
+    "channels": {
+      "current_sha256": "769cee6a0b3466b116b063705136f169ece8f96b7200a355827959df0b178735",
+      "next_sha256": "769cee6a0b3466b116b063705136f169ece8f96b7200a355827959df0b178735"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "5172efd1e4adf951c861e3343d50679113c3c947b5a970fb36012ec8ca033f51",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:05.843Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "f4f78898bac9db75edff31ca655d12d924a2edb5da36375dd1cfcb35a99f1c28",
+      "zh_sha256": "96cdd80a5e278a2059b9931df0e86acb6735f70e33456f447e16959c19dfbdf6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configuration-roadmap",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "ca284a7fbb9f6d26bb72062c1a47d1c6e74e250d895938077ab10959a359e958",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "228eaf99426993c32d2f5382f3742e39cc436fa6fb21f24826b0320985018d56",
+      "zh_sha256": "92c5311120e115cad32091eba3b536fb054e54b802d348f3a64a87176f5f9288",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-private-endpoint",
+      "en_sha256": "8a2139b494e77b76f3726bf7e1793a8f814315a25b86a425e27fabcf5d11901c",
+      "zh_sha256": "4ec22ea5012794c6a05a76dca9da5b38023c3623133049d7fb7976650157157c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "select-cloud-provider-and-region",
+      "en_sha256": "a7b07cecdc3d8f66484e41bf3a9ea040e2e0918739c74b6b456be519fea10de3",
+      "zh_sha256": "fc74cce661dfa7ff380142d156d90b7074413a9c57e94397fb5ce2f39df293cd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-endpoint",
+      "en_sha256": "c6d6f514fd074e0374eabd274b43af803e770f0136aac90891b9a30b070a129e",
+      "zh_sha256": "fef63255e471a075c27f242a4e54b392fb357724599329a115da04ed92e457dc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "authorize-endpoint",
+      "en_sha256": "6e0a5e6de4637f306e1867788ef0cd810a2f08df0c7a256d2d3177a51c1db7da",
+      "zh_sha256": "d7959edc10adbc5eca62d78c1c8c0526493b2b166101ca4ba740c55460de46ae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "obtain-a-private-link",
+      "en_sha256": "1d469f6da7317fd3f3bbb696a792e24b9ce15a19518ccedb17fa57b51fc28972",
+      "zh_sha256": "126014fe0ff8b82daef8ef9290ef53c315733b8a95805d6b574b066864b294c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "set-up-a-dns-record",
+      "en_sha256": "74fe0632da8aeae9552b95677723d6380b6f8263a8aa2a6ae8eb3dbed20b7e2d",
+      "zh_sha256": "1193cea8c6fa627ace2020f244769c3e7370add3a59a37eb3ce6e031c107e07a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c8fc44bf740bfd72b007f1ed09feefd470a7abed0393d52e38e3f218f9947dc1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-internet-access-to-your-clusters",
+      "en_sha256": "cfe5f55f9a509df9ab11fc163867335522f9d24aec509e949bece7bb5608c313",
+      "zh_sha256": "4ac2a2613e42b74112317612dd34817ab019b86ae5ce9596464001b9d3bfaff3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "133f5f532f82c3232fd5e10f2924e2e77f2c5e50c6358e37ac652ea1e7572787",
+      "code_blocks": []
+    }
+  ]
+}

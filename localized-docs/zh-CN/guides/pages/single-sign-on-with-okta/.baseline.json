@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "single-sign-on-with-okta",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "single-sign-on-with-okta",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-okta.json",
+    "file_sha256": "25c5ccb7ab6609a5f50053fa1a6d20d954d3ce25103e3e0701c89e1c23d52288",
+    "channels": {
+      "current_sha256": "27180a1e9827ad5ab84c0ee134c20601ebf56433843ab94754e43c49b0a04ccc",
+      "next_sha256": "27180a1e9827ad5ab84c0ee134c20601ebf56433843ab94754e43c49b0a04ccc"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9bfecf020fbf175799458e0d651f1bfe664b74cbd58e82e1c53f95b187bc0941",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.935Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "09940bfe417bc5772f18174c5775ea1f1cd448824f712d86ae7f72b7db82fe53",
+      "zh_sha256": "8632203a0e6f1f1fd9cbb7e563599834f917ed7914efecf3880067c020adf6eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "f585cfd10d1bae73a1eea5995f7536c77b25e3eefbe583b4659c4850f3f236d4",
+      "zh_sha256": "921bd491ed50100bf8b792ecf4ec5280b9594f082e429f34267d79858a2d15c4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-initialize-setup-on-zilliz-cloud",
+      "en_sha256": "2e7a6f86dae65cfe2830eddff517a9d10167f8b01c4fc767417b76b6f5fa9410",
+      "zh_sha256": "b9617269fd989b3bcaff38a1c1162b069aa5d0216c3126ec582b6876fb7d7c8a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-2-create-an-integration-in-the-okta-console",
+      "en_sha256": "6af54c3e8a7ef0399828d3491937a848b13cc072ce6e3a23d1903ce1bc92f294",
+      "zh_sha256": "7e94e99d3b177d8458dc079169d6940a5163f415152a2b7d8b62077517907f55",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-3-configure-idp-on-zilliz-cloud",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "c997ba9e6a7e019215899593e779b22b6a8adc4524ed33a38e7920048f3368af",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-4-assign-app-integration-to-end-user",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "2c56f0a0f280b0ac439b91f5020962f72567a96b5cbd9923bd806ef1452f0399",
+      "code_blocks": []
+    },
+    {
+      "anchor": "test-configuration",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "ab5fbecc39b86ec775a10df6f2e60b887e08bc1d6e636dae45b1416fdf350e11",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: export-backup-files
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/backup-and-restore/export-backup-files
+metadata:
+  beta: "PRIVATE"
