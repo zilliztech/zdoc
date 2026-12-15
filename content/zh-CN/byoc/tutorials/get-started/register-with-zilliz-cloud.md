@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "创建 Zilliz Cloud 账号，即可开始使用托管的向量检索服务。您可以使用企业邮箱和密码注册账号。 | BYOC"
 type: origin
-token: VLvsdfwWZo2tf5xqwGdcYBE7nyh
-sidebar_position: 2
+token: zh-register-with-zilliz-cloud
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 创建账号

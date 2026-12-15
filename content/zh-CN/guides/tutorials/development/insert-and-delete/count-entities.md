@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文展示了如何统计 Collection 中的 Entity 数量，并解释了Entity 计数可能与实际数字不同的原因。 | Cloud"
 type: origin
-token: SabAwl5dZiOOavkPsJdcqvB3n7f
-sidebar_position: 3
+token: zh-count-entities
+sidebar_position: 106
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/count-entities/source.md"
 displayed_sidebar: default
 
 ---
@@ -437,7 +438,7 @@ curl --request POST \
 client.get_collection_stats(collection_name="test_collection")
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -449,7 +450,7 @@ client.get_partition_stats(
 )
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -669,4 +670,3 @@ curl --request POST \
     在**加载实体**中显示的值是准确的。如果此值与从典型查询获得的实体数量之间存在差距，则集合中的某些实体可能具有相同的主键。
 
     请注意，以`count(*)`作为输出字段的查询会将具有相同主键的实体视为不同实体，而其他查询会在返回最终结果之前省略具有相同主键的实体。
-

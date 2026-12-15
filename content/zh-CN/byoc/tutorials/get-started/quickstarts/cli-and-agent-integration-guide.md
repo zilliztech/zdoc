@@ -9,16 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南将帮助你在本地设置 Zilliz CLI 和 Agent 集成。设置完成后，你可以通过自然语言让 Agent 操作 Zilliz Cloud，也可以直接在终端、脚本和 CI 工作流中使用 CLI。 | BYOC"
 type: origin
-token: WTHSwHKU0iriJtkhWC2cVHM2nud
-sidebar_position: 1
+token: zh-cli-and-agent-integration-guide
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cli-and-agent-integration-guide/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 快速开始：安装 CLI 与 Agent 集成
@@ -242,4 +241,3 @@ Claude Code Plugin、Zilliz Skill 和 Zilliz CLI 的能力一致。请根据您�
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Search
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Query
     ```
-

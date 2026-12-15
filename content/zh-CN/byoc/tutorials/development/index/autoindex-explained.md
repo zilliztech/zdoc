@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "为满足用户不同需求，Zilliz Cloud 提供多种不同能力的计算单元（CU）供您选择。但是，为不同类型 CU 集群中的 Collection 创建索引时，通常需要根据所选择的 CU 类型调整索引参数。为了方便您创建索引，免去调节参数的麻烦，Zilliz Cloud 使用 AUTOINDEX 的索引类型。 | BYOC"
 type: origin
-token: YUETwzDssiTUs9kCSn4cgUYLnrd
-sidebar_position: 3
+token: zh-autoindex-explained
+sidebar_position: 198
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/autoindex-explained/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # AUTOINDEX
 
@@ -76,7 +76,7 @@ import Admonition from '@theme/Admonition';
 
 <Admonition type="info" title="说明">
 
-在将您的 Milvus 代码迁移到云上后，无须手动修改代码中使用的索引类型。Zilliz Cloud 会在创建索引时使用 AUTOINDEX。 
+在将您的 Milvus 代码迁移到云上后，无须手动修改代码中使用的索引类型。Zilliz Cloud 会在创建索引时使用 AUTOINDEX。
 
 </Admonition>
 
@@ -93,7 +93,7 @@ import Admonition from '@theme/Admonition';
 # On Milvus
 index_params = {
     # Another option is IP.
-    "metric_type": "L2", 
+    "metric_type": "L2",
     # There are six more options available there.
     "index_type": "IVF_FLAT",
     # This varies with the specified index type.
@@ -106,7 +106,7 @@ index_params = {
 # On Zilliz Cloud
 index_params = {
     # Always set this to AUTOINDEX
-    "index_type": "AUTOINDEX", 
+    "index_type": "AUTOINDEX",
     # This is the only parameter you should think about.
     "metric_type": "L2"
 }
@@ -127,7 +127,7 @@ search_params = {
 # On Zilliz Cloud
 search_params = {
     # highlight-next-line
-    "params": { 
+    "params": {
         "level": 1 # The default value applies when left unspecified
     }
 }

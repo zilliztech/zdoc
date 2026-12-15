@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-pricing-prompts",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-pricing-prompts/.baseline.json",
+        "sha256": "53f75351d3b53e02f09eb845a477e48726a44e006be46d1778554b8ac45a0d6a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-pricing-prompts/page.yaml",
+        "sha256": "92e3e11c8da98a377f64aa39bf90abdab2c89f0e99e89579243f22b4e149ef8e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-pricing-prompts/source.md",
+        "sha256": "41a75eb19c8ed87f1abcea80cd084e846bc6ca70a16347fe0e0f1540dd18308e"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9701a517d1ab84529a4aac957a9e5d73cf673d3a2d9ed644ec600f13b17cdf8b",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
+    "sha256": "efa0a98e89c9bcf5dcfc8c4be409bfe706b601f4ebcb88d32e03913ffdeb57cb"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
+      "sha256": "efa0a98e89c9bcf5dcfc8c4be409bfe706b601f4ebcb88d32e03913ffdeb57cb"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTivWwx4jI"
+}

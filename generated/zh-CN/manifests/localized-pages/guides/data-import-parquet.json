@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "data-import-parquet",
+  "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-parquet/.baseline.json",
+        "sha256": "d57c3f0b3ff1a71bec31a601e23148ba935846b01a55a7b5c66147dfd08a1d74"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-parquet/page.yaml",
+        "sha256": "ac81298679cc39a64954545957b82ae5649608522eb202a0155f212c73aabddc"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-parquet/source.md",
+        "sha256": "11ef35f593939729f86666778cae85747b0bea4b90e6e56e9f8c4ff01fe828f7"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8c972725e96b9f65b6ea9f6f39689360a369601667ed956f965a6c437957f378",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+    "sha256": "9095d40b819a847ea29843b11ee686b639e27e541592250ef3c6274841538998"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+      "sha256": "9095d40b819a847ea29843b11ee686b639e27e541592250ef3c6274841538998"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+      "sha256": "4b0ea29d436214eae3a045c7699e9adae303afbf7072286c196de01043e4b364"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzKrL0Mtbf"
+}

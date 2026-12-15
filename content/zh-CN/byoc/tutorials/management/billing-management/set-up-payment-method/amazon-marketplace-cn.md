@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 现已登录亚马逊云科技 Marketplace。本章主要介绍如何在亚马逊云科技 Marketplace上订阅 Zilliz Cloud。 | BYOC"
 type: origin
-token: LNxnwCaoeiwvxVkQqCTcWmMFn5g
-sidebar_position: 4
+token: zh-amazon-marketplace-cn
+sidebar_position: 124
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/amazon-marketplace-cn/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 订阅亚马逊云科技 Marketplace
@@ -140,7 +139,7 @@ Zilliz Cloud 现已登录亚马逊云科技 Marketplace。本章主要介绍如�
 
     1. 如需更新组织已绑定的云市场订阅，请先[解绑](./aliyun-marketplace#unsubscribe-alibaba-marketplace)订阅，再重新绑定新的云市场订阅。
 
-    1. 如果您需要多个组织，每个分别绑定不同的云市场订阅，您可以[提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings)。
+    1. 如果您需要多个组织，每个分别绑定不同的云市场订阅，您可以[提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings#create-an-organization)。
 
 1. **组织列表中无组织**
 
@@ -150,7 +149,7 @@ Zilliz Cloud 现已登录亚马逊云科技 Marketplace。本章主要介绍如�
 
     这种情况下，您可以：
 
-    1. [提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings)。
+    1. [提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings#create-an-organization)。
 
     1. 等待其他用户向您[发送组织邀请](./manage-platform-users#invite-organization-users)，并将您设置为组织管理员。
 
@@ -163,4 +162,3 @@ Zilliz Cloud 现已登录亚马逊云科技 Marketplace。本章主要介绍如�
 - 您可以直接前往 [Zilliz Cloud](https://cloud.zilliz.com.cn/login) 登录使用我们的服务。
 
 - 您可以前往亚马逊云科技[申请开票](https://www.amazonaws.cn/support/fapiao/)。
-

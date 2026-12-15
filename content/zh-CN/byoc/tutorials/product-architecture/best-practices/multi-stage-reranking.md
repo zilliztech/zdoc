@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "向量搜索根据向量相似度对候选结果进行排序。应用也可能需要考虑其他因素，例如热度或时效性。多级重排允许你在搜索过程中的不同位置，分别在候选结果合并之前和之后应用不同的排序逻辑。 | BYOC"
 type: origin
-token: QoZEwZFxairA43kOHvdcYk1kn0d
-sidebar_position: 3
+token: zh-multi-stage-reranking
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-stage-reranking/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 多级重排
 
@@ -617,4 +617,3 @@ L1 Function Chain 中的 limit 在全局合并之前分别作用于每个 Query 
 - 搜索聚合：L1_RERANK 不能与 search_aggregation 同时使用。
 
 - 系统列：&#36;score 是唯一可写的系统列。其他系统列（例如 &#36;id）不可写入。
-

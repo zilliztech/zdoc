@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "作为 Numpy 标准二进制文件格式，`.npy` 格式用于存放单个数组及其形状和数据类型信息，以便在不同机器上正确重构。 | BYOC"
 type: origin
-token: QyBEwkTplilK9LksUSjcP2k1nNf
-sidebar_position: 3
+token: zh-data-import-numpy
+sidebar_position: 113
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-numpy/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 从 NumPy 文件中导入
 
@@ -59,13 +59,13 @@ import Admonition from '@theme/Admonition';
 │       │   ├── vector.npy
 │       │   ├── scalar_1.npy
 │       │   ├── scalar_2.npy
-│       │   └── $meta.npy 
+│       │   └── $meta.npy
 │       └── 2
 │           ├── id.npy
 │           ├── vector.npy
 │           ├── scalar_1.npy
 │           ├── scalar_2.npy
-│           └── $meta.npy  
+│           └── $meta.npy
 ```
 
 ## 导入数据\{#import-data}

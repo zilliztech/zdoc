@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "集群对应一组用于运行向量数据库工作负载的计算资源。Zilliz Cloud 提供两种集群：Serving Clusters（持续运行，适用于需要持续在线、低延迟访问的生产负载）和 On-demand 集群（仅在请求到达时自动拉起，空闲时自动缩容至 0）。 | Cloud"
 type: origin
-token: MAFcwBTqqiR5YZkdkd4cADg0nub
-sidebar_position: 2
+token: zh-create-pay-as-you-go-cluster
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-pay-as-you-go-cluster/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 创建按量计费集群
@@ -77,11 +76,11 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
     <Admonition type="info" title="说明">
 
     - 默认选择稳定版（GA）Milvus。您可以按需选择公测版，但选择后不支持降级至较早的 Milvus 版本。
-    
+
     - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
-    
+
     - Milvus 3.0 集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。如需后续转换为全球集群，请选择 Milvus 2.6。
-    
+
     - 公测版适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
 
     </Admonition>
@@ -107,7 +106,7 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
     ```json
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/clusters/createDedicated" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -151,7 +150,7 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
 
         ```bash
         export TOKEN="YOUR_API_KEY"
-        
+
         curl --request GET \
              --url "https://api.cloud.zilliz.com.cn/v2/clusters/versions?regionId=ali-cn-hangzhou" \
              --header "Authorization: Bearer ${TOKEN}" \
@@ -183,11 +182,11 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
         <Admonition type="info" title="说明">
 
         - 默认选择稳定版（GA）Milvus。您可以按需选择公测版，但选择后不支持降级至较早的 Milvus 版本。
-        
+
         - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
-        
+
         - Milvus 3.0 集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。如需后续转换为全球集群，请选择 Milvus 2.6。
-        
+
         - 公测版适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
 
         </Admonition>
@@ -207,4 +206,3 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
 Free 和 Serverless 集群不支持选择 Milvus 版本。
 
 如需升级已有 Dedicated 集群以体验公测功能，请参见[管理集群](./manage-cluster)。
-

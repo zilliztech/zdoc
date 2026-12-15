@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Database 是项目内 Collection 的逻辑容器。 | BYOC"
 type: origin
-token: HOk4wsRngiiDEVkMuF4c4487nxb
-sidebar_position: 1
+token: zh-database-concept
+sidebar_position: 42
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/database-concept/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Database
 
@@ -71,13 +69,13 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
 
 ```plaintext
 项目
- ├── Serving 集群 
+ ├── Serving 集群
  │    └── Database (default)
- │         ├── Collection_01 
- │         └── Collection_02                                                                                                                                                            
- │                                 
- └── 湖检索型 Database 
-      ├── External_Collection_01     
+ │         ├── Collection_01
+ │         └── Collection_02
+ │
+ └── 湖检索型 Database
+      ├── External_Collection_01
       └── External_Collection_02
 ```
 
@@ -94,4 +92,3 @@ Cluster database 适用于需要始终在线、低延迟访问数据的生产工
 | Import/Truncate | 支持 | 支持 |
 | Search and query | 支持 | 支持 |
 | 生命周期 | 与 Serving Cluster 绑定 | 独立于任何集群 |
-

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "data-resilience",
+  "page_url": "tutorials/product-architecture/data-resilience",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-resilience/.baseline.json",
+        "sha256": "e1ba4c066989a9abcd6e1496352ec6185bbe3ccd13c78c6fc366a4f5dae3f74c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-resilience/page.yaml",
+        "sha256": "aff1730fd49c52ddeee5895cad1b05860061ce51b91a07c96a2b1b39154b2f91"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-resilience/source.md",
+        "sha256": "aa79afec8a0dc9fa0192743eb2928800e8241e270847bb0d00758b36b37137db"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d954839f96b144d3a09a66eff34a1d1ba69507038714f906a167d3ddb0bbe379",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/product-architecture/data-resilience.md",
+    "sha256": "3d2587d308389be4033b72afbdcd193944f9aa3d0eb9c3dd71732aaf9ca48789"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/product-architecture/data-resilience.md",
+      "sha256": "3d2587d308389be4033b72afbdcd193944f9aa3d0eb9c3dd71732aaf9ca48789"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/product-architecture/data-resilience.md",
+      "sha256": "4dfa2f72e84aea49d41fc7a1db2893924a66926e8d1c3fc2f8d78b0713d352c7"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtodUrn2QId"
+}

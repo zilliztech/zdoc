@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "如果要通过湖检索型提供的计算资源运行湖检索或查询工作负载，请使用项目 endpoint。 | BYOC"
 type: origin
-token: Mj2bw4KFYikkOJkLCOtcDQn0nph
-sidebar_position: 2
+token: zh-connect-for-lake-search
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/connect-for-lake-search/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 连接湖检索型集群
 

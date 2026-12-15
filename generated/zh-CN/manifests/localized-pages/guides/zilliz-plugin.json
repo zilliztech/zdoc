@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-plugin",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin/.baseline.json",
+        "sha256": "11a8457950b8f22a08d8117d4de50bbc3af952a4c59a900bb08478493b5c8c0f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin/page.yaml",
+        "sha256": "2a09061032e809688107c70154c6a18e49f030e3cfbd2978bb9867fbfb48306e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin/source.md",
+        "sha256": "3f020074e32f78153bc2e012cc03c98eae427cf6ca7cc8ade89beb3781db38a6"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d7c39b7cf14662530b070dfb400cbf8b8e6f9bb0f369feb5a17f26f1be5cc6fd",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+    "sha256": "4a2bcd180059235312265c3205b4dff609a6a6b075a28f174dee85e9019f7a96"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+      "sha256": "4a2bcd180059235312265c3205b4dff609a6a6b075a28f174dee85e9019f7a96"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+      "sha256": "f051ba696c8bd6cc1aebd29775957f1a4d0a58b996e23dde1d03a634428e7f27"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTilXJtf7l"
+}

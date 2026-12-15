@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
-token: J48bwVrQMiXLuXkupexcXPndnbf
-sidebar_position: 14
+token: zh-agent-plugins-and-extensions
+sidebar_position: 23
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/agent-plugins-and-extensions/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 智能体插件与扩展
 

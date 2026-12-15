@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "primary-key-dedup",
+  "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/primary-key-dedup/.baseline.json",
+        "sha256": "587436c007d84c0c1fc6910591dc10d3230dd12e50a973822da087876dba87d9"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/primary-key-dedup/page.yaml",
+        "sha256": "da260f1576cc75d867d2d5bfa6c8ef9ce3ccf44b79b04dcd38fe283c6efb9eae"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/primary-key-dedup/source.md",
+        "sha256": "c63006e9af776c816333bd2e57107fbfc8c61a2bd6c4f28f4e4fa02ce704d7b2"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "ddc0643c91bfcb2fd1b606819ac2424ace286dd0fc22f223dc5314b304ced32d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
+    "sha256": "85d1bd0c84f1d7f9dc96bd1afe0ebcf736179147adda04b878fb00ae79151cd3"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
+      "sha256": "85d1bd0c84f1d7f9dc96bd1afe0ebcf736179147adda04b878fb00ae79151cd3"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtjEQdd9Qcx"
+}

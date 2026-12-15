@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "feature-availability",
+  "page_url": "tutorials/get-started/feature-availability",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/feature-availability/.baseline.json",
+        "sha256": "32b41acdfb35bcd04baa0722303f5ce9ad080dd2f1afe6fba2df5365470d0511"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/feature-availability/page.yaml",
+        "sha256": "132025c1216576cccb6f68e0a36fe94fa31ebab84cfb7016628b50d956157ebc"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/feature-availability/source.md",
+        "sha256": "93857266da17a44a337de7fe2f2b98a80f27cea06047353dd794439f49707b72"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e732ef38bc57738e55555cbced9f03e07b761ca07d5f2bd964bf8ae061857763",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/feature-availability.md",
+    "sha256": "6ca0f07e68f4d941212a3f9ff4a4a4f6b8ef024bb820123d222e7a90541ff0bb"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/feature-availability.md",
+      "sha256": "6ca0f07e68f4d941212a3f9ff4a4a4f6b8ef024bb820123d222e7a90541ff0bb"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvs39PNMO7eY"
+}

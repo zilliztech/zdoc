@@ -26,7 +26,7 @@ import Admonition from '@theme/Admonition';
 
 本次发布后创建的所有集群均兼容 **Milvus v2.5.x**。同时，所有 Milvus v2.5.x 相关特性在 Zilliz Cloud 上均已全面可用。
 
-关于各项功能的可用性，可以参考[当前功能支持情况](./feature-availability#current-feature-availability)。
+关于各项功能的可用性，可以参考[当前功能支持情况](./feature-availability)。
 
 ## 通过 Merge Data API 实现 Schema 演进 | PRIVATE\{#schema-evolution-via-merge-data-api}
 

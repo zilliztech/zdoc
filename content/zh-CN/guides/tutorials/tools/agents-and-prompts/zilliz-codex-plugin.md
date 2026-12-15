@@ -9,16 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Codex Plugin 让 OpenAI Codex 能够通过自然语言操作 Zilliz Cloud。安装后，Codex 可以帮助您安装和使用 Zilliz CLI、登录并认证 Zilliz Cloud、设置当前活跃的集群上下文，并执行常见的云资源和数据操作，例如管理集群、Collection、向量、索引、导入任务、备份、用户、角色，以及查看监控状态。 | Cloud"
 type: origin
-token: FHenwePlLiVsBJk0iUDcBXinnXc
+token: zh-zilliz-codex-plugin
 sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-codex-plugin/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Codex 插件
@@ -63,7 +62,7 @@ npx codex-marketplace add zilliztech/zilliz-plugin --plugins
 
 设置流程将引导您完成以下步骤：
 
-<Procedures>  
+<Procedures>
 
 1. 安装 Zilliz CLI。
 
@@ -71,19 +70,19 @@ npx codex-marketplace add zilliztech/zilliz-plugin --plugins
 
     <Tabs groupId="cli-install" defaultValue='linux' values={[{"label":"macOS / Linux","value":"linux"},{"label":"Windows","value":"windows"}]}>
 
-    <TabItem value="linux">  
+    <TabItem value="linux">
 
     ```plaintext
     curl -fsSL https://zilliz.com/cli/install.sh | bash
     ```
 
-    </TabItem> <TabItem value="windows">  
+    </TabItem> <TabItem value="windows">
 
     ```plaintext
     irm https://zilliz.com/cli/install.ps1 | iex
     ```
 
-    </TabItem> </Tabs>  
+    </TabItem> </Tabs>
 
     验证安装是否成功：
 
@@ -111,7 +110,7 @@ npx codex-marketplace add zilliztech/zilliz-plugin --plugins
 
     您也可以让插件帮助您从可用集群中选择一个。
 
-</Procedures>  
+</Procedures>
 
 ## 验证\{#verification}
 
@@ -147,19 +146,19 @@ npx codex-marketplace add zilliztech/zilliz-plugin --plugins
 
     <Tabs groupId="cli-install" defaultValue='linux' values={[{"label":"macOS / Linux","value":"linux"},{"label":"Windows","value":"windows"}]}>
 
-    <TabItem value="linux">  
+    <TabItem value="linux">
 
     ```plaintext
     curl -fsSL https://zilliz.com/cli/install.sh | bash
     ```
 
-    </TabItem> <TabItem value="windows">  
+    </TabItem> <TabItem value="windows">
 
     ```plaintext
     irm https://zilliz.com/cli/install.ps1 | iex
     ```
 
-    </TabItem> </Tabs> 
+    </TabItem> </Tabs>
 
 - **认证失败**
 

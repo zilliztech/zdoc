@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "k-means-clustering",
+  "page_url": "tutorials/development/batch-jobs/k-means-clustering",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/k-means-clustering/.baseline.json",
+        "sha256": "11a0caace42ab516b0697869007411223f0ccd58a28b189264f149f6a47b840e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/k-means-clustering/page.yaml",
+        "sha256": "77d55947e2ecb63ee3bcf8a2880fa43ebebd43c95f1328632f7b3904cdd156a6"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/k-means-clustering/source.md",
+        "sha256": "11fd3b6d29b48062eee36a3dbd74253dbb51524bc5ad3f1983d1d244f6ac05b1"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9a08658a55861033feab70d3202218389aeb59e3de5183b0700f0cee45c2a2a8",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/batch-jobs/k-means-clustering.md",
+    "sha256": "307c138584089de46243ba27abc121174bda416c162b09ce7560be9183b71876"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/batch-jobs/k-means-clustering.md",
+      "sha256": "307c138584089de46243ba27abc121174bda416c162b09ce7560be9183b71876"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtjETHtZBq5"
+}

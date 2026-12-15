@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南提供更多示例，展示如何使用自然语言预置基础设施、执行数据操作、跨集群备份和恢复数据，以及为了集群安全实现访问控制。 | BYOC"
 type: origin
-token: Sn1fwkHRSifp4ukJ5bCcDIz8nng
-sidebar_position: 3
+token: zh-zilliz-plugin-examples
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-plugin-examples/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 更多示例
 

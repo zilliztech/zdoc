@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "主键去重任务识别大规模数据集中主键相同的记录，并移除冗余的数据。当因重复导入、数据预处理流水线重试、数据迁移或数据源重叠等原因导致数据集中存在重复数据时，可以使用该任务进行主键去重。 | Cloud"
 type: origin
-token: PLmWwXhMyiUErvkeRtAcL9kJnib
-sidebar_position: 1
+token: zh-primary-key-dedup
+sidebar_position: 124
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/primary-key-dedup/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -130,7 +128,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com.cn/v2/jobs/dedup/pk" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -183,4 +181,3 @@ import Procedures from '@site/src/components/Procedures';
 ## 后续操作\{#next-step}
 
 主键去重删除那些主键重复的记录，但是您可以根据数据的实际情况进行进一步的清理。您可以使用[向量近似去重](./vector-similarity-dedup)任务来识别数据中内容高度相似但主键不同的记录。对于模型训练及大数据分析场景，您还可以使用[K-Means 聚类](./k-means-clustering)任务来了解数据集中的向量分布，使用[异常点检测](./anomaly-detection)任务来找出需要进一步处理的异常数据记录。
-

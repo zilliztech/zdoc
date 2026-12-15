@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 控制台提供专门的订单页面，方便您统一集中管理订单。 | Cloud"
 type: origin
-token: FJU5wklQuiAJASkHAFlcQShDn9e
-sidebar_position: 11
+token: zh-manage-orders
+sidebar_position: 132
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-orders/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 管理订单
 

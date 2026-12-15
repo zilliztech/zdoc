@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "quick-start-to-lake-search",
+  "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/quick-start-to-lake-search/.baseline.json",
+        "sha256": "95754e14ab28cec579731ce4640d3a45fc549556d063ccc490e60c0294d9f883"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/quick-start-to-lake-search/page.yaml",
+        "sha256": "90032c543bf7a39a0744a5aa7a82d48724b92f0e06dad7203a3ef13dda87ad0b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/quick-start-to-lake-search/source.md",
+        "sha256": "9271e29f63a79404a20e1aefc9f8ca11411ddb6773798637a8c51d00199e9dfe"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c9e48dbb1a55c3aae4c10c45611484b34ca66992162a69b564d107e74b8b4607",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+    "sha256": "16c52fdd1df2ec9543300668e9da02bb135831b2acd3a7a8f9e26615828341ac"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+      "sha256": "16c52fdd1df2ec9543300668e9da02bb135831b2acd3a7a8f9e26615828341ac"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+      "sha256": "5c692e9f6a2fc4075189834e2cf71ad29d4f9e8bdb101535a212c1c27f46e6a2"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzwt5AEi96"
+}

@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 的 Collection 在一次搜索或查询结果中最多可返回 16,384 个实体。若需要突破该 topK 上限，您可以设置查询模式，让 Zilliz Cloud 在单次搜索或查询中返回数百万实体，而无需使用复杂且耗时的迭代器方案。 | Cloud"
 type: origin
-token: CdhvwcPwdikA7ak3bNTcfjMInde
-sidebar_position: 6
+token: zh-use-large-topk
+sidebar_position: 51
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-large-topk/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 使用大 TopK
 

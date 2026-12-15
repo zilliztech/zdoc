@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在导入数据前，您需要了解 Zilliz Cloud 支持的存储方式及对应的 URL 格式，以确保 Zilliz Cloud 可以正确处理您的上传请求，避免验证失败。 | Cloud"
 type: origin
-token: HaxowqeGdi8uyakrLc9c6Lb0nEb
-sidebar_position: 1
+token: zh-data-import-storage-options
+sidebar_position: 109
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-storage-options/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 支持的对象存储
 
@@ -140,4 +140,3 @@ Zilliz Cloud 允许您将数据从任意对象存储导入到任意 Zilliz Cloud
     - 如果您希望使用长期 Access Key，强烈建议您创建专用于 API 访问的 RAM 用户，并为其创建 Access Key。具体步骤可以参考 [使用长期凭证](https://docs.amazonaws.cn/sdkref/latest/guide/access-iam-users.html)。
 
     - 如果您希望使用 STS Token 临时凭证方案，可以参考 [使用短期凭证](https://docs.amazonaws.cn/sdkref/latest/guide/access-temp-idc.html)
-

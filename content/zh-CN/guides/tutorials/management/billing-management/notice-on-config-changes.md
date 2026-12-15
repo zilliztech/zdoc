@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持您根据业务和数据量的变化灵活变更集群配置。您可以为通过修改集群 Query CU 数量进行扩缩容，或者增加集群 Replica 数量从而提高 QPS。 | Cloud"
 type: origin
-token: GMCvwBlS7io85jkiW0icumJnn6A
-sidebar_position: 7
+token: zh-notice-on-config-changes
+sidebar_position: 128
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/notice-on-config-changes/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 变更配置费用说明
 
@@ -89,7 +87,7 @@ Zilliz Cloud 支持您根据业务和数据量的变化灵活变更集群配置�
 
 - 新折扣由新的订阅时长决定（阿里云、腾讯云：三年 5 折，一年 7 折）。
 
-#### 示例\{#\{#example}
+#### 示例\{#example-1}
 
 假设您购买的包年包月集群升配前配置如下：
 
@@ -116,4 +114,3 @@ Zilliz Cloud 支持您根据业务和数据量的变化灵活变更集群配置�
 **升配前老集群的剩余金额 = 2 Query CU x 1 Replica x ¥900.00/月 x 6 个月 x 50% = ¥5400.00**
 
 **待支付订单金额 = ¥30240.00 - ¥5400.00 = ¥24840.00**
-

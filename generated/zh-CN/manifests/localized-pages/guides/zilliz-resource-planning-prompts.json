@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-resource-planning-prompts",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/.baseline.json",
+        "sha256": "b6802fb95c41d1a4dc57e726b3e442e8e638aa7f75e97a3775bd83aeb5206fd1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/page.yaml",
+        "sha256": "6578d2c13c335474d47cf23c324fc3570e10a351523fe9b88de4f5ecc3e568c1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/source.md",
+        "sha256": "786022ef4f09bfe74e286513a403f8104e7854d6b8b94b77e80a93d5e7f39990"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "1e5ec56aeb27826c6a182f44ddc27d9652e24ee761c3f26eb9fb37189673131a",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
+    "sha256": "27cfdb239cca696e29143d59fbf13cd9add958b581c4517c65f9e776e5210ef0"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
+      "sha256": "27cfdb239cca696e29143d59fbf13cd9add958b581c4517c65f9e776e5210ef0"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTiuIUZXgp"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-import-prompts",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-import-prompts/.baseline.json",
+        "sha256": "cddd5be97b87e5345a57f4e44316228f9dfc8c0a0f743d45357ae6d14b73f358"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-import-prompts/page.yaml",
+        "sha256": "59d338e416a97068397983bf83372aa48f1b8e733ac29aa57fd9ffab93170900"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-import-prompts/source.md",
+        "sha256": "c44c9c9bd79d7047e4a9008e30a8d08ab116c0627cd42fc37288ac72b799cfee"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9b650fea2fbe87fed82be85d61ceb21c0291a9157d43d5214e882053cb580562",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+    "sha256": "f9829d47c2672ed52b87036c440c852adaa78eca58423c81629ddc56aef4ebd1"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+      "sha256": "f9829d47c2672ed52b87036c440c852adaa78eca58423c81629ddc56aef4ebd1"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+      "sha256": "f1d70b9542ca1b27eb85a99eacaf43e3403a7a6e07c132df2eff622a30c54b23"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTiB97BJhz"
+}

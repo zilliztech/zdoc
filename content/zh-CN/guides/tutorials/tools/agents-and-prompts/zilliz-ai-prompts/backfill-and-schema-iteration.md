@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: FmaCw3npzioYGgk5GUvcCql1n3d
-sidebar_position: 12
+token: zh-backfill-and-schema-iteration
+sidebar_position: 21
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/backfill-and-schema-iteration/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 回填与 Schema 迭代
 

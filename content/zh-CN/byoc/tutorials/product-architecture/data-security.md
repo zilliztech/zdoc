@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "数据安全是 Zilliz Cloud 不可或缺的一部分。本文档总结了 Zilliz Cloud 为全面保护您的数据而实施的关键措施和政策。 | BYOC"
 type: origin
-token: E7X4wc69bibTo4kFfNic5hBVnhb
-sidebar_position: 2
+token: zh-data-security
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-security/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 数据安全
 
@@ -131,4 +131,3 @@ Zilliz Cloud 确保安全连接：
 ## 总结\{#summary}
 
 Zilliz Cloud 始终将数据安全作为首要任务，通过全面加密、严格认证、强大的访问控制、专用网络和持续审计实践来强化数据安全措施，帮助您维护数据的保密性、完整性和可用性。
-

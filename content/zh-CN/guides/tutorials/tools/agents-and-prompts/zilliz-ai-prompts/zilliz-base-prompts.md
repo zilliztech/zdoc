@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: TNVNwyO0iimROGkqr9NcyHotncf
-sidebar_position: 1
+token: zh-zilliz-base-prompts
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-base-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 基础提示词
 

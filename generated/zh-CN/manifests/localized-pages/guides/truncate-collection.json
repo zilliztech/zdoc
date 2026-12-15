@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "truncate-collection",
+  "page_url": "tutorials/development/collection/truncate-collection",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/truncate-collection/.baseline.json",
+        "sha256": "445b6d53efed9f7942b0b2321e502824abe735f41666d10fbc35cb760f587a6a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/truncate-collection/page.yaml",
+        "sha256": "3a0034ba2ab7cbd616cb99cb171324fd51bbaa682a37819370f9bdd154733a7f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/truncate-collection/source.md",
+        "sha256": "3e4b55cd5d23c4fd031f7dae5a7de2d1fc8e4a58f3a406fb5b8fae1d0dffe3ed"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "7211b382c222e5fdf92380bad3f86dcfbd022c552cc283fec34af257b6f0c8e5",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/collection/truncate-collection.md",
+    "sha256": "eaa54f1456d399bf6f48308bd3ca2e7097cc5b14538926f77a3ce3b15c47cac8"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/collection/truncate-collection.md",
+      "sha256": "eaa54f1456d399bf6f48308bd3ca2e7097cc5b14538926f77a3ce3b15c47cac8"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/collection/truncate-collection.md",
+      "sha256": "82c4e9c5732b4ba4888c7cef340472297f23e9afde34e14da12fd387b273e952"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzQpYFQYfT"
+}

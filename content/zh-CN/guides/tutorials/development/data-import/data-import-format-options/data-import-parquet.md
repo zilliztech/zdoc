@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Apache Parquet 是一个开源的，基于列的数据文件格式。用来优化数据存储和检索效率。它提供了高性能的数据压缩和编码方案来管理复杂的打包数据，并提供多种编程语言和分析工具支持。 | Cloud"
 type: origin
-token: Fi1DwQyUXiPVIvk4GNocAB51nNf
-sidebar_position: 1
+token: zh-data-import-parquet
+sidebar_position: 111
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-parquet/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 从 Parquet 文件中导入（推荐）
 
@@ -49,7 +49,7 @@ import Admonition from '@theme/Admonition';
 ```plaintext
 ├── parquet-folder
 │       ├── 1.parquet
-│       └── 2.parquet 
+│       └── 2.parquet
 ```
 
 ## 导入数据\{#import-data}
@@ -191,4 +191,3 @@ Zilliz Cloud 针对导入 Parquet 格式的文件时设置了如下限制。
 </table>
 
 建议您[使用 BulkWriter](./use-bulkwriter) 工具将您的原始数据转换成 Parquet 文件。我们按照本文示意图中的 Schema 准备了一个示例数据供您参考。[单击此处](https://assets.zilliz.com/prepared_parquet_data.parquet)下载该示例文件。
-

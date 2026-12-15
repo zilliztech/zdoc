@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 引入了一个名为 `buildlevel` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 2% 的召回率，以换取 30% 至 40% 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。 | Cloud"
 type: origin
-token: KCIawSSnKiuwBWk0PJ9ci5TYnBS
-sidebar_position: 2
+token: zh-tune-index-build-level
+sidebar_position: 189
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/tune-index-build-level/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,7 +19,6 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
 
 # 调整索引构建级别
@@ -391,7 +391,7 @@ curl --request POST \
   --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/indexes/list" \
   --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
   --header "Content-Type: application/json" \
-  --data '{"collectionName": "customized_setup"}' 
+  --data '{"collectionName": "customized_setup"}'
 ```
 
 </TabItem>
@@ -412,4 +412,3 @@ curl --request POST \
 1. 在**创建索引**部分，点击**编辑索引**。
 
 1. 在提示的编辑向量索引字段中，您可以设置**度量类型**和**索引构建级别**。
-

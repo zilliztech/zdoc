@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Collection 是一张二维表格，用于存储 Embedding向量和元数据。一个 Collection 中的所有 Entity 共享相同的 Schema。您可以创建多个 Collection 来进行数据管理，或用于实现多租户（multi-tenancy）。 | BYOC"
 type: origin
-token: Cy4swPPaeiZgbmkN4wUc9wAdnwd
-sidebar_position: 1
+token: zh-manage-collections-console
+sidebar_position: 58
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-collections-console/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理 Collection (控制台)
@@ -91,7 +89,7 @@ Index 是一种用于加速搜索与查询的数据结构。Zilliz Cloud 支持�
 
     <Supademo id="cmgkapsvz29uykrn9jtbs6nk4" title=""  />
 
-    <Procedures>  
+    <Procedures>
 
     1. 在创建 Collection 页面，点击向量字段的 **编辑索引**。
 
@@ -179,17 +177,17 @@ Index 是一种用于加速搜索与查询的数据结构。Zilliz Cloud 支持�
 
 - **创建 Collection 时配置 mmap**
 
-    <Procedures>  
+    <Procedures>
 
     1. 在创建 Collection 页面，打开 **Mmap 设置**。
 
     1. 配置 Collection 和字段层级的 mmap 策略，点击 **保存**。
 
-    </Procedures>  
+    </Procedures>
 
 - **修改已有 Collection 的 mmap 设置**
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标 Collection 的详情页面，点击 **Mmap 设置**。
 
@@ -213,7 +211,7 @@ Zilliz Cloud Web 控制台支持设置 Full Text Search 中使用的 Analyzer �
 
 <Supademo id="cmboh78cya3xzsn1rure280x2" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 完成源连接配置及迁移源和目标的选择后，进入 **检查字段映射** 页面。
 
@@ -237,7 +235,7 @@ Zilliz Cloud Web 控制台支持设置 Text Match 中使用的字段和 Analyzer
 
 <Supademo id="cmbohi4q7a40lsn1rt8640eph" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 在 Collection 的 Schema 中添加一个 `VARCHAR` 字段，点击该字段的 **设置** 图标。
 
@@ -257,7 +255,7 @@ Zilliz Cloud 支持通过 Web 控制台对已创建的 Collection 执行以下�
 
     ![VcAwwkr0yhcqf3b3cfNcywp2nYJ](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/VcAwwkr0yhcqf3b3cfNcywp2nYJ.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标 Collection 的详情页面。
 
@@ -312,4 +310,3 @@ Zilliz Cloud 支持通过 Web 控制台对已创建的 Collection 执行以下�
 您还可以使用 **Order By**，按主键字段、数值字段或标量字段对数据预览结果进行升序或降序排序。
 
 ![NlAzwplVqhvxVCbh4cdcoSznn7d](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/NlAzwplVqhvxVCbh4cdcoSznn7d.png)
-

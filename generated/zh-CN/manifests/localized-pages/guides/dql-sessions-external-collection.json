@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "dql-sessions-external-collection",
+  "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/dql-sessions-external-collection/.baseline.json",
+        "sha256": "81b7ebb04a4a7621d37228c86183f7641861714abe0eadc7f0765b399e81fa63"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/dql-sessions-external-collection/page.yaml",
+        "sha256": "21cbcfab2cb6af1e1e4da63ce4c3acc8dbd4c634a45e2506a1871618b6cd4515"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/dql-sessions-external-collection/source.md",
+        "sha256": "fa14d8c9b2d9cd2d3a22ae90401dadac0d468362bcd43488b6f113665b553e8c"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4f564b9b2d8ce2f32894adf0939012a9d89f48467a512a7f6fe0aefb48ef338d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+    "sha256": "f7fe3f23ba5c92d34dbde94bd0cf7aafceccb13c42f21fef289b2ddbdf1860d3"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+      "sha256": "f7fe3f23ba5c92d34dbde94bd0cf7aafceccb13c42f21fef289b2ddbdf1860d3"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+      "sha256": "fef2d35767d6f646d503669b68f981f4f9402966ada9ded1b8158f2eba010568"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmB5otbsVlc"
+}

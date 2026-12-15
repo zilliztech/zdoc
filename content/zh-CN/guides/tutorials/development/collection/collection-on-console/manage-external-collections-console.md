@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本页介绍如何通过 Zilliz Cloud Web 控制台管理 External Collection。 | Cloud"
 type: origin
-token: EWblwBycHiR65UkifyDcJaCwnye
-sidebar_position: 2
+token: zh-manage-external-collections-console
+sidebar_position: 59
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-external-collections-console/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理 External Collection
@@ -32,7 +30,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmpdu0ib10p9uqm8qfrtzqu8i" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中选择 **湖检索型资源** > **Database**。
 
@@ -68,7 +66,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![SSXSw4P7jhepf8bIQ8KcBuSrnch](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/SSXSw4P7jhepf8bIQ8KcBuSrnch.png)
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 External Collection 的详情页面。
 
@@ -84,7 +82,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![Gy5ewhb7whmjEqbMnbGcWAAZnrc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/Gy5ewhb7whmjEqbMnbGcWAAZnrc.png)
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 External Collection 的详情页面。
 
@@ -100,7 +98,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmpdubvzy0qcaqm8qwyypazbd" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 External Collection 的详情页面。
 

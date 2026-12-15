@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本操作指南讲述如何在不新建 Collection 的前提下为生产中的 Collection 切换向量嵌入模型。您可以在 Collection 中新建一个用于存放使用新向量嵌入模型生成数据的新字段、为原有 Entity 和新增 Entity 在新字段中填充相应的向量嵌入表示、并验证填入的数据是否符合预期。在验证结束后，可将生产查询流量切换到新字段。 | Cloud"
 type: origin
-token: P6jIwvKEOiFdagk2vdZcLjt4nIh
+token: zh-migrate-to-a-new-embedding-model
 sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-to-a-new-embedding-model/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -90,7 +88,7 @@ import Procedures from '@site/src/components/Procedures';
         filter="",
         output_fields=["id", "text", "content_version"],
     )
-    
+
     for batch in iterator:
         save(batch, "migration-source")
     ```
@@ -114,10 +112,10 @@ import Procedures from '@site/src/components/Procedures';
     ```python
     # Pseudocode
     source_records = read("migration-source.parquet")
-    
+
     generated = []
     failed = []
-    
+
     for record in source_records:
         try:
             generated.append({
@@ -133,7 +131,7 @@ import Procedures from '@site/src/components/Procedures';
                 "id": record["id"],
                 "reason": str(error),
             })
-    
+
     save(generated, "embedding-v2.parquet")
     save(failed, "embedding-v2-failures.json")
     ```
@@ -159,23 +157,23 @@ import Procedures from '@site/src/components/Procedures';
     source_records = read("migration-source.parquet")
     generated = read("embedding-v2.parquet")
     failed = read("embedding-v2-failures.json")
-    
+
     EXPECTED_DIM = 1024
-    
+
     source_ids = {record["id"] for record in source_records}
     generated_ids = {record["id"] for record in generated}
     failed_ids = {record["id"] for record in failed}
-    
+
     assert len(generated_ids) == len(generated)
-    
+
     for record in generated:
         vector = record["embedding_v2"]
         assert record["id"] is not None
         assert len(vector) == EXPECTED_DIM
         assert all(is_valid_number(value) for value in vector)
-    
+
     unaccounted_ids = source_ids - generated_ids - failed_ids
-    
+
     if unaccounted_ids:
         raise ValueError(
             f"{len(unaccounted_ids)} source records are unaccounted for"

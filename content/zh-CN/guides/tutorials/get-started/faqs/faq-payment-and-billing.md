@@ -50,4 +50,4 @@ displayed_sidebar: default
 
 ### Zilliz Cloud 组织冻结欠费后，为什么我在阿里云云市场充值了，Zilliz Cloud 组织仍未解冻？\{#why-is-my-organization-still-frozen-even-if-i-recharge-my-aliyun-marketplace}
 
-如您通过阿里云云市场订阅了 Zilliz Cloud服务，当您的阿里云账号余额不足时，阿里云将自动关闭您订阅的 Zilliz Cloud 服务，因此 Zilliz Cloud 账单界面也将不再展示阿里云云市场扣费作为您的支付方式。在阿里云充值后，如需解冻 Zilliz Cloud 组织，请先手动重新开通阿里云云市场扣费渠道。更多详情，请参考[订阅阿里云云市场](./aliyun-marketplace#resubscribe)。
+如您通过阿里云云市场订阅了 Zilliz Cloud服务，当您的阿里云账号余额不足时，阿里云将自动关闭您订阅的 Zilliz Cloud 服务，因此 Zilliz Cloud 账单界面也将不再展示阿里云云市场扣费作为您的支付方式。在阿里云充值后，如需解冻 Zilliz Cloud 组织，请先手动重新开通阿里云云市场扣费渠道。更多详情，请参考[订阅阿里云云市场](./aliyun-marketplace)。

@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍如何在 Claude Code 中安装和设置 Zilliz Plugin。 | Cloud"
 type: origin
-token: UpSMwDQRyiGrJPkKcUUcxtA4nvh
-sidebar_position: 1
+token: zh-zilliz-plugin-setup
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-plugin-setup/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 安装与配置
 
@@ -53,4 +51,3 @@ import Admonition from '@theme/Admonition';
 - [核心能力](./zilliz-plugin-capabilities)
 
 - [更多示例](./zilliz-plugin-examples)
-

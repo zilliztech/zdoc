@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: PPXWw0tOBisgwbkUqoBchn54npf
-sidebar_position: 3
+token: zh-zilliz-pricing-prompts
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-pricing-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 定价
 

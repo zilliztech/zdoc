@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "包年包月集群到期后将被移至回收站。如果您想继续使用集群，需要在规定时间内续订集群，以免集群停机影响您的业务。 | Cloud"
 type: origin
-token: BMzFwP8BbiUeAbkZ0abcDIHlnle
-sidebar_position: 8
+token: zh-renew-annual-subscription
+sidebar_position: 129
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/renew-annual-subscription/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 包年集群续订说明
@@ -91,4 +90,3 @@ Zilliz Cloud 提供两种续订方式，您可以根据自己的需求选择合�
     </Admonition>
 
 </Procedures>
-

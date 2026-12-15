@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: VvVZwWPV7iwwRbkbiALc0woXnTc
-sidebar_position: 4
+token: zh-zilliz-cluster-connection-prompts
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-cluster-connection-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 集群连接
 

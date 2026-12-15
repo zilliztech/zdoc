@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
-token: HDsXwl4KcijEsWkU3C3cBrxSnVb
-sidebar_position: 6
+token: zh-zilliz-search-prompts
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-search-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 搜索
 
@@ -136,7 +134,7 @@ import Admonition from '@theme/Admonition';
   )
   ```
 
-  ## BM25 full text search 
+  ## BM25 full text search
   ### 设置
 
   ```

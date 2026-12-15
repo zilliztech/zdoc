@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: OXP7wJcC1iq4JykSPUIc9xLgnud
-sidebar_position: 2
+token: zh-zilliz-resource-planning-prompts
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 资源规划
 

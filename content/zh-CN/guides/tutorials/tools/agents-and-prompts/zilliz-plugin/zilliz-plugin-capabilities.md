@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Plugin 提供多个领域的能力，可使用自然语言管理 Zilliz Cloud 资源。本指南介绍与管理集群、Collection 以及向量操作相关的主要功能。 | Cloud"
 type: origin
-token: MT6DwKQ7fivrFpkUvZQc8nKNnth
-sidebar_position: 2
+token: zh-zilliz-plugin-capabilities
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-plugin-capabilities/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 核心能力
 

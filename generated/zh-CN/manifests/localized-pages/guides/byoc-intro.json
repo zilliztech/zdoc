@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "byoc-intro",
+  "page_url": "tutorials/get-started/byoc-intro",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/byoc-intro/.baseline.json",
+        "sha256": "0f32fe95c46843d7d5a31e296da6dc5f1f6650af88b8a1cbc57d2dde699dd27d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/byoc-intro/page.yaml",
+        "sha256": "30041120cf26632d11980b3a969bea92bc0ef72199acce3590d2fd3ab7f03a1d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/byoc-intro/source.md",
+        "sha256": "7cf6559a5f9e7f8fe9690b21384d3455ebbfab12e041f93fc65e784cc4f01cb7"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "fba0d9e946b60ae29814840092d7bb49b971b93feada755b8434d5ac22c9e7c2",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/byoc/tutorials/get-started/byoc-intro.md",
+    "sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+  },
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/byoc-intro.md",
+      "sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzwl1mHWWB"
+}

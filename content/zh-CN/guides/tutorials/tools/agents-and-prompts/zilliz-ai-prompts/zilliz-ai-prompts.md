@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud AI 提示词库为 AI 驱动的 IDE 提供精选提示词，帮助 AI 助手正确且高效地实现 Zilliz Cloud 功能。 | Cloud"
 type: origin
-token: PINDwgtlliTeaqkEQTXcZD7EnGg
-sidebar_position: 6
+token: zh-zilliz-ai-prompts
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-ai-prompts/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # AI 提示词
 
@@ -42,7 +42,5 @@ Zilliz Cloud AI 提示词库为 AI 驱动的 IDE 提供精选提示词，帮助 
 如果你基于 API 或 SDK 构建，请告诉 AI 工具你想使用的接口：RESTful API、Python SDK、Java SDK、Go SDK、Node.js SDK 或 Terraform。
 
 ## 提示词\{#prompts}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

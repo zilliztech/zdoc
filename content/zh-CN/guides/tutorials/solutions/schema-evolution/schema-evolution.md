@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Schema 演进流程可以指导您在现有 Collection 中添加字段并回填数据。在此期间，您无须创建新的 Collection 或暂停生产查询。 值得注意的是，添加字段仅改变了 Collection 的数据结构。Collection 中已经存在的 Entity 在新增字段上的值仍旧为空。在不停机变更开始后，新的 Entity 和针对 Collection 中已经存在的 Entity 的更新仍可继续。 | Cloud"
 type: origin
-token: Y1wRwPqtgiRnIekew7JcfcbhnUc
-sidebar_position: 1
+token: zh-schema-evolution
+sidebar_position: 0
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schema-evolution/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Schema 演进
 
@@ -274,7 +274,5 @@ results = client.query(
 ## 后续操作\{#next-steps}
 
 请以此文中讲述的业务流程为基础，适配更具体的 Schema 演进场景。以下操作手册将结合此业务流程，讲解该流程在具体的向量搜索场景中的应用。
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

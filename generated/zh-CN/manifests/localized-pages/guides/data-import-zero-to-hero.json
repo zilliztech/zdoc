@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "data-import-zero-to-hero",
+  "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/.baseline.json",
+        "sha256": "59485ef4f7c26ab089c889b73fd5cadd8488e85ffb97817213dc211151334856"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/page.yaml",
+        "sha256": "a870eeb22404d2fe76d51e70aba4d0bef29f6d8184dc5b91fde69403eb2d9f5c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/source.md",
+        "sha256": "8d781f883c6f6b3a838b12d2e166b1fe5ee5a80905eeb5b0822ed091c017f035"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d1c5bfcab3b3bd97594e203766f54b7508b7d3007a8e124069292781c15d9031",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
+    "sha256": "718f20e812bdf54d4aabc9410869635a52e4fff70d3cef624c107188f87ced0f"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
+      "sha256": "718f20e812bdf54d4aabc9410869635a52e4fff70d3cef624c107188f87ced0f"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-zero-to-hero.md",
+      "sha256": "4780c9e8c3f0d0f43f95b22af079b437873ae952256d770eeab8a722640a7218"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzKqcNgIEq"
+}

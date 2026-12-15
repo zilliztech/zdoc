@@ -52,7 +52,7 @@ Serverless 集群当前处于 Beta 阶段，您可以在 <strong>阿里云华东
 
 - 更多的[集群监控指标](./metrics-alerts-reference)。
 
-- [检索精度控制参数](./autoindex-explained#about-the-level-parameter)。通过在召回率和检索性能间进行取舍，提供五级精度控制能力。
+- [检索精度控制参数](./autoindex-explained)。通过在召回率和检索性能间进行取舍，提供五级精度控制能力。
 
 - 单 Collection 支持最多 10 个正在运行或待运行的导出任务。
 

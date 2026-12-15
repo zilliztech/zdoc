@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "湖检索型中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定集群，对这类数据库中的数据执行 Query 和 Search。详情请参见 Database。 | BYOC"
 type: origin
-token: CV70wkhwiiBsplkxFJicEbgEnab
-sidebar_position: 3
+token: zh-lake-search-database
+sidebar_position: 44
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lake-search-database/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 湖检索型中的 Database
@@ -49,7 +48,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_CLUSTER_TOKEN"
-    
+
     curl --request POST \
     --url "${PROJECT_ENDPOINT}/v2/vectordb/databases/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -84,7 +83,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${PROJECT_ENDPOINT}/v2/vectordb/databases/list" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -117,7 +116,7 @@ Database 会被立刻删除且无法恢复。该操作不可撤销。
     ```bash
     export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${PROJECT_ENDPOINT}/v2/vectordb/databases/drop" \
     --header "Authorization: Bearer ${TOKEN}" \

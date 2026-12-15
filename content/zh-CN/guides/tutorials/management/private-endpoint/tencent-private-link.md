@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本小节主要介绍如何在您的腾讯云 VPC 和您托管在腾讯云上的 Zilliz Cloud 集群之间建立私网连接。 | Cloud"
 type: origin
-token: Pzu4wpY64iWmO6kBsaYcNPmPnNf
-sidebar_position: 3
+token: zh-tencent-private-link
+sidebar_position: 116
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/tencent-private-link/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 创建腾讯云私有连接（Private Link）

@@ -9,19 +9,17 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在完成数据准备工作后，就可以通过 Zilliz Cloud 控制台，RESTful API 或 SDK 等方式向您的集群中导入数据了。 | Cloud"
 type: origin
-token: I6NPw1WoniB9JJknoibcemv3n03
-sidebar_position: 4
+token: zh-import-data
+sidebar_position: 116
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # 导入数据
 
 在完成数据准备工作后，就可以通过 Zilliz Cloud 控制台，RESTful API 或 SDK 等方式向您的集群中导入数据了。
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

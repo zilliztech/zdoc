@@ -28,6 +28,54 @@
       "last_seen_record_id": "recvmzOUWSRZkp"
     },
     {
+      "page": "agent-plugins-and-extensions",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions",
+      "feishu_token": "J48bwVrQMiXLuXkupexcXPndnbf",
+      "feishu_aliases": [
+        "J48bwVrQMiXLuXkupexcXPndnbf",
+        "UbdcdAaKjoQZ3qxGF79cSun0nSc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiZuIeQ5h"
+    },
+    {
+      "page": "agents-and-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/agents-and-prompts",
+      "feishu_token": "YtUYwMN6diDi9mkOK18cdrTUn1e",
+      "feishu_aliases": [
+        "YtUYwMN6diDi9mkOK18cdrTUn1e",
+        "UhKGda00Uo7RDDxCJAgcT2hjn1M"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTijqFYMG3"
+    },
+    {
+      "page": "aliyun-marketplace",
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace",
+      "feishu_token": "UTRZwxLf3ikwvbkXrKjcWAwOnmg",
+      "feishu_aliases": [
+        "UTRZwxLf3ikwvbkXrKjcWAwOnmg",
+        "MUoedR3G4olCJqxg1OncPiKYnSh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFY1DYkAb"
+    },
+    {
+      "page": "aliyun-private-link",
+      "page_url": "tutorials/management/private-endpoint/aliyun-private-link",
+      "feishu_token": "OZ5Ywbjm0idqAqkOdZrcQU3Wncb",
+      "feishu_aliases": [
+        "OZ5Ywbjm0idqAqkOdZrcQU3Wncb",
+        "ZtkednSR3ol86bx1URNcta9MnDb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFUxYuULG"
+    },
+    {
       "page": "alphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/alphanumonly-filter",
       "feishu_token": "FnxIwZq7wi8N8Kk2GbqcTeHXnsb",
@@ -64,6 +112,18 @@
       "last_seen_record_id": "recvruN5TXJJRs"
     },
     {
+      "page": "amazon-marketplace-cn",
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn",
+      "feishu_token": "LNxnwCaoeiwvxVkQqCTcWmMFn5g",
+      "feishu_aliases": [
+        "LNxnwCaoeiwvxVkQqCTcWmMFn5g",
+        "IZwUd6Kieow3qBxsC2VcqlpGnfh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFYC2jeRj"
+    },
+    {
       "page": "analyze-cost",
       "page_url": "tutorials/management/cost-management/analyze-cost",
       "feishu_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
@@ -86,6 +146,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmzBl6GSUYp"
+    },
+    {
+      "page": "anomaly-detection",
+      "page_url": "tutorials/development/batch-jobs/anomaly-detection",
+      "feishu_token": "RDfLw6XYHiELxGkr2pucgQ1Snyh",
+      "feishu_aliases": [
+        "RDfLw6XYHiELxGkr2pucgQ1Snyh",
+        "RxXbdpQkLoUzZ8xPRuscwIJanDg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjEVpCHXZc"
     },
     {
       "page": "arabic-analyzer",
@@ -148,6 +220,30 @@
       "last_seen_record_id": "recvmSFIWzGouf"
     },
     {
+      "page": "autoindex-explained",
+      "page_url": "tutorials/development/index/autoindex-explained",
+      "feishu_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
+      "feishu_aliases": [
+        "YUETwzDssiTUs9kCSn4cgUYLnrd",
+        "EzdJdsafQowylSxuVCCc1Tv3nad"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKXUfEXso"
+    },
+    {
+      "page": "backfill-and-schema-iteration",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
+      "feishu_token": "FmaCw3npzioYGgk5GUvcCql1n3d",
+      "feishu_aliases": [
+        "FmaCw3npzioYGgk5GUvcCql1n3d",
+        "SvFadoktWoFSWyxPfdQciSDGnFc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiWZgbmHG"
+    },
+    {
       "page": "basic-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
       "feishu_token": "OEw6wSUvXiKQKpkOLIAcYk6unbc",
@@ -158,6 +254,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB4n2hM4OM"
+    },
+    {
+      "page": "batch-jobs",
+      "page_url": "tutorials/development/batch-jobs/batch-jobs",
+      "feishu_token": "KQT0wFr1TiDE72ksEUDcJ1B8nyc",
+      "feishu_aliases": [
+        "KQT0wFr1TiDE72ksEUDcJ1B8nyc",
+        "WIqwdOFDcoOY0SxcnHccbmgineb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjEHokhJJ6"
     },
     {
       "page": "bitmap-index-type",
@@ -196,6 +304,30 @@
       "last_seen_record_id": "recvmzHrIhi2dz"
     },
     {
+      "page": "byoc-intro",
+      "page_url": "tutorials/get-started/byoc-intro",
+      "feishu_token": "DOUbw9IGNidZoZk541EcxkH1nY7",
+      "feishu_aliases": [
+        "DOUbw9IGNidZoZk541EcxkH1nY7",
+        "XrbUd8LaSop5VOxnm3tc60GInBd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwl1mHWWB"
+    },
+    {
+      "page": "cash-recharge",
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/cash-recharge",
+      "feishu_token": "JZqrwH8V8i6a3jktSQgcyXAEnAg",
+      "feishu_aliases": [
+        "JZqrwH8V8i6a3jktSQgcyXAEnAg",
+        "WlTAdi6lkonSNOx9AvEcoKYcn4f"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFXhP5cmA"
+    },
+    {
       "page": "chinese-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/chinese-analyzer",
       "feishu_token": "UlMPwmPO5iJBn1kDTLzc5cJVnXO",
@@ -218,6 +350,30 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmzC4KLdjvv"
+    },
+    {
+      "page": "cli-and-agent-integration-guide",
+      "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
+      "feishu_token": "WTHSwHKU0iriJtkhWC2cVHM2nud",
+      "feishu_aliases": [
+        "WTHSwHKU0iriJtkhWC2cVHM2nud",
+        "Xv9TdjnTYogbhJxzaZrcsHVdnjd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwsu4DTeB"
+    },
+    {
+      "page": "cloud-providers-and-regions",
+      "page_url": "tutorials/get-started/cloud-providers-and-regions",
+      "feishu_token": "BErdww1kOirndzkHrKoc2ibynlb",
+      "feishu_aliases": [
+        "BErdww1kOirndzkHrKoc2ibynlb",
+        "CIs5dpC04o4KyExCxIacgMAknFf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwH1zOOI6"
     },
     {
       "page": "cluster-credentials",
@@ -292,6 +448,30 @@
       "last_seen_record_id": "recvmzBPRBqAjz"
     },
     {
+      "page": "connect-for-lake-search",
+      "page_url": "tutorials/development/connect-for-lake-search",
+      "feishu_token": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
+      "feishu_aliases": [
+        "Mj2bw4KFYikkOJkLCOtcDQn0nph",
+        "UQ86dJVa5oijAtxGb1Jck00lnzh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzypn17K8X"
+    },
+    {
+      "page": "connect-to-serving-cluster",
+      "page_url": "tutorials/development/connect-to-serving-cluster",
+      "feishu_token": "BPy2wUkRkiVfDjkdIB7cKiYSnud",
+      "feishu_aliases": [
+        "BPy2wUkRkiVfDjkdIB7cKiYSnud",
+        "V2AOdXJ44oDJmVxTZNncqkoDnaf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzyoZhrwKi"
+    },
+    {
       "page": "consistency-level",
       "page_url": "tutorials/development/search-and-query/consistency-level",
       "feishu_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
@@ -316,6 +496,30 @@
       "last_seen_record_id": "recvmSFKabl6E9"
     },
     {
+      "page": "count-entities",
+      "page_url": "tutorials/development/insert-and-delete/count-entities",
+      "feishu_token": "SabAwl5dZiOOavkPsJdcqvB3n7f",
+      "feishu_aliases": [
+        "SabAwl5dZiOOavkPsJdcqvB3n7f",
+        "SkaIdj7jBoWrZ7xUmgLcXx9Mn6c"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKFq7bi3v"
+    },
+    {
+      "page": "create-annual-subscription-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
+      "feishu_token": "RY1swXlbQilxR3k42SdczdL0ndc",
+      "feishu_aliases": [
+        "RY1swXlbQilxR3k42SdczdL0ndc",
+        "KWjldot40odMFyxEC7bcIpiznHO"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvu1X5ZCf1AC"
+    },
+    {
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "feishu_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
@@ -328,6 +532,18 @@
       "last_seen_record_id": "recvmzPysmtFPz"
     },
     {
+      "page": "create-pay-as-you-go-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
+      "feishu_token": "MAFcwBTqqiR5YZkdkd4cADg0nub",
+      "feishu_aliases": [
+        "MAFcwBTqqiR5YZkdkd4cADg0nub",
+        "OBowdXEYGod06gxEDe1cMjMwnNf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvu1X5ZCjDPi"
+    },
+    {
       "page": "create-struct-array",
       "page_url": "tutorials/development/schema/struct-array/create-struct-array",
       "feishu_token": "KaxHwqbfaiszEUkk8CScBYPSnSt",
@@ -338,6 +554,126 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPfdHyBsr"
+    },
+    {
+      "page": "cu-types-explained",
+      "page_url": "tutorials/get-started/cu-types-explained",
+      "feishu_token": "DP6Fw8vkzi7pD7kAMB3cjunYn6g",
+      "feishu_aliases": [
+        "DP6Fw8vkzi7pD7kAMB3cjunYn6g",
+        "Glc5dJHBLoiXyux5Rjdc8D06nUg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwEzqBHA3"
+    },
+    {
+      "page": "data-backfill",
+      "page_url": "tutorials/development/batch-jobs/data-backfill",
+      "feishu_token": "KYhxw6kczixgIMkFKOlc1srinPw",
+      "feishu_aliases": [
+        "KYhxw6kczixgIMkFKOlc1srinPw",
+        "Pu3jdli8roqwCoxCE8ic1qkNnoe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtopFQFydqH"
+    },
+    {
+      "page": "data-import-format-options",
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
+      "feishu_token": "UZDiwkiNtiBjFEkVvo3cgjNLnEb",
+      "feishu_aliases": [
+        "UZDiwkiNtiBjFEkVvo3cgjNLnEb",
+        "XXimdbUgYobHQgxcqAwcfra2nwh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKhKU8Koh"
+    },
+    {
+      "page": "data-import-json",
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
+      "feishu_token": "RYZAw68ioikyLpktFZFcyhKcn2f",
+      "feishu_aliases": [
+        "RYZAw68ioikyLpktFZFcyhKcn2f",
+        "CmdYdM5xPoE7tvxkWZHceEHmnpc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKtlNnMM1"
+    },
+    {
+      "page": "data-import-numpy",
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
+      "feishu_token": "QyBEwkTplilK9LksUSjcP2k1nNf",
+      "feishu_aliases": [
+        "QyBEwkTplilK9LksUSjcP2k1nNf",
+        "IlvhdSCqhoXrKaxS7P5cnVDUnyh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKuMe8cLM"
+    },
+    {
+      "page": "data-import-parquet",
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
+      "feishu_token": "Fi1DwQyUXiPVIvk4GNocAB51nNf",
+      "feishu_aliases": [
+        "Fi1DwQyUXiPVIvk4GNocAB51nNf",
+        "B9rbdO3PcocnEBxyIuPc96OnnvD"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKrL0Mtbf"
+    },
+    {
+      "page": "data-import-storage-options",
+      "page_url": "tutorials/development/data-import/data-import-storage-options",
+      "feishu_token": "HaxowqeGdi8uyakrLc9c6Lb0nEb",
+      "feishu_aliases": [
+        "HaxowqeGdi8uyakrLc9c6Lb0nEb",
+        "RlB1dhVgAoLRqCxwAXhcIPMinPG"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzI1qxrE0u"
+    },
+    {
+      "page": "data-import-zero-to-hero",
+      "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
+      "feishu_token": "FXGWwcjyViaQm8kvJgScITzBnr3",
+      "feishu_aliases": [
+        "FXGWwcjyViaQm8kvJgScITzBnr3",
+        "KCxddUcJ5oek6dxQEZUcp7vUnwd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKqcNgIEq"
+    },
+    {
+      "page": "data-resilience",
+      "page_url": "tutorials/product-architecture/data-resilience",
+      "feishu_token": "MJ6QwAPKRiHs6pkkNELc2WfinOs",
+      "feishu_aliases": [
+        "MJ6QwAPKRiHs6pkkNELc2WfinOs",
+        "AmYHdVZMcoZ3V9x6NkzchkIin15"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtodUrn2QId"
+    },
+    {
+      "page": "data-security",
+      "page_url": "tutorials/product-architecture/data-security",
+      "feishu_token": "E7X4wc69bibTo4kFfNic5hBVnhb",
+      "feishu_aliases": [
+        "E7X4wc69bibTo4kFfNic5hBVnhb",
+        "VoSLd0qrLo68DdxJJr6cfs6knRb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtoe0JARfsz"
     },
     {
       "page": "data-transfer-cost",
@@ -362,6 +698,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzUorQUoQN"
+    },
+    {
+      "page": "database-concept",
+      "page_url": "tutorials/development/database/database-concept",
+      "feishu_token": "HOk4wsRngiiDEVkMuF4c4487nxb",
+      "feishu_aliases": [
+        "HOk4wsRngiiDEVkMuF4c4487nxb",
+        "G38gdpvkKorLlDxqCINcufPXnSe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzQx6snNp0"
     },
     {
       "page": "decay-ranker-oveview",
@@ -424,6 +772,18 @@
       "last_seen_record_id": "recvmzKFz1VQMl"
     },
     {
+      "page": "dql-sessions-external-collection",
+      "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
+      "feishu_token": "H877wYI5hiZybfknCX4c9MBvnNb",
+      "feishu_aliases": [
+        "H877wYI5hiZybfknCX4c9MBvnNb",
+        "KaDWdwqi8o5jnUxEXcVcZDbrnXe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmB5otbsVlc"
+    },
+    {
       "page": "drop-collection",
       "page_url": "tutorials/development/collection/drop-collection",
       "feishu_token": "OrvrwaSgFiNT5EkYZUvc8yWVnHQ",
@@ -484,6 +844,30 @@
       "last_seen_record_id": "recvmzBvziGf9M"
     },
     {
+      "page": "enterprise-verification",
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/enterprise-verification",
+      "feishu_token": "VRLOw9Mc7iPWnCkZs2YcoGwSnLh",
+      "feishu_aliases": [
+        "VRLOw9Mc7iPWnCkZs2YcoGwSnLh",
+        "Dr63dR7QLo1ztDx0nzdcIkFRnUB"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFWqXNitK"
+    },
+    {
+      "page": "environment-isolation",
+      "page_url": "tutorials/product-architecture/best-practices/environment-isolation",
+      "feishu_token": "Mn3vwEyK0iFAQrkEKMFcklRInBg",
+      "feishu_aliases": [
+        "Mn3vwEyK0iFAQrkEKMFcklRInBg",
+        "X6SLdw5SboBpQIx2xlgcsHpSnVd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtoefEnXk85"
+    },
+    {
       "page": "exponential-decay",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
       "feishu_token": "T9XBwGwawiC5awkP210cc779nUb",
@@ -496,6 +880,42 @@
       "last_seen_record_id": "recvmzHEDfNJPD"
     },
     {
+      "page": "export-data-iterators",
+      "page_url": "tutorials/development/data-export/export-data-iterators",
+      "feishu_token": "Dv5dwe19oimjQ8kuGCxctHO8nBb",
+      "feishu_aliases": [
+        "Dv5dwe19oimjQ8kuGCxctHO8nBb",
+        "SreEdeyEYos2roxq4cCckJL1nkd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzHMKoTfeG"
+    },
+    {
+      "page": "external-collection-limits",
+      "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
+      "feishu_token": "HjpBwVmBiiyz1tkcLxCcyXbvn7g",
+      "feishu_aliases": [
+        "HjpBwVmBiiyz1tkcLxCcyXbvn7g",
+        "J6M9dlLiRo4glBxxZOWch1gwnpd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPSRyCyjG"
+    },
+    {
+      "page": "external-volume",
+      "page_url": "tutorials/development/volume/external-volume",
+      "feishu_token": "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
+      "feishu_aliases": [
+        "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
+        "PofXdjoqno4f0BxvOIHccYG1nkI"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPnuLWcMc"
+    },
+    {
       "page": "failed-payments-organization-recovery",
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
       "feishu_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
@@ -506,6 +926,18 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvmSFC6cH09g"
+    },
+    {
+      "page": "feature-availability",
+      "page_url": "tutorials/get-started/feature-availability",
+      "feishu_token": "EZ2jwCJD7iazqKkmSGRcBfjWnCh",
+      "feishu_aliases": [
+        "EZ2jwCJD7iazqKkmSGRcBfjWnCh",
+        "HrtqdsdsGoHKeDxg5rfcSahanrh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvs39PNMO7eY"
     },
     {
       "page": "filtered-search",
@@ -566,6 +998,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB4zSZ1R51"
+    },
+    {
+      "page": "function-and-model-inference-overview",
+      "page_url": "tutorials/development/function/function-and-model-inference-overview",
+      "feishu_token": "LWMXw6sG3i0cogkIUa5ctndHnGb",
+      "feishu_aliases": [
+        "LWMXw6sG3i0cogkIUa5ctndHnGb",
+        "CKkLddsL0oIaSlxliDdcARcOnLh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzGCgYv9W0"
     },
     {
       "page": "gaussian-decay",
@@ -664,6 +1108,54 @@
       "last_seen_record_id": "recvmzBFPamoqj"
     },
     {
+      "page": "import-data",
+      "page_url": "tutorials/development/data-import/import-data/import-data",
+      "feishu_token": "I6NPw1WoniB9JJknoibcemv3n03",
+      "feishu_aliases": [
+        "I6NPw1WoniB9JJknoibcemv3n03",
+        "KPWPdp5Uwo60Xuxm0jHcyQ9Mnzd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKoDR8DyH"
+    },
+    {
+      "page": "import-data-on-web-ui",
+      "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
+      "feishu_token": "BXBvwZh9Yiis0Vk8LcdcjZSPnQd",
+      "feishu_aliases": [
+        "BXBvwZh9Yiis0Vk8LcdcjZSPnQd",
+        "RCjpdUbjwoaHKTxS8W0cxs6enqg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKylzS1On"
+    },
+    {
+      "page": "import-data-via-restful-api",
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
+      "feishu_token": "FzANwnN8siARelkAp4vcJVJNnnf",
+      "feishu_aliases": [
+        "FzANwnN8siARelkAp4vcJVJNnnf",
+        "Y9vad8dvPozCe4xuCv5c85tHnyg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKA6gFzSY"
+    },
+    {
+      "page": "import-data-via-sdks",
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
+      "feishu_token": "Xv4awWJZpiKoJjkPTlic98Mindc",
+      "feishu_aliases": [
+        "Xv4awWJZpiKoJjkPTlic98Mindc",
+        "PtPjd3WfSozYoExHaRtcGhxEnUc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKBxAX5re"
+    },
+    {
       "page": "index-struct-array",
       "page_url": "tutorials/development/schema/struct-array/index-struct-array",
       "feishu_token": "RjibwxCbFiucxgkldyWcoAgknCc",
@@ -674,6 +1166,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPfIFwb6g"
+    },
+    {
+      "page": "indexes",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
+      "feishu_token": "EeB3wk0tNilfc9kISjycpAgWncd",
+      "feishu_aliases": [
+        "EeB3wk0tNilfc9kISjycpAgWncd",
+        "C8mcd2hIYo1CXnxstsCcmEPdnA0"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiYixrtUH"
     },
     {
       "page": "insert-entities",
@@ -698,6 +1202,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPfz92VWT"
+    },
+    {
+      "page": "install-sdks",
+      "page_url": "tutorials/client-libraries/install-sdks",
+      "feishu_token": "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
+      "feishu_aliases": [
+        "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
+        "JmFnds3Sjokg5cxHSK1cbu4InSc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSOv6VAIMC"
     },
     {
       "page": "integrate-with-https-endpoint",
@@ -808,6 +1324,18 @@
       "last_seen_record_id": "recvmzOrJp82LH"
     },
     {
+      "page": "k-means-clustering",
+      "page_url": "tutorials/development/batch-jobs/k-means-clustering",
+      "feishu_token": "VIyWwOfUFiQaNkkdsqVca9Gqnve",
+      "feishu_aliases": [
+        "VIyWwOfUFiQaNkkdsqVca9Gqnve",
+        "DWAXdCadKoWbTWxqKq7cNpiznVg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjETHtZBq5"
+    },
+    {
       "page": "lake-search-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
       "feishu_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
@@ -818,6 +1346,18 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvmSFEYhUCfl"
+    },
+    {
+      "page": "lake-search-database",
+      "page_url": "tutorials/development/database/lake-search-database",
+      "feishu_token": "CV70wkhwiiBsplkxFJicEbgEnab",
+      "feishu_aliases": [
+        "CV70wkhwiiBsplkxFJicEbgEnab",
+        "M5aCdTcAAoScybx6iXPcIIlXnUe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmB3weMQI0e"
     },
     {
       "page": "language-identifier-tokenizer",
@@ -916,6 +1456,18 @@
       "last_seen_record_id": "reczz28ga02qfRDN"
     },
     {
+      "page": "manage-batch-jobs",
+      "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
+      "feishu_token": "VOt1wvC7jid1sOkWeFOct55Fn0e",
+      "feishu_aliases": [
+        "VOt1wvC7jid1sOkWeFOct55Fn0e",
+        "ZZVgd37I7oQWS8xWK8rcRpbrnCh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjEXcw8q4Y"
+    },
+    {
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "feishu_token": "FhDxwrdHUi6Ienk34rqcDAyHnm7",
@@ -928,6 +1480,18 @@
       "last_seen_record_id": "recvmzPqGzcH2Z"
     },
     {
+      "page": "manage-collections-console",
+      "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
+      "feishu_token": "Cy4swPPaeiZgbmkN4wUc9wAdnwd",
+      "feishu_aliases": [
+        "Cy4swPPaeiZgbmkN4wUc9wAdnwd",
+        "UOE8dACfOoUsLvxbJuRc7P6inUe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPSql1Nav"
+    },
+    {
       "page": "manage-collections-sdks",
       "page_url": "tutorials/development/collection/manage-collections-sdks",
       "feishu_token": "SQQowEMkwiwYvWkwETbczgj8nUh",
@@ -938,6 +1502,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPu0ncw4j"
+    },
+    {
+      "page": "manage-external-collections-console",
+      "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
+      "feishu_token": "EWblwBycHiR65UkifyDcJaCwnye",
+      "feishu_aliases": [
+        "EWblwBycHiR65UkifyDcJaCwnye",
+        "B4zld1RCooQ2iAxazfCc0y6Knxe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPSINf9Yz"
     },
     {
       "page": "manage-invoice",
@@ -962,6 +1538,18 @@
       "anchors": {},
       "activated_in": "48455823035",
       "last_seen_record_id": "recvmSFdIt8kqZ"
+    },
+    {
+      "page": "manage-orders",
+      "page_url": "tutorials/management/billing-management/manage-orders",
+      "feishu_token": "FJU5wklQuiAJASkHAFlcQShDn9e",
+      "feishu_aliases": [
+        "FJU5wklQuiAJASkHAFlcQShDn9e",
+        "TMS2dur9IosVxYxdq2EcGdWunmN"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFZhMr3lA"
     },
     {
       "page": "manage-organization-alerts",
@@ -1048,6 +1636,30 @@
       "last_seen_record_id": "recvmAaC3BwqNq"
     },
     {
+      "page": "manage-snapshots-console",
+      "page_url": "tutorials/development/snapshots/manage-snapshots-console",
+      "feishu_token": "Gs2AwtPbbi4hFTkMswhcrM3tnFc",
+      "feishu_aliases": [
+        "Gs2AwtPbbi4hFTkMswhcrM3tnFc",
+        "EPMMdsYAKohVqMxzT54cmHuXnKd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "reczz28dk9kXR5Pw"
+    },
+    {
+      "page": "managed-volume",
+      "page_url": "tutorials/development/volume/managed-volume",
+      "feishu_token": "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
+      "feishu_aliases": [
+        "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
+        "QZITd8OZ7o4ZcIxxQNycP8wjnCe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPmTCj41s"
+    },
+    {
       "page": "membership-match",
       "page_url": "tutorials/development/search-and-query/filtering/membership-match",
       "feishu_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
@@ -1070,6 +1682,18 @@
       "anchors": {},
       "activated_in": "48455823035",
       "last_seen_record_id": "recvmSFaDmmv3B"
+    },
+    {
+      "page": "migrate-to-a-new-embedding-model",
+      "page_url": "tutorials/solutions/schema-evolution/migrate-to-a-new-embedding-model",
+      "feishu_token": "P6jIwvKEOiFdagk2vdZcLjt4nIh",
+      "feishu_aliases": [
+        "P6jIwvKEOiFdagk2vdZcLjt4nIh",
+        "HXHodHOJ6oKThzxi3LHc0C29nlh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtW2TSqfEbS"
     },
     {
       "page": "minhash-function",
@@ -1144,6 +1768,18 @@
       "last_seen_record_id": "recvmzC40wIAjF"
     },
     {
+      "page": "multi-stage-reranking",
+      "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
+      "feishu_token": "QoZEwZFxairA43kOHvdcYk1kn0d",
+      "feishu_aliases": [
+        "QoZEwZFxairA43kOHvdcYk1kn0d",
+        "Z9ZudTsxXo2WRAx9nRccBBO5nzf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "reczz28gXBuNvGcD"
+    },
+    {
       "page": "multi-tenancy",
       "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
       "feishu_token": "H996wdrf3iU9vjkAARzcnA5enId",
@@ -1166,6 +1802,18 @@
       "anchors": {},
       "activated_in": "47628802162",
       "last_seen_record_id": "recvmzKOvTNeuj"
+    },
+    {
+      "page": "notice-on-config-changes",
+      "page_url": "tutorials/management/billing-management/notice-on-config-changes",
+      "feishu_token": "GMCvwBlS7io85jkiW0icumJnn6A",
+      "feishu_aliases": [
+        "GMCvwBlS7io85jkiW0icumJnn6A",
+        "WRMod7JCHocEkIxaHLicKFL1nse"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvqQyjHS7gAr"
     },
     {
       "page": "nullable-fields",
@@ -1252,6 +1900,18 @@
       "last_seen_record_id": "recvsD0RE96PhW"
     },
     {
+      "page": "prepare-data-import",
+      "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",
+      "feishu_token": "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
+      "feishu_aliases": [
+        "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
+        "PtkRdA8Dbod4YYxGP0fcEs8UnKb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzKn7Vl6Qc"
+    },
+    {
       "page": "primary-field-auto-id",
       "page_url": "tutorials/development/schema/primary-field-auto-id",
       "feishu_token": "HpViwuoOai3L9Ok073tcihMGnIg",
@@ -1262,6 +1922,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzO89TlzsQ"
+    },
+    {
+      "page": "primary-key-dedup",
+      "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
+      "feishu_token": "PLmWwXhMyiUErvkeRtAcL9kJnib",
+      "feishu_aliases": [
+        "PLmWwXhMyiUErvkeRtAcL9kJnib",
+        "TKVjdeJK7owo36xJj4yc9djPnSe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjEQdd9Qcx"
     },
     {
       "page": "primary-key-search",
@@ -1286,6 +1958,42 @@
       "anchors": {},
       "activated_in": "48455823035",
       "last_seen_record_id": "recvmSFeRDRivs"
+    },
+    {
+      "page": "quick-start",
+      "page_url": "tutorials/get-started/quickstarts/quick-start",
+      "feishu_token": "TwqiwuXRli0B1nk43AJcxjewnUc",
+      "feishu_aliases": [
+        "TwqiwuXRli0B1nk43AJcxjewnUc",
+        "Edepde29tosqGKx1PDFcT1XmnPf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwsZzdTSJ"
+    },
+    {
+      "page": "quick-start-to-external-data-lake-search",
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
+      "feishu_token": "XweAwx0lriFJXhkMyb1c40v9nNh",
+      "feishu_aliases": [
+        "XweAwx0lriFJXhkMyb1c40v9nNh",
+        "Qb0VdGLmToPQFmxLAZNcmhdInhe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwtbuhweA"
+    },
+    {
+      "page": "quick-start-to-lake-search",
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+      "feishu_token": "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
+      "feishu_aliases": [
+        "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
+        "FIzodmN5aoT8e4xPN4Sc1xA7nNe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwt5AEi96"
     },
     {
       "page": "ramdom-sampling",
@@ -1336,6 +2044,17 @@
       "last_seen_record_id": "recvmzBZGP7OTk"
     },
     {
+      "page": "register-with-zilliz-cloud",
+      "page_url": "tutorials/get-started/register-with-zilliz-cloud",
+      "feishu_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
+      "feishu_aliases": [
+        "VLvsdfwWZo2tf5xqwGdcYBE7nyh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwlAZsDFb"
+    },
+    {
       "page": "remove-punct-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/remove-punct-filter",
       "feishu_token": "RA2vwGhS9itlQpkgoeXcKHVenpe",
@@ -1346,6 +2065,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzBYakgQsz"
+    },
+    {
+      "page": "renew-annual-subscription",
+      "page_url": "tutorials/management/billing-management/renew-annual-subscription",
+      "feishu_token": "BMzFwP8BbiUeAbkZ0abcDIHlnle",
+      "feishu_aliases": [
+        "BMzFwP8BbiUeAbkZ0abcDIHlnle",
+        "H2bud0C4moNT5TxSy1vcfuFrnkD"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvu1WqfVe9Fi"
     },
     {
       "page": "reranking-rrf",
@@ -1416,6 +2147,18 @@
       "last_seen_record_id": "recvmzP4kxLyLf"
     },
     {
+      "page": "schema-evolution",
+      "page_url": "tutorials/solutions/schema-evolution/schema-evolution",
+      "feishu_token": "Y1wRwPqtgiRnIekew7JcfcbhnUc",
+      "feishu_aliases": [
+        "Y1wRwPqtgiRnIekew7JcfcbhnUc",
+        "N5kPdxP7donSEZxaRwqc2SLqncb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtW2O7ctRuW"
+    },
+    {
       "page": "schema-explained",
       "page_url": "tutorials/development/schema/schema-explained",
       "feishu_token": "L2M6wPhQOic817knYpacZuhJnX2",
@@ -1438,6 +2181,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvs333uJDg8S"
+    },
+    {
+      "page": "search-in-lake-search",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+      "feishu_token": "UbZFweDSZiA799k4KxbcCamrnFh",
+      "feishu_aliases": [
+        "UbZFweDSZiA799k4KxbcCamrnFh",
+        "NkpXd029FouuUUx1JZdc2kLQnzN"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiVLowOV3"
     },
     {
       "page": "search-metrics-explained",
@@ -1464,6 +2219,18 @@
       "last_seen_record_id": "recvmB4NEKQP5R"
     },
     {
+      "page": "select-zilliz-cloud-service-plans",
+      "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
+      "feishu_token": "XNCIwt9i6iFgEDkEQE9cTMf8nSe",
+      "feishu_aliases": [
+        "XNCIwt9i6iFgEDkEQE9cTMf8nSe",
+        "ZN0Ad2rPLolLEgx8qGGcgBNLnqg"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzwBiEXPjm"
+    },
+    {
       "page": "serverless-cluster-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
       "feishu_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
@@ -1486,6 +2253,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPF2N8uhD"
+    },
+    {
+      "page": "shared-responsibilities",
+      "page_url": "tutorials/get-started/shared-responsibilities",
+      "feishu_token": "Im9Twy8oRiXmfMkbXbYccZVSn5b",
+      "feishu_aliases": [
+        "Im9Twy8oRiXmfMkbXbYccZVSn5b",
+        "Wi3bdGkYuoUgB4xdllNcj9JjnZe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtodBMUJ4Ev"
     },
     {
       "page": "siliconflow",
@@ -1644,6 +2423,30 @@
       "last_seen_record_id": "recvmzPfo5dwzo"
     },
     {
+      "page": "tencent-private-link",
+      "page_url": "tutorials/management/private-endpoint/tencent-private-link",
+      "feishu_token": "Pzu4wpY64iWmO6kBsaYcNPmPnNf",
+      "feishu_aliases": [
+        "Pzu4wpY64iWmO6kBsaYcNPmPnNf",
+        "RRoPdDTl2opVyvxSqRQcwWQXnPi"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmSFVaDAXae"
+    },
+    {
+      "page": "terraform-provider",
+      "page_url": "tutorials/tools/terraform-provider",
+      "feishu_token": "GMnbw5a3kigAudkf5TqcaBJFnkd",
+      "feishu_aliases": [
+        "GMnbw5a3kigAudkf5TqcaBJFnkd",
+        "AyOGdp3LHornaWx2kYbcJtBdnfd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTj0HfHoJ6"
+    },
+    {
       "page": "text-highlighter",
       "page_url": "tutorials/development/search-and-query/text-highlighter",
       "feishu_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
@@ -1698,6 +2501,42 @@
       "anchors": {},
       "activated_in": "47734630943",
       "last_seen_record_id": "reczz28iTfg19q8x"
+    },
+    {
+      "page": "truncate-collection",
+      "page_url": "tutorials/development/collection/truncate-collection",
+      "feishu_token": "K1A9w7ioni59eek5Blqc6e10ndf",
+      "feishu_aliases": [
+        "K1A9w7ioni59eek5Blqc6e10ndf",
+        "GxtqdY99Qo8bbPxaWQmcsXbbnJf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzQpYFQYfT"
+    },
+    {
+      "page": "tune-index-build-level",
+      "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
+      "feishu_token": "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
+      "feishu_aliases": [
+        "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
+        "J9mNda5nvofgZxxC7mScxglUnVf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzL103jRMy"
+    },
+    {
+      "page": "tune-recall-rate",
+      "page_url": "tutorials/development/search-and-query/tune-recall-rate",
+      "feishu_token": "Wb3KwVJBDiQvzikvXNbcUiZonEf",
+      "feishu_aliases": [
+        "Wb3KwVJBDiQvzikvXNbcUiZonEf",
+        "OIxVdMshBo7GPWxTmiQcF52MnIb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmB43uN2IJ6"
     },
     {
       "page": "tutorial-colbert-colpali",
@@ -1808,6 +2647,18 @@
       "last_seen_record_id": "recvmzKwLYC944"
     },
     {
+      "page": "use-collection-from-a-dedicated-cluster-as-data-source",
+      "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
+      "feishu_token": "YVhZw2z0AiuNNnkruztcOAfMnmg",
+      "feishu_aliases": [
+        "YVhZw2z0AiuNNnkruztcOAfMnmg",
+        "HmGadx5hVoQkgcxR7FmcTBAUnZO"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "reczz28WMfBWbUhp"
+    },
+    {
       "page": "use-dense-vector",
       "page_url": "tutorials/development/schema/use-dense-vector",
       "feishu_token": "P7jzwW3PMi1CRvkPt6UcYWsEnNh",
@@ -1830,6 +2681,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmzOHBHEoUv"
+    },
+    {
+      "page": "use-large-topk",
+      "page_url": "tutorials/development/collection/use-large-topk",
+      "feishu_token": "CdhvwcPwdikA7ak3bNTcfjMInde",
+      "feishu_aliases": [
+        "CdhvwcPwdikA7ak3bNTcfjMInde",
+        "VSKidTegqoxlkyxU57oc8JGznBf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmzPGwyhw7J"
     },
     {
       "page": "use-mmap",
@@ -1928,6 +2791,18 @@
       "last_seen_record_id": "recvmzOMcG2WYk"
     },
     {
+      "page": "vector-similarity-dedup",
+      "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
+      "feishu_token": "XWOtw0B8zimLDAkc1AQcwIL0n7R",
+      "feishu_aliases": [
+        "XWOtw0B8zimLDAkc1AQcwIL0n7R",
+        "FgbwdBUFJoZy6VxHGUsc90mSn3f"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtjESaDjMf1"
+    },
+    {
       "page": "view-cluster-metric-charts",
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
       "feishu_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
@@ -1986,6 +2861,222 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB52cv9zDq"
+    },
+    {
+      "page": "zilliz-access-control-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
+      "feishu_token": "VpxzwVC1Di8AdDkONiAcr1OQnlb",
+      "feishu_aliases": [
+        "VpxzwVC1Di8AdDkONiAcr1OQnlb",
+        "ZYSbdJYJkoiUuMxrGsEc0gXwnYe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiDCyMJxE"
+    },
+    {
+      "page": "zilliz-ai-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
+      "feishu_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
+      "feishu_aliases": [
+        "PINDwgtlliTeaqkEQTXcZD7EnGg",
+        "IEJldlDVQoz2EvxLg3ZcKOoUnjc"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiouqJ4BM"
+    },
+    {
+      "page": "zilliz-base-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
+      "feishu_token": "TNVNwyO0iimROGkqr9NcyHotncf",
+      "feishu_aliases": [
+        "TNVNwyO0iimROGkqr9NcyHotncf",
+        "VIJ4dPQTYoZ38kxZ2PRcLWNSnnh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTitoX9bN9"
+    },
+    {
+      "page": "zilliz-cluster-connection-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts",
+      "feishu_token": "VvVZwWPV7iwwRbkbiALc0woXnTc",
+      "feishu_aliases": [
+        "VvVZwWPV7iwwRbkbiALc0woXnTc",
+        "KMhsdW8RAobQ2WxKgbscoOTvnQf"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTixlrt9sa"
+    },
+    {
+      "page": "zilliz-codex-plugin",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin",
+      "feishu_token": "FHenwePlLiVsBJk0iUDcBXinnXc",
+      "feishu_aliases": [
+        "FHenwePlLiVsBJk0iUDcBXinnXc",
+        "IDszdttmroFh7kxdgcGcjKdYnpe"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvtotcCnRZv8"
+    },
+    {
+      "page": "zilliz-gemini-extension",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension",
+      "feishu_token": "ZTvzw9d1QiNqeKk7XumcO01Anpc",
+      "feishu_aliases": [
+        "ZTvzw9d1QiNqeKk7XumcO01Anpc",
+        "PPrpdKtq5osG1pxVy2HclXIanye"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTinaX1j02"
+    },
+    {
+      "page": "zilliz-import-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
+      "feishu_token": "SXbAwOHAui4oIdkCmFycbvoQn4e",
+      "feishu_aliases": [
+        "SXbAwOHAui4oIdkCmFycbvoQn4e",
+        "HGsqdg7IColNRnxqEDlcsAIlnEd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiB97BJhz"
+    },
+    {
+      "page": "zilliz-integrations-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
+      "feishu_token": "NSJBwstfAiU6y0kD4a8cv1r1nDg",
+      "feishu_aliases": [
+        "NSJBwstfAiU6y0kD4a8cv1r1nDg",
+        "FZuHdxQjEoaUztxTEuycDtuonid"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiEQjH1fn"
+    },
+    {
+      "page": "zilliz-migration-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
+      "feishu_token": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
+      "feishu_aliases": [
+        "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
+        "ZKigdbKf7oiw9kx4pKLcfeBCn0g"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiCoLdZqH"
+    },
+    {
+      "page": "zilliz-plugin",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin",
+      "feishu_token": "WbDJwRVmri9N37kMi47cXR4CnUe",
+      "feishu_aliases": [
+        "WbDJwRVmri9N37kMi47cXR4CnUe",
+        "WMkOdyfmYoiN94xT4NycsuITnxh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTilXJtf7l"
+    },
+    {
+      "page": "zilliz-plugin-capabilities",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
+      "feishu_token": "MT6DwKQ7fivrFpkUvZQc8nKNnth",
+      "feishu_aliases": [
+        "MT6DwKQ7fivrFpkUvZQc8nKNnth",
+        "WqAZdQaKkoqg8jxcmTOcMEC0n7g"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiqYwkfmO"
+    },
+    {
+      "page": "zilliz-plugin-examples",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
+      "feishu_token": "Sn1fwkHRSifp4ukJ5bCcDIz8nng",
+      "feishu_aliases": [
+        "Sn1fwkHRSifp4ukJ5bCcDIz8nng",
+        "Go9jdSdNyoMqjVx7erTcdafknvh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTisbtRcpJ"
+    },
+    {
+      "page": "zilliz-plugin-setup",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
+      "feishu_token": "UpSMwDQRyiGrJPkKcUUcxtA4nvh",
+      "feishu_aliases": [
+        "UpSMwDQRyiGrJPkKcUUcxtA4nvh",
+        "PvvodBAaVo47LuxWK0pcBbQNnib"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTipI3ZMcx"
+    },
+    {
+      "page": "zilliz-pricing-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
+      "feishu_token": "PPXWw0tOBisgwbkUqoBchn54npf",
+      "feishu_aliases": [
+        "PPXWw0tOBisgwbkUqoBchn54npf",
+        "GwRXd8z2won2ZZxBmjmcV3Frnsh"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTivWwx4jI"
+    },
+    {
+      "page": "zilliz-resource-planning-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
+      "feishu_token": "OXP7wJcC1iq4JykSPUIc9xLgnud",
+      "feishu_aliases": [
+        "OXP7wJcC1iq4JykSPUIc9xLgnud",
+        "IWMMduqYdoFzVcxeLOdch6Ofnui"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiuIUZXgp"
+    },
+    {
+      "page": "zilliz-schema-design-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
+      "feishu_token": "OfpFwEolFimNyWk3p9ichGDXnOb",
+      "feishu_aliases": [
+        "OfpFwEolFimNyWk3p9ichGDXnOb",
+        "XCn0dMhpbo4nmvx9CEhcmCYpnjd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTiyFoxxWY"
+    },
+    {
+      "page": "zilliz-search-prompts",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
+      "feishu_token": "HDsXwl4KcijEsWkU3C3cBrxSnVb",
+      "feishu_aliases": [
+        "HDsXwl4KcijEsWkU3C3cBrxSnVb",
+        "GbSYd6q3FoQVHwxtXawcblnHnVb"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTizTIjKxr"
+    },
+    {
+      "page": "zilliz-skill",
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-skill",
+      "feishu_token": "ZoE3wx0LKiYLtrklb5Jc2gc8nD5",
+      "feishu_aliases": [
+        "ZoE3wx0LKiYLtrklb5Jc2gc8nD5",
+        "WwAjd72dBoV0VuxH7rnc4YnJnnd"
+      ],
+      "anchors": {},
+      "activated_in": "49498466099",
+      "last_seen_record_id": "recvmTikJWbduR"
     }
   ]
 }

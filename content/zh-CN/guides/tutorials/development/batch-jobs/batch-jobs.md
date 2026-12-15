@@ -9,16 +9,16 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "批量任务让你可以以分布式、离线的方式处理托管在 Zilliz Cloud 上的大规模数据集。具体来说，您可以创建批量任务，完成去重、聚类等任务，或分析您的向量数据。 | Cloud"
 type: origin
-token: KQT0wFr1TiDE72ksEUDcJ1B8nyc
-sidebar_position: 11
+token: zh-batch-jobs
+sidebar_position: 123
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/batch-jobs/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # 批量任务
 
@@ -132,7 +132,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </details>
 
-#### 输出 Volume\{#volume}
+#### 输出 Volume\{#volume-1}
 
 输出 Volume 需要拥有读写权限，以便向输出 Volume 中写入任务结果。Zilliz Cloud 也需要拥有删除临时对象或在任务失败或取消前产生的任务对象的权限。
 
@@ -360,7 +360,5 @@ import Procedures from '@site/src/components/Procedures';
 请使用如下指南，指导您创建符合您业务需求的批量任务，并监控任务进度、管理任务生命周期。
 
 
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

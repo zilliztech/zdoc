@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供多种 Serving 集群部署选项，以满足不同的业务需求。 | Cloud"
 type: origin
-token: BPy2wUkRkiVfDjkdIB7cKiYSnud
-sidebar_position: 1
+token: zh-connect-to-serving-cluster
+sidebar_position: 0
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/connect-to-serving-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

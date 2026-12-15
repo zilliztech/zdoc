@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供了湖检索型资源，允许您按需运行相似性搜索和查询任务。如下图所示，集群在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。 | Cloud"
 type: origin
-token: M4cQwZQ0QiqBy6kzZftc0fQPn1f
-sidebar_position: 3
+token: zh-quick-start-to-lake-search
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/quick-start-to-lake-search/source.md"
 displayed_sidebar: default
 
 ---
@@ -210,7 +211,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -266,10 +267,10 @@ curl --request POST \
 ```python
 from pymilvus.bulk_writer import bulk_import
 
-# The path should be relative to the root 
+# The path should be relative to the root
 # of a zilliz cloud volume or an external storage
-OBJECT_URLS = [[                                                                                                             
-    "https://{bucket}.oss.cn-hangzhou.aliyuncs.com/path/in/external/storage.json"                                           
+OBJECT_URLS = [[
+    "https://{bucket}.oss.cn-hangzhou.aliyuncs.com/path/in/external/storage.json"
 ]]
 ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
 SECRET_KEY = "YOUR_STORAGE_SECRET_KEY"
@@ -308,7 +309,7 @@ curl --request POST \
         "accessKey": "YOUR_STORAGE_ACCESS_KEY",
         "secretKey": "YOUR_STORAGE_SECRET_KEY"
     }'
-    
+
  # job-xxxxxxxxxxxxxxxxxxxxx
 ```
 

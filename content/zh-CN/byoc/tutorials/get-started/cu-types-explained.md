@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，为集群选择合适的类型是一个关键步骤。Query CU 提供了并行数据处理的基础计算资源，不同类型的集群结合了各异的 CPU、内存和存储配置。 | BYOC"
 type: origin
-token: DP6Fw8vkzi7pD7kAMB3cjunYn6g
-sidebar_position: 6
+token: zh-cu-types-explained
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cu-types-explained/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 选择合适的集群类型
 

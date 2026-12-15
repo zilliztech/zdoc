@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "vector-similarity-dedup",
+  "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/vector-similarity-dedup/.baseline.json",
+        "sha256": "7ac5077aa3483f4328e1b7c6bde83eef6d3551bd72658e37cb58b127063fd1e9"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/vector-similarity-dedup/page.yaml",
+        "sha256": "46050cd18c1e7d12c9e0be636e1421fe824b53e6b038f78b7f72061937cb27e1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/vector-similarity-dedup/source.md",
+        "sha256": "c4eba8e99ef828b116a7324b728ede632d6ed897235f6fc5b3b8ed7ad0c78a55"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d9206e42ab7a00bdd8c67cae6eab61daabc076878c3b4b300721e8045e197c30",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
+    "sha256": "ca8b13be8f905a500d723d74125e05a62705915cc275bf136031ddb9d7bffa15"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
+      "sha256": "ca8b13be8f905a500d723d74125e05a62705915cc275bf136031ddb9d7bffa15"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtjESaDjMf1"
+}

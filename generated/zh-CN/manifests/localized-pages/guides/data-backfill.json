@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "data-backfill",
+  "page_url": "tutorials/development/batch-jobs/data-backfill",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-backfill/.baseline.json",
+        "sha256": "77832d1647123f4bb9758ed5d639ffd0ce75348098bc0bb71f6242948a4dfb27"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-backfill/page.yaml",
+        "sha256": "55344b05206d9ea472ec355c7595327f516e27107631e6e523ba29075f825900"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-backfill/source.md",
+        "sha256": "f849e7647fe01d19ad16d9f5553eb220120ec5c72b003d9a75de0e356050228b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "bcbbd7dc51c26af8c3c8f7ff6bc04874ff99f471e76e39651225b9941bbe3c6a",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/batch-jobs/data-backfill.md",
+    "sha256": "91b1d248b136ef72075c1d0fb2c65edfee921352d04300bf0cdc311554de563e"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/batch-jobs/data-backfill.md",
+      "sha256": "91b1d248b136ef72075c1d0fb2c65edfee921352d04300bf0cdc311554de563e"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtopFQFydqH"
+}

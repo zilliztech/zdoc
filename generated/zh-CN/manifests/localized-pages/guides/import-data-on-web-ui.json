@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "import-data-on-web-ui",
+  "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/import-data-on-web-ui/.baseline.json",
+        "sha256": "3b0cbe77858a12540ed575208eef628b73da3455a4c00a5a76ec2b38b1d663dd"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/import-data-on-web-ui/page.yaml",
+        "sha256": "052f022ae10cacb46f0bbc07206b51e0a503610ec0291a5aecf93d967658beb2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/import-data-on-web-ui/source.md",
+        "sha256": "6e97bf0a5b95247c8576b9c26b2279986b8a9b9a6bc44ec7fc85d2521678c350"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4f41f46d67cdee963b84e39774590c27520da81f895bc7724e06474b5c3f4694",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+    "sha256": "3fc5a2f6f75089130fa3e83fb851aa360021c47a95a4378333a361b71b5a3660"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+      "sha256": "3fc5a2f6f75089130fa3e83fb851aa360021c47a95a4378333a361b71b5a3660"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+      "sha256": "dfc6c7793c4db37e17890111378b532b70060478c9ebc49555e1ec0e34691d48"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzKylzS1On"
+}

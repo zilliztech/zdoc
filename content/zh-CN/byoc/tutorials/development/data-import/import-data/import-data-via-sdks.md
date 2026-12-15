@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本节将帮助你了解如何使用 SDK 的 BulkWriter 和 BulkImport API 向 Collection 中导入数据。 | BYOC"
 type: origin
-token: Xv4awWJZpiKoJjkPTlic98Mindc
-sidebar_position: 3
+token: zh-import-data-via-sdks
+sidebar_position: 119
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data-via-sdks/source.md"
 displayed_sidebar: default
 
 ---
@@ -86,7 +87,7 @@ YOUR_BUCKET_NAME = "YOUR_BUCKET_NAME"
 YOUR_REMOTE_PATH = "YOUR_REMOTE_PATH"
 
 client = Minio(
-    endpoint="oss-cn-hangzhou.aliyuncs.com", 
+    endpoint="oss-cn-hangzhou.aliyuncs.com",
     # 腾讯云请使用 "cos.ap-beijing-1.myqcloud.com"
     access_key=YOUR_ACCESS_KEY,
     secret_key=YOUR_SECRET_KEY,
@@ -135,12 +136,12 @@ String BUCKET_NAME = "YOUR_BUCKET_NAME";
 String REMOTE_PATH = "YOUR_REMOTE_PATH";
 
 MinioClient minioClient = MinioClient.builder()
-        .withEndpoint("oss-cn-hangzhou.aliyuncs.com") 
+        .withEndpoint("oss-cn-hangzhou.aliyuncs.com")
         // 腾讯云请使用 "cos.ap-beijing-1.myqcloud.com"
         .credentials(ACCESS_KEY, SECRET_KEY)
         .region('cn-hangzhou') // 腾讯云请使用 ap-xxx
         .build();
-        
+
 Iterable<Result<Item>> results = minioClient.listObjects(
     ListObjectsArgs.builder().bucket(BUCKET_NAME).prefix(REMOTE_PATH).build();
 );
@@ -374,7 +375,7 @@ private static void listImportJobs() {
     String CLOUD_API_ENDPOINT = "https://api.cloud.zilliz.com.cn";
     String CLUSTER_ID = "inxx-xxxxxxxxxxxxxxx";
     String API_KEY = "";
-    
+
     CloudListImportJobsRequest listImportJobsRequest = CloudListImportJobsRequest.builder()
             .apiKey(API_KEY)
             .clusterId(CLUSTER_ID).build();
@@ -400,5 +401,4 @@ public static void main(String[] args) throws Exception {
 
 - [通过 Web 控制台导入](./import-data-on-web-ui)
 
-- [通过 RESTful API 导入](./import-data-via-restful-api) 
-
+- [通过 RESTful API 导入](./import-data-via-restful-api)

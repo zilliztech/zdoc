@@ -9,18 +9,16 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或亚马逊云科技 S3）中某个存储桶。通过 External Volume，Zilliz Cloud 可访问您的数据，您无需将数据复制或迁移到 Zilliz Cloud。 | Cloud"
 type: origin
-token: E9QNwMMUbiVDvtkJQKUcuHR0nxc
-sidebar_position: 2
+token: zh-external-volume
+sidebar_position: 66
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/external-volume/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # External Volume
@@ -45,7 +43,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
 ## 开始之前\{#before-you-start}
 
-创建 External Volume 前，您需要先创建[阿里云对象存储](./integrate-with-alibaba-cloud-oss)或 [Amazon S3](./integrate-with-amazon-s3-cn) 集成。请注意，存储集成必须与您要创建的 External Volume 位于相同的云地域。      
+创建 External Volume 前，您需要先创建[阿里云对象存储](./integrate-with-alibaba-cloud-oss)或 [Amazon S3](./integrate-with-amazon-s3-cn) 集成。请注意，存储集成必须与您要创建的 External Volume 位于相同的云地域。
 
 ## 创建 External Volume\{#create-an-external-volume}
 
@@ -56,16 +54,16 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ```python
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Create an EXTERNAL volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
@@ -75,9 +73,9 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
         storage_integration_id="integ-xxxx",
         path="data/"
     )
-    
+
     print(f"\nVolume {volume_name} created")
-    
+
     # Note: description is not supported by VolumeManager.create_volume as of pymilvus v3.0.2.
     ```
 
@@ -95,19 +93,19 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     String cloudEndpoint = "https://api.cloud.zilliz.com.cn";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
     String regionId = "ali-cn-hangzhou";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     CreateVolumeRequest request = CreateVolumeRequest.builder()
             .projectId(projectId)
             .regionId(regionId)
@@ -116,10 +114,10 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
             .storageIntegrationId("integ-xxxx")
             .path("data/")
             .build();
-    
+
     volumeManager.createVolume(request);
     System.out.printf("%nVolume %s created%n", volumeName);
-    
+
     // Note: description is not supported by CreateVolumeRequest as of milvus-sdk-java-bulkwriter v3.0.10.
     ```
 
@@ -153,12 +151,12 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ```javascript
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
-    
+
     const volumeManager = new VolumeManager({
         cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         regionId: "ali-cn-hangzhou",
@@ -167,9 +165,9 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
         storageIntegrationId: "integ-xxxx",
         path: "data/"
     });
-    
+
     console.log(res.data);
-    
+
     // Note: description is not supported by VolumeCreateReq as of @zilliz/milvus2-sdk-node v3.0.6.
     ```
 
@@ -188,7 +186,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/volumes/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -203,7 +201,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
         "path": "data/",
         "description": "A volume for storing collection data."
     }'
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -264,19 +262,19 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # List volumes
     volume_list = volume_manager.list_volumes(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         current_page=1,
         page_size=10
     )
-    
+
     print("\nlistVolumes results:\n", volume_list.json()["data"])
     ```
 
@@ -290,7 +288,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     ListVolumesRequest request = ListVolumesRequest.builder()
             .projectId("proj-xxxxxxxxxxxxxxxxxxxxxxx")
             .currentPage(1)
@@ -333,13 +331,13 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
         cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.listVolumes({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         currentPage: 1,
         pageSize: 10
     });
-    
+
     console.log(res.data);
     ```
 
@@ -358,7 +356,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes?projectId=proj-xxxxxxxxxxxxxxxxxxxxxxx&currentPage=1&pageSize=10" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -372,7 +370,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ![IQsNwwOfBh5m3rbOA3wcrOTPn5c](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/IQsNwwOfBh5m3rbOA3wcrOTPn5c.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标项目，在左侧导航栏中点击 **Volumes**。
 
@@ -392,21 +390,21 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     ```python
     # Initiate a volume manager
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # View volumes
     volume_list = volume_manager.describe_volume(
             volume_name="external_volume"
     )
-    
+
     print(f"\ndescVolume results: \n", volume_list.json()['data'])
-    
-    # descVolume results: 
-    # 
+
+    # descVolume results:
+    #
     # {
     #    "volumeName": "external_volume",
     #    "type": "EXTERNAL",
@@ -426,29 +424,29 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     // Initiate a volume manager
     import io.milvus.bulkwriter.VolumeManager;
     import io.milvus.bulkwriter.VolumeManagerParam;
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
         .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
         .withApiKey("YOUR_API_KEY")
         .build();
-            
+
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     // View volumes
     import com.google.gson.Gson;
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
-    
+
     DescribeVolumeRequest request = DescribeVolumeRequest.builder()
         .volumeName("descVolume")
         .build();
-        
+
     VolumeInfo volumeInfo = volumeManager.describeVolume(request);
-    
+
     System.out.println("\ndescVolume results: " + new Gson().toJson(volumeInfo));
-    
-    // descVolume results: 
-    // 
+
+    // descVolume results:
+    //
     //{
     //    "volumeName": "volume-22222lentitude",
     //    "type": "EXTERNAL",
@@ -467,12 +465,12 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #    "code": 0,
     #    "data": {
@@ -494,7 +492,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ![PJxwwarRShaHm8bgUGBcGqxwnkc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/PJxwwarRShaHm8bgUGBcGqxwnkc.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标项目，在左侧导航栏中点击 **Volumes**。
 
@@ -518,19 +516,19 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     ```python
     # Initiate a volume manager
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # Delete a volume
     volume_manager.delete_volume(
         volume_name="external_volume"
     )
-    
+
     print(f"\nVolume external_volume deleted")
-    
+
     # Volume external_volume deleted
     ```
 
@@ -542,25 +540,25 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     // Initiate a volume manager
     import io.milvus.bulkwriter.VolumeManager;
     import io.milvus.bulkwriter.VolumeManagerParam;
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
         .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
         .withApiKey("YOUR_API_KEY")
         .build();
-            
+
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     // Delete a volume
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     DeleteVolumeRequest request = DeleteVolumeRequest.builder()
         .volumeName("external_volume")
         .build();
-    
+
     volumeManager.deleteVolume(request);
-    
+
     System.out.printf("\nVolume %s deleted%n", "external_volume");
-    
+
     // Volume external_volume deleted
     ```
 
@@ -572,12 +570,12 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="external_volume"
-    
+
     curl --request DELETE \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -646,4 +644,3 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 | **运行中** | Volume 处于正常运行状态，可正常使用。 |
 | **已冻结** | 由于逾期账单，组织已被冻结。该 Volume 无法用于新的操作。请先完成[支付](./view-invoice)后再继续使用 Volume。 |
 | **错误** | 存储集成校验失败。请检查配置后重试。 |
-

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cu-types-explained",
+  "page_url": "tutorials/get-started/cu-types-explained",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cu-types-explained/.baseline.json",
+        "sha256": "27d86b1f816a004bf63356985e3fc8f31fc6008cc7db2319b7e258ff1eb1f8a2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cu-types-explained/page.yaml",
+        "sha256": "b0bcf7bce5de7ff3f5c18c13a5aa4ba09f5686a2306fd0bf393318b3fa1ec5af"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cu-types-explained/source.md",
+        "sha256": "db8d79edc463076abb3e262fecf1529ac73b3c32765162e8229c2dbf1b999db1"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "560ab34a09799f04ecb59166d7310d2277d51056472a956f96dffc4396ec563d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/cu-types-explained.md",
+    "sha256": "777a5d0a262d937682dddc9d87232cb61433f05e3ca4c529c5573db842250f08"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/cu-types-explained.md",
+      "sha256": "777a5d0a262d937682dddc9d87232cb61433f05e3ca4c529c5573db842250f08"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/cu-types-explained.md",
+      "sha256": "f546817fb5095193511476b7f6adb11c8473c798a9408c26a6807167deb40430"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzwEzqBHA3"
+}

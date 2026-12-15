@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "最后更新时间：2025 年 10 月 13 日 | Cloud"
 type: origin
-token: EZ2jwCJD7iazqKkmSGRcBfjWnCh
-sidebar_position: 8
+token: zh-feature-availability
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/feature-availability/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 功能支持情况
 
@@ -127,4 +127,3 @@ Zilliz Cloud 文档中，每个功能会以标签形式标注其当前支持阶�
 ### 已停用\{#deprecated}
 
 - Pipelines
-

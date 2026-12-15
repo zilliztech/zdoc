@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Serving Cluster 同时集成了计算和存储能力，用于实时生产服务。在通过 Extract-Transform-Load（ETL）流水线清洗数据之后，您可以将数据导入 Serving Cluster。 | Cloud"
 type: origin
-token: TwqiwuXRli0B1nk43AJcxjewnUc
-sidebar_position: 2
+token: zh-quick-start
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/quick-start/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -38,15 +38,15 @@ Serving Cluster 同时集成了计算和存储能力，用于实时生产服务�
 from pymilvus import MilvusClient, DataType
 
 SERVING_CLUSTER_ENDPOINT = "https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
-TOKEN = "YOUR_CLUSTER_TOKEN" 
+TOKEN = "YOUR_CLUSTER_TOKEN"
 # A valid token could be either
-# - An API key, or 
+# - An API key, or
 # - A colon-joined cluster username and password, as in `user:pass`
 
 # 1. Set up a Milvus client
 client = MilvusClient(
     uri=SERVING_CLUSTER_ENDPOINT,
-    token=TOKEN 
+    token=TOKEN
 )
 ```
 
@@ -59,7 +59,7 @@ export CLOUD_PLATFORM_ENDPOINT="https://api.cloud.zilliz.com.cn"
 export SERVING_CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
 export TOKEN="YOUR_CLUSTER_TOKEN"
 # A valid token could be either
-# - An API key, or 
+# - An API key, or
 # - A colon-joined cluster username and password, as in `user:pass`
 ```
 
@@ -223,7 +223,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -311,7 +311,7 @@ curl --request POST \
 ```python
 from pymilvus.bulk_writer import bulk_import
 
-# The path should be relative to the root 
+# The path should be relative to the root
 # of a zilliz cloud volume or an external storage
 STORAGE_PATH = "oss://{bucket_name}/your/data/in/storage/"
 ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
@@ -351,7 +351,7 @@ curl --request POST \
         "accessKey": "YOUR_STORAGE_ACCESS_KEY",
         "secretKey": "YOUR_STORAGE_SECRET_KEY"
     }'
-    
+
  # job-xxxxxxxxxxxxxxxxxxxxx
 ```
 
@@ -462,4 +462,3 @@ curl --request POST \
 </Tabs>
 
 随后，您可以进一步探索数据并找出最有价值的数据子集。然后，您可以连接到 Serving Cluster，将这些数据导入其中，并用于生产环境服务。
-

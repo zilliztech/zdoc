@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "manage-collections-console",
+  "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-collections-console/.baseline.json",
+        "sha256": "9f81f9446f0053a7ba47cdb7c85bc9f1efa504ecabbe29b21e408ebb7ee9a2b7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-collections-console/page.yaml",
+        "sha256": "37b56048e91129a794f84f5465a1dfc137df8bb753cb85c057b347d18ea0baf3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-collections-console/source.md",
+        "sha256": "8d04d4268a4f81620c07a034e057942321b9fed77209b33e2b5863fce8a29b0f"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "cb2197cc0b4587566b7b5c87a995d975321cc9271301e4c161e3a58699ee1e3c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
+    "sha256": "1d667e62895e1efd9559da1e679e5333ed6f7cd4b4848313e8ca730980ff19b9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
+      "sha256": "1d667e62895e1efd9559da1e679e5333ed6f7cd4b4848313e8ca730980ff19b9"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md",
+      "sha256": "058a54cf028f90199a598bf270361b6965fb073a443f8e1b681a017d8c9dba17"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzPSql1Nav"
+}

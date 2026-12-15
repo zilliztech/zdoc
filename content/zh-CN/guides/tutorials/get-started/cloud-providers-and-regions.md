@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服务商和区域。 | Cloud"
 type: origin
-token: BErdww1kOirndzkHrKoc2ibynlb
-sidebar_position: 7
+token: zh-cloud-providers-and-regions
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cloud-providers-and-regions/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 云服务提供商和地域
 
@@ -75,4 +75,3 @@ Zilliz Cloud 支持阿里云、腾讯云、亚马逊云科技上的多个云服�
 ## 云地域的功能支持情况\{#feature-support-by-cloud-region}
 
 <CloudFeatures matrix="features" />
-

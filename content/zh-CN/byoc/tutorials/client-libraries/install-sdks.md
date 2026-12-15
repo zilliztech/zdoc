@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何安装 Milvus SDK，以连接到 Zilliz Cloud 集群。 | BYOC"
 type: origin
-token: Jo4bwNi6zi4zlHkN2bWcewFYnDc
-sidebar_position: 1
+token: zh-install-sdks
+sidebar_position: 0
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/install-sdks/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # 安装 SDK
 
@@ -195,4 +194,3 @@ conan install --requires="milvus-sdk-cpp/3.0.4@milvus/dev" --build=never
 [dependencies]
 milvus-sdk-rust = "3.0.3"
 ```
-

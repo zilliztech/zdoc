@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "aliyun-marketplace",
+  "page_url": "tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/aliyun-marketplace/page.yaml",
+        "sha256": "47de214c4f55dd3d174863ab01aec9e4052115ceb3873912d2d29b22ecb8bf05"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/aliyun-marketplace/source.md",
+        "sha256": "ec5370faa68788194dabf4142ef54e4f68ddde6e47a35cf759c21b339080a4f4"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "dd97be1b019f21a5a31795f522e9177ed8ce4728be8f302fa7bee6cff2dc70d8",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
+    "sha256": "8118a116839da2a6cb2296e87de4d0f77f0775e8d83d3d2cf389e74b5fbd9d42"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
+      "sha256": "8118a116839da2a6cb2296e87de4d0f77f0775e8d83d3d2cf389e74b5fbd9d42"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
+      "sha256": "e762803beb69e1f7216af4fa012073ff9efb59e3ba6c1a879896268bc3e4e166"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmSFY1DYkAb"
+}

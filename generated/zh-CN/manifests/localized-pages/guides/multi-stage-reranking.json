@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "multi-stage-reranking",
+  "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/.baseline.json",
+        "sha256": "f6df0a06c9d7e0e38aca0a21811acc81f9972cc13a0052b680266d71c4c3e0ac"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/page.yaml",
+        "sha256": "4bc710c0ceabdfad21728c2f5fe81a514081bd31ecbaff34542b25e116d87289"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/source.md",
+        "sha256": "23e32246350c9cf40de7123d9ef47afc6a6829332276ab35d8c0d7b1e8f45743"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "b2d3122b8239ce679e401c6eff8e016fd2803985f6b6ee638357123d94ca5cd0",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
+    "sha256": "e33edd58016a1477456003c3327c4193ef27f29f2cae89132f439de6802d0aad"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "e33edd58016a1477456003c3327c4193ef27f29f2cae89132f439de6802d0aad"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "2b035d50578a8833f28f04cbcab79abdb780a2b13eb87f0f84abc4b33fce2f1e"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "reczz28gXBuNvGcD"
+}

@@ -95,7 +95,7 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 1 个 Collection 中最多可以添加 64 个字段。
 
 ### 我可以修改 Collection 的 Shard 数量吗？\{#can-i-modify-the-number-of-shards-in-a-collection}
- 可以。若需修改 Shard 数量，请使用[复制 Collection](./manage-collections-console#create-collection)功能：
+ 可以。若需修改 Shard 数量，请使用[复制 Collection](./manage-collections-console)功能：
 
 1. 进入目标 Collection 的**详情**页面。
 

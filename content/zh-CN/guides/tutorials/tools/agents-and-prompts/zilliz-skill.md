@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Skills 是面向 Claude Code 的可复用技能模块，为使用 Zilliz Cloud 提供专门能力。 | Cloud"
 type: origin
-token: ZoE3wx0LKiYLtrklb5Jc2gc8nD5
+token: zh-zilliz-skill
 sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-skill/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Skill
 
@@ -70,4 +68,3 @@ Skills 通过合适的自然语言提示词调用，例如：
 - [Claude Code 插件](./zilliz-plugin)
 
 - [GitHub Repository](https://github.com/zilliztech/zilliz-skill)
-

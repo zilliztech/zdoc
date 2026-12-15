@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
-token: LyeJwGXy5iRZaxk1R8rcmjS4n1g
-sidebar_position: 8
+token: zh-zilliz-migration-prompts
+sidebar_position: 17
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-migration-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 迁移
 
@@ -80,136 +78,136 @@ import Admonition from '@theme/Admonition';
 
   ## 示例代码
   ### 通过 backup tool 从 Milvus 迁移
-  Step 1: 安装 backup tool                                                                                                                                                                           
-  ```                                                                                                                                                                                                         
-  # Download the latest release                                                                                                                                                                             
+  Step 1: 安装 backup tool
+  ```
+  # Download the latest release
   wget https://github.com/zilliztech/milvus-backup/releases/latest/download/milvus-backup_Linux_x86_64.tar.gz
-  tar -xzf milvus-backup_Linux_x86_64.tar.gz                                                                                                                                                                
-  chmod +x milvus-backup   
-  ```                                                                                                                                                                                                                                                                                                                                                                                         
-  Step 2: 配置源 Milvus (backup.yaml)                                                                                                                                                             
-  ```                
+  tar -xzf milvus-backup_Linux_x86_64.tar.gz
+  chmod +x milvus-backup
+  ```
+  Step 2: 配置源 Milvus (backup.yaml)
+  ```
   # backup.yaml
   milvus:
-    address: localhost                                                                                                                                                                                      
-    port: 19530                                                                                                                                                                                             
-    authorizationEnabled: false                                                                                                                                                                             
-    # If auth is enabled:                                                                                                                                                                                   
-    # user: root                                                                                                                                                                                            
+    address: localhost
+    port: 19530
+    authorizationEnabled: false
+    # If auth is enabled:
+    # user: root
     # password: Milvus
 
-  minio:          
-    address: localhost                                                                                                                                                                                      
-    port: 9000    
+  minio:
+    address: localhost
+    port: 9000
     useSSL: false
     bucketName: milvus-bucket
     rootPath: ""
-    useIAM: false                                                                                                                                                                                           
-    accessKeyID: minioadmin                                                                                                                                                                                 
-    secretAccessKey: minioadmin                                                                                                                                                                             
+    useIAM: false
+    accessKeyID: minioadmin
+    secretAccessKey: minioadmin
 
-  backup:         
+  backup:
     maxSegmentGroupSize: 2G
-    backupBucketName: milvus-bucket                                                                                                                                                                         
-    backupRootPath: backup                                                                                                                                                                                  
-  ```                                                                                                                                                                                                          
-  Step 3: 从源 Milvus 创建 backup                                                                                                                                                                  
-  ```                
+    backupBucketName: milvus-bucket
+    backupRootPath: backup
+  ```
+  Step 3: 从源 Milvus 创建 backup
+  ```
   # Backup a specific collection
-  ./milvus-backup create \                                                                                                                                                                                  
-    --name my_backup \                                                                                                                                                                                      
-    --collection my_collection \                                                                                                                                                                            
-    --config backup.yaml                                                                                                                                                                                    
+  ./milvus-backup create \
+    --name my_backup \
+    --collection my_collection \
+    --config backup.yaml
 
-  # Backup all collections                                                                                                                                                                                  
+  # Backup all collections
   ./milvus-backup create \
     --name full_backup \
     --config backup.yaml
 
-  # List backups                                                                                                                                                                                            
+  # List backups
   ./milvus-backup list --config backup.yaml
-  ```                                                                                                                                                                                                          
+  ```
   Step 4: 将 backup files 复制到 Zilliz Cloud 可访问的 storage
   ```
   # Copy backup from source MinIO/S3 to your S3 bucket
-  aws s3 sync \                                                                                                                                                                                             
+  aws s3 sync \
     s3://milvus-bucket/backup/my_backup/ \
-    s3://my-migration-bucket/backup/my_backup/                                                                                                                                                              
-  ```                                                                                                                                                                                                          
-  Step 5: 配置目标 Zilliz Cloud (restore.yaml)                                                                                                                                                      
-  ```                                                                                                                                                                                                          
-  # restore.yaml  
+    s3://my-migration-bucket/backup/my_backup/
+  ```
+  Step 5: 配置目标 Zilliz Cloud (restore.yaml)
+  ```
+  # restore.yaml
   milvus:
     address: YOUR_ZILLIZ_CLOUD_ENDPOINT  # e.g., in01-xxx.ali-cn-hangzhou.vectordb.zilliz.com.cn
-    port: 19530                                                                                                                                                                                             
+    port: 19530
     authorizationEnabled: true
-    user: db_admin                                                                                                                                                                                          
+    user: db_admin
     password: YOUR_PASSWORD
-    # Or use token:                                                                                                                                                                                         
+    # Or use token:
     # token: YOUR_API_KEY
 
   minio:
-    address: s3.us-west-2.amazonaws.com                                                                                                                                                                     
-    port: 443     
+    address: s3.us-west-2.amazonaws.com
+    port: 443
     useSSL: true
-    bucketName: my-migration-bucket                                                                                                                                                                         
+    bucketName: my-migration-bucket
     rootPath: ""
-    useIAM: false                                                                                                                                                                                           
+    useIAM: false
     accessKeyID: YOUR_ACCESS_KEY
     secretAccessKey: YOUR_SECRET_KEY
 
   backup:
     maxSegmentGroupSize: 2G
     backupBucketName: my-migration-bucket
-    backupRootPath: backup                                                                                                                                                                                  
-  ``` 
-  Step 6: 恢复到 Zilliz Cloud                                                                                                                                                                           
-  ```                
-  # Restore specific collection                                                                                                                                                                             
+    backupRootPath: backup
+  ```
+  Step 6: 恢复到 Zilliz Cloud
+  ```
+  # Restore specific collection
   ./milvus-backup restore \
-    --name my_backup \                                                                                                                                                                                      
+    --name my_backup \
     --collection my_collection \
-    --config restore.yaml                                                                                                                                                                                   
+    --config restore.yaml
 
   # Restore with a new collection name
   ./milvus-backup restore \
-    --name my_backup \                                                                                                                                                                                      
+    --name my_backup \
     --collection my_collection \
-    --suffix "_migrated" \                                                                                                                                                                                  
+    --suffix "_migrated" \
     --config restore.yaml
 
   # Restore all collections from backup
-  ./milvus-backup restore \                                                                                                                                                                                 
+  ./milvus-backup restore \
     --name full_backup \
     --config restore.yaml
   ```
-  Step 7: 在 Python 中验证                                                                                                                                                                                
-  ``` 
-  from pymilvus import MilvusClient                                                                                                                                                                         
+  Step 7: 在 Python 中验证
+  ```
+  from pymilvus import MilvusClient
 
   client = MilvusClient(
-      uri="https://YOUR_ZILLIZ_CLOUD_ENDPOINT",                                                                                                                                                             
+      uri="https://YOUR_ZILLIZ_CLOUD_ENDPOINT",
       token="YOUR_ZILLIZ_CLOUD_TOKEN",
   )
 
   # Verify collection exists
-  collections = client.list_collections()                                                                                                                                                                   
-  print(f"Collections: {collections}")                                                                                                                                                                      
+  collections = client.list_collections()
+  print(f"Collections: {collections}")
 
-  # Verify row count                                                                                                                                                                                        
+  # Verify row count
   stats = client.get_collection_stats("my_collection")
-  print(f"Entities: {stats}")                                                                                                                                                                               
+  print(f"Entities: {stats}")
 
-  # Verify with a test search                                                                                                                                                                               
+  # Verify with a test search
   res = client.search(
-      collection_name="my_collection",                                                                                                                                                                      
+      collection_name="my_collection",
       data=[[0.1] * 768],
-      anns_field="dense_vector",                                                                                                                                                                            
-      limit=5,                                                                                                                                                                                              
-      output_fields=["text"],                                                                                                                                                                               
-  )                                                                                                                                                                                                         
-  print(res)                                                                                                                                                                                                
-  ```                
+      anns_field="dense_vector",
+      limit=5,
+      output_fields=["text"],
+  )
+  print(res)
+  ```
 
   ## AI 应应用的源系统特定指导
 

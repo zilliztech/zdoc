@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "湖检索使您能够在无需持续运行计算资源的情况下，对存储在外部存储中的数据或已导入 Zilliz Cloud 的数据进行搜索。您可以基于 External Volume 或导入的文件创建 Collection，通过项目数据面 Endpoint 构建索引并 Refresh 元数据，并仅在需要执行 Search 或 Query 工作负载时启动湖检索型集群。 | BYOC"
 type: origin
-token: XweAwx0lriFJXhkMyb1c40v9nNh
-sidebar_position: 4
+token: zh-quick-start-to-external-data-lake-search
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/quick-start-to-external-data-lake-search/source.md"
 displayed_sidebar: default
 
 ---
@@ -453,7 +454,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="main_category", 
+    field_name="main_category",
     index_type="AUTOINDEX"
 )
 

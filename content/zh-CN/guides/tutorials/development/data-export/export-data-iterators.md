@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持您将您的数据完整导出。本文将使用 Iterator 接口演示如何从 Zilliz Cloud Collection 中导出数据。 | Cloud"
 type: origin
-token: Dv5dwe19oimjQ8kuGCxctHO8nBb
-sidebar_position: 1
+token: zh-export-data-iterators
+sidebar_position: 122
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/export-data-iterators/source.md"
 displayed_sidebar: default
 
 ---
@@ -61,7 +62,7 @@ TOKEN = "YOUR_CLUSTER_TOKEN"
 # 1. Set up a Milvus client
 client = MilvusClient(
     uri=CLUSTER_ENDPOINT,
-    token=TOKEN 
+    token=TOKEN
 )
 
 # 2. Create a collection
@@ -109,7 +110,7 @@ client.createCollection(createCollectionParam);
 <TabItem value='python'>
 
 ```python
-# 3. Insert randomly generated vectors 
+# 3. Insert randomly generated vectors
 colors = ["green", "blue", "yellow", "red", "black", "white", "purple", "pink", "orange", "brown", "grey"]
 data = []
 
@@ -257,13 +258,13 @@ while True:
     if not result:
         iterator.close()
         break
-    
-    # Read existing records and append the returns    
+
+    # Read existing records and append the returns
     with open('results.json', 'r') as fp:
         results = json.loads(fp.read())
         results += result
-    
-    # Save the result set    
+
+    # Save the result set
     with open('results.json', 'w') as fp:
         fp.write(json.dumps(results))
 ```
@@ -336,7 +337,7 @@ while (true) {
     try {
         Files.write(
             Path.of("results.json"),
-            JSON.toJSONString(jsonObject).getBytes(), 
+            JSON.toJSONString(jsonObject).getBytes(),
             StandardOpenOption.WRITE
         );
     } catch (IOException e) {
@@ -347,4 +348,3 @@ while (true) {
 
 </TabItem>
 </Tabs>
-

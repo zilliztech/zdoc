@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "register-with-zilliz-cloud",
+  "page_url": "tutorials/get-started/register-with-zilliz-cloud",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/.baseline.json",
+        "sha256": "4d5d2082d59500d2b1fffa4a5d91f3e1ae299ce69cfa4049492ac22dd6366c7b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/page.yaml",
+        "sha256": "e151c6582eedfe6dfbdfd5b09b0efdf1c19ec3004ff22857de0fb9b4d3ac403a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/source.md",
+        "sha256": "addd63e7ac60fe64d003623a7f844ac417465e219f4600ddc18c19b684dd6b71"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "3e382b589a03fc5b889c98a7f23a617f976338f2f65dc75515b2f23d4f0a7192",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/register-with-zilliz-cloud.md",
+    "sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/register-with-zilliz-cloud.md",
+      "sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
+      "sha256": "3296b9402c62cbf05499f2fb77902716ced19b44cee45b6d3eaf96b4837c3e16"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzwlAZsDFb"
+}

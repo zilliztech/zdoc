@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "managed-volume",
+  "page_url": "tutorials/development/volume/managed-volume",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/managed-volume/.baseline.json",
+        "sha256": "3ea767754bfe96d7f382aab550b570aa559a229187e03ba5e699612e808c81b3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/managed-volume/page.yaml",
+        "sha256": "4678f186fa76b7c925bbd350c57c3f83f43d15f89c3663ddf37e798723039289"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/managed-volume/source.md",
+        "sha256": "c0d5b99fe897f680c9f8cfa73b991b9a589bbf3a8a602148e2826c499644f394"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "2c0b8b15ae21f260a822f2c180a2a4ab040bddb708fd6c549c65e9000cfbc0ca",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/volume/managed-volume.md",
+    "sha256": "b3de714743183f09cd1fabb42f9dd109a406417708d3809a57158d58db9e929f"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/volume/managed-volume.md",
+      "sha256": "b3de714743183f09cd1fabb42f9dd109a406417708d3809a57158d58db9e929f"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzPmTCj41s"
+}

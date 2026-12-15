@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "向量近似去重识别数据集中高度近似的向量数据，并将它们组织成一个语义重复组。您可以使用向量近似去重任务来减少诸如重述文本、稍作修改的图片或者多个版本的相似内容等冗余数据。 | Cloud"
 type: origin
-token: XWOtw0B8zimLDAkc1AQcwIL0n7R
-sidebar_position: 2
+token: zh-vector-similarity-dedup
+sidebar_position: 125
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/vector-similarity-dedup/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 向量近似去重
@@ -237,7 +236,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com.cn/v2/jobs/dedup/vector" \
         --header "Authorization: Bearer ${API_KEY}" \

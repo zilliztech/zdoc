@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "面向 Claude Code 的 Zilliz Cloud 插件是一个自然语言接口，可将 Zilliz Cloud 操作直接带入你的 IDE。无需记忆 CLI 命令或切换到 Web 控制台，只需用日常语言描述你想要的操作，插件会负责处理。 | BYOC"
 type: origin
-token: WbDJwRVmri9N37kMi47cXR4CnUe
+token: zh-zilliz-plugin
 sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-plugin/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Claude Code 插件
 
@@ -95,7 +95,5 @@ Plugin: 使用过滤条件执行向量搜索
 1. 首次操作
 
 ## 后续步骤\{#next-steps}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

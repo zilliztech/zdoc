@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
-token: VpxzwVC1Di8AdDkONiAcr1OQnlb
-sidebar_position: 9
+token: zh-zilliz-access-control-prompts
+sidebar_position: 18
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-access-control-prompts/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 访问控制
 

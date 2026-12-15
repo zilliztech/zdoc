@@ -251,7 +251,7 @@ curl --request POST \
 
 - 升级后不支持降级至较早的 Milvus 版本。
 
-- 升级前，请检查 SDK 版本并按需更新。详情请参见[安装 SDK](./install-sdks#sdk-compatibility)。
+- 升级前，请检查 SDK 版本并按需更新。详情请参见[安装 SDK](./install-sdks)。
 
 </Admonition>
 

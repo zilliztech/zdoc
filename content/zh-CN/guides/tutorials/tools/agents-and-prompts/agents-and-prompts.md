@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 智能体与提示词生态提供由 AI 驱动的工具，帮助开发者通过自然语言和智能辅助更高效地使用 Zilliz Cloud 进行构建。 | Cloud"
 type: origin
-token: YtUYwMN6diDi9mkOK18cdrTUn1e
-sidebar_position: 1
+token: zh-agents-and-prompts
+sidebar_position: 0
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/agents-and-prompts/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # 智能体与提示词
 
@@ -152,7 +152,5 @@ Model Context Protocol 服务器，使任何 AI 智能体都能通过标准化�
 1. **任意 IDE 用户**：将 AI Prompts 添加到你的项目
 
 ## 更多内容\{#whats-more}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "database-concept",
+  "page_url": "tutorials/development/database/database-concept",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/database-concept/.baseline.json",
+        "sha256": "a8068a03ac1e322cde0b14c31ebe9b0a32725bdd84087dd77e2ae672925566bb"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/database-concept/page.yaml",
+        "sha256": "8e4b45848a27eaf1531a841084e919dc9c600ad504731215015e85bc07dc27a2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/database-concept/source.md",
+        "sha256": "f7c4c2b47f809a425bcdb805decb74f4904ac327f7999d2dc6c5d22621762025"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "df1988021b2d7902e2bec1bfab3c8205262a7966eb7718a30f0a159c5f5fce93",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/database/database-concept.md",
+    "sha256": "12105d17777beb304d7ced33e191196d9a95d38e0601a9f84ef1a5fbce532cfb"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/database/database-concept.md",
+      "sha256": "12105d17777beb304d7ced33e191196d9a95d38e0601a9f84ef1a5fbce532cfb"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/database/database-concept.md",
+      "sha256": "809257c730e0990fafd0eebcf5b7aea45c77ed433297621bf388f3d77189b690"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzQx6snNp0"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cli-and-agent-integration-guide",
+  "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cli-and-agent-integration-guide/.baseline.json",
+        "sha256": "49b568718024c8ce3a904232da5f8787b476a66013f446b6fb66a908752cdc1f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cli-and-agent-integration-guide/page.yaml",
+        "sha256": "54fb85129b3d1e4c9f728b2647cf4ad1a92491f493e6f8f136886480b1bcffb0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cli-and-agent-integration-guide/source.md",
+        "sha256": "af6bfd76dd96efa138b55341eb3958c585375cbc7b525d6beb91e1563e46c39b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "cb2924a9ad80a931a9cf62254663f1c843a233ef49035fb25786163b49ac664d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+    "sha256": "2fc8707096f29644822277b43407ce63eaa1ca0abbe064935a0c47e67ce4316b"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+      "sha256": "2fc8707096f29644822277b43407ce63eaa1ca0abbe064935a0c47e67ce4316b"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+      "sha256": "f48f4fbf0df158fe979c7489f639c9e9db19915d61d6a53172e1424f9a330403"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzwsu4DTeB"
+}

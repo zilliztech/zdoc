@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-plugin-setup",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin-setup/.baseline.json",
+        "sha256": "6940de86820150a7cbceffecf06139083c7c83b328f5ba724e45ed72a2734257"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin-setup/page.yaml",
+        "sha256": "cacc70d704a660c8318ef6858668916a7be08758436eff6799b496d6b8458414"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin-setup/source.md",
+        "sha256": "3a5f404152138a6594724123005b8eb1af2939f31d695eddc01d58f4d3d213fb"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8e17721c11682f8659e5e773a7e3cf991bef5975c6e2e57b106eb0f5d6d0bccb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+    "sha256": "69742890c363ebe915e3826a3377196032729c719854efa846f5135f3c021c69"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+      "sha256": "69742890c363ebe915e3826a3377196032729c719854efa846f5135f3c021c69"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+      "sha256": "7ca0e063e7dc16738dee096cffdc71a0af9da223b4c17294be8fdec4fdaf278b"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTipI3ZMcx"
+}

@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何通过 Zilliz Cloud Web 控制台将数据导入现有 Collection 中。 | Cloud"
 type: origin
-token: BXBvwZh9Yiis0Vk8LcdcjZSPnQd
-sidebar_position: 1
+token: zh-import-data-on-web-ui
+sidebar_position: 117
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data-on-web-ui/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 通过 Web 控制台导入
@@ -56,7 +54,7 @@ Zilliz Cloud 支持上传本地 JSON 或 Parquet 文件。如果您的数据格�
 
 <Supademo id="cme9uc5b54igsh3pyto6qzsep" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 Collection 的详情页面，点击 **导入数据**。
 
@@ -98,7 +96,7 @@ Zilliz Cloud 允许您将数据从任意对象存储导入到任意 Zilliz Cloud
 
 <Supademo id="cme9ujdvy023mz40hswufsrd8" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 Collection 的详情页面，点击 **导入数据**。
 
@@ -120,7 +118,7 @@ Zilliz Cloud 允许您将数据从任意对象存储导入到任意 Zilliz Cloud
 
 <Supademo id="cmimi9sf2gidjb7b4q3lph3k8" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标 Collection 的详情页面，切换至 **数据** 页签。
 
@@ -165,4 +163,3 @@ Zilliz Cloud 允许您将数据从任意对象存储导入到任意 Zilliz Cloud
 - [通过 RESTful API 导入](./import-data-via-restful-api)
 
 - [通过 SDK 导入](./import-data-via-sdks)
-

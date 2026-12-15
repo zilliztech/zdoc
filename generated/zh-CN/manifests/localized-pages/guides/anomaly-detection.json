@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "anomaly-detection",
+  "page_url": "tutorials/development/batch-jobs/anomaly-detection",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/anomaly-detection/.baseline.json",
+        "sha256": "0ccd65d4f10a8892dd5e0b83d7b4e36db5d8ba2cfd530270dc4ab23743adec7e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/anomaly-detection/page.yaml",
+        "sha256": "137f0fae9063c7b1ec1b3416b037f24bb0c0b527706dab85c6623845c7a48b17"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/anomaly-detection/source.md",
+        "sha256": "14be8bf4c0c89b2d925fda5c0e639be6dee00ff805f7d8f6a0762d29b61c53a4"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "59089a4ec115fb01b8aad510bfbc1cf2e9b1fe98b1328cc1f8bc13e3dac89498",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/batch-jobs/anomaly-detection.md",
+    "sha256": "c11dc9e6231c95676c3425912e41d25f2ec092f730a2a287044600e0a2b737c9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/batch-jobs/anomaly-detection.md",
+      "sha256": "c11dc9e6231c95676c3425912e41d25f2ec092f730a2a287044600e0a2b737c9"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvtjEVpCHXZc"
+}

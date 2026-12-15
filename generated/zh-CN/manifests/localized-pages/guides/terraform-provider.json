@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "terraform-provider",
+  "page_url": "tutorials/tools/terraform-provider",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/terraform-provider/.baseline.json",
+        "sha256": "0201aba73770465b4a5b9b903effbbdce24c47e331d85e89f5f1fa23811fcede"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/terraform-provider/page.yaml",
+        "sha256": "13a75c8c0013c23581a07882447e44cb68f071bf4222046298a2f3dbc81604d8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/terraform-provider/source.md",
+        "sha256": "8facc1ecd390450c815d4073c52f4034b6787a9a68c202b1b81e6e243595ada2"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "39b081cf9a91acc4ac6bde8eb30ab7bcd08ba772bab9d7d9dd283d2c2a1c85b8",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/terraform-provider.md",
+    "sha256": "7d84eeeabc498347e0715b69a9d7e22b442cefc64b100b3df8c475c3bf3df28d"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/terraform-provider.md",
+      "sha256": "7d84eeeabc498347e0715b69a9d7e22b442cefc64b100b3df8c475c3bf3df28d"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/terraform-provider.md",
+      "sha256": "623920de3a0e8cdc3658ca5272ced7885369923652a41b106a6cf48fbaa99309"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTj0HfHoJ6"
+}

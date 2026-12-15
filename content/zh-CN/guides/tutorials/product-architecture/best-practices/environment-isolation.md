@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在企业级应用开发和部署过程中，合理的环境隔离与访问控制至关重要。Zilliz Cloud 通过组织、项目、集群的层级结构，提供灵活的环境隔离方案。本文将帮助您根据运营、安全和财务需求选择最合适的隔离策略。 | Cloud"
 type: origin
-token: Mn3vwEyK0iFAQrkEKMFcklRInBg
-sidebar_position: 2
+token: zh-environment-isolation
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/environment-isolation/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 环境隔离
 
@@ -86,15 +84,15 @@ import Admonition from '@theme/Admonition';
 
 您可以参考以下决策流程：
 
-1. 是否需要独立账单或发票？ 
+1. 是否需要独立账单或发票？
 
     → 是：选择**组织级别隔离**
 
-1. 是否需要按环境实施 RBAC？ 
+1. 是否需要按环境实施 RBAC？
 
     → 是：选择**项目级别隔离**
 
-1. 上述两者都不需要？ 
+1. 上述两者都不需要？
 
     → 选择**集群级别隔离**，以简化管理
 

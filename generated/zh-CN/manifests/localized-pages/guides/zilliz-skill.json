@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "zilliz-skill",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-skill",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-skill/.baseline.json",
+        "sha256": "fd73f09b56eaeb81d1a8ed0e6e8e2d371e5b6959bb632acca05018859608bdd1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-skill/page.yaml",
+        "sha256": "553ee1468b5e5a723783a2460ab1a1773a42bf214cb02f5472df50581e64d96b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/zilliz-skill/source.md",
+        "sha256": "b8e8a3b73517cdc3cede88e11c476adfa6aa718ca7cf5fa57e2384099f4e8e2c"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "7a28bb08a49b325965dddee26d6ff931094bfa155948ef54b1551e5661342fe0",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+    "sha256": "97511a5fe7f18cdb05870c92679ec3715e773e16fec9b610d536a51cf22aad6c"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+      "sha256": "97511a5fe7f18cdb05870c92679ec3715e773e16fec9b610d536a51cf22aad6c"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+      "sha256": "7665e3946d7e9765bdcd5e279867b469b810d2c55ba2f0d54db2d7227a602e6d"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTikJWbduR"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "tune-index-build-level",
+  "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/.baseline.json",
+        "sha256": "90140d5281383f4ec680b27f17e7992111daa797c8e18458ac4c5b4399d07bc7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/page.yaml",
+        "sha256": "72ba634b9e9fbf750a5c26dd39687ee3813889290d8b3d7c2bf3a48538ca9871"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/source.md",
+        "sha256": "a2195a6ed5a343b32e778013ccb9ffdf735557e7481fbc3864ebcde8d326616b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "ab5d27190224f153e1e0500adf9c3c3d03a453ca8fa59074bae39f327e5c2a61",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
+    "sha256": "1eec11b5853051480bed3c8a4a2c0833c213194e40307ede46d55c2f0c2c9566"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
+      "sha256": "1eec11b5853051480bed3c8a4a2c0833c213194e40307ede46d55c2f0c2c9566"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
+      "sha256": "bb15d648ef66c7ecabd5a70aaba0d320f4ec31de03861c19a605f7547323a049"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzL103jRMy"
+}

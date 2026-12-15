@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本小节为一个快速引导教程，旨在帮助您在 Zilliz Cloud 上快速开始包含数据准备、建立 Collection 到开始导入数据等子任务在内的全流程数据导入任务。通过本节，你将掌握： | Cloud"
 type: origin
-token: FXGWwcjyViaQm8kvJgScITzBnr3
-sidebar_position: 5
+token: zh-data-import-zero-to-hero
+sidebar_position: 120
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/source.md"
 displayed_sidebar: default
 
 ---
@@ -312,12 +313,12 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
             .fieldName("sparse_vector")
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     return schema;
 }
 ```
 
-上述代码中的字段解释如下： 
+上述代码中的字段解释如下：
 
 - 名为 `id` 的字段为主键，其 `withAutoID` 设置为 `false`，表明在导入数据时，待插入数据中应该包含主键。
 
@@ -455,7 +456,7 @@ milvusClient.createCollection(request);
 ```python
 from pymilvus.bulk_writer import RemoteBulkWriter, BulkFileType
 # Use `from pymilvus import RemoteBulkWriter, BulkFileType`
-# if your pymilvus version is earlier than 2.4.2 
+# if your pymilvus version is earlier than 2.4.2
 
 # Connections parameters to access the remote bucket
 conn = RemoteBulkWriter.S3ConnectParam(
@@ -463,7 +464,7 @@ conn = RemoteBulkWriter.S3ConnectParam(
     endpoint="oss-cn-hangzhou.aliyuncs.com",
     access_key=ACCESS_KEY,
     secret_key=SECRET_KEY,
-    bucket_name=BUCKET_NAME, 
+    bucket_name=BUCKET_NAME,
     secure=True
 )
 ```
@@ -479,7 +480,7 @@ import io.milvus.bulkwriter.connect.StorageConnectParam;
 // 创建一个 RemoteBulkWriter.
 StorageConnectParam storageConnectParam = S3ConnectParam.newBuilder()
         // 腾讯云请使用 "cos.ap-beijing-1.myqcloud.com"
-        .withEndpoint("oss-cn-hangzhou.aliyuncs.com") 
+        .withEndpoint("oss-cn-hangzhou.aliyuncs.com")
         .withBucketName(BUCKET_NAME)
         .withAccessKey(ACCESS_KEY)
         .withSecretKey(SECRET_KEY)
@@ -515,8 +516,8 @@ writer = RemoteBulkWriter(
 )
 
 # 支持的输出文件类型:
-# - BulkFileType.JSON, 
-# - BulkFileType.NPY, and 
+# - BulkFileType.JSON,
+# - BulkFileType.NPY, and
 # - BulkFileType.PARQUET
 ```
 
@@ -558,7 +559,7 @@ RemoteBulkWriterParam remoteBulkWriterParam = RemoteBulkWriterParam.newBuilder()
         .withConnectParam(storageConnectParam)
         .withFileType(BulkFileType.PARQUET)
         .build();
-        
+
 @SuppressWarnings("resource")
 RemoteBulkWriter remoteBulkWriter = new RemoteBulkWriter(remoteBulkWriterParam);
 
@@ -603,7 +604,7 @@ import tensorflow as tf
 def generate_random_str(length=5):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     return ''.join(random.choices(letters + digits, k=length))
 
 # optional input for binary vector:
@@ -985,7 +986,7 @@ while res.json()["data"]["progress"] < 100:
         job_id=job_id,
         cluster_id=CLUSTER_ID
     )
-    
+
     print(res.json()["data"]["progress"])
 
 # 0   -- import progress 0%
@@ -1001,7 +1002,7 @@ while res.json()["data"]["progress"] < 100:
 while (true) {
     System.out.println("Wait 5 second to check bulkInsert job state...");
     TimeUnit.SECONDS.sleep(5);
-    
+
     CloudDescribeImportRequest request = CloudDescribeImportRequest.builder()
         .apiKey(API_KEY)
         .clusterId(CLUSTER_ID)
@@ -1103,4 +1104,3 @@ System.out.println(listImportJobsResult);
     - 在将所有数据添加到缓存中后，还需要调用 **commit()** 方法才能将转换好的数据上传到指定的远程对象存储桶中。
 
 - 在使用 **bulk_import()** 函数时，您需要将桶名称、桶中文件或目录的外部访问域名，以及 Writer 返回的路径拼接在一起合成一个合法的 **object_url**。
-

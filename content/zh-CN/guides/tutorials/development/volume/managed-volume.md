@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Managed Volume 是由 Zilliz Cloud 提供的存储空间，用于存放导入和迁移所需的数据文件。 | Cloud"
 type: origin
-token: JVtGwoZ0Ni6ZEmkTZvyc58kAnjc
-sidebar_position: 1
+token: zh-managed-volume
+sidebar_position: 65
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/managed-volume/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Managed Volume
@@ -73,7 +72,7 @@ VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
     .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
     .withApiKey("YOUR_API_KEY")
     .build();
-        
+
 VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
 ```
 
@@ -102,25 +101,25 @@ export TOKEN="YOUR_API_KEY"
 
     ```python
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "managed_volume"
-    
+
     # Create a managed volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         region_id="ali-cn-hangzhou",
         volume_name=volume_name
     )
-    
+
     print(f"\nVolume {volume_name} created")
-    
+
     # Volume managed_volume created
     ```
 
@@ -136,28 +135,28 @@ export TOKEN="YOUR_API_KEY"
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     String cloudEndpoint = "https://api.cloud.zilliz.com.cn";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
     String regionId = "ali-cn-hangzhou";
     String volumeName = "managed_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     CreateVolumeRequest request = CreateVolumeRequest.builder()
             .projectId(projectId)
             .regionId(regionId)
             .volumeName(volumeName)
             .build();
-    
+
     volumeManager.createVolume(request);
     System.out.printf("%nVolume %s created%n", volumeName);
-    
+
     // Volume managed_volume created
     ```
 
@@ -191,20 +190,20 @@ export TOKEN="YOUR_API_KEY"
 
     ```javascript
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
-    
+
     const volumeManager = new VolumeManager({
         cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         regionId: "ali-cn-hangzhou",
         volumeName: "managed_volume"
     });
-    
+
     console.log(res.data);
-    
+
     // { volumeName: "managed_volume" }
     ```
 
@@ -223,7 +222,7 @@ export TOKEN="YOUR_API_KEY"
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/volumes/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -235,7 +234,7 @@ export TOKEN="YOUR_API_KEY"
         "volumeName": "managed_volume",
         "description": "A volume for storing collection data."
     }'
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -313,19 +312,19 @@ export TOKEN="YOUR_API_KEY"
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # List volumes
     volume_list = volume_manager.list_volumes(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         current_page=1,
         page_size=10
     )
-    
+
     print("\nlistVolumes results:\n", volume_list.json()["data"])
     ```
 
@@ -339,7 +338,7 @@ export TOKEN="YOUR_API_KEY"
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     ListVolumesRequest request = ListVolumesRequest.builder()
             .projectId("proj-xxxxxxxxxxxxxxxxxxxxxxx")
             .currentPage(1)
@@ -382,13 +381,13 @@ export TOKEN="YOUR_API_KEY"
         cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.listVolumes({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         currentPage: 1,
         pageSize: 10
     });
-    
+
     console.log(res.data);
     ```
 
@@ -407,7 +406,7 @@ export TOKEN="YOUR_API_KEY"
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes?projectId=proj-xxxxxxxxxxxxxxxxxxxxxxx&currentPage=1&pageSize=10" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -421,7 +420,7 @@ export TOKEN="YOUR_API_KEY"
 
     ![WXtPwcoT4heZicblLYmctLRunrf](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/WXtPwcoT4heZicblLYmctLRunrf.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标项目，在左侧导航栏中点击 **Volumes**。
 
@@ -441,20 +440,20 @@ export TOKEN="YOUR_API_KEY"
     ```python
     # Initiate a volume manager
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # View volumes
     volume_list = volume_manager.describe_volume(
         volume_name="managed_volume",
     )
-    
+
     print(f"\ndescVolume result: \n", volume_list.json()['data'])
-    
-    # describeVolume result: 
+
+    # describeVolume result:
     # {
     #    "volumeName": "managed_volume",
     #    "type": "MANAGED",
@@ -472,26 +471,26 @@ export TOKEN="YOUR_API_KEY"
     // Initiate a volume manager
     import io.milvus.bulkwriter.VolumeManager;
     import io.milvus.bulkwriter.VolumeManagerParam;
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
         .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
         .withApiKey("YOUR_API_KEY")
         .build();
-            
+
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     // View volumes
     import com.google.gson.Gson;
     import io.milvus.bulkwriter.request.volume.ListVolumesRequest;
     import io.milvus.bulkwriter.response.volume.ListVolumesResponse;
-    
+
     DescribeVolumeRequest request = DescribeVolumeRequest.builder()
             .volumeName("managed_volume")
             .build();
     VolumeInfo volumeInfo = volumeManager.describeVolume(request);
     System.out.println("\ndescribeVolume result: " + new Gson().toJson(volumeInfo));;
-    
-    // describeVolume results: 
+
+    // describeVolume results:
     //{
     //    "volumeName": "managed_volume",
     //    "type": "MANAGED",
@@ -508,12 +507,12 @@ export TOKEN="YOUR_API_KEY"
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #    "code": 0,
     #    "data": {
@@ -533,7 +532,7 @@ export TOKEN="YOUR_API_KEY"
 
     ![G2kawpwZNh3wgZbZckpcPqhjnef](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/G2kawpwZNh3wgZbZckpcPqhjnef.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标项目，在左侧导航栏中点击 **Volumes**。
 
@@ -558,7 +557,7 @@ export TOKEN="YOUR_API_KEY"
 
         ```python
         from pymilvus.bulk_writer.volume_file_manager import VolumeFileManager
-        
+
         volume_file_manager = VolumeFileManager(
             cloud_endpoint='https://api.cloud.zilliz.com.cn',
             api_key='YOUR_API_KEY',
@@ -573,13 +572,13 @@ export TOKEN="YOUR_API_KEY"
         ```java
         import io.milvus.bulkwriter.VolumeFileManager;
         import io.milvus.bulkwriter.VolumeFileManagerParam;
-        
+
         VolumeFileManagerParam volumeFileManagerParam = VolumeFileManagerParam.newBuilder()
             .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
             .withApiKey("YOUR_API_KEY")
             .withVolumeName("managed_volume")
             .build();
-        
+
         VolumeFileManager volumeFileManager = new VolumeFileManager(volumeFileManagerParam);
         ```
 
@@ -639,14 +638,14 @@ export TOKEN="YOUR_API_KEY"
 
             ```python
             result = volume_file_manager.upload_file_to_volume(
-                source_file_path="/path/to/your/local/data/file", 
+                source_file_path="/path/to/your/local/data/file",
                 target_volume_path="data/"
             )
-            
+
             print(f"\nuploadFileToVolume results: {result}")
-            
-            # uploadFileToVolume results: 
-            # 
+
+            # uploadFileToVolume results:
+            #
             # {
             #     "volumeName": "managed_volume",
             #     "path": "data/"
@@ -661,18 +660,18 @@ export TOKEN="YOUR_API_KEY"
             import com.google.gson.Gson;
             import io.milvus.bulkwriter.model.UploadFilesResult;
             import io.milvus.bulkwriter.request.volume.UploadFilesRequest;
-            
+
             UploadFilesRequest request = UploadFilesRequest.builder()
                 .sourceFilePath("/path/to/your/local/data/file")
                 .targetVolumePath("data/")
                 .build();
-            
+
             UploadFilesResult result = volumeFileManager.uploadFilesAsync(request).get();
-            
+
             System.out.println("\nuploadFiles results: " + new Gson().toJson(result));
-            
-            // uploadFileToVolume results: 
-            // 
+
+            // uploadFileToVolume results:
+            //
             // {
             //     "volumeName": "managed_volume",
             //     "path": "data/"
@@ -734,9 +733,9 @@ export TOKEN="YOUR_API_KEY"
                 source_file_path="/path/to/your/local/data/folder/",
                 target_volume_path="data/"
             )
-            
+
             print(f"\nuploadFileToVolume results: {result}")
-            
+
             # uploadFileToVolume results:
             #
             # {
@@ -753,15 +752,15 @@ export TOKEN="YOUR_API_KEY"
             import com.google.gson.Gson;
             import io.milvus.bulkwriter.model.UploadFilesResult;
             import io.milvus.bulkwriter.request.volume.UploadFilesRequest;
-            
+
             UploadFilesRequest request = UploadFilesRequest.builder()
                     .sourceFilePath("/path/to/your/local/data/folder/")
                     .targetVolumePath("data/")
                     .build();
-            
+
             UploadFilesResult result = volumeFileManager.uploadFilesAsync(request).get();
             System.out.println("uploadFiles results: " + new Gson().toJson(result));
-            
+
             // uploadFileToVolume results:
             //
             // {
@@ -867,7 +866,7 @@ export TOKEN="YOUR_API_KEY"
 
 <Admonition type="warning" title="警告">
 
-已删除的 Volume 无法恢复，请谨慎操作。      
+已删除的 Volume 无法恢复，请谨慎操作。
 
 </Admonition>
 
@@ -879,19 +878,19 @@ export TOKEN="YOUR_API_KEY"
     ```python
     # Initiate a volume manager
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
-    
+
     # Delete a volume
     volume_manager.delete_volume(
         volume_name="managed_volume"
     )
-    
+
     print(f"\nVolume managed_volume deleted")
-    
+
     # Volume managed_volume deleted
     ```
 
@@ -903,25 +902,25 @@ export TOKEN="YOUR_API_KEY"
     // Initiate a volume manager
     import io.milvus.bulkwriter.VolumeManager;
     import io.milvus.bulkwriter.VolumeManagerParam;
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
         .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
         .withApiKey("YOUR_API_KEY")
         .build();
-            
+
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     // Delete a volume
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     DeleteVolumeRequest request = DeleteVolumeRequest.builder()
         .volumeName("managed_volume")
         .build();
-    
+
     volumeManager.deleteVolume(request);
-    
+
     System.out.printf("\nVolume %s deleted%n", "managed_volume");
-    
+
     // Volume managed_volume deleted
     ```
 
@@ -933,12 +932,12 @@ export TOKEN="YOUR_API_KEY"
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="managed_volume"
-    
+
     curl --request DELETE \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -1013,4 +1012,3 @@ export TOKEN="YOUR_API_KEY"
 | --- | --- |
 | **可用** | Volume 处于正常运行状态，可正常使用。 |
 | **已冻结** | 由于逾期账单，组织已被冻结。该 Volume 无法用于新的操作。请先完成[支付](./view-invoice)后再继续使用 Volume。 |
-

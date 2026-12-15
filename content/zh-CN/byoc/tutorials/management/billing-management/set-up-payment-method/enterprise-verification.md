@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 现已开通企业认证渠道。如需进行现金充值，您需要先通过企业认证。本章主要介绍如何在 Zilliz Cloud 界面上申请企业认证。 | BYOC"
 type: origin
-token: VRLOw9Mc7iPWnCkZs2YcoGwSnLh
-sidebar_position: 1
+token: zh-enterprise-verification
+sidebar_position: 121
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/enterprise-verification/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -61,4 +59,3 @@ Zilliz Cloud 现已开通企业认证渠道。如需进行[现金充值](./cash-
 ## 相关文档\{#related-topics}
 
 - [现金充值](./cash-recharge)
-

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "indexes",
+  "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/indexes/.baseline.json",
+        "sha256": "aab929805ad4d7b445e14d755bbf688e1621098406a4cbaa7669f739ce13ad1c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/indexes/page.yaml",
+        "sha256": "717527d68ef18abc1d1a7106d425ce9445b94d1d301749ea8e4f295cb2d969e5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/indexes/source.md",
+        "sha256": "2f5539103a45d3a4b35f4c5880748bcb7116b785130f3caaf037285d12fd7657"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4009318d483fd7e03c8f0d8cb0382424ccb6d3c1740d9b10fb5c4f99c86c6954",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+    "sha256": "1ecabf329a748d5def12b94e1c388980f386afa55686dd72900fb0e6e37b4465"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+      "sha256": "1ecabf329a748d5def12b94e1c388980f386afa55686dd72900fb0e6e37b4465"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+      "sha256": "8a9ce19cce14dc678ec871f8ee8e8dd0d58b302b8dfa83931da95a1ad367c1d6"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmTiYixrtUH"
+}

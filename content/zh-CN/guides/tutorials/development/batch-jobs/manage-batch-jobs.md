@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Spark 批量任务异步执行，并在从提交到完成期间会经过多个不同的状态。本文将解释任务的生命周期，并展示如何查看任务列表、获取任务详情，以及取消一个处于可取消状态的任务。 | Cloud"
 type: origin
-token: VOt1wvC7jid1sOkWeFOct55Fn0e
-sidebar_position: 6
+token: zh-manage-batch-jobs
+sidebar_position: 129
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-batch-jobs/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 管理批量任务
 
@@ -146,7 +144,7 @@ curl --request GET \
 
 您可以通过指定任务 ID 及该任务所属的项目 ID 来获取该 Spark 批量任务的详细信息。
 
-### 请求示例\{#request-syntax}
+### 请求示例\{#request-syntax-1}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
@@ -158,7 +156,7 @@ curl --request GET \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
-### 了解响应\{#understand-the-response}
+### 了解响应\{#understand-the-response-1}
 
 如下示例展示了一个失败的 K-Means 聚类任务的响应。
 
@@ -236,7 +234,7 @@ curl --request GET \
 
 您可以在任务处于 `PENDING`、`PREPARING` 及 `RUNNING` 状态时，发起取消请求。
 
-### 请求示例\{#request-syntax}
+### 请求示例\{#request-syntax-2}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
@@ -258,4 +256,3 @@ curl --request POST \
 | `CANCELLING` | 继续正在进行的取消进程。 |
 | `CANCELED` | 返回当前任务。不会重新开启另一个取消任务。 |
 | `SUCCEEDED`, `FAILED`, `TIMEOUT` | 拒绝取消请求，并返回一个状态错误。 |
-

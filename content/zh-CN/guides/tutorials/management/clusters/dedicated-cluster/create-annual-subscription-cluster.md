@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "包年包月集群采用预付费的计费方式，即先付费后使用，按照订单的购买时长进行结算。包年包月集群一般适用于资源需求相对稳定的长期业务。购买包年包月集群可享受折扣，且购买时长越长，折扣越大。本文介绍如何在 Zilliz Cloud 创建和管理包年包月的 Dedicated 集群。如需了解包年包月集群使用过程中可能会额外产生的费用以及计费规则，请参考了解账单。 | Cloud"
 type: origin
-token: RY1swXlbQilxR3k42SdczdL0ndc
-sidebar_position: 3
+token: zh-create-annual-subscription-cluster
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-annual-subscription-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 创建包年包月集群
 
@@ -63,11 +63,11 @@ import Admonition from '@theme/Admonition';
     <Admonition type="info" title="说明">
 
     - 默认选择稳定版（GA）Milvus。您可以按需选择公测版，但选择后不支持降级至较早的 Milvus 版本。
-    
+
     - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
-    
+
     - Milvus 3.0 集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。如需后续转换为全球集群，请选择 Milvus 2.6。
-    
+
     - 公测版适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
 
     </Admonition>
@@ -143,12 +143,12 @@ import Admonition from '@theme/Admonition';
    <tr>
      <td><p>管理集群容量</p></td>
      <td><p>✔️</p></td>
-     <td><ul><li><p>支持集群扩容</p></li><li><p>不支持集群缩容</p></li><li><p>不支持弹性伸缩。</p></li></ul><p>详情请见<a href="./undefined">集群扩缩容</a>。</p></td>
+     <td><ul><li><p>支持集群扩容</p></li><li><p>不支持集群缩容</p></li><li><p>不支持弹性伸缩。</p></li></ul><p>详情请见<a href="./plan-cluster-scaling">集群扩缩容</a>。</p></td>
    </tr>
    <tr>
      <td><p>管理集群 Replica</p></td>
      <td><p>✔️</p></td>
-     <td><p>仅支持增加集群 Replica 数量，暂不支持减少 Replica 数量。</p><p>详情请见<a href="./undefined">管理 Replica</a>。</p></td>
+     <td><p>仅支持增加集群 Replica 数量，暂不支持减少 Replica 数量。</p><p>详情请见<a href="./manual-scaling#scale-replica-manually">管理 Replica</a>。</p></td>
    </tr>
    <tr>
      <td><p>备份恢复</p></td>
@@ -198,4 +198,3 @@ import Admonition from '@theme/Admonition';
 - **包年包月集群订单可以通过哪些支付方式支付？**
 
     您可以通过现金余额或者云市场订阅支付包年包月集群订单。但**仅支持单一支付方式**。例如，当现金余额不足时，系统不会自动通过云市场订阅补足差额，您需先充值现金余额后再完成支付。此外，包年包月集群订单暂不支持使用优惠券抵扣。
-

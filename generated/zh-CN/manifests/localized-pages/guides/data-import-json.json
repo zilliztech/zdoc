@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "data-import-json",
+  "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
+  "inputs": {
+    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-json/.baseline.json",
+        "sha256": "f56b161444a0212b4461e55471a0e3cbd305885a6ca38c38379d68f4ef15b267"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-json/page.yaml",
+        "sha256": "a689c75a143270721384666b012b2d4dfd81e0ea2d48b795127707d37d227159"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/data-import-json/source.md",
+        "sha256": "de5e9a6894bde348ddfa86382b44f4368a0cfa8d91bfd42a55bb45b67010175d"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "f600b5deaed0a183c162ef0ae3621ebb0a7e60e6a8e4a88e6e316a3b552b918d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+    "sha256": "f848b260e18a4cbf7dc43ff4a3e41d6956c79c3079b1e45dd6ab463ee841e725"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+      "sha256": "f848b260e18a4cbf7dc43ff4a3e41d6956c79c3079b1e45dd6ab463ee841e725"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+      "sha256": "fb28facec15b5c05ea16615edb195f93ef5811e04f48da5ff0ef6a4f5135d90b"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49498466099",
+  "reference_record_id": "recvmzKtlNnMM1"
+}

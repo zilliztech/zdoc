@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "因为 Zilliz Cloud 不会为 External Collection 存储原始数据，而只维护元数据以及到外部数据源的映射关系，因此 External Collection 是只读的。您无法从 Zilliz Cloud 侧执行写入或维护操作，包括 `insert`、`upsert`、`delete`、`import`、`flush` 和 `compact`。 | Cloud"
 type: origin
-token: HjpBwVmBiiyz1tkcLxCcyXbvn7g
-sidebar_position: 3
+token: zh-external-collection-limits
+sidebar_position: 63
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/external-collection-limits/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # External Collection 限制
 
@@ -323,4 +321,3 @@ import Admonition from '@theme/Admonition';
      <td><p>❌</p></td>
    </tr>
 </table>
-
