@@ -1,28 +1,28 @@
 ---
 title: "Zilliz Claude Code プラグイン | Cloud"
 slug: /zilliz-plugin
-sidebar_label: "Claude Code プラグイン"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Claude Code 向け Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接持ち込む自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、やりたいことを平易な言葉で説明すれば、プラグインがそれを処理します。 | Cloud"
 type: origin
-token: LFepwAKeGiURJUksNA4cqYPYnIb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin
+sidebar_label: "Claude Code プラグイン"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Zilliz Claude Code プラグイン
 
 Claude Code 向け Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接持ち込む自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、やりたいことを平易な言葉で説明すれば、プラグインがそれを処理します。
 
-## Zilliz Plugin とは？\{#what-is-the-zilliz-plugin}
+## Zilliz プラグインとは？\{#what-is-the-zilliz-plugin}
 
 自然言語機能で Zilliz CLI をラップする Claude Code プラグインであり、会話形式のコマンドを通じて Zilliz Cloud リソースを管理できます。
 
@@ -32,7 +32,7 @@ Claude Code 向け Zilliz Cloud プラグインは、Zilliz Cloud の操作を I
 
 - **クラスター**: クラスターの作成、削除、一時停止、再開、変更
 
-- **コレクション**: カスタムスキーマでの作成、読み込み、解放、名前変更、削除
+- **コレクション**: カスタムスキーマを使用した作成、ロード、リリース、名前変更、削除
 
 - **ベクトル**: ベクトルの検索、クエリ、挿入、アップサート、削除
 
@@ -40,23 +40,23 @@ Claude Code 向け Zilliz Cloud プラグインは、Zilliz Cloud の操作を I
 
 - **データベース**: データベースの作成、一覧表示、詳細表示、削除
 
-- **Users & Roles**: RBAC のセットアップ、権限管理
+- **ユーザーとロール**: RBAC のセットアップ、権限の管理
 
-- **Backups**: 作成、復元、エクスポート、ポリシー管理
+- **バックアップ**: 作成、復元、エクスポート、ポリシー管理
 
-- **Import**: クラウドストレージからの一括データインポート
+- **インポート**: クラウドストレージからの一括データインポート
 
-- **Partitions**: パーティションの作成、読み込み、解放、管理
+- **パーティション**: パーティションの作成、ロード、リリース、管理
 
-- **Monitoring**: クラスターのステータス、コレクション統計
+- **モニタリング**: クラスターのステータス、コレクションの統計情報
 
-- **Billing**: 請求管理
+- **請求**: 請求の管理
 
-- **Jobs**: ジョブ管理
+- **ジョブ**: ジョブの管理
 
 - **Project/Region**: プロジェクトとリージョンの設定
 
-- **Setup**: 初期設定とクイックスタート
+- **セットアップ**: 初期設定とクイックスタート
 
 ### 自然言語インターフェース\{#natural-language-interface}
 
@@ -95,9 +95,5 @@ Plugin: Executes vector search with filters
 1. 最初の操作
 
 ## 次のステップ\{#next-steps}
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />
