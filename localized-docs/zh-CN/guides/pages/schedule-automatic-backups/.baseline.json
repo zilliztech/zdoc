@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "page_id": "schedule-automatic-backups",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "schedule-automatic-backups",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
+    "file_sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",
+    "channels": {
+      "current_sha256": "b07b995fb792a40db670fb3cee250eb228500073f2e56ab97e758cb54c4797c3",
+      "next_sha256": "b07b995fb792a40db670fb3cee250eb228500073f2e56ab97e758cb54c4797c3"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "563d18d981bd90ee8b6121c5897040e389b2bb4c0e590876df6bbf1c35f45397",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:12:24.086Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6a43b41f3d685d8c8efbca98a0a06383c1fc7b8d59baf8ecc0691dcab2235ab8",
+      "zh_sha256": "8cae3684f0cfae03c167f31acba7a41105c718cacb8e628d6b54186ebad67471",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "5cc683b3ba2e7fc1fddc9f9beb91e267db56a9ec4ed5d072bcd48cad994aa5bd",
+      "zh_sha256": "34de66111fd4df6037deefaa5d3df8534175302d181013b8182c6a99f1b1bde6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-automatic-backup",
+      "en_sha256": "3cb857dea82610942fd942afe63c36264bcabfbd6adf3f529f9240c81a301065",
+      "zh_sha256": "b1e123ae2814f9799904f17e8508be26fe76e0c158f97c40f9670c59b2faf7d8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console",
+      "en_sha256": "4e40521befceecf543a1c1611d1f67f48e1c19366b2eca01c27a2cba8f701d1d",
+      "zh_sha256": "e651d6946f66e00b34dd949e1574e15fed330dee9248e60e8016683b643f96a5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api",
+      "en_sha256": "920c6e1f249e9379a9a8fb0f3292b9439ca270297be8eee151a90bdf2a885031",
+      "zh_sha256": "e3583e97e028f9f7cc4a5f8c523117c4364c5c6b09463dcc43f9a41007c48562",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "b15a83f3061638cbe838c12c33424ac5334799c4b656347035b657f80c67f8c1"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "c24d31d8a16260348ef7f9683d7c931eab751cd1077940824a1005be49a49782"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "913bae83d3e12132b741513e4f61209c11f3bce05ac64d4f54ef37903dbf52b5"
+        }
+      ]
+    },
+    {
+      "anchor": "check-backup-schedule",
+      "en_sha256": "3267a01d021399642cb827411e31aa5690bb55f97d5f64c544da0cc8a37a25ca",
+      "zh_sha256": "4c935638ec2066e30c16ab1937afce5298ce6362f75cb7d2fceb6cf154f6daa1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console-1",
+      "en_sha256": "1f11e5c117bc1f9bc21d104f6a2c78a62d9173930e395315d7aa2793fa816211",
+      "zh_sha256": "1916c8603d4f09b71ec8abb32a0287521fa6573bdde0900c666922bcf79efcbf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api-1",
+      "en_sha256": "a31e1b469362a279272b6d855c6efb3d1dc722430ea203f2b05b42609fc5a755",
+      "zh_sha256": "6479beb73340c4e87cd2a957ecc15f9beffa30578e9cd0d24db9ef1a19713325",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "37c14f3836512f7b0e09b11794923c1f1dcac3fd8d213b5c570457b6642c1fb0"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9cd182efcf113fc6d7e5355f9e676aa1f90a019bee51991ba766dab114061620"
+        }
+      ]
+    },
+    {
+      "anchor": "disable-automatic-backup",
+      "en_sha256": "cde57c969444a4c889928c7a060506c36ffd1ded5d930017c2f6a3781f2ad70a",
+      "zh_sha256": "0064da470e00952818217f6f0f0cb56219e8a5a167ba37dd3104f4589d9a7652",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console-2",
+      "en_sha256": "b62f3f878d775fbb8904a2b9ddf205af1440ee5e50e586e50a1eacc5e554b291",
+      "zh_sha256": "b30ba7d80dc0d789540f7b18eecb460c39500a7c249546b3c8764f4ae32cbb4d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api-2",
+      "en_sha256": "d3f896939a583787be1bdcb31f0b535a21acc86dfa55308a1434dae6db49f658",
+      "zh_sha256": "a115147e5d06f687a70d2a3979f586fdb1e5c99d61527007607f6e3970e7a95d",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2d6a6406e4fbe715fd47e740789ee89d90e7d45124deb6896698a59a8142bc9d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "bf2146ea513afeefc44273d9166733ff3a6a1aee8b9e17ed457212e35d4f98e5"
+        }
+      ]
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "d9e12e77f77310a6f55c79b94a213928dcf1e839272e817f97caada29a7b5476",
+      "zh_sha256": "fe97eab5ce6819b7dc28a10b48865c7529a3247992b0f48c52d37f4711085aec",
+      "code_blocks": []
+    }
+  ]
+}

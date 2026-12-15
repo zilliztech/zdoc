@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: restore-from-backup-files
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/backup-and-restore/restore-from-backup-files
+  - manual: guides-byoc
+    path: tutorials/management/backup-and-restore/restore-from-backup-files

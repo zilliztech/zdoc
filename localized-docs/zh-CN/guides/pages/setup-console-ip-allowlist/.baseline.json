@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "setup-console-ip-allowlist",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "setup-console-ip-allowlist",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/setup-console-ip-allowlist.json",
+    "file_sha256": "6dbbd4750e51342d87d780d15728b9e74671d01f46c2b3e914e43072a127f8f0",
+    "channels": {
+      "current_sha256": "c519849c76d6418b76117490a0b00cb81b1083f3d2ec12912570c12125afb80b",
+      "next_sha256": "c519849c76d6418b76117490a0b00cb81b1083f3d2ec12912570c12125afb80b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "55f13095f9a3b2311d9b5931974f3262b617ac9f901f7672adeb138e55f38cfe",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:06.498Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "867f108148cd793a30aa498f75227542d7bf94c142a3061de4793dc17dedac5c",
+      "zh_sha256": "b18c893a6b1c518fb0405e06708e2b104355c1ffc0f286c94ac82f80619ecec5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "dfbce8b1a3d986e0ed330212355c3ef0440b7e11678beba6ab4591a69fc9e72d",
+      "zh_sha256": "bd7c7770c67ebddc9bce918b277484d9b9655200992f7338e2b36b02844a9525",
+      "code_blocks": []
+    },
+    {
+      "anchor": "add-ip-address",
+      "en_sha256": "199cf50b8ac6e363c91635cd2a9d82c28dc3b40d22133271191fc4f3dfc7a487",
+      "zh_sha256": "162c59c54ebf3d6dbe168c0734b29147d13420496cf8d29222063f15df37c35c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-ip-address",
+      "en_sha256": "3eca83b9cd0360a4a91058fe32d1766accffeaa460d32ff28266f65e3581d0f4",
+      "zh_sha256": "016900cdbff602ced9ed02416ba8c1cce065a0e1746183f1362fd5c5b64a7002",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-ip-address",
+      "en_sha256": "c67d90ed396c5a8b9963cde821e01ed26bc2a8614d3622ea49a256abbbe41655",
+      "zh_sha256": "d32dfc0666f97c1f634b70cc00b3303f99f11ce0037d46ea8154565716026f99",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "df23b56580c14d2cecd3c7ba2f17001a834eca66b4fc5253a8aee04cea169ff0",
+      "zh_sha256": "a75eda98c4549eb6af9af77545dd152292915c56e1abb932b7c3b808dd5a5cab",
+      "code_blocks": []
+    }
+  ]
+}

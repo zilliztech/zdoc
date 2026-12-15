@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "page_id": "limits",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "limits",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/limits/limits.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/limits.json",
+    "file_sha256": "9a7d3ad07d9f518a280dc2599d3bfba471b23eea24dc2ee94e1e8583dd9eef9d",
+    "channels": {
+      "current_sha256": "0e3b8682eca78695a5828893f29f20b96e698e6f0f9d44ecc2726611a1169628",
+      "next_sha256": "0e3b8682eca78695a5828893f29f20b96e698e6f0f9d44ecc2726611a1169628"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3688fd6f336db3c4eb052b7b6968a273e11a2871348694708c119d1df1ec5c70",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:12:24.100Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4a3eaa615fafe7e5e03d62ddeb416fe3634bd30c73fa50b0d7c1d57ca1f3a74b",
+      "zh_sha256": "5fd5e53944322441db23247277abeae4e5426b7ab40893089949d7487ebba562",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organizations-projects-and-members",
+      "en_sha256": "119f80d6cc98f80233487ea5b175e327d83685e20a3cf527f17a578d953eee36",
+      "zh_sha256": "63bdc2929518cf92453a6cae376811433b319565404299edab431a90431e6adc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "users-and-roles",
+      "en_sha256": "619dd353318d4478346b3a1991dac3cd7f05f9c72426cfb73822fd7186230424",
+      "zh_sha256": "ee8664d6529eee5fbd02e41401a8d713a318d894d452db4ae13b123cdb2fe0ce",
+      "code_blocks": []
+    },
+    {
+      "anchor": "service-accounts",
+      "en_sha256": "223e049baf257c5c04fb4a88cf9106bc69780318f487e40afddecf45e0392041",
+      "zh_sha256": "a55d0532a300990eef37fbc9702f6145696a822ea94843ff765248d7ebe47d38",
+      "code_blocks": []
+    },
+    {
+      "anchor": "api-keys",
+      "en_sha256": "bcd6316e55e88bbb68c463bcacfa92521fe5b3724a991dcde656b051d56f37ff",
+      "zh_sha256": "258b63c140237d93a299faa657309160ff4df2a6fa0c6c29cb2e823a4e348873",
+      "code_blocks": []
+    },
+    {
+      "anchor": "console-ip-allowlist",
+      "en_sha256": "4c76fd65207f7b5b33d549a7dfb32b125a0abfc88aea52de7589341614920c1d",
+      "zh_sha256": "3df1d58fb52eb89f090bc5aeb8fe6dfcccd445f8eadd1feb9b5d8599c62089bf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "volumes",
+      "en_sha256": "f241250e035adf0f4425bfa1c708371a8a2868e012e77ea82b769c58d4725994",
+      "zh_sha256": "c8ca48612b544138f3f4770327d3bcb17500c4933a64b5e44389c8cf823b3606",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clusters",
+      "en_sha256": "1f3462ad414ffa7efcb87b611b589ab96b849aac0e710f10c6461dfa91011e62",
+      "zh_sha256": "548daedb0d30bfbdff85590f25bbf7f0202863550e9d7eb0be45a1e3d741eedb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clusters-1",
+      "en_sha256": "898d15907486dc3629eb4a7014acd0ed03705507cbe11d26565b9d59948c2587",
+      "zh_sha256": "6445e4b8f216fc887ac6cc7261c1b36877f8f5adb9ad55826b312adaf4bf1cf2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cus",
+      "en_sha256": "c32aecde690d16faff1d0d148e6f6fb5d6e548ca7a94a5426677e8c6e8a2594c",
+      "zh_sha256": "191bd2d1e3b19e68c428a587c20d473ae830e53bf7707cc6bac4cae3395dac1b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "vcus",
+      "en_sha256": "106f3befb7cc9b8a4b11feeccc5ae3f902048b9a5fd6a59637ad08d04893df75",
+      "zh_sha256": "91ab7fe43f73f848f5cd6edfd1279e7defd62f80101cb9a5f2578e26df193403",
+      "code_blocks": []
+    },
+    {
+      "anchor": "capacity",
+      "en_sha256": "564b38a2d84fd3c10f9fd42b7dd2f033ba8ef80de19aefd3401fa2d0047e8b8f",
+      "zh_sha256": "6e2c8e99ac79997470aaa617607f7a07bdd7083c9b726ddf99c07b41a5a3ee87",
+      "code_blocks": []
+    },
+    {
+      "anchor": "databases",
+      "en_sha256": "977b3ab844790be5b670ba65e3edd8f0903a225fe826e407ac4831fb1b5ab7cd",
+      "zh_sha256": "36098ed7f549ea55fd92fff2e49fc622bba67b3c969b17a3c2d7f64e24746532",
+      "code_blocks": []
+    },
+    {
+      "anchor": "replicas",
+      "en_sha256": "6a52d5e73707c7a585a9678dc13e7885d604dc6fd854bee4d2c297ecdb073b79",
+      "zh_sha256": "b36b7eac83adc2dcf87b2774817a32b8afb2278e77292721e6d7047d50cb136e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collections",
+      "en_sha256": "1aa2d396162c7bbf130b5e7634fcd4d2d9399fe2a03f0dcd2cd60c7fb8ab781d",
+      "zh_sha256": "88b0498c2bc7b55bc62854277576340273c1e195f46c6a74c9b2d59908098ea5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clusters-compatible-with-milvus-v24x",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "eaf9742871375de06018a9ba1946213917e75bd3ce29dd14a89cf196d7ea4b87",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clusters-compatible-with-milvus-v25x",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c2b617b058c5c853fb56fcedec87a250d4223ab170c683e28bd3748adc274b38",
+      "code_blocks": []
+    },
+    {
+      "anchor": "fields",
+      "en_sha256": "0ecff31b1cc4203b7c0ff35b8100524277d3b305175b2a68e7876ee3966cf8c0",
+      "zh_sha256": "4c159ae90e627eb7604c0e967bfcbc5f58f0bd23fbb516eee3e9d0f664149369",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dimensions",
+      "en_sha256": "d31f32b9e0648ce1d970cd2a428c1c1043ea8709ef58f5870b9fccd6ae153549",
+      "zh_sha256": "a269b1cf1b8d965fad11e966f16df8d865aa3ab45fc11b6fa10330bf857e52e7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "shards",
+      "en_sha256": "ae1a04674f4aeda1b20ab45442e36c56a662b8ac504dc883fa7141b1afa5b1c7",
+      "zh_sha256": "9e42da30d8a95807451230f941acd58bc1766520b9339846b9ce4630e8a0b3aa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rate-limit",
+      "en_sha256": "3f4f9373ee172abb76516c527cd15272a7d291193ebd7b5f99c36578cf3b3b60",
+      "zh_sha256": "0f69d4d857a7cb5a90b4ac45d559079ba5b485e247a78464862faf7d8a25a383",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partitions",
+      "en_sha256": "8edfac201f006ea772ca20737894cce6d88e9cb840686e4b458b745d9b0f64c9",
+      "zh_sha256": "4d37b44e4e8917b37db9966698f6ba470916b3d7e4e1cf8bf9066ac3ce586523",
+      "code_blocks": []
+    },
+    {
+      "anchor": "operations",
+      "en_sha256": "073df4ec75f4b8d872edbd365bc092cfee97f735893d57a9e1626d53db7cedb0",
+      "zh_sha256": "b629c16142b30167dcb64bef089c8881f869389781d47593e7548e57afe15d96",
+      "code_blocks": []
+    },
+    {
+      "anchor": "insert-and-upsert",
+      "en_sha256": "e5af0f0a3e81f154feb916fec0dbc404ac96c4326bd84a77440375fbfe68273a",
+      "zh_sha256": "126a9102d5ac6d7a77b79ee982b44045328b8841d5a9a96690d52d1d7ddf23ec",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index",
+      "en_sha256": "92057f02fbfe3071b3982ae800f6afa299a62cd28ce94ce19187c9264857f005",
+      "zh_sha256": "313a6c4e822bec8b8a3afd7ec5886ddb89553848b696d5179a364a209f57dd7c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "flush",
+      "en_sha256": "c978361a06a3f826aeacf0872acea7ccfe3c97de0438ba9ee2cb6c8f391e5e02",
+      "zh_sha256": "72f24ec7878dd13f86ef3211173a1749c06b8b04eb36caf5621a0fd03d46b448",
+      "code_blocks": []
+    },
+    {
+      "anchor": "load",
+      "en_sha256": "cc24178e6a5b7dcd03c2128b7dcea30c029ec248ff564e442aff352ac85d1349",
+      "zh_sha256": "8eed0fb5d1cc28815b59c513ff507c2ed961bc8e4280510dc0f0a3e037b44072",
+      "code_blocks": []
+    },
+    {
+      "anchor": "search",
+      "en_sha256": "9efc3d73e2bd766313884294bf493ab0500130c2fa2b913b58d276b2cc066925",
+      "zh_sha256": "2087fdd91afd3e03d99dfe9584b4ad87470e31ebc38ea51691de73667c0eedac",
+      "code_blocks": []
+    },
+    {
+      "anchor": "query",
+      "en_sha256": "035221113305d91966b7389611807542b4c718289f0df6a571afa416a72a190b",
+      "zh_sha256": "c592e61a8ff92412c771cf510fad1a6e04391eeeaee687d954d360362bd40c04",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete",
+      "en_sha256": "b4caa4b80c4f9112aca7b34dd4f7371768955f403d6258c2491bd3be7c9f2e70",
+      "zh_sha256": "a6013edbef0a225b3617b789bfb2349b511668e8a10217242cb2115dd098c806",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop",
+      "en_sha256": "6f62d936b7b52246b99a54d03e0d602d5b1951d14fb47fa34ec7249e8d87449f",
+      "zh_sha256": "a363baf9766e55e5140ea82ae1653b4c49bf9c78cd1e2d9dd9161aa97e2ef955",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-import",
+      "en_sha256": "31de18ffaec43ea8eb77a033fd8c73f9ed54965554d21c67a93d7e7b30247f38",
+      "zh_sha256": "baccdbe0420788c7116b3839e61d8873246f9b0c60e294d22c58c03510cd068d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "backup-on-console",
+      "en_sha256": "733d1cd8ad8ee28273f3c28c14e1287704dda503f10ddf02a19a342a875f6c9f",
+      "zh_sha256": "0b75c5100ee0e5736bacc21a3a1e1af5196da9277b1f2564e04ad2b1d9b71a45",
+      "code_blocks": []
+    },
+    {
+      "anchor": "restore-on-console",
+      "en_sha256": "0113dfe11c7333a37c5754d4a939a4b536f5c8a71764504a31cd56628aad4870",
+      "zh_sha256": "65379a2547121bbb441ba936f6eb472386fb5571a78063431a9672c78c8eedeb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "ip-access-list",
+      "en_sha256": "ee0f53accd01a0b703300c26e8e4c544ed822aabda3ef174e09f516a933ce092",
+      "zh_sha256": "abe1b8cd580a3be9bab3b198e02cc48691e57c6eebf6153fe0d03605f2d902d0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migrations",
+      "en_sha256": "60355c57263fb5ba98e1627da6c37ea665976a550a2ba63bb95341d535663320",
+      "zh_sha256": "3e52f668860ded002ab33c8a8565ab540e958162b778e8a92fb82b7ebd23ba7d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "private-endpoint",
+      "en_sha256": "02f813329dddd63c38616ff9a0cdf4b8df39381982824dc7afe4c81dd8ca3190",
+      "zh_sha256": "439764fed1b3541021590ea20e0cb6a93b6151c9fc746f296360bd6e8739e50e",
+      "code_blocks": []
+    }
+  ]
+}

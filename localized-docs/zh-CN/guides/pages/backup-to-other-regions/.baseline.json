@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "page_id": "backup-to-other-regions",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "backup-to-other-regions",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/backup-to-other-regions.json",
+    "file_sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",
+    "channels": {
+      "current_sha256": "b720648bf4867028432028c24c941fd2640d11f39e35ddcc23cb5d1ef640c5cb",
+      "next_sha256": "b720648bf4867028432028c24c941fd2640d11f39e35ddcc23cb5d1ef640c5cb"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "bae32c6e154a7473efb521cbcbfa7758a7703e95a276ea757a9143d3e566a4d8",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:04.463Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8e0ab59ea071f0e19a01268987cfb1be76a600b733680ab1c5ca0a72c99e70f1",
+      "zh_sha256": "a37546df3576ecce632e74de040e18898d05408406c9e04b1cb430fb771f1f4b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "b528363b89b357123957f17a0d3002e1f6c566459b99a7e8c17f49035a734d50",
+      "zh_sha256": "5e7649bcb383f9c537fd160cdbd96b3300a5199e5ca3120f5e121929138ac976",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedure",
+      "en_sha256": "5fde75995404dde4b98af407ef4479c8fa09d9122e86040f39054cf58333f832",
+      "zh_sha256": "5161a972978ff3077510c83ba596a44faa2d2076fbb01dd50d37031833f9a5ea",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "cb382332d795382101b3acad644c85e8c0a19a59b00daa3b41a856b5e74e01ec"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "601ef604175a4b118ffbd96cdfd6d5c6757494f53029ab86b3536d17fcd1c9df"
+        }
+      ]
+    },
+    {
+      "anchor": "billing-implications",
+      "en_sha256": "11de7724a11f0b51a805a3c68cc15b1b75df81762e0d0caee539e8a003e1dc9e",
+      "zh_sha256": "bff0ab46b37704201b8b696c37168fa13130d41fce800fae717eca876354b137",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "453c70edc25d5ef666ddacdf4889f74bf304b5e8ee104d4074681f6d965d8381",
+      "zh_sha256": "055692176b51e6fff5952bcc3f35e681aa4b1d3d30698af6876522aa3fec1be9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "1ff6c050f8812a95c9590056ce097768cd7579f31665282db115c93cebe9cf1e",
+      "zh_sha256": "1ede4d628df006bc242586beb0b2531407d23b899b710394c3f1cb3d74102524",
+      "code_blocks": []
+    }
+  ]
+}

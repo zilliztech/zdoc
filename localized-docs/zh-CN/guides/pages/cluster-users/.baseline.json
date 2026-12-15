@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "cluster-users",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cluster-users",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
+    "file_sha256": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880",
+    "channels": {
+      "current_sha256": "22642311fc990856fa486b9a814ca4498d6367b8e16894822b0bac6aa80c3799",
+      "next_sha256": "22642311fc990856fa486b9a814ca4498d6367b8e16894822b0bac6aa80c3799"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1dd81ed9e1c4fbb14bb8614b381a9d8680740eb4123d3013dbda1a885b5004a7",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.272Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8297f00cf39dd87d984e07173ac6ee70a8d4e3bfc77e4f13247ff3328217780d",
+      "zh_sha256": "53003f71f5ee60a51796e6280a3df451f7abafa006236047365cc11109906daf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-cluster-user",
+      "en_sha256": "a4e5264f2248d5b1a96404a63569fb8bcdd52f88ace582c5e7e99ccde17a3f82",
+      "zh_sha256": "169ced812d3d5cee998ee3cf5e4f56106c8f434fadd950faef418c6a402b3fde",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-the-role-of-a-cluster-user",
+      "en_sha256": "5c69222011bcd60332aaa8097781b1124d9fc160e66fe3997b123a48697f5496",
+      "zh_sha256": "f847e269cbe033688ce64001ded2345a8a96b9ccbaee484967f037c0dd4f5f83",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-a-cluster-user",
+      "en_sha256": "55d6016d5ca7cc0311ce995380114bf308fbce95552a8fef234c58f258c7c6e4",
+      "zh_sha256": "a23aaae219ab62c9306996e9de4ef87f27fec54fed6acb07d3ffb1814c9665a9",
+      "code_blocks": []
+    }
+  ]
+}
