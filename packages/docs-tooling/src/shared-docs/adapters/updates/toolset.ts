@@ -98,6 +98,7 @@ export async function trustedLauncherEnvironment(root: string, cwd: string, envi
     PNPM_SCRIPT_SRC_DIR: canonicalRoot, npm_config_dir: canonicalRoot, npm_config_prefix: canonicalRoot,
     npm_config_node_gyp: managerLayout ? join(managerRoot!, 'dist/node_modules/node-gyp/bin/node-gyp.js') : null,
   }
+  let guidesTocSource: 'git' | 'feishu' | undefined
   for (const [name, value] of Object.entries(environment)) {
     if (!value) continue
     // Pinned pnpm's non-executable invocation metadata is validated then discarded.
@@ -108,12 +109,19 @@ export async function trustedLauncherEnvironment(root: string, cwd: string, envi
     if (Object.hasOwn(defaults, name) && defaults[name] !== null && value === defaults[name]) continue
     if (name === 'GIT_PAGER' && value === 'cat') continue
     if (name === 'JITI_CACHE' && value === 'false') continue
+    if (name === 'GUIDES_TOC_SOURCE') {
+      const normalized = value.trim()
+      if (!normalized) continue
+      if (normalized !== 'git' && normalized !== 'feishu') throw new Error(`Invalid GUIDES_TOC_SOURCE value: ${value}`)
+      guidesTocSource = normalized
+      continue
+    }
     if (/^JITI_/i.test(name)) throw new Error(`Forbidden ambient loader setting: ${name}`)
     if (/^(NODE_OPTIONS|NODE_PATH|LD_|DYLD_|PYTHON|DEVELOPER_DIR|SDKROOT|GIT_)/i.test(name) || /^(npm_config_|pnpm_)/i.test(name)) throw new Error(`Forbidden ambient execution setting: ${name}`)
   }
   if (flags.some(f => !flagSet.has(f))) throw new Error('Forbidden Node execution flag')
   // Deliberately neither read .env nor inherit HOME/PATH/package-manager settings.
-  return { LANG: 'C', LC_ALL: 'C', TZ: 'UTC', JITI_CACHE: 'false', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0' }
+  return { LANG: 'C', LC_ALL: 'C', TZ: 'UTC', JITI_CACHE: 'false', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0', ...(guidesTocSource ? { GUIDES_TOC_SOURCE: guidesTocSource } : {}) }
 }
 const execFilePromise = promisify(execFile)
 const exec: typeof execFilePromise = ((binary: string, argv: string[], options: any = {}) => {
@@ -833,7 +841,7 @@ export async function captureTrustedToolset(options: CaptureOptions): Promise<Tr
   const mergedResolutions = new Map<string, ExecutableClosure['resolutions'][number]>()
   for (const edge of resolutions) { const key = Buffer.from(canonicalBytes(resolutionKey(edge))).toString('utf8'); const prior = mergedResolutions.get(key); if (prior && prior.target !== edge.target) throw new Error('Conflicting executable resolution'); mergedResolutions.set(key, edge) }
   const closure: ExecutableClosure = { kind: 'shared-update-executable-closure', schemaVersion: 1, hostTcb: { kind: 'host-os-tcb', schemaVersion: 1, policy: 'host-os-tcb-v1', platform: process.platform, release: release(), architecture: process.arch, systemLibraries: 'trusted-host-unmeasured' }, entries: [...entries.values()].sort((a, b) => compareUtf8(a.path, b.path)), packageLocators: locators.sort((a, b) => compareUtf8(a.root, b.root)), resolutions: [...mergedResolutions.values()].sort((a, b) => tupleCompare(resolutionKey(a), resolutionKey(b))) }
-  const result = { ...bindClosure(closure, { kind: 'shared-update-toolset', schemaVersion: 1, runtime: { name: 'node', version: process.version, platform: process.platform, architecture: process.arch }, flags: [...flags], environment: ['JITI_CACHE', 'LANG', 'LC_ALL', 'TZ'].map(name => ({ name, value: environment[name]! })), dependencies: locators.map(p => ({ name: p.name, version: p.version, integrity: p.integrity, resolvedPath: p.root })).sort((a, b) => compareUtf8(a.resolvedPath, b.resolvedPath)) }), root }
+  const result = { ...bindClosure(closure, { kind: 'shared-update-toolset', schemaVersion: 1, runtime: { name: 'node', version: process.version, platform: process.platform, architecture: process.arch }, flags: [...flags], environment: [...(environment.GUIDES_TOC_SOURCE ? ['GUIDES_TOC_SOURCE'] : []), 'JITI_CACHE', 'LANG', 'LC_ALL', 'TZ'].map(name => ({ name, value: environment[name]! })), dependencies: locators.map(p => ({ name: p.name, version: p.version, integrity: p.integrity, resolvedPath: p.root })).sort((a, b) => compareUtf8(a.resolvedPath, b.resolvedPath)) }), root }
   const currentRoot = await lstat(root)
   if (!currentRoot.isDirectory() || currentRoot.ino !== rootIdentity.ino || currentRoot.dev !== rootIdentity.dev) throw new Error('Trusted root identity changed during capture')
   const access = await inspectAccess(new Map([...physical, ...[...accessPaths, ...native.accessPaths].map(path => [path, 'resolution'] as [string, string])]), environment)

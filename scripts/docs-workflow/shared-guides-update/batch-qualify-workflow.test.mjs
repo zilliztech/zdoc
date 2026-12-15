@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {test} from 'node:test'
 import yaml from 'js-yaml'
-import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, isProvenNonGuidesFetchJobs, previewBatchFetch, selectPreviewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
+import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, collectorEnv, isProvenNonGuidesFetchJobs, previewBatchFetch, selectPreviewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
 
 const run = {
   id: 101, repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
@@ -199,9 +199,15 @@ test('production batch qualification is dispatch-only, gated and grants exclusiv
   assert.ok(cloneAt > 0 && fetchAt > cloneAt && verifyAt > fetchAt)
   assert.ok(stage.run.includes('https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev'))
   assert.ok(stage.run.includes('-c http.followRedirects=false -c fetch.writeCommitGraph=false'))
-  assert.ok(qualify.steps.some(step => step.run?.includes('batch-qualify-workflow.mjs collect')))
+  const collectStep = qualify.steps.find(step => step.run?.includes('batch-qualify-workflow.mjs collect'))
+  assert.ok(collectStep)
+  assert.equal(collectStep.env?.GUIDES_TOC_SOURCE, "${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}")
   const helper = readFileSync(new URL('batch-qualify-workflow.mjs', import.meta.url), 'utf8')
   assert.match(helper, /spawnSync\(process\.execPath,[\s\S]*batch-collect\.mjs/)
+  assert.equal(Object.hasOwn(collectorEnv({GH_TOKEN: 'tok'}), 'GUIDES_TOC_SOURCE'), false)
+  assert.equal(collectorEnv({GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'git'}).GUIDES_TOC_SOURCE, 'git')
+  assert.equal(collectorEnv({GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'feishu'}).GUIDES_TOC_SOURCE, 'feishu')
+  assert.throws(() => collectorEnv({GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'invalid'}), /BATCH_WORKFLOW_TOC_SOURCE_INVALID/)
   assert.ok(qualify.steps.some(step => step.run?.includes('provision-search.sh')))
   assert.match(qualify.steps.find(step => step.uses?.startsWith('actions/upload-artifact@')).with.path, /\/summary\.json$/)
   assert.doesNotMatch(JSON.stringify(workflow), /prepareObservedIsolatedBatchCandidate|write\.mjs|git push|--method POST/)

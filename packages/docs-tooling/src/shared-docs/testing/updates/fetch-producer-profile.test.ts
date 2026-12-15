@@ -80,6 +80,8 @@ it('v2 uses its exact distinct domain and marker while binding Guides Fetch inpu
     `100644 blob ${'a'.repeat(40)}\tshared-docs/guides/pages/page-a/evil.test.md\0`,
     `100644 blob ${'a'.repeat(40)}\tshared-docs/common.yaml\0`,
     `040000 tree ${'a'.repeat(40)}\t.github\0` + `040000 tree ${'a'.repeat(40)}\t.github/workflows\0` + `100644 blob ${'a'.repeat(40)}\t.github/workflows/fetch-docs.yml\0`,
+    `040000 tree ${'a'.repeat(40)}\ttoc\0` + `040000 tree ${'a'.repeat(40)}\ttoc/en\0` + `040000 tree ${'a'.repeat(40)}\ttoc/en/guides\0` + `100644 blob ${'a'.repeat(40)}\ttoc/en/guides/index.yaml\0`,
+    `040000 tree ${'a'.repeat(40)}\tpackages\0` + `040000 tree ${'a'.repeat(40)}\tpackages/docs-tooling\0` + `040000 tree ${'a'.repeat(40)}\tpackages/docs-tooling/src\0` + `040000 tree ${'a'.repeat(40)}\tpackages/docs-tooling/src/toc\0` + `040000 tree ${'a'.repeat(40)}\tpackages/docs-tooling/src/toc/core\0` + `100644 blob ${'a'.repeat(40)}\tpackages/docs-tooling/src/toc/core/validate-toc.ts\0`,
   ]) {
     expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.concat([raw, Buffer.from(extra)])), locks)).not.toBe(base)
   }
@@ -90,6 +92,7 @@ it('v2 uses its exact distinct domain and marker while binding Guides Fetch inpu
     `100644 blob ${'f'.repeat(40)}\tREADME.md\0`,
     `040000 tree ${'f'.repeat(40)}\tshared-docs/node\0` + `100644 blob ${'f'.repeat(40)}\tshared-docs/node/cloud-source.yaml\0`,
     `040000 tree ${'f'.repeat(40)}\trunbook\0` + `100644 blob ${'f'.repeat(40)}\trunbook/notes.md\0`,
+    `040000 tree ${'f'.repeat(40)}\ttoc\0` + `040000 tree ${'f'.repeat(40)}\ttoc/zh-CN\0` + `040000 tree ${'f'.repeat(40)}\ttoc/zh-CN/guides\0` + `100644 blob ${'f'.repeat(40)}\ttoc/zh-CN/guides/index.yaml\0`,
   ]) {
     expect(fetchProducerProfileV2(parseFetchTreeV2(Buffer.concat([raw, Buffer.from(benign)])), locks)).toBe(base)
   }

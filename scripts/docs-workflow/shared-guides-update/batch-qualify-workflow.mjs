@@ -116,6 +116,22 @@ function readBounded(path, limit) {
 
 export const batchQualifyTimeoutMs = 245 * 60 * 1000
 
+export function collectorEnv(env = process.env) {
+  const rawTocSource = env.GUIDES_TOC_SOURCE === undefined ? '' : String(env.GUIDES_TOC_SOURCE).trim()
+  if (rawTocSource !== '' && rawTocSource !== 'git' && rawTocSource !== 'feishu') {
+    throw Error('BATCH_WORKFLOW_TOC_SOURCE_INVALID')
+  }
+  return {
+    LANG: 'C',
+    LC_ALL: 'C',
+    TZ: 'UTC',
+    JITI_CACHE: 'false',
+    PATH: '/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+    ...(rawTocSource !== '' ? {GUIDES_TOC_SOURCE: rawTocSource} : {}),
+    GH_TOKEN: env.GH_TOKEN,
+  }
+}
+
 function collect(directory) {
   const resultPath = join(directory, 'collector-result.json')
   const output = openSync(resultPath, 'wx', 0o600)
@@ -125,8 +141,7 @@ function collect(directory) {
       '--source-repo', join(directory, 'source.git'), '--out', join(directory, 'evidence')], {
       // Match the provisioned capture environment used by the existing prepare
       // lane. Hosted package-manager metadata must not reach the collector.
-      env: {LANG: 'C', LC_ALL: 'C', TZ: 'UTC', JITI_CACHE: 'false',
-        PATH: '/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin', GH_TOKEN: process.env.GH_TOKEN},
+      env: collectorEnv(process.env),
       stdio: ['ignore', output, 'ignore'],
       timeout: batchQualifyTimeoutMs,
     })

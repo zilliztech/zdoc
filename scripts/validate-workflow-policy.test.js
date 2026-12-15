@@ -3546,6 +3546,7 @@ test('shared-docs workflow policy rejects trigger, permission, input, writer and
     [validateFile, objectMutation(w => { step(w, 'validate', 'Check out read-only upstream dev snapshot').with.ref = 'dev' }), 'exact resolved SHA'],
     [validateFile, objectMutation(w => { step(w, 'validate', 'Check out read-only upstream dev snapshot').with.repository = '${{ github.repository }}' }), 'exact resolved SHA'],
     [validateFile, objectMutation(w => { step(w, 'validate', 'Check out read-only upstream dev snapshot').with['sparse-checkout-cone-mode'] = true }), 'sparsely read upstream dev'],
+    [validateFile, s => s.replace('/generated/en/manifests/shared-pages/guides/\n', ''), 'sparsely read upstream dev'],
     [validateFile, s => s.replace('shared-docs build --shared-docs', 'shared-docs build --page example --shared-docs'), 'complete shared-page candidate'],
     [validateFile, s => s.replace('exit "$status"', 'exit 0'), 'complete shared-page candidate'],
     [validateFile, s => s.replace("'clone', '--single-branch'", "'clone', '--depth 1', '--single-branch'"), 'complete single-branch tracking history'],
