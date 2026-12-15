@@ -1,0 +1,215 @@
+pages:
+  - group: 组织
+    key: category:tutorials/management/organizations
+    pages:
+      - organization-settings
+      - use-recycle-bin
+  - group: 项目
+    key: category:tutorials/management/projects
+    pages:
+      - manage-projects
+      - job-center
+  - group: 集群
+    key: category:tutorials/management/clusters
+    pages:
+      - free-and-serverless-clusters
+      - group: Dedicated 集群
+        key: category:tutorials/management/clusters/dedicated-cluster
+        pages:
+          - create-cluster
+          - create-pay-as-you-go-cluster
+          - create-annual-subscription-cluster
+          - connect-to-clusters
+          - manage-cluster
+          - group: 集群扩缩容
+            key: category:tutorials/management/clusters/dedicated-cluster/scale-cluster
+            pages:
+              - plan-cluster-scaling
+              - manual-scaling
+              - auto-scaling
+              - scheduled-scaling
+              - { page: cron-expression, label: Cron 表达式 }
+              - { page: canary-upgrade, label: 金丝雀升级 }
+          - { label: Serving 集群中的 Database, link: database, key: ref:tutorials/management/clusters/dedicated-cluster/database }
+      - group: 湖检索型
+        key: category:tutorials/management/clusters/on-demand-compute
+        pages:
+          - create-lake-search-cluster
+          - { label: 连接湖检索型集群, link: connect-for-lake-search, key: ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search }
+          - manage-lake-search-clusters
+          - { label: Database, link: lake-search-database, key: ref:tutorials/management/clusters/on-demand-compute/lake-search-database }
+          - monitor-lake-search-clusters
+          - { page: lake-search-metrics-reference, label: Lake-Search Metrics Reference }
+          - { page: understand-lake-search-usage, label: Understand Lake-Search Usage }
+      - group: 全球集群
+        key: category:tutorials/management/clusters/global-cluster
+        pages:
+          - global-cluster-explained
+          - create-global-cluster
+          - connect-to-global-cluster
+          - switchover-and-failover
+          - scale-global-cluster
+          - monitor-global-cluster
+          - manage-global-cluster
+  - group: Volume
+    key: category:tutorials/management/volume
+    pages:
+      - { label: Managed Volume, link: managed-volume, key: ref:tutorials/management/volume/managed-volume, targets: [saas] }
+      - { label: External Volume, link: external-volume, key: ref:tutorials/management/volume/external-volume }
+      - group: 存储集成
+        key: category:tutorials/management/volume/storage-integrations
+        pages:
+          - { label: Amazon S3, link: integrate-with-amazon-s3-cn, key: ref:tutorials/management/volume/storage-integrations/integrate-with-amazon-s3-cn }
+          - { label: 阿里云对象存储, link: integrate-with-alibaba-cloud-oss, key: ref:tutorials/management/volume/storage-integrations/integrate-with-alibaba-cloud-oss }
+  - group: 备份与恢复
+    key: category:tutorials/management/backup-and-restore
+    pages:
+      - create-backup
+      - schedule-automatic-backups
+      - backup-to-other-regions
+      - restore-from-backup-files
+      - export-backup-files
+      - manage-backup-files
+  - group: 数据迁移
+    key: category:tutorials/management/migrations
+    pages:
+      - group: 从 Milvus 迁移至 Zilliz Cloud
+        key: category:tutorials/management/migrations/migrate-from-milvus
+        index: migrate-from-milvus
+        pages:
+          - via-endpoint
+          - via-backup-files
+          - via-stage
+      - group: 从外部数据源迁移
+        key: category:tutorials/management/migrations/migrate-from-external-sources
+        targets: [saas]
+        pages:
+          - external-migration-basics
+          - migrate-from-qdrant
+          - migrate-from-elasticsearch
+          - migrate-from-pgvector
+          - migrate-from-tencent-cloud
+          - migrate-from-opensearch
+          - zilliz-cloud-ips
+      - group: Zilliz Cloud 跨集群迁移
+        key: category:tutorials/management/migrations/migrate-between-clusters
+        index: migrate-between-clusters
+        pages:
+          - offline-migration
+  - group: 指标与告警
+    key: category:tutorials/management/metrics-alerts
+    pages:
+      - metrics-alerts-reference
+      - view-cluster-metric-charts
+      - manage-organization-alerts
+      - manage-project-alerts
+      - manage-notification-channels
+      - group: 可观测性集成
+        key: category:tutorials/management/metrics-alerts/observability-integrations
+        pages:
+          - prometheus-monitoring
+      - { page: integrate-with-https-endpoint, label: HTTPS Endpoint }
+  - group: 身份管理
+    key: category:tutorials/management/identity-management
+    pages:
+      - identity-management-overview
+      - manage-service-accounts
+      - manage-platform-users
+      - group: 管理集群用户
+        key: category:tutorials/management/identity-management/manage-cluster-users
+        pages:
+          - cluster-users
+          - cluster-users-sdk
+      - single-sign-on-with-okta
+  - group: 访问控制
+    key: category:tutorials/management/access-control
+    pages:
+      - access-control-overview
+      - manage-platform-roles
+      - group: 管理集群角色
+        key: category:tutorials/management/access-control/manage-cluster-roles
+        pages:
+          - cluster-roles
+          - cluster-roles-sdk
+      - group: 权限参考
+        key: category:tutorials/management/access-control/privilege-reference
+        pages:
+          - { page: platform-privileges, label: 平台权限 }
+          - { page: cluster-privileges, label: 集群权限与权限组 }
+  - group: 审计日志
+    key: category:tutorials/management/auditing
+    pages:
+      - audit-logs-ref
+      - view-activities
+      - audit-logs
+  - group: 访问日志
+    key: category:tutorials/management/access-logs
+    pages:
+      - access-log-overview
+      - configure-access-logs
+      - access-log-reference
+  - group: 慢查询日志
+    key: category:tutorials/management/slow-logs
+    pages:
+      - configure-slow-logs
+      - slow-log-reference
+  - group: 用户鉴权
+    key: category:tutorials/management/authentication
+    pages:
+      - email-accounts
+      - manage-api-keys
+      - cluster-credentials
+      - multi-factor-auth
+  - group: IP 白名单
+    key: category:tutorials/management/ip-allowlists
+    pages:
+      - setup-console-ip-allowlist
+      - setup-whitelist
+  - group: 私网连接
+    key: category:tutorials/management/private-endpoint
+    targets: [saas]
+    pages:
+      - setup-a-private-link-aws
+      - aliyun-private-link
+      - tencent-private-link
+  - group: 账单管理
+    key: category:tutorials/management/billing-management
+    pages:
+      - understand-byoc-billing
+      - payment-billing
+      - group: 设置支付方式
+        key: category:tutorials/management/billing-management/set-up-payment-method
+        pages:
+          - enterprise-verification
+          - cash-recharge
+          - aliyun-marketplace
+          - amazon-marketplace-cn
+      - update-billing-profile
+      - view-invoice
+      - manage-invoice
+      - notice-on-config-changes
+      - renew-annual-subscription
+      - failed-payments-organization-recovery
+      - monitor-billing-alerts
+      - manage-orders
+  - group: 成本管理
+    key: category:tutorials/management/cost-management
+    pages:
+      - group: 了解费用
+        key: category:tutorials/management/cost-management/understand-cost
+        targets: [saas]
+        pages:
+          - lake-search-cost
+          - dedicated-cluster-cost
+          - serverless-cluster-cost
+          - storage-cost
+          - storage-request-cost
+          - data-transfer-cost
+          - audit-log-cost
+      - analyze-cost
+      - cost-optimization
+  - group: 使用限制
+    key: category:tutorials/management/limits
+    index: limits
+    pages:
+      - api-comparison

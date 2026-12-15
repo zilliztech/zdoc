@@ -1,0 +1,9 @@
+pages:
+  - data-resilience
+  - data-security
+  - group: 最佳实践
+    key: category:tutorials/product-architecture/best-practices
+    pages:
+      - multi-tenancy
+      - environment-isolation
+      - multi-stage-reranking

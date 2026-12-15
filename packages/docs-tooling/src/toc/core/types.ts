@@ -220,6 +220,15 @@ export interface SidebarLinkItem {
   customProps?: SidebarCustomProps
 }
 
+export interface SidebarHtmlItem {
+  type: 'html'
+  value: string
+  defaultStyle?: boolean
+  className?: string
+  key?: string
+  customProps?: SidebarCustomProps
+}
+
 export interface SidebarCategoryItem {
   type: 'category'
   label: string
@@ -230,7 +239,7 @@ export interface SidebarCategoryItem {
   customProps?: SidebarCustomProps
 }
 
-export type SidebarItem = SidebarDocItem | SidebarLinkItem | SidebarCategoryItem
+export type SidebarItem = SidebarDocItem | SidebarLinkItem | SidebarCategoryItem | SidebarHtmlItem
 
 export interface TocCompiledPageBinding {
   pageId: string

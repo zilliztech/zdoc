@@ -2459,6 +2459,40 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         errors.push(`${file}: Guides cache generation report must run after save and record the actual preparation and save outcomes`)
       }
       if (/guides-source-cache\.js key[^\n]*--version 3/.test(source)) errors.push(`${file}: legacy v3 cache persistence is forbidden`)
+      const shadowCompareIndex = stepIndex('Compare Git TOC against assembled Guides (shadow mode)')
+      const shadowCompareStep = steps[shadowCompareIndex]
+      const shadowCompareRun = String(shadowCompareStep?.run || '')
+      if (shadowCompareIndex < 0 ||
+          shadowCompareIndex <= finalizeLocalizedIndex ||
+          shadowCompareIndex >= validateIndex ||
+          shadowCompareStep?.id !== 'toc_shadow_compare' ||
+          shadowCompareStep?.['continue-on-error'] !== true ||
+          shadowCompareStep?.if !== undefined ||
+          shadowCompareStep?.env?.TOC_SHADOW_SITE !== '${{ inputs.site }}' ||
+          shadowCompareStep?.env?.TOC_SHADOW_MASTER_SHA !== '${{ inputs.master_sha }}' ||
+          shadowCompareStep?.env?.TOC_SHADOW_DEV_SHA !== '${{ inputs.dev_baseline_sha }}' ||
+          /\$\{\{/.test(shadowCompareRun) ||
+          !/node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
+          !/--candidate-snapshot "\$candidate_snapshot"/.test(shadowCompareRun) ||
+          !/--report-only\b/.test(shadowCompareRun) ||
+          /--fail-on-diff\b/.test(shadowCompareRun) ||
+          !/\$RUNNER_TEMP\/toc-shadow-diff-\$\{TOC_SHADOW_SITE\}\.json/.test(shadowCompareRun) ||
+          !/\$GITHUB_STEP_SUMMARY/.test(shadowCompareRun)) {
+        errors.push(`${file}: TOC shadow compare must run non-blocking in --report-only mode after Guides publication, pass --candidate-snapshot, write strictly to $RUNNER_TEMP, isolate inputs in env, and append to $GITHUB_STEP_SUMMARY`)
+      }
+      const shadowUploadStep = stepById.get('toc_shadow_upload')
+      if (!shadowUploadStep ||
+          shadowUploadStep.name !== 'Upload TOC shadow diff report' ||
+          shadowUploadStep.if !== '${{ always() }}' ||
+          shadowUploadStep['continue-on-error'] !== true ||
+          shadowUploadStep.uses !== 'actions/upload-artifact@v6' ||
+          shadowUploadStep.with?.name !== 'toc-shadow-diff-${{ inputs.site }}' ||
+          shadowUploadStep.with?.path !== '${{ runner.temp }}/toc-shadow-diff-${{ inputs.site }}.json' ||
+          shadowUploadStep.with?.['retention-days'] !== '${{ inputs.artifact_retention_days }}' ||
+          shadowUploadStep.with?.['if-no-files-found'] !== 'ignore' ||
+          shadowUploadStep.with?.overwrite !== true) {
+        errors.push(`${file}: TOC shadow diff report upload must run always, non-blocking, via actions/upload-artifact@v6 with overwrite: true and if-no-files-found: ignore`)
+      }
     }
 
     if (file === 'fetch-docs.yml') {
