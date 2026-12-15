@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "agent-plugins-and-extensions",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "agent-plugins-and-extensions",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/agent-plugins-and-extensions.json",
+    "file_sha256": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6",
+    "channels": {
+      "current_sha256": "9ca5b4adba0aa4fc1781dc6df76140dd07a24c6d6718d855fc3e254d8e7e4acb",
+      "next_sha256": "9ca5b4adba0aa4fc1781dc6df76140dd07a24c6d6718d855fc3e254d8e7e4acb"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1d0719f5c49332a336cac55dff07923d4ed75550648b2395c88d1eef01a1b828",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:12.419Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "da61e67c2b12b11c44a153aa7bd4af0dbca308312215cfb97456c838e1327abb",
+      "zh_sha256": "4c51f2395068ff93a020f32e4cd31b68bcf55f06dde4a63c48a9e178cee2e8a5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "c99b581fa04a47ca3a950646a80eb49a79f06c8e7ab99c4d227abd8441cf10af",
+      "zh_sha256": "304b6b5a82a8509767f2fabdb947bf71a5e842d7956e70757a207865ccd05a5b",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "a8269057b6a43ea8a58f148c585e839fafafbc1b73198acba60e78969ac271d2"
+        }
+      ]
+    }
+  ]
+}

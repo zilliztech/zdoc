@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { sha256Hex } from '../../core/types.ts'
-import { buildLocalizedFetchPage, resolveLocalizedGuidesOutputPath } from './fetch-build.ts'
+import { buildLocalizedFetchPage, resolveLocalizedGuidesOutputPath, resolveLocalizedOutputPath } from './fetch-build.ts'
 import {
   computeLocalizedCacheIdentity,
   computePinnedLocalizedInputDigests,
@@ -262,7 +262,13 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
   })
 
   it('enforces strict zh-CN Guides output path isolation and record_id-decoupled routing context', () => {
-    expect(() => resolveLocalizedGuidesOutputPath('tutorials/tools/cli')).toThrow(/isolation/)
+    expect(resolveLocalizedGuidesOutputPath('tutorials/tools/cli')).toBe(
+      'content/zh-CN/guides/tutorials/tools/cli.md',
+    )
+    expect(resolveLocalizedOutputPath('guides-byoc', 'tutorials/tools/cli')).toBe(
+      'content/zh-CN/byoc/tutorials/tools/cli.md',
+    )
+    expect(() => resolveLocalizedOutputPath('guides-byoc', 'tutorials/home')).toThrow(/externally owned/)
     expect(() => resolveLocalizedGuidesOutputPath('home')).toThrow(/isolation/)
     expect(() => resolveLocalizedGuidesOutputPath('tutorials/home')).toThrow(/externally owned/)
 

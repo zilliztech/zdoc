@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "function-and-model-inference-overview",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "function-and-model-inference-overview",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/function/function-and-model-inference-overview.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
+    "file_sha256": "7b3c9b8246ba83afc9b1478581fbab7e01b7cd7a855bf113096c5cce9b63c4c9",
+    "channels": {
+      "current_sha256": "ddc08d767a3f8180d36c815d6abb7e32cbf846ce9d89cff7d55e14ad04af123f",
+      "next_sha256": "ddc08d767a3f8180d36c815d6abb7e32cbf846ce9d89cff7d55e14ad04af123f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "94fc5ef9a9ba0ced1f6df27ac9191b65733a418a1313c8f09be4bf406bd1b5b5",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.865Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "315a43343f36fa6a703d2dfbafa3cee4195c3ce49378d34557afabe6d70effc5",
+      "zh_sha256": "45f40f4dae3f077821357792564044f127d9eef56002c70ab2b7c36ab3d4b673",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-a-function",
+      "en_sha256": "b01c2d8c2ffe06d1646ad649fbfd4b6ee1384f07449bacbaa4a530669ca0e2cb",
+      "zh_sha256": "911d3f5b6b83dc0fba1476582b280bfd7c337b78894d150c97af0005f8bfa34e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "function-categories",
+      "en_sha256": "efe4fdf25576d92656e1435ba5eb9f8de63c397c22f8b14721b156954252b9ce",
+      "zh_sha256": "7e76bed7ba8df416b5623df92740bfdef9b88c2071e08c9764ddf79096294879",
+      "code_blocks": []
+    },
+    {
+      "anchor": "pre-search-functions-convert-text-to-vector-embeddings",
+      "en_sha256": "374a7515caa80ee58e1bd9104667dfc1efe35145ba6c92d8d7f6b84fa6d8072a",
+      "zh_sha256": "d91c2fe3224a417e2e1a1028a1279614fff55ef04a6a30e57e183b74a9e4cdea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "post-search-functions-rerank-candidate-results",
+      "en_sha256": "d577c87526d205aa115476f4a16382212567069b729be19c7b1d528303764235",
+      "zh_sha256": "13c2818a383e4e6d2775e29a479c1b3b2eb8ac7f4fac74fb591cc9529f1c4972",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-model-inference",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "63b4def20696a0454b19d9e3112f87227924db1f4b67340e74bd619e0170760b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "where-model-inference-fits-in",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "709d8cd7ad8526d46901775eb7aef92a70bd863289eda8dca9608bf703b9f74f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "where-model-inference-come-from",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "0cf65eaea16c417eac4a4540010f44e21f99e5c8f2b4a392a1a31945db5d02d6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-model-providers",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c6590645fdd2b3764ce9cdbc26e399ac0cbee4b4c6c6396a29778ba4677ea268",
+      "code_blocks": []
+    }
+  ]
+}

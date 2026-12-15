@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-plugin",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-plugin",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-plugin.json",
+    "file_sha256": "1cd42b1e575d8ccc2549e80821d7a2c2d95322128845a77a51089d9b14f1d26e",
+    "channels": {
+      "current_sha256": "3fc47bc29f7406785e2668fb24d6786793e11d6639abb3e428bceb5b560f3808",
+      "next_sha256": "3fc47bc29f7406785e2668fb24d6786793e11d6639abb3e428bceb5b560f3808"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3f020074e32f78153bc2e012cc03c98eae427cf6ca7cc8ade89beb3781db38a6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:31.020Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d1c5f4984f7441aa0fa6df8e2d4ef45c3625b488e58e824acd6595df32c67665",
+      "zh_sha256": "a633069c98f917c0fb23711bbf207ec2576acfce9959468c57fd9192b2de047e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-the-zilliz-plugin",
+      "en_sha256": "6d5582f047b0c87519d223fe7612f9cd2ec2a0226f40dee53e1bb6e84c6714c9",
+      "zh_sha256": "b81e643403160a4912e4b8c4128f5a3266a052e0236603bb2a609a9f5b5defc9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "key-features",
+      "en_sha256": "926676cefcfb653044d72f39fceacc2b84cd4137b090581f8fcafa18675226f1",
+      "zh_sha256": "16356b2435c6a40949feef96fd4697cd93e10d6a64c58c3f28c719a4b040a58e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "14-capability-areas",
+      "en_sha256": "550db96e903dd53bf7a6193b476901745464eb051ed7105957cae2624d3a2d57",
+      "zh_sha256": "d1a6686f09edc1b07b765497453747ec1fd36897e47be008bc6a6fa854b501f5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "natural-language-interface",
+      "en_sha256": "59c0cb891f55759dc63ec3178457976b50c679aa9cc86fc881d3b29ad01ada17",
+      "zh_sha256": "9731b7ae3bc9e6a48fc0fcfe3d4d7eb96ed18c666750898d7c64b0407a64dc3f",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "37fa913b463ddc85eb8b2d2b355ce4cc12c7db890ba5aa3e6ef73ff5a09c3ec9"
+        }
+      ]
+    },
+    {
+      "anchor": "prerequisites",
+      "en_sha256": "68426fc332140defebad3f61c3dc41c0ba0fec70cc6bb355f0b6c64d382c3fe5",
+      "zh_sha256": "eafa2c3ca0fae1ba11797e54a10bc9fa683d08d955dba609d98f3cc683aeefcd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "quick-example",
+      "en_sha256": "4d7b99d48deb15f034ad899b3dc5b08b9a6a6f221d266192cf49fd7bcf3c5d79",
+      "zh_sha256": "c6ddb853f410f81a404e8c6e6273408945e58f6c93b107ba2b086adc47be644c",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "86c4316c04c26c673348ce0cbcdbae753638648a17c210c0c49ba12e4b50a8cf"
+        }
+      ]
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "ca76621bdc19fbe098137ffcec28c543d2f69f0cc7555f54b2d02e8f56002dd9",
+      "zh_sha256": "ee79d40ebf63fae130593082cd5ff27cff34d92ba23115f53606a199a7e4a8e8",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "environment-isolation",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "environment-isolation",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/architecture/best-practices/environment-isolation.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/environment-isolation.json",
+    "file_sha256": "56294cfd224ea6d885cf5c2aaff2e4d24048e50b8e5435908940e71609fc5d7d",
+    "channels": {
+      "current_sha256": "f918914a9e0b5701f69d4ddfba966de540853ae995c2c121d3af877f4272e8a5",
+      "next_sha256": "f918914a9e0b5701f69d4ddfba966de540853ae995c2c121d3af877f4272e8a5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "de239a1a566c21c391970603441223e7b3e9a2a9c32ea9eb7ba9d4016d226c44",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.819Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d46adbd3a5e38a8dd215ef21071e37627302e85076f6836f63478ae492438014",
+      "zh_sha256": "b9d6f0cfd4f688d91a8beb4459f0cc75aecb746998549c569f80b6590cfc323b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-level-isolation",
+      "en_sha256": "e2a65117c850d3c584f66f82923553b0e32ed6ded0784525c86346b2a7c1a8c9",
+      "zh_sha256": "354e671d8ade88b3963b7c9a9ddb383a116a65b62accf7367e60be3d6331a11c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-level-isolation",
+      "en_sha256": "5a933bd66bf3f5e1b168f105554df3d9814fe7e3e291d7f18e20cd016e127de6",
+      "zh_sha256": "085ea9644b6a1d1d0b50a6b5505fb9baf1bd4478de5043d58dcd63ec9840b171",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-level-isolation",
+      "en_sha256": "d6c46c2da48262d58430fb47d39b6345dd502530162f0c35a83bf007145f9005",
+      "zh_sha256": "e50b9d37e01897a872fcddfe1eb3bb0b88b27337a3e561d061368751b49b5732",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choosing-the-right-isolation-strategy",
+      "en_sha256": "c01f8c121fc6a66beb1ce73bedf5b0438a7e19f0716bec7ccea1ac3b1a8c9081",
+      "zh_sha256": "2fa0ac1c8165d60eff8a516d582a8ab276ae58564a9747955daeb9feeea27146",
+      "code_blocks": []
+    }
+  ]
+}

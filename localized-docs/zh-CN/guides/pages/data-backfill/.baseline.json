@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "page_id": "data-backfill",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-backfill",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/data-backfill.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-backfill.json",
+    "file_sha256": "9d486e6a4c36bc02ad1ab1f1afb7b6a5b1f4398b440ac341e110da7f14fcad8c",
+    "channels": {
+      "current_sha256": "8d814399819067ee34fc2705d97e6cf2ffc89d3c5e7e02f3bf98f7e938bb6eff",
+      "next_sha256": "8d814399819067ee34fc2705d97e6cf2ffc89d3c5e7e02f3bf98f7e938bb6eff"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "f849e7647fe01d19ad16d9f5553eb220120ec5c72b003d9a75de0e356050228b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:07.098Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c92fbce93951933ad1b564a05afcd2a07427f1d2ded575ff7fa6d4e2452c252a",
+      "zh_sha256": "b279b94a5e7a29a960e77b7aa3d61f4821f97cd88831afe4ccdfc88cff60478a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "80ded2d91965d682785dfcf45309e90f15073f2bc80b621f77e20d97a7e331d5",
+      "zh_sha256": "65f16908abd232cac70f588251df3da497f94e9d990f5530820eb0b5419c369e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "match-source-records-to-existing-entities",
+      "en_sha256": "7636899293d9b6924ac2c8fda19476b01a1c5ff6989e28d4fca753e3189cc1e7",
+      "zh_sha256": "c00c1a9b2a548cd740fc7708d1652db892b6567cdba00f4bf153019ede747966",
+      "code_blocks": []
+    },
+    {
+      "anchor": "validate-before-backfill",
+      "en_sha256": "c54fcbc709c81dabd0625797b95336c5328c0252d259c558f7890d97533c981e",
+      "zh_sha256": "f1ba4e7f9ccef04bd4c00faf8cb225950da69cd5acd0de470bc09dfdb72bfbde",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-backfill-mode",
+      "en_sha256": "bfea5225ef438266daa9bfcfb8f11439b92c9562253b05ae472d8a4c4c0bd2d3",
+      "zh_sha256": "8088fb5618834dd506fc4cec37abf2d7ec4e34a5d5aa427d84ed727fff41fe71",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "20a98c66777fb3d690e7c154166ebe69e4accb0642e944fd95f137c69d03a55e",
+      "zh_sha256": "048cd5026711b55933a4ba0a8f3a80e4a532591eaaecbdb5bcad6f26ba2b4a4c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-data-backfill-job-with-prechecks",
+      "en_sha256": "1d3c922161169acf29087bfb325b744c175ec88f7673e29ee10abe217dd9f12c",
+      "zh_sha256": "21f6b924e399e3e8feafa288c27f3c7d64f81d64855052f1bf893ab7c7fc5c23",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ad7effe59ac7823c1c25c207e2e435d22693f2f991058adbb82c652b52b983d8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9553ce16d783734adef5124a86de161f5d96a21cfe4ac509bf9ee9bba6b02fb8"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "4db7d5174ad0a1058f2f5c94475f0ac82e87f644657cf62db1c9189c0a6b608a"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "09828f6ea72807ae5ad5bf5349931f2cd52a1b11376f9d49c7b331264fb2ccc7"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "f98e7e7ad75ba168a3616234ddd1a6da645487b4724bd639d68cddb725889621"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "6d7ddb413952a93f6f190f8ba36f49f68417d7f02b001dd9a40db23f0b851166"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-the-job",
+      "en_sha256": "20859c195be425489d08efdf41b693e536245d8f5d72e04853042c51961e863b",
+      "zh_sha256": "574dace51faf317077b344fdac3a354a3bffd6590f4112046007fbdf17654d75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-the-results",
+      "en_sha256": "90354a9eaf45b0aea1eb0c28b7dc0d69915a7b8f99bc255b5c3d0bf6ebdf11be",
+      "zh_sha256": "a1908180a038c2a90248628b98287b8c68a7e9f2aa4ce721d6ff9ed81b77f979",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "b322100559bcaa4a477cb7dfaa0bdf04151cc5459327d602612c6665bf30f468",
+      "zh_sha256": "8782918181944d1c044175c5a3385f16156ef71086cb28be07518dd7a17b349b",
+      "code_blocks": []
+    }
+  ]
+}

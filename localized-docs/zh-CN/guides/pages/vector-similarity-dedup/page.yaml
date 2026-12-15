@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: vector-similarity-dedup
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/batch-jobs/vector-similarity-dedup
+metadata:
+  beta: "ON REQUEST"

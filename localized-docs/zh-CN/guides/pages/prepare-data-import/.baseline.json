@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "prepare-data-import",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "prepare-data-import",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/prepare-data-import.json",
+    "file_sha256": "200f72df99a02dea5158b810ca8032bd3998037f6bb31a5d76f4ccfb3a997dc2",
+    "channels": {
+      "current_sha256": "e00d9ecab52d1b704687ab4ce1b20f2d77b75da17e01c84e4d6f5b694a19420e",
+      "next_sha256": "e00d9ecab52d1b704687ab4ce1b20f2d77b75da17e01c84e4d6f5b694a19420e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d1b0952f6a223632258e1fc19dbe39fc4271cc67dc329b4a0dcbffb1f2858a69",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:30.457Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2eb67ad4a410e86e4a94bbb8dd561e2b0ee13b6724ba450899154db0626b5284",
+      "zh_sha256": "06e196cbbb4ba269878310a3dafa1d6da172848eb4422a229422a1b61e976a0d",
+      "code_blocks": []
+    }
+  ]
+}

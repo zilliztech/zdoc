@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "agents-and-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "agents-and-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/agents-and-prompts.json",
+    "file_sha256": "bda065a29b114592135ee8569bf44023239b05f60e658121f046b275671fd14f",
+    "channels": {
+      "current_sha256": "2a5a93e0ae64674f0881008a5fffc37309753b49079a37205315728229d23457",
+      "next_sha256": "2a5a93e0ae64674f0881008a5fffc37309753b49079a37205315728229d23457"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "5c110f1ea6bc74863f1c25c401b40e93a58951735e722ccf8864e9b13b9c167f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:31.022Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a774e91973b62e521a9d8d1d7b2875498f573d7d6e4bf9fe4e6a1f03ca53abb8",
+      "zh_sha256": "a69cbb6574dd0c1710885f196ed57027c688495162d994d6a7749380326c7def",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-skill",
+      "en_sha256": "a4019ba1105a63b939cfa78683420abfe751d187fa67fbe110357894ee85fc5c",
+      "zh_sha256": "931b2b5f6afa729b01558b93e05ea525fdedd50b6224801f3f6007b2c1f25a52",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-plugin",
+      "en_sha256": "55ca15cf977aa5eb8bef82faca157905d44b99343c63771ab8cccba5adccecf7",
+      "zh_sha256": "81b5f9a812591834f3b229f5d5808c7387072bb6432c28c115d8c83db02b2a38",
+      "code_blocks": []
+    },
+    {
+      "anchor": "mcp-server",
+      "en_sha256": "7ae6dcfdc1435b92fefb454cc2efc674a290d0a6b3bf54d1afc6e127d2604bdd",
+      "zh_sha256": "0f4f778c5e064229146f27cfd5dce235dafc338061250cf35c0ee1f589dba59f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "ai-prompts",
+      "en_sha256": "88059aa583f9286468d925db1ce29763df51c3ef625d8071fcd16c7934960be7",
+      "zh_sha256": "5114b55e90c9389d838c4384c5cb161b0ac91341a661d8b317baf20d9a73671a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "decision-matrix",
+      "en_sha256": "73c6c4da94379a612b2a055ff52197eeb06e3ed688fdcd61fd675726122e2771",
+      "zh_sha256": "8d642bca48afeacaecde610b83c2dda4ae7e8bd33823aceccef8853cef038b76",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-tools",
+      "en_sha256": "bf809cfa187a99958725af33765ea2f16d40ec2c4762251019284022fd7bce71",
+      "zh_sha256": "4df907e94180f138e20e4c615da4ee0629b923890e7f99b39af57808be21e01d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "getting-started",
+      "en_sha256": "29cb9e08bd9306f3cfd4c02b3c5967f71f870b15628a720852fa664d9e890ffa",
+      "zh_sha256": "f288082147c018818dded017462830f056df5144dee7a6bd40a081ffda634e56",
+      "code_blocks": []
+    },
+    {
+      "anchor": "whats-more",
+      "en_sha256": "689e9fc86277d11a10760c7a314708ca6a1dcbffab72a46132302e2eb058e6e6",
+      "zh_sha256": "66d6cc59d0394bf1c199c3be48caebd186be13092d323e69d04d6d1a5417d298",
+      "code_blocks": []
+    }
+  ]
+}

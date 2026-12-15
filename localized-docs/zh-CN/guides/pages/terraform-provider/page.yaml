@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: terraform-provider
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/tools/terraform-provider
+  - manual: guides-byoc
+    path: tutorials/tools/terraform-provider
