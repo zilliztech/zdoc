@@ -2461,10 +2461,13 @@
     {
       "id": "toc-core",
       "paths": [
-        "packages/docs-tooling/src/toc/**"
+        "packages/docs-tooling/src/toc/**",
+        "toc/**",
+        "scripts/docs-workflow/guides-toc-shadow-compare*"
       ],
       "focusedTests": [
-        "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1"
+        "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1",
+        "node --test scripts/docs-workflow/guides-toc-shadow-compare.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -2474,7 +2477,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Declarative Git TOC engine (toc/{en,zh-CN}/guides/ 3-shape schema, 8 static validation error codes plus EN<->ZH and ja-JP coverage warnings, dual-target SaaS/BYOC + releasesSidebar compiler, release-channel route derivation, Feishu live-parity baseline exporter with LCS per-target merge and zh-CN tools.sidebar.js splicing, pure core boundary enforcement, and toc validate/build/export-feishu CLI commands)."
+      "reason": "Declarative Git TOC engine, checked-in toc/{en,zh-CN}/guides/ baseline, and read-only Shadow Mode 6-axis comparison engine (3-shape schema, 8 static validation error codes plus EN<->ZH and ja-JP coverage warnings, dual-target SaaS/BYOC + releasesSidebar compiler, release-channel route derivation, Feishu live-parity exporter with LCS per-target merge and zh-CN tools.sidebar.js splicing, pure core boundary enforcement, 6-axis shadow-compare engine with TOC_SHADOW_DIFF_NONZERO diagnostics and Markdown summary formatter, guides-toc-shadow-compare.js load-typescript.js entrypoint, and toc validate/build/export-feishu/shadow-compare CLI commands)."
     },
     {
       "id": "toc-pr-workflow",

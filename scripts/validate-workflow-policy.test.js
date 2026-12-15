@@ -4405,3 +4405,41 @@ test('toc PR validation workflow policy rejects permission, queue, paths-filter,
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('Guides assembly TOC shadow compare policy enforces read-only --report-only, $RUNNER_TEMP output, env isolation, and artifact upload', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'toc-shadow-policy-'))
+  const file = '_assemble-guides.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const stepById = (workflow, id) => workflow.jobs.assemble.steps.find(item => item.id === id)
+  const fixtures = [
+    [objectMutation(w => { delete stepById(w, 'toc_shadow_compare')['continue-on-error'] }), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [s => s.replace('--report-only', '--fail-on-diff'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [s => s.replace('$RUNNER_TEMP/toc-shadow-diff-${TOC_SHADOW_SITE}.json', 'generated/${TOC_SHADOW_SITE}/toc-shadow-diff.json'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [s => s.replace('--site "$TOC_SHADOW_SITE"', '--site "${{ inputs.site }}"'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [objectMutation(w => { stepById(w, 'toc_shadow_upload').with['if-no-files-found'] = 'error' }), 'TOC shadow diff report upload must run always'],
+    [objectMutation(w => { stepById(w, 'toc_shadow_upload').with.name = 'wrong-artifact-${{ inputs.site }}' }), 'TOC shadow diff report upload must run always'],
+  ]
+  try {
+    fs.cpSync('.github/workflows', directory, { recursive: true })
+    assert.deepEqual(validateWorkflowPolicies(directory), [])
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.writeFileSync(destination, original)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})

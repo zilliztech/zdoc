@@ -240,6 +240,39 @@ jobs:
           if [[ "${{ inputs.site }}" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then
             node scripts/docs-workflow/guides-localized-sources.js --operation finalize --workspace "$GITHUB_WORKSPACE" --candidate packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json --master-sha "${{ inputs.master_sha }}" --dev-baseline-sha "${{ inputs.dev_baseline_sha }}"
           fi
+      - name: Compare Git TOC against assembled Guides (shadow mode)
+        id: toc_shadow_compare
+        continue-on-error: true
+        env:
+          TOC_SHADOW_SITE: ${{ inputs.site }}
+          TOC_SHADOW_MASTER_SHA: ${{ inputs.master_sha }}
+          TOC_SHADOW_DEV_SHA: ${{ inputs.dev_baseline_sha }}
+        run: |
+          set -euo pipefail
+          shadow_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
+          if [[ -f packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json ]]; then
+            shadow_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json
+          fi
+          report_path="$RUNNER_TEMP/toc-shadow-diff-${TOC_SHADOW_SITE}.json"
+          summary_path="$RUNNER_TEMP/toc-shadow-summary-${TOC_SHADOW_SITE}.md"
+          snapshot_args=()
+          if [[ -f "$shadow_snapshot" ]]; then
+            snapshot_args=(--snapshot "$shadow_snapshot")
+          fi
+          node scripts/docs-workflow/guides-toc-shadow-compare.js \
+            --site "$TOC_SHADOW_SITE" \
+            --toc-root toc \
+            --repository-root "$GITHUB_WORKSPACE" \
+            --dev-root "$GITHUB_WORKSPACE" \
+            "${snapshot_args[@]}" \
+            --master-sha "$TOC_SHADOW_MASTER_SHA" \
+            --dev-sha "$TOC_SHADOW_DEV_SHA" \
+            --report-out "$report_path" \
+            --summary-out "$summary_path" \
+            --report-only
+          if [[ -f "$summary_path" && -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+            cat "$summary_path" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Audit rendered MDX structure
         # Report-only until the audit has stayed clean for a fetch cycle; then add
         # --failOnMalformedMdxStructure (see README "MDX structure audit for Guides output").
@@ -424,6 +457,16 @@ jobs:
         with:
           name: docs-checkpoint-guides-${{ inputs.site }}-${{ github.run_id }}-reports
           path: packages/docs-tooling/src/lark/meta/reports/
+          retention-days: ${{ inputs.artifact_retention_days }}
+          if-no-files-found: ignore
+      - id: toc_shadow_upload
+        name: Upload TOC shadow diff report
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: toc-shadow-diff-${{ inputs.site }}
+          path: ${{ runner.temp }}/toc-shadow-diff-${{ inputs.site }}.json
           retention-days: ${{ inputs.artifact_retention_days }}
           if-no-files-found: ignore
       - name: Create publication ready descriptor

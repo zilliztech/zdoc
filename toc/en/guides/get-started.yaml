@@ -1,0 +1,31 @@
+pages:
+  - register-with-zilliz-cloud
+  - group: Quickstarts
+    key: category:tutorials/get-started/quickstarts
+    pages:
+      - cli-and-agent-integration-guide
+      - quick-start
+      - quick-start-to-lake-search
+      - quick-start-to-external-data-lake-search
+  - { page: select-zilliz-cloud-service-plans, label: Plan Comparison }
+  - { page: cu-types-explained, label: Cluster Types }
+  - cloud-providers-and-regions
+  - feature-availability
+  - group: FAQs
+    key: category:tutorials/get-started/faqs
+    pages:
+      - faq-get-started
+      - faq-cluster
+      - faq-collection
+      - faq-data-import
+      - faq-migration
+      - faq-resource-planning
+      - faq-backup-and-restore
+      - faq-users-and-roles
+      - faq-monitors-and-metrics
+      - faq-account
+      - faq-authentication
+      - faq-payment-and-billing
+      - faq-integrations
+      - faq-security
+  - { label: Release notes, link: /docs/changelogs, targets: [saas] }
