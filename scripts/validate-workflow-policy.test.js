@@ -4445,3 +4445,116 @@ test('Guides assembly TOC shadow compare policy enforces read-only --report-only
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('Guides guides_toc_source policy enforces feishu default, symmetric gating, env isolation, and shared staging', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-toc-source-policy-'))
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const cases = [
+    [
+      'fetch-docs.yml',
+      objectMutation(w => { w.on.workflow_dispatch.inputs.guides_toc_source.default = 'feishu' }),
+      'guides_toc_source dispatch input must default to default',
+    ],
+    [
+      'fetch-docs.yml',
+      objectMutation(w => { w.on.workflow_dispatch.inputs.guides_toc_source.default = 'git' }),
+      'guides_toc_source dispatch input must default to default',
+    ],
+    [
+      'fetch-docs.yml',
+      objectMutation(w => { delete w.jobs.produce_zh_guides.with.guides_toc_source }),
+      'guides_toc_source dispatch input must default to default',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => { w.on.workflow_call.inputs.guides_toc_source.default = 'git' }),
+      'guides_toc_source input must default to feishu',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => {
+        const step = w.jobs.fetch.steps.find(item => item.name === 'Preflight Guides Base before source fetch')
+        delete step.if
+      }),
+      'Feishu-only step "Preflight Guides Base before source fetch" must be symmetrically gated',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => {
+        const step = w.jobs.fetch.steps.find(item => item.id === 'synthesize_git_toc')
+        step.run = step.run.replace('--site "$TOC_SITE"', '--site "${{ inputs.site }}"')
+      }),
+      'Git TOC fetch synthesis must run pre-upstream and post-source-fetch',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      s => s.replace('&& "$GUIDES_TOC_SOURCE" != git', ''),
+      'table_matrix baseline recovery expansion must skip when GUIDES_TOC_SOURCE == git',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => { w.on.workflow_call.inputs.guides_toc_source.default = 'git' }),
+      'guides_toc_source input must default to feishu',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => {
+        const step = w.jobs.assemble.steps.find(item => item.name === 'Generate combined Guides sidebars offline')
+        delete step.env.GUIDES_TOC_SOURCE
+      }),
+      'Guides assembly must pass GUIDES_TOC_SOURCE plus baseline/staged roots via env',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => {
+        const step = w.jobs.assemble.steps.find(item => item.name === 'Generate combined Guides sidebars offline')
+        delete step.env.DOCS_TOOLING_STAGED_ROOT
+      }),
+      'Guides assembly must pass GUIDES_TOC_SOURCE plus baseline/staged roots via env',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => {
+        const step = w.jobs.assemble.steps.find(item => item.id === 'stage_shared_guides')
+        step.if = "${{ inputs.site == 'en' && inputs.guides_toc_source == 'git' }}"
+      }),
+      'Git TOC shared English staging must precede sidebar generation',
+    ],
+    [
+      '_assemble-guides.yml',
+      objectMutation(w => {
+        const step = w.jobs.assemble.steps.find(item => item.id === 'track_git_toc_releases_sidebar')
+        delete step.env.GUIDES_TOC_SOURCE
+      }),
+      'Git TOC English releases sidebar provenance tracking must precede validation',
+    ],
+    [
+      '_assemble-guides.yml',
+      s => s.replace('--releases-sidebar "$releases"', ''),
+      'finalize must compare optional releases.sidebar.js on reuse',
+    ],
+  ]
+  try {
+    fs.cpSync('.github/workflows', directory, { recursive: true })
+    assert.deepEqual(validateWorkflowPolicies(directory), [])
+    for (const [file, mutate, expected] of cases) {
+      const destination = path.join(directory, file)
+      const original = fs.readFileSync(destination, 'utf8')
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.writeFileSync(destination, original)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})

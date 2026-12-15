@@ -26,7 +26,11 @@ function contentRoots(site) {
 }
 
 function sidebarPaths(site) {
-  return [`generated/${site}/sidebars/guides.sidebar.js`, `generated/${site}/sidebars/guides-byoc.sidebar.js`]
+  return [
+    `generated/${site}/sidebars/guides.sidebar.js`,
+    `generated/${site}/sidebars/guides-byoc.sidebar.js`,
+    `generated/${site}/sidebars/releases.sidebar.js`,
+  ]
 }
 
 function normalizeRenderedPath(renderPath, site) {

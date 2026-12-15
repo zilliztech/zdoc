@@ -10,7 +10,9 @@ const repositoryRoot = path.resolve(__dirname, '..')
 const productionEntries = [
   'scripts/doc-publish-bot/manualConfig.js',
   'scripts/docs-workflow/group-paths.js',
+  'scripts/docs-workflow/generate-guides-sidebars.js',
   'scripts/docs-workflow/guides-render-readiness.js',
+  'scripts/docs-workflow/guides-toc-control-plane.js',
   'scripts/docs-workflow/guides-toc-shadow-compare.js',
   'scripts/translation/sourceChanges.js',
   'scripts/translation/apply-reconciliation-plan.js',

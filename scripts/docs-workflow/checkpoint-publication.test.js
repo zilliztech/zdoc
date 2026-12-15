@@ -620,3 +620,43 @@ test('translation checkpoint publication recomposes after CAS drift and stops on
   assert.equal(unknown.failure.code, 'REMOTE_STATE_UNKNOWN')
   assert.equal(probes, 2)
 })
+
+test('EN Guides checkpoint introducing releases.sidebar.js tracks it and refreshes inventory inside validationWorktree (P0-1)', async t => {
+  const fixture = setup()
+  t.after(() => fs.rmSync(fixture.root, {recursive: true, force: true}))
+  put(
+    fixture.repository,
+    'scripts/build/write-localization-input-inventory.mjs',
+    [
+      "import fs from 'node:fs';",
+      "import { execFileSync } from 'node:child_process';",
+      "const tracked = execFileSync('git', ['ls-files', '--', 'generated/en/sidebars/releases.sidebar.js'], { encoding: 'utf8' }).trim();",
+      "fs.mkdirSync('deploy/contracts', { recursive: true });",
+      "fs.writeFileSync('deploy/contracts/localization-inputs.inventory.json', JSON.stringify({ schemaVersion: 1, paths: tracked ? [tracked] : [] }, null, 2) + '\\n');",
+    ].join('\n') + '\n',
+  )
+  git(fixture.repository, 'add', 'scripts/build/write-localization-input-inventory.mjs')
+  git(fixture.repository, 'commit', '-m', 'add synthetic inventory writer for P0-1 validation test')
+  git(fixture.repository, 'push', 'origin', 'dev')
+
+  const facts = checkpoint(fixture, workspace => {
+    put(workspace, 'generated/en/sidebars/releases.sidebar.js', 'module.exports = []\n')
+  }, {group: 'guides'})
+
+  const guidesUnit = unit(facts, {
+    unitKey: 'source/guides-en',
+    site: 'en',
+    group: 'guides',
+    validationCommands: [
+      'git ls-files --error-unmatch -- generated/en/sidebars/releases.sidebar.js',
+      'node -e "const inv = JSON.parse(require(\'node:fs\').readFileSync(\'deploy/contracts/localization-inputs.inventory.json\', \'utf8\')); if (!inv.paths.includes(\'generated/en/sidebars/releases.sidebar.js\')) process.exit(1)"',
+    ],
+  })
+
+  const result = await publish(fixture, facts, {unit: guidesUnit})
+  assert.equal(result.status, 'published', JSON.stringify(result.failure))
+  assert.equal(
+    git(fixture.remote, 'show', 'refs/heads/dev:generated/en/sidebars/releases.sidebar.js'),
+    'module.exports = []',
+  )
+})
