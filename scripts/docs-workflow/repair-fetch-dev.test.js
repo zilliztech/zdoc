@@ -110,6 +110,13 @@ test('repair regenerates inventory, manifests, and every reference sidebar in on
   assert.equal(git(setup.repository, ['log', '-1', '--pretty=%s', outcome.resultSha]), 'chore(i18n): reconcile Fetch Reference state')
   assert.equal(git(setup.repository, ['log', '-1', '--pretty=%b', outcome.resultSha]).trim(), `sourceSha: ${setup.baseline}`)
   assert.equal(calls.filter(call => call.executable === 'pnpm' && call.args[1] === 'reference-manifest').length, 1)
+  // The repair must authorize checkpoint deletions exactly like the fetch
+  // reference reconciliation it mirrors: without the flag, generation fails
+  // closed on the retirement gate whenever an upstream restructure deleted or
+  // moved English sources whose Chinese translations still exist
+  // (2026-12-14 fetch run 49357906097 repair attempt, run 49438312578).
+  const manifestCall = calls.find(call => call.executable === 'pnpm' && call.args[1] === 'reference-manifest')
+  assert.ok(manifestCall.args.includes('--authorize-checkpoint-deletions'), 'reference-manifest must carry --authorize-checkpoint-deletions')
   assert.equal(calls.filter(call => call.executable === 'pnpm' && call.args[0] === 'check:localization-input-inventory').length, 1)
   assert.equal(calls.filter(call => call.executable === 'pnpm' && call.args[1] === 'validate-reference').length, 1)
   assert.equal(calls.filter(call => call.executable === 'pnpm' && call.args[1] === 'validate-revision-inventory').length, 1)
