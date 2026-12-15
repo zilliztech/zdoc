@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-pgvector",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-from-pgvector",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-pgvector.json",
+    "file_sha256": "d21a67530d5642cf52f0e4a52216c340e68716a93cb8dc4b22c8cefbc06446ae",
+    "channels": {
+      "current_sha256": "1184d2aadde12e8b51acd9324f083ae1fbd871a4581d96b2015ce0cc4be6838c",
+      "next_sha256": "1184d2aadde12e8b51acd9324f083ae1fbd871a4581d96b2015ce0cc4be6838c"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "28455818aa2d1ac895260187a47871d5ade61a16f9f70b18ebf37e50d83b53b1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.896Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8315f993a7681379a355f424e91c9b327060ab63bf59c9add4a2f3f58553fd71",
+      "zh_sha256": "a830916d771f690f200e191b52bbcd5ddedd85bdd1f8a1a896c47fe7b30087c5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "ee4985897035217ad1a0946061afa45a9f786f8c67c5f3d09239f3cde7691f5c",
+      "zh_sha256": "0fde5629179cf28ae5e2813319636eefed7e3c2eb62d68bd3f388a6569144ca9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "postgresql-requirements",
+      "en_sha256": "ce32650362b1ed154b662764e517e0b2e43c3d3f9db4a926f9d54c3a97005fba",
+      "zh_sha256": "860d90c0ce659df0073f4255db0591a843bc862b084081fc86304b318803bce1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-requirements",
+      "en_sha256": "4829d052a3abd21a66bd9b82e787ca5b502382546028b9aa42b2528ec9ceb497",
+      "zh_sha256": "836ce5535a4ca4bb4cc2c33742ee73cf3f73769bb8777f11397e5644a467c43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-type-mapping",
+      "en_sha256": "66a9d01ce4b2276429454f81e1a54a72eab816d85d830a831554ce241a480eb6",
+      "zh_sha256": "10472fb5eefb93d20a3c1b183f10419833195131e060332bfcf87373187b9ae3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "postgresql-specific-handling-rules",
+      "en_sha256": "8c8a60b865b82c5e1b35302d8766ddeb5a9e5effc6bd38acadebbf435fdeac1e",
+      "zh_sha256": "840edafb67b226acdba68636db4c13083bc2b6a3bf2fc3df19f422577d5153eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-naming-rules",
+      "en_sha256": "495b9c9e71963814f37bb3778eb550f987ec4f96baddc0b1243f7d793ea7a820",
+      "zh_sha256": "79de3f35450dc852fb80b148ba032b406e086f99219fb053e81310c47463a323",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-considerations",
+      "en_sha256": "d60d5ebd28dad3c90d9723be0110775e314feb01594ba06227f5bc57eecdef22",
+      "zh_sha256": "25c441d5fdc2474a9995afed69b3a487da3898c808cbd80673d8618e8e40ee4c",
+      "code_blocks": []
+    }
+  ]
+}

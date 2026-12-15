@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "offline-migration",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "offline-migration",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/offline-migration.json",
+    "file_sha256": "7c0af4128a34e5995bfbfe15b497138c047dbbebac2a33036e1d111d29082da5",
+    "channels": {
+      "current_sha256": "d24412ae72e137da9b64cd2e5e75b85504916f5b982b885dcb262723cc337d9f",
+      "next_sha256": "d24412ae72e137da9b64cd2e5e75b85504916f5b982b885dcb262723cc337d9f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "507154bcae9659ba750bd6a3687e833e9dac164f650bf15fa73420a5d3125985",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:02.527Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0ddcd8af195fc861e26ecd02e1f5437e3684c26df2934164b8b34ff0c45c0739",
+      "zh_sha256": "276fb7cf436f7fa6483046ed78c28bb3baafdf0bab941d7ae40b2bd3a183034a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-capabilities",
+      "en_sha256": "066dfa203baa44eac50c3068191b347becf12c3b298ff1fb3100cbd5fad269a7",
+      "zh_sha256": "1349dff6d11907df7369cfd9ddcf51f4b4ec40dc2f7a52cf81726a4bcdd39aef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-compatibility",
+      "en_sha256": "45704f0f55cab09e13b258c3d3a7be02c0bc27b448e2193ded0b5cd783c3e798",
+      "zh_sha256": "d488b5e96555e00e268c3e43e0eed0ac64ce26266bd1c630f630232ad90dac7d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-scope-options",
+      "en_sha256": "9fdd1580bf1331b577dbf3b1c95466642445d192327a63bfa786bb233c2aa0d2",
+      "zh_sha256": "1f07f1fd53848e36359e38c0a555a022356da5a1cabdf58d28d2bd2994bbe884",
+      "code_blocks": []
+    },
+    {
+      "anchor": "direct-data-transfer",
+      "en_sha256": "6d7c28a2bf358658cc874c53d1120f02c9b38b621011d82c69515efd0a975567",
+      "zh_sha256": "c1299c915793cd9f3eae00e99419a066b31e82984d70b9d6d9f8ed1dd60607c0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "c35ff3c85bba1848a13092f8627ffd2c63c97359d0c0e7c7061d374fe45e7a92",
+      "zh_sha256": "0fde5629179cf28ae5e2813319636eefed7e3c2eb62d68bd3f388a6569144ca9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "general-requirements",
+      "en_sha256": "338e0c857ab64eab106cd10b2119196af1369476f449f4ae43843392a5c7948b",
+      "zh_sha256": "b7c14826dd35f8042dfe73af612b300c8818f5de34dadb095af2a245687fa694",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cross-project-or-organization-migration-requirements",
+      "en_sha256": "f57f2af5fd09dc963da7ed5c4d8bb313f376fb36c7a2650b5e196a5d0e08ce43",
+      "zh_sha256": "a19ad57d0b547248d8a623b5821622306070b6c14cde66e34578b19e535ba90c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "plan-the-cutover",
+      "en_sha256": "edb504a756033f3cc894353db879129fdafc84e90f292b9e9fa03288ca17006b",
+      "zh_sha256": "68ba0febf5ab4713133dc3d21ea3640b5f57db7f05847e28425d4952d90ac05b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "getting-started",
+      "en_sha256": "8217fcd956a3cc3f8bfb73cd4b2d8e9a502245a11a133135b791adbde39cdefd",
+      "zh_sha256": "ab3d091f771970810f1d9fff484d7b9888f9e8a1f204d8d371cdeb0d10b173a5",
+      "code_blocks": []
+    }
+  ]
+}

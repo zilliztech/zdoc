@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "lake-search-metrics-reference",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "lake-search-metrics-reference",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-metrics-reference.json",
+    "file_sha256": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f",
+    "channels": {
+      "current_sha256": "91c001135d77aed7380fd105ff8e4ffee10868b0fda3b4d5d2cbd95e40b98067",
+      "next_sha256": "91c001135d77aed7380fd105ff8e4ffee10868b0fda3b4d5d2cbd95e40b98067"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "12ec148072826c20cde31ce7403056f50a22918603d3af5870f05dd58cbbb23f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:59.358Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "94650db36b64392bfbee97ebba357b3c5064ab23defba69f595899a795995138",
+      "zh_sha256": "50ba9b59b362540df1fe1f2dc3dc9b31fbc2d91dc18ce70119c86a81d20b9673",
+      "code_blocks": []
+    },
+    {
+      "anchor": "lake-search-database-and-collection-metrics",
+      "en_sha256": "95a1566cb86634b5a38faee1c5c581cb7f7891b2634858e886b516af2870656d",
+      "zh_sha256": "2807ad0e78cf4750d513051642f916570b8a447845c78a5bc7181c30661b70b7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance",
+      "en_sha256": "3f02762c4eee449c9f46b0fd3c071782101bb6553f593139f122773847590da2",
+      "zh_sha256": "4f9b14609833e51f2decdc6f8d8e7f92a4eba04fb1000f09e0da1b186d1890bc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data",
+      "en_sha256": "1f7a6c920c78f6642818966667d36079b802486e63167b030d328d47a5d8cbbb",
+      "zh_sha256": "16bb3b750f4cbf0b813e805b44085a84e6f3b17f26f91757922fea9b2c93d8c1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "lake-search-cluster-metrics",
+      "en_sha256": "a97783e6582a23460678a57b4fc655f31a339e31782a23f02754541a05126b15",
+      "zh_sha256": "5898c48829bf58dfe66780416455cd8866a64ddfc61374ff66f0458c66dcaa16",
+      "code_blocks": []
+    },
+    {
+      "anchor": "readiness-and-request-performance",
+      "en_sha256": "ba8142c7ccc1d4a2c150ee1f610f383d2c14d23b29511c91d4bfb896e4aa30d5",
+      "zh_sha256": "4bd7f5268df10fe4eeeaa2fb87f36486bda1244704657958da4c96ba26d494f1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-outcomes-and-throughput",
+      "en_sha256": "7d6ce3a5baff9539fbaff1058feef528335a1968b915d35b6cd3095e6743dda9",
+      "zh_sha256": "ed5b0a0875654842b243ee5494323b43eb3dc12cd714a79bb6e76602c7389ffb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "compute-resources-and-lifecycle",
+      "en_sha256": "ed1564d2692d7d3f21cc2e6bee2ae0a5435b3c3bbdcec6a75a858b2cfce8b595",
+      "zh_sha256": "965c89ebce08c8a452bf4f1adff311a07b7e5c07855a691f8000eb1982b7fb9c",
+      "code_blocks": []
+    }
+  ]
+}
