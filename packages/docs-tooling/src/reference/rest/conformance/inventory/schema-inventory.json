@@ -29,20 +29,20 @@
   "25-metrics-and-alerts-v2.json": "23b8ed766a46",
   "26-cloud-job-v2.json": "e5ca831ed91a",
   "27-invoices-v2.json": "467d3c1da709",
-  "28-usage-v2.json": "1e1235346350",
+  "28-usage-v2.json": "7cf11f5b0c84",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
   "31-storage-integration-v2.json": "3b2069acf409",
-  "32-spark-job-v2.json": "84988fa4346e",
+  "32-spark-job-v2.json": "a37fc408807e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
-  "34-cloud-access-control-operations-v2.json": "17e972c12b14",
+  "34-cloud-access-control-operations-v2.json": "fa00f50ce9e4",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "d784ea094593",
   "38-snapshot-operations-v2.json": "a0ef4f538ad0",
   "39-service-account-operations-v2.json": "f86fd7421414",
   "40-model-integration-operations-v2.json": "3db60d0ae709",
-  "41-customer-managed-encryption-keys-v2.json": "6de6515e1273"
+  "41-customer-managed-encryption-keys-v2.json": "a748e9ea1b35"
  },
  "operationCount": 280,
  "operations": [
@@ -38797,7 +38797,10 @@
                   "model_input_tokens",
                   "model_output_tokens",
                   "model_cache_read_tokens",
-                  "model_cache_write_tokens"
+                  "model_cache_write_tokens",
+                  "notebook_cu",
+                  "spark_cu",
+                  "ray_cu"
                  ]
                 },
                 {
@@ -46682,19 +46685,22 @@
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int64"
           },
           {
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "roles",
@@ -46789,13 +46795,12 @@
                  ]
                 },
                 {
-                 "name": "privileges",
+                 "name": "scope",
                  "in": "body",
-                 "type": "array",
-                 "required": true,
-                 "items": {
-                  "type": "string"
-                 }
+                 "type": "object",
+                 "required": [],
+                 "fields": [],
+                 "dynamic": true
                 },
                 {
                  "name": "resources",
@@ -46807,12 +46812,13 @@
                  }
                 },
                 {
-                 "name": "scope",
+                 "name": "privileges",
                  "in": "body",
-                 "type": "object",
-                 "required": [],
-                 "fields": [],
-                 "dynamic": true
+                 "type": "array",
+                 "required": true,
+                 "items": {
+                  "type": "string"
+                 }
                 }
                ],
                "required": [
@@ -46947,42 +46953,15 @@
           "name": "resourceType",
           "in": "body",
           "type": "string",
-          "required": true,
-          "enum": [
-           "org_member",
-           "group",
-           "service_account",
-           "org_role",
-           "project_role",
-           "project",
-           "billing",
-           "authentication",
-           "org_control_ops",
-           "recovery",
-           "project_member",
-           "security",
-           "backup",
-           "observability",
-           "serving_cluster",
-           "on_demand_cluster",
-           "volume",
-           "storage_integration",
-           "model_provider_integration",
-           "kms_integration",
-           "datadog_integration",
-           "serving_cluster_data",
-           "on_demand_compute_data",
-           "volume_data"
-          ]
+          "required": false
          },
          {
-          "name": "privileges",
+          "name": "scope",
           "in": "body",
-          "type": "array",
-          "required": true,
-          "items": {
-           "type": "string"
-          }
+          "type": "object",
+          "required": [],
+          "fields": [],
+          "dynamic": true
          },
          {
           "name": "resources",
@@ -46994,18 +46973,16 @@
           }
          },
          {
-          "name": "scope",
+          "name": "privileges",
           "in": "body",
-          "type": "object",
-          "required": [],
-          "fields": [],
-          "dynamic": true
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
          }
         ],
-        "required": [
-         "resourceType",
-         "privileges"
-        ]
+        "required": []
        }
       }
      ],
@@ -47126,13 +47103,12 @@
               ]
              },
              {
-              "name": "privileges",
+              "name": "scope",
               "in": "body",
-              "type": "array",
-              "required": true,
-              "items": {
-               "type": "string"
-              }
+              "type": "object",
+              "required": [],
+              "fields": [],
+              "dynamic": true
              },
              {
               "name": "resources",
@@ -47144,12 +47120,13 @@
               }
              },
              {
-              "name": "scope",
+              "name": "privileges",
               "in": "body",
-              "type": "object",
-              "required": [],
-              "fields": [],
-              "dynamic": true
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "string"
+              }
              }
             ],
             "required": [
@@ -47357,13 +47334,12 @@
               ]
              },
              {
-              "name": "privileges",
+              "name": "scope",
               "in": "body",
-              "type": "array",
-              "required": true,
-              "items": {
-               "type": "string"
-              }
+              "type": "object",
+              "required": [],
+              "fields": [],
+              "dynamic": true
              },
              {
               "name": "resources",
@@ -47375,12 +47351,13 @@
               }
              },
              {
-              "name": "scope",
+              "name": "privileges",
               "in": "body",
-              "type": "object",
-              "required": [],
-              "fields": [],
-              "dynamic": true
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "string"
+              }
              }
             ],
             "required": [
@@ -47516,42 +47493,15 @@
           "name": "resourceType",
           "in": "body",
           "type": "string",
-          "required": true,
-          "enum": [
-           "org_member",
-           "group",
-           "service_account",
-           "org_role",
-           "project_role",
-           "project",
-           "billing",
-           "authentication",
-           "org_control_ops",
-           "recovery",
-           "project_member",
-           "security",
-           "backup",
-           "observability",
-           "serving_cluster",
-           "on_demand_cluster",
-           "volume",
-           "storage_integration",
-           "model_provider_integration",
-           "kms_integration",
-           "datadog_integration",
-           "serving_cluster_data",
-           "on_demand_compute_data",
-           "volume_data"
-          ]
+          "required": false
          },
          {
-          "name": "privileges",
+          "name": "scope",
           "in": "body",
-          "type": "array",
-          "required": true,
-          "items": {
-           "type": "string"
-          }
+          "type": "object",
+          "required": [],
+          "fields": [],
+          "dynamic": true
          },
          {
           "name": "resources",
@@ -47563,18 +47513,16 @@
           }
          },
          {
-          "name": "scope",
+          "name": "privileges",
           "in": "body",
-          "type": "object",
-          "required": [],
-          "fields": [],
-          "dynamic": true
+          "type": "array",
+          "required": false,
+          "items": {
+           "type": "string"
+          }
          }
         ],
-        "required": [
-         "resourceType",
-         "privileges"
-        ]
+        "required": []
        }
       }
      ],
@@ -47691,13 +47639,12 @@
               ]
              },
              {
-              "name": "privileges",
+              "name": "scope",
               "in": "body",
-              "type": "array",
-              "required": true,
-              "items": {
-               "type": "string"
-              }
+              "type": "object",
+              "required": [],
+              "fields": [],
+              "dynamic": true
              },
              {
               "name": "resources",
@@ -47709,12 +47656,13 @@
               }
              },
              {
-              "name": "scope",
+              "name": "privileges",
               "in": "body",
-              "type": "object",
-              "required": [],
-              "fields": [],
-              "dynamic": true
+              "type": "array",
+              "required": true,
+              "items": {
+               "type": "string"
+              }
              }
             ],
             "required": [
@@ -48156,19 +48104,22 @@
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int64"
           },
           {
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "groups",
@@ -48194,7 +48145,8 @@
               "name": "memberCount",
               "in": "body",
               "type": "integer",
-              "required": true
+              "required": true,
+              "format": "int64"
              }
             ],
             "required": [
@@ -48562,19 +48514,22 @@
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int64"
           },
           {
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "members",
@@ -57124,7 +57079,7 @@
            "required": false
           },
           {
-           "name": "permission",
+           "name": "recommendedRoles",
            "in": "body",
            "type": "array",
            "required": false,
@@ -57218,11 +57173,11 @@
       "value": {
        "code": 0,
        "data": {
-        "permission": [
-         "cloudkms.cryptoKeyEncrypterDecrypter"
-        ],
         "googleCloudServiceAccount": "cmek-example@zilliz-project.iam.gserviceaccount.com",
-        "gcpProjectId": "zilliz-project"
+        "gcpProjectId": "zilliz-project",
+        "recommendedRoles": [
+         "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+        ]
        }
       }
      },

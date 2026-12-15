@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "ef64ef14748c04ff14b46918e45b15022e2f3918",
+  "sourceCommit": "98a80b6dcbdb5373b214e7c538830f1842aaf790",
   "records": [
     {
       "manual": "cli",
@@ -6520,7 +6520,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/cancel-batch-job-v2.mdx",
-      "sourceHash": "901bce3b07f5cf72e3697ba7da6ab600fb8028ec27a57b0dfe4080cc4f7ecb09"
+      "sourceHash": "354a82597e29b9128fe476b249279abd091d55916911f9be91e500072212c0b9"
     },
     {
       "manual": "rest",
@@ -6585,7 +6585,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/create-cloud-role-v2.mdx",
-      "sourceHash": "e2a0ddd323a747b84e1c6f92d4f6ae6f710e7f500bb3d0636f87b497736eeb42"
+      "sourceHash": "e3dff4d020f843d7df9f865b7dd5fd8f6a0e3d0f086059d18b1bd77388ef8346"
     },
     {
       "manual": "rest",
@@ -6595,7 +6595,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-cloud-role-v2.mdx",
-      "sourceHash": "aaf6ad1c707e7a56900290477f2c17f1d7dd06feed26a08ac7ccb710476a0ad4"
+      "sourceHash": "54e25cb8754633afdd73aabed41e31285880a5b6d4d9b43c5dbd2f59297ec4e3"
     },
     {
       "manual": "rest",
@@ -6615,12 +6615,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-cloud-roles-v2.mdx",
-      "sourceHash": "76d3ccef44ea9811937609489cefbd5d68759c72383e8c9e1c6492a263ddf257"
+      "sourceHash": "a1aeb16f6bf18aac8996e1776b76a2bb5508539bd0443602a2bd580b3c4251cc"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-members-v2.mdx",
-      "sourceHash": "e49efd2a5a5e2775aabc3e38399556f3cea34e58ad8916ff47c31014dba18ded"
+      "sourceHash": "c5e9de1de2138d0162eab23717ec55202396d75237b076b20b88a9d33291c855"
     },
     {
       "manual": "rest",
@@ -6630,7 +6630,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2.mdx",
-      "sourceHash": "38130206a68e64ca67fd40dcc76ac6f18d391e335ec114c22ca7d20653faee46"
+      "sourceHash": "3d30c8906b1fc4fdf5541288ad6c6a39b5cd42af2cbc18cbf0534d84bcaadf33"
     },
     {
       "manual": "rest",
@@ -6655,7 +6655,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/update-cloud-role-v2.mdx",
-      "sourceHash": "0caf8494a430c586ded1017cdab26412fea45891a22664782312f70e10670354"
+      "sourceHash": "8175594fced49795d4cf266dd922beee973a8fa7b732008a16a7109302e64c98"
     },
     {
       "manual": "rest",
@@ -6845,7 +6845,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2.mdx",
-      "sourceHash": "b0e1a631b53e425812ddeafbe909fa14e6639daf67263cea80b08893eeb14707"
+      "sourceHash": "8a3c62b1b4a5c6c252ff42cf047e6212b367b41d47ca3589e569b3a470cefb3f"
     },
     {
       "manual": "rest",
@@ -7230,7 +7230,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/usage-v2/query-daily-usage-v2.mdx",
-      "sourceHash": "8c99421e503842c8ca47f188f870518cb070423204b604d6fc7e89804d3b0a69"
+      "sourceHash": "44a05ee81e4c96dcc1028b3bf9d0549965fb65b915072fd86097e2ca713c7801"
     },
     {
       "manual": "rest",

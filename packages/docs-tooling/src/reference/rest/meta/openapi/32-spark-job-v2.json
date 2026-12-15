@@ -1577,8 +1577,805 @@
                       }
                     },
                     "data": {
-                      "$ref": "#/components/schemas/SparkJobDetail",
+                      "type": "object",
                       "description": "Response payload that contains the batch job after the cancel request.",
+                      "properties": {
+                        "result": {
+                          "type": "object",
+                          "description": "Exact-search result; null unless the job succeeded.",
+                          "properties": {
+                            "volumeName": {
+                              "type": "string",
+                              "description": "Result Volume name, matching output.volumeName in the creation request.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "结果 Volume 名称，与创建请求中的 output.volumeName 匹配。"
+                                },
+                                "ja-JP": {
+                                  "description": "結果 Volume 名。作成リクエストの output.volumeName と一致します。"
+                                }
+                              }
+                            },
+                            "manifestPath": {
+                              "type": "string",
+                              "description": "Volume-relative path of the completed manifest.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已完成 manifest 的 Volume 相对路径。"
+                                },
+                                "ja-JP": {
+                                  "description": "完了した manifest の Volume 相対パス。"
+                                }
+                              }
+                            },
+                            "format": {
+                              "type": "string",
+                              "description": "Result file format.",
+                              "enum": [
+                                "parquet"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "结果文件格式。"
+                                },
+                                "ja-JP": {
+                                  "description": "結果ファイル形式。"
+                                }
+                              }
+                            },
+                            "queryCount": {
+                              "type": "string",
+                              "description": "Total queries as a decimal string, including queries with no hits.",
+                              "pattern": "[0-9]+",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "查询总数，以十进制字符串表示，包括无命中的查询。"
+                                },
+                                "ja-JP": {
+                                  "description": "ヒットなしのクエリを含む、クエリ総数（10進数文字列）。"
+                                }
+                              }
+                            },
+                            "hitCount": {
+                              "type": "string",
+                              "description": "Total hits as a decimal string.",
+                              "pattern": "[0-9]+",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "命中总数，以十进制字符串表示。"
+                                },
+                                "ja-JP": {
+                                  "description": "ヒット総数（10進数文字列）。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "精确搜索结果；除非作业成功，否则为 null。"
+                            },
+                            "ja-JP": {
+                              "description": "完全一致検索の結果。ジョブが成功した場合を除き null。"
+                            }
+                          }
+                        },
+                        "progress": {
+                          "type": "object",
+                          "description": "Exact-search progress; null when no progress has been reported.",
+                          "properties": {
+                            "phase": {
+                              "type": "string",
+                              "description": "Completed execution phase.",
+                              "enum": [
+                                "DONE"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已完成的执行阶段。"
+                                },
+                                "ja-JP": {
+                                  "description": "完了した実行フェーズ。"
+                                }
+                              }
+                            },
+                            "queryCount": {
+                              "type": "string",
+                              "description": "Total queries as a decimal string.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "查询总数，以十进制字符串表示。"
+                                },
+                                "ja-JP": {
+                                  "description": "クエリ総数（10進数文字列）。"
+                                }
+                              }
+                            },
+                            "completedQueries": {
+                              "type": "string",
+                              "description": "Queries with completed top-K results as a decimal string.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已完成 top-K 结果的查询数，以十进制字符串表示。"
+                                },
+                                "ja-JP": {
+                                  "description": "top-K 結果が完了したクエリ数（10進数文字列）。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "精确搜索进度；未报告进度时为 null。"
+                            },
+                            "ja-JP": {
+                              "description": "完全一致検索の進捗。進捗が報告されていない場合は null。"
+                            }
+                          }
+                        },
+                        "jobId": {
+                          "type": "string",
+                          "description": "ID of the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの ID。"
+                            }
+                          }
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "description": "ID of the project that owns the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务所属项目的 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブを所有するプロジェクトの ID。"
+                            }
+                          }
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Type of the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的类型。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブのタイプ。"
+                            }
+                          }
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "Description of the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的描述。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの説明。"
+                            }
+                          }
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "Status of the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的状态。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブのステータス。"
+                            }
+                          }
+                        },
+                        "regionId": {
+                          "type": "string",
+                          "description": "ID of the region where the Spark job runs.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务运行所在地域的 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブが実行されるリージョンの ID。"
+                            }
+                          }
+                        },
+                        "clusterId": {
+                          "type": "string",
+                          "description": "ID of the cluster associated with the Spark job.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务关联集群的 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブに関連付けられた Cluster の ID。"
+                            }
+                          }
+                        },
+                        "artifact": {
+                          "type": "object",
+                          "description": "Artifact produced by the Spark job.",
+                          "properties": {
+                            "volumeName": {
+                              "type": "string",
+                              "description": "The volume name the artifact is stored in.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储产物的存储卷名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "アーティファクトが保存される Volume 名。"
+                                }
+                              }
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "The path of the artifact within the volume.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "产物在存储卷内的路径。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume 内のアーティファクトのパス。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务生成的产物。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブによって生成されたアーティファクト。"
+                            }
+                          }
+                        },
+                        "details": {
+                          "type": "object",
+                          "description": "Type-specific details of the Spark job.",
+                          "properties": {
+                            "dbName": {
+                              "type": "string",
+                              "description": "The database name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "数据库名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "データベース名。"
+                                }
+                              }
+                            },
+                            "collectionName": {
+                              "type": "string",
+                              "description": "The collection name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集合名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "Collection 名。"
+                                }
+                              }
+                            },
+                            "input": {
+                              "type": "object",
+                              "description": "Input data reference of the backfill job.",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "description": "The data reference type.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "数据引用类型。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "データ参照タイプ。"
+                                    }
+                                  }
+                                },
+                                "volumeName": {
+                                  "type": "string",
+                                  "description": "The volume name.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "存储卷名称。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Volume 名。"
+                                    }
+                                  }
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "description": "The data path within the volume.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "数据在存储卷内的路径。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Volume 内のデータパス。"
+                                    }
+                                  }
+                                },
+                                "format": {
+                                  "type": "string",
+                                  "description": "The data format.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "数据格式。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "データ形式。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "回填任务的输入数据引用。"
+                                },
+                                "ja-JP": {
+                                  "description": "バックフィルジョブの入力データ参照。"
+                                }
+                              }
+                            },
+                            "fields": {
+                              "type": "array",
+                              "description": "The target fields.",
+                              "items": {
+                                "type": "string",
+                                "description": "A target field included in the job details.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "作业详情中包含的一个目标字段。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "ジョブ詳細に含まれるターゲットフィールド。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "目标字段。"
+                                },
+                                "ja-JP": {
+                                  "description": "ターゲットフィールド。"
+                                }
+                              }
+                            },
+                            "columnMapping": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string",
+                                "description": "A source-to-target column mapping included in the job details.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "作业详情中包含的一个源到目标列映射。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "ジョブ詳細に含まれるソースからターゲットへのカラムマッピング。"
+                                  }
+                                }
+                              },
+                              "description": "Source-to-target column mapping.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "源到目标的列映射。"
+                                },
+                                "ja-JP": {
+                                  "description": "ソースからターゲットへのカラムマッピング。"
+                                }
+                              }
+                            },
+                            "mode": {
+                              "type": "string",
+                              "description": "The backfill mode.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "回填模式。"
+                                },
+                                "ja-JP": {
+                                  "description": "バックフィルモード。"
+                                }
+                              }
+                            },
+                            "resourceSize": {
+                              "type": "string",
+                              "description": "The resource size.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "资源规格。"
+                                },
+                                "ja-JP": {
+                                  "description": "リソースサイズ。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务特定类型的详细信息。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブのタイプ固有の詳細。"
+                            }
+                          }
+                        },
+                        "failureReason": {
+                          "type": "object",
+                          "description": "Failure reason of the Spark job, present when the job failed.",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "description": "The error code.",
+                              "example": "SPARK_EXECUTION_FAILED",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "错误码。"
+                                },
+                                "ja-JP": {
+                                  "description": "エラーコード。"
+                                }
+                              }
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "The error message.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "错误消息。"
+                                },
+                                "ja-JP": {
+                                  "description": "エラーメッセージ。"
+                                }
+                              }
+                            },
+                            "retryable": {
+                              "type": "boolean",
+                              "description": "Whether the job can be retried.",
+                              "example": false,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "任务是否可重试。"
+                                },
+                                "ja-JP": {
+                                  "description": "ジョブを再試行できるかどうか。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的失败原因，任务失败时返回。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの失敗理由。ジョブが失敗した場合に存在します。"
+                            }
+                          }
+                        },
+                        "precheckReport": {
+                          "type": "object",
+                          "description": "Precheck report of the Spark job.",
+                          "properties": {
+                            "passed": {
+                              "type": "boolean",
+                              "description": "Whether the precheck passed.",
+                              "example": false,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "预检是否通过。"
+                                },
+                                "ja-JP": {
+                                  "description": "プリチェックに合格したかどうか。"
+                                }
+                              }
+                            },
+                            "dbName": {
+                              "type": "string",
+                              "description": "The database name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "数据库名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "データベース名。"
+                                }
+                              }
+                            },
+                            "collectionName": {
+                              "type": "string",
+                              "description": "The collection name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集合名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "Collection 名。"
+                                }
+                              }
+                            },
+                            "input": {
+                              "type": "string",
+                              "description": "The input description.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "输入描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "入力の説明。"
+                                }
+                              }
+                            },
+                            "fields": {
+                              "type": "array",
+                              "description": "The target fields.",
+                              "items": {
+                                "type": "string",
+                                "description": "A target field included in the precheck report.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "预检查报告中包含的一个目标字段。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プリチェックレポートに含まれるターゲットフィールド。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "目标字段。"
+                                },
+                                "ja-JP": {
+                                  "description": "ターゲットフィールド。"
+                                }
+                              }
+                            },
+                            "columnMapping": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string",
+                                "description": "A source-to-target column mapping included in the precheck report.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "预检查报告中包含的一个源到目标列映射。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プリチェックレポートに含まれるソースからターゲットへのカラムマッピング。"
+                                  }
+                                }
+                              },
+                              "description": "Source-to-target column mapping.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "源到目标的列映射。"
+                                },
+                                "ja-JP": {
+                                  "description": "ソースからターゲットへのカラムマッピング。"
+                                }
+                              }
+                            },
+                            "requiredSourceColumns": {
+                              "type": "array",
+                              "description": "The required source columns.",
+                              "items": {
+                                "type": "string",
+                                "description": "A source column required for the precheck.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "预检查所需的一个源列。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プリチェックに必要なソースカラム。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "必需的源列。"
+                                },
+                                "ja-JP": {
+                                  "description": "必要なソースカラム。"
+                                }
+                              }
+                            },
+                            "errors": {
+                              "type": "array",
+                              "description": "The precheck errors.",
+                              "items": {
+                                "type": "object",
+                                "description": "A single precheck error.",
+                                "properties": {
+                                  "code": {
+                                    "type": "string",
+                                    "description": "The error code.",
+                                    "enum": [
+                                      "SOURCE_COLUMN_MISSING",
+                                      "SOURCE_COLUMN_TYPE_MISMATCH"
+                                    ],
+                                    "example": "SOURCE_COLUMN_MISSING",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "错误码。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エラーコード。"
+                                      }
+                                    }
+                                  },
+                                  "sourceColumn": {
+                                    "type": "string",
+                                    "description": "The source column.",
+                                    "example": "source_embedding",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "源列。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ソースカラム。"
+                                      }
+                                    }
+                                  },
+                                  "targetField": {
+                                    "type": "string",
+                                    "description": "The target field.",
+                                    "example": "embedding",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "目标字段。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ターゲットフィールド。"
+                                      }
+                                    }
+                                  },
+                                  "expectedType": {
+                                    "type": "string",
+                                    "description": "The expected type.",
+                                    "example": "FloatVector",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "期望类型。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "期待される型。"
+                                      }
+                                    }
+                                  },
+                                  "actualType": {
+                                    "type": "string",
+                                    "description": "The actual type.",
+                                    "example": "string",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "实际类型。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "実際の型。"
+                                      }
+                                    }
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "description": "The error message.",
+                                    "example": "source column is missing: source_embedding",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "错误消息。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エラーメッセージ。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "单条预检错误。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "単一のプリチェックエラー。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "预检错误。"
+                                },
+                                "ja-JP": {
+                                  "description": "プリチェックエラー。"
+                                }
+                              }
+                            },
+                            "checkedRows": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The number of checked rows.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已检查的行数。"
+                                },
+                                "ja-JP": {
+                                  "description": "チェック済み行数。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的预检查报告。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブのプリチェックレポート。"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "description": "Time when the Spark job was created.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的创建时间。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの作成時刻。"
+                            }
+                          }
+                        },
+                        "submittedAt": {
+                          "type": "string",
+                          "description": "Time when the Spark job was submitted.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的提交时间。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの送信時刻。"
+                            }
+                          }
+                        },
+                        "startedAt": {
+                          "type": "string",
+                          "description": "Time when the Spark job started running.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的开始运行时间。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの実行開始時刻。"
+                            }
+                          }
+                        },
+                        "finishedAt": {
+                          "type": "string",
+                          "description": "Time when the Spark job finished.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的结束时间。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの終了時刻。"
+                            }
+                          }
+                        },
+                        "durationSeconds": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Duration of the Spark job in seconds.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Spark 任务的运行时长，单位为秒。"
+                            },
+                            "ja-JP": {
+                              "description": "Spark ジョブの所要時間（秒）。"
+                            }
+                          }
+                        }
+                      },
                       "x-i18n": {
                         "zh-CN": {
                           "description": "响应载荷，包含取消请求后的批量任务。"

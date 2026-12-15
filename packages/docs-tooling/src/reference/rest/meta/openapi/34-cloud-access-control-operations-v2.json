@@ -3703,18 +3703,11 @@
       "CloudRole": {
         "type": "object",
         "description": "A Cloud ACL role.",
-        "x-i18n": {
-          "zh-CN": {
-            "description": "Cloud ACL 角色。"
-          },
-          "ja-JP": {
-            "description": "Cloud ACL ロール。"
-          }
-        },
         "properties": {
           "roleId": {
             "type": "string",
             "description": "The role ID.",
+            "example": "r-xxxxxxxx",
             "x-i18n": {
               "zh-CN": {
                 "description": "角色 ID。"
@@ -3727,6 +3720,7 @@
           "roleName": {
             "type": "string",
             "description": "The role display name.",
+            "example": "Data Reader",
             "x-i18n": {
               "zh-CN": {
                 "description": "角色显示名称。"
@@ -3738,11 +3732,8 @@
           },
           "roleType": {
             "type": "string",
-            "enum": [
-              "org",
-              "project"
-            ],
             "description": "The role scope.",
+            "example": "project",
             "x-i18n": {
               "zh-CN": {
                 "description": "角色作用域。"
@@ -3750,15 +3741,16 @@
               "ja-JP": {
                 "description": "ロールのスコープ。"
               }
-            }
+            },
+            "enum": [
+              "org",
+              "project"
+            ]
           },
           "roleKind": {
             "type": "string",
-            "enum": [
-              "pre-defined",
-              "custom"
-            ],
             "description": "Whether the role is predefined or custom.",
+            "example": "custom",
             "x-i18n": {
               "zh-CN": {
                 "description": "角色是预定义角色还是自定义角色。"
@@ -3766,11 +3758,16 @@
               "ja-JP": {
                 "description": "ロールが定義済みかカスタムかを示します。"
               }
-            }
+            },
+            "enum": [
+              "pre-defined",
+              "custom"
+            ]
           },
           "projectId": {
             "type": "string",
             "description": "The project ID for a project-scoped role. For an organization-scoped role, this field returns an empty string.",
+            "example": "proj-xxxxxxxx",
             "x-i18n": {
               "zh-CN": {
                 "description": "项目级角色的项目 ID。对于组织级角色，此字段返回空字符串。"
@@ -3783,6 +3780,7 @@
           "description": {
             "type": "string",
             "description": "The role description.",
+            "example": "Can read collections and indexes",
             "x-i18n": {
               "zh-CN": {
                 "description": "角色描述。"
@@ -3794,10 +3792,156 @@
           },
           "policies": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PolicyStatement"
-            },
             "description": "The policy statements attached to the role.",
+            "items": {
+              "type": "object",
+              "description": "A policy statement attached to a custom Cloud role.",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "description": "The second-level resource the statement targets. Organization-level types: `org_member`, `group`, `service_account`, `org_role`, `project_role`, `project`, `billing`, `authentication`, `org_control_ops`, `recovery`. Project-level types: `service_account`, `project_member`, `security`, `backup`, `observability`, `serving_cluster`, `on_demand_cluster`, `volume`, `storage_integration`, `model_provider_integration`, `kms_integration`, `datadog_integration`, `serving_cluster_data`, `on_demand_compute_data`, `volume_data`.",
+                  "example": "serving_cluster",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略语句针对的二级资源。组织级类型：`org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。项目级类型：`service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とする第 2 レベルのリソース(例: `serving_cluster`、`volume`、`project_member`、`project_role`)。"
+                    }
+                  },
+                  "enum": [
+                    "org_member",
+                    "group",
+                    "service_account",
+                    "org_role",
+                    "project_role",
+                    "project",
+                    "billing",
+                    "authentication",
+                    "org_control_ops",
+                    "recovery",
+                    "project_member",
+                    "security",
+                    "backup",
+                    "observability",
+                    "serving_cluster",
+                    "on_demand_cluster",
+                    "volume",
+                    "storage_integration",
+                    "model_provider_integration",
+                    "kms_integration",
+                    "datadog_integration",
+                    "serving_cluster_data",
+                    "on_demand_compute_data",
+                    "volume_data"
+                  ]
+                },
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "description": "Reserved for future use. Omit this field.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "保留供将来使用。请省略此字段。"
+                      },
+                      "ja-JP": {
+                        "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                      }
+                    }
+                  },
+                  "description": "Reserved for future use. Omit this field.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "保留供未来使用，请省略此字段。"
+                    },
+                    "ja-JP": {
+                      "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                    }
+                  }
+                },
+                "resources": {
+                  "type": "array",
+                  "description": "Which instances the statement covers: `*` for all, or explicit ids (validated against the role's project). Required on `serving_cluster`, `on_demand_cluster`, `volume`, `serving_cluster_data`, `volume_data`, `storage_integration`, `model_provider_integration`, `kms_integration` and `datadog_integration`, unless the statement's only privilege is `create`. For `on_demand_compute_data`, predefined roles return `[\"*\"]`; on write this field is rejected and should be omitted. Everywhere else, omit it — it is rejected on write and never returned.",
+                  "example": [
+                    "*"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "description": "An instance id of the statement's resource type, or `*` for all instances. Which resource types require this field is defined at the array level.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "语句资源类型对应的实例 ID，或 `*` 表示所有实例。哪些资源类型需要此字段以数组级描述为准。"
+                      },
+                      "ja-JP": {
+                        "description": "ステートメントのリソースタイプにおけるインスタンス ID、またはすべてのインスタンスを表す `*`。このフィールドが必要なリソースタイプは配列レベルの定義を参照してください。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略覆盖的实例：`*` 表示所有，或显式 id（会依据角色的项目进行校验）。在 `serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration` 和 `datadog_integration` 上必填，除非该语句的唯一权限是 `create`。对于 `on_demand_compute_data`，预定义角色返回 `[\"*\"]`；写入时此字段会被拒绝应省略。其他资源类型请省略——写入时会被拒绝且永不返回。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とするインスタンス: すべての場合は `*`、または明示的な ID(ロールのプロジェクトに対して検証されます)。`serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration` では、ステートメントの唯一の特権が `create` でない限り必須です。それ以外の場所(`on_demand_compute_data` を含む)では省略してください — 書き込み時には拒否され、返されることはありません。"
+                    }
+                  },
+                  "minItems": 1
+                },
+                "privileges": {
+                  "type": "array",
+                  "description": "Atomic privileges on that resource, e.g. `[\"view\", \"create\"]`.",
+                  "example": [
+                    "view"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "view",
+                      "create",
+                      "modify",
+                      "delete",
+                      "grant",
+                      "manage",
+                      "usage",
+                      "read",
+                      "write",
+                      "all"
+                    ],
+                    "description": "A privilege name granted by the policy statement. Supported values are `view`, `create`, `modify`, `delete`, `grant`, `manage`, `usage`, `read`, `write`, and `all`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "策略声明授予的权限名称。支持的值为 `view`、`create`、`modify`、`delete`、`grant`、`manage`、`usage`、`read`、`write` 和 `all`。"
+                      },
+                      "ja-JP": {
+                        "description": "ポリシーステートメントで付与される権限名です。サポートされる値は `view`、`create`、`modify`、`delete`、`grant`、`manage`、`usage`、`read`、`write`、`all` です。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "针对该资源的原子权限，例如 `[\"view\", \"create\"]`。"
+                    },
+                    "ja-JP": {
+                      "description": "そのリソースに対するアトミックな特権(例: `[\"view\", \"create\"]`)。"
+                    }
+                  },
+                  "minItems": 1
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "附加到自定义 Cloud 角色的策略语句。"
+                },
+                "ja-JP": {
+                  "description": "カスタム Cloud ロールに添付されるポリシーステートメント。"
+                }
+              },
+              "required": [
+                "resourceType",
+                "privileges"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "附加到角色的策略语句。"
@@ -3806,6 +3950,14 @@
                 "description": "ロールに添付されたポリシーステートメント。"
               }
             }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "description": "Cloud ACL 角色。"
+          },
+          "ja-JP": {
+            "description": "Cloud ACL ロール。"
           }
         },
         "required": [
@@ -3817,10 +3969,11 @@
       },
       "PagedCloudRoles": {
         "type": "object",
+        "description": "A paginated list of roles containing the total `count`, the `currentPage`, the `pageSize`, and the `roles` on this page.",
         "properties": {
           "count": {
             "type": "integer",
-            "minimum": 0,
+            "format": "int64",
             "description": "The total number of matching items.",
             "x-i18n": {
               "zh-CN": {
@@ -3829,11 +3982,12 @@
               "ja-JP": {
                 "description": "一致する項目の総数。"
               }
-            }
+            },
+            "minimum": 0
           },
           "currentPage": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The current page number.",
             "x-i18n": {
               "zh-CN": {
@@ -3842,11 +3996,12 @@
               "ja-JP": {
                 "description": "現在のページ番号。"
               }
-            }
+            },
+            "minimum": 1
           },
           "pageSize": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The requested page size.",
             "x-i18n": {
               "zh-CN": {
@@ -3855,14 +4010,279 @@
               "ja-JP": {
                 "description": "要求されたページサイズ。"
               }
-            }
+            },
+            "minimum": 1
           },
           "roles": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CloudRole"
-            },
             "description": "The roles returned on this page.",
+            "items": {
+              "type": "object",
+              "description": "A Cloud ACL role.",
+              "properties": {
+                "roleId": {
+                  "type": "string",
+                  "description": "The role ID.",
+                  "example": "r-xxxxxxxx",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "角色 ID。"
+                    },
+                    "ja-JP": {
+                      "description": "ロール ID。"
+                    }
+                  }
+                },
+                "roleName": {
+                  "type": "string",
+                  "description": "The role display name.",
+                  "example": "Data Reader",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "角色显示名称。"
+                    },
+                    "ja-JP": {
+                      "description": "ロールの表示名。"
+                    }
+                  }
+                },
+                "roleType": {
+                  "type": "string",
+                  "description": "The role scope.",
+                  "example": "project",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "角色作用域。"
+                    },
+                    "ja-JP": {
+                      "description": "ロールのスコープ。"
+                    }
+                  },
+                  "enum": [
+                    "org",
+                    "project"
+                  ]
+                },
+                "roleKind": {
+                  "type": "string",
+                  "description": "Whether the role is predefined or custom.",
+                  "example": "custom",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "角色是预定义角色还是自定义角色。"
+                    },
+                    "ja-JP": {
+                      "description": "ロールが定義済みかカスタムかを示します。"
+                    }
+                  },
+                  "enum": [
+                    "pre-defined",
+                    "custom"
+                  ]
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "The project ID for a project-scoped role. For an organization-scoped role, this field returns an empty string.",
+                  "example": "proj-xxxxxxxx",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "项目级角色的项目 ID。对于组织级角色，此字段返回空字符串。"
+                    },
+                    "ja-JP": {
+                      "description": "プロジェクトスコープのロールのプロジェクト ID。組織スコープのロールの場合、このフィールドは空の文字列を返します。"
+                    }
+                  }
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The role description.",
+                  "example": "Can read collections and indexes",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "角色描述。"
+                    },
+                    "ja-JP": {
+                      "description": "ロールの説明。"
+                    }
+                  }
+                },
+                "policies": {
+                  "type": "array",
+                  "description": "The policy statements attached to the role.",
+                  "items": {
+                    "type": "object",
+                    "description": "A policy statement attached to a custom Cloud role.",
+                    "properties": {
+                      "resourceType": {
+                        "type": "string",
+                        "description": "The second-level resource the statement targets. Organization-level types: `org_member`, `group`, `service_account`, `org_role`, `project_role`, `project`, `billing`, `authentication`, `org_control_ops`, `recovery`. Project-level types: `service_account`, `project_member`, `security`, `backup`, `observability`, `serving_cluster`, `on_demand_cluster`, `volume`, `storage_integration`, `model_provider_integration`, `kms_integration`, `datadog_integration`, `serving_cluster_data`, `on_demand_compute_data`, `volume_data`.",
+                        "example": "serving_cluster",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "策略语句针对的二级资源。组织级类型：`org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。项目级类型：`service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                          },
+                          "ja-JP": {
+                            "description": "ステートメントが対象とする第 2 レベルのリソース(例: `serving_cluster`、`volume`、`project_member`、`project_role`)。"
+                          }
+                        },
+                        "enum": [
+                          "org_member",
+                          "group",
+                          "service_account",
+                          "org_role",
+                          "project_role",
+                          "project",
+                          "billing",
+                          "authentication",
+                          "org_control_ops",
+                          "recovery",
+                          "project_member",
+                          "security",
+                          "backup",
+                          "observability",
+                          "serving_cluster",
+                          "on_demand_cluster",
+                          "volume",
+                          "storage_integration",
+                          "model_provider_integration",
+                          "kms_integration",
+                          "datadog_integration",
+                          "serving_cluster_data",
+                          "on_demand_compute_data",
+                          "volume_data"
+                        ]
+                      },
+                      "scope": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string",
+                          "description": "Reserved for future use. Omit this field.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "保留供将来使用。请省略此字段。"
+                            },
+                            "ja-JP": {
+                              "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                            }
+                          }
+                        },
+                        "description": "Reserved for future use. Omit this field.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "保留供未来使用，请省略此字段。"
+                          },
+                          "ja-JP": {
+                            "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                          }
+                        }
+                      },
+                      "resources": {
+                        "type": "array",
+                        "description": "Which instances the statement covers: `*` for all, or explicit ids (validated against the role's project). Required on `serving_cluster`, `on_demand_cluster`, `volume`, `serving_cluster_data`, `volume_data`, `storage_integration`, `model_provider_integration`, `kms_integration` and `datadog_integration`, unless the statement's only privilege is `create`. For `on_demand_compute_data`, predefined roles return `[\"*\"]`; on write this field is rejected and should be omitted. Everywhere else, omit it — it is rejected on write and never returned.",
+                        "example": [
+                          "*"
+                        ],
+                        "items": {
+                          "type": "string",
+                          "description": "An instance id of the statement's resource type, or `*` for all instances. Which resource types require this field is defined at the array level.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "语句资源类型对应的实例 ID，或 `*` 表示所有实例。哪些资源类型需要此字段以数组级描述为准。"
+                            },
+                            "ja-JP": {
+                              "description": "ステートメントのリソースタイプにおけるインスタンス ID、またはすべてのインスタンスを表す `*`。このフィールドが必要なリソースタイプは配列レベルの定義を参照してください。"
+                            }
+                          }
+                        },
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "策略覆盖的实例：`*` 表示所有，或显式 id（会依据角色的项目进行校验）。在 `serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration` 和 `datadog_integration` 上必填，除非该语句的唯一权限是 `create`。对于 `on_demand_compute_data`，预定义角色返回 `[\"*\"]`；写入时此字段会被拒绝应省略。其他资源类型请省略——写入时会被拒绝且永不返回。"
+                          },
+                          "ja-JP": {
+                            "description": "ステートメントが対象とするインスタンス: すべての場合は `*`、または明示的な ID(ロールのプロジェクトに対して検証されます)。`serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration` では、ステートメントの唯一の特権が `create` でない限り必須です。それ以外の場所(`on_demand_compute_data` を含む)では省略してください — 書き込み時には拒否され、返されることはありません。"
+                          }
+                        },
+                        "minItems": 1
+                      },
+                      "privileges": {
+                        "type": "array",
+                        "description": "Atomic privileges on that resource, e.g. `[\"view\", \"create\"]`.",
+                        "example": [
+                          "view"
+                        ],
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "view",
+                            "create",
+                            "modify",
+                            "delete",
+                            "grant",
+                            "manage",
+                            "usage",
+                            "read",
+                            "write",
+                            "all"
+                          ],
+                          "description": "A privilege name granted by the policy statement. Supported values are `view`, `create`, `modify`, `delete`, `grant`, `manage`, `usage`, `read`, `write`, and `all`.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "策略声明授予的权限名称。支持的值为 `view`、`create`、`modify`、`delete`、`grant`、`manage`、`usage`、`read`、`write` 和 `all`。"
+                            },
+                            "ja-JP": {
+                              "description": "ポリシーステートメントで付与される権限名です。サポートされる値は `view`、`create`、`modify`、`delete`、`grant`、`manage`、`usage`、`read`、`write`、`all` です。"
+                            }
+                          }
+                        },
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "针对该资源的原子权限，例如 `[\"view\", \"create\"]`。"
+                          },
+                          "ja-JP": {
+                            "description": "そのリソースに対するアトミックな特権(例: `[\"view\", \"create\"]`)。"
+                          }
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "附加到自定义 Cloud 角色的策略语句。"
+                      },
+                      "ja-JP": {
+                        "description": "カスタム Cloud ロールに添付されるポリシーステートメント。"
+                      }
+                    },
+                    "required": [
+                      "resourceType",
+                      "privileges"
+                    ]
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "附加到角色的策略语句。"
+                    },
+                    "ja-JP": {
+                      "description": "ロールに添付されたポリシーステートメント。"
+                    }
+                  }
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "Cloud ACL 角色。"
+                },
+                "ja-JP": {
+                  "description": "Cloud ACL ロール。"
+                }
+              },
+              "required": [
+                "roleId",
+                "roleName",
+                "roleType",
+                "roleKind"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "当前页面返回的角色。"
@@ -3873,13 +4293,6 @@
             }
           }
         },
-        "required": [
-          "count",
-          "currentPage",
-          "pageSize",
-          "roles"
-        ],
-        "description": "A paginated list of roles containing the total `count`, the `currentPage`, the `pageSize`, and the `roles` on this page.",
         "x-i18n": {
           "zh-CN": {
             "description": "分页的角色列表，包含总数 `count`、`currentPage`、`pageSize` 以及当前页的 `roles`。"
@@ -3887,7 +4300,13 @@
           "ja-JP": {
             "description": "ページ分割されたロール一覧で、総数 `count`、`currentPage`、`pageSize`、およびこのページの `roles` を含みます。"
           }
-        }
+        },
+        "required": [
+          "count",
+          "currentPage",
+          "pageSize",
+          "roles"
+        ]
       },
       "CreateCloudRoleRequest": {
         "type": "object",
@@ -3940,11 +4359,112 @@
           },
           "policies": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PolicyStatement"
-            },
-            "minItems": 1,
             "description": "The policy statements assigned to the role.",
+            "items": {
+              "type": "object",
+              "description": "A policy statement attached to a custom Cloud role.",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "description": "The second-level resource the statement targets. Organization-level types: `org_member`, `group`, `service_account`, `org_role`, `project_role`, `project`, `billing`, `authentication`, `org_control_ops`, `recovery`. Project-level types: `service_account`, `project_member`, `security`, `backup`, `observability`, `serving_cluster`, `on_demand_cluster`, `volume`, `storage_integration`, `model_provider_integration`, `kms_integration`, `datadog_integration`, `serving_cluster_data`, `on_demand_compute_data`, `volume_data`.",
+                  "example": "serving_cluster",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略语句针对的二级资源。组织级类型：`org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。项目级类型：`service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とする第 2 レベルのリソース。組織レベルのタイプ: `org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。プロジェクトレベルのタイプ: `service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                    }
+                  }
+                },
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "description": "Reserved for future use. Omit this field.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "保留供将来使用。请省略此字段。"
+                      },
+                      "ja-JP": {
+                        "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                      }
+                    }
+                  },
+                  "description": "Reserved for future use. Omit this field.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "保留供未来使用，请省略此字段。"
+                    },
+                    "ja-JP": {
+                      "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                    }
+                  }
+                },
+                "resources": {
+                  "type": "array",
+                  "description": "Which instances the statement covers: `*` for all, or explicit ids (validated against the role's project). Required on `serving_cluster`, `on_demand_cluster`, `volume`, `serving_cluster_data`, `volume_data`, `storage_integration`, `model_provider_integration`, `kms_integration` and `datadog_integration`, unless the statement's only privilege is `create`. For `on_demand_compute_data`, predefined roles return `[\"*\"]`; on write this field is rejected and should be omitted. Everywhere else, omit it — it is rejected on write and never returned.",
+                  "example": [
+                    "*"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "description": "Identifies which instances the statement covers: `*` for all instances, or explicit ids validated against the role's project. Required on `serving_cluster`, `on_demand_cluster`, `volume`, `serving_cluster_data`, `volume_data`, `storage_integration`, `model_provider_integration`, `kms_integration` and `datadog_integration`, unless the statement's only privilege is `create`. Omit it on `on_demand_compute_data` and elsewhere, where it is rejected on write.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "标识语句涵盖哪些实例：`*` 表示所有实例，或根据角色的项目验证的显式 ID。在 `serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration` 和 `datadog_integration` 上是必需的，除非语句的唯一权限是 `create`。在 `on_demand_compute_data` 和其他地方请省略它，在写入时会被拒绝。"
+                      },
+                      "ja-JP": {
+                        "description": "ステートメントが対象とするインスタンスを識別します: すべてのインスタンスの場合は `*`、またはロールのプロジェクトに対して検証された明示的な ID。`serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration` では、ステートメントの唯一の権限が `create` でない限り必須です。`on_demand_compute_data` およびそれ以外の場所では省略してください。書き込み時に拒否されます。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略覆盖的实例：`*` 表示所有，或显式 id（会依据角色的项目进行校验）。在 `serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration` 和 `datadog_integration` 上必填，除非该语句的唯一权限是 `create`。对于 `on_demand_compute_data`，预定义角色返回 `[\"*\"]`；写入时此字段会被拒绝应省略。其他资源类型请省略——写入时会被拒绝且永不返回。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とするインスタンス: すべての場合は `*`、または明示的な ID（ロールのプロジェクトに対して検証されます）。`serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration` では、ステートメントの唯一の権限が `create` でない限り必須です。`on_demand_compute_data` の場合、事前定義されたロールは `[\"*\"]` を返します。書き込み時にはこのフィールドは拒否されるため、省略する必要があります。それ以外の場所では省略してください。書き込み時に拒否され、返されることはありません。"
+                    }
+                  }
+                },
+                "privileges": {
+                  "type": "array",
+                  "description": "Atomic privileges on that resource, e.g. `[\"view\", \"create\"]`.",
+                  "example": [
+                    "view"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "description": "An atomic privilege granted on the statement's resource, for example `view` or `create`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "在语句的资源上授予的原子权限，例如 `view` 或 `create`。"
+                      },
+                      "ja-JP": {
+                        "description": "ステートメントのリソース上で付与されるアトミック権限（例: `view` または `create`）。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "针对该资源的原子权限，例如 `[\"view\", \"create\"]`。"
+                    },
+                    "ja-JP": {
+                      "description": "そのリソースに対するアトミック権限（例: `[\"view\", \"create\"]`）。"
+                    }
+                  }
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "附加到自定义 Cloud 角色的策略语句。"
+                },
+                "ja-JP": {
+                  "description": "カスタム Cloud ロールにアタッチされたポリシーステートメント。"
+                }
+              }
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "授予角色的策略语句。"
@@ -3952,7 +4472,8 @@
               "ja-JP": {
                 "description": "ロールに割り当てられたポリシーステートメント。"
               }
-            }
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -4013,11 +4534,112 @@
           },
           "policies": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PolicyStatement"
-            },
-            "minItems": 1,
             "description": "The complete replacement policy set. An empty array is rejected.",
+            "items": {
+              "type": "object",
+              "description": "A policy statement attached to a custom Cloud role.",
+              "properties": {
+                "resourceType": {
+                  "type": "string",
+                  "description": "The second-level resource the statement targets. Organization-level types: `org_member`, `group`, `service_account`, `org_role`, `project_role`, `project`, `billing`, `authentication`, `org_control_ops`, `recovery`. Project-level types: `service_account`, `project_member`, `security`, `backup`, `observability`, `serving_cluster`, `on_demand_cluster`, `volume`, `storage_integration`, `model_provider_integration`, `kms_integration`, `datadog_integration`, `serving_cluster_data`, `on_demand_compute_data`, `volume_data`.",
+                  "example": "serving_cluster",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略语句针对的二级资源。组织级类型：`org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。项目级类型：`service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とする第2レベルのリソース。組織レベルのタイプ: `org_member`、`group`、`service_account`、`org_role`、`project_role`、`project`、`billing`、`authentication`、`org_control_ops`、`recovery`。プロジェクトレベルのタイプ: `service_account`、`project_member`、`security`、`backup`、`observability`、`serving_cluster`、`on_demand_cluster`、`volume`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration`、`serving_cluster_data`、`on_demand_compute_data`、`volume_data`。"
+                    }
+                  }
+                },
+                "scope": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "description": "Reserved for future use. Omit this field.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "保留供将来使用。请省略此字段。"
+                      },
+                      "ja-JP": {
+                        "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                      }
+                    }
+                  },
+                  "description": "Reserved for future use. Omit this field.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "保留供未来使用，请省略此字段。"
+                    },
+                    "ja-JP": {
+                      "description": "将来の使用のために予約されています。このフィールドは省略してください。"
+                    }
+                  }
+                },
+                "resources": {
+                  "type": "array",
+                  "description": "Which instances the statement covers: `*` for all, or explicit ids (validated against the role's project). Required on `serving_cluster`, `on_demand_cluster`, `volume`, `serving_cluster_data`, `volume_data`, `storage_integration`, `model_provider_integration`, `kms_integration` and `datadog_integration`, unless the statement's only privilege is `create`. For `on_demand_compute_data`, predefined roles return `[\"*\"]`; on write this field is rejected and should be omitted. Everywhere else, omit it — it is rejected on write and never returned.",
+                  "example": [
+                    "*"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "description": "Identifies one instance the statement covers: `*` for all instances, or an explicit instance id validated against the role's project. It is required for certain resource types and rejected on write for others, where it should be omitted instead.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "标识该语句覆盖的一个实例：`*` 表示所有实例，或针对角色所属项目验证的显式实例 ID。某些资源类型需要此字段，而其他资源类型在写入时会拒绝此字段，此时应改为省略。"
+                      },
+                      "ja-JP": {
+                        "description": "ステートメントが対象とする1つのインスタンスを識別します。すべてのインスタンスの場合は `*`、またはロールのプロジェクトに対して検証された明示的なインスタンス ID です。特定のリソースタイプでは必須で、それ以外のリソースタイプでは書き込み時に拒否されるため、代わりに省略する必要があります。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "策略覆盖的实例：`*` 表示所有，或显式 id（会依据角色的项目进行校验）。在 `serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration` 和 `datadog_integration` 上必填，除非该语句的唯一权限是 `create`。对于 `on_demand_compute_data`，预定义角色返回 `[\"*\"]`；写入时此字段会被拒绝应省略。其他资源类型请省略——写入时会被拒绝且永不返回。"
+                    },
+                    "ja-JP": {
+                      "description": "ステートメントが対象とするインスタンス: すべての場合は `*`、または明示的な ID（ロールのプロジェクトに対して検証されます）。`serving_cluster`、`on_demand_cluster`、`volume`、`serving_cluster_data`、`volume_data`、`storage_integration`、`model_provider_integration`、`kms_integration`、`datadog_integration` では必須です（ステートメントの唯一の権限が `create` である場合を除く）。`on_demand_compute_data` の場合、定義済みロールは `[\"*\"]` を返します。書き込み時にはこのフィールドは拒否されるため、省略する必要があります。それ以外の場所では省略してください。書き込み時に拒否され、返されることはありません。"
+                    }
+                  }
+                },
+                "privileges": {
+                  "type": "array",
+                  "description": "Atomic privileges on that resource, e.g. `[\"view\", \"create\"]`.",
+                  "example": [
+                    "view"
+                  ],
+                  "items": {
+                    "type": "string",
+                    "description": "An atomic privilege granted on the statement's resource, for example `view` or `create`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "授予该语句所针对资源的一个原子权限，例如 `view` 或 `create`。"
+                      },
+                      "ja-JP": {
+                        "description": "ステートメントのリソースに付与されるアトミック権限（例: `view` または `create`）。"
+                      }
+                    }
+                  },
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "针对该资源的原子权限，例如 `[\"view\", \"create\"]`。"
+                    },
+                    "ja-JP": {
+                      "description": "そのリソースに対するアトミック権限（例: `[\"view\", \"create\"]`）。"
+                    }
+                  }
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "附加到自定义 Cloud 角色的策略语句。"
+                },
+                "ja-JP": {
+                  "description": "カスタム Cloud ロールにアタッチされたポリシーステートメント。"
+                }
+              }
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "完整替换策略集，不接受空数组。"
@@ -4025,7 +4647,8 @@
               "ja-JP": {
                 "description": "置き換え後の完全なポリシーセット。空の配列は拒否されます。"
               }
-            }
+            },
+            "minItems": 1
           }
         }
       },
@@ -4416,10 +5039,11 @@
       },
       "PagedGroups": {
         "type": "object",
+        "description": "A paginated list of groups with the total `count`, the `currentPage`, the `pageSize`, and the `groups` on this page.",
         "properties": {
           "count": {
             "type": "integer",
-            "minimum": 0,
+            "format": "int64",
             "description": "The total number of matching items.",
             "x-i18n": {
               "zh-CN": {
@@ -4428,11 +5052,12 @@
               "ja-JP": {
                 "description": "一致する項目の総数。"
               }
-            }
+            },
+            "minimum": 0
           },
           "currentPage": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The current page number.",
             "x-i18n": {
               "zh-CN": {
@@ -4441,11 +5066,12 @@
               "ja-JP": {
                 "description": "現在のページ番号。"
               }
-            }
+            },
+            "minimum": 1
           },
           "pageSize": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The requested page size.",
             "x-i18n": {
               "zh-CN": {
@@ -4454,14 +5080,71 @@
               "ja-JP": {
                 "description": "要求されたページサイズ。"
               }
-            }
+            },
+            "minimum": 1
           },
           "groups": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GroupSummary"
-            },
             "description": "The groups returned on this page.",
+            "items": {
+              "type": "object",
+              "description": "Summary of a group, including its `groupId`, `groupName`, and `memberCount`.",
+              "properties": {
+                "groupId": {
+                  "type": "string",
+                  "description": "The SCIM group ID.",
+                  "example": "g-xxxxxxxxxxxxxx",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "SCIM 群组 ID。"
+                    },
+                    "ja-JP": {
+                      "description": "SCIM グループ ID。"
+                    }
+                  }
+                },
+                "groupName": {
+                  "type": "string",
+                  "description": "The group display name.",
+                  "example": "engineering",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "群组显示名称。"
+                    },
+                    "ja-JP": {
+                      "description": "グループの表示名。"
+                    }
+                  }
+                },
+                "memberCount": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "The number of members in the group.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "群组中的成员数量。"
+                    },
+                    "ja-JP": {
+                      "description": "グループ内のメンバー数。"
+                    }
+                  },
+                  "minimum": 0
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "组的摘要，包含 `groupId`、`groupName` 和 `memberCount`。"
+                },
+                "ja-JP": {
+                  "description": "グループのサマリーで、`groupId`、`groupName`、`memberCount` を含みます。"
+                }
+              },
+              "required": [
+                "groupId",
+                "groupName",
+                "memberCount"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "当前页面返回的群组。"
@@ -4472,13 +5155,6 @@
             }
           }
         },
-        "required": [
-          "count",
-          "currentPage",
-          "pageSize",
-          "groups"
-        ],
-        "description": "A paginated list of groups with the total `count`, the `currentPage`, the `pageSize`, and the `groups` on this page.",
         "x-i18n": {
           "zh-CN": {
             "description": "分页的组列表，包含总数 `count`、`currentPage`、`pageSize` 以及当前页的 `groups`。"
@@ -4486,7 +5162,13 @@
           "ja-JP": {
             "description": "ページ分割されたグループ一覧で、総数 `count`、`currentPage`、`pageSize`、およびこのページの `groups` を含みます。"
           }
-        }
+        },
+        "required": [
+          "count",
+          "currentPage",
+          "pageSize",
+          "groups"
+        ]
       },
       "GroupMember": {
         "type": "object",
@@ -4533,10 +5215,11 @@
       },
       "PagedGroupMembers": {
         "type": "object",
+        "description": "A paginated list of group members with the total `count`, the `currentPage`, the `pageSize`, and the `members` on this page.",
         "properties": {
           "count": {
             "type": "integer",
-            "minimum": 0,
+            "format": "int64",
             "description": "The total number of matching items.",
             "x-i18n": {
               "zh-CN": {
@@ -4545,11 +5228,12 @@
               "ja-JP": {
                 "description": "一致する項目の総数。"
               }
-            }
+            },
+            "minimum": 0
           },
           "currentPage": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The current page number.",
             "x-i18n": {
               "zh-CN": {
@@ -4558,11 +5242,12 @@
               "ja-JP": {
                 "description": "現在のページ番号。"
               }
-            }
+            },
+            "minimum": 1
           },
           "pageSize": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The requested page size.",
             "x-i18n": {
               "zh-CN": {
@@ -4571,14 +5256,57 @@
               "ja-JP": {
                 "description": "要求されたページサイズ。"
               }
-            }
+            },
+            "minimum": 1
           },
           "members": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GroupMember"
-            },
             "description": "The members returned on this page.",
+            "items": {
+              "type": "object",
+              "description": "A member of a group, identified by `username` and `email`.",
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "description": "The member display name.",
+                  "example": "Alice",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "成员显示名称。"
+                    },
+                    "ja-JP": {
+                      "description": "メンバーの表示名。"
+                    }
+                  }
+                },
+                "email": {
+                  "type": "string",
+                  "description": "The member email address.",
+                  "example": "alice@example.com",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "成员邮箱地址。"
+                    },
+                    "ja-JP": {
+                      "description": "メンバーのメールアドレス。"
+                    }
+                  },
+                  "format": "email"
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "组的成员，由 `username` 和 `email` 标识。"
+                },
+                "ja-JP": {
+                  "description": "グループのメンバーで、`username` と `email` によって識別されます。"
+                }
+              },
+              "required": [
+                "username",
+                "email"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "当前页面返回的成员。"
@@ -4589,13 +5317,6 @@
             }
           }
         },
-        "required": [
-          "count",
-          "currentPage",
-          "pageSize",
-          "members"
-        ],
-        "description": "A paginated list of group members with the total `count`, the `currentPage`, the `pageSize`, and the `members` on this page.",
         "x-i18n": {
           "zh-CN": {
             "description": "分页的组成员列表，包含总数 `count`、`currentPage`、`pageSize` 以及当前页的 `members`。"
@@ -4603,7 +5324,13 @@
           "ja-JP": {
             "description": "ページ分割されたグループメンバー一覧で、総数 `count`、`currentPage`、`pageSize`、およびこのページの `members` を含みます。"
           }
-        }
+        },
+        "required": [
+          "count",
+          "currentPage",
+          "pageSize",
+          "members"
+        ]
       },
       "UserLookupResponse": {
         "type": "object",
