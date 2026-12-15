@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **全文検索を可能にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効にして、Milvus が提供する全文検索機能を最大限に活用できるようになりました。詳細は、[エンドポイント経由での Milvus から Zilliz Cloud への移行](./via-endpoint#getting-started) および [外部移行の基本](./external-migration-basics#configure-full-text-search-for-text-data) を参照してください。
+        - **フルテキスト検索を有効にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効にして、Milvus が提供するフルテキスト検索機能を最大限に活用できるようになりました。詳細は、[Migrate from Milvus to Zilliz Cloud Via Endpoint](/docs/via-endpoint) および [External Migration Basics](/docs/external-migration-basics) を参照してください。
 
         - <strong>アラートの通知間隔設定をサポート -</strong> 進行中のアラートの通知間隔をカスタマイズして、煩わしくなりすぎずに確実に気付けるようにできます。新しいアラートはデフォルトで 1 時間間隔になります。詳細は、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 

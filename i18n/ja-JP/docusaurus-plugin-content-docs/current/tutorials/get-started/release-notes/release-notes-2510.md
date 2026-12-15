@@ -74,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
         - **迅速な復旧:** クロスリージョンバックアップから新しいクラスターにデータを迅速に復元し、ダウンタイムを最小限に抑え、Recovery Time Objective（RTO）を大幅に改善します。
 
-        詳細については、[他のリージョンへのコピー](./backup-to-other-regions) を参照してください。
+        詳細については、[他のリージョンへのコピー](/docs/backup-to-other-regions) を参照してください。
 
         ## インデックス構築レベル\{#index-build-level}
 

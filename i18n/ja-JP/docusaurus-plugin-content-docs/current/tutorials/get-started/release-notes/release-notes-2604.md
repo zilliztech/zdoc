@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         - 簡単な変換: グローバルクラスターと通常の専用クラスターの間でシームレスに変換できるようになりました。
 
-        - 監査ログ: 作成、スイッチオーバー、フェイルオーバー、セカンダリクラスターの管理など、グローバルクラスターのすべてのトポロジ変更が監査ログに記録されるようになりました。詳細については、[グローバルクラスターの説明](./global-cluster-explained) および [スイッチオーバーとフェイルオーバー](./switchover-and-failover) を参照してください。
+        - 監査ログ: 作成、スイッチオーバー、フェイルオーバー、セカンダリの管理を含む、すべてのグローバルクラスターのトポロジー変更が監査ログに記録されるようになりました。詳細については、Global Cluster Explained および [Switchover and Failover](/docs/switchover-and-failover) を参照してください。
 
         ## コレクションレベルのメトリクス\{#collection-level-metrics}
 
@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
         - **ホットデータの特定** — 返された主キーを分析して、頻繁にアクセスされるレコードを特定できます。
 
-        - **構造化された JSON Lines 形式** — あらゆる分析パイプラインですぐに利用できます。詳細については、[Access Logs の概要](./access-log-overview) を参照してください。
+        - **構造化 JSON Lines 形式** — あらゆる分析パイプラインで利用できます。詳細については、[Access Logs Overview](./undefined) を参照してください。
 
         ## メンテナンスウィンドウ\{#maintenance-window}
 

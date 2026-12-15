@@ -90,9 +90,9 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、以下のドキュメントを参照してください。
 
-        - [クラスターユーザーの管理（コンソール）](./cluster-users)
+        - [クラスターユーザーの管理（コンソール）](/docs/cluster-users)
 
-        - [クラスターユーザーの管理（SDK）](./cluster-users-sdk)
+        - [クラスターユーザーの管理（SDK）](/docs/cluster-users-sdk)
 
         - [クラスターロールの管理（コンソール）](/docs/cluster-roles)
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Search in Lake-Search の Azure 可用性拡大:** マネージドコレクションを使用する Search in Lake-Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) および [Lake-Search](/docs/on-demand-cluster) を参照してください。
 
-        - **スケール上限の引き上げ:** 最大レプリカ数が 100 になり、Dedicated Query CU の上限が 2,048 になりました。詳細は、[Zilliz Cloud Limits](./limits) を参照してください。
+        - **スケール上限の引き上げ:** レプリカの最大数は 100 になり、Dedicated Query CU の上限は 2,048 になりました。詳細は、[Zilliz Cloud の制限](/docs/limits) を参照してください。
 
         - **Lake-Search の自動サスペンドをカスタマイズ:** クラスターの作成後に、Lake-Search の自動サスペンド間隔を更新できるようになりました。これにより、ワークロードパターンの変化に応じて、クエリの準備状態とアイドル時のコンピュートコストのバランスをより細かく制御できます。詳細は、[Lake-Search](/docs/on-demand-cluster) を参照してください。
 

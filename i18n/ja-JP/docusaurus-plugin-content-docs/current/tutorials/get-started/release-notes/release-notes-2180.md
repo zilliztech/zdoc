@@ -56,7 +56,7 @@ Stage は、非構造化データ向けのマネージドかつクラウドネ�
 
 - **Stage を共有ステージングレイヤーとして使用する**：**Migration** サービスと **Import** サービスの両方で Stage を使用し、データのオンボーディングを効率化できます。
 
-    - **Migration**：ローカルの Milvus 環境から Zilliz Cloud へ、データを 1 ステップでシームレスに移行できます。以前は、ユーザーが手動でバックアップを作成し、ファイルを S3 にアップロードして、インポートジョブを個別にトリガーする必要がありました。Stage を使用すると、プロセスが統合され、迅速になり、エラーが大幅に発生しにくくなります。詳細については、[Stage を介した Milvus から Zilliz Cloud への移行](./via-stage) を参照してください。
+    - **Migration**：ローカル Milvus 環境から Zilliz Cloud へ、1 ステップでデータをシームレスに移行します。以前は、ユーザーが手動でバックアップを作成し、ファイルを S3 にアップロードして、インポートジョブを個別にトリガーする必要がありました。Stage を使用すると、プロセスが統一され、高速化され、エラーの発生がはるかに少なくなります。詳細については、[Stage を使用した Milvus から Zilliz Cloud への移行](/docs/via-stage) を参照してください。
 
     - **Import**：インポートジョブはステージングバックエンドとして Stage を受け入れるようになり、オブジェクトストレージへの依存を減らし、トークンの有効期限切れを回避できるほか、クラウドストレージに直接アクセスできないユーザーも簡単にデータを Zilliz Cloud に移動できます。詳細については、[Create Import Jobs](/reference/restful/create-import-jobs-v2) を参照し、**Request Body** で **Use Stage** を選択してください。
 
@@ -76,7 +76,7 @@ Zilliz Cloud は、**クラスターレベル** で **スケジュールされ�
 
 - **プロアクティブな監査：** 透明性の高いメール通知システムと監査証跡を提供し、リソースの配信とコストについて安心していただけます。
 
-詳細については、[クラスターのオートスケーリング](./auto-scaling) を参照してください。
+詳細については、[クラスターのオートスケーリング](/docs/auto-scaling) を参照してください。
 
 ## データベースをまたぐ選択が可能なクラスターレベルのバックアップからの部分リストア\{#partial-restore-from-cluster-level-backups-with-cross-database-selection}
 
@@ -84,7 +84,7 @@ Zilliz Cloud は、**クラスターレベル** で **スケジュールされ�
 
 ![Sd5PbeR5poupNlx6nM6cCrdxnTd](https://zdoc-images.s3.us-west-2.amazonaws.com/sd5pber5poupnlx6nm6ccrdxntd.png "Sd5PbeR5poupNlx6nM6cCrdxnTd")
 
-詳細については、[クラスターの部分リストア](./restore-from-backup-files#restore-a-partial-cluster) を参照してください。
+詳細については、[クラスターの部分リストア](/docs/restore-from-backup-files) を参照してください。
 
 ## Zilliz Cloud コンソールで JSON Path インデックスを作成する\{#create-json-path-indexes-on-zilliz-cloud-console}
 

@@ -100,7 +100,7 @@ import Grid from '@site/src/components/Grid';
 
         - **ゼロタッチの信頼性**: シンプルなリソースガードレールにより、システムが予測不能なトラフィックの急増を自動的に処理し、手動による介入なしで一貫したパフォーマンスを確保します。
 
-        詳細は、[Auto-scaling](./auto-scaling) を参照してください。
+        詳細は、[Auto-scaling](/docs/auto-scaling) を参照してください。
 
         ## Cron を使用した高度なスケジュールスケーリング\{#advanced-scheduled-scaling-with-cron}
 
@@ -110,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
         - **マルチスケジュールロジック:** 同じクラスターに対して独立した階層型のスケジュールを構成できるため、平日のピーク時と週末のオフピーク時に合わせてリソースプロファイルを調整し、ビジネスの実情に沿って効率を最適化できます。
 
-        詳細は、[Auto-scaling](./auto-scaling) および [スケジュールスケーリング](./scheduled-scaling) を参照してください。
+        詳細は、[Auto-scaling](/docs/auto-scaling) および [Scheduled Scaling](/docs/scheduled-scaling) を参照してください。
 
         ## グローバルクラスター\{#global-cluster}
 
@@ -127,7 +127,7 @@ import Grid from '@site/src/components/Grid';
         **近日公開予定:**
         耐障害性ツールキットを拡張しています。次のフェーズでは、リージョンレベルの障害発生時に自動的に切り替えるフェイルオーバーと、SDK トラフィックを再ルーティングして目標復旧時間（RTO）を大幅に短縮する Global Endpoint が導入されます。
 
-        詳細は、[グローバルクラスターの説明](./global-cluster-explained)、[グローバルクラスターの作成](./create-global-cluster)、および [グローバルクラスターの管理](./manage-global-cluster) を参照してください。
+        詳細は、[Global クラスター Explained](/docs/global-cluster-explained)、[Create Global クラスター](/docs/create-global-cluster)、および [Manage Global クラスター](/docs/manage-global-cluster) を参照してください。
 
         ## BYOC - SaaS と整合するフルオートスケーリングスイート\{#byoc-full-autoscaling-suite-aligns-with-saas}
 
@@ -137,7 +137,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>スケジュールスケーリング:</strong> 新しい Advanced Mode を完全にサポートします。標準の Cron 式とマルチスケジュールロジックを活用して、複雑で予測可能なビジネスサイクル向けに正確なリソース調整を自動化できるようになりました。
 
-        詳細は、[手動スケーリング](./manual-scaling)、[Auto-scaling](./auto-scaling)、および [スケジュールスケーリング](./scheduled-scaling) を参照してください。
+        詳細は、[Manual Scaling](/docs/manual-scaling)、[Auto-scaling](/docs/auto-scaling)、および [Scheduled Scaling](/docs/scheduled-scaling) を参照してください。
 
         ## BYOC - サポートとトラブルシューティングのアクセス制御\{#byoc-support-and-troubleshooting-access-control}
 

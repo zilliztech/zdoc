@@ -50,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
         GA 以降、Audit Log は **有料機能** となります。有効にするには、**Enterprise Plan** の **Dedicated クラスター** を選択してください。
 
-        - 利用方法の詳細については、[VectorDB Audit Logs ユーザーガイド](./audit-logs) を参照してください。
+        - 使用状況の詳細については、[VectorDB Audit Logs User Guide](./undefined) を参照してください。
 
         - 料金情報については、[Audit Log のコスト](/docs/audit-log-cost) を参照してください。
 
@@ -60,7 +60,7 @@ import Grid from '@site/src/components/Grid';
 
         **ハイライト:**
 
-        - **IdP 固有のフロー**: **Okta**（OIDC、SAML 2.0）、**Microsoft Entra**（SAML 2.0）、**Google Workspace**（SAML 2.0）向けにカスタマイズされたガイダンスを、コンソールと [ドキュメント](./single-sign-on) の両方で提供します。
+        - **IdP 固有のフロー**: **Okta**（OIDC、SAML 2.0）、**Microsoft Entra**（SAML 2.0）、**Google Workspace**（SAML 2.0）向けに、コンソールと[ドキュメント](/docs/single-sign-on)の両方で利用できるカスタマイズされたガイダンスです。
 
         - **UX の向上**: フィールドマッピングの明確化と証明書アップロード時の検証により、設定ミスの防止に役立ちます。
 

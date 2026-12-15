@@ -110,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
             許可リストのライフサイクルイベント（有効化、無効化、ルールの変更）はすべて、Platform Audit Logs に記録されます。
 
-        詳細は、[コンソール IP 許可リストの設定](./setup-console-ip-allowlist) を参照してください。
+        詳細は、[コンソール IP 許可リストの設定](/docs/setup-console-ip-allowlist) を参照してください。
 
         ## MFA セキュリティアップグレード：\{#mfa-security-upgrade}
 

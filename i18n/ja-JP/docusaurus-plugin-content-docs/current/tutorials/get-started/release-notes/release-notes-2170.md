@@ -30,13 +30,13 @@ import Admonition from '@theme/Admonition';
 
 - **新しいコンソールユーザーインターフェース:** クリーンで直感的な GUI により、データソースをすばやく特定し、適切な移行方法を選択できます。
 
-    Zilliz Cloud は、Zilliz Cloud クラスター間、Milvus インスタンスから、および複数の外部ソースからの移行をサポートしています。利用可能なデータソースの詳細については、[Zilliz 間の移行](./migrate-between-clusters) を参照してください。
+    Zilliz Cloud は、Zilliz Cloud クラスター間の移行、Milvus インスタンスからの移行、および複数の外部ソースからの移行をサポートしています。利用可能なデータソースの詳細については、[Zilliz 間の移行](/docs/migrate-between-clusters) を参照してください。
 
 - <strong>高度なコレクションおよび構成ツール:</strong> 改善されたデータ型のサポート、動的フィールドから固定フィールドへの変換、フィールド設定とシャード設定のための直感的な操作により、複雑なコレクションとフィールドのマッピングを自信を持って処理できます。これらはすべて、応答性が高く使いやすいインターフェース内で利用できます。
 
     ![O3AebUiCjonYFSxLrbucDp5SnOb](https://zdoc-images.s3.us-west-2.amazonaws.com/o3aebuicjonyfsxlrbucdp5snob.png "O3AebUiCjonYFSxLrbucDp5SnOb")
 
-    外部ソースからの移行の一般的な手順については、[外部移行の基本](./external-migration-basics) を参照してください。また、[Pinecone](./migrate-from-pinecone)、[Qdrant](./migrate-from-qdrant)、[Elasticsearch](./migrate-from-elasticsearch)、[PostgreSQL](./migrate-from-pgvector)、[Tencent Cloud](./migrate-from-tencent-cloud)、[OpenSearch](./migrate-from-opensearch) など、特定の外部ソースの要件と一般的な問題の対処ルールについても確認できます。
+    外部ソースからの移行の一般的な手順については、[外部移行の基本](/docs/external-migration-basics) を参照してください。また、[Pinecone](/docs/migrate-from-pinecone)、[Qdrant](/docs/migrate-from-qdrant)、[Elasticsearch](/docs/migrate-from-elasticsearch)、[PostgreSQL](/docs/migrate-from-pgvector)、[Tencent Cloud](/docs/migrate-from-tencent-cloud)、[OpenSearch](/docs/migrate-from-opensearch) などの特定の外部ソースについて、要件と一般的な問題への対処ルールも確認できます。
 
 ## きめ細かく柔軟なモニタリングを実現するポリシーベースのアラート\{#policy-based-alerts-for-granular-and-flexible-monitoring}
 

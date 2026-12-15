@@ -52,11 +52,10 @@ Zilliz BYOC のデプロイオプションの詳細については、[BYOC の�
 
 この機能は現在 **PRIVATE PREVIEW** です。ご関心がある場合は、料金の詳細について[お問い合わせ](https://support.zilliz.com/hc/en-us) いただくか、この機能をリクエストしてください。
 
-クラスターで監査ログを有効にする手順の詳細については、[監査ログ](./audit-logs) を参照してください。Snowflake などのサードパーティのデータウェアハウスサービスを使用して、収集した監査ログをより深く分析するには、[Automating Snowpipe for Amazon S3](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-auto-s3) を参照してください。
+クラスターで監査ログを有効にする手順の詳細については、[監査ログ](./undefined) を参照してください。Snowflake などのサードパーティのデータウェアハウスサービスを使用して、収集した監査ログをより深く分析するには、[Automating Snowpipe for Amazon S3](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-auto-s3) を参照してください。 
 
-Zilliz Cloud では現在、コレクション、データベース、エンティティ（Search、HybridSearch、Insert、Upsert、Delete）、インデックス、パーティション、エイリアスに関連する 70 種類を超えるアクションとイベントのログ記録をサポートしています。今後のリリースでは、さらに多くのイベントが含まれる予定です。対象となるアクションとイベントの詳細については、[Audit Log Reference](./audit-logs-ref) を参照してください。
+Zilliz Cloud は、コレクション、データベース、エンティティ（Search、HybridSearch、Insert、Upsert、Delete）、インデックス、パーティション、エイリアスに関連する 70 種類を超えるアクションとイベントのログ記録をサポートするようになりました。今後のリリースでは、さらに多くのイベントが追加される予定です。対象となるアクションとイベントの詳細については、[Audit Log Reference](./undefined) を参照してください。
 
 ## その他の機能強化\{#other-enhancements}
 
 このリリース以降、Zilliz Cloud はクレジット戦略を調整しました。新しいクレジット戦略の詳細については、[クレジット](/docs/credits) を参照してください。
-

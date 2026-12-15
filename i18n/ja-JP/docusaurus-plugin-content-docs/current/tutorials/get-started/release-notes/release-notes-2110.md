@@ -42,7 +42,7 @@ import Admonition from '@theme/Admonition';
 
 - Tencent VectorDB
 
-これらの強化により、これらのベンダーから Zilliz Cloud へデータを簡単に移行し、Zilliz Cloud が提供する独自の機能と性能を活用できます。これらのソースからデータを移行するための詳細な手順については、[Qdrant から Zilliz Cloud への移行](./migrate-from-qdrant)、[Pinecone から Zilliz Cloud への移行](./migrate-from-pinecone)、および [Tencent Cloud から Zilliz Cloud への移行](./migrate-from-tencent-cloud) を参照してください。
+これらの機能強化により、これらのベンダーから Zilliz Cloud にデータを簡単に移行でき、Zilliz Cloud が提供する独自の機能と機能性を活用できます。これらのソースからデータを移行する詳細な手順については、[Qdrant から Zilliz Cloud への移行](/docs/migrate-from-qdrant)、[Pinecone から Zilliz Cloud への移行](/docs/migrate-from-pinecone)、[Tencent Cloud から Zilliz Cloud への移行](/docs/migrate-from-tencent-cloud) を参照してください。
 
 ## 支払いプロセスの改善と Invoice ページの再設計\{#improved-payment-process-and-redesigned-invoice-page}
 

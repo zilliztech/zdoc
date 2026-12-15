@@ -36,7 +36,7 @@ import Grid from '@site/src/components/Grid';
 
         Organization Owner がすべてのメンバーに SSO を必須化できる機能を追加しました。強制を有効にすると、SSO 以外の認証方法はすべて制限されます。この更新により、ID 管理を一元化し、企業のセキュリティポリシーへの準拠を確保できます。
 
-        詳細については、[組織で SSO を強制する](./enforce-sso-in-your-organization) を参照してください。
+        詳細については、[組織で SSO を強制する](/docs/enforce-sso-in-your-organization) を参照してください。
 
         ## クラスターのアクセス制御\{#cluster-access-control}
 
@@ -48,7 +48,7 @@ import Grid from '@site/src/components/Grid';
 
         - **シームレスな移行:** 既存のユーザーは「すべてのリソース」へのアクセス権を持った状態で自動的に移行され、現在のプロジェクトロールも維持されます。手動での対応は不要です。
 
-        詳細については、[プラットフォームユーザーの管理](./manage-platform-users) を参照してください。
+        詳細については、[プラットフォームユーザーの管理](/docs/manage-platform-users) を参照してください。
 
     </div>
 
@@ -69,4 +69,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

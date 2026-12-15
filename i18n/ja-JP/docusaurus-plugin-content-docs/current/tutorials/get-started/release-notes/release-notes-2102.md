@@ -44,7 +44,7 @@ Multi-replica が Zilliz Cloud で一般提供になりました。これによ�
 
 - **可用性の強化**: Multi-replica は、複数の Availability Zones（AZ）にレプリカを分散することで、可用性を強化します。この構成により、AZ に障害が発生した場合でもデータへの継続的なアクセスが確保され、ミッションクリティカルなアプリケーションに対してより高い信頼性を提供します。
 
-- Multi-replica の構成方法の詳細については、[Plan クラスター Scaling](./plan-cluster-scaling) を参照してください。
+- Multi-replica の構成の詳細については、[クラスタースケーリングの計画](/docs/plan-cluster-scaling) を参照してください。
 
 ### 新しい利用可能リージョン: AWS Tokyo\{#new-region-available-aws-tokyo}
 
@@ -64,7 +64,7 @@ Zilliz Cloud は Prometheus との統合をサポートするようになり、�
 
 - GitHub または Google 認証によるクイックログイン。
 
-- エンタープライズのお客様向けの SSO ログイン。詳細については、[Single Sign-on with Okta](./single-sign-on) をご覧ください。
+- エンタープライズのお客様向けの SSO ログインです。詳細については、[Okta でのシングルサインオン](/docs/single-sign-on) を参照してください。
 
 ### AWS Marketplace Free Trial\{#aws-marketplace-free-trial}
 

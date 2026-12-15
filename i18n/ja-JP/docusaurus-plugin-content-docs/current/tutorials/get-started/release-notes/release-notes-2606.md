@@ -40,7 +40,7 @@ import Grid from '@site/src/components/Grid';
 
         - **高度な Cron スケジューリング:** 基本的な日次ルーティンを超え、業界標準の Cron 構文（例：`0 9 * * 1-5`）を使用して、月末にのみバックアップを実行するなど、複雑なバックアップポリシーを定義できます。
 
-        詳細については、[バックアップの自動スケジュール](./schedule-automatic-backups) を参照してください。
+        詳細については、[自動バックアップをスケジュールする](/docs/schedule-automatic-backups) を参照してください。
 
     </div>
 
@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **特定のメジャーバージョンへの復元** — 過去 30 日以内に作成されたバックアップからクラスターを復元する際に、復元先の Milvus メジャーバージョンを選択できるようになりました。たとえば、2.5.x のバックアップを新しい 2.5.x クラスターに復元でき、2.6.x へのアップグレードを強制されることはありません。これは、バージョンの整合性が重要な災害復旧シナリオにとって重要です。詳細については、[バックアップファイルからの復元](./restore-from-backup-files) および [Recycle Bin の使用](/docs/use-recycle-bin) を参照してください。
+        - **特定のメジャーバージョンへのリストア** — 過去 30 日以内に作成したバックアップからクラスターをリストアする際に、リストア先の Milvus メジャーバージョンを選択できるようになりました。たとえば、2.5.x のバックアップを新しい 2.5.x クラスターにリストアでき、2.6.x へのアップグレードを強制されることはありません。これは、バージョンの整合性が重要な災害復旧シナリオで不可欠です。詳細については、[バックアップファイルからのリストア](/docs/restore-from-backup-files) および [ごみ箱の使用](/docs/use-recycle-bin) を参照してください。
 
         - **クラスター、プロジェクト、API キーの説明フィールド** — Web コンソールと REST API の両方を通じて、クラスターとプロジェクトの説明を追加および更新できるようになりました。API キーの説明は現在 Web コンソールでのみサポートされており、大規模なリソースの整理と識別が容易になります。
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **Lake-Search の Private Endpoint サポート** — Lake-Search は、Lake-Search ワークロード内の Search への安全でプライベートなネットワークアクセスのために、Private Endpoint をサポートするようになりました。設定は Serving クラスターと同じワークフローに従います。詳細については、[PrivateLink の設定（AWS）](./setup-a-private-link-aws) を参照してください。
+        - **Lake-Search での Private Endpoint サポート** — Lake-Search は、Lake-Search ワークロード内の Search に、安全なプライベートネットワーク経由でアクセスできる Private Endpoint をサポートするようになりました。セットアップは Serving クラスターと同じワークフローに従います。詳細については、[PrivateLink の設定（AWS）](/docs/setup-a-private-link-aws) を参照してください。
 
         - **Data Preview の強化** — Data Preview ページで、個々のレコードをその場で編集する upsert、10、50、100 件のサンプルレコードのワンクリック挿入、および大規模なデータセットをよりスムーズに移動するための無限ページングがサポートされるようになりました。
 

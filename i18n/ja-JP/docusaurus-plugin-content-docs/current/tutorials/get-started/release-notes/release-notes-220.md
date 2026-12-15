@@ -40,11 +40,11 @@ Zilliz Cloud のリリースを発表できることをうれしく思います�
 
 - **リアルタイム監視**: ユーザーが移行の進行状況を監視し、ステータス更新を即時に受け取れる直感的な UI を提供します。
 
-詳細は、[クラスター間の移行](./offline-migration) を参照してください。
+詳細は、[クラスター間の移行](/docs/offline-migration) を参照してください。
 
 ## ElasticSearch から Zilliz Cloud への簡単な移行\{#easy-migration-from-elasticsearch-to-zilliz-cloud}
 
-ElasticSearch から Zilliz Cloud への移行は、これまでになく簡単になりました。包括的なドキュメントと組み込みツールを備えた移行経路を用意しており、スムーズな切り替えと、移行後も一貫したデータを利用できることを保証します。詳細は、[Elasticsearch からの移行](./migrate-from-elasticsearch) を参照してください。
+ElasticSearch から Zilliz Cloud への移行は、これまでにないほど簡単になりました。包括的なドキュメントと組み込みツールで補完された移行経路を用意しており、スムーズな切り替えと移行後のデータの一貫性を実現します。詳細は、[Elasticsearch からの移行](/docs/migrate-from-elasticsearch) を参照してください。
 
 ## 新しいチケットシステムの提供開始\{#new-ticket-system-go-live}
 
