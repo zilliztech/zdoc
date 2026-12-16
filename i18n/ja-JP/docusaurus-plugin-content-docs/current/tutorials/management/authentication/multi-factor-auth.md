@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-multi-factor-auth
 sidebar_label: "MFA"
-sidebar_position: 4
+sidebar_position: 97
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-factor-auth/source.md"
 
 ---
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 認証は、Zilliz Cloud にサインインするときに本人確認を行います。このプロセスを強化するため、Zilliz Cloud は多要素認証（MFA）をサポートしています。
 
-MFA を有効にすると、ログイン時に 2 つの要素を入力する必要があります。
+MFA を有効にすると、ログイン時に 2つの認証要素を提示する必要があります。
 
 - アカウントのパスワード
 
@@ -68,7 +68,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 1. 認証アプリで認証コードを確認します。Zilliz Cloud の UI に入力し、**>** をクリックして続行します。
 
-1. 構成が成功した旨のメッセージが表示されます。
+1. 構成が成功したことが通知されます。
 
 </Procedures>
 
@@ -96,7 +96,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 1. メールの受信トレイで認証コードを確認します。Zilliz Cloud の UI に認証コードを入力し、**Disable** をクリックします。
 
-1. 構成が成功した旨のメッセージが表示されます。
+1. 構成が成功したことが通知されます。
 
 </Procedures>
 
@@ -104,7 +104,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 <Admonition type="info" title="Notes">
 
-この機能にアクセスするには、Organization Owner である必要があります。
+この機能を利用するには、Organization Owner である必要があります。
 
 この機能を使用するには、有効な支払い方法、**Enterprise** プロジェクト、および **Dedicated** クラスターが必要です。
 
@@ -130,7 +130,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 1. **Confirm** をクリックします。
 
-1. 構成が成功した旨のメッセージが表示されます。
+1. 構成が成功したことが通知されます。
 
 </Procedures>
 
@@ -138,7 +138,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 <Admonition type="info" title="Notes">
 
-この機能にアクセスするには、Organization Owner である必要があります。
+この機能を利用するには、Organization Owner である必要があります。
 
 </Admonition>
 
@@ -160,7 +160,7 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
 1. **Confirm** をクリックします。
 
-1. 構成が成功した旨のメッセージが表示されます。
+1. 構成が成功したことが通知されます。
 
 </Procedures>
 
@@ -178,6 +178,6 @@ Zilliz Cloud は、アカウントのセキュリティ強化のため MFA を�
 
     組織で MFA の強制が有効になっている場合、自分のアカウントで MFA をオフにすることはできません。
 
-1.  **MFA 強制後に一部のユーザーがロックアウトされました。どうすればよいですか？**
+1.  **Organization Owner で、MFA の強制後に一部のユーザーがロックアウトされました。どうすればよいですか？**
 
     ログイン時に MFA 設定を求められたら、それらのユーザーに設定を完了するよう依頼してください。それでも組織にアクセスできない場合は、[Zilliz Cloud サポートに問い合わせて](http://support.zilliz.com) 支援を依頼してください。

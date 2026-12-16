@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud でアカウントを登録すると、アカウント情報の管理、ログイン方法の切り替え、Google または GitHub アカウントとの連携解除ができます。 | Cloud"
+description: "Zilliz Cloud でアカウントを登録すると、アカウント情報の管理、ログイン方法の切り替え、Google または GitHub アカウントとのリンク解除を行えます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-email-accounts
 sidebar_label: "メールアカウント"
-sidebar_position: 1
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/email-accounts/source.md"
 
 ---
@@ -21,13 +21,13 @@ import Procedures from '@site/src/components/Procedures';
 
 # メールアカウント
 
-Zilliz Cloud でアカウントを登録すると、アカウント情報の管理、ログイン方法の切り替え、Google または GitHub アカウントとの連携解除ができます。
+Zilliz Cloud でアカウントを登録すると、アカウント情報の管理、ログイン方法の切り替え、Google または GitHub アカウントとのリンク解除を行えます。
 
 ## コンソールセッション\{#console-session}
 
-Zilliz Cloud コンソールにサインインすると、コンソールの使用を続けている間は、ログインセッションが有効なまま維持されます。6 時間操作がない場合、セッションは期限切れとなり、再度サインインする必要があります。
+Zilliz Cloud コンソールにサインインすると、コンソールの使用を続ける限り、ログインセッションは有効なまま維持されます。6 時間操作がないとセッションが期限切れになり、再度サインインする必要があります。
 
-この非アクティブタイムアウトは、Zilliz Cloud コンソールのセッションに適用されます。API キー、クラスターの認証情報、Zilliz Cloud クラスターへの既存の接続には影響しません。
+非アクティブタイムアウトは Zilliz Cloud コンソールセッションに適用されます。API キー、クラスター認証情報、または Zilliz Cloud クラスターへの既存の接続には影響しません。
 
 ## プロフィール情報を変更する\{#modify-your-profile-information}
 
@@ -37,7 +37,7 @@ Zilliz Cloud コンソールにサインインすると、コンソールの使�
 
 1. **Profile** に移動し、**Account Settings** をクリックします。
 
-1. 以下のアカウント情報を編集できます。
+1. 次のアカウント情報を編集できます。
 
     - 名前
 
@@ -57,13 +57,13 @@ Zilliz Cloud コンソールにサインインすると、コンソールの使�
 
 1. **Account Settings** をクリックします。
 
-1. **Email** エリアの **Update** をクリックします。
+1. **Email** 領域の **Update** をクリックします。
 
 1. アカウントのパスワードを入力します。
 
 1. 新しいメールアドレスを入力します。
 
-1. メールの受信トレイで確認コードを確認し、Zilliz Cloud の Web コンソールに入力します。
+1. メールの受信トレイで確認コードを確認し、Zilliz Cloud Web コンソールに入力します。
 
 </Procedures>
 
@@ -81,61 +81,61 @@ Zilliz Cloud コンソールにサインインすると、コンソールの使�
 
 1. **Account Settings** を開きます。
 
-1. **Password** セクションで、**Reset** をクリックします。
+1. **Password** セクションで **Reset** をクリックします。
 
-1. **Reset Password** ダイアログボックスで、現在のパスワードと新しいパスワードを入力し、新しいパスワードを確認します。
+1. **Reset Password** ダイアログボックスで現在のパスワードと新しいパスワードを入力し、新しいパスワードを確認します。
 
-    パスワードは 8 文字以上で、以下の文字種のうち少なくとも 3 種類を含める必要があります。
+    パスワードは 8 文字以上で、次の文字タイプのうち少なくとも 3 つを含める必要があります。
 
-    - 小文字（a–z）
+    - 英小文字（a–z）
 
-    - 大文字（A–Z）
+    - 英大文字（A–Z）
 
     - 数字（0–9）
 
     - 特殊文字（例：!@#&#36;%^&&ast;）
 
-1. **Reset** をクリックして、新しいパスワードを保存します。
+1. **Reset** をクリックして新しいパスワードを保存します。
 
 </Procedures>
 
-## MFA を有効化および無効化する\{#enable-and-disable-mfa}
+## MFA を有効または無効にする\{#enable-and-disable-mfa}
 
 詳細については、[MFA](./multi-factor-auth) を参照してください。
 
 ## ログイン方法を切り替える\{#switch-login-method}
 
-初回登録時と同じログイン方法を維持する必要がありますが、ログイン方法を切り替える場合は、Zilliz Cloud が柔軟に対応します。
+初回登録時と同じログイン方法を維持する必要がありますが、ログイン方法を切り替える必要がある場合、Zilliz Cloud では柔軟に対応できます。
 
 <Admonition type="info" title="Notes">
 
-組織のユーザーは、ID プロバイダー（IdP）である Okta を使用してシングルサインオン（SSO）を設定できます。これにより、組織のユーザーは Okta で認証した後、別途 Zilliz Cloud アカウントを作成することなく、業務用メールアドレスを使用してシームレスに Zilliz Cloud にアクセスできます。詳細については、[Okta を使用したシングルサインオン](./single-sign-on-with-okta) を参照してください。
+組織ユーザーの場合、ID プロバイダー（IdP）である Okta でシングルサインオン（SSO）を設定できます。これにより、組織ユーザーは Okta で認証した後、個別の Zilliz Cloud アカウントを作成することなく、業務用メールアドレスを使用して Zilliz Cloud にシームレスにアクセスできます。詳細については、[Okta を使用したシングルサインオン](./single-sign-on-with-okta) を参照してください。
 
 </Admonition>
 
 ### パスワードログインからサードパーティログインに切り替える\{#switch-from-password-login-to-third-party-login}
 
-パスワードログインからサードパーティ（Google または GitHub）ログインに切り替えるには、Zilliz Cloud アカウントをサードパーティサービスに連携する場合と同じ手順に従い、事前に [MFA が無効になっている](./multi-factor-auth#disable-mfa)ことを確認してください。
+パスワードからサードパーティ（Google または GitHub）ログインに切り替えるには、Zilliz Cloud アカウントをサードパーティサービスにリンクする場合と同じ手順に従い、その前に [MFA が無効になっている](./multi-factor-auth#disable-mfa)ことを確認してください。
 
 ### サードパーティログインからパスワードログインに切り替える\{#switch-from-third-party-login-to-password-login}
 
-Zilliz Cloud アカウントをサードパーティアカウントに連携した後、メールアドレスとパスワードを使用したログインに戻すには、[Zilliz Cloud アカウントとサードパーティサービスとの連携を解除](./email-accounts#unlink-from-third-party-authentication)するだけです。
+Zilliz Cloud アカウントをサードパーティアカウントにリンクした後、メールアドレスとパスワードを使用したログインに戻すには、[サードパーティサービスから Zilliz Cloud アカウントのリンクを解除](./email-accounts#unlink-from-third-party-authentication)するだけです。
 
 ### サードパーティログイン間で切り替える\{#switch-between-third-party-logins}
 
-すでに Zilliz Cloud アカウントをサードパーティアカウントに連携していて、別のサードパーティログインに切り替えたい場合は、以下の手順に従ってください。
+Zilliz Cloud アカウントをサードパーティアカウントにすでにリンクしていて、別のサードパーティログインに切り替える場合は、次の手順に従ってください。
 
 <Procedures>
 
-1. [現在のサードパーティアカウントとの連携を解除](./email-accounts#unlink-from-third-party-authentication)します。
+1. [現在のサードパーティアカウントのリンクを解除](./email-accounts#unlink-from-third-party-authentication)します。
 
-1. Zilliz Cloud アカウントを、希望する新しいサードパーティアカウントに連携します。
+1. Zilliz Cloud アカウントを目的の新しいサードパーティアカウントにリンクします。
 
 </Procedures>
 
-## サードパーティ認証との連携を解除する\{#unlink-from-third-party-authentication}
+## サードパーティ認証からリンクを解除する\{#unlink-from-third-party-authentication}
 
-### Google アカウントとの連携を解除する\{#unlink-from-your-google-account}
+### Google アカウントからリンクを解除する\{#unlink-from-your-google-account}
 
 ![unlink_from_google](https://zdoc-images.s3.us-west-2.amazonaws.com/unlinkfromgoogle.png "unlink_from_google")
 
@@ -147,13 +147,13 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 1. **Unlink** をクリックします。
 
-    - すでにパスワードを設定している場合、Google アカウントとの連携は直接解除され、元のメールアドレスとパスワードでログインできます。
+    - パスワードをすでに設定している場合、Google アカウントは直接リンク解除され、元のメールアドレスとパスワードでログインできます。
 
-    - まだパスワードを設定していない場合は、メールで送信されたリンクから新しいパスワードを設定します。パスワードを設定すると、ログイン方法は業務用メールアドレスと新しいパスワードに変更されます。
+    - まだパスワードを設定していない場合は、メールで送信されたリンクから新しいパスワードを設定します。パスワードを設定すると、ログイン方法が業務用メールアドレスと新しいパスワードに変更されます。
 
 </Procedures>
 
-### GitHub アカウントとの連携を解除する\{#unlink-from-your-github-account}
+### GitHub アカウントからリンクを解除する\{#unlink-from-your-github-account}
 
 ![unlink_from_github](https://zdoc-images.s3.us-west-2.amazonaws.com/unlinkfromgithub.png "unlink_from_github")
 
@@ -165,9 +165,9 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 1. **Unlink** をクリックします。
 
-    - すでにパスワードを設定している場合、GitHub アカウントとの連携は直接解除され、元のメールアドレスとパスワードでログインできます。
+    - パスワードをすでに設定している場合、GitHub アカウントは直接リンク解除され、元のメールアドレスとパスワードでログインできます。
 
-    - まだパスワードを設定していない場合は、メールで送信されたリンクから新しいパスワードを設定します。パスワードを設定すると、ログイン方法は業務用メールアドレスと新しいパスワードに変更されます。
+    - まだパスワードを設定していない場合は、メールで送信されたリンクから新しいパスワードを設定します。パスワードを設定すると、ログイン方法が業務用メールアドレスと新しいパスワードに変更されます。
 
 </Procedures>
 
@@ -175,17 +175,17 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 <Admonition type="warning" title="Warning">
 
-アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再開する必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) でサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータは削除されます。
+アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再度開く必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) でサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータが削除されます。
 
 </Admonition>
 
 ### 事前準備\{#before-you-start}
 
-続行する前に、以下の条件を満たしていることを確認してください。
+続行する前に、次の条件を満たしていることを確認してください。
 
-- クラスターがあるプロジェクトで唯一のプロジェクト管理者である場合は、[プロジェクトのクラスターを削除](./manage-cluster)すること。
+- クラスターを含むプロジェクトで唯一のプロジェクト管理者である場合は、[プロジェクトのクラスターを削除](./manage-cluster)すること。
 
-- 唯一の組織オーナーである場合は、組織を削除すること。
+- 組織の唯一のオーナーである場合は、組織を削除すること。
 
 ### 手順\{#procedures}
 
@@ -199,10 +199,10 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 1. **Account** **Settings** ウィンドウで、**Close Account** ボタンをクリックします。
 
-1. Zilliz Cloud を離れる理由を入力し、フィードバックを送信します。
+1. Zilliz Cloud を離れる理由をお知らせいただき、フィードバックを送信します。
 
-1. テキストボックスにアカウントのメールアドレスを再入力します。**Send Verification Code** をクリックし、メールの受信トレイに届いたコードを入力します。以下の情報を読み、チェックボックスにチェックを入れます。**Next** をクリックして続行します。
+1. テキストボックスにアカウントのメールアドレスを再度入力します。**Send Verification Code** をクリックし、メールの受信トレイで受け取ったコードを入力します。以下の情報を読み、チェックボックスをオンにします。続行するには **Next** をクリックします。
 
-1. アカウントが正常に削除されると、メール通知を受け取ります。
+1. アカウントが正常に削除されると、メール通知が届きます。
 
 </Procedures>

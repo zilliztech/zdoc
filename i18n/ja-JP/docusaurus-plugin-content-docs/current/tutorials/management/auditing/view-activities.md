@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-view-activities
 sidebar_label: "プラットフォーム監査ログ"
-sidebar_position: 3
+sidebar_position: 78
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-activities/source.md"
 
 ---
@@ -104,7 +104,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. オブジェクトストレージの場合は、必要に応じて **Forward Directory** を入力します。入力例は **platform-audit/**. パスはバケットまたはコンテナからの相対パスであり、**/** で終わる必要があります。先頭に使用できないのは **/**. 追加のディレクトリが不要な場合は空のままにします。このフィールドは HTTPS エンドポイントには適用されません。
 
-1. 受信システムまたは処理ツールが想定する **Format** を選択します:
+1. 受信システムまたは処理ツールが想定する **Format** を選択します。
 
     - **JSON**: アーカイブまたはカスタム処理用です。
 

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-invoice
 sidebar_label: "請求書の管理"
-sidebar_position: 7
+sidebar_position: 122
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-invoice/source.md"
 
 ---
@@ -25,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 このガイドでは、Zilliz Cloud 組織の請求書を表示、ダウンロード、追跡する方法について説明します。
 
-お支払い方法に応じて、請求書は Zilliz Cloud またはサブスクリプションを契約したクラウドマーケットプレイスから発行される場合があります。
+支払い方法によって、請求書は Zilliz Cloud またはサブスクライブしたクラウドマーケットプレイスから発行される場合があります。
 
 <Admonition type="info" title="Note">
 
@@ -53,7 +53,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。次の `GET` リクエストは、組織のすべての請求書を一覧表示します。
+リクエストは次の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証 API キーです。次の `GET` リクエストは、組織のすべての請求書を一覧表示します。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -95,7 +95,7 @@ curl --request GET \
 
 <Admonition type="info" title="Notes">
 
-API から返される結果では、すべての金額がセント単位です。
+API が返す結果では、すべての金額がセント単位です。
 
 </Admonition>
 
@@ -117,7 +117,7 @@ API から返される結果では、すべての金額がセント単位です�
 
 1. **Invoices** タブに切り替えます。
 
-1. 対象の請求書の請求期間をクリックすると、詳細を表示できます。
+1. 対象の請求書の請求期間をクリックして、詳細を表示します。
 
 </Procedures>
 
@@ -125,7 +125,7 @@ API から返される結果では、すべての金額がセント単位です�
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。次の `GET` リクエストは、指定した請求書の詳細を返します。
+リクエストは次の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証 API キーです。次の `GET` リクエストは、指定した請求書の内容を返します。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -161,13 +161,13 @@ curl --request GET \
 
 上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。
+- `{API_KEY}`: API リクエストを認証するために使用する認証情報です。値を自身の値に置き換えてください。
 
-- `{INVOICE_ID}`: 詳細を取得する請求書の ID です。
+- `{INVOICE_ID}`: 内容を取得する請求書の ID です。
 
 <Admonition type="info" title="Notes">
 
-API から返される結果では、すべての金額がセント単位です。
+API が返す結果では、すべての金額がセント単位です。
 
 </Admonition>
 
@@ -177,7 +177,7 @@ API から返される結果では、すべての金額がセント単位です�
 
 ### 請求書を支払う\{#pay-invoice}
 
-請求書の支払期限が過ぎている場合は、まず支払い方法を確認および更新してから、Zilliz Cloud の Web コンソールで支払いを再試行できます。
+請求書の支払期限が過ぎている場合は、まず支払い方法を確認して更新し、その後、Zilliz Cloud Web コンソールで支払いを再試行できます。
 
 ![請求書の支払い](https://zdoc-images.s3.us-west-2.amazonaws.com/pay-invoice.png "請求書の支払い")
 

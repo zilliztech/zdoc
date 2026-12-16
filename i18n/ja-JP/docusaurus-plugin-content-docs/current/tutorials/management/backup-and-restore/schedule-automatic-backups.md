@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-schedule-automatic-backups
 sidebar_label: "自動バックアップのスケジュール"
-sidebar_position: 2
+sidebar_position: 41
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schedule-automatic-backups/source.md"
 
 ---
@@ -46,11 +46,11 @@ Zilliz Cloud では、クラスターの**自動バックアップ**を有効に
 
     - コレクションの TTL 設定
 
-    - デフォルトユーザー `db_admin` のパスワード（[リストア](./restore-from-backup-files)時に新しいパスワードが生成されます）
+    - デフォルトユーザー `db_admin` のパスワード（[リストア](./restore-from-backup-files) 時に新しいパスワードが生成されます）
 
     - クラスターの動的スケーリングおよびスケジュールされたスケーリングの設定
 
-- **クラスターのシャード設定**: バックアップの対象ですが、CU あたりのシャード数の上限により、リストア時にクラスターの CU サイズが縮小されている場合は調整される可能性があります。詳細については、[Zilliz Cloud の制限](./limits#shards) を参照してください。
+- **クラスターのシャード設定**: バックアップの対象ですが、CU あたりのシャード数の上限により、リストア時にクラスターの CU サイズが縮小されると調整される場合があります。詳細については、[Zilliz Cloud の制限](./limits#shards) を参照してください。
 
 - **バックアップジョブの制限**:
 
