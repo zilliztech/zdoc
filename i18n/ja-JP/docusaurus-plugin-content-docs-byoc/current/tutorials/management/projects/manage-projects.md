@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-projects
 sidebar_label: "プロジェクト"
-sidebar_position: 1
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-projects/source.md"
 
 ---
@@ -23,10 +23,10 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz Cloud では、プロジェクトは組織内の論理コンテナーとして機能し、クラスター、ボリューム、および関連リソースをグループ化します。プロジェクト内のすべてのリソースは、同じクラウドプロバイダーとリージョンを共有します。
 
-ビジネスのさまざまな側面に合わせて、複数のプロジェクトを作成できます。たとえば、会社がマルチメディアレコメンデーションサービスを提供している場合は、動画レコメンデーション用に 1 つのプロジェクト、音楽レコメンデーション用に別のプロジェクトを作成できます。
+ビジネスのさまざまな側面に合わせて、複数のプロジェクトを作成できます。たとえば、企業がマルチメディアレコメンデーションサービスを提供している場合、動画レコメンデーション用に 1 つのプロジェクトを、音楽レコメンデーション用にもう 1 つのプロジェクトを作成できます。
 
 
-BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の単一の Kubernetes クラスターにマッピングされます。クロスリージョン操作はサポートされていません。複数のリージョンで運用するには、BYOC プロジェクトを個別に作成します。
+BYOC デプロイメントでは、各プロジェクトは 1 つのリージョン内の単一の Kubernetes クラスターにマッピングされます。クロスリージョン操作はサポートされていません。複数のリージョンで運用するには、別々の BYOC プロジェクトを作成します。
 
 
 このガイドでは、プロジェクトを管理する手順を説明します。
@@ -34,9 +34,9 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
 
 ## すべてのプロジェクトを表示する\{#view-all-projects}
 
-組織内で権限の範囲内にあるすべてのプロジェクトの一覧を表示できます。
+組織内で、アクセス権の範囲内にあるすべてのプロジェクトの一覧を表示できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
     次の例では、現在の組織内のすべてのプロジェクトを一覧表示する方法を示します。詳細については、[List Projects](/reference/restful/list-projects-v2) を参照してください。
 
@@ -72,9 +72,9 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
     }
     ```
 
-- **Web コンソールを使用する**
+- **Web コンソールを使用する場合**
 
-    ![各プロジェクトのプラン、リージョン、クラスター数を表示する 'Projects' ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "各プロジェクトのプラン、リージョン、クラスター数を表示する 'Projects' ページ")
+    ![プロジェクトごとのプラン、リージョン、クラスター数が表示された Projects ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "Projects page with each project's plan, regions, and クラスター count")
 
     <Procedures>
 
@@ -86,11 +86,11 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
 
 ## プロジェクトの詳細を表示する\{#view-project-details}
 
-特定のプロジェクトの詳細を確認することもできます。
+特定のプロジェクトの詳細も確認できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
-    次の例では、プロジェクト `proj-xxxxxxxxxxxxxxx` について説明します。詳細については、[Describe Project](/reference/restful/describe-project-v2) を参照してください。
+    次の例は、プロジェクト `proj-xxxxxxxxxxxxxxx` の詳細を示しています。詳細については、[Describe Project](/reference/restful/describe-project-v2) を参照してください。
 
     ```bash
     export TOKEN="YOUR_API_KEY"
@@ -122,21 +122,21 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
     }
     ```
 
-- **Web コンソールを使用する**
+- **Web コンソールを使用する場合**
 
-    **Projects** ページで、プロジェクト名、プラン、作成日時、およびプロジェクト内のクラスター数を確認できます。さらに、特定のプロジェクトをクリックすると、そのクラスターを表示できます。
+    **Projects** ページでは、プロジェクト名、プラン、作成日時、およびプロジェクト内のクラスター数を確認できます。さらに、特定のプロジェクトをクリックすると、そのクラスターを表示できます。
 
-    ![プロジェクトのクラスター一覧を表示する Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "プロジェクトのクラスター一覧を表示する Serving クラスター ページ")
+    ![クラスター一覧が表示されたプロジェクトの Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "クラスター一覧が表示されたプロジェクトの Serving クラスター ページ")
 
 ## プロジェクトの詳細を編集する\{#edit-project-details}
 
-プロジェクトの名前を変更する場合、またはプロジェクトの説明を編集する場合は、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。プロジェクトの詳細は、Web コンソールで編集できます。
+プロジェクトの名前を変更したり、プロジェクトの説明を編集したりするには、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。プロジェクトの詳細は、Web コンソールで編集できます。
 
 <Supademo id="cmhiwa69y5zk2fatiw4ou24k6" title=""  />
 
 <Procedures>
 
-1. 対象のプロジェクトを探します。
+1. 対象のプロジェクトを見つけます。
 
 1. **Actions** 列の **...** をクリックします。
 
@@ -154,24 +154,24 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
 
 
 
-プロジェクトを削除する前に、プロジェクト内のすべての [クラスター](./manage-cluster#drop) を削除する必要があります。
+プロジェクトを削除する前に、プロジェクト内のすべての [クラスター](./manage-cluster#drop) をドロップする必要があります。
 
 
-プロジェクトを削除すると、関連するすべてのデータとリソースも復元不可能な形で消去されます。
+プロジェクトが削除されると、それに関連するすべてのデータとリソースも不可逆的にクリーンアップされます。
 
-プロジェクトは、Web コンソールから削除できます。
+プロジェクトは、Web コンソールで削除できます。
 
 <Supademo id="cmhiwf80b5zoufatic4p14w7m" title=""  />
 
 <Procedures>
 
-1. 対象のプロジェクトを探します。
+1. 対象のプロジェクトを見つけます。
 
 1. **Actions** 列の **...** をクリックします。
 
 1. **Delete** を選択します。
 
-1. 確認のためにプロジェクト名を入力します。
+1. 確認のため、プロジェクト名を入力します。
 
 1. **Delete** をクリックします。
 
@@ -181,4 +181,4 @@ BYOC デプロイでは、各プロジェクトは 1 つのリージョン内の
 
 **プロジェクトのプランをダウングレードできますか？**
 
-プランの直接ダウングレードはサポートされていません。下位のプランに切り替えるには、希望するプランで新しいプロジェクトを作成し、そのプロジェクトにデータを [移行](./offline-migration) してください。
+プランの直接ダウングレードはサポートされていません。下位のプランに切り替えるには、目的のプランで新しいプロジェクトを作成し、データをそのプロジェクトに [移行](./offline-migration) してください。

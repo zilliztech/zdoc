@@ -1,17 +1,17 @@
 ---
-title: "バックアップファイル経由で Milvus から Zilliz Cloud へ移行 | BYOC"
+title: "バックアップファイル経由で Milvus から Zilliz Cloud に移行する | BYOC"
 slug: /via-backup-files
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、インフラストラクチャを自ら管理することなく Milvus ベクトルデータベースを利用したいユーザー向けに、Milvus をフルマネージドのクラウドホスト型ソリューションとして提供しています。このトピックでは、バックアップファイルを直接アップロードして Milvus から移行する方法について説明します。 | BYOC"
+description: "Zilliz Cloud は、インフラストラクチャを自身で管理することなく Milvus ベクトルデータベースを利用したいユーザー向けに、Milvus をフルマネージドのクラウドホスト型ソリューションとして提供しています。このトピックでは、バックアップファイルを直接アップロードして Milvus から移行する方法について説明します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-via-backup-files
 sidebar_label: "バックアップファイル経由"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-backup-files/source.md"
 
 ---
@@ -20,30 +20,30 @@ import Admonition from '@theme/Admonition';
 import Supademo from '@site/src/components/Supademo';
 import Procedures from '@site/src/components/Procedures';
 
-# バックアップファイル経由で Milvus から Zilliz Cloud へ移行
+# バックアップファイルを使用して Milvus から Zilliz Cloud に移行する
 
-Zilliz Cloud は、インフラストラクチャを自ら管理することなく Milvus ベクトルデータベースを利用したいユーザー向けに、Milvus をフルマネージドのクラウドホスト型ソリューションとして提供しています。このトピックでは、バックアップファイルを直接アップロードして Milvus から移行する方法について説明します。
+Zilliz Cloud は、インフラストラクチャを自身で管理する必要なく Milvus ベクトルデータベースを利用したいユーザー向けに、Milvus をフルマネージドのクラウドホスト型ソリューションとして提供しています。このトピックでは、バックアップファイルを直接アップロードして Milvus から移行する方法について説明します。
 
 ## 事前準備\{#before-you-start}
 
-次の前提条件を満たしていることを確認してください。
+以下の前提条件を満たしていることを確認してください。
 
-- 移行方法に応じて、移行に必要な準備を行っていること。
+- 移行方法に応じて、移行に必要な準備を済ませていること。
 
-    - **From Local File**: 事前にローカルのバックアップファイルを用意していること。詳細については、[移行用のバックアップファイルを準備する](./via-backup-files#prepare-backup-files-for-migration) を参照してください。
+    - **From Local File**: ローカルバックアップファイルを事前に準備しておくこと。バックアップファイルの準備方法については、[移行用のバックアップファイルを準備する](./via-backup-files#prepare-backup-files-for-migration) を参照してください。
 
-    - **From Object Storage**: Milvus オブジェクトストレージのパブリック URL とアクセス認証情報を用意していること。長期認証情報または一時認証情報を選択できます。オブジェクトストレージ URL の詳細な例については、[FAQ](./via-backup-files#faq) を参照してください。
+    - **From Object Storage**: Milvus オブジェクトストレージのパブリック URL とアクセス認証情報があること。長期認証情報または一時認証情報を選択できます。オブジェクトストレージ URL の詳細な例については、[FAQ](./via-backup-files#faq) を参照してください。
 
         <Admonition type="info" title="Notes">
 
-        低レイテンシで安定したエクスペリエンスを確保するため、ターゲットクラスターと同じプロバイダーかつ同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
+        低レイテンシで安定したエクスペリエンスを確保するため、ターゲットクラスターと同じプロバイダーの同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
 
         </Admonition>
 
 
-- **Organization Owner** または **Project Admin** のロールが付与されていること。必要な権限がない場合は、Zilliz Cloud の Organization Owner に連絡してください。
+- **Organization Owner** または **Project Admin** のロールが付与されていること。必要な権限がない場合は、Zilliz Cloud の Organization Owner にお問い合わせください。
 
-- ターゲットクラスターの CU サイズがソースデータを収容できること。必要な CU サイズを見積もるには、[計算ツール](https://zilliz.com/pricing?_gl=1*qro801*_ga*MzkzNTY1NDM0LjE3Mjk1MDExNzQ.*_ga_Q1F8R2NWDP*MTc0NTQ4MzY1Ni4zMDEuMS4xNzQ1NDg0MTEzLjAuMC4w*_ga_KKMVYG8YF2*MTc0NTQ4MzY1Ni4yNTIuMS4xNzQ1NDg0MTEzLjAuMC4w#calculator) を使用してください。
+- ターゲットクラスターの CU サイズがソースデータを収容できることを確認してください。必要な CU サイズを見積もるには、[計算ツール](https://zilliz.com/pricing?_gl=1*qro801*_ga*MzkzNTY1NDM0LjE3Mjk1MDExNzQ.*_ga_Q1F8R2NWDP*MTc0NTQ4MzY1Ni4zMDEuMS4xNzQ1NDg0MTEzLjAuMC4w*_ga_KKMVYG8YF2*MTc0NTQ4MzY1Ni4yNTIuMS4xNzQ1NDg0MTEzLjAuMC4w#calculator) を使用してください。
 
 ## 移行用のバックアップファイルを準備する\{#prepare-backup-files-for-migration}
 
@@ -53,11 +53,11 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 1. **[milvus-backup](https://github.com/zilliztech/milvus-backup/releases)** をダウンロードします。常に最新リリースを使用してください。
 
-    現在、Milvus 2.2 以降のバージョンから Zilliz Cloud クラスターへデータを移行できます。互換性のあるソースおよびターゲットの Milvus バージョンの詳細については、[Milvus Backup Overview](https://milvus.io/docs/milvus_backup_overview.md) を参照してください。
+    現在、Milvus 2.2 以降のバージョンから Zilliz Cloud クラスターにデータを移行できます。互換性のあるソースとターゲットの Milvus バージョンの詳細については、[Milvus Backup の概要](https://milvus.io/docs/milvus_backup_overview.md) を参照してください。
 
 1. ダウンロードしたバイナリと同じ階層に **configs** フォルダーを作成し、**[backup.yaml](https://raw.githubusercontent.com/zilliztech/milvus-backup/master/configs/backup.yaml)** を **configs** フォルダーにダウンロードします。
 
-    この手順が完了すると、ワークスペースフォルダーの構成は次のようになります。
+    この手順を完了すると、ワークスペースフォルダーの構造は次のようになります。
 
     ```plaintext
     workspace
@@ -93,9 +93,9 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
     <Admonition type="info" title="Notes">
 
-    - Docker Compose を使用してインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `a-bucket`、`rootPath` のデフォルトは `files` です。
+    - Docker Compose を使用してインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルト値は `a-bucket`、`rootPath` のデフォルト値は `files` です。
 
-    - Kubernetes にインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルトは `milvus-bucket`、`rootPath` のデフォルトは `file` です。
+    - Kubernetes 上にインストールした Milvus インスタンスでは、`minio.bucketName` のデフォルト値は `milvus-bucket`、`rootPath` のデフォルト値は `file` です。
 
     </Admonition>
 
@@ -117,9 +117,9 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
     - `minio.address` と `minio.port` を Minio バケットに設定した場合、Minio Console または **mc** クライアントを使用してダウンロードできます。
 
-        - [Minio Console](https://min.io/docs/minio/kubernetes/upstream/administration/minio-console.html) からダウンロードするには、Minio Console にログインし、`minio.address` で指定したバケットを特定し、バケット内のファイルを選択して、**Download** をクリックしてダウンロードします。
+        - [Minio Console](https://min.io/docs/minio/kubernetes/upstream/administration/minio-console.html) からダウンロードするには、Minio Console にログインし、`minio.address` で指定したバケットを特定して、バケット内のファイルを選択し、**Download** をクリックしてダウンロードします。
 
-        - [the ](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install)**[mc](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install)**[ client](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install) を優先する場合は、次のように実行します。
+        - [この ](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install)**[mc](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install)**[ クライアント](https://min.io/docs/minio/linux/reference/minio-mc.html#mc-install)を優先して使用する場合は、次のように実行します。
 
             ```plaintext
             # configure a Minio host
@@ -136,11 +136,11 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 </Procedures>
 
-## Zilliz Cloud へデータを移行する\{#migrate-data-to-zilliz-cloud}
+## Zilliz Cloud にデータを移行する\{#migrate-data-to-zilliz-cloud}
 
 
 
-バックアップファイルの準備ができたら、ローカルファイルからデータを移行できます。
+バックアップファイルを準備したら、ローカルファイルからデータを移行できます。
 
 
 <Supademo id="cmbhd2wj85jktsn1rnjmi4t5o" title=""  />
@@ -159,11 +159,11 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 1. ターゲットクラスターを選択します。
 
-1. 次に、ターゲットデータベースを選択します。
+1. ターゲットデータベースを選択します。
 
-1. その後、移行するコレクションを選択します。
+1. 移行するコレクションを選択します。
 
-1. 続いて、**Next** をクリックします。
+1. **Next** をクリックします。
 
 </Procedures>
 
@@ -177,7 +177,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 
 
-**Migrate** をクリックすると、移行ジョブが生成されます。[Jobs](/docs/byoc/job-center) ページで移行の進行状況を確認できます。ジョブステータスが **In Progress** から **Successful** に切り替わると、移行は完了です。
+**Migrate** をクリックすると、移行ジョブが生成されます。[Jobs](/docs/byoc/job-center) ページで移行の進行状況を確認できます。ジョブのステータスが **In Progress** から **Successful** に切り替わると、移行は完了します。
 
 
 <Supademo id="cme9my2nn4b64h3pyiyvsakqb" title=""  />
@@ -186,9 +186,9 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 1. プロジェクトページで **Jobs** をクリックします。
 
-1. 対象のジョブに移動し、**Actions** の下にある **...** をクリックします。
+1. ターゲットジョブに移動し、**Actions** の下の **...** をクリックします。
 
-1. その後、**View Details** をクリックします。
+1. **View Details** をクリックします。
 
 1. ジョブの詳細を表示します。
 
@@ -196,7 +196,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 <Admonition type="info" title="Notes">
 
-移行後、ターゲットクラスター内のコレクション数とエンティティ数がデータソースと一致していることを確認してください。不一致が見つかった場合は、エンティティが不足しているコレクションを削除し、それらを再移行してください。
+移行後、ターゲットクラスター内のコレクション数とエンティティ数がデータソースと一致していることを確認してください。不一致が見つかった場合は、エンティティが欠落しているコレクションを削除し、それらを再移行してください。
 
 </Admonition>
 
@@ -204,19 +204,19 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 移行ジョブが完了したら、次の点に注意してください。
 
-- **インデックスの作成**: 移行プロセスでは、移行されたコレクションに対して [AUTOINDEX](./autoindex-explained) が自動的に作成されます。
+- **インデックス作成**: 移行プロセスでは、移行されたコレクションに対して [AUTOINDEX](./autoindex-explained) が自動的に作成されます。
 
-- **手動でのロードが必要**: 自動インデックス作成が行われても、移行されたコレクションはすぐには検索またはクエリ操作に使用できません。検索およびクエリ機能を有効にするには、Zilliz Cloud でコレクションを手動でロードする必要があります。詳細については、[Load & Release](./load-release-collections) を参照してください。
+- **手動でのロードが必要**: 自動インデックス作成が行われるにもかかわらず、移行されたコレクションはすぐには検索またはクエリ操作に使用できません。Zilliz Cloud でコレクションを手動でロードして、検索およびクエリ機能を有効にする必要があります。詳細については、[ロードとリリース](./load-release-collections) を参照してください。
 
 ## 移行ジョブをキャンセルする\{#cancel-migration-job}
 
-移行プロセスで問題が発生した場合は、次の手順でトラブルシューティングを行い、移行を再開できます。
+移行プロセスで問題が発生した場合は、次の手順を実行してトラブルシューティングを行い、移行を再開できます。
 
 
 
 <Procedures>
 
-1. [Jobs](/docs/byoc/job-center) ページで、失敗した移行ジョブを特定し、キャンセルします。
+1. [Jobs](/docs/byoc/job-center) ページで、失敗した移行ジョブを特定してキャンセルします。
 
 1. **Actions** 列の **View Details** をクリックして、エラーログにアクセスします。
 
@@ -227,7 +227,7 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
 
 1. **オブジェクトストレージバケットに保存されているバックアップファイルから移行する場合、どの URL 形式に従う必要がありますか？**
 
-    次の表は、さまざまなオブジェクトストレージサービスの URL の例を示しています。バックアップファイルから移行する場合は、選択できるのがバックアップフォルダーのみであることに注意してください。
+    次の表に、さまざまなオブジェクトストレージサービスの URL の例を示します。バックアップファイルから移行する場合は、バックアップフォルダーのみを選択できることに注意してください。
 
     <table>
        <tr>
@@ -236,11 +236,11 @@ Milvus 2.x の移行データを準備するには、次の手順を実行しま
        </tr>
        <tr>
          <td rowspan="3"><p><strong>Amazon S3</strong></p></td>
-         <td><p>AWS オブジェクト URL（仮想ホスト形式）</p></td>
+         <td><p>AWS オブジェクト URL、仮想ホスト形式</p></td>
          <td><p>https://&lt;bucket_name&gt;.s3.&lt;region-code&gt;.amazonaws.com/&lt;folder_name&gt;/</p></td>
        </tr>
        <tr>
-         <td><p>AWS オブジェクト URL（パス形式）</p></td>
+         <td><p>AWS オブジェクト URL、パス形式</p></td>
          <td><p>https://s3.&lt;region-code&gt;.amazonaws.com/&lt;bucket_name&gt;/&lt;folder_name&gt;/</p></td>
        </tr>
        <tr>

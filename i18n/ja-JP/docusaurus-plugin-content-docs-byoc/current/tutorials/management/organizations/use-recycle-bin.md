@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-use-recycle-bin
 sidebar_label: "Recycle Bin の使用"
-sidebar_position: 2
+sidebar_position: 59
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-recycle-bin/source.md"
 
 ---
@@ -48,7 +48,7 @@ Recycle Bin を使用するには、**Organization Owner** である必要があ
 
     1. クラスターはこの組織内の別のプロジェクトに復元できますが、別のクラウドリージョンには復元できません。
 
-    1. クラスターの名前を変更し、クエリ CU 数をリセットできます。
+    1. クラスターの名前を変更し、Query CU の数をリセットできます。
 
     1. 削除されたクラスターの保持方法によっては、復元ページで別のターゲット Milvus バージョンを選択できる場合があります。バージョンセレクターが利用可能な場合は、復元するクラスターの Milvus バージョンを選択します。バージョンセレクターが利用できない場合、復元されるクラスターは元のクラスターバージョンを使用し、ターゲットバージョンは変更できません。
 
@@ -60,6 +60,6 @@ Recycle Bin を使用するには、**Organization Owner** である必要があ
 
 1. **Restore** をクリックします。Zilliz Cloud は指定された属性でクラスターの作成を開始し、作成されたクラスターにデータを復元します。
 
-1. 新しい復元ジョブが生成されます。[Jobs](./job-center) ページでクラスター復元の進行状況を確認できます。ジョブステータスが **IN PROGRESS** から **SUCCESSFUL** に変わると、復元は完了します。
+1. 新しい復元ジョブが生成されます。[Jobs](./job-center) ページでクラスター復元の進行状況を確認できます。ジョブのステータスが **IN PROGRESS** から **SUCCESSFUL** に変わると、復元は完了します。
 
 </Procedures>

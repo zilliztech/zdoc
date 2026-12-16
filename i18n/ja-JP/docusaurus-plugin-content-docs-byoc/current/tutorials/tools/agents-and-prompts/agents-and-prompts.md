@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を使用して、開発者が Zilliz Cloud を使った開発をより効率的に行えるよう支援する AI 搭載ツールを提供します。 | BYOC"
+description: "Zilliz Cloud Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を活用して、開発者が Zilliz Cloud での構築をより効率的に行えるよう支援する AI 搭載ツールを提供します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-agents-and-prompts
 sidebar_label: "Agents & Prompts"
-sidebar_position: 1
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agents-and-prompts/source.md"
 
 ---
@@ -20,21 +20,21 @@ import DocCardList from '@theme/DocCardList';
 
 # Agents & Prompts
 
-Zilliz Cloud Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を使用して、開発者が Zilliz Cloud を使った開発をより効率的に行えるよう支援する AI 搭載ツールを提供します。
+Zilliz Cloud Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を活用して、開発者が Zilliz Cloud での構築をより効率的に行えるよう支援する AI 搭載ツールを提供します。
 
 ## Zilliz Skill\{#zilliz-skill}
 
-Zilliz Skills は、Zilliz Cloud を扱うための特化した機能を提供する、Claude Code 向けの再利用可能なスキルモジュールです。
+Zilliz Skills は、Zilliz Cloud を扱うための専門的な機能を提供する、Claude Code 向けの再利用可能なスキルモジュールです。
 
 **最適な用途:**
 
-- スキル互換のコーディングエージェントでの対話型開発
+- スキル対応のコーディングエージェントでのインタラクティブな開発
 
-- 素早いプロトタイピングと探索
+- 迅速なプロトタイピングと探索
 
-- Zilliz Cloud 機能の学習
+- Zilliz Cloud の機能の学習
 
-- 自然言語ワークフロー
+- 自然言語によるワークフロー
 
 **主な機能**
 
@@ -42,23 +42,23 @@ Zilliz Skills は、Zilliz Cloud を扱うための特化した機能を提供�
 
 - 自然言語インターフェース
 
-- スキル互換のコードエージェントと統合
+- スキル対応のコードエージェントとの統合
 
-- 実行に Zilliz CLI をラップします。
+- 実行時に Zilliz CLI をラップします。
 
 ## Zilliz Plugin\{#zilliz-plugin}
 
-自然言語コマンドを使って、Zilliz Cloud の操作を IDE に直接もたらす Claude Code プラグインです。
+自然言語コマンドを通じて、Zilliz Cloud の操作を IDE に直接統合する Claude Code プラグインです。
 
 **最適な用途:**
 
-- Claude Code での対話型開発
+- Claude Code でのインタラクティブな開発
 
-- 素早いプロトタイピングと探索
+- 迅速なプロトタイピングと探索
 
-- Zilliz Cloud 機能の学習
+- Zilliz Cloud の機能の学習
 
-- 自然言語ワークフロー
+- 自然言語によるワークフロー
 
 **主な機能:**
 
@@ -66,37 +66,37 @@ Zilliz Skills は、Zilliz Cloud を扱うための特化した機能を提供�
 
 - 自然言語インターフェース
 
-- Claude Code IDE と統合
+- Claude Code IDE との統合
 
-- 実行に Zilliz CLI をラップします
+- 実行時に Zilliz CLI をラップします
 
 ## MCP Server\{#mcp-server}
 
-標準化されたツールを通じて、あらゆる AI エージェントが Zilliz Cloud と対話できるようにする Model Context Protocol サーバーです。
+標準化されたツールを通じて、あらゆる AI エージェントが Zilliz Cloud と連携できるようにする Model Context Protocol サーバーです。
 
 **最適な用途:**
 
-- マルチプラットフォーム AI エージェント統合
+- マルチプラットフォームの AI エージェント統合
 
 - Cursor、VS Code、Claude Desktop、ChatGPT
 
 - プログラムによる AI エージェントワークフロー
 
-- 共有サーバーデプロイメント
+- 共有サーバーへのデプロイ
 
 **主な機能:**
 
 - 16 の標準化ツール（control plane + data plane）
 
-- あらゆる MCP 互換 AI アプリケーションで動作
+- あらゆる MCP 対応 AI アプリケーションで動作
 
-- ローカルまたはサーバーデプロイモード
+- ローカルまたはサーバーのデプロイモード
 
-- RESTful HTTP 転送オプション
+- RESTful HTTP トランスポートオプション
 
 ## AI Prompts\{#ai-prompts}
 
-AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI アシスタントが Zilliz Cloud の機能を正しく実装できるよう支援します。
+AI を活用した IDE 向けに厳選されたプロンプトライブラリで、AI アシスタントが Zilliz Cloud の機能を正しく実装できるよう支援します。
 
 **最適な用途:**
 
@@ -110,26 +110,26 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 **主な機能:**
 
-- ベースプロンプト + 9 つの特化モジュール
+- ベースプロンプト + 9つの特化モジュール
 
-- IDE 非依存（複数のツールで動作）
+- IDE に依存しない（複数のツールで動作）
 
-- リソース計画、料金、検索、インポート、マイグレーション、連携、アクセス制御、スキーマ設計をカバーします。
+- リソース計画、料金、検索、インポート、マイグレーション、統合、アクセス制御、スキーマ設計をカバーします。
 
-## Decision Matrix\{#decision-matrix}
+## 判断マトリックス\{#decision-matrix}
 
 | ツール | 使用する場面 | インストール | 自然言語 |
 | --- | --- | --- | --- |
-| **Zilliz Skill** | 任意の Skill 互換 AI ツールで作業する場合 | `npx skills add` | ✅ 完全対応 |
-| **Zilliz Plugin** | Claude Code IDE で作業する場合 | プラグインマーケットプレイス | ✅ 完全対応 |
+| **Zilliz Skill** | Skill 対応の任意の AI ツールで作業する場合 | `npx skills add` | ✅ 完全サポート |
+| **Zilliz Plugin** | Claude Code IDE で作業する場合 | プラグインマーケットプレイス | ✅ 完全サポート |
 | **AI Prompts** | 一貫した AI ガイダンスが必要な場合 | プロジェクトファイルにコピー | ✅ AI の動作をガイド |
 | **CLI** | スクリプト作成と自動化 | pip install | ❌ コマンドラインのみ |
 
-## Related Tools\{#related-tools}
+## 関連ツール\{#related-tools}
 
-- **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェース。詳細は [Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
+- **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェースです。詳細については、[Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
 
-- **SDKs**: Python、Java、Node.js、Go、Rust によるプログラムからのアクセス。詳細は以下を参照してください。
+- **SDKs**: プログラムによるアクセスには、Python、Java、Node.js、Go、Rust を使用できます。詳細については、以下を参照してください。
 
     - [Python](/reference/python)
 
@@ -143,14 +143,14 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
     - [RESTful API](/reference/restful)
 
-## Getting Started\{#getting-started}
+## はじめに\{#getting-started}
 
-1. **Claude Code ユーザー向け**: Zilliz Plugin から始めます
+1. **Claude Code ユーザー向け**: Zilliz Plugin から始めます。
 
-1. **その他の AI ツール向け**: Zilliz SKill を追加するか、MCP Server をセットアップします
+1. **その他の AI ツール向け**: Zilliz SKill を追加するか、MCP Server をセットアップします。
 
-1. **任意の IDE 向け**: AI Prompts をプロジェクトに追加します
+1. **任意の IDE 向け**: AI Prompts をプロジェクトに追加します。
 
-## What's more\{#whats-more}
+## その他\{#whats-more}
 
 <DocCardList />

@@ -1,79 +1,79 @@
 ---
-title: "スローログ リファレンス | BYOC"
+title: "Slow Logs リファレンス | BYOC"
 slug: /slow-log-reference
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "遅いリクエストの所要時間、結果、実行コンテキストを確認するためのリファレンスです。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）出力について説明します。しきい値と送信先を設定するには、スローログの設定を参照してください。 | BYOC"
+description: "このリファレンスを使用して、リクエストの所要時間、結果、実行コンテキストを確認します。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）出力について説明します。しきい値と出力先を設定するには、Slow Logs の構成を参照してください。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-slow-log-reference
-sidebar_label: "スローログ リファレンス"
-sidebar_position: 2
+sidebar_label: "Slow Logs リファレンス"
+sidebar_position: 51
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/slow-log-reference/source.md"
 
 ---
 
-# スローログ リファレンス
+# Slow Logs リファレンス
 
-このリファレンスでは、遅いリクエストの所要時間、結果、実行コンテキストを確認できます。**JSON**、Elastic Common スキーマ**（ECS）**、OpenTelemetry**（OTel）** 出力について説明します。しきい値と送信先を設定するには、[スローログの設定](./configure-slow-logs) を参照してください。
+このリファレンスを使用して、リクエストの所要時間、結果、実行コンテキストを確認します。**JSON**、Elastic Common スキーマ **（ECS）**、OpenTelemetry **（OTel）** の出力について説明します。しきい値と出力先を設定するには、[Slow Logs の構成](./configure-slow-logs) を参照してください。
 
 ## ログ形式\{#log-formats}
 
-HTTPS 転送では、3つの形式すべてで改行区切り JSON（NDJSON）を使用し、1 行に 1つのログエントリを記録します。各行を JSON オブジェクトとして解析し、選択した形式に従ってレコードを読み取ります。
+HTTPS 転送の場合、3 つの形式はすべて改行区切り JSON（NDJSON）を使用し、1 行につき 1 つのログエントリを記録します。各行を JSON オブジェクトとして解析し、選択した形式に従ってレコードを読み取ります。
 
 | 形式 | ログフィールドの確認場所 |
 | --- | --- |
-| JSON | `params.execution_time` など、オブジェクトから直接フィールドを読み取ります。 |
+| JSON | オブジェクトから `params.execution_time` などのフィールドを直接読み取ります。 |
 | ECS | `event.duration` などの標準フィールドを読み取ります。元のレコード全体は `zilliz.original` にあるオブジェクトです。 |
-| OTel | `timeUnixNano` と `attributes` を読み取ります。元のレコードにアクセスするには、`body.stringValue` を JSON として解析します。 |
+| OTel | `timeUnixNano` と `attributes` を読み取ります。`body.stringValue` を JSON として解析し、元のレコードにアクセスします。 |
 
 ## ログフィールド\{#log-fields}
 
-以下の表では、元の JSON レコード内のフィールドについて説明します。ECS 出力では、これらのフィールドは `zilliz.original` の下に入れ子になっています。たとえば、`params.execution_time` は `zilliz.original.params.execution_time` になります。OTel 出力では、`body.stringValue` を JSON として解析して同じフィールドを読み取ります。
+以下の表では、元の JSON レコードのフィールドについて説明します。ECS 出力では、これらのフィールドは `zilliz.original` の下にネストされます。たとえば、`params.execution_time` は `zilliz.original.params.execution_time` になります。OTel 出力では、`body.stringValue` を JSON として解析して同じフィールドを読み取ります。
 
 ### 実行時間と結果\{#execution-time-and-result}
 
-| フィールド | JSON の型 | 説明 |
+| フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `params.execution_time` | string | 記録された実行時間です（単位を含む）。この例では `1.802601ms` が記録されています。設定したしきい値と所要時間を比較する際は、同じ単位を使用してください。 |
-| `status` | string | 人間が読み取れる形式のリクエストステータスです。この例は `Success` です。リクエストが成功していても、スローログの対象になる場合があります。 |
-| `error_code` | 整数 | リクエスト結果コードです。この例の成功したリクエストでは `0` が記録されています。 |
+| `params.execution_time` | string | 単位を含めて記録された実行時間です。例では `1.802601ms` が記録されています。実行時間と設定済みのしきい値を同じ単位で比較してください。 |
+| `status` | string | 人が判読できるリクエストステータスです。例では `Success` です。リクエストが成功しても、スローログの対象になる場合があります。 |
+| `error_code` | integer | リクエスト結果コードです。例の成功したリクエストでは `0` が記録されています。 |
 
 ### リクエストコンテキスト\{#request-context}
 
-| フィールド | JSON の型 | 説明 |
+| フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `action` | string | `Search` などの操作名です。スローログの対象となる操作は、`Search`、`HybridSearch`、`Query` です。 |
-| `timestamp` | 整数 | ログに記録されたリクエストの時刻を、ミリ秒単位の Unix タイムスタンプで示します。 |
+| `action` | string | `Search` などの操作名です。スローログの対象には、`Search`、`HybridSearch`、`Query` が含まれます。 |
+| `timestamp` | integer | ログに記録されたリクエストの時刻を、ミリ秒単位の Unix タイムスタンプで表します。 |
 | `cluster_id` | string | リクエストを処理したクラスターの識別子です。 |
-| `database` | string | リクエストによってアクセスされたデータベースです。 |
-| `log_type` | string | ログのカテゴリです。値は `SLOW` です。 |
-| `user` | string | リクエストを発行した主体です。ユーザー名や API キー識別子などが該当します。 |
-| `interface` | string | リクエストに使用されたインターフェースです。この例では REST API が使用され、`Restful` が記録されています。 |
+| `database` | string | リクエストでアクセスしたデータベースです。 |
+| `log_type` | string | ログカテゴリです。値は `SLOW` です。 |
+| `user` | string | リクエストを発行した識別情報です。ユーザー名や API キー識別子などがあります。 |
+| `interface` | string | リクエストに使用したインターフェースです。例では REST API を使用し、`Restful` が記録されています。 |
 | `ip` | string | リクエストに対して記録された送信元 IP アドレスです。 |
-| `trace_id` | string | リクエストに関連付けられたトレース識別子です。相関分析やトラブルシューティングに役立ちます。 |
+| `trace_id` | string | リクエストに関連付けられたトレース識別子です。相関分析とトラブルシューティングに役立ちます。 |
 
 ### 操作パラメーター\{#operation-parameters}
 
-| フィールド | JSON の型 | 説明 |
+| フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
 | `params.collection` | string | 検索対象のコレクション名です。 |
-| `params.nq` | 整数 | クエリベクトルの数です。この例には 1つのベクトルが含まれています。 |
-| `params.output_fields` | 文字列の配列 | レスポンスで要求されたエンティティフィールドです。これらはコレクションのフィールドであり、ログレコード用に選択されたフィールドではありません。 |
-| `params.consistency_level` | 整数 | リクエストに対して記録された数値の整合性レベルです。この例では `2` が記録されています。 |
-| `params.partition` | この例では null | リクエストに対して記録されたパーティション選択です。このリクエストではパーティションが指定されていないため、値は `null` です。 |
+| `params.nq` | integer | クエリベクトル数です。例には 1 つのベクトルが含まれています。 |
+| `params.output_fields` | array of strings | レスポンスで要求されたエンティティフィールドです。これらはコレクションのフィールドであり、ログレコード用に選択されたフィールドではありません。 |
+| `params.consistency_level` | integer | リクエストに対して記録された整合性レベルの数値です。例では `2` が記録されています。 |
+| `params.partition` | この例では null | リクエストに対して記録されたパーティションの選択内容です。このリクエストではパーティションが指定されていないため、値は `null` です。 |
 
 ## 形式のマッピング\{#format-mappings}
 
-これらのマッピングを使用して、各形式の共通フィールドを特定できます。OTel 列では、`timeUnixNano` を除くすべての名前が `attributes` 配列内のキーです。文字列属性は `value.stringValue` を使用します。
+これらのマッピングを使用して、各形式で共通フィールドを特定します。OTel 列では、`timeUnixNano` を除くすべての名前が `attributes` 配列内のキーです。文字列属性は `value.stringValue` を使用します。
 
 | フィールド | JSON | ECS | OTel |
 | --- | --- | --- | --- |
-| 時刻 | `timestamp` — ミリ秒 | `@timestamp` — UTC の日時 | `timeUnixNano` — 文字列として表されたナノ秒 |
-| 所要時間 | `params.execution_time` — 単位を含む文字列 | `event.duration` — 数値として表されたナノ秒 | `event.duration` — `value.intValue` 内のナノ秒（文字列） |
+| 時刻 | `timestamp` — ミリ秒 | `@timestamp` — UTC 日時 | `timeUnixNano` — 文字列としてのナノ秒 |
+| 実行時間 | `params.execution_time` — 単位付きの文字列 | `event.duration` — 数値としてのナノ秒 | `event.duration` — `value.intValue` 内のナノ秒（文字列） |
 | 操作 | `action` | `event.action` | `event.action` |
 | 呼び出し元 | `user` | `user.name` | `user.name` |
 | クラスター | `cluster_id` | `zilliz.original.cluster_id` | `zilliz.cluster.id` |
@@ -82,15 +82,15 @@ HTTPS 転送では、3つの形式すべてで改行区切り JSON（NDJSON）�
 | クライアントアドレス | `ip` | `source.ip` | `source.address` |
 | トレース | `trace_id` | `trace.id` | `trace.id` |
 
-コレクションの詳細、リクエストパラメーター、エラーコードは元のレコードに残ります。上記のマッピングでは、これらは個別のフィールドに展開されません。ここに示す結果のマッピングは、成功したリクエストのものです。
+コレクションの詳細、リクエストパラメーター、エラーコードは元のレコードに残り、上記のマッピングでは個別のフィールドに展開されません。ここに示す結果のマッピングは、成功したリクエストのものです。
 
 ## 例\{#examples}
 
-以下の完全なレコードは、実際の HTTPS 配信から取得したものです。識別情報の値は置き換えられていますが、その他のフィールドと値は変更されていません。読みやすさのため、改行とインデントが追加されています。これらのスローログを収集するには、一時的な 1 ms のしきい値が使用されました。
+以下の完全なレコードは、実際の HTTPS 配信から取得したものです。識別情報の値は置き換えられていますが、その他のフィールドと値は変更されていません。読みやすさのために改行とインデントが追加されています。これらのスローログは、一時的な 1 ms のしきい値を使用して収集されました。
 
 ### JSON の例\{#json-example}
 
-この成功した Search リクエストは `1.802601ms` かかり、一時的な 1 ms のしきい値を超えています。
+この成功した Search リクエストには `1.802601ms` かかり、一時的な 1 ms のしきい値を超えています。
 
 ```json
 {
@@ -180,7 +180,7 @@ HTTPS 転送では、3つの形式すべてで改行区切り JSON（NDJSON）�
 
 ### OTel の例\{#otel-example}
 
-この Search レコードには、元の JSON がエスケープされた文字列として `body.stringValue` に格納されており、マッピングされた `attributes` も含まれています。各 NDJSON 行は個別のログレコードであり、`resourceLogs` エンベロープはありません。
+この Search レコードには、マッピングされた `attributes` とともに、エスケープされた文字列として元の JSON が `body.stringValue` に含まれています。各 NDJSON 行は、`resourceLogs` エンベロープのない個別のログレコードです。
 
 ```json
 {
@@ -241,4 +241,4 @@ HTTPS 転送では、3つの形式すべてで改行区切り JSON（NDJSON）�
 }
 ```
 
-`timeUnixNano` または `value.intValue` を読み取る際は、整数の精度を維持してください。たとえば、JavaScript でナノ秒のタイムスタンプを扱う場合は `BigInt` を使用します。
+`timeUnixNano` または `value.intValue` を読み取るときは、整数の精度を維持してください。たとえば、JavaScript でナノ秒のタイムスタンプには `BigInt` を使用します。
