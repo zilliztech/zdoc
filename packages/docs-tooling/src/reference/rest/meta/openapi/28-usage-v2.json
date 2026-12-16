@@ -268,7 +268,9 @@
                                             "model_cache_write_tokens",
                                             "notebook_cu",
                                             "spark_cu",
-                                            "ray_cu"
+                                            "ray_cu",
+                                            "model_public_downstream_traffic",
+                                            "model_public_upstream_traffic"
                                           ],
                                           "x-i18n": {
                                             "zh-CN": {
