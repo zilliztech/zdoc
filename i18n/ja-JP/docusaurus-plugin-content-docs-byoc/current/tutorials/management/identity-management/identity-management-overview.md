@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-identity-management-overview
 sidebar_label: "アイデンティティ管理の概要"
-sidebar_position: 1
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/identity-management-overview/source.md"
 
 ---
@@ -77,3 +77,4 @@ Zilliz Cloud はグループベースのアクセス割り当てをサポート�
 
 
 手順については、[サービスアカウントの管理](/docs/byoc/manage-service-accounts) および [API キー](/docs/byoc/manage-api-keys) を参照してください。
+

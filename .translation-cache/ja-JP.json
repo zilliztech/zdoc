@@ -1311,54 +1311,54 @@
       "translatedAt": "2026-12-16T09:00:04.379Z"
     },
     "content/en/byoc/tutorials/management/cmek/azure-kms.md": {
-      "sourceHash": "6365b4eee0a8292ffa5d5f54cc2e77b540448c92c7b8f730e96dc3987a36c753",
+      "sourceHash": "ada7f0f046adc959912978817c6d7dc67bc6a25a3c43451ff474be9d0feac5e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/azure-kms.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "89e5d367665c13cada17a47c3b3e3b1efa47d15617991d31f91224b557277a65",
+      "sourceHash": "9a102da826a2c1d0fef6079d71ee356ecfc29e6c0641197296a7f3d925665510",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "cb74534297dac132b84b3263e046b9657d804bcdd8f2270d98db3040a46d3aa3",
+      "sourceHash": "84d13f44a4bb1e803fe5ddd3ae86ef40d22a009feaaa3f7f7f380b73cad44846",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-12-14T15:50:53.827Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "6b5bf7c8ec3f1670638b6ef78f2d508ef9599ff7eb8ac21ff08f10cbd00167ed",
+      "sourceHash": "82b932777780f747ba173b0ac19bb00a30f343a11a2f79c0c94953824332fbe3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "7e1d82c3374dea944f52e9f132fdc346b924562eed781b1e0066926b1b09d7b4",
+      "sourceHash": "b1a52a5538d172cb0def4b123867d95ab59057c22b3c45085b297c36be60c03b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
-      "sourceHash": "4846bcd7999565e221c374ef05c6d4f1efe1f1c0794de00dac1875092d313817",
+      "sourceHash": "f8079bf61cbba271b341838da72452c0bd9570af58b23f6d179d4daf7166803a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "629e933b1664bc3a4eaea120ee3fdd81cca5a26a51ea072d5d31bd9da2712c5c",
+      "sourceHash": "3293e8889aa6c56f9f327ec8e6ed5158e05d5da6225b732457489b4f96a8a731",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md": {
-      "sourceHash": "f174b99021d3f810fe0b8b0b131eca25d8f6f9048a91ccf74db9927e4639a511",
+      "sourceHash": "62175ba281028c52a4c8fbadb365b08c4bcbcd4047e467b22b593d1037afc335",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-platform-users.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md": {
-      "sourceHash": "de069a939bfbb2e4e0d756144ac1d9da07ec66b51f1eec746fb78ac62eabab0b",
+      "sourceHash": "f03cf74e57a1e9115024582f36c3194cc62e31e2f3ecac4b1c48f375a59e484b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md": {
-      "sourceHash": "6426062edf11dfa0887786d98497d9520755afd1120d40d192667c130eb6fe00",
+      "sourceHash": "d4d1e6b04c6b3dbeebfa34a9559d52a21906ad9bf8f354f37730d520a6c4de99",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md": {
       "sourceHash": "94a89aa4b660c219e4b360f826f1d30c434344901f547b93445e69b5b570ab3e",
@@ -1366,29 +1366,29 @@
       "translatedAt": "2026-12-15T10:03:03.061Z"
     },
     "content/en/byoc/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md": {
-      "sourceHash": "ed8953c7f5b0e38dcf1e8416603649dda2573da254d3095e828e7f4c3faf7169",
+      "sourceHash": "a8c67ccff453f70dbfbfc45d95767d4fd4ba3710806935561d1526f709c347a3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md": {
-      "sourceHash": "5f9de43f2d0f7fbbd76f84ee201dcfe6f10170833b03a9167c907ba8309389fd",
+      "sourceHash": "b02fb5bc29853d0f31c2a8d9df02dc01eea3429adc10bf3eb6a1d7545ad22c9b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
-      "translatedAt": "2026-12-15T10:03:03.061Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/openid-connect.md": {
-      "sourceHash": "a7fd386e4c2f022793b9a0bbbe11a4e226681c9f814dacb4207d6aa276a093c7",
+      "sourceHash": "f52baded83399668eb389d2ca5b4eb5a73d7eacd3306b4bfac6302b0e9a9d989",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/single-sign-on/openid-connect.md",
-      "translatedAt": "2026-12-15T10:06:19.337Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md": {
-      "sourceHash": "94e8b1c2d3fb7b39ab86c6e78eed2e8d87fdbc8e7d397bf647843aaa5f91a2a1",
+      "sourceHash": "5d294d4d0ab72e3f243e17a6a1cf801cbe92a590178692f0f63b15b02c0701ab",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
-      "translatedAt": "2026-12-15T10:06:19.337Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md": {
-      "sourceHash": "262d543dedbf1930240f2ef9918c7e2efd2aa213268f7f7ca2802c990eff91c2",
+      "sourceHash": "1188c7fe237778a9407ce0cf00616aaa6caf407c82b24bcd06565d81f23b2b55",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
-      "translatedAt": "2026-12-15T10:06:19.337Z"
+      "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md": {
       "sourceHash": "2fa29da9c563f037d8b300eebf0117d0cf8d3121c24ba1619b12d47404d5164d",

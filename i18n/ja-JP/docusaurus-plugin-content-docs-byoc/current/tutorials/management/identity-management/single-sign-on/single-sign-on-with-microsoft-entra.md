@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on-with-microsoft-entra
 sidebar_label: "Microsoft Entra (SAML 2.0)"
-sidebar_position: 4
+sidebar_position: 98
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-microsoft-entra/source.md"
 
 ---
