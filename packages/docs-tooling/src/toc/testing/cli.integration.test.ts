@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { loadSidebarJsFile, parseSidebarJsModuleText, readDevSidebarBundle } from '../adapters/dev-sidebar-reader.ts'
 import { parseTocBuildArgs, runTocBuild } from '../commands/build.ts'
 import { parseTocExportFeishuArgs, runTocExportFeishu } from '../commands/export-feishu.ts'
+import { parseTocPrDiffArgs, runTocPrDiff } from '../commands/pr-diff.ts'
 import { parseTocValidateArgs, runTocValidate } from '../commands/validate.ts'
 
 const require = createRequire(import.meta.url)
@@ -15,7 +16,7 @@ const { detectTocChanges } = require('../adapters/detect-changes.cjs') as {
   detectTocChanges: (
     env?: Record<string, string | undefined>,
     cwd?: string,
-  ) => { changed: boolean; changedCount: number; changedPaths: string[] }
+  ) => { changed: boolean; changedCount: number; changedPaths: string[]; comparisonBase: string }
 }
 
 const tempDirs: string[] = []
@@ -256,8 +257,10 @@ describe('toc CLI commands and detect-changes integration', () => {
     const githubOut1 = join(repo, '.gh-out-1')
     writeFileSync(githubOut1, '')
     const res1 = detectTocChanges({ SOURCE_SHA: unrelatedSha, BASE_SHA: baseSha, GITHUB_OUTPUT: githubOut1 }, repo)
-    expect(res1).toEqual({ changed: false, changedCount: 0, changedPaths: [] })
-    expect(readFileSync(githubOut1, 'utf8')).toContain('changed=false\n')
+    expect(res1).toEqual({ changed: false, changedCount: 0, changedPaths: [], comparisonBase: baseSha })
+    const out1Text = readFileSync(githubOut1, 'utf8')
+    expect(out1Text).toContain('changed=false\n')
+    expect(out1Text).toContain(`comparison_base=${baseSha}\n`)
 
     // Watched TOC change -> changed=true
     mkdirSync(join(repo, 'toc/en/guides'), { recursive: true })
@@ -269,8 +272,136 @@ describe('toc CLI commands and detect-changes integration', () => {
     const githubOut2 = join(repo, '.gh-out-2')
     writeFileSync(githubOut2, '')
     const res2 = detectTocChanges({ SOURCE_SHA: tocSha, BASE_SHA: baseSha, GITHUB_OUTPUT: githubOut2 }, repo)
-    expect(res2).toEqual({ changed: true, changedCount: 1, changedPaths: ['toc/en/guides/index.yaml'] })
-    expect(readFileSync(githubOut2, 'utf8')).toContain('changed=true\n')
+    expect(res2).toEqual({
+      changed: true,
+      changedCount: 1,
+      changedPaths: ['toc/en/guides/index.yaml'],
+      comparisonBase: baseSha,
+    })
+    const out2Text = readFileSync(githubOut2, 'utf8')
+    expect(out2Text).toContain('changed=true\n')
+    expect(out2Text).toContain(`comparison_base=${baseSha}\n`)
+  })
+
+  it('runs toc pr-diff directly against a Git base ref via ls-tree/show, emits annotations + summary, skips absent base sites, and rejects malformed refs', async () => {
+    const repo = makeTempDir('toc-pr-diff-cli-')
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim()
+    git('init', '-q')
+    git('config', 'user.email', 'test@example.invalid')
+    git('config', 'user.name', 'Test')
+
+    // Base commit: only EN TOC exists (no zh-CN TOC yet)
+    mkdirSync(join(repo, 'toc/en/guides'), { recursive: true })
+    writeFileSync(
+      join(repo, 'toc/en/guides/index.yaml'),
+      'sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  releasesSidebar: releases.yaml\n',
+    )
+    writeFileSync(
+      join(repo, 'toc/en/guides/get-started.yaml'),
+      'pages:\n  - quick-start\n  - { page: promoted-page, channel: next }\n',
+    )
+    writeFileSync(join(repo, 'toc/en/guides/releases.yaml'), 'pages:\n  - release-2611\n')
+    git('add', '.')
+    git('commit', '-q', '-m', 'base en toc')
+    const baseSha = git('rev-parse', 'HEAD')
+
+    // Head working tree: add brand-new current page, promote next page, add next-group page, add release page, and add brand-new zh-CN site
+    writeFileSync(
+      join(repo, 'toc/en/guides/get-started.yaml'),
+      [
+        'pages:',
+        '  - { page: quick-start, label: Quickstart }',
+        '  - promoted-page',
+        '  - accidental-new-prod',
+        '  - group: Next Preview',
+        '    channel: next',
+        '    pages:',
+        '      - safe-next-page',
+        '',
+      ].join('\n'),
+    )
+    writeFileSync(join(repo, 'toc/en/guides/releases.yaml'), 'pages:\n  - release-2612\n  - release-2611\n')
+    mkdirSync(join(repo, 'toc/zh-CN/guides'), { recursive: true })
+    writeFileSync(
+      join(repo, 'toc/zh-CN/guides/index.yaml'),
+      'sections:\n  - { group: 从这里开始, file: get-started.yaml }\n',
+    )
+    writeFileSync(join(repo, 'toc/zh-CN/guides/get-started.yaml'), 'pages:\n  - zh-quick-start\n')
+
+    const summaryPath = join(repo, 'step-summary.md')
+    let stdout = ''
+    let stderr = ''
+    const code = await runTocPrDiff(
+      parseTocPrDiffArgs([
+        '--site',
+        'all',
+        '--base-ref',
+        baseSha,
+        '--toc-root',
+        'toc',
+        '--repository-root',
+        repo,
+        '--emit-github-annotations',
+        '--summary-file',
+        summaryPath,
+      ]),
+      text => {
+        stdout += text
+      },
+      text => {
+        stderr += text
+      },
+    )
+
+    expect(code).toBe(0)
+    expect(stderr).toBe('')
+    expect(stdout).toContain(
+      '::warning file=toc/en/guides/get-started.yaml,line=4,title=New page publishes directly to Production (current)::Page "accidental-new-prod"',
+    )
+    expect(stdout).toContain(
+      '::warning file=toc/en/guides/releases.yaml,line=2,title=New page publishes directly to Production (current)::Page "release-2612"',
+    )
+    expect(stdout).not.toContain('promoted-page')
+    expect(stdout).not.toContain('safe-next-page')
+    expect(stdout).toContain('new_current=2 promoted=1 skipped=zh-CN')
+
+    const summaryMd = readFileSync(summaryPath, 'utf8')
+    expect(summaryMd).toContain('#### New Production Pages (2)')
+    expect(summaryMd).toContain('`accidental-new-prod`')
+    expect(summaryMd).toContain('`release-2612`')
+    expect(summaryMd).toContain('#### Promoted to Production (1)')
+    expect(summaryMd).toContain('`promoted-page`')
+    expect(summaryMd).toContain('Skipped sites without a base TOC: `zh-CN`.')
+
+    // JSON mode returns structured report
+    let jsonOut = ''
+    const jsonCode = await runTocPrDiff(
+      parseTocPrDiffArgs(['--site', 'all', '--base-ref', baseSha, '--toc-root', 'toc', '--repository-root', repo, '--json']),
+      text => {
+        jsonOut += text
+      },
+    )
+    expect(jsonCode).toBe(0)
+    expect(JSON.parse(jsonOut)).toMatchObject({
+      baseRef: baseSha,
+      newCurrentCount: 2,
+      promotedToCurrentCount: 1,
+      skippedSites: ['zh-CN'],
+    })
+
+    // Malformed CLI invocations and bad git refs fail with exit code 2 / parse error
+    expect(() => parseTocPrDiffArgs(['--site', 'all'])).toThrow(/Missing required option --base-ref/)
+    expect(() => parseTocPrDiffArgs(['--base-ref', '-evil'])).toThrow(/Invalid --base-ref/)
+    let badRefErr = ''
+    const badRefCode = await runTocPrDiff(
+      parseTocPrDiffArgs(['--site', 'all', '--base-ref', 'nonexistent-ref-12345', '--repository-root', repo]),
+      () => {},
+      text => {
+        badRefErr += text
+      },
+    )
+    expect(badRefCode).toBe(2)
+    expect(badRefErr).toContain('Unable to resolve --base-ref')
   })
 
   it('rejects executable JS in .sidebar.js files and rejects symlinked intermediate directories in devRoot', async () => {

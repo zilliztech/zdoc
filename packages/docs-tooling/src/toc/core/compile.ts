@@ -1,6 +1,6 @@
 import slugify from 'slugify'
 import { deriveExpectedChannelRoutes } from './channel-routes.ts'
-import { classifyTocLink } from './schema.ts'
+import { classifyTocLink, type ParsedTocLink } from './schema.ts'
 import type {
   SidebarCategoryItem,
   SidebarCustomProps,
@@ -9,6 +9,7 @@ import type {
   TocCompiledPageBinding,
   TocCompileResult,
   TocIndexSection,
+  TocLinkNode,
   TocNode,
   TocPageInventory,
   TocPageMetadata,
@@ -33,10 +34,35 @@ export function deriveSectionKey(section: Pick<TocIndexSection, 'file' | 'key'>)
   return `category:tutorials/${stem}`
 }
 
+function slugifyWithUnicodeFallback(label: string, fallback: string): string {
+  const asciiSlug = slugify(label, { lower: true, strict: true })
+  if (asciiSlug) return asciiSlug
+  return (
+    label
+      .trim()
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-')
+      .replace(/^-+|-+$/g, '') || fallback
+  )
+}
+
 export function deriveGroupKey(parentPath: string, groupLabel: string, explicitKey?: string): string {
   if (explicitKey) return explicitKey
-  const slug = slugify(groupLabel, { lower: true, strict: true }) || 'group'
+  const slug = slugifyWithUnicodeFallback(groupLabel, 'group')
   return `category:${parentPath}/${slug}`
+}
+
+export function deriveLinkKey(
+  parentPath: string,
+  node: Pick<TocLinkNode, 'label' | 'key'>,
+  parsedLink: ParsedTocLink,
+): string {
+  if (node.key !== undefined) return node.key
+  if (parsedLink.kind === 'shortcut' && parsedLink.pageId) {
+    return `ref:${parentPath}/${parsedLink.pageId}${parsedLink.anchor ? `#${parsedLink.anchor}` : ''}`
+  }
+  const slug = slugifyWithUnicodeFallback(node.label.replace(/\+\+/g, 'pp'), 'link')
+  return `link:${parentPath}/${slug}`
 }
 
 export function keyToCategoryPath(key: string): string {
@@ -399,12 +425,13 @@ export function compileToc(input: CompileTocInput): TocCompileResult {
         }
       }
 
+      const linkKey = deriveLinkKey(parentPath, node, parsed)
       const customProps = buildCustomProps(effectiveChannel, false)
       items.push({
         type: 'link',
         href,
         label: node.label,
-        ...(node.key !== undefined ? { key: node.key } : {}),
+        key: linkKey,
         ...(customProps ? { customProps } : {}),
       })
     }

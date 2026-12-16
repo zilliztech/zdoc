@@ -765,6 +765,25 @@ function parseTocIndexSpec(text) {
             isExtraSidebar: true,
           }
           inReleasesSidebar = false
+        } else if (rhs.length > 0) {
+          const file = unquoteYamlScalar(rhs)
+          check(
+            file.length > 0 &&
+              file !== 'index.yaml' &&
+              !file.includes('/') &&
+              !file.includes('\\') &&
+              !file.includes('..') &&
+              /^[a-z0-9][a-z0-9._-]*\.yaml$/.test(file),
+            'INVALID_MASTER_TOC_YAML',
+          )
+          releasesEntry = {
+            file,
+            index: null,
+            channel: 'current',
+            targets: new Set(defaultReleasesTargets),
+            isExtraSidebar: true,
+          }
+          inReleasesSidebar = false
         } else {
           inReleasesSidebar = true
           releasesEntry = { file: null, index: null, channel: 'current', targets: null, isExtraSidebar: true }

@@ -434,6 +434,7 @@ pages:
     const jaLabels = {
       'category:tutorials/get-started': 'はじめに',
       'Release notes': 'リリースノート',
+      'link:tutorials/get-started/release-notes': 'リリースノート',
     }
     const res = validateToc({ tree: enTree, inventory: inv, peerTree: zhTree, jaLabels })
     expect(res.ok).toBe(true)

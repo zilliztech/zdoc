@@ -748,6 +748,43 @@ test('parseMasterTocPages parses real repository toc/en/guides/*.yaml files with
   assert.deepEqual(paired.get('hidden-readded'), { channel: 'retire-in-next', hidden: true })
   // releasesSidebar defaults targets to [saas], so mounting rel-shared there and [paas] in new.yaml is disjoint and valid
   assert.deepEqual(paired.get('rel-shared'), { channel: 'current', hidden: false })
+
+  // extra_sidebars.releasesSidebar string shorthand (unquoted, single-quoted, double-quoted, with trailing comments)
+  for (const shorthandLine of [
+    '  releasesSidebar: releases.yaml',
+    "  releasesSidebar: 'releases.yaml' # single-quoted",
+    '  releasesSidebar: "releases.yaml" # double-quoted',
+    '  releasesSidebar: { file: releases.yaml }',
+  ]) {
+    const parsedShort = parseMasterTocPages(new Map([
+      ['index.yaml', [
+        'sections:',
+        '  - { group: Get Started, file: get-started.yaml }',
+        'extra_sidebars:',
+        shorthandLine,
+        '',
+      ].join('\n')],
+      ['get-started.yaml', 'pages:\n  - quick-start\n  - { page: rel-shared, targets: [paas] }\n'],
+      ['releases.yaml', 'pages:\n  - rel-shared\n  - release-notes-2612\n'],
+    ]))
+    assert.deepEqual(parsedShort.get('quick-start'), { channel: 'current', hidden: false })
+    assert.deepEqual(parsedShort.get('rel-shared'), { channel: 'current', hidden: false })
+    assert.deepEqual(parsedShort.get('release-notes-2612'), { channel: 'current', hidden: false })
+  }
+
+  // Invalid extra_sidebars.releasesSidebar shorthand values are rejected
+  for (const invalidRhs of ['""', 'index.yaml', '../escape.yaml', 'sub/releases.yaml', 'releases.txt', '123', '[releases.yaml]']) {
+    assert.throws(
+      () =>
+        parseMasterTocPages(new Map([
+          ['index.yaml', `sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  releasesSidebar: ${invalidRhs}\n`],
+          ['get-started.yaml', 'pages:\n  - quick-start\n'],
+          ['releases.yaml', 'pages:\n  - release-notes-2612\n'],
+        ])),
+      /INVALID_MASTER_TOC_YAML/,
+      `expected INVALID_MASTER_TOC_YAML for releasesSidebar: ${invalidRhs}`,
+    )
+  }
 })
 
 test('findRetiredOpenPulls operates in git-toc mode without guides-uat-last-success.json or 36-hour STALE_OBSERVATION', async () => {

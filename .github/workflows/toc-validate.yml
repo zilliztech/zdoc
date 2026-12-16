@@ -87,7 +87,7 @@ jobs:
             'packages/docs-tooling/src/toc/',
             'config/translation/ja-JP-sidebar-labels.json',
           ]).toString('utf8').split('\0').filter(Boolean);
-          fs.appendFileSync(GITHUB_OUTPUT, `changed=${changed.length > 0}\nchanged_count=${changed.length}\n`);
+          fs.appendFileSync(GITHUB_OUTPUT, `changed=${changed.length > 0}\nchanged_count=${changed.length}\ncomparison_base=${comparisonBase}\n`);
           NODE
 
       - name: Report unchanged TOC inputs
@@ -110,6 +110,8 @@ jobs:
 
       - name: Validate TOC candidate
         if: steps.changes.outputs.changed == 'true'
+        env:
+          COMPARISON_BASE: ${{ steps.changes.outputs.comparison_base }}
         run: |
           set -euo pipefail
           status=0
@@ -157,6 +159,21 @@ jobs:
                   pnpm docs-tooling toc validate --site zh-CN --toc-root toc --dev-root "$dev_site_root" >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
                 fi
               fi
+            fi
+            if [[ -n "${COMPARISON_BASE:-}" && ("$has_en" == true || "$has_zh" == true) ]]; then
+              if [[ "$has_en" == true && "$has_zh" == true ]]; then
+                pr_diff_site=all
+              elif [[ "$has_en" == true ]]; then
+                pr_diff_site=en
+              else
+                pr_diff_site=zh-CN
+              fi
+              pnpm docs-tooling toc pr-diff \
+                --site "$pr_diff_site" \
+                --base-ref "$COMPARISON_BASE" \
+                --toc-root toc \
+                --emit-github-annotations \
+                --summary-file "$GITHUB_STEP_SUMMARY" || true
             fi
           fi
           cat "$RUNNER_TEMP/toc-validation.log"
