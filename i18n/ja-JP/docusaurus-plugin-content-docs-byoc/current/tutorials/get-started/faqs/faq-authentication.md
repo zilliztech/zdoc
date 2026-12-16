@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-authentication
 sidebar_label: "FAQ: 認証"
-sidebar_position: 11
+sidebar_position: 20
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-authentication/source.md"
 
 ---
