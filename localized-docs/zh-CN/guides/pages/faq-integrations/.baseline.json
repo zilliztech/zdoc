@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-integrations",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-integrations",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-integrations.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-integrations.json",
+    "file_sha256": "bfbca764f8eec237dc7564d260df0644b68e563c0414ed8504b671ca2386f0ce",
+    "channels": {
+      "current_sha256": "25438361b37e9f9fc3cef98c5a12544bb66a576103b4341b3ff65388e130729e",
+      "next_sha256": "25438361b37e9f9fc3cef98c5a12544bb66a576103b4341b3ff65388e130729e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ddff4bdebb23738a914f28dfed4eed022d44ee24c60fc893d61a195bd1703de9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:35.213Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "bdd3c19b8876b5445566ef92ec3ff6420096c56fb456170eb75ce8fb774c2947",
+      "zh_sha256": "b4dca91d305ecfeaac3c99c0aed996ba90ef88bc41edecceed5d95404bed100c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "5642d29d6766b5c11d20a68473d271ef698a93cd223eeb3586bd071f0e7fab17",
+      "zh_sha256": "93001cd02976a68c96e01222baf457fd40dfee79a00df6c91b7890c2d138a778",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "does-zilliz-cloud-support-langchain",
+      "en_sha256": "3acbba5b8ad81f17bf561eb478f330bb0c13c5b6a227e21e397686ed8f713074",
+      "zh_sha256": "893b05d58455ab577f7394c107658995f64bdfedc9bdc4bb36a79126c53dfdaf",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-payment-and-billing",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-payment-and-billing",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-payment-and-billing.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-payment-and-billing.json",
+    "file_sha256": "622caa1aeb65207175b2d2ad2657ef6cce6552b1dae7af736622e98b62dc55e3",
+    "channels": {
+      "current_sha256": "97c2f0bf95caa840482982715ba39412dd9620cc075b4a8834c7785953952ff6",
+      "next_sha256": "97c2f0bf95caa840482982715ba39412dd9620cc075b4a8834c7785953952ff6"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e04e49bb823be4b0679eca4e0f3b43bfd3597f04b55050329d9de18b762fc259",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:34.661Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6ac9fac9f44556329698f67c2d65810c02b7cbe7f616cb4a28e54293cccaae8e",
+      "zh_sha256": "c084486de257f822b9140e4ebfd36987cef82354186b5ebbacbd5bb6ab5f9f9d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "a3bca244a8d9d5006dc32f6406cab7b28271dd9f15b0d3d93ec8e35bd56a85c4",
+      "zh_sha256": "651b96f93d107799974699756e7beda8d2831e254fc26c152c027effc9f34e30",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "491f9b5294801e589fc5fc06e492c47d0ea834195936aa49f13a2c20d6487e09",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-use-marketplace-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces",
+      "en_sha256": "f827450e2d91ef432f346df4703e2b1dac43677bd1663fbb6635a4cf41b59c06",
+      "zh_sha256": "fd3be23af0264f275d83acf2d05ff3f64a670b38fd561f402b80f92919f72677",
+      "code_blocks": []
+    },
+    {
+      "anchor": "will-my-300-yuan-credits-expire-how-can-i-extend-the-expiration-of-the-free-credits",
+      "en_sha256": "8163b241f95bd966c4ed7fa518e6e738a34fcc760384d64b469719f55165d0d1",
+      "zh_sha256": "cf8ac6fb6c31729f872c862299345661dba62f5727ec814497b48b56506937cf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "is-data-in-the-recycle-bin-charged",
+      "en_sha256": "0b4ed88725a6952dda813c172d9dab7f5519f9ed5efd496657a17ecfd6ed33c2",
+      "zh_sha256": "9acc24445c3910fb5a4132eae373c48ddfb3715abae63f1b9af56d998e912588",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-is-my-organization-still-frozen-even-if-i-recharge-my-aliyun-marketplace",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "0964dafdab5a2d88b00c9c47ef8dce6a0643b6d57f31d141477155edc6ab6732",
+      "code_blocks": []
+    }
+  ]
+}
