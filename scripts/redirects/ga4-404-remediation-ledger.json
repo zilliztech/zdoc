@@ -662,6 +662,13 @@
       "to": "/reference/go/go/v2-Management-GetCompactionState",
       "note": "GA4 window 7d: sdk-double-segment ladder (1 events / 1 users)",
       "decided_at": "2026-12-11T03:31:00.128Z"
+    },
+    {
+      "from": "/reference/go/v2-Authentication-DescribeRole",
+      "status": "fixed",
+      "to": "/reference/go/go/v2-Authentication-DescribeRole",
+      "note": "GA4 window 7d: sdk-double-segment ladder (1 events / 1 users)",
+      "decided_at": "2026-12-16T03:23:14.190Z"
     }
   ]
 }
