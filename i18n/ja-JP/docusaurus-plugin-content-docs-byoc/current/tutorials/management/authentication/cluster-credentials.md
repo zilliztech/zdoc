@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-cluster-credentials
 sidebar_label: "クラスター認証情報"
-sidebar_position: 3
+sidebar_position: 76
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-credentials/source.md"
 
 ---

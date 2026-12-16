@@ -10,8 +10,8 @@ description: "マネージドベクトル検索で構築を始めるには、Zil
 type: origin
 displayed_sidebar: default
 token: cloud-register-with-zilliz-cloud
-sidebar_label: "アカウントの作成"
-sidebar_position: 1
+sidebar_label: "アカウントを作成する"
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/register-with-zilliz-cloud/source.md"
 
 ---
@@ -134,3 +134,4 @@ Zilliz Cloud アカウントにログインするときは、登録時に選択�
 同じメールアドレスで既にアカウントを登録している可能性があります。直接ログインしてみてください。
 
 問題が解決しない場合は、[サポートチケットを作成](http://support.zilliz.com) してください。
+

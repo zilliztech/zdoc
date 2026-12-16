@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-service-accounts
 sidebar_label: "サービスアカウントの管理"
-sidebar_position: 5
+sidebar_position: 109
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-service-accounts/source.md"
 
 ---
