@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-payment-billing
 sidebar_label: "支払いと請求の概要"
-sidebar_position: 2
+sidebar_position: 47
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/payment-billing/source.md"
 
 ---

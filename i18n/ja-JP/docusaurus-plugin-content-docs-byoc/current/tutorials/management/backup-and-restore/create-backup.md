@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-backup
 sidebar_label: "バックアップの作成"
-sidebar_position: 1
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-backup/source.md"
 
 ---
@@ -195,3 +195,4 @@ curl --request POST \
 ### 元のクラスターが削除された場合、バックアップファイルも削除されますか？\{#will-backup-files-be-deleted-if-the-original-cluster-is-dropped}
 
 これはバックアップファイルの作成方法によって異なります。[自動バックアップ](./schedule-automatic-backups) はすべて元のクラスターとともに削除されます。ただし、手動で作成したクラスターバックアップは永続的に保持され、クラスターが削除されても削除されることはありません。不要になった場合は、手動で削除する必要があります。
+

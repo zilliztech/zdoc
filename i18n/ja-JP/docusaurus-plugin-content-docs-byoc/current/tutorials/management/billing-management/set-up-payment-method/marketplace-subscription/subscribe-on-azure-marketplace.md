@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-azure-marketplace
 sidebar_label: "Microsoft Marketplace（パブリックオファー）"
-sidebar_position: 6
+sidebar_position: 112
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-azure-marketplace/source.md"
 
 ---

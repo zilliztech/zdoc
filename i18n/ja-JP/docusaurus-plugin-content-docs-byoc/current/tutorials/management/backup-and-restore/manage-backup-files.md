@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-backup-files
 sidebar_label: "バックアップファイルを管理する"
-sidebar_position: 6
+sidebar_position: 117
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-backup-files/source.md"
 
 ---

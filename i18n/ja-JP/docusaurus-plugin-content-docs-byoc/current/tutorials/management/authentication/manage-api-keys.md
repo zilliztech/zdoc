@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-api-keys
 sidebar_label: "API キー"
-sidebar_position: 2
+sidebar_position: 58
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-api-keys/source.md"
 
 ---

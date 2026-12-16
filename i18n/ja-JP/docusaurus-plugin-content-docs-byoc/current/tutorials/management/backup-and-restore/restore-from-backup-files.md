@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-restore-from-backup-files
 sidebar_label: "バックアップファイルからのリストア"
-sidebar_position: 4
+sidebar_position: 92
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/restore-from-backup-files/source.md"
 
 ---
