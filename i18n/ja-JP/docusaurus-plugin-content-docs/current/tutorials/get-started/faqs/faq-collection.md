@@ -1,14 +1,18 @@
 ---
-title: "FAQ: コレクション | CLOUD"
+title: "FAQ: コレクション | Cloud"
 slug: /faq-collection
-sidebar_label: "FAQ: コレクション"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud のコレクションを使用する際に発生する可能性のある問題と、それに対応する解決策を一覧で示します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud のコレクションを使用する際に発生する可能性のある問題と、それに対応する解決策を一覧で示します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-faq-collection
+sidebar_label: "FAQ: コレクション"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-collection/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud のコレクションを使用する際に発生する可能性のある問題と、それに対応する解決策を一覧で示します。
 
-## Contents
+## Contents\{#contents}
+
 
 - [1つのクラスターでは何個のコレクションが許可されていますか？](#how-many-collections-are-allowed-in-a-single-cluster)
 - [クラスターを再起動した後、コレクションを手動で再ロードする必要はありますか？](#do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters)
@@ -31,12 +36,12 @@ displayed_sidebar: default
 - [partition 名に関するルールはありますか？](#is-there-any-rules-for-partition-names)
 - [異なる model provider ごとにカスタムパラメータを設定できますか？](#can-i-configure-custom-parameters-for-different-model-providers)
 
-## FAQs
 
 
-
+## FAQs\{#faqs}
 
 ### 1つのクラスターでは何個のコレクションが許可されていますか？\{#how-many-collections-are-allowed-in-a-single-cluster}
+
 
 Free クラスターでは、最大 5 個のコレクションを作成できます。上限に達していて、さらにコレクションを作成する必要がある場合は、クラスターのデプロイメントオプションを[アップグレード](/docs/manage-cluster)してください。
 
@@ -44,9 +49,14 @@ Serverless クラスターには最大 100 個のコレクションを作成で�
 
 Dedicated クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud の制限](/docs/limits) を参照してください。
 
+
+
 ベクトルデータベースで許可されるコレクションの最大数に達した場合は、次の操作を実行できます。
 
+
 1. より多くのクエリ CU を使用するように、ベクトルデータベースを[スケール](/docs/manage-cluster)します。
+
+
 
 1. 使用していないコレクションを[削除](./drop-collection)します。
 
@@ -90,7 +100,10 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 ### コレクションのロードに失敗するのはなぜですか？どうすればよいですか？\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
+
 この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](/docs/auto-scaling)してみてください。
+
+
 
 ### コレクションに追加できるフィールド数に制限はありますか？\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 
@@ -100,7 +113,7 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 partition はコレクションのサブセットです。各 partition は親コレクションと同じデータ構造を共有しますが、コレクション内のデータの一部だけを含みます。partition は、特定の基準に基づいてデータを整理するために使用されます。
 
-Partition Key は、partition に基づく検索最適化ソリューションです。特定のスカラーフィールドを Partition Key として指定し、検索時に Partition Key に基づくフィルタリング条件を指定することで、検索範囲をいくつかの partition に絞り込み、検索効率を向上させることができます。
+Partition Key は、partition に基づく検索最適化ソリューションです。特定のスカラーフィールドを Partition Key に指定し、検索時に Partition Key に基づくフィルタリング条件を指定することで、検索対象を複数の partition に絞り込み、検索効率を向上させることができます。
 
 違いは、データが partition では物理的に分離される一方で、partition key では論理的にグループ化されることです。さらに、partition は手動で作成および管理する必要がありますが、partition key を有効にすると 16 個の partition が自動的に作成され、同じ partition key 値を持つデータは同じ partition にルーティングされます。
 
@@ -108,7 +121,10 @@ Partition Key は、partition に基づく検索最適化ソリューション�
 
 ### コレクションのシャード数を変更できますか？\{#can-i-modify-the-number-of-shards-in-a-collection}
 
+
 はい。シャード数を変更するには、「[コレクションのクローン](/docs/manage-collections-console)」機能を使用します。
+
+
 
 1. 対象のコレクションの **Overview** ページに移動します。
 
@@ -129,6 +145,7 @@ Partition Key は、partition に基づく検索最適化ソリューション�
 ### partition 名に関するルールはありますか？\{#is-there-any-rules-for-partition-names}
 
 はい。partition 名に使用できるのは英字、数字、アンダースコア（“_”）、ハイフン（“-”）のみで、数字またはハイフンで始めることはできません。
+
 
 ### 異なる model provider ごとにカスタムパラメータを設定できますか？\{#can-i-configure-custom-parameters-for-different-model-providers}
 

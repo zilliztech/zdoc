@@ -1,28 +1,28 @@
 ---
 title: "Azure Blob Storage と統合する | Cloud"
 slug: /integrate-with-azure-blob-storage
-sidebar_label: "Azure Blob Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、Azure Blob Storage と統合して、バックアップファイルや監査ログを指定したコンテナにエクスポートできます。 | Cloud"
 type: origin
-token: IzXPwUlJ5isTa4kH9KTcC6SfnvZ
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-integrate-with-azure-blob-storage
+sidebar_label: "Azure Blob Storage"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Azure Blob Storage と統合する
 
-Zilliz Cloud では、[Azure Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs) と統合して、バックアップファイルや監査ログを指定したコンテナにエクスポートできます。
+
+Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storage/blobs">Azure Blob Storage</a> と統合して、バックアップファイルや監査ログを指定したコンテナにエクスポートできます。
 
 次の図は、Zilliz Cloud と Azure Portal で必要な手順を示しています。
 
@@ -196,7 +196,7 @@ Zilliz Cloud では、[Azure Blob Storage](https://azure.microsoft.com/en-us/pro
 
 <Procedures>
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で、**Validate Integration** をクリックし、コンテナとロール割り当ての設定が有効であることを確認します。
+1. コンテナとロールの割り当て設定が有効であることを確認するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で **Validate Integration** をクリックします。
 
     <Admonition type="info" title="Notes">
 
@@ -225,7 +225,7 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -238,7 +238,7 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
     }'
     ```
 
-    上記のリクエストは、GCP 管理コンソールで権限とロールを作成するために必要な認証情報を生成します。
+    上記のリクエストにより、GCP 管理コンソールで権限とロールを作成するために必要な認証情報が生成されます。
 
     レスポンスの例は以下の通りです。
 
@@ -476,3 +476,4 @@ curl --request DELETE \
     - Zilliz Cloud と Azure Portal の両方で、必要な権限があることを確認してください。
 
     - ロールを構成した直後に **AuthorizationPermissionMismatch** または同様の権限エラーが発生した場合は、待機して再試行してください。Azure のロール割り当ての反映には最大 10 分かかることがあり、管理グループのスコープが関与するまれなケースでは、反映に最大 12 時間かかることがあります。
+

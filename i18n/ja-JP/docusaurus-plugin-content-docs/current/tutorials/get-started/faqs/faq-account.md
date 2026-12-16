@@ -1,14 +1,18 @@
 ---
-title: "FAQ: アカウント | CLOUD"
+title: "FAQ: アカウント | Cloud"
 slug: /faq-account
-sidebar_label: "FAQ: アカウント"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud で発生する可能性のあるアカウントに関する問題と、それに対応する解決策を示します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud で発生する可能性のあるアカウントに関する問題と、それに対応する解決策を示します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 10
 displayed_sidebar: default
+token: cloud-faq-account
+sidebar_label: "FAQ: アカウント"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-account/source.md"
 
 ---
 
@@ -16,7 +20,7 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud で発生する可能性のあるアカウントに関する問題と、それに対応する解決策を示します。
 
-## 目次
+## 目次\{#contents}
 
 - [アカウントのメールアドレスを変更するにはどうすればよいですか？](#how-can-i-change-my-account-email-address)
 - [アカウントがロックされるのはなぜですか？また、どのように解除できますか？](#why-is-my-account-locked-and-how-to-unlock-it)
@@ -25,7 +29,7 @@ displayed_sidebar: default
 - [組織が凍結されるのはなぜですか？](#why-is-my-organization-frozen)
 - [組織の凍結を解除するにはどうすればよいですか？](#how-can-i-unfreeze-my-organization)
 
-## FAQs
+## FAQs\{#faqs}
 
 
 

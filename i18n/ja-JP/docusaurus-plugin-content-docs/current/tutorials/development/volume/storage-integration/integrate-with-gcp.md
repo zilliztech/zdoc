@@ -1,30 +1,29 @@
 ---
 title: "Google Cloud Storage との連携 | Cloud"
 slug: /integrate-with-gcp
-sidebar_label: "Google Cloud Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、Google Cloud Storage と連携して、監査ログやバックアップファイルを指定したバケットにエクスポートできます。 | Cloud"
 type: origin
-token: INoRwFTjfiindPkaNlwc9XAgnkh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-integrate-with-gcp
+sidebar_label: "Google Cloud Storage"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud Storage との連携
 
-Zilliz Cloud では、[Google Cloud Storage](https://cloud.google.com/storage) と連携して、監査ログやバックアップファイルを指定したバケットにエクスポートできます。
+
+Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud Storage</a> と連携して、監査ログやバックアップファイルを指定したバケットにエクスポートできます。
 
 次の図は、Zilliz Cloud と Google Admin コンソールで必要な手順を示しています。
 
@@ -166,7 +165,7 @@ Zilliz Cloud では、[Google Cloud Storage](https://cloud.google.com/storage) �
 
 </Procedures>
 
-Google Cloud Storage が Zilliz Cloud と連携され、監査ログやバックアップファイルをエクスポートできるようになりました。詳細については、[監査ログ](./undefined) または [バックアップファイルのエクスポート](/docs/export-backup-files) を参照してください。
+Google Cloud Storage が Zilliz Cloud と連携され、監査ログやバックアップファイルをエクスポートできるようになりました。詳細については、[Audit Logging](/docs/audit-logs) または [Export Backup Files](/docs/export-backup-files) を参照してください。
 
 ## ストレージ連携をプログラムから作成する\{#create-storage-integration-programmatically}
 
@@ -183,7 +182,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -196,7 +195,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
     }'
     ```
 
-    上記のリクエストは、GCP 管理コンソールで権限とロールを作成するために必要な認証情報を生成します。
+    上記のリクエストにより、GCP 管理コンソールで権限とロールを作成するために必要な認証情報が生成されます。
 
     応答の例は以下の通りです。
 
@@ -217,7 +216,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
     パラメーターの説明の詳細については、[Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2) を参照してください。
 
-1. 返された `permission` と `googleCloudServiceAccount` を使用して、バケットを操作するための十分な権限を持つロールを作成します。
+1. 返された `permission` と `googleCloudServiceAccount` を使用して、バケットを操作するために十分な権限を持つロールを作成します。
 
     次のステップのために、作成したロールのサービスアカウントのメールアドレスを控えておきます。ロールの作成方法の詳細については、前述の [Google Admin コンソールでロールを作成する](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) を参照してください。
 
@@ -435,3 +434,4 @@ curl --request DELETE \
 ### 「403 PermissionDenied」エラーが発生するのはなぜですか？\{#why-do-i-get-a-403-permissiondenied-error}
 
 アクセスを許可した直後に **403 PermissionDenied** エラーが表示された場合は、待ってから再試行してください。GCP の権限変更は通常約 2 分以内に反映されますが、7 分以上かかることがあります。
+

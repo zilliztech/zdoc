@@ -1,14 +1,18 @@
 ---
-title: "FAQ: クラスター | CLOUD"
+title: "FAQ: クラスター | Cloud"
 slug: /faq-cluster
-sidebar_label: "FAQ: クラスター"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud クラスターの使用時に発生する可能性のある問題と、その解決方法を説明します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud クラスターの使用時に発生する可能性のある問題と、その解決方法を説明します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-faq-cluster
+sidebar_label: "FAQ: クラスター"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-cluster/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud クラスターの使用時に発生する可能性のある問題と、その解決方法を説明します。
 
-## 目次
+## 目次\{#contents}
+
 
 - [無料クラスターの容量はどれくらいですか？](#what-is-the-capacity-of-a-free-cluster)
 - [エラー "quota exceeded\[reason=disk quota exceeded, please allocate more resources" が発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
@@ -31,9 +36,9 @@ displayed_sidebar: default
 - [接続エンドポイントを取得するにはどうすればよいですか？](#how-to-obtain-a-connection-endpoint)
 - [Zilliz Cloud を Attu に接続できますか？](#can-i-connect-zilliz-cloud-to-attu)
 
-## よくある質問
 
 
+## よくある質問\{#faqs}
 
 
 ### 無料クラスターの容量はどれくらいですか？\{#what-is-the-capacity-of-a-free-cluster}
@@ -42,11 +47,16 @@ displayed_sidebar: default
 
 データが無料クラスターの最大容量を超える場合は、[アップグレード](/docs/select-zilliz-cloud-service-plans)して Serverless または Dedicated のデプロイオプションに変更し、新しいクラスターを作成して、そこへ[データを移行](/docs/offline-migration)してください。クラスターの容量の詳細については、[適切な CU の選択](/docs/cu-types-explained) を参照してください。
 
+
 ### エラー "quota exceeded\[reason=disk quota exceeded, please allocate more resources" が発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
+
 
 データを挿入またはアップサートすると、データがベクトルデータベースの CU 容量を超えるため、このエラーが発生します。無料クラスターは 100 万個の 768 次元ベクトルを処理できます。Dedicated クラスターの容量は、[クラスタータイプと CU サイズ](/docs/cu-types-explained)によって異なります。
 
+
+
 この問題を解決するには、以下の手順に従ってください。
+
 
 - 無料クラスターを使用している場合は、[アップグレード](/docs/manage-cluster)して Serverless または Dedicated デプロイオプションに変更してください。
 
@@ -64,11 +74,16 @@ displayed_sidebar: default
 
 いいえ。プロジェクトの作成後にプロジェクトのリージョンを変更することはできません。別のリージョンを使用するには、新しいプロジェクトを作成します。詳細については、[プロジェクトの管理](/docs/manage-projects) を参照してください。
 
+
+
 ### ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
+
 
 はい。ベクトルデータベースのクエリ CU をスケールダウンするには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) の **Summary** セクションに移動し、**Query CU** の横にある **Scale** をクリックします。スケーリングページが開き、クエリ CU の数を増減できます。ベクトルデータベースをスケールダウンする前に、新しいクエリ CU 数がデータ量とワークロード容量に対応できることを確認してください。
 
 詳細については、[クラスターのスケーリング計画](/docs/plan-cluster-scaling) を参照してください。
+
+
 
 ### Zilliz Cloud に接続しようとすると接続タイムアウトエラーが発生した場合はどうすればよいですか？\{#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud}
 
@@ -98,9 +113,12 @@ conn = Connections.connect(
 
     Zilliz Cloud クラスターでは TLS が有効になっているため、クラスターに正常に接続するには、上記の例に示すように、接続パラメーターに `secure` を含めて `true` に設定してください。設定しない場合、接続に失敗し、タイムアウトエラーのプロンプトが表示される可能性があります。
 
+
 - ローカル IP アドレスがホワイトリストに登録されていない場合
 
     クラスターに接続しようとする場合は、VPN/Proxy 接続をオフにし、パブリック IP アドレスを取得し（プライベート IP アドレスは使用できません）、その IP アドレスを接続先クラスターのホワイトリストに追加したことを確認する必要があります。
+
+
 
 ### クラスターの作成後にクラスターに接続できないのはなぜですか？\{#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created}
 
@@ -132,7 +150,7 @@ Node.js SDK を使用して Zilliz Cloud に接続できない場合は、次の
 
     ```javascript
     import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-    
+
     const client = new MilvusClient('https://your-db-address-with-port', true, 'your-db-user', 'your-db-pasword');
     ```
 
@@ -148,13 +166,16 @@ Node.js SDK を使用して Zilliz Cloud に接続できない場合は、次の
 
 1. IP アドレスがクラスター設定でホワイトリストに登録されている必要があります。
 
+
 ### 非アクティブなクラスターはどうなりますか？\{#what-happens-to-my-inactive-clusters}
 
 無料クラスターは、7 日間非アクティブな状態が続くと、通知とともに自動的に一時停止されます。必要に応じていつでもクラスターを再開できます。ただし、Dedicated クラスターは、長期間非アクティブであっても自動的には一時停止されません。コストを節約するには、Dedicated クラスターを手動で一時停止することをお勧めします。
 
+
 ### クラスターを一時停止すると料金が発生しますか？\{#will-i-be-charged-if-i-suspend-my-cluster}
 
 クラスターを一時停止すると、ストレージに対してのみ課金され、コンピューティングに対しては課金されません。ストレージコストの詳細については、[料金](https://zilliz.com/pricing) を参照してください。
+
 
 ### 接続エンドポイントを取得するにはどうすればよいですか？\{#how-to-obtain-a-connection-endpoint}
 

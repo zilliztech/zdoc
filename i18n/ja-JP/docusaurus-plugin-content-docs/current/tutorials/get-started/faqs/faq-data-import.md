@@ -1,14 +1,18 @@
 ---
-title: "FAQ: データインポート | CLOUD"
+title: "FAQ: データインポート | Cloud"
 slug: /faq-data-import
-sidebar_label: "FAQ: データインポート"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、その解決策を一覧表示します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、その解決策を一覧表示します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-faq-data-import
+sidebar_label: "FAQ: データインポート"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-data-import/source.md"
 
 ---
 
@@ -16,20 +20,17 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、その解決策を一覧表示します。
 
-## 目次
+## 目次\{#contents}
 
 - [オブジェクトストレージサービスからデータをインポートするときに短期認証情報を使用できますか？](#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service)
 - [Zilliz Cloud のベクトルデータベースにデータを一括挿入できますか？](#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases)
 - [Node.js SDK を使用して Zilliz Cloud クラスターにデータをインポートするとき、またはクエリを実行するときに `ECONNRESET` エラーが発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk)
 
-## よくある質問
-
-
-
+## よくある質問\{#faqs}
 
 ### オブジェクトストレージサービスからデータをインポートするときに短期認証情報を使用できますか？\{#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service}
 
-はい。データセキュリティの要件に基づいて、オブジェクトストレージサービスからデータをインポートするときにセッショントークンを使用できます。
+はい。データセキュリティ要件に応じて、オブジェクトストレージサービスからデータをインポートするときにセッショントークンを使用できます。
 
 1. セッショントークンを生成します。
 
@@ -49,7 +50,10 @@ displayed_sidebar: default
 
 ### Zilliz Cloud のベクトルデータベースにデータを一括挿入できますか？\{#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases}
 
+
 はい。詳細については、[Import](/docs/zilliz-import-prompts) を参照してください。
+
+
 
 ### Node.js SDK を使用して Zilliz Cloud クラスターにデータをインポートするとき、またはクエリを実行するときに `ECONNRESET` エラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk}
 

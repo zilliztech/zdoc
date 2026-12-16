@@ -1,25 +1,23 @@
 ---
 title: "AWS S3 との連携 | Cloud"
 slug: /integrate-with-aws-s3
-sidebar_label: "AWS S3"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携して、バックアップファイルや監査ログを指定した S3 バケットにエクスポートできます。 | Cloud"
 type: origin
-token: PAViwMSb3iVMzuk56z3c1zfRnwh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-integrate-with-aws-s3
+sidebar_label: "AWS S3"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-aws-s3/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS S3 との連携
@@ -61,7 +59,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
         | **権限** | **説明** |
         | --- | --- |
         | Read only | Zilliz Cloud はバケットからファイルを読み取ることのみできます。外部コレクションの基盤となる[外部ボリューム](/docs/external-volume)に使用します。 |
-        | Read write | Zilliz Cloud はバケットからの読み取りとバケットへの書き込みの両方を行うことができます。[バックアップのエクスポート](/docs/export-backup-files)、[監査ログの転送](./undefined)、または[アクセスログの転送](./undefined)に使用します。 |
+        | Read write | Zilliz Cloud はバケットからの読み取りとバケットへの書き込みの両方ができます。[バックアップのエクスポート](/docs/export-backup-files)、[監査ログの転送](/docs/audit-logs)、または[アクセスログの転送](/docs/configure-access-logs)に使用します。 |
 
 1. **Next** をクリックします。**Create Amazon S3 Bucket** ステップにリダイレクトされます。
 
@@ -82,7 +80,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
     <Admonition type="info" title="Notes">
 
     - バケットを作成する AWS リージョンは、Zilliz Cloud クラスターまたは外部ボリュームが存在するリージョンと一致している必要があります。Zilliz Cloud でサポートされているリージョンについては、[Cloud Providers & Regions](/docs/cloud-providers-and-regions) を参照してください。
-    
+
     - 異なるリージョンで実行されているクラスターの場合は、バックアップファイルまたは監査ログを正しくエクスポートできるように、リージョンごとに個別の連携を作成してください。
 
     </Admonition>
@@ -192,7 +190,7 @@ Zilliz Cloud に AWS S3 へのアクセス権を付与するには、IAM ポリ�
     <Admonition type="info" title="Notes">
 
     - `<bucket>` は、実際の S3 バケットの名前に置き換える必要があります。
-    
+
     - `<region>`、`<account_id>`、`<key_id>` は、それぞれ実際の値に置き換える必要があります。詳細については、AWS ドキュメントの [キー識別子](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) を参照してください。
 
     </Admonition>
@@ -285,7 +283,7 @@ AWS コンソールで IAM ロールを作成する前に、Zilliz Cloud コン�
 
 </Procedures>
 
-この連携を使用して、バックアップファイルをエクスポートしたり、監査ログを Amazon S3 バケットに転送したりできるようになりました。詳細については、[バックアップファイルのエクスポート](/docs/export-backup-files) または [監査ログ](./undefined) を参照してください。
+この連携を使用して、バックアップファイルをエクスポートしたり、監査ログを Amazon S3 バケットに転送したりできるようになりました。詳細については、[バックアップファイルのエクスポート](/docs/export-backup-files) または [監査ログ](/docs/audit-logs) を参照してください。
 
 ## ストレージ連携をプログラムで作成する\{#create-storage-integration-programmatically}
 
@@ -302,7 +300,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -315,7 +313,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
     }'
     ```
 
-    上記のリクエストは、AWS コンソールで権限、ポリシー、ロールを作成するために必要な認証情報を生成します。
+    上記のリクエストでは、AWS コンソールで権限、ポリシー、ロールを作成するために必要な認証情報が生成されます。
 
     応答の例は以下の通りです。
 
@@ -346,7 +344,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/validate" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -384,7 +382,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations" \
     --header "Authorization: Bearer ${TOKEN}" \

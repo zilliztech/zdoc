@@ -1,31 +1,30 @@
 ---
 title: "Zilliz Antigravity プラグイン | BYOC"
 slug: /google-antigravity-plugin
-sidebar_label: "Google Antigravity プラグイン"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
+description: "Google Antigravity 向けの公式 Zilliz Cloud プラグイン（zilliz）は、Antigravity App、Antigravity IDE 拡張機能、agy CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。 | BYOC"
+type: origin
+displayed_sidebar: default
+token: cloud-google-antigravity-plugin
+sidebar_label: "Google Antigravity プラグイン"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:
   channel: next
-description: "Google Antigravity 向けの公式 Zilliz Cloud プラグイン（zilliz）は、Antigravity App、Antigravity IDE 拡張機能、agy CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。 | BYOC"
-type: origin
-token: KC0pwk70zibIcKkKQdMcysHnn3f
-sidebar_position: 5
-displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Antigravity プラグイン
 
-Google Antigravity 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**）は、Antigravity App、Antigravity IDE 拡張機能、**agy** CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。
+**Google Antigravity** 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**）は、Antigravity App、Antigravity IDE 拡張機能、および **agy** CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。
 
 ## 概要\{#overview}
 
@@ -38,7 +37,7 @@ Google Antigravity 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**
 | **ライフサイクル領域** | **含まれるスキル** | **自然言語タスクの例** |
 | --- | --- | --- |
 | **オンボーディングとセットアップ** | quickstart, setup, status | zilliz-cli をインストールして検証し、ブラウザーでの OAuth ログインを案内し、アクティブなクラスターコンテキストをバインドし、ワークスペース全体の状態を確認します。 |
-| **クラウドコンピューティングとプロジェクト** | クラスター、オンデマンドクラスター、project-region, billing | Free、Serverless、Dedicated、Vector Lake のクラスターをプロビジョニングし（例: **gcp-us-west1**）、CU/replicas, をスケールし、suspend/resume でクラスターを一時停止・再開し、使用量や請求書を確認します。 |
+| **クラウドコンピューティングとプロジェクト** | クラスター、オンデマンドクラスター、project-region, billing | Free、Serverless、Dedicated、または Vector Lake のクラスターをプロビジョニングし（例: **gcp-us-west1**）、CU とレプリカのスケール（CUs/replicas,）、クラスターの一時停止と再開（suspend/resume）、使用量や請求書の確認を行います。 |
 | **スキーマ、インデックス、ハイブリッド検索** | データベース、コレクション、パーティション、インデックス、ベクトル、外部コレクション | AUTOINDEX とネイティブ BM25 関数を使用してマルチベクトルスキーマを設計し、データを insert/upsert し、密ベクトル検索と RRF/weighted ハイブリッド検索をベンチマークします。 |
 | **ボリュームと一括取り込み** | ボリューム、storage-integration, import, job | マネージドボリュームを作成し、マルチシャードの Parquet データセットを並行してアップロードし、GCS/S3/Azure バケットに接続し、非同期インポートジョブを監視します。 |
 | **Day-2 運用、診断、バックアップ** | monitoring, diagnose, backup | コレクションのロード状態を監査し、**SEARCH_LATENCY_P99** メトリクスを確認し、低速なクエリをトラブルシューティングし、変更前のクラスターバックアップを作成します。 |
@@ -52,10 +51,10 @@ Google Antigravity 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**
 
     <Admonition type="info" title="Notes">
 
-    - [無料の Zilliz Cloud アカウントに登録するには、ここをクリックしてください。](https://cloud.zilliz.com) 
-    
+    - [無料の Zilliz Cloud アカウントにサインアップするには、こちらをクリックしてください。](https://cloud.zilliz.com)
+
         クレジットカードは不要で、無料枠のクラスターをすぐに利用できます。
-    
+
     - Zilliz CLI のログインを実行する前に、ブラウザーで [https://cloud.zilliz.com](https://cloud.zilliz.com) に一度サインインして、Zilliz Cloud がデフォルトの組織を初期化できるようにしてください。
 
     </Admonition>
@@ -99,10 +98,10 @@ Google Antigravity 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**
         ```bash
         # Install from the official Antigravity Marketplace
         agy plugin install zilliz
-        
+
         # Or install directly from the official GitHub repository subdirectory
         agy plugin install https://github.com/zilliztech/zilliz-plugin/tree/main/plugins/zilliz
-        
+
         # Verify installation
         agy plugin list
         ```

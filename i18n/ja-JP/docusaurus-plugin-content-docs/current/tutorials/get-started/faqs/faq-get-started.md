@@ -1,14 +1,18 @@
 ---
-title: "FAQ: はじめに | CLOUD"
+title: "FAQ: はじめに | Cloud"
 slug: /faq-get-started
-sidebar_label: "FAQ: はじめに"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud の利用を開始する際に発生する可能性がある問題と、それに対応する解決策を一覧で説明します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud の利用を開始する際に発生する可能性がある問題と、それに対応する解決策を一覧で説明します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-faq-get-started
+sidebar_label: "FAQ: はじめに"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-get-started/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud の利用を開始する際に発生する可能性がある問題と、それに対応する解決策を一覧で説明します。
 
-## 目次
+## 目次\{#contents}
+
 
 - [Zilliz Cloud と他のベクトル検索ソリューションのパフォーマンス比較はありますか？](#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions)
 - [Zilliz Cloud ではどのタイプのインデックスがサポートされていますか？](#which-type-of-index-is-supported-by-zilliz-cloud)
@@ -32,10 +37,9 @@ displayed_sidebar: default
 - [登録に失敗したのはなぜですか？](#why-did-my-registration-fail)
 - [Google または GitHub でサインアップする前に、MFA を無効にする必要がありますか？](#do-i-need-to-disable-mfa-before-signing-up-with-google-or-github)
 
-## よくある質問
 
 
-
+## よくある質問\{#faqs}
 
 ### Zilliz Cloud と他のベクトル検索ソリューションのパフォーマンス比較はありますか？\{#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions}
 
@@ -43,7 +47,10 @@ displayed_sidebar: default
 
 ### Zilliz Cloud ではどのタイプのインデックスがサポートされていますか？\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
+
 現在、Zilliz Cloud は、より優れた検索パフォーマンスを実現するのに役立つ独自のインデックスタイプである AUTOINDEX のみをサポートしています。詳細は、[AUTOINDEX の説明](/docs/autoindex-explained) を参照してください。
+
+
 
 ただし、当社がサポートする[いずれかのインデックス](https://milvus.io/docs/index.md)に使い慣れている場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us)してください。アプリケーションの要件を評価し、インデックスを有効化するお手伝いをします。
 
@@ -58,6 +65,7 @@ displayed_sidebar: default
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
 
+
 テスト結果の詳細は、[適切な CU の選択](/docs/cu-types-explained) を参照してください。
 
 ### 料金はすべてのリージョンで同じですか？\{#is-pricing-the-same-in-every-region}
@@ -70,7 +78,7 @@ displayed_sidebar: default
 
 ### Marketplace での Zilliz Cloud の料金はどうなっていますか？\{#what-is-the-pricing-of-zilliz-cloud-on-marketplaces}
 
-Marketplace の価格は、[Zilliz Cloud の料金](https://zilliz.com/pricing)ページに記載されている定価と同じです。
+Marketplace での価格は、[Zilliz Cloud Pricing](https://zilliz.com/pricing) ページのリスト価格と同じです。
 
 アカウント担当者と割引を交渉している場合は、交渉後の価格が適用されます。
 
@@ -83,6 +91,8 @@ Marketplace の価格は、[Zilliz Cloud の料金](https://zilliz.com/pricing)�
 ### 無料トライアルを延長できますか？\{#can-i-extend-my-free-trial}
 
 はい、延長できます。Zilliz Cloud に登録すると、30 日間有効な &#36;100 分のクレジットが付与されます。[支払い方法を追加](/docs/payment-billing)すると、これらのクレジットの有効期間を 1 年間に延長できます。
+
+
 
 ### さらに技術サポートを受けるにはどうすればよいですか？\{#how-can-i-get-further-technical-support}
 
