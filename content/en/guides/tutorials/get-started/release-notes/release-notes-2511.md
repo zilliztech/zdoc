@@ -1,26 +1,24 @@
 ---
-title: " November 2025 Release Notes  | Cloud"
+title: "November 2025 Release Notes | Cloud"
 slug: /release-notes-2511
-sidebar_label: "November, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: CK0ewQWC2iz6lakP0kscqogbnGh
-sidebar_position: 13
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2511
+sidebar_label: "November, 2025"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2511/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
-#  November 2025 Release Notes 
+#  November 2025 Release Notes
 
 <Grid columnSize="2" widthRatios="16,83">
 
@@ -32,11 +30,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Business Critical Plan Availability\{#business-critical-plan-availability}
+        ## Business Critical Plan Availability
 
         Zilliz Cloud now offers the **Business Critical** plan, designed for organizations with the highest security, compliance, and availability requirements. In addition to our existing HIPAA and SOC 2 Type II readiness, this plan provides advanced capabilities such as Global Cluster, multi-region replication with automatic failover, and point-in-time recovery (PITR) to deliver stronger data protection, regulatory alignment, and operational resilience at global scale. For more information or to evaluate whether this plan is right for your environment, please [contact us](https://zilliz.com/contact-sales).
 
-        ## Milvus v2.6.x New Features\{#milvus-v26x-new-features}
+        ## Milvus v2.6.x New Features
 
         - **Geometry data type support** — Store and query complex spatial shapes (POINT, LINESTRING, POLYGON) for geospatial search, geofencing, routing, and map-based applications. For details, refer to [Geometry Field](./use-geometry-field).
 
@@ -46,17 +44,17 @@ import Grid from '@site/src/components/Grid';
 
         - **Support Deleting Scalar Indexes Under Loading Status** — Allow deleting and rebuilding scalar indexes while the collection is in loading status.
 
-        ## Plan moved to the project level\{#plan-moved-to-the-project-level}
+        ## Plan moved to the project level
 
-        With this release, subscription Plans are now managed at the **Project** level instead of the Cluster level, improving configuration consistency and simplifying capability governance—especially for organizations operating multiple clusters. 
+        With this release, subscription Plans are now managed at the **Project** level instead of the Cluster level, improving configuration consistency and simplifying capability governance—especially for organizations operating multiple clusters.
 
         Your existing workloads, features, and billing remain unchanged, and no configuration updates are required.
 
-        From now on, **new projects** will require a Plan selection (Standard, Enterprise, or Business Critical), while **Clusters** will choose a Deployment Option (Free, Serverless, or Dedicated). 
+        From now on, **new projects** will require a Plan selection (Standard, Enterprise, or Business Critical), while **Clusters** will choose a Deployment Option (Free, Serverless, or Dedicated).
 
         For details, refer to the [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Migration Support enabling Full text search** - Now you can enable BM25 function to best leverage full text search functionalities powered by Milvus when migrating from popular vector databases. For details, refer to [Migrate from Milvus to Zilliz Cloud Via Endpoint](/docs/via-endpoint) and [External Migration Basics](/docs/external-migration-basics).
 
@@ -65,4 +63,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

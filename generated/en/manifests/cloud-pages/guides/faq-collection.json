@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-collection",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "76599b8839b18ab1e5b408186f195846551eb60a7447fe92baec63e8fc83011c",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-collection.md",
+      "sha256": "b1f0165f83e1835f28adf88dae547ef8607fb40bbf5561c4edfbbe5c140f6ad6",
+      "channels": {
+        "current_sha256": "311170783fd2ab569eef5a69cda08b4532f1197d552a4b4403efc199e4d4a5e8",
+        "next_sha256": "311170783fd2ab569eef5a69cda08b4532f1197d552a4b4403efc199e4d4a5e8"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/faqs/faq-collection.md",
+      "sha256": "6ae74c006c578ae0f6c8b9348a2a504fc80d0f9af6058ba2c0ea370e9a3aa772",
+      "channels": {
+        "current_sha256": "898c067ec5b42d6249e2e329159058b2e84070f8af0823cf13dae9d7d016eaaa",
+        "next_sha256": "898c067ec5b42d6249e2e329159058b2e84070f8af0823cf13dae9d7d016eaaa"
+      }
+    }
+  ]
+}

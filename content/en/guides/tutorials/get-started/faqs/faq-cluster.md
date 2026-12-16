@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Cluster | CLOUD"
+title: "FAQ: Cluster | Cloud"
 slug: /faq-cluster
-sidebar_label: "FAQ: Cluster"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues that you may encounter while you use Zilliz Cloud clusters and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues that you may encounter while you use Zilliz Cloud clusters and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-faq-cluster
+sidebar_label: "FAQ: Cluster"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-cluster/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while you use Zilliz Cloud clusters and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
+
 
 - [What is the capacity of a free cluster?](#what-is-the-capacity-of-a-free-cluster)
 - [What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
@@ -31,22 +36,27 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 - [How to obtain a connection endpoint?](#how-to-obtain-a-connection-endpoint)
 - [Can I connect Zilliz Cloud to Attu?](#can-i-connect-zilliz-cloud-to-attu)
 
-## FAQs
 
 
+## FAQs\{#faqs}
 
 
 ### What is the capacity of a free cluster?\{#what-is-the-capacity-of-a-free-cluster}
 
-Generally, a free cluster can handle 1 million 768-dimensional vectors. However, the actual capacity depends on your schema. 
+Generally, a free cluster can handle 1 million 768-dimensional vectors. However, the actual capacity depends on your schema.
 
 If your data exceeds the maximum capacity of a free cluster, please [upgrade](/docs/select-zilliz-cloud-service-plans) to the Serverless or Dedicated deployment option to create a new cluster and [migrate your data](/docs/offline-migration) there. For more information about the capacity of a  cluster, please refer to [Select the Right CU](/docs/cu-types-explained)
 
+
 ### What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
+
 
 When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity. A free cluster can handle 1 million 768-dimensional vectors. The capacity of a dedicated cluster depends on its [cluster type and CU size](/docs/cu-types-explained).
 
+
+
 To address this issue, you can follow the instructions below.
+
 
 - If you are using a free cluster, please [upgrade](/docs/manage-cluster) to the Serverless or Dedicated deployment option .
 
@@ -64,11 +74,16 @@ Yes. To change the cluster type, you need to follow the steps below.
 
 No. The project region cannot be changed once the project is created. To use a different region, create a new project. For details, see [Manage Projects](/docs/manage-projects).
 
+
+
 ### How can I scale down the query CUs of my vector database?\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
+
 
 Yes. To scale down your the query CU of your vector database,  go to the **Summary** section in the [Zilliz Cloud console](https://cloud.zilliz.com/signup) and click **Scale** next to the **Query CU**. This will open the scaling page where you can increase or decrease the amount of query CUs. Before scaling down your vector database, make sure the new number query CUs can accommodate your data volume and workload capacity.
 
 For more information, refer to [Plan Cluster Scaling](/docs/plan-cluster-scaling).
+
+
 
 ### How can I deal with a connection timeout error when I attempt to connect to Zilliz Cloud?\{#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud}
 
@@ -98,9 +113,12 @@ A connection timeout error may occur in the following scenarios:
 
     Zilliz Cloud clusters come with TLS enabled, so to connect successfully to your cluster, ensure that you include `secure` in the connect parameters and set it to `true` as shown in the above example. Failure to do so may result in a connection failure and a timeout error prompt.
 
+
 - Non-whitelisted local IP addresses
 
     If you are attempting to connect to your cluster, you also need to ensure that you have turned off any VPN/Proxy connections, obtained your public IP address (private IP addresses simply do not work), and added that IP address to the whitelist for the clusters you want to connect to.
+
+
 
 ### Why can’t I connect to the cluster after the cluster is created?\{#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created}
 
@@ -132,7 +150,7 @@ If you fail to connect to Zilliz Cloud with the Node.js SDK, please try the foll
 
     ```javascript
     import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-    
+
     const client = new MilvusClient('https://your-db-address-with-port', true, 'your-db-user', 'your-db-pasword');
     ```
 
@@ -148,13 +166,16 @@ If you fail to connect to Zilliz Cloud with the Node.js SDK, please try the foll
 
 1. Your IP address must be whitelisted in your cluster settings.
 
+
 ### What happens to my inactive clusters?\{#what-happens-to-my-inactive-clusters}
 
 Your free clusters are automatically suspended with notice after 7 days of inactivity. You can always resume the clusters when necessary. However, your dedicated clusters will not be automatically suspended due to prolonged inactivity. To save costs, we advise you to manually suspend your dedicated clusters.
 
+
 ### Will I be charged if I suspend my cluster?\{#will-i-be-charged-if-i-suspend-my-cluster}
 
 When your cluster is suspended, you will only be charged for storage, not computing. For more details about storage costs, see [Pricing](https://zilliz.com/pricing).
+
 
 ### How to obtain a connection endpoint?\{#how-to-obtain-a-connection-endpoint}
 
@@ -163,3 +184,4 @@ You can obtain the endpoints from the Zilliz Cloud web console. For details abou
 ### Can I connect Zilliz Cloud to Attu?\{#can-i-connect-zilliz-cloud-to-attu}
 
 Yes. [Attu](https://github.com/zilliztech/attu) is an open-source visual management tool for Milvus and Zilliz Cloud. You can run it as a Docker container or desktop app. To connect, provide your Zilliz Cloud **public endpoint** and **API key** (or cluster credentials in username:password format) on the Attu login page.
+

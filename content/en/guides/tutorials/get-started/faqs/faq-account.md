@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Account | CLOUD"
+title: "FAQ: Account | Cloud"
 slug: /faq-account
-sidebar_label: "FAQ: Account"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues about accounts that you may encounter on Zilliz Cloud and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues about accounts that you may encounter on Zilliz Cloud and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 10
 displayed_sidebar: default
+token: cloud-faq-account
+sidebar_label: "FAQ: Account"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-account/source.md"
 
 ---
 
@@ -16,7 +20,7 @@ displayed_sidebar: default
 
 This topic lists the possible issues about accounts that you may encounter on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
 
 - [How can I change my account email address?](#how-can-i-change-my-account-email-address)
 - [Why is my account locked and how to unlock it?](#why-is-my-account-locked-and-how-to-unlock-it)
@@ -25,7 +29,7 @@ This topic lists the possible issues about accounts that you may encounter on Zi
 - [Why is my organization frozen?](#why-is-my-organization-frozen)
 - [How can I unfreeze my organization?](#how-can-i-unfreeze-my-organization)
 
-## FAQs
+## FAQs\{#faqs}
 
 
 

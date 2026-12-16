@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (April 24, 2025) | Cloud"
 slug: /release-notes-2150
-sidebar_label: "April 24, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We’re thrilled to share that Zilliz BYOC has introduced several enhancements, allowing you to configure instance settings for your BYOC project and enable AWS PrivateLink for your cluster. | Cloud"
 type: origin
-token: JPNiwF6rPiNe0pkx460cr321nTc
-sidebar_position: 18
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2150
+sidebar_label: "April 24, 2025"
+sidebar_position: 18
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2150/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (April 24, 2025)
 
@@ -54,4 +52,3 @@ For details on how to index a JSON field and its considerations, refer to [JSON 
 ## Other Enhancements\{#other-enhancements}
 
 Added a new RESTful API endpoint for you to modify the replica count of your cluster. For details, refer to [Modify Cluster Replica](/reference/restful/modify-cluster-replica-v2).
-

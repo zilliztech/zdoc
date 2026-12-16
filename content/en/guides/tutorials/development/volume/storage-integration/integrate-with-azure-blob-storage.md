@@ -1,28 +1,28 @@
 ---
 title: "Integrate with Azure Blob Storage | Cloud"
 slug: /integrate-with-azure-blob-storage
-sidebar_label: "Azure Blob Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud allows you to integrate with Azure Blob Storage to export backup files or audit logs to designated containers. | Cloud"
 type: origin
-token: IzXPwUlJ5isTa4kH9KTcC6SfnvZ
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-integrate-with-azure-blob-storage
+sidebar_label: "Azure Blob Storage"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Azure Blob Storage
 
-Zilliz Cloud allows you to integrate with [Azure Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs) to export backup files or audit logs to designated containers.
+
+Zilliz Cloud allows you to integrate with <a href="https://azure.microsoft.com/en-us/products/storage/blobs">Azure Blob Storage</a> to export backup files or audit logs to designated containers.
 
 The following digram illustrates the necessary steps on Zilliz Cloud and Azure Portal.
 
@@ -196,7 +196,7 @@ Based on the **Bucket Permission** selected in [Step 1](./integrate-with-azure-b
 
 <Procedures>
 
-1. In the [Zilliz Cloud console](https://cloud.zilliz.com/login), click **Validate Integration** to verify that the container and role assignment settings are valid. 
+1. In the [Zilliz Cloud console](https://cloud.zilliz.com/login), click **Validate Integration** to verify that the container and role assignment settings are valid.
 
     <Admonition type="info" title="Notes">
 
@@ -225,7 +225,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -238,7 +238,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     }'
     ```
 
-    The above request generates the necessary credentials for you to create permissions and roles on the GCP admin console. 
+    The above request generates the necessary credentials for you to create permissions and roles on the GCP admin console.
 
     A possible response is as follows:
 
@@ -257,7 +257,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
 
     For details on parameter descriptions, refer to [Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2).
 
-1. Use the returned `clusterIssuerUrl`, `namespace`, and `serviceAccountName` to register an application and add credentials. 
+1. Use the returned `clusterIssuerUrl`, `namespace`, and `serviceAccountName` to register an application and add credentials.
 
     For details, refer to [Register an application and add credentials](./integrate-with-azure-blob-storage#step-3-register-an-application-and-add-credential).
 
@@ -476,4 +476,5 @@ For details on parameter descriptions, refer to [Delete Storage Integration](/re
     - Verify that you have the necessary permissions in both Zilliz Cloud and Azure Portal.
 
     - If you see an **AuthorizationPermissionMismatch** or similar permission error immediately after configuring roles, wait and retry. Azure role assignments can take up to 10 minutes to propagate; in rare cases involving management-group scope, propagation can take up to 12 hours.
+
 

@@ -1,23 +1,22 @@
 ---
 title: "June 2026 Release Notes | Cloud"
 slug: /release-notes-2606
-sidebar_label: "June, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: OZtawoDUci0CKokf9RlchvInnMf
-sidebar_position: 7
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2606
+sidebar_label: "June, 2026"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2606/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # June 2026 Release Notes
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         We have upgraded our backup system to orchestrate highly customized backup cycles. You can now define backup policies using advanced scheduling options tailored to your business needs.
 
@@ -56,7 +55,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Restore to a specific major version** — When restoring a cluster from a backup created within the last 30 days, you can now choose which Milvus major version to restore to. For example, restore a 2.5.x backup to a new 2.5.x cluster instead of being forced to upgrade to 2.6.x — critical for disaster recovery scenarios where version consistency matters. For details, refer to [Restore from Backup Files](/docs/restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
 
@@ -80,7 +79,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Nullable Vector\{#nullable-vector}
+        ## Nullable Vector
 
         Vector fields now support the `nullable` attribute, making it possible to add a new vector field to an existing collection — a capability many customers have been waiting for. With nullable vectors, you can evolve your schema by adding vector columns after collection creation, then backfill embeddings at your own pace while the collection remains fully operational.
 
@@ -102,7 +101,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Nullable Fields](./nullable-fields) and [Add Fields to an Existing Collection](./add-fields-to-an-existing-collection).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Lake-Search supports Private Endpoint** — Lake-Search now supports Private Endpoint for secure, private network access to your Search in Lake-Search workloads. The setup follows the same workflow as Serving Clusters. For details, refer to [Set up a PrivateLink (AWS)](/docs/setup-a-private-link-aws).
 
@@ -113,4 +112,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (July 23, 2024) | Cloud"
 slug: /release-notes-291
-sidebar_label: "July 23, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In this update, Zilliz Cloud now supports Milvus' new RESTful API v2, providing a consistent interface and expanded functionalities. A new documentation chatbot enhances user support. The Job Center introduces an intuitive interface for managing and tracking tasks such as backup, restore, migration, import, and clone collection. Auto-scaling for dedicated clusters, available in private preview, dynamically adjusts capacity based on demand, triggered by the Compute Unit (CU) Capacity Threshold. Other enhancements include more cluster monitoring metrics, a revamped cluster management interface, and improved user email templates. | Cloud"
 type: origin
-token: RlhDw3Fr9iCpWSkylfAcyes1nLh
-sidebar_position: 25
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-291
+sidebar_label: "July 23, 2024"
+sidebar_position: 25
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-291/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (July 23, 2024)
 
@@ -24,7 +22,7 @@ In this update, Zilliz Cloud now supports Milvus' new RESTful API v2, providing 
 
 ## Milvus Compatibility\{#milvus-compatibility}
 
-This release is compatible with **Milvus 2.3.x**. 
+This release is compatible with **Milvus 2.3.x**.
 
 If you prefer to upgrade your clusters to BETA, **Milvus 2.4.x** features are available after the upgrade.
 
@@ -75,4 +73,3 @@ This release also includes a series of enhancements:
 - Refactor of the cluster management pages, including cluster modification, migration, and backup.
 
 - Refinement of user email templates
-

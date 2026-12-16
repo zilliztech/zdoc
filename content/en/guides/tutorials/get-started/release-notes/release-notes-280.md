@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (May 15, 2024) | Cloud"
 slug: /release-notes-280
-sidebar_label: "May 15, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This update to Zilliz Cloud introduces the Serverless plan in BETA. It is designed for applications with variable query volumes, requiring minimal configuration and offering seamless scalability. This plan is now available on GCP us-west1 (Oregon) and includes a free trial during the BETA period. Additionally, new regions are supported for dedicated clusters Germany West Central (Frankfurt) for Azure, and europe-west3 (Frankfurt) and us-east-4 (Virginia) for GCP. This release also introduces several enhancements to monitoring metrics, search precision control, and import jobs. | Cloud"
 type: origin
-token: EL8jwqHsPikz2okhYzXcuLscnhf
-sidebar_position: 27
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-280
+sidebar_label: "May 15, 2024"
+sidebar_position: 27
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-280/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (May 15, 2024)
 
@@ -36,7 +34,7 @@ Refer to [Deployment and Plan Comparison](/docs/select-zilliz-cloud-service-plan
 
 ## More Available regions\{#more-available-regions}
 
-New Azure region:  
+New Azure region:
 
 - Germany West Central (Frankfurt)
 
@@ -52,7 +50,7 @@ For all available cloud regions, refer to [Cloud Providers & Regions](/docs/clou
 
 - Text pipelines
 
-    In addition to ingesting documents as a whole, it now supports ingesting text strings such as product description or document chunks for search. This gives more flexibility in developing RAG or semantic search. 
+    In addition to ingesting documents as a whole, it now supports ingesting text strings such as product description or document chunks for search. This gives more flexibility in developing RAG or semantic search.
 
 - Image pipelines
 
@@ -69,4 +67,3 @@ This release also includes a series of enhancements:
 - Search parameter for precision control, providing five levels for the trade-off between recall and search performance. Read [about the level parameter](/docs/autoindex-explained) for more details.
 
 - Allows for up to 10 running or pending import jobs for a single collection.
-

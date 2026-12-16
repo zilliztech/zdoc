@@ -1,25 +1,23 @@
 ---
 title: "Integrate with AWS S3 | Cloud"
 slug: /integrate-with-aws-s3
-sidebar_label: "AWS S3"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon S3) to export backup files or audit logs to designated S3 buckets. | Cloud"
 type: origin
-token: PAViwMSb3iVMzuk56z3c1zfRnwh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-integrate-with-aws-s3
+sidebar_label: "AWS S3"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-aws-s3/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with AWS S3
@@ -61,7 +59,7 @@ Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon 
         | **Permission** | **Description** |
         | --- | --- |
         | Read only | Zilliz Cloud can only read files from the bucket. Use for [external volumes](/docs/external-volume) that back external collections. |
-        | Read write | Zilliz Cloud can both read from and write to the bucket. Use for [backup export](/docs/export-backup-files), [audit log forwarding](./undefined), or [access log forwarding](./undefined). |
+        | Read write | Zilliz Cloud can both read from and write to the bucket. Use for [backup export](/docs/export-backup-files), [audit log forwarding](/docs/audit-logs), or [access log forwarding](/docs/configure-access-logs). |
 
 1. Click **Next**. You'll be redirected to the **Create Amazon S3 Bucket** step:
 
@@ -82,7 +80,7 @@ Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon 
     <Admonition type="info" title="Notes">
 
     - The AWS region to create a bucket should be consistent with the region where your Zilliz Cloud cluster or external volume resides. For Zilliz Cloud-supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
-    
+
     - For clusters running in different regions, create separate integrations for each region to ensure backup files or audit logs can be exported properly.
 
     </Admonition>
@@ -192,7 +190,7 @@ For simplicity, create a policy using the JSON editor.
     <Admonition type="info" title="Notes">
 
     - `<bucket>` should be replaced with the actual name of your S3 bucket.
-    
+
     - `<region>`, `<account_id>`, and `<key_id>` should be replaced with their actual values. For details, refer to [Key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) in AWS docs.
 
     </Admonition>
@@ -285,7 +283,7 @@ Once that's done, do the following to create an IAM role:
 
 </Procedures>
 
-You can now use this integration to export backup files or forward audit logs to your Amazon S3 bucket. For more information, refer to [Export Backup Files](/docs/export-backup-files) or [Audit Logging](./undefined).
+You can now use this integration to export backup files or forward audit logs to your Amazon S3 bucket. For more information, refer to [Export Backup Files](/docs/export-backup-files) or [Audit Logging](/docs/audit-logs).
 
 ## Create storage integration programmatically\{#create-storage-integration-programmatically}
 
@@ -302,7 +300,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -315,7 +313,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     }'
     ```
 
-    The above request generates the necessary credentials for you to create permissions, policies and roles on the AWS console. 
+    The above request generates the necessary credentials for you to create permissions, policies and roles on the AWS console.
 
     A possible response is as follows:
 
@@ -335,7 +333,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
 
     For details on parameter descriptions, refer to [Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2).
 
-1. Use the returned `readonly`, `readwrite`, `iamPolicy`, `trustPolicy`, and `zillizAccount` to create an IAM role that has sufficient permissions to operate the bucket. 
+1. Use the returned `readonly`, `readwrite`, `iamPolicy`, `trustPolicy`, and `zillizAccount` to create an IAM role that has sufficient permissions to operate the bucket.
 
     Write down the role ARN, which is similar to `arn:aws:iam::123456789012:role/zilliz-bucket-role`. For details on how to create a role, refer to [Create IAM policy in AWS console](./integrate-with-aws-s3#step-3-create-iam-policy-in-aws-console) and [Create IAM role](./integrate-with-aws-s3#step-4-create-iam-role) above.
 
@@ -346,7 +344,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/validate" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -384,7 +382,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -654,3 +652,5 @@ check bucket failed: get bucket location: operation error S3: GetBucketLocation,
 ### Permission propagation delay\{#permission-propagation-delay}
 
 If you see an **AccessDenied** error immediately after creating or updating the IAM role or policy, wait and retry. AWS IAM changes are eventually consistent and do not have a guaranteed maximum propagation time.
+
+

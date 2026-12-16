@@ -1,30 +1,29 @@
 ---
 title: "Integrate with Google Cloud Storage | Cloud"
 slug: /integrate-with-gcp
-sidebar_label: "Google Cloud Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud allows you to integrate with Google Cloud Storage to export audit logs or backup files to designated buckets. | Cloud"
 type: origin
-token: INoRwFTjfiindPkaNlwc9XAgnkh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-integrate-with-gcp
+sidebar_label: "Google Cloud Storage"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Google Cloud Storage
 
-Zilliz Cloud allows you to integrate with [Google Cloud Storage](https://cloud.google.com/storage) to export audit logs or backup files to designated buckets.
+
+Zilliz Cloud allows you to integrate with <a href="https://cloud.google.com/storage">Google Cloud Storage</a> to export audit logs or backup files to designated buckets.
 
 The following digram illustrates the necessary steps on Zilliz Cloud and Google Admin console.
 
@@ -100,7 +99,7 @@ The following digram illustrates the necessary steps on Zilliz Cloud and Google 
 
     1. In the **Get started** section, enter a globally unique name that meets the [bucket name requirements](https://cloud.google.com/storage/docs/buckets#naming). Remember your bucket name as you will need to enter the name in the Zilliz Cloud console.
 
-    1. In the **Choose where to store your data** section: 
+    1. In the **Choose where to store your data** section:
 
         1. Select the **Region** as the [Location type](https://cloud.google.com/storage/docs/locations). Do not choose the **Multi-region** or **Dual-region** option.
 
@@ -166,7 +165,7 @@ Once you grant access to the bucket, go back to the Zilliz Cloud console and do 
 
 </Procedures>
 
-Your Google Cloud Storage is now integrated with Zilliz Cloud for exporting audit logs or backup files. For more information, refer to [Audit Logging](./undefined) or [Export Backup Files](/docs/export-backup-files).
+Your Google Cloud Storage is now integrated with Zilliz Cloud for exporting audit logs or backup files. For more information, refer to [Audit Logging](/docs/audit-logs) or [Export Backup Files](/docs/export-backup-files).
 
 ## Create storage integration programmatically\{#create-storage-integration-programmatically}
 
@@ -183,7 +182,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -196,7 +195,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
     }'
     ```
 
-    The above request generates the necessary credentials for you to create permissions and roles on the GCP admin console. 
+    The above request generates the necessary credentials for you to create permissions and roles on the GCP admin console.
 
     A possible response is as follows:
 
@@ -217,7 +216,7 @@ As an alternative to working on Zilliz Cloud console, you can also programmatica
 
     For details on parameter descriptions, refer to [Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2).
 
-1. Use the returned `permission` and `googleCloudServiceAccount` to create a role that has sufficient permissions to operate the bucket. 
+1. Use the returned `permission` and `googleCloudServiceAccount` to create a role that has sufficient permissions to operate the bucket.
 
     Note down the service account email of the created role for the next step. For details on how to create a role, refer to [Create a role in Google Admin console](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) above.
 
@@ -435,3 +434,5 @@ If your bucket was created with the wrong **Location type** or region, delete it
 ### Why do I get a "403 PermissionDenied" error?\{#why-do-i-get-a-403-permissiondenied-error}
 
 If you see a **403 PermissionDenied** error immediately after granting access, wait and retry. GCP permission changes typically propagate within about 2 minutes, but can take 7 minutes or longer.
+
+

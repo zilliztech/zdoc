@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "changelogs",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "a0c2b3f396edb3cebb16f471fb4393a52d18c945436d00f2453ffec6408d2521",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/release-notes/changelogs.md",
+      "sha256": "68d237f35d61f2dd50538ea0fcf888b68e4fc6ee979cae55f0fb1ee747886806",
+      "channels": {
+        "current_sha256": "f3648ec8c48e03d1bbe8b0393c012cce19311aa57c88513538b2d3d128f3332c",
+        "next_sha256": "f3648ec8c48e03d1bbe8b0393c012cce19311aa57c88513538b2d3d128f3332c"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc"
+}

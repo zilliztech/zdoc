@@ -1,26 +1,27 @@
 ---
 title: "Integrate with Google Cloud Storage | BYOC"
 slug: /integrate-with-gcp
-sidebar_label: "Google Cloud Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to authorize a Zilliz Cloud GCP BYOC or BYOC-I data plane to access an external Google Cloud Storage bucket. You create a bucket-scoped custom IAM role and grant it directly to the data plane's storage Google service account (GSA). | BYOC"
 type: origin
-token: Q8LHwWmyjiPOQJkpDq8cU3bxnwg
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-integrate-with-gcp
+sidebar_label: "Google Cloud Storage"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Google Cloud Storage
+
+
 
 This page explains how to authorize a Zilliz Cloud GCP BYOC or BYOC-I data plane to access an external Google Cloud Storage bucket. You create a bucket-scoped custom IAM role and grant it directly to the data plane's storage Google service account (GSA).
 
@@ -78,7 +79,7 @@ A bucket integration is Region-specific. Multi-region and dual-region buckets do
 
 1. Open [IAM & Admin > Roles](https://console.cloud.google.com/iam-admin/roles) and click **+ Create role**.
 
-1. Enter a title such as `Zilliz Bucket Integration`, add the following permissions, and create the role.    
+1. Enter a title such as `Zilliz Bucket Integration`, add the following permissions, and create the role.
 
     ```plaintext
     storage.buckets.get
@@ -129,10 +130,10 @@ A bucket integration is Region-specific. Multi-region and dual-region buckets do
     ```plaintext
     Principal
     <BYOC_STORAGE_SERVICE_ACCOUNT>@<BYOC_PROJECT_ID>.iam.gserviceaccount.com
-    
+
     Role
     projects/<BUCKET_PROJECT_ID>/roles/<CUSTOM_ROLE_ID>
-    
+
     Scope
     Target Cloud Storage bucket
     ```
@@ -179,3 +180,4 @@ Do not derive the email from a naming convention or substitute the GKE node serv
 | `verify bucket access failed` | The service account cannot read bucket metadata. | Confirm the custom role contains `storage.buckets.get` and is granted on the correct bucket. |
 | Principal not found | The displayed storage GSA email was copied incorrectly or belongs to a different integration. | Copy the Google Cloud Service Account again from step 4 of the current Zilliz Cloud integration wizard and retry the IAM grant. |
 | Integration validates but a later workflow cannot read or write | An object permission is missing or blocked by another policy. | Check `storage.objects.get`, `storage.objects.list`, and `storage.objects.create`, plus organization deny and KMS policies. |
+

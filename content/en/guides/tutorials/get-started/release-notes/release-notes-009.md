@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Dec 5, 2022) | Cloud"
 slug: /release-notes-009
-sidebar_label: "December 5, 2022"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We are pleased to announce the general availability of a significant update to Zilliz Cloud. This release introduces a new console for Zilliz Cloud services, supports new cloud regions, and allows secure cluster access through private links. | Cloud"
 type: origin
-token: QZXVwFVH3i1p08kal8vcAmmxnie
-sidebar_position: 41
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-009
+sidebar_label: "December 5, 2022"
+sidebar_position: 41
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-009/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Dec 5, 2022)
 
@@ -36,7 +34,7 @@ We are pleased to announce the general availability of a significant update to Z
 
     Private link provides a private connection from your application to a database. The private link solution caters to the need for private, more secure, and more efficient connectivity to Zilliz Cloud services.
 
-    To set up a database connection with a private link, you need to register your VPC endpoint with Zilliz Cloud to create a private link and map the link to the DNS name of the endpoint. 
+    To set up a database connection with a private link, you need to register your VPC endpoint with Zilliz Cloud to create a private link and map the link to the DNS name of the endpoint.
 
     For details, refer to [Set up a PrivateLink (AWS)](/docs/setup-a-private-link-aws).
 

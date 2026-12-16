@@ -1,22 +1,20 @@
 ---
 title: "December 2026 Release Notes | Cloud"
 slug: /release-notes-2612
-sidebar_label: "Dec, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: Z4Oqw0A5sixJf9k8T0zc4B8vnfc
-sidebar_position: 2
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2612
+sidebar_label: "Dec, 2026"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2612/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Manage application identities and API keys with Service Accounts\{#manage-application-identities-and-api-keys-with-service-accounts}
+        ## Manage application identities and API keys with Service Accounts
 
         Use Service Accounts to give applications and automation their own identities. Assign roles to each Service Account and manage its API keys independently of individual users.
 
@@ -46,7 +44,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Manage Service Accounts](/docs/manage-service-accounts) and [API Keys](/docs/manage-api-keys).
 
-        ## Choose the Milvus version when creating a Dedicated cluster\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
+        ## Choose the Milvus version when creating a Dedicated cluster
 
         Choose Milvus 2.6 (GA) or, where available, Milvus 3.0 (Public Preview) when you create a Dedicated cluster. The GA version is selected by default.
 
@@ -56,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Create Cluster](/docs/create-cluster).
 
-        ## Download and forward platform audit logs\{#download-and-forward-platform-audit-logs}
+        ## Download and forward platform audit logs
 
         Download matching organization-level audit events for offline analysis, or forward events continuously to your logging system.
 
@@ -68,7 +66,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Platform Audit Logs](/docs/view-activities) and [Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint).
 
-        ## Monitor Lake-Search activity and usage\{#monitor-lake-search-activity-and-usage}
+        ## Monitor Lake-Search activity and usage
 
         Inspect cluster activity and individual requests in the console, and download the compute usage behind your invoice.
 
@@ -82,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Monitor Lake-Search Clusters](/docs/monitor-lake-search-clusters) and Understand Lake-Search Usage.
 
-        ## Nested arrays and schema changes for StructArray subfields (Public Preview)\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+        ## Nested arrays and schema changes for StructArray subfields (Public Preview)
 
         Use the following StructArray Schema changes on Dedicated clusters compatible with Milvus v3.0.x.
 
@@ -94,7 +92,7 @@ import Grid from '@site/src/components/Grid';
 
         To join the preview, create a Dedicated cluster running Milvus 3.0 or upgrade an eligible Dedicated cluster to Milvus 3.0. For details, refer to [Create a StructArray Field](/docs/create-struct-array) and [StructArray Limits](/docs/struct-array-limits).
 
-        ## Use a Dedicated collection as an External Collection source (Public Preview)\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
+        ## Use a Dedicated collection as an External Collection source (Public Preview)
 
         Lake-Search can query a regular collection in a Dedicated cluster without an export to object storage. The target Lake-Search database and the source cluster must be in the same project and region. This capability is available on Enterprise SaaS in supported AWS regions.
 
@@ -106,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Use a Collection from a Dedicated Cluster as Data Source](/docs/use-collection-from-a-dedicated-cluster-as-data-source) and [External Collection Limits](/docs/external-collection-limits).
 
-        ## BYOC encryption, storage, and migration\{#byoc-encryption-storage-and-migration}
+        ## BYOC encryption, storage, and migration
 
         BYOC expands storage and encryption controls on Microsoft Azure and adds more ways to bring existing data into your clusters.
 
@@ -116,7 +114,7 @@ import Grid from '@site/src/components/Grid';
 
         - **External Volume import and migration.** Import data from an External Volume using the console or REST API, or use the console to migrate Milvus backup files stored in an External Volume. For volume setup, refer to [External Volumes](/docs/byoc/external-volume).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Import data into a Global Cluster.** Run the import on the primary cluster. Zilliz Cloud replicates the imported data to secondary clusters. For details, refer to [Global Cluster Explained](/docs/global-cluster-explained).
 

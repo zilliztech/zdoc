@@ -1,23 +1,22 @@
 ---
 title: "September 2026 Release Notes | Cloud"
 slug: /release-notes-2609
-sidebar_label: "Sept, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: O1kHwD3jsioeD1km983cCRx7ndh
-sidebar_position: 5
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2609
+sidebar_label: "Sept, 2026"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2609/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # September 2026 Release Notes
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Enhanced access control with custom roles and SCIM provisioning\{#enhanced-access-control-with-custom-roles-and-scim-provisioning}
+        ## Enhanced access control with custom roles and SCIM provisioning
 
         Zilliz Cloud now separates organization roles from project roles, lets you define custom project roles, and provisions users and groups from your identity provider through SCIM, so you can grant least-privilege access at each level and keep it in step with your organization.
 
@@ -51,16 +50,16 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="Notes">
 
         - **Organization Owners no longer inherit project access.** Organization roles now cover organization settings, members, billing, and authentication only. An Organization Owner needs a project role to manage or access a project's resources. An Organization Owner who creates a project receives the Project Admin role on it automatically.
-        
+
         - **Existing Organization Owners keep their access.** They have been granted the Project Admin role on every project they could access before this release. For projects created by other members after this release, assign a project role explicitly via the web console **or through API**.
-        
+
         - **Existing role assignments are mapped automatically.** Admin becomes Data Admin, Read-Write becomes Data Operator, and Read-Only becomes Data Viewer. Assignments restricted to specific clusters become custom roles with the same restrictions. Effective permissions do not change.
-        
+
         - **Action is required only if you automate role management.** If you manage roles through Terraform or the API, update your workflows to assign project roles to Organization Owners explicitly and to use the new role names.
 
         </Admonition>
 
-        ## Slow logs for Dedicated clusters\{#slow-logs-for-dedicated-clusters}
+        ## Slow logs for Dedicated clusters
 
         Dedicated clusters in Enterprise projects can now record slow Search, Hybrid Search, and Query requests and deliver them to your own object storage through a Storage Integration, at no additional cost.
 
@@ -72,7 +71,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to Configure Slow Logs and Slow Logs Reference.
 
-        ## Replicas and autoscaling at cluster creation\{#replicas-and-autoscaling-at-cluster-creation}
+        ## Replicas and autoscaling at cluster creation
 
         You can now set the replica count and the Query CU autoscaling range when you create a Dedicated cluster or a Global Cluster, instead of adjusting them after the cluster is running.
 
@@ -82,7 +81,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Create Cluster](/docs/create-cluster) and [Create Global Cluster](/docs/create-global-cluster).
 
-        ## Region-aware project navigation\{#region-aware-project-navigation}
+        ## Region-aware project navigation
 
         The web console now organizes project resources by region, which makes multi-region projects easier to work with.
 
@@ -96,7 +95,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Manage Projects](/docs/manage-projects).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Resize Lake-Search in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Lake-Search from the console or the Update Lake-Search API. For details, refer to [Manage Lake-Search](/docs/manage-lake-search-clusters).
 
@@ -108,9 +107,8 @@ import Grid from '@site/src/components/Grid';
 
         - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts)
 
-        - **Lake-Search for BYOC** — BYOC projects can now enable Lake-Search per Data Plane from the new Lake-Search entry under Serving Clusters, and use Lake-Search, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search), [Lake-Search Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
+        - **Lake-Search for BYOC** — BYOC projects can now enable Lake-Search per Data Plane from the new Lake-Search entry under Serving Clusters, and use Lake-Search, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-lake-search), [Lake-Search Database](/docs/byoc/lake-search-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
 
     </div>
 
 </Grid>
-

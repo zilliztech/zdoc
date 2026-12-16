@@ -2574,6 +2574,218 @@
       ]
     },
     {
+      "page_url": "tutorials/development/volume/storage-integration/integrate-with-aws-s3",
+      "page": "integrate-with-aws-s3",
+      "feishu_doc_token": "PAViwMSb3iVMzuk56z3c1zfRnwh",
+      "feishu_aliases": [
+        "PAViwMSb3iVMzuk56z3c1zfRnwh"
+      ],
+      "anchors": {
+        "Integrate with AWS S3": "integrate-with-aws-s3",
+        "integrate-with-aws-s3": "integrate-with-aws-s3",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Start integration in Zilliz Cloud console": "step-1-start-integration-in-zilliz-cloud-console",
+        "step-1-start-integration-in-zilliz-cloud-console": "step-1-start-integration-in-zilliz-cloud-console",
+        "Step 2: Create S3 bucket in AWS console": "step-2-create-s3-bucket-in-aws-console",
+        "step-2-create-s3-bucket-in-aws-console": "step-2-create-s3-bucket-in-aws-console",
+        "Step 3: Create IAM policy in AWS console": "step-3-create-iam-policy-in-aws-console",
+        "step-3-create-iam-policy-in-aws-console": "step-3-create-iam-policy-in-aws-console",
+        "Step 4: Create IAM role": "step-4-create-iam-role",
+        "step-4-create-iam-role": "step-4-create-iam-role",
+        "Step 5: Validate and add integration": "step-5-validate-and-add-integration",
+        "step-5-validate-and-add-integration": "step-5-validate-and-add-integration",
+        "Create storage integration programmatically": "create-storage-integration-programmatically",
+        "create-storage-integration-programmatically": "create-storage-integration-programmatically",
+        "Manage integrations": "manage-integrations",
+        "manage-integrations": "manage-integrations",
+        "Obtain the integration ID": "obtain-the-integration-id",
+        "obtain-the-integration-id": "obtain-the-integration-id",
+        "View integration details": "view-integration-details",
+        "view-integration-details": "view-integration-details",
+        "Delete storage integration": "delete-storage-integration",
+        "delete-storage-integration": "delete-storage-integration",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting",
+        "Bucket region mismatch": "bucket-region-mismatch",
+        "bucket-region-mismatch": "bucket-region-mismatch",
+        "Bucket not found": "bucket-not-found",
+        "bucket-not-found": "bucket-not-found",
+        "Access denied for bucket location": "access-denied-for-bucket-location",
+        "access-denied-for-bucket-location": "access-denied-for-bucket-location",
+        "Role assumption failures": "role-assumption-failures",
+        "role-assumption-failures": "role-assumption-failures",
+        "Permission propagation delay": "permission-propagation-delay",
+        "permission-propagation-delay": "permission-propagation-delay",
+        "Integrate with Amazon S3": "integrate-with-amazon-s3",
+        "integrate-with-amazon-s3": "integrate-with-amazon-s3",
+        "Access flow": "access-flow",
+        "access-flow": "access-flow",
+        "Step 1: Start the integration in Zilliz Cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "step-1-start-the-integration-in-zilliz-cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "Step 2: Specify the external S3 bucket": "step-2-specify-the-external-s3-bucket",
+        "step-2-specify-the-external-s3-bucket": "step-2-specify-the-external-s3-bucket",
+        "Step 3: Create the IAM permission policy": "step-3-create-the-iam-permission-policy",
+        "step-3-create-the-iam-permission-policy": "step-3-create-the-iam-permission-policy",
+        "Read-write policy": "read-write-policy",
+        "read-write-policy": "read-write-policy",
+        "Read-only policy": "read-only-policy",
+        "read-only-policy": "read-only-policy",
+        "Step 4: Create the IAM role and trust policy": "step-4-create-the-iam-role-and-trust-policy",
+        "step-4-create-the-iam-role-and-trust-policy": "step-4-create-the-iam-role-and-trust-policy",
+        "Step 5: Allow the BYOC storage role to assume the customer role": "step-5-allow-the-byoc-storage-role-to-assume-the-customer-role",
+        "step-5-allow-the-byoc-storage-role-to-assume-the-customer-role": "step-5-allow-the-byoc-storage-role-to-assume-the-customer-role",
+        "Step 6: Validate and add the integration": "step-6-validate-and-add-the-integration",
+        "step-6-validate-and-add-the-integration": "step-6-validate-and-add-the-integration",
+        "Security recommendations": "security-recommendations",
+        "security-recommendations": "security-recommendations"
+      },
+      "last_seen_record_id": "recvlW3pHDcZ0F",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-aws-s3.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-aws-s3"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-aws-s3"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage",
+      "page": "integrate-with-azure-blob-storage",
+      "feishu_doc_token": "IzXPwUlJ5isTa4kH9KTcC6SfnvZ",
+      "feishu_aliases": [
+        "IzXPwUlJ5isTa4kH9KTcC6SfnvZ"
+      ],
+      "anchors": {
+        "Integrate with Azure Blob Storage": "integrate-with-azure-blob-storage",
+        "integrate-with-azure-blob-storage": "integrate-with-azure-blob-storage",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Start integration on Zilliz Cloud": "step-1-start-integration-on-zilliz-cloud",
+        "step-1-start-integration-on-zilliz-cloud": "step-1-start-integration-on-zilliz-cloud",
+        "Step 2: Create a container on Azure Portal": "step-2-create-a-container-on-azure-portal",
+        "step-2-create-a-container-on-azure-portal": "step-2-create-a-container-on-azure-portal",
+        "Step 3: Register an application and add credential": "step-3-register-an-application-and-add-credential",
+        "step-3-register-an-application-and-add-credential": "step-3-register-an-application-and-add-credential",
+        "Step 4: Add Storage Account role assignment": "step-4-add-storage-account-role-assignment",
+        "step-4-add-storage-account-role-assignment": "step-4-add-storage-account-role-assignment",
+        "Step 5: Add Container role assignment": "step-5-add-container-role-assignment",
+        "step-5-add-container-role-assignment": "step-5-add-container-role-assignment",
+        "Step 6: Validate and create integration": "step-6-validate-and-create-integration",
+        "step-6-validate-and-create-integration": "step-6-validate-and-create-integration",
+        "Create storage integration programmatically": "create-storage-integration-programmatically",
+        "create-storage-integration-programmatically": "create-storage-integration-programmatically",
+        "Manage integrations": "manage-integrations",
+        "manage-integrations": "manage-integrations",
+        "Obtain the integration ID": "obtain-the-integration-id",
+        "obtain-the-integration-id": "obtain-the-integration-id",
+        "View integration details": "view-integration-details",
+        "view-integration-details": "view-integration-details",
+        "Delete storage integration": "delete-storage-integration",
+        "delete-storage-integration": "delete-storage-integration",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting",
+        "Access flow": "access-flow",
+        "access-flow": "access-flow",
+        "Step 1: Start the integration in Zilliz Cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "step-1-start-the-integration-in-zilliz-cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "Step 2: Specify the external storage account and container": "step-2-specify-the-external-storage-account-and-container",
+        "step-2-specify-the-external-storage-account-and-container": "step-2-specify-the-external-storage-account-and-container",
+        "Step 3: Register an application and add a federated credential": "step-3-register-an-application-and-add-a-federated-credential",
+        "step-3-register-an-application-and-add-a-federated-credential": "step-3-register-an-application-and-add-a-federated-credential",
+        "Step 4: Grant the application access to Blob Storage": "step-4-grant-the-application-access-to-blob-storage",
+        "step-4-grant-the-application-access-to-blob-storage": "step-4-grant-the-application-access-to-blob-storage",
+        "Step 5: Validate and add the integration": "step-5-validate-and-add-the-integration",
+        "step-5-validate-and-add-the-integration": "step-5-validate-and-add-the-integration",
+        "Security recommendations": "security-recommendations",
+        "security-recommendations": "security-recommendations"
+      },
+      "last_seen_record_id": "recvlW3FxUxn4I",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-azure-blob-storage.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/volume/storage-integration/integrate-with-gcp",
+      "page": "integrate-with-gcp",
+      "feishu_doc_token": "INoRwFTjfiindPkaNlwc9XAgnkh",
+      "feishu_aliases": [
+        "INoRwFTjfiindPkaNlwc9XAgnkh"
+      ],
+      "anchors": {
+        "Integrate with Google Cloud Storage": "integrate-with-google-cloud-storage",
+        "integrate-with-google-cloud-storage": "integrate-with-google-cloud-storage",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Start integration in Zilliz Cloud console": "step-1-start-integration-in-zilliz-cloud-console",
+        "step-1-start-integration-in-zilliz-cloud-console": "step-1-start-integration-in-zilliz-cloud-console",
+        "Step 2: Create a role in Google Admin console": "step-2-create-a-role-in-google-admin-console",
+        "step-2-create-a-role-in-google-admin-console": "step-2-create-a-role-in-google-admin-console",
+        "Step 3: Create a bucket in Google Admin console": "step-3-create-a-bucket-in-google-admin-console",
+        "step-3-create-a-bucket-in-google-admin-console": "step-3-create-a-bucket-in-google-admin-console",
+        "Step 4: Grant access to bucket in Google Admin console": "step-4-grant-access-to-bucket-in-google-admin-console",
+        "step-4-grant-access-to-bucket-in-google-admin-console": "step-4-grant-access-to-bucket-in-google-admin-console",
+        "Step 5: Validate and add integration": "step-5-validate-and-add-integration",
+        "step-5-validate-and-add-integration": "step-5-validate-and-add-integration",
+        "Create storage integration programmatically": "create-storage-integration-programmatically",
+        "create-storage-integration-programmatically": "create-storage-integration-programmatically",
+        "Manage integrations": "manage-integrations",
+        "manage-integrations": "manage-integrations",
+        "Obtain the integration ID": "obtain-the-integration-id",
+        "obtain-the-integration-id": "obtain-the-integration-id",
+        "View integration details": "view-integration-details",
+        "view-integration-details": "view-integration-details",
+        "Delete storage integration": "delete-storage-integration",
+        "delete-storage-integration": "delete-storage-integration",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Why do I get a \"bucket region not match\" error during validation?": "why-do-i-get-a-bucket-region-not-match-error-during-validation",
+        "why-do-i-get-a-bucket-region-not-match-error-during-validation": "why-do-i-get-a-bucket-region-not-match-error-during-validation",
+        "Why do I get a \"403 PermissionDenied\" error?": "why-do-i-get-a-403-permissiondenied-error",
+        "why-do-i-get-a-403-permissiondenied-error": "why-do-i-get-a-403-permissiondenied-error",
+        "Access flow": "access-flow",
+        "access-flow": "access-flow",
+        "Step 1: Start the integration in Zilliz Cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "step-1-start-the-integration-in-zilliz-cloud": "step-1-start-the-integration-in-zilliz-cloud",
+        "Step 2: Create a custom Cloud Storage role": "step-2-create-a-custom-cloud-storage-role",
+        "step-2-create-a-custom-cloud-storage-role": "step-2-create-a-custom-cloud-storage-role",
+        "Step 3: Specify the external Cloud Storage bucket": "step-3-specify-the-external-cloud-storage-bucket",
+        "step-3-specify-the-external-cloud-storage-bucket": "step-3-specify-the-external-cloud-storage-bucket",
+        "Step 4: Grant the BYOC storage GSA access": "step-4-grant-the-byoc-storage-gsa-access",
+        "step-4-grant-the-byoc-storage-gsa-access": "step-4-grant-the-byoc-storage-gsa-access",
+        "Step 5: Validate and add the integration": "step-5-validate-and-add-the-integration",
+        "step-5-validate-and-add-the-integration": "step-5-validate-and-add-the-integration",
+        "Security recommendations": "security-recommendations",
+        "security-recommendations": "security-recommendations",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvlW3DLYn8V4",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-gcp"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/volume/storage-integration/integrate-with-gcp"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/get-started/cloud-providers-and-regions",
       "page": "cloud-providers-and-regions",
       "feishu_doc_token": "CPLrwghdWiSvGBkdeEecGjgLnSb",
@@ -2642,6 +2854,518 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/get-started/cu-types-explained"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-account",
+      "page": "faq-account",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Account": "faq-account",
+        "faq-account": "faq-account",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "How can I change my account email address?": "how-can-i-change-my-account-email-address",
+        "how-can-i-change-my-account-email-address": "how-can-i-change-my-account-email-address",
+        "Why is my account locked and how to unlock it?": "why-is-my-account-locked-and-how-to-unlock-it",
+        "why-is-my-account-locked-and-how-to-unlock-it": "why-is-my-account-locked-and-how-to-unlock-it",
+        "How to unlink my account from Google?": "how-to-unlink-my-account-from-google",
+        "how-to-unlink-my-account-from-google": "how-to-unlink-my-account-from-google",
+        "How to delete my account?": "how-to-delete-my-account",
+        "how-to-delete-my-account": "how-to-delete-my-account",
+        "Why is my organization frozen?": "why-is-my-organization-frozen",
+        "why-is-my-organization-frozen": "why-is-my-organization-frozen",
+        "How can I unfreeze my organization?": "how-can-i-unfreeze-my-organization",
+        "how-can-i-unfreeze-my-organization": "how-can-i-unfreeze-my-organization"
+      },
+      "last_seen_record_id": "reczz28m1uuMPq0q",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-account.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-account"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-authentication",
+      "page": "faq-authentication",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Authentication": "faq-authentication",
+        "faq-authentication": "faq-authentication",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "What can I do if I forget the password used to connect to my Zilliz Cloud cluster?": "what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster",
+        "what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster": "what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster",
+        "Why was I signed out of the Zilliz Cloud console?": "why-was-i-signed-out-of-the-zilliz-cloud-console",
+        "why-was-i-signed-out-of-the-zilliz-cloud-console": "why-was-i-signed-out-of-the-zilliz-cloud-console"
+      },
+      "last_seen_record_id": "reczz28m1uuMPGZ4",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-authentication.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-authentication"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-authentication"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-backup-and-restore",
+      "page": "faq-backup-and-restore",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Backup and Restore": "faq-backup-and-restore",
+        "faq-backup-and-restore": "faq-backup-and-restore",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Is the backup feature available in the Standard plan?": "is-the-backup-feature-available-in-the-standard-plan",
+        "is-the-backup-feature-available-in-the-standard-plan": "is-the-backup-feature-available-in-the-standard-plan",
+        "Can I choose the Milvus version when restoring a cluster backup?": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup",
+        "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup"
+      },
+      "last_seen_record_id": "reczz28m1uuMRMVZ",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-backup-and-restore.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-backup-and-restore"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-backup-and-restore"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-cluster",
+      "page": "faq-cluster",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Cluster": "faq-cluster",
+        "faq-cluster": "faq-cluster",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "What is the capacity of a free cluster?": "what-is-the-capacity-of-a-free-cluster",
+        "what-is-the-capacity-of-a-free-cluster": "what-is-the-capacity-of-a-free-cluster",
+        "What can I do if I receive the error \"quota exceeded[reason=disk quota exceeded, please allocate more resources\"?": "what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources",
+        "what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources": "what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources",
+        "Can I change the cluster type after my dedicated cluster is created?": "can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created",
+        "can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created": "can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created",
+        "Can I change the cloud region of my project after it is created?": "can-i-change-the-cloud-region-of-my-project-after-it-is-created",
+        "can-i-change-the-cloud-region-of-my-project-after-it-is-created": "can-i-change-the-cloud-region-of-my-project-after-it-is-created",
+        "How can I scale down the query CUs of my vector database?": "how-can-i-scale-down-the-query-cus-of-my-vector-database",
+        "how-can-i-scale-down-the-query-cus-of-my-vector-database": "how-can-i-scale-down-the-query-cus-of-my-vector-database",
+        "How can I deal with a connection timeout error when I attempt to connect to Zilliz Cloud?": "how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud",
+        "how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud": "how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud",
+        "Why can’t I connect to the cluster after the cluster is created?": "why-cant-i-connect-to-the-cluster-after-the-cluster-is-created",
+        "why-cant-i-connect-to-the-cluster-after-the-cluster-is-created": "why-cant-i-connect-to-the-cluster-after-the-cluster-is-created",
+        "What can I do if I cannot connect to Zilliz Cloud with Node.js SDK?": "what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk",
+        "what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk": "what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk",
+        "What happens to my inactive clusters?": "what-happens-to-my-inactive-clusters",
+        "what-happens-to-my-inactive-clusters": "what-happens-to-my-inactive-clusters",
+        "Will I be charged if I suspend my cluster?": "will-i-be-charged-if-i-suspend-my-cluster",
+        "will-i-be-charged-if-i-suspend-my-cluster": "will-i-be-charged-if-i-suspend-my-cluster",
+        "How to obtain a connection endpoint?": "how-to-obtain-a-connection-endpoint",
+        "how-to-obtain-a-connection-endpoint": "how-to-obtain-a-connection-endpoint",
+        "Can I connect Zilliz Cloud to Attu?": "can-i-connect-zilliz-cloud-to-attu",
+        "can-i-connect-zilliz-cloud-to-attu": "can-i-connect-zilliz-cloud-to-attu"
+      },
+      "last_seen_record_id": "reczz28m1uuMQYV2",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-collection",
+      "page": "faq-collection",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Collection": "faq-collection",
+        "faq-collection": "faq-collection",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "How many collections are allowed in a single cluster?": "how-many-collections-are-allowed-in-a-single-cluster",
+        "how-many-collections-are-allowed-in-a-single-cluster": "how-many-collections-are-allowed-in-a-single-cluster",
+        "Do I need to reload the collections manually after I restart one of my clusters?": "do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters",
+        "do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters": "do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters",
+        "If dynamic field was disabled when the collection was created, can I enable it later?": "if-dynamic-field-was-disabled-when-the-collection-was-created-can-i-enable-it-later",
+        "if-dynamic-field-was-disabled-when-the-collection-was-created-can-i-enable-it-later": "if-dynamic-field-was-disabled-when-the-collection-was-created-can-i-enable-it-later",
+        "What are the indexing metric types supported by Zilliz Cloud?": "what-are-the-indexing-metric-types-supported-by-zilliz-cloud",
+        "what-are-the-indexing-metric-types-supported-by-zilliz-cloud": "what-are-the-indexing-metric-types-supported-by-zilliz-cloud",
+        "How to set the TTL (time to live) property of a created collection?": "how-to-set-the-ttl-time-to-live-property-of-a-created-collection",
+        "how-to-set-the-ttl-time-to-live-property-of-a-created-collection": "how-to-set-the-ttl-time-to-live-property-of-a-created-collection",
+        "What is the concurrency for collection loading requests? How can I increase the number of concurrent requests?": "what-is-the-concurrency-for-collection-loading-requests-how-can-i-increase-the-number-of-concurrent-requests",
+        "what-is-the-concurrency-for-collection-loading-requests-how-can-i-increase-the-number-of-concurrent-requests": "what-is-the-concurrency-for-collection-loading-requests-how-can-i-increase-the-number-of-concurrent-requests",
+        "Why do I fail to load collections? What can I do?": "why-do-i-fail-to-load-collections-what-can-i-do",
+        "why-do-i-fail-to-load-collections-what-can-i-do": "why-do-i-fail-to-load-collections-what-can-i-do",
+        "Is there any limit to the number of fields I can add in a collection?": "is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection",
+        "is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection": "is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection",
+        "What's the difference between partitions and partition keys?": "whats-the-difference-between-partitions-and-partition-keys",
+        "whats-the-difference-between-partitions-and-partition-keys": "whats-the-difference-between-partitions-and-partition-keys",
+        "Can I modify the number of shards in a collection?": "can-i-modify-the-number-of-shards-in-a-collection",
+        "can-i-modify-the-number-of-shards-in-a-collection": "can-i-modify-the-number-of-shards-in-a-collection",
+        "Is there any rules for partition names?": "is-there-any-rules-for-partition-names",
+        "is-there-any-rules-for-partition-names": "is-there-any-rules-for-partition-names",
+        "Can I configure custom parameters for different model providers?": "can-i-configure-custom-parameters-for-different-model-providers",
+        "can-i-configure-custom-parameters-for-different-model-providers": "can-i-configure-custom-parameters-for-different-model-providers"
+      },
+      "last_seen_record_id": "reczz28m1uuMPDQo",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-collection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-collection"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-collection"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-data-import",
+      "page": "faq-data-import",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Data Import": "faq-data-import",
+        "faq-data-import": "faq-data-import",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Can I use short-term credentials when importing data from an object storage service?": "can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service",
+        "can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service": "can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service",
+        "Can I bulk insert data into the Zilliz Cloud vector databases?": "can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases",
+        "can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases": "can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases",
+        "What can I do if I receive ECONNRESET errors when importing data to or querying Zilliz Cloud clusters with Node.js SDK?": "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk",
+        "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk": "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk"
+      },
+      "last_seen_record_id": "reczz28m1uuMPzMc",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-data-import.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-data-import"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-data-import"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-get-started",
+      "page": "faq-get-started",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Get Started": "faq-get-started",
+        "faq-get-started": "faq-get-started",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Is there any performance comparison between Zilliz Cloud and other vector search solutions?": "is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions",
+        "is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions": "is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions",
+        "Which type of index is supported by Zilliz Cloud?": "which-type-of-index-is-supported-by-zilliz-cloud",
+        "which-type-of-index-is-supported-by-zilliz-cloud": "which-type-of-index-is-supported-by-zilliz-cloud",
+        "What is the search latency of Zilliz Cloud?": "what-is-the-search-latency-of-zilliz-cloud",
+        "what-is-the-search-latency-of-zilliz-cloud": "what-is-the-search-latency-of-zilliz-cloud",
+        "Is pricing the same in every region?": "is-pricing-the-same-in-every-region",
+        "is-pricing-the-same-in-every-region": "is-pricing-the-same-in-every-region",
+        "What happens after the free trial?": "what-happens-after-the-free-trial",
+        "what-happens-after-the-free-trial": "what-happens-after-the-free-trial",
+        "What is the pricing of Zilliz Cloud on Marketplaces?": "what-is-the-pricing-of-zilliz-cloud-on-marketplaces",
+        "what-is-the-pricing-of-zilliz-cloud-on-marketplaces": "what-is-the-pricing-of-zilliz-cloud-on-marketplaces",
+        "Can I apply for more credits?": "can-i-apply-for-more-credits",
+        "can-i-apply-for-more-credits": "can-i-apply-for-more-credits",
+        "Can I extend my free trial?": "can-i-extend-my-free-trial",
+        "can-i-extend-my-free-trial": "can-i-extend-my-free-trial",
+        "How can I get further technical support?": "how-can-i-get-further-technical-support",
+        "how-can-i-get-further-technical-support": "how-can-i-get-further-technical-support",
+        "Can I sign up with my GitHub account?": "can-i-sign-up-with-my-github-account",
+        "can-i-sign-up-with-my-github-account": "can-i-sign-up-with-my-github-account",
+        "During signup, I did not receive the email verification code. What should I do?": "during-signup-i-did-not-receive-the-email-verification-code-what-should-i-do",
+        "during-signup-i-did-not-receive-the-email-verification-code-what-should-i-do": "during-signup-i-did-not-receive-the-email-verification-code-what-should-i-do",
+        "Why did my registration fail?": "why-did-my-registration-fail",
+        "why-did-my-registration-fail": "why-did-my-registration-fail",
+        "Do I need to disable MFA before signing up with Google or GitHub?": "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github",
+        "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github": "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github"
+      },
+      "last_seen_record_id": "reczz28m1uuMRIAL",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-get-started.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-get-started"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-get-started"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-integrations",
+      "page": "faq-integrations",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Integrations": "faq-integrations",
+        "faq-integrations": "faq-integrations",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Does Zilliz Cloud support LangChain?": "does-zilliz-cloud-support-langchain",
+        "does-zilliz-cloud-support-langchain": "does-zilliz-cloud-support-langchain"
+      },
+      "last_seen_record_id": "reczz28m1uuMSQ7y",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-integrations.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-integrations"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-integrations"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-migration",
+      "page": "faq-migration",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Migration": "faq-migration",
+        "faq-migration": "faq-migration",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "How to migrate data from Elasticsearch to Zilliz Cloud?": "how-to-migrate-data-from-elasticsearch-to-zilliz-cloud",
+        "how-to-migrate-data-from-elasticsearch-to-zilliz-cloud": "how-to-migrate-data-from-elasticsearch-to-zilliz-cloud",
+        "Can I upgrade a free cluster to a Serverless or Dedicated cluster?": "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster",
+        "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster": "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster"
+      },
+      "last_seen_record_id": "reczz28m1uuMRdKj",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-migration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-migration"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-migration"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-monitors-and-metrics",
+      "page": "faq-monitors-and-metrics",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Monitors & Metrics": "faq-monitors-and-metrics",
+        "faq-monitors-and-metrics": "faq-monitors-and-metrics",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Why does the cluster’s CU capacity and storage usage increase temporarily during frequent insert and delete operations?": "why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations",
+        "why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations": "why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations",
+        "What can I do if my cluster memory quota has been exhausted and I cannot insert data as a result?": "what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result",
+        "what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result": "what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result",
+        "Why doesn't the memory consumption decrease even if I dropped a collection?": "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection",
+        "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection": "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection"
+      },
+      "last_seen_record_id": "reczz28m1uuMSNfz",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-monitors-and-metrics.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-monitors-and-metrics"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-monitors-and-metrics"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
+      "page": "faq-payment-and-billing",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Payment & Billing": "faq-payment-and-billing",
+        "faq-payment-and-billing": "faq-payment-and-billing",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Can I use AWS, GCP, or Azure credits to offset Zilliz Cloud usage when subscribed via their respective marketplaces?": "can-i-use-aws-gcp-or-azure-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces",
+        "can-i-use-aws-gcp-or-azure-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces": "can-i-use-aws-gcp-or-azure-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces",
+        "After adding a credit card, can I continue to use the expired credits left in my account?": "after-adding-a-credit-card-can-i-continue-to-use-the-expired-credits-left-in-my-account",
+        "after-adding-a-credit-card-can-i-continue-to-use-the-expired-credits-left-in-my-account": "after-adding-a-credit-card-can-i-continue-to-use-the-expired-credits-left-in-my-account",
+        "Will my $100 credits expire? How can I extend the expiration of the free credits?": "will-my-and36100-credits-expire-how-can-i-extend-the-expiration-of-the-free-credits",
+        "will-my-and36100-credits-expire-how-can-i-extend-the-expiration-of-the-free-credits": "will-my-and36100-credits-expire-how-can-i-extend-the-expiration-of-the-free-credits",
+        "Is data in the Recycle Bin charged?": "is-data-in-the-recycle-bin-charged",
+        "is-data-in-the-recycle-bin-charged": "is-data-in-the-recycle-bin-charged"
+      },
+      "last_seen_record_id": "reczz28m1uuMQSYs",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-payment-and-billing.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-payment-and-billing"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-resource-planning",
+      "page": "faq-resource-planning",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Resource Planning": "faq-resource-planning",
+        "faq-resource-planning": "faq-resource-planning",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "What is a Compute Unit (CU)?": "what-is-a-compute-unit-cu",
+        "what-is-a-compute-unit-cu": "what-is-a-compute-unit-cu",
+        "What is a vCU? How does it get calculated?": "what-is-a-vcu-how-does-it-get-calculated",
+        "what-is-a-vcu-how-does-it-get-calculated": "what-is-a-vcu-how-does-it-get-calculated",
+        "How can I avoid expenses on unused clusters?": "how-can-i-avoid-expenses-on-unused-clusters",
+        "how-can-i-avoid-expenses-on-unused-clusters": "how-can-i-avoid-expenses-on-unused-clusters",
+        "How can I estimate the cost of using Zilliz Cloud?": "how-can-i-estimate-the-cost-of-using-zilliz-cloud",
+        "how-can-i-estimate-the-cost-of-using-zilliz-cloud": "how-can-i-estimate-the-cost-of-using-zilliz-cloud",
+        "Does Zilliz Cloud support deployment on Azure?": "does-zilliz-cloud-support-deployment-on-azure",
+        "does-zilliz-cloud-support-deployment-on-azure": "does-zilliz-cloud-support-deployment-on-azure",
+        "How can I request a new cloud region?": "how-can-i-request-a-new-cloud-region",
+        "how-can-i-request-a-new-cloud-region": "how-can-i-request-a-new-cloud-region",
+        "How can I know which plan I am on?": "how-can-i-know-which-plan-i-am-on",
+        "how-can-i-know-which-plan-i-am-on": "how-can-i-know-which-plan-i-am-on",
+        "How many query CUs do I need for a given collection?": "how-many-query-cus-do-i-need-for-a-given-collection",
+        "how-many-query-cus-do-i-need-for-a-given-collection": "how-many-query-cus-do-i-need-for-a-given-collection",
+        "Which type of cluster should I pick?": "which-type-of-cluster-should-i-pick",
+        "which-type-of-cluster-should-i-pick": "which-type-of-cluster-should-i-pick"
+      },
+      "last_seen_record_id": "reczz28m1uuMPmiP",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-resource-planning.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-resource-planning"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-resource-planning"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-security",
+      "page": "faq-security",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Security": "faq-security",
+        "faq-security": "faq-security",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "What is the certificate authority for Zilliz Cloud cluster endpoints?": "what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints",
+        "what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints": "what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints",
+        "What is the certificate validity period for my Zilliz Cloud cluster?": "what-is-the-certificate-validity-period-for-my-zilliz-cloud-cluster",
+        "what-is-the-certificate-validity-period-for-my-zilliz-cloud-cluster": "what-is-the-certificate-validity-period-for-my-zilliz-cloud-cluster",
+        "How can I check whether a certificate expires?": "how-can-i-check-whether-a-certificate-expires",
+        "how-can-i-check-whether-a-certificate-expires": "how-can-i-check-whether-a-certificate-expires",
+        "Which TLS versions are supported on Zilliz Cloud?": "which-tls-versions-are-supported-on-zilliz-cloud",
+        "which-tls-versions-are-supported-on-zilliz-cloud": "which-tls-versions-are-supported-on-zilliz-cloud",
+        "Does Zilliz Cloud support mTLS?": "does-zilliz-cloud-support-mtls",
+        "does-zilliz-cloud-support-mtls": "does-zilliz-cloud-support-mtls"
+      },
+      "last_seen_record_id": "reczz28m1uuMSZpv",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-security.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-security"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-security"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/faqs/faq-users-and-roles",
+      "page": "faq-users-and-roles",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "FAQ: Users & Roles": "faq-users-and-roles",
+        "faq-users-and-roles": "faq-users-and-roles",
+        "Contents": "contents",
+        "contents": "contents",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Can I leave my organization?": "can-i-leave-my-organization",
+        "can-i-leave-my-organization": "can-i-leave-my-organization",
+        "How can I edit my organization name?": "how-can-i-edit-my-organization-name",
+        "how-can-i-edit-my-organization-name": "how-can-i-edit-my-organization-name",
+        "How can I invite a colleague or teammate to collaborate?": "how-can-i-invite-a-colleague-or-teammate-to-collaborate",
+        "how-can-i-invite-a-colleague-or-teammate-to-collaborate": "how-can-i-invite-a-colleague-or-teammate-to-collaborate",
+        "Can I create a role with specific privileges or custom privilege groups?": "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups",
+        "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups": "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups"
+      },
+      "last_seen_record_id": "reczz28m1uuMS269",
+      "record": "generated/en/manifests/cloud-pages/guides/faq-users-and-roles.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/faqs/faq-users-and-roles"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/faqs/faq-users-and-roles"
         }
       ]
     },
@@ -2878,6 +3602,1267 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/get-started/register-with-zilliz-cloud"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/changelogs",
+      "page": "changelogs",
+      "feishu_doc_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
+      "feishu_aliases": [
+        "MUL3wkn7Yi3YoFkYk59csf8bnNc"
+      ],
+      "anchors": {
+        "2022": "2022",
+        "2023": "2023",
+        "2024": "2024",
+        "2025": "2025",
+        "2026": "2026",
+        "Changelogs": "changelogs",
+        "changelogs": "changelogs"
+      },
+      "last_seen_record_id": "recvocT4hmmLEt",
+      "record": "generated/en/manifests/cloud-pages/guides/changelogs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/changelogs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-008",
+      "page": "release-notes-008",
+      "feishu_doc_token": "Q9ZcwPZieiYoU4kwEuOcFjewneP",
+      "feishu_aliases": [
+        "Q9ZcwPZieiYoU4kwEuOcFjewneP"
+      ],
+      "anchors": {
+        "Release Notes (Nov 18, 2022)": "release-notes-nov-18-2022",
+        "release-notes-nov-18-2022": "release-notes-nov-18-2022"
+      },
+      "last_seen_record_id": "recvocTcHJjYUb",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-008.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-008"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-009",
+      "page": "release-notes-009",
+      "feishu_doc_token": "QZXVwFVH3i1p08kal8vcAmmxnie",
+      "feishu_aliases": [
+        "QZXVwFVH3i1p08kal8vcAmmxnie"
+      ],
+      "anchors": {
+        "Release Notes (Dec 5, 2022)": "release-notes-dec-5-2022",
+        "release-notes-dec-5-2022": "release-notes-dec-5-2022"
+      },
+      "last_seen_record_id": "recvocTcHJkvD4",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-009.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-009"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-010",
+      "page": "release-notes-010",
+      "feishu_doc_token": "UIaAwGay9iJHhlkxx8VcxfZ3nvb",
+      "feishu_aliases": [
+        "UIaAwGay9iJHhlkxx8VcxfZ3nvb"
+      ],
+      "anchors": {
+        "Release Notes (Jan 10, 2023)": "release-notes-jan-10-2023",
+        "release-notes-jan-10-2023": "release-notes-jan-10-2023"
+      },
+      "last_seen_record_id": "recvocTcHJu4S4",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-010.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-010"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-011",
+      "page": "release-notes-011",
+      "feishu_doc_token": "E76ywex6GiUKUKkgbFAc95Q0nxe",
+      "feishu_aliases": [
+        "E76ywex6GiUKUKkgbFAc95Q0nxe"
+      ],
+      "anchors": {
+        "Release Notes (Feb 13, 2023)": "release-notes-feb-13-2023",
+        "release-notes-feb-13-2023": "release-notes-feb-13-2023"
+      },
+      "last_seen_record_id": "recvocTcHJxe5L",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-011.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-011"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-100",
+      "page": "release-notes-100",
+      "feishu_doc_token": "XmUYwRgNDitesQkl9QDc3IslnOh",
+      "feishu_aliases": [
+        "XmUYwRgNDitesQkl9QDc3IslnOh"
+      ],
+      "anchors": {
+        "Release Notes (March 6, 2023)": "release-notes-march-6-2023",
+        "release-notes-march-6-2023": "release-notes-march-6-2023"
+      },
+      "last_seen_record_id": "recvocTcHJ3GCC",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-100.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-100"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-110",
+      "page": "release-notes-110",
+      "feishu_doc_token": "ZvSOwB7zkir7PjkzrOPciC5WnTe",
+      "feishu_aliases": [
+        "ZvSOwB7zkir7PjkzrOPciC5WnTe"
+      ],
+      "anchors": {
+        "Release Notes (April 6, 2023)": "release-notes-april-6-2023",
+        "release-notes-april-6-2023": "release-notes-april-6-2023"
+      },
+      "last_seen_record_id": "recvocTcHJFhH2",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-110.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-110"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-200",
+      "page": "release-notes-200",
+      "feishu_doc_token": "BcXMwUYQ3iD7mEkWKFhcU5PUnB5",
+      "feishu_aliases": [
+        "BcXMwUYQ3iD7mEkWKFhcU5PUnB5"
+      ],
+      "anchors": {
+        "Release Notes (June 11, 2023)": "release-notes-june-11-2023",
+        "release-notes-june-11-2023": "release-notes-june-11-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Zilliz Cloud Serverless Serving Cluster Service Launch": "zilliz-cloud-serverless-serving-cluster-service-launch",
+        "zilliz-cloud-serverless-serving-cluster-service-launch": "zilliz-cloud-serverless-serving-cluster-service-launch",
+        "Zilliz Cloud's Plan Tiers: Starter, Standard, Enterprise, and Self-hosted": "zilliz-clouds-plan-tiers-starter-standard-enterprise-and-self-hosted",
+        "zilliz-clouds-plan-tiers-starter-standard-enterprise-and-self-hosted": "zilliz-clouds-plan-tiers-starter-standard-enterprise-and-self-hosted",
+        "Organization, Collaboration, and RBAC": "organization-collaboration-and-rbac",
+        "organization-collaboration-and-rbac": "organization-collaboration-and-rbac",
+        "Partition Key": "partition-key",
+        "partition-key": "partition-key",
+        "Dynamic Schema": "dynamic-schema",
+        "dynamic-schema": "dynamic-schema",
+        "JSON Type Support": "json-type-support",
+        "json-type-support": "json-type-support"
+      },
+      "last_seen_record_id": "recvocTcHJELBe",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-200.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-200"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-210",
+      "page": "release-notes-210",
+      "feishu_doc_token": "Ti5uwysf0iZhuyk4xvjcFmsSnhG",
+      "feishu_aliases": [
+        "Ti5uwysf0iZhuyk4xvjcFmsSnhG"
+      ],
+      "anchors": {
+        "Release Notes (Aug 16, 2023)": "release-notes-aug-16-2023",
+        "release-notes-aug-16-2023": "release-notes-aug-16-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Expanded Regional Support": "expanded-regional-support",
+        "expanded-regional-support": "expanded-regional-support",
+        "Enhanced Usability Features": "enhanced-usability-features",
+        "enhanced-usability-features": "enhanced-usability-features",
+        "RESTful API Enhancements": "restful-api-enhancements",
+        "restful-api-enhancements": "restful-api-enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJrInj",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-210.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-210"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2100",
+      "page": "release-notes-2100",
+      "feishu_doc_token": "PJ4hwwD1DiVnv0kWPZBceLrdnSf",
+      "feishu_aliases": [
+        "PJ4hwwD1DiVnv0kWPZBceLrdnSf"
+      ],
+      "anchors": {
+        "Release Notes (Sept 4, 2024)": "release-notes-sept-4-2024",
+        "release-notes-sept-4-2024": "release-notes-sept-4-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Serverless GA": "serverless-ga",
+        "serverless-ga": "serverless-ga",
+        "Milvus 2.4.x New Features GA on Zilliz Cloud": "milvus-24x-new-features-ga-on-zilliz-cloud",
+        "milvus-24x-new-features-ga-on-zilliz-cloud": "milvus-24x-new-features-ga-on-zilliz-cloud",
+        "Sparse Vector": "sparse-vector",
+        "sparse-vector": "sparse-vector",
+        "Multi-vector & Hybrid Search": "multi-vector-and-hybrid-search",
+        "multi-vector-and-hybrid-search": "multi-vector-and-hybrid-search",
+        "Improved Metadata Filtering and Substring Matching": "improved-metadata-filtering-and-substring-matching",
+        "improved-metadata-filtering-and-substring-matching": "improved-metadata-filtering-and-substring-matching",
+        "Grouping Search": "grouping-search",
+        "grouping-search": "grouping-search",
+        "Float16 and BFloat- Vector DataType": "float16-and-bfloat-vector-datatype",
+        "float16-and-bfloat-vector-datatype": "float16-and-bfloat-vector-datatype",
+        "Multi-replica": "multi-replica",
+        "multi-replica": "multi-replica",
+        "Migration Service": "migration-service",
+        "migration-service": "migration-service",
+        "Backup/Restore/Migration/Jobs RESTful API": "backuprestoremigrationjobs-restful-api",
+        "backuprestoremigrationjobs-restful-api": "backuprestoremigrationjobs-restful-api",
+        "Other Enhancements": "other-enhancements",
+        "other-enhancements": "other-enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJrYbZ",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2100.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2100"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2102",
+      "page": "release-notes-2102",
+      "feishu_doc_token": "PyrrwqrGbirtGTkh4oacaov7nHh",
+      "feishu_aliases": [
+        "PyrrwqrGbirtGTkh4oacaov7nHh"
+      ],
+      "anchors": {
+        "Release Notes (Oct 14, 2024)": "release-notes-oct-14-2024",
+        "release-notes-oct-14-2024": "release-notes-oct-14-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Notebook Gallery": "notebook-gallery",
+        "notebook-gallery": "notebook-gallery",
+        "Improved Capacity of Performance-optimized CU": "improved-capacity-of-performance-optimized-cu",
+        "improved-capacity-of-performance-optimized-cu": "improved-capacity-of-performance-optimized-cu",
+        "Multi-replica Generally Available": "multi-replica-generally-available",
+        "multi-replica-generally-available": "multi-replica-generally-available",
+        "New Region Available: AWS Tokyo": "new-region-available-aws-tokyo",
+        "new-region-available-aws-tokyo": "new-region-available-aws-tokyo",
+        "Prometheus Integration Support": "prometheus-integration-support",
+        "prometheus-integration-support": "prometheus-integration-support",
+        "Authentication and Login System Refactoring with Auth0": "authentication-and-login-system-refactoring-with-auth0",
+        "authentication-and-login-system-refactoring-with-auth0": "authentication-and-login-system-refactoring-with-auth0",
+        "AWS Marketplace Free Trial": "aws-marketplace-free-trial",
+        "aws-marketplace-free-trial": "aws-marketplace-free-trial"
+      },
+      "last_seen_record_id": "recvocTcHJ5o3v",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2102.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2102"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2110",
+      "page": "release-notes-2110",
+      "feishu_doc_token": "HwWfwN9SViqU0Ukcv68cufBAnBe",
+      "feishu_aliases": [
+        "HwWfwN9SViqU0Ukcv68cufBAnBe"
+      ],
+      "anchors": {
+        "Release Notes (Nov 6, 2024)": "release-notes-nov-6-2024",
+        "release-notes-nov-6-2024": "release-notes-nov-6-2024",
+        "Milvus compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "A Brand-new Web Console User Interface": "a-brand-new-web-console-user-interface",
+        "a-brand-new-web-console-user-interface": "a-brand-new-web-console-user-interface",
+        "Enhanced Data Migration with Expanded Source Support": "enhanced-data-migration-with-expanded-source-support",
+        "enhanced-data-migration-with-expanded-source-support": "enhanced-data-migration-with-expanded-source-support",
+        "Improved Payment Process and Redesigned Invoice Page": "improved-payment-process-and-redesigned-invoice-page",
+        "improved-payment-process-and-redesigned-invoice-page": "improved-payment-process-and-redesigned-invoice-page",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJJFev",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2110.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2110"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2120",
+      "page": "release-notes-2120",
+      "feishu_doc_token": "OJVrwOiE4i3fFjk2J3NcneLznfh",
+      "feishu_aliases": [
+        "OJVrwOiE4i3fFjk2J3NcneLznfh"
+      ],
+      "anchors": {
+        "Release Notes (Dec 26, 2024)": "release-notes-dec-26-2024",
+        "release-notes-dec-26-2024": "release-notes-dec-26-2024",
+        "Milvus compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "BYOC - A Brand New Solution for Data Security and Permission Control": "byoc-a-brand-new-solution-for-data-security-and-permission-control",
+        "byoc-a-brand-new-solution-for-data-security-and-permission-control": "byoc-a-brand-new-solution-for-data-security-and-permission-control",
+        "New Region Available: GCP us-central1 (lowa)": "new-region-available-gcp-us-central1-lowa",
+        "new-region-available-gcp-us-central1-lowa": "new-region-available-gcp-us-central1-lowa",
+        "Support for Database Layer": "support-for-database-layer",
+        "support-for-database-layer": "support-for-database-layer",
+        "mmap Support for Expanded Data Capacity": "mmap-support-for-expanded-data-capacity",
+        "mmap-support-for-expanded-data-capacity": "mmap-support-for-expanded-data-capacity",
+        "Collection Level RBAC Support": "collection-level-rbac-support",
+        "collection-level-rbac-support": "collection-level-rbac-support",
+        "High Recall Search": "high-recall-search",
+        "high-recall-search": "high-recall-search",
+        "Recall Rate Estimation": "recall-rate-estimation",
+        "recall-rate-estimation": "recall-rate-estimation"
+      },
+      "last_seen_record_id": "recvocTcHJr8vo",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2120.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2120"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2130",
+      "page": "release-notes-2130",
+      "feishu_doc_token": "LRRVwYzxKioMiMk7cf6czQuhn7d",
+      "feishu_aliases": [
+        "LRRVwYzxKioMiMk7cf6czQuhn7d"
+      ],
+      "anchors": {
+        "Release Notes (Jan 27, 2025)": "release-notes-jan-27-2025",
+        "release-notes-jan-27-2025": "release-notes-jan-27-2025",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Zilliz Cloud Now Supports Milvus 2.5 in Public Preview, Introducing Full-Text Search": "zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search",
+        "zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search": "zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search",
+        "BYOC - Enhanced Security and Simplified Deployment": "byoc-enhanced-security-and-simplified-deployment",
+        "byoc-enhanced-security-and-simplified-deployment": "byoc-enhanced-security-and-simplified-deployment",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJo7QZ",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2130.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2130"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2140",
+      "page": "release-notes-2140",
+      "feishu_doc_token": "FSUqwEEIii9k2sklkcLcIFJJnbf",
+      "feishu_aliases": [
+        "FSUqwEEIii9k2sklkcLcIFJJnbf"
+      ],
+      "anchors": {
+        "Release Notes (March 27, 2025)": "release-notes-march-27-2025",
+        "release-notes-march-27-2025": "release-notes-march-27-2025",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "BYOC-I: A New Deployment Option That Provides Complete Data Sovereignty with Enhanced Project Management Capabilities": "byoc-i-a-new-deployment-option-that-provides-complete-data-sovereignty-with-enhanced-project-management-capabilities",
+        "byoc-i-a-new-deployment-option-that-provides-complete-data-sovereignty-with-enhanced-project-management-capabilities": "byoc-i-a-new-deployment-option-that-provides-complete-data-sovereignty-with-enhanced-project-management-capabilities",
+        "Data Plane Audit Logs: Protect Your Data Operations with Comprehensive Action Logs for Auditing": "data-plane-audit-logs-protect-your-data-operations-with-comprehensive-action-logs-for-auditing",
+        "data-plane-audit-logs-protect-your-data-operations-with-comprehensive-action-logs-for-auditing": "data-plane-audit-logs-protect-your-data-operations-with-comprehensive-action-logs-for-auditing",
+        "Other Enhancements": "other-enhancements",
+        "other-enhancements": "other-enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJzH5P",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2140.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2140"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2150",
+      "page": "release-notes-2150",
+      "feishu_doc_token": "JPNiwF6rPiNe0pkx460cr321nTc",
+      "feishu_aliases": [
+        "JPNiwF6rPiNe0pkx460cr321nTc"
+      ],
+      "anchors": {
+        "Release Notes (April 24, 2025)": "release-notes-april-24-2025",
+        "release-notes-april-24-2025": "release-notes-april-24-2025",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "BYOC Enhanced with Instance Settings and AWS PrivateLink Support": "byoc-enhanced-with-instance-settings-and-aws-privatelink-support",
+        "byoc-enhanced-with-instance-settings-and-aws-privatelink-support": "byoc-enhanced-with-instance-settings-and-aws-privatelink-support",
+        "Fine-granular filtering within a JSON field": "fine-granular-filtering-within-a-json-field",
+        "fine-granular-filtering-within-a-json-field": "fine-granular-filtering-within-a-json-field",
+        "Other Enhancements": "other-enhancements",
+        "other-enhancements": "other-enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJUu0F",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2150.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2150"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2170",
+      "page": "release-notes-2170",
+      "feishu_doc_token": "DF8HwUTD6iScNQkVzs8cZTr8n8b",
+      "feishu_aliases": [
+        "DF8HwUTD6iScNQkVzs8cZTr8n8b"
+      ],
+      "anchors": {
+        "Release Notes (June 9, 2025)": "release-notes-june-9-2025",
+        "release-notes-june-9-2025": "release-notes-june-9-2025",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Refined user interface and best practice docs, improving the migration experience": "refined-user-interface-and-best-practice-docs-improving-the-migration-experience",
+        "refined-user-interface-and-best-practice-docs-improving-the-migration-experience": "refined-user-interface-and-best-practice-docs-improving-the-migration-experience",
+        "Policy-based alerts for granular and flexible monitoring": "policy-based-alerts-for-granular-and-flexible-monitoring",
+        "policy-based-alerts-for-granular-and-flexible-monitoring": "policy-based-alerts-for-granular-and-flexible-monitoring",
+        "UI support for mmap settings": "ui-support-for-mmap-settings",
+        "ui-support-for-mmap-settings": "ui-support-for-mmap-settings",
+        "BYOC now available on GCP": "byoc-now-available-on-gcp",
+        "byoc-now-available-on-gcp": "byoc-now-available-on-gcp",
+        "Well-designed AI assistance connects you directly to Zilliz supports": "well-designed-ai-assistance-connects-you-directly-to-zilliz-supports",
+        "well-designed-ai-assistance-connects-you-directly-to-zilliz-supports": "well-designed-ai-assistance-connects-you-directly-to-zilliz-supports",
+        "Other Improvements": "other-improvements",
+        "other-improvements": "other-improvements"
+      },
+      "last_seen_record_id": "recvocTcHJjTTV",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2170.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2170"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2180",
+      "page": "release-notes-2180",
+      "feishu_doc_token": "WBONwyqFAi02DTkCG41c93wCn6e",
+      "feishu_aliases": [
+        "WBONwyqFAi02DTkCG41c93wCn6e"
+      ],
+      "anchors": {
+        "Release Notes (July 15, 2025)": "release-notes-july-15-2025",
+        "release-notes-july-15-2025": "release-notes-july-15-2025",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Schema Evolution via Merge Data API | PRIVATE": "schema-evolution-via-merge-data-api",
+        "schema-evolution-via-merge-data-api": "schema-evolution-via-merge-data-api",
+        "Introducing Stage: The Data Layer of Zilliz Cloud | PRIVATE": "introducing-stage-the-data-layer-of-zilliz-cloud",
+        "introducing-stage-the-data-layer-of-zilliz-cloud": "introducing-stage-the-data-layer-of-zilliz-cloud",
+        "Scheduled Cluster Scaling Now Available": "scheduled-cluster-scaling-now-available",
+        "scheduled-cluster-scaling-now-available": "scheduled-cluster-scaling-now-available",
+        "Partial Restore from Cluster-level Backups with Cross-Database Selection": "partial-restore-from-cluster-level-backups-with-cross-database-selection",
+        "partial-restore-from-cluster-level-backups-with-cross-database-selection": "partial-restore-from-cluster-level-backups-with-cross-database-selection",
+        "Create JSON Path Indexes on Zilliz Cloud Console": "create-json-path-indexes-on-zilliz-cloud-console",
+        "create-json-path-indexes-on-zilliz-cloud-console": "create-json-path-indexes-on-zilliz-cloud-console",
+        "BYOC Project Instance Quota Settings Now Available": "byoc-project-instance-quota-settings-now-available",
+        "byoc-project-instance-quota-settings-now-available": "byoc-project-instance-quota-settings-now-available",
+        "Other Enhancements": "other-enhancements",
+        "other-enhancements": "other-enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJ7sJb",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2180.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2180"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-220",
+      "page": "release-notes-220",
+      "feishu_doc_token": "GqyhwKVspiYRwDk8OaucNfgJnhd",
+      "feishu_aliases": [
+        "GqyhwKVspiYRwDk8OaucNfgJnhd"
+      ],
+      "anchors": {
+        "Release Notes (Sept 13, 2023)": "release-notes-sept-13-2023",
+        "release-notes-sept-13-2023": "release-notes-sept-13-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Overview": "overview",
+        "overview": "overview",
+        "Data Migration Across Zilliz Cloud Clusters": "data-migration-across-zilliz-cloud-clusters",
+        "data-migration-across-zilliz-cloud-clusters": "data-migration-across-zilliz-cloud-clusters",
+        "Easy Migration from ElasticSearch to Zilliz Cloud": "easy-migration-from-elasticsearch-to-zilliz-cloud",
+        "easy-migration-from-elasticsearch-to-zilliz-cloud": "easy-migration-from-elasticsearch-to-zilliz-cloud",
+        "New Ticket System Go-Live": "new-ticket-system-go-live",
+        "new-ticket-system-go-live": "new-ticket-system-go-live",
+        "Enhanced Data Import Capabilities": "enhanced-data-import-capabilities",
+        "enhanced-data-import-capabilities": "enhanced-data-import-capabilities"
+      },
+      "last_seen_record_id": "recvocTcHJ1YWl",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-220.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-220"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-221",
+      "page": "release-notes-221",
+      "feishu_doc_token": "YtxBwrPfBiuFDdk10GVcYY1DnGg",
+      "feishu_aliases": [
+        "YtxBwrPfBiuFDdk10GVcYY1DnGg"
+      ],
+      "anchors": {
+        "Release Notes (Sept 27, 2023)": "release-notes-sept-27-2023",
+        "release-notes-sept-27-2023": "release-notes-sept-27-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Cluster Enhancements - Increased Flexibility with a New CU Size Option": "cluster-enhancements-increased-flexibility-with-a-new-cu-size-option",
+        "cluster-enhancements-increased-flexibility-with-a-new-cu-size-option": "cluster-enhancements-increased-flexibility-with-a-new-cu-size-option",
+        "Support for Advance Pay": "support-for-advance-pay",
+        "support-for-advance-pay": "support-for-advance-pay",
+        "More AWS Regions": "more-aws-regions",
+        "more-aws-regions": "more-aws-regions",
+        "Other highlights": "other-highlights",
+        "other-highlights": "other-highlights"
+      },
+      "last_seen_record_id": "recvocTcHJVZLz",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-221.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-221"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-230",
+      "page": "release-notes-230",
+      "feishu_doc_token": "MocQwCCItiHYEbkkJtOcROPTnod",
+      "feishu_aliases": [
+        "MocQwCCItiHYEbkkJtOcROPTnod"
+      ],
+      "anchors": {
+        "Release Notes (Oct 17, 2023)": "release-notes-oct-17-2023",
+        "release-notes-oct-17-2023": "release-notes-oct-17-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "New AWS Region: Frankfurt (aws-eu-central-1) - Now Live": "new-aws-region-frankfurt-aws-eu-central-1-now-live",
+        "new-aws-region-frankfurt-aws-eu-central-1-now-live": "new-aws-region-frankfurt-aws-eu-central-1-now-live",
+        "Innovative Beta Features": "innovative-beta-features",
+        "innovative-beta-features": "innovative-beta-features",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJfKd4",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-230.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-230"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-240",
+      "page": "release-notes-240",
+      "feishu_doc_token": "A5lpwIZcZiTLqakdt6rcCmPcnEe",
+      "feishu_aliases": [
+        "A5lpwIZcZiTLqakdt6rcCmPcnEe"
+      ],
+      "anchors": {
+        "Release Notes (Dec 11, 2023)": "release-notes-dec-11-2023",
+        "release-notes-dec-11-2023": "release-notes-dec-11-2023",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Zilliz Cloud on Azure": "zilliz-cloud-on-azure",
+        "zilliz-cloud-on-azure": "zilliz-cloud-on-azure",
+        "Pipelines": "pipelines",
+        "pipelines": "pipelines",
+        "RBAC and Credential Management in Your Clusters": "rbac-and-credential-management-in-your-clusters",
+        "rbac-and-credential-management-in-your-clusters": "rbac-and-credential-management-in-your-clusters",
+        "New Cluster Manipulation API Endpoints": "new-cluster-manipulation-api-endpoints",
+        "new-cluster-manipulation-api-endpoints": "new-cluster-manipulation-api-endpoints",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJrLVf",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-240.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-240"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-250",
+      "page": "release-notes-250",
+      "feishu_doc_token": "VbjiwU5RYi4bWdkC48Jceltnnpd",
+      "feishu_aliases": [
+        "VbjiwU5RYi4bWdkC48Jceltnnpd"
+      ],
+      "anchors": {
+        "Release Notes (Jan 18, 2024)": "release-notes-jan-18-2024",
+        "release-notes-jan-18-2024": "release-notes-jan-18-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Data Import": "data-import",
+        "data-import": "data-import",
+        "API Key": "api-key",
+        "api-key": "api-key",
+        "Metrics & Alert": "metrics-and-alert",
+        "metrics-and-alert": "metrics-and-alert",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJwbYh",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-250.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-250"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2508",
+      "page": "release-notes-2508",
+      "feishu_doc_token": "JNWZwEqkwiDmeSkVPBlc4hnanEe",
+      "feishu_aliases": [
+        "JNWZwEqkwiDmeSkVPBlc4hnanEe"
+      ],
+      "anchors": {
+        "August 2025 Release Notes": "august-2025-release-notes",
+        "august-2025-release-notes": "august-2025-release-notes",
+        "Autoscaling Upgrade": "autoscaling-upgrade",
+        "autoscaling-upgrade": "autoscaling-upgrade",
+        "Audit Log GA": "audit-log-ga",
+        "audit-log-ga": "audit-log-ga",
+        "Improved SSO Experience": "improved-sso-experience",
+        "improved-sso-experience": "improved-sso-experience",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements",
+        "Support AWS Sydney Region": "support-aws-sydney-region",
+        "support-aws-sydney-region": "support-aws-sydney-region"
+      },
+      "last_seen_record_id": "recvocTcHJKW8p",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2508.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2508"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2510",
+      "page": "release-notes-2510",
+      "feishu_doc_token": "PmaowiSUaiTa8ckPMYJcqdRYnQg",
+      "feishu_aliases": [
+        "PmaowiSUaiTa8ckPMYJcqdRYnQg"
+      ],
+      "anchors": {
+        "October 2025 Release Notes": "october-2025-release-notes",
+        "october-2025-release-notes": "october-2025-release-notes",
+        "Milvus v2.6.x Public Preview": "milvus-v26x-public-preview",
+        "milvus-v26x-public-preview": "milvus-v26x-public-preview",
+        "Tiered Storage Upgrade": "tiered-storage-upgrade",
+        "tiered-storage-upgrade": "tiered-storage-upgrade",
+        "Cross-Region Backup": "cross-region-backup",
+        "cross-region-backup": "cross-region-backup",
+        "Index Build Level": "index-build-level",
+        "index-build-level": "index-build-level",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements",
+        "Deprecation notice": "deprecation-notice",
+        "deprecation-notice": "deprecation-notice",
+        "Support Azure North Europe (Ireland)": "support-azure-north-europe-ireland",
+        "support-azure-north-europe-ireland": "support-azure-north-europe-ireland"
+      },
+      "last_seen_record_id": "recvocTcHJPV3v",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2510.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2510"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2511",
+      "page": "release-notes-2511",
+      "feishu_doc_token": "CK0ewQWC2iz6lakP0kscqogbnGh",
+      "feishu_aliases": [
+        "CK0ewQWC2iz6lakP0kscqogbnGh"
+      ],
+      "anchors": {
+        "November 2025 Release Notes": "november-2025-release-notes",
+        "november-2025-release-notes": "november-2025-release-notes",
+        "Business Critical Plan Availability": "business-critical-plan-availability",
+        "business-critical-plan-availability": "business-critical-plan-availability",
+        "Milvus v2.6.x New Features": "milvus-v26x-new-features",
+        "milvus-v26x-new-features": "milvus-v26x-new-features",
+        "Plan moved to the project level": "plan-moved-to-the-project-level",
+        "plan-moved-to-the-project-level": "plan-moved-to-the-project-level",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJjU91",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2511.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2511"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2512",
+      "page": "release-notes-2512",
+      "feishu_doc_token": "LX0RwtoEEihhNukmt1DcSQGfnjb",
+      "feishu_aliases": [
+        "LX0RwtoEEihhNukmt1DcSQGfnjb"
+      ],
+      "anchors": {
+        "December 2025 Release Notes": "december-2025-release-notes",
+        "december-2025-release-notes": "december-2025-release-notes",
+        "Milvus v2.6 GA": "milvus-v26-ga",
+        "milvus-v26-ga": "milvus-v26-ga",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements",
+        "Volume GA (formerly Stage)": "volume-ga-formerly-stage",
+        "volume-ga-formerly-stage": "volume-ga-formerly-stage",
+        "Organization-Level IP Access Allowlist": "organization-level-ip-access-allowlist",
+        "organization-level-ip-access-allowlist": "organization-level-ip-access-allowlist",
+        "MFA Security Upgrade:": "mfa-security-upgrade",
+        "mfa-security-upgrade": "mfa-security-upgrade"
+      },
+      "last_seen_record_id": "recvocTcHJAJ1i",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2512.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2512"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-260",
+      "page": "release-notes-260",
+      "feishu_doc_token": "NmolwVTkCiQ2yZkXsJhcftyTnhc",
+      "feishu_aliases": [
+        "NmolwVTkCiQ2yZkXsJhcftyTnhc"
+      ],
+      "anchors": {
+        "Release Notes (March 13, 2024)": "release-notes-march-13-2024",
+        "release-notes-march-13-2024": "release-notes-march-13-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "More Embedding Models": "more-embedding-models",
+        "more-embedding-models": "more-embedding-models",
+        "Collection Playground": "collection-playground",
+        "collection-playground": "collection-playground"
+      },
+      "last_seen_record_id": "recvocTcHJw6lY",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-260.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-260"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2601",
+      "page": "release-notes-2601",
+      "feishu_doc_token": "ZBEiwpvlbijhYDkmnNScc7zyn5d",
+      "feishu_aliases": [
+        "ZBEiwpvlbijhYDkmnNScc7zyn5d"
+      ],
+      "anchors": {
+        "January 2026 Release Notes": "january-2026-release-notes",
+        "january-2026-release-notes": "january-2026-release-notes",
+        "Another Milvus v2.6.x new feature": "another-milvus-v26x-new-feature",
+        "another-milvus-v26x-new-feature": "another-milvus-v26x-new-feature",
+        "CMEK": "cmek",
+        "cmek": "cmek",
+        "BYOC now available on Azure": "byoc-now-available-on-azure",
+        "byoc-now-available-on-azure": "byoc-now-available-on-azure",
+        "Milvus v2.6.x new features": "milvus-v26x-new-features",
+        "milvus-v26x-new-features": "milvus-v26x-new-features",
+        "Function and Model Inference": "function-and-model-inference",
+        "function-and-model-inference": "function-and-model-inference",
+        "Dynamic Replica Autoscaling": "dynamic-replica-autoscaling",
+        "dynamic-replica-autoscaling": "dynamic-replica-autoscaling",
+        "Advanced Scheduled Scaling with Cron": "advanced-scheduled-scaling-with-cron",
+        "advanced-scheduled-scaling-with-cron": "advanced-scheduled-scaling-with-cron",
+        "Global Cluster": "global-cluster",
+        "global-cluster": "global-cluster",
+        "BYOC - Full Autoscaling Suite aligns with SaaS": "byoc-full-autoscaling-suite-aligns-with-saas",
+        "byoc-full-autoscaling-suite-aligns-with-saas": "byoc-full-autoscaling-suite-aligns-with-saas",
+        "BYOC - Support & Troubleshooting Access Control": "byoc-support-and-troubleshooting-access-control",
+        "byoc-support-and-troubleshooting-access-control": "byoc-support-and-troubleshooting-access-control",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJfRfu",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2601.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2601"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2602",
+      "page": "release-notes-2602",
+      "feishu_doc_token": "KtAgwMSa6iEoFkkEqzAcEJgRnjc",
+      "feishu_aliases": [
+        "KtAgwMSa6iEoFkkEqzAcEJgRnjc"
+      ],
+      "anchors": {
+        "February 2026 Release Notes": "february-2026-release-notes",
+        "february-2026-release-notes": "february-2026-release-notes",
+        "SSO enforcement": "sso-enforcement",
+        "sso-enforcement": "sso-enforcement",
+        "Cluster access control": "cluster-access-control",
+        "cluster-access-control": "cluster-access-control",
+        "New Region: 🇮🇪 AWS Ireland": "new-region-aws-ireland",
+        "new-region-aws-ireland": "new-region-aws-ireland"
+      },
+      "last_seen_record_id": "recvocTcHJpHYE",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2602"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2604",
+      "page": "release-notes-2604",
+      "feishu_doc_token": "N2XtwwchPi79M7kW1UjcnjC4nzc",
+      "feishu_aliases": [
+        "N2XtwwchPi79M7kW1UjcnjC4nzc"
+      ],
+      "anchors": {
+        "April 2026 Release Notes": "april-2026-release-notes",
+        "april-2026-release-notes": "april-2026-release-notes",
+        "Global Cluster": "global-cluster",
+        "global-cluster": "global-cluster",
+        "Collection-Level Metrics": "collection-level-metrics",
+        "collection-level-metrics": "collection-level-metrics",
+        "Access Logs | PUBLIC": "access-logs",
+        "access-logs": "access-logs",
+        "Maintenance Window": "maintenance-window",
+        "maintenance-window": "maintenance-window",
+        "Cluster Admin Role": "cluster-admin-role",
+        "cluster-admin-role": "cluster-admin-role",
+        "Zilliz Cloud BYOC supports Tiered-Storage Cluster": "zilliz-cloud-byoc-supports-tiered-storage-cluster",
+        "zilliz-cloud-byoc-supports-tiered-storage-cluster": "zilliz-cloud-byoc-supports-tiered-storage-cluster",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJRgBL",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2604"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2605",
+      "page": "release-notes-2605",
+      "feishu_doc_token": "NRF1wGr3AiWWC1kVfWucZD6Xneb",
+      "feishu_aliases": [
+        "NRF1wGr3AiWWC1kVfWucZD6Xneb"
+      ],
+      "anchors": {
+        "May 2026 Release Notes": "may-2026-release-notes",
+        "may-2026-release-notes": "may-2026-release-notes",
+        "[BYOC] Multi-Dataplane Support": "byoc-multi-dataplane-support",
+        "byoc-multi-dataplane-support": "byoc-multi-dataplane-support",
+        "Lake-Search Public Preview": "lake-search-public-preview",
+        "lake-search-public-preview": "lake-search-public-preview",
+        "Milvus 3.0 Public Preview": "milvus-30-public-preview",
+        "milvus-30-public-preview": "milvus-30-public-preview",
+        "External Volumes": "external-volumes",
+        "external-volumes": "external-volumes",
+        "Large TopK": "large-topk",
+        "large-topk": "large-topk",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJn8yH",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2605"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2606",
+      "page": "release-notes-2606",
+      "feishu_doc_token": "OZtawoDUci0CKokf9RlchvInnMf",
+      "feishu_aliases": [
+        "OZtawoDUci0CKokf9RlchvInnMf"
+      ],
+      "anchors": {
+        "June 2026 Release Notes": "june-2026-release-notes",
+        "june-2026-release-notes": "june-2026-release-notes",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements",
+        "enhancements-1": "enhancements-1",
+        "Nullable Vector": "nullable-vector",
+        "nullable-vector": "nullable-vector",
+        "enhancements-2": "enhancements-2"
+      },
+      "last_seen_record_id": "recvocTcHJzib3",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2606.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2606"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2607",
+      "page": "release-notes-2607",
+      "feishu_doc_token": "CUuywySLVil4MKkmYZecUl9snLg",
+      "feishu_aliases": [
+        "CUuywySLVil4MKkmYZecUl9snLg"
+      ],
+      "anchors": {
+        "July 2026 Release Notes": "july-2026-release-notes",
+        "july-2026-release-notes": "july-2026-release-notes",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements",
+        "BYOC supports storage integrations and external volumes": "byoc-supports-storage-integrations-and-external-volumes",
+        "byoc-supports-storage-integrations-and-external-volumes": "byoc-supports-storage-integrations-and-external-volumes",
+        "BYOC supports API Key for Cluster Access": "byoc-supports-api-key-for-cluster-access",
+        "byoc-supports-api-key-for-cluster-access": "byoc-supports-api-key-for-cluster-access",
+        "Collection-level metrics for Lake-Search": "collection-level-metrics-for-lake-search",
+        "collection-level-metrics-for-lake-search": "collection-level-metrics-for-lake-search",
+        "Storage and storage-request billing for Lake-Search databases and paid volumes": "storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes",
+        "storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes": "storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes",
+        "Manage storage integrations through RESTful APIs": "manage-storage-integrations-through-restful-apis",
+        "manage-storage-integrations-through-restful-apis": "manage-storage-integrations-through-restful-apis",
+        "Add descriptions to users and roles": "add-descriptions-to-users-and-roles",
+        "add-descriptions-to-users-and-roles": "add-descriptions-to-users-and-roles",
+        "enhancements-1": "enhancements-1",
+        "BYOC-I now available on GCP": "byoc-i-now-available-on-gcp",
+        "byoc-i-now-available-on-gcp": "byoc-i-now-available-on-gcp",
+        "enhancements-2": "enhancements-2"
+      },
+      "last_seen_record_id": "recvoElQfmE1Z8",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2607.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2607"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2609",
+      "page": "release-notes-2609",
+      "feishu_doc_token": "O1kHwD3jsioeD1km983cCRx7ndh",
+      "feishu_aliases": [
+        "O1kHwD3jsioeD1km983cCRx7ndh"
+      ],
+      "anchors": {
+        "September 2026 Release Notes": "september-2026-release-notes",
+        "september-2026-release-notes": "september-2026-release-notes",
+        "Enhanced access control with custom roles and SCIM provisioning": "enhanced-access-control-with-custom-roles-and-scim-provisioning",
+        "enhanced-access-control-with-custom-roles-and-scim-provisioning": "enhanced-access-control-with-custom-roles-and-scim-provisioning",
+        "Slow logs for Dedicated clusters": "slow-logs-for-dedicated-clusters",
+        "slow-logs-for-dedicated-clusters": "slow-logs-for-dedicated-clusters",
+        "Replicas and autoscaling at cluster creation": "replicas-and-autoscaling-at-cluster-creation",
+        "replicas-and-autoscaling-at-cluster-creation": "replicas-and-autoscaling-at-cluster-creation",
+        "Region-aware project navigation": "region-aware-project-navigation",
+        "region-aware-project-navigation": "region-aware-project-navigation",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvu9l6Byga4h",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2609.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2609"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2610",
+      "page": "release-notes-2610",
+      "feishu_doc_token": "A4jhweVMMigHOpkwDlLcKo0SnFe",
+      "feishu_aliases": [
+        "A4jhweVMMigHOpkwDlLcKo0SnFe"
+      ],
+      "anchors": {
+        "October 2026 Release Notes": "october-2026-release-notes",
+        "october-2026-release-notes": "october-2026-release-notes",
+        "Milvus v3.0.x Public Preview": "milvus-v30x-public-preview",
+        "milvus-v30x-public-preview": "milvus-v30x-public-preview",
+        "Zero Downtime Migration | ON REQUEST": "zero-downtime-migration",
+        "zero-downtime-migration": "zero-downtime-migration",
+        "Data Backfill | ON REQUEST": "data-backfill",
+        "data-backfill": "data-backfill",
+        "CMEK is supported with Google Cloud clusters": "cmek-is-supported-with-google-cloud-clusters",
+        "cmek-is-supported-with-google-cloud-clusters": "cmek-is-supported-with-google-cloud-clusters",
+        "More regions for BYOC": "more-regions-for-byoc",
+        "more-regions-for-byoc": "more-regions-for-byoc",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "reczz28PFYEuhTjg",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2610.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2610"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2611",
+      "page": "release-notes-2611",
+      "feishu_doc_token": "GktvwIJTdi6nOVkjyVGcPoHuneh",
+      "feishu_aliases": [
+        "GktvwIJTdi6nOVkjyVGcPoHuneh"
+      ],
+      "anchors": {
+        "November 2026 Release Notes": "november-2026-release-notes",
+        "november-2026-release-notes": "november-2026-release-notes",
+        "Lake-Search GA": "lake-search-ga",
+        "lake-search-ga": "lake-search-ga"
+      },
+      "last_seen_record_id": "reczz28frkCK9nWx",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2611.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2611"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-2612",
+      "page": "release-notes-2612",
+      "feishu_doc_token": "Z4Oqw0A5sixJf9k8T0zc4B8vnfc",
+      "feishu_aliases": [
+        "Z4Oqw0A5sixJf9k8T0zc4B8vnfc"
+      ],
+      "anchors": {
+        "December 2026 Release Notes": "december-2026-release-notes",
+        "december-2026-release-notes": "december-2026-release-notes",
+        "Manage application identities and API keys with Service Accounts": "manage-application-identities-and-api-keys-with-service-accounts",
+        "manage-application-identities-and-api-keys-with-service-accounts": "manage-application-identities-and-api-keys-with-service-accounts",
+        "Choose the Milvus version when creating a Dedicated cluster": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
+        "choose-the-milvus-version-when-creating-a-dedicated-cluster": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
+        "Download and forward platform audit logs": "download-and-forward-platform-audit-logs",
+        "download-and-forward-platform-audit-logs": "download-and-forward-platform-audit-logs",
+        "Monitor Lake-Search activity and usage": "monitor-lake-search-activity-and-usage",
+        "monitor-lake-search-activity-and-usage": "monitor-lake-search-activity-and-usage",
+        "Nested arrays and schema changes for StructArray subfields (Public Preview)": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+        "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+        "Use a Dedicated collection as an External Collection source (Public Preview)": "use-a-dedicated-collection-as-an-external-collection-source-public-preview",
+        "use-a-dedicated-collection-as-an-external-collection-source-public-preview": "use-a-dedicated-collection-as-an-external-collection-source-public-preview",
+        "BYOC encryption, storage, and migration": "byoc-encryption-storage-and-migration",
+        "byoc-encryption-storage-and-migration": "byoc-encryption-storage-and-migration",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "reczz28ifmD5o5D0",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-2612"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-270",
+      "page": "release-notes-270",
+      "feishu_doc_token": "S7PMwgqGOiURCpkTFT4cTnTjnAc",
+      "feishu_aliases": [
+        "S7PMwgqGOiURCpkTFT4cTnTjnAc"
+      ],
+      "anchors": {
+        "Release Notes (April 3, 2024)": "release-notes-april-3-2024",
+        "release-notes-april-3-2024": "release-notes-april-3-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Azure Marketplace": "azure-marketplace",
+        "azure-marketplace": "azure-marketplace",
+        "Connectors": "connectors",
+        "connectors": "connectors",
+        "Rerankers": "rerankers",
+        "rerankers": "rerankers",
+        "API for Metrics Monitoring": "api-for-metrics-monitoring",
+        "api-for-metrics-monitoring": "api-for-metrics-monitoring",
+        "Cross Cloud Data Import and Migration Enhancement": "cross-cloud-data-import-and-migration-enhancement",
+        "cross-cloud-data-import-and-migration-enhancement": "cross-cloud-data-import-and-migration-enhancement"
+      },
+      "last_seen_record_id": "recvocTcHJWeAv",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-270.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-270"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-280",
+      "page": "release-notes-280",
+      "feishu_doc_token": "EL8jwqHsPikz2okhYzXcuLscnhf",
+      "feishu_aliases": [
+        "EL8jwqHsPikz2okhYzXcuLscnhf"
+      ],
+      "anchors": {
+        "Release Notes (May 15, 2024)": "release-notes-may-15-2024",
+        "release-notes-may-15-2024": "release-notes-may-15-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Serverless Beta": "serverless-beta",
+        "serverless-beta": "serverless-beta",
+        "More Available regions": "more-available-regions",
+        "more-available-regions": "more-available-regions",
+        "Pipelines": "pipelines",
+        "pipelines": "pipelines",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJ2N0N",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-280.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-280"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-290",
+      "page": "release-notes-290",
+      "feishu_doc_token": "GanXwLnJkiymKVkNPhecdi9MnGf",
+      "feishu_aliases": [
+        "GanXwLnJkiymKVkNPhecdi9MnGf"
+      ],
+      "anchors": {
+        "Release Notes (June 18, 2024)": "release-notes-june-18-2024",
+        "release-notes-june-18-2024": "release-notes-june-18-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "Milvus 2.4.x New Features Available on Zilliz Cloud": "milvus-24x-new-features-available-on-zilliz-cloud",
+        "milvus-24x-new-features-available-on-zilliz-cloud": "milvus-24x-new-features-available-on-zilliz-cloud",
+        "Sparse Vector": "sparse-vector",
+        "sparse-vector": "sparse-vector",
+        "Multi Embedding & Hybrid Search": "multi-embedding-and-hybrid-search",
+        "multi-embedding-and-hybrid-search": "multi-embedding-and-hybrid-search",
+        "Inverted Index and Fuzzy Match": "inverted-index-and-fuzzy-match",
+        "inverted-index-and-fuzzy-match": "inverted-index-and-fuzzy-match",
+        "Grouping Search": "grouping-search",
+        "grouping-search": "grouping-search",
+        "Float16 and BFloat- Vector DataType": "float16-and-bfloat-vector-datatype",
+        "float16-and-bfloat-vector-datatype": "float16-and-bfloat-vector-datatype",
+        "Refined MilvusClient Interfaces": "refined-milvusclient-interfaces",
+        "refined-milvusclient-interfaces": "refined-milvusclient-interfaces",
+        "Pipelines": "pipelines",
+        "pipelines": "pipelines",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJKR0G",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-290.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-290"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/release-notes/release-notes-291",
+      "page": "release-notes-291",
+      "feishu_doc_token": "RlhDw3Fr9iCpWSkylfAcyes1nLh",
+      "feishu_aliases": [
+        "RlhDw3Fr9iCpWSkylfAcyes1nLh"
+      ],
+      "anchors": {
+        "Release Notes (July 23, 2024)": "release-notes-july-23-2024",
+        "release-notes-july-23-2024": "release-notes-july-23-2024",
+        "Milvus Compatibility": "milvus-compatibility",
+        "milvus-compatibility": "milvus-compatibility",
+        "RESTful API v2": "restful-api-v2",
+        "restful-api-v2": "restful-api-v2",
+        "Chatbot": "chatbot",
+        "chatbot": "chatbot",
+        "Job Center": "job-center",
+        "job-center": "job-center",
+        "Auto-scaling for Dedicated Clusters [Private Preview]": "auto-scaling-for-dedicated-clusters-private-preview",
+        "auto-scaling-for-dedicated-clusters-private-preview": "auto-scaling-for-dedicated-clusters-private-preview",
+        "Pipelines": "pipelines",
+        "pipelines": "pipelines",
+        "Enhancements": "enhancements",
+        "enhancements": "enhancements"
+      },
+      "last_seen_record_id": "recvocTcHJexYd",
+      "record": "generated/en/manifests/cloud-pages/guides/release-notes-291.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/release-notes/release-notes-291"
         }
       ]
     },
@@ -7996,6 +9981,46 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/tools/agents-and-prompts/agents-and-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+      "page": "google-antigravity-plugin",
+      "feishu_doc_token": "KC0pwk70zibIcKkKQdMcysHnn3f",
+      "feishu_aliases": [
+        "KC0pwk70zibIcKkKQdMcysHnn3f"
+      ],
+      "anchors": {
+        "Zilliz Antigravity Plugin": "zilliz-antigravity-plugin",
+        "zilliz-antigravity-plugin": "zilliz-antigravity-plugin",
+        "Overview": "overview",
+        "overview": "overview",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "First few steps": "first-few-steps",
+        "first-few-steps": "first-few-steps",
+        "End-to-end workflows in Antigravity": "end-to-end-workflows-in-antigravity",
+        "end-to-end-workflows-in-antigravity": "end-to-end-workflows-in-antigravity",
+        "Workflow 1: Day-0 GCP Provisioning & Bulk Parquet Ingestion": "workflow-1-day-0-gcp-provisioning-and-bulk-parquet-ingestion",
+        "workflow-1-day-0-gcp-provisioning-and-bulk-parquet-ingestion": "workflow-1-day-0-gcp-provisioning-and-bulk-parquet-ingestion",
+        "Workflow 2: Interactive Hybrid-Search Recall Tuning with Antigravity Artifacts": "workflow-2-interactive-hybrid-search-recall-tuning-with-antigravity-artifacts",
+        "workflow-2-interactive-hybrid-search-recall-tuning-with-antigravity-artifacts": "workflow-2-interactive-hybrid-search-recall-tuning-with-antigravity-artifacts",
+        "Workflow 3: Day-2 P99 Latency Triage & Pre-Change Safety Snapshot": "workflow-3-day-2-p99-latency-triage-and-pre-change-safety-snapshot",
+        "workflow-3-day-2-p99-latency-triage-and-pre-change-safety-snapshot": "workflow-3-day-2-p99-latency-triage-and-pre-change-safety-snapshot",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "reczz28hPwcJG5Nh",
+      "record": "generated/en/manifests/cloud-pages/guides/google-antigravity-plugin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/google-antigravity-plugin"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/google-antigravity-plugin"
         }
       ]
     },

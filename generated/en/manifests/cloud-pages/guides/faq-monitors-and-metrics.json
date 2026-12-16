@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-monitors-and-metrics",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "202b91f95b27871380734e5bcb2fa190a6cd679e260717fdec6dd3deac2154f6",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
+      "sha256": "538c2aef8f0162b0344fbf2eb520a09a20bff3f427dc130514c4d0e373b5ab98",
+      "channels": {
+        "current_sha256": "7eb150a868e2a4704ee49b5836916252782d6cfb71ec64099f325f85f48585cc",
+        "next_sha256": "7eb150a868e2a4704ee49b5836916252782d6cfb71ec64099f325f85f48585cc"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
+      "sha256": "2deaf7d3f3d0d191f7c79d702dae8f6d4b586f05c3d26ff5a89179bbf7051d12",
+      "channels": {
+        "current_sha256": "1257b8e12d039b745c94ef37b49a4614a5e89f897f3ca34ec543f3c6fff1610f",
+        "next_sha256": "1257b8e12d039b745c94ef37b49a4614a5e89f897f3ca34ec543f3c6fff1610f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "integrate-with-aws-s3",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "d78477ee7fce8604bfaff66e5f9ea050545a6ef608b54294745fc42872c86dde",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
+      "sha256": "4c6989310e5c28dbd830284d7060bdf177bfce55ca1402e819cdc9c18d0d94e2",
+      "channels": {
+        "current_sha256": "153c3b1e16867959c26c32ecb2317b36222052d6417688f9b5e1bdc779dd027c",
+        "next_sha256": "153c3b1e16867959c26c32ecb2317b36222052d6417688f9b5e1bdc779dd027c"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
+      "sha256": "85d308a5136c87a7f2cffa243d93e05fcda20c58b2602f353a403251f742e6cf",
+      "channels": {
+        "current_sha256": "de0d9e8235db7d6f0e17de887692952df32ede4b8c622bbb8f5144798e80f28a",
+        "next_sha256": "de0d9e8235db7d6f0e17de887692952df32ede4b8c622bbb8f5144798e80f28a"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "PAViwMSb3iVMzuk56z3c1zfRnwh"
+}

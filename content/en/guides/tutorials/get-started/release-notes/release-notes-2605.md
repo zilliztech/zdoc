@@ -1,23 +1,22 @@
 ---
 title: "May 2026 Release Notes | Cloud"
 slug: /release-notes-2605
-sidebar_label: "May, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: NRF1wGr3AiWWC1kVfWucZD6Xneb
-sidebar_position: 8
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2605
+sidebar_label: "May, 2026"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2605/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # May 2026 Release Notes
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## [BYOC] Multi-Dataplane Support\{#byoc-multi-dataplane-support}
+        ## [BYOC] Multi-Dataplane Support
 
         Zilliz Cloud BYOC now supports multiple dataplanes within a single project. A BYOC project can now span multiple regions, with each dataplane representing a region-specific infrastructure unit.
 
@@ -58,7 +57,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-Search Public Preview\{#lake-search-public-preview}
+        ## Lake-Search Public Preview
 
         In this major release, Zilliz Cloud evolves from a vector database product into a Lake-Search platform.
 
@@ -98,7 +97,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search is accessible through the Zilliz Cloud console, REST API, PyMilvus, and Zilliz CLI. It introduces usage-based billing across compute, storage, and storage requests — including Query CU, Indexing CU, Project Database Storage, and Storage Requests.
 
-        ## Milvus 3.0 Public Preview\{#milvus-30-public-preview}
+        ## Milvus 3.0 Public Preview
 
         Alongside the launch of Lake-Search, Zilliz is also releasing the public preview of Milvus 3.0. In this version, Milvus extends its vector database capabilities into the AI data infrastructure stack through open data formats and broader integration with existing data lakes and large-scale data processing engines.
 
@@ -110,7 +109,7 @@ import Grid from '@site/src/components/Grid';
 
         **External data and storage formats**
 
-        - **External Collection** — Reference data directly on object storage (Parquet, Lance, Vortex, and Iceberg) without copying it into Milvus. Milvus manages schema, indexes, and query execution only. An incremental Refresh keeps the collection in sync with source file changes, and a single dataset can be served from multiple instances simultaneously. 
+        - **External Collection** — Reference data directly on object storage (Parquet, Lance, Vortex, and Iceberg) without copying it into Milvus. Milvus manages schema, indexes, and query execution only. An incremental Refresh keeps the collection in sync with source file changes, and a single dataset can be served from multiple instances simultaneously.
 
             For details, refer to [Create an External Collection](./create-external-collection).
 
@@ -160,7 +159,7 @@ import Grid from '@site/src/components/Grid';
 
             *To join the Private Preview for any of the above features, [contact us](https://zilliz.com/contact-sales).*
 
-        ## External Volumes\{#external-volumes}
+        ## External Volumes
 
         Zilliz Cloud now supports External Volumes in addition to Managed Volumes. An External Volume is a read-only reference to a bucket or path in your own cloud object storage, letting Zilliz Cloud read source data in place for import, migration, and external-collection workflows — without copying data into Zilliz Cloud first.
 
@@ -170,13 +169,13 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [External Volumes](/docs/external-volume).
 
-        ## Large TopK\{#large-topk}
+        ## Large TopK
 
         Large TopK is now supported at the collection level, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections. Available on both Serving Cluster and Lake-Search, it is ideal for data mining and batch analysis workloads — enabling broader candidate recall for use cases such as candidate generation, model evaluation, and large-scale similarity search.
 
         For details, refer to [Use Large TopK](/docs/use-large-topk).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Region-aware project governance** — Projects now include regional constraints to help enterprises manage data residency and keep regional data-plane access explicit. The region model is reflected in both the Zilliz Cloud console and APIs.
 
@@ -185,4 +184,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

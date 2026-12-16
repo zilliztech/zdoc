@@ -1,22 +1,20 @@
 ---
 title: "August 2025 Release Notes | Cloud"
 slug: /release-notes-2508
-sidebar_label: "August, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: JNWZwEqkwiDmeSkVPBlc4hnanEe
-sidebar_position: 15
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2508
+sidebar_label: "August, 2025"
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2508/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Autoscaling Upgrade\{#autoscaling-upgrade}
+        ## Autoscaling Upgrade
 
         **We will introduce a significant upgrade to the autoscaling feature in Zilliz Cloud,** evolving to provide a better and automated resource management experience. Here are the key improvements:
 
@@ -42,7 +40,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Simplified Configuration:** You only need to set the minimum and maximum CU size now. Zilliz Cloud will then automatically manage the scaling within these boundaries to balance availability and resource utilization.
 
-        ## Audit Log GA\{#audit-log-ga}
+        ## Audit Log GA
 
         With this release, we are excited to announce the **GA(general availability)** of **Audit Logs** and now clusters hosted in **all three cloud providers** are supported- AWS, GCP, and Azure.
 
@@ -50,11 +48,11 @@ import Grid from '@site/src/components/Grid';
 
         Starting from GA, Audit Log will be a **paid feature**. To enable it, please select a **dedicated cluster** under the **Enterprise Plan**.
 
-        - For usage details, see [VectorDB Audit Logs User Guide](./undefined).
+        - For usage details, see [VectorDB Audit Logs User Guide](/docs/audit-logs).
 
         - For pricing information, see [Audit Log Cost](/docs/audit-log-cost).
 
-        ## Improved SSO Experience\{#improved-sso-experience}
+        ## Improved SSO Experience
 
         With this release, we’ve improved the SSO setup process in Zilliz Cloud to make configuration simpler, faster, and less error-prone.
 
@@ -66,7 +64,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Enhanced documentation:</strong> with **visual, IdP-specific examples**, reducing the need to switch constantly between Zilliz UI and IdP admin console.
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - You can now manage the entire **lifecycle of a stage through SDKs(Python, Java)**. After creating a stage via SDK, you can seamlessly upload files and handle workflows, making development smoother and more efficient.
 
@@ -96,9 +94,8 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Support AWS Sydney Region\{#support-aws-sydney-region}
+        ## Support AWS Sydney Region
 
     </div>
 
 </Grid>
-

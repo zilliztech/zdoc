@@ -1,23 +1,22 @@
 ---
 title: "Integrate with Amazon S3 | BYOC"
 slug: /integrate-with-aws-s3
-sidebar_label: "AWS S3"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to authorize a Zilliz Cloud AWS BYOC or BYOC-I project to access an external Amazon S3 bucket. You create a customer-managed IAM policy and role in the AWS account that owns the bucket, then register the role in Zilliz Cloud. | BYOC"
 type: origin
-token: FuX7w7cfZisGBmk8chnco3msnud
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-integrate-with-aws-s3
+sidebar_label: "AWS S3"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-aws-s3/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Amazon S3
@@ -311,3 +310,4 @@ The role name typically ends with `-storage-role`. Locate the exact role ARN in 
      <td><p>Check whether:</p><ul><li><p>The storage role's identity policy must allow the customer role ARN,</p></li><li><p>The customer role's trust policy must contain the generated principal and external ID.</p></li><li><p>The RCP of your AWS organization allows cross-account role assumption if your account belongs to an organization.</p></li></ul></td>
    </tr>
 </table>
+

@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Dec 26, 2024) | Cloud"
 slug: /release-notes-2120
-sidebar_label: "December 26, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "With this release, Zilliz Cloud introduces significant enhancements to improve security, performance, and usability across its BYOC solution. A global mmap strategy is now implemented, offering customizable configurations at both the field and index levels, which enables increased collection capacity while maintaining search performance. Building on Milvus, Zilliz Cloud now supports database creation within clusters and provides collection-level Role-Based Access Control (RBAC) for better data management and multi-tenancy. Additionally, search precision settings have been refined, and these are now coupled with recall rate estimation capabilities to help optimize search accuracy and performance effectively. | Cloud"
 type: origin
-token: OJVrwOiE4i3fFjk2J3NcneLznfh
-sidebar_position: 21
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2120
+sidebar_label: "December 26, 2024"
+sidebar_position: 21
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2120/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Dec 26, 2024)
 
@@ -24,7 +22,7 @@ With this release, Zilliz Cloud introduces significant enhancements to improve s
 
 ## Milvus compatibility\{#milvus-compatibility}
 
-This release is compatible with **Milvus 2.4.x**. 
+This release is compatible with **Milvus 2.4.x**.
 
 ## BYOC - A Brand New Solution for Data Security and Permission Control\{#byoc-a-brand-new-solution-for-data-security-and-permission-control}
 
@@ -81,4 +79,3 @@ This flexibility allows users to tailor search behavior to their specific requir
 We’ve introduced a feature to estimate recall rates during searches. By enabling the `enable_recall_calculation` parameter in `search_params` and setting it to `true`, you can receive system-estimated recall rates as part of your search results.
 
 By combining recall rate estimation with the `level` parameter, users can easily identify the appropriate `level` setting to achieve the desired recall rates for their applications. For more details, refer to [get recall rate](./single-vector-search#get-recall-rate).
-

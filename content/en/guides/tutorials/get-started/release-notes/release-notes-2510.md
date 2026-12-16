@@ -1,22 +1,20 @@
 ---
-title: " October 2025 Release Notes | Cloud"
+title: "October 2025 Release Notes | Cloud"
 slug: /release-notes-2510
-sidebar_label: "October, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: PmaowiSUaiTa8ckPMYJcqdRYnQg
-sidebar_position: 14
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2510
+sidebar_label: "October, 2025"
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2510/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6.x Public Preview\{#milvus-v26x-public-preview}
+        ## Milvus v2.6.x Public Preview
 
         With this release, **Milvus v2.6.x clusters** are now available in **Public Preview** on Zilliz Cloud, featuring multiple enhancements and optimizations that improve stability, efficiency, and flexibility.
 
@@ -52,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
         To enable **Public Preview**, you can upgrade your cluster to Milvus v2.6.x on the **Cluster Overview** page in the Zilliz Cloud console by selecting **Try Preview Features**. After upgrading, Milvus v2.5.x features remain available.
 
-        ## Tiered Storage Upgrade\{#tiered-storage-upgrade}
+        ## Tiered Storage Upgrade
 
         Zilliz Cloud’s Tiered Storage has been upgraded to optimize performance and cost efficiency. All Extended Capacity clusters are now transitioned to the new architecture, offering the following key improvements:
 
@@ -62,7 +60,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Cost Reduction**: Compute costs are reduced by 25%, and storage costs drop by 87%, from &#36;0.30 to &#36;0.04 per GB per month. For a 10TB dataset, monthly storage costs drop from &#36;3,000 to &#36;400, while maintaining high performance.
 
-        ## Cross-Region Backup\{#cross-region-backup}
+        ## Cross-Region Backup
 
         Zilliz Cloud now supports Cross-Region Backup for Dedicated Clusters, enhancing your disaster recovery capabilities. This feature ensures resilience against complete cloud region failures by automatically replicating backups to other regions.
 
@@ -76,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Copy To Other Regions](/docs/backup-to-other-regions).
 
-        ## Index Build Level\{#index-build-level}
+        ## Index Build Level
 
         With Milvus 2.6.x and our next-generation quantization engine, you can fine-tune the trade-off between search accuracy (recall) and data capacity to suit your application's needs. The new Index Build Level feature in Zilliz Cloud gives you control over vector search performance, offering three levels when creating an index:
 
@@ -88,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Tune Index Build Level](/docs/tune-index-build-level).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - You can now use the **Analyzer GUI** to quickly configure analyzers with **language-specific templates** and **test** the results. This helps users understand how their analyzer configuration affects tokenization — and ultimately impacts full-text search results. For demonstrations, refer to [Analyzer Overview](./analyzer-overview#example-use-on-the-zilliz-cloud-console).
 
@@ -96,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
         - When cloning a collection without data, you can now edit the schema and modify collection settings.
 
-        ## Deprecation notice\{#deprecation-notice}
+        ## Deprecation notice
 
         - The Pipeline feature has been deprecated and is now offline.
 
@@ -114,9 +112,8 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Support Azure North Europe (Ireland)\{#support-azure-north-europe-ireland}
+        ## Support Azure North Europe (Ireland)
 
     </div>
 
 </Grid>
-

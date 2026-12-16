@@ -1,23 +1,22 @@
 ---
 title: "October 2026 Release Notes | Cloud"
 slug: /release-notes-2610
-sidebar_label: "Oct, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: A4jhweVMMigHOpkwDlLcKo0SnFe
-sidebar_position: 4
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2610
+sidebar_label: "Oct, 2026"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2610/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # October 2026 Release Notes
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v3.0.x Public Preview\{#milvus-v30x-public-preview}
+        ## Milvus v3.0.x Public Preview
 
         Milvus v3.0.x is now available in Public Preview for Dedicated clusters on Zilliz Cloud. This release brings more flexible schema changes, stronger text processing, and server-side sorting and aggregation for queries and searches. To try it, deploy or use a Dedicated cluster running Milvus v2.6.x and select **Try Preview Features** on the Cluster Overview page. For details, refer to [Upgrade cluster for preview features](/docs/manage-cluster).
 
@@ -73,11 +72,11 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="Notes">
 
         **Dedicated clusters upgrade from the console.** Deploy a Dedicated cluster running Milvus v2.6.x, then select **Try Preview Features** on the Cluster Overview page to upgrade it to Milvus v3.0.x.
-        
+
         **Milvus v2.5.x clusters upgrade to v2.6.x first.** There is no direct upgrade path from v2.5.x to v3.0.x.
-        
+
         **No downtime and no index rebuild.** Clusters keep serving requests during the upgrade, though you may see a brief jitter while nodes restart. Existing indexes and analyzer settings carry over unchanged, and Milvus v2.6.x features remain available after the upgrade.
-        
+
         **Global Clusters are not included.** Global Clusters remain on Milvus v2.6.x.
 
         </Admonition>
@@ -96,7 +95,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Zero Downtime Migration | ON REQUEST\{#zero-downtime-migration}
+        ## Zero Downtime Migration | ON REQUEST
 
         Migrate all or selected collections in a database to an existing Dedicated cluster in the same organization while the source cluster stays available.
 
@@ -110,7 +109,7 @@ import Grid from '@site/src/components/Grid';
 
         This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Zero Downtime Migration](/docs/zero-downtime-migration).
 
-        ## Data Backfill | ON REQUEST\{#data-backfill}
+        ## Data Backfill | ON REQUEST
 
         Update selected fields of existing entities at scale from Parquet files in a Zilliz Cloud volume, for example to populate a newly added field or fill in missing values.
 
@@ -124,19 +123,19 @@ import Grid from '@site/src/components/Grid';
 
         This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Data Backfill](/docs/data-backfill).
 
-        ## CMEK is supported with Google Cloud clusters\{#cmek-is-supported-with-google-cloud-clusters}
+        ## CMEK is supported with Google Cloud clusters
 
         - `Business Critical` projects on Google Cloud can now add a Google Cloud KMS key as a **customer-managed encryption key (CMEK)** and select it when creating a Dedicated cluster or restoring from an encrypted backup in the same region.
 
         For details, refer to [Google Cloud KMS](/docs/gcp-kms).
 
-        ## More regions for BYOC\{#more-regions-for-byoc}
+        ## More regions for BYOC
 
         - BYOC projects can now be deployed in two more regions: Google Cloud europe-west9 (Paris, France) and AWS ap-southeast-7 (Thailand).
 
         For details, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Choose whether Organization Owners are exempt from SSO enforcement** — When you enforce SSO, the **Enable SSO Enforcement** dialog now lets you decide whether Organization Owners may still log in without SSO. Owner exemption stays on by default, so organizations that already enforce SSO see no change. Turn off **Allow Organization Owners to log in without SSO** to require SSO for every member, including Organization Owners. For details, refer to [Enforce SSO in Your Organization](/docs/enforce-sso-in-your-organization).
 
@@ -149,4 +148,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

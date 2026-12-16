@@ -1,26 +1,24 @@
 ---
 title: "Release Notes (Oct 17, 2023) | Cloud"
 slug: /release-notes-230
-sidebar_label: "October 17, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We're pleased to announce the launch of our AWS Frankfurt region in the EU. Accompanying this expansion, we introduce beta features Range Search, Upsert, and Cosine Metric Type, enhancing search capabilities and data management efficiency. Additional functionalities include API Key Access, Retrieve Raw Vectors, JSONCONTAINS Filter, and Entity Count. Noteworthy improvements in RBAC, billing, pricing calculation, account management, and service stability have also been implemented for an enhanced user experience. | Cloud"
 type: origin
-token: MocQwCCItiHYEbkkJtOcROPTnod
-sidebar_position: 32
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-230
+sidebar_label: "October 17, 2023"
+sidebar_position: 32
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-230/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Release Notes (Oct 17, 2023)
 
-We're pleased to announce the launch of our AWS Frankfurt region in the EU. Accompanying this expansion, we introduce beta features: Range Search, Upsert, and Cosine Metric Type, enhancing search capabilities and data management efficiency. Additional functionalities include API Key Access, Retrieve Raw Vectors, JSON_CONTAINS Filter, and Entity Count. Noteworthy improvements in RBAC, billing, pricing calculation, account management, and service stability have also been implemented for an enhanced user experience. 
+We're pleased to announce the launch of our AWS Frankfurt region in the EU. Accompanying this expansion, we introduce beta features: Range Search, Upsert, and Cosine Metric Type, enhancing search capabilities and data management efficiency. Additional functionalities include API Key Access, Retrieve Raw Vectors, JSON_CONTAINS Filter, and Entity Count. Noteworthy improvements in RBAC, billing, pricing calculation, account management, and service stability have also been implemented for an enhanced user experience.
 
 ## Milvus Compatibility\{#milvus-compatibility}
 
@@ -48,7 +46,7 @@ Explore the future with our latest beta features, available for dedicated cluste
 
 - ***Access Control***
 
-    Securely access dedicated clusters and serverless instances with [API Key](./undefined) or [username password authentication](/docs/cluster-credentials).
+    Securely access dedicated clusters and serverless instances with [API Key](/docs/manage-api-keys) or [username password authentication](/docs/cluster-credentials).
 
 - ***Return Raw Vectors***
 

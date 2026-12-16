@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (March 6, 2023) | Cloud"
 slug: /release-notes-100
-sidebar_label: "March 6, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We are pleased to announce the general availability of a significant update to Zilliz Cloud. This release raises the standard of vector database services for usability, security, performance, and capability to a new stage, bringing you a state-of-the-art vector database experience built for everyone. | Cloud"
 type: origin
-token: XmUYwRgNDitesQkl9QDc3IslnOh
-sidebar_position: 38
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-100
+sidebar_label: "March 6, 2023"
+sidebar_position: 38
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-100/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (March 6, 2023)
 

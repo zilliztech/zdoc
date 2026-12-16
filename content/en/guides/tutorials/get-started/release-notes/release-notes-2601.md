@@ -1,22 +1,20 @@
 ---
 title: "January 2026 Release Notes | Cloud"
 slug: /release-notes-2601
-sidebar_label: "January, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: ZBEiwpvlbijhYDkmnNScc7zyn5d
-sidebar_position: 11
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2601
+sidebar_label: "January, 2026"
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2601/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,11 +30,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Another Milvus v2.6.x new feature\{#another-milvus-v26x-new-feature}
+        ## Another Milvus v2.6.x new feature
 
         - **Search using primary keys**: You can now perform ANN searches using a **primary key** instead of a raw vector. This eliminates the need to manually retrieve vectors from the target collection before searching. For more details, refer to [Primary-Key Search](./primary-key-search)
 
-        ## CMEK\{#cmek}
+        ## CMEK
 
         Zilliz supports elevating your security posture with AWS KMS integration now. Essential for strict compliance (GDPR, HIPAA), this feature secures your sensitive assets using keys exclusively managed and governed by you.
 
@@ -48,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Customer-Managed Encryption Keys](/docs/cmek) and [AWS KMS](/docs/aws-kms).
 
-        ## BYOC now available on Azure\{#byoc-now-available-on-azure}
+        ## BYOC now available on Azure
 
         Zilliz Cloud extends **Bring Your Own Cloud (BYOC)** to Microsoft Azure, combining managed service simplicity with **absolute data sovereignty**.
 
@@ -72,13 +70,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6.x new features\{#milvus-v26x-new-features}
+        ## Milvus v2.6.x new features
 
         - **Time-zone-aware timestamp support** — Supports the `TIMESTAMPTZ` data type for storing, comparing, and filtering globally consistent timestamps—without manual time-zone handling. For details, refer to [TIMESTAMPTZ Field](./use-timestamptz-field).
 
         - **Highlighter** — Annotates matched terms with customizable tags and fragment-level context, making full-text search results easier to interpret and debug. For details, refer to [Lexical Highlighter](./text-highlighter).
 
-        ## Function and Model Inference\{#function-and-model-inference}
+        ## Function and Model Inference
 
         We are excited to announce the Public Preview of Model-Based Embedding and Reranking Functions and the Private Preview of Zilliz Hosted Models on Zilliz Cloud. This update streamlines the AI development process by allowing users to insert raw text directly into Zilliz Cloud, with the system automatically handling embedding and reranking to ensure the most relevant search results.
 
@@ -92,7 +90,7 @@ import Grid from '@site/src/components/Grid';
 
         Additionally, to streamline integration with third-party models, we’ve introduced **Third-Party Model Provider Integration**. This feature allows you to manage AI model credentials within Zilliz Cloud and rotate API keys at any time without modifying application code, ensuring flexible and secure integration. For details, refer to [Integrate with Model Providers](/docs/integrate-with-model-providers).
 
-        ## Dynamic Replica Autoscaling\{#dynamic-replica-autoscaling}
+        ## Dynamic Replica Autoscaling
 
         We are introducing **Intelligent Replica Autoscaling**, a key feature designed for high-QPS environments with fluctuating demand. It automatically adjusts your cluster’s replica count based on real-time traffic patterns.
 
@@ -102,7 +100,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Auto-scaling](/docs/auto-scaling).
 
-        ## Advanced Scheduled Scaling with Cron\{#advanced-scheduled-scaling-with-cron}
+        ## Advanced Scheduled Scaling with Cron
 
         We have upgraded our scheduling engine to orchestrate complex, predictable business cycles. You can now automate precise scaling strategies for both CUs and Replicas using industry-standard Cron expressions.
 
@@ -112,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Auto-scaling](/docs/auto-scaling) and [Scheduled Scaling](/docs/scheduled-scaling).
 
-        ## Global Cluster\{#global-cluster}
+        ## Global Cluster
 
         We are excited to announce the Global Cluster for the Zilliz Cloud Business Critical Plan.
 
@@ -129,7 +127,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Global Cluster Explained](/docs/global-cluster-explained), [Create Global Cluster](/docs/create-global-cluster), and [Manage Global Cluster](/docs/manage-global-cluster).
 
-        ## BYOC - Full Autoscaling Suite aligns with SaaS\{#byoc-full-autoscaling-suite-aligns-with-saas}
+        ## BYOC - Full Autoscaling Suite aligns with SaaS
 
         **Bring Your Own Cloud (BYOC)** deployments now support the complete Zilliz Cloud autoscaling ecosystem. This update aligns BYOC with our SaaS offering, granting access to all previously released optimizations (like automatic scale-down) as well as the **latest capabilities**.
 
@@ -139,7 +137,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Manual Scaling](/docs/manual-scaling), [Auto-scaling](/docs/auto-scaling), and [Scheduled Scaling](/docs/scheduled-scaling).
 
-        ## BYOC - Support & Troubleshooting Access Control\{#byoc-support-and-troubleshooting-access-control}
+        ## BYOC - Support & Troubleshooting Access Control
 
         Gain authority over operational access to your data plane. Ensuring that Zilliz engineers have access to your infrastructure only when explicitly permitted.
 
@@ -151,7 +149,7 @@ import Grid from '@site/src/components/Grid';
 
         For details, refer to [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws#technical-support-access), [Deploy BYOC-I on AWS](/docs/byoc/deploy-byoc-i-aws#technical-support-access), and [Deploy BYOC on GCP](/docs/byoc/deploy-byoc-gcp#technical-support-access).
 
-        ## Enhancements\{#enhancements}
+        ## Enhancements
 
         - **Collection TTL and AutoID Settings**: You can now monitor and modify the collection TTL and Allow insert AutoID settings directly from the Collection Overview GUI. For details, refer to [Set Collection TTL](./set-collection-ttl) and [Modify Collection](./modify-collections#example-6-enable-allowinsertautoid).
 
@@ -172,4 +170,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

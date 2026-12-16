@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Security | CLOUD"
+title: "FAQ: Security | Cloud"
 slug: /faq-security
-sidebar_label: "FAQ: Security"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic covers potential issues related to data security on the Zilliz Cloud platform, including certificate authority, certificate validity period, procedures for checking certificate expiration, supported Transport Layer Security (TLS) versions, and authentication methods. | CLOUD"
+description: "This topic covers potential issues related to data security on the Zilliz Cloud platform, including certificate authority, certificate validity period, procedures for checking certificate expiration, supported Transport Layer Security (TLS) versions, and authentication methods. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 14
 displayed_sidebar: default
+token: cloud-faq-security
+sidebar_label: "FAQ: Security"
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-security/source.md"
 
 ---
 
@@ -16,7 +20,7 @@ displayed_sidebar: default
 
 This topic covers potential issues related to data security on the Zilliz Cloud platform, including certificate authority, certificate validity period, procedures for checking certificate expiration, supported Transport Layer Security (TLS) versions, and authentication methods.
 
-## Contents
+## Contents\{#contents}
 
 - [What is the certificate authority for Zilliz Cloud cluster endpoints?](#what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints)
 - [What is the certificate validity period for my Zilliz Cloud cluster?](#what-is-the-certificate-validity-period-for-my-zilliz-cloud-cluster)
@@ -24,14 +28,11 @@ This topic covers potential issues related to data security on the Zilliz Cloud 
 - [Which TLS versions are supported on Zilliz Cloud?](#which-tls-versions-are-supported-on-zilliz-cloud)
 - [Does Zilliz Cloud support mTLS?](#does-zilliz-cloud-support-mtls)
 
-## FAQs
-
-
-
+## FAQs\{#faqs}
 
 ### What is the certificate authority for Zilliz Cloud cluster endpoints?\{#what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints}
 
-Zilliz Cloud uses **Let's Encrypt** to issue and sign the certificates for Zilliz Cloud clusters hosted on AWS, Google Cloud Platform (GCP), and Microsoft Azure. 
+Zilliz Cloud uses **Let's Encrypt** to issue and sign the certificates for Zilliz Cloud clusters hosted on AWS, Google Cloud Platform (GCP), and Microsoft Azure.
 
 Additionally, Zilliz Cloud employs **AWS Certificate Manager (ACM)** to issue and rotate certificates for Zilliz Cloud clusters on AWS.
 
@@ -41,7 +42,7 @@ The certificate issued for any of your Zilliz Cloud clusters will be valid for *
 
 ### How can I check whether a certificate expires?\{#how-can-i-check-whether-a-certificate-expires}
 
-You can run the following command to check whether a Zilliz Cloud cluster's certificate expires. 
+You can run the following command to check whether a Zilliz Cloud cluster's certificate expires.
 
 The following example command assumes that you have created a cluster in GCP and that its instance ID is `inxx-xxxxxxxxxxxxxxxxx`. Ensure that the target cluster endpoint ends with the correct port number, such as `:443`.
 

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-users-and-roles",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "8b0e48f8cbbfc62cf747bc169bfc7e9aea97f8365cad5887bed9631edd37e556",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-users-and-roles.md",
+      "sha256": "74baa0e7465cc27c10f20030f5d32eda2d2971a1020102ec271e21a63bce5560",
+      "channels": {
+        "current_sha256": "89091f7955ba297e6968eb5e7f833e057eda2a76cbdaed733e633431aea51372",
+        "next_sha256": "89091f7955ba297e6968eb5e7f833e057eda2a76cbdaed733e633431aea51372"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/faqs/faq-users-and-roles.md",
+      "sha256": "c3e82bd134bed2864cfbf8c599f1321b51c51e30e95cb79add7039a22636c1c7",
+      "channels": {
+        "current_sha256": "212017d3f163533379026152065ca6bad1f73af3bf74f6472a0871abf4322193",
+        "next_sha256": "212017d3f163533379026152065ca6bad1f73af3bf74f6472a0871abf4322193"
+      }
+    }
+  ]
+}

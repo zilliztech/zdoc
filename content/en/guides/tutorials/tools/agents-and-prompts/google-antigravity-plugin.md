@@ -1,31 +1,30 @@
 ---
 title: "Zilliz Antigravity Plugin | Cloud"
 slug: /google-antigravity-plugin
-sidebar_label: "Google Antigravity Plugin"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
+description: "The official Zilliz Cloud plugin for Google Antigravity (zilliz) brings full-lifecycle management of Zilliz Cloud and Milvus vector databases directly across the Antigravity App, Antigravity IDE extensions, and the agy CLI. | Cloud"
+type: origin
+displayed_sidebar: default
+token: cloud-google-antigravity-plugin
+sidebar_label: "Google Antigravity Plugin"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:
   channel: next
-description: "The official Zilliz Cloud plugin for Google Antigravity (zilliz) brings full-lifecycle management of Zilliz Cloud and Milvus vector databases directly across the Antigravity App, Antigravity IDE extensions, and the agy CLI. | Cloud"
-type: origin
-token: KC0pwk70zibIcKkKQdMcysHnn3f
-sidebar_position: 5
-displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Antigravity Plugin
 
-The official **Zilliz Cloud** plugin for **Google Antigravity** (**zilliz**) brings full-lifecycle management of Zilliz Cloud and Milvus vector databases directly across the Antigravity App, Antigravity IDE extensions, and the **agy** CLI. 
+The official **Zilliz Cloud** plugin for **Google Antigravity** (**zilliz**) brings full-lifecycle management of Zilliz Cloud and Milvus vector databases directly across the Antigravity App, Antigravity IDE extensions, and the **agy** CLI.
 
 ## Overview\{#overview}
 
@@ -48,14 +47,14 @@ The following table lists what you can do with this plugin in detail.
 
 - **Google Antigravity** installed (Antigravity App 2.0+, IDE extension, or **agy** CLI).
 
-- A **Zilliz Cloud account.** 
+- A **Zilliz Cloud account.**
 
     <Admonition type="info" title="Notes">
 
-    - [Click here to sign up for a free Zilliz Cloud account.](https://cloud.zilliz.com) 
-    
+    - [Click here to sign up for a free Zilliz Cloud account.](https://cloud.zilliz.com)
+
         A free-tier cluster becomes available immediately with no credit card required
-    
+
     - Before running Zilliz CLI login, sign in once at [https://cloud.zilliz.com](https://cloud.zilliz.com) in your browser so that Zilliz Cloud can initialize the default organization for you.
 
     </Admonition>
@@ -99,10 +98,10 @@ In this section, you are going to learn how to install the Zilliz Cloud plugin f
         ```bash
         # Install from the official Antigravity Marketplace
         agy plugin install zilliz
-        
+
         # Or install directly from the official GitHub repository subdirectory
         agy plugin install https://github.com/zilliztech/zilliz-plugin/tree/main/plugins/zilliz
-        
+
         # Verify installation
         agy plugin list
         ```

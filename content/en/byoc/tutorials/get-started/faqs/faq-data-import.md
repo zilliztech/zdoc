@@ -1,14 +1,18 @@
 ---
 title: "FAQ: Data Import | BYOC"
 slug: /faq-data-import
-sidebar_label: "FAQ: Data Import"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "This topic lists the possible issues that you may encounter while you import data on Zilliz Cloud and the corresponding solution. | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-faq-data-import
+sidebar_label: "FAQ: Data Import"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-data-import/source.md"
 
 ---
 
@@ -16,20 +20,17 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while you import data on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
 
 - [Can I use short-term credentials when importing data from an object storage service?](#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service)
 - [Can I bulk insert data into the Zilliz Cloud vector databases?](#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases)
 - [What can I do if I receive `ECONNRESET` errors when importing data to or querying Zilliz Cloud clusters with Node.js SDK?](#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk)
 
-## FAQs
-
-
-
+## FAQs\{#faqs}
 
 ### Can I use short-term credentials when importing data from an object storage service?\{#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service}
 
-Yes. Based on your data security requirements, you can use session tokens when importing data from an object storage service. 
+Yes. Based on your data security requirements, you can use session tokens when importing data from an object storage service.
 
 1. Generate a session token.
 
@@ -49,7 +50,10 @@ Yes. Based on your data security requirements, you can use session tokens when i
 
 ### Can I bulk insert data into the Zilliz Cloud vector databases?\{#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases}
 
+
+
 Yes. Please refer to [Import](/docs/byoc/zilliz-import-prompts) for more information.
+
 
 ### What can I do if I receive `ECONNRESET` errors when importing data to or querying Zilliz Cloud clusters with Node.js SDK?\{#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk}
 

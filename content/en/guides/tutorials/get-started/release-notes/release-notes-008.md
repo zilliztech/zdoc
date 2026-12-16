@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Nov 18, 2022) | Cloud"
 slug: /release-notes-008
-sidebar_label: "November 18, 2022"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We're excited to announce the general availability of a major Zilliz Cloud update, now open to the public without the need for an invitation. This release introduces capacity-optimized Compute Units (CUs), allowing up to 32 CUs per database for enhanced performance. It also enables data import from local files and AWS S3 buckets, simplifies the process with auto-indexing, and adds resource monitoring for QPS and query latency. Additionally, database creation speed has been improved by five times, and the user interface has been optimized for a superior experience. | Cloud"
 type: origin
-token: Q9ZcwPZieiYoU4kwEuOcFjewneP
-sidebar_position: 42
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-008
+sidebar_label: "November 18, 2022"
+sidebar_position: 42
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-008/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Nov 18, 2022)
 
@@ -37,4 +35,3 @@ We're excited to announce the general availability of a major Zilliz Cloud updat
 - Improves database creation performance by five times.
 
 - Optimizes the UI performance for better user experience.
-

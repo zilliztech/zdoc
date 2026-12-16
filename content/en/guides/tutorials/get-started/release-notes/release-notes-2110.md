@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Nov 6, 2024) | Cloud"
 slug: /release-notes-2110
-sidebar_label: "November 6, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This release includes a fresh web console user interface, support for migrating data from Qdrant, Pinecone Serverless, and Tencent VectorDB, a smoother payment process, and a revamped Invoice page with detailed payment info. | Cloud"
 type: origin
-token: HwWfwN9SViqU0Ukcv68cufBAnBe
-sidebar_position: 22
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2110
+sidebar_label: "November 6, 2024"
+sidebar_position: 22
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2110/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Nov 6, 2024)
 
@@ -59,4 +57,3 @@ For further details on these updates, please read [Invoices](/docs/view-invoice)
 ### Enhancements\{#enhancements}
 
 - We've optimized the replica configuration process. In this new version, users can now directly adjust the number of replicas without needing to release all collections beforehand.
-

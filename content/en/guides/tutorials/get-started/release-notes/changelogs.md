@@ -1,22 +1,20 @@
 ---
 title: "Changelogs | Cloud"
 slug: /changelogs
-sidebar_label: "Changelogs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Last updated Dec 7, 2026 | Cloud"
 type: origin
-token: MUL3wkn7Yi3YoFkYk59csf8bnNc
-sidebar_position: 1
 displayed_sidebar: releasesSidebar
+token: cloud-changelogs
+sidebar_label: "Changelogs"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/changelogs/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -104,7 +102,7 @@ Last updated: Dec 7, 2026
 
             - 🗄️ **External collections.** Build indexes and search Parquet, Lance, and Iceberg datasets in place. Refresh an external collection to reflect changes in the source data. For details, refer to [Create an External Collection](/docs/create-external-collection).
 
-            - 🌊 **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. For details, refer to the [Lake-search cluster guide](/docs/on-demand-cluster).
+            - 🌊 **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. For details, refer to the [Lake-search cluster guide](/docs/create-lake-search-cluster).
 
             For supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
@@ -390,7 +388,7 @@ Last updated: Dec 7, 2026
 
             - [MinHash function](./minhash-function)
 
-            - Order by for [searches](./single-vector-search#single-vector-search) and [queries](./get-and-scalar-query#sort-query-results-or-public)
+            - Order by for [searches](./single-vector-search#single-vector-search) and [queries](./get-and-scalar-query#sort-query-results)
 
             - [Snapshots](./snapshots)
 
@@ -442,7 +440,7 @@ Last updated: Dec 7, 2026
 
         - 📈 More fine-grained [metrics are available at the collection level](/docs/metrics-alerts-reference).
 
-        - 📋 [Access logs](./undefined) are available in Public Preview.
+        - 📋 [Access logs](/docs/access-log-overview) are available in Public Preview.
 
         - ⚙️ The [maintenance window](/docs/organization-settings) has been redesigned to provide more predictable upgrade scheduling and proactive notifications.
 
@@ -658,7 +656,7 @@ Last updated: Dec 7, 2026
 
         - 📈  [Autoscaling upgrade](/docs/auto-scaling) with simplified configuration
 
-        - [📋  Audit logs](./undefined) become generally available
+        - [📋  Audit logs](/docs/audit-logs) become generally available
 
         - [🔐  SSO](/docs/single-sign-on) experience improved
 
@@ -766,7 +764,7 @@ Last updated: Dec 7, 2026
 
         - 🔒 BYOC-I provides complete data sovereignty
 
-        - [📋  Audit logs for your clusters](./undefined) become available
+        - [📋  Audit logs for your clusters](/docs/audit-logs) become available
 
     </div>
 
@@ -786,7 +784,7 @@ Last updated: Dec 7, 2026
 
         - [🔍  Full Text Search](./full-text-search) complements existing semantic search capability
 
-        - [📋  Audit logs for your clusters](./undefined) become available
+        - [📋  Audit logs for your clusters](/docs/audit-logs) become available
 
         - [☁️  BYOC on AWS](/docs/byoc/deploy-byoc-aws) with enhanced security
 
@@ -834,7 +832,7 @@ Last updated: Dec 7, 2026
 
         - 🎨  Zilliz Cloud console refactored
 
-        - 🔄  Data migration with expanded sources: 
+        - 🔄  Data migration with expanded sources:
 
             - [Qdrant](/docs/migrate-from-qdrant),
 
@@ -1036,7 +1034,7 @@ Last updated: Dec 7, 2026
 
         - 📥  [Data import](/docs/data-import-zero-to-hero) from Parquet files
 
-        - [🔐  API keys](./undefined) enhanced with RBAC principles
+        - [🔐  API keys](/docs/manage-api-keys) enhanced with RBAC principles
 
         - 📊  [Metric boards and alert system](/docs/metrics-alerts-reference) refactored
 
@@ -1427,4 +1425,3 @@ Last updated: Dec 7, 2026
     </div>
 
 </Grid>
-

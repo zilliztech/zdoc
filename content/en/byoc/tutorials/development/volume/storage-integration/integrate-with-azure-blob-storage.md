@@ -1,26 +1,27 @@
 ---
 title: "Integrate with Azure Blob Storage | BYOC"
 slug: /integrate-with-azure-blob-storage
-sidebar_label: "Azure Blob Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to authorize a Zilliz Cloud Azure BYOC-I project to access an external Azure Blob Storage container. You register a Microsoft Entra application, establish a federated trust with the BYOC-I AKS workload, and grant the application data access to the target container. | BYOC"
 type: origin
-token: Yhh6wS2hdimtdfkMvYXcBi3InyL
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-integrate-with-azure-blob-storage
+sidebar_label: "Azure Blob Storage"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Azure Blob Storage
+
+
 
 This page explains how to authorize a Zilliz Cloud Azure BYOC-I project to access an external Azure Blob Storage container. You register a Microsoft Entra application, establish a federated trust with the BYOC-I AKS workload, and grant the application data access to the target container.
 
@@ -102,7 +103,7 @@ A storage integration is Region-specific. If your project has data planes in mul
 
 1. For **Federated credential scenario**, select **Kubernetes accessing Azure resources**.
 
-1. Copy the following values from Zilliz Cloud. Keep the audience set to `api://AzureADTokenExchange`.    
+1. Copy the following values from Zilliz Cloud. Keep the audience set to `api://AzureADTokenExchange`.
 
     | Azure field | Value from Zilliz Cloud |
     | --- | --- |
@@ -113,10 +114,10 @@ A storage integration is Region-specific. If your project has data planes in mul
     ```plaintext
     Issuer
     <CLUSTER_ISSUER_URL>
-    
+
     Subject
     system:serviceaccount:<NAMESPACE>:<SERVICE_ACCOUNT_NAME>
-    
+
     Audience
     api://AzureADTokenExchange
     ```
@@ -143,7 +144,7 @@ A storage integration is Region-specific. If your project has data planes in mul
 
 1. On the **Members** tab, choose **User, group, or service principal**. Select the application registered in step 3.
 
-1. Click **Review + assign**.    
+1. Click **Review + assign**.
 
     | Setting | Required value |
     | --- | --- |
@@ -191,3 +192,4 @@ A storage integration is Region-specific. If your project has data planes in mul
 | `AuthorizationPermissionMismatch` or HTTP 403 | The role is missing, scoped incorrectly, or Azure RBAC has not propagated. | Confirm **Storage Blob Data Contributor** is assigned to the application's service principal at the target storage scope. |
 | Container not found | The storage account or container name is incorrect. | Enter names only, without `https://`, `.blob.core.windows.net`, or a blob path. |
 | Authentication succeeds but storage is unreachable | A storage firewall, private endpoint, DNS configuration, or network policy blocks access. | Verify connectivity from the selected BYOC-I data plane to the storage account endpoint. |
+

@@ -1,14 +1,18 @@
 ---
 title: "FAQ: Collection | BYOC"
 slug: /faq-collection
-sidebar_label: "FAQ: Collection"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "This topic lists the possible issues that you may encounter while you use Zilliz Cloud collections and the corresponding solution. | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-faq-collection
+sidebar_label: "FAQ: Collection"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-collection/source.md"
 
 ---
 
@@ -16,7 +20,9 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while you use Zilliz Cloud collections and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
+
+
 
 - [How many collections are allowed in a single cluster?](#how-many-collections-are-allowed-in-a-single-cluster)
 - [Do I need to reload the collections manually after I restart one of my clusters?](#do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters)
@@ -30,18 +36,22 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 - [Can I modify the number of shards in a collection?](#can-i-modify-the-number-of-shards-in-a-collection)
 - [Is there any rules for partition names?](#is-there-any-rules-for-partition-names)
 
-## FAQs
 
-
-
+## FAQs\{#faqs}
 
 ### How many collections are allowed in a single cluster?\{#how-many-collections-are-allowed-in-a-single-cluster}
 
+
+
 The number of collections allowed in a  cluster varies with the cluster CU size. For more information, please refer to [Zilliz Cloud Limits](/docs/byoc/limits).
+
 
 If you have reached the maximum number of collections allowed in a vector database, you can:
 
+
+
 1. [Scale](/docs/byoc/manage-cluster) your vector database to larger numbers of query CUs.
+
 
 1. [Drop](./drop-collection) unused collections.
 
@@ -85,7 +95,10 @@ Currently, the rate limit for loading collection requests on Zilliz Cloud is 1 p
 
 ### Why do I fail to load collections? What can I do?\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
+
+
 The failure is caused due to insufficient memory in your cluster. Please try [scaling up](/docs/byoc/auto-scaling) your cluster to larger CU sizes.
+
 
 ### Is there any limit to the number of fields I can add in a collection?\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 
@@ -95,7 +108,7 @@ Yes. You can have a maximum of 64 fields in 1 collection.
 
 A partition is a subset of a collection. Each partition shares the same data structure with its parent collection but contains only a subset of the data in the collection. Partitions are used to organize data based on certain criteria.
 
-The Partition Key is a search optimization solution based on partitions. By designating a specific scalar field as the Partition Key and specifying filtering conditions based on the Partition Key during the search, the search scope can be narrowed down to several partitions, thereby improving search efficiency. 
+The Partition Key is a search optimization solution based on partitions. By designating a specific scalar field as the Partition Key and specifying filtering conditions based on the Partition Key during the search, the search scope can be narrowed down to several partitions, thereby improving search efficiency.
 
 The difference is that data are physically isolated in partitions while partition keys group data logically. In addition, partitions need to be manually created and managed, but if you enable partition key, 16 partitions will be created automatically and data with the same partition key values will be routed to the same partition.
 
@@ -103,7 +116,10 @@ For details, refer to [Manage Partitions](./manage-partitions) and [Use Partitio
 
 ### Can I modify the number of shards in a collection?\{#can-i-modify-the-number-of-shards-in-a-collection}
 
+
+
 Yes. To change the number of shards, use the "[clone collection](/docs/byoc/manage-collections-console)" feature:
+
 
 1. Go to the **Overview** page of the target collection.
 
@@ -124,3 +140,4 @@ Yes. To change the number of shards, use the "[clone collection](/docs/byoc/mana
 ### Is there any rules for partition names?\{#is-there-any-rules-for-partition-names}
 
 Yes. Partition name can contain only letters, numbers, underscores (“_”), and hyphens(“-”), and cannot start with a number or a hyphen.
+

@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Resource Planning | CLOUD"
+title: "FAQ: Resource Planning | Cloud"
 slug: /faq-resource-planning
-sidebar_label: "FAQ: Resource Planning"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues that you may encounter while planning your resources on Zilliz Cloud and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues that you may encounter while planning your resources on Zilliz Cloud and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-faq-resource-planning
+sidebar_label: "FAQ: Resource Planning"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-resource-planning/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while planning your resources on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
+
 
 - [What is a Compute Unit (CU)?](#what-is-a-compute-unit-cu)
 - [What is a vCU? How does it get calculated?](#what-is-a-vcu-how-does-it-get-calculated)
@@ -28,14 +33,14 @@ This topic lists the possible issues that you may encounter while planning your 
 - [How many query CUs do I need for a given collection?](#how-many-query-cus-do-i-need-for-a-given-collection)
 - [Which type of cluster should I pick?](#which-type-of-cluster-should-i-pick)
 
-## FAQs
 
 
-
+## FAQs\{#faqs}
 
 ### What is a Compute Unit (CU)?\{#what-is-a-compute-unit-cu}
 
 A compute unit (CU) is a group of hardware resources for serving your indexes and search requests. You can simply consider a CU as a fully-managed physical node for deploying search service.
+
 
 For more details, see [Select the Right CU](/docs/cu-types-explained).
 
@@ -43,9 +48,12 @@ For more details, see [Select the Right CU](/docs/cu-types-explained).
 
 A vCU is a virtual compute unit used to measure the resources consumed by read operations (such as search and query) and write operations (such as insert, upsert, bulk insert, and delete). The data volume written or read will be converted from GB to vCUs. For details, refer to [Serverless Cluster Cost](/docs/serverless-cluster-cost).
 
+
+
 ### How can I avoid expenses on unused clusters?\{#how-can-i-avoid-expenses-on-unused-clusters}
 
 We recommend suspending unused clusters to save computing costs. You can resume them later when necessary.
+
 
 ### How can I estimate the cost of using Zilliz Cloud?\{#how-can-i-estimate-the-cost-of-using-zilliz-cloud}
 
@@ -64,6 +72,7 @@ To request a new cloud service provider region for Zilliz Cloud, please [fill ou
 To view your plan, go to the project list. You will see the plan of each project.
 
 ![XMRtb3eYsoWUnsxQM0ecyjj2nqf](https://zdoc-images.s3.us-west-2.amazonaws.com/xmrtb3eysowunsxqm0ecyjj2nqf.png "XMRtb3eYsoWUnsxQM0ecyjj2nqf")
+
 
 ### How many query CUs do I need for a given collection?\{#how-many-query-cus-do-i-need-for-a-given-collection}
 

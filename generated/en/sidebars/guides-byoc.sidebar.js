@@ -713,15 +713,15 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage",
-                "label": "Azure Blob Storage",
-                "key": "doc:tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage"
-              },
-              {
-                "type": "doc",
                 "id": "tutorials/development/volume/storage-integration/integrate-with-gcp",
                 "label": "Google Cloud Storage",
                 "key": "doc:tutorials/development/volume/storage-integration/integrate-with-gcp"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage",
+                "label": "Azure Blob Storage",
+                "key": "doc:tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage"
               }
             ]
           }

@@ -1,22 +1,20 @@
 ---
-title: " February 2026 Release Notes | Cloud"
+title: "February 2026 Release Notes | Cloud"
 slug: /release-notes-2602
-sidebar_label: "Februray, 2026"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: KtAgwMSa6iEoFkkEqzAcEJgRnjc
-sidebar_position: 10
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2602
+sidebar_label: "Februray, 2026"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2602/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,13 +30,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## SSO enforcement\{#sso-enforcement}
+        ## SSO enforcement
 
-        We have added the ability for Organization owners to mandate SSO for all members. Once enforced, all non-SSO authentication methods are restricted. This update allows for centralized identity management and ensures compliance with corporate security policies. 
+        We have added the ability for Organization owners to mandate SSO for all members. Once enforced, all non-SSO authentication methods are restricted. This update allows for centralized identity management and ensures compliance with corporate security policies.
 
         For details, refer to [Enforce SSO in Your Organization](/docs/enforce-sso-in-your-organization)
 
-        ## Cluster access control\{#cluster-access-control}
+        ## Cluster access control
 
         Zilliz Cloud now supports cluster-level access control, enabling granular permission management within projects. Administrators can assign distinct roles to individual clusters and volumes, enforcing strict resource isolation without splitting projects.
 
@@ -64,9 +62,8 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## New Region: 🇮🇪 AWS Ireland\{#new-region-aws-ireland}
+        ## New Region: 🇮🇪 AWS Ireland
 
     </div>
 
 </Grid>
-

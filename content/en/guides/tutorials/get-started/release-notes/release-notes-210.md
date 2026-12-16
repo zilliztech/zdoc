@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Aug 16, 2023) | Cloud"
 slug: /release-notes-210
-sidebar_label: "August 16, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We are excited to announce the launch of Zilliz Cloud. This release includes a variety of enhancements and features, including expanded region support and enhanced usability features, such as migration and serverless instance management. In addition, we have enhanced the RESTful API with Bulk-insert and Dedicated Cluster support. | Cloud"
 type: origin
-token: Ti5uwysf0iZhuyk4xvjcFmsSnhG
-sidebar_position: 35
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-210
+sidebar_label: "August 16, 2023"
+sidebar_position: 35
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-210/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Aug 16, 2023)
 
@@ -55,4 +53,3 @@ For details, refer to [Manage Cluster](/docs/manage-cluster).
 - Dedicated Cluster Access
 
     To provide users with wider control and flexibility, dedicated clusters can now be accessed and managed via RESTful API, making integrations and automation more straightforward. For details, see the [API reference](/reference/restful/cloud-meta).
-

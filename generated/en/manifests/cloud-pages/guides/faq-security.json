@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-security",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "4f1bb22fa6b745e18f850f7fe86ed8f5cf1551f4c78d9be7d4b86b622f3661a4",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-security.md",
+      "sha256": "c939b8a94aebcea33ee8e7d58f9c92d71aec787eedbac63d4c42b97d2d4a1de5",
+      "channels": {
+        "current_sha256": "bd044e42b7a7f34036e934aba842bf41487af28f1e02c23289d353425f465bc4",
+        "next_sha256": "bd044e42b7a7f34036e934aba842bf41487af28f1e02c23289d353425f465bc4"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/faqs/faq-security.md",
+      "sha256": "c0c0485db05152272cf63be4b5068c6418f8dfbede3cc83cf7e66aa7b1e32746",
+      "channels": {
+        "current_sha256": "52712fb17cc99a32ac42cffdf760f8acafb045063b1289c71cda004b3ee0b92b",
+        "next_sha256": "52712fb17cc99a32ac42cffdf760f8acafb045063b1289c71cda004b3ee0b92b"
+      }
+    }
+  ]
+}

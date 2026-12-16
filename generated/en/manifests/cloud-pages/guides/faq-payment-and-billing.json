@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-payment-and-billing",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "89c3096b9b7d802c7704dd48826cc0a5f26ca19347357cd32a4af5672a79c017",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-payment-and-billing.md",
+      "sha256": "622caa1aeb65207175b2d2ad2657ef6cce6552b1dae7af736622e98b62dc55e3",
+      "channels": {
+        "current_sha256": "c15850203319e5d19d3da35f61055f17776cf6c9e160a1b803609ea81a8b3850",
+        "next_sha256": "c15850203319e5d19d3da35f61055f17776cf6c9e160a1b803609ea81a8b3850"
+      }
+    }
+  ]
+}

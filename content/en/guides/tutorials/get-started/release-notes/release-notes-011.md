@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Feb 13, 2023) | Cloud"
 slug: /release-notes-011
-sidebar_label: "Febuary 13, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We are pleased to announce the general availability of a significant update to Zilliz Cloud. This release adds email notifications and inline guidance for beginners. | Cloud"
 type: origin
-token: E76ywex6GiUKUKkgbFAc95Q0nxe
-sidebar_position: 39
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-011
+sidebar_label: "Febuary 13, 2023"
+sidebar_position: 39
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-011/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Feb 13, 2023)
 

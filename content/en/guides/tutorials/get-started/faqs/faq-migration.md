@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Migration | CLOUD"
+title: "FAQ: Migration | Cloud"
 slug: /faq-migration
-sidebar_label: "FAQ: Migration"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues that you may encounter while you migrate data on Zilliz Cloud and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues that you may encounter while you migrate data on Zilliz Cloud and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-faq-migration
+sidebar_label: "FAQ: Migration"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-migration/source.md"
 
 ---
 
@@ -16,14 +20,14 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while you migrate data on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
+
 
 - [How to migrate data from Elasticsearch to Zilliz Cloud?](#how-to-migrate-data-from-elasticsearch-to-zilliz-cloud)
 - [Can I upgrade a free cluster to a Serverless or Dedicated cluster?](#can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster)
 
-## FAQs
 
-
+## FAQs\{#faqs}
 
 
 ### How to migrate data from Elasticsearch to Zilliz Cloud?\{#how-to-migrate-data-from-elasticsearch-to-zilliz-cloud}
@@ -33,3 +37,4 @@ You can easily migrate data from Elasticsearch on the Zilliz Cloud via the Zilli
 ### Can I upgrade a free cluster to a Serverless or Dedicated cluster?\{#can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster}
 
 Yes. For more information , please refer to [Manage Cluster](/docs/manage-cluster).
+

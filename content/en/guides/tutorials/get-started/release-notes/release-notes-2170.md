@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (June 9, 2025) | Cloud"
 slug: /release-notes-2170
-sidebar_label: "June 9, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This release delivers a more refined and intuitive user experience across multiple features of Zilliz Cloud. From a redesigned migration console to policy-based alerting and improved mmap controls, we've focused on making your workflows faster, more flexible, and easier to manage. New AI assistant capabilities and support for BYOC on GCP further extend the platform's power and usability, whether you're managing infrastructure, monitoring environments, or seeking support. | Cloud"
 type: origin
-token: DF8HwUTD6iScNQkVzs8cZTr8n8b
-sidebar_position: 17
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2170
+sidebar_label: "June 9, 2025"
+sidebar_position: 17
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2170/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (June 9, 2025)
 
@@ -40,7 +38,7 @@ All Zilliz Cloud clusters created after this release are compatible with **Milvu
 
 ## Policy-based alerts for granular and flexible monitoring\{#policy-based-alerts-for-granular-and-flexible-monitoring}
 
-This alert system upgrade introduces **Alert Policies** for more granular and flexible monitoring. 
+This alert system upgrade introduces **Alert Policies** for more granular and flexible monitoring.
 
 - **Policy-Based Alerts:** You can now target specific clusters for precision monitoring.
 
@@ -54,7 +52,7 @@ For details on policy-based alerts, refer to [Manage Project Alerts](/docs/manag
 
 ## UI support for mmap settings\{#ui-support-for-mmap-settings}
 
-Zilliz Cloud follows [cluster-level defaults](./use-mmap#global-mmap-strategy) based on your CU type and plan. Since this release, you can manage **mmap settings** directly from the graphical user interface (GUI) at the collection and field levels. 
+Zilliz Cloud follows [cluster-level defaults](./use-mmap#global-mmap-strategy) based on your CU type and plan. Since this release, you can manage **mmap settings** directly from the graphical user interface (GUI) at the collection and field levels.
 
 - **Collection-Level Configuration:** Easily apply mmap settings to raw data if needed.
 
@@ -87,4 +85,3 @@ This release has enhanced the visual design of Zilliz Cloud AI assistance for a 
 - Improved alert settings and alert history display.
 
 - Streamlined workflows for **invitation registration** and **password recovery**.
-

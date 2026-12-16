@@ -1,14 +1,18 @@
 ---
 title: "FAQ: Integrations | BYOC"
 slug: /faq-integrations
-sidebar_label: "FAQ: Integrations"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "This topic lists the possible issues about integrations with other software, tool, AI models, etc that you may encounter on Zilliz Cloud and the corresponding solution. | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 11
 displayed_sidebar: default
+token: cloud-faq-integrations
+sidebar_label: "FAQ: Integrations"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-integrations/source.md"
 
 ---
 
@@ -16,14 +20,11 @@ displayed_sidebar: default
 
 This topic lists the possible issues about integrations with other software, tool, AI models, etc that you may encounter on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
 
 - [Does Zilliz Cloud support LangChain?](#does-zilliz-cloud-support-langchain)
 
-## FAQs
-
-
-
+## FAQs\{#faqs}
 
 ### Does Zilliz Cloud support LangChain?\{#does-zilliz-cloud-support-langchain}
 

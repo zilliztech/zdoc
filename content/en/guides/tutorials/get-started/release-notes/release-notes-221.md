@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Sept 27, 2023) | Cloud"
 slug: /release-notes-221
-sidebar_label: "September 27, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We are excited to announce the launch of Zilliz Cloud. With this release, we are introducing a range of enhancements and features, including increased flexibility with a New CU Size Option, the support for advance pay, and more AWS regions. | Cloud"
 type: origin
-token: YtxBwrPfBiuFDdk10GVcYY1DnGg
-sidebar_position: 33
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-221
+sidebar_label: "September 27, 2023"
+sidebar_position: 33
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-221/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Sept 27, 2023)
 
@@ -45,4 +43,3 @@ We are pleased to announce that we now support a new AWS region: US East 1 (aws-
 - Enhanced UI of the credit expiration monitoring feature
 
 - Improved user experience in the Playground feature
-

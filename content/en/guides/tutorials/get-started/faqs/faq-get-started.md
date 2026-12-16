@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Get Started | CLOUD"
+title: "FAQ: Get Started | Cloud"
 slug: /faq-get-started
-sidebar_label: "FAQ: Get Started"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues that you may encounter while you get started with Zilliz Cloud and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues that you may encounter while you get started with Zilliz Cloud and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-faq-get-started
+sidebar_label: "FAQ: Get Started"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-get-started/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 This topic lists the possible issues that you may encounter while you get started with Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
+
 
 - [Is there any performance comparison between Zilliz Cloud and other vector search solutions?](#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions)
 - [Which type of index is supported by Zilliz Cloud?](#which-type-of-index-is-supported-by-zilliz-cloud)
@@ -32,10 +37,9 @@ This topic lists the possible issues that you may encounter while you get starte
 - [Why did my registration fail?](#why-did-my-registration-fail)
 - [Do I need to disable MFA before signing up with Google or GitHub?](#do-i-need-to-disable-mfa-before-signing-up-with-google-or-github)
 
-## FAQs
 
 
-
+## FAQs\{#faqs}
 
 ### Is there any performance comparison between Zilliz Cloud and other vector search solutions?\{#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions}
 
@@ -43,13 +47,16 @@ Yes. You can use [VectorDBBench](https://zilliz.com/vector-database-benchmark-to
 
 ### Which type of index is supported by Zilliz Cloud?\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
+
 Currently, Zilliz Cloud only supports AUTOINDEX, a proprietary index type that can help you achieve better search performance. For more details, see [AUTOINDEX Explained](/docs/autoindex-explained).
+
+
 
 However, please[ submit a request](https://support.zilliz.com/hc/en-us) if you are familiar with using [any of the indexes](https://milvus.io/docs/index.md) we support. We can help you evaluate your application demand and enable the indexes for you.
 
 ### What is the search latency of Zilliz Cloud?\{#what-is-the-search-latency-of-zilliz-cloud}
 
-The search latency depends on the cluster type and data volume. 
+The search latency depends on the cluster type and data volume.
 
 | top_k | Latency of Performance-optimized cluster (768-dim 1M vectors) | Latency of Capacity-optimized cluster (768-dim 5M vectors) |
 | --- | --- | --- |
@@ -57,6 +64,7 @@ The search latency depends on the cluster type and data volume.
 | 100 | < 10 ms | < 50 ms |
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
+
 
 For more details about the test result, see [Select the Right CU](/docs/cu-types-explained).
 
@@ -70,7 +78,7 @@ Once the free trial ends, you can still access your free clusters. However, all 
 
 ### What is the pricing of Zilliz Cloud on Marketplaces?\{#what-is-the-pricing-of-zilliz-cloud-on-marketplaces}
 
-The Marketplace price is the same as the list price on the [Zilliz Cloud Pricing](https://zilliz.com/pricing) page. 
+The Marketplace price is the same as the list price on the [Zilliz Cloud Pricing](https://zilliz.com/pricing) page.
 
 If you have negotiated a discount with your account executive, your negotiated price applies.
 
@@ -83,6 +91,8 @@ When you sign up with a work email address, your organization receives &#36;100 
 ### Can I extend my free trial?\{#can-i-extend-my-free-trial}
 
 Yes, you can. When you register on Zilliz Cloud, you receive &#36;100 in credits valid for 30 days. By [adding a payment method](/docs/payment-billing), you can extend the validity of these credits to 1 year.
+
+
 
 ### How can I get further technical support?\{#how-can-i-get-further-technical-support}
 

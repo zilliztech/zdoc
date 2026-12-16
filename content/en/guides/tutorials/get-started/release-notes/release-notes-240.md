@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Dec 11, 2023) | Cloud"
 slug: /release-notes-240
-sidebar_label: "December 11, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Now Zilliz Cloud services are available on Azure, starting with the East US region. Additionally, we introduce Zilliz Cloud Pipelines (Beta) which transforms unstructured data into vector embeddings for ingestion and retrieval. The release also brings improved RBAC and credential management within Clusters, with three predefined roles (admin, read-write, read-only) for user administration. Other updates include enhanced error message content and stability improvements for more reliable service. | Cloud"
 type: origin
-token: A5lpwIZcZiTLqakdt6rcCmPcnEe
-sidebar_position: 31
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-240
+sidebar_label: "December 11, 2023"
+sidebar_position: 31
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-240/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Dec 11, 2023)
 
@@ -57,4 +55,3 @@ This release also includes a series of enhancements:
 - Improved content for a set of error messages.
 
 - Stability Enhancements: Addressing known issues to further enhance the reliability of our service.
-

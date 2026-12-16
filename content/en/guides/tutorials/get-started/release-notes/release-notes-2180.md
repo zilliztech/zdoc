@@ -1,22 +1,22 @@
 ---
 title: "Release Notes (July 15, 2025) | Cloud"
 slug: /release-notes-2180
-sidebar_label: "July 15, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In this release, Zilliz Cloud introduces several powerful enhancements aimed at improving operational efficiency, flexibility, and user experience. These include support for cluster-level scheduled auto-scaling, schema evolution via the new Merge Data API, the introduction of stage — a cloud-native data layer for streamlined data ingestion, partial restore from cluster-level backups with cross-database selection, and UI support for JSON Path indexes. Together, these features enable users to manage complex workloads more effectively, reduce maintenance overhead, and speed up development cycles in the GenAI era. | Cloud"
 type: origin
-token: WBONwyqFAi02DTkCG41c93wCn6e
-sidebar_position: 16
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2180
+sidebar_label: "July 15, 2025"
+sidebar_position: 16
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2180/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Release Notes (July 15, 2025)
 
@@ -24,7 +24,7 @@ In this release, Zilliz Cloud introduces several powerful enhancements aimed at 
 
 ## Milvus Compatibility\{#milvus-compatibility}
 
-All Zilliz Cloud clusters created after this release are compatible with **Milvus v2.5.x**, and all features from Milvus v2.5.x are **Generally Available**. 
+All Zilliz Cloud clusters created after this release are compatible with **Milvus v2.5.x**, and all features from Milvus v2.5.x are **Generally Available**.
 
 For details on feature availabilities, refer to [Current Feature Availability](/docs/feature-availability).
 
@@ -123,4 +123,3 @@ For details, refer to [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws), [Deploy 
 - The total file size per import request has been increased from 100 GB to 1 TB.
 
 - The retention period for manually created backups will be changed to 30 days once your organization becomes frozen, instead of remaining permanent, which will help you save storage costs.
-

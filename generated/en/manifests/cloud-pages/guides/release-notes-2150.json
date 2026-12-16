@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2150",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "7189acfcb05c25434a54d06663d6f5802009baae651ceebd94e9ed367102b938",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2150.md",
+      "sha256": "50b705fb465a0822222b1ac20e63610fc992198067f57ca6d71a85f8e0439eef",
+      "channels": {
+        "current_sha256": "e802bfee0deb9d5ae9a2448f0a4a08427b4b966e0ad0975cb69f625f6f119337",
+        "next_sha256": "e802bfee0deb9d5ae9a2448f0a4a08427b4b966e0ad0975cb69f625f6f119337"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "JPNiwF6rPiNe0pkx460cr321nTc"
+}

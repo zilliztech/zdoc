@@ -1,22 +1,22 @@
 ---
 title: "Release Notes (June 18, 2024) | Cloud"
 slug: /release-notes-290
-sidebar_label: "June 18, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In this release, Zilliz Cloud has unveiled an array of new features backed by Milvus 2.4, including sparse vector support, enhanced multi-vector and hybrid search, an inverted index and fuzzy matching for faster queries, and grouping search for document-level recall. It also introduces Float16 and BFloat16 data types for improved search efficiency. In addition, the Pipelines feature now tracks token usage stats with every data ingestion and search request, streamlining performance monitoring. You can find detailed stats on the invoice page. | Cloud"
 type: origin
-token: GanXwLnJkiymKVkNPhecdi9MnGf
-sidebar_position: 26
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-290
+sidebar_label: "June 18, 2024"
+sidebar_position: 26
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-290/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Release Notes (June 18, 2024)
 
@@ -30,7 +30,7 @@ If you prefer to upgrade your clusters to BETA, **Milvus 2.4.x** features are av
 
 ## Milvus 2.4.x New Features Available on Zilliz Cloud\{#milvus-24x-new-features-available-on-zilliz-cloud}
 
-Milvus 2.4 offers many efficient capabilities for RAG and multimodal data search. If you want to try these new features, you can update your cluster to BETA. 
+Milvus 2.4 offers many efficient capabilities for RAG and multimodal data search. If you want to try these new features, you can update your cluster to BETA.
 
 <Admonition type="info" title="Notes">
 
@@ -95,4 +95,3 @@ The image embedding model has been upgraded to `clip-vit-base-patch32` from the 
 This release also includes a series of enhancements:
 
 - Now you can scale your dedicated cluster to 256 CUs in a self-service manner. You can also contact us for an even larger cluster.
-

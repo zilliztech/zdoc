@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "google-antigravity-plugin",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": "next",
+  "source_sha256": "fb0ffec210bec175e0ac4c08ad67b452dda2e7f7090522e61ba6aa22b1dc80c3",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "sha256": "ec6741eba564080e81cdeb66f4c7e2651e73d8439a1ab2023d5f1686305269ec",
+      "channels": {
+        "current_sha256": "e481210f98018a97858d671d0aa041cb08d4a0d1e8de5aafe6b543c7a04c2b0b",
+        "next_sha256": "e481210f98018a97858d671d0aa041cb08d4a0d1e8de5aafe6b543c7a04c2b0b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "sha256": "91df66521203352be098f80352976beecfefbbcbd44b8ac6be578e67c65e4209",
+      "channels": {
+        "current_sha256": "dfa6f0f7dbe73bc91d349c5a6f324a80bad47602eb6d754e3b2971b5e498f209",
+        "next_sha256": "dfa6f0f7dbe73bc91d349c5a6f324a80bad47602eb6d754e3b2971b5e498f209"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KC0pwk70zibIcKkKQdMcysHnn3f"
+}

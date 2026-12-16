@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Jan 27, 2025) | Cloud"
 slug: /release-notes-2130
-sidebar_label: "January 27, 2025"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud now supports Milvus 2.5 in Public Preview, introducing full-text search to complement its semantic search. Using the BM25 metric and sparse vectors for efficient storage and retrieval, this feature allows users to query text directly without conversion. The update also enhances BYOC deployments with Private Link for improved security, easier compliance, and simplified network configuration. Additionally, auto-deployment via AWS CloudFormation is now supported, and the handling of large-scale small-file imports is optimized for faster data ingestion. | Cloud"
 type: origin
-token: LRRVwYzxKioMiMk7cf6czQuhn7d
-sidebar_position: 20
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2130
+sidebar_label: "January 27, 2025"
+sidebar_position: 20
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2130/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Jan 27, 2025)
 

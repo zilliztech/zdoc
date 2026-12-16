@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-qdrant",
-  "master_sha": "2652f4533de954d45da6c6f863f170fac7313eea",
-  "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
   "channel": null,
   "source_sha256": "46642eef108033c7d7962cb6b80334046683388ed58d790831d97af632a336af",
-  "shared_config_sha256": "134889e93e849068b5455e2de57b74ef696402e6d9dab44897e4451bc985fb1d",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
   "outputs": [
     {
       "manual": "guides",

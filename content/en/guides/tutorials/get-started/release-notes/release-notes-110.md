@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (April 6, 2023) | Cloud"
 slug: /release-notes-110
-sidebar_label: "April 6, 2023"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "We're thrilled to unveil the newest Zilliz Cloud update, featuring a pricing calculator for cost estimation, a data backup and restore process for enhanced data security, a customizable timezone setting for global users, a collection rename tool for better organization, the removal of storage quotas for unrestricted usage, and improved credit conservation for inactive databases. | Cloud"
 type: origin
-token: ZvSOwB7zkir7PjkzrOPciC5WnTe
-sidebar_position: 37
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-110
+sidebar_label: "April 6, 2023"
+sidebar_position: 37
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-110/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (April 6, 2023)
 
@@ -59,4 +57,3 @@ We're thrilled to unveil the newest Zilliz Cloud update, featuring a pricing cal
     - Improved UI of Billing.
 
     - Updated the naming for CU types - "High Performance" is now named "Performance-optimized" and "Big Data" is named "Capacity-optimized".
-

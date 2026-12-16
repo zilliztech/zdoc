@@ -1,22 +1,20 @@
 ---
 title: "Release Notes (Jan 18, 2024) | Cloud"
 slug: /release-notes-250
-sidebar_label: "January 18, 2024"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud have optimized the user experience for data import features, refined API keys with hierarchical permissions, and enhanced the metrics and alerts mechanism. | Cloud"
 type: origin
-token: VbjiwU5RYi4bWdkC48Jceltnnpd
-sidebar_position: 30
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-250
+sidebar_label: "January 18, 2024"
+sidebar_position: 30
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-250/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Release Notes (Jan 18, 2024)
 
@@ -32,7 +30,7 @@ We are excited to announce support for the Parquet data format in our latest rel
 
 ## API Key\{#api-key}
 
-In this release, Zilliz Cloud introduced a unified design for the [API Key](./undefined). Each user can access the Zilliz Cloud platform and multiple Clusters using a single unified API key.
+In this release, Zilliz Cloud introduced a unified design for the [API Key](/docs/manage-api-keys). Each user can access the Zilliz Cloud platform and multiple Clusters using a single unified API key.
 
 The permission design of Zilliz Cloud follows the RBAC (Role-Based Access Control) principles, divided into two layers: the Operation Layer and the Data Layer. In the Operation Layer, roles govern the operational permissions of resources such as Clusters, Projects, Users, and Billing. In the Data Layer, roles focus on controlling the capabilities of adding, deleting, modifying, and querying data.
 
@@ -90,4 +88,3 @@ This release also includes a series of enhancements:
   <br/>
   <br/>
   <br/>
-

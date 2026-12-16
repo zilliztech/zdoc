@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-backup-and-restore",
+  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
+  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "channel": null,
+  "source_sha256": "b53da538b598a27d28a5ff8bb388e2a6d2dcd471f194852b1c2dbee0c6657ba3",
+  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
+      "sha256": "cdd716c4224cb55b6d264b24abd897c40148123c69e4588ffc4f18ac1b626cff",
+      "channels": {
+        "current_sha256": "5c274224752c04a25e57197e42d6d8dc1b8330d11c96dc12136c62a0c28da561",
+        "next_sha256": "5c274224752c04a25e57197e42d6d8dc1b8330d11c96dc12136c62a0c28da561"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
+      "sha256": "846cda3e5cce3532b020895c2dd0b4c5c23ed20a7e2fc61a2ee6c70739a52f26",
+      "channels": {
+        "current_sha256": "2159aa979b45caa7b5692f90f6f066acc8c46fa5bed379dd18705260cdd74f52",
+        "next_sha256": "2159aa979b45caa7b5692f90f6f066acc8c46fa5bed379dd18705260cdd74f52"
+      }
+    }
+  ]
+}

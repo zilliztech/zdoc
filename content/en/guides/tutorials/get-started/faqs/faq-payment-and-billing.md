@@ -1,14 +1,18 @@
 ---
-title: "FAQ: Payment & Billing | CLOUD"
+title: "FAQ: Payment & Billing | Cloud"
 slug: /faq-payment-and-billing
-sidebar_label: "FAQ: Payment & Billing"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "This topic lists the possible issues about payment and billing on Zilliz Cloud and the corresponding solution. | CLOUD"
+description: "This topic lists the possible issues about payment and billing on Zilliz Cloud and the corresponding solution. | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 12
 displayed_sidebar: default
+token: cloud-faq-payment-and-billing
+sidebar_label: "FAQ: Payment & Billing"
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-payment-and-billing/source.md"
 
 ---
 
@@ -16,14 +20,14 @@ displayed_sidebar: default
 
 This topic lists the possible issues about payment and billing on Zilliz Cloud and the corresponding solution.
 
-## Contents
+## Contents\{#contents}
 
 - [Can I use AWS, GCP, or Azure credits to offset Zilliz Cloud usage when subscribed via their respective marketplaces?](#can-i-use-aws-gcp-or-azure-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces)
 - [After adding a credit card, can I continue to use the expired credits left in my account?](#after-adding-a-credit-card-can-i-continue-to-use-the-expired-credits-left-in-my-account)
 - [Will my &#36;100 credits expire? How can I extend the expiration of the free credits?](#will-my-and36100-credits-expire-how-can-i-extend-the-expiration-of-the-free-credits)
 - [Is data in the Recycle Bin charged?](#is-data-in-the-recycle-bin-charged)
 
-## FAQs
+## FAQs\{#faqs}
 
 
 
