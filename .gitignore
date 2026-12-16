@@ -53,8 +53,11 @@ k8s/**/secret.yaml
 tmp/
 /.atomic-publication-state/
 
-# AI tooling local state
-.agents/
+# AI tooling local state (track shared repo skill only)
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/zdoc-guides-writer/
 .qwen/
 .superpower/
 .superpowers/
