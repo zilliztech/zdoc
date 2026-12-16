@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "クラスターロールは、ユーザーがクラスター内で持つ権限を定義します。より具体的には、クラスターロールは、クラスター、データベース、コレクションレベルでのクラスターユーザーの権限を制御します。 | Cloud"
+description: "クラスターロールは、クラスター内でユーザーが持つ権限を定義します。より具体的には、クラスターロールはクラスターユーザーのクラスター、データベース、コレクションレベルでの権限を制御します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-cluster-roles-sdk
 sidebar_label: "クラスターロールの管理（SDK）"
-sidebar_position: 2
+sidebar_position: 39
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-roles-sdk/source.md"
 
 ---
@@ -22,17 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # クラスターロールの管理（SDK）
 
-クラスターロールは、ユーザーがクラスター内で持つ権限を定義します。より具体的には、クラスターロールは、クラスター、データベース、コレクションレベルでのクラスターユーザーの権限を制御します。
+クラスターロールは、クラスター内でユーザーが持つ権限を定義します。より具体的には、クラスターロールはクラスターユーザーのクラスター、データベース、コレクションレベルでの権限を制御します。
 
-このガイドでは、ロールの作成、組み込み権限グループのロールへの付与、ロールからの権限グループの取り消し、最後にロールの削除という一連の手順を説明します。組み込み権限グループの詳細については、[権限](./cluster-privileges#built-in-privilege-groups) を参照してください。
+このガイドでは、ロールの作成、ロールへの組み込み権限グループの付与、ロールからの権限グループの取り消し、最後にロールの削除という一連の手順を説明します。組み込み権限グループの詳細については、[権限](./cluster-privileges#built-in-privilege-groups) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-この機能は Dedicated クラスターでのみ利用できます。
+この機能は Dedicated クラスターでのみ使用できます。
 
 </Admonition>
 
-## ロールを作成する\{#create-a-role}
+## ロールの作成\{#create-a-role}
 
 次の例では、`role_a` という名前のロールを作成する方法を示します。
 
@@ -220,7 +220,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ロールを一覧表示する\{#list-roles}
+## ロールの一覧表示\{#list-roles}
 
 複数のロールを作成した後、既存のすべてのロールを一覧表示して確認できます。
 
@@ -314,25 +314,25 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。`role_a` は、先ほど作成した新しいロールです。
+以下は出力例です。`role_a` は、作成されたばかりの新しいロールです。
 
 ```bash
 ['role_a']
 ```
 
-## ロールに権限グループを付与する\{#grant-a-privilege-group-to-a-role}
+## ロールへの権限グループの付与\{#grant-a-privilege-group-to-a-role}
 
 Zilliz Cloud では、ロールに次のものを付与できます。
 
-- **組み込み権限グループ:** Zilliz Cloud は 9つの組み込み権限グループを提供しています。各組み込み権限グループに含まれる具体的な権限の詳細については、[組み込み権限グループ](./cluster-privileges#built-in-privilege-groups) を参照してください。
+- **組み込み権限グループ：** Zilliz Cloud は9つの組み込み権限グループを提供しています。各組み込み権限グループに含まれる具体的な権限の詳細については、[組み込み権限グループ](./cluster-privileges#built-in-privilege-groups) を参照してください。
 
-- **カスタム権限グループ:** 組み込み権限がニーズを満たさない場合は、異なる権限を組み合わせて独自のカスタム権限グループを作成できます。詳細については、[カスタム権限グループ](./cluster-privileges#custom-privilege-groups) を参照してください。
+- **カスタム権限グループ：** 組み込み権限でニーズを満たせない場合は、さまざまな権限を組み合わせて独自のカスタム権限グループを作成できます。詳細については、[カスタム権限グループ](./cluster-privileges#custom-privilege-groups) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-- ロールにカスタム権限グループを付与する必要がある場合は、この機能を有効にできるよう、[サポートチケットを作成](http://support.zilliz.com) してください。
+- ロールにカスタム権限グループを付与する必要がある場合は、この機能を有効化できるよう、[サポートチケットを作成](http://support.zilliz.com)してください。
 
-- Milvus 2.5.x 以降を実行しているクラスターでは、個々の権限はサポートされなくなりました。
+- Milvus 2.5.x 以降を実行しているクラスターでは、個別の権限はサポートされなくなりました。
 
 </Admonition>
 
@@ -524,7 +524,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-以下にパラメーターと対応する説明を示します。
+以下はパラメーターと対応する説明です。
 
 - **role_name:** 権限グループを付与する対象ロールの名前です。
 
@@ -545,35 +545,35 @@ curl --request POST \
          <td rowspan="2"><p><strong>コレクション</strong></p></td>
          <td><p>特定のコレクション</p></td>
          <td><pre><code class="language-python"> client.grant_privilege_v2(     role_name=&quot;roleA&quot;,      privilege=&quot;CollectionAdmin&quot;,     collection_name=&quot;col1&quot;,      db_name=&quot;db1&quot; )</code></pre></td>
-         <td><p>対象コレクションの名前と、対象コレクションが属するデータベースの名前を入力します。</p></td>
+         <td><p>対象コレクションの名前と、そのコレクションが属するデータベースの名前を入力します。</p></td>
        </tr>
        <tr>
-         <td><p>特定のデータベース下のすべてのコレクション</p></td>
+         <td><p>特定のデータベース配下のすべてのコレクション</p></td>
          <td><pre><code class="language-python"> client.grant_privilege_v2(     role_name=&quot;roleA&quot;,      privilege=&quot;CollectionAdmin&quot;,     collection_name=&quot;&ast;&quot;,      db_name=&quot;db1&quot; )</code></pre></td>
-         <td><p>対象データベースの名前を入力し、コレクション名としてワイルドカード <code>&ast;</code> を指定します。</p></td>
+         <td><p>対象データベースの名前と、コレクション名としてワイルドカード <code>&ast;</code> を入力します。</p></td>
        </tr>
        <tr>
          <td rowspan="2"><p><strong>データベース</strong></p></td>
          <td><p>特定のデータベース</p></td>
          <td><pre><code class="language-python"> client.grant_privilege_v2(     role_name=&quot;roleA&quot;,      privilege=&quot;DatabaseAdmin&quot;,      collection_name=&quot;&ast;&quot;,      db_name=&quot;db1&quot; )</code></pre></td>
-         <td><p>対象データベースの名前を入力し、コレクション名としてワイルドカード <code>&ast;</code> を指定します。</p></td>
+         <td><p>対象データベースの名前と、コレクション名としてワイルドカード <code>&ast;</code> を入力します。</p></td>
        </tr>
        <tr>
-         <td><p>現在のインスタンス下のすべてのデータベース</p></td>
+         <td><p>現在のインスタンス配下のすべてのデータベース</p></td>
          <td><pre><code class="language-python"> client.grant_privilege_v2(     role_name=&quot;roleA&quot;,      privilege=&quot;DatabaseAdmin&quot;,      collection_name=&quot;&ast;&quot;,      db_name=&quot;&ast;&quot; )</code></pre></td>
-         <td><p>データベース名に <code>&ast;</code> を、コレクション名に <code>&ast;</code> を指定します。</p></td>
+         <td><p>データベース名として <code>&ast;</code> を、コレクション名として <code>&ast;</code> を入力します。</p></td>
        </tr>
        <tr>
          <td><p><strong>インスタンス</strong></p></td>
          <td><p>現在のインスタンス</p></td>
          <td><pre><code class="language-python"> client.grant_privilege_v2(     role_name=&quot;roleA&quot;,      privilege=&quot;ClusterAdmin&quot;,      collection_name=&quot;&ast;&quot;,      db_name=&quot;&ast;&quot; )</code></pre></td>
-         <td><p>データベース名に <code>&ast;</code> を、コレクション名に <code>&ast;</code> を指定します。</p></td>
+         <td><p>データベース名として <code>&ast;</code> を、コレクション名として <code>&ast;</code> を入力します。</p></td>
        </tr>
     </table>
 
-## ロールの詳細を表示する\{#describe-a-role}
+## ロールの説明\{#describe-a-role}
 
-次の例では、`describe_role` メソッドを使用して、`role_a` ロールに付与されている権限を表示する方法を示します。
+次の例では、`describe_role` メソッドを使用して、ロール `role_a` に付与された権限を表示する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -672,7 +672,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。
+以下は出力例です。
 
 ```python
 {
@@ -682,9 +682,9 @@ curl --request POST \
 }
 ```
 
-## ロールから権限グループを取り消す\{#revoke-a-privilege-group-from-a-role}
+## ロールからの権限グループの取り消し\{#revoke-a-privilege-group-from-a-role}
 
-次の例では、`role_a` ロールに付与されているカスタム権限グループ `privilege_group_1` と組み込み権限グループ `ClusterReadOnly` を取り消す方法を示します。
+次の例では、ロール `role_a` に付与されている、カスタム権限グループ `privilege_group_1` と組み込み権限グループ `ClusterReadOnly` を取り消す方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -874,7 +874,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ロールを削除する\{#drop-a-role}
+## ロールの削除\{#drop-a-role}
 
 次の例では、ロール `role_a` を削除する方法を示します。
 
@@ -975,7 +975,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-ロールを削除したら、既存のすべてのロールを一覧表示して、削除操作が成功したかどうかを確認できます。
+ロールを削除した後、既存のすべてのロールを一覧表示して、削除操作が成功したかどうかを確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1067,7 +1067,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。一覧に `role_a` が含まれていません。削除操作は成功しています。
+以下は出力例です。一覧に `role_a` はありません。削除操作は成功しています。
 
 ```bash
 ['admin']

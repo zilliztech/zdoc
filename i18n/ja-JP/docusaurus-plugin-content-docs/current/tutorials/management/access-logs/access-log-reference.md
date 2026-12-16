@@ -6,27 +6,27 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このリファレンスでは、アクセスログの操作を特定し、実行時間を確認して、結果を調べる方法を説明します。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）の出力を扱います。転送を有効にしてフィールドを選択する方法については、アクセスログの構成を参照してください。 | Cloud"
+description: "このリファレンスを使用して、アクセスログの操作を特定し、実行時間を確認し、結果を検査します。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）出力を扱います。転送を有効にしてフィールドを選択する方法については、アクセスログの構成を参照してください。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-access-log-reference
 sidebar_label: "アクセスログリファレンス"
-sidebar_position: 3
+sidebar_position: 71
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-reference/source.md"
 
 ---
 
 # アクセスログリファレンス
 
-このリファレンスでは、アクセスログの操作を特定し、実行時間を確認して、結果を調べる方法を説明します。**JSON**、Elastic Common スキーマ **（ECS）**、OpenTelemetry **（OTel）** の出力を扱います。転送を有効にしてフィールドを選択する方法については、[アクセスログの構成](./configure-access-logs) を参照してください。
+このリファレンスを使用して、アクセスログの操作を特定し、その実行時間を確認し、結果を検査します。**JSON**、Elastic Common スキーマ **（ECS）**、OpenTelemetry **（OTel）** 出力を扱います。転送を有効にしてフィールドを選択する方法については、[アクセスログの構成](./configure-access-logs) を参照してください。
 
 ## ログ形式\{#log-formats}
 
-HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）を使用し、1 行に 1 つのログエントリが含まれます。各行を JSON オブジェクトとして解析し、選択した形式に従ってレコードを読み取ります。
+HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）を使用し、1 行につき 1 つのログエントリを表します。各行を JSON オブジェクトとして解析し、選択した形式に従ってレコードを読み取ります。
 
-| 形式 | ログフィールドの参照先 |
+| 形式 | ログフィールドの確認場所 |
 | --- | --- |
-| JSON | オブジェクトから直接フィールドを読み取ります。たとえば、`params.execution_time` です。 |
+| JSON | オブジェクトから `params.execution_time` などのフィールドを直接読み取ります。 |
 | ECS | `event.duration` などの標準フィールドを読み取ります。元のレコード全体は `zilliz.original` にあるオブジェクトです。 |
 | OTel | `timeUnixNano` と `attributes` を読み取ります。元のレコードにアクセスするには、`body.stringValue` を JSON として解析します。 |
 
@@ -34,41 +34,41 @@ HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）�
 
 ## ログフィールド\{#log-fields}
 
-以下の表では、元の JSON レコード内のフィールドについて説明します。ECS 出力では、これらのフィールドは `zilliz.original` の下にネストされます。たとえば、`params.execution_time` は `zilliz.original.params.execution_time` になります。OTel 出力では、`body.stringValue` を JSON として解析して同じフィールドを読み取ります。フィールドは、選択した Output Fields と操作によって異なります。たとえば、Query には類似度スコアがありません。
+以下の表では、元の JSON レコードのフィールドについて説明します。ECS 出力では、これらのフィールドは `zilliz.original` の下にネストされます。たとえば、`params.execution_time` は `zilliz.original.params.execution_time` になります。OTel 出力では、`body.stringValue` を JSON として解析して同じフィールドを読み取ります。フィールドは、選択した Output Fields と操作によって異なります。たとえば、Query には類似度スコアがありません。
 
 ### 共通フィールド\{#common-fields}
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
 | `cluster_id` | string | リクエストを処理したクラスターの識別子です。 |
-| `log_type` | string | ログカテゴリです。値は `ACCESS` です。 |
-| `user` | string | リクエストを発行した識別情報です。たとえば、ユーザー名や API キー識別子です。 |
-| `action` | string | 操作名です。アクセスログでは `Search`、`HybridSearch`、`Query` がサポートされています。Operations の選択内容によって、ログに記録される操作が決まります。 |
+| `log_type` | string | ログのカテゴリです。値は `ACCESS` です。 |
+| `user` | string | リクエストを発行したアイデンティティ（ユーザー名や API キー識別子など）です。 |
+| `action` | string | 操作名です。アクセスログは `Search`、`HybridSearch`、`Query` をサポートしており、Operations の選択に応じて記録される操作が決まります。 |
 | `timestamp` | integer | ログに記録されたリクエストの時刻です。Unix タイムスタンプ（ミリ秒）で表されます。 |
-| `params` | object | 操作固有のフィールドです。解析する際は、以下に示すネストされたパスを使用します。 |
+| `params` | object | 操作固有のフィールドです。解析時には、以下に示すネストされたパスを使用します。 |
 
 ### リクエストと実行のフィールド\{#request-and-execution-fields}
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `params.collection` | string | リクエストでアクセスしたコレクションの名前です。 |
-| `params.execution_time` | string | 単位を含むサーバー側の実行時間です。値の単位は、`23.543546ms` や `973.39µs` など、異なる場合があります。期間を比較する前に、共通の単位に変換してください。 |
-| `params.expr` | string（これらの例） | フィルター式です。Search の例ではフィルターが指定されていないため空文字列です。Query の例では `primary_key in [1,2,3]` が記録されています。 |
-| `params.nq` | integer | クエリベクトルの数です。Search の例には 1 つのベクトルが含まれています。 |
-| `params.limit` | integer | 要求された結果の最大数です。Query の例では `3` が記録されています。 |
-| `params.input_params` | object | 追加のリクエストパラメーターです。Search の例には `anns_field`、`topk`、`offset` が含まれ、Query の例には `limit` が含まれています。このオブジェクト内の値は、数値設定を含め、文字列になる場合があります。 |
+| `params.collection` | string | リクエストによってアクセスされたコレクション名です。 |
+| `params.execution_time` | string | 単位を含むサーバー側の実行時間です。値には `23.543546ms` や `973.39µs` など、異なる単位を使用できます。期間を比較する前に、共通の単位に変換してください。 |
+| `params.expr` | これらの例では文字列 | フィルター式です。Search の例ではフィルターが指定されていないため空の文字列になり、Query の例では `primary_key in [1,2,3]` が記録されます。 |
+| `params.nq` | integer | クエリベクトルの数です。Search の例には 1つのベクトルが含まれています。 |
+| `params.limit` | integer | 要求された結果の最大数です。Query の例では `3` が記録されます。 |
+| `params.input_params` | object | 追加のリクエストパラメーターです。Search の例には `anns_field`、`topk`、`offset` が含まれ、Query の例には `limit` が含まれます。このオブジェクト内の値は、数値設定を含め、文字列にすることができます。 |
 
 ### 結果フィールド\{#result-fields}
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
 | `params.result_num` | integer | 操作によって返された結果の数です。 |
-| `params.result_pks` | array | 返されたエンティティのプライマリキーです。例では INT64 のプライマリキーを使用しているため、数値が含まれています。 |
-| `params.result_scores` | array of numbers | 返された検索結果に対応するスコアです。このフィールドは Search の例に含まれ、Query の例には含まれていません。 |
+| `params.result_pks` | array | 返されたエンティティの主キーです。例では INT64 の主キーを使用しているため、数値が含まれます。 |
+| `params.result_scores` | array of numbers | 返された検索結果に対応するスコアです。このフィールドは Search の例に表示され、Query の例にはありません。 |
 
 ### Query フィールドの相違点\{#query-field-differences}
 
-この Query は 3 つのプライマリキーでフィルタリングします。Search と異なり、ベクトル数や類似度スコアはありません。`params.limit` は数値ですが、`params.input_params.limit` は文字列です。この完全な JSON レコードは実際の HTTPS 配信から取得したもので、クラスターと呼び出し元の識別子は置き換えられています。
+この Query は 3つの主キーでフィルター処理します。Search とは異なり、ベクトル数や類似度スコアはありません。`params.limit` は数値ですが、`params.input_params.limit` は文字列です。この完全な JSON レコードは実際の HTTPS 配信から取得されたもので、クラスターと呼び出し元の識別子は置き換えられています。
 
 ```json
 {
@@ -95,28 +95,28 @@ HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）�
 }
 ```
 
-## 形式のマッピング\{#format-mappings}
+## 形式マッピング\{#format-mappings}
 
-各形式で共通フィールドを特定するには、これらのマッピングを使用します。OTel 列では、`timeUnixNano` を除くすべての名前が `attributes` 配列内のキーです。文字列属性では `value.stringValue` を使用します。
+以下のマッピングを使用して、各形式で共通フィールドを特定します。OTel 列では、`timeUnixNano` を除くすべての名前が `attributes` 配列内のキーです。文字列属性は `value.stringValue` を使用します。
 
 | フィールド | JSON | ECS | OTel |
 | --- | --- | --- | --- |
-| 時刻 | `timestamp` — ミリ秒 | `@timestamp` — UTC 日時 | `timeUnixNano` — 文字列としてのナノ秒 |
+| 時刻 | `timestamp` — ミリ秒 | `@timestamp` — UTC 日時 | `timeUnixNano` — 文字列形式のナノ秒 |
 | 実行時間 | `params.execution_time` — 単位付きの文字列 | `event.duration` — 数値としてのナノ秒 | `event.duration` — `value.intValue` 内のナノ秒（文字列） |
 | 操作 | `action` | `event.action` | `event.action` |
 | 呼び出し元 | `user` | `user.name` | `user.name` |
 | クラスター | `cluster_id` | `zilliz.original.cluster_id` | `zilliz.cluster.id` |
 | ログタイプ | `log_type` = ACCESS | `event.dataset` = `zilliz.milvus.access` | `zilliz.log.type` = ACCESS |
 
-コレクションの詳細、リクエストパラメーター、結果は元のレコードに残ります。上のマッピングでは、個々のフィールドに展開されません。Access の例では出力フィールドの一部のみを選択しているため、ステータスやトレース情報は含まれていません。
+コレクションの詳細、リクエストパラメーター、結果は元のレコードに残り、上記のマッピングで個々のフィールドに展開されることはありません。アクセスログの例では出力フィールドの一部を選択して使用しているため、ステータス情報やトレース情報は含まれていません。
 
 ## 例\{#examples}
 
-以下の完全なレコードは、実際の HTTPS 配信から取得したものです。識別情報の値は置き換えられていますが、その他のフィールドと値は変更されていません。読みやすさのため、改行とインデントを追加しています。例では、4 次元のベクトルフィールドと INT64 のプライマリキーを持つコレクションを使用しています。
+以下の完全なレコードは、実際の HTTPS 配信から取得されたものです。ID の値は置き換えられており、その他のフィールドと値は変更されていません。読みやすくするために、改行とインデントが追加されています。例では、4 次元のベクトルフィールドと INT64 の主キーを持つコレクションを使用しています。
 
 ### JSON の例\{#json-example}
 
-このリクエストは 1 つのベクトルで検索し、3 件の一致結果を返します。要求された結果数は `params.input_params.topk` 内の文字列 `"3"` で、`params.result_num` には実際の件数が数値 `3` として記録されています。
+このリクエストは 1つのベクトルで検索し、3 件の一致結果を返します。要求された結果数は `params.input_params.topk` の文字列 `"3"` で、`params.result_num` には実際の件数が数値 `3` として記録されています。
 
 ```json
 {
@@ -154,7 +154,7 @@ HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）�
 
 ### ECS の例\{#ecs-example}
 
-この Search レコードは ECS バージョン `8.11.0` を宣言しています。標準フィールドは、`zilliz.original` 内の完全なレコードと並んで表示されます。
+この Search レコードは、ECS バージョン `8.11.0` を指定しています。標準フィールドは、`zilliz.original` 内の完全なレコードとともに表示されます。
 
 ```json
 {
@@ -215,7 +215,7 @@ HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）�
 
 ### OTel の例\{#otel-example}
 
-この Search レコードには、元の JSON が `body.stringValue` 内のエスケープされた文字列として、マッピングされた `attributes` とともに格納されています。各 NDJSON 行は、`resourceLogs` エンベロープを持たない個別のログレコードです。
+この Search レコードには、元の JSON がエスケープされた文字列として `body.stringValue` に含まれています。また、マッピングされた `attributes` も含まれています。各 NDJSON 行は個別のログレコードであり、`resourceLogs` エンベロープはありません。
 
 ```json
 {
@@ -258,4 +258,4 @@ HTTPS 転送では、3つの形式はすべて改行区切り JSON（NDJSON）�
 }
 ```
 
-`timeUnixNano` または `value.intValue` を読み取る際は、整数の精度を維持してください。たとえば、JavaScript でナノ秒のタイムスタンプには `BigInt` を使用します。
+`timeUnixNano` または `value.intValue` を読み取る際は、整数の精度を維持してください。たとえば、JavaScript ではナノ秒単位のタイムスタンプに `BigInt` を使用します。

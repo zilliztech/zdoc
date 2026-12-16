@@ -1,17 +1,17 @@
 ---
-title: "Lake-Search（マネージドコレクション）のクイックスタート | Cloud"
+title: "Lake-Search のクイックスタート（マネージドコレクション） | Cloud"
 slug: /quick-start-to-lake-search
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は Lake-Search リソースを提供しており、必要に応じて類似検索とクエリを実行できます。次の図に示すように、リクエストがない間はコンピューティングリソースが自動的に一時停止し、一時停止中のコンピューティングリソースには料金が発生しません。 | Cloud"
+description: "Zilliz Cloud は Lake-Search リソースを提供しており、オンデマンドで類似性検索とクエリを実行できます。以下の図に示すとおり、リクエストがないとコンピューティングリソースは自動的に一時停止し、一時停止中のコンピューティングリソースには料金が発生しません。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-quick-start-to-lake-search
-sidebar_label: "Lake-Search（マネージドコレクション）のクイックスタート"
-sidebar_position: 3
+sidebar_label: "Lake-Search のクイックスタート（マネージドコレクション）"
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-lake-search/source.md"
 
 ---
@@ -20,21 +20,21 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Lake-Search（マネージドコレクション）のクイックスタート
+# Lake-Search のクイックスタート（マネージドコレクション）
 
-Zilliz Cloud は Lake-Search リソースを提供しており、必要に応じて類似検索とクエリを実行できます。次の図に示すように、リクエストがない間はコンピューティングリソースが自動的に一時停止し、一時停止中のコンピューティングリソースには料金が発生しません。
+Zilliz Cloud は Lake-Search リソースを提供しており、オンデマンドで類似性検索とクエリを実行できます。以下の図に示すとおり、リクエストがないとコンピューティングリソースは自動的に一時停止し、一時停止中のコンピューティングリソースには料金が発生しません。
 
 ![ZhWHbgOD0o56IpxbQ32ctGaInBe](https://zdoc-images.s3.us-west-2.amazonaws.com/zhwhbgod0o56ipxbq32ctgainbe.png "ZhWHbgOD0o56IpxbQ32ctGaInBe")
 
 ## ステップ 1: プロジェクトエンドポイントに接続する\{#step-1-connect-to-a-project-endpoint}
 
-データベースを操作する前に、プロジェクトエンドポイントに接続します。プロジェクトエンドポイントは、Zilliz Cloud コンソールで Lake-Search を有効にした後、クイックスタートページで取得できます。
+データベースを操作する前に、プロジェクトエンドポイントに接続します。プロジェクトエンドポイントは、Zilliz Cloud コンソールで Lake-Search を有効化した後、クイックスタートページで取得できます。
 
 <Admonition type="info" title="Notes">
 
-- マネージドコレクションの操作では、認証に **API キー** が必要です。このフローは `username:password` 認証をサポートしていません。
+- マネージドコレクションの操作では、認証に **API キー** が必要です。このフローでは `username:password` 認証はサポートされていません。
 
-- Lake-Search 用データベース内のマネージドコレクションは、ロード操作を必要としません。
+- Lake-Search 用データベース内のマネージドコレクションでは、ロード操作は不要です。
 
 </Admonition>
 
@@ -178,7 +178,7 @@ export TOKEN="YOUR_API_KEY"
 </TabItem>
 </Tabs>
 
-## ステップ 2: （任意）データベースを作成する\{#step-2-optional-create-a-database}
+## ステップ 2: （オプション）データベースを作成する\{#step-2-optional-create-a-database}
 
 Zilliz Cloud にはデフォルトのデータベースが用意されています。デフォルトのデータベースを使用する場合は、このステップをスキップしてください。次のようにデータベースを作成することもできます。
 
@@ -277,7 +277,7 @@ zilliz database create --name my_database
 
 ## ステップ 3: マネージドコレクションを作成する\{#step-3-create-a-managed-collection}
 
-データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、パフォーマンスを大幅に向上させるためにデータをインポートする必要があります。
+データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションのカラムを外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、パフォーマンスを大幅に向上させるためにデータをインポートする必要があります。
 
 次の例では、コレクションスキーマを設定し、コレクションを作成する方法を示します。
 
@@ -482,7 +482,7 @@ JSON
 </TabItem>
 </Tabs>
 
-次に、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを安全に省略できます。
+次に、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを省略しても問題ありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -615,7 +615,7 @@ zilliz collection create \
 
 ## ステップ 4: インデックスを作成する\{#step-4-create-indexes}
 
-すべてのベクトルフィールドにインデックスを作成する必要があります。また、必要に応じて、選択したスカラーフィールドにもインデックスを作成できます。
+すべてのベクトルフィールドのインデックスを作成する必要があります。また、必要に応じて、選択したスカラーフィールドのインデックスも作成できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -809,7 +809,7 @@ zilliz index create \
 
 すべての設定が完了したら、処理済みデータをインポートできます。次の例では、処理済みデータが外部ストレージバケットに保存されていることを前提としています。
 
-バケットまたはストレージ統合でのデータ形式については、[データ形式のオプション](./data-import-format-options) を参照してください。
+バケットまたはストレージ統合のデータ形式については、[Format Options](./data-import-format-options) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -988,7 +988,7 @@ zilliz import start \
 </TabItem>
 </Tabs>
 
-返されたジョブ ID を使用すると、その進行状況を監視できます。
+返されたジョブ ID を使用して、その進行状況を監視できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1112,7 +1112,7 @@ zilliz import status \
 
 ## ステップ 6: Lake-Search クラスターを作成する\{#step-6-create-a-lake-search-cluster}
 
-コレクションの準備ができたら、Lake-Search 検索を実行するために、そのコレクションを Lake-Search クラスターにアタッチする必要があります。次のコマンドを実行すると、クラスターが作成され、その ID が返されます。
+コレクションの準備ができたら、Lake-Search 検索を実行するために、そのコレクションを Lake-Search クラスターにアタッチする必要があります。次のコマンドは、クラスターを作成し、その ID を返します。
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com"
@@ -1132,11 +1132,11 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的に一時停止します。この時間は、ユースケースに合わせた値に設定できます。
+デフォルトでは、最後のリクエストから 60 秒後にクラスターが自動的に一時停止します。この値は、ユースケースに合わせて設定できます。
 
 ## ステップ 7: 検索を実行する\{#step-7-conduct-searches}
 
-検索、クエリ、またはハイブリッド検索を実行する必要がある場合は、前のステップで作成した Lake-Search クラスターにセッションを通じてアタッチできます。
+検索、クエリ、またはハイブリッド検索を実行する必要がある場合は、前のステップで作成した Lake-Search クラスターにセッションを介してアタッチできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1340,4 +1340,4 @@ zilliz vector search \
 </TabItem>
 </Tabs>
 
-その後、データを探索して最も価値の高いサブセットを見つけることができます。次に、ベクトルデータベースに接続し、データをインポートして、本番環境で提供できます。
+その後、データを探索し、最も価値のあるサブセットを見つけることができます。次に、ベクトルデータベースに接続してデータをインポートし、本番環境で提供できます。

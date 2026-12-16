@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-feature-availability
 sidebar_label: "機能の提供状況"
-sidebar_position: 6
+sidebar_position: 14
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/feature-availability/source.md"
 
 ---
@@ -26,75 +26,75 @@ import Admonition from '@theme/Admonition';
 
 ![YBh6wiorGhbetoba42DchATjnVm](https://zdoc-images.s3.us-west-2.amazonaws.com/YBh6wiorGhbetoba42DchATjnVm.png)
 
-- **Private Preview:**
+- **プライベートプレビュー:**
 
-    - **Definition:** Private Preview の機能は現在活発に開発中であり、変更される可能性があります。Zilliz Cloud 内で実装およびテストされていますが、使いやすさ、安定性、およびコーナーケースへの対応が完全ではない場合があります。
+    - **定義:** プライベートプレビューの機能は活発に開発中であり、変更される可能性があります。Zilliz Cloud 内で実装およびテストされていますが、完全なユーザビリティ、安定性、およびコーナーケースへの対応はまだ備わっていない場合があります。
 
-    - **Access**: デフォルトでは利用できません。アクセスを希望する場合は、[Zilliz サポート](http://support.zilliz.com) にお問い合わせください。
+    - **アクセス**: デフォルトでは利用できません。アクセスをリクエストするには、[Zilliz サポート](http://support.zilliz.com) にお問い合わせください。
 
-    - **Usage**: 本番ワークロードを対象としていません。
+    - **使用方法**: 本番ワークロードを対象としていません。
 
-- **Public Preview:**
+- **パブリックプレビュー:**
 
-    - **Definition:** Public Preview の機能は本番環境で利用できる状態に近く、General Availability（GA）に到達する前に大幅に変更される可能性はほとんどありません。
+    - **定義:** パブリックプレビューの機能は本番環境で利用できる状態に近づいており、一般提供（GA）に到達する前に大幅に変更される可能性はほとんどありません。
 
-    - **Access**: 通常、クラスターの Milvus バージョンをアップグレードするとデフォルトで有効になります。クラスターで古いバージョンの Milvus を実行している場合、一部の機能を利用できないことがあります。そのような場合は、クラスターをアップグレードするために [サポートにお問い合わせください](http://support.zilliz.com)。
+    - **アクセス**: 通常、クラスターの Milvus バージョンをアップグレードするとデフォルトで有効になります。クラスターが古いバージョンの Milvus を実行している場合、一部の機能にアクセスできないことがあります。その場合は、クラスターをアップグレードするために [サポート](http://support.zilliz.com) にお問い合わせください。
 
-    - **Usage:** 本番環境での使用は推奨されません。
+    - **使用方法:** 本番環境での使用は推奨されません。
 
-- **General Availability (GA):**
+- **一般提供（GA）:**
 
-    - <strong>Definition:</strong> GA の機能は完全にリリースされ、本番環境に対応しており、積極的にサポートされています。
+    - <strong>定義:</strong> GA 機能は完全にリリースされ、本番環境に対応しており、積極的にサポートされています。
 
-    - **Access**: ほとんどのユーザーに対してデフォルトで有効になっています。ただし、価格に関する考慮事項があるエンタープライズ機能など、一部の機能では、有効化するために[営業担当者へのお問い合わせ](https://zilliz.com/contact-sales)が必要です。
+    - **アクセス**: ほとんどのユーザーに対してデフォルトで有効になります。ただし、料金面の検討が必要なエンタープライズ機能など、一部の機能については、有効化するために[営業担当者への問い合わせ](https://zilliz.com/contact-sales) が必要です。
 
-    - **Usage**: 本番環境で使用するためのものです。
+    - **使用方法**: 本番環境での使用を目的としています。
 
-- **Deprecation Notice:**
+- **非推奨のお知らせ:**
 
-    - <strong>Definition:</strong> このフェーズの機能は引き続き動作し、アクセスできますが、重大なバグ修正を除き、活発な開発は行われていません。
+    - <strong>定義:</strong> このフェーズの機能は引き続き動作し、アクセスできますが、重大なバグの修正を除き、活発な開発は行われていません。
 
-    - **Access**: 引き続き利用できますが、正式な非推奨の告知がメールで送信されています。
+    - **アクセス**: 引き続き利用できますが、正式な非推奨の告知がメールで送信されています。
 
-    - **Usage**: この機能は将来の日付で削除される予定であるため、新しいソリューションへの移行を開始するには[専門家にご相談ください](https://zilliz.com/contact-sales)。
+    - **使用方法**: この機能は将来の日付で削除される予定であるため、新しいソリューションへの移行を開始するには、[専門家に相談してください](https://zilliz.com/contact-sales)。
 
-- **Deprecated:**
+- **非推奨:**
 
-    - <strong>Definition:</strong> この機能は Zilliz Cloud から完全に削除されており、アクセスもサポートも提供されていません。
+    - <strong>定義:</strong> この機能は Zilliz Cloud から完全に削除されており、アクセスもサポートも提供されていません。
 
-    - **Access**: 利用できません。
+    - **アクセス**: 利用できません。
 
-## 機能の提供フェーズを識別する方法\{#how-to-identify-a-features-availability-phase}
+## 機能の提供フェーズを特定する方法\{#how-to-identify-a-features-availability-phase}
 
-各機能の提供フェーズは、Zilliz Cloud のドキュメントで対応するラベルによって示されます。特に明記されていない限り、その機能は General Availability であると見なされます。
+各機能の提供フェーズは、Zilliz Cloud ドキュメント内の対応するラベルで示されます。特に明記されていない限り、機能は一般提供（GA）であると見なされます。
 
-## 現在の機能の提供状況\{#current-feature-availability}
+## 現在の機能提供状況\{#current-feature-availability}
 
-### Private preview\{#private-preview}
+### プライベートプレビュー\{#private-preview}
 
-- [バックアップファイルのエクスポート](./export-backup-files)
+- [バックアップファイルをエクスポートする](./export-backup-files)
 
-- Azure リージョンでの外部ボリューム。
-
-<Admonition type="info" title="Notes">
-
-これらの機能へのアクセスを希望する場合は、[Zilliz サポート](http://support.zilliz.com) にお問い合わせください。
-
-</Admonition>
-
-### Public preview\{#public-preview}
+- Azure リージョンの外部ボリューム。
 
 <Admonition type="info" title="Notes">
 
-以下の機能を利用するには、クラスターの Milvus バージョンをアップグレードしてください。詳細は、[プレビュー機能向けにクラスターをアップグレード](/docs/manage-cluster#upgrade-cluster-for-preview-features) を参照してください。
+これらの機能にアクセスするには、[Zilliz サポート](http://support.zilliz.com) に問い合わせてください。
 
 </Admonition>
 
-- [クエリ](/docs/get-and-scalar-query) と [検索](/docs/single-vector-search) での ORDER BY
+### パブリックプレビュー\{#public-preview}
+
+<Admonition type="info" title="Notes">
+
+以下の機能にアクセスするには、クラスターの Milvus バージョンをアップグレードしてください。詳細は、[プレビュー機能向けにクラスターをアップグレードする](/docs/manage-cluster#upgrade-cluster-for-preview-features) を参照してください。
+
+</Admonition>
+
+- [クエリ](/docs/get-and-scalar-query) および [検索](/docs/single-vector-search) での ORDER BY
 
 - [クエリ集約](/docs/get-and-scalar-query)
 
-- [検索アグリゲーション](/docs/search-aggregation)
+- [検索集約](/docs/search-aggregation)
 
 - [正規表現フィルタリング](/docs/pattern-match)
 
@@ -102,24 +102,24 @@ import Admonition from '@theme/Admonition';
 
 - [MinHash 関数](/docs/minhash-function)
 
-- [`TEXT`](/docs/use-text-field) [データ型](/docs/use-text-field)
+- [`TEXT`](/docs/use-text-field)[ データ型](/docs/use-text-field)
 
-- [既存のコレクションに Function とそのフィールドを追加](/docs/add-fields-to-an-existing-collection)
+- [既存のコレクションに Function とそのフィールドを追加する](/docs/add-fields-to-an-existing-collection)
 
-- [フィールドと Function を削除](/docs/add-fields-to-an-existing-collection)
+- [フィールドと Function を削除する](/docs/add-fields-to-an-existing-collection)
 
 - [StructArray の要素レベルの検索](/docs/use-array-of-structs)
 
 - [StructArray のマッチフィルター](/docs/struct-array-filtering)
 
-- [エンティティレベル TTL](/docs/set-collection-ttl)
+- [エンティティレベルの TTL](/docs/set-collection-ttl)
 
-### Deprecation notice\{#deprecation-notice}
+### 非推奨のお知らせ\{#deprecation-notice}
 
-- [NumPy ファイルからのデータインポート](./data-import-numpy)
+- [NumPy ファイルからデータをインポートする](./data-import-numpy)
 
 - [RESTful APIs (V1)](/reference/restful/v1)
 
-### Deprecated\{#deprecated}
+### 非推奨\{#deprecated}
 
 - Pipelines

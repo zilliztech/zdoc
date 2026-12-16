@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。 | Cloud"
+description: "ベクトルデータベースは、コンピューティングとストレージを一体化した自己完結型サーバーであり、本番環境でのリアルタイム配信を実現します。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングした後、ベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-quick-start
 sidebar_label: "Serving クラスターのクイックスタート"
-sidebar_position: 2
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start/source.md"
 
 ---
@@ -21,14 +21,14 @@ import TabItem from '@theme/TabItem';
 
 # Serving クラスターのクイックスタート
 
-ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。
+ベクトルデータベースは、コンピューティングとストレージを一体化した自己完結型サーバーであり、本番環境でのリアルタイム配信を実現します。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングした後、ベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。
 
 ## 事前準備\{#before-you-start}
 
 
-次の手順は、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
+以下の手順は、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
-## ステップ 1: 接続をセットアップする\{#step-1-set-up-connection}
+## ステップ 1: 接続を設定する\{#step-1-set-up-connection}
 
 
 クラスターの認証情報または API キーを取得したら、それを使用してクラスターに接続できます。
@@ -216,9 +216,9 @@ export TOKEN="YOUR_ZILLIZ_API_KEY"
 </TabItem>
 </Tabs>
 
-## ステップ 2: （任意）データベースを作成する\{#step-2-optional-create-a-database}
+## ステップ 2:（任意）データベースを作成する\{#step-2-optional-create-a-database}
 
-ベクトルデータベースにはデフォルトのデータベースが付属しています。デフォルトのデータベースを選択する場合は、このステップをスキップしてください。データベースは次のように作成することもできます。
+ベクトルデータベースにはデフォルトのデータベースが付属しています。デフォルトのデータベースを使用する場合は、このステップをスキップしてください。次のようにデータベースを作成することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -314,9 +314,9 @@ curl --request POST \
 
 ## ステップ 3: コレクションを作成する\{#step-3-create-a-collection}
 
-データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションのカラムを外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上を得るためにデータをインポートする必要があります。
+データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上を得るためにデータをインポートする必要があります。
 
-次の例では、コレクションスキーマを設定してコレクションを作成する方法を示します。
+次の例では、コレクションスキーマを設定し、コレクションを作成する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -478,7 +478,7 @@ export schema='{
 </TabItem>
 </Tabs>
 
-その後、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを安全に省略できます。
+その後、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを省略しても問題ありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -610,7 +610,7 @@ curl --request POST \
 
 ## ステップ 4: インデックスを作成する\{#step-4-create-indexes}
 
-すべてのベクトルフィールドに対してインデックスを作成する必要があります。また、任意で選択したスカラーフィールドにもインデックスを作成できます。
+すべてのベクトルフィールドと、必要に応じて選択したスカラーフィールドにインデックスを作成する必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -912,9 +912,9 @@ curl --request POST \
 
 ## ステップ 6: データをインポートする\{#step-6-import-data}
 
-すべての設定が完了したら、処理済みのデータをインポートできます。次の例は、処理済みのデータを外部ストレージバケットに保存済みであることを前提としています。
+すべての設定が完了したら、処理済みデータをインポートできます。次の例では、処理済みデータが外部ストレージのバケットに保存されていることを前提としています。
 
-バケットまたはストレージ統合でのデータ形式については、[フォーマットオプション](./data-import-format-options) を参照してください。
+バケットまたはストレージ統合でのデータ形式については、[データ形式のオプション](./data-import-format-options) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
