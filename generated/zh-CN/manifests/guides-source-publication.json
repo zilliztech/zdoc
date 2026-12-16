@@ -4498,13 +4498,13 @@
     },
     {
       "path": "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
-      "sha256": "2aa14f7eadf440dc3dda32c97e97283e1eb6b4c71c1cb6bcd6b24385a92d186e",
+      "sha256": "344d7d3ad2e460cd7c75f6d6b7a30931c3ffe88cabffee0756c98a8b63bd1851",
       "docToken": null,
       "revisionId": null
     },
     {
       "path": "generated/zh-CN/sidebars/guides.sidebar.js",
-      "sha256": "acfb65278d48d444a1792ba16baaeda6e15d0f960b539a31ce57245dd89194ed",
+      "sha256": "51bb2caf6cb8a46d2d2aba9926a32439fc8b8b782b985d279b5f1ab19aa2c74c",
       "docToken": null,
       "revisionId": null
     },
@@ -4516,7 +4516,7 @@
     },
     {
       "path": "generated/zh-CN/sidebars/tools.sidebar.js",
-      "sha256": "08160fd3043e7cd6a062550a9b6af97a462888c7945c1c33fd1b168864c72b2e",
+      "sha256": "8de58eb9680a1807fe3768d5feaa0d2fb0963a676db7219e655e91339f38ab98",
       "docToken": null,
       "revisionId": null
     }

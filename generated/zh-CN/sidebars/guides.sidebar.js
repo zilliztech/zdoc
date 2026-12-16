@@ -13,7 +13,7 @@ module.exports = [
       {
         "type": "category",
         "label": "快速开始",
-        "key": "category:tutorials/get-started/quickstarts",
+        "key": "category:tutorials/get-started/快速开始",
         "items": [
           {
             "type": "doc",
@@ -68,7 +68,7 @@ module.exports = [
       {
         "type": "category",
         "label": "常见问题",
-        "key": "category:tutorials/get-started/faqs",
+        "key": "category:tutorials/get-started/常见问题",
         "items": [
           {
             "type": "doc",
@@ -159,7 +159,8 @@ module.exports = [
       {
         "type": "link",
         "href": "/docs/changelogs",
-        "label": "版本说明书"
+        "label": "版本说明书",
+        "key": "link:tutorials/get-started/版本说明书"
       }
     ]
   },
@@ -183,7 +184,7 @@ module.exports = [
       {
         "type": "category",
         "label": "搜索与查询",
-        "key": "category:tutorials/development/search-and-query",
+        "key": "category:tutorials/development/搜索与查询",
         "items": [
           {
             "type": "doc",
@@ -248,7 +249,7 @@ module.exports = [
           {
             "type": "category",
             "label": "过滤表达式",
-            "key": "category:tutorials/development/search-and-query/filtering",
+            "key": "category:tutorials/development/搜索与查询/过滤表达式",
             "items": [
               {
                 "type": "doc",
@@ -339,7 +340,7 @@ module.exports = [
           {
             "type": "category",
             "label": "使用 StructArray 搜索",
-            "key": "category:tutorials/development/search-and-query/struct-array-search",
+            "key": "category:tutorials/development/搜索与查询/使用-structarray-搜索",
             "items": [
               {
                 "type": "doc",
@@ -516,7 +517,7 @@ module.exports = [
           {
             "type": "category",
             "label": "在控制台管理 Collection",
-            "key": "category:tutorials/development/collection/collection-on-console",
+            "key": "category:tutorials/development/collection/在控制台管理-collection",
             "items": [
               {
                 "type": "doc",
@@ -579,7 +580,7 @@ module.exports = [
           {
             "type": "category",
             "label": "存储集成",
-            "key": "category:tutorials/development/volume/storage-integration",
+            "key": "category:tutorials/development/volume/存储集成",
             "items": [
               {
                 "type": "doc",
@@ -653,7 +654,7 @@ module.exports = [
           {
             "type": "category",
             "label": "JSON 类型",
-            "key": "category:tutorials/development/schema/json-fields",
+            "key": "category:tutorials/development/schema/json-类型",
             "items": [
               {
                 "type": "doc",
@@ -684,7 +685,7 @@ module.exports = [
           {
             "type": "category",
             "label": "StructArray",
-            "key": "category:tutorials/development/schema/struct-array",
+            "key": "category:tutorials/development/schema/structarray",
             "items": [
               {
                 "type": "doc",
@@ -769,7 +770,7 @@ module.exports = [
           {
             "type": "category",
             "label": "最佳实践",
-            "key": "category:tutorials/development/schema/schema-best-practices",
+            "key": "category:tutorials/development/schema/最佳实践",
             "items": [
               {
                 "type": "doc",
@@ -790,7 +791,7 @@ module.exports = [
       {
         "type": "category",
         "label": "插入与删除",
-        "key": "category:tutorials/development/insert-and-delete",
+        "key": "category:tutorials/development/插入与删除",
         "items": [
           {
             "type": "doc",
@@ -821,7 +822,7 @@ module.exports = [
       {
         "type": "category",
         "label": "数据导入",
-        "key": "category:tutorials/development/data-import",
+        "key": "category:tutorials/development/数据导入",
         "items": [
           {
             "type": "doc",
@@ -832,7 +833,7 @@ module.exports = [
           {
             "type": "category",
             "label": "支持的数据格式",
-            "key": "category:tutorials/development/data-import/data-import-format-options",
+            "key": "category:tutorials/development/数据导入/支持的数据格式",
             "link": {
               "type": "doc",
               "id": "tutorials/development/data-import/data-import-format-options/data-import-format-options"
@@ -861,7 +862,7 @@ module.exports = [
           {
             "type": "category",
             "label": "转换数据",
-            "key": "category:tutorials/development/data-import/prepare-data-import",
+            "key": "category:tutorials/development/数据导入/转换数据",
             "link": {
               "type": "doc",
               "id": "tutorials/development/data-import/prepare-data-import/prepare-data-import"
@@ -878,7 +879,7 @@ module.exports = [
           {
             "type": "category",
             "label": "导入数据",
-            "key": "category:tutorials/development/data-import/import-data",
+            "key": "category:tutorials/development/数据导入/导入数据",
             "link": {
               "type": "doc",
               "id": "tutorials/development/data-import/import-data/import-data"
@@ -915,7 +916,7 @@ module.exports = [
       {
         "type": "category",
         "label": "数据导出",
-        "key": "category:tutorials/development/data-export",
+        "key": "category:tutorials/development/数据导出",
         "items": [
           {
             "type": "doc",
@@ -928,7 +929,7 @@ module.exports = [
       {
         "type": "category",
         "label": "批量任务",
-        "key": "category:tutorials/development/batch-jobs",
+        "key": "category:tutorials/development/批量任务",
         "link": {
           "type": "doc",
           "id": "tutorials/development/batch-jobs/batch-jobs"
@@ -992,7 +993,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Text Embedding Function",
-            "key": "category:tutorials/development/function/text-embedding-funcs",
+            "key": "category:tutorials/development/function/text-embedding-function",
             "items": [
               {
                 "type": "doc",
@@ -1011,12 +1012,12 @@ module.exports = [
           {
             "type": "category",
             "label": "Reranking Function",
-            "key": "category:tutorials/development/function/reranking-functions",
+            "key": "category:tutorials/development/function/reranking-function",
             "items": [
               {
                 "type": "category",
                 "label": "Hybrid Search Reranker",
-                "key": "category:tutorials/development/function/reranking-functions/hybrid-search-rerankers",
+                "key": "category:tutorials/development/function/reranking-function/hybrid-search-reranker",
                 "items": [
                   {
                     "type": "doc",
@@ -1035,7 +1036,7 @@ module.exports = [
               {
                 "type": "category",
                 "label": "Model Reranker",
-                "key": "category:tutorials/development/function/reranking-functions/model-based-rerankers",
+                "key": "category:tutorials/development/function/reranking-function/model-reranker",
                 "items": [
                   {
                     "type": "doc",
@@ -1054,7 +1055,7 @@ module.exports = [
               {
                 "type": "category",
                 "label": "Decay Reranker",
-                "key": "category:tutorials/development/function/reranking-functions/decay-rankers",
+                "key": "category:tutorials/development/function/reranking-function/decay-reranker",
                 "items": [
                   {
                     "type": "doc",
@@ -1106,7 +1107,7 @@ module.exports = [
           {
             "type": "category",
             "label": "内置 Analyzer 参考",
-            "key": "category:tutorials/development/analyzer/built-in-analyzer",
+            "key": "category:tutorials/development/analyzer/内置-analyzer-参考",
             "items": [
               {
                 "type": "doc",
@@ -1143,7 +1144,7 @@ module.exports = [
           {
             "type": "category",
             "label": "分词器参考",
-            "key": "category:tutorials/development/analyzer/analyzer-tokenizers",
+            "key": "category:tutorials/development/analyzer/分词器参考",
             "items": [
               {
                 "type": "doc",
@@ -1192,7 +1193,7 @@ module.exports = [
           {
             "type": "category",
             "label": "过滤器参考",
-            "key": "category:tutorials/development/analyzer/analyzer-filters",
+            "key": "category:tutorials/development/analyzer/过滤器参考",
             "items": [
               {
                 "type": "doc",
@@ -1291,7 +1292,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Snapshot",
-        "key": "category:tutorials/development/snapshots",
+        "key": "category:tutorials/development/snapshot",
         "link": {
           "type": "doc",
           "id": "tutorials/development/snapshots/snapshots"
@@ -1314,12 +1315,12 @@ module.exports = [
       {
         "type": "category",
         "label": "索引",
-        "key": "category:tutorials/development/index",
+        "key": "category:tutorials/development/索引",
         "items": [
           {
             "type": "category",
             "label": "向量索引",
-            "key": "category:tutorials/development/index/vector-index",
+            "key": "category:tutorials/development/索引/向量索引",
             "items": [
               {
                 "type": "doc",
@@ -1338,7 +1339,7 @@ module.exports = [
           {
             "type": "category",
             "label": "标量索引",
-            "key": "category:tutorials/development/index/scalar-index",
+            "key": "category:tutorials/development/索引/标量索引",
             "items": [
               {
                 "type": "doc",
@@ -1402,7 +1403,7 @@ module.exports = [
       {
         "type": "category",
         "label": "组织",
-        "key": "category:tutorials/management/organizations",
+        "key": "category:tutorials/management/组织",
         "items": [
           {
             "type": "doc",
@@ -1421,7 +1422,7 @@ module.exports = [
       {
         "type": "category",
         "label": "项目",
-        "key": "category:tutorials/management/projects",
+        "key": "category:tutorials/management/项目",
         "items": [
           {
             "type": "doc",
@@ -1440,7 +1441,7 @@ module.exports = [
       {
         "type": "category",
         "label": "集群",
-        "key": "category:tutorials/management/clusters",
+        "key": "category:tutorials/management/集群",
         "items": [
           {
             "type": "doc",
@@ -1451,7 +1452,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Dedicated 集群",
-            "key": "category:tutorials/management/clusters/dedicated-cluster",
+            "key": "category:tutorials/management/集群/dedicated-集群",
             "items": [
               {
                 "type": "doc",
@@ -1486,7 +1487,7 @@ module.exports = [
               {
                 "type": "category",
                 "label": "集群扩缩容",
-                "key": "category:tutorials/management/clusters/dedicated-cluster/scale-cluster",
+                "key": "category:tutorials/management/集群/dedicated-集群/集群扩缩容",
                 "items": [
                   {
                     "type": "doc",
@@ -1530,14 +1531,14 @@ module.exports = [
                 "type": "link",
                 "href": "/docs/database",
                 "label": "Serving 集群中的 Database",
-                "key": "ref:tutorials/management/clusters/dedicated-cluster/database"
+                "key": "ref:tutorials/management/集群/dedicated-集群/database"
               }
             ]
           },
           {
             "type": "category",
             "label": "湖检索型",
-            "key": "category:tutorials/management/clusters/on-demand-compute",
+            "key": "category:tutorials/management/集群/湖检索型",
             "items": [
               {
                 "type": "doc",
@@ -1549,7 +1550,7 @@ module.exports = [
                 "type": "link",
                 "href": "/docs/connect-for-lake-search",
                 "label": "连接湖检索型集群",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
+                "key": "ref:tutorials/management/集群/湖检索型/connect-for-lake-search"
               },
               {
                 "type": "doc",
@@ -1561,7 +1562,7 @@ module.exports = [
                 "type": "link",
                 "href": "/docs/lake-search-database",
                 "label": "Database",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
+                "key": "ref:tutorials/management/集群/湖检索型/lake-search-database"
               },
               {
                 "type": "doc",
@@ -1586,7 +1587,7 @@ module.exports = [
           {
             "type": "category",
             "label": "全球集群",
-            "key": "category:tutorials/management/clusters/global-cluster",
+            "key": "category:tutorials/management/集群/全球集群",
             "items": [
               {
                 "type": "doc",
@@ -1654,19 +1655,19 @@ module.exports = [
           {
             "type": "category",
             "label": "存储集成",
-            "key": "category:tutorials/management/volume/storage-integrations",
+            "key": "category:tutorials/management/volume/存储集成",
             "items": [
               {
                 "type": "link",
                 "href": "/docs/integrate-with-amazon-s3-cn",
                 "label": "Amazon S3",
-                "key": "ref:tutorials/management/volume/storage-integrations/integrate-with-amazon-s3-cn"
+                "key": "ref:tutorials/management/volume/存储集成/integrate-with-amazon-s3-cn"
               },
               {
                 "type": "link",
                 "href": "/docs/integrate-with-alibaba-cloud-oss",
                 "label": "阿里云对象存储",
-                "key": "ref:tutorials/management/volume/storage-integrations/integrate-with-alibaba-cloud-oss"
+                "key": "ref:tutorials/management/volume/存储集成/integrate-with-alibaba-cloud-oss"
               }
             ]
           }
@@ -1675,7 +1676,7 @@ module.exports = [
       {
         "type": "category",
         "label": "备份与恢复",
-        "key": "category:tutorials/management/backup-and-restore",
+        "key": "category:tutorials/management/备份与恢复",
         "items": [
           {
             "type": "doc",
@@ -1718,12 +1719,12 @@ module.exports = [
       {
         "type": "category",
         "label": "数据迁移",
-        "key": "category:tutorials/management/migrations",
+        "key": "category:tutorials/management/数据迁移",
         "items": [
           {
             "type": "category",
             "label": "从 Milvus 迁移至 Zilliz Cloud",
-            "key": "category:tutorials/management/migrations/migrate-from-milvus",
+            "key": "category:tutorials/management/数据迁移/从-milvus-迁移至-zilliz-cloud",
             "link": {
               "type": "doc",
               "id": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus"
@@ -1752,7 +1753,7 @@ module.exports = [
           {
             "type": "category",
             "label": "从外部数据源迁移",
-            "key": "category:tutorials/management/migrations/migrate-from-external-sources",
+            "key": "category:tutorials/management/数据迁移/从外部数据源迁移",
             "items": [
               {
                 "type": "doc",
@@ -1801,7 +1802,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Zilliz Cloud 跨集群迁移",
-            "key": "category:tutorials/management/migrations/migrate-between-clusters",
+            "key": "category:tutorials/management/数据迁移/zilliz-cloud-跨集群迁移",
             "link": {
               "type": "doc",
               "id": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters"
@@ -1820,7 +1821,7 @@ module.exports = [
       {
         "type": "category",
         "label": "指标与告警",
-        "key": "category:tutorials/management/metrics-alerts",
+        "key": "category:tutorials/management/指标与告警",
         "items": [
           {
             "type": "doc",
@@ -1855,7 +1856,7 @@ module.exports = [
           {
             "type": "category",
             "label": "可观测性集成",
-            "key": "category:tutorials/management/metrics-alerts/observability-integrations",
+            "key": "category:tutorials/management/指标与告警/可观测性集成",
             "items": [
               {
                 "type": "doc",
@@ -1876,7 +1877,7 @@ module.exports = [
       {
         "type": "category",
         "label": "身份管理",
-        "key": "category:tutorials/management/identity-management",
+        "key": "category:tutorials/management/身份管理",
         "items": [
           {
             "type": "doc",
@@ -1899,7 +1900,7 @@ module.exports = [
           {
             "type": "category",
             "label": "管理集群用户",
-            "key": "category:tutorials/management/identity-management/manage-cluster-users",
+            "key": "category:tutorials/management/身份管理/管理集群用户",
             "items": [
               {
                 "type": "doc",
@@ -1926,7 +1927,7 @@ module.exports = [
       {
         "type": "category",
         "label": "访问控制",
-        "key": "category:tutorials/management/access-control",
+        "key": "category:tutorials/management/访问控制",
         "items": [
           {
             "type": "doc",
@@ -1943,7 +1944,7 @@ module.exports = [
           {
             "type": "category",
             "label": "管理集群角色",
-            "key": "category:tutorials/management/access-control/manage-cluster-roles",
+            "key": "category:tutorials/management/访问控制/管理集群角色",
             "items": [
               {
                 "type": "doc",
@@ -1962,7 +1963,7 @@ module.exports = [
           {
             "type": "category",
             "label": "权限参考",
-            "key": "category:tutorials/management/access-control/privilege-reference",
+            "key": "category:tutorials/management/访问控制/权限参考",
             "items": [
               {
                 "type": "doc",
@@ -1983,7 +1984,7 @@ module.exports = [
       {
         "type": "category",
         "label": "审计日志",
-        "key": "category:tutorials/management/auditing",
+        "key": "category:tutorials/management/审计日志",
         "items": [
           {
             "type": "doc",
@@ -2008,7 +2009,7 @@ module.exports = [
       {
         "type": "category",
         "label": "访问日志",
-        "key": "category:tutorials/management/access-logs",
+        "key": "category:tutorials/management/访问日志",
         "items": [
           {
             "type": "doc",
@@ -2033,7 +2034,7 @@ module.exports = [
       {
         "type": "category",
         "label": "慢查询日志",
-        "key": "category:tutorials/management/slow-logs",
+        "key": "category:tutorials/management/慢查询日志",
         "items": [
           {
             "type": "doc",
@@ -2052,7 +2053,7 @@ module.exports = [
       {
         "type": "category",
         "label": "用户鉴权",
-        "key": "category:tutorials/management/authentication",
+        "key": "category:tutorials/management/用户鉴权",
         "items": [
           {
             "type": "doc",
@@ -2083,7 +2084,7 @@ module.exports = [
       {
         "type": "category",
         "label": "IP 白名单",
-        "key": "category:tutorials/management/ip-allowlists",
+        "key": "category:tutorials/management/ip-白名单",
         "items": [
           {
             "type": "doc",
@@ -2102,7 +2103,7 @@ module.exports = [
       {
         "type": "category",
         "label": "私网连接",
-        "key": "category:tutorials/management/private-endpoint",
+        "key": "category:tutorials/management/私网连接",
         "items": [
           {
             "type": "doc",
@@ -2127,7 +2128,7 @@ module.exports = [
       {
         "type": "category",
         "label": "账单管理",
-        "key": "category:tutorials/management/billing-management",
+        "key": "category:tutorials/management/账单管理",
         "items": [
           {
             "type": "doc",
@@ -2138,7 +2139,7 @@ module.exports = [
           {
             "type": "category",
             "label": "设置支付方式",
-            "key": "category:tutorials/management/billing-management/set-up-payment-method",
+            "key": "category:tutorials/management/账单管理/设置支付方式",
             "items": [
               {
                 "type": "doc",
@@ -2219,12 +2220,12 @@ module.exports = [
       {
         "type": "category",
         "label": "成本管理",
-        "key": "category:tutorials/management/cost-management",
+        "key": "category:tutorials/management/成本管理",
         "items": [
           {
             "type": "category",
             "label": "了解费用",
-            "key": "category:tutorials/management/cost-management/understand-cost",
+            "key": "category:tutorials/management/成本管理/了解费用",
             "items": [
               {
                 "type": "doc",
@@ -2287,7 +2288,7 @@ module.exports = [
       {
         "type": "category",
         "label": "使用限制",
-        "key": "category:tutorials/management/limits",
+        "key": "category:tutorials/management/使用限制",
         "link": {
           "type": "doc",
           "id": "tutorials/management/limits/limits"
@@ -2366,7 +2367,7 @@ module.exports = [
       {
         "type": "category",
         "label": "智能体与提示词",
-        "key": "category:tutorials/tools/agents-and-prompts",
+        "key": "category:tutorials/tools/智能体与提示词",
         "link": {
           "type": "doc",
           "id": "tutorials/tools/agents-and-prompts/agents-and-prompts"
@@ -2387,7 +2388,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Claude Code 插件",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-plugin",
+            "key": "category:tutorials/tools/智能体与提示词/claude-code-插件",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin"
@@ -2431,7 +2432,7 @@ module.exports = [
           {
             "type": "category",
             "label": "AI 提示词",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts",
+            "key": "category:tutorials/tools/智能体与提示词/ai-提示词",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts"
@@ -2553,26 +2554,26 @@ module.exports = [
       {
         "type": "category",
         "label": "文本嵌入模型",
-        "key": "category:tutorials/ai-models/text-embedding-models",
+        "key": "category:tutorials/ai-models/文本嵌入模型",
         "items": [
           {
             "type": "link",
             "href": "/docs/siliconflow",
             "label": "硅基流动",
-            "key": "ref:tutorials/ai-models/text-embedding-models/siliconflow"
+            "key": "ref:tutorials/ai-models/文本嵌入模型/siliconflow"
           }
         ]
       },
       {
         "type": "category",
         "label": "重排序模型",
-        "key": "category:tutorials/ai-models/reranking-models",
+        "key": "category:tutorials/ai-models/重排序模型",
         "items": [
           {
             "type": "link",
             "href": "/docs/siliconflow-model-ranker",
             "label": "硅基流动 Ranker",
-            "key": "ref:tutorials/ai-models/reranking-models/siliconflow-model-ranker"
+            "key": "ref:tutorials/ai-models/重排序模型/siliconflow-model-ranker"
           }
         ]
       }
@@ -2581,7 +2582,7 @@ module.exports = [
   {
     "type": "category",
     "label": "产品架构",
-    "key": "category:tutorials/product-architecture",
+    "key": "category:tutorials/architecture",
     "items": [
       {
         "type": "doc",
@@ -2598,7 +2599,7 @@ module.exports = [
       {
         "type": "category",
         "label": "最佳实践",
-        "key": "category:tutorials/product-architecture/best-practices",
+        "key": "category:tutorials/architecture/最佳实践",
         "items": [
           {
             "type": "doc",
@@ -2625,12 +2626,12 @@ module.exports = [
   {
     "type": "category",
     "label": "解决方案",
-    "key": "category:tutorials/solutions",
+    "key": "category:tutorials/solution",
     "items": [
       {
         "type": "category",
         "label": "Schema 演进",
-        "key": "category:tutorials/solutions/schema-evolution",
+        "key": "category:tutorials/solution/schema-演进",
         "link": {
           "type": "doc",
           "id": "tutorials/solutions/schema-evolution/schema-evolution"

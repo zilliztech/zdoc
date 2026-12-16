@@ -5,8 +5,8 @@
   "page": "arabic-analyzer",
   "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
   "inputs": {
-    "master_commit": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
-    "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
+    "master_commit": "1b3839cd3751a81767cb389cb9e362a757008dac",
+    "dev_commit": "c9302cf07fad3d68bd959b75afb58567dfac4a75",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49771973129",
+  "fetch_run_id": "49868750241",
   "reference_record_id": "toc8c279b259be90f5d87e76005"
 }

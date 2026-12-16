@@ -9,7 +9,7 @@ module.exports = [
       {
         "type": "category",
         "label": "智能体与提示词",
-        "key": "category:tutorials/tools/agents-and-prompts",
+        "key": "category:tutorials/tools/智能体与提示词",
         "link": {
           "type": "doc",
           "id": "tutorials/tools/agents-and-prompts/agents-and-prompts"
@@ -30,7 +30,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Claude Code 插件",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-plugin",
+            "key": "category:tutorials/tools/智能体与提示词/claude-code-插件",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin"
@@ -74,7 +74,7 @@ module.exports = [
           {
             "type": "category",
             "label": "AI 提示词",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts",
+            "key": "category:tutorials/tools/智能体与提示词/ai-提示词",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts"

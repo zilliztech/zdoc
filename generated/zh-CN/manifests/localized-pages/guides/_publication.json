@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "45e4c1b3bbe2a595ba0ad6abb441e87215f992ebd9a5348a69397df3ae9aa806",
+  "effective_sha256": "e75a5a5e4230d33808dd6a29713a80a3404762d9bfc38b95ee367f8b1f29db7d",
   "pages": [
     {
       "page": "access-control-overview",
