@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-monitor-global-cluster
 sidebar_label: "グローバルクラスターの監視"
-sidebar_position: 6
+sidebar_position: 111
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-global-cluster/source.md"
 
 ---
@@ -83,3 +83,4 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 
 グローバルクラスター内の各クラスター（プライマリとセカンダリの両方）は、通常の Dedicated クラスターと同じメトリクスを公開します。これらのメトリクスは、クラスターの詳細ページで表示したり、メトリクスに対するアラートを作成したり、外部監視システムにエクスポートしたりできます。詳細については、[Metrics Reference](/docs/byoc/metrics-alerts-reference) を参照してください。
+

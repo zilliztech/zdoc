@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-aws-kms
 sidebar_label: "AWS KMS"
-sidebar_position: 1
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/aws-kms/source.md"
 
 ---
@@ -265,7 +265,7 @@ KMS キーを追加すると、次のように暗号化されたクラスター�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
-1. 概要を確認して、**Create Cluster** をクリックします。
+1. Review the summary, then click **Create Cluster**.
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 

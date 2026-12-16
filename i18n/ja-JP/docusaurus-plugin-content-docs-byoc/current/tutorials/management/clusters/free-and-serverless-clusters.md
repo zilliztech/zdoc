@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-free-and-serverless-clusters
 sidebar_label: "Free & Serverless クラスター"
-sidebar_position: 1
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/free-and-serverless-clusters/source.md"
 
 ---
