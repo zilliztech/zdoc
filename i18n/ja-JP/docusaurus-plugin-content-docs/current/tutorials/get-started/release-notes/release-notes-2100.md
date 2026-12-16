@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年9月4日） | Cloud"
 slug: /release-notes-2100
-sidebar_label: "2024年9月4日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "今回のリリースでは、Zilliz Cloud にいくつかの重要なアップデートが加えられています。まず、自動スケーリングを提供し、最大 50 倍のコスト削減を可能にする Zilliz Cloud Serverless が GA となりました。Milvus 2.4 の機能が GA となり、スパースベクトル、マルチベクトルのハイブリッド検索、ファジーマッチング対応の転置インデックスなどの機能が導入されました。今回のリリースには、パブリックプレビュー版のマルチレプリカ機能も含まれており、複数のアベイラビリティゾーン（AZ）のレプリカにワークロードを分散することで、クエリのスループットと可用性を向上できます。さらに、Zilliz Cloud の新しい Migration Service は、オープンソース Milvus、pgvector、Elasticsearch からの移行をサポートし、Zilliz Cloud 内での組織内および組織間のデータ移行を可能にします。バックアップ、リストア、移行、ジョブ管理用に拡張された RESTful API により、ユーザーは自動化された運用ワークフローを構築できます。その他の機能強化には、Project Read-only Role のサポートと、クラスターおよびスナップショットの名前変更機能が含まれています。 | Cloud"
 type: origin
-token: PJ4hwwD1DiVnv0kWPZBceLrdnSf
-sidebar_position: 24
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2100
+sidebar_label: "2024年9月4日"
+sidebar_position: 24
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2100/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年9月4日）
 

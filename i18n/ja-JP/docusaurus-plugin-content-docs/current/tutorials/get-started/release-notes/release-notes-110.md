@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年4月6日） | Cloud"
 slug: /release-notes-110
-sidebar_label: "2023年4月6日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "コスト見積もり用の料金計算ツール、データセキュリティを強化するデータのバックアップと復元プロセス、グローバルユーザー向けにカスタマイズ可能なタイムゾーン設定、整理を容易にするコレクション名変更ツール、制限のない利用を可能にするストレージクォータの撤廃、非アクティブなデータベースのクレジット節約の改善を備えた、最新の Zilliz Cloud アップデートを発表できることを嬉しく思います。 | Cloud"
 type: origin
-token: ZvSOwB7zkir7PjkzrOPciC5WnTe
-sidebar_position: 37
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-110
+sidebar_label: "2023年4月6日"
+sidebar_position: 37
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-110/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年4月6日）
 

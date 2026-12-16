@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2022年12月5日） | Cloud"
 slug: /release-notes-009
-sidebar_label: "2022年12月5日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の大幅なアップデートが一般提供開始されたことをお知らせします。このリリースでは、Zilliz Cloud サービスの新しいコンソールが導入され、新しいクラウドリージョンがサポートされ、プライベートリンクによる安全なクラスターアクセスが可能になりました。 | Cloud"
 type: origin
-token: QZXVwFVH3i1p08kal8vcAmmxnie
-sidebar_position: 41
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-009
+sidebar_label: "2022年12月5日"
+sidebar_position: 41
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-009/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2022年12月5日）
 

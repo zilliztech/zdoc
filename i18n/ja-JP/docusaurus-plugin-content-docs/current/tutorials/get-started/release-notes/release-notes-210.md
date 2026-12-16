@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年8月16日） | Cloud"
 slug: /release-notes-210
-sidebar_label: "2023年8月16日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のローンチを発表できることを嬉しく思います。今回のリリースには、リージョンサポートの拡張や、移行と Serverless インスタンス管理などの使いやすさを向上させる機能を含む、さまざまな機能強化と新機能が含まれています。さらに、Bulk-insert と Dedicated クラスターのサポートにより、RESTful API も強化されました。 | Cloud"
 type: origin
-token: Ti5uwysf0iZhuyk4xvjcFmsSnhG
-sidebar_position: 35
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-210
+sidebar_label: "2023年8月16日"
+sidebar_position: 35
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-210/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年8月16日）
 

@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年3月6日） | Cloud"
 slug: /release-notes-100
-sidebar_label: "2023年3月6日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の大幅なアップデートが一般提供開始されたことをお知らせします。このリリースにより、ベクトルデータベースサービスの使いやすさ、セキュリティ、パフォーマンス、機能の基準が新たな段階へ引き上げられ、すべてのユーザーに向けた最先端のベクトルデータベース体験をお届けします。 | Cloud"
 type: origin
-token: XmUYwRgNDitesQkl9QDc3IslnOh
-sidebar_position: 38
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-100
+sidebar_label: "2023年3月6日"
+sidebar_position: 38
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-100/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年3月6日）
 

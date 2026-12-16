@@ -1,14 +1,18 @@
 ---
-title: "FAQ: リソースプランニング | CLOUD"
+title: "FAQ: リソースプランニング | Cloud"
 slug: /faq-resource-planning
-sidebar_label: "FAQ: リソースプランニング"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud でリソースを計画する際に発生する可能性がある問題と、対応する解決策を一覧で示します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud でリソースを計画する際に発生する可能性がある問題と、対応する解決策を一覧で示します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-faq-resource-planning
+sidebar_label: "FAQ: リソースプランニング"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-resource-planning/source.md"
 
 ---
 
@@ -16,7 +20,8 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud でリソースを計画する際に発生する可能性がある問題と、対応する解決策を一覧で示します。
 
-## 目次
+## 目次\{#contents}
+
 
 - [Compute Unit（CU）とは何ですか？](#what-is-a-compute-unit-cu)
 - [vCU とは何ですか？どのように計算されますか？](#what-is-a-vcu-how-does-it-get-calculated)
@@ -28,14 +33,14 @@ displayed_sidebar: default
 - [特定のコレクションには、いくつの Query CU が必要ですか？](#how-many-query-cus-do-i-need-for-a-given-collection)
 - [どのタイプのクラスターを選択すればよいですか？](#which-type-of-cluster-should-i-pick)
 
-## よくある質問
 
 
-
+## よくある質問\{#faqs}
 
 ### Compute Unit（CU）とは何ですか？\{#what-is-a-compute-unit-cu}
 
 コンピュートユニット（CU）は、インデックスと検索リクエストを処理するためのハードウェアリソースのグループです。CU は、検索サービスをデプロイするためのフルマネージド物理ノードと単純に考えることができます。
+
 
 詳細は、[適切な CU の選択](/docs/cu-types-explained) を参照してください。
 
@@ -43,9 +48,12 @@ displayed_sidebar: default
 
 vCU は、読み取り操作（検索やクエリなど）および書き込み操作（挿入、upsert、一括挿入、削除など）で消費されるリソースを測定するために使用される仮想コンピュートユニットです。書き込みまたは読み取りされるデータ量は、GB から vCU に変換されます。詳細は、[Serverless クラスターのコスト](/docs/serverless-cluster-cost) を参照してください。
 
+
+
 ### 未使用のクラスターで費用が発生するのを避けるにはどうすればよいですか？\{#how-can-i-avoid-expenses-on-unused-clusters}
 
 コンピューティングコストを抑えるには、未使用のクラスターを一時停止することをお勧めします。必要になったら後で再開できます。
+
 
 ### Zilliz Cloud の利用コストを見積もるにはどうすればよいですか？\{#how-can-i-estimate-the-cost-of-using-zilliz-cloud}
 
@@ -64,6 +72,7 @@ Zilliz Cloud の新しいクラウドサービスプロバイダーリージョ�
 プランを表示するには、プロジェクト一覧に移動します。各プロジェクトのプランが表示されます。
 
 ![XMRtb3eYsoWUnsxQM0ecyjj2nqf](https://zdoc-images.s3.us-west-2.amazonaws.com/xmrtb3eysowunsxqm0ecyjj2nqf.png "XMRtb3eYsoWUnsxQM0ecyjj2nqf")
+
 
 ### 特定のコレクションには、いくつの Query CU が必要ですか？\{#how-many-query-cus-do-i-need-for-a-given-collection}
 

@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年1月10日） | Cloud"
 slug: /release-notes-010
-sidebar_label: "2023年1月10日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の大規模アップデートの一般提供開始をお知らせします。このリリースでは、データプレビュー機能に加え、コンソール上でコレクションに簡単にインポートできるデモデータセットが追加されました。 | Cloud"
 type: origin
-token: UIaAwGay9iJHhlkxx8VcxfZ3nvb
-sidebar_position: 40
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-010
+sidebar_label: "2023年1月10日"
+sidebar_position: 40
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-010/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年1月10日）
 

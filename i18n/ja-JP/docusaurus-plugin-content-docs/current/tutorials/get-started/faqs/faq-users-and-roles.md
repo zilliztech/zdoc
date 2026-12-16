@@ -1,14 +1,18 @@
 ---
-title: "FAQ: ユーザーとロール | CLOUD"
+title: "FAQ: ユーザーとロール | Cloud"
 slug: /faq-users-and-roles
-sidebar_label: "FAQ: ユーザーとロール"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud で発生する可能性のあるユーザー、ロール、アクセスに関する問題とその解決策について説明します。 | CLOUD"
+description: "このトピックでは、Zilliz Cloud で発生する可能性のあるユーザー、ロール、アクセスに関する問題とその解決策について説明します。 | Cloud"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-faq-users-and-roles
+sidebar_label: "FAQ: ユーザーとロール"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-users-and-roles/source.md"
 
 ---
 
@@ -16,21 +20,18 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud で発生する可能性のあるユーザー、ロール、アクセスに関する問題とその解決策について説明します。
 
-## 目次
+## 目次\{#contents}
 
 - [組織を退会できますか？](#can-i-leave-my-organization)
 - [組織名を変更するにはどうすればよいですか？](#how-can-i-edit-my-organization-name)
 - [同僚やチームメンバーを共同作業者として招待するにはどうすればよいですか？](#how-can-i-invite-a-colleague-or-teammate-to-collaborate)
 - [特定の権限やカスタム権限グループを持つロールを作成できますか？](#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups)
 
-## よくある質問
-
-
-
+## よくある質問\{#faqs}
 
 ### 組織を退会できますか？\{#can-i-leave-my-organization}
 
-組織のメンバーであれば、いつでも自由に組織を退会できます。
+組織のメンバーである場合は、自由に組織を退会できます。
 
 組織のオーナーは、自身が最後のオーナーでない場合に限り退会できます。組織には少なくとも1人のオーナーが必要であり、唯一のオーナーである場合は退会できません。
 
@@ -48,11 +49,17 @@ displayed_sidebar: default
 
 ### 同僚やチームメンバーを共同作業者として招待するにはどうすればよいですか？\{#how-can-i-invite-a-colleague-or-teammate-to-collaborate}
 
+
 組織のオーナーであれば、組織にユーザーを招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
+
+
 
 組織のメンバーの場合は、組織のオーナーに連絡して他のユーザーを招待してもらってください。
 
+
 また、Zilliz Cloud ではプロジェクトへのユーザー招待もサポートしています。プロジェクト管理者であれば、他のプロジェクトユーザーをプロジェクトに招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
+
+
 
 ### 特定の権限やカスタム権限グループを持つロールを作成できますか？\{#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups}
 

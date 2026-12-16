@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年2月13日） | Cloud"
 slug: /release-notes-011
-sidebar_label: "2023年2月13日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の大規模アップデートの一般提供開始をお知らせします。このリリースでは、メール通知機能と初心者向けのインラインガイダンスが追加されました。 | Cloud"
 type: origin
-token: E76ywex6GiUKUKkgbFAc95Q0nxe
-sidebar_position: 39
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-011
+sidebar_label: "2023年2月13日"
+sidebar_position: 39
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-011/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年2月13日）
 

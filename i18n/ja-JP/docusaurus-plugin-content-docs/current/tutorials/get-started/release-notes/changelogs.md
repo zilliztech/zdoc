@@ -1,22 +1,20 @@
 ---
 title: "変更履歴 | Cloud"
 slug: /changelogs
-sidebar_label: "変更履歴"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "最終更新日: 2026年12月7日 | Cloud"
 type: origin
-token: MUL3wkn7Yi3YoFkYk59csf8bnNc
-sidebar_position: 1
 displayed_sidebar: releasesSidebar
+token: cloud-changelogs
+sidebar_label: "変更履歴"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/changelogs/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -104,7 +102,7 @@ import Grid from '@site/src/components/Grid';
 
             - 🗄️ **外部コレクション。** Parquet、Lance、Iceberg データセットに対してその場でインデックスを構築して検索します。外部コレクションを更新して、ソースデータの変更を反映します。詳細については、[外部コレクションの作成](/docs/create-external-collection) を参照してください。
 
-            - 🌊 **Lake-Search クラスター。** ベクトル検索とクエリを使用してデータセットを探索します。クラスターはリクエストを受信すると自動的に起動し、設定可能なアイドル期間が経過すると 0 にスケールダウンします。詳細については、[Lake-Search クラスターガイド](/docs/on-demand-cluster) を参照してください。
+            - 🌊 **Lake-search クラスター。** ベクトル検索とクエリを使用してデータセットを探索します。クラスターはリクエストの到着時に自動的に起動し、設定可能なアイドル期間の経過後にゼロにスケールダウンします。詳細については、[Lake-search クラスターガイド](/docs/create-lake-search-cluster) を参照してください。
 
             サポートされているリージョンについては、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 
@@ -390,7 +388,7 @@ import Grid from '@site/src/components/Grid';
 
             - [MinHash 関数](./minhash-function)
 
-            - [検索](./single-vector-search#single-vector-search) と [クエリ](./get-and-scalar-query#sort-query-results-or-public) の ORDER BY
+            - [検索](./single-vector-search#single-vector-search)と[クエリ](./get-and-scalar-query#sort-query-results)の並べ替え
 
             - [スナップショット](./snapshots)
 
@@ -442,7 +440,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📈 [よりきめ細かなメトリクスがコレクションレベルで利用可能になりました](/docs/metrics-alerts-reference)。
 
-        - 📋 [アクセスログ](./undefined) がパブリックプレビューで利用可能になりました。
+        - 📋 [アクセスログ](/docs/access-log-overview) はパブリックプレビューで利用できます。
 
         - ⚙️ [メンテナンスウィンドウ](/docs/organization-settings)が再設計され、より予測可能なアップグレードスケジュールと事前通知を提供します。
 
@@ -658,7 +656,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📈  設定を簡素化した[オートスケーリングのアップグレード](/docs/auto-scaling)
 
-        - [📋  監査ログ](./undefined) が一般提供になりました。
+        - [📋  監査ログ](/docs/audit-logs) が一般提供になりました
 
         - [🔐  SSO](/docs/single-sign-on) のエクスペリエンスが向上しました。
 
@@ -766,7 +764,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔒 BYOC-I による完全なデータ主権
 
-        - [📋  クラスターの監査ログ](./undefined) が利用可能になりました。
+        - [📋  クラスターの監査ログ](/docs/audit-logs) が利用可能になりました
 
     </div>
 
@@ -786,7 +784,7 @@ import Grid from '@site/src/components/Grid';
 
         - [🔍  全文検索](./full-text-search)が既存のセマンティック検索機能を補完します
 
-        - [📋  クラスターの監査ログ](./undefined) が利用可能になりました。
+        - [📋  クラスターの監査ログ](/docs/audit-logs) が利用可能になりました
 
         - セキュリティが強化された[☁️  AWS 上の BYOC](/docs/byoc/deploy-byoc-aws)
 
@@ -834,7 +832,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🎨  Zilliz Cloud コンソールをリファクタリングしました
 
-        - 🔄  移行元を拡張したデータ移行: 
+        - 🔄  移行元を拡張したデータ移行:
 
             - [Qdrant](/docs/migrate-from-qdrant)、
 
@@ -1036,7 +1034,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📥  Parquet ファイルからの[データインポート](/docs/data-import-zero-to-hero)
 
-        - [🔐  API キー](./undefined)が RBAC の原則で強化されました
+        - [🔐  API キー](/docs/manage-api-keys) が RBAC の原則に基づいて強化されました
 
         - 📊  [メトリクスボードとアラートシステム](/docs/metrics-alerts-reference)をリファクタリングしました。
 

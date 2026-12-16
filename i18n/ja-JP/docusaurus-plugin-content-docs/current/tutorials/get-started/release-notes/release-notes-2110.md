@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年11月6日） | Cloud"
 slug: /release-notes-2110
-sidebar_label: "2024年11月6日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリリースには、新しい Web コンソールのユーザーインターフェース、Qdrant、Pinecone Serverless、Tencent VectorDB からのデータ移行のサポート、よりスムーズな支払いプロセス、詳細な支払い情報を備えた刷新された Invoice ページが含まれます。 | Cloud"
 type: origin
-token: HwWfwN9SViqU0Ukcv68cufBAnBe
-sidebar_position: 22
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2110
+sidebar_label: "2024年11月6日"
+sidebar_position: 22
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2110/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年11月6日）
 

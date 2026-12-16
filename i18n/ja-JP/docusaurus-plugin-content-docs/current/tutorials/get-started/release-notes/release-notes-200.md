@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年6月11日） | Cloud"
 slug: /release-notes-200
-sidebar_label: "2023年6月11日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のリリースにより、ベクトルデータベース管理の新たな基準が確立されます。初心者のユーザーエクスペリエンスを大幅に向上させ、より手頃で柔軟な料金オプションを提供し、シームレスなチームコラボレーションを可能にするとともに、柔軟なスキーマ管理を実現します。今回のアップデートの主な機能には、Serverless クラスター、多様な階層プラン、組織とコラボレーションのサポート、RBAC のサポート、パーティションキー、動的スキーマ、JSON 型のサポートが含まれます。画期的なこのアップデートをぜひお試しください！ | Cloud"
 type: origin
-token: BcXMwUYQ3iD7mEkWKFhcU5PUnB5
-sidebar_position: 36
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-200
+sidebar_label: "2023年6月11日"
+sidebar_position: 36
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-200/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年6月11日）
 

@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年10月14日） | Cloud"
 slug: /release-notes-2102
-sidebar_label: "2024年10月14日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "今回の Zilliz Cloud リリースでは、RAG、埋め込み、マルチモーダル検索などの高度な機能の例を提供する Notebook Gallery、容量が 50% 増加して CU あたり最大 150 万個の 768 次元ベクトルを収容できるようになり、大規模なデータ量ではコストを約 30% 削減できる可能性がある Performance-optimized CU の容量改善、Availability Zones（AZ）全体にワークロードとレプリカを分散することでクエリ性能と信頼性を高める Multi-replica Availability など、いくつかの重要なアップデートが導入されています。さらに、Zilliz Cloud は、アジア太平洋地域での性能向上のための AWS Tokyo Region、リアルタイムの監視とトラブルシューティングのための Prometheus Integration、および SSO を含む複数のログイン方法を提供する Auth0 による刷新された Authentication and Login System をサポートするようになりました。最後に、ユーザーは AWS Marketplace Free Trial を通じて Zilliz 製品を評価でき、性能とスケーラビリティのテストのためにコア機能にリスクなくアクセスできます。 | Cloud"
 type: origin
-token: PyrrwqrGbirtGTkh4oacaov7nHh
-sidebar_position: 23
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2102
+sidebar_label: "2024年10月14日"
+sidebar_position: 23
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2102/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年10月14日）
 
@@ -58,7 +56,7 @@ Zilliz Cloud は Prometheus との統合をサポートするようになり、�
 
 ### Auth0 による認証およびログインシステムの刷新\{#authentication-and-login-system-refactoring-with-auth0}
 
-このリリースで、Zilliz Cloud は Auth0 を使用して認証およびログインシステムを刷新しました。Zilliz Cloud は現在、次の 3 つのログイン方法をサポートしています。
+今回のリリースでは、Zilliz Cloud が Auth0 を使用して認証およびログインシステムを刷新しました。Zilliz Cloud は、次の3つのログイン方法をサポートするようになりました。
 
 - メールアドレスによる登録とログイン。
 
