@@ -2,7 +2,6 @@ pages:
   - connect-to-serving-cluster
   - connect-for-lake-search
   - group: Search & Query
-    key: category:tutorials/development/search-and-query
     pages:
       - single-vector-search
       - { page: dql-sessions-external-collection, label: DQL sessions }
@@ -15,7 +14,6 @@ pages:
       - { page: hybrid-search, label: Hybrid Search }
       - get-and-scalar-query
       - group: Filtering
-        key: category:tutorials/development/search-and-query/filtering
         pages:
           - { page: filtering-overview, label: Overview }
           - { page: basic-filtering-operators, label: Basic }
@@ -32,7 +30,6 @@ pages:
       - text-highlighter
       - phrase-match
       - group: Search with StructArray
-        key: category:tutorials/development/search-and-query/struct-array-search
         pages:
           - { page: search-with-struct-array, label: Basic Vector Search }
           - { page: filtered-search-with-struct-arrays, label: Filtered Search }
@@ -47,18 +44,15 @@ pages:
       - consistency-level
       - search-metrics-explained
   - group: Database
-    key: category:tutorials/development/database
     pages:
       - database-concept
       - database
       - lake-search-database
   - group: Collection
-    key: category:tutorials/development/collection
     pages:
       - { page: manage-collections, label: Overview }
       - { page: manage-collections-sdks, label: Managed Collection }
       - group: External Collection
-        key: category:tutorials/development/collection/external-collection
         pages:
           - create-external-collection
           - { page: use-collection-from-a-dedicated-cluster-as-data-source, label: Collection as Source }
@@ -73,23 +67,19 @@ pages:
       - truncate-collection
       - { page: drop-collection, label: Drop }
       - group: Collection on Console
-        key: category:tutorials/development/collection/collection-on-console
         pages:
           - manage-external-collections-console
           - manage-collections-console
   - group: Volume
-    key: category:tutorials/development/volume
     pages:
       - managed-volume
       - external-volume
       - group: Storage Integration
-        key: category:tutorials/development/volume/storage-integration
         pages:
           - { page: integrate-with-aws-s3, label: AWS S3 }
           - { page: integrate-with-gcp, label: Google Cloud Storage }
           - { page: integrate-with-azure-blob-storage, label: Azure Blob Storage }
   - group: Schema
-    key: category:tutorials/development/schema
     pages:
       - { page: schema-explained, label: Overview }
       - { page: primary-field-auto-id, label: Primary Field }
@@ -100,14 +90,12 @@ pages:
       - use-text-field
       - use-number-field
       - group: JSON Field
-        key: category:tutorials/development/schema/json-fields
         pages:
           - { page: json-field-overview, label: Overview }
           - { page: json-indexing, label: Indexing }
           - { page: json-shredding, label: Shredding }
       - { page: use-array-fields, label: Array }
       - group: StructArray
-        key: category:tutorials/development/schema/struct-array
         pages:
           - { page: use-array-of-structs, label: Overview }
           - create-struct-array
@@ -123,22 +111,18 @@ pages:
       - { page: add-fields-to-an-existing-collection, label: Alter Schema (Managed Collection) }
       - { page: alter-external-collection-schema, label: Alter Schema (External Collection) }
       - group: Best Practices
-        key: category:tutorials/development/schema/schema-best-practices
         index: schema-best-practices
         pages:
           - { page: schema-design-hands-on, label: Data Model Design }
           - { page: schema-design-with-structs, label: Data Model with Structs }
   - group: Index
-    key: category:tutorials/development/index
     pages:
       - { page: autoindex-explained, label: AUTOINDEX }
       - group: Vector Index
-        key: category:tutorials/development/index/vector-index
         pages:
           - minhash-lsh
           - { page: tune-index-build-level, label: Tune Build Level }
       - group: Scalar Index
-        key: category:tutorials/development/index/scalar-index
         pages:
           - { page: scalar-index-overview, label: Overview }
           - bitmap-index-type
@@ -149,30 +133,25 @@ pages:
           - trie-index-type
           - fmindex-index-type
   - group: Insert & Delete
-    key: category:tutorials/development/insert-and-delete
     pages:
       - { page: insert-entities, label: Insert }
       - { page: upsert-entities, label: Upsert }
       - { page: count-entities, label: Count }
       - { page: delete-entities, label: Delete }
   - group: Data Import
-    key: category:tutorials/development/data-import
     pages:
       - data-import-storage-options
       - group: Format Options
-        key: category:tutorials/development/data-import/data-import-format-options
         index: data-import-format-options
         pages:
           - { page: data-import-parquet, label: Parquet (Recommended) }
           - { page: data-import-json, label: JSON/JSON Line }
           - { page: data-import-numpy, label: NumPy }
       - group: Convert Your Data
-        key: category:tutorials/development/data-import/prepare-data-import
         index: prepare-data-import
         pages:
           - { page: use-bulkwriter, label: Use BulkWriter }
       - group: Import Data
-        key: category:tutorials/development/data-import/import-data
         index: import-data
         pages:
           - { page: import-data-on-web-ui, label: Console }
@@ -180,11 +159,9 @@ pages:
           - { page: import-data-via-sdks, label: SDKs }
       - { page: data-import-zero-to-hero, label: Zero to Hero }
   - group: Data Export
-    key: category:tutorials/development/data-export
     pages:
       - { page: export-data-iterators, label: Using Iterators }
   - group: Batch Jobs
-    key: category:tutorials/development/batch-jobs
     index: batch-jobs
     targets: [saas]
     pages:
@@ -195,12 +172,10 @@ pages:
       - { page: data-backfill, label: 'Data Backfill ' }
       - manage-batch-jobs
   - group: Function
-    key: category:tutorials/development/function
     pages:
       - { page: function-and-model-inference-overview, label: Overview }
       - bm25-function
       - group: Text Embedding Functions
-        key: category:tutorials/development/function/text-embedding-funcs
         targets: [saas]
         pages:
           - openai
@@ -209,16 +184,13 @@ pages:
           - hugging-face
       - minhash-function
       - group: Reranking Functions
-        key: category:tutorials/development/function/reranking-functions
         pages:
           - group: Hybrid Search Rerankers
-            key: category:tutorials/development/function/reranking-functions/hybrid-search-rerankers
             pages:
               - reranking-weighted-reranker
               - reranking-rrf
           - boost-ranker
           - group: Decay Rankers
-            key: category:tutorials/development/function/reranking-functions/decay-rankers
             pages:
               - decay-ranker-oveview
               - gaussian-decay
@@ -226,18 +198,15 @@ pages:
               - linear-decay
               - { page: tutorial-implement-time-based-ranking, label: 'Tutorial: Implement Time-based Ranking' }
           - group: Model-based Rerankers
-            key: category:tutorials/development/function/reranking-functions/model-based-rerankers
             targets: [saas]
             pages:
               - cohere-model-ranker
               - voyage-ai-model-ranker
               - hugging-face-ranker
   - group: Analyzer
-    key: category:tutorials/development/analyzer
     pages:
       - { page: analyzer-overview, label: Overview }
       - group: Built-in Analyzer
-        key: category:tutorials/development/analyzer/built-in-analyzer
         pages:
           - { page: standard-analyzer, label: Standard }
           - english-analyzer
@@ -245,7 +214,6 @@ pages:
           - arabic-analyzer
           - thai-analyzer
       - group: Tokenizer
-        key: category:tutorials/development/analyzer/analyzer-tokenizers
         pages:
           - { page: standard-tokenizer, label: Standard }
           - whitespace-tokenizer
@@ -255,7 +223,6 @@ pages:
           - language-identifier-tokenizer
           - thai-tokenizer
       - group: Analyzer Filters
-        key: category:tutorials/development/analyzer/analyzer-filters
         pages:
           - lowercase-filter
           - ascii-folding-filter
@@ -273,7 +240,6 @@ pages:
       - multi-language-analyzers
       - { page: choose-the-right-analyzer-for-your-use-case, label: Best Practice }
   - group: Snapshots
-    key: category:tutorials/development/snapshots
     index: snapshots
     targets: [saas]
     pages:
