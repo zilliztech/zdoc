@@ -2,7 +2,6 @@ pages:
   - data-resilience
   - data-security
   - group: Best Practices
-    key: category:tutorials/architecture/best-practices
     pages:
       - multi-tenancy
       - environment-isolation

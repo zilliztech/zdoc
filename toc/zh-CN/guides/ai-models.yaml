@@ -1,10 +1,8 @@
 pages:
   - integrate-with-model-providers
   - group: 文本嵌入模型
-    key: category:tutorials/ai-models/text-embedding-models
     pages:
-      - { label: 硅基流动, link: siliconflow, key: ref:tutorials/ai-models/text-embedding-models/siliconflow }
+      - { label: 硅基流动, link: siliconflow }
   - group: 重排序模型
-    key: category:tutorials/ai-models/reranking-models
     pages:
-      - { label: 硅基流动 Ranker, link: siliconflow-model-ranker, key: ref:tutorials/ai-models/reranking-models/siliconflow-model-ranker }
+      - { label: 硅基流动 Ranker, link: siliconflow-model-ranker }
