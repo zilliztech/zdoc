@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-license-usage
 sidebar_label: "ライセンス使用量"
-sidebar_position: 8
+sidebar_position: 22
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/license-usage/source.md"
 
 ---

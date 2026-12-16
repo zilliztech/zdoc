@@ -86,44 +86,44 @@
       "translatedAt": "2026-12-16T08:45:22.080Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa.md": {
-      "sourceHash": "571294c9b686db360c27f5f64fe72d793adacf1570d0ca0449d79ee607888596",
+      "sourceHash": "ee43c62fd2d37afeff33de403cb80d5a2a31b7314759df3eb649bc5674631cdc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-gke-service-account.md": {
-      "sourceHash": "7fb9b38b5cc6a14374f55bfaa2659bfda8e09c6d634585b30475a4a6c18d2c67",
+      "sourceHash": "42d47ce41ffb78ae705884ec042ca9b95046633df97ede4fc84cdaef9c5654e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/create-gke-service-account.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp.md": {
-      "sourceHash": "3de85b41fe90ec13e490cead0802af7729f5e69f169bba5143217b514ef412f6",
+      "sourceHash": "29ec68d74b70e1030b107f00f62c5d29ea5eb811a819e9dcf88ec3600da543fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp.md": {
-      "sourceHash": "5e4c3fd61febe919f7b204a8944f355f625f16deb08fd785fd73ca5e01e8cfe2",
+      "sourceHash": "b25f9dfb5b08470b5f1363ad0ac0eb366f68d48ef43a288821f6af8cfc12cb87",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp.md": {
-      "sourceHash": "a0dde4d9ce69ff60cfeeb6fcd9332df53d7c609936dbfa2a30d97f685729aaca",
+      "sourceHash": "9bac79f653849c1c1d3ed6ae3d1041452d490685a9773dbb5dd2a8b037166403",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md": {
-      "sourceHash": "62194492ec58a23d76e28e4d5d30f1fe9f4e2831539e6e13d98f410cb217e934",
+      "sourceHash": "bfb6884876acd5a9a5cfa67ae2b8d54f2981cac859aad200e4c7d2732b097026",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md": {
-      "sourceHash": "cf4358fcb5265ae02489c5b27266f6a04e638e3254b31b8fb46a3d0c91448f4a",
+      "sourceHash": "a38a644ae5d43f31a9e5be0267786455fa414b6904e4d31c9d04b52628fd9dc6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md": {
-      "sourceHash": "b3c86b9b9f21c83107992c15bd210cd665bee3bbfdca926f674ff26864a9490a",
+      "sourceHash": "3d5b501f5a5b5afe29fa15b999f7dfa0c4964a37382634d12cc3112a8171faef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md": {
       "sourceHash": "3579db4708a0aaed076859800b5cb20bb08560dd0c1abc7fe8043d17acb6b28e",
@@ -131,24 +131,24 @@
       "translatedAt": "2026-12-14T15:09:56.631Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
-      "sourceHash": "f68222242259db2ae5112897d9fc7bfec1b06584fea7538a84155a14de242856",
+      "sourceHash": "88031a9a610f8cf6742c645a2b02230eb13df333aa241f400e52a857b6590706",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-gcp.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/license-usage.md": {
-      "sourceHash": "599dc901f21eaa356e5880e71ed2ce2e193f32e550686d909b3ab6c61e035cfd",
+      "sourceHash": "0db8c8d2cb07d58d09cf94f7d274cebf810b95bea4b6bb9f0324466d3ce201be",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/license-usage.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/prepare-for-cluster-connection.md": {
-      "sourceHash": "2b251ece6c995272776420291300dc2719a7cc9069953db6ced1096ac49d9753",
+      "sourceHash": "5ab9d460f971e7a1e91f366d0657920ae275e278b98e55e89755e8417f484320",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/prepare-for-cluster-connection.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/deployment/shared-responsibilities.md": {
-      "sourceHash": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03",
+      "sourceHash": "690712b8b6b7989f78f3b04a4a467188d806e31f8581148aba3a5484adcaafab",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/shared-responsibilities.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-filters/alphanumonly-filter.md": {
       "sourceHash": "30a63d47a9717895949732e9014203be101228184d82255a45f865b1df1e48a1",
@@ -156,9 +156,9 @@
       "translatedAt": "2026-11-09T12:43:22.514Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md": {
-      "sourceHash": "974da889830480ceafdb33414004e404a523f0e751aa2adb36fd5aa6271e2067",
+      "sourceHash": "e71de0609a44c2610c14302aa0b64c32833c1d65e2c1a99b4369c208629584f0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md",
-      "translatedAt": "2026-12-07T15:01:25.013Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-filters/ascii-folding-filter.md": {
       "sourceHash": "e34486eb41f9b5d19bf61e6be9a8a2ec93ca5b8014162608864d6746dfc8b7cd",
@@ -291,14 +291,14 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md": {
-      "sourceHash": "5c22e18aac8d81e5358791f2850f7597ca9cc027992d94c37dd7bad37605c882",
+      "sourceHash": "3bb7be3176801f41bd6905dde9c194e9adb7c7bba8c5291815512be2e715afb3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "translatedAt": "2026-12-14T15:09:56.631Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
-      "sourceHash": "fc929c126b091d761c7e058b282f5047d4f9d5e7390bc7db4e368bab3ee61aed",
+      "sourceHash": "fe8bb5ef7540adb831de85092580af8e94150cccc186c6d9107e556b0a0486ff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
-      "translatedAt": "2026-12-14T15:18:17.729Z"
+      "translatedAt": "2026-12-16T08:46:52.462Z"
     },
     "content/en/byoc/tutorials/development/collection/drop-collection.md": {
       "sourceHash": "499849b8bb848daf1e1faca45e793183e34c71269f5901ff1f56c7610b96e23e",

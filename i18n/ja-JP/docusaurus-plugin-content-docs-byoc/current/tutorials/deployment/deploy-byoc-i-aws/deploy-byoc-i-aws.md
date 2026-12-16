@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-deploy-byoc-i-aws
 sidebar_label: "AWS に BYOC-I をデプロイする"
-sidebar_position: 3
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-aws/source.md"
 
 ---
