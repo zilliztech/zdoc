@@ -12,7 +12,7 @@
       "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
     },
     "tools": {
-      "zdoc": "f6c741eaa3c6450bc898b76e7065f4e6ee380736"
+      "zdoc": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0"
     },
     "config": {
       "files": [
@@ -29,8 +29,24 @@
           "sha256": "a48418787cad14b89939ed0aa8514400302dbe7b022abf0e47d7f16a2193e8ca"
         },
         {
+          "path": "content/clouddescribeimportrequest.md",
+          "sha256": "7bb2be87ceaed7a08b8c60b057f47debcc3bc4544f33e70b659dd6255270d461"
+        },
+        {
+          "path": "content/cloudimportrequest.md",
+          "sha256": "59f69cbb1fdbc486c02c586adf7fea244d3650453c68eefc6c7c1c7cf638fd13"
+        },
+        {
+          "path": "content/cloudlistimportjobsrequest.md",
+          "sha256": "81fd065aa7ab5abb6c7fa62de3ea4120f3513bc12f1460303e0f40e2554e694d"
+        },
+        {
+          "path": "content/volumeimportrequest.md",
+          "sha256": "43c548b9eeb5277d3f525515e6b8d1fb25a209c776c53adb3c4a87809e5f8ca0"
+        },
+        {
           "path": "manual.yaml",
-          "sha256": "61dd1cf73209589fc6e406b0d3395018156d8431a49cd602e80c85a48d6a2dca"
+          "sha256": "fe2cd58bb57797f693dc02f7c2dce8aa34524eac989c6837681f9be791ff22d8"
         },
         {
           "path": "product-names.yaml",
@@ -1774,6 +1790,54 @@
       }
     },
     {
+      "logical": "Milvus/CloudDescribeImportRequest.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/clouddescribeimportrequest.md"
+      },
+      "channel": "next",
+      "output": {
+        "path": "cpp/Milvus/Milvus-CloudDescribeImportRequest.md",
+        "sha256": "934870a07b00e4de4f81d7db1f3aa6d9d6d4013d1e7597dafc8aebc56b319a65"
+      }
+    },
+    {
+      "logical": "Milvus/CloudImportRequest.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/cloudimportrequest.md"
+      },
+      "channel": "next",
+      "output": {
+        "path": "cpp/Milvus/Milvus-CloudImportRequest.md",
+        "sha256": "6e1981fa7443bcab68f97c466cb8bea066c048d7c74e36660b2d536571c059e4"
+      }
+    },
+    {
+      "logical": "Milvus/CloudListImportJobsRequest.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/cloudlistimportjobsrequest.md"
+      },
+      "channel": "next",
+      "output": {
+        "path": "cpp/Milvus/Milvus-CloudListImportJobsRequest.md",
+        "sha256": "1e5c3e04c3f6de83c405f6d952070cc8e6d0c6104b7ca518cebca9adf0fdfd12"
+      }
+    },
+    {
+      "logical": "Milvus/VolumeImportRequest.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/volumeimportrequest.md"
+      },
+      "channel": "next",
+      "output": {
+        "path": "cpp/Milvus/Milvus-VolumeImportRequest.md",
+        "sha256": "42f45dc4fe6df0d10e72e27b2b19d287815c3ae6ac8001a45d517f2d4a68977b"
+      }
+    },
+    {
       "logical": "Partitions/CreatePartition.md",
       "token": "W65adsrWqolU5Lx7C5Oc19b2ne6",
       "source": {
@@ -2834,6 +2898,22 @@
     {
       "path": "cpp/Management/Management-ReleaseCollection.md",
       "sha256": "5d6272a5e402625238d4a8ca41ea112d82ebdef8c27df019e3f9a4898c705b87"
+    },
+    {
+      "path": "cpp/Milvus/Milvus-CloudDescribeImportRequest.md",
+      "sha256": "934870a07b00e4de4f81d7db1f3aa6d9d6d4013d1e7597dafc8aebc56b319a65"
+    },
+    {
+      "path": "cpp/Milvus/Milvus-CloudImportRequest.md",
+      "sha256": "6e1981fa7443bcab68f97c466cb8bea066c048d7c74e36660b2d536571c059e4"
+    },
+    {
+      "path": "cpp/Milvus/Milvus-CloudListImportJobsRequest.md",
+      "sha256": "1e5c3e04c3f6de83c405f6d952070cc8e6d0c6104b7ca518cebca9adf0fdfd12"
+    },
+    {
+      "path": "cpp/Milvus/Milvus-VolumeImportRequest.md",
+      "sha256": "42f45dc4fe6df0d10e72e27b2b19d287815c3ae6ac8001a45d517f2d4a68977b"
     },
     {
       "path": "cpp/Partitions/Partitions-CreatePartition.md",

@@ -1090,5 +1090,48 @@ module.exports = [
         ]
       }
     ]
+  },
+  {
+    "type": "category",
+    "label": "Milvus",
+    "key": "category:api/cpp/cpp/milvus",
+    "items": [
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest",
+        "label": "CloudDescribeImportRequest",
+        "key": "doc:api/cpp/cpp/Milvus/milvus-clouddescribeimportrequest",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Milvus/Milvus-CloudImportRequest",
+        "label": "CloudImportRequest",
+        "key": "doc:api/cpp/cpp/Milvus/milvus-cloudimportrequest",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest",
+        "label": "CloudListImportJobsRequest",
+        "key": "doc:api/cpp/cpp/Milvus/milvus-cloudlistimportjobsrequest",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Milvus/Milvus-VolumeImportRequest",
+        "label": "VolumeImportRequest",
+        "key": "doc:api/cpp/cpp/Milvus/milvus-volumeimportrequest",
+        "customProps": {
+          "channel": "next"
+        }
+      }
+    ]
   }
 ]
