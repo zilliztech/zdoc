@@ -4260,6 +4260,26 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-ReleaseCollection.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
+    "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md": {
+      "sourceHash": "934870a07b00e4de4f81d7db1f3aa6d9d6d4013d1e7597dafc8aebc56b319a65",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md",
+      "translatedAt": "2026-12-16T11:44:17.161Z"
+    },
+    "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md": {
+      "sourceHash": "6e1981fa7443bcab68f97c466cb8bea066c048d7c74e36660b2d536571c059e4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md",
+      "translatedAt": "2026-12-16T11:44:17.161Z"
+    },
+    "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md": {
+      "sourceHash": "1e5c3e04c3f6de83c405f6d952070cc8e6d0c6104b7ca518cebca9adf0fdfd12",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md",
+      "translatedAt": "2026-12-16T11:44:17.161Z"
+    },
+    "content/en/reference/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md": {
+      "sourceHash": "42f45dc4fe6df0d10e72e27b2b19d287815c3ae6ac8001a45d517f2d4a68977b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md",
+      "translatedAt": "2026-12-16T11:44:17.161Z"
+    },
     "content/en/reference/api/cpp/cpp/Partitions/Partitions-CreatePartition.md": {
       "sourceHash": "4336d6fda30c2be67302f50e8bc04d8b289faefb8ae45e238abb6c47780e5358",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Partitions/Partitions-CreatePartition.md",
