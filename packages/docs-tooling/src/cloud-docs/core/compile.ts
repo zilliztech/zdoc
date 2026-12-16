@@ -1,4 +1,10 @@
-import { extractFirstH1, extractFirstParagraph, validateChannelTags, validateSourceShell } from '../../localized-docs/core/assemble.ts'
+import {
+  detectImportableComponents,
+  extractFirstH1,
+  extractFirstParagraph,
+  validateChannelTags,
+  validateSourceShell,
+} from '../../localized-docs/core/assemble.ts'
 import { scanUiTags } from '../../localized-docs/core/ui-tags.ts'
 import type { PreprocessDependencySummary } from '../../localized-docs/core/types.ts'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
@@ -7,8 +13,9 @@ import { mergeMarkdown } from '../../shared-docs/core/merge/index.ts'
 import type { MergeOrigin } from '../../shared-docs/core/merge/types.ts'
 import { checkProductNames } from '../../shared-docs/core/product-names/index.ts'
 import type { ProductNameRules, ProductNameSource } from '../../shared-docs/core/product-names/types.ts'
+import { componentImportLine, componentImports, componentOrder } from '../../shared-docs/core/site/components.ts'
 import { adaptPage, parseTabsRules } from '../../shared-docs/core/site/index.ts'
-import type { AdaptedPage, TabsRules } from '../../shared-docs/core/site/types.ts'
+import type { AdaptedPage, Component, TabsRules } from '../../shared-docs/core/site/types.ts'
 import { filterContent } from '../../shared-docs/core/transforms/filter.ts'
 import type { MappedLine } from '../../shared-docs/core/transforms/types.ts'
 import { parseCloudPageConfig, parseCloudProductNames, parseCloudVariables } from './config.ts'
@@ -157,6 +164,94 @@ function preserveExplicitHeadingAnchors(
   }
 
   return changed ? { ...adapted, markdown: updatedLines.join('\n') } : adapted
+}
+
+/**
+ * Reconcile importable JSX component imports missed by `shared-docs/core/site` `adaptPage`.
+ *
+ * `adaptPage()` uses `MarkdownIt({ html: false })`, which classifies `>=4`-space
+ * indented lines inside JSX/HTML containers (such as `<Grid><div>...</div></Grid>`)
+ * as CommonMark `code_block` tokens and excludes them from component-tag scanning.
+ * This helper scans the post-envelope body with `detectImportableComponents()`
+ * (MDX container-aware) and merges any missing imports in canonical `componentOrder`
+ * while preserving exact blank-line placement and `provenance.outputLines` alignment.
+ */
+export function reconcileMissingComponentImports(adapted: AdaptedPage): AdaptedPage {
+  const lines = adapted.markdown.split('\n')
+  const origins = adapted.provenance.outputLines
+
+  let cursor = 0
+  if (lines[0] === '---' && origins[0] === null) {
+    const end = lines.indexOf('---', 1)
+    if (end < 0 || origins[end] !== null) return adapted
+    cursor = end + 1
+    // `shared-docs` `frontMatter()` always appends a single blank separator line
+    // (`source: null`) after the closing `---`. Keep it with the front-matter prefix
+    // so reconstructed imports sit in the exact slot `adaptPage()` uses.
+    if (cursor < lines.length && lines[cursor] === '' && origins[cursor] === null) {
+      cursor += 1
+    }
+  }
+
+  const importStart = cursor
+  const existingEnvelopeComponents: Component[] = []
+  let importEnd = importStart
+  while (
+    importEnd < lines.length &&
+    origins[importEnd] === null &&
+    componentImportLine(lines[importEnd]) !== undefined
+  ) {
+    existingEnvelopeComponents.push(componentImportLine(lines[importEnd])!)
+    importEnd += 1
+  }
+
+  const hadImports = importEnd > importStart
+  let bodyStart = importEnd
+  if (hadImports && bodyStart < lines.length && lines[bodyStart] === '' && origins[bodyStart] === null) {
+    bodyStart += 1
+  }
+
+  const bodyText = lines.slice(bodyStart).join('\n')
+  const detected = detectImportableComponents(bodyText)
+  const mergedSet = new Set<Component>([...adapted.components, ...existingEnvelopeComponents, ...detected])
+  const reconciled = componentOrder.filter(component => mergedSet.has(component))
+
+  const matchesAdaptedComponents =
+    reconciled.length === adapted.components.length &&
+    reconciled.every((component, idx) => component === adapted.components[idx])
+  const matchesEnvelopeImports =
+    reconciled.length === existingEnvelopeComponents.length &&
+    reconciled.every((component, idx) => component === existingEnvelopeComponents[idx])
+
+  if (matchesAdaptedComponents && matchesEnvelopeImports) {
+    return adapted
+  }
+
+  const importLines = reconciled.map(
+    component => `import ${component} from '${componentImports[component]}';`,
+  )
+  const newLines = [
+    ...lines.slice(0, importStart),
+    ...importLines,
+    ...(importLines.length ? [''] : []),
+    ...lines.slice(bodyStart),
+  ]
+  const newOutputLines: (number | null)[] = [
+    ...origins.slice(0, importStart),
+    ...importLines.map(() => null),
+    ...(importLines.length ? [null] : []),
+    ...origins.slice(bodyStart),
+  ]
+
+  return {
+    ...adapted,
+    markdown: newLines.join('\n'),
+    components: reconciled,
+    provenance: {
+      inputLines: adapted.provenance.inputLines,
+      outputLines: newOutputLines,
+    },
+  }
 }
 
 /**
@@ -376,8 +471,9 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
       return undefined
     }
 
-    // Preserve explicit {#custom-id}, inject custom_edit_url, apply addLegacyCloudAnchors
-    const withCustomAnchors = preserveExplicitHeadingAnchors(adaptedRaw, explicitHeadingIds)
+    // Reconcile indented JSX component imports, preserve explicit {#custom-id}, inject custom_edit_url, apply addLegacyCloudAnchors
+    const withReconciledImports = reconcileMissingComponentImports(adaptedRaw)
+    const withCustomAnchors = preserveExplicitHeadingAnchors(withReconciledImports, explicitHeadingIds)
     const withEditUrl = injectCustomEditUrl(withCustomAnchors, customEditUrlForPage(pageId))
     const adapted = input.adapters.addLegacyCloudAnchors(withEditUrl)
 
@@ -481,7 +577,8 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
         const line = (ch === 'current' ? current : next!).adapted.provenance.outputLines[adaptedLine - 1]
         return line == null ? null : line + (ch === 'next' ? offset : 0)
       }
-      const virtualLines: (number | null)[] = []
+      const mergedLineCount = merged.markdown.split('\n').length
+      const virtualLines: (number | null)[] = Array.from({ length: mergedLineCount }, () => null)
       if (merged.unchanged) {
         for (let i = 0; i < merged.origins.length; i += 1) {
           virtualLines[i] = sourceLine('current', i + 1)
@@ -495,12 +592,14 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
         }
       }
 
+      const reconciledMerged = reconcileMissingComponentImports({
+        markdown: merged.markdown,
+        components: merged.components,
+        provenance: { inputLines, outputLines: virtualLines },
+      })
+
       const finalized = await input.adapters.mdxAdapter.toMdx(
-        {
-          markdown: merged.markdown,
-          components: merged.components,
-          provenance: { inputLines, outputLines: virtualLines },
-        },
+        reconciledMerged,
         location,
         { preserveFrontMatter: true },
       )

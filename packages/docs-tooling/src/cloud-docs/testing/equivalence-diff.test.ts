@@ -595,4 +595,241 @@ import Grid from '@site/src/components/Grid';
     expect(indentedAnchorDrift.ok).toBe(false)
     expect(indentedAnchorDrift.failures.some(f => f.axis === 'headings-and-anchors')).toBe(true)
   })
+
+  it('flags missing required JSX component imports (including indented <Admonition> inside <Grid><div>) on component-imports axis', async () => {
+    const devWithIndentedAdmonition = `---
+title: "May 2026 Release Notes | Cloud"
+slug: /release-notes-2605
+sidebar_label: "May, 2026"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "May 2026 highlights. | Cloud"
+type: origin
+token: ReleaseNotesToken2605
+sidebar_position: 9
+displayed_sidebar: releasesSidebar
+
+---
+
+import Admonition from '@theme/Admonition';
+import Grid from '@site/src/components/Grid';
+
+# May 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="14,85">
+
+    <div>
+
+        **2026-05-09**
+
+    </div>
+
+    <div>
+
+        ## Milvus 3.0 Public Preview\\{#milvus-3-0-public-preview}
+
+        <Admonition type="info" title="Notes">
+
+        Milvus 3.0 capabilities are supported on Lake-Search only.
+
+        </Admonition>
+
+    </div>
+
+</Grid>
+`
+    const imported = importSingleFeishuPage({
+      pageId: 'release-notes-2605',
+      docToken: 'ReleaseNotesToken2605',
+      migratedFromDevSha: 'f'.repeat(40),
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/release-notes/release-notes-2605',
+          rawMdx: devWithIndentedAdmonition,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+    expect('errors' in imported).toBe(false)
+    if ('errors' in imported) return
+
+    const compiled = await compileCloudPage({
+      pageId: 'release-notes-2605',
+      pageYamlText: imported.pageYamlText,
+      sourceMdText: imported.sourceMdText,
+      variablesJsonText: '{}',
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+    expect('errors' in compiled).toBe(false)
+    if ('errors' in compiled) return
+
+    const compiledMdx = compiled.outputs[0].mdx
+    expect(compiledMdx).toContain("import Admonition from '@theme/Admonition';")
+    expect(compiledMdx).toContain("import Grid from '@site/src/components/Grid';")
+
+    const okReport = compareMigrationEquivalence({
+      pageId: 'release-notes-2605',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2605',
+          devMdx: devWithIndentedAdmonition,
+          cloudMdx: compiledMdx,
+        },
+      ],
+    })
+    expect(okReport.ok, JSON.stringify(okReport.failures, null, 2)).toBe(true)
+
+    const missingImportReport = compareMigrationEquivalence({
+      pageId: 'release-notes-2605',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/release-notes/release-notes-2605',
+          devMdx: devWithIndentedAdmonition,
+          cloudMdx: compiledMdx.replace("import Admonition from '@theme/Admonition';\n", ''),
+        },
+      ],
+    })
+    expect(missingImportReport.ok).toBe(false)
+    expect(
+      missingImportReport.failures.some(
+        f => f.axis === 'component-imports' && f.message.includes('Admonition (@theme/Admonition)'),
+      ),
+    ).toBe(true)
+  })
+
+  it('ignores fake imports in nested fences, comments, and indented code blocks; rejects named/mismatched-quote imports; accepts valid ESM import variants', () => {
+    const makeMdx = (importBlock: string, bodySnippet: string, token = 'cloud-import-hardening') => `---
+title: "Import Hardening | Cloud"
+slug: /import-hardening
+sidebar_label: "Import Hardening"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "Tests ESM import parsing hardening. | Cloud"
+type: origin
+token: ${token}
+${token.startsWith('cloud-') ? 'custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-hardening/source.md"\n' : ''}displayed_sidebar: default
+
+---
+${importBlock ? `\n${importBlock}\n` : ''}
+# Import Hardening
+
+<Admonition type="info" title="Notes">
+
+Real admonition requiring a valid default import.
+
+</Admonition>
+
+${bodySnippet}
+`
+
+    // 1. Fake `import Admonition` inside nested 4-backtick fence, tilde fence, HTML comment,
+    // MDX comment, or 4-space indented code block MUST STILL fail component-imports AND MUST NOT
+    // strip or corrupt bodyWithoutImports (only component-imports fails, never body-prose/code-blocks).
+    const fakeImportSnippets = [
+      {
+        name: 'nested 4-backtick code fence',
+        snippet: '````markdown\n```mdx\nimport Admonition from \'@theme/Admonition\';\n```\n````',
+      },
+      {
+        name: 'tilde code fence',
+        snippet: "~~~mdx\nimport Admonition from '@theme/Admonition';\n~~~",
+      },
+      {
+        name: 'HTML comment',
+        snippet: "<!-- import Admonition from '@theme/Admonition'; -->",
+      },
+      {
+        name: 'MDX comment',
+        snippet: "{/* import Admonition from '@theme/Admonition'; */}",
+      },
+      {
+        name: '4-space indented code block',
+        snippet: "Indented code example:\n\n    import Admonition from '@theme/Admonition';",
+      },
+    ]
+
+    for (const { name, snippet } of fakeImportSnippets) {
+      const devMdx = makeMdx("import Admonition from '@theme/Admonition';", snippet, 'doxcnImportHardening1')
+      const cloudMissingRealImport = makeMdx('', snippet, 'cloud-import-hardening')
+      const report = compareMigrationEquivalence({
+        pageId: 'import-hardening',
+        expectedManuals: ['guides'],
+        manuals: [
+          {
+            manual: 'guides',
+            publishPath: 'tutorials/get-started/import-hardening',
+            devMdx,
+            cloudMdx: cloudMissingRealImport,
+          },
+        ],
+      })
+      expect(report.ok, `${name} should fail component-imports`).toBe(false)
+      expect(
+        report.failures.map(f => f.axis),
+        `${name} must fail ONLY on component-imports without corrupting body/code blocks`,
+      ).toEqual(['component-imports'])
+    }
+
+    // 2. Wrong binding (named import, type-only import) or mismatched quotes MUST fail component-imports.
+    const invalidImports = [
+      { name: 'named import', line: "import { Admonition } from '@theme/Admonition';" },
+      { name: 'type-only import', line: "import type Admonition from '@theme/Admonition';" },
+      { name: 'mismatched quotes', line: `import Admonition from '@theme/Admonition";` },
+    ]
+    const baseDevMdx = makeMdx("import Admonition from '@theme/Admonition';", 'Trailing paragraph.', 'doxcnImportHardening2')
+    for (const { name, line } of invalidImports) {
+      const report = compareMigrationEquivalence({
+        pageId: 'import-hardening',
+        expectedManuals: ['guides'],
+        manuals: [
+          {
+            manual: 'guides',
+            publishPath: 'tutorials/get-started/import-hardening',
+            devMdx: baseDevMdx,
+            cloudMdx: makeMdx(line, 'Trailing paragraph.', 'cloud-import-hardening'),
+          },
+        ],
+      })
+      expect(report.ok, `${name} must fail`).toBe(false)
+      expect(
+        report.failures.some(f => f.axis === 'component-imports'),
+        `${name} must trigger component-imports failure`,
+      ).toBe(true)
+    }
+
+    // 3. Valid double-quoted, no-semicolon, trailing-comment, and multi-line ESM imports MUST pass.
+    const validImportVariants = [
+      { name: 'double-quoted no semicolon', line: 'import Admonition from "@theme/Admonition"' },
+      { name: 'trailing line comment without semicolon', line: "import Admonition from '@theme/Admonition' // theme import" },
+      { name: 'semicolon + trailing block comment', line: "import Admonition from '@theme/Admonition'; /* theme import */" },
+      { name: 'multi-line import', line: "import Admonition\n  from '@theme/Admonition'" },
+    ]
+    for (const { name, line } of validImportVariants) {
+      const report = compareMigrationEquivalence({
+        pageId: 'import-hardening',
+        expectedManuals: ['guides'],
+        manuals: [
+          {
+            manual: 'guides',
+            publishPath: 'tutorials/get-started/import-hardening',
+            devMdx: baseDevMdx,
+            cloudMdx: makeMdx(line, 'Trailing paragraph.', 'cloud-import-hardening'),
+          },
+        ],
+      })
+      expect(report.ok, `${name} failed: ${JSON.stringify(report.failures, null, 2)}`).toBe(true)
+    }
+  })
 })

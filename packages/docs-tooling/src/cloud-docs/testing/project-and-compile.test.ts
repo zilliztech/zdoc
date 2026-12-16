@@ -5,9 +5,12 @@ import { createCloudCompileAdapters } from '../adapters/code-variant-filter.ts'
 import { DEFAULT_CLOUD_BETA_VALUES, readCloudGroup } from '../adapters/fs-reader.ts'
 import { createCloudPreprocessAdapter } from '../adapters/md2md.ts'
 import { buildZdocSiteIndex } from '../adapters/zdoc-site-index.ts'
-import { compileCloudPage } from '../core/compile.ts'
+import { compileCloudPage, DEFAULT_GUIDES_TABS_RULES_YAML, reconcileMissingComponentImports } from '../core/compile.ts'
+import { compareMigrationEquivalence } from '../core/equivalence-diff.ts'
 import { projectCurrentNext } from '../core/project-channel.ts'
 import { validateCloudPageReceipt } from '../core/receipt.ts'
+import { cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
+import { adaptPage, parseTabsRules } from '../../shared-docs/core/site/index.ts'
 
 const fixturesRoot = fileURLToPath(new URL('./fixtures', import.meta.url))
 
@@ -507,5 +510,509 @@ Third enhancements block.
     expect(mdx).toMatch(/## Enhancements\\?\{#enhancements-2\}\n/)
     expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements\}\n/)
     expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements-1-1\}\n/)
+  })
+
+  it('reconciles 8-space indented <Admonition> inside <Grid><div> with canonical componentOrder, exact blank lines, and exact provenance', async () => {
+    const tabsParsed = parseTabsRules(DEFAULT_GUIDES_TABS_RULES_YAML, { file: 'cloud-sdk-tabs.yaml' })
+    expect('errors' in tabsParsed).toBe(false)
+    if ('errors' in tabsParsed) return
+
+    const bodyMd = `# May 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="14,85">
+
+    <div>
+
+        **2026-05-09**
+
+    </div>
+
+    <div>
+
+        ## Milvus 3.0 Public Preview
+
+        <Admonition type="info" title="Notes">
+
+        In this release, Milvus 3.0 capabilities are supported on Lake-Search only.
+
+        </Admonition>
+
+    </div>
+
+</Grid>
+`
+    const adaptedRaw = adaptPage({
+      markdown: bodyMd,
+      pageId: 'release-notes-2605',
+      manual: 'guides',
+      presentation: { titleSuffix: 'Cloud', slugPrefix: '', displayedSidebar: 'releasesSidebar' },
+      metadata: { title: 'May 2026 Release Notes', description: 'Highlights', token: 'cloud-release-notes-2605' },
+      tabsRules: tabsParsed.rules,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      headingAnchor: text => cloudAnchor(headingText(text)),
+      context: { file: 'release-notes-2605/source.md', page: 'release-notes-2605' },
+    })
+    expect('errors' in adaptedRaw).toBe(false)
+    if ('errors' in adaptedRaw) return
+
+    // Confirm the root cause: shared-docs adaptPage only sees top-level <Grid> and misses indented <Admonition>.
+    expect(adaptedRaw.components).toEqual(['Grid'])
+
+    const reconciled = reconcileMissingComponentImports(adaptedRaw)
+    expect(reconciled.components).toEqual(['Admonition', 'Grid'])
+
+    const reconciledLines = reconciled.markdown.split('\n')
+    expect(reconciled.provenance.outputLines).toHaveLength(reconciledLines.length)
+    expect(reconciled.provenance.inputLines).toEqual(adaptedRaw.provenance.inputLines)
+
+    const fmEnd = reconciledLines.indexOf('---', 1)
+    expect(reconciledLines.slice(fmEnd, fmEnd + 6)).toEqual([
+      '---',
+      '',
+      "import Admonition from '@theme/Admonition';",
+      "import Grid from '@site/src/components/Grid';",
+      '',
+      '# May 2026 Release Notes',
+    ])
+    expect(reconciled.provenance.outputLines.slice(fmEnd, fmEnd + 6)).toEqual([
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+    ])
+
+    // Every body line retains its exact original provenance mapping.
+    const rawBodyStart = adaptedRaw.markdown.split('\n').indexOf('# May 2026 Release Notes')
+    const recBodyStart = reconciledLines.indexOf('# May 2026 Release Notes')
+    expect(reconciledLines.slice(recBodyStart)).toEqual(adaptedRaw.markdown.split('\n').slice(rawBodyStart))
+    expect(reconciled.provenance.outputLines.slice(recBodyStart)).toEqual(
+      adaptedRaw.provenance.outputLines.slice(rawBodyStart),
+    )
+
+    // Calling reconcileMissingComponentImports again (or when adaptPage already has all components) is a no-op.
+    expect(reconcileMissingComponentImports(reconciled)).toBe(reconciled)
+
+    // End-to-end compileCloudPage emits both imports in canonical order and passes MDX validation.
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const compiled = await compileCloudPage({
+      pageId: 'release-notes-2605',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2605
+metadata:
+  displayed_sidebar: releasesSidebar
+`,
+      sourceMdText: `---\ntitle: "May 2026 Release Notes"\ndescription: "Highlights"\n---\n\n${bodyMd}`,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdxLines = compiled.outputs[0].mdx.split('\n')
+    const mdxFmEnd = mdxLines.indexOf('---', 1)
+    expect(mdxLines.slice(mdxFmEnd, mdxFmEnd + 6)).toEqual([
+      '---',
+      '',
+      "import Admonition from '@theme/Admonition';",
+      "import Grid from '@site/src/components/Grid';",
+      '',
+      '# May 2026 Release Notes',
+    ])
+  })
+
+  it('reconciles indented components cleanly when adaptPage initially detected 0 components', async () => {
+    const tabsParsed = parseTabsRules(DEFAULT_GUIDES_TABS_RULES_YAML, { file: 'cloud-sdk-tabs.yaml' })
+    expect('errors' in tabsParsed).toBe(false)
+    if ('errors' in tabsParsed) return
+
+    const bodyMd = `# Details With Indented Admonition
+
+<details>
+<summary>More details</summary>
+
+    <Admonition type="info" title="Notes">
+
+    Indented inside a lowercase HTML flow container.
+
+    </Admonition>
+
+</details>
+`
+    const adaptedRaw = adaptPage({
+      markdown: bodyMd,
+      pageId: 'indented-zero-initial',
+      manual: 'guides',
+      presentation: { titleSuffix: 'Cloud', slugPrefix: '', displayedSidebar: 'default' },
+      metadata: { title: 'Details With Indented Admonition', description: 'Test', token: 'cloud-indented-zero-initial' },
+      tabsRules: tabsParsed.rules,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      headingAnchor: text => cloudAnchor(headingText(text)),
+      context: { file: 'indented-zero-initial/source.md', page: 'indented-zero-initial' },
+    })
+    expect('errors' in adaptedRaw).toBe(false)
+    if ('errors' in adaptedRaw) return
+
+    // adaptPage detected 0 components because <details> is lowercase HTML and <Admonition> is 4-space indented.
+    expect(adaptedRaw.components).toEqual([])
+
+    const reconciled = reconcileMissingComponentImports(adaptedRaw)
+    expect(reconciled.components).toEqual(['Admonition'])
+
+    const lines = reconciled.markdown.split('\n')
+    expect(reconciled.provenance.outputLines).toHaveLength(lines.length)
+
+    const fmEnd = lines.indexOf('---', 1)
+    expect(lines.slice(fmEnd, fmEnd + 5)).toEqual([
+      '---',
+      '',
+      "import Admonition from '@theme/Admonition';",
+      '',
+      '# Details With Indented Admonition',
+    ])
+    expect(reconciled.provenance.outputLines.slice(fmEnd, fmEnd + 5)).toEqual([
+      null,
+      null,
+      null,
+      null,
+      1,
+    ])
+
+    // Every body line matches original provenance exactly.
+    const rawBodyStart = adaptedRaw.markdown.split('\n').indexOf('# Details With Indented Admonition')
+    const recBodyStart = lines.indexOf('# Details With Indented Admonition')
+    expect(lines.slice(recBodyStart)).toEqual(adaptedRaw.markdown.split('\n').slice(rawBodyStart))
+    expect(reconciled.provenance.outputLines.slice(recBodyStart)).toEqual(
+      adaptedRaw.provenance.outputLines.slice(rawBodyStart),
+    )
+  })
+
+  it('does not emit spurious imports for component tags inside fences, inline backticks, comments, or top-level indented code blocks', async () => {
+    const tabsParsed = parseTabsRules(DEFAULT_GUIDES_TABS_RULES_YAML, { file: 'cloud-sdk-tabs.yaml' })
+    expect('errors' in tabsParsed).toBe(false)
+    if ('errors' in tabsParsed) return
+
+    // Direct unit check on adaptPage + reconcileMissingComponentImports including HTML comments
+    const htmlCommentBody = `# HTML Comment Check
+
+<!-- <Admonition type="info">commented out</Admonition> <Procedures>1. step</Procedures> -->
+
+    <Admonition type="warning">Genuine top-level 4-space indented code block outside JSX</Admonition>
+`
+    const adaptedHtmlComment = adaptPage({
+      markdown: htmlCommentBody,
+      pageId: 'html-comment-check',
+      manual: 'guides',
+      presentation: { titleSuffix: 'Cloud', slugPrefix: '', displayedSidebar: 'default' },
+      metadata: { title: 'HTML Comment Check', description: 'Test', token: 'cloud-html-comment-check' },
+      tabsRules: tabsParsed.rules,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      headingAnchor: text => cloudAnchor(headingText(text)),
+      context: { file: 'html-comment-check/source.md', page: 'html-comment-check' },
+    })
+    expect('errors' in adaptedHtmlComment).toBe(false)
+    if ('errors' in adaptedHtmlComment) return
+    expect(adaptedHtmlComment.components).toEqual([])
+    const reconciledHtmlComment = reconcileMissingComponentImports(adaptedHtmlComment)
+    expect(reconciledHtmlComment).toBe(adaptedHtmlComment)
+    expect(reconciledHtmlComment.components).toEqual([])
+
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const sourceMd = `---
+title: "No Spurious Component Imports"
+description: "Component tag mentions in code and comments stay unimported."
+---
+
+# No Spurious Component Imports
+
+Inline mentions like \`<Admonition type="info">Hi</Admonition>\` and \`<Supademo />\` must not be imported.
+
+\`\`\`mdx
+<Admonition type="info">Top-level fenced code</Admonition>
+<Tabs><TabItem value="a">A</TabItem></Tabs>
+\`\`\`
+
+    <Admonition type="warning">Genuine top-level 4-space indented code block outside JSX</Admonition>
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-01**
+
+    </div>
+
+    <div>
+
+        Mention \`<Admonition>\` inline inside grid.
+
+        {/* <DocCardList /> <Admonition type="info">Indented MDX comment</Admonition> */}
+
+        \`\`\`mdx
+        <Admonition type="info">Indented fenced code inside Grid</Admonition>
+        <Supademo id="demo" />
+        \`\`\`
+
+        ~~~mdx
+        <DocCardList />
+        <Tabs><TabItem value="b">B</TabItem></Tabs>
+        ~~~
+
+    </div>
+
+</Grid>
+`
+    const compiled = await compileCloudPage({
+      pageId: 'no-spurious-imports',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/no-spurious-imports
+`,
+      sourceMdText: sourceMd,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdx = compiled.outputs[0].mdx
+    expect(mdx).toContain("import Grid from '@site/src/components/Grid';")
+    expect(mdx).not.toContain("import Admonition from '@theme/Admonition';")
+    expect(mdx).not.toContain("import Tabs from '@theme/Tabs';")
+    expect(mdx).not.toContain("import TabItem from '@theme/TabItem';")
+    expect(mdx).not.toContain("import Supademo from '@site/src/components/Supademo';")
+    expect(mdx).not.toContain("import Procedures from '@site/src/components/Procedures';")
+    expect(mdx).not.toContain("import DocCardList from '@theme/DocCardList';")
+  })
+
+  it('preserves reconciled indented component imports across dual-channel <NextChannel> merge', async () => {
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const compiled = await compileCloudPage({
+      pageId: 'dual-channel-indented-admonition',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/dual-channel-indented-admonition
+`,
+      sourceMdText: `---
+title: "Dual Channel Indented Admonition"
+description: "Indented Admonition in next channel only."
+---
+
+# Dual Channel Indented Admonition
+
+<NextChannel action="exclude">
+
+Legacy release overview without grid or admonition.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-15**
+
+    </div>
+
+    <div>
+
+        ## Preview Highlights
+
+        <Admonition type="info" title="Notes">
+
+        Next-channel indented note inside Grid.
+
+        </Admonition>
+
+    </div>
+
+</Grid>
+
+</NextChannel>
+`,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdx = compiled.outputs[0].mdx
+    expect(compiled.hasChannelDiff).toBe(true)
+    expect(mdx).toContain("import Admonition from '@theme/Admonition';\nimport Grid from '@site/src/components/Grid';\n")
+  })
+
+  it('reconciles 4-space indented <Admonition> wrapped directly inside <NextChannel action="include"> without a column-0 JSX parent and passes equivalence-diff', async () => {
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const compiled = await compileCloudPage({
+      pageId: 'next-channel-direct-indented-admonition',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/next-channel-direct-indented-admonition
+`,
+      sourceMdText: `---
+title: "Direct NextChannel Indented Admonition"
+description: "Indented Admonition wrapped directly inside NextChannel."
+---
+
+# Direct NextChannel Indented Admonition
+
+Overview text.
+
+<NextChannel action="include">
+
+    <Admonition type="info" title="Notes">
+
+    Indented directly inside NextChannel without an outer Grid.
+
+    </Admonition>
+
+</NextChannel>
+`,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdx = compiled.outputs[0].mdx
+    expect(compiled.hasChannelDiff).toBe(true)
+    const mdxLines = mdx.split('\n')
+    const fmEnd = mdxLines.indexOf('---', 1)
+    expect(mdxLines.slice(fmEnd, fmEnd + 5)).toEqual([
+      '---',
+      '',
+      "import Admonition from '@theme/Admonition';",
+      '',
+      '# Direct NextChannel Indented Admonition',
+    ])
+
+    const devMdx = `---
+title: "Direct NextChannel Indented Admonition | Cloud"
+slug: /next-channel-direct-indented-admonition
+sidebar_label: "Direct NextChannel Indented Admonition"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "Indented Admonition wrapped directly inside NextChannel. | Cloud"
+type: origin
+token: doxcnDirectNextChannel123
+displayed_sidebar: default
+
+---
+
+import Admonition from '@theme/Admonition';
+
+# Direct NextChannel Indented Admonition
+
+Overview text.
+
+<NextChannel action="include">
+
+    <Admonition type="info" title="Notes">
+
+    Indented directly inside NextChannel without an outer Grid.
+
+    </Admonition>
+
+</NextChannel>
+`
+    const eq = compareMigrationEquivalence({
+      pageId: 'next-channel-direct-indented-admonition',
+      expectedManuals: ['guides'],
+      manuals: [
+        {
+          manual: 'guides',
+          publishPath: 'tutorials/get-started/next-channel-direct-indented-admonition',
+          devMdx,
+          cloudMdx: mdx,
+        },
+      ],
+    })
+    expect(eq.ok, JSON.stringify(eq.failures, null, 2)).toBe(true)
+  })
+
+  it('does not misparse a leading thematic break --- as front matter in a frontmatter-less AdaptedPage', () => {
+    const bodyLines = [
+      '---',
+      '',
+      '<details>',
+      '<summary>Note</summary>',
+      '',
+      '    <Admonition type="info" title="Notes">',
+      '    Inside details after a leading thematic break.',
+      '    </Admonition>',
+      '',
+      '</details>',
+      '',
+      '---',
+    ]
+    const adaptedWithoutFrontMatter = {
+      markdown: bodyLines.join('\n'),
+      components: [],
+      provenance: {
+        inputLines: bodyLines,
+        outputLines: bodyLines.map((_, idx) => idx + 1),
+      },
+    }
+
+    const reconciled = reconcileMissingComponentImports(adaptedWithoutFrontMatter)
+    expect(reconciled.components).toEqual(['Admonition'])
+    const outLines = reconciled.markdown.split('\n')
+    expect(outLines.slice(0, 3)).toEqual([
+      "import Admonition from '@theme/Admonition';",
+      '',
+      '---',
+    ])
+    expect(outLines.slice(2)).toEqual(bodyLines)
+    expect(reconciled.provenance.outputLines).toEqual([
+      null,
+      null,
+      ...bodyLines.map((_, idx) => idx + 1),
+    ])
   })
 })
