@@ -236,6 +236,10 @@ function terraform(sourceDir: string): ManualSource {
   return {sourceType: 'terraform', lifecycle: 'active', sourceDir};
 }
 
+function cloudSdk(sourceDir: string): ManualSource {
+  return {sourceType: 'cloud-sdk', lifecycle: 'active', sourceDir};
+}
+
 /** Shared-docs group source (design 10): the English producer is the whole-manual
  * generation pipeline; the upstream repository and tracking branch live in the
  * group's source.yaml, not in the registry. */
@@ -319,6 +323,39 @@ const definitions = [
     },
   },
   {
+    id: 'cloud-sdk',
+    kind: 'reference',
+    // Greenfield generated reference for the zilliz-sdk Python package
+    // (design 13 §5 + design 15), pinned to release tags `zilliz-sdk-v*`
+    // (CD1). English-only at P0: `localizedSites: []` keeps the lane out of
+    // translation units until the P3 zh flip. ja-JP stays deferred (D8).
+    sources: {
+      canonical: cloudSdk('packages/docs-tooling/src/reference/cloud-sdk/meta'),
+    },
+    sourceOrder: ['canonical'],
+    publications: {
+      en: publication('en', 'canonical', 'reference/cloud-sdk', 'reference', 'cloud-sdk', 'zilliz'),
+    },
+    presentation: {
+      referenceKind: 'cloud-sdk',
+      sidebar: 'cloud-sdk',
+      sidebarKey: 'cloudSdkSidebar',
+      label: {en: 'Zilliz SDK (Python)', 'zh-CN': 'Zilliz SDK (Python)'},
+      icon: 'code',
+      href: '/reference/cloud-sdk',
+      prefix: '/reference/cloud-sdk',
+      groupOrder: 10,
+      navOrder: {en: 1, 'zh-CN': 1},
+      documentIdPrefix: 'cloud-sdk',
+      landingPage: 'cloud-sdk/index.md',
+      minimumProseCharacters: 200,
+      minimumHeadingCount: 3,
+      requireSourceDifference: false,
+      specGenerated: true,
+      localizedSites: [],
+    },
+  },
+  {
     id: 'cpp',
     kind: 'reference',
     // Migrated from the Lark Drive v2.6/v3.0 manuals to a whole-manual shared-docs
@@ -342,7 +379,7 @@ const definitions = [
       href: '/reference/cpp',
       prefix: '/reference/cpp',
       groupOrder: 6,
-      navOrder: {en: 5, 'zh-CN': 5},
+      navOrder: {en: 6, 'zh-CN': 6},
       documentIdPrefix: 'api/cpp/cpp',
       landingPage: 'api/cpp/cpp/cpp.md',
       minimumProseCharacters: 300,
@@ -377,7 +414,7 @@ const definitions = [
       href: '/reference/go',
       prefix: '/reference/go',
       groupOrder: 4,
-      navOrder: {en: 4, 'zh-CN': 4},
+      navOrder: {en: 5, 'zh-CN': 5},
       documentIdPrefix: 'api/go/go',
       landingPage: 'api/go/go/go.md',
       minimumProseCharacters: 250,
@@ -436,7 +473,7 @@ const definitions = [
       href: '/reference/java',
       prefix: '/reference/java',
       groupOrder: 2,
-      navOrder: {en: 2, 'zh-CN': 2},
+      navOrder: {en: 3, 'zh-CN': 3},
       documentIdPrefix: 'api/java/java',
       landingPage: 'api/java/java/java.md',
       minimumProseCharacters: 300,
@@ -470,7 +507,7 @@ const definitions = [
       href: '/reference/nodejs',
       prefix: '/reference/nodejs',
       groupOrder: 3,
-      navOrder: {en: 3, 'zh-CN': 3},
+      navOrder: {en: 4, 'zh-CN': 4},
       documentIdPrefix: 'api/nodejs/nodejs',
       landingPage: 'api/nodejs/nodejs/nodejs.md',
       minimumProseCharacters: 300,
@@ -513,7 +550,7 @@ const definitions = [
       href: '/reference/python',
       prefix: '/reference/python',
       groupOrder: 1,
-      navOrder: {en: 1, 'zh-CN': 1},
+      navOrder: {en: 2, 'zh-CN': 2},
       documentIdPrefix: 'api/python/python',
       landingPage: 'api/python/python/python.md',
       minimumProseCharacters: 300,
@@ -547,7 +584,7 @@ const definitions = [
       href: '/reference/restful',
       prefix: '/reference/restful',
       groupOrder: 8,
-      navOrder: {en: 7, 'zh-CN': 7},
+      navOrder: {en: 8, 'zh-CN': 8},
       documentIdPrefix: 'api/restful/restful',
       landingPage: 'api/restful/restful/restful.md',
       minimumProseCharacters: 500,
@@ -582,7 +619,7 @@ const definitions = [
       href: '/reference/rust',
       prefix: '/reference/rust',
       groupOrder: 7,
-      navOrder: {en: 6, 'zh-CN': 6},
+      navOrder: {en: 7, 'zh-CN': 7},
       documentIdPrefix: 'api/rust/rust',
       landingPage: 'api/rust/rust/rust.md',
       minimumProseCharacters: 300,

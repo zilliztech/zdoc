@@ -14,6 +14,7 @@ const {
   RECONCILE_DERIVED_PATHS,
   REST_DERIVED_PATHS,
   TERRAFORM_DERIVED_PATHS,
+  CLOUD_SDK_DERIVED_PATHS,
   regenerateSyncCandidate,
 } = require('./regenerate-sync-candidate');
 
@@ -152,7 +153,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
   const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run});
 
   const lines = commandLines(runner.calls);
-  assert.deepEqual(lines.slice(0, 18), [
+  assert.deepEqual(lines.slice(0, 21), [
     'pnpm docs-tooling publish-group --site en --group rest --stage fetch',
     'pnpm docs-tooling publish-group --site en --group rest --stage validate',
     'pnpm docs-tooling publish-group --site en --group rest --stage publish',
@@ -171,11 +172,15 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     'pnpm docs-tooling publish-group --site zh-CN --group terraform --stage fetch',
     'pnpm docs-tooling publish-group --site zh-CN --group terraform --stage validate',
     'pnpm docs-tooling publish-group --site zh-CN --group terraform --stage publish',
+    // cloud-sdk is en-only at P0 (`localizedSites: []`).
+    'pnpm docs-tooling publish-group --site en --group cloud-sdk --stage fetch',
+    'pnpm docs-tooling publish-group --site en --group cloud-sdk --stage validate',
+    'pnpm docs-tooling publish-group --site en --group cloud-sdk --stage publish',
   ]);
-  assert.equal(lines[18], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
-  assert.deepEqual(lines.slice(19), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
-  for (const call of runner.calls.slice(0, 18)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
-  for (const call of runner.calls.slice(18)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
+  assert.equal(lines[21], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
+  assert.deepEqual(lines.slice(22), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
+  for (const call of runner.calls.slice(0, 21)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
+  for (const call of runner.calls.slice(21)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
 
   assert.equal(result.mergeSha, merge);
   assert.notEqual(result.restCandidateSha, merge);
@@ -267,7 +272,7 @@ test('requires the contract to declare every supported candidate-derived path an
 });
 
 test('phase path sets partition the contract exactly', () => {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   assert.deepEqual(phases, [...contract.candidateDerivedPaths].sort());
   assert.equal(new Set(phases).size, phases.length);
 });

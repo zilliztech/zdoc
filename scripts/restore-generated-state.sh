@@ -109,6 +109,7 @@ paths=(
   "generated/en/sidebars/rust.sidebar.js"
   "generated/en/sidebars/restful.sidebar.js"
   "generated/en/sidebars/terraform.sidebar.js"
+  "generated/en/sidebars/cloud-sdk.sidebar.js"
   "generated/en/manifests/reference.json"
   "generated/en/manifests/lark-revisions"
   "generated/en/manifests/cli-derivation.json"

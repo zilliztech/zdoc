@@ -1,0 +1,1833 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "volumes",
+  "file": "services/volumes.md",
+  "slug": "/cloud-sdk/services/volumes",
+  "title": "volumes",
+  "order": 25,
+  "plane": "data",
+  "clientClass": "VolumesClient",
+  "summary": "Unified Volume client combining Z02 control-plane operations and Z06 data-plane read/upload.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "volumes",
+      "clientClass": "VolumesClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "list_volumes",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "List Volumes (GET /v2/volumes).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/volumes"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "GET",
+            "path": "/v2/volumes"
+          },
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "volumes",
+            "count_field": "count"
+          },
+          "iterVariant": "iter_volumes",
+          "returns": "Any"
+        },
+        {
+          "name": "iter_volumes",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Iterate all items from list_volumes across pages.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "max_pages",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 1000
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Iterator[dict[str, Any]]"
+        },
+        {
+          "name": "apply_volume",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Apply for Volume Upload Credentials (POST /v2/volumes/apply).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/volumes/apply"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/volumes/apply"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "create_volume",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Create Volume (POST /v2/volumes/create).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/volumes/create"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/volumes/create"
+          },
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "storage_integration_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "presign_volume_read",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Presign a Volume File for Download (POST /v2/volumes/presignRead).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/volumes/presignRead"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/volumes/presignRead"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "relative_path",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "delete_volume",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Delete Volume (DELETE /v2/volumes/{VOLUME_NAME}).",
+          "http": {
+            "plane": "global",
+            "method": "DELETE",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "DELETE",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe_volume",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Describe Volume (GET /v2/volumes/{VOLUME_NAME}).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "GET",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "modify_volume",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Update Volume (PATCH /v2/volumes/{VOLUME_NAME}).",
+          "http": {
+            "plane": "global",
+            "method": "PATCH",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "PATCH",
+            "path": "/v2/volumes/{VOLUME_NAME}"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "org_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "delete_volume_files",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "Delete Volume Files (DELETE /v2/volumes/{VOLUME_NAME}/files).",
+          "http": {
+            "plane": "global",
+            "method": "DELETE",
+            "path": "/v2/volumes/{VOLUME_NAME}/files"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "DELETE",
+            "path": "/v2/volumes/{VOLUME_NAME}/files"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "dir",
+              "variadic": false,
+              "annotation": "bool",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list_volume_files",
+          "signatureClass": "GeneratedVolumesClient",
+          "generated": true,
+          "summary": "List Volume Files (GET /v2/volumes/{VOLUME_NAME}/files).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/volumes/{VOLUME_NAME}/files"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+            "method": "GET",
+            "path": "/v2/volumes/{VOLUME_NAME}/files"
+          },
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "continuation_token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "presign_read",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Request a presigned read URL for a Volume file or ``volume://`` URI and return a PresignedReadObject.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "relative_path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "PresignedReadObject"
+        },
+        {
+          "name": "get_read_url",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Request a presigned read URL string for an object in a volume.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "relative_path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "str"
+        },
+        {
+          "name": "apply_upload_credentials",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Request temporary object-storage upload credentials via POST /v2/volumes/apply.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "upload",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Upload a local file or directory into a managed volume with multipart and retry support.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "source",
+              "variadic": false,
+              "annotation": "str | os.PathLike[str]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "remote_path",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "exact_path",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "concurrency",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 5
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "part_size",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 0
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "policy",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": "skip-if-same-size"
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "max_retries",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 5
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "retry_interval",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 5
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_bytes",
+              "variadic": false,
+              "annotation": "Callable[[int], None] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": false,
+              "annotation": "UploadOptions | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "storage_endpoint_override",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "list_files",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "List one page of files and directories in a volume (accepts explicit args or ``volume://`` URI).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "continuation_token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": "iter_files",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "iter_files",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Iterate file and directory items across pages in a volume (optionally expanding directories recursively).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "recursive",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "max_pages",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 1000
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Iterator[dict[str, Any]]"
+        },
+        {
+          "name": "delete_files",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Synchronously delete a file or directory prefix inside a managed volume.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "dir",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "read_bytes",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Download and return the full bytes of a volume object.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "relative_path",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "bytes"
+        },
+        {
+          "name": "download",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Download a single volume file or recursive directory prefix to local disk.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "remote_path",
+              "variadic": false,
+              "annotation": "str | os.PathLike[str]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "dest",
+              "variadic": false,
+              "annotation": "str | os.PathLike[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "recursive",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "overwrite",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "chunk_size",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 65536
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Path | list[Path]"
+        },
+        {
+          "name": "arrow_fs",
+          "signatureClass": "VolumesClient",
+          "generated": false,
+          "summary": "Return a PyArrow FileSystem backed by this Volume (for Ray Data, PyArrow, and Parquet).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "prefix",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "expire_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

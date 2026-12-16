@@ -18,12 +18,13 @@ const applyOverrides = require('../../../../../config/applyOverrides')
 
 const sidebars: SidebarsConfig = {
   // SDK reference sidebars — generated from Feishu drive/wiki sources
+  cloudSdkSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/cloud-sdk.sidebar'), tryResolve('../../../../../sidebar-overrides/en/cloud-sdk.json')),
   pythonSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/python.sidebar'), tryResolve('../../../../../sidebar-overrides/en/python.json')),
   javaSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/java.sidebar'), tryResolve('../../../../../sidebar-overrides/en/java.json')),
   nodeSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/node.sidebar'), tryResolve('../../../../../sidebar-overrides/en/node.json')),
   goSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/go.sidebar'), tryResolve('../../../../../sidebar-overrides/en/go.json')),
-  cppSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/cpp.sidebar'), tryResolve('../../../../../sidebar-overrides/en/cpp.json')),
   cliSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/cli.sidebar'), tryResolve('../../../../../sidebar-overrides/en/cli.json')),
+  cppSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/cpp.sidebar'), tryResolve('../../../../../sidebar-overrides/en/cpp.json')),
   rustSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/rust.sidebar'), tryResolve('../../../../../sidebar-overrides/en/rust.json')),
   // REST API reference sidebar — generated from Apifox specifications
   restfulSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/restful.sidebar'), tryResolve('../../../../../sidebar-overrides/en/restful.json')),

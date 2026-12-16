@@ -1,0 +1,74 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const {
+  buildCloudSdkDerivationManifest,
+  fragmentHashes,
+  parseCloudSdkDerivationManifest,
+  validateCloudSdkDerivationManifest,
+  writeCloudSdkDerivationManifest,
+} = require('./cloudSdkDerivationManifest')
+
+const META_DIR = path.join(__dirname, 'meta')
+const TOOLING_SHA = 'a'.repeat(40)
+const GENERATED_AT = '2026-12-16T00:00:00.000Z'
+
+test('fragment hashes cover landing, services and i18n overlays only', () => {
+  const hashes = fragmentHashes(META_DIR)
+  const files = Object.keys(hashes)
+  assert.ok(files.includes('landing.json'))
+  assert.ok(files.includes('services/clusters.json'))
+  for (const file of files) {
+    assert.ok(
+      file === 'landing.json' ||
+      /^services\//.test(file) ||
+      /^i18n\//.test(file),
+      `unexpected derivation input: ${file}`,
+    )
+  }
+  // The pinned skeleton and lock are parity inputs, not page inputs.
+  assert.ok(!files.includes('upstream/cloud-sdk-upstream-skeleton.json'))
+  assert.ok(!files.includes('categories.json'))
+})
+
+test('build rejects invalid locale, tooling sha and timestamp', () => {
+  assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}), /CLOUD_SDK_DERIVATION_LOCALE_INVALID/)
+  assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: 'short', generatedAt: GENERATED_AT}), /CLOUD_SDK_DERIVATION_TOOLING_SHA_INVALID/)
+  assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: '2026-12-16'}), /CLOUD_SDK_DERIVATION_GENERATED_AT_INVALID/)
+})
+
+test('parse round-trips the written manifest', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-'))
+  const target = path.join(root, 'cloud-sdk-derivation.json')
+  writeCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, outputPath: target})
+  const parsed = parseCloudSdkDerivationManifest(JSON.parse(fs.readFileSync(target, 'utf8')), 'en')
+  assert.equal(parsed.toolingSha, TOOLING_SHA)
+  assert.equal(parsed.locale, 'en')
+  assert.deepEqual(Object.keys(parsed).sort(), ['fragmentHashes', 'generatedAt', 'locale', 'schemaVersion', 'toolingSha'])
+})
+
+test('parse rejects unknown keys, bad locale and empty hashes', () => {
+  assert.throws(() => parseCloudSdkDerivationManifest({schemaVersion: 1, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, fragmentHashes: {}, extra: 1}, 'en'), /CLOUD_SDK_DERIVATION_MANIFEST_KEYS_INVALID/)
+  assert.throws(() => parseCloudSdkDerivationManifest({schemaVersion: 2, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, fragmentHashes: {a: 'b'.repeat(64)}}, 'en'), /CLOUD_SDK_DERIVATION_SCHEMA_UNSUPPORTED/)
+  assert.throws(() => parseCloudSdkDerivationManifest({schemaVersion: 1, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, fragmentHashes: {}}, 'en'), /CLOUD_SDK_DERIVATION_FRAGMENT_HASHES_EMPTY/)
+})
+
+test('validate fails closed on fragment drift', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-'))
+  const target = path.join(root, 'cloud-sdk-derivation.json')
+  writeCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, outputPath: target})
+  assert.equal(validateCloudSdkDerivationManifest({fragmentRoot: META_DIR, manifestPath: target, locale: 'en'}).locale, 'en')
+  const drifted = path.join(root, 'meta-copy')
+  fs.cpSync(META_DIR, drifted, {recursive: true})
+  const fragmentPath = path.join(drifted, 'services/acl.json')
+  fs.writeFileSync(fragmentPath, `${fs.readFileSync(fragmentPath, 'utf8').replace('"order": 1,', '"order": 1, "drift": true,')}`)
+  assert.throws(
+    () => validateCloudSdkDerivationManifest({fragmentRoot: drifted, manifestPath: target, locale: 'en'}),
+    /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,
+  )
+})

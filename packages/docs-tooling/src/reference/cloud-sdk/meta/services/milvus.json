@@ -1,0 +1,3002 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus",
+  "file": "services/milvus.md",
+  "slug": "/cloud-sdk/services/milvus",
+  "title": "milvus",
+  "order": 21,
+  "plane": "data",
+  "clientClass": "MilvusDataClient",
+  "summary": "Entrypoint for Milvus REST data-plane operations and native pymilvus connections.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "milvus",
+      "clientClass": "MilvusDataClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "restore_snapshot",
+          "signatureClass": "MilvusDataClient",
+          "generated": false,
+          "summary": "Restore a collection snapshot and optionally wait until the restore job completes.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "source_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "target_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "endpoint",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "source_db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target_db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "poll_interval",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 2
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | None",
+              "default": {
+                "literal": 600
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_demand",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "allow_custom_endpoint",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "request_timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "restore_external_snapshot",
+          "signatureClass": "MilvusDataClient",
+          "generated": false,
+          "summary": "Restore an external snapshot (e.g. from ray-milvus) into a new collection and optionally wait.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "target_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_metadata_uri",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "endpoint",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "external_spec",
+              "variadic": false,
+              "annotation": "str | Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "poll_interval",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 2
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | None",
+              "default": {
+                "literal": 600
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_demand",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "allow_custom_endpoint",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "request_timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "rest",
+          "signatureClass": "MilvusDataClient",
+          "generated": false,
+          "summary": "Return a zero-pymilvus Milvus v2 REST client bound to a cluster, endpoint, or project Kite.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "endpoint",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "on_demand",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "allow_custom_endpoint",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "MilvusRestClient"
+        },
+        {
+          "name": "connect",
+          "signatureClass": "MilvusDataClient",
+          "generated": false,
+          "summary": "Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": ""
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_demand",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "kwargs",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "MilvusClient"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.collections",
+      "clientClass": "MilvusCollectionsClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Create a collection using quick mode (dimension/metric_type) or a full schema body.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "dimension",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "metric_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "id_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "auto_id",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "primary_field_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "vector_field_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "schema",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "index_params",
+              "variadic": false,
+              "annotation": "Sequence[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "params",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "List all collection names in the target database.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Describe a collection schema and metadata.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Drop a collection and all of its stored data.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "rename",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Rename a collection (optionally moving it into new_db_name).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "new_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "new_db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "load",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Load a collection into memory for vector search and query operations.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "release",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Release a loaded collection from query-node memory.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_load_state",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Return the current load state of a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_stats",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Return collection row-count and storage statistics.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "has",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Check whether a collection exists.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "flush",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Seal and persist buffered segments for a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "compact",
+          "signatureClass": "MilvusCollectionsClient",
+          "generated": false,
+          "summary": "Trigger manual compaction on a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.vectors",
+      "clientClass": "MilvusVectorsClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "insert",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Insert entities into a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "data",
+              "variadic": false,
+              "annotation": "Sequence[Mapping[str, Any]] | Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "upsert",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Upsert (insert or overwrite) entities in a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "data",
+              "variadic": false,
+              "annotation": "Sequence[Mapping[str, Any]] | Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "search",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Perform approximate nearest neighbor vector search.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "data",
+              "variadic": false,
+              "annotation": "Sequence[Any]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "anns_field",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "limit",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "filter",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "output_fields",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "search_params",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "hybrid_search",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Perform multi-vector hybrid search with reranking.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "search",
+              "variadic": false,
+              "annotation": "Sequence[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "rerank",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "limit",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "output_fields",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "query",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Query entities using a boolean scalar filter expression.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "filter",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "limit",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "output_fields",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Retrieve entities by primary key ID(s).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "id",
+              "variadic": false,
+              "annotation": "Sequence[int | str] | int | str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "output_fields",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "delete",
+          "signatureClass": "MilvusVectorsClient",
+          "generated": false,
+          "summary": "Delete entities matching a filter expression.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "filter",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.databases",
+      "clientClass": "MilvusDatabasesClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusDatabasesClient",
+          "generated": false,
+          "summary": "Create a new database.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "properties",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusDatabasesClient",
+          "generated": false,
+          "summary": "List all databases on the target endpoint.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusDatabasesClient",
+          "generated": false,
+          "summary": "Describe database properties and configuration.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusDatabasesClient",
+          "generated": false,
+          "summary": "Drop an empty database.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.indexes",
+      "clientClass": "MilvusIndexesClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusIndexesClient",
+          "generated": false,
+          "summary": "Create one or more indexes on a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "index_params",
+              "variadic": false,
+              "annotation": "Sequence[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusIndexesClient",
+          "generated": false,
+          "summary": "List all index names for a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusIndexesClient",
+          "generated": false,
+          "summary": "Describe index build progress and parameters.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "index_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusIndexesClient",
+          "generated": false,
+          "summary": "Drop an index from a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "index_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.partitions",
+      "clientClass": "MilvusPartitionsClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Create a partition in a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "List all partition names in a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Drop a partition from a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "has",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Check whether a partition exists in a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_stats",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Return statistics for a partition.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "load",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Load one or more partitions into memory.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "release",
+          "signatureClass": "MilvusPartitionsClient",
+          "generated": false,
+          "summary": "Release one or more partitions from memory.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "partition_names",
+              "variadic": false,
+              "annotation": "Sequence[str]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.users",
+      "clientClass": "MilvusUsersClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Create a new database user.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "password",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "List all database users.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Describe a database user and assigned roles.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Drop a database user.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "update_password",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Update a database user password.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "password",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "new_password",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "grant_role",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Grant a role to a database user.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "revoke_role",
+          "signatureClass": "MilvusUsersClient",
+          "generated": false,
+          "summary": "Revoke a role from a database user.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "user_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.roles",
+      "clientClass": "MilvusRolesClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "Create a new access-control role.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "List all access-control roles.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "Describe a role and its granted privileges.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "Drop an access-control role.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "grant_privilege",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "Grant a privilege or privilege group to a role.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "privilege",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "revoke_privilege",
+          "signatureClass": "MilvusRolesClient",
+          "generated": false,
+          "summary": "Revoke a privilege or privilege group from a role.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "privilege",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.aliases",
+      "clientClass": "MilvusAliasesClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusAliasesClient",
+          "generated": false,
+          "summary": "Create an alias pointing to a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "alias_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusAliasesClient",
+          "generated": false,
+          "summary": "List aliases in a database (optionally filtered by collection_name).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusAliasesClient",
+          "generated": false,
+          "summary": "Describe an alias target collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "alias_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "alter",
+          "signatureClass": "MilvusAliasesClient",
+          "generated": false,
+          "summary": "Reassign an existing alias to another collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "alias_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusAliasesClient",
+          "generated": false,
+          "summary": "Drop an alias.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "alias_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.external_collections",
+      "clientClass": "MilvusExternalCollectionsClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "refresh",
+          "signatureClass": "MilvusExternalCollectionsClient",
+          "generated": false,
+          "summary": "Trigger a refresh job for an external collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "external_source",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "external_spec",
+              "variadic": false,
+              "annotation": "str | Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusExternalCollectionsClient",
+          "generated": false,
+          "summary": "Describe the status of an external collection refresh job.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "job_id",
+              "variadic": false,
+              "annotation": "int",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusExternalCollectionsClient",
+          "generated": false,
+          "summary": "List external collection refresh jobs.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "milvus.snapshots",
+      "clientClass": "MilvusSnapshotsClient",
+      "generated": false,
+      "plane": "data",
+      "methods": [
+        {
+          "name": "create",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Create a point-in-time snapshot of a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "compaction_protection_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Describe a collection snapshot.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "List snapshots for a collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "drop",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Drop a collection snapshot.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "restore",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Start restoring a snapshot into a target collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "source_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "target_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "source_db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target_db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "restore_external",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Start restoring an external snapshot (e.g. written by ray-milvus) into a new target collection.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "target_collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_metadata_uri",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "external_spec",
+              "variadic": false,
+              "annotation": "str | Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_restore_job",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "Describe the state of a snapshot restore job.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "job_id",
+              "variadic": false,
+              "annotation": "int | str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list_restore_jobs",
+          "signatureClass": "MilvusSnapshotsClient",
+          "generated": false,
+          "summary": "List snapshot restore jobs in a database (optionally filtered by collection_name).",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": true,
+              "annotation": null,
+              "default": null,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

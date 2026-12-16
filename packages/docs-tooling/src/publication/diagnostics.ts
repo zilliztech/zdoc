@@ -25,7 +25,7 @@ const NullableString = z.string().nullable();
 
 const SourceIdentityEntrySchema = z.object({
   key: z.string().min(1),
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'cloud-sdk', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']),
   root: NullableString,
   base: NullableString,

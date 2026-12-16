@@ -102,6 +102,15 @@ const {generateReference: generateTerraformReference} = requireFromCli('./refere
 const {validateTerraformDerivationManifest} = requireFromCli('./reference/terraform/terraformDerivationManifest.js') as {
   validateTerraformDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
+const {generateReference: generateCloudSdkReference} = requireFromCli('./reference/cloud-sdk/cloudSdkGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; localeRoots: Record<string, string>;
+    sidebarLocales: string[]; toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateCloudSdkDerivationManifest} = requireFromCli('./reference/cloud-sdk/cloudSdkDerivationManifest.js') as {
+  validateCloudSdkDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
 const {injectOpenApiDownloads, resolveOpenApiDownloadTargets} = requireFromCli('./reference/rest/openapiDownloads.js') as {
   injectOpenApiDownloads: (content: string, lang: 'en-US' | 'zh-CN' | 'ja-JP') => string;
   resolveOpenApiDownloadTargets: (options: {
@@ -1720,6 +1729,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
       categoriesPath,
       locales: [isEnglish ? 'en' : 'zh-CN'],
       localeRoots: isEnglish ? {en: 'content/en/reference/terraform'} : {'zh-CN': 'content/zh-CN/reference/terraform'},
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
+  if (source.sourceType === 'cloud-sdk') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/cloud-sdk/meta/categories.json',
+      'cloud-sdk sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const isEnglish = context.request.site === 'en';
+    generateCloudSdkReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales: [isEnglish ? 'en' : 'zh-CN'],
+      localeRoots: isEnglish ? {en: 'content/en/reference/cloud-sdk'} : {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
       sidebarLocales: [context.request.site],
       toolingSha,
       generatedAt,

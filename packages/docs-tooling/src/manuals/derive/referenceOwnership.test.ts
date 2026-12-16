@@ -7,7 +7,7 @@ describe('reference ownership derivation', () => {
     // Pin the exact set: validation skips translation provenance for these manuals,
     // and cli.ts excludes them from landing derivation — a registry change that
     // adds or drops one must update this expectation deliberately.
-    expect([...specGeneratedReferenceManuals()].sort()).toEqual(['cli', 'rest', 'terraform']);
+    expect([...specGeneratedReferenceManuals()].sort()).toEqual(['cli', 'cloud-sdk', 'rest', 'terraform']);
   });
 
   it('maps published and retired reference paths to their owning manual', () => {

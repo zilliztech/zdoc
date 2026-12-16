@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "targets": [
     {
+      "manual": "cloud-sdk",
+      "sidebarKey": "cloudSdkSidebar",
+      "sidebar": "cloud-sdk",
+      "documentIdPrefix": "cloud-sdk",
+      "landingPage": "cloud-sdk/index.md",
+      "minimumProseCharacters": 200,
+      "minimumHeadingCount": 3,
+      "requireSourceDifference": false
+    },
+    {
       "manual": "python",
       "sidebarKey": "pythonSidebar",
       "sidebar": "python",
@@ -42,16 +52,6 @@
       "requireSourceDifference": true
     },
     {
-      "manual": "cpp",
-      "sidebarKey": "cppSidebar",
-      "sidebar": "cpp",
-      "documentIdPrefix": "api/cpp/cpp",
-      "landingPage": "api/cpp/cpp/cpp.md",
-      "minimumProseCharacters": 300,
-      "minimumHeadingCount": 2,
-      "requireSourceDifference": true
-    },
-    {
       "manual": "cli",
       "sidebarKey": "cliSidebar",
       "sidebar": "cli",
@@ -59,6 +59,16 @@
       "landingPage": "cli/cli/Overview.md",
       "minimumProseCharacters": 400,
       "minimumHeadingCount": 3,
+      "requireSourceDifference": true
+    },
+    {
+      "manual": "cpp",
+      "sidebarKey": "cppSidebar",
+      "sidebar": "cpp",
+      "documentIdPrefix": "api/cpp/cpp",
+      "landingPage": "api/cpp/cpp/cpp.md",
+      "minimumProseCharacters": 300,
+      "minimumHeadingCount": 2,
       "requireSourceDifference": true
     },
     {

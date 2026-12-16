@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {describe, expect, it} from 'vitest';
 
 import {validateReferenceNavigation} from './referenceNavigation';
+import {manualLocalizedSites} from '../manuals/registry';
 
 type Target = Readonly<{
   manual: string;
@@ -28,6 +29,11 @@ const navigationConfigPath = path.resolve(
   '../../../../config/reference-navigation.json',
 );
 const targets = (JSON.parse(readFileSync(navigationConfigPath, 'utf8')) as {targets: Target[]}).targets;
+
+// The zh-CN validation site only covers manuals with a zh publication
+// (`localizedSites`); an en-only manual's artifacts must not be failure-injected
+// on the zh site because the validator tolerates their absence.
+const zhTargets = targets.filter((target) => manualLocalizedSites(target.manual).includes('zh-CN'));
 
 function write(root: string, relativePath: string, contents: string): void {
   const absolutePath = path.join(root, relativePath);
@@ -95,11 +101,13 @@ function fixture(): string {
   writeJson(root, 'config/reference-retirements.json', {schemaVersion: 2, retirements: []});
   for (const target of targets) {
     const extraId = `${target.documentIdPrefix}/operation`;
-    for (const site of ['en', 'zh-CN'] as const) {
-      writeSidebar(root, site, target, sidebarFor(target, extraId));
-      write(root, `content/${site}/reference/${target.landingPage}`, strongLanding(site, target));
-      write(root, `content/${site}/reference/${extraId}.md`, `# ${site} operation\n\nUseful ${site} operation details.\n`);
-    }
+    writeSidebar(root, 'en', target, sidebarFor(target, extraId));
+    write(root, `content/en/reference/${target.landingPage}`, strongLanding('en', target));
+    write(root, `content/en/reference/${extraId}.md`, `# en operation\n\nUseful en operation details.\n`);
+    if (!zhTargets.includes(target)) continue;
+    writeSidebar(root, 'zh-CN', target, sidebarFor(target, extraId));
+    write(root, `content/zh-CN/reference/${target.landingPage}`, strongLanding('zh-CN', target));
+    write(root, `content/zh-CN/reference/${extraId}.md`, `# zh-CN operation\n\nUseful zh-CN operation details.\n`);
   }
   return root;
 }
@@ -128,7 +136,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a missing site-owned sidebar with complete error context', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     unlinkSync(path.join(root, `generated/zh-CN/sidebars/${target.sidebar}.sidebar.js`));
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
       .toThrow(targetError(target, /sidebar-file/, /documentId=\(none\)/));
@@ -136,7 +144,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a sidebar symlink instead of loading through it', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const sidebarPath = path.join(root, `generated/zh-CN/sidebars/${target.sidebar}.sidebar.js`);
     unlinkSync(sidebarPath);
     symlinkSync(path.join(root, `generated/en/sidebars/${target.sidebar}.sidebar.js`), sidebarPath);
@@ -146,7 +154,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects an empty sidebar', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     writeSidebar(root, 'zh-CN', target, []);
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
       .toThrow(targetError(target, /non-empty-sidebar/, /documentId=\(none\)/));
@@ -199,7 +207,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a Python sidebar containing a Java document ID', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const foreignId = 'api/java/java/foreign';
     writeSidebar(root, 'zh-CN', target, [documentId(target.landingPage), foreignId]);
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
@@ -208,7 +216,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a document ID that does not resolve to exactly one Markdown file', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const missingId = `${target.documentIdPrefix}/missing`;
     writeSidebar(root, 'zh-CN', target, [documentId(target.landingPage), missingId]);
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
@@ -217,7 +225,7 @@ describe('validateReferenceNavigation', () => {
 
   it('requires each configured landing document ID to appear in its sidebar', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const extraId = `${target.documentIdPrefix}/operation`;
     writeSidebar(root, 'zh-CN', target, [extraId]);
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
@@ -226,7 +234,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a placeholder landing made only of metadata, imports, JSX, and one sentence', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     write(root, `content/zh-CN/reference/${target.landingPage}`, [
       '---',
       `displayed_sidebar: ${target.sidebarKey}`,
@@ -264,7 +272,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects a Chinese landing page byte-identical to its English source', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const english = readFileSync(path.join(root, `content/en/reference/${target.landingPage}`));
     writeFileSync(path.join(root, `content/zh-CN/reference/${target.landingPage}`), english);
     expect(() => validateReferenceNavigation({repositoryRoot: root, site: 'zh-CN'}))
@@ -273,7 +281,7 @@ describe('validateReferenceNavigation', () => {
 
   it('rejects structural drift that is not explicitly retired', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     writeSidebar(root, 'zh-CN', target, [{
       type: 'category',
       label: '已翻译标签',
@@ -327,7 +335,7 @@ describe('validateReferenceNavigation', () => {
 
   it('allows structural differences only for explicit retirement paths', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const retiredId = `${target.documentIdPrefix}/operation`;
     writeSidebar(root, 'zh-CN', target, [{
       type: 'category',
@@ -349,7 +357,7 @@ describe('validateReferenceNavigation', () => {
 
   it('still resolves a retired document ID when it remains in the selected sidebar', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const retiredId = `${target.documentIdPrefix}/operation`;
     writeJson(root, 'config/reference-retirements.json', {
       schemaVersion: 2,
@@ -369,7 +377,7 @@ describe('validateReferenceNavigation', () => {
 
   it('resolves retired document IDs that remain only in the English comparison sidebar', () => {
     const root = fixture();
-    const target = targets[0];
+    const target = zhTargets[0];
     const retiredId = `${target.documentIdPrefix}/operation`;
     writeSidebar(root, 'zh-CN', target, [{
       type: 'category',
