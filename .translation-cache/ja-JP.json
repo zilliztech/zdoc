@@ -3226,49 +3226,49 @@
       "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md": {
-      "sourceHash": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643",
+      "sourceHash": "9000419b6eda7b8865510b3a22fb402c2391a1f14e3de8c3f95300af223a701a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md": {
-      "sourceHash": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2",
+      "sourceHash": "ed653ec21b7bd5348edc56e18a34b753b7391a5a27dd895435c41d9fe209308c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
-      "sourceHash": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb",
+      "sourceHash": "c480b48efaf17d5b103526b260a734b4d08e0ba78c95565c1efbbb26c300056b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "translatedAt": "2026-12-15T06:07:54.247Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "0dca2431309de2fc5f83501e4e54b1e2d9e09a630a36fcbb35323d28a9a79876",
+      "sourceHash": "17ef01d3a487ad921f9e90bb35f1a6622b334778091a732243721eca32bcf46b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
-      "sourceHash": "866078e1f675343130f18eb7e4a6cea3371577669aa9567597bf859ea3253d3e",
+      "sourceHash": "07096ca21466f66bdcf62532eea92ea8478cda20e5e28c5ecb5c62e344dee774",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880",
+      "sourceHash": "70a82121d38f6caba9264afa3d8562d5e33ba3e4e0a939a7947c96eb8b4e74c9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
-      "sourceHash": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",
+      "sourceHash": "28657fea49250a59f778c84316d6d3f580ebf2e91f8119eb2ebc56f0f94be634",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-platform-users.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md": {
-      "sourceHash": "22c4b5c6528f20e488f0dfd827e18bfefebe40abdb8bed8b538906c35345e2ca",
+      "sourceHash": "d8c44a1b54995c7e648e58ed4cd32aa186527b368c4f71be6d8f85939fa13d81",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md": {
-      "sourceHash": "8421b7fdf8b9fe30dfdd16dcb6a49f08d2b7837d36c805888235e2a91b177ab2",
+      "sourceHash": "6ada6f9d6486486522e4d736760c361ad8aa858499fdb43752010ed2ff30d578",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview.md": {
       "sourceHash": "c70418bca3483f113e3ea399571fcdb0baaa0686647fb0cf7ee11b435b7653c0",
@@ -3276,34 +3276,34 @@
       "translatedAt": "2026-12-15T10:47:10.456Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md": {
-      "sourceHash": "7d7dec4eaa60993e3f3344fdeb18dfb9f8a5dd3958bf05da0c2952d50cee34e6",
+      "sourceHash": "58101b792156353fc609aad7d2a573a8b355eed3b6ab1a19a272c9b88749c5d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md": {
-      "sourceHash": "a08a4a2e133da676b4f80592cdd609ff0d52338775f0072cf34183d2122617d9",
+      "sourceHash": "5f4c60bd0b502ce1f9d8b01a2ebc0c403aaa386a58c18c01b4ef5fdc9700e9a1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/openid-connect.md": {
-      "sourceHash": "bb72db20fff4dc8e5d39be2ed482537c2c9dfa5fb0244739197e98b2cce89628",
+      "sourceHash": "7cb999c31ef94a8091355f801f941ea4791b8a188d95f0855811219f2b1d52a6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/openid-connect.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md": {
-      "sourceHash": "ed2c0858832c1b688a6931bf665a899f95a4793ec6b0080a1a11c722cb8fec86",
+      "sourceHash": "0673a6b4063540469a068d428d582a1e7f7550f8635f74b2c549f7b447034fda",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md": {
-      "sourceHash": "9bb2ae2881454e02fe7f9fdc5349c429a5b44cb3ff2c490781173ea26af8f307",
+      "sourceHash": "4fa9b09ac5929c4fea141f37490cb9b98b5bc156e36a0ca2537dc880602d52bb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md": {
-      "sourceHash": "25c5ccb7ab6609a5f50053fa1a6d20d954d3ce25103e3e0701c89e1c23d52288",
+      "sourceHash": "4637a95c285882d9d45df1de6e5f783fc4fa138471353ca20e470fe8f886e4fa",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md": {
       "sourceHash": "6fe4f2d8b0cd50e299c682a0ef12033dc8411c084d2003aa10ffd5d8912037bb",

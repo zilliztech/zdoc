@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。 | Cloud"
+description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-cluster-users-sdk
 sidebar_label: "クラスターユーザーの管理（SDK）"
-sidebar_position: 2
+sidebar_position: 65
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users-sdk/source.md"
 
 ---
@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。
 
 
-このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、およびユーザーの削除の手順について説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](/docs/cluster-roles) を参照してください。
+このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、最後にユーザーの削除の方法について説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](/docs/cluster-roles) を参照してください。
 
 
 
@@ -33,11 +33,11 @@ Zilliz Cloud では、クラスターユーザーを作成し、クラスター�
 
 次の例では、ユーザー名 `user_1`、パスワード `P@ssw0rd` のユーザーを作成する方法を示します。ユーザーのユーザー名とパスワードは、次のルールに従う必要があります。
 
-- ユーザー名: 英字で始まり、英大文字、英小文字、数字、およびアンダースコアのみを含める必要があります。
+- ユーザー名：英字で始まり、大文字または小文字の英字、数字、アンダースコアのみを含めることができます。
 
-- パスワード: 8-64 文字で、英大文字、英小文字、数字、特殊文字のうち 3 種類を含める必要があります。
+- パスワード：8-64 文字で、大文字の英字、小文字の英字、数字、特殊文字のうち 3 種類を含める必要があります。
 
-- （任意）説明: 最大 1024（UTF-8 バイト単位）。
+- （任意）説明：最大 1024 バイト（UTF-8）です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -231,7 +231,7 @@ curl --request POST \
 
 ## ユーザーを一覧表示する\{#list-users}
 
-複数のユーザーを作成すると、既存のすべてのユーザーを一覧表示して確認できます。
+複数のユーザーを作成した後、既存のすべてのユーザーを一覧表示して確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -314,7 +314,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。`root` は自動生成されるデフォルトユーザーです。`user_1` は作成したばかりの新しいユーザーです。
+以下は出力例です。`root` は自動生成されるデフォルトユーザーです。`user_1` は先ほど作成した新しいユーザーです。
 
 ```bash
 ['root', 'user_1']
@@ -435,7 +435,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ユーザー情報を表示する\{#describe-user}
+## ユーザーの詳細を表示する\{#describe-user}
 
 ユーザーにロールを付与した後、`describe_user()` メソッドを使用して、付与操作が成功したかどうかを確認できます。
 
@@ -532,17 +532,17 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。
+以下は出力例です。
 
 ```bash
 {'user_name': 'user_1', 'description':'a new user in the developers team', 'roles': 'role_a'}
 ```
 
-## ロールを取り消す\{#revoke-a-role}
+## ユーザーからロールを取り消す\{#revoke-a-role}
 
-ユーザーに割り当てられているロールを取り消すこともできます。
+ユーザーに割り当て済みのロールを取り消すこともできます。
 
-次の例では、ユーザー `user_1` に割り当てられているロール `role_a` を取り消す方法を示します。
+次の例では、ユーザー `user_1` に割り当てられたロール `role_a` を取り消す方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -832,7 +832,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-出力例は以下の通りです。一覧に `user_1` はありません。削除操作は成功しています。
+以下は出力例です。リストに `user_1` はありません。削除操作は成功しています。
 
 ```bash
 ['root']

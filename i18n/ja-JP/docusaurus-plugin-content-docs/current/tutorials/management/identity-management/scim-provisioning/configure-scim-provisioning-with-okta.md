@@ -1,17 +1,17 @@
 ---
-title: "Okta を使用した SCIM プロビジョニングの設定 | Cloud"
+title: "Okta で SCIM プロビジョニングを構成する | Cloud"
 slug: /configure-scim-provisioning-with-okta
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、Okta から Zilliz Cloud への SCIM プロビジョニングの設定方法について説明します。SCIM プロビジョニングを使用すると、Okta から Zilliz Cloud 組織へユーザー、グループ、グループメンバーシップをプッシュできます。 | Cloud"
+description: "このガイドでは、Okta から Zilliz Cloud への SCIM プロビジョニングを構成する方法について説明します。SCIM プロビジョニングを使用すると、Okta から Zilliz Cloud 組織にユーザー、グループ、グループメンバーシップをプッシュできます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-configure-scim-provisioning-with-okta
-sidebar_label: "Okta を使用した SCIM プロビジョニングの設定"
-sidebar_position: 2
+sidebar_label: "Okta で SCIM プロビジョニングを構成する"
+sidebar_position: 50
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-okta/source.md"
 
 ---
@@ -19,27 +19,27 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 import Supademo from '@site/src/components/Supademo';
 import Procedures from '@site/src/components/Procedures';
 
-# Okta を使用した SCIM プロビジョニングの設定
+# Okta で SCIM プロビジョニングを構成する
 
-このガイドでは、Okta から Zilliz Cloud への SCIM プロビジョニングを設定する方法について説明します。SCIM プロビジョニングを使用すると、Okta はユーザー、グループ、グループメンバーシップを Zilliz Cloud 組織にプッシュできます。
+このガイドでは、Okta から Zilliz Cloud への SCIM プロビジョニングを構成する方法について説明します。SCIM プロビジョニングを使用すると、Okta から Zilliz Cloud 組織にユーザー、グループ、グループメンバーシップをプッシュできます。
 
-組織ですでに Okta を SSO に使用している場合は、ユーザーサインイン用の既存の Okta SSO アプリをそのまま使用してください。プロビジョニングには、別途 Okta SCIM アプリを作成します。SSO、SCIM、同期グループ、Access Control が連携する仕組みの概要については、[SCIM プロビジョニングの概要](./scim-provisioning-overview) を参照してください。
+組織ですでに SSO に Okta を使用している場合は、ユーザーのサインインに使用する既存の Okta SSO アプリをそのまま使用します。プロビジョニング用に別の Okta SCIM アプリを作成します。SSO、SCIM、同期済みグループ、Access Control が連携する仕組みの概要については、[SCIM プロビジョニングの概要](./scim-provisioning-overview) を参照してください。
 
-次の図は、Zilliz Cloud と Okta 間のセットアップフローを示しています。
+次の図は、Zilliz Cloud と Okta の間のセットアップフローを示しています。
 
 ![Em1LwlYx9hETaKbeEU7c4SgSn0b](https://zdoc-images.s3.us-west-2.amazonaws.com/Em1LwlYx9hETaKbeEU7c4SgSn0b.png)
 
 ## 事前準備\{#before-you-start}
 
-- Zilliz Cloud 組織の SSO を設定および検証済みであること。
+- Zilliz Cloud 組織の SSO を構成して検証済みであること。
 
-- SCIM プロビジョニングを設定する Zilliz Cloud 組織の **Organization Owner** であること。
+- SCIM プロビジョニングを構成する Zilliz Cloud 組織の **Organization Owner** であること。
 
-- [Okta Admin Console](https://login.okta.com/) への管理者アクセス権限があること。
+- [Okta Admin Console](https://login.okta.com/) への管理者アクセス権を持っていること。
 
-## ステップ 1: Zilliz Cloud で SCIM Base URL と API トークンを取得する\{#step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud}
+## ステップ 1: Zilliz Cloud で SCIM ベース URL と API トークンを取得する\{#step-1-get-the-scim-base-url-and-api-token-in-zilliz-cloud}
 
-Zilliz Cloud の SCIM プロビジョニング設定では、Okta が Zilliz Cloud SCIM API を呼び出すために必要な接続情報が提供されます。
+Zilliz Cloud では、SCIM プロビジョニング設定によって、Okta が Zilliz Cloud SCIM API を呼び出すために必要な接続情報を提供します。
 
 次のスクリーンショットは、Zilliz Cloud の SCIM プロビジョニング設定を示しています。
 
@@ -53,13 +53,13 @@ Zilliz Cloud の SCIM プロビジョニング設定では、Okta が Zilliz Clo
 
 1. **Enable SCIM** ダイアログで **Enable** をクリックします。
 
-1. **SCIM Base URL** と **SCIM API Token** をコピーします。これらの値は、Okta で API 統合を設定する際に使用します。
+1. **SCIM Base URL** と **SCIM API Token** をコピーします。これらの値は、Okta で API 統合を構成するときに使用します。
 
 </Procedures>
 
 ## ステップ 2: Okta Admin で SCIM アプリを作成する\{#step-2-create-a-scim-app-in-okta-admin}
 
-Zilliz Cloud に ID をプロビジョニングするために、Okta Admin で専用の SCIM アプリを作成します。このステップでは、Okta の **SCIM 2.0 Test App (OAuth Bearer Token)** 統合を追加し、アプリケーションのユーザー名形式をメールに設定します。これにより、プロビジョニングされたユーザーを Zilliz Cloud でメールアドレスによって照合できるようになります。Okta における一般的な SCIM アプリの作成ワークフローについては、[Okta ドキュメント](https://help.okta.com/oie/en-us/content/topics/apps/aiw_scim_entitlements.htm) を参照してください。
+Zilliz Cloud に ID をプロビジョニングするために、Okta Admin で別の SCIM アプリを作成します。このステップでは、Okta の **SCIM 2.0 Test App (OAuth Bearer Token)** 統合を追加し、アプリケーションのユーザー名形式をメールに設定します。これにより、プロビジョニングされたユーザーを Zilliz Cloud でメールアドレスによって照合できます。Okta での一般的な SCIM アプリ作成ワークフローについては、[Okta ドキュメント](https://help.okta.com/oie/en-us/content/topics/apps/aiw_scim_entitlements.htm) を参照してください。
 
 <Supademo id="cmqyl1i0z1x69qmecc4ph3mte" title=""  />
 
@@ -67,7 +67,7 @@ Zilliz Cloud に ID をプロビジョニングするために、Okta Admin で�
 
 1. 左側のナビゲーションペインで **Applications** をクリックし、**Applications** を選択します。
 
-1. **Browse App Catalog** をクリックして `SCIM 2.0 Test App (OAuth Bearer Token)` を検索し、**SCIM 2.0 Test App** を開きます。
+1. **Browse App Catalog** をクリックし、`SCIM 2.0 Test App (OAuth Bearer Token)` を検索して、**SCIM 2.0 Test App** を開きます。
 
 1. **Add Integration** をクリックします。
 
@@ -79,9 +79,9 @@ Zilliz Cloud に ID をプロビジョニングするために、Okta Admin で�
 
 </Procedures>
 
-## ステップ 3: Okta Admin で SCIM プロビジョニングを設定する\{#step-3-configure-scim-provisioning-in-okta-admin}
+## ステップ 3: Okta Admin で SCIM プロビジョニングを構成する\{#step-3-configure-scim-provisioning-in-okta-admin}
 
-Zilliz Cloud の SCIM Base URL と SCIM API Token を使用して Okta SCIM アプリを設定します。次に、Okta が Zilliz Cloud に送信するプロビジョニングアクションを設定します。
+Zilliz Cloud の SCIM Base URL と SCIM API Token を使用して Okta SCIM アプリを構成します。次に、Okta から Zilliz Cloud に送信するプロビジョニングアクションを構成します。
 
 <Supademo id="cmryffitn4wvtqmblv6htmug5" title=""  />
 
@@ -91,15 +91,15 @@ Zilliz Cloud の SCIM Base URL と SCIM API Token を使用して Okta SCIM ア�
 
 1. **Enable API integration** を選択します。
 
-1. **SCIM 2.0 Base Url** と **OAuth Bearer Token** に、Zilliz Cloud からコピーした **SCIM Base URL** と **SCIM API Token** をそれぞれ貼り付けます。
+1. **SCIM 2.0 Base Url** と **OAuth Bearer Token** に、Zilliz Cloud からコピーした **SCIM Base URL** と **SCIM API Token** を貼り付けます。
 
-1. **Import Groups** のチェックを外します。**Disable Import Groups** ダイアログで **Continue** をクリックします。
+1. **Import Groups** をオフにします。**Disable Import Groups** ダイアログで **Continue** をクリックします。
 
 1. **Save** をクリックします。
 
 1. **Provisioning** > **To App** を開き、**Edit** をクリックします。
 
-1. Okta が Zilliz Cloud に送信するプロビジョニングアクションを設定します。
+1. ここでは、Okta から Zilliz Cloud に送信するプロビジョニングアクションを構成します。
 
 1. **Save** をクリックします。
 
@@ -109,11 +109,11 @@ Zilliz Cloud の SCIM Base URL と SCIM API Token を使用して Okta SCIM ア�
 
 ## ステップ 4: Okta からユーザーとグループをプロビジョニングする\{#step-4-provision-users-and-groups-from-okta}
 
-SCIM アプリの設定後、Okta が Zilliz Cloud にプロビジョニングするユーザーとグループを選択します。
+SCIM アプリを構成した後、Okta から Zilliz Cloud にプロビジョニングするユーザーとグループを選択します。
 
-### 4.1 ユーザーまたはグループを Okta SCIM アプリに割り当てる\{#41-assign-users-or-groups-to-the-okta-scim-app}
+### 4.1 Okta SCIM アプリにユーザーまたはグループを割り当てる\{#41-assign-users-or-groups-to-the-okta-scim-app}
 
-割り当てを使用して、Zilliz Cloud にユーザーをプロビジョニングします。
+割り当てを使用して、ユーザーを Zilliz Cloud にプロビジョニングします。
 
 <Supademo id="cmryfjdqu4x5pqmbld4zspdzh" title=""  />
 
@@ -131,11 +131,11 @@ SCIM アプリの設定後、Okta が Zilliz Cloud にプロビジョニング�
 
 </Procedures>
 
-割り当ては、SCIM `/Users` エンドポイントを通じてユーザーをプロビジョニングします。Okta グループをアプリに割り当てると、そのグループ内のユーザーはプロビジョニングされますが、グループオブジェクト自体は Zilliz Cloud の同期グループとしてプロビジョニングされません。
+割り当てでは、SCIM の `/Users` エンドポイントを通じてユーザーがプロビジョニングされます。Okta グループをアプリに割り当てると、そのグループ内のユーザーがプロビジョニングされますが、グループオブジェクト自体は Zilliz Cloud の同期済みグループとしてプロビジョニングされません。
 
 ### 4.2 Zilliz Cloud にグループをプッシュする\{#42-push-groups-to-zilliz-cloud}
 
-Push Groups を使用して、Okta のグループオブジェクトとグループメンバーシップを Zilliz Cloud にプロビジョニングします。Okta における一般的なグループプッシュのワークフローについては、[Okta ドキュメント](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-enable-group-push.htm) を参照してください。
+Push Groups を使用して、Okta グループオブジェクトとグループメンバーシップを Zilliz Cloud にプロビジョニングします。Okta での一般的な Group Push ワークフローについては、[Okta ドキュメント](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-enable-group-push.htm) を参照してください。
 
 <Supademo id="cmryls4dy537tqmblismw3az5" title=""  />
 
@@ -153,9 +153,9 @@ Push Groups を使用して、Okta のグループオブジェクトとグルー
 
 </Procedures>
 
-Push Groups は、SCIM `/Groups` エンドポイントを通じてグループオブジェクトとグループメンバーシップをプロビジョニングします。グループの同期後は、グループ名とメンバーシップを Okta で管理してください。
+Push Groups では、SCIM の `/Groups` エンドポイントを通じてグループオブジェクトとグループメンバーシップがプロビジョニングされます。グループが同期された後は、Okta でグループ名とメンバーシップを管理します。
 
-## ステップ 5: Zilliz Cloud でプロビジョニングを検証する\{#step-5-verify-provisioning-in-zilliz-cloud}
+## ステップ 5: Zilliz Cloud でプロビジョニングを確認する\{#step-5-verify-provisioning-in-zilliz-cloud}
 
 Okta がグループをプロビジョニングした後、それらが Zilliz Cloud に表示されることを確認します。
 
@@ -167,18 +167,18 @@ Okta がグループをプロビジョニングした後、それらが Zilliz C
 
 1. **Groups** タブを開きます。
 
-1. Okta からプッシュされたグループが同期グループとして表示されることを確認します。
+1. Okta からプッシュされたグループが同期済みグループとして表示されることを確認します。
 
 </Procedures>
 
-ユーザーとグループの同期後、Zilliz Cloud の Access Control でアクセス権を割り当てます。SCIM は ID データのみを同期し、組織ロールやプロジェクトロールを自動的に付与しません。
+ユーザーとグループが同期された後、Zilliz Cloud の Access Control でアクセス権を割り当てます。SCIM は ID データのみを同期し、組織ロールやプロジェクトロールを自動的に付与しません。
 
 ## トラブルシューティング\{#troubleshooting}
 
-| 問題 | 確認事項 |
+| 問題 | 確認すべき点 |
 | --- | --- |
-| Okta API 資格情報のテストが失敗する | **SCIM connector base URL** が Zilliz Cloud の SCIM Base URL と一致していることを確認してください。また、**OAuth Bearer Token** に Zilliz Cloud の SCIM API Token が設定されていることを確認してください。 |
-| ユーザーは Okta で割り当てられているが、Zilliz Cloud に表示されない | ユーザーが Okta SCIM アプリに割り当てられていることを確認してください。Okta の **Provisioning > To App** 設定を確認してください。 |
-| ユーザーは表示されるが、グループが Zilliz Cloud に表示されない | 割り当ては `/Users` を通じてユーザーをプロビジョニングします。グループオブジェクトとグループメンバーシップをプロビジョニングするには、**Push Groups** を設定してください。 |
-| グループメンバーシップが Okta と一致しない | グループメンバーシップは Okta で管理し、グループが **Push Groups** で設定されていることを確認してください。 |
-| ユーザーが期待どおりに照合されない | Okta のユーザー名形式とマップされたメール値が、Zilliz Cloud で使用されているユーザーのメールアドレスと一致していることを確認してください。 |
+| Okta API 認証情報のテストが失敗する | **SCIM connector base URL** が Zilliz Cloud の SCIM Base URL と一致することを確認します。**OAuth Bearer Token** が Zilliz Cloud の SCIM API Token を使用していることを確認します。 |
+| Okta ではユーザーが割り当てられているが、Zilliz Cloud に表示されない | ユーザーが Okta SCIM アプリに割り当てられていることを確認します。Okta の **Provisioning > To App** 設定を確認します。 |
+| ユーザーは表示されるが、グループが Zilliz Cloud に表示されない | 割り当てでは `/Users` を通じてユーザーがプロビジョニングされます。グループオブジェクトとグループメンバーシップをプロビジョニングするには、**Push Groups** を構成します。 |
+| グループメンバーシップが Okta と一致しない | Okta でグループメンバーシップを管理し、グループが **Push Groups** で構成されていることを確認します。 |
+| ユーザーが想定どおりに照合されない | Okta のユーザー名形式とマッピングされたメール値が、Zilliz Cloud で使用されているユーザーのメールアドレスと一致することを確認します。 |
