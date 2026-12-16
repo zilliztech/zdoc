@@ -578,21 +578,34 @@ Review [Billing Overview](./billing-overview#billing-cycles) before assigning ro
 `,
   )
 
-  // Real retained snapshots legitimately contain cloud-cut-over records whose
-  // Docs links point at cloud-docs pages pinned on master. Seed those pages from
-  // the real checkout so the synthetic pinned master root routes them the way
+  // Real retained snapshots legitimately contain cut-over records whose Docs
+  // links point at pages pinned on master — cloud-docs pages and shared-docs
+  // page directories alike. Seed every referenced page the real checkout still
+  // carries, so the synthetic pinned master root routes them the way
   // production does, instead of failing every slice record as unavailable.
+  // Shared-page links are resolved with the production `pinnedSharedPages`
+  // helper against the real checkout's own HEAD, so the seeded set cannot
+  // drift from the shape `classifySourceRoute` accepts.
   if (seedRealCloudPages && realAssets) {
     const cloudLink = /\/cloud-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)/
+    const links = (realAssets.snapshotJson.records || []).map(row => String(row.doc_link || ''))
+    const sharedPageDirs = sharedRouting.pinnedSharedPages(TOOLING, git(TOOLING, 'rev-parse', 'HEAD'), links)
     const cloudPageIds = new Set()
-    for (const row of realAssets.snapshotJson.records || []) {
-      const match = cloudLink.exec(String(row.doc_link || ''))
+    for (const link of links) {
+      const match = cloudLink.exec(link)
       if (match) cloudPageIds.add(match[1])
     }
     for (const pageId of [...cloudPageIds].sort()) {
       const source = path.join(TOOLING, 'cloud-docs', 'guides', 'pages', pageId)
       if (!fs.existsSync(source)) continue
       fs.cpSync(source, path.join(masterRoot, 'cloud-docs', 'guides', 'pages', pageId), { recursive: true })
+    }
+    for (const page of sharedPageDirs.sort()) {
+      const [group, pageId] = page.split('/')
+      const directory = `shared-docs/${group}/pages/${pageId}`
+      const source = path.join(TOOLING, directory)
+      if (!fs.existsSync(source)) continue
+      fs.cpSync(source, path.join(masterRoot, directory), { recursive: true })
     }
   }
 
@@ -1188,13 +1201,61 @@ async function runAllReplayScenarios({ evidenceRoot = null, retainedCheckpointRo
     report.retained_checkpoints = await verifyRetainedCheckpointRoot(retainedCheckpointRoot)
   }
 
-  // Scenarios 1-7 use fixture-local records, so seeding the real snapshot's cloud pages
-  // into the pinned master root only widens routing availability; scenario 8 needs it to
-  // route the real slice's cloud-cut-over records exactly as production's master would.
+  // Seeding the real snapshot's pinned pages (cloud-docs and shared-docs alike)
+  // only widens routing availability for the fixture-local scenarios; the
+  // real-head routing canary below needs it to route the retained snapshot's
+  // head exactly as production's pinned master would.
   const fx = createIsolatedFixture(null, { seedRealCloudPages: true })
   const initialDevSha = fx.devCommit
 
   try {
+    // Real-head routing canary: route the retained snapshot's head through the
+    // real routing context while the fixture master is still pristine. The head
+    // legitimately mixes every route shape — Feishu documents, cloud-docs pages,
+    // and shared-docs pages — so the seeded real pinned pages plus shared-page
+    // availability derived the way production derives it (sharedPageFetch ->
+    // pinnedSharedPages) must route the whole scanned head with zero errors.
+    // This runs before scenarios 1-7 because they legitimately reshape the
+    // fixture master (the shared-config convergence check removes
+    // `shared-docs/`). Shared-page snapshot records need the production render
+    // identity (pinned engine digest + overlay inventory) that only the
+    // shared-page fetch pipeline computes; the shared-pages replay suites own
+    // that stage, so the canary ends at routing. A future routing shape fails
+    // here loudly instead of at sync time.
+    const headScanRecords = realAssets.snapshotJson.records.slice(0, 30).map((row, index) => ({
+      record_id: row.record_id,
+      base_table_id: row.table_id,
+      base_table_name: row.table_name,
+      base_record_index: index,
+      fields: {
+        Docs: { text: row.title, link: row.doc_link },
+        Slug: row.slug,
+        Labels: row.title,
+        'Placement Type': row.placement_type || 'canonical',
+        Targets: ['Zilliz.SaaS', 'Zilliz.BYOC'],
+        Status: 'Published',
+      },
+    }))
+    const headTables = [...new Map(headScanRecords.map(r => [r.base_table_id, { table_id: r.base_table_id, name: r.base_table_name }])).values()]
+    const realHeadRouting = sharedRouting.createRoutingContext({
+      site: 'en',
+      tables: headTables,
+      records: headScanRecords,
+      repositoryRoot: fx.masterRoot,
+      baselineRoot: fx.devRoot,
+      masterCommit: fx.masterCommit,
+      availablePages: sharedRouting.pinnedSharedPages(
+        fx.masterRoot,
+        fx.masterCommit,
+        headScanRecords.map(row => sharedRouting.recordLink(row)),
+      ),
+    })
+    assert.equal(realHeadRouting.errors.length, 0)
+
+    // The canary sits inside the try so an assertion failure (its designed
+    // failure mode on real-asset drift) still reaches the finally cleanup
+    // instead of leaking the fixture's temporary git repos and copied pages.
+
     // 1. Cold EN Cloud publish + Warm zero-drift reuse
     const r1 = await runEnCloudRound(fx, { runId: 's1-cold' })
     assert.deepEqual(
@@ -1764,70 +1825,12 @@ metadata:
       status: 'passed',
     })
 
-    // 8. Real retained guides-uat-last-success.json slice -> routing + planning + snapshot validation + checkpoint archive & dir preflight
-    const realSliceRecords = realAssets.snapshotJson.records.slice(0, 10).map((row, index) => ({
-      record_id: row.record_id,
-      base_table_id: row.table_id,
-      base_table_name: row.table_name,
-      base_record_index: index,
-      fields: {
-        Docs: { text: row.title, link: row.doc_link },
-        Slug: row.slug,
-        Labels: row.title,
-        'Placement Type': row.placement_type || 'canonical',
-        Targets: ['Zilliz.SaaS', 'Zilliz.BYOC'],
-        Status: 'Published',
-      },
-    }))
-    const realTables = [...new Map(realSliceRecords.map(r => [r.base_table_id, { table_id: r.base_table_id, name: r.base_table_name }])).values()]
-    const realSliceCtx = sharedRouting.createRoutingContext({
-      site: 'en',
-      tables: realTables,
-      records: realSliceRecords,
-      repositoryRoot: fx.masterRoot,
-      baselineRoot: fx.devRoot,
-      masterCommit: fx.masterCommit,
-    })
-    assert.equal(realSliceCtx.errors.length, 0)
-    const sliceSourceDir = path.join(fx.root, 'real-slice-sources')
-    fs.mkdirSync(sliceSourceDir, { recursive: true })
-    for (const row of realAssets.snapshotJson.records.slice(0, 10)) {
-      if (row.doc_token) {
-        writeRel(
-          sliceSourceDir,
-          `${row.doc_token}.json`,
-          `${JSON.stringify(makeFeishuDocPayload(row.doc_token, row.slug, row.title, [`Real slice ${row.slug}`]), null, 2)}\n`,
-        )
-      }
-    }
-    const realNav = createGuidesNavigationState(realSliceRecords, { routingContext: realSliceCtx })
-    const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8), { routingContext: realSliceCtx })
-    const realSliceSnapshot = createSourceSnapshot({
-      manualName: 'guides',
-      buildEnv: realAssets.snapshotJson.build_env || 'uat',
-      docSourceDir: sliceSourceDir,
-      baseAppToken: realAssets.snapshotJson.base_app_token || 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh',
-      records: realSliceRecords,
-      routingContext: realSliceCtx,
-      guidesNavigation: realNav,
-    })
-    realSliceSnapshot.generated_at = FIXED_TIME
-    validateCandidateSnapshot(realSliceSnapshot, { manual: 'guides', buildEnv: realSliceSnapshot.build_env })
-    const prevRealSliceSnapshot = {
-      ...realSliceSnapshot,
-      records: realSliceSnapshot.records.slice(0, 8),
-      navigation_records: prevSliceNav.navigationRecords,
-      table_digests: prevSliceNav.tableDigests,
-    }
-    const slicePlan = planIncrementalFetch({
-      manualName: 'guides',
-      docSourceDir: sliceSourceDir,
-      records: realSliceRecords,
-      previousSnapshot: prevRealSliceSnapshot,
-      routingContext: realSliceCtx,
-    })
-    assert.equal(slicePlan.mode, 'incremental')
-    assert.equal(slicePlan.changed_records.length, 2)
+    // 8. Real retained snapshot compatibility + checkpoint archive & dir
+    // preflight. The real-head routing canary already ran right after fixture
+    // creation (see `realHeadRouting`): scenarios 1-7 legitimately reshape the
+    // fixture master — the shared-config convergence check removes
+    // `shared-docs/` — so the canary must observe the seeded pages before
+    // them.
 
     // Create a real checkpoint directory & .tar.gz archive from the dev workspace and verify both via verifyRetainedCheckpointRoot
     const rawCheckpointRoot = path.join(fx.root, 'raw-checkpoint-build')
@@ -1866,7 +1869,7 @@ metadata:
       name: 'real-retained-snapshot-config-compatibility-and-isolation',
       status: 'passed',
       realSnapshotRecords: realAssets.snapshotJson.records.length,
-      realSliceChangedCount: slicePlan.changed_records.length,
+      realHeadRoutedRecords: headScanRecords.length,
       verifiedCheckpointCount: verifiedRetained.length,
       finalDevSha: fx.devCommit,
     })

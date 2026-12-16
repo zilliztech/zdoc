@@ -280,6 +280,18 @@
                                           }
                                         }
                                       },
+                                      "accountName": {
+                                        "type": "string",
+                                        "description": "Name of the cloud account.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "云账号的名称。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "クラウドアカウントの名前。"
+                                          }
+                                        }
+                                      },
                                       "clientId": {
                                         "type": "string",
                                         "description": "Client ID of the Azure application.",
@@ -660,6 +672,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {

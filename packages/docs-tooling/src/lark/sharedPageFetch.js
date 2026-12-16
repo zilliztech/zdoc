@@ -435,6 +435,42 @@ async function fetchActivationHeadings(scraper, token, oldLink = null) {
   return {blocks: {items: result.blocks.items.filter(block => /^heading\d+$/.test(scraperHeadingType(block)))}}
 }
 function scraperHeadingType(block) { return Writer.prototype.__block_types()[block.block_type - 1] }
+// The block content an active page was fetched with this run. The fetch lane
+// forbids re-reading an active document from Feishu, and the page was just
+// built from freshly scraped sources, so the local projection is both the
+// newest and the only permitted source of block truth here.
+function localSharedSource(sourceDir, token) {
+  if (!sourceDir || !token || !fs.existsSync(sourceDir)) return null
+  for (const file of fs.readdirSync(sourceDir)) {
+    if (!file.endsWith('.json')) continue
+    let source
+    try {
+      source = JSON.parse(fs.readFileSync(path.join(sourceDir, file), 'utf8'))
+    } catch {
+      continue
+    }
+    if (['node_token', 'origin_node_token', 'obj_token', 'token'].some(key => source?.[key] === token)) return source
+  }
+  return null
+}
+// Derive the anchor a heading block renders as, and prove it against this run's
+// built outputs in every manual: the computed slug must appear among the
+// headings the build actually emitted, and both manuals must agree. The writer
+// repairs trailing standalone anchors and strips heading emphasis, mutating
+// text runs during repair, so each manual gets isolated evidence.
+async function verifiedAnchor({block, type, pages, sourceDir, rootToken}) {
+  let matched
+  for (const output of pages) {
+    const writer = writerAdapter(sourceDir, rootToken, output.manual)
+    const heading = await writer.__heading(structuredClone(block[type]), Number(type.slice('heading'.length)))
+    const anchor = writer.__heading_slug(heading.replace(/^#{1,9}\s+/, ''))
+    const emitted = [...analysisMarkdown(output.mdx).matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => writer.__heading_slug(writer.__clean_headings(match[1])))
+    if (!anchor || !emitted.includes(anchor)) throw new Error(`Missing Git anchor ${anchor} in ${output.manual}`)
+    if (matched && matched !== anchor) throw new Error('Manual heading anchors disagree')
+    matched = anchor
+  }
+  return matched
+}
 async function activationDraft({record, page, active, previousSnapshot, currentSources, navigation, pages, sourceDir, rootToken, fetchOld, runId, recoveredAliases}) {
   const existing = active.pages.find(entry => entry.record === record.record_id)
   const old = previousSnapshot?.records?.find(entry => entry.record_id === record.record_id)
@@ -446,7 +482,35 @@ async function activationDraft({record, page, active, previousSnapshot, currentS
       .map(row => ({token: row.ref_target_token, anchor: row.ref_target_anchor, source_record_id: row.record_id, source_table_id: row.table_id,
         source_slug: row.slug, url: row.ref_target, location: 'Ref Target Doc'})),
   ] : []
-  if (existing) return {entry: {...existing, feishu_aliases: allAliases}, firstActivation: false, references}
+  if (existing) {
+    // First activation snapshots anchor mappings once, so a later heading edit,
+    // an explicit {#anchor}, or a slug-algorithm fix (e.g. stripping "| PUBLIC"
+    // visibility suffixes) leaves the recorded value stale while inbound block
+    // links keep resolving through it. Recompute every referenced anchor from
+    // this run's own scraped source of the page, verified against the built
+    // outputs. A reference whose block is absent locally, or that cannot be
+    // re-verified, keeps its recorded value instead of failing the run.
+    if (token && references.some(reference => reference.anchor)) {
+      const blocks = localSharedSource(sourceDir, token)?.blocks?.items
+      const anchors = {...existing.anchors}
+      for (const reference of references) {
+        if (!reference.anchor) continue
+        const block = blocks?.find(block => block.block_id === reference.anchor)
+        const type = block && scraperHeadingType(block)
+        if (!type || !/^heading\d+$/.test(type)) {
+          console.warn(`[shared-activation] ${page}: keeping anchor ${existing.anchors[reference.anchor]} for missing heading block ${reference.anchor}`)
+          continue
+        }
+        try {
+          anchors[reference.anchor] = await verifiedAnchor({block, type, pages, sourceDir, rootToken})
+        } catch (error) {
+          console.warn(`[shared-activation] ${page}: keeping anchor ${existing.anchors[reference.anchor]} for block ${reference.anchor}: ${error.message}`)
+        }
+      }
+      return {entry: {...existing, feishu_aliases: allAliases, anchors}, firstActivation: false, references}
+    }
+    return {entry: {...existing, feishu_aliases: allAliases}, firstActivation: false, references}
+  }
   try {
     const headings = token && references.some(reference => reference.anchor) ? await fetchOld(token) : null
     const anchors = {}
@@ -455,19 +519,7 @@ async function activationDraft({record, page, active, previousSnapshot, currentS
       const block = headings?.blocks?.items?.find(block => block.block_id === reference.anchor)
       const type = block && scraperHeadingType(block)
       if (!type || !/^heading\d+$/.test(type)) throw new Error(`Missing current heading block ${reference.anchor}`)
-      let matched
-      for (const output of pages) {
-        const writer = writerAdapter(sourceDir, rootToken, output.manual)
-        // The writer repairs trailing standalone anchors and strips heading emphasis.
-        // It mutates text runs during repair, so each manual gets isolated evidence.
-        const heading = await writer.__heading(structuredClone(block[type]), Number(type.slice('heading'.length)))
-        const anchor = writer.__heading_slug(heading.replace(/^#{1,9}\s+/, ''))
-        const emitted = [...analysisMarkdown(output.mdx).matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => writer.__heading_slug(writer.__clean_headings(match[1])))
-        if (!anchor || !emitted.includes(anchor)) throw new Error(`Missing Git anchor ${anchor} in ${output.manual}`)
-        if (matched && matched !== anchor) throw new Error('Manual heading anchors disagree')
-        matched = anchor
-      }
-      anchors[reference.anchor] = matched
+      anchors[reference.anchor] = await verifiedAnchor({block, type, pages, sourceDir, rootToken})
     }
     return {entry: {page, record: record.record_id, feishu_token: token, feishu_aliases: allAliases, anchors, activated_in: String(runId)}, firstActivation: true, references}
   } catch (error) {

@@ -33,3 +33,32 @@ jobs:
         run: pnpm test:replay:translation
       - name: Requested Guides retained-artifact replay
         run: pnpm test:replay:requested
+
+  dev_real_asset_replay:
+    name: Real-asset replay against dev tip
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Dev-owned real replay inputs (guides-uat-last-success.json and the
+      # guides config files) advance with every fetch publish on dev, while PR
+      # CI only ever checks out master's stale copies: a real-asset shape drift
+      # therefore stays invisible until the next master-to-dev sync candidate
+      # fails site validation (recurred 2026-12-14 and 2026-12-16, both via
+      # replay-cloud-pages CD-WP6-8). Replay the hermetic suites against the
+      # dev tip daily so the drift surfaces here first. Transitional note:
+      # the schedule runs master's workflow file but checks out dev's tree,
+      # so until a fix syncs to dev this job legitimately runs dev's pre-fix
+      # harness against dev's current snapshot and is red - that is the
+      # correct signal that dev needs the tooling sync, not a wiring fault.
+      - uses: actions/checkout@v5
+        with:
+          ref: dev
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run hermetic replay suites against dev-owned real assets
+        run: pnpm test:replay

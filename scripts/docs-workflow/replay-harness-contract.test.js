@@ -44,6 +44,39 @@ test('PR and scheduled CI use the stable replay harness entrypoints', () => {
   assert.match(scheduledWorkflow, /run: pnpm test:replay:translation(?:\r?\n|$)/u)
 })
 
+test('PR CI blocks merges on any dev-compat failure and attributes it in the message', () => {
+  const pullRequestWorkflow = read('.github/workflows/site-validation.yml')
+  const snapshot = /^  snapshot: '(.+)',$/mu.exec(read('scripts/docs-workflow/replay-cloud-pages.js'))?.[1]
+  assert.ok(snapshot, 'REAL_ASSET_PATHS.snapshot must stay defined')
+  const job = /  dev_compat:\r?\n(?:.*\r?\n)*?  site_validation:\r?\n/u.exec(pullRequestWorkflow)?.[0]
+  assert.ok(job, 'the dev_compat job must exist')
+  assert.match(job, /Overlay the dev tip snapshot onto the PR tree/u)
+  assert.ok(job.includes(`FETCH_HEAD:${snapshot}`), 'the candidate overlay must carry exactly the REAL_ASSET_PATHS snapshot')
+  assert.match(job, /Route the dev snapshot with this PR's harness/u)
+  // Blocking by design: every merge must leave master's harness compatible
+  // with the dev tip's data. The baseline run only attributes the failure in
+  // the message (PR-caused vs dev drift); both exit nonzero, so a drift
+  // blocks merges until a harness fix lands on master and syncs to dev.
+  assert.match(job, /::error::PR-attributable dev-compat break/u)
+  assert.match(job, /::error::Dev real-asset drift/u)
+  assert.match(job, /the check is blocking by design/u)
+  assert.match(job, /          exit 1\n/u)
+  // The gate folds the job so a dev-compat failure blocks the merge.
+  assert.match(pullRequestWorkflow, /DEV_COMPAT_RESULT: \$\{\{ needs\.dev_compat\.result \}\}/u)
+  assert.match(pullRequestWorkflow, /test "\$DEV_COMPAT_RESULT" = success/u)
+})
+
+test('scheduled CI replays the hermetic suites against the dev tip', () => {
+  const scheduledWorkflow = read('.github/workflows/replay-tests.yml')
+  const devJob = /  dev_real_asset_replay:\r?\n(?:.*\r?\n)*?      - name: Run hermetic replay suites against dev-owned real assets\r?\n        run: pnpm test:replay(?:\r?\n|$)/u.exec(scheduledWorkflow)?.[0]
+  assert.ok(devJob, 'replay-tests.yml must replay the hermetic suites against the dev tip')
+  assert.match(devJob, /ref: dev/u)
+  // The dev-tip job must run the same aggregate entrypoint PR CI overlays, so
+  // a real-asset shape drift that evades the per-PR snapshot overlay still
+  // surfaces on the daily schedule.
+  assert.match(devJob, /run: pnpm test:replay(?:\r?\n|$)/u)
+})
+
 test('operator and agent prose name the replay harness selection contract', () => {
   const readme = read('README.md')
   const agents = read('AGENTS.md')
@@ -70,6 +103,29 @@ test('operator and agent prose name the replay harness selection contract', () =
   assert.equal(fs.existsSync(path.join(repositoryRoot, '.claude/specs/2026-08-31-docs-workflow-code-test-matrix.md')), true)
 })
 
+
+test('translation publication cannot move the replay real-asset inputs', () => {
+  // The dev-tip replay surfaces only read REAL_ASSET_PATHS from dev-owned
+  // files, and the guides fetch lane owns all of them. The translation
+  // publication lane's mutable roots must therefore stay disjoint from
+  // REAL_ASSET_PATHS: if it ever starts moving one of those files, that lane
+  // needs its own pre-write canary instead of silently invalidating the
+  // canary's inputs.
+  const batchSet = read('scripts/docs-workflow/translation-batch-set.js')
+  const replayModule = read('scripts/docs-workflow/replay-cloud-pages.js')
+  const realAssets = [...replayModule.matchAll(/^  [a-zA-Z]+: '(.+)',$/gmu)].map(match => match[1])
+  assert.ok(realAssets.length >= 5, 'REAL_ASSET_PATHS entries must stay extractable')
+  const mutableRootsBlock = /const MUTABLE_ROOTS = Object\.freeze\(\[([\s\S]*?)\]\)/u.exec(batchSet)?.[1]
+  assert.ok(mutableRootsBlock, 'translation MUTABLE_ROOTS must stay defined')
+  const mutablePaths = [...mutableRootsBlock.matchAll(/'([^']+)'/gu)].map(match => match[1])
+  for (const asset of realAssets) {
+    assert.equal(
+      mutablePaths.some(root => asset === root || asset.startsWith(`${root}/`)),
+      false,
+      `translation publication writes ${asset}: it moves a replay real-asset input and needs a pre-write canary`,
+    )
+  }
+})
 
 test('the existing shared-pages PR harness executes independent regeneration cases', () => {
   const scripts = JSON.parse(read('package.json')).scripts
