@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-gcp
 sidebar_label: "Google Cloud Storage"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
@@ -49,9 +49,9 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. 表示されたダイアログボックスで、**Basic Settings** を設定します：
 
-    - **Integration Name**: この連携の一意の名前（例: `bucket_for_auditlog`）。
+    - **Integration Name**: この連携の一意の名前（例：`bucket_for_auditlog`）。
 
-    - **Integration Description** *（任意）*: この連携の説明（例: `for auditlog export`）。
+    - **Integration Description** *（任意）*: この連携の説明（例：`for auditlog export`）。
 
     次に、**Next** をクリックして、[ステップ 2](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) に進みます。
 
@@ -67,9 +67,9 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. [IAM & Admin / Roles](https://console.cloud.google.com/iam-admin/roles) ページに移動し、**+ Create role** をクリックします。
 
-1. 表示されたページで、ロールの設定を構成し、ロールに権限を追加します：
+1. 表示されたページでロールの設定を行い、ロールに権限を追加します：
 
-    1. ロールの **Title** と **ID** をカスタマイズし（例: `ZillizBucketRole`）、必要に応じて **Description** を追加します。
+    1. ロールの **Title** と **ID** をカスタマイズし（例：`ZillizBucketRole`）、必要に応じて **Description** を追加します。
 
     1. **+ Add permissions** をクリックし、ロールに次の最小権限を割り当てます：
 
@@ -95,13 +95,13 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. **+ Create** をクリックします。
 
-1. **Create a bucket** ページで、バケット情報を入力します。次の各手順の後で **Continue** をクリックして、次の手順に進みます：
+1. **Create a bucket** ページで、バケット情報を入力します。以下の各手順を完了するたびに、**Continue** をクリックして次の手順に進みます：
 
     1. **Get started** セクションで、[バケット名の要件](https://cloud.google.com/storage/docs/buckets#naming) を満たすグローバルに一意の名前を入力します。Zilliz Cloud コンソールでこの名前を入力する必要があるため、バケット名を控えておいてください。
 
     1. **Choose where to store your data** セクションで：
 
-        1. [ロケーションタイプ](https://cloud.google.com/storage/docs/locations) として **Region** を選択します。**Multi-region** または **Dual-region** オプションは選択しないでください。
+        1. [Location type](https://cloud.google.com/storage/docs/locations) として **Region** を選択します。**Multi-region** または **Dual-region** オプションは選択しないでください。
 
         1. 次に、バケットを作成するリージョンを選択します。選択するロケーションは、Zilliz Cloud クラスターが存在するクラウドリージョンと同じである必要があります。
 
@@ -117,7 +117,7 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. **Add Google Cloud Storage Integration** ダイアログボックスで、**Step 3 - Create Google Cloud Storage Bucket** に進みます。
 
-    1. **Zilliz Cloud クラスターリージョン** で、Zilliz Cloud クラスターのクラウドリージョンを選択します。このリージョンは、バケットを作成したリージョンと同じである必要があります。
+    1. **Zilliz Cloud クラスター Region** で、Zilliz Cloud クラスターのクラウドリージョンを選択します。このリージョンは、バケットを作成したリージョンと同じである必要があります。
 
     1. **Bucket Name** に、作成したバケットの名前を入力します。
 
@@ -218,11 +218,11 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
 1. 返された `permission` と `googleCloudServiceAccount` を使用して、バケットを操作するために十分な権限を持つロールを作成します。
 
-    次のステップのために、作成したロールのサービスアカウントのメールアドレスを控えておきます。ロールの作成方法の詳細については、前述の [Google Admin コンソールでロールを作成する](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) を参照してください。
+    次のステップで使用するため、作成したロールのサービスアカウントのメールアドレスを控えておきます。ロールの作成方法の詳細については、前述の [Google Admin コンソールでロールを作成する](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) を参照してください。
 
 1. 取得した認証情報を検証します。
 
-    リクエストで、`externalCred.gcpProjectId` に GCP プロジェクト ID を設定し、`externalCred.serviceAccountEmail` に前の手順で作成したロールのものを設定します。
+    リクエストで、`externalCred.gcpProjectId` に GCP プロジェクト ID を設定し、`externalCred.serviceAccountEmail` に前の手順で作成したロールのサービスアカウントのメールアドレスを設定します。
 
     ```bash
     curl --request POST \
@@ -427,11 +427,10 @@ curl --request DELETE \
 
 1. **Location type** として **Region** を選択していますが、選択したリージョンが Zilliz Cloud クラスターのリージョンと正確に一致していません。
 
-たとえば、Zilliz Cloud クラスターが `us-east1` にある場合、バケットは `us-east1` リージョンに作成する必要があります。Multi-region の「United States」や、`us-west1` のような別の Region に作成しないでください。
+たとえば、Zilliz Cloud クラスターが `us-east1` にある場合、バケットは `us-east1` リージョンに作成する必要があります。Multi-region の「United States」や、`us-west1` などの別の Region には作成しないでください。
 
-バケットを誤った **Location type** またはリージョンで作成した場合は、そのバケットを削除し、正しい単一の Region 設定で再作成します。
+バケットを誤った **Location type** またはリージョンで作成した場合は、そのバケットを削除し、正しい単一の **Region** 設定で再作成します。
 
 ### 「403 PermissionDenied」エラーが発生するのはなぜですか？\{#why-do-i-get-a-403-permissiondenied-error}
 
 アクセスを許可した直後に **403 PermissionDenied** エラーが表示された場合は、待ってから再試行してください。GCP の権限変更は通常約 2 分以内に反映されますが、7 分以上かかることがあります。
-

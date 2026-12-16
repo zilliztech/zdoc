@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。 | Cloud"
+description: "Lake-Search の Search で使用するデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースには関連付けられていません。このページでは、プロジェクトエンドポイントを通じてデータベースを作成、表示、削除する方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-lake-search-database
 sidebar_label: "Lake-Search のデータベース"
-sidebar_position: 3
+sidebar_position: 82
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-database/source.md"
 
 ---
@@ -27,25 +27,25 @@ import Procedures from '@site/src/components/Procedures';
 
 </FeatureNote>
 
-Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。
+Lake-Search の Search で使用するデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースには関連付けられていません。このページでは、プロジェクトエンドポイントを通じてデータベースを作成、表示、削除する方法について説明します。
 
 <Admonition type="info" title="Notes">
 
-このページは、Lake-Search の Search で使用されるプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスター内のデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
+このページは、Lake-Search の Search で使用するプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
 
 </Admonition>
 
 ## 事前準備\{#before-you-begin}
 
-以下の条件を満たしていることを確認してください。
+以下を満たしていることを確認してください。
 
 - **Project Admin** へのアクセス権を持っていること。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
-- プロジェクトエンドポイント（例: `https://{project-id}.{region}.api.zillizcloud.com`）を取得していること。
+- プロジェクトエンドポイント（例：`https://{project-id}.{region}.api.zillizcloud.com`）を持っていること。
 
 - プロジェクトへのアクセス権を持つ API キーを持っていること。
 
-各プロジェクトでは、Search in Lake-Search 用のデータベースを最大 100 個作成できます。
+各プロジェクトでは、Lake-Search の Search 用データベースを最大 100 個作成できます。
 
 ## サポートされている操作\{#supported-operations}
 
@@ -58,7 +58,7 @@ Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理する
 | インポート | 可 |
 | Insert/upsert/delete | 不可 |
 
-Lake-Search データベース内のマネージドコレクションと外部コレクションを含むすべてのコレクションは、インデックスのドロップをサポートしていません。
+Lake-Search データベース内のすべてのコレクション（マネージドコレクションおよび外部コレクションを含む）では、インデックスの削除はサポートされていません。
 
 ## データベースの作成\{#create-database}
 
@@ -112,7 +112,7 @@ Zilliz Cloud コンソールでデータベースを表示するには、プロ�
 
 </Admonition>
 
-データベースを削除する前に、まずデータベース内のすべてのコレクションを削除してください。
+データベースを削除する前に、データベース内のすべてのコレクションを先に削除してください。
 
 ```bash
 curl --request POST \
@@ -130,4 +130,4 @@ Zilliz Cloud コンソールからデータベースを削除するには、プ�
 
 - [データベースの説明](./database-concept)
 
-- [サービングクラスター内のデータベース](./database)
+- [Serving クラスターのデータベース](./database)

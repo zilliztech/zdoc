@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-aws-s3
 sidebar_label: "AWS S3"
-sidebar_position: 1
+sidebar_position: 34
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-aws-s3/source.md"
 
 ---
@@ -32,9 +32,9 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
 - AWS マネジメントコンソールへの管理者アクセス権を持っていること。
 
-- AWS 組織の Resource Control Policies（RCP）がクロスアカウントのロール引き受けを許可していること。
+- AWS 組織の Resource Control Policies（RCP）がクロスアカウントのロールの引き受けを許可していること。
 
-    詳細については、以下の [ロール引き受けの失敗](./integrate-with-aws-s3#role-assumption-failures) を参照してください。
+    詳細については、以下の [ロールの引き受けの失敗](./integrate-with-aws-s3#role-assumption-failures) を参照してください。
 
 ## ステップ 1: Zilliz Cloud コンソールで連携を開始する\{#step-1-start-integration-in-zilliz-cloud-console}
 
@@ -44,11 +44,11 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインします。
 
-1. プロジェクトページで、左側のナビゲーションパネルから **Integrations** に移動します。
+1. プロジェクトページの左側ナビゲーションパネルから **Integrations** を選択します。
 
 1. **Amazon S3** セクションで、**+ Integration** をクリックします。
 
-1. 表示されたダイアログボックスで、**Basic Settings** を構成します。
+1. 表示されたダイアログボックスで、**Basic Settings** を設定します。
 
     - **Integration Name**: この連携の一意の名前（例: `integration_0819`）。
 
@@ -58,7 +58,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
         | **権限** | **説明** |
         | --- | --- |
-        | Read only | Zilliz Cloud はバケットからファイルを読み取ることのみできます。外部コレクションの基盤となる[外部ボリューム](/docs/external-volume)に使用します。 |
+        | Read only | Zilliz Cloud はバケットからファイルを読み取ることのみできます。外部コレクションの基盤となる [外部ボリューム](/docs/external-volume) に使用します。 |
         | Read write | Zilliz Cloud はバケットからの読み取りとバケットへの書き込みの両方ができます。[バックアップのエクスポート](/docs/export-backup-files)、[監査ログの転送](/docs/audit-logs)、または[アクセスログの転送](/docs/configure-access-logs)に使用します。 |
 
 1. **Next** をクリックします。**Create Amazon S3 Bucket** ステップにリダイレクトされます。
@@ -87,11 +87,11 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
 1. 左側のナビゲーションパネルで **General purpose buckets** を選択し、続いて **Create bucket** をクリックします。
 
-1. バケットの設定を構成します。
+1. バケットの設定を行います。
 
     1. **Bucket type** で **General purpose** を選択します。
 
-    1. **Bucket name** に、バケットの名前を入力します（例: `zilliz-bucket-for-integration-0819`）。このバケット名は後のステップで必要になるため、必ず覚えておいてください。
+    1. **Bucket name** に、バケットの名前を入力します（例: `zilliz-bucket-for-integration-0819`）。このバケット名は後のステップで必要になるため、覚えておいてください。
 
     1. その他の設定はデフォルトのままにして、**Create bucket** をクリックします。
 
@@ -153,7 +153,7 @@ Zilliz Cloud に AWS S3 へのアクセス権を付与するには、IAM ポリ�
     }
     ```
 
-    上記のコードスニペットには読み取りと書き込みの両方の権限が含まれているため、バックアップのエクスポート、監査ログ、またはアクセスログの転送に連携を使用する場合に適しています。それ以外の場合は、スニペットから `s3:PubObject` 項目を削除して読み取り専用にできます。
+    上記のコードスニペットには読み取りと書き込みの両方の権限が含まれているため、バックアップのエクスポート、監査ログ、またはアクセスログの転送に連携を使用する場合に適しています。それ以外の場合は、スニペットから `s3:PubObject` 項目を削除することで読み取り専用にできます。
 
     ただし、AWS KMS を使用してバケットのサーバー側暗号化を有効にしている場合は、`kms:GenerateDataKey` アクションを許可する別の IAM ポリシーを追加する必要があります。この場合は、以下の JSON ポリシーを使用します。
 
@@ -195,7 +195,7 @@ Zilliz Cloud に AWS S3 へのアクセス権を付与するには、IAM ポリ�
 
     </Admonition>
 
-1. **Review and create** ページで、作成するポリシーの **Policy Name**（例: `zilliz-policy-for-integration-0819`）と **Description**（任意）を入力し、**Permissions defined in this policy** を確認します。ポリシー名は後のステップで必要になるため、必ず覚えておいてください。
+1. **Review and create** ページで、作成するポリシーの **Policy Name**（例: `zilliz-policy-for-integration-0819`）と **Description**（任意）を入力し、**Permissions defined in this policy** を確認します。ポリシー名は後のステップで必要になるため、覚えておいてください。
 
 1. **Create policy** を選択して新しいポリシーを保存します。完了したら、[ステップ 4](./integrate-with-aws-s3) に進みます。
 
@@ -215,7 +215,7 @@ AWS コンソールで IAM ロールを作成する前に、Zilliz Cloud コン�
 
 </Procedures>
 
-完了したら、次の手順で IAM ロールを作成します。
+完了したら、IAM ロールを作成するために次の操作を行います。
 
 <Supademo id="cmeic6bis9dgth3pybfmk8143" title="Step 4: Create IAM role (2)" />
 
@@ -259,7 +259,7 @@ AWS コンソールで IAM ロールを作成する前に、Zilliz Cloud コン�
 
 1. **Name, review, and create** ステップで、ロール名（例: `zilliz-integration-role-0819`）を入力し、設定を確認します。次に、**Create role** をクリックします。
 
-1. 作成したロールの詳細ページに移動し、そのロールに対応する **ARN** をコピーします。これは [ステップ 5](./integrate-with-aws-s3#step-5-validate-and-add-integration) で Zilliz Cloud コンソールにおいて必要になります。
+1. 作成したロールの詳細ページに移動し、そのロールに対応する **ARN** をコピーします。この ARN は、[ステップ 5](./integrate-with-aws-s3#step-5-validate-and-add-integration) で Zilliz Cloud コンソールに必要になります。
 
 </Procedures>
 
@@ -377,7 +377,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
 
 1. ストレージ連携を作成します。
 
-    このリクエストは、description 以外は検証リクエストとほとんどのパラメーターが共通です。
+    このリクエストは、説明を除き、検証リクエストとほとんどのパラメーターが共通です。
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -417,7 +417,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
 
 </Procedures>
 
-## 連携を管理する\{#manage-integrations}
+## 連携の管理\{#manage-integrations}
 
 連携を追加すると、必要に応じてその詳細を表示したり、連携を削除したりできます。
 
@@ -425,7 +425,7 @@ Zilliz Cloud コンソールでの操作の代わりに、ストレージ連携�
 
 <Procedures>
 
-1. プロジェクトページで、左側のナビゲーションパネルから **Integrations** に移動します。
+1. プロジェクトページの左側ナビゲーションパネルから **Integrations** を選択します。
 
 1. 対象の連携をクリックし、**Actions** の下にある **...** をクリックします。
 
@@ -549,7 +549,7 @@ curl --request DELETE \
 
 ## トラブルシューティング\{#troubleshooting}
 
-連携のプロセスで問題が発生した場合に備えて、よくあるエラーメッセージとその解決策を以下に示します。
+連携のプロセスで問題が発生した場合は、一般的なエラーメッセージとその解決策を以下に示します。
 
 ### バケットリージョンの不一致\{#bucket-region-mismatch}
 
@@ -579,7 +579,7 @@ check bucket failed: get bucket location: operation error S3: GetBucketLocation,
 
 - バケットが存在すること、および Zilliz Cloud の構成で名前が正しく入力されていることを確認します。
 
-### バケットのロケーションに対するアクセス拒否\{#access-denied-for-bucket-location}
+### バケットのロケーションへのアクセス拒否\{#access-denied-for-bucket-location}
 
 **説明**: このエラーは、IAM ロールに S3 バケットのロケーションにアクセスするために必要な権限がない場合に発生します。
 
@@ -593,7 +593,7 @@ check bucket failed: get bucket location: operation error S3: GetBucketLocation,
 
 - ポリシーに `s3:GetBucketLocation` 権限が、`s3:GetObject`、`s3:PutObject`、`s3:ListBucket` などの他の必要な権限とともに含まれていることを確認します。
 
-### ロール引き受けの失敗\{#role-assumption-failures}
+### ロールの引き受けの失敗\{#role-assumption-failures}
 
 - **認証情報の誤り**
 
@@ -609,7 +609,7 @@ check bucket failed: get bucket location: operation error S3: GetBucketLocation,
 
     - IAM ロールの信頼ポリシーが Zilliz Cloud にそのロールの引き受けを許可していることを確認します。
 
-- **クロスアカウントのロール引き受けの拒否**
+- **クロスアカウントのロールの引き受けの拒否**
 
     **説明**: このエラーは、ロール ARN、外部 ID、および信頼ポリシーが正しい場合でも、AWS 組織の RCP がクロスアカウントのロール引き受けを拒否したときに発生します。
 
@@ -619,9 +619,9 @@ check bucket failed: get bucket location: operation error S3: GetBucketLocation,
 
     **解決策**:
 
-    AWS 組織の管理者に、AWS 組織の RCP が組織外からのロール引き受けを拒否しているかどうかを確認してください。拒否している場合は、変更を依頼してください。
+    AWS 組織の管理者に、AWS 組織の RCP が組織外からのロールの引き受けを拒否しているかどうかを確認してください。拒否している場合は、変更を依頼してください。
 
-    以下は、AWS 組織で設定可能な RCP の例です。これは参考用であり、本番環境では使用しないでください。すべての条件が満たされると、ロール引き受けリクエストは拒否されます。
+    以下は、AWS 組織で設定可能な RCP の例です。これは参考用であり、本番環境では使用しないでください。すべての条件が満たされると、ロールの引き受けリクエストは拒否されます。
 
     ```json
     {

@@ -1996,9 +1996,9 @@
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "7e945dceb2f75f889b27fe92f47e3e2afd16b6d9295c2fba989bc20f8e960a48",
+      "sourceHash": "5551fed4cb893f1031546117a717f3c3738e1f1160dc58a3e82b53d0a2594290",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-12-14T17:51:08.557Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/function/bm25-function.md": {
       "sourceHash": "16b2fd926baa417c94121142c771adffa9121d06b89c9dc24dbb00ac4fdbb46d",
@@ -2006,9 +2006,9 @@
       "translatedAt": "2026-11-19T03:42:23.854Z"
     },
     "content/en/guides/tutorials/development/function/function-and-model-inference-overview.md": {
-      "sourceHash": "7b3c9b8246ba83afc9b1478581fbab7e01b7cd7a855bf113096c5cce9b63c4c9",
+      "sourceHash": "f02925d56d482e994d85c539f5fd4ea3f46b48e09996f651d3468aee135ccbaf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/function-and-model-inference-overview.md",
-      "translatedAt": "2026-12-14T16:15:38.393Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/function/minhash-function.md": {
       "sourceHash": "c88de076adcf6e744815bcd4459af9f4fb778070f534a189cab1308e557b83e7",
@@ -2091,9 +2091,9 @@
       "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/index/autoindex-explained.md": {
-      "sourceHash": "5edb6a5136fd921d3eca49b48c66053af6cf3ff073ac31898c2caf06b09ff782",
+      "sourceHash": "3dfda90d399f3dc19fb1e87e1126597e53dca4a2c3d7c824211e74dd282b7dbf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/autoindex-explained.md",
-      "translatedAt": "2026-12-14T16:15:38.393Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/bitmap-index-type.md": {
       "sourceHash": "026ad257965a20bc1ee4eb9170c001cf2d7e22a5a19ebbf4c13ea66c9ac3949a",
@@ -2141,14 +2141,14 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "4f76d5c73a2eb66f97dd7d58775a626b5f562f0f4159e41f2cbd4e1f7879dd64",
+      "sourceHash": "0e8d011d012fb3c2f9841690021f730894ccbe7c098dc83d9a1aff71a78957fc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/count-entities.md": {
-      "sourceHash": "9479be4eb8a5860f43e948b63315ea8154f9be0a5c2f35a4a479653fdcfcafb7",
+      "sourceHash": "dd7e747eeb74675293a590cdca9f0fb263c2d36bbb375e00ac6478d83594979b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/count-entities.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/delete-entities.md": {
       "sourceHash": "33c0303b15c620e76e491a6c18fdd9917ce0034aec1c053676dd4d26ce513e69",
@@ -2216,9 +2216,9 @@
       "translatedAt": "2026-11-09T13:46:13.778Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-best-practices.md": {
-      "sourceHash": "996dcd5a9fe9ae28a53492d9e32457a61b4e9505463d348e4fceeb5f0d6774c8",
+      "sourceHash": "883bdd02edd83a9dd09719b97fed0652a4e9b7df0570ce2665309d96a63cfba8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
       "sourceHash": "627a1910df2e85bb23342ce8e4d46a09a9907c626e577ccd6b91414ce8374fa2",
@@ -2311,9 +2311,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
-      "sourceHash": "4c6648558425caf04720fd5866f95fa39ca241fc047b9be04f9fbcb9e5eb12af",
+      "sourceHash": "b9eac02d9c90b6494d3ee77109de755336e33d6d24f89647fc1c3a7df19e2593",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md": {
       "sourceHash": "eda94ed1917042f5b274b84a20652b1ebce97dd33875e662f406a30a3fa6dec9",
@@ -2466,9 +2466,9 @@
       "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md": {
-      "sourceHash": "4d7af33f29e6909f62ead07c842d299bd752b22522b5c5374ed3140198824ad5",
+      "sourceHash": "ee05f7b69fc7466400038278a7979fbb8686cbe9cab7d9dc09a71256479ef292",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/tune-recall-rate.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/search-and-query/use-mmap.md": {
       "sourceHash": "e646073bce9ee8f2581e98a99f566867aed9e4be4e551d06ef2443d56e6dccd2",
@@ -2486,9 +2486,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
-      "sourceHash": "b722a47e5be3fd90a99274d816b05326636a87b2ff394e10b53d37229cc894a4",
+      "sourceHash": "aeed25ad15bbe8d185ffcbd5f3e8e164f2ee4f58bcfa1d0a06a28d2884fb522b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots-console.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots.md": {
       "sourceHash": "5b06de052b97ea8aac52f1d764b0561ef607ff7cd61c945d87aa602325b6c4ce",
@@ -2501,34 +2501,34 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
-      "sourceHash": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b",
+      "sourceHash": "fac62eb92e67a362ecdf604de0692a9c1bb50ae8db560e93969063e7a92c9375",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/external-volume.md",
-      "translatedAt": "2026-12-14T17:51:08.557Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/volume/managed-volume.md": {
-      "sourceHash": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991",
+      "sourceHash": "2a7e37d012e90a103bdcb01844cd73cc9ea7996e69881af898c4c7f8251511d9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/managed-volume.md",
-      "translatedAt": "2026-12-14T17:51:08.557Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
-      "sourceHash": "4c6989310e5c28dbd830284d7060bdf177bfce55ca1402e819cdc9c18d0d94e2",
+      "sourceHash": "faa91b92e3ba85ecfee00d32cfc626236e1c0ddba87a7dff0ecc5d9145ca08a1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
-      "translatedAt": "2026-12-16T05:52:11.801Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md": {
-      "sourceHash": "4c406888baf7e6d7dd943c9de4141ca36b88afc10d5ae92eb7ca3d0f633d2d7d",
+      "sourceHash": "c83d5d4ebf28d6ac69048ebe72b68f46ba73edf491d9613eefe5e87842e9bce6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md",
-      "translatedAt": "2026-12-16T05:52:11.801Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-gcp.md": {
-      "sourceHash": "80ec69e4bc3ac137e71f738c4481060f12e1f9b513258b704935f1dd85c461ab",
+      "sourceHash": "674b55839bba8aa52bfb0e121c0028ea8ffd9565db89818a333a8876305c20c0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/storage-integration/integrate-with-gcp.md",
-      "translatedAt": "2026-12-16T05:52:11.801Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md": {
-      "sourceHash": "b0e2e114b0b2f6803bf93d15179d9a00081707e2a3aa5723b148aeb000d6e06b",
+      "sourceHash": "70aa2c1e5d4046fcaa7018bd7d7847e61e45e68b684aec09f6fe97345a541604",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-16T18:16:59.032Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "efbe06ca297efdc22d760cda836757fc29b9f4e5b1f2da729e1b38066b838897",

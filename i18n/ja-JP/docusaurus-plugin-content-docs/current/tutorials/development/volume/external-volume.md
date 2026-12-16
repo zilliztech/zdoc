@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "外部ボリュームは、独自のクラウドオブジェクトストレージ（AWS S3、Google Cloud Storage、Azure Blob Storage など）内のバケットまたはパスへの読み取り専用参照であり、データをコピーまたは移動せずに Zilliz Cloud がその場でデータにアクセスできるようにします。 | Cloud"
+description: "外部ボリュームは、自社のクラウドオブジェクトストレージ（AWS S3、Google Cloud Storage、Azure Blob Storage など）内のバケットまたはパスへの読み取り専用の参照であり、Zilliz Cloud がデータをコピーまたは移動せずにその場でアクセスできるようにします。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-external-volume
 sidebar_label: "外部ボリューム"
-sidebar_position: 2
+sidebar_position: 56
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-volume/source.md"
 
 ---
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 # 外部ボリューム
 
 
-外部ボリュームは、独自のクラウドオブジェクトストレージ（AWS S3、Google Cloud Storage、Azure Blob Storage など）内のバケットまたはパスへの読み取り専用の参照です。これにより、Zilliz Cloud はデータをコピーまたは移動せずに、その場でデータにアクセスできます。
+外部ボリュームは、自社のクラウドオブジェクトストレージ（AWS S3、Google Cloud Storage、Azure Blob Storage など）内のバケットまたはパスへの読み取り専用の参照であり、Zilliz Cloud がデータをコピーまたは移動せずにその場でアクセスできるようにします。
 
 
 
@@ -32,22 +32,22 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 考慮事項\{#considerations}
 
-- ボリュームは、プロジェクトのクラウドプロバイダーとリージョンに限定されます。たとえば、プロジェクトが AWS us-west-2 にある場合、ボリュームは AWS us-west-2 でのみ作成できます。
+- ボリュームは、プロジェクトのクラウドプロバイダーとリージョンに制限されます。たとえば、プロジェクトが AWS us-west-2 にある場合、ボリュームは AWS us-west-2 でのみ作成できます。
 
 - ボリュームをクラスターで使用するには、クラスターがボリュームと同じクラウドプロバイダーおよびリージョンにある必要があります。
 
 - ボリュームを作成および管理するには、**Project Admin** である必要があります。
 
-- ボリュームの構成は、作成後に編集できません。ボリュームの設定を変更する場合は、目的の設定で新しいボリュームを作成してください。
+- ボリュームは、作成後に構成を編集できません。ボリュームの設定を変更する場合は、目的の設定で新しいボリュームを作成してください。
 
-- 外部ボリュームでは、データはバケット内に保持されます。そのため、データファイルは外部ボリューム上ではなくクラウドオブジェクトストレージで管理する必要があります。
+- 外部ボリュームの場合、データは自社のバケットに残ります。そのため、データファイルは外部ボリューム上ではなく、自社のクラウドオブジェクトストレージ内で管理する必要があります。
 
-- 各組織では、最大 **100 個の外部ボリューム**を作成できます。
+- 各組織では、最大 **100 個の外部ボリューム** を作成できます。
 
 ## 事前準備\{#before-you-start}
 
 
-外部ボリュームを作成する前に、[AWS S3 バケット](./integrate-with-aws-s3)、[Google GCS バケット](./integrate-with-gcp)、[Azure Storage Blob](./integrate-with-azure-blob-storage) を統合する必要があります。ストレージ統合は、作成する外部ボリュームと同じクラウドプロバイダーおよびリージョンにある必要があることに注意してください。
+外部ボリュームを作成する前に、[AWS S3 バケット](./integrate-with-aws-s3)、[Google GCS バケット](./integrate-with-gcp)、および [Azure Storage Blob](./integrate-with-azure-blob-storage) を統合する必要があります。ストレージ統合は、作成する外部ボリュームと同じクラウドプロバイダーおよびリージョンにある必要があります。
 
 
 
@@ -219,17 +219,17 @@ import Procedures from '@site/src/components/Procedures';
     </TabItem>
     </Tabs>
 
-    次の表では、パラメーターについて説明します。
+    次の表にパラメーターを示します。
 
     | **パラメーター** | **説明** |
     | --- | --- |
     | `projectId` | ボリュームを作成するプロジェクトの ID です。 |
-    | `regionId` | 作成するボリュームのリージョンは、データをインポートまたは移行する予定のターゲットクラスターのクラウドプロバイダーおよびリージョンと一致する必要があります。 |
-    | `volumeName` | 作成するボリュームの名前は組織全体で一意である必要があり、64 文字以内で、英字またはアンダースコアで始まり、英字、数字、ハイフン、アンダースコアのみを含める必要があります。 |
+    | `regionId` | 作成するボリュームのリージョンは、データのインポートまたは移行先として予定しているターゲットクラスターのクラウドプロバイダーおよびリージョンと一致する必要があります。 |
+    | `volumeName` | 作成するボリュームの名前は、組織全体で一意であり、64 文字以下で、英字またはアンダースコアで始まり、英字、数字、ハイフン、アンダースコアのみを含む必要があります。 |
     | `type` | 外部ボリュームを作成するには、パラメーターを `EXTERNAL` に設定します。デフォルトは `MANAGED` です。 |
-    | `storageIntegrationId` | 参照するストレージ統合の ID です。`type=EXTERNAL` の場合に必須です。選択するストレージ統合は、作成する外部ボリュームと同じ組織およびリージョンに属している必要があります。 |
-    | `path` | ストレージパスです。`type=EXTERNAL` の場合に必須です。 |
-    | `description`（オプション） | 作成するボリュームの説明です。最大 255 文字です。 |
+    | `storageIntegrationId` | 参照するストレージ統合の ID です。`type=EXTERNAL` の場合は必須です。選択するストレージ統合は、作成する外部ボリュームと同じ組織およびリージョンに属している必要があります。 |
+    | `path` | ストレージパスです。`type=EXTERNAL` の場合は必須です。 |
+    | `description`（任意） | 作成するボリュームの説明です。最大 255 文字です。 |
 
 - **Web コンソールを使用する場合**
 
@@ -244,15 +244,15 @@ import Procedures from '@site/src/components/Procedures';
 
     1. ボリュームの構成を設定します。
 
-        次の表では、外部ボリュームの作成時に使用する各パラメーターについて説明します。
+        次の表に、外部ボリュームの作成時に使用する各パラメーターを示します。
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | 名前 | ボリューム名は組織全体で一意である必要があり、64 文字以内で、英字またはアンダースコアで始まり、英字、数字、ハイフン、アンダースコアのみを含める必要があります。 |
-        | 説明 | このパラメーターはオプションです。最大 255 文字です。 |
-        | ボリュームタイプ | ボリュームタイプとして「External」を選択します。 |
-        | クラウドプロバイダーとリージョン | ボリュームのクラウドプロバイダーとリージョンは、データをインポートまたは移行する予定のターゲットクラスターのクラウドプロバイダーおよびリージョンと一致する必要があります。 |
-        | ストレージ統合とパス | ストレージ統合（[AWS S3 バケット](./integrate-with-aws-s3)、[Google GCS バケット](./integrate-with-gcp)、[Azure Blob Storage](./integrate-with-azure-blob-storage)）は、クラウドストレージへのアクセス構成をカプセル化する認証情報オブジェクトです。<br/>パスは、データが配置される場所へのポインターです。（例：`folder/`） |
+        | Name | ボリュームの名前は、組織全体で一意であり、64 文字以下で、英字またはアンダースコアで始まり、英字、数字、ハイフン、アンダースコアのみを含む必要があります。 |
+        | Description | このパラメーターは任意です。最大 255 文字です。 |
+        | Volume Type | ボリュームタイプとして "External" を選択します。 |
+        | Cloud Provider & Region | ボリュームのクラウドプロバイダーおよびリージョンは、データのインポートまたは移行先として予定しているターゲットクラスターのクラウドプロバイダーおよびリージョンと一致する必要があります。 |
+        | Storage Integration & Path | ストレージ統合（[AWS S3 バケット](./integrate-with-aws-s3)、[Google GCS バケット](./integrate-with-gcp)、[Azure Blob Storage](./integrate-with-azure-blob-storage)）は、クラウドストレージのアクセス構成をカプセル化する認証情報オブジェクトです。<br/>パスは、データが配置されている場所へのポインターです（例：`folder/`）。 |
 
     1. **Create** をクリックします。
 
@@ -262,7 +262,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## ボリュームを一覧表示する\{#list-volumes}
 
-プロジェクト内の既存のボリュームをすべて表示できます。
+プロジェクト内の既存のすべてのボリュームを表示できます。
 
 - **SDK を使用する場合**
 
@@ -383,7 +383,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. 左側のナビゲーションペインで **Volumes** をクリックします。
 
-    1. プロジェクト内の既存のボリュームをすべて表示します。
+    1. プロジェクト内の既存のすべてのボリュームを表示します。
 
     </Procedures>
 
@@ -524,7 +524,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. 左側のナビゲーションペインで **Volumes** をクリックします。
 
-    1. 対象のボリュームをクリックし、**Overview** タブに切り替えます。
+    1. 対象のボリュームをクリックしてから、**Overview** タブに切り替えます。
 
     1. ボリュームの詳細を表示します。
 
@@ -532,9 +532,9 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 外部ボリュームを削除する\{#delete-an-external-volume}
 
-外部ボリュームが不要になった場合は、いつでも削除できます。
+不要になった外部ボリュームはいつでも削除できます。
 
-外部ボリュームを削除すると、Zilliz Cloud からボリュームのメタデータのみが削除され、データはクラウドオブジェクトストレージ内にそのまま残ります。
+外部ボリュームを削除すると、Zilliz Cloud からボリュームのメタデータのみが削除されます。データは自社のクラウドオブジェクトストレージ内にそのまま残ります。
 
 - **SDK を使用する場合**
 
@@ -673,45 +673,45 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 課金\{#billing}
 
-外部ボリュームの作成および使用には Zilliz Cloud の料金はかかりません。支払い方法は必要ありません。
+外部ボリュームの作成と使用には、Zilliz Cloud の料金は発生しません。支払い方法は不要です。
 
-ただし、インポートまたは移行中に Zilliz Cloud がバケットから読み取る際、クラウドプロバイダーからデータリクエスト料金が請求される場合があります。詳細は、[Amazon S3 の料金](https://aws.amazon.com/s3/pricing/)、[Google Cloud Storage の料金](https://cloud.google.com/storage/pricing)、[Azure Blob Storage の料金](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/) を参照してください。
+ただし、インポートまたは移行中に Zilliz Cloud がバケットから読み取る際、クラウドプロバイダーからデータリクエスト料金が課される場合があります。詳細は、[Amazon S3 の料金](https://aws.amazon.com/s3/pricing/)、[Google Cloud Storage の料金](https://cloud.google.com/storage/pricing)、[Azure Blob Storage の料金](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/) を参照してください。
 
 
-## FAQ\{#faqs}
+## よくある質問\{#faqs}
 
-**請求書の未払いにより組織が凍結されると、ボリュームはどうなりますか？**
+**請求書の支払期限を過ぎて組織が凍結された場合、ボリュームはどうなりますか？**
 
-組織が凍結されると、無料トライアルと従量課金の両方を含むすべてのマネージドボリューム、およびそれらに保存されているすべてのファイルが削除され、復元できなくなります。外部ボリュームも凍結され、新しい操作には使用できなくなりますが、独自のバケット内のデータは影響を受けません。
+組織が凍結されると、無料トライアルと従量課金の両方のすべてのマネージドボリューム、およびそれらに保存されているすべてのファイルが削除され、復元できなくなります。外部ボリュームも凍結され、新しい操作には使用できませんが、自社のバケット内のデータは影響を受けません。
 
 ボリュームの使用を継続するには、まず未払いの請求書をすべて決済してください。
 
 **外部ボリュームと外部ストレージからの直接インポートの違いは何ですか？**
 
-どちらも、独自の S3 バケットまたは GCS バケットからデータをインポートできます。主な違いは次のとおりです。
+どちらも、自社の S3 バケットまたは GCS バケットからデータをインポートできます。主な違いは次のとおりです。
 
 
-- 外部ボリュームでは、認証情報管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームと操作で再利用されます。データエンジニアはクラウドストレージのキーに直接アクセスする必要がありません。
+- 外部ボリュームでは、認証情報管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure Blob Storage コンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームと操作で再利用されます。データエンジニアがクラウドストレージキーに直接アクセスする必要はありません。
 
 
 
-- [外部ストレージからの直接インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。1 回限りのインポートには簡単ですが、認証情報の分離や再利用には対応していません。
+- [外部ストレージの直接インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用は提供されません。
 
 **作成後に外部ボリュームのストレージ統合またはパスを変更できますか？**
 
-いいえ。外部ボリュームの作成後は、ストレージ統合とパスを変更できません。別のストレージ統合またはパスを使用するには、新しい外部ボリュームを作成してください。
+いいえ。ストレージ統合とパスは、外部ボリュームの作成後に変更できません。別のストレージ統合またはパスを使用するには、新しい外部ボリュームを作成してください。
 
 **アクティブなジョブまたは外部コレクションによって参照されている外部ボリュームを削除できますか？**
 
 いいえ。ダウンストリームの外部コレクションまたはアクティブなジョブがボリュームを参照している場合、削除はブロックされます。
 
-**外部ボリュームを使用するとデータ転送料金が請求されますか？**
+**外部ボリュームを使用するとデータ転送料金が課されますか？**
 
-いいえ。外部ボリュームは、クラスターと同じクラウドプロバイダーおよびリージョンにある必要があります。すべてのデータアクセスは同じリージョン内で行われるため、Zilliz Cloud ではリージョン間のデータ転送料金は発生しません。
+いいえ。外部ボリュームは、クラスターと同じクラウドプロバイダーおよびリージョンにある必要があります。すべてのデータアクセスが同じリージョン内で行われるため、Zilliz Cloud ではクロスリージョンのデータ転送料金は発生しません。
 
 **ボリュームのステータスにはどのような意味がありますか？**
 
-次の表に、ボリュームのステータスの一覧を示します。
+次の表に、想定されるボリュームのステータスを示します。
 
 
 <table>
@@ -725,11 +725,11 @@ import Procedures from '@site/src/components/Procedures';
    </tr>
    <tr>
      <td><p><strong>Frozen</strong></p></td>
-     <td><p>請求書の未払いにより組織が凍結されています。ボリュームは新しい操作には使用できません。ボリュームの使用を継続するには、<a href="/docs/view-invoice">請求書</a>をお支払いください。</p></td>
+     <td><p>支払期限を過ぎた<a href="/docs/view-invoice">請求書</a>のため、組織が凍結されています。ボリュームは新しい操作には使用できません。ボリュームの使用を継続するには、請求書を支払ってください。</p></td>
    </tr>
    <tr>
      <td><p><strong>Error</strong></p></td>
-     <td><p>ストレージ統合の検証に失敗しました。構成を確認して再試行してください。</p><p>該当するストレージ統合は次のとおりです。</p><ul><li><p><a href="./integrate-with-aws-s3">AWS S3 バケット</a>、</p></li><li><p><a href="./integrate-with-gcp">Google Cloud Storage バケット</a>、または</p></li><li><p><a href="./integrate-with-azure-blob-storage">Microsoft Azure BLOB ストレージコンテナー</a></p></li></ul></td>
+     <td><p>ストレージ統合の検証に失敗しました。構成を確認して再試行してください。</p><p>該当するストレージ統合は次のとおりです。</p><ul><li><p><a href="./integrate-with-aws-s3">AWS S3 バケット</a>、</p></li><li><p><a href="./integrate-with-gcp">Google Cloud Storage バケット</a>、または</p></li><li><p><a href="./integrate-with-azure-blob-storage">Microsoft Azure Blob Storage コンテナー</a></p></li></ul></td>
    </tr>
 </table>
 
