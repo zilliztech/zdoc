@@ -47,6 +47,8 @@ interface Formatter
 
     将已缓冲的列序列化到 `dir` 下的文件中，并返回生成的本地文件路径。
 
+    Parquet 列表值可以是数组或类型化数组。对于嵌套在结构体中的数组字段，必须提供 `element_type`，且其值必须为 `Bool`、`Int8`、`Int16`、`Int32`、`Int64`、`Float`、`Double` 或 `VarChar` 之一；非空数组子字段的值必须为数组，结构体数组的条目必须为非空对象。可空的结构体子字段和列表元素会得到保留，`Int64` 数组中的 `null` 元素仍为 `null`。
+
 ## 示例\{#example}
 
 ```javascript
