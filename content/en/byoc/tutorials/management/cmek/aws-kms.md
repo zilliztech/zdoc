@@ -43,6 +43,8 @@ For details on how encryption works and its scope, refer to [this section](./cme
 
 Each project allows up to **20** keys, regardless of the KMS providers. You can either add an existing KMS key or follow the instructions in the Zilliz Cloud console to create a KMS key and add it to Zilliz Cloud.
 
+
+
 If the drop-down list in the **Select AWS IAM Role** step is empty, you need to add a CMEK role using [Zilliz Cloud Terraform provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) in advance.
 
 <Procedures>
@@ -107,8 +109,6 @@ If the drop-down list in the **Select AWS IAM Role** step is empty, you need to 
 
 </Procedures>
 
-<NextChannel action="include">
-
 Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate KMS Key** and **Add** in the dialog box. The following `POST` request verifies the IAM role, the key metadata, and the enabled state of the key without registering it.
 
 ```bash
@@ -162,7 +162,6 @@ curl --request POST \
 # }
 ```
 
-</NextChannel>
 
 <Admonition type="info" title="Notes">
 
@@ -187,8 +186,6 @@ You can view the added AWS KMS keys on the Zilliz Cloud console.
 1. (Optional) Click **Remove** to remove obsolete ones.
 
 </Procedures>
-
-<NextChannel action="include">
 
 Alternatively, you can manage the added keys programmatically. The following `GET` request lists all KMS keys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
 
@@ -241,7 +238,6 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 

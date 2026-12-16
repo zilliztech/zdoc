@@ -44,8 +44,6 @@ Each project allows up to **20** keys, regardless of the KMS providers. To add a
 
 To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Network** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Google Cloud region, click **+ CMEK**, and follow the steps in the **Add CMEK (Google Cloud KMS)** dialog box to complete the process.
 
-<NextChannel action="include">
-
 Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the dedicated service account and the permissions to grant on the key, instead of clicking **Prepare Service Account** in the dialog box.
 
 ```bash
@@ -75,8 +73,6 @@ curl --request POST \
 ```
 
 This API only prepares the authorization materials: creating the key ring and the CryptoKey is not covered, so create them with `gcloud`, or with the commands prepared by the console dialog, before validating and registering the key.
-
-</NextChannel>
 
 <Procedures>
 
@@ -115,8 +111,6 @@ This API only prepares the authorization materials: creating the key ring and th
     1. Once the key is validated, click **Add** to add the key.
 
 </Procedures>
-
-<NextChannel action="include">
 
 Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate KMS Key** and **Add**. Use the key resource name returned by the gcloud commands as the `keyIdentifier`, and supply the service account prepared above in `externalCred`.
 
@@ -171,8 +165,6 @@ curl --request POST \
 # }
 ```
 
-</NextChannel>
-
 ## Manage Google Cloud KMS Keys\{#manage-google-cloud-kms-keys}
 
 You can view the added Google Cloud KMS keys on the Zilliz Cloud console.
@@ -190,8 +182,6 @@ You can view the added Google Cloud KMS keys on the Zilliz Cloud console.
 1. (Optional) Click **Remove** to remove obsolete ones.
 
 </Procedures>
-
-<NextChannel action="include">
 
 Alternatively, you can manage the added keys programmatically. The following `GET` request lists all CryptoKeys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
 
@@ -244,7 +234,6 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 

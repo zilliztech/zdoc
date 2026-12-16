@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "import-data-via-sdks",
-  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+  "master_sha": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
+  "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
   "channel": null,
-  "source_sha256": "449ff5114c07618e86d2430434d2a4beb15121fb75fa5eaee749e01656ee04d2",
-  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "source_sha256": "562c262e9d1b51bd62907c88ae8e1712645841426b20be094a78062aec21e02a",
+  "shared_config_sha256": "031deeebee90717da1da2f7d5c454c1bbd0f07c68505042fe7f02c1f1b7e4847",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "53e7aa8ad9e85a7b968276da0e735dc9a41e7b3b314c422054983db59328eff9",
+      "sha256": "7db85b08d501a96b99793fa88432506a8d97055c1f25895efbd39371f8ab716f",
       "channels": {
-        "current_sha256": "375312e2f4fb2e96d2bd83c4aa690374d41cc2ebfbbdcee06c379f00d15ec9c7",
-        "next_sha256": "375312e2f4fb2e96d2bd83c4aa690374d41cc2ebfbbdcee06c379f00d15ec9c7"
+        "current_sha256": "adf34b3df6d2f8ef450ac61b300e2180514da557d4539490f15def7ca6e79280",
+        "next_sha256": "adf34b3df6d2f8ef450ac61b300e2180514da557d4539490f15def7ca6e79280"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "602bc6bb3b9b8a3be9c064f82f7abda5e7ad36f380516a381bdf72e64257fff3",
+      "sha256": "9374c6a67b08413950b16537b7a07602bed44b3703ef326c2276bd4a675d1a60",
       "channels": {
-        "current_sha256": "714afb238d9ef36e4644e1320b5db31fc381eae9f2186be4f99cb2ded8c5802b",
-        "next_sha256": "714afb238d9ef36e4644e1320b5db31fc381eae9f2186be4f99cb2ded8c5802b"
+        "current_sha256": "6263b74ef596ec52df6cb3c6f987a770e2e3ceb840f043e59d00b2a10656470c",
+        "next_sha256": "6263b74ef596ec52df6cb3c6f987a770e2e3ceb840f043e59d00b2a10656470c"
       }
     }
   ],

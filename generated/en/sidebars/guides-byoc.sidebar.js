@@ -608,6 +608,12 @@ module.exports = [
               },
               {
                 "type": "doc",
+                "id": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
+                "label": "Collection as Source",
+                "key": "doc:tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source"
+              },
+              {
+                "type": "doc",
                 "id": "tutorials/development/collection/external-collection/external-collection-limits",
                 "label": "External Collection Limits",
                 "key": "doc:tutorials/development/collection/external-collection/external-collection-limits"

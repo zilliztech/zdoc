@@ -550,6 +550,101 @@ For successful data import, ensure the target collection has less than 10,000 ru
 
 </Admonition>
 
+### Retry an import request with an idempotency key\{#retry-an-import-request-with-an-idempotency-key}
+
+If a submit request times out or fails before Zilliz Cloud returns a job ID, retrying the same import can accidentally create a duplicate job. The create-import-job endpoint accepts an optional `Idempotency-Key` header: as long as you retry the same request with the same key, Zilliz Cloud returns the job created by the first request instead of creating a new one.
+
+Follow these rules when you retry an import:
+
+- Generate one idempotency key per logical import, save it, and reuse the same key and the same request parameters on every retry.
+- A key can be up to 256 printable ASCII characters. An invalid key fails the request with error 1100.
+- To check the status of the returned job, see [Check import progress](#check-import-progress) below.
+
+The example in the Python tab requires pymilvus 3.0.3 or later.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+import uuid
+
+from pymilvus.bulk_writer import bulk_import, IDEMPOTENCY_KEY_HEADER
+
+CLOUD_API_ENDPOINT = "https://api.cloud.zilliz.com"
+CLUSTER_ID = "inxx-xxxxxxxxxxxxxxx"
+API_KEY = ""
+STORAGE_URL = ""
+ACCESS_KEY = ""
+SECRET_KEY = ""
+COLLECTION_NAME = "medium_articles"
+
+# Generate one idempotency key per logical import and save it for retries.
+idempotency_key = f"import-{COLLECTION_NAME}-{uuid.uuid4()}"
+
+import_params = dict(
+    api_key=API_KEY,
+    url=CLOUD_API_ENDPOINT,
+    cluster_id=CLUSTER_ID,
+    collection_name=COLLECTION_NAME,
+    object_url=STORAGE_URL,
+    access_key=ACCESS_KEY,
+    secret_key=SECRET_KEY,
+    headers={IDEMPOTENCY_KEY_HEADER: idempotency_key},
+)
+
+# Submit the import request.
+res_first = bulk_import(**import_params)
+job_id_first = res_first.json()["data"]["jobId"]
+print(f"First submission returned job ID: {job_id_first}")
+
+# Retry the SAME request with the SAME idempotency key and parameters.
+res_retry = bulk_import(**import_params)
+job_id_retry = res_retry.json()["data"]["jobId"]
+print(f"Retry returned job ID: {job_id_retry}")
+
+if job_id_first != job_id_retry:
+    print("Unexpected: the retry returned a different job ID.")
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Generate the idempotency key once and reuse it on every retry.
+IDEMPOTENCY_KEY="import-medium_articles-$(uuidgen)"
+
+curl --request POST \
+     --url "https://api.cloud.zilliz.com/v2/vectordb/jobs/import/create" \
+     --header "Authorization: Bearer ${API_KEY}" \
+     --header "Idempotency-Key: ${IDEMPOTENCY_KEY}" \
+     --header "Accept: application/json" \
+     --header "Content-Type: application/json" \
+     -d '{
+        "clusterId": "inxx-xxxxxxxxxxxxxxx",
+        "collectionName": "medium_articles",
+        "objectUrl": "YOUR_OBJECT_URL",
+        "accessKey": "YOUR_ACCESS_KEY",
+        "secretKey": "YOUR_SECRET_KEY"
+    }'
+```
+
+</TabItem>
+</Tabs>
+
+<Admonition type="note" title="Other SDKs">
+
+Currently, the Java, Go, Rust, and C# SDK bindings do not expose the `Idempotency-Key` request header. To make an import request idempotent in these languages, call the [Create Import Jobs](/reference/restful/create-import-jobs-v2) API directly with the header.
+
+</Admonition>
+
+If the two calls above return different job IDs, stop retrying and contact Zilliz Cloud support with the following information:
+
+- The timestamps of both requests.
+- The job IDs returned by both requests.
+- The version of the SDK that you use, for example `pip show pymilvus` for PyMilvus.
+- The request parameters with sensitive values, such as the API key and storage credentials, removed.
+
 ### Check import progress\{#check-import-progress}
 
 You can check the progress of a specified bulk-import job.

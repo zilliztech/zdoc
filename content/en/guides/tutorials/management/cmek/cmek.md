@@ -59,6 +59,8 @@ All data-related files stored in the following locations are encrypted:
 
 - To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.  Upgrading clusters does not encrypt data prior to the upgrade.
 
+- Clusters compatible with Milvus v3.0.x do not support CMEK yet. Zilliz Cloud will skip clusters with CMEK enabled during automatic upgrades, and a manual upgrade attempt will return an error, leaving the cluster compatible with Milvus v2.6.x.
+
 
 <Admonition type="info" title="Notes">
 

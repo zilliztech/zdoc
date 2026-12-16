@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "manage-cluster",
-  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+  "master_sha": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
+  "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
   "channel": null,
-  "source_sha256": "70ec667468f8b31460d749f72e8a2311a806bacf0eeec7648984532e56a79fc4",
-  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "source_sha256": "9c3c1b49058960674f7931f05956ee39e4adc7359e80e2356cdd9f922ff59c06",
+  "shared_config_sha256": "031deeebee90717da1da2f7d5c454c1bbd0f07c68505042fe7f02c1f1b7e4847",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "91160bafe6ef7b749c7a662a237215db5b4f9ccd1dc0f3cf10a306a58802f454",
+      "sha256": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
       "channels": {
-        "current_sha256": "b21fd85155f2d12938e65788eb91dc3efe82323205dc79d5ff5aa056f3e90496",
-        "next_sha256": "99394ac97a6c941ac18e6efb36ebec7da23082885d347641d945d5cebcedd7d1"
+        "current_sha256": "f780e8c74497df3d967a8604b023f252f1fcec88dcc20c49abf07493f8255c6a",
+        "next_sha256": "88668c57ae1fb7149b8aba7e2c1961b340fd071406af5181788c0b2cb61a7eb0"
       }
     },
     {

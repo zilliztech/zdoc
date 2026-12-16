@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "page_id": "aws-kms",
-  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+  "master_sha": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
+  "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
   "channel": null,
-  "source_sha256": "e8855d6767a7af5284fb55ccc3b8c94f9d77d6696922892e319760c2f57b7fd2",
-  "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
+  "source_sha256": "939d20ecab0eb75ae9cac514341e3a94069c8891e0ac19a1d7a73e1e0c0a3615",
+  "shared_config_sha256": "031deeebee90717da1da2f7d5c454c1bbd0f07c68505042fe7f02c1f1b7e4847",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
-      "sha256": "54fbc954535e28a4e1a95c00cc77ce026666514e44716c85f459c3ad1f5bce7e",
+      "sha256": "bd37cf2e587a30f7f7bb89156883a532bd9111c7885a37669ed2ea48dde4297f",
       "channels": {
-        "current_sha256": "de678ee889c0f66d33877b33ea142a5ecbb78df4ae01a3f8c4fbc6d326bc8346",
+        "current_sha256": "26f9dc2a85f63972aaecdb8a7df431cb5aafdf58a47222c57348acdcf5eceba1",
         "next_sha256": "26f9dc2a85f63972aaecdb8a7df431cb5aafdf58a47222c57348acdcf5eceba1"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
-      "sha256": "6e1274974fd14467bdaba1a24ff568fd7dafd887fd66e369079de18a149a8efb",
+      "sha256": "b997ce253f0f40fb8950cf4dd0307cbed67063e90889aeafc323060926fc432d",
       "channels": {
-        "current_sha256": "eb488670a07ab6fe17b54e81ad7a8dbb64438bf21b077a5442b896d341b7f472",
+        "current_sha256": "71c21702d3f85396cfa1652b97df85920c6397b73e143da0c08f86b7340a688b",
         "next_sha256": "71c21702d3f85396cfa1652b97df85920c6397b73e143da0c08f86b7340a688b"
       }
     }
