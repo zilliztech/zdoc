@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-security
 sidebar_label: "データセキュリティ"
-sidebar_position: 2
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-security/source.md"
 
 ---
@@ -28,33 +28,33 @@ Zilliz Cloud は、登録時からユーザーデータを次の方法で保護�
 
 - 高度な暗号化アルゴリズム（SHA-256、bcrypt）を使用します。
 
-- ユーザー名とパスワードを内部的に保存しないという厳格なポリシーを遵守します。
+- ユーザー名とパスワードを内部に保存しないという厳格なポリシーを順守します。
 
 
-## データの分離とレジデンシー\{#data-isolation-and-residency}
+## データの分離と保存場所\{#data-isolation-and-residency}
 
 Zilliz Cloud は、クラスターに対して堅牢な分離と保護を提供します。
 
 
-- **複数のデータレジデンシーオプション**: 好みのクラウドプロバイダーとリージョンにクラスターを作成できます。詳細は、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) を参照してください。
+- **複数のデータ所在地オプション**: 希望するクラウドプロバイダーとリージョンにクラスターを作成できます。詳細は、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) を参照してください。
 
 
 
-- **Dedicated 名前空間:** 各 Dedicated クラスターは、カスタマイズされたネットワークポリシーを備えた分離された名前空間で動作します。
+- **Dedicated 名前空間:** 各 Dedicated クラスターは、専用のネットワークポリシーを備えた分離された名前空間で動作します。
 
 - **ストレージの分離:** データは専用のオブジェクトストレージバケットに個別に保存されます。
 
-- **個別の VPC またはサブネット:** **Control Plane**（管理タスク）と **Data Plane**（運用処理）は、分離された個別の VPC またはサブネットに配置されます。
+- **異なる VPC またはサブネット:** **Control Plane**（管理タスク）と **Data Plane**（運用処理）は、それぞれ分離された VPC またはサブネットに配置されます。
 
 ## 認証\{#authentication}
 
-Zilliz Cloud は、安全なユーザー認証に OAuth0 を使用します。
+Zilliz Cloud は、安全なユーザー認証に OAuth0 を利用しています。
 
 - シングルサインオン（SSO）をサポートします。
 
 - 多要素認証（MFA）をサポートします。
 
-- API キーとクラスター認証情報を通じてクラスターへのアクセスを提供します。
+- API キーとクラスター認証情報によるクラスターアクセスを提供します。
 
 
 詳細は、[シングルサインオン（SSO）](./single-sign-on)、[MFA](/docs/multi-factor-auth)、[クラスター認証情報](/docs/cluster-credentials) を参照してください。
@@ -63,66 +63,66 @@ Zilliz Cloud は、安全なユーザー認証に OAuth0 を使用します。
 
 ## アクセス制御\{#access-control}
 
-きめ細かなロールベースのアクセス制御を提供します。
+詳細かつロールベースのアクセス制御を提供します。
 
-- 組織、プロジェクト、クラスターの階層化された権限を提供します。
+- 階層型の権限（組織、プロジェクト、クラスター）。
 
-- 権限の割り当てを簡素化する事前定義済みのロールを提供します。
+- 権限の割り当てを簡素化する定義済みロール。
 
 - コンソールでの直感的な操作と、アプリからのプログラムによるアクセスの両方が利用できます。
 
-詳細は、アクセス制御の解説を参照してください。
+詳細は、アクセス制御の説明を参照してください。
 
 ## セキュアなネットワークアクセス\{#secure-network-access}
 
-Zilliz Cloud は、次の方法でネットワーク上のやり取りを保護します。
+Zilliz Cloud は、次の方法でネットワーク通信を保護します。
 
-- **コンソール IP 許可リスト:** 許可された IP 範囲（CIDR ブロック）によってコンソールへのアクセスを制限します。
-
-
-- **クラスター IP 許可リスト:** IP 範囲によってクラスターのデータプレーンネットワークへのアクセスを制限します。
+- **コンソール IP 許可リスト:** 許可された IP 範囲（CIDR ブロック）でコンソールへのアクセスを制限します。
 
 
-- **プライベートリンク:** VPC と Zilliz Cloud のコントロールプレーン間に、安全でプライベートな接続を確立します。
+- **クラスター IP 許可リスト**: IP 範囲でクラスターのデータプレーンネットワークアクセスを制限します。
 
 
-詳細は、[クラスター IP 許可リストを設定する](./setup-whitelist)、[PrivateLink を設定する（AWS）](./setup-a-private-link-aws)、[Private Service Connect を設定する（GCP）](./setup-a-private-link-gcp)、[Private Link を設定する（Azure）](./setup-a-private-link-azure) を参照してください。
+- **Private Links:** VPC と Zilliz Cloud の Control Plane 間に安全でプライベートな接続を確立します。
+
+
+詳細は、[クラスター IP 許可リストの設定](./setup-whitelist)、[PrivateLink の設定（AWS）](./setup-a-private-link-aws)、[Private Service Connect の設定（GCP）](./setup-a-private-link-gcp)、[Private Link の設定（Azure）](./setup-a-private-link-azure) を参照してください。
 
 
 ## データ暗号化\{#data-encryption}
 
 ### 転送中\{#in-transit}
 
-- TLS 1.2 以上の HTTPS/gRPC を使用します。
+- TLS 1.2 以上の HTTPS/gRPC。
 
-- AES-256 暗号化によって、安全なデータ転送を確保します。
+- AES-256 暗号化により、安全なデータ転送を実現します。
 
-### 保存中\{#at-rest}
+### 保存時\{#at-rest}
 
-- ディスク/Object Storage に保存されたデータは、AES-256（256 ビット Advanced Encryption Standard）暗号化アルゴリズムを使用して暗号化されます。
+- Disk/Object Storage に保存されたデータは、AES-256（256 ビット Advanced Encryption Standard）暗号化アルゴリズムを使用して暗号化されます。
 
 ## 監査ログとモニタリング\{#audit-logging-and-monitoring}
 
 監査ログを通じて可視性と説明責任を維持します。
 
-- コントロールプレーンとデータプレーンの両方にわたるアクティビティを記録します。
+- Control Plane と Data Plane の両方にわたるアクティビティを記録します。
 
 - ログをストレージソリューションに直接ストリーミングします。
 
-- サードパーティ製ツールを活用してログを分析します。
+- サードパーティツールを活用してログを分析します。
 
 詳細は、[VectorDB 監査ログ](./audit-logs) を参照してください。
 
-## データの整合性とバックアップ\{#data-integrity-and-backup}
+## データ整合性とバックアップ\{#data-integrity-and-backup}
 
 データの可用性と復旧を確保します。
 
-- 自動バックアップと手動バックアップのオプションを提供します。
+- 自動および手動のバックアップオプション。
 
-- データ復元用のごみ箱機能（保持期間を定義済み）を提供します。
+- データ復元用の Recycle Bin 機能（保持期間を定義）。
 
 
-詳細は、[バックアップを作成する](./create-backup) と [ごみ箱を使用する](/docs/use-recycle-bin) を参照してください。
+詳細は、[バックアップの作成](./create-backup) と [Recycle Bin の使用](/docs/use-recycle-bin) を参照してください。
 
 
 
@@ -144,4 +144,4 @@ Zilliz Cloud は、安全な接続を確保します。
 
 ## まとめ\{#summary}
 
-Zilliz Cloud は、常にデータセキュリティを最優先事項としています。包括的な暗号化、厳格な認証、堅牢なアクセス制御、プライベートネットワーキング、一貫した監査慣行を通じてデータセキュリティを重視し、データの機密性、整合性、可用性を維持しています。
+Zilliz Cloud は常にデータセキュリティを最優先事項としています。包括的な暗号化、厳格な認証、堅牢なアクセス制御、プライベートネットワーク、一貫した監査慣行を通じてデータセキュリティを重視し、データの機密性、整合性、可用性を維持します。

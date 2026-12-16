@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-use-collection-from-a-dedicated-cluster-as-data-source
 sidebar_label: "ソースとしてのコレクション"
-sidebar_position: 2
+sidebar_position: 59
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 
 ---
@@ -40,11 +40,11 @@ Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と 
 
 ## 事前準備\{#before-you-start}
 
-- 十分な権限（ターゲットでの read/write、およびクロスクラスターソースの場合はソースでの読み取り）を持つ **API キー**を取得していること。ユーザー名:パスワード形式のトークンは受け付けられません。
+- 十分な権限（ターゲットでの read/write、およびクロスクラスターソースの場合はソースでの読み取り）を持つ **API キー**を取得しており、ユーザー名:パスワード形式のトークンが受け付けられないこと。
 
-- 別の Dedicated クラスターのコレクションを使用する場合、ソースは、ターゲットと同じプロジェクトおよびリージョン内にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを指定してプロジェクトエンドポイント経由でアクセスする Search in Lake-Search 用のデータベースです。
+- 別の Dedicated クラスターのコレクションを使用する場合、ソースは、ターゲットと同じプロジェクトおよびリージョン内にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを指定してプロジェクトエンドポイント経由でアクセスする Search in Lake-Search 用のデータベースであること。
 
-- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプをサポートしていません。`milvus://` スキームは **AWS リージョン**でのみサポートされていることに注意してください。
+- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用でき、コンソールはこのソースタイプをサポートしていないこと。また、`milvus://` スキームが **AWS リージョン** でのみサポートされていることに注意すること。
 
 ## コレクションを作成する\{#create-the-collection}
 
@@ -202,7 +202,7 @@ curl --request POST \
 
 | シナリオ | エラーメッセージ | 解決方法 |
 | --- | --- | --- |
-| URI の形式が不正、またはセグメントが不足している | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI を3セグメント形式に修正します。 |
+| URI の形式が不正、またはセグメントが不足している | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI を 3 セグメント形式に修正します。 |
 | ソースインスタンスが存在しない、または読み取りできない | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
 | ソースコレクションが存在しない | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | データベース名とコレクション名を確認します。 |
 | 形式の競合 | `external_spec.format must be "milvus-table" (or omitted) for a milvus:// source, got "parquet"` | `external_spec` を省略するか、その形式を `milvus-table` に設定します。 |

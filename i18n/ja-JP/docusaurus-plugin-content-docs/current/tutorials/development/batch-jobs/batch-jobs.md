@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-batch-jobs
 sidebar_label: "バッチジョブ"
-sidebar_position: 12
+sidebar_position: 155
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/batch-jobs/source.md"
 
 ---
@@ -30,7 +30,7 @@ import DocCardList from '@theme/DocCardList';
 
 バッチジョブでは、Zilliz Cloud で管理されている大規模データセットに対して分散オフライン処理を実行できます。組み込みジョブを使用して、ベクトルデータの重複排除、クラスター化、検査を行えます。
 
-バッチジョブは、長時間実行されるデータ処理タスク向けに設計されています。低レイテンシーのオンラインリクエストやレコード単位の変換を目的としたものではありません。
+バッチジョブは、長時間実行されるデータ処理タスク向けに設計されています。低レイテンシのオンラインリクエストやレコード単位の変換を目的としたものではありません。
 
 ## 発生する可能性がある問題\{#problems-you-may-encounter}
 
@@ -77,7 +77,7 @@ import DocCardList from '@theme/DocCardList';
 
 - 入力データが、サポートされている形式で Zilliz Cloud ボリュームに用意されていること。
 
-    - サポートされているデータファイル形式は、`parquet`、`lance`、`json`、`csv` です。
+    - サポートされているデータファイル形式が、`parquet`、`lance`、`json`、`csv` であること。
 
 - 各外部ボリュームに関連付けられたストレージロールに、ジョブに必要な権限があること。
 

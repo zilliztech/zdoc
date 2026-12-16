@@ -1641,14 +1641,14 @@
       "translatedAt": "2026-12-16T17:44:42.556Z"
     },
     "content/en/guides/tutorials/architecture/data-resilience.md": {
-      "sourceHash": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",
+      "sourceHash": "4105206c011f750239831647df7f4cf53cc4a234e56700061c83d399bc066058",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/data-resilience.md",
-      "translatedAt": "2026-12-14T16:00:26.698Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/architecture/data-security.md": {
-      "sourceHash": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",
+      "sourceHash": "4e4970e4fb725bafa2ecdf850010cd07f0737f1aab0809970009951e67c4e946",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/data-security.md",
-      "translatedAt": "2026-12-14T16:00:26.698Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/client-libraries/install-sdks.md": {
       "sourceHash": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470",
@@ -1661,9 +1661,9 @@
       "translatedAt": "2026-11-09T12:58:44.287Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md": {
-      "sourceHash": "152d148eee6e95c14f7585a680d432331fa1e4f02476ee97f04a4b830fee9f68",
+      "sourceHash": "e5473fc9715ce7ce8926f0e14f96f5f5217604923a45fc5fa4a908ed100c2779",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md",
-      "translatedAt": "2026-12-07T15:45:40.321Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/ascii-folding-filter.md": {
       "sourceHash": "2d6dc8905e8b3c9722bb5c242d3825a8f68e747d4d641bb6edbe21e5e5e1db0a",
@@ -1796,49 +1796,49 @@
       "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md": {
-      "sourceHash": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb",
+      "sourceHash": "a0415d9346d38d2a57431e95a17838bdf7b42d83c99227869e2097b9b1020dd5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/anomaly-detection.md",
-      "translatedAt": "2026-12-14T16:00:26.698Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md": {
-      "sourceHash": "b34a24a2883e4c4ea9e2db21e20e06a9529b5c5ba345d571d4a4ff2ac1426cef",
+      "sourceHash": "b5c401c268db135ab863d9b26c762d191e095bcc6fc2c9a92b1f275011bb9a13",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/batch-jobs.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/data-backfill.md": {
-      "sourceHash": "9d486e6a4c36bc02ad1ab1f1afb7b6a5b1f4398b440ac341e110da7f14fcad8c",
+      "sourceHash": "7a1aa19fc75aff0b737ff2fa6e6f1f898dc9e6edfc72ea5804d45d2f972952cc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/data-backfill.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/k-means-clustering.md": {
-      "sourceHash": "7823e96665ab40d753530a2952e60aed28bbd3d8769e15dcb2baa457f506e593",
+      "sourceHash": "23160038b4be7f3fcee3dcc6bfc70d3eed0b4027e01c6e5ecada8e57f0aba982",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/k-means-clustering.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md": {
-      "sourceHash": "b50488bb357ed52155ce6dcbac18f30147511539ac002f4e259d04c995f37004",
+      "sourceHash": "350a12bc63daf8520b41927f2fd2181d22b7871b00f8af3cd159e6fa380c3f48",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/primary-key-dedup.md": {
-      "sourceHash": "59fe132f19521ce61603b672224c7e143634435bbdb2c53e95c5c36075b36cc3",
+      "sourceHash": "c890c99367591bae835a6553d30553847d2a9e6cc825fba3a8e88e7f438f8f08",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/primary-key-dedup.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md": {
-      "sourceHash": "31683d73c5cff398a5c40f6255da1d29dfbb19d82344088fa7331527bc632738",
+      "sourceHash": "faca0f577429dd6f9ce9ed0d43631d8962e6637ead704fe41179029707cff663",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/vector-similarity-dedup.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md": {
-      "sourceHash": "1dd90520e1a569d8233649f96275ad746c07ee652f00bfd55676357af8329846",
+      "sourceHash": "54f1dc6f61eb98d6efc4043d56681beb982786047442aa8d5bf992127c888212",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
-      "sourceHash": "c1734011482d13c28a276c25cfc9ec07ea69490e86c0b172fd5e81e88ec18fcc",
+      "sourceHash": "a07b49602c34f6244a1f06c23269559f470a9773ca27ed39a8dd30e539ddfb28",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/drop-collection.md": {
       "sourceHash": "a1566e7f780bbc31f400aa60ba90aceefed109887d405ad1477f526e5f1a0a77",
@@ -1851,14 +1851,14 @@
       "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
-      "sourceHash": "8eac282832f145ee10ff5ef6718285f946d30cc1f63219b6f22a5d5bef810005",
+      "sourceHash": "cb2a4115c267473b4976252e3fe00a9da4cd04683e7a31f64061d40c8399e9be",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md": {
-      "sourceHash": "5d3f25dce261980f29d4e92ef1a9bcbcbeb3567201af6971029cfb12e69f6df0",
+      "sourceHash": "43f518bad7a8939043c62f4c1cba8a1c857bf450360bc323b173ea30ba9e5b2b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/load-release-collections.md": {
       "sourceHash": "21e06c2d477bb27c6792758d7b2e4cc56aa7cef49b4559501c7615150f05c97d",
@@ -1896,9 +1896,9 @@
       "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/collection/truncate-collection.md": {
-      "sourceHash": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba",
+      "sourceHash": "e15b66ef3ee4f5ca8768a3b0f281e699881464c55214b228d9326ef72fc1c2a7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/truncate-collection.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/use-large-topk.md": {
       "sourceHash": "abf074ac49de7312939131e17748071e2886ec50bb3880a43957cf83062e3b73",

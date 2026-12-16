@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-external-collections-console
 sidebar_label: "外部コレクションの管理（コンソール）"
-sidebar_position: 1
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-external-collections-console/source.md"
 
 ---
@@ -47,9 +47,9 @@ import Procedures from '@site/src/components/Procedures';
 
 - Lake-Search データベースで作成した外部コレクションでは、インデックスの削除はサポートされていません。
 
-- 外部コレクションは Lake-Search データベースでのみ作成できます。Serving Dedicated クラスターでの外部コレクションの作成は、近日サポート予定です。
+- 外部コレクションは Lake-Search データベースでのみ作成できます。Serving Dedicated クラスターでの外部コレクションの作成は、近日中にサポートされる予定です。
 
-- 別の Dedicated クラスター上のコレクションから外部コレクションを作成する場合（`milvus://` ソース）、現在は SDK および RESTful API を通じてのみ利用でき、コンソールではこのソースタイプはサポートされていません。
+- 別の Dedicated クラスター上のコレクションから外部コレクションを作成する場合（`milvus://` ソース）、現在は SDK および RESTful API を通じてのみ利用できます。コンソールではこのソースタイプはサポートされていません。
 
 </Admonition>
 
@@ -87,7 +87,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 外部コレクションの削除\{#drop-an-external-collection}
 
-外部コレクションを削除すると、Zilliz Cloud 上のスキーマ、マニフェスト、およびインデックスのみが削除されます。データはオブジェクトストレージにそのまま保持されます。
+外部コレクションを削除すると、Zilliz Cloud 上のスキーマ、マニフェスト、およびインデックスのみが削除されます。データはオブジェクトストレージ内にそのまま保持されます。
 
 <Supademo id="cmokvd5hr06grpimd8ugly112" title=""  />
 
