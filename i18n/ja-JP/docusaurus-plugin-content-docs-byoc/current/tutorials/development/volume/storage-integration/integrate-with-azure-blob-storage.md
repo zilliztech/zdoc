@@ -1,26 +1,27 @@
 ---
 title: "Azure Blob Storage との連携 | BYOC"
 slug: /integrate-with-azure-blob-storage
-sidebar_label: "Azure Blob Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud の Azure BYOC-I プロジェクトに外部 Azure Blob Storage コンテナへのアクセスを承認する方法について説明します。Microsoft Entra アプリケーションを登録し、BYOC-I AKS ワークロードとのフェデレーション信頼を確立して、対象コンテナへのデータアクセス権をアプリケーションに付与します。 | BYOC"
 type: origin
-token: Yhh6wS2hdimtdfkMvYXcBi3InyL
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-integrate-with-azure-blob-storage
+sidebar_label: "Azure Blob Storage"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Azure Blob Storage との連携
+
+
 
 このページでは、Zilliz Cloud の Azure BYOC-I プロジェクトに外部 Azure Blob Storage コンテナへのアクセスを承認する方法について説明します。Microsoft Entra アプリケーションを登録し、BYOC-I AKS ワークロードとのフェデレーション信頼を確立して、対象コンテナへのデータアクセス権をアプリケーションに付与します。
 
@@ -102,7 +103,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Federated credential scenario** で **Kubernetes accessing Azure resources** を選択します。
 
-1. Zilliz Cloud から以下の値をコピーします。audience は `api://AzureADTokenExchange` に設定したままにします。
+1. Zilliz Cloud から以下の値をコピーしてください。audience は `api://AzureADTokenExchange` に設定したままにしてください。
 
     | Azure のフィールド | Zilliz Cloud の値 |
     | --- | --- |
@@ -113,10 +114,10 @@ import Procedures from '@site/src/components/Procedures';
     ```plaintext
     Issuer
     <CLUSTER_ISSUER_URL>
-    
+
     Subject
     system:serviceaccount:<NAMESPACE>:<SERVICE_ACCOUNT_NAME>
-    
+
     Audience
     api://AzureADTokenExchange
     ```

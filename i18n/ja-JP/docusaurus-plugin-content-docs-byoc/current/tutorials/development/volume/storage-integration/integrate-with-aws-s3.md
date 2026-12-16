@@ -1,23 +1,22 @@
 ---
 title: "Amazon S3 との連携 | BYOC"
 slug: /integrate-with-aws-s3
-sidebar_label: "AWS S3"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud の AWS BYOC または BYOC-I プロジェクトに対して、外部の Amazon S3 バケットへのアクセスを承認する方法を説明します。バケットを所有する AWS アカウントでカスタマー管理の IAM ポリシーとロールを作成し、そのロールを Zilliz Cloud に登録します。 | BYOC"
 type: origin
-token: FuX7w7cfZisGBmk8chnco3msnud
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-integrate-with-aws-s3
+sidebar_label: "AWS S3"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-aws-s3/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Amazon S3 との連携
@@ -311,3 +310,4 @@ import Procedures from '@site/src/components/Procedures';
      <td><p>次の点を確認してください。</p><ul><li><p>ストレージロールの ID ポリシーでカスタマーロール ARN が許可されているかを確認します。</p></li><li><p>カスタマーロールの信頼ポリシーに、生成されたプリンシパルと外部 ID が含まれているかを確認します。</p></li><li><p>アカウントが組織に属している場合は、AWS 組織の RCP がクロスアカウントのロール引き受けを許可しているかを確認します。</p></li></ul></td>
    </tr>
 </table>
+

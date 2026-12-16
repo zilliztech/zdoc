@@ -1,14 +1,18 @@
 ---
 title: "FAQ: コレクション | BYOC"
 slug: /faq-collection
-sidebar_label: "FAQ: コレクション"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud のコレクションを使用する際に発生する可能性のある問題と、それに対応する解決策を一覧表示します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-faq-collection
+sidebar_label: "FAQ: コレクション"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-collection/source.md"
 
 ---
 
@@ -16,7 +20,9 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud のコレクションを使用する際に発生する可能性のある問題と、それに対応する解決策を一覧表示します。
 
-## 目次
+## 目次\{#contents}
+
+
 
 - [1つのクラスターでは何個のコレクションが許可されていますか？](#how-many-collections-are-allowed-in-a-single-cluster)
 - [クラスターを再起動した後、コレクションを手動で再ロードする必要はありますか？](#do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters)
@@ -30,18 +36,22 @@ displayed_sidebar: default
 - [コレクション内の shard 数を変更できますか？](#can-i-modify-the-number-of-shards-in-a-collection)
 - [partition 名にルールはありますか？](#is-there-any-rules-for-partition-names)
 
-## FAQs
 
-
-
+## FAQs\{#faqs}
 
 ### 1つのクラスターでは何個のコレクションが許可されていますか？\{#how-many-collections-are-allowed-in-a-single-cluster}
 
+
+
 クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud Limits](/docs/byoc/limits) を参照してください。
+
 
 ベクトルデータベースで許可されているコレクションの最大数に達した場合は、次の操作を実行できます。
 
+
+
 1. ベクトルデータベースをより多くのクエリ CU に[スケール](/docs/byoc/manage-cluster)します。
+
 
 1. 使用していないコレクションを[削除](./drop-collection)します。
 
@@ -85,7 +95,10 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 ### コレクションのロードに失敗するのはなぜですか？どうすればよいですか？\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
+
+
 この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](/docs/byoc/auto-scaling)してみてください。
+
 
 ### コレクションに追加できる field 数に制限はありますか？\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 
@@ -95,7 +108,7 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 partition はコレクションのサブセットです。各 partition は親コレクションと同じデータ構造を共有しますが、コレクション内のデータの一部だけを含みます。partition は、特定の基準に基づいてデータを整理するために使用されます。
 
-Partition Key は、partition に基づく検索最適化ソリューションです。特定のスカラー field を Partition Key として指定し、検索時に Partition Key に基づくフィルタリング条件を指定することで、検索範囲をいくつかの partition に絞り込み、検索効率を向上させることができます。
+partition key は、partition に基づく検索最適化ソリューションです。特定のスカラーフィールドを partition key に指定し、検索時に partition key に基づくフィルタリング条件を指定することで、検索範囲を複数の partition に絞り込み、検索効率を向上させることができます。
 
 違いは、partition ではデータが物理的に分離される一方、partition key ではデータが論理的にグループ化される点です。また、partition は手動で作成および管理する必要がありますが、partition key を有効にすると 16 個の partition が自動的に作成され、同じ partition key 値を持つデータは同じ partition にルーティングされます。
 
@@ -103,7 +116,10 @@ Partition Key は、partition に基づく検索最適化ソリューション�
 
 ### コレクション内の shard 数を変更できますか？\{#can-i-modify-the-number-of-shards-in-a-collection}
 
+
+
 はい。シャード数を変更するには、"[コレクションの複製](/docs/byoc/manage-collections-console)" 機能を使用します。
+
 
 1. 対象コレクションの **Overview** ページに移動します。
 

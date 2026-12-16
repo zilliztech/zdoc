@@ -1,14 +1,18 @@
 ---
 title: "FAQ: クラスター | BYOC"
 slug: /faq-cluster
-sidebar_label: "FAQ: クラスター"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud クラスターの使用中に発生する可能性のある問題と、それに対応する解決策を一覧で示します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-faq-cluster
+sidebar_label: "FAQ: クラスター"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-cluster/source.md"
 
 ---
 
@@ -16,7 +20,9 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud クラスターの使用中に発生する可能性のある問題と、それに対応する解決策を一覧で示します。
 
-## 目次
+## 目次\{#contents}
+
+
 
 - ["quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources)
 - [ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？](#how-can-i-scale-down-the-query-cus-of-my-vector-database)
@@ -25,22 +31,30 @@ displayed_sidebar: default
 - [Node.js SDK で Zilliz Cloud に接続できない場合はどうすればよいですか？](#what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk)
 - [クラスターを一時停止した場合、料金は発生しますか？](#will-i-be-charged-if-i-suspend-my-cluster)
 
-## FAQ
 
-
+## FAQ\{#faqs}
 
 
 ### "quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
+
+
 このエラーは、データを挿入またはアップサートする際に、データがベクトルデータベースの CU 容量を超えているために発生します。クラスターの容量は、[クラスタータイプと CU サイズ](/docs/byoc/cu-types-explained)によって異なります。
+
 
 この問題に対処するには、以下の手順に従ってください。
 
+
+
 その場合は、クエリ CU を増やして[ベクトルデータベースをスケールアップ](/docs/byoc/auto-scaling)することをおすすめします。
+
 
 ### ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 
+
+
 クラスターをスケールダウンする必要がある場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us) してください。
+
 
 ### Zilliz Cloud に接続しようとしたときに接続タイムアウトエラーが発生した場合はどう対処すればよいですか？\{#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud}
 
@@ -70,9 +84,12 @@ conn = Connections.connect(
 
     Zilliz Cloud クラスターでは TLS が有効になっているため、クラスターに正常に接続するには、上記の例に示すように、接続パラメーターに `secure` を含めて `true` に設定してください。これを行わない場合、接続に失敗し、タイムアウトエラーが表示される可能性があります。
 
+
+
 - VPC セキュリティグループのルール
 
     接続タイムアウトが発生する場合は、VPC セキュリティグループのルールを確認し、送信元 IP が許可されていることを確認してください。
+
 
 ### クラスターの作成後にクラスターに接続できないのはなぜですか？\{#why-cant-i-connect-to-the-cluster-after-the-cluster-is-created}
 
@@ -104,7 +121,7 @@ Node.js SDK で Zilliz Cloud に接続できない場合は、次を試してく
 
     ```javascript
     import { MilvusClient } from '@zilliz/milvus2-sdk-node';
-    
+
     const client = new MilvusClient('https://your-db-address-with-port', true, 'your-db-user', 'your-db-pasword');
     ```
 
@@ -120,6 +137,8 @@ Node.js SDK で Zilliz Cloud に接続できない場合は、次を試してく
 
 1. IP アドレスがクラスター設定で許可リストに登録されている必要があります。
 
+
 ### クラスターを一時停止した場合、料金は発生しますか？\{#will-i-be-charged-if-i-suspend-my-cluster}
 
 クラスターが一時停止されている間は、コンピューティングではなくストレージに対してのみ課金されます。ストレージコストの詳細については、[Pricing](https://zilliz.com/pricing) を参照してください。
+

@@ -906,19 +906,19 @@
       "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
-      "sourceHash": "043e2b43a429bc7f43e9ae13efb9c464d7700094e80e88b7f2321da6cdfd702e",
+      "sourceHash": "85d308a5136c87a7f2cffa243d93e05fcda20c58b2602f353a403251f742e6cf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
-      "translatedAt": "2026-11-17T13:45:09.949Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md": {
-      "sourceHash": "e973b39c979477a11f41a83edc6e54b3873e99d417e89d327720c0016615f274",
+      "sourceHash": "493394314278780c09de4343d73cdc04a5d6b8f56ebaf7b870117498fcb7e7f1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md",
-      "translatedAt": "2026-09-19T13:55:44.409Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-gcp.md": {
-      "sourceHash": "a0419cf63eafbc0a2d81a547c7e595aa1a97503efeab6f651148f6ed65996369",
+      "sourceHash": "13f5eba3d63c6a5519bc502463213cdb58dabe86fd96a25691b763e82142ae69",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-gcp.md",
-      "translatedAt": "2026-09-19T13:55:44.409Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c",
@@ -926,49 +926,64 @@
       "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-authentication.md": {
-      "sourceHash": "9f1ee37d3cbb9aeb6bf7b905bb5e12b6535f00ae197cb51714ba85b2bc44d9fc",
+      "sourceHash": "e23e27d86e935462840588b921f39fbdacb21de76bd4a4ea889c73d29bc9d70e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-authentication.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md": {
-      "sourceHash": "0f00b6f0eebc7c3bbabca3d9c1b96cd05f8ce380520fbe8e41e374210185384d",
+      "sourceHash": "846cda3e5cce3532b020895c2dd0b4c5c23ed20a7e2fc61a2ee6c70739a52f26",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-cluster.md": {
-      "sourceHash": "e040e1d8e81eecd2882a71e20073d8f5310b0f90c08b94865acac1ddf5850d5e",
+      "sourceHash": "ee053df92ce1350b0e09fd280a01e6b4ca8592968074f4c2e7f251c144fae1d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-cluster.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-collection.md": {
-      "sourceHash": "17fb5855c2f49b49788490d11edd419770ea31b3666cff7f74ff434fdee6c404",
+      "sourceHash": "6ae74c006c578ae0f6c8b9348a2a504fc80d0f9af6058ba2c0ea370e9a3aa772",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-collection.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-data-import.md": {
-      "sourceHash": "912ad37e1e0e1fe646e9a90253c21b0909195054671d860a1e88416c588acf2c",
+      "sourceHash": "530ecce2e0e6d054c11f85b4e1e0f9ba06ab87ccfaff4b5cc3c2c38324d94be1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-data-import.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-get-started.md": {
-      "sourceHash": "a676ff4c79bb2e81b71f203c32a49f648568e22ae5cdfc5b7fd4b4999046eb7e",
+      "sourceHash": "a8e7e2540c4a31000f180730d96eaf05cd2726c69d717c1b457e9628f6c7410d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-get-started.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
+    },
+    "content/en/byoc/tutorials/get-started/faqs/faq-integrations.md": {
+      "sourceHash": "043bd36943a8c68cb402245035cfd4968944b39a6d01772fbdd4e3da9f678b32",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-integrations.md",
+      "translatedAt": "2026-12-16T05:44:26.578Z"
+    },
+    "content/en/byoc/tutorials/get-started/faqs/faq-migration.md": {
+      "sourceHash": "9df73c3221c49243269d1f1a321a2e4548a650de96ae14228ddc215b7cb8a959",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-migration.md",
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-monitors-and-metrics.md": {
-      "sourceHash": "2f477b15153bb4fdef879b53417fbba6afbb727d738a04cd70ba203842fe9194",
+      "sourceHash": "2deaf7d3f3d0d191f7c79d702dae8f6d4b586f05c3d26ff5a89179bbf7051d12",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-resource-planning.md": {
-      "sourceHash": "099a654adc20f7302a6c03cf15111d6c7d9a5e6e80d13fc7c95ffb718ccf9268",
+      "sourceHash": "bf2f405c22042c6117516a25439c4a321dfd86a8b3b54d9abbf8790a91a86c62",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-resource-planning.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
+    },
+    "content/en/byoc/tutorials/get-started/faqs/faq-security.md": {
+      "sourceHash": "c0c0485db05152272cf63be4b5068c6418f8dfbede3cc83cf7e66aa7b1e32746",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-security.md",
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-users-and-roles.md": {
-      "sourceHash": "168580b962bca23ad2596045654eb32717aa7fabb8fc2b860c78e886466dc343",
+      "sourceHash": "c3e82bd134bed2864cfbf8c599f1321b51c51e30e95cb79add7039a22636c1c7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-users-and-roles.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T05:44:26.578Z"
     },
     "content/en/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md": {
       "sourceHash": "7174e2b23ac33aab7350c0d0d1444d578e3f86409034aa5a5ac470f5251ef796",

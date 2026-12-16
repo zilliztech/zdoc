@@ -1,14 +1,18 @@
 ---
 title: "FAQ: はじめに | BYOC"
 slug: /faq-get-started
-sidebar_label: "FAQ: はじめに"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud を使い始める際に発生する可能性のある問題と、その対応する解決策を一覧で示します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-faq-get-started
+sidebar_label: "FAQ: はじめに"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-get-started/source.md"
 
 ---
 
@@ -16,7 +20,9 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud を使い始める際に発生する可能性のある問題と、その対応する解決策を一覧で示します。
 
-## 目次
+## 目次\{#contents}
+
+
 
 - [Zilliz Cloud と他のベクトル検索ソリューションとの間に性能比較はありますか？](#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions)
 - [Zilliz Cloud はどの種類のインデックスをサポートしていますか？](#which-type-of-index-is-supported-by-zilliz-cloud)
@@ -27,10 +33,8 @@ displayed_sidebar: default
 - [登録に失敗したのはなぜですか？](#why-did-my-registration-fail)
 - [Google または GitHub でサインアップする前に MFA を無効にする必要がありますか？](#do-i-need-to-disable-mfa-before-signing-up-with-google-or-github)
 
-## FAQ
 
-
-
+## FAQ\{#faqs}
 
 ### Zilliz Cloud と他のベクトル検索ソリューションとの間に性能比較はありますか？\{#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions}
 
@@ -38,13 +42,16 @@ displayed_sidebar: default
 
 ### Zilliz Cloud はどの種類のインデックスをサポートしていますか？\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
+
+
 現在、Zilliz Cloud は、より優れた検索性能を実現するのに役立つ独自のインデックスタイプである AUTOINDEX のみをサポートしています。詳細については、[AUTOINDEX Explained](/docs/byoc/autoindex-explained) を参照してください。
+
 
 ただし、当社がサポートしている [いずれかのインデックス](https://milvus.io/docs/index.md) の使用に慣れている場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us) してください。お客様のアプリケーション要件の評価を支援し、それらのインデックスを有効化できます。
 
 ### Zilliz Cloud の検索レイテンシはどのくらいですか？\{#what-is-the-search-latency-of-zilliz-cloud}
 
-検索レイテンシは、クラスターのタイプとデータ量によって異なります。 
+検索レイテンシは、クラスタータイプとデータ量によって異なります。
 
 | top_k | Performance-optimized クラスターのレイテンシ (768 次元、100 万ベクトル) | Capacity-optimized クラスターのレイテンシ (768 次元、500 万ベクトル) |
 | --- | --- | --- |
@@ -53,7 +60,10 @@ displayed_sidebar: default
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
 
+
+
 テスト結果の詳細については、[適切な CU の選択](/docs/byoc/cu-types-explained) を参照してください。
+
 
 ### さらに技術サポートを受けるにはどうすればよいですか？\{#how-can-i-get-further-technical-support}
 

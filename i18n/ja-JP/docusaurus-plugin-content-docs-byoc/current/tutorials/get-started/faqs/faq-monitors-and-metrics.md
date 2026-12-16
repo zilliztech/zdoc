@@ -1,14 +1,18 @@
 ---
 title: "FAQ: Monitors & Metrics | BYOC"
 slug: /faq-monitors-and-metrics
-sidebar_label: "FAQ: Monitors & Metrics"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud で発生する可能性のある monitors および metrics に関する問題と、それに対応する解決策を紹介します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 9
 displayed_sidebar: default
+token: cloud-faq-monitors-and-metrics
+sidebar_label: "FAQ: Monitors & Metrics"
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-monitors-and-metrics/source.md"
 
 ---
 
@@ -16,16 +20,13 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud で発生する可能性のある monitors および metrics に関する問題と、それに対応する解決策を紹介します。
 
-## 目次
+## 目次\{#contents}
 
 - [頻繁な挿入および削除操作中に、クラスターの CU 容量とストレージ使用量が一時的に増加するのはなぜですか？](#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations)
 - [クラスターのメモリクォータを使い果たし、その結果データを挿入できなくなった場合、どうすればよいですか？](#what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result)
 - [コレクションを削除してもメモリ消費量が減少しないのはなぜですか？](#why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection)
 
-## FAQs
-
-
-
+## FAQs\{#faqs}
 
 ### 頻繁な挿入および削除操作中に、クラスターの CU 容量とストレージ使用量が一時的に増加するのはなぜですか？\{#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations}
 
@@ -43,7 +44,10 @@ Compaction 中は新しいセグメントが一時的に作成されるため、
 
 次の 2 つの方法を試すことができます。
 
+
+
 1. クラスターをより大きな CU サイズに[スケールアップ](/docs/byoc/manage-cluster)します。CU サイズが大きいクラスターは、より多くのデータを処理できます。
+
 
 1. メモリ使用量を節約するために、頻繁に使用されていないロード済みコレクションを解放します。
 

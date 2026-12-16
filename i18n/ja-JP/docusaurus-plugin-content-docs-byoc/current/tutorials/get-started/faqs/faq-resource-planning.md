@@ -1,14 +1,18 @@
 ---
 title: "FAQ: リソース計画 | BYOC"
 slug: /faq-resource-planning
-sidebar_label: "FAQ: リソース計画"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud でリソース計画を行う際に発生する可能性のある問題と、その対応する解決策を一覧で示します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-faq-resource-planning
+sidebar_label: "FAQ: リソース計画"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-resource-planning/source.md"
 
 ---
 
@@ -16,27 +20,31 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud でリソース計画を行う際に発生する可能性のある問題と、その対応する解決策を一覧で示します。
 
-## 目次
+## 目次\{#contents}
+
+
 
 - [Compute Unit (CU) とは何ですか？](#what-is-a-compute-unit-cu)
 - [未使用のクラスターにかかる費用を回避するにはどうすればよいですか？](#how-can-i-avoid-expenses-on-unused-clusters)
 - [特定のコレクションにはいくつの query CU が必要ですか？](#how-many-query-cus-do-i-need-for-a-given-collection)
 - [どの種類のクラスターを選ぶべきですか？](#which-type-of-cluster-should-i-pick)
 
-## FAQ
 
-
-
+## FAQ\{#faqs}
 
 ### Compute Unit (CU) とは何ですか？\{#what-is-a-compute-unit-cu}
 
 compute unit (CU) は、インデックスと検索リクエストを処理するためのハードウェアリソースのグループです。CU は、検索サービスをデプロイするためのフルマネージドな物理ノードとシンプルに考えることができます。
 
+
+
 詳細については、[適切な CU の選択](/docs/byoc/cu-types-explained) を参照してください。
+
 
 ### 未使用のクラスターにかかる費用を回避するにはどうすればよいですか？\{#how-can-i-avoid-expenses-on-unused-clusters}
 
 コンピューティングコストを節約するため、未使用のクラスターは一時停止することを推奨します。必要になった際に後で再開できます。
+
 
 ### 特定のコレクションにはいくつの query CU が必要ですか？\{#how-many-query-cus-do-i-need-for-a-given-collection}
 

@@ -1,26 +1,27 @@
 ---
 title: "Google Cloud Storage との連携 | BYOC"
 slug: /integrate-with-gcp
-sidebar_label: "Google Cloud Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud の GCP BYOC または BYOC-I データプレーンに外部の Google Cloud Storage バケットへのアクセスを許可する方法について説明します。バケットスコープのカスタム IAM ロールを作成し、それをデータプレーンのストレージ Google サービスアカウント（GSA）に直接付与します。 | BYOC"
 type: origin
-token: Q8LHwWmyjiPOQJkpDq8cU3bxnwg
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-integrate-with-gcp
+sidebar_label: "Google Cloud Storage"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud Storage との連携
+
+
 
 このページでは、Zilliz Cloud の GCP BYOC または BYOC-I データプレーンが外部の Google Cloud Storage バケットにアクセスできるように認可する方法について説明します。バケットスコープのカスタム IAM ロールを作成し、それをデータプレーンのストレージ Google サービスアカウント（GSA）に直接付与します。
 
@@ -129,10 +130,10 @@ Zilliz Cloud の統合ウィザードには、認可する Google Cloud サー�
     ```plaintext
     Principal
     <BYOC_STORAGE_SERVICE_ACCOUNT>@<BYOC_PROJECT_ID>.iam.gserviceaccount.com
-    
+
     Role
     projects/<BUCKET_PROJECT_ID>/roles/<CUSTOM_ROLE_ID>
-    
+
     Scope
     Target Cloud Storage bucket
     ```

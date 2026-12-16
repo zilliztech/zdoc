@@ -1,14 +1,18 @@
 ---
 title: "FAQ: バックアップと復元 | BYOC"
 slug: /faq-backup-and-restore
-sidebar_label: "FAQ: バックアップと復元"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Zilliz Cloud でデータをバックアップおよび復元する際に発生する可能性がある問題と、その解決策について説明します。 | BYOC"
 type: origin
-token: EV41wG08BiOWW8kbo9xcTGoPnKd
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-faq-backup-and-restore
+sidebar_label: "FAQ: バックアップと復元"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-backup-and-restore/source.md"
 
 ---
 
@@ -16,15 +20,12 @@ displayed_sidebar: default
 
 このトピックでは、Zilliz Cloud でデータをバックアップおよび復元する際に発生する可能性がある問題と、その解決策について説明します。
 
-## 目次
+## 目次\{#contents}
 
 - [バックアップ機能は Standard プランで利用できますか？](#is-the-backup-feature-available-in-the-standard-plan)
 - [クラスターのバックアップを復元するときに、Milvus のバージョンを選択できますか？](#can-i-choose-the-milvus-version-when-restoring-a-cluster-backup)
 
-## FAQ
-
-
-
+## FAQ\{#faqs}
 
 ### バックアップ機能は Standard プランで利用できますか？\{#is-the-backup-feature-available-in-the-standard-plan}
 
