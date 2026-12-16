@@ -1,12 +1,10 @@
 pages:
   - group: 智能体与提示词
-    key: category:tutorials/tools/agents-and-prompts
     index: agents-and-prompts
     pages:
       - zilliz-skill
       - zilliz-codex-plugin
       - group: Claude Code 插件
-        key: category:tutorials/tools/agents-and-prompts/zilliz-plugin
         index: zilliz-plugin
         pages:
           - zilliz-plugin-setup
@@ -15,7 +13,6 @@ pages:
       - zilliz-gemini-extension
       - { page: google-antigravity-plugin, channel: next }
       - group: AI 提示词
-        key: category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts
         index: zilliz-ai-prompts
         pages:
           - zilliz-base-prompts
@@ -33,4 +30,4 @@ pages:
           - indexes
           - agent-plugins-and-extensions
   - terraform-provider
-  - { label: Zilliz CLI, link: /reference/cli/cli/overview, key: link:tutorials/tools/zilliz-cli }
+  - { label: Zilliz CLI, link: /reference/cli/cli/overview }

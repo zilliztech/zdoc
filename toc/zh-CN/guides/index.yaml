@@ -1,15 +1,11 @@
 sections:
-  - { group: 从这里开始, file: get-started.yaml, key: category:tutorials/get-started }
-  - { group: 开发指南, file: development.yaml, key: category:tutorials/development }
-  - { group: 运维指南, file: management.yaml, key: category:tutorials/management }
-  - { group: 客户端参考, file: client-libraries.yaml, key: category:tutorials/client-libraries }
-  - { group: 工具, file: tools.yaml, key: category:tutorials/tools }
-  - { group: AI 模型, file: ai-models.yaml, key: category:tutorials/ai-models, targets: [saas] }
-  - { group: 产品架构, file: architecture.yaml, key: category:tutorials/product-architecture }
-  - { group: 解决方案, file: solution.yaml, key: category:tutorials/solutions, targets: [saas] }
+  - { group: 从这里开始, file: get-started.yaml }
+  - { group: 开发指南, file: development.yaml }
+  - { group: 运维指南, file: management.yaml }
+  - { group: 客户端参考, file: client-libraries.yaml }
+  - { group: 工具, file: tools.yaml }
+  - { group: AI 模型, file: ai-models.yaml, targets: [saas] }
+  - { group: 产品架构, file: architecture.yaml }
+  - { group: 解决方案, file: solution.yaml, targets: [saas] }
 extra_sidebars:
-  releasesSidebar:
-    file: releases.yaml
-    key: category:tutorials/get-started/release-notes
-    label: 版本说明书
-    targets: [saas]
+  releasesSidebar: releases.yaml

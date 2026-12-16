@@ -1,26 +1,21 @@
 pages:
   - group: Organizations
-    key: category:tutorials/management/organizations
     pages:
       - { page: organization-settings, label: Organization Settings }
       - use-recycle-bin
   - group: Projects
-    key: category:tutorials/management/projects
     pages:
       - { page: manage-projects, label: Projects }
       - { page: job-center, label: Project Jobs }
   - group: Clusters
-    key: category:tutorials/management/clusters
     pages:
       - free-and-serverless-clusters
       - group: Dedicated Cluster
-        key: category:tutorials/management/clusters/dedicated-cluster
         pages:
           - create-cluster
           - connect-to-clusters
           - manage-cluster
           - group: Scale Cluster
-            key: category:tutorials/management/clusters/dedicated-cluster/scale-cluster
             pages:
               - plan-cluster-scaling
               - manual-scaling
@@ -28,9 +23,8 @@ pages:
               - scheduled-scaling
               - { page: cron-expression, label: Cron Expression }
               - { page: canary-upgrade, label: Canary Upgrade }
-          - { label: Database in Serving Clusters, link: database, key: ref:tutorials/management/clusters/dedicated-cluster/database }
+          - { label: Database in Serving Clusters, link: database }
       - group: Global Cluster
-        key: category:tutorials/management/clusters/global-cluster
         pages:
           - global-cluster-explained
           - create-global-cluster
@@ -40,30 +34,26 @@ pages:
           - monitor-global-cluster
           - manage-global-cluster
       - group: Lake-Search
-        key: category:tutorials/management/clusters/on-demand-compute
         pages:
           - create-lake-search-cluster
-          - { label: Connect for Lake-Search, link: connect-for-lake-search, key: ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search }
+          - { label: Connect for Lake-Search, link: connect-for-lake-search }
           - manage-lake-search-clusters
-          - { label: Databases in Lake-Search, link: lake-search-database, key: ref:tutorials/management/clusters/on-demand-compute/lake-search-database }
+          - { label: Databases in Lake-Search, link: lake-search-database }
           - monitor-lake-search-clusters
           - lake-search-metrics-reference
           - understand-lake-search-usage
   - group: Volume
-    key: category:tutorials/management/volume
     pages:
-      - { label: Managed Volumes, link: managed-volume, key: ref:tutorials/management/volume/managed-volume, targets: [saas] }
-      - { label: External Volumes, link: external-volume, key: ref:tutorials/management/volume/external-volume }
+      - { label: Managed Volumes, link: managed-volume, targets: [saas] }
+      - { label: External Volumes, link: external-volume }
       - group: Storage Integrations
-        key: category:tutorials/management/volume/storage-integrations
         pages:
-          - { label: Integrate with Amazon S3, link: integrate-with-aws-s3, key: ref:tutorials/management/volume/storage-integrations/integrate-with-aws-s3, targets: [paas] }
-          - { label: Integrate with AWS S3, link: integrate-with-aws-s3, key: ref:tutorials/management/volume/storage-integrations/integrate-with-aws-s3, targets: [saas] }
-          - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, key: ref:tutorials/management/volume/storage-integrations/integrate-with-gcp, targets: [saas] }
-          - { label: Integrate with Azure Blob Storage, link: integrate-with-azure-blob-storage, key: ref:tutorials/management/volume/storage-integrations/integrate-with-azure-blob-storage }
-          - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, key: ref:tutorials/management/volume/storage-integrations/integrate-with-gcp, targets: [paas] }
+          - { label: Integrate with Amazon S3, link: integrate-with-aws-s3, targets: [paas] }
+          - { label: Integrate with AWS S3, link: integrate-with-aws-s3, targets: [saas] }
+          - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, targets: [saas] }
+          - { label: Integrate with Azure Blob Storage, link: integrate-with-azure-blob-storage }
+          - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, targets: [paas] }
   - group: Backup & Restore
-    key: category:tutorials/management/backup-and-restore
     pages:
       - create-backup
       - schedule-automatic-backups
@@ -72,23 +62,19 @@ pages:
       - export-backup-files
       - manage-backup-files
   - group: Migrations
-    key: category:tutorials/management/migrations
     pages:
       - group: Zilliz to Zilliz Migrations
-        key: category:tutorials/management/migrations/migrate-between-clusters
         index: migrate-between-clusters
         pages:
           - offline-migration
           - zero-downtime-migration
       - group: Migrate from Milvus
-        key: category:tutorials/management/migrations/migrate-from-milvus
         index: migrate-from-milvus
         pages:
           - { page: via-endpoint, label: Via Endpoint }
           - { page: via-backup-files, label: Via Backup Files }
           - { page: via-stage, label: Via Backup Tool }
       - group: Migration from External Sources
-        key: category:tutorials/management/migrations/migrate-from-external-sources
         targets: [saas]
         pages:
           - external-migration-basics
@@ -101,7 +87,6 @@ pages:
           - { page: migrate-from-chroma, label: Chroma }
           - { page: zilliz-cloud-ips, label: Zilliz Cloud IP Addresses }
   - group: Metrics & Alerts
-    key: category:tutorials/management/metrics-alerts
     pages:
       - metrics-alerts-reference
       - view-cluster-metric-charts
@@ -109,23 +94,19 @@ pages:
       - manage-project-alerts
       - manage-notification-channels
       - group: Observability Integrations
-        key: category:tutorials/management/metrics-alerts/observability-integrations
         pages:
           - { page: prometheus-monitoring, label: Prometheus }
           - { page: integrate-with-datadog, label: Datadog }
           - integrate-with-https-endpoint
   - group: Identity Management
-    key: category:tutorials/management/identity-management
     pages:
       - identity-management-overview
       - manage-platform-users
       - group: Manage Cluster Users
-        key: category:tutorials/management/identity-management/manage-cluster-users
         pages:
           - cluster-users
           - cluster-users-sdk
       - group: Single Sign-on (SSO)
-        key: category:tutorials/management/identity-management/single-sign-on
         index: single-sign-on
         pages:
           - openid-connect
@@ -136,84 +117,70 @@ pages:
           - single-sign-on-with-other-idp
           - enforce-sso-in-your-organization
       - group: SCIM Provisioning
-        key: category:tutorials/management/identity-management/scim-provisioning
         pages:
           - scim-provisioning-overview
           - configure-scim-provisioning-with-okta
           - configure-scim-provisioning-with-microsoft-entra
           - view-scim-synced-groups
   - group: Access Control
-    key: category:tutorials/management/access-control
     pages:
       - access-control-overview
       - manage-platform-roles
       - group: Manage Cluster Roles
-        key: category:tutorials/management/access-control/manage-cluster-roles
         pages:
           - cluster-roles
           - cluster-roles-sdk
       - group: Privilege Reference
-        key: category:tutorials/management/access-control/privilege-reference
         pages:
           - { page: platform-privileges, label: Platform Privileges }
           - { page: cluster-privileges, label: Cluster Privileges & Privilege Groups }
       - manage-service-accounts
   - group: Authentication
-    key: category:tutorials/management/authentication
     pages:
       - email-accounts
       - manage-api-keys
       - cluster-credentials
       - multi-factor-auth
   - group: IP Allowlists
-    key: category:tutorials/management/ip-allowlists
     pages:
       - setup-console-ip-allowlist
       - setup-whitelist
   - group: Private Endpoint
-    key: category:tutorials/management/private-endpoint
     targets: [saas]
     pages:
       - setup-a-private-link-aws
       - setup-a-private-link-gcp
       - setup-a-private-link-azure
   - group: CMEK
-    key: category:tutorials/management/cmek
     index: cmek
     pages:
       - aws-kms
       - gcp-kms
       - azure-kms
   - group: Audit Logs
-    key: category:tutorials/management/auditing
     pages:
       - audit-logs
       - audit-logs-ref
       - view-activities
   - group: Access Logs
-    key: category:tutorials/management/access-logs
     pages:
       - access-log-overview
       - configure-access-logs
       - access-log-reference
   - group: Slow Logs
-    key: category:tutorials/management/slow-logs
     pages:
       - configure-slow-logs
       - slow-log-reference
   - group: Billing Management
-    key: category:tutorials/management/billing-management
     pages:
       - understand-byoc-billing
       - payment-billing
       - group: Set Up Payment Method
-        key: category:tutorials/management/billing-management/set-up-payment-method
         pages:
           - credits
           - subscribe-by-adding-credit-card
           - advance-pay
           - group: Marketplace Subscription
-            key: category:tutorials/management/billing-management/set-up-payment-method/marketplace-subscription
             index: marketplace-subscription
             pages:
               - { page: subscribe-on-aws-marketplace-free-trial, label: AWS Marketplace (Free Trial) }
@@ -228,17 +195,14 @@ pages:
       - manage-invoice
       - failed-payments-organization-recovery
       - group: Separate Billing by Marketplace Account
-        key: category:tutorials/management/billing-management/separate-billing
         targets: [saas]
         pages:
           - { page: separate-zilliz-cloud-billing-on-aws-marketplace, label: AWS Marketplace }
           - { page: separate-zilliz-cloud-billing-on-azure-marketplace, label: Microsoft Marketplace }
       - monitor-billing-alerts
   - group: Cost Management
-    key: category:tutorials/management/cost-management
     pages:
       - group: Understand Cost
-        key: category:tutorials/management/cost-management/understand-cost
         targets: [saas]
         pages:
           - lake-search-cost
@@ -251,7 +215,6 @@ pages:
       - analyze-cost
       - cost-optimization
   - group: Zilliz Cloud Limits
-    key: category:tutorials/management/limits
     index: limits
     pages:
       - api-comparison
