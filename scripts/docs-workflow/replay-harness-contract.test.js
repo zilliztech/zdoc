@@ -104,6 +104,29 @@ test('operator and agent prose name the replay harness selection contract', () =
 })
 
 
+test('translation publication cannot move the replay real-asset inputs', () => {
+  // The dev-tip replay surfaces only read REAL_ASSET_PATHS from dev-owned
+  // files, and the guides fetch lane owns all of them. The translation
+  // publication lane's mutable roots must therefore stay disjoint from
+  // REAL_ASSET_PATHS: if it ever starts moving one of those files, that lane
+  // needs its own pre-write canary instead of silently invalidating the
+  // canary's inputs.
+  const batchSet = read('scripts/docs-workflow/translation-batch-set.js')
+  const replayModule = read('scripts/docs-workflow/replay-cloud-pages.js')
+  const realAssets = [...replayModule.matchAll(/^  [a-zA-Z]+: '(.+)',$/gmu)].map(match => match[1])
+  assert.ok(realAssets.length >= 5, 'REAL_ASSET_PATHS entries must stay extractable')
+  const mutableRootsBlock = /const MUTABLE_ROOTS = Object\.freeze\(\[([\s\S]*?)\]\)/u.exec(batchSet)?.[1]
+  assert.ok(mutableRootsBlock, 'translation MUTABLE_ROOTS must stay defined')
+  const mutablePaths = [...mutableRootsBlock.matchAll(/'([^']+)'/gu)].map(match => match[1])
+  for (const asset of realAssets) {
+    assert.equal(
+      mutablePaths.some(root => asset === root || asset.startsWith(`${root}/`)),
+      false,
+      `translation publication writes ${asset}: it moves a replay real-asset input and needs a pre-write canary`,
+    )
+  }
+})
+
 test('the existing shared-pages PR harness executes independent regeneration cases', () => {
   const scripts = JSON.parse(read('package.json')).scripts
   assert.match(scripts['test:replay:shared-pages'], /\bscripts\/docs-workflow\/guides-shared-regeneration\.test\.js\b/u)
