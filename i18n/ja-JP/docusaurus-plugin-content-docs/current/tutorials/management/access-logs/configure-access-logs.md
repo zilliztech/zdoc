@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-configure-access-logs
 sidebar_label: "アクセスログの構成"
-sidebar_position: 2
+sidebar_position: 56
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-access-logs/source.md"
 
 ---
@@ -25,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
-- Enterprise プラン以上の稼働中の Dedicated クラスターを使用していること。
+- Enterprise プラン以上で稼働している Dedicated クラスターを使用していること。
 
 - クラスターへのアクセス権を持つ **Organization Owner**、**Project Admin**、または **クラスター Admin** としてサインインしていること。
 
@@ -36,8 +36,8 @@ import Procedures from '@site/src/components/Procedures';
 
     | 目的 | 準備するもの |
     | --- | --- |
-    | バケットまたはコンテナーへのログ保存 | [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合 |
-    | ログ管理システムへのログ送信 | HTTPS 経由でログを受け付けるサービスと、その URL および認証設定を備えた [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) |
+    | バケットまたはコンテナーにログを保存する場合 | [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合 |
+    | ログ管理システムにログを送信する場合 | HTTPS 経由でログを受け付けるサービスと、その URL および認証設定を備えた [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) |
 
 
 
@@ -49,7 +49,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) でプロジェクトを開き、対象のクラスターを選択します。
 
-1. **Logs** タブを開き、**Access Logs** カードで **Configure** をクリックします。
+1. **Logs** タブを開きます。**Access Logs** カードで **Configure** をクリックします。
 
 1. **Access Logs Settings** でログの送信先を選択します：
 
@@ -57,7 +57,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - **Format:** 使用可能なオプションから、受信システムが処理できる形式を選択します：**JSON**、**ECS**、または **OTel**（OpenTelemetry）。
 
-    - **For object storage:** 転送先ディレクトリを構成し、パスのプレビューを確認します。HTTPS 宛先ではディレクトリを使用しません。
+    - **For object storage:** 転送先ディレクトリを構成し、パスのプレビューを確認します。HTTPS の転送先ではディレクトリを使用しません。
 
 1. 記録するリクエストを選択します：
 
@@ -67,7 +67,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Output Fields** で、分析に必要な情報を選択します。たとえば、リクエストの所要時間を確認するには `execution_time`、頻繁に返されるエンティティを特定するには `result_pks`、検索スコアを分析するには `result_scores` を含めます。`cluster_id`、`log_type`、`user` の各フィールドは常に含まれます。フィールドの定義と操作ごとの可用性については、[Access Log Reference](./access-log-reference) を参照してください。
 
-1. 選択内容を確認し、**Start Forwarding** をクリックします。**Access Logs** カードでステータスを確認し、ログが転送先に到達していることを確認します。
+1. 選択内容を確認し、**Start Forwarding** をクリックします。Access Logs カードでステータスを確認し、ログが転送先に到達していることを確認します。
 
 </Procedures>
 
@@ -75,9 +75,9 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 転送が有効になったら、このクラスター内のコレクションに対して、**Operations** で選択した操作を実行します。操作時刻を控えておいてください。サンプルレートが低い場合、1 回のリクエストがログに表示されないことがあります。
+1. 転送が有効になったら、このクラスター内のコレクションに対して、**Operations** で選択した操作を実行します。操作時刻を記録してください。サンプルレートが低い場合、1 回のリクエストがログに表示されないことがあります。
 
-1. 転送先で一致するレコードを探します：
+1. 転送先で一致するレコードを検索します：
 
     - **Object storage:** 構成したバケットまたはコンテナーとディレクトリを開き、新しく配信されたログオブジェクトを確認します。
 
@@ -85,7 +85,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </Procedures>
 
-統合テストが成功すると、テストイベントが受け付けられたことを確認できます。実際のアクセスログレコードを確認し、クラスターの転送構成を検証してください。
+統合テストが成功すると、テストイベントが受け付けられたことを確認できます。実際のアクセスログレコードを確認して、クラスターの転送構成を検証してください。
 
 ## よくある質問\{#faq}
 
@@ -99,7 +99,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **アクセスログが到着しないのはなぜですか？**
 
-    コンソールで転送ステータスとエラーを確認したら、次の点を確認してください：
+    コンソールで転送ステータスとエラーを確認してから、次の点を確認してください：
 
     - リクエストが転送の開始後に発生し、その操作が **Operations** で選択されていることを確認してください。サンプルレートが低い場合、1 件のリクエストが記録されないことがあります。
 

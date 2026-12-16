@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-platform-roles
 sidebar_label: "プラットフォームロールの管理"
-sidebar_position: 2
+sidebar_position: 54
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-roles/source.md"
 
 ---
@@ -39,7 +39,7 @@ import Procedures from '@site/src/components/Procedures';
 
 | ロール | 説明 | 編集可能 |
 | --- | --- | --- |
-| Organization Owner | 組織レベルで完全な管理を行います。これには、アクセス制御、設定、請求、セキュリティ、サービスアカウント管理、プロジェクトロールの割り当てが含まれます。 | 不可 |
+| Organization Owner | アクセス制御、設定、請求、セキュリティ、サービスアカウント管理、プロジェクトロールの割り当てを含む、組織レベルでの完全な管理です。 | 不可 |
 | Billing Admin | 関連する組織およびプロジェクトのコンテキストに対する読み取り専用アクセス権を持ち、請求とサブスクリプションを管理します。 | 不可 |
 | Public | すべての組織メンバーに自動的に付与される、ログインのみを許可する基本ロールです。 | 不可 |
 
@@ -62,7 +62,7 @@ import Procedures from '@site/src/components/Procedures';
 | Project Admin | プロジェクトの所有者とプラットフォーム管理者 | 共同作業者、ロール、クラスターのライフサイクル、コンピューティング、データアクセスを含む、プロジェクトの完全な管理です。 |
 | Data Admin | データベース管理者とプラットフォームエンジニア | スケーリング、バックアップ、クラスター操作、データアクセスなどのデータ管理を行います。 |
 | Data Operator | アプリケーションチームとデータエンジニア | プロジェクト管理を限定したデータの読み取り・書き込み操作です。 |
-| Data Viewer | アナリスト、開発者、読み取り専用アプリケーション | 表示、クエリ、検索のワークフローに使用する読み取り専用アクセスです。 |
+| Data Viewer | アナリスト、開発者、読み取り専用アプリケーション | 表示、クエリ、検索のワークフローに使用するための読み取り専用アクセスです。 |
 
 ### カスタムプロジェクトロール\{#custom-project-roles}
 

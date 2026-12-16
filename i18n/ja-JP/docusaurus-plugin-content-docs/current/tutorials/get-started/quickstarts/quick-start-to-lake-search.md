@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-quick-start-to-lake-search
 sidebar_label: "Lake-Search（マネージドコレクション）のクイックスタート"
-sidebar_position: 3
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-lake-search/source.md"
 
 ---

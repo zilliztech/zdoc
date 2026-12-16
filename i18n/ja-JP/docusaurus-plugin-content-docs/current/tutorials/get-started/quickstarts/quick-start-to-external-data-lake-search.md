@@ -1,17 +1,17 @@
 ---
-title: "Lake-Search のクイックスタート（外部コレクション） | Cloud"
+title: "Lake-Search（外部コレクション）クイックスタート | Cloud"
 slug: /quick-start-to-external-data-lake-search
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "外部データレイク検索では、コンピューティングリソースを継続的に稼働させることなく、外部ストレージ内のデータまたは Zilliz Cloud にインポートしたデータにゼロコピーでアクセスして、大規模なデータセットを検索できます。外部ボリュームまたはインポートしたファイルからコレクションを作成し、プロジェクトのデータプレーンエンドポイントを介してインデックスを構築してメタデータを更新し、検索またはクエリのワークロードを実行する必要がある場合にのみ Lake-Search を起動できます。 | Cloud"
+description: "外部データレイク検索では、コンピューティングリソースを継続的に稼働させることなく、外部ストレージ内のデータまたは Zilliz Cloud にインポートしたデータにゼロコピーでアクセスし、大規模なデータセットを検索できます。外部ボリュームまたはインポートしたファイルからコレクションを作成し、プロジェクトのデータプレーンエンドポイント経由でインデックスを構築してメタデータを更新できます。また、検索またはクエリのワークロードを実行する必要があるときにのみ Lake-Search を起動できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-quick-start-to-external-data-lake-search
-sidebar_label: "Lake-Search のクイックスタート（外部コレクション）"
-sidebar_position: 4
+sidebar_label: "Lake-Search（外部コレクション）クイックスタート"
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-external-data-lake-search/source.md"
 
 ---
@@ -20,29 +20,29 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Lake-Search のクイックスタート（外部コレクション）
+# Lake-Search（外部コレクション）クイックスタート
 
-外部データレイク検索では、コンピューティングリソースを継続的に稼働させることなく、外部ストレージ内のデータまたは Zilliz Cloud にインポートしたデータにゼロコピーでアクセスして、大規模なデータセットを検索できます。外部ボリュームまたはインポートしたファイルからコレクションを作成し、プロジェクトのデータプレーンエンドポイントを介してインデックスを構築してメタデータを更新し、検索またはクエリのワークロードを実行する必要がある場合にのみ Lake-Search を起動できます。
+外部データレイク検索では、コンピューティングリソースを継続的に稼働させることなく、外部ストレージ内のデータまたは Zilliz Cloud にインポートしたデータにゼロコピーでアクセスし、大規模なデータセットを検索できます。外部ボリュームまたはインポートしたファイルからコレクションを作成し、プロジェクトのデータプレーンエンドポイント経由でインデックスを構築してメタデータを更新できます。また、検索またはクエリのワークロードを実行する必要があるときにのみ Lake-Search を起動できます。
 
-そのための手順は次のとおりです。
+手順は以下の通りです。
 
 ## 事前準備\{#before-you-start}
 
 - **ストレージ統合を作成すること。**
 
-    ストレージ統合は、アクセス認証情報とともにデータの場所を記録するプロファイルです。ストレージ統合を設定するには、[AWS S3](./integrate-with-aws-s3)、[Google GCS](./integrate-with-gcp)、または [Azure](./integrate-with-azure-blob-storage) のストレージ統合を作成する手順に従い、ストレージ統合 ID を取得してください。
+    ストレージ統合は、アクセス認証情報とともにデータの場所を記録するプロファイルです。ストレージ統合を設定するには、[AWS S3](./integrate-with-aws-s3)、[Google GCS](./integrate-with-gcp)、または [Azure](./integrate-with-azure-blob-storage) ストレージ統合を作成する手順に従って、ストレージ統合 ID を取得します。
 
 - **外部ボリュームを作成すること。**
 
-    外部ボリュームは、ストレージ統合内のパスです。生データがそのパス上にあることを確認してください。同じストレージ統合から複数の外部ボリュームを作成できます。外部ボリュームを作成するには、[External Volumes](./external-volume#create-an-external-volume) を参照してください。
+    外部ボリュームは、ストレージ統合内のパスです。生データがそのパス上にあることを確認します。同じストレージ統合から複数の外部ボリュームを作成できます。外部ボリュームを作成するには、[外部ボリューム](./external-volume#create-an-external-volume) を参照してください。
 
-## ステップ 1: プロジェクトエンドポイントに接続する\{#step-1-connect-to-a-project-endpoint}
+## ステップ 1：プロジェクトエンドポイントに接続する\{#step-1-connect-to-a-project-endpoint}
 
-データベースを操作する前に、プロジェクトエンドポイントに接続します。Zilliz Cloud コンソールで Lake-Search を有効にすると、クイックスタートページでプロジェクトエンドポイントを取得できます。
+データベースで作業する前に、プロジェクトエンドポイントに接続します。プロジェクトエンドポイントは、Zilliz Cloud コンソールで Lake-Search を有効にした後、クイックスタートページで取得できます。
 
 <Admonition type="info" title="Notes">
 
-外部コレクションの操作では、認証に **API key** が必要です。このフローは `username:password` 認証をサポートしていません。
+外部コレクションの操作では、認証に **API キー** が必要です。このフローは `username:password` 認証をサポートしていません。
 
 </Admonition>
 
@@ -194,9 +194,9 @@ export TOKEN="YOUR_API_KEY"
 </TabItem>
 </Tabs>
 
-## ステップ 2: データベースを作成する（任意）\{#step-2-optional-create-a-database}
+## ステップ 2：（任意）データベースを作成する\{#step-2-optional-create-a-database}
 
-Zilliz Cloud にはデフォルトデータベースが付属しています。デフォルトデータベースを使用する場合は、このステップをスキップしてください。次のようにデータベースを作成することもできます。
+Zilliz Cloud にはデフォルトのデータベースが付属しています。デフォルトのデータベースを使用する場合は、このステップをスキップします。次のようにデータベースを作成することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -287,13 +287,13 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 3: 外部コレクションを作成する\{#step-3-create-an-external-collection}
+## ステップ 3：外部コレクションを作成する\{#step-3-create-an-external-collection}
 
 データベースの準備ができたら、その中に外部コレクションを作成できます。外部コレクションは、その列を指定したデータファイルにマッピングし、そのコレクションでの検索用に Lake-Search リソースをアタッチします。
 
-生データをコレクションにインポートする必要があるマネージドコレクションとは異なり、外部コレクションは 1 秒未満のリフレッシュ操作を通じて生データからメタデータを生成します。
+生データをコレクションにインポートする必要があるマネージドコレクションとは異なり、外部コレクションは、1 秒未満のリフレッシュ操作によって生データからメタデータを生成します。
 
-次の例は、コレクションフィールドとデータファイルの間のマッピング関係を設定する方法を示します。スキーマを作成するときに、ボリュームパスとデータ形式を指定します。このクイックスタートでは Iceberg テーブルを使用します。サポートされているデータソースと形式の完全な一覧については、[Supported data sources and formats](./create-external-collection#support-data-sources) を参照してください。
+次の例では、コレクションフィールドとデータファイル間のマッピング関係を設定する方法を示します。スキーマを作成するときは、ボリュームパスとデータ形式を指定します。このクイックスタートでは Iceberg テーブルを使用します。サポートされているデータソースと形式の完全なリストについては、[サポートされているデータソースと形式](./create-external-collection#support-data-sources) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -693,7 +693,7 @@ export schema='{
 </TabItem>
 </Tabs>
 
-次に、上記のスキーマを使用してコレクションを作成できます。デフォルトデータベースを使用する場合は、`db_name` パラメーターを問題なく省略できます。
+次に、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを安全に省略できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -828,17 +828,17 @@ curl --request POST \
 
 ### 専用クラスターのコレクションをデータソースとして使用する\{#use-a-collection-from-a-dedicated-cluster-as-the-data-source}
 
-上記の手順では、外部ボリューム上のデータファイルから外部コレクションを作成します。別の専用クラスター上のコレクションをデータソースとして使用することもできます。その場合は、スキーマの作成時に `external_source` をソースコレクションの `milvus://` URI に設定します。
+上記の手順では、外部ボリューム上のデータファイルから外部コレクションを作成します。別の専用クラスター上のコレクションをデータソースとして使用することもできます。その場合は、スキーマの作成時に、`external_source` をソースコレクションの `milvus://` URI に設定します。
 
-Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け入れます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある Milvus v3.0.x と互換性のある別の専用クラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須です（データベース名として `default` を使用する場合も含む）。末尾のスラッシュは 1 つまで許容されます。
+Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け入れます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある Milvus v3.0.x 互換の別の専用クラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須です（データベース名として `default` を含む）。また、末尾のスラッシュは 1 つまで許容されます。
 
-- ソースは、ターゲットと**同じプロジェクトおよびリージョン**内にある **Milvus v3.0.x と互換性のある専用クラスター**上の通常のコレクション（別の外部コレクションではない）です。
+- ソースは、ターゲットと**同じプロジェクトおよびリージョン**にある、**Milvus v3.0.x 互換の専用クラスター**上の通常のコレクション（別の外部コレクションではない）です。
 
-- API キーとクエリクラスター ID を使用してプロジェクトエンドポイントに接続します（Python の場合、`option={"cluster_id": "<query cluster id>"}`）。
+- API キーとクエリクラスター ID を使用して、プロジェクトエンドポイントに接続します（Python の場合は `option={"cluster_id": "<query cluster id>"}`）。
 
-- クロスクラスターソース（`milvus://`）は、現行リリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプをサポートしていません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
+- クロスクラスターソース（`milvus://`）は現在のリリースでは SDK と RESTful API を通じてのみ使用でき、コンソールはこのソースタイプをサポートしていません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
 
-通常どおり、スキーマを使用してコレクションを作成します。各フィールドについて、`external_field` をソースコレクション内の対応するフィールド名に設定します。`milvus://` ソースの形式はデフォルトで `milvus-table` になるため、`external_spec` は省略できます。
+通常どおりスキーマを使用してコレクションを作成します。各フィールドについて、`external_field` をソースコレクション内の対応するフィールドの名前に設定します。`milvus://` ソースの形式はデフォルトで `milvus-table` になるため、`external_spec` は省略できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -935,11 +935,11 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-ステップ 4 の説明に従ってインデックスを作成し、コレクションをリフレッシュします。別の専用クラスター上のコレクションから作成した外部コレクション（`milvus://`）の場合：
+ステップ 4 の説明に従ってインデックスを作成し、コレクションをリフレッシュします。別の専用クラスター上のコレクション（`milvus://`）から作成した外部コレクションの場合：
 
-リフレッシュすると、外部コレクションがリクエストで渡された `external_source` に再バインドされ、最新のデータが同期されます。`external_source` を省略すると、永続化されたソースが再利用され、そのソースから最新のデータが引き続き同期されます。
+リフレッシュでは、外部コレクションをリクエストで渡された `external_source` に再バインドし、最新データを同期します。`external_source` を省略すると、永続化されたソースが再利用され、そのソースから最新データが引き続き同期されます。
 
-リフレッシュジョブは `RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。進行中に送信された 2 回目のリフレッシュは拒否されます。リフレッシュはインデックスの構築完了を待機するため、その所要時間はデータサイズに応じて変わり、大規模なコレクションでは数秒から数時間に及ぶことがあります。
+リフレッシュジョブは、`RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。リフレッシュの進行中に送信された 2 回目のリフレッシュは拒否されます。リフレッシュはインデックスの構築が完了するまで待機するため、その所要時間はデータサイズに比例し、大規模なコレクションでは数秒から数時間に及ぶことがあります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -970,12 +970,12 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-リフレッシュが完了したら、ステップ 5 とステップ 6 の説明に従って Lake-Search を作成し、検索を実行します。詳細は、[Use a コレクション from a Serving クラスター as Data Source](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
+リフレッシュが完了したら、ステップ 5 とステップ 6 の説明に従って Lake-Search を作成し、検索を実行します。詳細は、[サービングクラスターのコレクションをデータソースとして使用する](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
 
 
-## ステップ 4: インデックスを作成してコレクションをリフレッシュする\{#step-4-create-indexes-and-refresh-the-collection}
+## ステップ 4：インデックスを作成してコレクションをリフレッシュする\{#step-4-create-indexes-and-refresh-the-collection}
 
-外部データベースでは、マネージドコレクションの場合と同じようにインデックスを作成できます。すべてのベクトルフィールドにインデックスを作成する必要があります。また、高速なメタデータフィルタリングのために、一部のスカラーフィールドを選択してインデックスを作成できます。ただし、インデックスを構築するには refresh を呼び出す必要があります。
+外部データベースでは、マネージドコレクションの場合と同じようにインデックスを作成できます。すべてのベクトルフィールドにはインデックスを作成することをお勧めします。また、高速なメタデータフィルタリングのために、一部のスカラーフィールドを選択してインデックスを作成できます。ただし、インデックスを構築するには、リフレッシュを呼び出す必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1156,7 +1156,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-次に、外部コレクションをリフレッシュします。`externalSource` と `externalSpec` を省略するとコレクションスキーマを再利用でき、両方を指定すると新しいソースからコレクションスキーマをリフレッシュできます。
+次に、外部コレクションをリフレッシュします。コレクションスキーマを再利用するには `externalSource` と `externalSpec` を省略できます。または、両方を指定して、新しいソースからコレクションスキーマをリフレッシュできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1264,7 +1264,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-次に、進捗監視の呼び出しをラップするループを作成し、リフレッシュ操作の進捗を追跡できます。
+次に、進行状況監視の呼び出しをラップするループを作成し、リフレッシュ操作の進行状況を追跡できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1358,9 +1358,9 @@ curl -s --request POST \
 </TabItem>
 </Tabs>
 
-## ステップ 5: Lake-Search を作成する\{#step-5-create-a-lake-search}
+## ステップ 5：Lake-Search を作成する\{#step-5-create-a-lake-search}
 
-外部コレクションの準備ができたら、検索に使用する Lake-Search にアタッチする必要があります。次のコマンドはクラスターを作成し、その ID を返します。
+外部コレクションの準備ができたら、検索のためにそれを Lake-Search にアタッチする必要があります。次のコマンドはクラスターを作成し、その ID を返します。
 
 ```bash
 export CONTROL_PLANE_ENDPOINT="https://api.cloud.zilliz.com"
@@ -1380,11 +1380,11 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的にサスペンドされます。この値はユースケースに合わせて設定できます。
+デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的に一時停止し、ユースケースに適した値に設定できます。
 
-## ステップ 6: 検索を実行する\{#step-6-conduct-searches}
+## ステップ 6：検索を実行する\{#step-6-conduct-searches}
 
-検索、クエリ、またはハイブリッド検索を実行する必要がある場合は、セッションを介して前のステップで作成した Lake-Search にアタッチできます。
+検索、クエリ、またはハイブリッド検索を実行する必要がある場合は、セッションを通じて前のステップで作成した Lake-Search にアタッチできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1584,4 +1584,4 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-その後、データを探索し、最も価値の高いサブセットを見つけることができます。次に、ベクトルデータベースに接続し、データをインポートして、本番環境で提供できます。
+次に、データを探索して最も価値のあるサブセットを見つけることができます。その後、ベクトルデータベースに接続し、データをそのデータベースにインポートして、本番環境で提供できます。
