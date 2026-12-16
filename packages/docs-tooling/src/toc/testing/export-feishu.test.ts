@@ -252,6 +252,9 @@ describe('toc export-feishu baseline exporter', () => {
     expect(exported.files.get('releases.yaml')).toContain('"Dec, 2026"')
     // Regular matching pages fold to shorthand
     expect(exported.files.get('get-started.yaml')).toContain('  - quick-start\n')
+    // Redundant default link keys (both extracted Release notes and shortcut ref:) are omitted in YAML
+    expect(exported.files.get('get-started.yaml')).not.toContain('key: link:tutorials/get-started/release-notes')
+    expect(exported.files.get('development.yaml')).not.toContain('key: ref:tutorials/development/integrate-aws')
 
     // Full YAML serialize -> parse -> validate -> compile round-trip
     const compiled = roundTripFromSerialized('en', exported.files, inventory)

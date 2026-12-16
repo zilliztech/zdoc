@@ -459,11 +459,33 @@ export function parseTocIndexYaml(
       if (Object.hasOwn(rawExtra, 'releasesSidebar')) {
         const entryPath: KeyPath = ['extra_sidebars', 'releasesSidebar']
         const rawEntry = rawExtra.releasesSidebar
-        if (!isPlainRecord(rawEntry)) {
+        if (typeof rawEntry === 'string') {
+          const file = validateSectionFileField(rawEntry, entryPath, doc, location, errors)
+          if (file) {
+            if (seenFiles.has(file)) {
+              errors.push(
+                tocError(
+                  'TOC_SCHEMA_INVALID',
+                  `Duplicate file "${file}" in extra_sidebars.releasesSidebar (already referenced in index.yaml)`,
+                  location,
+                  doc.line(entryPath),
+                ),
+              )
+            } else {
+              seenFiles.add(file)
+              extraSidebars = {
+                releasesSidebar: {
+                  file,
+                  line: doc.line(entryPath),
+                },
+              }
+            }
+          }
+        } else if (!isPlainRecord(rawEntry)) {
           errors.push(
             tocError(
               'TOC_SCHEMA_INVALID',
-              'Field "extra_sidebars.releasesSidebar" must be a YAML mapping',
+              'Field "extra_sidebars.releasesSidebar" must be a filename string or a YAML mapping',
               location,
               doc.line(entryPath),
             ),

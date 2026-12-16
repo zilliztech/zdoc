@@ -753,6 +753,7 @@ function parseTocIndexSpec(text) {
 
     if (mode === 'extra_sidebars') {
       if (trimmed.startsWith('releasesSidebar:')) {
+        check(/^releasesSidebar:(?:\s|$)/.test(trimmed), 'INVALID_MASTER_TOC_YAML')
         const rhs = trimmed.slice('releasesSidebar:'.length).trim()
         if (rhs.startsWith('{')) {
           const map = parseFlowMapping(rhs)
@@ -762,6 +763,25 @@ function parseTocIndexSpec(text) {
             index: null,
             channel: 'current',
             targets: map.targets ? parseTargetsList(map.targets) : new Set(defaultReleasesTargets),
+            isExtraSidebar: true,
+          }
+          inReleasesSidebar = false
+        } else if (rhs.length > 0) {
+          const file = unquoteYamlScalar(rhs)
+          check(
+            file.length > 0 &&
+              file !== 'index.yaml' &&
+              !file.includes('/') &&
+              !file.includes('\\') &&
+              !file.includes('..') &&
+              /^[a-z0-9][a-z0-9._-]*\.yaml$/.test(file),
+            'INVALID_MASTER_TOC_YAML',
+          )
+          releasesEntry = {
+            file,
+            index: null,
+            channel: 'current',
+            targets: new Set(defaultReleasesTargets),
             isExtraSidebar: true,
           }
           inReleasesSidebar = false

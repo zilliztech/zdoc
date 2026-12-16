@@ -65,7 +65,7 @@ function detectTocChanges(env = process.env, cwd = process.cwd()) {
   if (GITHUB_OUTPUT) {
     fs.appendFileSync(
       GITHUB_OUTPUT,
-      `changed=${changedPaths.length > 0}\nchanged_count=${changedPaths.length}\n`,
+      `changed=${changedPaths.length > 0}\nchanged_count=${changedPaths.length}\ncomparison_base=${comparisonBase}\n`,
     )
   }
 
@@ -73,6 +73,7 @@ function detectTocChanges(env = process.env, cwd = process.cwd()) {
     changed: changedPaths.length > 0,
     changedCount: changedPaths.length,
     changedPaths,
+    comparisonBase,
   }
 }
 

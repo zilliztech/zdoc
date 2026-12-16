@@ -128,6 +128,7 @@
     "link:tutorials/client-libraries/python": "Python",
     "link:tutorials/client-libraries/restful-api": "RESTful API",
     "link:tutorials/client-libraries/rust": "Rust",
+    "link:tutorials/get-started/release-notes": "リリースノート",
     "link:tutorials/tools/zilliz-cli": "Zilliz CLI",
     "ref:tutorials/ai-models/reranking-models/cohere-model-ranker": "Cohere Ranker",
     "ref:tutorials/ai-models/reranking-models/hugging-face-ranker": "Hugging Face Ranker",

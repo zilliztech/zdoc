@@ -1257,6 +1257,7 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
       !detectRun.includes("'toc/'") ||
       !detectRun.includes("'packages/docs-tooling/src/toc/'") ||
       !detectRun.includes("'config/translation/ja-JP-sidebar-labels.json'") ||
+      !detectRun.includes('comparison_base=${comparisonBase}') ||
       steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
       steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
       unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
@@ -1269,6 +1270,7 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
   }
 
   if (checkStep?.['continue-on-error'] === true ||
+      checkStep?.env?.COMPARISON_BASE !== '${{ steps.changes.outputs.comparison_base }}' ||
       !checkRun.includes('pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1') ||
       !checkRun.includes('[[ -d toc/en/guides ]]') ||
       !checkRun.includes('[[ -d toc/zh-CN/guides ]]') ||
@@ -1278,6 +1280,13 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
       !/\bcontent\/zh-CN\/guides(?:\s|\\|$)/.test(checkRun) ||
       !/\bcontent\/zh-CN\/byoc(?:\s|\\|$)/.test(checkRun) ||
       !checkRun.includes('pnpm docs-tooling toc validate') ||
+      !checkRun.includes('-z "$unexpected_toc_entries"') ||
+      !checkRun.includes('pnpm docs-tooling toc pr-diff') ||
+      !checkRun.includes('--base-ref "$COMPARISON_BASE"') ||
+      !checkRun.includes('--emit-github-annotations') ||
+      !checkRun.includes('--summary-file "$GITHUB_STEP_SUMMARY"') ||
+      !/--summary-file "\$GITHUB_STEP_SUMMARY"\s*\|\|\s*pr_diff_status=\$\?/.test(checkRun) ||
+      !checkRun.includes('::warning title=TOC Production Publish Check unavailable::') ||
       !checkRun.includes('exit "$status"') ||
       !checkRun.includes('GITHUB_STEP_SUMMARY')) {
     fail('must fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate over full dev content roots with summary reporting')
@@ -2468,22 +2477,23 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowCompareStep?.id !== 'toc_shadow_compare' ||
           shadowCompareStep?.['continue-on-error'] !== true ||
           shadowCompareStep?.if !== undefined ||
+          shadowCompareStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
           shadowCompareStep?.env?.TOC_SHADOW_SITE !== '${{ inputs.site }}' ||
           shadowCompareStep?.env?.TOC_SHADOW_MASTER_SHA !== '${{ inputs.master_sha }}' ||
           shadowCompareStep?.env?.TOC_SHADOW_DEV_SHA !== '${{ inputs.dev_baseline_sha }}' ||
           /\$\{\{/.test(shadowCompareRun) ||
-          !/node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
+          !/if \[\[ "\$GUIDES_TOC_SOURCE" == "git" \]\]; then[\s\S]*exit 0[\s\S]*fi[\s\S]*node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
           !/--candidate-snapshot "\$candidate_snapshot"/.test(shadowCompareRun) ||
           !/--report-only\b/.test(shadowCompareRun) ||
           /--fail-on-diff\b/.test(shadowCompareRun) ||
           !/\$RUNNER_TEMP\/toc-shadow-diff-\$\{TOC_SHADOW_SITE\}\.json/.test(shadowCompareRun) ||
           !/\$GITHUB_STEP_SUMMARY/.test(shadowCompareRun)) {
-        errors.push(`${file}: TOC shadow compare must run non-blocking in --report-only mode after Guides publication, pass --candidate-snapshot, write strictly to $RUNNER_TEMP, isolate inputs in env, and append to $GITHUB_STEP_SUMMARY`)
+        errors.push(`${file}: TOC shadow compare must run non-blocking in --report-only mode only when guides_toc_source != git after Guides publication, pass --candidate-snapshot, write strictly to $RUNNER_TEMP, isolate inputs in env, and append to $GITHUB_STEP_SUMMARY`)
       }
       const shadowUploadStep = stepById.get('toc_shadow_upload')
       if (!shadowUploadStep ||
           shadowUploadStep.name !== 'Upload TOC shadow diff report' ||
-          shadowUploadStep.if !== '${{ always() }}' ||
+          shadowUploadStep.if !== "${{ always() && inputs.guides_toc_source != 'git' }}" ||
           shadowUploadStep['continue-on-error'] !== true ||
           shadowUploadStep.uses !== 'actions/upload-artifact@v6' ||
           shadowUploadStep.with?.name !== 'toc-shadow-diff-${{ inputs.site }}' ||
@@ -2491,7 +2501,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowUploadStep.with?.['retention-days'] !== '${{ inputs.artifact_retention_days }}' ||
           shadowUploadStep.with?.['if-no-files-found'] !== 'ignore' ||
           shadowUploadStep.with?.overwrite !== true) {
-        errors.push(`${file}: TOC shadow diff report upload must run always, non-blocking, via actions/upload-artifact@v6 with overwrite: true and if-no-files-found: ignore`)
+        errors.push(`${file}: TOC shadow diff report upload must run always when guides_toc_source != git, non-blocking, via actions/upload-artifact@v6 with overwrite: true and if-no-files-found: ignore`)
       }
       const guidesTocInput = workflow.on?.workflow_call?.inputs?.guides_toc_source
       if (!guidesTocInput || guidesTocInput.default !== 'feishu') {
