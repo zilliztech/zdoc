@@ -6,26 +6,26 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性がある問題と、それに対応する解決方法を一覧表示します。 | Cloud"
+description: "このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性がある問題と、それに対応する解決策を一覧表示します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-faq-authentication
 sidebar_label: "FAQ: 認証"
-sidebar_position: 11
+sidebar_position: 20
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-authentication/source.md"
 
 ---
 
 # FAQ: 認証
 
-このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性がある問題と、その解決方法について説明します。
+このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性がある問題と、それに対応する解決策を一覧表示します。
 
 ## 目次\{#contents}
 
 - [Zilliz Cloud クラスターへの接続に使用するパスワードを忘れた場合はどうすればよいですか？](#what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster)
 - [Zilliz Cloud コンソールからサインアウトされたのはなぜですか？](#why-was-i-signed-out-of-the-zilliz-cloud-console)
 
-## よくある質問\{#faqs}
+## FAQ\{#faqs}
 
 
 ### Zilliz Cloud クラスターへの接続に使用するパスワードを忘れた場合はどうすればよいですか？\{#what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster}
@@ -38,5 +38,6 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 ### Zilliz Cloud コンソールからサインアウトされたのはなぜですか？\{#why-was-i-signed-out-of-the-zilliz-cloud-console}
 
 
-セキュリティのため、Zilliz Cloud コンソールのセッションは、6 時間操作がない状態が続くと期限切れになります。セッションの有効期限が切れた場合は、コンソールの使用を続けるために再度サインインしてください。詳細については、[コンソールセッション](/docs/email-accounts) を参照してください。
+セキュリティ上の理由から、Zilliz Cloud コンソールのセッションは、6 時間操作がないと期限切れになります。セッションの有効期限が切れた場合は、コンソールの使用を続けるために再度サインインしてください。詳細については、[コンソールセッション](/docs/email-accounts) を参照してください。
+
 

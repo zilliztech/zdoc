@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-backup-and-restore
 sidebar_label: "FAQ: バックアップと復元"
-sidebar_position: 7
+sidebar_position: 16
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-backup-and-restore/source.md"
 
 ---
