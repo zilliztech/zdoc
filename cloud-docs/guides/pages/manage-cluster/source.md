@@ -261,6 +261,8 @@ If you are creating a new Dedicated cluster, you can select a public preview Mil
 
 - Before upgrading, check your SDK version and update it if needed. For compatible SDK versions, see [SDK Compatibility](/docs/install-sdks#sdk-compatibility).
 
+- Clusters with CMEK enabled cannot be upgraded to be compatible with Milvus v3.0.x yet. Zilliz Cloud will skip such clusters during automatic upgrades, and a manual upgrade attempt will return an error.
+
 </Admonition>
 
 ![upgrade-to-preview-version](https://zdoc-images.s3.us-west-2.amazonaws.com/upgrade-to-preview-version.png "upgrade-to-preview-version")
