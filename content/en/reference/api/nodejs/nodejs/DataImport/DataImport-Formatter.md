@@ -47,6 +47,8 @@ interface Formatter
 
     Serializes buffered columns to files under `dir` and returns the generated local file paths.
 
+    Parquet list values may be arrays or typed arrays. For array fields nested in structs, `element_type` is required and must be one of `Bool`, `Int8`, `Int16`, `Int32`, `Int64`, `Float`, `Double`, or `VarChar`; non-null array sub-field values must be arrays, and struct-array entries must be non-null objects. Nullable struct sub-fields and list elements are preserved, and `null` elements in `Int64` arrays remain `null`.
+
 ## Example\{#example}
 
 ```javascript
