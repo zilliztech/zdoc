@@ -479,6 +479,24 @@ jobs:
             --save-outcome "${{ steps.save_guides_v5_generation.outcome }}" \
             --save-key "${{ steps.guides_v5_generation.outputs.key }}" \
             --output packages/docs-tooling/src/lark/meta/reports/guides-cache-generation.json
+      - name: Pre-write real-asset replay canary
+        # Dev-compatibility gate T2: the snapshot bytes this publish would
+        # promote to dev are now final in the workspace (promote overwrites the
+        # canonical path for effective/candidate selections; the exact
+        # dev-baseline restore covers the baseline-selection case), and the
+        # checkout carries master's replay harness. Route the head window
+        # through the CD-WP6-8 real-asset canary before the checkpoint artifact
+        # exists, so harness-incompatible data fails this job closed and never
+        # reaches dev. en-only: guides-uat-last-success.json is the en promoted
+        # snapshot; zh-CN promotes a separate file. Requested mode is covered
+        # too because both promote paths write $snapshot_path before this step.
+        if: ${{ inputs.site == 'en' }}
+        run: |
+          set -euo pipefail
+          snapshot=packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
+          [[ -f "$snapshot" ]] || { echo 'Promoted Guides snapshot is missing from the assembly workspace' >&2; exit 1; }
+          [[ "$snapshot_path" == "$snapshot" ]] || { echo "Guides snapshot path drifted from the canary contract: got $snapshot_path, canary pins $snapshot" >&2; exit 1; }
+          node --test scripts/docs-workflow/replay-cloud-pages.test.js
       - name: Create combined guides checkpoint
         run: |
           [[ -n "$ZDOC_BUILD_COMMAND" ]] || { echo "Unsupported documentation site: $ZDOC_SITE" >&2; exit 2; }
