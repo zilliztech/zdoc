@@ -240,29 +240,6 @@ jobs:
       - run: pnpm check:reference-presentation
       - run: pnpm check:reconciliation-policy
       - run: pnpm test:translation
-      # The hermetic replay suites read dev-owned real assets from the
-      # checkout; without this overlay PR CI would validate against master's
-      # stale snapshot copy, and a dev-side shape drift would first surface at
-      # master-to-dev sync time (2026-12-14 and 2026-12-16 both failed exactly
-      # there via replay-cloud-pages CD-WP6-8). Copy the dev tip's snapshot
-      # bytes so `pnpm test:replay` below validates this PR against today's
-      # dev state — the same condition the sync candidate later checks. This
-      # path is REAL_ASSET_PATHS.snapshot in scripts/docs-workflow/
-      # replay-cloud-pages.js and is dev-owned per
-      # deploy/contracts/master-tooling-sync.json (meta/snapshots). The other
-      # REAL_ASSET_PATHS entries are master-owned stable config; dev-side
-      # drift across all of them is covered daily by the dev-tip replay job in
-      # replay-tests.yml (dev_real_asset_replay). On workflow_dispatch
-      # candidate validations the overlay validates dev tip's snapshot bytes
-      # rather than the dispatched candidate's own copy - fail-closed and
-      # directionally correct (post-sync dev carries those newer bytes), but
-      # it means a candidate can go red for dev state that postdates it.
-      - name: Overlay dev-owned replay snapshot from dev tip
-        run: |
-          set -euo pipefail
-          git fetch --depth=1 origin dev
-          git show "FETCH_HEAD:packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json" \
-            > packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
       - run: pnpm test:replay
 
   workflow_lint:
@@ -725,10 +702,61 @@ jobs:
       - name: Exercise the real nginx chain with Docker
         run: node --test deploy/contracts/cloud-data-nginx.test.mjs
 
+  dev_compat:
+    name: Dev compatibility (PR-attributable; drift advisory)
+    needs: classify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # The replay harness reads dev-owned real assets from the checkout, so a
+      # plain PR run would validate against master's stale snapshot copy and
+      # leave the master-to-dev sync as the first place a cross-boundary break
+      # surfaces (2026-12-14 and 2026-12-16 both failed exactly there). This
+      # job validates this PR's harness against the dev tip's snapshot, then
+      # attributes any failure: a candidate that fails while master's harness
+      # routes the same bytes is PR-attributable and fails the gate; a failure
+      # master shares is dev real-asset drift - it must not redden PR CI (it
+      # would fail every open PR identically), so it exits 0 with a warning
+      # and leans on the dev-side observers (the daily dev-tip replay in
+      # replay-tests.yml, and a fast harness-fix PR) to clear it.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.classify.outputs.source_sha }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Overlay the dev tip snapshot onto the PR tree
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin dev master
+          git show "FETCH_HEAD:packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json" \
+            > packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
+      - name: Route the dev snapshot with this PR's harness
+        id: candidate
+        run: node --test scripts/docs-workflow/replay-cloud-pages.test.js
+      - name: Attribute a candidate failure (PR-caused vs dev drift)
+        if: failure()
+        run: |
+          set -euo pipefail
+          echo "The real-head canary failed with this PR's harness against the dev tip snapshot."
+          git checkout origin/master -- .
+          git show "FETCH_HEAD:packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json" \
+            > packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
+          if node --test scripts/docs-workflow/replay-cloud-pages.test.js; then
+            echo "::error::PR-attributable dev-compat break: master's harness routes the dev tip snapshot but this PR's does not. Merging this PR would fail the master-to-dev sync. Fix this PR."
+            exit 1
+          fi
+          echo "::warning::Dev real-asset drift: master's harness fails the dev tip snapshot exactly like this PR's does. Not attributable to this PR, so the gate stays green - a drift must not redden every open PR. The dev-side observers flag it: the daily dev-tip replay (replay-tests.yml) is red until a harness fix lands on master, and syncs in the meantime fail on the same canary."
+
   site_validation:
     name: Site validation gate
     needs:
       - classify
+      - dev_compat
       - tooling_checks
       - workflow_lint
       - ownership_gate
@@ -754,6 +782,7 @@ jobs:
     timeout-minutes: 5
     env:
       CLASSIFY_RESULT: ${{ needs.classify.result }}
+      DEV_COMPAT_RESULT: ${{ needs.dev_compat.result }}
       TOOLING_RESULT: ${{ needs.tooling_checks.result }}
       WORKFLOW_LINT_RESULT: ${{ needs.workflow_lint.result }}
       OWNERSHIP_RESULT: ${{ needs.ownership_gate.result }}
@@ -778,6 +807,7 @@ jobs:
       - name: Require every selected validation to pass
         run: |
           test "$CLASSIFY_RESULT" = success
+          test "$DEV_COMPAT_RESULT" = success
           test "$TOOLING_RESULT" = success
           test "$WORKFLOW_LINT_RESULT" = success
           test "$RETIREMENT_RESULT" = success

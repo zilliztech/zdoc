@@ -44,21 +44,24 @@ test('PR and scheduled CI use the stable replay harness entrypoints', () => {
   assert.match(scheduledWorkflow, /run: pnpm test:replay:translation(?:\r?\n|$)/u)
 })
 
-test('PR CI validates the replay suites against the dev-owned real snapshot', () => {
+test('PR CI attributes dev-compat failures instead of reddening PRs on drift', () => {
   const pullRequestWorkflow = read('.github/workflows/site-validation.yml')
   const snapshot = /^  snapshot: '(.+)',$/mu.exec(read('scripts/docs-workflow/replay-cloud-pages.js'))?.[1]
   assert.ok(snapshot, 'REAL_ASSET_PATHS.snapshot must stay defined')
-  const overlayBlock =
-    /- name: Overlay dev-owned replay snapshot from dev tip\r?\n(?:.*\r?\n)*?      - run: pnpm test:replay(?:\r?\n|$)/u.exec(pullRequestWorkflow)?.[0]
-  assert.ok(overlayBlock, 'the dev snapshot overlay step must run immediately before pnpm test:replay')
-  const overlaid = [...overlayBlock.matchAll(/FETCH_HEAD:([^\s"]+)/gu)].map(match => match[1])
-  assert.deepEqual(overlaid, [snapshot])
-  // Adjacency is part of the pin: the overlay must be the step immediately
-  // preceding pnpm test:replay, so every later check runs on dev-fresh bytes.
-  assert.ok(
-    overlayBlock.replace(/\r/g, '').endsWith(`> ${snapshot}\n      - run: pnpm test:replay\n`),
-    'the overlay step must be the step immediately preceding pnpm test:replay',
-  )
+  const job = /  dev_compat:\r?\n(?:.*\r?\n)*?  site_validation:\r?\n/u.exec(pullRequestWorkflow)?.[0]
+  assert.ok(job, 'the dev_compat job must exist')
+  assert.match(job, /Overlay the dev tip snapshot onto the PR tree/u)
+  assert.ok(job.includes(`FETCH_HEAD:${snapshot}`), 'the candidate overlay must carry exactly the REAL_ASSET_PATHS snapshot')
+  assert.match(job, /Route the dev snapshot with this PR's harness/u)
+  // A candidate failure is attributed against master's harness on the same
+  // dev bytes: PR-attributable breaks fail the gate, dev real-asset drift
+  // exits 0 with a warning so a drift never reddens every open PR.
+  assert.match(job, /::error::PR-attributable dev-compat break/u)
+  assert.match(job, /::warning::Dev real-asset drift/u)
+  assert.match(job, /a drift must not redden every open PR/u)
+  // The gate folds the job so a PR-attributable break blocks the merge.
+  assert.match(pullRequestWorkflow, /DEV_COMPAT_RESULT: \$\{\{ needs\.dev_compat\.result \}\}/u)
+  assert.match(pullRequestWorkflow, /test "\$DEV_COMPAT_RESULT" = success/u)
 })
 
 test('scheduled CI replays the hermetic suites against the dev tip', () => {
