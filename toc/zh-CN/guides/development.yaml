@@ -2,7 +2,6 @@ pages:
   - connect-to-serving-cluster
   - connect-for-lake-search
   - group: 搜索与查询
-    key: category:tutorials/development/search-and-query
     pages:
       - single-vector-search
       - dql-sessions-external-collection
@@ -15,7 +14,6 @@ pages:
       - hybrid-search
       - get-and-scalar-query
       - group: 过滤表达式
-        key: category:tutorials/development/search-and-query/filtering
         pages:
           - filtering-overview
           - basic-filtering-operators
@@ -32,7 +30,6 @@ pages:
       - text-highlighter
       - phrase-match
       - group: 使用 StructArray 搜索
-        key: category:tutorials/development/search-and-query/struct-array-search
         pages:
           - search-with-struct-array
           - filtered-search-with-struct-arrays
@@ -47,13 +44,11 @@ pages:
       - consistency-level
       - search-metrics-explained
   - group: Database
-    key: category:tutorials/development/database
     pages:
       - database-concept
       - database
       - lake-search-database
   - group: Collection
-    key: category:tutorials/development/collection
     pages:
       - manage-collections
       - manage-collections-sdks
@@ -67,28 +62,23 @@ pages:
       - truncate-collection
       - drop-collection
       - group: 在控制台管理 Collection
-        key: category:tutorials/development/collection/collection-on-console
         pages:
           - manage-collections-console
           - manage-external-collections-console
       - group: External Collection
-        key: category:tutorials/development/collection/external-collection
         pages:
           - create-external-collection
           - { page: use-collection-from-a-dedicated-cluster-as-data-source, label: Collection 用作数据源 }
           - external-collection-limits
   - group: Volume
-    key: category:tutorials/development/volume
     pages:
       - managed-volume
       - external-volume
       - group: 存储集成
-        key: category:tutorials/development/volume/storage-integration
         pages:
           - integrate-with-amazon-s3-cn
           - integrate-with-alibaba-cloud-oss
   - group: Schema
-    key: category:tutorials/development/schema
     pages:
       - schema-explained
       - primary-field-auto-id
@@ -99,14 +89,12 @@ pages:
       - use-text-field
       - use-number-field
       - group: JSON 类型
-        key: category:tutorials/development/schema/json-fields
         pages:
           - json-field-overview
           - json-indexing
           - json-shredding
       - use-array-fields
       - group: StructArray
-        key: category:tutorials/development/schema/struct-array
         pages:
           - use-array-of-structs
           - create-struct-array
@@ -122,35 +110,29 @@ pages:
       - add-fields-to-an-existing-collection
       - { page: alter-external-collection-schema, label: 修改外部 Collection Schema }
       - group: 最佳实践
-        key: category:tutorials/development/schema/schema-best-practices
         pages:
           - schema-design-hands-on
           - schema-design-with-structs
   - group: 插入与删除
-    key: category:tutorials/development/insert-and-delete
     pages:
       - insert-entities
       - upsert-entities
       - count-entities
       - delete-entities
   - group: 数据导入
-    key: category:tutorials/development/data-import
     pages:
       - data-import-storage-options
       - group: 支持的数据格式
-        key: category:tutorials/development/data-import/data-import-format-options
         index: data-import-format-options
         pages:
           - data-import-parquet
           - data-import-json
           - data-import-numpy
       - group: 转换数据
-        key: category:tutorials/development/data-import/prepare-data-import
         index: prepare-data-import
         pages:
           - use-bulkwriter
       - group: 导入数据
-        key: category:tutorials/development/data-import/import-data
         index: import-data
         pages:
           - import-data-on-web-ui
@@ -158,11 +140,9 @@ pages:
           - import-data-via-sdks
       - data-import-zero-to-hero
   - group: 数据导出
-    key: category:tutorials/development/data-export
     pages:
       - export-data-iterators
   - group: 批量任务
-    key: category:tutorials/development/batch-jobs
     index: batch-jobs
     targets: [saas]
     pages:
@@ -173,32 +153,26 @@ pages:
       - data-backfill
       - manage-batch-jobs
   - group: Function
-    key: category:tutorials/development/function
     pages:
       - { page: function-and-model-inference-overview, label: Function 概述 }
       - bm25-function
       - group: Text Embedding Function
-        key: category:tutorials/development/function/text-embedding-funcs
         targets: [saas]
         pages:
           - siliconflow
       - minhash-function
       - group: Reranking Function
-        key: category:tutorials/development/function/reranking-functions
         pages:
           - group: Hybrid Search Reranker
-            key: category:tutorials/development/function/reranking-functions/hybrid-search-rerankers
             pages:
               - reranking-weighted-reranker
               - reranking-rrf
           - group: Model Reranker
-            key: category:tutorials/development/function/reranking-functions/model-based-rerankers
             targets: [saas]
             pages:
               - siliconflow-model-ranker
           - boost-ranker
           - group: Decay Reranker
-            key: category:tutorials/development/function/reranking-functions/decay-rankers
             pages:
               - decay-ranker-oveview
               - gaussian-decay
@@ -206,11 +180,9 @@ pages:
               - linear-decay
               - tutorial-implement-time-based-ranking
   - group: Analyzer
-    key: category:tutorials/development/analyzer
     pages:
       - analyzer-overview
       - group: 内置 Analyzer 参考
-        key: category:tutorials/development/analyzer/built-in-analyzer
         pages:
           - standard-analyzer
           - english-analyzer
@@ -218,7 +190,6 @@ pages:
           - arabic-analyzer
           - thai-analyzer
       - group: 分词器参考
-        key: category:tutorials/development/analyzer/analyzer-tokenizers
         pages:
           - standard-tokenizer
           - whitespace-tokenizer
@@ -228,7 +199,6 @@ pages:
           - language-identifier-tokenizer
           - thai-tokenizer
       - group: 过滤器参考
-        key: category:tutorials/development/analyzer/analyzer-filters
         pages:
           - lowercase-filter
           - ascii-folding-filter
@@ -246,22 +216,18 @@ pages:
       - multi-language-analyzers
       - choose-the-right-analyzer-for-your-use-case
   - group: Snapshot
-    key: category:tutorials/development/snapshots
     index: snapshots
     targets: [saas]
     pages:
       - manage-snapshots
       - manage-snapshots-console
   - group: 索引
-    key: category:tutorials/development/index
     pages:
       - group: 向量索引
-        key: category:tutorials/development/index/vector-index
         pages:
           - minhash-lsh
           - tune-index-build-level
       - group: 标量索引
-        key: category:tutorials/development/index/scalar-index
         pages:
           - bitmap-index-type
           - inverted-index-type

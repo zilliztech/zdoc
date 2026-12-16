@@ -1,9 +1,9 @@
 pages:
   - install-sdks
-  - { label: RESTful API, link: /reference/restful, key: link:tutorials/client-libraries/restful-api }
-  - { label: Python, link: /reference/python, key: link:tutorials/client-libraries/python }
-  - { label: Java, link: /reference/java, key: link:tutorials/client-libraries/java }
-  - { label: Go, link: /reference/go, key: link:tutorials/client-libraries/go }
-  - { label: Node.js, link: /reference/nodejs, key: link:tutorials/client-libraries/nodejs }
-  - { label: C++, link: /reference/cpp, key: link:tutorials/client-libraries/cpp }
-  - { label: Rust, link: /reference/rust, key: link:tutorials/client-libraries/rust }
+  - { label: RESTful API, link: /reference/restful }
+  - { label: Python, link: /reference/python }
+  - { label: Java, link: /reference/java }
+  - { label: Go, link: /reference/go }
+  - { label: Node.js, link: /reference/nodejs }
+  - { label: C++, link: /reference/cpp }
+  - { label: Rust, link: /reference/rust }

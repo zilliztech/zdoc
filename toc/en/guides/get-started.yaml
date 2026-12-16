@@ -1,7 +1,6 @@
 pages:
   - register-with-zilliz-cloud
   - group: Quickstarts
-    key: category:tutorials/get-started/quickstarts
     pages:
       - cli-and-agent-integration-guide
       - quick-start
@@ -12,7 +11,6 @@ pages:
   - cloud-providers-and-regions
   - feature-availability
   - group: FAQs
-    key: category:tutorials/get-started/faqs
     pages:
       - faq-get-started
       - faq-cluster

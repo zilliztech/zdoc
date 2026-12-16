@@ -1,16 +1,12 @@
 sections:
-  - { group: Deployment, file: deployment.yaml, key: category:tutorials/deployment, targets: [paas] }
-  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }
-  - { group: Development, file: development.yaml, key: category:tutorials/development }
-  - { group: Management, file: management.yaml, key: category:tutorials/management }
-  - { group: Client Libraries, file: client-libraries.yaml, key: category:tutorials/client-libraries }
-  - { group: Tools, file: tools.yaml, key: category:tutorials/tools }
-  - { group: AI Models, file: ai-models.yaml, key: category:tutorials/ai-models, targets: [saas] }
-  - { group: Architecture, file: architecture.yaml, key: category:tutorials/architecture }
-  - { group: Solution, file: solution.yaml, key: category:tutorials/solution, targets: [saas] }
+  - { group: Deployment, file: deployment.yaml, targets: [paas] }
+  - { group: Get Started, file: get-started.yaml }
+  - { group: Development, file: development.yaml }
+  - { group: Management, file: management.yaml }
+  - { group: Client Libraries, file: client-libraries.yaml }
+  - { group: Tools, file: tools.yaml }
+  - { group: AI Models, file: ai-models.yaml, targets: [saas] }
+  - { group: Architecture, file: architecture.yaml }
+  - { group: Solution, file: solution.yaml, targets: [saas] }
 extra_sidebars:
-  releasesSidebar:
-    file: releases.yaml
-    key: category:tutorials/get-started/release-notes
-    label: Release notes
-    targets: [saas]
+  releasesSidebar: releases.yaml

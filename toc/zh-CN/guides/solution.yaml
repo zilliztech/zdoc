@@ -1,6 +1,5 @@
 pages:
   - group: Schema 演进
-    key: category:tutorials/solutions/schema-evolution
     index: schema-evolution
     pages:
       - migrate-to-a-new-embedding-model
