@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-cluster",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-cluster.json",
+    "file_sha256": "e56f74aca2d7184a4cbe15efd22f918d9ddd1f22a6f232ef1702413a46faa085",
+    "channels": {
+      "current_sha256": "26c535e503ccad20b2920f158ad3f5a32f21ab55b37d23a35c7f8fa8d6b7670b",
+      "next_sha256": "26c535e503ccad20b2920f158ad3f5a32f21ab55b37d23a35c7f8fa8d6b7670b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "503988be3b25562cd6e573119704b084b6bd98b1a130198f6db38d57b8a6b8c9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:28.914Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d6a9da264a6cbc392cb7ad1aca67a99dbd056e41933e195c51fb5329c881c863",
+      "zh_sha256": "93cbbb8331016a00f1921927c8057e48904634c47492bf17a5378114cc1069bd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "fc1cac72b59d2d9c9d809b288f8490430f0d8b2934dcf381f361276752f8c272",
+      "zh_sha256": "c8e840c5ccafee9c91db14f4c2fa7ac9f23e84c396553fd6e1f1725886ab841b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "0857e586b5eab7390ecff64044fb3b4f16366fff4a02b5f4dcd140bd0a011ea0",
+      "zh_sha256": "eccc027e139779857b7c122200afcb4ecb214ed74464f6a3f75339cb6e697520",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created",
+      "en_sha256": "5fb0623ad492eb7d8f867fb2c3194178eacda3ddaf81d9e9ad14beb691889109",
+      "zh_sha256": "70db5e0bab6b028169797a50e1ac08b54eff6a59d2a626d399cb871e84d606b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-change-the-cloud-region-of-my-cluster-after-it-is-created",
+      "en_sha256": "121805aa9f4b5f7f024c80c05fac8dd3ad3c2e917ebe1a9e024ff5f9f1f686bc",
+      "zh_sha256": "f7c7827ba09a98673d9c164894740d1eea53a32632d7f074a370f33d577536ee",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-scale-down-my-cluster-cu-size",
+      "en_sha256": "efcdc5e97883f3335c53f472a6ccbe57fec02d683972724341a627fb30171c07",
+      "zh_sha256": "ca33b9410e6ff64416a04224f95a6ae3bf31cde4c1551bd2234cee40222dd4d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud",
+      "en_sha256": "41b05bb47e2ce62e76443dafba4ce6c5a1d45e0161eec71f89b744252ef2f966",
+      "zh_sha256": "575fcce962612e03e9635d269fc379c2edcf6003496d26367f9104602baee288",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-cant-i-connect-to-the-cluster-after-the-cluster-is-created",
+      "en_sha256": "b468c5f5cff658f5562b9bc9cce92db0923eef2eb596840ada93c9f49470cc2e",
+      "zh_sha256": "0ea16898f23fe8a21c5eb53424c930118e71013103cf67816dac5e8c5ec01d27",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-can-i-do-if-i-cannot-connect-to-zilliz-cloud-with-nodejs-sdk",
+      "en_sha256": "136195da4ed4b7777336c5efc5a19fc56961411c49a4417c4f2f928e0525409f",
+      "zh_sha256": "dc0554143c74cff369bbb3b0d6a4a4ca2e5e945ae9b56b79b3f90782f3293048",
+      "code_blocks": [
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "abf99ad5d8edd0814d9812bdbee637f721d278464a30c18dd9dee51e59deb0b2"
+        }
+      ]
+    },
+    {
+      "anchor": "will-i-be-charged-if-i-suspend-my-cluster",
+      "en_sha256": "a6a825c0e8b5db68741eae4297b84a628038f780a4d4b015d92ee99e1c34356c",
+      "zh_sha256": "63ea0f56baf98761b9e8caac44ba9aceba4cdb311aee1e98dab9be6cc8cfe0c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-obtain-a-cluster-uri",
+      "en_sha256": "51bc1b57ccbb51ae7c0a07243b88b7639f13aa0197d5b95ebc0af01b39abc89a",
+      "zh_sha256": "1c644494cb7210c841c95b98aa64e6ef8d47c93b89aa86232fca386f82dfa5ab",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-attu-attuhttpsgithubcomzilliztechattu-milvus-zilliz-cloud-docker-attu-zilliz-cloud-endpoint-api-usernamepassword",
+      "en_sha256": "585b72c0f33e2c5f365dda3df1473635f12da2ee1bf49b6d262d4036313f20bd",
+      "zh_sha256": "47186f9aa8eaefee1f661878c19b3f359c4e6bad2b3726de2c9f9bfa8c24da9c",
+      "code_blocks": []
+    }
+  ]
+}

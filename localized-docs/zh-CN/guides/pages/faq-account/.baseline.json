@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-account",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-account",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-account.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-account.json",
+    "file_sha256": "ebf9df54ae2201fee4e0b604733ab6f07534c7328a3608f16cd816a186b48314",
+    "channels": {
+      "current_sha256": "b7d0ee7ebc7b2b008d510ffca3b00ae964209fd7bb6930f2c220af20edc61978",
+      "next_sha256": "b7d0ee7ebc7b2b008d510ffca3b00ae964209fd7bb6930f2c220af20edc61978"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b4c63ee40f6f7a158e3321137bade1cd40ec84322dd3c3b38fe589fede063311",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:33.463Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "37f55e244e9e14f9380fc90e4b939a768f3efbfa059c647acd1c53166078bf6a",
+      "zh_sha256": "a6d34ee6ef729f446825a8e336b4307cb55ff2e2fe0a2ce3a51e3b38da5a9f14",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "9c89b434152a7560b423d521f47e3bc25dc48b8fef13ec00756faa25e0f01e6d",
+      "zh_sha256": "6b9ecafb6dbbb5d451c8583a63e5b82b8db8d75c9732b2b8c3e279ef9178026d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "491f9b5294801e589fc5fc06e492c47d0ea834195936aa49f13a2c20d6487e09",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-change-my-account-email-address",
+      "en_sha256": "318d3e88a5da5fa7016b414971f8192c83b8612dbc5e606375d172d40b5d7553",
+      "zh_sha256": "ba527265e4165f9615e2f6729a411b048948b71930dffde0355c3899242175df",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-delete-my-account",
+      "en_sha256": "aa52d606c5177dfa791e252781c01199c31980ea27ae2aa822a0553271487394",
+      "zh_sha256": "82a1fd47094f49fcf9d3cefcd4f10a95dd85e3e27c38c9454ab55eea345e0ac9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-is-my-account-locked-and-how-to-unlock-it",
+      "en_sha256": "bad51341a2455c694df1c59ba743a862b9a2d7e1c4bd304fc62d2fdd9a40dbd4",
+      "zh_sha256": "2f1a45637268615569dbc435bf7789d4af5e733cf88ef7693fcdcd52d11272af",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-is-my-organization-frozen",
+      "en_sha256": "600313f24b7f6c9ae291018a6f6dbfab2630a42981c6abdfba30f78867a27101",
+      "zh_sha256": "a57a4413f555bfcb0c20b25025ec2469517cf1a0117abe916a7af0bb1ef41e1f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-happens-if-my-organization-is-frozen",
+      "en_sha256": "a9800723e6ea7ff2cc684c9d8b1c00659ef55bad86b8549c1584c811601f17cc",
+      "zh_sha256": "75e2b55deb8c816df06cf850d047daa3f395c5ba12b906c91f2f195b3a5410eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-unfreeze-my-organization",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "2fadbdf60583795b60dfd8f7368fad634a7681406ce7ef7d902f5253b97fafcf",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-migration",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-migration",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-migration.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-migration.json",
+    "file_sha256": "876606d7aea91008eca76af500f7c60bfb41a6bb6bcd20b73cad8ea55aa2742f",
+    "channels": {
+      "current_sha256": "22cb8cc4782916a4672f97ee2fa9005cc9a44f193469b83a8200797bdcf64eb7",
+      "next_sha256": "22cb8cc4782916a4672f97ee2fa9005cc9a44f193469b83a8200797bdcf64eb7"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2729da35b95f893a4cae8c444626c2e062982a1a3bf9048592b51e6143dd2f21",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:30.651Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "964d2f96511ae8343beacdfcd7156214d1d650fa4d436c30fd771c1bb5cf9c46",
+      "zh_sha256": "b437a020b126a8767909037abce1f39b9efd3e717a14ac9641bb647dbbd271fd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "aecd008ea94911afd17f7fdda4eedd46e11677918c6e16a422fd2d6307e70a13",
+      "zh_sha256": "229bb96f882bde6320907e78803786b879b65ca7c8e1cf72d30651d44c1e43ef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "0857e586b5eab7390ecff64044fb3b4f16366fff4a02b5f4dcd140bd0a011ea0",
+      "zh_sha256": "7c231626a7388b9cc31ac76dba943af882ed4c1f5c6739ccea8c32426be19ced",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-migrate-data-from-elasticsearch-to-zilliz-cloud",
+      "en_sha256": "08864eab7fa3a96708388886a5a188a34512a2ab90af9182959710cd65ea8416",
+      "zh_sha256": "b10388628b0dbc706b1cf37beefe33174477d805d114d220a83c707929fc9e2a",
+      "code_blocks": []
+    }
+  ]
+}

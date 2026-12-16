@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-monitors-and-metrics",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-monitors-and-metrics",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-monitors-and-metrics.json",
+    "file_sha256": "538c2aef8f0162b0344fbf2eb520a09a20bff3f427dc130514c4d0e373b5ab98",
+    "channels": {
+      "current_sha256": "09db3c7b9d2ca708670e8e6c433458644092b5f48cf2e2a2dceb3a486123c44b",
+      "next_sha256": "09db3c7b9d2ca708670e8e6c433458644092b5f48cf2e2a2dceb3a486123c44b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c6bd078377c138b0f3dcdea69de43e3e73c312cec3ad40a51dced48bb1aa6c8d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:32.889Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6d8e9dcf6d3b2451554c1e9b4c2f64ce2ca2fdacbda263a951effb096f645c93",
+      "zh_sha256": "11fa1d72e4e4847ec265a21b47cddb44a4c953d802ac2af6cce41ee4f79832ef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "205fee469cc8ad4dfd0693570840ff957edc3b5afdc9d4b5717148b6fa2f730f",
+      "zh_sha256": "a16d9a9f0b2ebfc49c2ad2572715f6c89b4f5eec9ee706f45e11216deeeba035",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-does-the-cluster-s-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations",
+      "en_sha256": "9cda9a65973d0a7959f4e5a13a8bb8ce0a66918761c2285d5adac8b59d5a1386",
+      "zh_sha256": "dd586c475a4b7c5c28d42844bdeb318d168de2c47db460c9e3c3124af98fc598",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result",
+      "en_sha256": "3a2bf36b7281bfc5b1189b9f2d0eca51cd8d948e8e762f66d2c4fc3ad7b7ddf5",
+      "zh_sha256": "652605fc40dc19da9f6af46e9d61b2a6999d56ed33afdb3401697325af48ba61",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection",
+      "en_sha256": "6c2d60f95ba5183762c6c6830e5990a42231bfb8b6a9c29f5a159fd072749809",
+      "zh_sha256": "df18770b83353dd0b9ebf8d6dd380030643e085ae5384265b4ea2a0dad5b0f6a",
+      "code_blocks": []
+    }
+  ]
+}

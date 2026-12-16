@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-resource-planning",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-resource-planning",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-resource-planning.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-resource-planning.json",
+    "file_sha256": "b384048821635bd3802883168b5a5a19613b1499a0807c46841f48e708c22265",
+    "channels": {
+      "current_sha256": "9901cdf591d6a0b43c05512a5ab3c775ba75e7c8582219d5011e1700d35d950b",
+      "next_sha256": "9901cdf591d6a0b43c05512a5ab3c775ba75e7c8582219d5011e1700d35d950b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "cc55955e72330b9a2339a4c6f415f0b539cb1c5cfc6a6eac29b8c5ddfc1b560a",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:31.211Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4c0e31e3132c509e6e030d2338a76fe4694f2db2e93b90aeece45d104ac1c9a5",
+      "zh_sha256": "d7f98a7780ce8a0197ce4e91edce876daae277e19ae411513d722004e6403481",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "eb1c5c7052dc227b9c90f1114da1ec8d7813bc82c6cef3b97f9ce70618c7246c",
+      "zh_sha256": "df7858682ac369f7222b6f1c1811adeda9e9ddf967b919c1da93a54ffa99c887",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-a-compute-unit-cu",
+      "en_sha256": "1c1d89634cf295e8829f1794a47b9c83e975228de6e9b74190272c4d370ec945",
+      "zh_sha256": "7dd8838ab531a2ede15511f546b0c1079a99ca662f6b90756994244735a23d42",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-a-vCU-how-does-it-get-calculated",
+      "en_sha256": "67e43870159d746b58a0efbd7483e4b57fabf1544f9b118dcca7f2a493abaf19",
+      "zh_sha256": "647696e430026339ad945b846b37d67e5340e36750c6ca41054b462ea8286c49",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-know-which-plan-i-am-on",
+      "en_sha256": "99e51dd76ea9d7684eaddc00c74405a30bc3a53ad798108daf97d68611c86868",
+      "zh_sha256": "bef7f5ca812e5e7c3f4428099f3efb5fb81163f34eff61971563141c907b7a58",
+      "code_blocks": []
+    },
+    {
+      "anchor": "which-type-of-cluster-should-i-pick",
+      "en_sha256": "6f6f4ffd349f28703252b94d2c41f281ae0ea206b1bc90db73afe57b31f573a9",
+      "zh_sha256": "4778206b24c589f628575c17ecee12a861de08fdc4726a2b9e3bf3328e2f3a84",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-many-query-cus-do-i-need-for-a-given-collection",
+      "en_sha256": "b071afe130556e226aae929f7045e7248cd80655c7f4bbdfac43cf1d3f1b4ff0",
+      "zh_sha256": "8362a3fe260327e52289defadd67b14221e4d7b80ec59e93ca1fa689d43b6a51",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-avoid-expenses-on-unused-clusters",
+      "en_sha256": "b394e1282e6fc587980f08f596a2546efffb71aacdded847af0543ab33b8b4d8",
+      "zh_sha256": "6b1266773276ceebc661efee797fdc2f840344696ec92ca2254d1c2bc098bf9e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-estimate-the-cost-of-using-zilliz-cloud",
+      "en_sha256": "6cda947c7cffe6708a1aa429555ba9e59bc2213a5c6f112d15cf2671d5c0fbd3",
+      "zh_sha256": "76f165ad87ea974e48ea158bd1ad1152ac8528f3b77571571c8339b8d5ca59dc",
+      "code_blocks": []
+    }
+  ]
+}
