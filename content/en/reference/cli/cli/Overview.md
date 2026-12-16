@@ -40,7 +40,7 @@ zilliz cluster create --name my-cluster --type serverless
 ### [Cloud Management](./Cluster-create)
 
 - [Backup](./Backup-create) - Create, restore, and manage backups
-- [Billing](./Billing-bindcard) - View invoices and usage
+- [Billing](./Billing-invoices) - View invoices and usage
 - [Cluster](./Cluster-create) - Create, suspend, resume, and delete clusters
 - [Project](./Project-create) - Manage projects
 - [Volume](./Volume-create) - Manage storage volumes

@@ -40,7 +40,7 @@ zilliz cluster create --name my-cluster --type serverless
 ### [Cloud Management](./CloudManagement/CloudManagement-Cluster/Cluster-create)
 
 - [Backup](./CloudManagement/CloudManagement-Backup/Backup-create) - バックアップの作成、復元、管理を行います
-- [Billing](./CloudManagement/CloudManagement-Billing/Billing-bindcard) - 請求書と使用量を表示します
+- [Billing](./Billing-invoices) - 請求書と使用量を表示します
 - [Cluster](./CloudManagement/CloudManagement-Cluster/Cluster-create) - クラスターの作成、一時停止、再開、削除を行います
 - [Project](./CloudManagement/CloudManagement-Project/Project-create) - プロジェクトを管理します
 - [Volume](./CloudManagement/CloudManagement-Volume/Volume-create) - ストレージボリュームを管理します

@@ -48,7 +48,7 @@ Zilliz CLI 按功能划分为多个命令类别，便于您根据资源类型或
 ### [云管理](./CloudManagement/CloudManagement-Cluster/Cluster-create)
 
 - [备份](./CloudManagement/CloudManagement-Backup/Backup-create) - 创建、恢复和管理备份
-- [计费](./CloudManagement/CloudManagement-Billing/Billing-bindcard) - 查看发票和使用情况
+- [计费](./Billing-invoices) - 查看发票和使用情况
 - [集群](./CloudManagement/CloudManagement-Cluster/Cluster-create) - 创建、挂起、恢复和删除集群
 - [项目](./CloudManagement/CloudManagement-Project/Project-create) - 管理项目
 - [存储卷](./CloudManagement/CloudManagement-Volume/Volume-create) - 管理存储卷
