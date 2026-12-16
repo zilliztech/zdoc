@@ -44,7 +44,7 @@ test('PR and scheduled CI use the stable replay harness entrypoints', () => {
   assert.match(scheduledWorkflow, /run: pnpm test:replay:translation(?:\r?\n|$)/u)
 })
 
-test('PR CI attributes dev-compat failures instead of reddening PRs on drift', () => {
+test('PR CI blocks merges on any dev-compat failure and attributes it in the message', () => {
   const pullRequestWorkflow = read('.github/workflows/site-validation.yml')
   const snapshot = /^  snapshot: '(.+)',$/mu.exec(read('scripts/docs-workflow/replay-cloud-pages.js'))?.[1]
   assert.ok(snapshot, 'REAL_ASSET_PATHS.snapshot must stay defined')
@@ -53,13 +53,15 @@ test('PR CI attributes dev-compat failures instead of reddening PRs on drift', (
   assert.match(job, /Overlay the dev tip snapshot onto the PR tree/u)
   assert.ok(job.includes(`FETCH_HEAD:${snapshot}`), 'the candidate overlay must carry exactly the REAL_ASSET_PATHS snapshot')
   assert.match(job, /Route the dev snapshot with this PR's harness/u)
-  // A candidate failure is attributed against master's harness on the same
-  // dev bytes: PR-attributable breaks fail the gate, dev real-asset drift
-  // exits 0 with a warning so a drift never reddens every open PR.
+  // Blocking by design: every merge must leave master's harness compatible
+  // with the dev tip's data. The baseline run only attributes the failure in
+  // the message (PR-caused vs dev drift); both exit nonzero, so a drift
+  // blocks merges until a harness fix lands on master and syncs to dev.
   assert.match(job, /::error::PR-attributable dev-compat break/u)
-  assert.match(job, /::warning::Dev real-asset drift/u)
-  assert.match(job, /a drift must not redden every open PR/u)
-  // The gate folds the job so a PR-attributable break blocks the merge.
+  assert.match(job, /::error::Dev real-asset drift/u)
+  assert.match(job, /the check is blocking by design/u)
+  assert.match(job, /          exit 1\n/u)
+  // The gate folds the job so a dev-compat failure blocks the merge.
   assert.match(pullRequestWorkflow, /DEV_COMPAT_RESULT: \$\{\{ needs\.dev_compat\.result \}\}/u)
   assert.match(pullRequestWorkflow, /test "\$DEV_COMPAT_RESULT" = success/u)
 })

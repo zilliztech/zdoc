@@ -119,10 +119,12 @@ When verifying externally downloaded checkpoint artifacts, optionally pass `--re
 
 A master-to-dev sync candidate fails site validation when `pnpm test:replay` inside the `Validate tooling consistency` job fails - most commonly `replay-cloud-pages` scenario CD-WP6-8 asserting non-zero routing errors over the retained snapshot's head. The hermetic suites read dev-owned real assets from the checkout (`guides-uat-last-success.json` above), so this signature means a fetch publish changed the retained snapshot's head composition on dev into a route shape the fixture does not seed or route. It has recurred: 2026-12-14 (cloud-cut-over records, fixed by seeding `cloud-docs/` pages) and 2026-12-16 (shared-docs page records).
 
-Drift is caught before sync by two surfaces, with drift deliberately kept off PR CI's red path (a drift would otherwise fail every open PR identically):
+Drift is caught before sync by two surfaces, and the PR-side check is blocking by design: every merge must leave master's harness compatible with the dev tip's data, so the next PR never inherits a broken combination.
 
-- PR CI's `dev compatibility` job routes the dev tip's snapshot with the PR harness and attributes the failure against master's harness on the same bytes: PR-attributable breaks fail the gate; drift exits 0 with a `::warning::` naming it as dev-side.
-- The scheduled replay workflow replays the aggregate against the dev tip daily (`replay-tests.yml` -> `dev_real_asset_replay`, 03:23 UTC), so a drift is red on the dev side within a day even with no open PRs. While that red stands, master-to-dev syncs fail on the same canary; the remedy is a harness fix PR on master (it proves itself against the dev bytes in its own `dev compatibility` job).
+- PR CI's `dev compatibility` job routes the dev tip's snapshot with the PR harness; any failure blocks the merge, and the error message attributes it against master's harness on the same bytes (PR-caused vs dev drift).
+- The scheduled replay workflow replays the aggregate against the dev tip daily (`replay-tests.yml` -> `dev_real_asset_replay`, 03:23 UTC), mirroring the drift on the dev side.
+
+During a drift window all merges freeze until the harness fix lands on master. The fix PR passes this check (the fixed harness routes the drifted snapshot); the sync then carries it to dev and reopens the gate. Both failing messages name the remedy: a PR-attributable break is fixed in the PR, a drift is fixed by a harness PR on master.
 
 Diagnosis recipe:
 

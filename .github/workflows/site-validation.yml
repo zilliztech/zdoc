@@ -703,7 +703,7 @@ jobs:
         run: node --test deploy/contracts/cloud-data-nginx.test.mjs
 
   dev_compat:
-    name: Dev compatibility (PR-attributable; drift advisory)
+    name: Dev compatibility (blocking)
     needs: classify
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -712,13 +712,17 @@ jobs:
       # plain PR run would validate against master's stale snapshot copy and
       # leave the master-to-dev sync as the first place a cross-boundary break
       # surfaces (2026-12-14 and 2026-12-16 both failed exactly there). This
-      # job validates this PR's harness against the dev tip's snapshot, then
-      # attributes any failure: a candidate that fails while master's harness
-      # routes the same bytes is PR-attributable and fails the gate; a failure
-      # master shares is dev real-asset drift - it must not redden PR CI (it
-      # would fail every open PR identically), so it exits 0 with a warning
-      # and leans on the dev-side observers (the daily dev-tip replay in
-      # replay-tests.yml, and a fast harness-fix PR) to clear it.
+      # check is BLOCKING by design: every merge must leave master's harness
+      # compatible with the dev tip's data, so the next PR's check never
+      # inherits a broken combination. When the candidate fails, the job still
+      # runs master's harness over the same bytes to attribute the failure in
+      # the error message, but either way it exits nonzero: a PR-attributable
+      # break is fixed in the PR, and dev real-asset drift (master fails too)
+      # is fixed by a harness PR on master - which passes this check (fixed
+      # harness + drifted data) and, carried to dev by the sync, reopens the
+      # gate. Until then, merges holding dev-incompatible harnesses stay
+      # blocked; the daily dev-tip replay in replay-tests.yml mirrors the
+      # drift on the dev side.
       - uses: actions/checkout@v5
         with:
           ref: ${{ needs.classify.outputs.source_sha }}
@@ -738,7 +742,7 @@ jobs:
       - name: Route the dev snapshot with this PR's harness
         id: candidate
         run: node --test scripts/docs-workflow/replay-cloud-pages.test.js
-      - name: Attribute a candidate failure (PR-caused vs dev drift)
+      - name: Attribute a candidate failure and block the merge
         if: failure()
         run: |
           set -euo pipefail
@@ -748,9 +752,10 @@ jobs:
             > packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
           if node --test scripts/docs-workflow/replay-cloud-pages.test.js; then
             echo "::error::PR-attributable dev-compat break: master's harness routes the dev tip snapshot but this PR's does not. Merging this PR would fail the master-to-dev sync. Fix this PR."
-            exit 1
+          else
+            echo "::error::Dev real-asset drift: master's harness fails the dev tip snapshot exactly like this PR's does, so this PR is not the cause - but the check is blocking by design: merging any harness that cannot route dev's current data would fail the sync. Land a harness fix on master first (its own PR passes this check, since the fixed harness routes the drifted snapshot), let the sync carry it to dev, then rebase this PR."
           fi
-          echo "::warning::Dev real-asset drift: master's harness fails the dev tip snapshot exactly like this PR's does. Not attributable to this PR, so the gate stays green - a drift must not redden every open PR. The dev-side observers flag it: the daily dev-tip replay (replay-tests.yml) is red until a harness fix lands on master, and syncs in the meantime fail on the same canary."
+          exit 1
 
   site_validation:
     name: Site validation gate
