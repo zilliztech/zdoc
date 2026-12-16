@@ -42,8 +42,8 @@
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
     "41-customer-managed-encryption-keys-v2.json": "553693969075348b95655a9fa39e8ed565384b3124d0520477c78994220b4805"
   },
-  "generatedAt": "2026-12-16T09:32:00.373Z",
+  "generatedAt": "2026-12-16T09:40:26.729Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "3ec1802d283dc8f77379fa2bdc297bb6125ed542"
+  "toolingSha": "c42fba942e37b57b706bfc3c97c1a796d261dbe8"
 }
