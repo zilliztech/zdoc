@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "afdfa1d90aaa9256a52810b8a7c667f70b02e07f",
+  "sourceCommit": "9a064ae382a70794079a569cf23bc32d82a3cf00",
   "records": [
     {
       "manual": "cli",
@@ -780,7 +780,7 @@
     {
       "manual": "cli",
       "sourcePath": "content/en/reference/cli/cli/Overview.md",
-      "sourceHash": "a180c5ee20fb863ca6647094f68f5afe52a5f5186e68f3d57304bd2e5c873d3d"
+      "sourceHash": "f981c8b760c8fb47c2d5acebc96d5f53867d78267b9555f0438bf8b3193d0c08"
     },
     {
       "manual": "cpp",
@@ -6820,7 +6820,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "bd35db42f24bd94fab00fce34f7cdafb4062af8c5ce6fe10dc4f5a4cf9b43be4"
+      "sourceHash": "db6318d830eb996d09339c0e74253e392fa1443350ca2f9ef8e1fe639fb7b15e"
     },
     {
       "manual": "rest",
@@ -6840,7 +6840,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2.mdx",
-      "sourceHash": "492ae4058c007dda090ed26d1996aad11b7670e5b79ee5841e3cc09863c415c6"
+      "sourceHash": "7191384907200a8762f6fe97321016b18ca024377c5898428a01dfece69849c2"
     },
     {
       "manual": "rest",
@@ -7230,7 +7230,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/usage-v2/query-daily-usage-v2.mdx",
-      "sourceHash": "44a05ee81e4c96dcc1028b3bf9d0549965fb65b915072fd86097e2ca713c7801"
+      "sourceHash": "0a0e66686d886564c65f2593dd352b42db5f609e1c501e965126916390d48422"
     },
     {
       "manual": "rest",
