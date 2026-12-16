@@ -43,6 +43,8 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを追加できます。既存の KMS キーを追加するか、Zilliz Cloud コンソールの指示に従って KMS キーを作成し、Zilliz Cloud に追加できます。
 
+
+
 **Select AWS IAM Role** ステップのドロップダウンリストが空の場合は、事前に [Zilliz Cloud Terraform provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) を使用して CMEK ロールを追加する必要があります。
 
 <Procedures>
@@ -107,8 +109,6 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 </Procedures>
 
-<NextChannel action="include">
-
 または、ダイアログボックスで **Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) および [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。次の `POST` リクエストは、キーを登録せずに、IAM ロール、キーのメタデータ、キーの有効状態を検証します。
 
 ```bash
@@ -162,7 +162,6 @@ curl --request POST \
 # }
 ```
 
-</NextChannel>
 
 <Admonition type="info" title="Notes">
 
@@ -187,8 +186,6 @@ KMS キーを使用して Zilliz Cloud クラスターを暗号化すると、�
 1. （任意）**Remove** をクリックして、不要になったキーを削除します。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、ターゲットプロジェクトに追加されたすべての KMS キーを一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
 
@@ -241,7 +238,6 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
 KMS キーが不要になった場合は、どのクラスターでも使用されていなければ削除できます。
 

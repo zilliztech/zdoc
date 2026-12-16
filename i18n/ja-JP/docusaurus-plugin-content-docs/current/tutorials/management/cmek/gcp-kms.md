@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および管理できる、Google Cloud が管理するサービスです。 | クラウド"
+description: "Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および制御できる、Google Cloud が管理するサービスです。 | クラウド"
 type: origin
 displayed_sidebar: default
 token: cloud-gcp-kms
 sidebar_label: "Google Cloud KMS"
-sidebar_position: 2
+sidebar_position: 61
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/gcp-kms/source.md"
 
 ---
@@ -20,17 +20,17 @@ import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud KMS
 
-Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および管理できる、Google Cloud が管理するサービスです。
+Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および制御できる、Google Cloud が管理するサービスです。
 
 ## 概要\{#overview}
 
 Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、特定の Google Cloud ロケーションにある**キーリング**に属します。Zilliz Cloud で CMEK を構成するときは、Zilliz Cloud がデータの暗号化に使用する CryptoKey を指定します。キーリングはキーを整理するためのものであり、それ自体は暗号化キーではありません。
 
-通常、CryptoKey を使用して Zilliz Cloud クラスターのデータを直接暗号化することはありません。代わりに、CryptoKey を使用して暗号化ゾーンキー（EZK）を暗号化し、EZK を使用してデータ暗号化キー（DEK）を暗号化し、DEK を使用してデータを暗号化します。
+通常、CryptoKey を使用して Zilliz Cloud クラスター内のデータを暗号化することはありません。代わりに、CryptoKey を使用して暗号化ゾーンキー（EZK）を暗号化し、EZK を使用してデータ暗号化キー（DEK）を暗号化し、DEK を使用してデータを暗号化します。
 
 ![Cqi8wMUzHhKJD0bEzR2csNWAnNe](https://zdoc-images.s3.us-west-2.amazonaws.com/Cqi8wMUzHhKJD0bEzR2csNWAnNe.png)
 
-暗号化の仕組みとその適用範囲の詳細については、[このセクション](./cmek#how-encryption-works)を参照してください。CMEK 機能の制限事項の詳細については、[このセクション](./cmek#limitations)を参照してください。CMEK 機能を使用するには、このページの手順に従ってください。
+暗号化の仕組みと適用範囲の詳細については、[このセクション](./cmek#how-encryption-works) を参照してください。CMEK 機能の制限事項の詳細については、[このセクション](./cmek#limitations) を参照してください。CMEK 機能を使用するには、このページの手順に従ってください。
 
 ## 事前準備\{#before-you-start}
 
@@ -42,11 +42,9 @@ Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを使用できます。Zilliz Cloud に Google Cloud CryptoKey を追加するには、既存のキーリングを使用するか、新しいキーリングを作成してその中に CryptoKey を作成します。
 
-Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login)にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択し、該当する Google Cloud リージョンを持つプロジェクトのいずれかに移動して、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスの手順に従って完了します。
+Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択し、該当する Google Cloud リージョンを持つプロジェクトのいずれかに移動して、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスの手順に従ってプロセスを完了します。
 
-<NextChannel action="include">
-
-または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントとキーに付与する権限を取得することもできます。
+または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントと、キーに付与する権限を取得することもできます。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -76,8 +74,6 @@ curl --request POST \
 
 この API は認可に必要な情報のみを準備します。キーリングと CryptoKey の作成は対象外であるため、キーを検証して登録する前に、`gcloud` またはコンソールのダイアログボックスで用意されたコマンドを使用して作成してください。
 
-</NextChannel>
-
 <Procedures>
 
 1. リージョンを選択し、サービスアカウントを準備します。
@@ -96,7 +92,7 @@ curl --request POST \
 
     1. 表示されているリージョンを確認し、**GCP Project ID**、**Protection level**、**Key ring name**、**Key name** を入力します。これらの項目で指定した値に応じて、以下のテンプレートに示すコマンドが変更されます。
 
-        既存のキーリングがない場合は、**Key ring name** で指定した名前を使用してキーリングが作成されます。既存のキーリングを使用する場合は、**Use an existing key ring** を選択します。その場合は、指定したキーリングが実際に存在することを確認してください。
+        既存のキーリングがない場合は、**Key ring name** で指定した名前を使用してキーリングが作成されます。それ以外の場合は、**Use an existing key ring** を選択します。選択する場合は、指定したキーリングが実際に存在することを確認してください。
 
     1. 用意されたコマンドをコピーし、[Google Cloud Shell](https://shell.cloud.google.com/) で実行します。
 
@@ -115,8 +111,6 @@ curl --request POST \
     1. キーが検証されたら、**Add** をクリックしてキーを追加します。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、**Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) API と [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。gcloud コマンドから返されたキーリソース名を `keyIdentifier` として使用し、上で準備したサービスアカウントを `externalCred` に指定します。
 
@@ -171,8 +165,6 @@ curl --request POST \
 # }
 ```
 
-</NextChannel>
-
 ## Google Cloud KMS キーを管理する\{#manage-google-cloud-kms-keys}
 
 追加した Google Cloud KMS キーは、Zilliz Cloud コンソールで表示できます。
@@ -181,19 +173,17 @@ curl --request POST \
 
 <Procedures>
 
-1. 対象のプロジェクトを探します。
+1. 対象のプロジェクトを見つけます。
 
 1. 左側のナビゲーションペインで **Security** > **CMEK** をクリックします。
 
 1. Google Cloud **KMS** をクリックして、追加したキーを表示します。
 
-1. （任意）**Remove** をクリックして、不要なキーを削除します。
+1. （任意）**Remove** をクリックして、不要になったキーを削除します。
 
 </Procedures>
 
-<NextChannel action="include">
-
-または、追加したキーをプログラムから管理することもできます。次の `GET` リクエストは、対象のプロジェクトに追加されたすべての CryptoKey を一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
+または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象のプロジェクトに追加されたすべての CryptoKey を一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -244,9 +234,9 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
-Zilliz Cloud は 10 分ごとに、一覧表示されたキーの可用性をスキャンします。一覧表示された KMS キーのステータスに関するプロジェクトアラートを作成することもできます。詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts)を参照してください。
+Zilliz Cloud は 10 分ごとに、一覧表示されたキーの可用性をスキャンします。一覧表示された KMS キーのステータスに関するプロジェクトアラートを作成することもできます。詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
+
 
 KMS キーが不要になったら、いずれのクラスターでも使用されていない場合に削除できます。
 
@@ -256,7 +246,7 @@ KMS キーを Zilliz Cloud に追加したら、そのキーを使用して暗�
 
 ### 暗号化されたクラスターを作成する\{#create-an-encrypted-cluster}
 
-クラスターを作成するリージョンで利用可能な KMS キーを選択して、クラスターを暗号化できます。
+クラスターを作成するリージョンで利用可能な KMS キーを選択して、そのクラスターを暗号化できます。
 
 ![RGUrbElsSoc61JxikfWcoTCrnHe](https://zdoc-images.s3.us-west-2.amazonaws.com/rgurbelssoc61jxikfwcotcrnhe.png "RGUrbElsSoc61JxikfWcoTCrnHe")
 
@@ -268,7 +258,7 @@ KMS キーを追加したら、次のようにして暗号化されたクラス�
 
 1. クラスターのクラウドプロバイダーとリージョンを選択します。
 
-1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。選択できるのは、作成するクラスターと同じリージョンにある KMS キーのみです。
+1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
 1. 概要を確認してから、**Create Cluster** をクリックします。
 

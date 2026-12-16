@@ -315,6 +315,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/external-collection/external-collection-limits.md",
       "translatedAt": "2026-12-16T08:48:12.054Z"
     },
+    "content/en/byoc/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md": {
+      "sourceHash": "29b471ca0d3ccf0f5ef80a34050b68d08ac551c1af3f0c307bbd96c4c09a73e6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
+      "translatedAt": "2026-12-16T16:59:37.408Z"
+    },
     "content/en/byoc/tutorials/development/collection/load-release-collections.md": {
       "sourceHash": "d370a7469f2268f21e1658db4bf0ee0f456b119180ea761fbb39c846b846edaf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/load-release-collections.md",
@@ -416,9 +421,9 @@
       "translatedAt": "2026-12-16T08:48:12.054Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
-      "sourceHash": "602bc6bb3b9b8a3be9c064f82f7abda5e7ad36f380516a381bdf72e64257fff3",
+      "sourceHash": "9374c6a67b08413950b16537b7a07602bed44b3703ef326c2276bd4a675d1a60",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "translatedAt": "2026-12-16T08:48:12.054Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data.md": {
       "sourceHash": "59a935a01704675db3ab99a4e9963bf364ec6ef28e0c69e19fdc8b16047c505d",
@@ -1306,24 +1311,24 @@
       "translatedAt": "2026-12-16T09:00:04.379Z"
     },
     "content/en/byoc/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "6e1274974fd14467bdaba1a24ff568fd7dafd887fd66e369079de18a149a8efb",
+      "sourceHash": "b997ce253f0f40fb8950cf4dd0307cbed67063e90889aeafc323060926fc432d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-12-16T09:00:04.379Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cmek/azure-kms.md": {
-      "sourceHash": "ada7f0f046adc959912978817c6d7dc67bc6a25a3c43451ff474be9d0feac5e5",
+      "sourceHash": "714e0182685a05a30bb015c38297616b5378ba249049cff16d6b69dfa343624d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/azure-kms.md",
-      "translatedAt": "2026-12-16T09:01:23.298Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "9a102da826a2c1d0fef6079d71ee356ecfc29e6c0641197296a7f3d925665510",
+      "sourceHash": "492ae1da680f0c18d57f05fb02f300e6abb0955e34d7de03c93641f468dca375",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-16T09:01:23.298Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "84d13f44a4bb1e803fe5ddd3ae86ef40d22a009feaaa3f7f7f380b73cad44846",
+      "sourceHash": "2b5171d9ee318826c2d2e3d01ac1775b10b4cad898b5b649e024d8676914409e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-12-16T09:01:23.298Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "82b932777780f747ba173b0ac19bb00a30f343a11a2f79c0c94953824332fbe3",
@@ -1391,9 +1396,9 @@
       "translatedAt": "2026-12-16T09:01:23.298Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md": {
-      "sourceHash": "2fa29da9c563f037d8b300eebf0117d0cf8d3121c24ba1619b12d47404d5164d",
+      "sourceHash": "31f041d2e65fc2eb038cbc226958ee43937c2db2a17469735f764b54e8021560",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
-      "translatedAt": "2026-12-15T10:06:19.337Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md": {
       "sourceHash": "839ae69a71ac2d88d5505dbfd3788bf4610ded1d410e5be2c6c1bf52fc836e7d",
@@ -1961,9 +1966,9 @@
       "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
-      "sourceHash": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da",
+      "sourceHash": "7db85b08d501a96b99793fa88432506a8d97055c1f25895efbd39371f8ab716f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "translatedAt": "2026-12-14T16:15:38.393Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data.md": {
       "sourceHash": "fa23d4ac9257020074e8b41c7737aba414f4d8709a25254e96f94ad15b8ac372",
@@ -2491,9 +2496,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/snapshots/snapshots.md": {
-      "sourceHash": "e063172ce51730dbcd6c7c5d134536b5f4bae67858e8575380696a6459df8cd2",
+      "sourceHash": "31a243444a47adff540ff1a27053238778abaace228faac0916869f246540971",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/snapshots.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
       "sourceHash": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b",
@@ -3071,9 +3076,9 @@
       "translatedAt": "2026-12-15T10:36:46.272Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "7b5854acea9604df08fe570f683b964574deaaa51836be5fc80ec37e6af3f81e",
+      "sourceHash": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "295d94e2ca82d838e4904f0d1404449a578bb8dad1920bc6c1c8a74025d68d40",
@@ -3171,24 +3176,24 @@
       "translatedAt": "2026-12-15T10:43:25.910Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "a095ecd3e92285191c99ef2969421e65274c82ac1215da0c22f4114009df4742",
+      "sourceHash": "bd37cf2e587a30f7f7bb89156883a532bd9111c7885a37669ed2ea48dde4297f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cmek/azure-kms.md": {
-      "sourceHash": "494de71766ceb5ad39290ca341e3da6e6be1d87b60235194db9edb29dae990de",
+      "sourceHash": "e86b8d480ee6563fa5bc03c3292d6ad137f27b8f68549fc682be37854d25537f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/azure-kms.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "fc7f7306fd8f509e84b4cec7c86bbdd02b89129a02fd68068e089385620977fd",
+      "sourceHash": "aa51244b01e62e6bf08e35a543b209082cd3bb65a0fbcad51fd76a71161079a9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-10T15:02:12.467Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "301281884ca78116bd7cbd33d6b9110e927546718f15444ad2455d871b53342a",
+      "sourceHash": "2759d256b56999629579fa6ad6ea1ac1404c9b70c5bdc535112ab6000117eefc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "9f3716e299ac555e4a59806ed40ff9a0b6561192360fa6432c67f0ad74dc5f85",
@@ -3201,9 +3206,9 @@
       "translatedAt": "2026-12-14T19:34:03.433Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md": {
-      "sourceHash": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c",
+      "sourceHash": "1fcfa69b558d925304123a23063cd871a8111f40505d1fb42f06c427823bbcb8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md": {
       "sourceHash": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2",

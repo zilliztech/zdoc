@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、bulk-writer API と bulk-import API を使用して、当社の SDK でコレクションにデータをインポートする方法について説明します。 | Cloud"
+description: "このガイドでは、SDK を使用して bulk-writer API と bulk-import API でコレクションにデータをインポートする方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-import-data-via-sdks
-sidebar_label: "SDK"
-sidebar_position: 3
+sidebar_label: "SDKs"
+sidebar_position: 84
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
@@ -22,15 +22,15 @@ import TabItem from '@theme/TabItem';
 
 # データのインポート（SDK）
 
-このガイドでは、bulk-writer API と bulk-import API を使用して、当社の SDK でコレクションにデータをインポートする方法について説明します。
+このガイドでは、bulk-writer API と bulk-import API を使用して、SDK でコレクションにデータをインポートする方法について説明します。
 
-または、データの準備と Zilliz Cloud コレクションへのデータのインポートの両方を扱う [当社の短期集中エンドツーエンドコース](./data-import-zero-to-hero) も参照してください。
+または、データの準備と Zilliz Cloud コレクションへのデータのインポートの両方を扱う[当社のエンドツーエンド高速コース](./data-import-zero-to-hero)も参照してください。
 
 <Admonition type="info" title="Notes">
 
-Zilliz Cloud では現在、クラスターをホストしているクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできます。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
+Zilliz Cloud では現在、クラスターをホストするクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできます。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
 
-低レイテンシーで安定したエクスペリエンスを確保するには、ターゲットクラスターと同じプロバイダーおよび同じリージョンにあるバケットまたは BLOB コンテナーを使用することをお勧めします。
+低レイテンシーで安定したエクスペリエンスを確保するため、ターゲットクラスターと同じプロバイダーかつ同じリージョンのバケットまたは BLOB コンテナーを使用することをお勧めします。
 
 </Admonition>
 
@@ -40,7 +40,7 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 
 <TabItem value='python'>
 
-ターミナルで次のコマンドを実行して、**pymilvus** と **minio** をインストールするか、最新バージョンにアップグレードします。
+ターミナルで次のコマンドを実行して、**pymilvus** と **minio** をインストールするか、最新バージョンにアップグレードしてください。
 
 ```shell
 python3 -m pip install --upgrade pymilvus minio
@@ -72,7 +72,7 @@ python3 -m pip install --upgrade pymilvus minio
 </dependency>
 ```
 
-- Gradle/Grails, を使用する場合、次を実行します。
+- Gradle/Grails, の構成では、次を実行します。
 
 ```shell
 implementation 'io.milvus:milvus-sdk-java:3.0.10'
@@ -86,7 +86,7 @@ implementation 'io.minio:minio:8.5.9'
 
 ## 準備済みデータを確認する\{#check-prepared-data}
 
-データを [BulkWriter ツール](./use-bulkwriter) で準備し、準備済みファイルのパスを取得したら、それらを Zilliz Cloud コレクションにインポートする準備が整います。準備ができているかどうかを確認するには、次のようにします：
+[BulkWriter ツール](./use-bulkwriter) を使用してデータを準備し、準備済みファイルへのパスを取得したら、そのデータを Zilliz Cloud コレクションにインポートする準備が整います。準備ができているかどうかは、次の手順で確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -167,39 +167,39 @@ for (Result<Item> result : results) {
 
 ## ソースファイル内の StructArray フィールド\{#structarray-fields-in-source-files}
 
-[StructArray](/docs/use-array-of-structs) フィールドは、ソースファイルのフォーマットごとに異なる形式で保持されます。インポートリーダーは、次のいずれかの形式を想定しています：
+[StructArray](/docs/use-array-of-structs) フィールドの格納方法は、ソースファイルの形式ごとに異なります。インポートリーダーは、次のいずれかの構造を想定しています。
 
-| フォーマット | StructArray フィールドの形式 |
+| 形式 | StructArray フィールドの構造 |
 | --- | --- |
-| JSON、JSONL | フィールド値はオブジェクトのリストであり、Struct 要素ごとに 1 つのオブジェクトを持ち、サブフィールド名をキーとします：`"chunks": [{"text": "...", "section": "index", "emb": [0.1, 0.2]}, ...]`。 |
-| CSV | セルには、JSON フォーマットと同じ JSON テキストが格納されます。インポートジョブに設定された `nullkey` または JSON の `null` は、null である StructArray 値を示します。 |
-| Parquet | StructArray フィールドごとに、型が `list<struct<...>>` の列が 1 つあり、サブフィールドごとに 1 つの struct の子があります。スカラーのサブフィールドはスカラーの子、ベクトルのサブフィールドは `list<float32>` などの要素型のリストであり、配列のサブフィールドは `list<T>` の子です。 |
-| NumPy | サポートされていません。NumPy ファイルでは、トップレベルのフィールドごとに 1 ファイルが使用され、StructArray フィールドを表す方法はありません。StructArray フィールドを含むコレクションには、JSON、CSV、または Parquet ファイルを使用してください。 |
+| JSON, JSONL | フィールド値は、Struct 要素ごとに 1 つのオブジェクトを持つオブジェクトのリストで、サブフィールド名をキーとします。例：`"chunks": [{"text": "...", "section": "index", "emb": [0.1, 0.2]}, ...]`。 |
+| CSV | セルには、JSON 形式と同じ JSON テキストが格納されます。インポートジョブに設定された `nullkey`、または JSON の `null` は、StructArray の null 値を示します。 |
+| Parquet | StructArray フィールドごとに 1 列が割り当てられ、型は `list<struct<...>>` で、サブフィールドごとに 1 つの struct 子要素が割り当てられます。スカラーサブフィールドはスカラー子要素、ベクトルサブフィールドはその要素型のリスト（`list<float32>` など）、配列サブフィールドは `list<T>` 子要素です。 |
+| NumPy | サポートされていません。NumPy ファイルではトップレベルフィールドごとに 1 ファイルを保持し、StructArray フィールドを表現できません。StructArray フィールドを持つコレクションには、JSON、CSV、Parquet ファイルを使用してください。 |
 
-次のルールは、サポートされているすべてのフォーマットの StructArray 値に適用されます：
+次のルールは、サポートされているすべての形式の StructArray 値に適用されます。
 
-- 各 Struct 要素の内部では、`chunks[text]` のようなパスではなく、サブフィールド名を使用してください。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
+- 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用してください。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
 
-- `[null, {...}]` のように、Struct 要素自体を null にすることはできません。StructArray 値全体が null になるのは、StructArray フィールドが null を許容する場合だけです。
+- Struct 要素自体を null にすることはできません（例：`[null, {...}]`）。StructArray 値全体を null にできるのは、StructArray フィールドが nullable の場合のみです。
 
-- コレクションのサブフィールドではないキーまたは Parquet の子（削除されたサブフィールドを含む）は無視されます。
+- コレクションのサブフィールドではないキーまたは Parquet 子要素（削除されたサブフィールドを含む）は無視されます。
 
-- 要素が null を許容するサブフィールドでキーが見つからない場合、またはその値が `null` の場合、該当する Struct 要素の null 値としてインポートされるため、サブフィールドを追加する前に作成されたファイルも、そのサブフィールドなしでインポートできます。それ以外の場所に `null` がある場合はインポートに失敗します。配列のサブフィールドでは、`null` は null の内部配列を表し、内部配列内の `null` は、サブフィールドがそれを許容する場合、null の内部値を表します。
+- 要素が null を許容するサブフィールドでキーが欠落している場合、または値が `null` の場合、その Struct 要素の null 値としてインポートされるため、サブフィールドが追加される前に書き込まれたファイルも、そのサブフィールドなしでインポートできます。それ以外の場所に `null` があると、インポートは失敗します。配列サブフィールドの場合、`null` は内部配列の null であり、内部配列内の `null` は、サブフィールドが許可している場合に内部値の null になります。
 
-- バックアップからの復元などの binlog インポートと、スナップショットソースからのインポートは、要素が null を許容するサブフィールドまたはスカラー配列のサブフィールドを持つコレクションでは拒否されます。
+- Binlog インポート（バックアップの復元など）とスナップショットソースのインポートは、要素が null を許容するサブフィールドまたはスカラー配列サブフィールドを持つコレクションでは拒否されます。
 
-pymilvus BulkWriter は、要素が null を許容するサブフィールドと null を許容する StructArray 値を含め、サポートされているすべてのフォーマットで上記の StructArray 形式をサポートしています。ライターの `add_row()` 呼び出しでは、同じ行形式を使用してください。
+pymilvus BulkWriter は、要素が null を許容するサブフィールドや null 許容の StructArray 値を含め、サポートされているすべての形式で上記の StructArray 構造をサポートしています。writer の `add_row()` 呼び出しでも同じ行構造を使用してください。
 
-スキーマ側の制限については、[StructArray Limits](/docs/struct-array-limits) を参照してください。
+スキーマ側の制限については、[StructArray の制限](/docs/struct-array-limits) を参照してください。
 
 ## データをインポートする\{#import-data}
 
 
-データとコレクションの準備ができたら、ボリュームまたは外部ストレージ（オブジェクトストレージバケットやブロックストレージ BLOB コンテナーなど）を介して、特定のコレクションにデータをインポートできます。
+データとコレクションの準備ができたら、ボリューム経由または外部ストレージ（オブジェクトストレージバケットやブロックストレージの BLOB コンテナーなど）経由で、特定のコレクションにデータをインポートできます。
 
 ### ボリューム経由でデータをインポートする\{#import-data-via-volume}
 
-ボリュームからデータをインポートするには、まず [マネージドボリュームまたは外部ボリューム](./managed-volume) を作成します。マネージドボリュームの場合は、データファイルをボリュームにアップロードします。外部ボリュームの場合は、データファイルがマップされたクラウドストレージバケットにあることを確認します。その後、次のようにデータをインポートします：
+ボリュームからデータをインポートするには、まず[マネージドボリュームまたは外部ボリューム](./managed-volume)を作成します。マネージドボリュームの場合は、データファイルをボリュームにアップロードします。外部ボリュームの場合は、データファイルがマッピングされたクラウドストレージバケットにあることを確認します。その後、次の手順でデータをインポートします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -359,7 +359,7 @@ curl --request POST \
 
 
 
-外部ストレージを介してデータをインポートする場合は、次のようにします：
+外部ストレージ経由でデータをインポートする場合は、次の手順を実行します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -546,13 +546,108 @@ curl --request POST \
 
 <Admonition type="info" title="Notes">
 
-データのインポートを成功させるには、ターゲットコレクションの実行中または保留中のインポートジョブが 10,000 件未満であることを確認してください。
+データのインポートを成功させるには、ターゲットコレクションで実行中または保留中のインポートジョブが 10,000 件未満であることを確認してください。
 
 </Admonition>
 
+### 冪等性キーを使用してインポートリクエストを再試行する\{#retry-an-import-request-with-an-idempotency-key}
+
+送信リクエストがタイムアウトした場合、または Zilliz Cloud がジョブ ID を返す前に失敗した場合、同じインポートを再試行すると、誤って重複ジョブが作成される可能性があります。create-import-job エンドポイントは、オプションの `Idempotency-Key` ヘッダーを受け付けます。同じキーを使用して同じリクエストを再試行する限り、Zilliz Cloud は新しいジョブを作成せずに、最初のリクエストで作成されたジョブを返します。
+
+インポートを再試行するときは、次のルールに従ってください。
+
+- 論理インポートごとに 1 つの冪等性キーを生成して保存し、再試行のたびに同じキーと同じリクエストパラメーターを再利用してください。
+- キーは最大 256 文字の印刷可能な ASCII 文字です。無効なキーを使用すると、リクエストはエラー 1100 で失敗します。
+- 返されたジョブのステータスを確認するには、後述の [インポートの進行状況を確認する](#check-import-progress) を参照してください。
+
+Python タブの例では、pymilvus 3.0.3 以降が必要です。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+import uuid
+
+from pymilvus.bulk_writer import bulk_import, IDEMPOTENCY_KEY_HEADER
+
+CLOUD_API_ENDPOINT = "https://api.cloud.zilliz.com"
+CLUSTER_ID = "inxx-xxxxxxxxxxxxxxx"
+API_KEY = ""
+STORAGE_URL = ""
+ACCESS_KEY = ""
+SECRET_KEY = ""
+COLLECTION_NAME = "medium_articles"
+
+# Generate one idempotency key per logical import and save it for retries.
+idempotency_key = f"import-{COLLECTION_NAME}-{uuid.uuid4()}"
+
+import_params = dict(
+    api_key=API_KEY,
+    url=CLOUD_API_ENDPOINT,
+    cluster_id=CLUSTER_ID,
+    collection_name=COLLECTION_NAME,
+    object_url=STORAGE_URL,
+    access_key=ACCESS_KEY,
+    secret_key=SECRET_KEY,
+    headers={IDEMPOTENCY_KEY_HEADER: idempotency_key},
+)
+
+# Submit the import request.
+res_first = bulk_import(**import_params)
+job_id_first = res_first.json()["data"]["jobId"]
+print(f"First submission returned job ID: {job_id_first}")
+
+# Retry the SAME request with the SAME idempotency key and parameters.
+res_retry = bulk_import(**import_params)
+job_id_retry = res_retry.json()["data"]["jobId"]
+print(f"Retry returned job ID: {job_id_retry}")
+
+if job_id_first != job_id_retry:
+    print("Unexpected: the retry returned a different job ID.")
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Generate the idempotency key once and reuse it on every retry.
+IDEMPOTENCY_KEY="import-medium_articles-$(uuidgen)"
+
+curl --request POST \
+     --url "https://api.cloud.zilliz.com/v2/vectordb/jobs/import/create" \
+     --header "Authorization: Bearer ${API_KEY}" \
+     --header "Idempotency-Key: ${IDEMPOTENCY_KEY}" \
+     --header "Accept: application/json" \
+     --header "Content-Type: application/json" \
+     -d '{
+        "clusterId": "inxx-xxxxxxxxxxxxxxx",
+        "collectionName": "medium_articles",
+        "objectUrl": "YOUR_OBJECT_URL",
+        "accessKey": "YOUR_ACCESS_KEY",
+        "secretKey": "YOUR_SECRET_KEY"
+    }'
+```
+
+</TabItem>
+</Tabs>
+
+<Admonition type="note" title="Other SDKs">
+
+現在、Java、Go、Rust、C# の SDK バインディングは `Idempotency-Key` リクエストヘッダーを公開していません。これらの言語でインポートリクエストを冪等にするには、ヘッダーを指定して [Create Import Jobs](/reference/restful/create-import-jobs-v2) API を直接呼び出してください。
+
+</Admonition>
+
+上記の 2 つの呼び出しで異なるジョブ ID が返された場合は、再試行を停止し、次の情報を添えて Zilliz Cloud サポートに問い合わせてください。
+
+- 両方のリクエストのタイムスタンプ。
+- 両方のリクエストで返されたジョブ ID。
+- 使用している SDK のバージョン（PyMilvus の場合は `pip show pymilvus` など）。
+- API キーやストレージ認証情報などの機密値を削除したリクエストパラメーター。
+
 ### インポートの進行状況を確認する\{#check-import-progress}
 
-指定した bulk-import ジョブの進行状況を確認できます。
+指定した一括インポートジョブの進行状況を確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -699,7 +794,7 @@ curl --request POST \
 
 ### すべてのインポートジョブを一覧表示する\{#list-all-import-jobs}
 
-すべての bulk-import タスクについても知りたい場合は、次のように list-import-jobs API を呼び出せます：
+すべての一括インポートタスクについても確認する場合は、次のように list-import-jobs API を呼び出します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -838,21 +933,21 @@ curl --request POST \
 
 ## FAQ\{#faq}
 
-**外部ボリュームと、外部ストレージから直接インポートする場合の違いは何ですか？**
+**外部ボリュームと外部ストレージからの直接インポートの違いは何ですか？**
 
-どちらも、所有する S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです：
+どちらも、所有している S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです。
 
-- 外部ボリュームでは、認証情報の管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームと操作で再利用されます。データエンジニアがクラウドストレージのキーに直接アクセスする必要はありません。
+- 外部ボリュームでは、認証情報を管理するために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure Blob Storage コンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は 1 回設定すると、複数のボリュームと操作で再利用されます。データエンジニアは、クラウドストレージのキーに直接アクセスする必要はありません。
 
-- 直接の [外部ストレージインポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用性は提供されません。
+- [外部ストレージからの直接インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用はできません。
 
 
 ## 関連トピック\{#related-topics}
 
 - [ストレージオプション](./data-import-storage-options)
 
-- [フォーマットオプション](./data-import-format-options)
+- [形式オプション](./data-import-format-options)
 
-- [RESTful API 経由でデータをインポートする](./import-data-via-restful-api)
+- [RESTful API を使用したデータのインポート](./import-data-via-restful-api)
 
-- [ゼロから始めるデータインポート](./data-import-zero-to-hero)
+- [データインポートをゼロから実践まで](./data-import-zero-to-hero)
