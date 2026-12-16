@@ -644,6 +644,43 @@ test('[9-1][ACTIVATE_CHECK_FAILED] first activation checks current inbound block
   const unlinked = await adapter.activationDraft({...base, currentSources: [], pages: [{manual: 'guides', mdx: '## Other'}], fetchOld: async () => {throw Error('deleted old doc must not be read')}})
   assert.deepEqual(unlinked.entry.anchors, {})
 })
+test('[9-1] re-activation recomputes a recorded anchor against the current heading', {timeout: 120000}, async t => {
+  const options = await fixture(t)
+  await write(options.sourceDir, 'old.json', JSON.stringify({node_token: 'old', blocks: {items: [heading]}}))
+  const active = {pages: [{page: 'sample', record: options.records[0].record_id, feishu_token: 'old', feishu_aliases: ['old'],
+    anchors: {'old-heading': 'stale-anchor'}, activated_in: '1'}]}
+  const base = {record: options.records[0], page: 'sample', active, previousSnapshot: options.prepared.data.previous_snapshot,
+    currentSources: [inbound], sourceDir: options.sourceDir, rootToken, runId: '456'}
+  const result = await adapter.activationDraft({...base, pages: ['guides', 'guides-byoc'].map(manual => ({manual, mdx: '## Current heading {#current-anchor}\n'})),
+    fetchOld: async () => {throw new Error('existing pages must not read Feishu')}})
+  assert.equal(result.firstActivation, false)
+  assert.deepEqual(result.entry.anchors, {'old-heading': 'current-anchor'})
+  assert.equal(result.entry.activated_in, '1')
+})
+test('[9-1] re-activation keeps a recorded anchor whose heading block disappeared', {timeout: 120000}, async t => {
+  const options = await fixture(t)
+  await write(options.sourceDir, 'old.json', JSON.stringify({node_token: 'old', blocks: {items: []}}))
+  const active = {pages: [{page: 'sample', record: options.records[0].record_id, feishu_token: 'old', feishu_aliases: ['old'],
+    anchors: {'old-heading': 'stale-anchor'}, activated_in: '1'}]}
+  const result = await adapter.activationDraft({record: options.records[0], page: 'sample', active, previousSnapshot: options.prepared.data.previous_snapshot,
+    currentSources: [inbound], sourceDir: options.sourceDir, rootToken, runId: '456',
+    pages: ['guides', 'guides-byoc'].map(manual => ({manual, mdx: '## Current heading {#current-anchor}\n'})),
+    fetchOld: async () => {throw new Error('existing pages must not read Feishu')}})
+  assert.equal(result.firstActivation, false)
+  assert.deepEqual(result.entry.anchors, {'old-heading': 'stale-anchor'})
+})
+test('[9-1] re-activation keeps a recorded anchor the built outputs no longer verify', {timeout: 120000}, async t => {
+  const options = await fixture(t)
+  await write(options.sourceDir, 'old.json', JSON.stringify({node_token: 'old', blocks: {items: [heading]}}))
+  const active = {pages: [{page: 'sample', record: options.records[0].record_id, feishu_token: 'old', feishu_aliases: ['old'],
+    anchors: {'old-heading': 'stale-anchor'}, activated_in: '1'}]}
+  const result = await adapter.activationDraft({record: options.records[0], page: 'sample', active, previousSnapshot: options.prepared.data.previous_snapshot,
+    currentSources: [inbound], sourceDir: options.sourceDir, rootToken, runId: '456',
+    pages: ['guides', 'guides-byoc'].map(manual => ({manual, mdx: '## Unrelated heading\n'})),
+    fetchOld: async () => {throw new Error('existing pages must not read Feishu')}})
+  assert.equal(result.firstActivation, false)
+  assert.deepEqual(result.entry.anchors, {'old-heading': 'stale-anchor'})
+})
 test('baseline active pages do not read the old document again', {timeout: 120000}, async t => {
   const options = await fixture(t)
   await publishedBaseline(options)
