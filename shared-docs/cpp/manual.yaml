@@ -2626,3 +2626,15 @@ cloud_pages:
     file: MilvusClientV2Session.md
   Client/Session.md:
     file: Session.md
+  Milvus/CloudDescribeImportRequest.md:
+    file: clouddescribeimportrequest.md
+    channel: next
+  Milvus/CloudImportRequest.md:
+    file: cloudimportrequest.md
+    channel: next
+  Milvus/CloudListImportJobsRequest.md:
+    file: cloudlistimportjobsrequest.md
+    channel: next
+  Milvus/VolumeImportRequest.md:
+    file: volumeimportrequest.md
+    channel: next
