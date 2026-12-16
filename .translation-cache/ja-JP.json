@@ -1161,79 +1161,79 @@
       "translatedAt": "2026-12-16T08:57:19.238Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md": {
-      "sourceHash": "b712cd58a0cd613b1f86f5998be0f7fc436c0969c6aa2479816d268a19188a03",
+      "sourceHash": "8e9de94f389050616f283bc11d771518359875a4136440442d2794f8ffd9d3d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md": {
-      "sourceHash": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada",
+      "sourceHash": "bd7cd33df3785e7b20471b801b1d71dd0bfe70d350254f0809b3f7c4d4948b33",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82",
+      "sourceHash": "9a3dd6b22920fc4f5eee0de8c0f581754236110315a68920ac1195fb6352b71a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md": {
-      "sourceHash": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b",
+      "sourceHash": "83aecaca95db168ac89b9af07a98a801b022a279617d1b587a79cdbb64859fd2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/understand-byoc-billing.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8",
+      "sourceHash": "fc126f61f15cd3465d1da12ca4e38aeccbfb96531dfeba6abe22e24d76388089",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687",
+      "sourceHash": "49c069be6663acdfd3f6f934094a31802a0fa1aedbe7486eedb106cb10eec1be",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89",
+      "sourceHash": "fa9e4701c8ebb441d527b2209930cedb9653dd6c4356f391f3c3e778e87d734a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-12-14T18:20:41.149Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "9d000712798c8e0ac72005da1b696c6237c479be1a40c5f6e134a354c7258887",
+      "sourceHash": "d5c277f52655f5590f00e6687b13605a5d7cfe28899202457129e6a335885b3e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "8544f553653d880bb23842fcb952b99effa33332c6c34e032372a08d51b8d904",
+      "sourceHash": "b7a168ba55f1aecdd07e3ff66835c61075e495c43802c97153b87992636c1589",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "92d326e6df7f4783c7810e14836eaa7095af741d57946d6408c4f85b107af369",
+      "sourceHash": "c012ab91a02fe430167fda325742127d201967c900315118cdd68480f34dbea7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "4037c2ee8632efcd8f2266564030e02bb2253d843d2ff0c3e6c2f0aaad6344f3",
+      "sourceHash": "64b4c06a8592baf5a59f1413b323474b4056d8fcca8aa19e0687387747e18a2f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
-      "sourceHash": "c8500e290275508f247a9855a59f1ce3ce18a61afa84a5ec3eff4e5f857a3fe5",
+      "sourceHash": "7f9e18c972354f090447e15159a58bba228fd587c2e5fe98cd9645e88907ca1f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md": {
-      "sourceHash": "bf26a2d90df14364e907140359b78073e2540ec54eacf330f75ea70d0641d2af",
+      "sourceHash": "7b22a6f4ced10808798c0ac32018bb55ecbfd8d81ee031517073dadb35347e64",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "922de34a8a5e22ac18b56f7432f8c64ee23974a366a2fc2efca21c41de090536",
+      "sourceHash": "61bb836c0f148b46f7e92b79e68d2d62b47a2e6d6b2792306559f7195a9548ea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
-      "sourceHash": "5283e2745516f6655b8de6762dae1fa0c6b18b3010c3d7bf88956012af885bbe",
+      "sourceHash": "de957142a5898b4d31883ef531ddcb1e024a30a6c6bfc5dbf021e8f14b5125db",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "translatedAt": "2026-12-15T09:58:24.106Z"
+      "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md": {
       "sourceHash": "3e56127506312fbf5daebbb6b86dcafddeebb3585f00f1b7a476818fc2a37c98",

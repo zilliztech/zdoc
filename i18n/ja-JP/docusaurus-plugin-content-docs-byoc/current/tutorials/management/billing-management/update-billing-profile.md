@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-update-billing-profile
 sidebar_label: "請求プロファイルを更新"
-sidebar_position: 5
+sidebar_position: 105
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/update-billing-profile/source.md"
 
 ---

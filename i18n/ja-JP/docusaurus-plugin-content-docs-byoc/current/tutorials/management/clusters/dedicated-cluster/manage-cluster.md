@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-cluster
 sidebar_label: "クラスターの管理"
-sidebar_position: 3
+sidebar_position: 72
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-cluster/source.md"
 
 ---
