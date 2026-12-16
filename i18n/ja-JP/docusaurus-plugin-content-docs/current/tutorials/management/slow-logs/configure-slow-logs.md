@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-configure-slow-logs
 sidebar_label: "Slow Logs の設定"
-sidebar_position: 1
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-slow-logs/source.md"
 
 ---
@@ -60,7 +60,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Slow Log Threshold (ms)** を、リクエストを調査する実行時間のしきい値に設定します。デフォルトは **150 ms** です。たとえば、しきい値が 150 ms の場合、200 ms かかるリクエストはスローログの対象になります。しきい値を低くするとより多くのリクエストが記録され、高くすると実行時間の長いリクエストに絞り込まれます。
 
-1. 転送先としきい値を確認し、**Start Forwarding** をクリックします。**Slow Logs** カードでステータスを確認し、一致するログが転送先に到達していることを確認します。
+1. 転送先としきい値を確認し、**Start Forwarding** をクリックします。Slow Logs カードでステータスを確認し、一致するログが転送先に到達していることを確認します。
 
 </Procedures>
 

@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud では、プロジェクトは組織内の論理コンテナとして機能し、クラスター、ボリューム、および関連リソースをグループ化します。プロジェクト内のすべてのリソースは、同じクラウドプロバイダーとリージョンを共有します。 | Cloud"
+description: "Zilliz Cloud では、プロジェクトは組織内の論理コンテナとして機能し、クラスター、ボリューム、関連リソースをグループ化します。プロジェクト内のすべてのリソースは、同じクラウドプロバイダーとリージョンを共有します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-projects
 sidebar_label: "プロジェクト"
-sidebar_position: 1
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-projects/source.md"
 
 ---
@@ -21,31 +21,31 @@ import Procedures from '@site/src/components/Procedures';
 
 # プロジェクトの管理
 
-Zilliz Cloud では、プロジェクトは組織内の論理コンテナとして機能し、クラスター、ボリューム、および関連リソースをグループ化します。プロジェクト内のすべてのリソースは、同じクラウドプロバイダーとリージョンを共有します。
+Zilliz Cloud では、プロジェクトは組織内の論理的なコンテナとして機能し、クラスター、ボリューム、関連リソースをグループ化します。プロジェクト内のすべてのリソースは、同じクラウドプロバイダーとリージョンを共有します。
 
 ビジネスのさまざまな側面に合わせて、複数のプロジェクトを作成できます。たとえば、会社がマルチメディア推薦サービスを提供している場合は、動画推薦用のプロジェクトと音楽推薦用のプロジェクトをそれぞれ作成できます。
 
 
-このガイドでは、プロジェクトを管理する手順について説明します。
+このガイドでは、プロジェクトを管理する手順を説明します。
 
 
-## プロジェクトを作成する\{#create-a-project}
+## プロジェクトの作成\{#create-a-project}
 
-各組織には、`Default Project` という名前のデフォルトの **Enterprise** プロジェクトが用意されています。オンボーディング時にワークロードをデプロイするクラウドリージョンを選択すると、システムによってそのリージョンにこのデフォルトプロジェクトが自動的に作成されます。ワークロードとビジネスニーズに基づいて、プロジェクトを追加で作成できます。プロジェクトを作成すると、自動的にそのプロジェクトの [Project Admin](./manage-platform-roles#predefined-project-roles) になります。
+各組織には、`Default Project` という名前のデフォルトの **Enterprise** プロジェクトがあります。オンボーディング中にワークロードをデプロイするクラウドリージョンを選択すると、システムによってそのリージョンにこのデフォルトプロジェクトが自動的に作成されます。ワークロードとビジネスニーズに応じて、追加のプロジェクトを作成できます。プロジェクトを作成すると、自動的にそのプロジェクトの [Project Admin](./manage-platform-roles#predefined-project-roles) になります。
 
 ### 制限\{#limits}
 
 - プロジェクトを作成するには、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。
 
-- 1つの組織で最大 100 個のプロジェクトを作成できます。
+- 各組織には最大 100 件のプロジェクトを作成できます。
 
 ### 手順\{#procedures}
 
-プロジェクトは、Zilliz Cloud Web コンソールまたは RESTful API を使用して作成できます。
+Zilliz Cloud のウェブコンソールまたは RESTful API を使用して、プロジェクトを作成できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
-    次の例は、プロジェクトを作成する方法を示しています。詳細については、[Create Project](/reference/restful/create-project-v2) を参照してください。
+    次の例は、プロジェクトを作成する方法を示しています。詳細は、[Create Project](/reference/restful/create-project-v2) を参照してください。
 
     ```bash
     curl --request POST \
@@ -74,9 +74,9 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    次のデモでは、Zilliz Cloud Web コンソールでプロジェクトを作成する方法を示します。
+    次のデモは、Zilliz Cloud のウェブコンソールでプロジェクトを作成する方法を示しています。
 
     <Supademo id="cmhivxhnz5zctfatifx1jw34l" title=""  />
 
@@ -86,25 +86,25 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
     1. **+ Project** をクリックします。
 
-    1. プロジェクト設定を構成します。
+    1. プロジェクトの設定を構成します。
 
         次の表では、プロジェクトの作成時に使用する各パラメーターについて説明します。
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | プラン | ニーズに最も適したプロジェクトプランを選択します。プランによって、利用可能な機能と請求が決まります。料金、プランの違い、適切なプランの選択方法については、[プランの詳細比較](./select-zilliz-cloud-service-plans) を参照してください。 |
-        | 名前 | 作成するプロジェクトの名前を入力します。 |
-        | 説明（任意） | 作成するプロジェクトの説明を 255 文字以内で入力します。 |
-        | リージョン | ワークロードをデプロイするクラウドリージョンを選択します。プロジェクト内のすべてのリソース（例：クラスター、ボリュームなど）は、このリージョンにデプロイされます。プロジェクトの作成後は、リージョンを変更できません。利用可能なリージョンについては、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) を参照してください。 |
-        | マルチリージョン（任意） | **Business Critical** プロジェクトでのみ使用できます。有効にすると、同じプロジェクト内の複数のクラウドリージョンにリソースをデプロイできます。[グローバルクラスターの説明](./global-cluster-explained) 機能を使用する予定の場合は必須です。マルチリージョンは、プロジェクトの作成後に有効にできます。 |
+        | Plan | ニーズに最適なプロジェクトプランを選択します。プランによって、利用可能な機能と請求が決まります。料金、プランの違い、適切なプランの選び方の詳細は、[Detailed Plan Comparison](./select-zilliz-cloud-service-plans) を参照してください。 |
+        | Name | 作成するプロジェクトの名前を入力します。 |
+        | 説明（任意） | 作成するプロジェクトの説明を入力します。最大 255 文字です。 |
+        | リージョン | ワークロードをデプロイするクラウドリージョンを選択します。プロジェクト内のすべてのリソース（クラスター、ボリュームなど）はこのリージョンにデプロイされます。プロジェクトの作成後、リージョンは変更できません。利用可能なリージョンについては、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。 |
+        | マルチリージョン（任意） | **Business Critical** プロジェクトでのみ使用できます。有効にすると、同じプロジェクト内の複数のクラウドリージョンにリソースをデプロイできます。[Global クラスター Explained](./global-cluster-explained) 機能を使用する予定の場合は必須です。マルチリージョンは、プロジェクトの作成後に有効にすることもできます。 |
 
     </Procedures>
 
-## プロジェクトのリージョンを追加する\{#add-project-regions}
+## プロジェクトへのリージョン追加\{#add-project-regions}
 
-アプリケーションがさまざまな地理的場所のユーザーにサービスを提供する場合は、プロジェクトにリージョンを追加して、ユーザーの近くにクラスターをデプロイし、レイテンシーを短縮できます。マルチリージョンプロジェクトは、[グローバルクラスター](./global-cluster-explained) を使用する場合にも必要です。
+アプリケーションがさまざまな地域のユーザーにサービスを提供する場合は、プロジェクトにリージョンを追加して、ユーザーに近い場所にクラスターをデプロイし、レイテンシを短縮できます。マルチリージョンプロジェクトは、[Global クラスター](./global-cluster-explained) を使用する場合にも必要です。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -132,13 +132,13 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    ![リージョンの追加、リージョンの削除、詳細の編集、削除を備えたプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-add-region-remove-region-edit-details-and-delete.png "リージョンの追加、リージョンの削除、詳細の編集、削除を備えたプロジェクトカードのアクションメニュー")
+    ![Add Region、Remove Region、Edit Details、Delete を含むプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-add-region-remove-region-edit-details-and-delete.png "Add Region、Remove Region、Edit Details、Delete を含むプロジェクトカードのアクションメニュー")
 
     <Procedures>
 
-    1. 左側のナビゲーションパネルで **Projects** をクリックします。
+    1. 左側のナビゲーションペインで **Projects** をクリックします。
 
     1. **Actions** の下にある **...** をクリックします。
 
@@ -146,17 +146,17 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
     1. 追加するリージョンを選択します。
 
-        ![現在のリージョンと追加可能なリージョンが一覧表示された Add Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/add-region-dialog-listing-current-regions-and-the-available-regions-to-add.png "現在のリージョンと追加可能なリージョンが一覧表示された Add Region ダイアログ")
+        ![現在のリージョンと追加可能なリージョンを一覧表示する Add Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/add-region-dialog-listing-current-regions-and-the-available-regions-to-add.png "現在のリージョンと追加可能なリージョンを一覧表示する Add Region ダイアログ")
 
     1. **Save** をクリックします。
 
     </Procedures>
 
-## プロジェクトのリージョンを削除する\{#delete-project-regions}
+## プロジェクトからのリージョン削除\{#delete-project-regions}
 
 マルチリージョンプロジェクトからリージョンを削除できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
     ```bash
     curl -i --request DELETE \
@@ -174,13 +174,13 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    ![リージョンの削除が強調表示されたプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-remove-region-highlighted.png "リージョンの削除が強調表示されたプロジェクトカードのアクションメニュー")
+    ![Remove Region が強調表示されたプロジェクトカードのアクションメニュー](https://zdoc-images.s3.us-west-2.amazonaws.com/actions-menu-of-a-project-card-with-remove-region-highlighted.png "Remove Region が強調表示されたプロジェクトカードのアクションメニュー")
 
     <Procedures>
 
-    1. 左側のナビゲーションパネルで **Projects** をクリックします。
+    1. 左側のナビゲーションペインで **Projects** をクリックします。
 
     1. **Actions** の下にある **...** をクリックします。
 
@@ -188,23 +188,23 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
     1. 削除するリージョンを選択します。
 
-        ![リージョンセレクターと Remove ボタンを備えた Remove Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-region-dialog-with-the-region-selector-and-the-remove-button.png "リージョンセレクターと Remove ボタンを備えた Remove Region ダイアログ")
+        ![リージョンセレクターと Remove ボタンを含む Remove Region ダイアログ](https://zdoc-images.s3.us-west-2.amazonaws.com/remove-region-dialog-with-the-region-selector-and-the-remove-button.png "リージョンセレクターと Remove ボタンを含む Remove Region ダイアログ")
 
     1. **Remove** をクリックします。
 
     </Procedures>
 
-## プロジェクトをアップグレードする\{#upgrade-a-project}
+## プロジェクトのアップグレード\{#upgrade-a-project}
 
-高度な機能を利用できるようにするには、既存のプロジェクトのプランをアップグレードできます。
+高度な機能を利用するには、既存のプロジェクトのプランをアップグレードできます。
 
-プロジェクトをアップグレードすると、そのプロジェクト内のすべてのクラスターもアップグレードされます。
+プロジェクトをアップグレードすると、プロジェクト内のすべてのクラスターもアップグレードされます。
 
 プロジェクトを **Business Critical** または **BYOC** プランにアップグレードする必要がある場合は、[お問い合わせください](http://support.zilliz.com)。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
-    次のデモでは、プロジェクトのプランを Standard から Enterprise にアップグレードする方法を示します。詳細については、[Upgrade Project](/reference/restful/upgrade-project-v2) を参照してください。
+    次のデモは、プロジェクトのプランを Standard から Enterprise にアップグレードする方法を示しています。詳細は、[Upgrade Project](/reference/restful/upgrade-project-v2) を参照してください。
 
     ```bash
     export TOKEN="YOUR_API_KEY"
@@ -230,9 +230,9 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    次のデモでは、プロジェクトのプランを **Standard** から **Enterprise** にアップグレードする方法を示します。
+    次のデモは、プロジェクトのプランを **Standard** から **Enterprise** にアップグレードする方法を示しています。
 
     <Supademo id="cmur1bl9j0u2iqm0p6hr5sr2h" title=""  />
 
@@ -249,13 +249,13 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     </Procedures>
 
 
-## すべてのプロジェクトを表示する\{#view-all-projects}
+## すべてのプロジェクトの表示\{#view-all-projects}
 
-組織内で権限のスコープ内にあるすべてのプロジェクトのリストを表示できます。
+組織内で権限のスコープ内にあるすべてのプロジェクトの一覧を表示できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
-    次の例では、現在の組織内のすべてのプロジェクトを一覧表示する方法を示します。詳細については、[List Projects](/reference/restful/list-projects-v2) を参照してください。
+    次の例は、現在の組織内のすべてのプロジェクトを一覧表示する方法を示しています。詳細は、[List Projects](/reference/restful/list-projects-v2) を参照してください。
 
     ```bash
     export TOKEN="YOUR_API_KEY"
@@ -289,25 +289,25 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    ![各プロジェクトのプラン、リージョン、クラスター数が表示された Projects ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "各プロジェクトのプラン、リージョン、クラスター数が表示された 'Projects' ページ")
+    ![各プロジェクトのプラン、リージョン、クラスター数を示す Projects ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/projects-page-with-each-projects-plan-regions-and-cluster-count.png "Projects page with each project's plan, regions, and クラスター count")
 
     <Procedures>
 
-    1. 左側のナビゲーションパネルで **Projects** をクリックします。
+    1. 左側のナビゲーションペインで **Projects** をクリックします。
 
-    1. すべてのプロジェクトのリストを表示します。
+    1. すべてのプロジェクトの一覧を表示します。
 
     </Procedures>
 
-## プロジェクトの詳細を表示する\{#view-project-details}
+## プロジェクトの詳細表示\{#view-project-details}
 
-特定のプロジェクトの詳細を確認することもできます。
+特定のプロジェクトの詳細も確認できます。
 
-- **RESTful API を使用する**
+- **RESTful API を使用する場合**
 
-    次の例では、プロジェクト `proj-xxxxxxxxxxxxxxx` について説明します。詳細については、[Describe Project](/reference/restful/describe-project-v2) を参照してください。
+    次の例は、プロジェクト `proj-xxxxxxxxxxxxxxx` の詳細を示しています。詳細は、[Describe Project](/reference/restful/describe-project-v2) を参照してください。
 
     ```bash
     export TOKEN="YOUR_API_KEY"
@@ -339,15 +339,15 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
     }
     ```
 
-- **Web コンソールを使用する**
+- **ウェブコンソールを使用する場合**
 
-    **Projects** ページで、プロジェクト名、プラン、作成時刻、およびプロジェクト内のクラスター数を確認できます。特定のプロジェクトをさらにクリックして、そのクラスターを表示できます。
+    **Projects** ページで、プロジェクト名、プラン、作成日時、プロジェクト内のクラスター数を確認できます。さらに、特定のプロジェクトをクリックすると、そのクラスターを表示できます。
 
-    ![クラスターリストが表示されたプロジェクトの Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "クラスターリストが表示されたプロジェクトの Serving クラスター ページ")
+    ![クラスター一覧を含むプロジェクトの Serving クラスター ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/serving-clusters-page-of-a-project-with-its-cluster-list.png "クラスター一覧を含むプロジェクトの Serving クラスター ページ")
 
-## プロジェクトの詳細を編集する\{#edit-project-details}
+## プロジェクトの詳細編集\{#edit-project-details}
 
-プロジェクトの名前を変更したりプロジェクトの説明を編集したりするには、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。プロジェクトの詳細は、Web コンソールで編集できます。
+プロジェクトの名前を変更したり、プロジェクトの説明を編集したりするには、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。プロジェクトの詳細は、ウェブコンソールで編集できます。
 
 <Supademo id="cmhiwa69y5zk2fatiw4ou24k6" title=""  />
 
@@ -365,7 +365,7 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
 </Procedures>
 
-## プロジェクトを削除する\{#delete-a-project}
+## プロジェクトの削除\{#delete-a-project}
 
 プロジェクトを削除するには、[Organization Owner](./manage-platform-roles#predefined-organization-roles) である必要があります。
 
@@ -374,9 +374,9 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
 
 
-プロジェクトを削除すると、関連するすべてのデータとリソースも不可逆的に削除されます。
+プロジェクトを削除すると、関連するすべてのデータとリソースも元に戻せない形で削除されます。
 
-プロジェクトは、Web コンソールから削除できます。
+ウェブコンソールを使用してプロジェクトを削除できます。
 
 <Supademo id="cmhiwf80b5zoufatic4p14w7m" title=""  />
 
@@ -388,7 +388,7 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
 1. **Delete** を選択します。
 
-1. 確認のためにプロジェクト名を入力します。
+1. 確認のためプロジェクト名を入力します。
 
 1. **Delete** をクリックします。
 
@@ -398,4 +398,4 @@ Zilliz Cloud では、プロジェクトは組織内の論理コンテナとし�
 
 **プロジェクトプランをダウングレードできますか？**
 
-プランを直接ダウングレードすることはできません。下位のプランに切り替えるには、目的のプランで新しいプロジェクトを作成し、データをそのプロジェクトに [移行](./offline-migration) してください。
+プランの直接ダウングレードはサポートされていません。より下位のプランに切り替えるには、目的のプランで新しいプロジェクトを作成し、そこへ[データを移行](./offline-migration)してください。

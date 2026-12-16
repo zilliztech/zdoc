@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud には、同じプロジェクト内のすべての履歴データタスクと非同期データタスクを統合した、直感的なジョブページがあります。 | Cloud"
+description: "Zilliz Cloud には、同じプロジェクト内の過去のデータタスクと非同期データタスクをすべて統合する直感的な Jobs ページがあります。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-job-center
 sidebar_label: "プロジェクトジョブ"
-sidebar_position: 2
+sidebar_position: 64
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/job-center/source.md"
 
 ---
@@ -21,15 +21,15 @@ import Procedures from '@site/src/components/Procedures';
 
 # プロジェクトジョブの管理
 
-Zilliz Cloud には、同じプロジェクト内の履歴データタスクと非同期データタスクをすべて統合した、直感的なジョブページがあります。
+Zilliz Cloud には、同じプロジェクト内の過去のデータタスクと非同期データタスクをすべて統合する直感的な Jobs ページがあります。
 
 ## プロジェクトジョブを表示する\{#view-project-jobs}
 
-プロジェクトを選択します。左側のナビゲーションペインで **Jobs** を選択します。表示されたページでは、実行中または実行済みのすべての非同期ジョブの一覧を確認できます。
+プロジェクトを選択します。左側のナビゲーションペインで **Jobs** を選択します。表示されたページには、実行中または実行済みのすべての非同期ジョブの一覧が表示されます。
 
 以下のジョブ情報が表示されます。
 
-- 種類と説明: ジョブの目的と情報です。このページには特定の種類のジョブがあります。
+- 種類と説明: ジョブの目的と情報です。このページには、特定の種類のジョブがあります。
 
 
     <table>
@@ -60,7 +60,7 @@ Zilliz Cloud には、同じプロジェクト内の履歴データタスクと�
        </tr>
        <tr>
          <td><p><a href="./zilliz-migration-prompts">移行</a></p></td>
-         <td><p>クラスターにデータを移行します。</p><ul><li><p>外部データの移行:</p><ul><li><p>Milvus から</p></li><li><p>Pinecone から</p></li><li><p>Qdrant から</p></li><li><p>Elasticsearch から</p></li><li><p>OpenSearch から</p></li><li><p>PostgreSQL から</p></li><li><p>Tencent Cloud VectorDB から</p></li></ul></li><li><p>Zilliz Cloud のクラスター間移行:</p><ul><li><p>同じ組織内でのクラスター間移行</p></li><li><p>組織をまたぐクラスター間の移行</p></li></ul></li></ul></td>
+         <td><p>クラスターにデータを移行します。</p><ul><li><p>外部データ移行:</p><ul><li><p>Milvus から</p></li><li><p>Pinecone から</p></li><li><p>Qdrant から</p></li><li><p>Elasticsearch から</p></li><li><p>OpenSearch から</p></li><li><p>PostgreSQL から</p></li><li><p>Tencent Cloud VectorDB から</p></li></ul></li><li><p>Zilliz Cloud のクロスクラスター移行:</p><ul><li><p>同じ組織内でのクロスクラスター移行</p></li><li><p>組織をまたぐクラスター間の移行</p></li></ul></li></ul></td>
        </tr>
        <tr>
          <td><p><a href="./zilliz-import-prompts">インポート</a></p></td>
@@ -68,11 +68,11 @@ Zilliz Cloud には、同じプロジェクト内の履歴データタスクと�
        </tr>
        <tr>
          <td><p><a href="./manage-collections-console#create-a-collection">コレクションの複製</a></p></td>
-         <td><p>スキーマとデータの両方を含むコレクションの完全なコピーを作成します。</p></td>
+         <td><p>スキーマとデータの両方を含む、コレクションの完全なコピーを作成します。</p></td>
        </tr>
        <tr>
          <td><p><a href="./manage-collections-console#create-a-collection">サンプルコレクションの作成</a></p></td>
-         <td><p>サンプルデータセットが読み込まれたコレクションを作成します。</p></td>
+         <td><p>サンプルデータセットをロードしたコレクションを作成します。</p></td>
        </tr>
        <tr>
          <td><p><a href="./manage-cluster#suspend">クラスターの一時停止</a></p></td>
@@ -94,25 +94,25 @@ Zilliz Cloud には、同じプロジェクト内の履歴データタスクと�
 
 
 
-- ステータス: ジョブのステータスです。値は Successful、In Progress、Pending、Failed、Canceled のいずれかです。
+- ステータス: ジョブのステータスで、Successful、In Progress、Pending、Failed、Canceled のいずれかです。
 
-- ID: データジョブの ID です。データジョブで問題が発生した場合は、[サポートチケットを作成](http://support.zilliz.com) し、該当するジョブ ID を提供してください。
+- ID: データジョブの ID です。データジョブで問題が発生した場合は、[サポートチケットを作成](http://support.zilliz.com) し、関連するジョブ ID を提供してください。
 
-- 開始時間と終了時間
+- 開始時刻と終了時刻
 
 - 作成者: データジョブを開始したユーザーです。
 
 ## ジョブの詳細を表示する\{#view-job-details}
 
-ジョブの詳細を表示するには、**Actions** 列の **...** をクリックし、**View Details** を選択します。または、[Describe Job](/reference/restful/describe-job-v2) API を使用して、プログラムから詳細を取得することもできます。
+ジョブの詳細を表示するには、**Actions** 列の **...** をクリックし、**View Details** を選択します。または、[Describe Job](/reference/restful/describe-job-v2) API を使用して、プログラムから詳細を取得できます。
 
 ![view_job_details](https://zdoc-images.s3.us-west-2.amazonaws.com/viewjobdetails.png "view_job_details")
 
 ## ジョブをキャンセルする\{#cancel-job}
 
-現在、**Pending** または **In Progress** 状態にある次の種類のジョブのみキャンセルできます。
+現在、キャンセルできるのは、**Pending** または **In Progress** 状態にある次の種類のジョブのみです。
 
-- バックアップジョブの作成（他のクラウドリージョンへのバックアップのコピーを除く）
+- バックアップ作成ジョブ（他のクラウドリージョンへのバックアップのコピーを除く）
 
 - 移行ジョブ（ゼロダウンタイム移行を除く）
 
@@ -140,15 +140,15 @@ Zilliz Cloud には、同じプロジェクト内の履歴データタスクと�
 
 <Admonition type="info" title="Notes">
 
-現在、失敗したインポートジョブのみ再試行できます。
+現在、再試行できるのは、失敗したインポートジョブのみです。
 
 失敗したジョブを再試行するには、**Organization Owner** または **Project Admin** である必要があります。
 
 </Admonition>
 
-失敗したインポートジョブについては、そのステータスの横にある情報アイコンをクリックし、理由を確認して、このジョブが失敗した原因を把握できます。
+インポートに失敗したジョブでは、ステータスの横にある情報アイコンをクリックし、理由を確認して、このジョブが失敗した原因を把握できます。
 
-インポートに失敗したファイルに調整を加えた場合は、ジョブを再試行できます。
+インポートに失敗したファイルに修正を加えた場合は、ジョブを再試行できます。
 
 ![retry_failed_job](https://zdoc-images.s3.us-west-2.amazonaws.com/retryfailedjob.png "retry_failed_job")
 

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-use-recycle-bin
 sidebar_label: "Recycle Bin を使用する"
-sidebar_position: 2
+sidebar_position: 59
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-recycle-bin/source.md"
 
 ---

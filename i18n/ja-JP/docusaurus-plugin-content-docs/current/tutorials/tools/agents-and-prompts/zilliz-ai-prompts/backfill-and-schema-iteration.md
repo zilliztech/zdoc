@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-backfill-and-schema-iteration
 sidebar_label: "バックフィルとスキーマ反復"
-sidebar_position: 12
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/backfill-and-schema-iteration/source.md"
 
 ---

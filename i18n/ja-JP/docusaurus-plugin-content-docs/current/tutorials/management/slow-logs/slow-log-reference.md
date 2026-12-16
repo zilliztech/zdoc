@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-slow-log-reference
 sidebar_label: "スローログリファレンス"
-sidebar_position: 2
+sidebar_position: 51
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/slow-log-reference/source.md"
 
 ---
@@ -38,33 +38,33 @@ HTTPS 転送では、3 つの形式はすべて改行区切り JSON（NDJSON）�
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `params.execution_time` | string | 記録された実行時間（単位を含む）。例では `1.802601ms` が記録されています。実行時間と設定されたしきい値は、同じ単位で比較してください。 |
-| `status` | string | 人間が判読できるリクエストステータス。例は `Success` です。成功したリクエストでも、スローログの対象となる場合があります。 |
-| `error_code` | integer | リクエストの結果コード。例の成功したリクエストでは `0` が記録されています。 |
+| `params.execution_time` | string | 単位を含む、記録された実行時間です。例では `1.802601ms` が記録されています。実行時間と設定されたしきい値は、同じ単位で比較してください。 |
+| `status` | string | 人間が判読できるリクエストステータスです。例は `Success` です。成功したリクエストでも、スローログの対象となる場合があります。 |
+| `error_code` | integer | リクエストの結果コードです。例の成功したリクエストでは `0` が記録されています。 |
 
 ### リクエストコンテキスト\{#request-context}
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `action` | string | `Search` などの操作名。スローログの対象となる操作は、`Search`、`HybridSearch`、`Query` です。 |
-| `timestamp` | integer | ログに記録されたリクエストの時刻。Unix タイムスタンプ（ミリ秒）です。 |
-| `cluster_id` | string | リクエストを処理したクラスターの識別子。 |
-| `database` | string | リクエストがアクセスしたデータベース。 |
-| `log_type` | string | ログのカテゴリ。値は `SLOW` です。 |
+| `action` | string | `Search` などの操作名です。スローログは `Search`、`HybridSearch`、`Query` を対象とします。 |
+| `timestamp` | integer | ログに記録されたリクエストの時刻です。Unix タイムスタンプ（ミリ秒）です。 |
+| `cluster_id` | string | リクエストを処理したクラスターの識別子です。 |
+| `database` | string | リクエストがアクセスしたデータベースです。 |
+| `log_type` | string | ログのカテゴリです。値は `SLOW` です。 |
 | `user` | string | リクエストを発行した主体です。ユーザー名や API キーの識別子などが該当します。 |
-| `interface` | string | リクエストに使用されたインターフェース。例では REST API を使用し、`Restful` が記録されています。 |
-| `ip` | string | リクエストについて記録された送信元 IP アドレス。 |
-| `trace_id` | string | リクエストに関連付けられたトレース識別子。相関分析やトラブルシューティングに役立ちます。 |
+| `interface` | string | リクエストに使用されたインターフェースです。例では REST API を使用し、`Restful` が記録されています。 |
+| `ip` | string | リクエストに対して記録された送信元 IP アドレスです。 |
+| `trace_id` | string | リクエストに関連付けられたトレース識別子です。相関分析やトラブルシューティングに役立ちます。 |
 
 ### 操作パラメーター\{#operation-parameters}
 
 | フィールド | JSON 型 | 説明 |
 | --- | --- | --- |
-| `params.collection` | string | 検索対象のコレクションの名前。 |
-| `params.nq` | integer | クエリベクトルの数。この例には 1 つのベクトルが含まれています。 |
-| `params.output_fields` | array of strings | レスポンスで要求されたエンティティフィールド。ログレコード用に選択されたフィールドではなく、コレクションのフィールドです。 |
-| `params.consistency_level` | integer | リクエストについて記録された数値の整合性レベル。例では `2` が記録されています。 |
-| `params.partition` | null in this example | リクエストについて記録されたパーティションの選択。このリクエストではパーティションが指定されなかったため、値は `null` です。 |
+| `params.collection` | string | 検索対象のコレクションの名前です。 |
+| `params.nq` | integer | クエリベクトルの数です。この例には 1 つのベクトルが含まれています。 |
+| `params.output_fields` | array of strings | レスポンスで要求されたエンティティフィールドです。ログレコード用に選択されたフィールドではなく、コレクションのフィールドです。 |
+| `params.consistency_level` | integer | リクエストに対して記録された整合性レベルの数値です。例では `2` が記録されています。 |
+| `params.partition` | この例では null | リクエストに対して記録されたパーティションの選択内容です。このリクエストではパーティションが指定されていないため、値は `null` です。 |
 
 ## 形式のマッピング\{#format-mappings}
 

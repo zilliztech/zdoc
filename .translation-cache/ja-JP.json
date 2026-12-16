@@ -3456,54 +3456,54 @@
       "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md": {
-      "sourceHash": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82",
+      "sourceHash": "d8354e81b703c30bddf6b80d23f748340076ce66daeb72ba5d1d90ac1209f4dc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "704065c9c142ad0ff0d8ff6380f45e95a2a0aef3afaf8044376dcc0b24ee87b8",
+      "sourceHash": "d6e209ba22f0d3a2c05f1d31d3567f3b54fc8d07ef8b41ead5e90dffa2705d35",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/organizations/use-recycle-bin.md": {
-      "sourceHash": "fc568c697c92528a72bbffb1fe6e5b73616a180c26d00c218bab4390c258026f",
+      "sourceHash": "3e70280dc82d842439d7b30f679cc33d54c68369376ea2e9ae2b7d5f223bd442",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/use-recycle-bin.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md": {
-      "sourceHash": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28",
+      "sourceHash": "b272704cd3b515e72f71e24a12ec688d0499763b04e5895e60e27d5c302cc697",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "translatedAt": "2026-12-15T12:13:34.113Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md": {
-      "sourceHash": "fc969a96005bd17fa2bfa4f2307a6cc1bf64aab0aeeedc95d692df1e912dda58",
+      "sourceHash": "1301ffb392f3c95ee29934bed062ed6d08a2b52543ac68dc9884c769a56af505",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
-      "translatedAt": "2026-12-15T12:13:34.113Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md": {
-      "sourceHash": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638",
+      "sourceHash": "2367195e4bc0035cefd0dcd030a61b0d6db31c673bae95c612d6a8a01591c5ad",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "translatedAt": "2026-12-15T12:13:34.113Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/projects/job-center.md": {
-      "sourceHash": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740",
+      "sourceHash": "8cf19ef3db9754862e7dc8e9fc9677c844272d651164965c1f7e2bdceb9dcbb9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/job-center.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc",
+      "sourceHash": "c346708598eaa924b36a0cdcdfedc410b3aa0ea943785828cad0854891ddcd69",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
-      "sourceHash": "57b3f1fa1acbb14105d60a716cbc750f5bba68aaad4d390e34f63f67f1162c4c",
+      "sourceHash": "445519a202856b68a095f849bda127dfcba4fcbe1c0cc96f4226388d425b37a0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/configure-slow-logs.md",
-      "translatedAt": "2026-12-15T12:13:34.113Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md": {
-      "sourceHash": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501",
+      "sourceHash": "3949cda32a4e44337fcaf35dbfd8af2b68863eb8270102b9a3de024af8bd95f4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/slow-log-reference.md",
-      "translatedAt": "2026-12-15T12:13:34.113Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md": {
       "sourceHash": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5",
@@ -3511,29 +3511,29 @@
       "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/solution/schema-evolution/schema-evolution.md": {
-      "sourceHash": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8",
+      "sourceHash": "b170de0084a4c3ba2c13d67cb0c0efd4a3f797aca60aeab441f285f5277183a1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/solution/schema-evolution/schema-evolution.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md": {
-      "sourceHash": "bda065a29b114592135ee8569bf44023239b05f60e658121f046b275671fd14f",
+      "sourceHash": "00e977792f0a646c28391637a1242c9335abe5b8c8baa4ff131efe52e043ba7a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
-      "sourceHash": "ec6741eba564080e81cdeb66f4c7e2651e73d8439a1ab2023d5f1686305269ec",
+      "sourceHash": "05d16db0ac1d144935e9d25bbcccaa482f62337e9d4171f6c3f05707841bd3e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "translatedAt": "2026-12-16T06:10:33.773Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md": {
-      "sourceHash": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6",
+      "sourceHash": "d528d12692429005e1cbd6b505e4b31be5c2cb061c7477e0e35aa70e3b70449c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md": {
-      "sourceHash": "70858a398834c8619b64684b52e44496a543c204728e98c7bfa41b003443bb52",
+      "sourceHash": "351f656471052f1854242e3a4d5840bd1322e375bee2a6cf30c1de11309e6720",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
-      "translatedAt": "2026-12-15T06:24:02.367Z"
+      "translatedAt": "2026-12-16T20:57:26.903Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
       "sourceHash": "ad8f0fa8221370f893790785be28757bf051fd5b98eb68be86c912f517cb23e7",

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-setup-a-private-link-azure
 sidebar_label: "Private Link（Azure）を設定する"
-sidebar_position: 3
+sidebar_position: 67
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-azure/source.md"
 
 ---
@@ -37,7 +37,7 @@ Zilliz Cloud はプライベートエンドポイントの作成および使用�
 
 以下の条件を満たしていることを確認してください。
 
-- このガイドで作成するプライベートエンドポイントはグローバルにアクセス可能である点に注意してください。対象の Zilliz Cloud クラスターとは異なるリージョンにあるサービスからでも、そのクラスターに接続できます。
+- このガイドで作成するプライベートエンドポイントがグローバルにアクセス可能であり、対象の Zilliz Cloud クラスターとは異なるリージョンにあるサービスからも、そのクラスターに接続できること。
 
 ## プライベートエンドポイントを作成する\{#create-private-endpoint}
 
@@ -49,7 +49,7 @@ Zilliz Cloud では、直感的な Web コンソールからプライベート�
 
 Azure リージョンにデプロイされたクラスター用のプライベートエンドポイントを作成するには、**Cloud Provider** ドロップダウンリストから **Azure** を選択します。**Region** では、プライベートにアクセスするクラスターが配置されているリージョンを選択します。**Next** をクリックします。
 
-利用可能なクラウドプロバイダーとリージョンの詳細については、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。
+利用可能なクラウドプロバイダーとリージョンの詳細については、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) を参照してください。
 
 ![CguAbg90loxAJ4x0cl6c58rqnvO](https://zdoc-images.s3.us-west-2.amazonaws.com/cguabg90loxaj4x0cl6c58rqnvo.png "CguAbg90loxAJ4x0cl6c58rqnvO")
 
@@ -57,7 +57,7 @@ Azure リージョンにデプロイされたクラスター用のプライベ�
 
 ![Z54SboHLyoKB1QxAG4Dcw7bEnOh](https://zdoc-images.s3.us-west-2.amazonaws.com/z54sbohlyokb1qxag4dcw7benoh.png "Z54SboHLyoKB1QxAG4Dcw7bEnOh")
 
-[Microsoft Azure Subscription page](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBladeV1) からコピーしたサブスクリプション ID を入力します。以下に例を示します。
+[Microsoft Azure サブスクリプション ページ](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBladeV1) からコピーしたサブスクリプション ID を入力します。以下に例を示します。
 
 ![KmCYbkbpDoJHAkxDzN9cV1LOnng](https://zdoc-images.s3.us-west-2.amazonaws.com/kmcybkbpdojhakxdzn9cv1lonng.png "KmCYbkbpDoJHAkxDzN9cV1LOnng")
 
@@ -119,7 +119,7 @@ Azure コンソールから取得したエンドポイント ID を、Zilliz Clo
 
 Zilliz Cloud によって割り当てられたプライベートリンクを介してクラスターにアクセスするには、DNS を設定する必要があります。
 
-### ステップ 1: Azure portal でプライベート DNS ゾーンを作成する\{#step-1-create-a-private-dns-zone-on-the-azure-portal}
+### ステップ 1: Azure ポータルでプライベート DNS ゾーンを作成する\{#step-1-create-a-private-dns-zone-on-the-azure-portal}
 
 <Procedures>
 
@@ -129,7 +129,7 @@ Zilliz Cloud によって割り当てられたプライベートリンクを介�
 
     上のスクリーンショットに示されている値の例は **10.0.0.4.** です。
 
-1. [Create a Private DNS zone](https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FprivateDnsZones) に移動し、**+ Create** をクリックして処理を開始します。
+1. [プライベート DNS ゾーンを作成する](https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FprivateDnsZones) に移動し、**+ Create** をクリックして処理を開始します。
 
 1. **Basics** タブで、上で使用したサブスクリプションとリソースグループを選択し、Zilliz Cloud コンソールからコピーした Private Link URI を **Instance details** > **Name** に貼り付けます。次に **Review create** をクリックします。
 
@@ -175,7 +175,7 @@ Zilliz Cloud によって割り当てられたプライベートリンクを介�
 
     ![YWSZbd4qEoAW64xf9gHcamC8nyd](https://zdoc-images.s3.us-west-2.amazonaws.com/ywszbd4qeoaw64xf9ghcamc8nyd.png "YWSZbd4qEoAW64xf9gHcamC8nyd")
 
-1. Azure portal で作成したプライベートエンドポイントの Overview ページに戻ると、プライベートエンドポイントの **Connection Status** が **Pending** から **Approved** に変わっていることがわかります。
+1. Azure ポータルで作成したプライベートエンドポイントの Overview ページに戻ると、プライベートエンドポイントの **Connection Status** が **Pending** から **Approved** に変わっていることがわかります。
 
     ![CqAEbOjDUogQGdxl3gjclaPAn1e](https://zdoc-images.s3.us-west-2.amazonaws.com/cqaebojduogqgdxl3gjclapan1e.png "CqAEbOjDUogQGdxl3gjclaPAn1e")
 
