@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-import-parquet
 sidebar_label: "Parquet（推奨）"
-sidebar_position: 1
+sidebar_position: 24
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-parquet/source.md"
 
 ---

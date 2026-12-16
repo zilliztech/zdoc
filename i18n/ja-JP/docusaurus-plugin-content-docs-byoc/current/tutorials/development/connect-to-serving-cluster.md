@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-connect-to-serving-cluster
 sidebar_label: "Serving クラスターへの接続"
-sidebar_position: 1
+sidebar_position: 32
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-serving-cluster/source.md"
 
 ---

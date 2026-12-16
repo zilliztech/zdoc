@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-import-data-via-sdks
 sidebar_label: "SDK"
-sidebar_position: 3
+sidebar_position: 84
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
