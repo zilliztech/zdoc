@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2607",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2607",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2607.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2607.json",
+    "file_sha256": "7118059354994fad9f26398a2f9a9629f672db059510615eea7a702adedc7aa2",
+    "channels": {
+      "current_sha256": "dbcae998034838182beb2891698b49455b62736e3360a2cdee258114ca7fc3ee",
+      "next_sha256": "dbcae998034838182beb2891698b49455b62736e3360a2cdee258114ca7fc3ee"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "74be90ed46b869fe4072fd9a5b0d8eb486690f08fd13ceb8b452e5a3d5c01523",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:20.327Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "984bfc46f29100b18539b8b449ee4cbc75c2cfec206e47c65f92670563489de3",
+      "zh_sha256": "25608a0a12bd7486555c63b32a08a061f9d2e0ab04b2d84e615d7347b4cc4a60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "8109786de379abb80b86d427e97b6b906d46de4d63dd6c54672f650dde507b12",
+      "zh_sha256": "4498f1c2e51a6dd15568d161459054680b7447411ed46de9a6dac867f39bbdb8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc-supports-storage-integrations-and-external-volumes",
+      "en_sha256": "38ab50298980734e2f2b2a020e44ea0570301c972c79db8729d8c37a500d49bf",
+      "zh_sha256": "4129d38049f0952926bcf480a765426a65386332bf6ede970445d2ec0352bcd8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc-supports-api-key-for-cluster-access",
+      "en_sha256": "662802ebf121e7dae373095108b3e5394ba97f6a72590736f4241788e8782519",
+      "zh_sha256": "0fcbd6973d9ce1badde8233f7dd56dad444feebc1714c09ef7d4bcf1d6d83ae7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-level-metrics-for-lake-search",
+      "en_sha256": "c31fb6c07ce69f2790a7e17cc7a14131af12004b6e270db5b775cfc88dbd9274",
+      "zh_sha256": "5d6de88402f17b43a8deddb4807be8aea2e8ae274b443761da08a1684321eebd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes",
+      "en_sha256": "9db680b483784682991b1de10ea6b27cee5a8ad8a41b64dc41cbb5d0b83c9454",
+      "zh_sha256": "55afdc5761e16187615865522c9c5781bc1d140b0d45123900bec499ed71440b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-storage-integrations-through-restful-apis",
+      "en_sha256": "d45c05868d68c88d95aebba67478176464a99a71d80382b5c9a810eaf112e96c",
+      "zh_sha256": "680698584ce4cb05c2ec21f46ae940f389e44bb257ec2a981aabc750dfe75273",
+      "code_blocks": []
+    },
+    {
+      "anchor": "add-descriptions-to-users-and-roles",
+      "en_sha256": "45352285ba7045787b3e62c2786680ee7ce2c2535c668346f607fe3de8dc9f82",
+      "zh_sha256": "947e093b6d722e997db91f84b4537d4c473f5da738cb117f9393f591d4e8176d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements-2",
+      "en_sha256": "fac3bff80b90436d4622d3752908c6b50dd1e82efff911b94efdf5978c78a1c5",
+      "zh_sha256": "de458c153ad41999e13392b568822611af4a9684f3c5c7187d892b7e619287a5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements-3",
+      "en_sha256": "f6e8fbc814836bfa03d45bb9a482e7312a33768b45d41f066f61045f3e34bd51",
+      "zh_sha256": "429802a2102964062a142454d8ae0e4aea3d1610d3ac4cea090ed1b7551c3406",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2612",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2612",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2612.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
+    "file_sha256": "248cd2403d5e9f4c89b22fc0a1b8653cdb06525dec7765e5d49ce093cc3c8fe6",
+    "channels": {
+      "current_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0",
+      "next_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "31c178eb3bd3ef87d8a0a02117ac7d92432d2c3de4ae2994c79fe1d1bfa94b74",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:49.672Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "7f2ab5ad74d0061417c76d222e83d79d4fbadc2e6a45dff846de5090ad2a5d1e",
+      "zh_sha256": "03153693a50f73fa550fb0e887debaf601905a32bfd222ffe9b10a2270f1d7b4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-application-identities-and-api-keys-with-service-accounts",
+      "en_sha256": "e439912ddd8ec55f9aa9f0c7af5533ea6e1e92e3b527f0094a0dc8f1d1602e28",
+      "zh_sha256": "3d6479d31aa09801a5d28b55c3fa1b24f8cf0e53a88595dcb440f596c4198c98",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
+      "en_sha256": "8a6a3cb2eda39e0eb7513cea871d0da349f1a6cde02fb7756fe612a1967427ef",
+      "zh_sha256": "a30c7a3f27f88d434345530f1099ca6db3494187332de6632466c87f8b849dd0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "download-and-forward-platform-audit-logs",
+      "en_sha256": "4cd627c5ae9e2e1cf45e3e4d4472f5b862b50a3e29b320b3c7ce33ec3179e20b",
+      "zh_sha256": "2feea24257a6285b58af7dd80e04396a2556e25c283372c08877fea9c81bbcd2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+      "en_sha256": "958bb6687c5600ade4511514962ff2633d786428e206e352e0446e73ccc77cfb",
+      "zh_sha256": "0018ecf3b2e241e3fbde244b0213530cad2722894887b2d16c5e3846ac512a1c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "monitor-lake-search-activity-and-usage",
+      "en_sha256": "f4c616df2d3d0cf02d41399838c46f6df977ca0af39c1c9eeb92c7b151ab9e1c",
+      "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "d57aef5c989951330cf077e286ddf1d6a0527c3468ca5123ce5952014bc83f85",
+      "zh_sha256": "bf2b1ca264fa58b4e665a2a568fe5f74f92301b5b2cf7920f1a56874b7a1b0c0",
+      "code_blocks": []
+    }
+  ]
+}

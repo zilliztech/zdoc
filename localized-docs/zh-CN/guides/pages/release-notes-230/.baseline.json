@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-230",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-230",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-230.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-230.json",
+    "file_sha256": "f8d3a1c4044606c5d3ce4d978d8602f410249c740f7f55494f29b195f2cae6a2",
+    "channels": {
+      "current_sha256": "09e7bc9954196848973a1a8e25048ebcea5cc410158b0e2a3b8a0439437b432d",
+      "next_sha256": "09e7bc9954196848973a1a8e25048ebcea5cc410158b0e2a3b8a0439437b432d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "76b5249f51540288459a23b67894689763c1ec11da233c2a177be321c1bdda15",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:27.424Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ba57d9916b000a36d7eb42b21f5728a54a40c687d1a6c3fa68eab03de312468a",
+      "zh_sha256": "8a1b81d3f280ede0716ffb6940dfb2e9ca6d3fca70bc6a8f29bacbd6af71dd50",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus",
+      "en_sha256": "5b4be0ac99f14aa67d4bc6fe05b9ac340519cb0b66e368a05229abb3457987a0",
+      "zh_sha256": "2ceff63ed2abd274f16e733544fad423fb835dce220f5ff65752d9f20a3eeb6b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "innovative-beta-features",
+      "en_sha256": "3108523d5427b699179cd78d24fd47822f325b5360fc430801e3cd8d63152ef3",
+      "zh_sha256": "43d33ebb1c729f3753f847cc345cd05b6c9f14c64de6cc2ab9af36f8c90c4e00",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "f0b065c5a0e0213d64da7455507b90a720859055bbace313fcae95474a09a9e0",
+      "zh_sha256": "3d9963cbca5a0a5f97760ddce0cbaca676a203509cb1437ad35abaf6e9a5d42b",
+      "code_blocks": []
+    }
+  ]
+}
