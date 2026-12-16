@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-backup-files
 sidebar_label: "バックアップファイルの管理"
-sidebar_position: 6
+sidebar_position: 117
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-backup-files/source.md"
 
 ---
@@ -27,30 +27,30 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-この機能は **Dedicated** クラスターでのみ利用できます。
+この機能は、**Dedicated** クラスターでのみ使用できます。
 
 </Admonition>
 
 
-## 制限\{#limits}
+## 制限事項\{#limits}
 
-- **アクセス制御**: project admin、organization owner、またはバックアップ権限を持つカスタムロールである必要があります。
+- **アクセス制御**: プロジェクト管理者、組織のオーナー、またはバックアップ権限を持つカスタムロールである必要があります。
 
-## バックアップファイルの表示\{#view-backup-files}
+## バックアップファイルを表示する\{#view-backup-files}
 
-完了済みまたは進行中を問わず、すべてのバックアップファイルの一覧を表示し、その詳細を確認できます。
+完了済みまたは進行中のすべてのバックアップファイルの一覧を表示し、その詳細を確認できます。
 
 ### Web コンソールから\{#via-web-console}
 
-Zilliz Cloud の Web コンソールでバックアップファイルとその詳細をすべて表示するには、左側のナビゲーションで「Backups」をクリックします。
+Zilliz Cloud Web コンソールで、すべてのバックアップファイルとその詳細を表示するには、左側のナビゲーションで「Backups」をクリックします。
 
 ![Cdf2b3by2o6SlOxUhKXcbMrMnth](https://zdoc-images.s3.us-west-2.amazonaws.com/cdf2b3by2o6sloxuhkxcbmrmnth.png "Cdf2b3by2o6SlOxUhKXcbMrMnth")
 
-### RESTful API 経由\{#via-restful-api}
+### RESTful API から\{#via-restful-api}
 
-- すべてのバックアップファイルを表示
+- すべてのバックアップファイルを表示する
 
-    The following example lists all backup files in the current organization, as neither project ID nor クラスター ID is specified. To view backups for a specific project or クラスター, include the corresponding project ID or クラスター ID in your request. For details about the RESTful API, see [List Backups](/reference/restful/list-backups-v2).
+    次の例では、プロジェクト ID とクラスター ID のどちらも指定されていないため、現在の組織内のすべてのバックアップファイルを一覧表示します。特定のプロジェクトまたはクラスターのバックアップを表示するには、リクエストに対応するプロジェクト ID またはクラスター ID を含めます。RESTful API の詳細については、[List Backups](/reference/restful/list-backups-v2) を参照してください。
 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -64,7 +64,7 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
 
 以下は出力例です。
 
-- バックアップファイルの詳細を表示
+- バックアップファイルの詳細を表示する
 
     次の例では、バックアップファイルの詳細を確認します。RESTful API の詳細については、[Describe Backup](/reference/restful/describe-backup-v2) を参照してください。
 
@@ -125,11 +125,11 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
     }
     ```
 
-## バックアップファイルの名前変更\{#rename-backup-files}
+## バックアップファイルの名前を変更する\{#rename-backup-files}
 
 現在、バックアップファイルの名前変更は Web コンソールでのみサポートされています。
 
-次のデモでは、Zilliz Cloud の Web コンソールでバックアップファイルの名前を変更する方法を示します。
+次のデモでは、Zilliz Cloud Web コンソールでバックアップファイルの名前を変更する方法を示します。
 
 <Supademo id="cmcsspyv70hpq9st8rz5ro3qa" title=""  />
 
@@ -137,7 +137,7 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
 
 1. 左側のナビゲーションで **Backups** をクリックします。
 
-1. 対象のバックアップファイルを見つけ、**Actions** の下にある **...** をクリックします。**Rename** を選択します。
+1. 対象のバックアップファイルを探し、**Actions** の下にある **...** をクリックします。**Rename** を選択します。
 
 1. バックアップファイルの新しい名前を入力します。
 
@@ -145,17 +145,17 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
 
 </Procedures>
 
-## バックアップファイルの削除\{#delete-backup-files}
+## バックアップファイルを削除する\{#delete-backup-files}
 
-Zilliz Cloud では、バックアップの作成方法に応じて削除の扱いが異なります。
+Zilliz Cloud では、バックアップの作成方法に応じて削除の処理が異なります：
 
-- **手動バックアップ** は、クラスターが削除された場合でも永続的に保持されます。コストを削減するため、不要になったバックアップは手動で削除することを推奨します。
+- **手動バックアップ**は、クラスターが削除された場合でも永続的に保持されます。コストを削減するには、不要になったバックアップを手動で削除することをお勧めします。
 
-- **自動バックアップ** は、保持期間が終了した後、または関連付けられたクラスターが削除されたときに自動的に削除されます。また、いつでも手動で削除することもできます。
+- **自動バックアップ**は、保持期間が終了した後、または関連付けられたクラスターが削除されると自動的に削除されます。また、いつでも手動で削除できます。
 
 ### Web コンソールから\{#via-web-console-1}
 
-次のデモでは、Zilliz Cloud の Web コンソールでバックアップファイルを削除する方法を示します。
+次のデモでは、Zilliz Cloud Web コンソールでバックアップファイルを削除する方法を示します。
 
 <Supademo id="cmcst9z5t0ics9st8bbvsrqkk" title=""  />
 
@@ -163,15 +163,15 @@ Zilliz Cloud では、バックアップの作成方法に応じて削除の扱�
 
 1. 左側のナビゲーションで **Backups** をクリックします。
 
-1. 対象のバックアップファイルを見つけ、**Actions** の下にある **...** をクリックします。**Delete** を選択します。
+1. 対象のバックアップファイルを探し、**Actions** の下にある **...** をクリックします。**Delete** を選択します。
 
-1. 操作を確認するために、バックアップファイルの名前を入力します。
+1. 確認のため、バックアップファイルの名前を入力します。
 
 1. **Delete** をクリックします。
 
 </Procedures>
 
-### RESTful API 経由\{#via-restful-api-1}
+### RESTful API から\{#via-restful-api-1}
 
 次の例では、バックアップファイルを削除します。RESTful API の詳細については、[Delete Backup](/reference/restful/delete-backup-v2) を参照してください。
 

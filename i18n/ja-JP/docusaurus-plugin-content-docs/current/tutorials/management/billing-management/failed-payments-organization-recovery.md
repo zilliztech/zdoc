@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-failed-payments-organization-recovery
 sidebar_label: "支払いの失敗と組織の復旧"
-sidebar_position: 8
+sidebar_position: 127
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/failed-payments-organization-recovery/source.md"
 
 ---
@@ -160,3 +160,4 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 - [Marketplace サブスクリプション](./marketplace-subscription)が正しい Zilliz Cloud 組織にリンクされていることを確認します。
 
 - 組織で最近初めてクレジットカードを追加した場合は、累積使用量が初めて請求閾値に達したときの中間請求に備えて、カードに十分な利用可能残高があることを確認してください。
+

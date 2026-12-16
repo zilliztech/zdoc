@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud はトークンを使用して ID を認証します。トークンは、クラスター認証情報または API キーのいずれかです。このガイドでは、クラスター認証情報を使用した認証について説明します。 | Cloud"
+description: "Zilliz Cloud はトークンを使用して ID を認証します。トークンには、クラスター認証情報または API キーのいずれかを使用できます。このガイドでは、クラスター認証情報を使用した認証について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-cluster-credentials
 sidebar_label: "クラスター認証情報"
-sidebar_position: 3
+sidebar_position: 76
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-credentials/source.md"
 
 ---
@@ -22,17 +22,17 @@ import Procedures from '@site/src/components/Procedures';
 
 # クラスター認証情報
 
-Zilliz Cloud はトークンを使用して ID を認証します。トークンは、クラスター認証情報または API キーのいずれかです。このガイドでは、クラスター認証情報を使用した認証について説明します。
+Zilliz Cloud はトークンを使用して ID を認証します。トークンには、クラスター認証情報または API キーのいずれかを使用できます。このガイドでは、クラスター認証情報を使用した認証について説明します。
 
 クラスター認証情報は、ユーザー名とパスワードのペア（`user:password`）で構成され、クラスターを操作するためのリクエストの認証と認可に使用されます。
 
-クラスターをセットアップすると、Zilliz Cloud は、`Admin` ロールを持つデフォルトのクラスターユーザー `db_admin` を作成し、クラスターへのフルアクセス権を付与します。デフォルトユーザーのパスワードは、クラスターの作成時に一度だけ表示されるため、必ず記録し、適切な場所に安全に保管してください。
+クラスターを設定すると、Zilliz Cloud は `Admin` ロールを持つデフォルトのクラスターユーザー `db_admin` を作成し、クラスターへの完全なアクセス権を付与します。デフォルトユーザーのパスワードはクラスターの作成時に一度だけ表示されるため、必ず控えて適切な場所に安全に保管してください。
 
-デフォルトの `db_admin` ユーザーに加えて、認証用のパスワードをそれぞれ設定したクラスターユーザーをさらに[作成](./cluster-users#create-a-cluster-user)することもできます。
+デフォルトの `db_admin` ユーザー以外にも、それぞれに対応するパスワードを持つクラスターユーザーを追加で[作成](./cluster-users#create-a-cluster-user)できます。
 
 ## パスワードのリセット\{#reset-password}
 
-ユーザーのパスワードを忘れた場合、または漏えいが疑われる場合は、パスワードをリセットできます。
+ユーザーのパスワードを忘れた場合、またはパスワードが漏えいした疑いがある場合は、パスワードをリセットできます。
 
 - **コンソールでユーザーパスワードをリセットする**
 
@@ -52,9 +52,9 @@ Zilliz Cloud はトークンを使用して ID を認証します。トークン
 
     </Procedures>
 
-- **プログラムでユーザーパスワードをリセットする**
+- **プログラムからユーザーパスワードをリセットする**
 
-    RESTful API または SDK を使用して、プログラムでユーザーパスワードをリセットできます。
+    RESTful API または SDK を使用して、プログラムからユーザーパスワードをリセットできます。
 
     <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
     <TabItem value='python'>

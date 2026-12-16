@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-email-accounts
 sidebar_label: "メールアカウント"
-sidebar_position: 1
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/email-accounts/source.md"
 
 ---
@@ -175,7 +175,7 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 <Admonition type="warning" title="Warning">
 
-アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再開する必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) でサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータは削除されます。
+アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再開する必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) でサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータはクリーンアップされます。
 
 </Admonition>
 

@@ -2906,79 +2906,79 @@
       "translatedAt": "2026-12-16T15:13:21.593Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs-ref.md": {
-      "sourceHash": "c253b836358aca35098538527cef01b425a1ca107eb965db71de74831a55a0ca",
+      "sourceHash": "30e928925491a200e3d39b9fef2ce9c980f019d0ed685aaf2cd8ae03c74f23e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs-ref.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4",
+      "sourceHash": "8f23cbe099280c5c811783f6343bc25f80d5ed2ebbcf935ef8ad0edaf92b571a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/auditing/view-activities.md": {
-      "sourceHash": "6ee27bba87fe44627f8797153c964b51cb477e0e39a612de06dda8bd3d7bb43f",
+      "sourceHash": "46896e692704064c34324b7ec4aef885cb7183b96ca8213d51b3b091ef68d7d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/view-activities.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/authentication/cluster-credentials.md": {
-      "sourceHash": "76ee40cb8b884bc672aa5c6566b6f7a8888861ac184c52d3a7be68a401c66cf1",
+      "sourceHash": "02c4b66d184f5f8439e85bb5c8ce02fa19ea958d062ea742c67f146eeef08904",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/cluster-credentials.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/authentication/email-accounts.md": {
-      "sourceHash": "3ebdb0bdd7e02a9a8d62c704716e1bea5b17d5f6252763b2550d3885d07afcea",
+      "sourceHash": "7783c3e1719b06deb43117b60f81ec36d306c3eced8e4fd589c573b0e9a80001",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/email-accounts.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys.md": {
-      "sourceHash": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6",
+      "sourceHash": "ba07fccff52aec35415bcf60bf5a0fa2e12a2d00fd78cd438981d63eadb7f2e8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/manage-api-keys.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/authentication/multi-factor-auth.md": {
-      "sourceHash": "84d99427bc8706504e9d119f15899e0b13d32b02750f64abd6706abfdbb11593",
+      "sourceHash": "332aa4e2dfc44185d9028bbdb2d3523040c7591544bfa72177f283ccc95eb49b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/multi-factor-auth.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md": {
-      "sourceHash": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",
+      "sourceHash": "7a17792e21c56b81433372d988e3cbf98f0f3e02b26988855547c0fcf6fdfc8e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "ff42335e65a1d7548c8770197616f11a2245436e1bacaf3544b1883dfb9c0eef",
+      "sourceHash": "c434fcebb0810b24ec2e0d1fa84b807e4596487abbba9bd66511d1a1ff14af8a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md": {
-      "sourceHash": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c",
+      "sourceHash": "29b5af73081b7b9c4034d7924ba2a020c634ca2f63a4b774f844480b196ba13b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/export-backup-files.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md": {
-      "sourceHash": "8305271acb8fb1d65c5c7bc3fd1365888157203eb99dbe616c25b2d62337c56c",
+      "sourceHash": "32fd93a80d346c07709dfc86dd9330550bc52689293a3d6d87ad8404fe458a81",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "translatedAt": "2026-12-15T10:31:24.049Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "a38d60675c8a34fae7fb1a7b6c6f9583bea02f282713dd62920092a5086f102c",
+      "sourceHash": "17a867146f26402d1a7ba62f0935576d13d5fc44f895a801671529a6abafbe9b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",
+      "sourceHash": "290a1a19c26897450327362ad98ea792bab9438d782aab8c9629f637e1c1955d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
-      "sourceHash": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73",
+      "sourceHash": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/billing-management/manage-invoice.md": {
-      "sourceHash": "03033a60751dddec0d8a036ed30f605652b823c42198781bc878b153dbcda1f6",
+      "sourceHash": "5268757f547021411687853e0475470f573516be029f664f263f5d1342d9f17a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/manage-invoice.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-16T15:38:36.528Z"
     },
     "content/en/guides/tutorials/management/billing-management/monitor-billing-alerts.md": {
       "sourceHash": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c",
