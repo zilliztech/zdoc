@@ -1280,7 +1280,13 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
       !/\bcontent\/zh-CN\/guides(?:\s|\\|$)/.test(checkRun) ||
       !/\bcontent\/zh-CN\/byoc(?:\s|\\|$)/.test(checkRun) ||
       !checkRun.includes('pnpm docs-tooling toc validate') ||
+      !checkRun.includes('-z "$unexpected_toc_entries"') ||
       !checkRun.includes('pnpm docs-tooling toc pr-diff') ||
+      !checkRun.includes('--base-ref "$COMPARISON_BASE"') ||
+      !checkRun.includes('--emit-github-annotations') ||
+      !checkRun.includes('--summary-file "$GITHUB_STEP_SUMMARY"') ||
+      !/--summary-file "\$GITHUB_STEP_SUMMARY"\s*\|\|\s*pr_diff_status=\$\?/.test(checkRun) ||
+      !checkRun.includes('::warning title=TOC Production Publish Check unavailable::') ||
       !checkRun.includes('exit "$status"') ||
       !checkRun.includes('GITHUB_STEP_SUMMARY')) {
     fail('must fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate over full dev content roots with summary reporting')
@@ -2476,8 +2482,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowCompareStep?.env?.TOC_SHADOW_MASTER_SHA !== '${{ inputs.master_sha }}' ||
           shadowCompareStep?.env?.TOC_SHADOW_DEV_SHA !== '${{ inputs.dev_baseline_sha }}' ||
           /\$\{\{/.test(shadowCompareRun) ||
-          !/if \[\[ "\$GUIDES_TOC_SOURCE" == "git" \]\]; then[\s\S]*exit 0[\s\S]*fi/.test(shadowCompareRun) ||
-          !/node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
+          !/if \[\[ "\$GUIDES_TOC_SOURCE" == "git" \]\]; then[\s\S]*exit 0[\s\S]*fi[\s\S]*node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
           !/--candidate-snapshot "\$candidate_snapshot"/.test(shadowCompareRun) ||
           !/--report-only\b/.test(shadowCompareRun) ||
           /--fail-on-diff\b/.test(shadowCompareRun) ||

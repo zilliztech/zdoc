@@ -9,6 +9,7 @@ import {
 import { checkJaSidebarLabelCoverage } from './ja-labels.ts'
 import { classifyTocLink } from './schema.ts'
 import type {
+  SidebarItem,
   TocChannel,
   TocDiagnostic,
   TocNode,
@@ -667,6 +668,46 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     }
   }
 
+  // 3b. TOC_DUPLICATE_KEY: catch duplicate compiled sidebar keys per target before production Fetch
+  const compiled = compileToc({ tree, inventory })
+  const compiledSidebars: Array<{ sidebarName: string; items: readonly SidebarItem[] }> = [
+    { sidebarName: 'guides', items: compiled.guidesSidebar },
+    { sidebarName: 'guides-byoc', items: compiled.guidesByocSidebar },
+    { sidebarName: 'releasesSidebar', items: compiled.releasesSidebar },
+  ]
+  for (const { sidebarName, items } of compiledSidebars) {
+    const seenKeys = new Map<string, { location: string; type: SidebarItem['type']; channel: TocChannel }>()
+    const walkCompiled = (nodes: readonly SidebarItem[], trail: readonly string[]): void => {
+      for (const item of nodes) {
+        const itemLabel = 'label' in item ? item.label : item.value
+        const location = [...trail, itemLabel].join(' > ')
+        const itemChannel: TocChannel = item.customProps?.channel ?? 'current'
+        if (item.key) {
+          const prior = seenKeys.get(item.key)
+          const isPairedPageRewrite =
+            prior !== undefined &&
+            ((prior.type === 'doc' && item.type === 'link' && prior.channel === 'retire-in-next' && itemChannel === 'next') ||
+              (prior.type === 'link' && item.type === 'doc' && prior.channel === 'next' && itemChannel === 'retire-in-next'))
+          if (prior && !isPairedPageRewrite) {
+            errors.push(
+              tocError(
+                'TOC_DUPLICATE_KEY',
+                `Duplicate compiled sidebar key "${item.key}" in ${sidebarName} at "${location}" (first seen at "${prior.location}"); add an explicit unique "key:" to disambiguate`,
+                { site, file: 'index.yaml', key: item.key },
+              ),
+            )
+          } else if (!prior) {
+            seenKeys.set(item.key, { location, type: item.type, channel: itemChannel })
+          }
+        }
+        if (item.type === 'category') {
+          walkCompiled(item.items, [...trail, item.label])
+        }
+      }
+    }
+    walkCompiled(items, [])
+  }
+
   // 4. Non-blocking cross-locale EN <-> ZH diff report
   if (peerTree) {
     const peerMounted = collectTreeMountedPages(peerTree)
@@ -694,7 +735,6 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
 
   // 5. Non-blocking ja-JP sidebar label coverage warning (for EN)
   if (site === 'en' && jaLabels) {
-    const compiled = compileToc({ tree, inventory })
     const coverage = checkJaSidebarLabelCoverage(
       {
         guidesSidebar: compiled.guidesSidebar,

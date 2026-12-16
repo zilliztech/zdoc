@@ -7,6 +7,7 @@ import type {
   TocSite,
   TocTreeDocument,
 } from '../core/types.ts'
+import { tocError } from '../core/types.ts'
 
 const SHA40_RE = /^[0-9a-f]{40}$/u
 const SAFE_GIT_REF_RE = /^[^\s\x00-\x1f\x7f~^:?*[\]\\]+(?:[~^][0-9a-zA-Z~^@{}]*)*$/u
@@ -103,7 +104,22 @@ export function readTocSiteFromGitRef(options: {
   }
 
   const yamlFiles = [...blobPaths.keys()].sort((a, b) => a.localeCompare(b, 'en'))
-  const indexText = runGit(repositoryRoot, ['show', `${baseCommitSha}:${blobPaths.get('index.yaml')!}`]).stdout
+  let indexText: string
+  try {
+    indexText = runGit(repositoryRoot, ['show', `${baseCommitSha}:${blobPaths.get('index.yaml')!}`]).stdout
+  } catch (error) {
+    return {
+      exists: true,
+      errors: [
+        tocError(
+          'TOC_GIT_READ_FAILED',
+          `Failed to read base index.yaml at ${baseCommitSha.slice(0, 12)}: ${error instanceof Error ? error.message : String(error)}`,
+          { site, file: 'index.yaml' },
+          1,
+        ),
+      ],
+    }
+  }
   const parsedIndex = parseTocIndexYaml(indexText, { site, file: 'index.yaml' })
   if ('errors' in parsedIndex) {
     return { exists: true, errors: parsedIndex.errors }
@@ -122,7 +138,20 @@ export function readTocSiteFromGitRef(options: {
   for (const fileName of yamlFiles) {
     if (fileName === 'index.yaml') continue
     if (!sectionFiles.has(fileName) && !extraFiles.has(fileName)) continue
-    const text = runGit(repositoryRoot, ['show', `${baseCommitSha}:${blobPaths.get(fileName)!}`]).stdout
+    let text: string
+    try {
+      text = runGit(repositoryRoot, ['show', `${baseCommitSha}:${blobPaths.get(fileName)!}`]).stdout
+    } catch (error) {
+      errors.push(
+        tocError(
+          'TOC_GIT_READ_FAILED',
+          `Failed to read base ${fileName} at ${baseCommitSha.slice(0, 12)}: ${error instanceof Error ? error.message : String(error)}`,
+          { site, file: fileName },
+          1,
+        ),
+      )
+      continue
+    }
     const parsedSection = parseTocSectionYaml(fileName, text, { site, file: fileName })
     if ('errors' in parsedSection) {
       errors.push(...parsedSection.errors)

@@ -34,9 +34,9 @@ export function deriveSectionKey(section: Pick<TocIndexSection, 'file' | 'key'>)
   return `category:tutorials/${stem}`
 }
 
-function slugifyWithUnicodeFallback(label: string, fallback: string): string {
-  const asciiSlug = slugify(label, { lower: true, strict: true })
-  if (asciiSlug) return asciiSlug
+const NON_LATIN_LETTER_RE = /(?!\p{Script=Latin})\p{L}/u
+
+function normalizeUnicodeSlug(label: string, fallback: string): string {
   return (
     label
       .trim()
@@ -44,6 +44,15 @@ function slugifyWithUnicodeFallback(label: string, fallback: string): string {
       .replace(/[^\p{L}\p{N}]+/gu, '-')
       .replace(/^-+|-+$/g, '') || fallback
   )
+}
+
+function slugifyWithUnicodeFallback(label: string, fallback: string): string {
+  if (NON_LATIN_LETTER_RE.test(label)) {
+    return normalizeUnicodeSlug(label, fallback)
+  }
+  const asciiSlug = slugify(label, { lower: true, strict: true })
+  if (asciiSlug) return asciiSlug
+  return normalizeUnicodeSlug(label, fallback)
 }
 
 export function deriveGroupKey(parentPath: string, groupLabel: string, explicitKey?: string): string {

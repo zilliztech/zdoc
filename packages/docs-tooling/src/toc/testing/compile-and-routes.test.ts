@@ -292,12 +292,32 @@ pages:
     expect(deriveGroupKey('tutorials/get-started', '快速开始', 'category:custom/explicit')).toBe(
       'category:custom/explicit',
     )
-    // ASCII labels keep strict ASCII slugification
+    // ASCII labels keep strict ASCII slugification (100% unchanged for English & JA labels)
     expect(deriveGroupKey('tutorials/development', 'Access Control & Roles')).toBe(
       'category:tutorials/development/access-control-and-roles',
     )
-    // Distinct CJK labels produce distinct Unicode-preserving slugs (0 collisions)
-    const cjkLabels = ['快速开始', '集群管理', '访问控制', '数据导入 / 导出', '版本说明书']
+    expect(deriveGroupKey('tutorials/management', 'Metrics & Alerts')).toBe(
+      'category:tutorials/management/metrics-and-alerts',
+    )
+    expect(deriveGroupKey('tutorials/management', 'Single Sign-on (SSO)')).toBe(
+      'category:tutorials/management/single-sign-on-sso',
+    )
+    // Pure CJK, mixed ASCII+CJK, and slugify charMap traps (元 -> yuan, & -> and) preserve Unicode with 0 collisions
+    const cjkLabels = [
+      '快速开始',
+      '集群管理',
+      '访问控制',
+      '数据导入 / 导出',
+      '版本说明书',
+      'FAQ：集群',
+      'FAQ：安全',
+      'AI 模型',
+      'AI 提示词',
+      '元数据管理',
+      '单元配置',
+      '权限 & 角色',
+      '用户 & 组',
+    ]
     const derivedGroupKeys = cjkLabels.map(label => deriveGroupKey('tutorials/zh', label))
     expect(derivedGroupKeys).toEqual([
       'category:tutorials/zh/快速开始',
@@ -305,15 +325,26 @@ pages:
       'category:tutorials/zh/访问控制',
       'category:tutorials/zh/数据导入-导出',
       'category:tutorials/zh/版本说明书',
+      'category:tutorials/zh/faq-集群',
+      'category:tutorials/zh/faq-安全',
+      'category:tutorials/zh/ai-模型',
+      'category:tutorials/zh/ai-提示词',
+      'category:tutorials/zh/元数据管理',
+      'category:tutorials/zh/单元配置',
+      'category:tutorials/zh/权限-角色',
+      'category:tutorials/zh/用户-组',
     ])
     expect(new Set(derivedGroupKeys).size).toBe(cjkLabels.length)
     // Punctuation-only label falls back to 'group'
     expect(deriveGroupKey('tutorials/zh', '---!!!---')).toBe('category:tutorials/zh/group')
 
-    // Link keys: C++ -> cpp, Node.js -> nodejs, RESTful API -> restful-api
+    // Link keys: C++ -> cpp, Node.js -> nodejs, RESTful API -> restful-api, mixed C++ + CJK -> cpp-参考
     expect(
       deriveLinkKey('tutorials/client-libraries', { label: 'C++' }, classifyTocLink('/reference/cpp')),
     ).toBe('link:tutorials/client-libraries/cpp')
+    expect(
+      deriveLinkKey('tutorials/client-libraries', { label: 'C++ 参考' }, classifyTocLink('/reference/cpp')),
+    ).toBe('link:tutorials/client-libraries/cpp-参考')
     expect(
       deriveLinkKey('tutorials/client-libraries', { label: 'Node.js' }, classifyTocLink('/reference/nodejs')),
     ).toBe('link:tutorials/client-libraries/nodejs')

@@ -753,6 +753,7 @@ function parseTocIndexSpec(text) {
 
     if (mode === 'extra_sidebars') {
       if (trimmed.startsWith('releasesSidebar:')) {
+        check(/^releasesSidebar:(?:\s|$)/.test(trimmed), 'INVALID_MASTER_TOC_YAML')
         const rhs = trimmed.slice('releasesSidebar:'.length).trim()
         if (rhs.startsWith('{')) {
           const map = parseFlowMapping(rhs)

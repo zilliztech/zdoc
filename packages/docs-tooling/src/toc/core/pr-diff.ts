@@ -2,6 +2,18 @@ import type { TocChannel, TocNode, TocSite, TocTreeDocument } from './types.ts'
 
 export type TocPrDiffClassification = 'NEW_CURRENT_PAGE' | 'PROMOTED_TO_CURRENT'
 
+export type TocPrDiffSkipReason =
+  | 'missing-base'
+  | 'invalid-base'
+  | 'missing-head'
+  | 'invalid-head'
+
+export interface TocPrDiffSkippedSite {
+  site: TocSite
+  reason: TocPrDiffSkipReason
+  detail?: string
+}
+
 export interface TocPrDiffFinding {
   site: TocSite
   pageId: string
@@ -22,7 +34,7 @@ export interface TocPrDiffSiteReport {
 export interface TocPrDiffReport {
   baseRef?: string
   sites: TocPrDiffSiteReport[]
-  skippedSites: TocSite[]
+  skippedSites: TocPrDiffSkippedSite[]
   findings: TocPrDiffFinding[]
   newCurrentCount: number
   promotedToCurrentCount: number
@@ -34,6 +46,10 @@ function viewsForChannel(channel: TocChannel): readonly DeploymentView[] {
   if (channel === 'next') return ['next']
   if (channel === 'retire-in-next') return ['current']
   return ['current', 'next']
+}
+
+function normalizePositiveLine(line: number | undefined): number {
+  return typeof line === 'number' && Number.isInteger(line) && line > 0 ? line : 1
 }
 
 interface MountedPageOccurrence {
@@ -58,7 +74,7 @@ function collectMountedPageOccurrences(tree: TocTreeDocument): MountedPageOccurr
         occurrences.push({
           pageId: node.page,
           file,
-          line: node.line ?? 1,
+          line: normalizePositiveLine(node.line),
           effectiveChannel: node.channel ?? parentChannel,
           hidden: node.status === 'hidden',
           isIndex: false,
@@ -72,7 +88,7 @@ function collectMountedPageOccurrences(tree: TocTreeDocument): MountedPageOccurr
           occurrences.push({
             pageId: node.index,
             file,
-            line: node.line ?? 1,
+            line: normalizePositiveLine(node.line),
             effectiveChannel,
             hidden: false,
             isIndex: true,
@@ -91,7 +107,7 @@ function collectMountedPageOccurrences(tree: TocTreeDocument): MountedPageOccurr
       occurrences.push({
         pageId: section.index,
         file: 'index.yaml',
-        line: section.line ?? 1,
+        line: normalizePositiveLine(section.line),
         effectiveChannel: 'current',
         hidden: false,
         isIndex: true,
@@ -144,7 +160,7 @@ export function diffTocMountedPages(
       site: headTree.site,
       pageId: entry.pageId,
       file: entry.file,
-      line: entry.line,
+      line: normalizePositiveLine(entry.line),
       effectiveChannel: entry.effectiveChannel,
       classification: baseAllPages.has(entry.pageId) ? 'PROMOTED_TO_CURRENT' : 'NEW_CURRENT_PAGE',
       isIndex: entry.isIndex,
@@ -159,16 +175,24 @@ export function diffTocSites(
     site: TocSite
     baseTree?: TocTreeDocument
     headTree?: TocTreeDocument
+    skipReason?: TocPrDiffSkipReason
+    skipDetail?: string
   }>,
   options: { baseRef?: string } = {},
 ): TocPrDiffReport {
   const sites: TocPrDiffSiteReport[] = []
-  const skippedSites: TocSite[] = []
+  const skippedSites: TocPrDiffSkippedSite[] = []
   const findings: TocPrDiffFinding[] = []
 
   for (const pair of pairs) {
     if (!pair.baseTree || !pair.headTree) {
-      skippedSites.push(pair.site)
+      const reason: TocPrDiffSkipReason =
+        pair.skipReason ?? (!pair.baseTree ? 'missing-base' : 'missing-head')
+      skippedSites.push({
+        site: pair.site,
+        reason,
+        ...(pair.skipDetail !== undefined ? { detail: pair.skipDetail } : {}),
+      })
       continue
     }
     const siteFindings = diffTocMountedPages(pair.baseTree, pair.headTree)
@@ -220,7 +244,7 @@ export function formatPrDiffAnnotations(
     const filePath = prefix
       ? `${prefix}/${finding.site}/guides/${finding.file}`
       : `${finding.site}/guides/${finding.file}`
-    const line = Number.isInteger(finding.line) && finding.line > 0 ? finding.line : 1
+    const line = normalizePositiveLine(finding.line)
     const title = 'New page publishes directly to Production (current)'
     const role = finding.isIndex ? ' (category index)' : ''
     const message =
@@ -234,8 +258,49 @@ export function formatPrDiffAnnotations(
   return annotations
 }
 
-function escapeMarkdownTableCell(value: string): string {
-  return value.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|')
+export function formatMarkdownInlineCode(
+  value: string,
+  options: { escapePipes?: boolean } = {},
+): string {
+  let normalized = value.replace(/\r?\n/g, ' ')
+  if (options.escapePipes) {
+    normalized = normalized.replace(/\|/g, '\\|')
+  }
+  let maxBackticks = 0
+  for (const match of normalized.matchAll(/`+/g)) {
+    if (match[0].length > maxBackticks) {
+      maxBackticks = match[0].length
+    }
+  }
+  const fence = '`'.repeat(maxBackticks + 1)
+  const needsSpacePadding =
+    normalized.startsWith('`') ||
+    normalized.endsWith('`') ||
+    (normalized.startsWith(' ') && normalized.endsWith(' ') && normalized.trim().length > 0)
+  return needsSpacePadding ? `${fence} ${normalized} ${fence}` : `${fence}${normalized}${fence}`
+}
+
+function describeSkipReason(reason: TocPrDiffSkipReason): string {
+  switch (reason) {
+    case 'missing-base':
+      return 'no base TOC at base commit'
+    case 'invalid-base':
+      return 'base TOC could not be loaded or parsed'
+    case 'missing-head':
+      return 'no head TOC in workspace'
+    case 'invalid-head':
+      return 'head TOC could not be loaded or parsed'
+  }
+}
+
+function renderSkippedSitesLines(skippedSites: readonly TocPrDiffSkippedSite[]): string[] {
+  if (skippedSites.length === 0) return []
+  const lines: string[] = ['Skipped sites:']
+  for (const entry of skippedSites) {
+    const detailSuffix = entry.detail ? ` (${formatMarkdownInlineCode(entry.detail)})` : ''
+    lines.push(`- ${formatMarkdownInlineCode(entry.site)}: ${describeSkipReason(entry.reason)}${detailSuffix}`)
+  }
+  return lines
 }
 
 function renderFindingsTable(findings: readonly TocPrDiffFinding[], tocRootPrefix: string): string[] {
@@ -248,9 +313,10 @@ function renderFindingsTable(findings: readonly TocPrDiffFinding[], tocRootPrefi
     const filePath = prefix
       ? `${prefix}/${finding.site}/guides/${finding.file}`
       : `${finding.site}/guides/${finding.file}`
+    const line = normalizePositiveLine(finding.line)
     const role = finding.isIndex ? 'Category index' : 'Page'
     lines.push(
-      `| \`${escapeMarkdownTableCell(finding.site)}\` | \`${escapeMarkdownTableCell(finding.pageId)}\` | \`${escapeMarkdownTableCell(filePath)}:${finding.line}\` | \`${escapeMarkdownTableCell(finding.effectiveChannel)}\` | ${role} |`,
+      `| ${formatMarkdownInlineCode(finding.site, { escapePipes: true })} | ${formatMarkdownInlineCode(finding.pageId, { escapePipes: true })} | ${formatMarkdownInlineCode(`${filePath}:${line}`, { escapePipes: true })} | ${formatMarkdownInlineCode(finding.effectiveChannel, { escapePipes: true })} | ${role} |`,
     )
   }
   return lines
@@ -262,13 +328,21 @@ export function formatPrDiffSummaryMarkdown(
 ): string {
   const tocRootPrefix = options.tocRootPrefix ?? 'toc'
   const lines: string[] = ['### TOC Production Publish Check', '']
-  const baseLabel = report.baseRef ? ` (\`${report.baseRef.slice(0, 12)}\`)` : ''
+  const baseLabel = report.baseRef ? ` (${formatMarkdownInlineCode(report.baseRef.slice(0, 12))})` : ''
+
+  if (report.sites.length === 0 && report.skippedSites.length > 0) {
+    lines.push(`Unable to compare any TOC sites against base${baseLabel}.`)
+    lines.push('')
+    lines.push(...renderSkippedSitesLines(report.skippedSites))
+    lines.push('')
+    return `${lines.join('\n')}\n`
+  }
 
   if (report.findings.length === 0) {
     lines.push(`No new production (\`current\`) pages detected compared to base${baseLabel}.`)
     if (report.skippedSites.length > 0) {
       lines.push('')
-      lines.push(`Skipped sites without a base TOC: ${report.skippedSites.map(s => `\`${s}\``).join(', ')}.`)
+      lines.push(...renderSkippedSitesLines(report.skippedSites))
     }
     lines.push('')
     return `${lines.join('\n')}\n`
@@ -298,7 +372,7 @@ export function formatPrDiffSummaryMarkdown(
   }
 
   if (report.skippedSites.length > 0) {
-    lines.push(`Skipped sites without a base TOC: ${report.skippedSites.map(s => `\`${s}\``).join(', ')}.`)
+    lines.push(...renderSkippedSitesLines(report.skippedSites))
     lines.push('')
   }
 

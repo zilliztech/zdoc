@@ -7,6 +7,7 @@ import {
   diffTocSites,
   formatPrDiffAnnotations,
   formatPrDiffSummaryMarkdown,
+  type TocPrDiffSkipReason,
 } from '../core/pr-diff.ts'
 import type { TocSite, TocTreeDocument } from '../core/types.ts'
 import { formatTocDiagnostic } from '../core/types.ts'
@@ -105,30 +106,46 @@ export async function runTocPrDiff(
 
   const resolvedTocRoot = resolve(repoRoot, options.tocRoot)
   const sites: TocSite[] = options.site === 'all' ? ['en', 'zh-CN'] : [options.site]
-  const pairs: Array<{ site: TocSite; baseTree?: TocTreeDocument; headTree?: TocTreeDocument }> = []
+  const pairs: Array<{
+    site: TocSite
+    baseTree?: TocTreeDocument
+    headTree?: TocTreeDocument
+    skipReason?: TocPrDiffSkipReason
+    skipDetail?: string
+  }> = []
 
   for (const targetSite of sites) {
-    const baseResult = readTocSiteFromGitRef({
-      repositoryRoot: repoRoot,
-      baseCommitSha,
-      site: targetSite,
-      tocRootPosix,
-    })
+    let baseResult
+    try {
+      baseResult = readTocSiteFromGitRef({
+        repositoryRoot: repoRoot,
+        baseCommitSha,
+        site: targetSite,
+        tocRootPosix,
+      })
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error)
+      writeError(`[toc pr-diff] Skipping base ${targetSite}: ${detail}\n`)
+      pairs.push({ site: targetSite, skipReason: 'invalid-base', skipDetail: detail })
+      continue
+    }
+
     if (!baseResult.exists) {
-      pairs.push({ site: targetSite })
+      pairs.push({ site: targetSite, skipReason: 'missing-base' })
       continue
     }
     if (baseResult.errors.length > 0 || !baseResult.tree) {
       for (const diag of baseResult.errors) {
         writeError(`[toc pr-diff] Skipping base ${targetSite}: ${formatTocDiagnostic(diag)}\n`)
       }
-      pairs.push({ site: targetSite })
+      const detail = baseResult.errors[0]?.message ?? 'base TOC parse failed'
+      pairs.push({ site: targetSite, skipReason: 'invalid-base', skipDetail: detail })
       continue
     }
 
     const headIndexPath = join(resolvedTocRoot, targetSite, 'guides', 'index.yaml')
     if (!existsSync(headIndexPath)) {
-      pairs.push({ site: targetSite, baseTree: baseResult.tree })
+      pairs.push({ site: targetSite, baseTree: baseResult.tree, skipReason: 'missing-head' })
       continue
     }
 
@@ -136,17 +153,17 @@ export async function runTocPrDiff(
     try {
       headResult = await readTocSite(resolvedTocRoot, targetSite, { allowFlatFallback: false })
     } catch (error) {
-      writeError(
-        `[toc pr-diff] Skipping head ${targetSite}: ${error instanceof Error ? error.message : String(error)}\n`,
-      )
-      pairs.push({ site: targetSite, baseTree: baseResult.tree })
+      const detail = error instanceof Error ? error.message : String(error)
+      writeError(`[toc pr-diff] Skipping head ${targetSite}: ${detail}\n`)
+      pairs.push({ site: targetSite, baseTree: baseResult.tree, skipReason: 'invalid-head', skipDetail: detail })
       continue
     }
     if (headResult.errors.length > 0 || !headResult.tree) {
       for (const diag of headResult.errors) {
         writeError(`[toc pr-diff] Skipping head ${targetSite}: ${formatTocDiagnostic(diag)}\n`)
       }
-      pairs.push({ site: targetSite, baseTree: baseResult.tree })
+      const detail = headResult.errors[0]?.message ?? 'head TOC parse failed'
+      pairs.push({ site: targetSite, baseTree: baseResult.tree, skipReason: 'invalid-head', skipDetail: detail })
       continue
     }
 
@@ -154,7 +171,7 @@ export async function runTocPrDiff(
   }
 
   const report = diffTocSites(pairs, { baseRef: baseCommitSha })
-  const tocRootPrefix = tocRootPosix || 'toc'
+  const tocRootPrefix = tocRootPosix
 
   if (options.emitGitHubAnnotations) {
     for (const annotation of formatPrDiffAnnotations(report.findings, { tocRootPrefix })) {
@@ -171,7 +188,10 @@ export async function runTocPrDiff(
   if (options.json) {
     write(`${JSON.stringify(report, null, 2)}\n`)
   } else {
-    const skipped = report.skippedSites.length > 0 ? report.skippedSites.join(',') : 'none'
+    const skipped =
+      report.skippedSites.length > 0
+        ? report.skippedSites.map(entry => `${entry.site}(${entry.reason})`).join(',')
+        : 'none'
     write(
       `[toc pr-diff] base=${baseCommitSha.slice(0, 12)} new_current=${report.newCurrentCount} promoted=${report.promotedToCurrentCount} skipped=${skipped}\n`,
     )

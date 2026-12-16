@@ -5,8 +5,11 @@ import {
   diffTocSites,
   escapeWorkflowCommandMessage,
   escapeWorkflowCommandProperty,
+  formatMarkdownInlineCode,
   formatPrDiffAnnotations,
   formatPrDiffSummaryMarkdown,
+  type TocPrDiffFinding,
+  type TocPrDiffReport,
 } from './pr-diff.ts'
 import { parseTocIndexYaml, parseTocSectionYaml } from './schema.ts'
 import type { TocSectionDocument, TocSite, TocTreeDocument } from './types.ts'
@@ -47,7 +50,7 @@ function buildTree(
 }
 
 describe('toc pr-diff production accidental-publish guardrail', () => {
-  it('flags brand-new current pages, releasesSidebar pages, and section/group index pages with exact line numbers', () => {
+  it('flags brand-new current pages, explicit current overrides inside next groups, releasesSidebar pages, and section/group index pages with exact line numbers', () => {
     const baseTree = buildTree(
       'en',
       `sections:
@@ -88,6 +91,7 @@ extra_sidebars:
     index: next-group-index
     pages:
       - nested-next-page
+      - { page: explicit-current-override, channel: current }
 `,
       },
       {
@@ -141,6 +145,15 @@ extra_sidebars:
         pageId: 'nested-prod-page',
         file: 'get-started.yaml',
         line: 8,
+        effectiveChannel: 'current',
+        classification: 'NEW_CURRENT_PAGE',
+        isIndex: false,
+      },
+      {
+        site: 'en',
+        pageId: 'explicit-current-override',
+        file: 'get-started.yaml',
+        line: 14,
         effectiveChannel: 'current',
         classification: 'NEW_CURRENT_PAGE',
         isIndex: false,
@@ -298,7 +311,7 @@ extra_sidebars:
     ])
   })
 
-  it('aggregates multiple sites via diffTocSites and tracks skipped sites cleanly', () => {
+  it('aggregates multiple sites via diffTocSites with typed skip reasons and never reports false clean when all sites are skipped', () => {
     const enBase = buildTree('en', 'sections:\n  - { group: Get Started, file: get-started.yaml }\n', {
       'get-started.yaml': 'pages:\n  - quick-start\n  - { page: promoted-doc, channel: next }\n',
     })
@@ -312,14 +325,14 @@ extra_sidebars:
     const report = diffTocSites(
       [
         { site: 'en', baseTree: enBase, headTree: enHead },
-        { site: 'zh-CN', baseTree: undefined, headTree: zhHead },
+        { site: 'zh-CN', baseTree: undefined, headTree: zhHead, skipReason: 'missing-base' },
       ],
       { baseRef: '0123456789abcdef0123456789abcdef01234567' },
     )
 
     expect(report.newCurrentCount).toBe(1)
     expect(report.promotedToCurrentCount).toBe(1)
-    expect(report.skippedSites).toEqual(['zh-CN'])
+    expect(report.skippedSites).toEqual([{ site: 'zh-CN', reason: 'missing-base' }])
     expect(report.sites).toHaveLength(1)
 
     // Annotations emit ONLY for NEW_CURRENT_PAGE (not PROMOTED_TO_CURRENT)
@@ -336,19 +349,73 @@ extra_sidebars:
     expect(md).toContain('`toc/en/guides/get-started.yaml:4`')
     expect(md).toContain('#### Promoted to Production (1)')
     expect(md).toContain('`promoted-doc`')
-    expect(md).toContain('Skipped sites without a base TOC: `zh-CN`.')
+    expect(md).toContain('Skipped sites:')
+    expect(md).toContain('- `zh-CN`: no base TOC at base commit')
+
+    // When ALL sites are skipped (e.g., invalid-head / invalid-base), never claim clean 0 findings
+    const allSkipped = diffTocSites(
+      [
+        { site: 'en', skipReason: 'invalid-head', skipDetail: 'index.yaml syntax error' },
+        { site: 'zh-CN', skipReason: 'invalid-base', skipDetail: 'git show failed' },
+      ],
+      { baseRef: '0123456789abcdef0123456789abcdef01234567' },
+    )
+    const allSkippedMd = formatPrDiffSummaryMarkdown(allSkipped)
+    expect(allSkippedMd).toContain('Unable to compare any TOC sites against base (`0123456789ab`).')
+    expect(allSkippedMd).not.toContain('No new production (`current`) pages detected')
+    expect(allSkippedMd).toContain('- `en`: head TOC could not be loaded or parsed (`index.yaml syntax error`)')
+    expect(allSkippedMd).toContain('- `zh-CN`: base TOC could not be loaded or parsed (`git show failed`)')
   })
 
-  it('escapes GitHub workflow-command special characters and renders concise zero-findings Markdown', () => {
+  it('escapes workflow commands, CommonMark inline-code backticks/pipes/newlines, and guards invalid finding line numbers', () => {
     expect(escapeWorkflowCommandProperty('100%:a,b\r\nc')).toBe('100%25%3Aa%2Cb%0D%0Ac')
     expect(escapeWorkflowCommandMessage('50% done\r\nnext line: ok, yes')).toBe(
       '50%25 done%0D%0Anext line: ok, yes',
     )
 
-    const emptyReport = diffTocSites([], { baseRef: 'abcdef0123456789abcdef0123456789abcdef01' })
-    const emptyMd = formatPrDiffSummaryMarkdown(emptyReport)
-    expect(emptyMd).toContain('No new production (`current`) pages detected compared to base (`abcdef012345`).')
-    expect(emptyMd).not.toContain('#### New Production Pages')
-    expect(emptyMd).not.toContain('#### Promoted to Production')
+    // CommonMark inline-code fence sizing and space padding
+    expect(formatMarkdownInlineCode('plain')).toBe('`plain`')
+    expect(formatMarkdownInlineCode('a`b')).toBe('``a`b``')
+    expect(formatMarkdownInlineCode('`lead``mid`', { escapePipes: true })).toBe('``` `lead``mid` ```')
+    expect(formatMarkdownInlineCode('col1|col2\nnext', { escapePipes: true })).toBe('`col1\\|col2 next`')
+
+    // Synthetic malformed finding with pipes, backticks, newlines, and invalid line number
+    const syntheticFinding: TocPrDiffFinding = {
+      site: 'en',
+      pageId: 'bad`page|id\nline2',
+      file: 'weird``file|name.yaml',
+      line: 0,
+      effectiveChannel: 'current',
+      classification: 'NEW_CURRENT_PAGE',
+      isIndex: false,
+    }
+    const syntheticReport: TocPrDiffReport = {
+      baseRef: '`ref``1234567890',
+      sites: [{ site: 'en', findings: [syntheticFinding], newCurrentCount: 1, promotedToCurrentCount: 0 }],
+      skippedSites: [],
+      findings: [syntheticFinding],
+      newCurrentCount: 1,
+      promotedToCurrentCount: 0,
+    }
+    const annotations = formatPrDiffAnnotations([syntheticFinding])
+    expect(annotations[0]).toContain(',line=1,')
+    expect(annotations[0]).toContain('bad`page|id%0Aline2')
+
+    const md = formatPrDiffSummaryMarkdown(syntheticReport)
+    expect(md).toContain('``bad`page\\|id line2``')
+    expect(md).toContain('```toc/en/guides/weird``file\\|name.yaml:1```')
+
+    // Base ref containing backticks in clean report is also CommonMark-safe
+    const cleanWithTrickyRef: TocPrDiffReport = {
+      baseRef: '`abc``def`',
+      sites: [{ site: 'en', findings: [], newCurrentCount: 0, promotedToCurrentCount: 0 }],
+      skippedSites: [],
+      findings: [],
+      newCurrentCount: 0,
+      promotedToCurrentCount: 0,
+    }
+    const cleanMd = formatPrDiffSummaryMarkdown(cleanWithTrickyRef)
+    expect(cleanMd).toContain('No new production (`current`) pages detected compared to base (``` `abc``def` ```).')
+    expect(cleanMd).not.toContain('#### New Production Pages')
   })
 })

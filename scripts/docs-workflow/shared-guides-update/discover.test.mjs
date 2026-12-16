@@ -772,17 +772,26 @@ test('parseMasterTocPages parses real repository toc/en/guides/*.yaml files with
     assert.deepEqual(parsedShort.get('release-notes-2612'), { channel: 'current', hidden: false })
   }
 
-  // Invalid extra_sidebars.releasesSidebar shorthand values are rejected
-  for (const invalidRhs of ['""', 'index.yaml', '../escape.yaml', 'sub/releases.yaml', 'releases.txt', '123', '[releases.yaml]']) {
+  // Invalid extra_sidebars.releasesSidebar shorthand values (including missing space after ':') are rejected
+  for (const invalidLine of [
+    '  releasesSidebar: ""',
+    '  releasesSidebar: index.yaml',
+    '  releasesSidebar: ../escape.yaml',
+    '  releasesSidebar: sub/releases.yaml',
+    '  releasesSidebar: releases.txt',
+    '  releasesSidebar: 123',
+    '  releasesSidebar: [releases.yaml]',
+    '  releasesSidebar:releases.yaml',
+  ]) {
     assert.throws(
       () =>
         parseMasterTocPages(new Map([
-          ['index.yaml', `sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  releasesSidebar: ${invalidRhs}\n`],
+          ['index.yaml', `sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n${invalidLine}\n`],
           ['get-started.yaml', 'pages:\n  - quick-start\n'],
           ['releases.yaml', 'pages:\n  - release-notes-2612\n'],
         ])),
       /INVALID_MASTER_TOC_YAML/,
-      `expected INVALID_MASTER_TOC_YAML for releasesSidebar: ${invalidRhs}`,
+      `expected INVALID_MASTER_TOC_YAML for ${invalidLine.trim()}`,
     )
   }
 })

@@ -160,7 +160,7 @@ jobs:
                 fi
               fi
             fi
-            if [[ -n "${COMPARISON_BASE:-}" && ("$has_en" == true || "$has_zh" == true) ]]; then
+            if [[ -z "$unexpected_toc_entries" && -n "${COMPARISON_BASE:-}" && ("$has_en" == true || "$has_zh" == true) ]]; then
               if [[ "$has_en" == true && "$has_zh" == true ]]; then
                 pr_diff_site=all
               elif [[ "$has_en" == true ]]; then
@@ -168,12 +168,17 @@ jobs:
               else
                 pr_diff_site=zh-CN
               fi
+              pr_diff_status=0
               pnpm docs-tooling toc pr-diff \
                 --site "$pr_diff_site" \
                 --base-ref "$COMPARISON_BASE" \
                 --toc-root toc \
                 --emit-github-annotations \
-                --summary-file "$GITHUB_STEP_SUMMARY" || true
+                --summary-file "$GITHUB_STEP_SUMMARY" || pr_diff_status=$?
+              if [[ "$pr_diff_status" -ne 0 ]]; then
+                echo "::warning title=TOC Production Publish Check unavailable::toc pr-diff exited with status ${pr_diff_status}; inspect the job logs."
+                printf '### TOC Production Publish Check\n\n> Warning: `toc pr-diff` exited with status `%s`; inspect the job logs.\n\n' "$pr_diff_status" >> "$GITHUB_STEP_SUMMARY"
+              fi
             fi
           fi
           cat "$RUNNER_TEMP/toc-validation.log"

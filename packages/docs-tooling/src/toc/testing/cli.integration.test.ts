@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadSidebarJsFile, parseSidebarJsModuleText, readDevSidebarBundle } from '../adapters/dev-sidebar-reader.ts'
+import { normalizeTocRootPosix, readTocSiteFromGitRef, resolveGitCommitRef } from '../adapters/git-reader.ts'
 import { parseTocBuildArgs, runTocBuild } from '../commands/build.ts'
 import { parseTocExportFeishuArgs, runTocExportFeishu } from '../commands/export-feishu.ts'
 import { parseTocPrDiffArgs, runTocPrDiff } from '../commands/pr-diff.ts'
@@ -290,7 +291,21 @@ describe('toc CLI commands and detect-changes integration', () => {
     git('config', 'user.email', 'test@example.invalid')
     git('config', 'user.name', 'Test')
 
-    // Base commit: only EN TOC exists (no zh-CN TOC yet)
+    // Bootstrap commit before toc/ existed -> readTocSiteFromGitRef returns exists: false
+    writeFileSync(join(repo, 'README.md'), 'init\n')
+    git('add', 'README.md')
+    git('commit', '-q', '-m', 'bootstrap without toc')
+    const bootstrapSha = git('rev-parse', 'HEAD')
+    expect(
+      readTocSiteFromGitRef({
+        repositoryRoot: repo,
+        baseCommitSha: bootstrapSha,
+        site: 'en',
+        tocRootPosix: 'toc',
+      }),
+    ).toEqual({ exists: false, errors: [] })
+
+    // Base commit: only EN TOC exists (no zh-CN TOC yet) plus a symlink inside toc/en/guides/
     mkdirSync(join(repo, 'toc/en/guides'), { recursive: true })
     writeFileSync(
       join(repo, 'toc/en/guides/index.yaml'),
@@ -301,9 +316,24 @@ describe('toc CLI commands and detect-changes integration', () => {
       'pages:\n  - quick-start\n  - { page: promoted-page, channel: next }\n',
     )
     writeFileSync(join(repo, 'toc/en/guides/releases.yaml'), 'pages:\n  - release-2611\n')
+    symlinkSync('get-started.yaml', join(repo, 'toc/en/guides/ignored-link.yaml'))
     git('add', '.')
-    git('commit', '-q', '-m', 'base en toc')
+    git('commit', '-q', '-m', 'base en toc with symlink')
     const baseSha = git('rev-parse', 'HEAD')
+
+    // Verify git-reader skips 120000 symlink blobs cleanly and loads regular YAML blobs
+    const baseRead = readTocSiteFromGitRef({
+      repositoryRoot: repo,
+      baseCommitSha: baseSha,
+      site: 'en',
+      tocRootPosix: 'toc',
+    })
+    expect(baseRead.exists).toBe(true)
+    expect(baseRead.errors).toEqual([])
+    expect(baseRead.tree?.allYamlFiles).toEqual(['get-started.yaml', 'index.yaml', 'releases.yaml'])
+
+    // Remove the symlink from head working tree so fs-reader stays symlink-free
+    rmSync(join(repo, 'toc/en/guides/ignored-link.yaml'))
 
     // Head working tree: add brand-new current page, promote next page, add next-group page, add release page, and add brand-new zh-CN site
     writeFileSync(
@@ -363,7 +393,7 @@ describe('toc CLI commands and detect-changes integration', () => {
     )
     expect(stdout).not.toContain('promoted-page')
     expect(stdout).not.toContain('safe-next-page')
-    expect(stdout).toContain('new_current=2 promoted=1 skipped=zh-CN')
+    expect(stdout).toContain('new_current=2 promoted=1 skipped=zh-CN(missing-base)')
 
     const summaryMd = readFileSync(summaryPath, 'utf8')
     expect(summaryMd).toContain('#### New Production Pages (2)')
@@ -371,9 +401,9 @@ describe('toc CLI commands and detect-changes integration', () => {
     expect(summaryMd).toContain('`release-2612`')
     expect(summaryMd).toContain('#### Promoted to Production (1)')
     expect(summaryMd).toContain('`promoted-page`')
-    expect(summaryMd).toContain('Skipped sites without a base TOC: `zh-CN`.')
+    expect(summaryMd).toContain('- `zh-CN`: no base TOC at base commit')
 
-    // JSON mode returns structured report
+    // JSON mode returns structured report with typed skippedSites
     let jsonOut = ''
     const jsonCode = await runTocPrDiff(
       parseTocPrDiffArgs(['--site', 'all', '--base-ref', baseSha, '--toc-root', 'toc', '--repository-root', repo, '--json']),
@@ -386,8 +416,88 @@ describe('toc CLI commands and detect-changes integration', () => {
       baseRef: baseSha,
       newCurrentCount: 2,
       promotedToCurrentCount: 1,
-      skippedSites: ['zh-CN'],
+      skippedSites: [{ site: 'zh-CN', reason: 'missing-base' }],
     })
+
+    // Invalid head YAML records invalid-head skip reason and summary does NOT claim clean 0 findings
+    writeFileSync(join(repo, 'toc/en/guides/index.yaml'), 'not_valid: [unclosed\n')
+    const invalidHeadSummary = join(repo, 'invalid-head-summary.md')
+    let invalidHeadOut = ''
+    let invalidHeadErr = ''
+    const invalidHeadCode = await runTocPrDiff(
+      parseTocPrDiffArgs([
+        '--site',
+        'en',
+        '--base-ref',
+        baseSha,
+        '--toc-root',
+        'toc',
+        '--repository-root',
+        repo,
+        '--summary-file',
+        invalidHeadSummary,
+        '--json',
+      ]),
+      text => {
+        invalidHeadOut += text
+      },
+      text => {
+        invalidHeadErr += text
+      },
+    )
+    expect(invalidHeadCode).toBe(0)
+    expect(invalidHeadErr).toContain('[toc pr-diff] Skipping head en:')
+    expect(JSON.parse(invalidHeadOut)).toMatchObject({
+      sites: [],
+      skippedSites: [{ site: 'en', reason: 'invalid-head' }],
+    })
+    const invalidHeadMd = readFileSync(invalidHeadSummary, 'utf8')
+    expect(invalidHeadMd).toContain('Unable to compare any TOC sites against base')
+    expect(invalidHeadMd).not.toContain('No new production (`current`) pages detected')
+    expect(invalidHeadMd).toContain('head TOC could not be loaded or parsed')
+
+    // When --toc-root is '.' (tocRootPosix === ''), annotations emit en/guides/... without a false toc/ prefix
+    const dotRepo = makeTempDir('toc-pr-diff-dot-root-')
+    const dotGit = (...args: string[]) => execFileSync('git', args, { cwd: dotRepo, encoding: 'utf8' }).trim()
+    dotGit('init', '-q')
+    dotGit('config', 'user.email', 'test@example.invalid')
+    dotGit('config', 'user.name', 'Test')
+    mkdirSync(join(dotRepo, 'en/guides'), { recursive: true })
+    writeFileSync(join(dotRepo, 'en/guides/index.yaml'), 'sections:\n  - { group: Start, file: start.yaml }\n')
+    writeFileSync(join(dotRepo, 'en/guides/start.yaml'), 'pages:\n  - intro\n')
+    dotGit('add', '.')
+    dotGit('commit', '-q', '-m', 'dot root base')
+    const dotBaseSha = dotGit('rev-parse', 'HEAD')
+    writeFileSync(join(dotRepo, 'en/guides/start.yaml'), 'pages:\n  - intro\n  - added-page\n')
+    let dotOut = ''
+    const dotCode = await runTocPrDiff(
+      parseTocPrDiffArgs([
+        '--site',
+        'en',
+        '--base-ref',
+        dotBaseSha,
+        '--toc-root',
+        '.',
+        '--repository-root',
+        dotRepo,
+        '--emit-github-annotations',
+      ]),
+      text => {
+        dotOut += text
+      },
+    )
+    expect(dotCode).toBe(0)
+    expect(dotOut).toContain('::warning file=en/guides/start.yaml,line=3,')
+    expect(dotOut).not.toContain('file=toc/en/guides/start.yaml')
+
+    // git-reader helper validation: resolveGitCommitRef & normalizeTocRootPosix
+    expect(normalizeTocRootPosix(repo, '.')).toBe('')
+    expect(normalizeTocRootPosix(repo, 'toc/')).toBe('toc')
+    expect(() => normalizeTocRootPosix(repo, '../outside')).toThrow(/must resolve inside repository root/)
+    expect(() => resolveGitCommitRef(repo, '--all')).toThrow(/Invalid --base-ref/)
+    expect(() => resolveGitCommitRef(repo, '-foo')).toThrow(/Invalid --base-ref/)
+    expect(() => resolveGitCommitRef(repo, 'bad ref with space')).toThrow(/Invalid --base-ref/)
+    expect(() => resolveGitCommitRef(repo, 'nonexistent-ref-999')).toThrow(/Unable to resolve --base-ref/)
 
     // Malformed CLI invocations and bad git refs fail with exit code 2 / parse error
     expect(() => parseTocPrDiffArgs(['--site', 'all'])).toThrow(/Missing required option --base-ref/)
