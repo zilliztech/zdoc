@@ -1,5 +1,8 @@
-import { validateChannelTags } from '../../localized-docs/core/assemble.ts'
+import { detectImportableComponents, validateChannelTags } from '../../localized-docs/core/assemble.ts'
+import { matchEsmImportAt } from '../../localized-docs/core/strip-en.ts'
+import { maskCodeAndComments } from '../../localized-docs/core/ui-tags.ts'
 import { cloudAnchor, headingText } from '../../shared-docs/core/links/anchors.ts'
+import { componentImports } from '../../shared-docs/core/site/components.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { customEditUrlForPage } from './compile.ts'
 import { rewriteFeishuLinks, type FeishuLinkIndex } from './feishu-link-rewriter.ts'
@@ -12,6 +15,7 @@ import type { Channel, CloudManual } from './types.ts'
 export type EquivalenceAxis =
   | 'manual-coverage'
   | 'front-matter'
+  | 'component-imports'
   | 'body-prose'
   | 'code-blocks'
   | 'table-structure'
@@ -92,6 +96,88 @@ interface ParsedMdxParts {
   frontMatter: Record<string, unknown>
   bodyWithoutImports: string
   importedComponents: string[]
+  importedBindings: Record<string, string>
+}
+
+const DOCUSAURUS_IMPORT_SPECIFIER_RE = /^@(?:theme|site|docusaurus)\//
+
+function isOnlyWhitespaceOrComments(text: string): boolean {
+  let i = 0
+  while (i < text.length) {
+    const ch = text[i]
+    if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') {
+      i += 1
+      continue
+    }
+    if (ch === '/' && text[i + 1] === '/') {
+      return true
+    }
+    if (ch === '/' && text[i + 1] === '*') {
+      const end = text.indexOf('*/', i + 2)
+      if (end < 0) return false
+      i = end + 2
+      continue
+    }
+    return false
+  }
+  return true
+}
+
+function stripJsCommentsFromImport(statement: string): string {
+  let out = ''
+  let inString: "'" | '"' | null = null
+  let inBlockComment = false
+  for (let i = 0; i < statement.length; i += 1) {
+    const ch = statement[i]
+    if (inBlockComment) {
+      if (ch === '*' && statement[i + 1] === '/') {
+        inBlockComment = false
+        out += ' '
+        i += 1
+      }
+      continue
+    }
+    if (inString !== null) {
+      out += ch
+      if (ch === '\\' && i + 1 < statement.length) {
+        out += statement[i + 1]
+        i += 1
+      } else if (ch === inString) {
+        inString = null
+      }
+      continue
+    }
+    if (ch === '/' && statement[i + 1] === '/') {
+      while (i < statement.length && statement[i] !== '\n') i += 1
+      out += ' '
+      continue
+    }
+    if (ch === '/' && statement[i + 1] === '*') {
+      inBlockComment = true
+      out += ' '
+      i += 1
+      continue
+    }
+    if (ch === "'" || ch === '"') {
+      inString = ch
+      out += ch
+      continue
+    }
+    out += ch
+  }
+  return out
+}
+
+/**
+ * Extract the default-imported identifier from an already-validated ESM import statement
+ * (`import Foo from '...'`, `import Foo, { ... } from '...'`, `import Foo, * as Bar from '...'`),
+ * rejecting type-only imports (`import type Foo`), named-only (`import { Foo }`),
+ * namespace-only (`import * as Foo`), and side-effect (`import '...'`) forms.
+ */
+function extractDefaultImportBinding(statement: string): string | null {
+  const normalized = stripJsCommentsFromImport(statement).replace(/\s+/g, ' ').trim()
+  const match = /^import\s+([A-Za-z_$][\w$]*)\s*(?:from\s*['"]|,)/.exec(normalized)
+  return match ? match[1] : null
 }
 
 function splitFrontMatterAndBody(rawMdx: string): ParsedMdxParts {
@@ -115,43 +201,63 @@ function splitFrontMatterAndBody(rawMdx: string): ParsedMdxParts {
     }
   }
 
-  const importedComponents: string[] = []
-  let cursor = bodyStart
-  while (cursor < lines.length) {
-    const line = lines[cursor]
-    if (!line.trim()) {
-      cursor += 1
-      continue
-    }
-    const importMatch = /^import\s+(.+?)\s+from\s+['"](@(?:theme|site|docusaurus)\/[^'"]+)['"]\s*;?\s*$/.exec(line.trim())
-    if (importMatch) {
-      importedComponents.push(importMatch[2])
-      cursor += 1
-      continue
-    }
-    break
-  }
+  const rawBodyLines = lines.slice(bodyStart)
+  const maskedBodyLines = maskCodeAndComments(rawBodyLines.join('\n'), {
+    preserveEmptyOrCommentBraces: true,
+  }).split('\n')
 
-  // Also strip mid-body auto-injected DocCardList import if present
+  const importedComponents: string[] = []
+  const importedBindings: Record<string, string> = {}
   const bodyLines: string[] = []
-  let inFence = false
-  for (let i = cursor; i < lines.length; i += 1) {
-    const line = lines[i]
-    if (/^\s*(?:`{3,}|~{3,})/.test(line)) inFence = !inFence
-    if (!inFence) {
-      const midImport = /^import\s+(.+?)\s+from\s+['"](@(?:theme|site|docusaurus)\/[^'"]+)['"]\s*;?\s*$/.exec(line.trim())
-      if (midImport) {
-        importedComponents.push(midImport[2])
-        continue
+  let seenBodyContent = false
+
+  for (let i = 0; i < rawBodyLines.length; i += 1) {
+    const rawLine = rawBodyLines[i]
+    const maskedLine = maskedBodyLines[i] ?? ''
+
+    if (!seenBodyContent && !rawLine.trim()) {
+      continue
+    }
+
+    const firstNonWs = maskedLine.search(/\S/)
+    const isTopLevelCandidate =
+      firstNonWs >= 0 &&
+      !/^(?: {0,3}\t| {4})/.test(rawLine) &&
+      !/^(?: {0,3}\t| {4})/.test(maskedLine) &&
+      rawLine.slice(0, firstNonWs).trim() === ''
+
+    if (isTopLevelCandidate) {
+      const importMatch = matchEsmImportAt(maskedBodyLines, i, {
+        specifierPattern: DOCUSAURUS_IMPORT_SPECIFIER_RE,
+        stopAtSemicolon: true,
+      })
+      if (importMatch) {
+        const endRawLine = rawBodyLines[importMatch.endIndex] ?? ''
+        const endMaskedLine = maskedBodyLines[importMatch.endIndex] ?? ''
+        const restOnEndLine = endRawLine.slice(importMatch.endColumn)
+        if (isOnlyWhitespaceOrComments(restOnEndLine)) {
+          const statementLines = maskedBodyLines.slice(i, importMatch.endIndex + 1)
+          statementLines[statementLines.length - 1] = endMaskedLine.slice(0, importMatch.endColumn)
+          const defaultBinding = extractDefaultImportBinding(statementLines.join('\n'))
+          importedComponents.push(importMatch.specifier)
+          if (defaultBinding !== null) {
+            importedBindings[defaultBinding] = importMatch.specifier
+          }
+          i = importMatch.endIndex
+          continue
+        }
       }
     }
-    bodyLines.push(line)
+
+    seenBodyContent = true
+    bodyLines.push(rawLine)
   }
 
   return {
     frontMatter,
     bodyWithoutImports: bodyLines.join('\n'),
     importedComponents: [...new Set(importedComponents)].sort(),
+    importedBindings,
   }
 }
 
@@ -778,6 +884,25 @@ export function compareMigrationEquivalence(input: {
         axis: 'front-matter',
         manual: item.manual,
         message: `Front matter displayed_sidebar mismatch: dev=${JSON.stringify(devDisplayedSidebar)} vs cloud=${JSON.stringify(cloudDisplayedSidebar)}`,
+      })
+    }
+
+    // Axis 1B: Required JSX component imports completeness in compiled cloud MDX
+    const requiredComponents = detectImportableComponents(cloudParts.bodyWithoutImports)
+    const missingComponents = requiredComponents.filter(
+      component => cloudParts.importedBindings[component] !== componentImports[component],
+    )
+    if (missingComponents.length > 0) {
+      failures.push({
+        axis: 'component-imports',
+        manual: item.manual,
+        channel: 'both',
+        message: `Missing required component import(s) in compiled MDX: ${missingComponents.map(c => `${c} (${componentImports[c]})`).join(', ')}`,
+        detail: {
+          missingComponents,
+          requiredSpecifiers: requiredComponents.map(c => componentImports[c]),
+          importedSpecifiers: cloudParts.importedComponents,
+        },
       })
     }
 
