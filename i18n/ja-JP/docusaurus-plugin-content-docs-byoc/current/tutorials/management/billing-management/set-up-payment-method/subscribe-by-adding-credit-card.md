@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-by-adding-credit-card
 sidebar_label: "クレジットカード"
-sidebar_position: 2
+sidebar_position: 36
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-by-adding-credit-card/source.md"
 
 ---

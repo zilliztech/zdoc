@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-cluster
 sidebar_label: "クラスターを作成"
-sidebar_position: 1
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---
@@ -86,7 +86,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
     - **クラスター Settings**:
 
-        - **Cluster Type**: クラスターのパフォーマンス要件に合ったクラスタータイプを選択します。詳細については、[適切な CU の選択](./cu-types-explained) を参照してください。
+        - **クラスター Type**: Select a クラスター type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right CU](./cu-types-explained).
 
         - **Query CU**: クラスターのクエリ CU 数を選択します。
 
@@ -126,7 +126,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
+Your request should resemble the following example, where  `{API_KEY}` is your API key used for authentication. For further details, see [Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2).
 
 ```json
 export BASE_URL="https://api.cloud.zilliz.com"

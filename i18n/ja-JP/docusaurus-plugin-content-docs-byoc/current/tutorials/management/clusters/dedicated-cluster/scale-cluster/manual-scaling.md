@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manual-scaling
 sidebar_label: "手動スケーリング"
-sidebar_position: 2
+sidebar_position: 55
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manual-scaling/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-view-invoice
 sidebar_label: "請求書を理解する"
-sidebar_position: 6
+sidebar_position: 119
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-invoice/source.md"
 
 ---
@@ -112,3 +112,4 @@ Zilliz Cloud では、請求書のステータスは支払いプロセスのさ�
     **考えられる原因：** 請求書にアクセスできるのは、**Organization Owner** または **Billing Admin** のみです。
 
     **解決策：** 必要な権限があることを確認してください。請求書にアクセスできない場合は、Organization Owner または Billing Admin に問い合わせてください。
+

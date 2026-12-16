@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-plan-cluster-scaling
 sidebar_label: "クラスタースケーリングを計画する"
-sidebar_position: 1
+sidebar_position: 25
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---
@@ -140,3 +140,4 @@ Zilliz Cloud は、Query CU とレプリカのどちらをスケーリングす�
 | ジョブステータス | スケーリングジョブが正常に完了しています。 |
 | クラスターステータス | クラスターが **Modifying** から **Running** に戻っています。 |
 | 請求または使用量データ | ジョブの完了後、請求が新しい構成に切り替わっています。 |
+
