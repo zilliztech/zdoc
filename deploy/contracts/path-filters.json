@@ -61,6 +61,7 @@
       "include": [
         "content/en/reference/**",
         "generated/en/manifests/reference.json",
+        "generated/en/sidebars/cloud-sdk.sidebar.js",
         "generated/en/sidebars/python.sidebar.js",
         "generated/en/sidebars/java.sidebar.js",
         "generated/en/sidebars/node.sidebar.js",
@@ -110,6 +111,7 @@
         "content/en/reference/**",
         "content/en/guides/tutorials/tools/**",
         "generated/en/sidebars/guides.sidebar.js",
+        "generated/en/sidebars/cloud-sdk.sidebar.js",
         "generated/en/sidebars/python.sidebar.js",
         "generated/en/sidebars/java.sidebar.js",
         "generated/en/sidebars/node.sidebar.js",

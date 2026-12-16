@@ -937,7 +937,8 @@
         "pnpm vitest run packages/docs-tooling/src/manuals",
         "pnpm vitest run packages/docs-tooling/src/validation/referenceNavigation.test.ts",
         "node --test scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/group-paths.test.js scripts/docs-workflow/prepare-shared-upstream.test.js",
-        "pnpm vitest run packages/docs-tooling/src/workflows/groups.test.ts"
+        "pnpm vitest run packages/docs-tooling/src/workflows/groups.test.ts",
+        "pnpm check:reference-presentation"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -2440,6 +2441,7 @@
         "packages/docs-tooling/src/reference/cloud-sdk/**"
       ],
       "focusedTests": [
+        "pnpm check:reference-presentation",
         "pnpm test:cloud-sdk-publication-contract",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkFragments.test.js",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkGen.test.js",
