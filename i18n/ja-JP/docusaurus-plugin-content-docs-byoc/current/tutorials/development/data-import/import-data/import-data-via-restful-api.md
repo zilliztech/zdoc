@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-import-data-via-restful-api
 sidebar_label: "RESTful API"
-sidebar_position: 2
+sidebar_position: 65
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-restful-api/source.md"
 
 ---
@@ -134,3 +134,4 @@ curl --request POST \
 
 
 また、RESTful API を呼び出して、[get the progress of the current import job](/reference/restful/get-import-job-progress-v2) や [list all import jobs](/reference/restful/list-import-jobs-v2) を実行し、より詳細な情報を取得することもできます。別の方法として、Zilliz Cloud コンソールの [job center](/docs/byoc/job-center) に移動して、結果とジョブの詳細を確認することもできます。
+
