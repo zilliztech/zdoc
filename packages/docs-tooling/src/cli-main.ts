@@ -797,7 +797,24 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       });
       return true;
     }
-    process.stderr.write('Error: toc action must be validate, build, export-feishu, or shadow-compare\n');
+    if (argv[1] === 'pr-diff') {
+      let options: import('./toc/commands/pr-diff.ts').TocPrDiffOptions;
+      try {
+        const {parseTocPrDiffArgs} = await import('./toc/commands/pr-diff.ts');
+        options = parseTocPrDiffArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runTocPrDiff} = await import('./toc/commands/pr-diff.ts');
+      process.exitCode = await runTocPrDiff({
+        repositoryRoot,
+        ...options,
+      });
+      return true;
+    }
+    process.stderr.write('Error: toc action must be validate, build, export-feishu, shadow-compare, or pr-diff\n');
     process.exitCode = 2;
     return true;
   }

@@ -434,6 +434,7 @@ pages:
     const jaLabels = {
       'category:tutorials/get-started': 'はじめに',
       'Release notes': 'リリースノート',
+      'link:tutorials/get-started/release-notes': 'リリースノート',
     }
     const res = validateToc({ tree: enTree, inventory: inv, peerTree: zhTree, jaLabels })
     expect(res.ok).toBe(true)
@@ -441,6 +442,57 @@ pages:
     expect(res.warnings.filter(w => w.code === 'TOC_CROSS_LOCALE_DIFF')).toHaveLength(2)
     expect(res.warnings.filter(w => w.code === 'TOC_JA_LABEL_MISSING').map(w => w.key)).toEqual([
       'category:tutorials/get-started/new-untranslated',
+    ])
+  })
+
+  it('detects TOC_DUPLICATE_KEY for colliding derived or explicit category/link keys in the same target sidebar while allowing disjoint saas/paas links', () => {
+    // Disjoint saas vs paas links with the same derived/explicit key (e.g., integrate-with-gcp) are valid
+    const disjointTree = buildTree(
+      'en',
+      'sections:\n  - { group: Management, file: management.yaml, key: category:tutorials/management }\n',
+      {
+        'management.yaml': `
+pages:
+  - integrate-with-gcp
+  - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, targets: [saas] }
+  - { label: Integrate with Google Cloud Storage, link: integrate-with-gcp, targets: [paas] }
+`,
+      },
+    )
+    const disjointInv = makeInventory('en', [pageMeta('integrate-with-gcp')])
+    const disjointRes = validateToc({ tree: disjointTree, inventory: disjointInv })
+    expect(disjointRes.ok).toBe(true)
+    expect(disjointRes.errors).toEqual([])
+
+    // Colliding derived category keys AND colliding derived/explicit link keys within the same target sidebar fail validation
+    const collidingTree = buildTree(
+      'en',
+      'sections:\n  - { group: Management, file: management.yaml, key: category:tutorials/management }\n',
+      {
+        'management.yaml': `
+pages:
+  - group: Access Control
+    pages:
+      - page-a
+  - group: Access-Control
+    pages:
+      - page-b
+  - { label: Python, link: /reference/python }
+  - { label: Python, link: /reference/python-alt }
+  - { label: Custom A, link: /docs/a, key: link:custom/shared }
+  - { label: Custom B, link: /docs/b, key: link:custom/shared }
+`,
+      },
+    )
+    const collidingInv = makeInventory('en', [pageMeta('page-a'), pageMeta('page-b')])
+    const collidingRes = validateToc({ tree: collidingTree, inventory: collidingInv })
+    expect(collidingRes.ok).toBe(false)
+    const dupKeyErrors = collidingRes.errors.filter(e => e.code === 'TOC_DUPLICATE_KEY')
+    const dupKeys = new Set(dupKeyErrors.map(e => e.key))
+    expect([...dupKeys].sort()).toEqual([
+      'category:tutorials/management/access-control',
+      'link:custom/shared',
+      'link:tutorials/management/python',
     ])
   })
 })

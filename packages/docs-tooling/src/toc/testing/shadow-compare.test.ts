@@ -320,6 +320,7 @@ function buildEnFixture(): ShadowCompareInput {
     'category:tutorials/get-started': 'はじめに',
     'ref:tutorials/get-started/quick-start-overview': '概要',
     'Release notes': 'リリースノート',
+    'link:tutorials/get-started/release-notes': 'リリースノート',
   }
 
   return {

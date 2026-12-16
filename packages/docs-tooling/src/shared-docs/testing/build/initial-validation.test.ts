@@ -215,3 +215,23 @@ it('[git-toc] fabricates in-flight path relocations using head:toc/en/guides wit
   expect(readFileSync(join(f.out, 'content/en/byoc/manage/new-page.mdx'), 'utf8')).toContain('Byoc bytes.')
   expect(existsSync(join(f.out, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))).toBe(false)
 })
+
+it('[git-toc] reads extra_sidebars.releasesSidebar string shorthand when resolving mounted slugs', () => {
+  const f = fixture({to: 'manage/new-page'}, ['guides'])
+  put(
+    f.repository,
+    'toc/en/guides/index.yaml',
+    'sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  releasesSidebar: releases.yaml\n',
+  )
+  put(f.repository, 'toc/en/guides/get-started.yaml', 'pages:\n  - existing\n')
+  put(f.repository, 'toc/en/guides/releases.yaml', 'pages:\n  - new-page\n')
+  f.head = f.commit()
+  put(f.dev, 'content/en/guides/tutorials/new-page.md', '---\nslug: /new-page\ntitle: New\n---\nRelease bytes.')
+  unlinkSync(join(f.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'))
+  git(f.dev, 'add', '-A'); git(f.dev, 'commit', '-qm', 'dev without snapshot')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+
+  const result = prepareInitialValidation(f)
+  expect(result).toMatchObject({fixture: true, initialPages: [], relocatedPages: ['new-page']})
+  expect(readFileSync(join(f.out, 'content/en/guides/manage/new-page.md'), 'utf8')).toContain('Release bytes.')
+})
