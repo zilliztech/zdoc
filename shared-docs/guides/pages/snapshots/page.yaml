@@ -10,8 +10,8 @@ publish:
 # Content provenance:
 #   Cloud-only differences: the backup-link paragraph uses Zilliz Cloud wording
 #   (Create Backup), the Further readings section is replaced by DocCardList,
-#   the milvus-table bullet uses Zilliz Cloud wording, and a global-cluster
-#   availability bullet is appended to the limits list.
+#   and the milvus-table block is replaced with Zilliz Cloud wording plus a
+#   global-cluster availability bullet appended to the limits list.
 #   The page publishes to Guides (Zilliz.SaaS) only, matching the Base record.
 transforms:
   - operation: replace
@@ -23,8 +23,3 @@ transforms:
   - operation: replace
     target: {block: snapshots-milvus-table}
     content: {file: cloud-milvus-table.md}
-  - operation: add
-    position: after
-    target:
-      block: snapshots-milvus-table
-    content: {file: cloud-global-cluster-limit.md}

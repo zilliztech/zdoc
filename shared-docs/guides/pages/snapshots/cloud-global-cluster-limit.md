@@ -1,1 +1,0 @@
-- Snapshots are not yet available on global clusters compatible with Milvus v3.0.x (planned for January).
