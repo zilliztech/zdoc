@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
-  "dev_baseline_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
+  "master_commit": "1b3839cd3751a81767cb389cb9e362a757008dac",
+  "dev_baseline_commit": "c9302cf07fad3d68bd959b75afb58567dfac4a75",
   "cache_eligible": true,
   "pages": [
     {
@@ -3451,15 +3451,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/gcp-kms.md",
-          "sha256": "2759d256b56999629579fa6ad6ea1ac1404c9b70c5bdc535112ab6000117eefc"
+          "sha256": "075fffb78fdb45d23f474709d371217aff4d37dc35f024cd2a1d538cbc999c25"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cmek/gcp-kms.md",
-          "sha256": "2b5171d9ee318826c2d2e3d01ac1775b10b4cad898b5b649e024d8676914409e"
+          "sha256": "bb5ba58755650d90381968c64b5d4f0718d8d19699ca41e0a15ef74538cfb504"
         }
       ],
-      "inputs_sha256": "5a6debee8140e53fdd281ed4f05e1336c21fe973686743bf450959d43ce982df"
+      "inputs_sha256": "3781c90e861a441a7653b505cefbb4d5c920b7ec0b97b60d85d6aa676bd18c26"
     },
     {
       "page_url": "tutorials/management/cost-management/analyze-cost",

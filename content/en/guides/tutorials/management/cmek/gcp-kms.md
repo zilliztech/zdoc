@@ -44,7 +44,7 @@ Each project allows up to **20** keys, regardless of the KMS providers. To add a
 
 To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Network** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Google Cloud region, click **+ CMEK**, and follow the steps in the **Add CMEK (Google Cloud KMS)** dialog box to complete the process.
 
-Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the dedicated service account and the permissions to grant on the key, instead of clicking **Prepare Service Account** in the dialog box.
+Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the dedicated service account and the recommended roles to grant on the key, instead of clicking **Prepare Service Account** in the dialog box.
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -63,10 +63,9 @@ curl --request POST \
 #     "data": {
 #         "googleCloudServiceAccount": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com",
 #         "gcpProjectId": "zilliz-cmek-xxxxxx",
-#         "permission": [
-#             "cloudkms.cryptoKeyVersions.useToEncrypt",
-#             "cloudkms.cryptoKeyVersions.useToDecrypt",
-#             "cloudkms.cryptoKeys.get"
+#         "recommendedRoles": [
+#             "roles/cloudkms.cryptoKeyEncrypterDecrypter",
+#             "roles/cloudkms.cryptoKeyViewer"
 #         ]
 #     }
 # }

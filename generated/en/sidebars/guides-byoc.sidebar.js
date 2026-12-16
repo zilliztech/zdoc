@@ -13,7 +13,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Deploy BYOC on AWS",
-        "key": "category:tutorials/deployment/deploy-byoc-aws",
+        "key": "category:tutorials/deployment/deploy-byoc-on-aws",
         "link": {
           "type": "doc",
           "id": "tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws"
@@ -60,7 +60,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Deploy BYOC-I on AWS",
-        "key": "category:tutorials/deployment/deploy-byoc-i-aws",
+        "key": "category:tutorials/deployment/deploy-byoc-i-on-aws",
         "link": {
           "type": "doc",
           "id": "tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws"
@@ -77,7 +77,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Deploy BYOC on GCP",
-        "key": "category:tutorials/deployment/deploy-byoc-gcp",
+        "key": "category:tutorials/deployment/deploy-byoc-on-gcp",
         "link": {
           "type": "doc",
           "id": "tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp"
@@ -130,7 +130,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Deploy BYOC-I on Microsoft Azure",
-        "key": "category:tutorials/deployment/deploy-byoc-i-azure",
+        "key": "category:tutorials/deployment/deploy-byoc-i-on-microsoft-azure",
         "link": {
           "type": "doc",
           "id": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure"
@@ -475,7 +475,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Search with StructArray",
-            "key": "category:tutorials/development/search-and-query/struct-array-search",
+            "key": "category:tutorials/development/search-and-query/search-with-structarray",
             "items": [
               {
                 "type": "doc",
@@ -783,7 +783,7 @@ module.exports = [
           {
             "type": "category",
             "label": "JSON Field",
-            "key": "category:tutorials/development/schema/json-fields",
+            "key": "category:tutorials/development/schema/json-field",
             "items": [
               {
                 "type": "doc",
@@ -814,7 +814,7 @@ module.exports = [
           {
             "type": "category",
             "label": "StructArray",
-            "key": "category:tutorials/development/schema/struct-array",
+            "key": "category:tutorials/development/schema/structarray",
             "items": [
               {
                 "type": "doc",
@@ -899,7 +899,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Best Practices",
-            "key": "category:tutorials/development/schema/schema-best-practices",
+            "key": "category:tutorials/development/schema/best-practices",
             "link": {
               "type": "doc",
               "id": "tutorials/development/schema/schema-best-practices/schema-best-practices"
@@ -1053,7 +1053,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Format Options",
-            "key": "category:tutorials/development/data-import/data-import-format-options",
+            "key": "category:tutorials/development/data-import/format-options",
             "link": {
               "type": "doc",
               "id": "tutorials/development/data-import/data-import-format-options/data-import-format-options"
@@ -1082,7 +1082,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Convert Your Data",
-            "key": "category:tutorials/development/data-import/prepare-data-import",
+            "key": "category:tutorials/development/data-import/convert-your-data",
             "link": {
               "type": "doc",
               "id": "tutorials/development/data-import/prepare-data-import/prepare-data-import"
@@ -1291,7 +1291,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Tokenizer",
-            "key": "category:tutorials/development/analyzer/analyzer-tokenizers",
+            "key": "category:tutorials/development/analyzer/tokenizer",
             "items": [
               {
                 "type": "doc",
@@ -1618,7 +1618,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Lake-Search",
-            "key": "category:tutorials/management/clusters/on-demand-compute",
+            "key": "category:tutorials/management/clusters/lake-search",
             "items": [
               {
                 "type": "doc",
@@ -1630,7 +1630,7 @@ module.exports = [
                 "type": "link",
                 "href": "/docs/byoc/connect-for-lake-search",
                 "label": "Connect for Lake-Search",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
+                "key": "ref:tutorials/management/clusters/lake-search/connect-for-lake-search"
               },
               {
                 "type": "doc",
@@ -1642,7 +1642,7 @@ module.exports = [
                 "type": "link",
                 "href": "/docs/byoc/lake-search-database",
                 "label": "Databases in Lake-Search",
-                "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
+                "key": "ref:tutorials/management/clusters/lake-search/lake-search-database"
               },
               {
                 "type": "doc",
@@ -1743,7 +1743,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Zilliz to Zilliz Migrations",
-            "key": "category:tutorials/management/migrations/migrate-between-clusters",
+            "key": "category:tutorials/management/migrations/zilliz-to-zilliz-migrations",
             "link": {
               "type": "doc",
               "id": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters"
@@ -1779,7 +1779,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Metrics & Alerts",
-        "key": "category:tutorials/management/metrics-alerts",
+        "key": "category:tutorials/management/metrics-and-alerts",
         "items": [
           {
             "type": "doc",
@@ -1814,7 +1814,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Observability Integrations",
-            "key": "category:tutorials/management/metrics-alerts/observability-integrations",
+            "key": "category:tutorials/management/metrics-and-alerts/observability-integrations",
             "items": [
               {
                 "type": "doc",
@@ -1871,7 +1871,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Single Sign-on (SSO)",
-            "key": "category:tutorials/management/identity-management/single-sign-on",
+            "key": "category:tutorials/management/identity-management/single-sign-on-sso",
             "link": {
               "type": "doc",
               "id": "tutorials/management/identity-management/single-sign-on/single-sign-on"
@@ -2093,7 +2093,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Audit Logs",
-        "key": "category:tutorials/management/auditing",
+        "key": "category:tutorials/management/audit-logs",
         "items": [
           {
             "type": "doc",
@@ -2284,7 +2284,7 @@ module.exports = [
       {
         "type": "category",
         "label": "Zilliz Cloud Limits",
-        "key": "category:tutorials/management/limits",
+        "key": "category:tutorials/management/zilliz-cloud-limits",
         "link": {
           "type": "doc",
           "id": "tutorials/management/limits/limits"
@@ -2384,7 +2384,7 @@ module.exports = [
           {
             "type": "category",
             "label": "Claude Code Plugin",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-plugin",
+            "key": "category:tutorials/tools/agents-and-prompts/claude-code-plugin",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin"
@@ -2428,7 +2428,7 @@ module.exports = [
           {
             "type": "category",
             "label": "AI Prompts",
-            "key": "category:tutorials/tools/agents-and-prompts/zilliz-ai-prompts",
+            "key": "category:tutorials/tools/agents-and-prompts/ai-prompts",
             "link": {
               "type": "doc",
               "id": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts"
