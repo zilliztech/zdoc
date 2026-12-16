@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年3月13日） | Cloud"
 slug: /release-notes-260
-sidebar_label: "2024年3月13日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は最新リリースで 2 つの主要な機能強化を導入しました。まず、Pipelines が 6 つの最先端（SOTA）埋め込みモデルをサポートするようになり、データ処理機能が拡張されました。もう 1 つの主要な機能強化は、オンボーディング体験を簡素化するためにコレクション Playground 機能が追加されたことです。この機能により、Zilliz Cloud コンソールから直接、基本的な Create、Run、Update、Delete（CRUD）操作を簡単に実行でき、データ操作プロセスをより効率化できます。これらの新機能を今すぐ試して、より効率的で効果的なワークフローを体験してください。 | Cloud"
 type: origin
-token: NmolwVTkCiQ2yZkXsJhcftyTnhc
-sidebar_position: 29
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-260
+sidebar_label: "2024年3月13日"
+sidebar_position: 29
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-260/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年3月13日）
 

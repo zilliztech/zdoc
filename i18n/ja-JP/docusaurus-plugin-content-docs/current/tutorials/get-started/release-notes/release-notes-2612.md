@@ -1,22 +1,20 @@
 ---
 title: "2026年12月リリースノート | Cloud"
 slug: /release-notes-2612
-sidebar_label: "2026年12月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: Z4Oqw0A5sixJf9k8T0zc4B8vnfc
-sidebar_position: 2
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2612
+sidebar_label: "2026年12月"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2612/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Service Accounts でアプリケーション ID と API キーを管理する\{#manage-application-identities-and-api-keys-with-service-accounts}
+        ## Service Accounts でアプリケーション ID と API キーを管理する
 
         Service Accounts を使用すると、アプリケーションと自動化に専用の ID を付与できます。各 Service Account にロールを割り当て、個々のユーザーとは独立してその API キーを管理できます。
 
@@ -46,7 +44,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Service Accounts の管理](/docs/manage-service-accounts) と [API キー](/docs/manage-api-keys) を参照してください。
 
-        ## Dedicated クラスターの作成時に Milvus バージョンを選択する\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
+        ## Dedicated クラスターの作成時に Milvus バージョンを選択する
 
         Dedicated クラスターを作成するときは、Milvus 2.6（GA）または、利用可能な場合は Milvus 3.0（Public Preview）を選択します。デフォルトでは GA バージョンが選択されます。
 
@@ -56,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[クラスターを作成](/docs/create-cluster) を参照してください。
 
-        ## プラットフォーム監査ログをダウンロードして転送する\{#download-and-forward-platform-audit-logs}
+        ## プラットフォーム監査ログをダウンロードして転送する
 
         一致する組織レベルの監査イベントをダウンロードしてオフラインで分析するか、イベントをログシステムに継続的に転送できます。
 
@@ -68,7 +66,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[プラットフォーム監査ログ](/docs/view-activities) と [HTTPS Endpoint との連携](/docs/integrate-with-https-endpoint) を参照してください。
 
-        ## Lake-Search のアクティビティと使用状況を監視する\{#monitor-lake-search-activity-and-usage}
+        ## Lake-Search のアクティビティと使用状況を監視する
 
         コンソールでクラスターのアクティビティと個々のリクエストを確認し、請求書の基になるコンピューティング使用量をダウンロードできます。
 
@@ -82,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Lake-Search クラスターの監視](/docs/monitor-lake-search-clusters) および「Lake-Search の使用量を理解する」を参照してください。
 
-        ## StructArray サブフィールドのネストされた配列とスキーマ変更（Public Preview）\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+        ## StructArray サブフィールドのネストされた配列とスキーマ変更（Public Preview）
 
         Milvus v3.0.x と互換性のある Dedicated クラスターでは、次の StructArray スキーマ変更を使用できます。
 
@@ -94,7 +92,7 @@ import Grid from '@site/src/components/Grid';
 
         プレビューに参加するには、Milvus 3.0 を実行する Dedicated クラスターを作成するか、対象となる Dedicated クラスターを Milvus 3.0 にアップグレードします。詳細については、[StructArray フィールドの作成](/docs/create-struct-array) と [StructArray の制限](/docs/struct-array-limits) を参照してください。
 
-        ## Dedicated コレクションを External コレクション のソースとして使用する（Public Preview）\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
+        ## Dedicated コレクションを External コレクション のソースとして使用する（Public Preview）
 
         Lake-Search では、オブジェクトストレージへエクスポートすることなく、Dedicated クラスター内の通常のコレクションをクエリできます。ターゲットの Lake-Search データベースとソースクラスターは、同じプロジェクトおよびリージョンにある必要があります。この機能は、サポート対象の AWS リージョンにおける Enterprise SaaS で利用できます。
 
@@ -106,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Dedicated クラスターのコレクションをデータソースとして使用する](/docs/use-collection-from-a-dedicated-cluster-as-data-source) と [External コレクション の制限](/docs/external-collection-limits) を参照してください。
 
-        ## BYOC の暗号化、ストレージ、移行\{#byoc-encryption-storage-and-migration}
+        ## BYOC の暗号化、ストレージ、移行
 
         BYOC は Microsoft Azure のストレージと暗号化の制御を拡張し、既存データをクラスターに取り込む方法を増やします。
 
@@ -116,7 +114,7 @@ import Grid from '@site/src/components/Grid';
 
         - **External Volume のインポートと移行。** コンソールまたは REST API を使用して External Volume からデータをインポートするか、コンソールを使用して External Volume に保存されている Milvus バックアップファイルを移行します。ボリュームの設定については、[External Volumes](/docs/byoc/external-volume) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **グローバルクラスターへのデータのインポート。** インポートはプライマリクラスターで実行します。Zilliz Cloud は、インポートされたデータをセカンダリクラスターにレプリケートします。詳細については、[グローバルクラスターの概要](/docs/global-cluster-explained) を参照してください。
 

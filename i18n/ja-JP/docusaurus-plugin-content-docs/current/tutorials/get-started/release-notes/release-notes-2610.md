@@ -1,23 +1,22 @@
 ---
 title: "2026年10月 リリースノート | Cloud"
 slug: /release-notes-2610
-sidebar_label: "2026年10月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: A4jhweVMMigHOpkwDlLcKo0SnFe
-sidebar_position: 4
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2610
+sidebar_label: "2026年10月"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2610/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 2026年10月 リリースノート
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v3.0.x パブリックプレビュー\{#milvus-v30x-public-preview}
+        ## Milvus v3.0.x パブリックプレビュー
 
         Milvus v3.0.x が Zilliz Cloud の Dedicated クラスターでパブリックプレビューとして利用可能になりました。このリリースでは、より柔軟なスキーマ変更、より強力なテキスト処理、クエリと検索のためのサーバー側の並べ替えおよび集計が提供されます。試すには、Milvus v2.6.x を実行する Dedicated クラスターをデプロイするか使用したうえで、クラスターの Overview ページで **Try Preview Features** を選択します。詳細は、[プレビュー機能向けにクラスターをアップグレード](/docs/manage-cluster) を参照してください。
 
@@ -73,11 +72,11 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="Notes">
 
         **Dedicated クラスターはコンソールからアップグレードします。** Milvus v2.6.x を実行する Dedicated クラスターをデプロイし、クラスターの Overview ページで **Try Preview Features** を選択して、Milvus v3.0.x にアップグレードします。
-        
+
         **Milvus v2.5.x クラスターは先に v2.6.x にアップグレードします。** v2.5.x から v3.0.x への直接のアップグレードパスはありません。
-        
+
         **ダウンタイムはなく、インデックスの再構築も不要です。** アップグレード中もクラスターはリクエストの処理を続けますが、ノードの再起動中に一時的なジッターが発生する場合があります。既存のインデックスとアナライザー設定は変更されずに引き継がれ、アップグレード後も Milvus v2.6.x の機能を引き続き利用できます。
-        
+
         **グローバルクラスターは含まれません。** グローバルクラスターは引き続き Milvus v2.6.x のままです。
 
         </Admonition>
@@ -96,7 +95,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Zero Downtime Migration | ON REQUEST\{#zero-downtime-migration}
+        ## Zero Downtime Migration | ON REQUEST
 
         ソースクラスターを利用可能な状態に保ちながら、データベース内のすべてのコレクションまたは選択したコレクションを、同じ組織内の既存の Dedicated クラスターに移行します。
 
@@ -110,7 +109,7 @@ import Grid from '@site/src/components/Grid';
 
         この機能はリクエストに応じて利用できます。有効にするには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。詳細は、[ゼロダウンタイムマイグレーション](/docs/zero-downtime-migration) を参照してください。
 
-        ## Data Backfill | ON REQUEST\{#data-backfill}
+        ## Data Backfill | ON REQUEST
 
         Zilliz Cloud ボリューム内の Parquet ファイルから、既存エンティティの選択したフィールドを大規模に更新します。たとえば、新しく追加したフィールドへのデータ投入や欠損値の補完に使用できます。
 
@@ -124,19 +123,19 @@ import Grid from '@site/src/components/Grid';
 
         この機能はリクエストに応じて利用できます。有効にするには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。詳細は、[Data Backfill](/docs/data-backfill) を参照してください。
 
-        ## Google Cloud クラスターでの CMEK のサポート\{#cmek-is-supported-with-google-cloud-clusters}
+        ## Google Cloud クラスターでの CMEK のサポート
 
         - Google Cloud の `Business Critical` プロジェクトでは、Google Cloud KMS キーを**カスタマーマネージド暗号化キー（CMEK）**として追加し、同じリージョンで Dedicated クラスターを作成するとき、または暗号化されたバックアップから復元するときに選択できるようになりました。
 
         詳細は、[Google Cloud KMS](/docs/gcp-kms) を参照してください。
 
-        ## BYOC の利用可能なリージョンの拡大\{#more-regions-for-byoc}
+        ## BYOC の利用可能なリージョンの拡大
 
         - BYOC プロジェクトを、さらに 2 つのリージョンにデプロイできるようになりました。Google Cloud europe-west9（フランス、パリ）および AWS ap-southeast-7（タイ）です。
 
         詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Organization Owner を SSO の強制から適用除外するかどうかを選択する** — SSO の強制を有効にすると、**Enable SSO Enforcement** ダイアログで、Organization Owner が SSO なしで引き続きログインできるかどうかを選択できるようになりました。オーナーの適用除外はデフォルトで有効になっているため、すでに SSO の強制を有効にしている組織でも変更はありません。**Allow Organization Owners to log in without SSO** をオフにすると、Organization Owner を含むすべてのメンバーに SSO が必須になります。詳細は、[組織で SSO を強制する](/docs/enforce-sso-in-your-organization) を参照してください。
 

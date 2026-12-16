@@ -1,22 +1,22 @@
 ---
 title: "リリースノート（2024年6月18日） | Cloud"
 slug: /release-notes-290
-sidebar_label: "2024年6月18日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリリースでは、Zilliz Cloud が Milvus 2.4 に支えられた数々の新機能を発表しました。スパースベクトルサポート、強化されたマルチベクトル検索とハイブリッド検索、より高速なクエリのための転置インデックスとファジーマッチング、ドキュメントレベルのリコールのためのグループ化検索などが含まれます。また、検索効率を向上させる Float16 および BFloat16 データ型も導入されています。さらに、Pipelines 機能は、すべてのデータ取り込みリクエストと検索リクエストでトークン使用量の統計を追跡するようになり、パフォーマンスの監視が効率化されました。詳細な統計は請求書ページで確認できます。 | Cloud"
 type: origin
-token: GanXwLnJkiymKVkNPhecdi9MnGf
-sidebar_position: 26
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-290
+sidebar_label: "2024年6月18日"
+sidebar_position: 26
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-290/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年6月18日）
 
@@ -30,7 +30,7 @@ import Admonition from '@theme/Admonition';
 
 ## Zilliz Cloud で利用可能な Milvus 2.4.x の新機能\{#milvus-24x-new-features-available-on-zilliz-cloud}
 
-Milvus 2.4 は、RAG およびマルチモーダルデータ検索向けの多数の効率的な機能を提供します。これらの新機能を試す場合は、クラスターを BETA に更新できます。 
+Milvus 2.4 は、RAG およびマルチモーダルデータ検索向けに、多数の効率的な機能を提供しています。これらの新機能を試す場合は、クラスターを BETA に更新してください。
 
 <Admonition type="info" title="Notes">
 
@@ -95,4 +95,3 @@ Zilliz Cloud は、パイプラインリクエストのトークン使用量を�
 このリリースには、一連の機能強化も含まれています：
 
 - セルフサービス方式で Dedicated クラスターを 256 CU までスケールできるようになりました。さらに大規模なクラスターが必要な場合は、お問い合わせください。
-

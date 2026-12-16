@@ -1,22 +1,20 @@
 ---
 title: "2026年7月 リリースノート | Cloud"
 slug: /release-notes-2607
-sidebar_label: "2026年7月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
-token: CUuywySLVil4MKkmYZecUl9snLg
-sidebar_position: 6
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2607
+sidebar_label: "2026年7月"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2607/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Hugging Face 埋め込みモデル** — Bring Your Own Key 統合を通じて、Hugging Face がモデルプロバイダーとして利用可能になりました。詳細は、[Hugging Face](./hugging-face) を参照してください。
 
@@ -52,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## BYOC が Storage Integration と External Volume をサポート\{#byoc-supports-storage-integrations-and-external-volumes}
+        ## BYOC が Storage Integration と External Volume をサポート
 
         BYOC が Storage Integration と External Volume をサポートするようになりました。クロスアカウント認可を通じてオブジェクトストレージバケットを統合し、External Volume として設定できるようになりました。
 
@@ -60,31 +58,31 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、[Integrate with AWS S3](./integrate-with-aws-s3) および [External Volumes](/docs/external-volume) を参照してください。
 
-        ## BYOC がクラスターアクセス用の API Key をサポート\{#byoc-supports-api-key-for-cluster-access}
+        ## BYOC がクラスターアクセス用の API Key をサポート
 
         API Key を使用して、クラスターエンドポイント経由でクラスターにアクセスできるようになりました。クラスターレベルのきめ細かなアクセス制御を備えたカスタマイズされた API Key もサポートされています。
 
         詳細は、[API Keys](/docs/byoc/manage-api-keys) を参照してください。
 
-        ## Lake-Search のコレクションレベルメトリクス\{#collection-level-metrics-for-lake-search}
+        ## Lake-Search のコレクションレベルメトリクス
 
         Lake-Search は、Web コンソールでレイテンシと QPS を含むコレクションレベルのパフォーマンスメトリクスを公開するようになりました。これにより、ワークロードの動作を切り分け、個々のコレクションをより正確にトラブルシューティングできます。
 
         詳細は、[Metrics Reference](/docs/metrics-alerts-reference) を参照してください。
 
-        ## Lake-Search データベースおよび有料ボリュームにおけるストレージとストレージリクエストの課金\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
+        ## Lake-Search データベースおよび有料ボリュームにおけるストレージとストレージリクエストの課金
 
         Lake-Search は、AWS 上の Lake-Search データベースのストレージ容量を計測し、課金するようになりました。ストレージリクエストは、Lake-Search データベースと有料ボリュームの両方に対して課金され、コストの要因となるストレージリソースと操作をより明確に把握できます。
 
         詳細は、[Lake-Search Cost](/docs/lake-search-cost) および [ストレージリクエストコスト](/docs/storage-request-cost) を参照してください。
 
-        ## RESTful API による Storage Integration の管理\{#manage-storage-integrations-through-restful-apis}
+        ## RESTful API による Storage Integration の管理
 
         Storage Integration を RESTful API を通じてプログラムで管理できるようになりました。この API は、統合の作成、一覧表示、詳細の取得、検証、削除をサポートし、RESTful API、CLI、Terraform 全体で自動化ワークフローを整合させます。
 
         詳細は、[Storage Integration Operations](/reference/restful/storage-integration-operations-v2) および [Integrate with AWS S3](./integrate-with-aws-s3) を参照してください。
 
-        ## ユーザーとロールへの説明の追加\{#add-descriptions-to-users-and-roles}
+        ## ユーザーとロールへの説明の追加
 
         クラスターユーザーとロールの説明を追加および表示できるようになり、権限の識別と管理が容易になりました。説明の更新は API と監査ログからも利用できます。
 
@@ -98,15 +96,15 @@ import Grid from '@site/src/components/Grid';
 
         - [クラスターロールの管理（SDK）](/docs/cluster-roles-sdk)
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **グローバルクラスター:** グローバルクラスターは、自動化ワークフロー向けに RESTful API と Terraform の両方をサポートするようになりました。
 
-        - **Search in Lake-Search の Azure 可用性拡大:** マネージドコレクションを使用する Search in Lake-Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) および [Lake-Search](/docs/on-demand-cluster) を参照してください。
+        - **Lake-Search の Search で Azure の提供範囲を拡大:** マネージドコレクションを使用する Lake-Search の Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) および [Lake-Search](/docs/create-lake-search-cluster) を参照してください。
 
         - **スケール上限の引き上げ:** レプリカの最大数は 100 になり、Dedicated Query CU の上限は 2,048 になりました。詳細は、[Zilliz Cloud の制限](/docs/limits) を参照してください。
 
-        - **Lake-Search の自動サスペンドをカスタマイズ:** クラスターの作成後に、Lake-Search の自動サスペンド間隔を更新できるようになりました。これにより、ワークロードパターンの変化に応じて、クエリの準備状態とアイドル時のコンピュートコストのバランスをより細かく制御できます。詳細は、[Lake-Search](/docs/on-demand-cluster) を参照してください。
+        - **Lake-Search の自動サスペンドをカスタマイズ:** クラスターの作成後に、Lake-Search の自動サスペンド間隔を更新できるようになりました。これにより、ワークロードパターンの変化に合わせて、クエリの準備状態とアイドル時のコンピュートコストのバランスをより細かく制御できます。詳細は、[Lake-Search](/docs/manage-lake-search-clusters) を参照してください。
 
         - **機能ガイダンスの改善:** 製品内の新しいガイダンスにより、CMEK、グローバルクラスター、Cross-Region Backup を見つけて設定しやすくなりました。
 
@@ -124,7 +122,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## GCP で BYOC-I が利用可能に\{#byoc-i-now-available-on-gcp}
+        ## GCP で BYOC-I が利用可能に
 
         Zilliz Cloud **Bring Your Own Cloud Infrastructure (BYOC-I)** が **Google Cloud Platform (GCP)** をサポートするようになりました。
 
@@ -134,7 +132,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、手順ごとのマニュアルガイドについては [Deploy BYOC-I on GCP](/docs/byoc/deploy-byoc-i-gcp)、IaC 自動化については [Terraform Provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Lake-Search の提供リージョンを拡大** — Lake-Search は、Serving Dedicated でサポートされているリージョンに合わせて、すべての AWS リージョンで利用できるようになりました。
 

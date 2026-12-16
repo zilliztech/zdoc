@@ -1,22 +1,20 @@
 ---
 title: "2026年2月 リリースノート | Cloud"
 slug: /release-notes-2602
-sidebar_label: "2026年2月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
-token: KtAgwMSa6iEoFkkEqzAcEJgRnjc
-sidebar_position: 10
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2602
+sidebar_label: "2026年2月"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2602/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,13 +30,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## SSO の強制\{#sso-enforcement}
+        ## SSO の強制
 
-        Organization Owner がすべてのメンバーに SSO を必須化できる機能を追加しました。強制を有効にすると、SSO 以外の認証方法はすべて制限されます。この更新により、ID 管理を一元化し、企業のセキュリティポリシーへの準拠を確保できます。
+        組織のオーナーが全メンバーに SSO を必須化できる機能を追加しました。強制を有効にすると、SSO 以外のすべての認証方法が制限されます。この更新により、ID 管理を一元化し、企業のセキュリティポリシーへの準拠を確保できます。
 
         詳細については、[組織で SSO を強制する](/docs/enforce-sso-in-your-organization) を参照してください。
 
-        ## クラスターのアクセス制御\{#cluster-access-control}
+        ## クラスターのアクセス制御
 
         Zilliz Cloud がクラスターレベルのアクセス制御に対応し、プロジェクト内でよりきめ細かな権限管理が可能になりました。管理者は個々のクラスターやボリュームに異なるロールを割り当てることができ、プロジェクトを分割することなく厳密なリソース分離を実現できます。
 
@@ -64,7 +62,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 新リージョン: 🇮🇪 AWS アイルランド\{#new-region-aws-ireland}
+        ## 新リージョン: 🇮🇪 AWS アイルランド
 
     </div>
 

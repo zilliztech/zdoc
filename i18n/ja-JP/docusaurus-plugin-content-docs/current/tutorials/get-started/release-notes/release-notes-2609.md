@@ -1,23 +1,22 @@
 ---
 title: "2026年9月 リリースノート | Cloud"
 slug: /release-notes-2609
-sidebar_label: "2026年9月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: O1kHwD3jsioeD1km983cCRx7ndh
-sidebar_position: 5
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2609
+sidebar_label: "2026年9月"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2609/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 2026年9月 リリースノート
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## カスタムロールと SCIM プロビジョニングによるアクセス制御の強化\{#enhanced-access-control-with-custom-roles-and-scim-provisioning}
+        ## カスタムロールと SCIM プロビジョニングによるアクセス制御の強化
 
         Zilliz Cloud は、組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを定義できるようにするとともに、SCIM を通じて ID プロバイダーからユーザーとグループをプロビジョニングするようになりました。これにより、各レベルで最小権限のアクセスを付与し、組織の状況に合わせて維持できます。
 
@@ -51,16 +50,16 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="Notes">
 
         - **Organization Owner はプロジェクトへのアクセスを継承しなくなりました。** 組織ロールが対象とするのは、組織の設定、メンバー、請求、認証のみになりました。Organization Owner がプロジェクトのリソースを管理またはアクセスするには、プロジェクトロールが必要です。プロジェクトを作成した Organization Owner には、そのプロジェクトの Project Admin ロールが自動的に付与されます。
-        
+
         - **既存の Organization Owner のアクセスは維持されます。** このリリースより前にアクセスできていたすべてのプロジェクトで、Project Admin ロールが付与されています。このリリース以降に他のメンバーが作成したプロジェクトについては、Web コンソールから、または **API 経由で** プロジェクトロールを明示的に割り当ててください。
-        
+
         - **既存のロール割り当ては自動的にマッピングされます。** Admin は Data Admin に、Read-Write は Data Operator に、Read-Only は Data Viewer になります。特定のクラスターに限定された割り当ては、同じ制限を持つカスタムロールになります。有効な権限は変わりません。
-        
+
         - **対応が必要になるのは、ロール管理を自動化している場合だけです。** Terraform または API でロールを管理している場合は、Organization Owner にプロジェクトロールを明示的に割り当て、新しいロール名を使用するようにワークフローを更新してください。
 
         </Admonition>
 
-        ## Dedicated クラスターのスローログ\{#slow-logs-for-dedicated-clusters}
+        ## Dedicated クラスターのスローログ
 
         Enterprise プロジェクトの Dedicated クラスターでは、低速な Search、Hybrid Search、Query リクエストを記録し、追加費用なしで Storage Integration を通じてご自身のオブジェクトストレージに配信できるようになりました。
 
@@ -72,7 +71,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、Slow Logs の設定および Slow Logs Reference を参照してください。
 
-        ## クラスター作成時のレプリカとオートスケーリング\{#replicas-and-autoscaling-at-cluster-creation}
+        ## クラスター作成時のレプリカとオートスケーリング
 
         Dedicated クラスターまたは Global クラスターの作成時に、レプリカ数と Query CU のオートスケーリング範囲を設定できるようになりました。クラスターの稼働後にこれらを調整する必要はありません。
 
@@ -82,7 +81,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、[クラスターの作成](/docs/create-cluster) および [Global クラスターの作成](/docs/create-global-cluster) を参照してください。
 
-        ## リージョンを考慮したプロジェクトナビゲーション\{#region-aware-project-navigation}
+        ## リージョンを考慮したプロジェクトナビゲーション
 
         Web コンソールでプロジェクトのリソースがリージョンごとに整理されるようになり、マルチリージョンプロジェクトを扱いやすくなりました。
 
@@ -90,13 +89,13 @@ import Grid from '@site/src/components/Grid';
 
         - **Project Settings ページ:** プロジェクトの情報とバインドされているすべてのリージョンを確認し、1 か所からリージョンを追加できます。刷新された Create Project ダイアログと Add Region ダイアログには、クラウドプロバイダーと各リージョンでサポートされるクラスタータイプが表示されます。
 
-        - **クラスター作成の迅速化:** Create Cluster では現在のリージョンが事前に選択されます。Business Critical プロジェクトでは、作成中に新しいリージョンを自動的に追加できます。
+        - **クラスター作成の迅速化:** Create Cluster では、現在のリージョンが事前に選択されます。Business Critical プロジェクトでは、作成時に新しいリージョンを自動的に追加できます。
 
         - **マルチリージョンプロジェクトからのリージョンの削除** — Business Critical プロジェクトでは、クラスター、ボリューム、バックアップ、統合が存在しなくなったリージョンを、コンソールまたは API から削除できるようになりました。少なくとも 1 つのリージョンは残す必要があります。BYOC プロジェクトでは利用できません。
 
         詳細は、[プロジェクトの管理](/docs/manage-projects) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Lake-Search のインプレースサイズ変更** — コンソールまたは Update Lake-Search API から、既存の Lake-Search のクエリ CU 数に加えて、名前、説明、自動一時停止間隔も変更できるようになりました。詳細は、[Lake-Search の管理](/docs/manage-lake-search-clusters) を参照してください。
 
@@ -108,7 +107,7 @@ import Grid from '@site/src/components/Grid';
 
         - **ログ転送失敗に関するプロジェクトアラート** — Audit Log、Access Log、Slow Log の転送失敗に対するプロジェクトアラートを作成できるようになりました。転送が失敗すると、Zilliz Cloud は設定済みの受信者に通知し、問題を迅速に特定できるようにします。Audit Log の請求は自動的に一時停止され、転送が復旧すると再開されます。詳細は、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 
-        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving Clusters の下にある新しい Lake-Search エントリから Data Plane ごとに Lake-Search を有効にし、ご自身のクラウドアカウント内で Lake-Search、外部コレクション、プロジェクトデータベースを使用できるようになりました。詳細は、[Lake-Search での検索クイックスタート](/docs/byoc/quick-start-to-on-demand-search)、[Lake-Search データベース](/docs/byoc/on-demand-database)、[外部コレクションの管理（コンソール）](/docs/byoc/manage-external-collections-console) を参照してください。
+        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving クラスターの下にある新しい Lake-Search エントリから、データプレーンごとに Lake-Search を有効にし、ご利用のクラウドアカウント内で Lake-Search、外部コレクション、プロジェクトデータベースを使用できるようになりました。詳細は、[Lake-Search のクイックスタート（マネージドコレクション）](/docs/byoc/quick-start-to-lake-search)、[Lake-Search のデータベース](/docs/byoc/lake-search-database)、[外部コレクションの管理（コンソール）](/docs/byoc/manage-external-collections-console) を参照してください。
 
     </div>
 

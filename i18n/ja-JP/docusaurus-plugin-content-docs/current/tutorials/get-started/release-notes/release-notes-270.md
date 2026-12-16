@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年4月3日） | Cloud"
 slug: /release-notes-270
-sidebar_label: "2024年4月3日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このアップデートでは、Zilliz Cloud に強力なツールと機能強化が導入されます。Object Storage などのソースからデータを簡単に取り込むための新しい Connectors、検索の関連性を高める Rerankers、システム状態を詳細に分析するための Metrics Monitoring API、AWS S3、Google Cloud Storage、Azure Blob Storage からベクトルデータベースインスタンスへ直接インポートできる Cross Cloud Data Import 機能が含まれます。これらの機能が組み合わさることで、データ取り込み、検索精度、運用上の洞察が向上し、クラウドでのベクトルデータベースの管理が効率化されます。 | Cloud"
 type: origin
-token: S7PMwgqGOiURCpkTFT4cTnTjnAc
-sidebar_position: 28
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-270
+sidebar_label: "2024年4月3日"
+sidebar_position: 28
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-270/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年4月3日）
 
@@ -32,7 +30,7 @@ Zilliz Cloud が Azure Marketplace で利用できるようになり、Azure 上
 
 ### Connectors\{#connectors}
 
-Connectors は、Object Storage、Kafka（まもなくサポート予定）などの複数のデータソースから Zilliz Cloud にデータをストリーミングするために設計された組み込みツールです。たとえば、Object Storage connector は、指定したオブジェクトストレージバケットを監視し、PDF や HTML などのファイルを Zilliz Cloud Ingestion Pipelines に自動的に同期できます。このプロセスにより、これらのファイルがベクトル表現に変換され、検索機能を強化するために当社のベクトルデータベースに効率的に読み込めるようになります。
+Connectors は、複数のデータソースから Zilliz Cloud にデータをストリーミングするための組み込みツールであり、Object Storage、Kafka（近日サポート予定）などを対象としています。たとえば、Object Storage コネクターは、指定されたオブジェクトストレージバケットを監視し、PDF や HTML などのファイルを Zilliz Cloud Ingestion Pipelines に自動的に同期する機能を備えています。このプロセスにより、これらのファイルをベクトル表現に変換し、検索機能を強化するために当社のベクトルデータベースへ効率的に読み込むことができます。
 
 ### Rerankers\{#rerankers}
 

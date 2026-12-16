@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年5月15日） | Cloud"
 slug: /release-notes-280
-sidebar_label: "2024年5月15日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "今回の Zilliz Cloud のアップデートでは、Serverless プランが BETA で導入されます。このプランは、クエリ量が変動するアプリケーション向けに設計されており、最小限の構成でシームレスなスケーラビリティを提供します。このプランは現在、GCP us-west1（Oregon）で利用可能で、BETA 期間中は無料トライアルが含まれます。さらに、Dedicated クラスターで新しいリージョンがサポートされます。Azure では Germany West Central（Frankfurt）、GCP では europe-west3（Frankfurt）と us-east-4（Virginia）です。今回のリリースでは、モニタリングメトリクス、検索精度制御、インポートジョブに関するいくつかの機能強化も導入されています。 | Cloud"
 type: origin
-token: EL8jwqHsPikz2okhYzXcuLscnhf
-sidebar_position: 27
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-280
+sidebar_label: "2024年5月15日"
+sidebar_position: 27
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-280/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年5月15日）
 
@@ -36,7 +34,7 @@ Serverless は現在 **BETA** で提供され、**GCP us-west1（Oregon）** で
 
 ## 利用可能なリージョンの追加\{#more-available-regions}
 
-新しい Azure リージョン：  
+新しい Azure リージョン：
 
 - Germany West Central（Frankfurt）
 
@@ -52,7 +50,7 @@ Serverless は現在 **BETA** で提供され、**GCP us-west1（Oregon）** で
 
 - テキストパイプライン
 
-    ドキュメント全体を取り込むことに加え、商品説明やドキュメントのチャンクなどのテキスト文字列を検索用に取り込めるようになりました。これにより、RAG やセマンティック検索の開発における柔軟性が高まります。
+    ドキュメントをまとめて取り込むことに加えて、検索用に製品説明やドキュメントチャンクなどのテキスト文字列を取り込むこともできるようになりました。これにより、RAG やセマンティック検索の開発における柔軟性が高まります。
 
 - 画像パイプライン
 
@@ -69,4 +67,3 @@ Serverless は現在 **BETA** で提供され、**GCP us-west1（Oregon）** で
 - 精度制御用の検索パラメーターが用意されており、再現率と検索パフォーマンスのトレードオフを調整する 5 つのレベルを提供します。詳細については、[level パラメーターについて](/docs/autoindex-explained) を参照してください。
 
 - 1 つのコレクションで、実行中または保留中のインポートジョブを最大 10 個使用できます。
-

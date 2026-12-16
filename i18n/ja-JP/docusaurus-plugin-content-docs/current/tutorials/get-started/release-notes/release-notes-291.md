@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年7月23日） | Cloud"
 slug: /release-notes-291
-sidebar_label: "2024年7月23日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "今回のアップデートでは、Zilliz Cloud は Milvus の新しい RESTful API v2 をサポートするようになり、一貫したインターフェースと拡張された機能を提供します。新しいドキュメントチャットボットにより、ユーザーサポートが強化されます。Job Center では、バックアップ、リストア、移行、インポート、コレクションのクローンなどのタスクを管理および追跡するための直感的なインターフェースが導入されます。プライベートプレビューで利用可能な Dedicated クラスター向けのオートスケーリングは、Compute Unit（CU）Capacity Threshold をトリガーとして、需要に応じて容量を動的に調整します。その他の機能強化には、より多くのクラスター監視メトリクス、刷新されたクラスター管理インターフェース、改善されたユーザーメールテンプレートが含まれます。 | Cloud"
 type: origin
-token: RlhDw3Fr9iCpWSkylfAcyes1nLh
-sidebar_position: 25
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-291
+sidebar_label: "2024年7月23日"
+sidebar_position: 25
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-291/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年7月23日）
 
@@ -24,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 ## Milvus 互換性\{#milvus-compatibility}
 
-このリリースは **Milvus 2.3.x** と互換性があります。
+このリリースは、**Milvus 2.3.x** と互換性があります。
 
 クラスターを BETA にアップグレードする場合は、アップグレード後に **Milvus 2.4.x** の機能を利用できます。
 

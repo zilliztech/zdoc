@@ -1,23 +1,22 @@
 ---
 title: "2026年5月リリースノート | Cloud"
 slug: /release-notes-2605
-sidebar_label: "2026年5月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
-token: NRF1wGr3AiWWC1kVfWucZD6Xneb
-sidebar_position: 8
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2605
+sidebar_label: "2026年5月"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2605/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 2026年5月リリースノート
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## [BYOC] マルチデータプレーン対応\{#byoc-multi-dataplane-support}
+        ## [BYOC] マルチデータプレーン対応
 
         Zilliz Cloud BYOC は、単一のプロジェクト内で複数のデータプレーンをサポートするようになりました。BYOC プロジェクトは複数のリージョンにまたがることができ、各データプレーンはリージョン固有のインフラストラクチャ単位を表します。
 
@@ -58,7 +57,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-Search パブリックプレビュー\{#lake-search-public-preview}
+        ## Lake-Search パブリックプレビュー
 
         このメジャーリリースで、Zilliz Cloud はベクトルデータベース製品から Lake-Search プラットフォームへ進化します。
 
@@ -98,7 +97,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search は、Zilliz Cloud コンソール、REST API、PyMilvus、Zilliz CLI からアクセスできます。コンピュート、ストレージ、ストレージリクエストにわたる使用量ベースの課金を導入しており、Query CU、Indexing CU、Project データベース Storage、Storage Requests が含まれます。
 
-        ## Milvus 3.0 パブリックプレビュー\{#milvus-30-public-preview}
+        ## Milvus 3.0 パブリックプレビュー
 
         Lake-Search のリリースに合わせて、Zilliz は Milvus 3.0 のパブリックプレビューもリリースします。このバージョンでは、Milvus はオープンデータ形式と、既存のデータレイクおよび大規模データ処理エンジンとのより広範な統合を通じて、ベクトルデータベース機能を AI データインフラストラクチャスタックへと拡張します。
 
@@ -110,7 +109,7 @@ import Grid from '@site/src/components/Grid';
 
         **外部データとストレージの形式**
 
-        - **External コレクション** — Parquet、Lance、Vortex、Iceberg のオブジェクトストレージ上のデータを、Milvus にコピーせずに直接参照します。Milvus はスキーマ、インデックス、クエリ実行のみを管理します。増分 Refresh により、コレクションはソースファイルの変更と同期した状態に保たれ、単一のデータセットを複数のインスタンスから同時に提供できます。
+        - **External コレクション** — データを Milvus にコピーせずに、オブジェクトストレージ（Parquet、Lance、Vortex、Iceberg）上のデータを直接参照します。Milvus はスキーマ、インデックス、クエリの実行のみを管理します。増分 Refresh により、コレクションはソースファイルの変更と同期した状態に保たれ、1 つのデータセットを複数のインスタンスから同時に提供できます。
 
             詳細については、[External コレクションの作成](./create-external-collection) を参照してください。
 
@@ -160,7 +159,7 @@ import Grid from '@site/src/components/Grid';
 
             *上記のいずれかの機能のプライベートプレビューに参加するには、[お問い合わせ](https://zilliz.com/contact-sales) ください。*
 
-        ## 外部ボリューム\{#external-volumes}
+        ## 外部ボリューム
 
         Zilliz Cloud は、マネージドボリュームに加えて外部ボリュームをサポートするようになりました。外部ボリュームは、ユーザー自身のクラウドオブジェクトストレージ内のバケットまたはパスへの読み取り専用参照です。これにより、Zilliz Cloud はインポート、移行、外部コレクションのワークフローでソースデータをその場で読み取ることができ、データを事前に Zilliz Cloud にコピーする必要はありません。
 
@@ -170,13 +169,13 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[外部ボリューム](/docs/external-volume) を参照してください。
 
-        ## Large TopK\{#large-topk}
+        ## Large TopK
 
         Large TopK がコレクションレベルでサポートされるようになり、有効化されたコレクションでは返却されるエンティティの最大数が 16,384 から 1,000,000 に拡張されます。Serving クラスターと Lake-Search の両方で利用でき、データマイニングやバッチ分析のワークロードに最適です。候補生成、モデル評価、大規模な類似検索などのユースケースで、より広範な候補の再現を可能にします。
 
         詳細については、[Large TopK の使用](/docs/use-large-topk) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **リージョン対応のプロジェクトガバナンス** — プロジェクトにはリージョン制約が含まれるようになり、企業がデータレジデンシーを管理し、リージョン単位のデータプレーンアクセスを明示的に維持できるようになります。リージョンモデルは、Zilliz Cloud コンソールと API の両方に反映されます。
 

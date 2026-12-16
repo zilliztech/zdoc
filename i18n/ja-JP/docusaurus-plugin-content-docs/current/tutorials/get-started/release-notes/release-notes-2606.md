@@ -1,23 +1,22 @@
 ---
 title: "2026年6月 リリースノート | Cloud"
 slug: /release-notes-2606
-sidebar_label: "2026年6月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: OZtawoDUci0CKokf9RlchvInnMf
-sidebar_position: 7
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2606
+sidebar_label: "2026年6月"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2606/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 2026年6月 リリースノート
@@ -32,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         バックアップシステムをアップグレードし、高度にカスタマイズされたバックアップサイクルを編成できるようにしました。ビジネスニーズに合わせた高度なスケジューリングオプションを使用して、バックアップポリシーを定義できるようになりました。
 
@@ -56,7 +55,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **特定のメジャーバージョンへのリストア** — 過去 30 日以内に作成したバックアップからクラスターをリストアする際に、リストア先の Milvus メジャーバージョンを選択できるようになりました。たとえば、2.5.x のバックアップを新しい 2.5.x クラスターにリストアでき、2.6.x へのアップグレードを強制されることはありません。これは、バージョンの整合性が重要な災害復旧シナリオで不可欠です。詳細については、[バックアップファイルからのリストア](/docs/restore-from-backup-files) および [ごみ箱の使用](/docs/use-recycle-bin) を参照してください。
 
@@ -80,7 +79,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Nullable ベクトル\{#nullable-vector}
+        ## Nullable ベクトル
 
         ベクトルフィールドは `nullable` 属性をサポートするようになり、既存のコレクションに新しいベクトルフィールドを追加できるようになりました。これは多くのお客様が待ち望んでいた機能です。Nullable ベクトルを使用すると、コレクション作成後にベクトル列を追加してスキーマを進化させ、コレクションを完全に稼働させたまま、自分のペースで埋め込みをバックフィルできます。
 
@@ -102,7 +101,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Nullable フィールド](./nullable-fields) および [既存のコレクションへのフィールドの追加](./add-fields-to-an-existing-collection) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Lake-Search での Private Endpoint サポート** — Lake-Search は、Lake-Search ワークロード内の Search に、安全なプライベートネットワーク経由でアクセスできる Private Endpoint をサポートするようになりました。セットアップは Serving クラスターと同じワークフローに従います。詳細については、[PrivateLink の設定（AWS）](/docs/setup-a-private-link-aws) を参照してください。
 
