@@ -22,6 +22,7 @@ import {
   capturePublicationDiagnostics,
   cliDerivationManifestTargets,
   terraformDerivationManifestTargets,
+  cloudSdkDerivationManifestTargets,
   localizedRestTargets,
   optionalGuidesSidebarTargets,
   publicationDiagnosticsOwnedTargets,
@@ -1457,6 +1458,13 @@ async function validatePublicationFilesystem(
       validateTerraformDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'cloud-sdk') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of cloudSdkDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'cloud-sdk derivation manifest', {finalKind: 'file'});
+      validateCloudSdkDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
   const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
   const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
@@ -1801,7 +1809,8 @@ async function defaultPublish(
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
   const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
   const terraformDerivationTargets = terraformDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
-  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets];
+  const cloudSdkDerivationTargets = cloudSdkDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets, ...cloudSdkDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const optionalSidebars = optionalGuidesSidebarTargets(context.request.site, context.publication as ManualPublication);

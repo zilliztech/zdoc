@@ -67,18 +67,6 @@ def fail(message: str) -> None:
     raise SystemExit(2)
 
 
-def module_plane(module: str) -> str:
-    if "_generated.global_plane" in module:
-        return "global"
-    if "_generated.region_plane" in module:
-        return "region"
-    if module.startswith("zilliz_sdk.control"):
-        return "control"
-    if module.startswith("zilliz_sdk.data"):
-        return "data"
-    return "other"
-
-
 def resolve_plane(cls: type, method_planes: set[str]) -> str:
     """Plane of a service class, decided in priority order:
 
@@ -188,14 +176,18 @@ def http_endpoints_of(module_file: Path | None, class_name: str) -> dict[str, di
                 if not (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute)):
                     continue
                 if sub.func.attr == "_call" and len(sub.args) >= 3:
-                    plane, method, path = (sub.args[index].value for index in range(3))
-                    if all(isinstance(value, str) for value in (plane, method, path)):
-                        endpoints[item.name] = {"plane": plane, "method": method, "path": path}
+                    constants = [sub.args[index] for index in range(3)]
+                    if all(isinstance(node, ast.Constant) and isinstance(node.value, str) for node in constants):
+                        endpoints[item.name] = {
+                            "plane": constants[0].value,
+                            "method": constants[1].value,
+                            "path": constants[2].value,
+                        }
                         break
                 if sub.func.attr == "_call_region_raw" and len(sub.args) >= 2:
-                    method, path = (sub.args[index].value for index in range(2))
-                    if all(isinstance(value, str) for value in (method, path)):
-                        endpoints[item.name] = {"plane": "region", "method": method, "path": path}
+                    constants = [sub.args[index] for index in range(2)]
+                    if all(isinstance(node, ast.Constant) and isinstance(node.value, str) for node in constants):
+                        endpoints[item.name] = {"plane": "region", "method": constants[0].value, "path": constants[1].value}
                         break
     return endpoints
 
@@ -397,6 +389,9 @@ def main() -> None:
         missing = sorted(expected - set(mounts))
         if missing:
             fail(f"expected mounts missing from the pinned client: {', '.join(missing)}")
+        extra = sorted(set(mounts) - expected)
+        if extra:
+            fail(f"unexpected mounts resolved from the pinned client: {', '.join(extra)}")
 
     skeleton = {
         "source": {

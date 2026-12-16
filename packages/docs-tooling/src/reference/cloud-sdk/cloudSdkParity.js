@@ -82,6 +82,14 @@ function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaD
 
   // Root mounts own fragments; nested mounts are sections of their parent
   // page (checked per page below).
+  // One nesting level (root + sub-clients) is the modeled shape; deeper
+  // trees would escape the section equality checks below, so they fail here
+  // until the page model grows a section tree.
+  const deep = skeleton.services.filter(service => (service.mount.match(/\./g) ?? []).length > 1).map(service => service.mount)
+  if (deep.length > 0) {
+    throw new Error(`CLOUD_SDK_PARITY_NESTING: nested sub-client mounts deeper than one level are not modeled: ${deep.join(', ')}`)
+  }
+
   const skeletonRootMounts = skeleton.services.filter(service => service.root).map(service => service.mount)
   const fragmentServiceMounts = pages.filter(page => page.kind === 'service').map(page => page.mount)
   const missing = skeletonRootMounts.filter(mount => !byMount.has(mount))

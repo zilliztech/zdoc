@@ -20,6 +20,7 @@ import {
   PUBLICATION_DIAGNOSTICS_FILE,
   publicationAnchorPath,
   createPublicationDiagnostics,
+  cloudSdkDerivationManifestTargets,
   localizedRestTargets,
   publicationOwnedTargets,
   restDerivationManifestTargets,
@@ -47,6 +48,21 @@ function fixture(root: string, stage = 'tmp/docs-tooling/en/python') {
   const diagnostics = createPublicationDiagnostics(identity, `sha256:${'1'.repeat(64)}`);
   return {diagnostics, identity, stageRoot};
 }
+
+describe('cloud-sdk derivation manifest targets', () => {
+  it('derives the en manifest from the cloud-sdk publication and nothing else', () => {
+    // The P0 review (PR #2365) caught the en-side repeat of the #2236 class:
+    // the generator staged the manifest but nothing owned it, so the first
+    // fetch would silently drop it. This pin keeps the producer wired.
+    const {publication} = resolveManualPublication('cloud-sdk', 'en');
+    const en = cloudSdkDerivationManifestTargets('en', publication);
+    expect(en).toHaveLength(1);
+    expect(en[0]).toEqual({locale: 'en', manifestPath: 'generated/en/manifests/cloud-sdk-derivation.json'});
+    expect(publicationOwnedTargets('en', publication).filter(target => target.includes('derivation')))
+      .toEqual(['generated/en/manifests/cloud-sdk-derivation.json']);
+    expect(cloudSdkDerivationManifestTargets('en', {sidebarPath: 'generated/en/sidebars/python.sidebar.js'} as never)).toEqual([]);
+  });
+});
 
 describe('publication diagnostics owned-target set', () => {
   it('frames the shared manual record so capture and publish hash the same path set', () => {

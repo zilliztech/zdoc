@@ -83,7 +83,7 @@ diffs the summary layer like the terraform description reconciliation):
   --source /path/to/zilliz-cloud-at-tag/vdc/zilliz-cloud-sdk \
   --tag zilliz-sdk-v0.1.2 --commit ec51f7a26ceae75f44f65418b8be769369e8e182 \
   --out /tmp/skeleton.json \
-  --expect-mounts acl,alerts,backups,billing,clouds,clusters,customer_managed_encryption_key_operations,environments,global_clusters,imports,jobs,metrics,milvus,models,notebooks,observability,pipelines,private_links,projects,ray,regions,service_accounts,spark,storage_integrations,volumes
+  --expect-mounts acl,alerts,backups,billing,billing.invoices,billing.usage,clouds,clusters,clusters.on_demand,customer_managed_encryption_key_operations,environments,global_clusters,imports,jobs,metrics,milvus,milvus.aliases,milvus.collections,milvus.databases,milvus.external_collections,milvus.indexes,milvus.partitions,milvus.roles,milvus.snapshots,milvus.users,milvus.vectors,models,models.credentials,models.endpoints,models.gateway,models.integrations,notebooks,observability,pipelines,private_links,projects,ray,regions,service_accounts,spark,spark.jobs,storage_integrations,volumes
 node packages/docs-tooling/src/reference/cloud-sdk/scripts/bootstrap-from-skeleton.mjs \
   --skeleton /tmp/skeleton.json \
   --rest-meta packages/docs-tooling/src/reference/rest/meta/openapi \
