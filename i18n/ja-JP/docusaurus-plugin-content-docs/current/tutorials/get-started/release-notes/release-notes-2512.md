@@ -1,22 +1,20 @@
 ---
 title: "2025年12月 リリースノート | Cloud"
 slug: /release-notes-2512
-sidebar_label: "2025年12月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: LX0RwtoEEihhNukmt1DcSQGfnjb
-sidebar_position: 12
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2512
+sidebar_label: "2025年12月"
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2512/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6 GA\{#milvus-v26-ga}
+        ## Milvus v2.6 GA
 
         このリリースは Milvus v2.6.x の GA マイルストーンであり、Zilliz Cloud 上で本番環境に対応した安定性と全機能のサポートを実現します。Geometry、Struct、TimestampTz データ型、ダウンタイムなしのフィールド追加、強化された全文検索、高速化された JSON フィルタリング、新しいリランキング関数、INT8 ベクトルのサポート、部分アップサート、MINHASH_LSH インデックスが含まれます。
 
@@ -50,7 +48,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - Milvus Endpoint の移行で Geometry データ型と Struct データ型がサポートされるようになり、空間形状や深くネストされた属性を持つコレクションをシームレスに移行できるようになりました。
 
@@ -76,13 +74,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## ボリューム GA（旧 Stage）\{#volume-ga-formerly-stage}
+        ## ボリューム GA（旧 Stage）
 
         **Stage が GA に到達し**、正式に **ボリューム** へ名称変更されたことをお知らせできることを嬉しく思います。ボリュームは、構造化テーブルまたは非構造化データファイルのコレクションを格納するマネージドオブジェクトストアであり、Zilliz Cloud におけるスケーラブルなデータオンボーディングと ETL ワークフローのための統合データレイヤーとして機能します。
 
         この GA リリースの新機能は次のとおりです。
 
-        - **ボリュームレベルの RBAC** 
+        - **ボリュームレベルの RBAC**
 
             read/write 権限に対する、きめ細かなロールベースのアクセス制御です。
 
@@ -90,7 +88,7 @@ import Grid from '@site/src/components/Grid';
 
             Zilliz Cloud コンソールでボリュームを直接作成、管理、監視できます。
 
-        - **GCP のサポート** 
+        - **GCP サポート**
 
             ボリュームは **AWS および GCP** をサポートするようになり、マルチクラウドの柔軟性を実現します。
 
@@ -98,11 +96,11 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、[マネージドボリューム](/docs/managed-volume) を参照してください。
 
-        ## 組織レベルの IP アクセス許可リスト\{#organization-level-ip-access-allowlist}
+        ## 組織レベルの IP アクセス許可リスト
 
         セキュリティを強化し、エンタープライズのコンプライアンス要件を満たすため、Zilliz Cloud は Enterprise プランと Business Critical プランで組織レベルの IP アクセス許可リストをサポートするようになりました。
 
-        - **詳細なアクセス制御** 
+        - **きめ細かなアクセス制御**
 
             組織のオーナーは、コンソールアクセス用の信頼できる IPv4 アドレスまたは CIDR 範囲を定義できます。承認されていないソースからのトラフィックはブロックされます。
 
@@ -112,7 +110,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細は、[コンソール IP 許可リストの設定](/docs/setup-console-ip-allowlist) を参照してください。
 
-        ## MFA セキュリティアップグレード：\{#mfa-security-upgrade}
+        ## MFA セキュリティアップグレード：
 
         Zilliz Cloud は **TOTP ベースの MFA**（例：Google/Microsoft Authenticator）をサポートするようになり、メールベースの認証より強力な保護を提供します。
 

@@ -1,26 +1,24 @@
 ---
 title: "リリースノート（2023年10月17日） | Cloud"
 slug: /release-notes-230
-sidebar_label: "2023年10月17日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "EU における AWS フランクフルトリージョンの提供開始をお知らせします。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key アクセス、生ベクトルの取得、JSONCONTAINS Filter、Entity Count などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービスの安定性に関する注目すべき改善も実施し、ユーザーエクスペリエンスを向上させています。 | Cloud"
 type: origin
-token: MocQwCCItiHYEbkkJtOcROPTnod
-sidebar_position: 32
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-230
+sidebar_label: "2023年10月17日"
+sidebar_position: 32
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-230/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # リリースノート（2023年10月17日）
 
-EU における AWS フランクフルトリージョンの提供開始をお知らせできることをうれしく思います。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key アクセス、生ベクトルの取得、JSON_CONTAINS フィルター、エンティティ数などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービスの安定性に関する注目すべき改善も実施し、ユーザーエクスペリエンスを向上させています。
+EU における AWS フランクフルトリージョンの提供開始をお知らせします。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key アクセス、生ベクトルの取得、JSON_CONTAINS Filter、Entity Count などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービスの安定性に関する注目すべき改善も実施し、ユーザーエクスペリエンスを向上させています。
 
 ## Milvus 互換性\{#milvus-compatibility}
 
@@ -48,7 +46,7 @@ Dedicated クラスターで利用できる最新のベータ機能で、未来�
 
 - ***アクセス制御***
 
-    [API Key](./undefined) または [ユーザー名とパスワードによる認証](/docs/cluster-credentials) を使用して、Dedicated クラスターおよび Serverless インスタンスに安全にアクセスできます。
+    Dedicated クラスターと Serverless インスタンスには、[API Key](/docs/manage-api-keys) または[ユーザー名とパスワードによる認証](/docs/cluster-credentials) を使用して安全にアクセスできます。
 
 - ***Raw ベクトルの取得***
 

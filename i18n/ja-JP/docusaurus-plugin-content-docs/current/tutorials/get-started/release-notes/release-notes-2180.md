@@ -1,22 +1,22 @@
 ---
 title: "リリースノート（2025年7月15日） | Cloud"
 slug: /release-notes-2180
-sidebar_label: "2025年7月15日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリリースでは、Zilliz Cloud が、運用効率、柔軟性、ユーザーエクスペリエンスの向上を目的とした数多くの強力な機能強化を導入しています。これらには、クラスターレベルのスケジュールされたオートスケーリングのサポート、新しい Merge Data API によるスキーマ進化、データ取り込みを効率化するクラウドネイティブデータレイヤーである Stage の導入、データベースをまたぐ選択を伴うクラスターレベルのバックアップからの部分リストア、JSON Path インデックスの UI サポートが含まれます。これらの機能を組み合わせることで、GenAI 時代において、複雑なワークロードをより効果的に管理し、メンテナンスのオーバーヘッドを削減し、開発サイクルを加速できます。 | Cloud"
 type: origin
-token: WBONwyqFAi02DTkCG41c93wCn6e
-sidebar_position: 16
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2180
+sidebar_label: "2025年7月15日"
+sidebar_position: 16
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2180/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2025年7月15日）
 
@@ -24,7 +24,7 @@ import Admonition from '@theme/Admonition';
 
 ## Milvus との互換性\{#milvus-compatibility}
 
-このリリース以降に作成されたすべての Zilliz Cloud クラスターは **Milvus v2.5.x** と互換性があり、Milvus v2.5.x のすべての機能が **Generally Available** です。
+このリリース以降に作成されたすべての Zilliz Cloud クラスターは **Milvus v2.5.x** と互換性があり、Milvus v2.5.x のすべての機能が **一般提供** されています。
 
 機能の提供状況の詳細については、[現在の機能提供状況](/docs/feature-availability) を参照してください。
 

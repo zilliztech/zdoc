@@ -1,22 +1,20 @@
 ---
-title: " 2025年10月 リリースノート | Cloud"
+title: "2025年10月 リリースノート | Cloud"
 slug: /release-notes-2510
-sidebar_label: "2025年10月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: PmaowiSUaiTa8ckPMYJcqdRYnQg
-sidebar_position: 14
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2510
+sidebar_label: "2025年10月"
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2510/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6.x パブリックプレビュー\{#milvus-v26x-public-preview}
+        ## Milvus v2.6.x パブリックプレビュー
 
         今回のリリースにより、**Milvus v2.6.x クラスター** が Zilliz Cloud で **パブリックプレビュー** として利用可能になりました。安定性、効率性、柔軟性を向上させる複数の機能強化と最適化を備えています。
 
@@ -52,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
         **パブリックプレビュー** を有効にするには、Zilliz Cloud コンソールの **クラスター Overview** ページで **Try Preview Features** を選択して、クラスターを Milvus v2.6.x にアップグレードします。アップグレード後も、Milvus v2.5.x の機能は引き続き利用できます。
 
-        ## Tiered Storage のアップグレード\{#tiered-storage-upgrade}
+        ## Tiered Storage のアップグレード
 
         Zilliz Cloud の Tiered Storage がアップグレードされ、パフォーマンスとコスト効率が最適化されました。現在、すべての Extended Capacity クラスターは新しいアーキテクチャに移行されており、以下の主な改善点を提供します。
 
@@ -62,7 +60,7 @@ import Grid from '@site/src/components/Grid';
 
         - **コスト削減**: コンピュートコストは 25% 削減され、ストレージコストは 1 GB あたり月額 &#36;0.30 から &#36;0.04 へ 87% 低下します。10 TB のデータセットでは、高いパフォーマンスを維持しながら、月間ストレージコストが &#36;3,000 から &#36;400 に削減されます。
 
-        ## Cross-Region Backup\{#cross-region-backup}
+        ## Cross-Region Backup
 
         Zilliz Cloud は、Dedicated クラスター向けの Cross-Region Backup をサポートするようになり、災害復旧機能を強化します。この機能は、バックアップを他のリージョンに自動的にレプリケートすることで、クラウドリージョン全体の障害に対する耐障害性を確保します。
 
@@ -76,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[他のリージョンへのコピー](/docs/backup-to-other-regions) を参照してください。
 
-        ## インデックス構築レベル\{#index-build-level}
+        ## インデックス構築レベル
 
         Milvus 2.6.x と次世代の量子化エンジンでは、アプリケーションのニーズに合わせて、検索精度（再現率）とデータ容量の間のトレードオフをきめ細かく調整できます。Zilliz Cloud の新しいインデックス構築レベル機能を使用すると、ベクトル検索のパフォーマンスを制御でき、インデックスの作成時に 3 つのレベルから選択できます：
 
@@ -88,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[インデックス構築レベルの調整](/docs/tune-index-build-level) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **Analyzer GUI** を使用して、**言語固有のテンプレート** でアナライザーをすばやく構成し、結果を **テスト** できるようになりました。これにより、アナライザーの設定がトークン化にどのように影響し、最終的に全文検索結果にどのように影響するかをユーザーが理解しやすくなります。デモについては、[アナライザーの概要](./analyzer-overview#example-use-on-the-zilliz-cloud-console) を参照してください。
 
@@ -96,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
         - データを含まないコレクションをクローンする際に、スキーマを編集し、コレクション設定を変更できるようになりました。
 
-        ## 非推奨のお知らせ\{#deprecation-notice}
+        ## 非推奨のお知らせ
 
         - Pipeline 機能は非推奨となり、現在はオフラインです。
 
@@ -114,7 +112,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Azure North Europe（アイルランド）をサポート\{#support-azure-north-europe-ireland}
+        ## Azure North Europe（アイルランド）をサポート
 
     </div>
 

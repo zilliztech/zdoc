@@ -1,26 +1,24 @@
 ---
-title: " 2025年11月のリリースノート  | Cloud"
+title: "2025年11月のリリースノート | Cloud"
 slug: /release-notes-2511
-sidebar_label: "2025年11月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "（プレースホルダー） | Cloud"
 type: origin
-token: CK0ewQWC2iz6lakP0kscqogbnGh
-sidebar_position: 13
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2511
+sidebar_label: "2025年11月"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2511/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
-#  2025年11月のリリースノート 
+#  2025年11月のリリースノート
 
 <Grid columnSize="2" widthRatios="16,83">
 
@@ -32,11 +30,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Business Critical プランの提供開始\{#business-critical-plan-availability}
+        ## Business Critical プランの提供開始
 
         Zilliz Cloud は、最高水準のセキュリティ、コンプライアンス、可用性を必要とする組織向けに、**Business Critical** プランを提供するようになりました。既存の HIPAA および SOC 2 Type II への準拠準備に加え、このプランでは、Global クラスター、自動フェイルオーバーを備えたマルチリージョンレプリケーション、ポイントインタイムリカバリ（PITR）などの高度な機能を提供し、グローバル規模でより強固なデータ保護、規制への適合、運用レジリエンスを実現します。詳細の確認や、このプランがお使いの環境に適しているかの評価については、[お問い合わせください](https://zilliz.com/contact-sales)。
 
-        ## Milvus v2.6.x の新機能\{#milvus-v26x-new-features}
+        ## Milvus v2.6.x の新機能
 
         - **Geometry データ型のサポート** — 地理空間検索、ジオフェンシング、ルーティング、地図ベースのアプリケーション向けに、複雑な空間シェイプ（POINT、LINESTRING、POLYGON）を保存およびクエリできます。詳細は、[Geometry Field](./use-geometry-field) を参照してください。
 
@@ -46,17 +44,17 @@ import Grid from '@site/src/components/Grid';
 
         - **Loading ステータスでのスカラーインデックス削除をサポート** — コレクションが Loading ステータスの間も、スカラーインデックスの削除と再構築を可能にします。
 
-        ## プランのプロジェクトレベルへの移行\{#plan-moved-to-the-project-level}
+        ## プランのプロジェクトレベルへの移行
 
-        今回のリリースにより、サブスクリプションプランは、クラスターレベルではなく **Project** レベルで管理されるようになりました。これにより、構成の一貫性が向上し、機能ガバナンスが簡素化されます。特に、複数のクラスターを運用する組織に有効です。
+        今回のリリースでは、サブスクリプションのプランがクラスターレベルではなく **プロジェクト** レベルで管理されるようになり、構成の一貫性が向上するとともに、特に複数のクラスターを運用する組織にとって機能のガバナンスが簡素化されます。
 
         既存のワークロード、機能、課金は変更されず、構成の更新も必要ありません。
 
-        今後は、**新しいプロジェクト**でプラン（Standard、Enterprise、Business Critical）の選択が必要になり、**クラスター**ではデプロイオプション（Free、Serverless、Dedicated）を選択するようになります。
+        今後、**新しいプロジェクト**ではプラン（Standard、Enterprise、Business Critical）の選択が必要になり、**クラスター**ではデプロイメントオプション（Free、Serverless、Dedicated）を選択します。
 
         詳細は、[プランの詳細比較](/docs/select-zilliz-cloud-service-plans) を参照してください。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **フルテキスト検索を有効にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効にして、Milvus が提供するフルテキスト検索機能を最大限に活用できるようになりました。詳細は、[Migrate from Milvus to Zilliz Cloud Via Endpoint](/docs/via-endpoint) および [External Migration Basics](/docs/external-migration-basics) を参照してください。
 

@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年9月27日） | Cloud"
 slug: /release-notes-221
-sidebar_label: "2023年9月27日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のローンチを発表できることを大変うれしく思います。このリリースでは、新しい CU サイズオプションによる柔軟性の向上、前払いのサポート、さらに多くの AWS リージョンなど、さまざまな改善と機能を導入しています。 | Cloud"
 type: origin
-token: YtxBwrPfBiuFDdk10GVcYY1DnGg
-sidebar_position: 33
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-221
+sidebar_label: "2023年9月27日"
+sidebar_position: 33
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-221/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年9月27日）
 
@@ -45,4 +43,3 @@ Zilliz Cloud のローンチを発表できることを大変うれしく思い�
 - クレジット有効期限監視機能の UI を強化
 
 - Playground 機能のユーザー体験を改善
-

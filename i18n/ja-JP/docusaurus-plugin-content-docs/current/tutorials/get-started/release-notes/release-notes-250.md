@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年1月18日） | Cloud"
 slug: /release-notes-250
-sidebar_label: "2024年1月18日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、データインポート機能のユーザーエクスペリエンスを最適化し、階層的な権限を持つ API Key を改良し、メトリクスとアラートの仕組みを強化しました。 | Cloud"
 type: origin
-token: VbjiwU5RYi4bWdkC48Jceltnnpd
-sidebar_position: 30
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-250
+sidebar_label: "2024年1月18日"
+sidebar_position: 30
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-250/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年1月18日）
 
@@ -32,7 +30,7 @@ Zilliz Cloud は、データインポート機能のユーザーエクスペリ�
 
 ## API Key\{#api-key}
 
-このリリースで、Zilliz Cloud は [API Key](./undefined) の統一設計を導入しました。各ユーザーは、単一の統一された API Key を使用して、Zilliz Cloud プラットフォームと複数のクラスターにアクセスできます。
+このリリースでは、Zilliz Cloud は [API Key](/docs/manage-api-keys) の統合された設計を導入しました。各ユーザーは、単一の統合 API Key を使用して、Zilliz Cloud プラットフォームと複数のクラスターにアクセスできます。
 
 Zilliz Cloud の権限設計は、RBAC（Role-Based Access Control）の原則に従い、Operation Layer と Data Layer の 2つの層に分かれています。Operation Layer では、ロールがクラスター、プロジェクト、ユーザー、請求などのリソースの運用権限を管理します。Data Layer では、ロールはデータの追加、削除、変更、クエリの機能を制御することに重点を置いています。
 

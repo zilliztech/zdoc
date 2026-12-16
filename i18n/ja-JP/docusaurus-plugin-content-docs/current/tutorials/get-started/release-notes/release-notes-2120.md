@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2024年12月26日） | Cloud"
 slug: /release-notes-2120
-sidebar_label: "2024年12月26日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "今回のリリースでは、Zilliz Cloud は BYOC ソリューション全体のセキュリティ、パフォーマンス、使いやすさを向上させる大幅な機能強化を導入します。グローバル mmap 戦略が実装され、フィールドレベルとインデックスの両方でカスタマイズ可能な構成を提供することで、検索パフォーマンスを維持しながらコレクション容量を増やすことができます。Milvus を基盤として、Zilliz Cloud はクラスター内でのデータベース作成をサポートし、データ管理とマルチテナンシーを向上させるコレクションレベルのロールベースアクセス制御（RBAC）を提供するようになりました。さらに、検索精度の設定が改良され、これらはリコール率推定機能と組み合わせられるようになったため、検索の精度とパフォーマンスを効果的に最適化できます。 | Cloud"
 type: origin
-token: OJVrwOiE4i3fFjk2J3NcneLznfh
-sidebar_position: 21
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2120
+sidebar_label: "2024年12月26日"
+sidebar_position: 21
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2120/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2024年12月26日）
 
@@ -81,4 +79,3 @@ Zilliz Cloud では、検索精度を制御してベクトル検索を最適化�
 検索中にリコール率を推定する機能を導入しました。`search_params` 内の `enable_recall_calculation` パラメーターを有効にして `true` に設定すると、検索結果の一部としてシステムが推定したリコール率を受け取ることができます。
 
 リコール率推定を `level` パラメーターと組み合わせることで、ユーザーはアプリケーションに必要なリコール率を達成するために適切な `level` 設定を簡単に特定できます。詳細については、[リコール率の取得](./single-vector-search#get-recall-rate) を参照してください。
-

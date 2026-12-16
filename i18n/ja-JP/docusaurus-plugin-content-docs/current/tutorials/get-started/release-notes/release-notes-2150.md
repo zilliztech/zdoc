@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2025年4月24日） | Cloud"
 slug: /release-notes-2150
-sidebar_label: "2025年4月24日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz BYOC に複数の機能強化が導入され、BYOC プロジェクトのインスタンス設定を構成できるようになり、クラスターで AWS PrivateLink を有効化できるようになったことをお知らせします。 | Cloud"
 type: origin
-token: JPNiwF6rPiNe0pkx460cr321nTc
-sidebar_position: 18
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2150
+sidebar_label: "2025年4月24日"
+sidebar_position: 18
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2150/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2025年4月24日）
 
@@ -54,4 +52,3 @@ JSON フィールドのインデックス作成方法と考慮事項の詳細に
 ## その他の機能強化\{#other-enhancements}
 
 クラスターのレプリカ数を変更するための新しい RESTful API エンドポイントが追加されました。詳細については、[クラスターのレプリカ数を変更](/reference/restful/modify-cluster-replica-v2) を参照してください。
-

@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2023年9月13日） | Cloud"
 slug: /release-notes-220
-sidebar_label: "2023年9月13日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のリリースを発表できることをうれしく思います。このリリースには、Zilliz Cloud クラスター間および ElasticSearch からのデータ移行、新しいチケットシステムの提供開始、データインポート機能の強化など、ユーザーエクスペリエンスを向上させるための一連の新機能が含まれています。 | Cloud"
 type: origin
-token: GqyhwKVspiYRwDk8OaucNfgJnhd
-sidebar_position: 34
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-220
+sidebar_label: "2023年9月13日"
+sidebar_position: 34
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-220/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2023年9月13日）
 

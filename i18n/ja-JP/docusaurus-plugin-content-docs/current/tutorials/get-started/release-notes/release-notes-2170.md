@@ -1,22 +1,20 @@
 ---
 title: "リリースノート（2025年6月9日） | Cloud"
 slug: /release-notes-2170
-sidebar_label: "2025年6月9日"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリリースでは、Zilliz Cloud の複数の機能にわたって、より洗練された直感的なユーザーエクスペリエンスを提供します。再設計された移行コンソールから、ポリシーベースのアラート、改善された mmap 制御まで、ワークフローをより迅速かつ柔軟で管理しやすくすることに注力しました。新しい AI アシスタント機能と GCP での BYOC のサポートにより、インフラストラクチャの管理、環境の監視、サポートの利用など、どのような場面でもプラットフォームの能力と使いやすさがさらに拡張されます。 | Cloud"
 type: origin
-token: DF8HwUTD6iScNQkVzs8cZTr8n8b
-sidebar_position: 17
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2170
+sidebar_label: "2025年6月9日"
+sidebar_position: 17
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2170/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # リリースノート（2025年6月9日）
 
@@ -40,7 +38,7 @@ import Admonition from '@theme/Admonition';
 
 ## きめ細かく柔軟なモニタリングを実現するポリシーベースのアラート\{#policy-based-alerts-for-granular-and-flexible-monitoring}
 
-このアラートシステムのアップグレードでは、よりきめ細かく柔軟なモニタリングを実現するために **Alert Policies** が導入されました。
+今回のアラートシステムのアップグレードにより、よりきめ細かく柔軟なモニタリングを実現する **Alert Policies** が導入されます。
 
 - **ポリシーベースのアラート:** 特定のクラスターを対象とした高精度なモニタリングが可能になりました。
 
@@ -54,7 +52,7 @@ import Admonition from '@theme/Admonition';
 
 ## mmap 設定の UI サポート\{#ui-support-for-mmap-settings}
 
-Zilliz Cloud は、CU タイプとプランに基づいて [クラスターレベルのデフォルト](./use-mmap#global-mmap-strategy) に従います。このリリース以降、コレクションレベルおよびフィールドレベルで、**mmap 設定** をグラフィカルユーザーインターフェース（GUI）から直接管理できます。
+Zilliz Cloud は、CU タイプとプランに基づいて [クラスターレベルのデフォルト](./use-mmap#global-mmap-strategy) に従います。このリリース以降は、コレクションレベルとフィールドレベルで、グラフィカルユーザーインターフェース（GUI）から直接 **mmap 設定** を管理できます。
 
 - **コレクションレベルの構成:** 必要に応じて、生データに mmap 設定を簡単に適用できます。
 

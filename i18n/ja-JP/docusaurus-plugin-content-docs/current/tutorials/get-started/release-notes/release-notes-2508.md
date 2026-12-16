@@ -1,22 +1,20 @@
 ---
 title: "2025年8月 リリースノート | Cloud"
 slug: /release-notes-2508
-sidebar_label: "2025年8月"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "(プレースホルダー) | Cloud"
 type: origin
-token: JNWZwEqkwiDmeSkVPBlc4hnanEe
-sidebar_position: 15
 displayed_sidebar: releasesSidebar
+token: cloud-release-notes-2508
+sidebar_label: "2025年8月"
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/release-notes-2508/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -32,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## オートスケーリングのアップグレード\{#autoscaling-upgrade}
+        ## オートスケーリングのアップグレード
 
         **Zilliz Cloud のオートスケーリング機能に大幅なアップグレードを導入します。** これにより、より優れた自動化されたリソース管理エクスペリエンスを提供できるようになります。主な改善点は以下のとおりです。
 
@@ -42,7 +40,7 @@ import Grid from '@site/src/components/Grid';
 
         - **設定の簡素化:** 最小および最大の CU サイズを設定するだけになりました。Zilliz Cloud がこの範囲内でスケーリングを自動管理し、可用性とリソース使用率のバランスを最適化します。
 
-        ## Audit Log GA\{#audit-log-ga}
+        ## Audit Log GA
 
         本リリースでは、**Audit Logs** の **GA（一般提供）** を発表できることを嬉しく思います。また、**3つのクラウドプロバイダーすべて**（AWS、GCP、Azure）でホストされるクラスターがサポートされるようになりました。
 
@@ -50,11 +48,11 @@ import Grid from '@site/src/components/Grid';
 
         GA 以降、Audit Log は **有料機能** となります。有効にするには、**Enterprise Plan** の **Dedicated クラスター** を選択してください。
 
-        - 使用状況の詳細については、[VectorDB Audit Logs User Guide](./undefined) を参照してください。
+        - 利用方法の詳細については、[VectorDB Audit Logs ユーザーガイド](/docs/audit-logs) を参照してください。
 
         - 料金情報については、[Audit Log のコスト](/docs/audit-log-cost) を参照してください。
 
-        ## SSO エクスペリエンスの向上\{#improved-sso-experience}
+        ## SSO エクスペリエンスの向上
 
         本リリースでは、Zilliz Cloud の SSO セットアッププロセスを改善し、設定をよりシンプルに、より迅速に、ミスが起こりにくいものにしました。
 
@@ -66,7 +64,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>ドキュメントの強化:</strong> **視覚的で IdP 固有の例** により、Zilliz UI と IdP 管理コンソールの間を頻繁に行き来する必要を軽減します。
 
-        ## 機能強化\{#enhancements}
+        ## 機能強化
 
         - **SDK（Python、Java）を通じたステージのライフサイクル全体** を管理できるようになりました。SDK でステージを作成した後は、ファイルのアップロードやワークフローの処理をシームレスに行えるため、開発がよりスムーズかつ効率的になります。
 
@@ -96,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## AWS シドニーリージョンのサポート\{#support-aws-sydney-region}
+        ## AWS シドニーリージョンのサポート
 
     </div>
 
