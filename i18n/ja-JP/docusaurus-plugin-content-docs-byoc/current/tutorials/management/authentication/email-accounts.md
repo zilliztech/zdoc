@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-email-accounts
 sidebar_label: "メールアカウント"
-sidebar_position: 1
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/email-accounts/source.md"
 
 ---

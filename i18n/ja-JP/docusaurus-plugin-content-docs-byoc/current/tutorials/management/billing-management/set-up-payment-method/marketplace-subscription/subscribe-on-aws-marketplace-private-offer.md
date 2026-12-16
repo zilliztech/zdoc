@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-aws-marketplace-private-offer
 sidebar_label: "AWS Marketplace（プライベートオファー）"
-sidebar_position: 3
+sidebar_position: 84
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace-private-offer/source.md"
 
 ---
@@ -49,7 +49,7 @@ AWS Marketplace でプライベートオファーをサブスクライブする�
 
 <Procedures>
 
-1. プライベートオファーについて、Zilliz アカウントエグゼクティブに連絡します。
+1.  プライベートオファーについて、Zilliz アカウントエグゼクティブに連絡します。
 
     AWS Marketplace のプライベートオファーについて[Zilliz アカウントエグゼクティブに問い合わせる](https://zilliz.com/contact-sales)際には、プライベートオファーを受け取るために AWS アカウント ID を提供する必要があります。
 

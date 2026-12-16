@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-schedule-automatic-backups
 sidebar_label: "自動バックアップのスケジュール"
-sidebar_position: 2
+sidebar_position: 41
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schedule-automatic-backups/source.md"
 
 ---
