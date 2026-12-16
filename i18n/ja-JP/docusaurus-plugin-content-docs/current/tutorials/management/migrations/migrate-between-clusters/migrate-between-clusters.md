@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-between-clusters
 sidebar_label: "Zilliz 間の移行"
-sidebar_position: 1
+sidebar_position: 24
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-between-clusters/source.md"
 
 ---

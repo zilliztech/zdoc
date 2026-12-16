@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-from-elasticsearch
 sidebar_label: "Elasticsearch"
-sidebar_position: 4
+sidebar_position: 87
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-elasticsearch/source.md"
 
 ---
@@ -31,8 +31,8 @@ Elasticsearch から Zilliz Cloud への移行を開始する前に、以下の�
 | 要件 | 詳細 |
 | --- | --- |
 | バージョン互換性 | Elasticsearch 7.x 以降 |
-| ネットワークアクセス | ソースクラスターはパブリックインターネットからアクセス可能である必要があります |
-| API アクセス | 適切な認証情報を持つ有効なクラスターエンドポイントまたはクラウド ID |
+| ネットワークアクセス | ソースクラスターにパブリックインターネットからアクセスできる必要があります。 |
+| API アクセス | 適切な認証情報を持つ有効なクラスターエンドポイントまたはクラウド ID が必要です。 |
 | ベクトルフィールドの要件 | 各ソースインデックスには、少なくとも 1 つの密ベクトルフィールドが含まれている必要があります。 |
 
 ### Zilliz Cloud の要件\{#zilliz-cloud-requirements}

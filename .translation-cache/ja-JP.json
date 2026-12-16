@@ -3381,79 +3381,79 @@
       "translatedAt": "2026-12-16T20:38:13.534Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md": {
-      "sourceHash": "982721f9fd829a425ea93f065c67ea320f2de9f54b56459ba7be61334bd66697",
+      "sourceHash": "5de46e5f5c8c51fa871cca226d902ac636a993a436bfde413781ab5842806f17",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
-      "translatedAt": "2026-12-15T10:47:10.456Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md": {
-      "sourceHash": "7c0af4128a34e5995bfbfe15b497138c047dbbebac2a33036e1d111d29082da5",
+      "sourceHash": "3a5804c820ef2aee7d81b9f204177858e4268219835ffd9f19f10a1f2273b8ae",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md": {
-      "sourceHash": "edfbeb87049b29e40e253105d5688f52f9fac6c94471d6f9e6609e6275484e07",
+      "sourceHash": "f403b476d19dce9afa5eb13e61b2814276ce6b73f73782399898e6a5c6b8f605",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md": {
-      "sourceHash": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af",
+      "sourceHash": "cbe2ea945206d71218dd910154597b0c78ae00da002073fb33a6c68b8cffecc8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md": {
-      "sourceHash": "22d6aa49eef9ac21b44d9086896f20e53bd0a7ba30cabcfbc921e030b33a3dc1",
+      "sourceHash": "78cd3f2a71e718742e2da8f2ac6b54ea17df44b2d4ab6e8b14c09acc4823af8d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md": {
-      "sourceHash": "bc9c05f088ad058458e45e153f5642a63be0b345fdda3a19eb893c0bfee4ee54",
+      "sourceHash": "bc64afd7cc06694314684f84508025de67b0a642153a7b9e686ded74659150c6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md": {
-      "sourceHash": "46929411e2fdfb3eaa30314472199334d607f0f7c558c22acaf5bd2469d88114",
+      "sourceHash": "f492f448d9f98bfb60851fe5151eb3669de973ad85371def1d34397a5b8baba5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md": {
-      "sourceHash": "d21a67530d5642cf52f0e4a52216c340e68716a93cb8dc4b22c8cefbc06446ae",
+      "sourceHash": "e6e4b42bf1fa82d7551c4c82060adb3e893180f95e131e2ed848321b98a0ef1c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone.md": {
-      "sourceHash": "35e5bfa7ea18def7c1812c2344bcd8aefce4a421fbbf961ccc2ee545d42963fc",
+      "sourceHash": "68c6346938e073814c746915e221aa10511fb52732350b17ca8c5ea90647a91d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md": {
-      "sourceHash": "ffff4466ddf3ff69329cb1575da9282113ddcb41de0ff488640bfb7a7effdf6d",
+      "sourceHash": "24629984bd0e85b838318f9bae19ca95e6eda8ab1d0a2b5f4b1599e3f895c5e1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md": {
-      "sourceHash": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d",
+      "sourceHash": "6fba5ea14f660393d7714a0d079f32715bea61c9fdbb78f0c203dea239b88b80",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md": {
-      "sourceHash": "a06e0001c97b3b396eaab8f6471fda69a0d352d6750be8c0006de00005d3079c",
+      "sourceHash": "e9984b9d66c13491fbd8b3f8eb1c60eb84b36bddf301194b269ed7f06f61d04c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md": {
-      "sourceHash": "39539a48bc3de9e02106f815e3eed28d893f17dd7a7401d34f49f67ff43b0cbd",
+      "sourceHash": "336ffec584f41e9a8e84d2a06e2b4f1c8290ff605a416a8a135a0bfb78f2ddc1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md": {
-      "sourceHash": "03118a2c4d34f39b1c82a62798926ad03e2b52e7a0bd22a787fe57dbb94586b6",
+      "sourceHash": "e47d7c595f5b3f862f33459efbbe8c17b8fb6f6f8bca0b3d13fa58a3733efdf4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md": {
-      "sourceHash": "67919931fd14c5d3f42547241fbf3a8ef6a1da03c255ecb70477c7f29e627422",
+      "sourceHash": "8712e831c956c0830e4380993f2cbffb16edbc142b4c319a3c89fc6c67281bb0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-      "translatedAt": "2026-12-15T12:05:07.449Z"
+      "translatedAt": "2026-12-16T20:46:40.908Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md": {
       "sourceHash": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82",

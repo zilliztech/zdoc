@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-via-backup-files
 sidebar_label: "バックアップファイル経由"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-backup-files/source.md"
 
 ---

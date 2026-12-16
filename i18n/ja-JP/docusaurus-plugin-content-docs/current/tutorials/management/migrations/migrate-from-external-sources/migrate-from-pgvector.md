@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-from-pgvector
 sidebar_label: "PostgreSQL"
-sidebar_position: 5
+sidebar_position: 104
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-pgvector/source.md"
 
 ---
