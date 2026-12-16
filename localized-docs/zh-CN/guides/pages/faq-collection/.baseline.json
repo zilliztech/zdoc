@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-collection",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-collection",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-collection.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-collection.json",
+    "file_sha256": "b1f0165f83e1835f28adf88dae547ef8607fb40bbf5561c4edfbbe5c140f6ad6",
+    "channels": {
+      "current_sha256": "db566cac1a4ca0b35feb5d2906c4d8684d87c370980a47b71a6cf0afcf596a37",
+      "next_sha256": "db566cac1a4ca0b35feb5d2906c4d8684d87c370980a47b71a6cf0afcf596a37"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "4b2a230ae4dfe815104b18feb6a9556fb9f67c10e12ddbe97cea4b6665e0edd1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:29.506Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "810dea8347eabaecd1af6aebafa17b76ef550550fe1e0510ad36d401c2bed3b4",
+      "zh_sha256": "5d3a02f8a79caa6855294a8d6130653ff479c140704810c169d4ed94e6e9b80d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "b3d4b2c4ef1e18faa3445c3c910f74e8829cb6bd772146ee92103ba98cacc0b1",
+      "zh_sha256": "9b4779f146065cff86eaa3681a229b3e0bb54016e7d95dbecce1558135c595d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-many-collections-are-allowed-in-a-single-cluster",
+      "en_sha256": "8a5a3e3b1b8733659bf2b77749a728fe24df855110f031f6b1872cab6d9049d6",
+      "zh_sha256": "593731ee1e88125bad023da054dbabee53d150fb3b2c3243192ed6186425b9b1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "当集群重启后重启前已加载的-collection-是否需要重新加载do-i-need-to-reload-the-collections-manually-after-i-restart-one-of-my-clusters",
+      "en_sha256": "592b181a3c663f63b03c621782494e66383aed28eba27750c4124ad0a3000a81",
+      "zh_sha256": "500475fe16deafedc7335e059e0935b6ebf656ff74ad6ed9b7e23a802774e55f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "if-dynamic-schema-was-disabled-when-the-collection-was-created-can-i-enable-it-later",
+      "en_sha256": "755ecee86dde42e2b44825c77c98a993b38643f8a4c414c7a42ebc53aee44865",
+      "zh_sha256": "8f621bc64e2408c9f9a3eab79be9a60608a65951c582c0844ce192f71a14876c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-are-the-indexing-metric-types-supported-by-zilliz-cloud",
+      "en_sha256": "e5834cf09301c671c7099214a8f21876dde1b24ca26043b64d5f4c1da1f862e1",
+      "zh_sha256": "3b87bd99017311b74d45efe9b8baf2d7d3c8b42ffe90c9ac2b96207fd00af4a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-do-i-fail-to-load-collections-what-can-i-do",
+      "en_sha256": "1f014b840cadabcd57dd2a41189d9ba143978d3f65d7e4a24cd551ee0af86d93",
+      "zh_sha256": "88915a131360b335b046b0f42bf5e8ed84bbe2b623a1e104eb42865ccb873628",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-the-concurrency-for-collection-loading-requests-how-can-i-increase-the-number-of-concurrent-requests",
+      "en_sha256": "8e7f5ced46f582f4cfd1bc2df52c648d2b6990aa075b8984735d7ad1e5eb5275",
+      "zh_sha256": "09aea53ec8703820814817ce8bc07f56907f765c8f8698295cc729a3988666aa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-set-the-ttl-time-to-live-property-of-a-created-collection",
+      "en_sha256": "dde6207f05b12c7e1c5686392ad282168d1ca2660980d59b525c51b959d3b7d9",
+      "zh_sha256": "220e4f19e2112a7ad4ce8df410932c1b86b6dbeb6187897b2519f466cede5049",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "83b74214e26b3c8e82ea095133db77726201bcca4e509479575ca3c62b7d0ecb"
+        }
+      ]
+    },
+    {
+      "anchor": "is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection",
+      "en_sha256": "6d3976dd435adb878cb00f97168b897dc7d7ada697c38a2bc9ffc244ac498530",
+      "zh_sha256": "f0cdf11ee8393c770106c3cb915bb82c7af25f5eeb7f88f36afe6a04a7295383",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-modify-the-number-of-shards-in-a-collection",
+      "en_sha256": "0afa91488e469becbdfd7da9b9ded79932e9f73050b713e3869da309dcb874d5",
+      "zh_sha256": "4a61f90e98ae9d4ca14ac449b9bfe3ab6d1892ed36ee537f6c49b7968494969e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "is-there-any-rules-for-partition-names",
+      "en_sha256": "2d998b174f3fdbb1f2f084dadc32c3da64d9b2b3fb732d56fa6d8aacf15d932b",
+      "zh_sha256": "defb72d93f904ffb72af9a6e70edd7b9d85009b5de001b36cf64937cfb123814",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-configure-custom-parameters-for-different-model-providers",
+      "en_sha256": "28287bab8e096c602c13ffb846c5d98d2d34a2db29b06e2773136ae92f659532",
+      "zh_sha256": "def0b6aef6cb3d4b9c5482953a95cd291f753681df758ec589df4e7bd4c9287b",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-users-and-roles",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-users-and-roles",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-users-and-roles.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-users-and-roles.json",
+    "file_sha256": "74baa0e7465cc27c10f20030f5d32eda2d2971a1020102ec271e21a63bce5560",
+    "channels": {
+      "current_sha256": "2622634638c5358d476a860bb3e031269e9ca07e2e5c42763cf1706235313a33",
+      "next_sha256": "2622634638c5358d476a860bb3e031269e9ca07e2e5c42763cf1706235313a33"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6175263999fc4a9bfd31d36eae035fc28db43660267d36921ba78bcde936c9e3",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:32.330Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "b73160a37cca51044796779df371550aa2a992e949107499be36a8f0c1ad9851",
+      "zh_sha256": "5c542a42c64c645e63f110e482188b02a0fd13510eeaed6c541b12e52d59876d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "ad5e2c9ce0feadbd0633b2dc027bcbdbe485b4a23199c19f70aae18b075f6ff1",
+      "zh_sha256": "d79321243b1010b3dae356ead30f1a7d4b1bc6c359ee6e2fbce6f04d7e5ca7d6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-leave-my-organization",
+      "en_sha256": "45ed90e8e6a8fd993a25186221ac71cce88ff23c545d7c6c461249f5cc546d58",
+      "zh_sha256": "74c33efa4d0c3fcfc54490961d44c984dfa5ed89202c8dd0e5685bad933291a0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-edit-my-organization-name",
+      "en_sha256": "d2b2042a595bc32b4c034b87c39d188cf6ae9521ffdedd457e8ab8ff228bd5d5",
+      "zh_sha256": "05c7984539f912c12043a1ff7000d5657946b32bcf3ab1ffd90861968ec3f83d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-invite-a-colleague-or-teammate-to-collaborate",
+      "en_sha256": "06b99de8b052f0e16af5f8819c0b72e80039236045c201843a64cac6be774e51",
+      "zh_sha256": "f5ad816746c351a2a801f56c680e4993e48ab6ad9edb98fe73225913016a79a1",
+      "code_blocks": []
+    }
+  ]
+}

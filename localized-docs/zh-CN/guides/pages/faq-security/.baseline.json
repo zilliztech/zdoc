@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-security",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-security",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-security.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-security.json",
+    "file_sha256": "c939b8a94aebcea33ee8e7d58f9c92d71aec787eedbac63d4c42b97d2d4a1de5",
+    "channels": {
+      "current_sha256": "424837b51da7fcee84ba0d3d2803b400c5a1470332dbf189479dc0f894a9234e",
+      "next_sha256": "424837b51da7fcee84ba0d3d2803b400c5a1470332dbf189479dc0f894a9234e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "dda9e099312a2f96bc5c03bca45348183d923ebe55e3b55d183c55d25a50f7c0",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:35.768Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "f81b0bc013e76f29b2d3842bd10f6180bf071f183e00bea3ba3abba1122ee87e",
+      "zh_sha256": "6b270136f005e4cc396b8eeb2fd6fbb7f747c7383b1638d6e1a8c5626faded6f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "509e598a6269fc45c157c29fbb11f6c2959544b940b7dc7184026ed72ec3ea04",
+      "zh_sha256": "b4d29041c9f5925cc296c10a09b4712d32711d71d0c34119e7ad181c2598f129",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints",
+      "en_sha256": "55d95f8e1e89221549065a326efd331caff8ee61910e2d30be13706409339fa2",
+      "zh_sha256": "ca3a273d1a8ba62515e807d0c38bf7c30ca188213d0b717f1eacac2023aaffff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-集群-endpoint-的证书有效期有多长what-is-the-certificate-validity-period-for-zilliz-cloud-cluster",
+      "en_sha256": "b0f2bca3fdb9d4ba00e0c1e375dbd6b66b7dcb9048c99a4f6411459dae8058d5",
+      "zh_sha256": "67129717ef62092ab4b62922155eb885f9594a1300407772212a5c0dc73683f2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-check-whether-a-certificate-expires",
+      "en_sha256": "0480529b9af890f104122b8ef6f5d2de0f1abde70dc7b5cb63f3284939fd9332",
+      "zh_sha256": "e2543878dda4eaeeb39cc4167b52f25e757709bc03b970cc661b5bf4933d6c0f",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "6920c404ebfc31c7a00673da79ea9b2c5d639c5c54c410b7aea6add3121b7da8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "0bf76a73ef897a7cab17115aa534e8f1790b2b05985b0a947682b81f03a2e2f7"
+        }
+      ]
+    },
+    {
+      "anchor": "what-tls-versions-are-supported-on-zilliz-cloud",
+      "en_sha256": "f4e6cbb4578ed3234863b6370235075aa2ba2f6b015e3d0831b40ddcc3f735d8",
+      "zh_sha256": "635aedb50a288a213d3bdb969c20a9906948fafb397fdd252f0673b86010c56b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "does-zilliz-cloud-support-mtls",
+      "en_sha256": "f7065a8fa9d0dc73b06db82959348ae31948b13be74cba4142f04ee6b41fe0c5",
+      "zh_sha256": "5da4468f923328cf26740d8e711e9cbf732b346dc4879388245c808f706a85bc",
+      "code_blocks": []
+    }
+  ]
+}

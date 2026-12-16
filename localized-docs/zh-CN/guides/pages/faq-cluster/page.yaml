@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: faq-cluster
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/get-started/faqs/faq-cluster
+  - manual: guides-byoc
+    path: tutorials/get-started/faqs/faq-cluster

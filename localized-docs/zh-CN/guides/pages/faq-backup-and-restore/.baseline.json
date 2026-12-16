@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-backup-and-restore",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-backup-and-restore",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-backup-and-restore.json",
+    "file_sha256": "cdd716c4224cb55b6d264b24abd897c40148123c69e4588ffc4f18ac1b626cff",
+    "channels": {
+      "current_sha256": "a58e35049c3c41ae7aeb6f788c1441c376e7154452bddd1a350083a4b244b0db",
+      "next_sha256": "a58e35049c3c41ae7aeb6f788c1441c376e7154452bddd1a350083a4b244b0db"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "671001d6cab1ada118e170d5cff394e09c769a741a88177582cd5b1b0bc4cc71",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:31.779Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "01e24513e8a6e58f751f4daa5fad23a1809c90ac67a5026db948a99ab10bafa7",
+      "zh_sha256": "365318ff1588111193f47d4dabf6e7298897db5de92abab8b01d51f1e30775c5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "a4605b9b29f1ba1fb1437b3de65dd938c5349ea1cf60732655a220f940dc66f7",
+      "zh_sha256": "76481ee82338a2cee14f71876a7a6aa36878754eab0f5fb0115ff58ca4af2302",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "is-the-backup-and-restore-feature-available-in-the-free-trial",
+      "en_sha256": "07f696e9d5d1758d8dfc89c562059b0c429f2fe2c55ee21461f4b5789ab90726",
+      "zh_sha256": "bc6a84c7d4077ec9c94c3247933d21b89622fca5dc6a42f307e0dd3707111e60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup",
+      "en_sha256": "4d0627fa5085568298dd81c111cf03b056b5eeda62e3b8db14d8e0698defa57c",
+      "zh_sha256": "5263171ca05aa812ff01fc48f6615e502634488c317f4da57fd00740ad7eb66a",
+      "code_blocks": []
+    }
+  ]
+}

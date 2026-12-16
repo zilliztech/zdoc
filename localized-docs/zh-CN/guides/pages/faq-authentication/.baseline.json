@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-authentication",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-authentication",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-authentication.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-authentication.json",
+    "file_sha256": "c4e93bdaae79aeff00204c4afd54d2601dc63b2212b70a97636aed6a63f3d8fc",
+    "channels": {
+      "current_sha256": "979746c384c6f6048504a1f74776b45d602aa61d708d867f277660a784212c6d",
+      "next_sha256": "979746c384c6f6048504a1f74776b45d602aa61d708d867f277660a784212c6d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c3f9bdce3e7490507cb063886f14dbfa4178eaa0c690fcf7a122b59227249187",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:34.062Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4e732404cc3c5ec3ad7c0edbc378f7d1eb6ee7ea6b5bcc74b3474dc5e398c889",
+      "zh_sha256": "733271c65fa5b920270d9c9ee7c599fc461ff267ffd01cc9f70ef0f97fd2f633",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "ceb2ea066fe7b926249d13b479db1745a7422cfcc41ff5c10085e3604505fc03",
+      "zh_sha256": "3510838840364535e5d5d2d8a00d903f24aa8cd1d3f0da517ba4eda21d114293",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "0857e586b5eab7390ecff64044fb3b4f16366fff4a02b5f4dcd140bd0a011ea0",
+      "zh_sha256": "4e1789d2f00667247e583007ac007edfbabe1f3cd81e7862eedfc40b2175fa3f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster",
+      "en_sha256": "66a00e07571a4b44aeed22607c4a9c8b655b3fb85b56f4147b09c0efd108697e",
+      "zh_sha256": "3670d878fea2120f11e79ba3e3d5142fd190b25d54c5ed8b18f19ace180564bd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-was-i-signed-out-of-the-zilliz-cloud-console",
+      "en_sha256": "9743a7a4e2ef9cb1417483bd6d3ef912ebecf2599d482ba1057b4cdc28833c80",
+      "zh_sha256": "bfd79480bd46d8615ac00db7decdb38b7075cc9a88a32b86518ebfa81babde47",
+      "code_blocks": []
+    }
+  ]
+}
