@@ -1006,39 +1006,39 @@
       "translatedAt": "2026-12-16T08:51:04.139Z"
     },
     "content/en/byoc/tutorials/get-started/register-with-zilliz-cloud.md": {
-      "sourceHash": "f2f4f21ae04b716304c1ba376bd7a7dff3361dfd0dc23490490ccea392d9e5c4",
+      "sourceHash": "7f5a90eba054f91e03de72a4881c305889e315d6eca80f3d5a12db2ed177fc69",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/register-with-zilliz-cloud.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "a7938d51573d8defb170249dfefddf70c497ca57f2b34ac4647b7938bbbaa95f",
+      "sourceHash": "79f3632f110e4f9141add6f779e2044c7c629f21885655d38789fdf33b3d753b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/access-control-overview.md": {
-      "sourceHash": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535",
+      "sourceHash": "681bf15f5330305c914411dcb2220825d7738fe813e11887ec1a428813970536",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/access-control-overview.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md": {
-      "sourceHash": "5206fd301b8c49c9c66a87fee720db1292cefa0e5d347c0fbbf75c621e62b39c",
+      "sourceHash": "231072a892dc8d4087c467fb2068dae0491f544b0ff78d9b1b2fe9bb78ae3f89",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md": {
-      "sourceHash": "b8a27b7572b0dafe054373f39f8116423c0c22ebda6060b360a911bb4eb898dd",
+      "sourceHash": "22840faa433da0c12f9f73b19d36c01cbb22e42e189046a825eca2dde351003f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1",
+      "sourceHash": "0dd086ce8075efe0e94711461429090edf6edcaf03c55842dd8330ac7452178c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-service-accounts.md": {
-      "sourceHash": "ced57dda60a06d3c7dba76c9f5443ee943aa4497a8a3fff8c8a2be4349d3bc73",
+      "sourceHash": "1a37f2e9987ea9b35c1ba49ea8f053636c14d82eb01aaf83456b6d069db03290",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-service-accounts.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md": {
       "sourceHash": "8e0f4e7e61a227434b44a4c027b46a1a6dec1977bc0f5439d90f1063649e2278",
@@ -1046,44 +1046,44 @@
       "translatedAt": "2026-12-07T17:44:34.297Z"
     },
     "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md": {
-      "sourceHash": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f",
+      "sourceHash": "22e73c03a37f8b7fd23128596b38ed87e783c53a4c37866e3697b3c2416d4412",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "translatedAt": "2026-12-14T18:10:23.829Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-logs/access-log-overview.md": {
-      "sourceHash": "129b61cb33ef7344add4de47556c27cfbf61aa1003a02c147d56c5d3e73f46b7",
+      "sourceHash": "b0c48c812a9668d6d56dd6cf94aade24031590728dd17d6a1e3bf568a4b4608b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-logs/access-log-overview.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-logs/access-log-reference.md": {
-      "sourceHash": "664b606b106fb58694538c6fec01d293f4c496d88b8133146879c408100a20fe",
+      "sourceHash": "d8616b431cc05ef546f7702a86b2b23c7b19531eb0e3cfdaadc19b2cdafa44d7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-logs/access-log-reference.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-logs/configure-access-logs.md": {
-      "sourceHash": "cc4410ee8758c192cd4da89a4e1a860f27500a23da47012a6b60c7b22d8a5be3",
+      "sourceHash": "d440c8671ae3b17b8aa2fffe4ec3e09b2d5066e63b8513550d5cab9a2be9c2de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-logs/configure-access-logs.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/auditing/audit-logs-ref.md": {
-      "sourceHash": "8735f838679c40f6a1d23d5aa45f409e697e41766c54e63ac7da2eeeb206fbf2",
+      "sourceHash": "0ffe0591d258ac1c2b19f5d42bc15976e23e7d396c71898901daec013c537311",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/audit-logs-ref.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "f5bb0cb862e8bea854e2a401f8867bf2e480fcf869a00ccc9fd11c81c44706b5",
+      "sourceHash": "3905a3324a7813b27d574ea186b549136ecd8013268d620de9584572147f67e2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/auditing/view-activities.md": {
-      "sourceHash": "022281458bbd3c51a78dd6a241d317288cff5fddff00c01ee4da027ac4822cb9",
+      "sourceHash": "7f7214fb6a4ad2a562704e393db81158b92f8f3d4b36108c919e7e3693f6af0c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/view-activities.md",
-      "translatedAt": "2026-12-15T09:53:06.615Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/authentication/cluster-credentials.md": {
-      "sourceHash": "8635fc5d41797ffd1daada54bf0bf984a71f810c1e8467248b16b38c492d613a",
+      "sourceHash": "247e7da5943ef2debecda23119b79aa771c4e3c44cdb7f71828036775e2f0aee",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/cluster-credentials.md",
-      "translatedAt": "2026-12-14T18:10:23.829Z"
+      "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/authentication/email-accounts.md": {
       "sourceHash": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61",

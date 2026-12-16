@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-cluster-roles-sdk
 sidebar_label: "クラスターロールの管理（SDK）"
-sidebar_position: 2
+sidebar_position: 39
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-roles-sdk/source.md"
 
 ---

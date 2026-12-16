@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-audit-logs-ref
 sidebar_label: "VectorDB 監査ログリファレンス"
-sidebar_position: 2
+sidebar_position: 40
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs-ref/source.md"
 
 ---
