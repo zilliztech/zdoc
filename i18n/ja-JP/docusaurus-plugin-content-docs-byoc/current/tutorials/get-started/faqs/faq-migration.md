@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-migration
 sidebar_label: "FAQ: Migration"
-sidebar_position: 5
+sidebar_position: 13
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-migration/source.md"
 
 ---

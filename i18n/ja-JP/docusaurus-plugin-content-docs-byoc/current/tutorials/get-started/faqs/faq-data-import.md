@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-data-import
 sidebar_label: "FAQ: データインポート"
-sidebar_position: 4
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-data-import/source.md"
 
 ---

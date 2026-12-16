@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-collection
 sidebar_label: "FAQ: コレクション"
-sidebar_position: 3
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-collection/source.md"
 
 ---
@@ -140,3 +140,4 @@ partition key は、partition に基づく検索最適化ソリューション�
 ### partition 名にルールはありますか？\{#is-there-any-rules-for-partition-names}
 
 はい。partition 名には、文字、数字、アンダースコア（“_”）、ハイフン（“-”）のみを使用でき、数字またはハイフンで始めることはできません。
+
