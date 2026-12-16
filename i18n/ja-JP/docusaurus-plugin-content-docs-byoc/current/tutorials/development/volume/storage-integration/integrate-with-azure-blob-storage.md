@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-azure-blob-storage
 sidebar_label: "Azure Blob Storage"
-sidebar_position: 3
+sidebar_position: 83
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
@@ -192,3 +192,4 @@ import Procedures from '@site/src/components/Procedures';
 | `AuthorizationPermissionMismatch` または HTTP 403 | ロールが存在しないか、スコープが正しくないか、Azure RBAC がまだ反映されていません。 | 対象のストレージスコープで **Storage Blob Data Contributor** がアプリケーションのサービスプリンシパルに割り当てられていることを確認してください。 |
 | Container not found | ストレージアカウント名またはコンテナ名が正しくありません。 | `https://`、`.blob.core.windows.net`、または blob パスを含めず、名前だけを入力してください。 |
 | 認証は成功するがストレージに到達できない | ストレージファイアウォール、プライベートエンドポイント、DNS 構成、またはネットワークポリシーがアクセスをブロックしています。 | 選択した BYOC-I データプレーンからストレージアカウントのエンドポイントへの接続を確認してください。 |
+

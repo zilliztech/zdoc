@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-dql-sessions-external-collection
 sidebar_label: "DQL セッション"
-sidebar_position: 2
+sidebar_position: 63
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dql-sessions-external-collection/source.md"
 
 ---

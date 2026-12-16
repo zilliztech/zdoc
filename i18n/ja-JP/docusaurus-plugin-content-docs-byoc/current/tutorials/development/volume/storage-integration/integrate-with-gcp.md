@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-gcp
 sidebar_label: "Google Cloud Storage"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
@@ -180,3 +180,4 @@ Zilliz Cloud の統合ウィザードには、認可する Google Cloud サー�
 | `verify bucket access failed` | サービスアカウントがバケットのメタデータを読み取れません。 | カスタムロールに `storage.buckets.get` が含まれ、正しいバケットに付与されていることを確認してください。 |
 | Principal not found | 表示されたストレージ GSA のメールアドレスが誤ってコピーされたか、別の統合のものです。 | 現在の Zilliz Cloud 統合ウィザードのステップ 4 から Google Cloud Service Account をもう一度コピーし、IAM の付与を再試行してください。 |
 | 統合の検証は成功するが、後続のワークフローで読み取りまたは書き込みができない | オブジェクトの権限が不足しているか、別のポリシーによってブロックされています。 | `storage.objects.get`、`storage.objects.list`、`storage.objects.create` を確認し、さらに組織の拒否ポリシーと KMS ポリシーも確認してください。 |
+

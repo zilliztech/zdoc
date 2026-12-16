@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-tune-index-build-level
 sidebar_label: "ビルドレベルを調整する"
-sidebar_position: 2
+sidebar_position: 62
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-index-build-level/source.md"
 
 ---
@@ -411,12 +411,12 @@ curl --request POST \
 
 <Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
-1. 対象クラスターの コレクション タブで **+ Create Collection** をクリックします。
+1. Click **+ Create コレクション** on the Collection tab in the target cluster.
 
-1. **Create Collection** ページでスキーマを設定します。
+1. On the **Create Collection** page, set up the スキーマ.
 
     ベクトルフィールドのデータ型が、有効なオプションである **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかであることを確認してください。
 
-1. **Create インデックス** セクションで **Edit Index** をクリックします。
+1. In the **Create インデックス** section, click **Edit Index**.
 
-1. 表示された Edit ベクトル Index フィールドで、**Metric Type** と **Index Build Level** を設定できます。
+1. In the prompted Edit ベクトル Index field, you can set **Metric Type** and **Index Build Level**.
