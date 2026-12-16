@@ -1,31 +1,30 @@
 ---
 title: "Zilliz Antigravity プラグイン | クラウド"
 slug: /google-antigravity-plugin
-sidebar_label: "Google Antigravity プラグイン"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
+description: "Google Antigravity（zilliz）向けの公式 Zilliz Cloud プラグインは、Zilliz Cloud および Milvus ベクトルデータベースのライフサイクル全体の管理を、Antigravity App、Antigravity IDE 拡張機能、agy CLI に直接提供します。 | クラウド"
+type: origin
+displayed_sidebar: default
+token: cloud-google-antigravity-plugin
+sidebar_label: "Google Antigravity プラグイン"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:
   channel: next
-description: "Google Antigravity（zilliz）向けの公式 Zilliz Cloud プラグインは、Zilliz Cloud および Milvus ベクトルデータベースのライフサイクル全体の管理を、Antigravity App、Antigravity IDE 拡張機能、agy CLI に直接提供します。 | クラウド"
-type: origin
-token: KC0pwk70zibIcKkKQdMcysHnn3f
-sidebar_position: 5
-displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Antigravity プラグイン
 
-**Google Antigravity**（**zilliz**）向けの公式 **Zilliz Cloud** プラグインは、Zilliz Cloud および Milvus ベクトルデータベースのライフサイクル全体の管理を、Antigravity App、Antigravity IDE 拡張機能、**agy** CLI に直接提供します。
+**Google Antigravity**（**zilliz**）向けの公式 **Zilliz Cloud** プラグインは、Zilliz Cloud および Milvus ベクトルデータベースのライフサイクル全体の管理を、Antigravity App、Antigravity IDE 拡張機能、および **agy** CLI の各環境で直接提供します。
 
 ## 概要\{#overview}
 
@@ -52,7 +51,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Admonition type="info" title="Notes">
 
-    - [無料の Zilliz Cloud アカウントにサインアップするには、ここをクリックしてください。](https://cloud.zilliz.com)
+    - [無料の Zilliz Cloud アカウントにサインアップするには、こちらをクリックしてください。](https://cloud.zilliz.com)
 
         クレジットカードは不要で、無料枠のクラスターをすぐに利用できます。
 
@@ -90,7 +89,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - **オプション B — Antigravity CLI の対話型プロンプト**
 
-        アクティブなセッション内で **/plugin** を実行し、**Discover** に切り替えて **zilliz** をハイライトし、**Ctrl + S** を押します（または、以下のインラインコマンドを実行します）。
+         アクティブなセッション内で **/plugin** を実行し、**Discover** に切り替えて **zilliz** をハイライトし、**Ctrl + S** を押します（または、以下のインラインコマンドを実行します）。
 
     - **オプション C — シェル CLI（agy）**
 
@@ -99,10 +98,10 @@ import Procedures from '@site/src/components/Procedures';
         ```bash
         # Install from the official Antigravity Marketplace
         agy plugin install zilliz
-        
+
         # Or install directly from the official GitHub repository subdirectory
         agy plugin install https://github.com/zilliztech/zilliz-plugin/tree/main/plugins/zilliz
-        
+
         # Verify installation
         agy plugin list
         ```

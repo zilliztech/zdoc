@@ -3516,9 +3516,9 @@
       "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
-      "sourceHash": "8da619cba7fcb6370dc93d45b71f3b79478a6805b65063256325d26533134966",
+      "sourceHash": "ec6741eba564080e81cdeb66f4c7e2651e73d8439a1ab2023d5f1686305269ec",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-16T06:10:33.773Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md": {
       "sourceHash": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6",
