@@ -37,7 +37,7 @@ Audit logs can be forwarded to an object storage bucket. Currently, Zilliz Cloud
 
 Intra-region data transfers currently incur no additional charges.
 
-For details on data transfer pricing, see [Data Transfer](./data-transfer-cost).
+For details on data transfer pricing, see [Data Transfer](/docs/data-transfer-cost).
 
 ## Example
 
