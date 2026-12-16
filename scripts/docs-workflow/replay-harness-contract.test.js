@@ -44,6 +44,34 @@ test('PR and scheduled CI use the stable replay harness entrypoints', () => {
   assert.match(scheduledWorkflow, /run: pnpm test:replay:translation(?:\r?\n|$)/u)
 })
 
+test('PR CI validates the replay suites against the dev-owned real snapshot', () => {
+  const pullRequestWorkflow = read('.github/workflows/site-validation.yml')
+  const snapshot = /^  snapshot: '(.+)',$/mu.exec(read('scripts/docs-workflow/replay-cloud-pages.js'))?.[1]
+  assert.ok(snapshot, 'REAL_ASSET_PATHS.snapshot must stay defined')
+  const overlayBlock =
+    /- name: Overlay dev-owned replay snapshot from dev tip\r?\n(?:.*\r?\n)*?      - run: pnpm test:replay(?:\r?\n|$)/u.exec(pullRequestWorkflow)?.[0]
+  assert.ok(overlayBlock, 'the dev snapshot overlay step must run immediately before pnpm test:replay')
+  const overlaid = [...overlayBlock.matchAll(/FETCH_HEAD:([^\s"]+)/gu)].map(match => match[1])
+  assert.deepEqual(overlaid, [snapshot])
+  // Adjacency is part of the pin: the overlay must be the step immediately
+  // preceding pnpm test:replay, so every later check runs on dev-fresh bytes.
+  assert.ok(
+    overlayBlock.replace(/\r/g, '').endsWith(`> ${snapshot}\n      - run: pnpm test:replay\n`),
+    'the overlay step must be the step immediately preceding pnpm test:replay',
+  )
+})
+
+test('scheduled CI replays the hermetic suites against the dev tip', () => {
+  const scheduledWorkflow = read('.github/workflows/replay-tests.yml')
+  const devJob = /  dev_real_asset_replay:\r?\n(?:.*\r?\n)*?      - name: Run hermetic replay suites against dev-owned real assets\r?\n        run: pnpm test:replay(?:\r?\n|$)/u.exec(scheduledWorkflow)?.[0]
+  assert.ok(devJob, 'replay-tests.yml must replay the hermetic suites against the dev tip')
+  assert.match(devJob, /ref: dev/u)
+  // The dev-tip job must run the same aggregate entrypoint PR CI overlays, so
+  // a real-asset shape drift that evades the per-PR snapshot overlay still
+  // surfaces on the daily schedule.
+  assert.match(devJob, /run: pnpm test:replay(?:\r?\n|$)/u)
+})
+
 test('operator and agent prose name the replay harness selection contract', () => {
   const readme = read('README.md')
   const agents = read('AGENTS.md')

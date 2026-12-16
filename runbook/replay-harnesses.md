@@ -113,3 +113,19 @@ node scripts/docs-workflow/replay-cloud-pages.js \
 ```
 
 When verifying externally downloaded checkpoint artifacts, optionally pass `--retained-checkpoint-root /absolute/path/to/downloaded-checkpoints` so the harness runs `preflightCheckpointArchive` over every checkpoint `checkpoint.tar.gz` + `manifest.json` and records its verification digest inside `cloud-pages-replay-report.json`. Preserve the generated `cloud-pages-replay-report.json` alongside `pnpm build:en` and `pnpm build:zh-CN` verification output.
+
+
+## Sync candidate red on `Validate tooling consistency` (real-asset drift)
+
+A master-to-dev sync candidate fails site validation when `pnpm test:replay` inside the `Validate tooling consistency` job fails - most commonly `replay-cloud-pages` scenario CD-WP6-8 asserting non-zero routing errors over the retained snapshot's head. The hermetic suites read dev-owned real assets from the checkout (`guides-uat-last-success.json` above), so this signature means a fetch publish changed the retained snapshot's head composition on dev into a route shape the fixture does not seed or route. It has recurred: 2026-12-14 (cloud-cut-over records, fixed by seeding `cloud-docs/` pages) and 2026-12-16 (shared-docs page records).
+
+Two tripwires catch that drift earlier now:
+
+- PR CI overlays the dev tip's snapshot bytes onto the PR tree before `pnpm test:replay` (site-validation `Validate tooling consistency`), so a PR that would break against today's dev state goes red before merge.
+- The scheduled replay workflow replays the same aggregate against the dev tip daily (`replay-tests.yml` -> `dev_real_asset_replay`, 03:23 UTC).
+
+Diagnosis recipe:
+
+1. Reproduce locally with the failing bytes: copy the dev tip's `packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json` over the checkout copy and run `pnpm test:replay:cloud-pages`.
+2. Read the real-head routing canary in `replay-cloud-pages.test.js` (scenario CD-WP6-8) and its harness twin at the top of `runAllReplayScenarios` in `replay-cloud-pages.js`: both route a 30-record head window with production-parity shared-page availability (`pinnedSharedPages` over the fixture master seeded from the real checkout).
+3. Fix the shape at the fixture/production-parity layer - never by weakening the zero-error assertion or hard-coding the failing records. If the new shape needs a routing lane the fixture cannot seed, end the canary at routing and leave the deeper stage to its owning suite, and record why in the scenario comment.

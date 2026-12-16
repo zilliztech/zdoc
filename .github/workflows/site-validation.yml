@@ -240,6 +240,29 @@ jobs:
       - run: pnpm check:reference-presentation
       - run: pnpm check:reconciliation-policy
       - run: pnpm test:translation
+      # The hermetic replay suites read dev-owned real assets from the
+      # checkout; without this overlay PR CI would validate against master's
+      # stale snapshot copy, and a dev-side shape drift would first surface at
+      # master-to-dev sync time (2026-12-14 and 2026-12-16 both failed exactly
+      # there via replay-cloud-pages CD-WP6-8). Copy the dev tip's snapshot
+      # bytes so `pnpm test:replay` below validates this PR against today's
+      # dev state — the same condition the sync candidate later checks. This
+      # path is REAL_ASSET_PATHS.snapshot in scripts/docs-workflow/
+      # replay-cloud-pages.js and is dev-owned per
+      # deploy/contracts/master-tooling-sync.json (meta/snapshots). The other
+      # REAL_ASSET_PATHS entries are master-owned stable config; dev-side
+      # drift across all of them is covered daily by the dev-tip replay job in
+      # replay-tests.yml (dev_real_asset_replay). On workflow_dispatch
+      # candidate validations the overlay validates dev tip's snapshot bytes
+      # rather than the dispatched candidate's own copy - fail-closed and
+      # directionally correct (post-sync dev carries those newer bytes), but
+      # it means a candidate can go red for dev state that postdates it.
+      - name: Overlay dev-owned replay snapshot from dev tip
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin dev
+          git show "FETCH_HEAD:packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json" \
+            > packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
       - run: pnpm test:replay
 
   workflow_lint:
