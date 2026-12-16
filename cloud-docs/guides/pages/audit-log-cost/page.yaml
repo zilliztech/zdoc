@@ -2,6 +2,8 @@ schema_version: 1
 publish:
   - manual: guides
     path: tutorials/management/cost-management/understand-cost/audit-log-cost
+  - manual: guides-byoc
+    path: tutorials/management/cost-management/understand-cost/audit-log-cost
 metadata:
   deprecate_since: false
 legacy_feishu:

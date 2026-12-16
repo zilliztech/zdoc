@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "node",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "base_pin": "075cc300025a4c3d0bed00867a1e97987f2bd7f2",
+  "head_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
+  "proposals_sha256": "1f394e3ad7a1b0ba1403bf7eec72f30d2b60d15c98f75814a2df321cec68c3e0",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-dataimport-formatter-b75fedf1",
+      "page": "DataImport/Formatter.md",
+      "kind": "update_cloud_page",
+      "target_file": "DataImport-Formatter.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "1d57f03fe8525d92cf848e866b409217b516b52cd54eab1767ea12b93d5dbf2b",
+      "matched_by": "path-only",
+      "summary": "Complete DataImport-Formatter.md draft derived from the formatter source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "DataImport/Formatter.md",
+        "file": "DataImport-Formatter.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 765,
+        "bytes_after": 1191,
+        "bytes_delta": 426
+      },
+      "base_pin": "075cc300025a4c3d0bed00867a1e97987f2bd7f2",
+      "head_pin": "ef54838d75cc54cb926e06b688ad7850e6857553"
+    }
+  ],
+  "advisory": [],
+  "not_proposed": [
+    {
+      "page": "Client/close.md",
+      "target_file": "close.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Client/getTelemetry.md",
+      "target_file": "getTelemetry.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Client/session.md",
+      "target_file": "session.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/BulkWriterOptions.md",
+      "target_file": "DataImport-BulkWriterOptions.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/FlushEvent.md",
+      "target_file": "DataImport-FlushEvent.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/HttpImportCreateReq.md",
+      "target_file": "DataImport-HttpImportCreateReq.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/HttpImportCreateResponse.md",
+      "target_file": "DataImport-HttpImportCreateResponse.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/HttpImportListResponse.md",
+      "target_file": "DataImport-HttpImportListResponse.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/HttpImportProgressReq.md",
+      "target_file": "DataImport-HttpImportProgressReq.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "DataImport/HttpImportProgressResponse.md",
+      "target_file": "DataImport-HttpImportProgressResponse.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager.md",
+      "target_file": "VolumeManager.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    }
+  ]
+}

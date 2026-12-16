@@ -9,7 +9,9 @@ publish:
 
 # Content provenance:
 #   Cloud-only differences: the backup-link paragraph uses Zilliz Cloud wording
-#   (Create Backup) and the Further readings section is replaced by DocCardList.
+#   (Create Backup), the Further readings section is replaced by DocCardList,
+#   and the milvus-table block is replaced with Zilliz Cloud wording plus a
+#   global-cluster availability bullet appended to the limits list.
 #   The page publishes to Guides (Zilliz.SaaS) only, matching the Base record.
 transforms:
   - operation: replace

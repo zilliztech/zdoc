@@ -250,6 +250,8 @@ Use the stable package scripts so local development and CI exercise the same sui
 - `pnpm test:replay` is the PR-level contract + Fetch + recovery + requested Guides + shared-pages + localized-pages + cloud-pages + git-toc + pure-git-publish gate.
 - `pnpm test:replay:all` runs every hermetic replay suite before a cross-pipeline merge.
 
+Real-asset drift coverage: the hermetic suites read dev-owned real assets from the checkout (for example `guides-uat-last-success.json`), so cross-boundary compatibility gets a blocking PR check. The `dev compatibility` job routes the dev tip's snapshot with the PR harness; any failure blocks the merge, and the error message attributes it against master's harness on the same bytes (PR-caused vs dev drift). A dev drift therefore freezes merges until a harness fix lands on master - the fix PR passes this check (the fixed harness routes the drifted snapshot) and the sync carries it to dev, reopening the gate. The scheduled replay workflow mirrors the state on the dev side daily (`replay-tests.yml` -> `dev_real_asset_replay`). Sync candidates that still fail `Validate tooling consistency` on `replay-cloud-pages` CD-WP6-8 point at the retained snapshot's head composition - see [runbook/replay-harnesses.md](runbook/replay-harnesses.md).
+
 The replay harnesses use the platform system temporary directory for their isolated lanes, replicas, and evidence roots. The translation replay harness accepts an explicit override via `ZDOC_REPLAY_SAFE_ROOT` when the default is not appropriate.
 
 Before accepting shared Fetch publication changes, additionally run the full local evidence mode:
