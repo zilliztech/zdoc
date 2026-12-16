@@ -4,11 +4,64 @@
   "group": "cpp",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "pr_head": "b05806c6b5cfc95542d5233a3161a508f6be2dbb",
   "base_pin": "fd463383e3300587d6523684f8d7a78516695196",
   "head_pin": "1e84b08f46465f2532f06c2b136cc91143dc642f",
   "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
-  "decisions": [],
+  "decisions": [
+    {
+      "comment_id": "7761609690",
+      "decided_at": "2026-12-16T06:34:38Z",
+      "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
+      "pr_head": "b05806c6b5cfc95542d5233a3161a508f6be2dbb",
+      "id": "cp-milvus-clouddescribeimportrequest-7d84216b",
+      "page": "Milvus/CloudDescribeImportRequest.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "clouddescribeimportrequest.md",
+      "content_file": "clouddescribeimportrequest.md",
+      "channel": "next"
+    },
+    {
+      "comment_id": "7761609690",
+      "decided_at": "2026-12-16T06:34:38Z",
+      "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
+      "pr_head": "b05806c6b5cfc95542d5233a3161a508f6be2dbb",
+      "id": "cp-milvus-cloudimportrequest-fc602cd6",
+      "page": "Milvus/CloudImportRequest.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "cloudimportrequest.md",
+      "content_file": "cloudimportrequest.md",
+      "channel": "next"
+    },
+    {
+      "comment_id": "7761609690",
+      "decided_at": "2026-12-16T06:34:38Z",
+      "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
+      "pr_head": "b05806c6b5cfc95542d5233a3161a508f6be2dbb",
+      "id": "cp-milvus-cloudlistimportjobsrequest-47c09a7e",
+      "page": "Milvus/CloudListImportJobsRequest.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "cloudlistimportjobsrequest.md",
+      "content_file": "cloudlistimportjobsrequest.md",
+      "channel": "next"
+    },
+    {
+      "comment_id": "7761609690",
+      "decided_at": "2026-12-16T06:34:38Z",
+      "proposals_sha256": "4ac290549f2fff4748e7b994d3553e994e124b714de6fb91fc9b2b21604cce39",
+      "pr_head": "b05806c6b5cfc95542d5233a3161a508f6be2dbb",
+      "id": "cp-milvus-volumeimportrequest-377d9903",
+      "page": "Milvus/VolumeImportRequest.md",
+      "kind": "update_cloud_page",
+      "action": "accept",
+      "target_file": "volumeimportrequest.md",
+      "content_file": "volumeimportrequest.md",
+      "channel": "next"
+    }
+  ],
   "items": [
     {
       "id": "cp-milvus-clouddescribeimportrequest-7d84216b",
