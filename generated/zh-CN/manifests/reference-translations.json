@@ -119,36 +119,7 @@
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx"
     }
   ],
-  "pendingRecords": [
-    {
-      "manual": "cpp",
-      "sourceCommit": "a426383ec11b914c7349f7f522732e0c6060da4b",
-      "sourceHash": "934870a07b00e4de4f81d7db1f3aa6d9d6d4013d1e7597dafc8aebc56b319a65",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "a426383ec11b914c7349f7f522732e0c6060da4b",
-      "sourceHash": "6e1981fa7443bcab68f97c466cb8bea066c048d7c74e36660b2d536571c059e4",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "a426383ec11b914c7349f7f522732e0c6060da4b",
-      "sourceHash": "1e5c3e04c3f6de83c405f6d952070cc8e6d0c6104b7ca518cebca9adf0fdfd12",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md"
-    },
-    {
-      "manual": "cpp",
-      "sourceCommit": "a426383ec11b914c7349f7f522732e0c6060da4b",
-      "sourceHash": "42f45dc4fe6df0d10e72e27b2b19d287815c3ae6ac8001a45d517f2d4a68977b",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md",
-      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md"
-    }
-  ],
+  "pendingRecords": [],
   "records": [
     {
       "manual": "cpp",
@@ -1274,6 +1245,42 @@
       "status": "translated",
       "targetHash": "8cdbebb0933f3bcb5418493d795b1f1a5450e5fe48d8a78054dcb5337a261531",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-ReleaseCollection.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "4d7870bfdf48bb0c94e5faedf6632350722abb2e",
+      "sourceHash": "934870a07b00e4de4f81d7db1f3aa6d9d6d4013d1e7597dafc8aebc56b319a65",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md",
+      "status": "translated",
+      "targetHash": "89e7a06c9edb8038c94b86660337cc3ec527d8b1d3cbb6c2ad9e283408b65dd8",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudDescribeImportRequest.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "4d7870bfdf48bb0c94e5faedf6632350722abb2e",
+      "sourceHash": "6e1981fa7443bcab68f97c466cb8bea066c048d7c74e36660b2d536571c059e4",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md",
+      "status": "translated",
+      "targetHash": "32b9be31d2eabcf3452d0711556eb498e8a4676938ff957b73f18ecfee093590",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudImportRequest.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "4d7870bfdf48bb0c94e5faedf6632350722abb2e",
+      "sourceHash": "1e5c3e04c3f6de83c405f6d952070cc8e6d0c6104b7ca518cebca9adf0fdfd12",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md",
+      "status": "translated",
+      "targetHash": "fb595c9f09c2028c02fa6f2b08d973fd00813aca163cb8089a006dd5265f6c4d",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-CloudListImportJobsRequest.md"
+    },
+    {
+      "manual": "cpp",
+      "sourceCommit": "4d7870bfdf48bb0c94e5faedf6632350722abb2e",
+      "sourceHash": "42f45dc4fe6df0d10e72e27b2b19d287815c3ae6ac8001a45d517f2d4a68977b",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md",
+      "status": "translated",
+      "targetHash": "52c3ee09cc72cac6eb6f0b59ad3b77efda61cc082588d1feb2d6dbd686a39bfc",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Milvus/Milvus-VolumeImportRequest.md"
     },
     {
       "manual": "cpp",
