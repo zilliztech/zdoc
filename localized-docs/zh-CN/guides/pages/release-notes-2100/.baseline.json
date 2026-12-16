@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2100",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2100",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2100.json",
+    "file_sha256": "2c2a641b4185207f4dd621160b3598c34ce90c15c21abbe2624f01ea8ecf42d4",
+    "channels": {
+      "current_sha256": "fae0133463d7a021175a5c779ea5995bf73dd9b38f7131df8c085c88d9bcf39e",
+      "next_sha256": "fae0133463d7a021175a5c779ea5995bf73dd9b38f7131df8c085c88d9bcf39e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c1d3e1cff27c574cfd9eeb5695796b4bd9ad48aa27d85eb26aaabf0ea44817a6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:24.595Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "65f1d92a15c35ec5edfc1d1e95b4e513cab7a80409a71efc138a7ad57acf894c",
+      "zh_sha256": "455b20ffc8299887dcc35aa1eb0de8209c43e543eb5bbdba517a4d5ff391d402",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "e74e82f9541f0f77a42adedb0097549da2ab513250af68a32802932168e72013",
+      "zh_sha256": "9ac839cd5907cf3c4413bcb7cef311ba79d5f57b3858d8560df178f82e8888db",
+      "code_blocks": []
+    },
+    {
+      "anchor": "serverless-ga",
+      "en_sha256": "ffa501c5c90f809de98ed179718126bf700ec6eac1e5fabd9ba50effea347926",
+      "zh_sha256": "064af598764eb2e5cca3029e42170078dc216ba9c45ae2b5ba82b3a9ed040d70",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-v24x-new-features-on-zilliz-cloud",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "09e4c19da9ce3be0e87b6b9abe4a1ce6e519ffcaad4d8407b9f88c2ed05bc7f3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sparse-vector",
+      "en_sha256": "4e72c2b8143548bdb7e23de06e3b4cd52c8be286d6c8ebb63b1b2e817d71f422",
+      "zh_sha256": "1c562275ac161f76c7caa82f2abf5929a5c989cce1d4c2229919c5b87955cb14",
+      "code_blocks": []
+    },
+    {
+      "anchor": "multi-vector-hybrid-search",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "514eff6b60ed27ec01b1d7b43fdbd587cb6dd034dc368d1d2b3eb914807d2233",
+      "code_blocks": []
+    },
+    {
+      "anchor": "improved-metadata-filtering-and-substring-matching",
+      "en_sha256": "9ab12c19abd671a8e0268b9b4c410a07502bf5f8d3f7ac87a4ddccbe20eadf82",
+      "zh_sha256": "14634964872f5cc838f5133d66188b711045d19084ca960ee27130f292c3c59b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "grouping-search",
+      "en_sha256": "043d515ba78b8be5c47a921b263fa5d3745e748f399a0677768110da071b82e2",
+      "zh_sha256": "30c1cec1b621155b64391cac6e2ff35903fc63f1e2ae332509cad9b2bc5b2e75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "float16-and-bfloat-vector-datatype",
+      "en_sha256": "c3e845b95f81d5c1dc06d2f3bdd91ec507dfea1039d2b5ff9494165f1e001334",
+      "zh_sha256": "4eb83602604868881d14bfa9939fd8b3a4d25db0d2cc07f4f76d8175fb1a6b13",
+      "code_blocks": []
+    },
+    {
+      "anchor": "multi-replica",
+      "en_sha256": "23bdbb78a071b191b05b859796ec55722cba8a0eb796d7bdd0ac2bfe65284ff1",
+      "zh_sha256": "0f465de17528b36d0d873cdb7e2dd96370f1bd8976bce6564781c75ac38ad8ba",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-service",
+      "en_sha256": "7e510001ca689015e9c121a206e0a27c830a10f3d8b63d905deb56019c0a1e09",
+      "zh_sha256": "7deca8421850f340bb94f935199e56aa85b4a750e943a5b99cd6abdfe02d2ae4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "backup-restore-migration-jobs-restful-api",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "3a5325f447c47016861ef4a9dd3691dd6329ed1041c235253352a3f4c22f98a5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-enhancements",
+      "en_sha256": "cc6510132535889095b5425ccd6ff9c3a387b90adb702dd0ab253cae1a286b90",
+      "zh_sha256": "a2d773fc0eb8bf8e297702f8ee0544f41209f404fd600436b3a1ae9b2bd394f2",
+      "code_blocks": []
+    }
+  ]
+}

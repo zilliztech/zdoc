@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2180",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2180",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2180.json",
+    "file_sha256": "2a3c319412ddcb6d79df31cda438db44bd339f68b4d630150b23326f9ec00624",
+    "channels": {
+      "current_sha256": "cff5aaf1d82964aa2505b07f9b8d4a9cf310a16d00312f21bde0b52799b52a4f",
+      "next_sha256": "cff5aaf1d82964aa2505b07f9b8d4a9cf310a16d00312f21bde0b52799b52a4f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "4880951f28e264f145941e53ad3c1b6b9eae919f87008115557cfb3c3e12de23",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:23.626Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "9764f8c8e03a970a12addab8ea22072ece3379983d2be30b62e4311d784cb5a2",
+      "zh_sha256": "ac8c3880742ae46608435797658215aaf89f059f44c5a537a041edd5a3afb19d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "0cf06dbb16314d3ed8488908ba1b7179e62950d01ff2284bc2e9037735ac60c7",
+      "zh_sha256": "8fdb7cfb20e832916ae05750a3346b9b80dc0f26ff63d0ae88c7a33b170fd148",
+      "code_blocks": []
+    },
+    {
+      "anchor": "schema-evolution-via-merge-data-api",
+      "en_sha256": "2768ee729c3270484f495d787771bf48dd7fddd8143db11d7fe29a28e70327a7",
+      "zh_sha256": "e84f25e5009ac88de44741523431f963fc77403ebb045124cc0c97e102e238d9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "introducing-stage-the-data-layer-of-zilliz-cloud",
+      "en_sha256": "e73ea9f5c5ae062bab9e2201ec15b3c862ec7b1133b8d2e8f56190b3cdc8a691",
+      "zh_sha256": "c35d41c7d4b81f3e3ba497f929633504305caa13e3eaf9dee501eaf02212be60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scheduled-cluster-scaling-now-available",
+      "en_sha256": "5263bad72ba243cbc9b76967af872a8ba8268293f67a6561cdea576498a89623",
+      "zh_sha256": "d2b541e9f8f892f162aaba67bd148de11b421c8fdcc002a37cbad1796a67a9f9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partial-restore-from-cluster-level-backups-with-cross-database-selection",
+      "en_sha256": "0d4c1da3394af55fc34718f08eba3a9f3bbc97182252748536dd843f60ebb9ab",
+      "zh_sha256": "d7606bfac6926fddcdc8f08474c798ef5a897d22180efa7c4823cca8a4421e0b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-json-path-indexes-on-zilliz-cloud-console",
+      "en_sha256": "98c541f51e901c43f55739480f30dee2b2fcb571061feea0a1f1e64be53729a0",
+      "zh_sha256": "3e578d94452c3eb2bbfaab50bf37daefc708b74d069c4de4c3c21958d64337ac",
+      "code_blocks": []
+    },
+    {
+      "anchor": "anual-payment-clusters-support-aliyun-and-amazon-marketplaces",
+      "en_sha256": "3327f47db803679bea274bf5e5464e6d6d7baf1406d017165f107d978060087a",
+      "zh_sha256": "e54a79ec5faa45f9729dbab4597ead989d596f9563086d3cd9f4e42f49db5403",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-enhancements",
+      "en_sha256": "b765531e4767a273f155ca05e777b1081d5d14e696196be2019e64c8f81ff9e4",
+      "zh_sha256": "726cc6b1868436ed16ea4675154802b037516bbc30314b10808b92554840ba8a",
+      "code_blocks": []
+    }
+  ]
+}

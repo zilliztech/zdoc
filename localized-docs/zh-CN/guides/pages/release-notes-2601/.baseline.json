@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2601",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2601",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2601.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2601.json",
+    "file_sha256": "8c92951c09b8e8a5a3f1aab4d8f7744f9a904aae0cff2ae5577e0feafca662dc",
+    "channels": {
+      "current_sha256": "5d9eb44401ee6c82de3dfc45feabfb9995f7335082a94882ee682ca6333b4b7d",
+      "next_sha256": "5d9eb44401ee6c82de3dfc45feabfb9995f7335082a94882ee682ca6333b4b7d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3a4b58c1fad07c69975e47fdbbf8d519c5f958fe62eb87ca48e37a9bac74f8d3",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:22.214Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "36bcbe7522ddc818135940b049967dee3471ea939b38d3972ed5c3fe7961b737",
+      "zh_sha256": "4b19232a08d0edd3f12d7a2fe53c5708572e60684aac31a84663d490f6ce8559",
+      "code_blocks": []
+    },
+    {
+      "anchor": "another-milvus-v2.6.x-new-feature",
+      "en_sha256": "555eacbdaca3a2d2c9e85d8fe3157103d699036448a9798d3dad5d48cac5ddd2",
+      "zh_sha256": "db8b492df9a870eb7da948aca5e307914f69d1b1b12186f814fa87d1bacc637d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-v2.6.x-new-features",
+      "en_sha256": "a6e679dee2aa9a8ca35bb30135af82f24d3e39c709fc82812e7ef2e6e8d4bb38",
+      "zh_sha256": "c1329b17e5f219a32d3bf9375c33c7838e8c4e357c29134a7650f63876feda33",
+      "code_blocks": []
+    },
+    {
+      "anchor": "function-and-model-inference",
+      "en_sha256": "98d8c0686149b8f5da4d646ad99b86f6c1756e4988169d35ad1960206c3a5cb7",
+      "zh_sha256": "e08e4237b37a16484203acccc85b737c48ed30aead1253ce2f5dffa8e51b3931",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dynamic-replica-autoscaling",
+      "en_sha256": "a4ad018ed5582451365d035df9e7f53bb08db6de59a759dd68638c5e30457c7e",
+      "zh_sha256": "88eba46564d70ec39b58510a8d1e8cfb0820670264059783de9ebca5a6dab066",
+      "code_blocks": []
+    },
+    {
+      "anchor": "advanced-scheduled-scaling-with-cron",
+      "en_sha256": "21f686c852cc29a7eb280ff693ecbee5f336215e4971e0cb98aa3080f7bbda5c",
+      "zh_sha256": "268c204b8120e01b0e86b3d0471e3792223989f5bdc7aeb80518bcfc4beef15a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc-full-autoscaling-aligns-with-saas",
+      "en_sha256": "4d630945a1635e3d1770c3dd9e487d133ca81f7f25ef8b0c525d27226199fae5",
+      "zh_sha256": "845e67b5b2c1bf1feaa9e99d253c502dfca0179de5354ccf1f1b42ee767b84e6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "support-troubleshooting-access-control",
+      "en_sha256": "651195d54924e680200a580342d6ed00c764a356da731045698e56092c76e4d5",
+      "zh_sha256": "b9d0e3c7ee031dee5e5fd20b670590416cc0f4232a210b224adf201dd7526d42",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "57350a5fa82cdc675ee80ee02be8e3306941cfbd7105ac2d324fb07e944e80c2",
+      "zh_sha256": "1ccc91182dbdd90d75a0efa9a33fd9eab86681ffb9dfb924866bf3826ca91414",
+      "code_blocks": []
+    }
+  ]
+}

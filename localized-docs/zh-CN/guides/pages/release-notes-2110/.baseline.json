@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2110",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2110",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2110.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2110.json",
+    "file_sha256": "5775fda0faa59232c63a9b1cf395ba9c312e97ea73a88e00e89a2816b41c8cfc",
+    "channels": {
+      "current_sha256": "0f0962a1587cbcee8bb5a34adae6f80f06111c756105614939e8b724da2f6bc0",
+      "next_sha256": "0f0962a1587cbcee8bb5a34adae6f80f06111c756105614939e8b724da2f6bc0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "f9452810c643be3590719744542ae363be487f2cda269a31db6f294717f7d51d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:58.485Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "86faa3c5cd9a37c65b7e58372266a244e202f6ec391319e1a80f135ad71a00b9",
+      "zh_sha256": "b13708a17b5f17901f5297abc60c2504f31bd42b1cb3d85c7d66931a2357a6ef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "f77aecc5fc28ddab3b00e2030aa64be0115739f7313fedfd73af6cedd842d835",
+      "zh_sha256": "9ac839cd5907cf3c4413bcb7cef311ba79d5f57b3858d8560df178f82e8888db",
+      "code_blocks": []
+    },
+    {
+      "anchor": "new-graphic-user-interface",
+      "en_sha256": "5099a181a6207e26051d483175012b71e7bcd15f86efa24b7db5b9f58de5bbf5",
+      "zh_sha256": "b37571146afe10c6a47029a0f4c4b812435339597c9bc449494916defcb4154c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhanced-migration-capabilities",
+      "en_sha256": "697f86c8c51e61c7247a47edb152467fab6aea8fe13a556eab05923da8f64724",
+      "zh_sha256": "d55dffcf20a30bfc512500bb0648ebf40456bd68baf767ebe38e25dd8b75612e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "payment-procedure-updates",
+      "en_sha256": "38113dce8632afc2f603a4b2c56f2888670a0af489d517ed5538c1ff2495c7a3",
+      "zh_sha256": "f4a1408d5fb8f6a2d817514accf2499474454d5a922cb66959f2d3fed2020c6e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-enhancements",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "42ccd81a6c67678f98c7f8d87ab315cfc4390e77e4e9029c046f12c569e0d769",
+      "code_blocks": []
+    }
+  ]
+}

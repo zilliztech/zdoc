@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-260",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-260",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-260.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-260.json",
+    "file_sha256": "87734c2f1d09422040a32dbc32b35660204be94bc41eb46ad2540a20e7fde9ba",
+    "channels": {
+      "current_sha256": "ca30ea7d91cd1fd698979142ae073691ea23f7011bb5586bf3d850e79d10dd85",
+      "next_sha256": "ca30ea7d91cd1fd698979142ae073691ea23f7011bb5586bf3d850e79d10dd85"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "bf391293145b3f3549bc397b986b00ab09e7d1383389be430a5368ec103596e5",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:26.511Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "586f5cc265b9232ba112018cb2f6eb2ea3e445ab53537c43dc0215a1f0b1aeb0",
+      "zh_sha256": "f06b4c6795f9a332f20560670c02da88376c23a749cf1b15a3261b01f84076ef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "0a0765c09185db5551608dbc80d5be827ada75b69f3fd726cffec07b96c438e7",
+      "zh_sha256": "6a182690a6826745012af58297910be504f3880d2c1e5b14b43d193d71045c59",
+      "code_blocks": []
+    },
+    {
+      "anchor": "pipelines",
+      "en_sha256": "a7884585772f540d9db8bbec264ad9c77c8d9d236797f834d41244c97a65f92d",
+      "zh_sha256": "13da2343dbd85c773cd83acc5e4c96cb063da24c8e5b12b2a63c77430e58cc28",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-import",
+      "en_sha256": "11a11c408c4f38ebf81738c4408faa53fade3c97c5ba444a5dacb211a15667a9",
+      "zh_sha256": "53f021cfee34f3280d8cdb8b1d33c7a454a0f52effac9d15970b1822f65f6ce1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "api-keys",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "972cbf67961adfd621832a2a8bac14bccb7c63f32b2150fa79c1f2cebc98631d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "metrics-and-alerts",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "9bf9242c64b81be61207db3c09d2a60c6a0f9b9e0a2031d521528cadcf659fcb",
+      "code_blocks": []
+    }
+  ]
+}

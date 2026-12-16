@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-200",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-200",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-200.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-200.json",
+    "file_sha256": "35dcd9ba135900fe00f5c6166ca628baaffe3a021e45aef33258ee1cd6c3ea6e",
+    "channels": {
+      "current_sha256": "b1c12ac061e86f3d3ff2dd3fa8114d572a42b85f6f495e23184e9f8cb07c6d06",
+      "next_sha256": "b1c12ac061e86f3d3ff2dd3fa8114d572a42b85f6f495e23184e9f8cb07c6d06"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "adbfaf7090d0ef4e92994e9b55db0dd2fb30dc5559cee54c47b1a5692a2bb970",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:00:03.771Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d4cfc4fa5b3f81b7df744e56bf649026986efb115b3eba16d44cedb527c7722c",
+      "zh_sha256": "4ccce27a2e5acfeb2ad7d948e85d77130df85071ab3772cb8692a950122dde8c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus",
+      "en_sha256": "484fde42156ce7c0eebd7a2719aedae7a287a95e175bdbc871e2747a68775255",
+      "zh_sha256": "2b9b018a39200440627735d3020224812c122bcdbc7fd3b6cbd69543fbbb9ac7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-plan-tiers",
+      "en_sha256": "029288a33b2374e64ca24f8e263a332fe71e493a4385fb1cfda19fbe5737bcb9",
+      "zh_sha256": "cc7bbc4454e515a83d4d9db33032ffe3fb0b0ddc90e801af923168f2caf7a1ff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-optimized-compute-unit-cu",
+      "en_sha256": "3d8dbf45f4b99cd2862f1c5efc831d9ca9a28a553d6b0c6baae1ef636dad4a3b",
+      "zh_sha256": "1c7edd360032359d981abb7a7f03933910f214135ce8ee8f311d812d70d7a617",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-collaboration-and-rbac",
+      "en_sha256": "9c62fccaa58cce6b387c5471a9fee54b3711d8ce1424e1713ec10a7cb820a72d",
+      "zh_sha256": "bafb66bbbe74a53ba86a5df30e1751c81f76793c2d1ad6edc36fe07546a7b21c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition-key",
+      "en_sha256": "64dfc99352d5e1b21ed437b6701ba2cd20122b3782e2816e2436b26320c32c72",
+      "zh_sha256": "c6a7e82900af8e8621045fa7f55a7ccfb83f49e4aeb25e65406f788443cf6e27",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dynamic-schema",
+      "en_sha256": "41b50cf1661d496aa78d8608fbbe63a927e2e122084408b6b1e98262aaf4bc2f",
+      "zh_sha256": "77106e755a68b8fa3191d8a818309bc1a678918801d6fe8df9dc1a70e9a9cd6d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "json-type-support",
+      "en_sha256": "b8951256498b451e36b3f8a1386a34d72186dd7715c386bcb1790ed64b0794ce",
+      "zh_sha256": "32b5527d6453de52912c362d3ae36e7b72bf2ae368f47e7a5c97785e4da1512d",
+      "code_blocks": []
+    }
+  ]
+}
