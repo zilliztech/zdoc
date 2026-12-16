@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-lake-search-cost
 sidebar_label: "Lake-Search のコスト"
-sidebar_position: 1
+sidebar_position: 15
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-cost/source.md"
 
 ---
@@ -22,15 +22,15 @@ import Admonition from '@theme/Admonition';
 
 Zilliz Cloud の Lake-Search は、使用量ベースの課金モデルに従います。ワークロードで消費されたクエリコンピュートとインデックス構築コンピュートに対して課金されます。
 
-Lake-Search の合計コストは、次のコンポーネントの合計です。
+Lake-Search の総コストは、次のコンポーネントの合計です。
 
-- Query CU のコスト
+- Query CU コスト
 
-- インデックス作成 CU のコスト
+- Indexing CU コスト
 
-## Query CU のコスト\{#query-cu-cost}
+## Query CU コスト\{#query-cu-cost}
 
-Query CU のコストは、Lake-Search クラスターが消費するコンピューティングリソースを測定します。
+Query CU コストは、Lake-Search クラスターで消費されるコンピュートリソースを測定します。
 
 ### コストの計算\{#cost-calculation}
 
@@ -38,29 +38,29 @@ Query CU のコストは、Lake-Search クラスターが消費するコンピ�
 Query CU Cost = Query CU Unit Price × Number of Query CU × Active Runtime
 ```
 
-- **Query CU 単価**: クラウドリージョンとプロジェクトプランによって決まります。詳細な料金については、[Zilliz Cloud Pricing Guide](https://zilliz.com/pricing/pricing-guide) を参照してください。
+- **Query CU 単価**：クラウドリージョンとプロジェクトプランによって決まります。詳細な料金については、[Zilliz Cloud 料金ガイド](https://zilliz.com/pricing/pricing-guide) を参照してください。
 
-- **Query CU 数**: Lake-Search クラスターに構成されている Query CU の数です。
+- **Query CU 数**：Lake-Search クラスター用に構成された Query CU の数です。
 
-- **アクティブランタイム**: Lake-Search クラスターのコンピューティングリソースが使用されている間に課金対象となるランタイムです。
+- **アクティブ実行時間**：Lake-Search クラスターのコンピュートリソースが使用されている間の課金対象時間です。
 
-    - Lake-Search が **Running** ステータスになると課金が開始されます。
+    - 課金は、Lake-Search が **Running** 状態になったときに開始されます。
 
-    - 非アクティブ状態が原因で Lake-Search が自動的にサスペンドされると（**Suspending** または **Suspended** ステータス）、課金が停止します。
+    - 課金は、非アクティブ状態により Lake-Search が自動的に一時停止されたとき（**Suspending** または **Suspended** 状態）に停止されます。
 
-    - 最小課金単位は **1 分**です。1 分未満の使用量は 1 分として課金されます。
+    - 最小課金単位は **1 分** です。1 分未満の使用量は 1 分として課金されます。
 
-## インデックス作成 CU のコスト\{#indexing-cu-cost}
+## Indexing CU コスト\{#indexing-cu-cost}
 
-インデックス作成 CU のコストは、Lake-Search で[マネージドコレクション](./manage-collections-sdks)と[外部コレクション](./create-external-collection)の両方のデータのインデックスを構築する際に消費されるコンピューティングリソースを測定します。
+Indexing CU コストは、Lake-Search の[マネージドコレクション](./manage-collections-sdks)と[外部コレクション](./create-external-collection)の両方でデータのインデックスを構築する際に消費されるコンピュートリソースを測定します。
 
-### インデックス作成 CU コストの発生源\{#sources-of-indexing-cu-cost}
+### Indexing CU コストの発生要因\{#sources-of-indexing-cu-cost}
 
-次のシナリオでは、インデックス作成 CU のコストが発生します。
+Indexing CU コストは、次のシナリオで発生します。
 
-- マネージドコレクションと外部コレクションの両方のデータに対する初回の `CreateIndex` 構築
+- マネージドコレクションと外部コレクションの両方のデータに対する初回の `CreateIndex` ビルド
 
-- `Refresh` によってトリガーされる増分インデックス構築
+- `Refresh` によってトリガーされる増分インデックスビルド
 
 ### コストの計算\{#cost-calculation-1}
 
@@ -68,37 +68,37 @@ Query CU Cost = Query CU Unit Price × Number of Query CU × Active Runtime
 Indexing CU Cost = Indexing CU Unit Price × Number of Indexing CU x Time
 ```
 
-- **インデックス作成 CU 単価**: クラウドリージョンとプロジェクトプランによって決まります。詳細な料金については、[Zilliz Cloud Pricing Guide](https://zilliz.com/pricing/pricing-guide) を参照してください。
+- **Indexing CU 単価**：クラウドリージョンとプロジェクトプランによって決まります。詳細な料金については、[Zilliz Cloud 料金ガイド](https://zilliz.com/pricing/pricing-guide) を参照してください。
 
-- **インデックス作成 CU 数**: システムが最も適切な量のインデックス作成 CU を自動的に割り当てます。使用するインデックス作成 CU の数を指定することはできません。
+- **Indexing CU 数**：システムは、最適な量の Indexing CU を自動的に割り当てます。使用する Indexing CU の数は指定できません。
 
-- **時間**: インデックス構築ジョブの完了に要する時間です。ジョブの実行時間のみが計上されます。キュー待ち時間と失敗したジョブは課金されません。最小課金単位は 1 分です。1 分未満の使用量は 1 分として課金されます。
+- **時間**：インデックス構築ジョブの完了にかかる時間です。ジョブの実行時間のみがカウントされる点に注意してください。キューでの待機時間と失敗したジョブは課金されません。最小課金単位は 1 分です。1 分未満の使用量は 1 分として課金されます。
 
 <Admonition type="info" title="Note">
 
-[Usage](./analyze-cost) ページと [Invoice](./view-invoice) ページでは、インデックス作成 CU のコストは個々のジョブ別ではなく、データベース別の合計として表示されます。
+[Usage](./analyze-cost) ページと [Invoice](./view-invoice) ページでは、Indexing CU コストは個々のジョブ別ではなく、データベース別の合計として表示されます。
 
 </Admonition>
 
 ## 例\{#example}
 
-Lake-Search の使用量が次のとおりであるとします。
+Lake-Search の使用状況が次のとおりであるとします。
 
-- **リージョン**: AWS us-west-2
+- **リージョン**：AWS us-west-2
 
-- **プロジェクトプラン**: Enterprise
+- **プロジェクトプラン**：Enterprise
 
-- **Query CU 数量**: 8 CU
+- **Query CU 数**：8 CU
 
-- **Lake-Search のランタイム**: 30 分
+- **Lake-Search 実行時間**：30 分
 
-- **インデックス作成の使用量**: 120 CU-分
+- **Indexing 使用量**：120 CU-分
 
-上記の情報に基づくと、[List Price](https://zilliz.com/pricing/pricing-guide?plan=Enterprise&provider=aws&region=aws-us-west-2) ページで次の単価を確認できます。
+上記の情報に基づき、[List Price](https://zilliz.com/pricing/pricing-guide?plan=Enterprise&provider=aws&region=aws-us-west-2) ページで次の単価を確認できます。
 
-- **Query CU 単価** = &#36;0.41 / CU / hour
+- **Query CU 単価** = &#36;0.41 / CU / 時間
 
-- **インデックス作成 CU 単価** = &#36;0.41 / CU / hour
+- **Indexing CU 単価** = &#36;0.41 / CU / 時間
 
 すると、次のようになります。
 

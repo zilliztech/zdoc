@@ -3126,54 +3126,54 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "744c11f662ef65c51d6bf7f3768f85a6b9a51cf2bad741b7118ef2126eeac44a",
+      "sourceHash": "0f80157f0cd1667251f95e1fd68874ad320413dcd264f516591b62855d821969",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
-      "sourceHash": "3781071a9e2827b7c8f1092a2f2fb31fddc69ceca72ff86c1f864a782111e3ef",
+      "sourceHash": "69c23760a050330fe249602baf39d40541ca8215bb9b56367dba02d2b97a1c15",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md": {
-      "sourceHash": "b01d437f78d5ba44e8518d8eeff4413455bba93c31e817145385406810a93a15",
+      "sourceHash": "f3858c605b30d59e7f949b925f925fd64ade372ce513e70d572d42a2a7d50406",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
-      "sourceHash": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5",
+      "sourceHash": "71b84dc2a07128f9d64ecf48a44f7a7c01f84ee08305c1044d5e22d8a4697330",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md": {
-      "sourceHash": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56",
+      "sourceHash": "8e8789465a4a8f120228ce993556184a9b35ac6592b9b431d5a6b377c919f6b4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "379dd98390d5f148f231987339c5e106abe2bfc847050fcafc1c5af18e006c9a",
+      "sourceHash": "c05328b3d39aea63956d4563db1950f968785ac90fbbc9ea77056fa2d98dc70b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
-      "sourceHash": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f",
+      "sourceHash": "e5630b6c70f737b632f4bd670bc5dfe5daaaf5a508460474e68e4bb2900603af",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "fa21b94b1e750d5eb8d65147caa167eb709756f33d680f483d06b1591ea23615",
+      "sourceHash": "47cca633fcca9f6cd0b780a1c5b01f7777150147a961bad69547008887a4a023",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
-      "sourceHash": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",
+      "sourceHash": "f54048a9d33ed018fff932e5a829fd43d59a6bac2a86b794f0e31d25d9ac3492",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md": {
-      "sourceHash": "9c7409decf8e0432f5a0347fe8a0b3a54497f94763b7cb3c607deb2f6ad3bcf0",
+      "sourceHash": "dc8eec0eee4c4033af5dab27ec9decbb7497ac4a9efd8370a5f3fc65ed85b36e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "translatedAt": "2026-12-15T10:43:25.910Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "bd37cf2e587a30f7f7bb89156883a532bd9111c7885a37669ed2ea48dde4297f",
@@ -3196,14 +3196,14 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/guides/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "9f3716e299ac555e4a59806ed40ff9a0b6561192360fa6432c67f0ad74dc5f85",
+      "sourceHash": "afb1fb30f8b1d2b9a785fa1371c3329193ab337fcc72959cc8a7d0f8cb093baf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/cost-optimization.md": {
-      "sourceHash": "a714be0da82885db36832ec5e8b1d5575b447ec57a0a711c67581088408b4630",
+      "sourceHash": "55518bba989b5fd9fcc211d76dd521be3a85838aaa9c988f4e557deccd955afe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/cost-optimization.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md": {
       "sourceHash": "1fcfa69b558d925304123a23063cd871a8111f40505d1fb42f06c427823bbcb8",
@@ -3211,19 +3211,19 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md": {
-      "sourceHash": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2",
+      "sourceHash": "d0448a360db8b1074e50907c07a13edca98dde3dd6a1e8bbdbbaadd614dc8687",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md": {
-      "sourceHash": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82",
+      "sourceHash": "e26048c009766c3cdd42007e72895554e8427c4847e2d0dd7ba93fc788ca1684",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md": {
-      "sourceHash": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae",
+      "sourceHash": "f128594868b133290322661dbcad6055884b3478cdfd8b33df223971e1e0a99f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
-      "translatedAt": "2026-12-14T19:34:03.433Z"
+      "translatedAt": "2026-12-16T20:17:05.918Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md": {
       "sourceHash": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643",

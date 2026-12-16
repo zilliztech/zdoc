@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-lake-search-clusters
 sidebar_label: "Lake-Search クラスターの管理"
-sidebar_position: 3
+sidebar_position: 80
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-lake-search-clusters/source.md"
 
 ---
@@ -29,7 +29,7 @@ import Procedures from '@site/src/components/Procedures';
 
 このガイドでは、Zilliz Cloud で Lake-Search を表示、確認、削除する方法について説明します。
 
-Lake-Search クラスターは、Lake-Search ワークロードでの検索用のコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル状態になると、クラスター作成時に構成した自動サスペンドのタイムアウトに基づいてゼロにスケールバックします。
+Lake-Search クラスターは、Lake-Search ワークロードの Search にコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル状態になると、クラスター作成時に構成した自動サスペンドのタイムアウトに基づいてゼロにスケールバックします。
 
 Lake-Search クラスターを管理するには、対象プロジェクトの Project Admin である必要があります。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
@@ -145,7 +145,7 @@ curl --request GET \
 
 Lake-Search は、リクエストのアクティビティに基づいてステータスを自動的に変更します。
 
-| ステータス | Description |
+| ステータス | 説明 |
 | --- | --- |
 | `RUNNING` | クラスターにはアクティブなコンピューティングリソースがあり、検索またはクエリのリクエストを処理できます。 |
 | `SUSPENDED` | クラスターは、構成されたアイドルタイムアウト後にゼロにスケールバックしました。サスペンド中はコンピューティングコストが発生しなくなります。 |
@@ -190,11 +190,11 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
     1. **Actions** を開き、**Edit** を選択します。
 
-        ![クラスターの Actions メニューにある Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "Edit in the クラスター Actions menu.")
+        ![クラスターの Actions メニューにある Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "クラスターの Actions メニューにある Edit。")
 
     1. **クラスター Name** に新しい名前を入力し、**Save** をクリックします。
 
-        ![Edit On-demand クラスター ダイアログの クラスター Name と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-name-and-save-in-the-edit-on-demand-cluster-dialog.png "クラスター Name and Save in the Edit On-demand クラスター dialog.")
+        ![Edit On-demand クラスター ダイアログの クラスター Name と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-name-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand クラスター ダイアログの クラスター Name と Save。")
 
     </Procedures>
 
@@ -235,11 +235,11 @@ Lake-Search は、リクエストのアクティビティに基づいてステ�
 
     1. **Actions** を開き、**Edit** を選択します。
 
-        ![クラスターの Actions メニューにある Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "Edit in the クラスター Actions menu.")
+        ![クラスターの Actions メニューにある Edit。](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-in-the-cluster-actions-menu.png "クラスターの Actions メニューにある Edit。")
 
     1. **Description** に新しい説明を入力し、**Save** をクリックします。
 
-        ![Edit On-demand クラスター ダイアログの Description と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Description and Save in the Edit On-demand クラスター dialog.")
+        ![Edit On-demand クラスター ダイアログの Description と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand クラスター ダイアログの Description と Save。")
 
     </Procedures>
 
@@ -282,7 +282,7 @@ Lake-Search クラスターの名前、説明、自動サスペンド設定な�
 
 - **Web コンソールを使用する**
 
-    You can modify the クラスター name, description, auto-suspend time, and number of query CUs of an existing Lake-Search クラスター via the web console.
+    Web コンソールを使用して、既存の Lake-Search クラスターの名前、説明、自動サスペンド時間、クエリ CU 数を変更できます。
 
     ![M2XMwoWoih17BRbqhGhcb6i9njg](https://zdoc-images.s3.us-west-2.amazonaws.com/M2XMwoWoih17BRbqhGhcb6i9njg.png)
 
@@ -318,7 +318,7 @@ keep-warm ウィンドウ中に Lake-Search クラスターをサスペンドす
 
 </Admonition>
 
-各 Lake-Search クラスターには、keep-warm スケジュールを 1 つ設定できます。スケジュールには 1～10 個の週次ルールを含めることができます。各ルールは組織のシステムタイムゾーンを使用し、曜日、開始時刻、終了時刻を含みます。
+各 Lake-Search クラスターには、keep-warm スケジュールを 1つ設定できます。スケジュールには 1～10 個の週次ルールを含めることができます。各ルールは組織のシステムタイムゾーンを使用し、曜日、開始時刻、終了時刻を含みます。
 
 ### RESTful API を使用する\{#via-restful-api-2}
 

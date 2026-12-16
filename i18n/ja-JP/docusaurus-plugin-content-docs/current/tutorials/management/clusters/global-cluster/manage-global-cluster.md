@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このページでは、セカンダリクラスターの追加と削除、グローバルクラスターから通常のクラスターへの変換、およびグローバルクラスター全体の削除について説明します。 | Cloud"
+description: "このページでは、セカンダリクラスターの追加と削除、グローバルクラスターから通常のクラスターへの変換、グローバルクラスターの完全な削除について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-global-cluster
 sidebar_label: "グローバルクラスターの管理"
-sidebar_position: 7
+sidebar_position: 121
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-global-cluster/source.md"
 
 ---
@@ -30,33 +30,33 @@ import Procedures from '@site/src/components/Procedures';
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-この機能は、サポートされているすべての AWS リージョンで利用できます。また、Google Cloud の `us-central1` および `us-east4` リージョンでも、リクエストに応じて利用できます。この機能は Microsoft Azure では利用できません。
+この機能は、サポートされているすべての AWS リージョンで利用できます。リクエストに応じて、Google Cloud の `us-central1` リージョンおよび `us-east4` リージョンでも利用できます。この機能は Microsoft Azure では利用できません。
 
 </FeatureNote>
 
-このページでは、セカンダリクラスターの追加と削除、グローバルクラスターから通常のクラスターへの変換、およびグローバルクラスター全体の削除について説明します。
+このページでは、セカンダリクラスターの追加と削除、グローバルクラスターから通常のクラスターへの変換、グローバルクラスターの完全な削除について説明します。
 
 ## 事前準備\{#before-you-start}
 
 - **Project Admin** であること。
 
-- プライマリクラスターとセカンダリクラスターの両方ともサスペンドできない点に注意すること。
+- プライマリクラスターとセカンダリクラスターの両方とも、一時停止できないことに注意すること。
 
 ## セカンダリクラスターを追加する\{#add-secondary-cluster}
 
-リージョンカバレッジを向上させるには、既存のグローバルクラスターに、異なるリージョンのセカンダリクラスターをさらに追加できます。
+リージョンカバレッジを向上させるには、既存のグローバルクラスターに、異なるリージョンのセカンダリクラスターを追加できます。
 
 <Admonition type="info" title="Notes">
 
-グローバルクラスターに追加できるセカンダリクラスターは最大 5つです。
+グローバルクラスターに追加できるセカンダリクラスターは最大 5 つです。
 
 </Admonition>
 
 新しいセカンダリクラスターを追加すると、Zilliz Cloud がそれをプロビジョニングし、プライマリクラスターからのデータレプリケーションを開始します。新しいセカンダリクラスターは CREATING ステータスで表示され、初回のデータ同期が完了すると RUNNING に移行します。
 
-- **Web コンソールを使用する場合**
+- **Web コンソールを使用する**
 
-    次のデモでは、1 つ以上のセカンダリクラスターを追加する方法を示しています。
+    次のデモでは、1つ以上のセカンダリクラスターを追加する方法を示します。
 
     <Supademo id="cmkat4dkp1h55ke4xyc8i7c9y" title=""  />
 
@@ -64,19 +64,19 @@ import Procedures from '@site/src/components/Procedures';
 
     1. 対象のグローバルクラスターに移動します。
 
-    1. 右上隅にある **Actions** をクリックします。
+    1. 右上隅の **Actions** をクリックします。
 
     1. **Create Secondary クラスター** をクリックします。
 
-    1. 新しいセカンダリクラスターを構成します。
+    1. 新しいセカンダリクラスターを設定します。
 
     1. **Create** をクリックします。
 
     </Procedures>
 
-- **RESTful API を使用する場合**
+- **RESTful API を使用する**
 
-    次の例では、AWS ap-southeast-1 にデプロイされた `secondary-cluster-ap` という名前の新しいセカンダリクラスターを追加します。API の詳細については、[Add Secondary クラスター](/reference/restful/add-secondary-clusters-v2) を参照してください。
+    次の例では、AWS の ap-southeast-1 にデプロイされた `secondary-cluster-ap` という新しいセカンダリクラスターを追加します。API の詳細については、[Add Secondary クラスター](/reference/restful/add-secondary-clusters-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"
@@ -111,15 +111,15 @@ import Procedures from '@site/src/components/Procedures';
 
 そのリージョンでのカバレッジが不要になった場合や、コストを削減したい場合は、セカンダリクラスターを削除できます。
 
-セカンダリクラスターを削除すると、次のようになります。
+セカンダリクラスターを削除すると、以下のようになります。
 
-- 削除されたセカンダリクラスターは、グローバルクラスターのトポロジーから除外されます。
+- 削除されたセカンダリクラスターは、グローバルクラスターのトポロジーから削除されます。
 
-- そのセカンダリクラスターへのデータレプリケーションは即座に停止します。
+- そのクラスターへのデータレプリケーションは直ちに停止します。
 
-セカンダリクラスターは、Web コンソールまたは RESTful API を使用して削除できます。
+セカンダリクラスターは、Web コンソールまたは RESTful API のいずれかを使用して削除できます。
 
-- **Web コンソールを使用する場合**
+- **Web コンソールを使用する**
 
     次のスクリーンショットは、セカンダリクラスターを削除する方法を示しています。
 
@@ -127,7 +127,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. 対象のセカンダリクラスターを見つけます。
+    1. 対象のセカンダリクラスターを探します。
 
     1. **Actions** をクリックします。
 
@@ -137,7 +137,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
-- **RESTful API を使用する場合**
+- **RESTful API を使用する**
 
     次の例では、セカンダリクラスターを削除します。API の詳細については、[Delete Global Member Cluster](/reference/restful/delete-global-member-cluster-v2) を参照してください。
 
@@ -167,11 +167,11 @@ import Procedures from '@site/src/components/Procedures';
 
 マルチリージョン機能が不要になったものの、プライマリクラスターとそのデータを保持したい場合は、グローバルクラスターを通常の Dedicated クラスターに戻すことができます。
 
-グローバルクラスターを通常のクラスターに変換するには、次の手順を実行します。
+グローバルクラスターを通常のクラスターに変換するには、次の手順を実行する必要があります。
 
 <Procedures>
 
-1. すべてのセカンダリクラスターを[削除](./manage-global-cluster#drop-secondary-cluster)します。
+1. まず、すべてのセカンダリクラスターを[削除](./manage-global-cluster#drop-secondary-cluster)します。
 
 1. **Global Cluster** ページで、**Actions** ドロップダウンから **Remove Global Endpoint** をクリックします。
 
@@ -179,7 +179,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </Procedures>
 
-グローバルエンドポイントは、RESTful API を使用して削除することもできます。以下はその例です。詳細については、[Remove Global Endpoint](/reference/restful/remove-global-endpoint-v2) を参照してください。
+RESTful API を使用してグローバルエンドポイントを削除することもできます。以下はその例です。詳細については、[Remove Global Endpoint](/reference/restful/remove-global-endpoint-v2) を参照してください。
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -190,20 +190,20 @@ curl --request POST \
   --header "Accept: application/json"
 ```
 
-グローバルエンドポイントを削除すると、グローバルエンドポイント経由で接続しているすべてのアプリケーションは即座に切断されます。アプリケーションコードの接続エンドポイントを必ず更新してください。次の表は、変換後に何が起こるかを示しています。
+グローバルエンドポイントを削除すると、グローバルエンドポイント経由で接続しているすべてのアプリケーションが直ちに切断されます。アプリケーションコード内の接続エンドポイントを必ず更新してください。次の表は、変換後に発生する内容を示しています。
 
 
 | **項目** | **動作** |
 | --- | --- |
-| グローバルエンドポイント | 即座に削除されます。これを使用しているクライアントは切断されます。 |
-| プライマリクラスター | 通常の Dedicated クラスターになります。すべてのデータを保持したまま稼働を続けます。 |
-| データレプリケーション | 停止します。データレプリケーションのメトリクスは削除されます。 |
+| グローバルエンドポイント | 直ちに削除されます。これを使用しているクライアントは切断されます。 |
+| プライマリクラスター | 通常の Dedicated クラスターになります。すべてのデータを保持したまま実行を継続します。 |
+| データレプリケーション | 停止します。データレプリケーションメトリクスは削除されます。 |
 | グローバルクラスターのメタデータ | クリアされます（グローバルクラスター ID、トポロジー）。 |
-| バックアップポリシー | 元のプライマリクラスターに変更なく保持されます。 |
-| 請求 | [データ転送](/docs/data-transfer-cost) の料金は停止します。残りのクラスターは通常の [Dedicated クラスター](/docs/dedicated-cluster-cost) として課金されます。 |
+| バックアップポリシー | 変更されずに、元のプライマリクラスターに残ります。 |
+| 請求 | [データ転送](/docs/data-transfer-cost) の課金は停止します。残りのクラスターは、通常の [Dedicated クラスター](/docs/dedicated-cluster-cost) として請求されます。 |
 
 
 
 ## グローバルクラスターを削除する\{#drop-global-cluster}
 
-グローバルクラスターを完全に削除するには、まず[すべてのセカンダリクラスターを削除](./manage-global-cluster#drop-secondary-cluster)し、次にプライマリクラスターを削除します。グローバルクラスターは、プライマリクラスターが削除されると自動的に削除されます。
+グローバルクラスターを完全に削除するには、まずすべてのセカンダリクラスターを[削除](./manage-global-cluster#drop-secondary-cluster)し、次にプライマリクラスターを削除します。プライマリクラスターが削除されると、グローバルクラスターは自動的に削除されます。

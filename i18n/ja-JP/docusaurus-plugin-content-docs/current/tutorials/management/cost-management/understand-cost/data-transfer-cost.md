@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-transfer-cost
 sidebar_label: "データ転送"
-sidebar_position: 6
+sidebar_position: 114
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-transfer-cost/source.md"
 
 ---
@@ -48,7 +48,7 @@ import Admonition from '@theme/Admonition';
    </tr>
    <tr>
      <td><p><strong>リージョン内</strong></p></td>
-     <td><p>リージョン内データ転送とは、クラウドプロバイダーの同じリージョン内でデータを転送することを指します。これには以下が含まれます。</p><ul><li><p>監査ログをリージョン内のクラウドオブジェクトストレージに転送する</p></li><li><p>同じリージョンにデプロイされた Zilliz Cloud クラスター間でデータを移行する。</p></li></ul></td>
+     <td><p>リージョン内データ転送とは、クラウドプロバイダーの同じリージョン内でデータを転送することを指します。これには以下が含まれます。</p><ul><li><p>監査ログの、リージョン内のクラウドオブジェクトストレージへの転送</p></li><li><p>同じリージョンにデプロイされた Zilliz Cloud クラスター間のデータ移行</p></li></ul></td>
      <td><p>無料</p></td>
    </tr>
 </table>
@@ -59,13 +59,13 @@ import Admonition from '@theme/Admonition';
 
 - [検索](./single-vector-search)/[クエリ](./get-and-scalar-query) などの操作
 
-- [監査ログ](./audit-logs) をクラウドオブジェクトストレージに転送する
+- [監査ログ](./audit-logs) のクラウドオブジェクトストレージへの転送
 
 - [オフライン移行](./offline-migration)
 
 - [クロスリージョンバックアップ](/docs/backup-to-other-regions)
 
-- データの取り込み、検索、クエリ、リランキングに、[OpenAI](./openai)、[Voyage AI](./voyage-ai)、[Cohere](./cohere) などのサードパーティのモデルプロバイダーを使用する。
+- データの取り込み、検索、クエリ、リランキングのための [OpenAI](./openai)、[Voyage AI](./voyage-ai)、[Cohere](./cohere) などのサードパーティモデルプロバイダーの使用
 
 <Admonition type="info" title="Note">
 
@@ -89,13 +89,13 @@ Data Transfer Cost = Data Transfer Unit Price × Transferred Data Size
 
 以下は、ストレージコストがどのように計算されるかを理解するための例です。
 
-### 例 1: パブリックインターネットの外向きトラフィック\{#example-1-public-internet-egress}
+### 例 1：パブリックインターネットの外向きトラフィック\{#example-1-public-internet-egress}
 
 クラスターが AWS us-east-1（バージニア）にデプロイされており、パブリックインターネット経由で検索結果をクライアントに返すとします。
 
 - **転送データサイズ**：1 か月で 500 GB
 
-- **転送の種類**：パブリックインターネットの外向きトラフィック
+- **データ転送の種類**：パブリックインターネットの外向きトラフィック
 
 - **送信元の大陸**：北米
 
@@ -103,13 +103,13 @@ Data Transfer Cost = Data Transfer Unit Price × Transferred Data Size
 
 データ転送コストは `$0.09 × 500 = $45.00` です。
 
-### 例 2: クロスリージョン転送\{#example-2-cross-region-transfer}
+### 例 2：クロスリージョン転送\{#example-2-cross-region-transfer}
 
 クラスターが GCP us-west1（オレゴン）にデプロイされており、このクラスターを 2 つの異なるリージョン、GCP us-central1（アイオワ）と GCP europe-west3（フランクフルト）にバックアップする必要があるとします。
 
 - **バックアップファイルサイズ**：20 GB
 
-- **転送の種類**：クロスリージョン転送
+- **データ転送の種類**：クロスリージョン転送
 
 - **送信元の大陸**：北米
 
@@ -117,12 +117,12 @@ Data Transfer Cost = Data Transfer Unit Price × Transferred Data Size
 
 - **単価**：
 
-    - 北米（GCP us-west1）から北米（GCP us-central1）へのデータ転送は、**&#36;0.02/GB**. の料金で請求されます。
+    - 北米（GCP us-west1）から北米（GCP us-central1）へのデータ転送：**&#36;0.02/GB**.
 
-    - 北米（GCP us-west1）からヨーロッパ（GCP europe-west3）へのデータ転送は、**&#36;0.05/GB**. の料金で請求されます。
+    - 北米（GCP us-west1）からヨーロッパ（GCP europe-west3）へのデータ転送：**&#36;0.05/GB**.
 
 データ転送コストは `$0.02 × 20 + $0.05 x 20 = $1.40` です。
 
-### 例 3: リージョン内転送\{#example-3-intra-region-transfer}
+### 例 3：リージョン内転送\{#example-3-intra-region-transfer}
 
 AWS us-east-1（バージニア）にデプロイされたクラスターで監査ログを有効にしており、このクラスターの監査ログを同じクラウドリージョンに作成した AWS S3 バケットに転送する必要があるとします。リージョン内データ転送は無料であるため、この場合のデータ転送コストは **&#36;0** になります。

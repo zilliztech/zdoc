@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud の Dedicated クラスターは従量課金制を採用しており、主にクラスターが消費するコンピューティングリソースに対して課金されます。これにより、リソースを事前に過剰プロビジョニングする必要がなく、実際に使用した分だけを支払うことになります。 | Cloud"
+description: "Zilliz Cloud の Dedicated クラスターは従量課金制を採用しており、主にクラスターが消費するコンピューティングリソースに対して課金されます。これにより、リソースを事前に過剰にプロビジョニングする必要がなく、実際に使用した分だけが課金されます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-dedicated-cluster-cost
 sidebar_label: "Dedicated クラスター"
-sidebar_position: 2
+sidebar_position: 44
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dedicated-cluster-cost/source.md"
 
 ---
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # Dedicated クラスターのコスト
 
-Zilliz Cloud の Dedicated クラスターは従量課金制を採用しており、主にクラスターが消費するコンピューティングリソースに対して課金されます。これにより、リソースを事前に過剰プロビジョニングする必要がなく、実際に使用した分だけを支払うことになります。
+Zilliz Cloud の Dedicated クラスターは従量課金制を採用しており、主にクラスターが消費するコンピューティングリソースに対して課金されます。これにより、リソースを事前に過剰にプロビジョニングする必要がなく、実際に使用した分だけが課金されます。
 
 Dedicated クラスターの総コストは、次の要素の合計です：
 
@@ -54,15 +54,15 @@ Vector Database Cost = Query CU Unit Price x Total Number of Query CU x Cluster 
 
     たとえば、2つの Query CU と 2つのレプリカを持つクラスターでは、合計 4 CU になります。
 
-- **クラスターの実行時間**：クラスターが課金対象のステータスにある合計時間（時間単位）です：
+- **クラスターの実行時間**：課金対象のステータスにあるクラスターの合計時間（時間単位）です：
 
-    - 課金対象のステータスは、Running、Modifying、Migrating などです。
+    - 課金対象のステータス：Running、Modifying、Migrating など。
 
-    - 課金対象外のステータスは、Creating、Suspending、Resuming、Suspended などです。課金対象外のステータスでは、CU の課金は停止しますが、ストレージの料金は引き続き発生します。
+    - 課金対象外のステータス：Creating、Suspending、Resuming、Suspended など。課金対象外のステータスでは、CU の料金は停止しますが、ストレージの料金は引き続き適用されます。
 
     <Admonition type="info" title="Note">
 
-    [スケーリング](./auto-scaling) ジョブの実行中、Zilliz Cloud は以前の構成に基づいてクラスターへの課金を継続します。新しい構成は、スケーリングジョブが正常に完了した後にのみ請求に使用されます。これはスケールアップとスケールダウンの両方の操作に適用されます。ジョブの実行中も、クラスターは引き続き以前の利用可能な構成でサービスを提供します。
+    [スケーリング](./auto-scaling) ジョブの実行中、Zilliz Cloud は以前の構成に基づいてクラスターへの課金を継続します。新しい構成は、スケーリングジョブが正常に完了した後にのみ課金に使用されます。これはスケールアップとスケールダウンの両方の操作に適用されます。ジョブの実行中も、クラスターは引き続き以前に利用可能だった構成でサービスを提供します。
 
     </Admonition>
 
@@ -78,11 +78,11 @@ Vector Database Cost = Query CU Unit Price x Total Number of Query CU x Cluster 
 
 - **クラスタータイプ：** Performance-optimized
 
-- **Query CU 数：** 8 CU
+- **Query CU の数：** 8 CU
 
 - **レプリカ数：** 2
 
-- **クラスター** **実行時間：** 720 時間（1 か月）。
+- **クラスターの実行時間：** 720 時間（1 か月）。
 
 プラン、クラウドプロバイダーとリージョン、およびクラスタータイプの情報に基づき、[料金ページ](https://zilliz.com/pricing) で CU 単価を確認できます。料金は **&#36;0.248/hour**.
 
@@ -106,12 +106,12 @@ Query CU の数とレプリカ数に基づくと、Query CU の合計数は `8 C
 
 **Dedicated クラスターを一時停止すると料金は発生しますか？**
 
-Dedicated クラスターが一時停止されると、ベクトルデータベースのコストは発生しなくなりますが、クラスターを削除するまでストレージの料金は引き続き発生します。
+Dedicated クラスターを一時停止すると、ベクトルデータベースのコストは発生しなくなりますが、クラスターを削除するまでストレージの料金は引き続き発生します。
 
 **クラスターの作成中または一時停止中に料金は請求されますか？**
 
-Creating、Suspending、Resuming、Suspended の各ステータスでは、ベクトルデータベースのコストは請求されません。ただし、ストレージの料金は引き続き発生します。
+Creating、Suspending、Resuming、Suspended の各ステータスでは、ベクトルデータベースのコストは請求されません。ただし、ストレージの料金は引き続き適用されます。
 
-**Dedicated クラスターをスケーリングする場合、スケーリング中は古い構成と新しい構成のどちらに基づいて課金されますか？**
+**Dedicated クラスターをスケーリングする場合、スケーリング中は以前の構成と新しい構成のどちらに基づいて課金されますか？**
 
-[スケーリング](./auto-scaling) 中は、以前の構成に基づいて課金されます。新しい構成は、スケーリングジョブが正常に完了した後にのみ請求に使用されます。
+[スケーリング](./auto-scaling) 中は、以前の構成に基づいて課金されます。新しい構成は、スケーリングジョブが正常に完了した後にのみ課金に使用されます。
