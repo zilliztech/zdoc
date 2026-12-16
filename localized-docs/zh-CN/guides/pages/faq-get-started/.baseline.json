@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-get-started",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-get-started",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-get-started.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-get-started.json",
+    "file_sha256": "e6933054cb9cd54f7d22ddc964901bb6d4c7576e74eb38bc78cde9f4d8d8fb00",
+    "channels": {
+      "current_sha256": "60731fa02a6628f3fecbede6c0427fe620cc99b6d6097d7893a80b6d80ab2c48",
+      "next_sha256": "60731fa02a6628f3fecbede6c0427fe620cc99b6d6097d7893a80b6d80ab2c48"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "13599bba809e93c8578a3440e82a3e81dc5166911e73d711df9273ec0adc5ff6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:28.294Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2f3aafcee1b47c3cd844dbdbda88793697e03126bc5d4cc578e1c113c4c75557",
+      "zh_sha256": "8fa4273ee42988cd8c4415953f0578005c242c9023b87ce7b97c50d104f739dc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "e3e20a1b0a81f099aca76c541c3befaa541909f0a8b9b121add50640aa728cf8",
+      "zh_sha256": "e810a62b7b7d2b3805ded55cd00b4620e32790d6f470bd2ab05abdfb94208911",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions",
+      "en_sha256": "ee4da81de5226950ff69b83b9e6ff3dda8511538f9aed19bcd09644062307d82",
+      "zh_sha256": "98b7c495e022b70b7bfc1b5646e39414fd501203795d6770c0e3c617f84d64c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-happens-after-the-free-trial",
+      "en_sha256": "58528fd999e2c80b8e1964f3d7ac8924be2d8da6704085a01322ca44fab0c6a2",
+      "zh_sha256": "3b6fd7a5e4096fcd5e6cfc70022b50038c6d8782cc42ad9857c6bfdb6ed8ca00",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-can-i-get-further-technical-support",
+      "en_sha256": "60f4d7467a6eaa89d7b5491505b07fdf8eb1344ce9a7f14c515a745c04dcce8d",
+      "zh_sha256": "6e699d88cd39c23155f4ee2fd98732d8a309d4590154d198ed335fcc27e35b6d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-the-search-latency-of-zilliz-cloud",
+      "en_sha256": "409e925f8293f5cde98ddc6f18b261653ba1d475962ef2b60076e8d9df5b3ed1",
+      "zh_sha256": "dac9a8b454956116ddf41fd95f9b53d6d6bb8677d535e9844af493fc6892aeee",
+      "code_blocks": []
+    },
+    {
+      "anchor": "which-type-of-index-is-supported-by-zilliz-cloud",
+      "en_sha256": "1961e26a126052e7d4acd3f5f37589800cee4c39a41ac25cbaaab0cfd23cc5ef",
+      "zh_sha256": "e3e3db8694e126c9a86ae3448e36ea5b457ea0a70363ceba2897e043bc0e6d91",
+      "code_blocks": []
+    }
+  ]
+}

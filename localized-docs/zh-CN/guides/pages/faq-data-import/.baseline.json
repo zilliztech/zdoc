@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "page_id": "faq-data-import",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "faq-data-import",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/faqs/faq-data-import.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-data-import.json",
+    "file_sha256": "426472c9815ebeac8e3107b36281551950efaa96fabcac74ac7d9905203f1c49",
+    "channels": {
+      "current_sha256": "9432cdbedadedd85508eb33ad42db89c373dfdb759e91f1d29d0e5d0d6c07198",
+      "next_sha256": "9432cdbedadedd85508eb33ad42db89c373dfdb759e91f1d29d0e5d0d6c07198"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "34d4a8b1e8c637035440b251879942f71af219fc5e9ef0a1d68b46b70a183808",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:30.088Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2c7df9dfc08fa69502e59fb68f038fe498bb81a6c46a879f18eb535735c2d0f0",
+      "zh_sha256": "9a683ee5f40df412370b179947f92d30c58eec4411060c3b9155ea844a1a5bce",
+      "code_blocks": []
+    },
+    {
+      "anchor": "contents",
+      "en_sha256": "b38e8d498d97f570c3791f3810d51a4cdb07b7b7f03ef3d654298273ce39d436",
+      "zh_sha256": "7f23b87ca28484e4e7f675be73a8114876cfaa98c1569ac5bb2063e8bbea07a8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "69f2ffae314604306b4808c9b12a14bfea7cd6df67a0054513734bacd8411706",
+      "zh_sha256": "116c5cbdac11b6b7d3a768db6d06104bff9b9369ccfa49f0585e1349df0d18b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-use-session-tokens-when-importing-data-from-an-object-storage-service",
+      "en_sha256": "61db66fb967a154b42ab7f6385ae481b749bf264f546729440e41cf8f7004e78",
+      "zh_sha256": "1c0a5b9719545d4dd1022abc2b84fa103d912b3dbcfce60a86a2071bfdd84767",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases",
+      "en_sha256": "cf03dbfbb03e148e90aa499fb6def94fd3858a1adf4d567f10aa56f002298216",
+      "zh_sha256": "56b3439a5013a0812ecb4cca60f894c6f45496ea5d3609f41c209945a59b0c9f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk",
+      "en_sha256": "627401b602f7aa18af74bdc139de8782b797b9dc525409ecb1d2b50dc9eb0d1f",
+      "zh_sha256": "0cf6f1a6dd4df4d80617d8ac74a1a42af2c223c97ecc238c3a6208bc314c0852",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "e685cc0988f4bde4aff0c140736d76b4e70bc3ff9bb3a2dcd2113cc9b6477a2f"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "ab7460cefe03eeefbb120a6b6dc66e3b76709a5f54c7d6c5c84aedc83e29b9f5"
+        }
+      ]
+    }
+  ]
+}
