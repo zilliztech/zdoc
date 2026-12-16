@@ -264,8 +264,6 @@ Azure Key Vault キーを追加するには、[Zilliz Cloud コンソール](htt
 
 </Procedures>
 
-<NextChannel action="include">
-
 または、**Validate Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) API と [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。`keyIdentifier` にはバージョン サフィックスのないキー識別子を指定し、`externalCred` にはアプリケーション ID とテナント ID を指定します。
 
 ```bash
@@ -318,8 +316,6 @@ curl --request POST \
 #     }
 # }
 ```
-
-</NextChannel>
 
 ### Add an Azure Key Vault key using a new app\{#add-an-azure-key-vault-key-using-a-new-app}
 
@@ -399,8 +395,6 @@ curl --request POST \
 
 </Procedures>
 
-<NextChannel action="include">
-
 または、Zilliz Cloud コンソールからコピーする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、**クラスター issuer URL**、**Namespace**、および **Service account name** の値を取得することもできます。
 
 ```bash
@@ -429,8 +423,6 @@ curl --request POST \
 
 返された値を使用して Entra アプリケーションにフェデレーテッド資格情報を追加した後、[既存のアプリを使用して Key Vault キーを追加する](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app) の説明に従って、RESTful API を使用してキーを検証および追加できます。
 
-</NextChannel>
-
 ## Manage Azure Key Vault keys\{#manage-azure-key-vault-keys}
 
 Zilliz Cloud コンソールで、追加した Azure Key Vault キーを表示できます。
@@ -448,8 +440,6 @@ Zilliz Cloud コンソールで、追加した Azure Key Vault キーを表示�
 1. （任意）不要になったキーを削除するには、**Remove** をクリックします。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象プロジェクトに追加されたすべての Key Vault キーを一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
 
@@ -501,8 +491,6 @@ curl --request DELETE \
 #     }
 # }
 ```
-
-</NextChannel>
 
 Zilliz Cloud は、一覧表示されたキーの可用性を 10 分ごとにスキャンします。一覧表示された KMS キーのステータスに関するプロジェクト アラートを作成することもできます。詳細については、[プロジェクト アラートの管理](/docs/manage-project-alerts) を参照してください。
 

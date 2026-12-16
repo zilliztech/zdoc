@@ -44,8 +44,6 @@ Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、
 
 Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択して、該当する Google Cloud リージョンを含むプロジェクトのいずれかに移動します。次に、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスで手順に従ってプロセスを完了します。
 
-<NextChannel action="include">
-
 または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントとキーに対して付与する権限を取得することもできます。
 
 ```bash
@@ -75,8 +73,6 @@ curl --request POST \
 ```
 
 この API は認可マテリアルの準備のみを行います。キーリングと CryptoKey の作成は対象外であるため、キーを検証して登録する前に、`gcloud` またはコンソールのダイアログボックスで用意されたコマンドを使用して、これらを作成してください。
-
-</NextChannel>
 
 <Procedures>
 
@@ -115,8 +111,6 @@ curl --request POST \
     1. キーが検証されたら、**Add** をクリックしてキーを追加します。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、**Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) および [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。`keyIdentifier` には、gcloud コマンドから返されたキーリソース名を指定し、`externalCred` には、上記で準備したサービスアカウントを指定します。
 
@@ -171,8 +165,6 @@ curl --request POST \
 # }
 ```
 
-</NextChannel>
-
 ## Google Cloud KMS キーを管理する\{#manage-google-cloud-kms-keys}
 
 追加した Google Cloud KMS キーは、Zilliz Cloud コンソールで確認できます。
@@ -190,8 +182,6 @@ curl --request POST \
 1. （任意）**Remove** をクリックして、不要になったキーを削除します。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象プロジェクトに追加されたすべての CryptoKey を一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
 
@@ -244,7 +234,6 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
 KMS キーが不要になった場合は、クラスターがそのキーを使用していない場合に削除できます。
 

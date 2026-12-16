@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。 | Cloud"
+description: "Zilliz Cloud は、デフォルトで 256 ビットの Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高水準のセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-cmek
 sidebar_label: "CMEK"
-sidebar_position: 13
+sidebar_position: 130
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cmek/source.md"
 
 ---
@@ -21,7 +21,7 @@ import DocCardList from '@theme/DocCardList';
 
 # カスタマーマネージド暗号化キー
 
-Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。
+Zilliz Cloud は、デフォルトで 256 ビットの Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高水準のセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。
 
 ## 暗号化の仕組み\{#how-encryption-works}
 
@@ -33,15 +33,15 @@ Zilliz Cloud では、カスタマーマネージド暗号化キーは、クラ�
 
 クラスター内では、各データベースが**暗号化ゾーン（EZ）**に関連付けられており、Zilliz Cloud はゾーンごとに**暗号化ゾーンキー（EZK）**と呼ばれる暗号化キーを作成します。EZK を保護するため、Zilliz Cloud はルートキーを使用して EZK を暗号化し、暗号化された EZK を保存します。
 
-各データベースファイルについて、Zilliz Cloud は**データ暗号化キー（DEK）**を生成し、そのキーを使用してファイルを暗号化します。DEK を保護するため、Zilliz Cloud は EZK を使用して DEK を暗号化し、暗号化された DEK と暗号化されたファイルの両方を保存します。
+各データベースファイルについて、Zilliz Cloud は**データ暗号化キー（DEK）**を生成し、それを使用してファイルを暗号化します。DEK を保護するため、Zilliz Cloud は EZK を使用して DEK を暗号化し、暗号化された DEK と暗号化されたファイルの両方を保存します。
 
-ファイルにアクセスする際、Zilliz Cloud は暗号化された EZK を KMS に送信して復号し、復号した EZK を使用して暗号化された DEK を復号したうえで、復号した DEK を使用してファイルを復号します。
+ファイルにアクセスする際、Zilliz Cloud は暗号化された EZK を KMS に送信して復号し、復号された EZK を使用して暗号化された DEK を復号したうえで、復号された DEK を使用してファイルを復号します。
 
 ## 暗号化の範囲\{#encryption-scope}
 
 以下の場所に保存されているすべてのデータ関連ファイルが暗号化されます。
 
-- オブジェクトストレージ（binlog およびインデックスファイルを含む）
+- binlog およびインデックスファイルを含むオブジェクトストレージ
 
 - ローカルディスク
 
@@ -58,6 +58,8 @@ Zilliz Cloud では、カスタマーマネージド暗号化キーは、クラ�
 - KMS キーのクラウドプロバイダーとリージョンが、そのキーを使用する Zilliz Cloud クラスターのクラウドプロバイダーとリージョンに常に一致することを確認してください。
 
 - Milvus v2.5.x に対応する既存のクラスターで CMEK を有効にするには、データをバックアップし、Milvus v2.6.x に対応する新しいクラスターにリストアしてください。クラスターをアップグレードしても、アップグレード前のデータは暗号化されません。
+
+- Milvus v3.0.x に対応するクラスターは、まだ CMEK をサポートしていません。Zilliz Cloud は自動アップグレード時に CMEK が有効なクラスターをスキップし、手動でアップグレードを試みるとエラーが返され、クラスターは Milvus v2.6.x 対応のままになります。
 
 
 <Admonition type="info" title="Notes">

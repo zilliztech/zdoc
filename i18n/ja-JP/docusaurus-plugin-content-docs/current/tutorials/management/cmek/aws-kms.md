@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-aws-kms
 sidebar_label: "AWS KMS"
-sidebar_position: 1
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/aws-kms/source.md"
 
 ---
@@ -43,6 +43,7 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 ## KMS キーを追加する\{#add-a-kms-key}
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを追加できます。既存の KMS キーを追加するか、Zilliz Cloud コンソールの指示に従って KMS キーを作成し、Zilliz Cloud に追加できます。
+
 
 ## 手順\{#procedures}
 
@@ -84,7 +85,7 @@ AWS KMS キーを追加するには、[Zilliz Cloud コンソール](https://clo
 
         </Admonition>
 
-    1. 次の場所に KMS キー ARN をコピーして貼り付けます：
+    1. 次の場所に KMS キー ARN をコピーして貼り付けます。
 
         - IAM ロールのポリシー（[AWS コンソール](https://console.aws.amazon.com/iam/home#/roles) 上）。
 
@@ -120,8 +121,6 @@ AWS KMS キーを追加するには、[Zilliz Cloud コンソール](https://clo
 
 </Procedures>
 
-<NextChannel action="include">
-
 または、ダイアログボックスで **Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) および [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。次の `POST` リクエストは、キーを登録せずに、IAM ロール、キーのメタデータ、キーの有効状態を検証します。
 
 ```bash
@@ -150,7 +149,7 @@ curl --request POST \
 # }
 ```
 
-検証が成功したら、同じリクエストボディを [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) エンドポイントに送信してキーを追加します：
+検証が成功したら、同じリクエストボディを [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) エンドポイントに送信してキーを追加します。
 
 ```bash
 curl --request POST \
@@ -174,8 +173,6 @@ curl --request POST \
 #     }
 # }
 ```
-
-</NextChannel>
 
 ### 新しいロールを使用して KMS キーを追加する\{#add-a-kms-key-using-a-new-role}
 
@@ -243,8 +240,6 @@ curl --request POST \
 
 </Procedures>
 
-<NextChannel action="include">
-
 または、ダイアログボックスからコピーする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、プロジェクトの信頼ポリシー、IAM アクセス許可ポリシー、および外部 ID を取得できます。
 
 ```bash
@@ -272,7 +267,7 @@ curl --request POST \
 
 この API は認可マテリアルのみを返し、IAM ロールや KMS キーは作成しません。返された信頼ポリシーで IAM ロールを作成し、返された IAM ポリシーをそのロールにアタッチし、そのポリシーでカバーされる KMS キーを作成または再利用した後、[既存のロールを使用して KMS キーを追加する](./aws-kms#add-a-kms-key-using-an-existing-role) で説明されている RESTful API を使用してキーを検証および追加できます。
 
-</NextChannel>
+
 
 <Admonition type="info" title="Notes">
 
@@ -297,8 +292,6 @@ KMS キーを使用して Zilliz Cloud クラスターを暗号化すると、�
 1. （任意）不要になったキーを削除するには、**Remove** をクリックします。
 
 </Procedures>
-
-<NextChannel action="include">
 
 または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象のプロジェクトに追加されたすべての KMS キーを一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
 
@@ -351,9 +344,9 @@ curl --request DELETE \
 # }
 ```
 
-</NextChannel>
 
 Zilliz Cloud は、一覧表示されているキーの可用性を 10 分ごとにスキャンします。また、一覧表示されている KMS キーのステータスに関するプロジェクトアラートを作成することもできます。詳細については、[プロジェクトアラートの管理](./manage-project-alerts#create-a-project-alert) を参照してください。
+
 
 KMS キーが不要になった場合は、どのクラスターもそのキーを使用していなければ削除できます。
 
@@ -367,7 +360,7 @@ KMS キーを Zilliz Cloud に追加すると、それを使用して暗号化�
 
 ![RGUrbElsSoc61JxikfWcoTCrnHe](https://zdoc-images.s3.us-west-2.amazonaws.com/rgurbelssoc61jxikfwcotcrnhe.png "RGUrbElsSoc61JxikfWcoTCrnHe")
 
-KMS キーを追加すると、次のようにして暗号化されたクラスターを作成できます：
+KMS キーを追加すると、次のようにして暗号化されたクラスターを作成できます。
 
 <Procedures>
 
