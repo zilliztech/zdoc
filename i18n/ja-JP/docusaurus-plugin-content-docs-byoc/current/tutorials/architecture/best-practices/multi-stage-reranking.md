@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-multi-stage-reranking
 sidebar_label: "マルチステージ再ランキング"
-sidebar_position: 4
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-stage-reranking/source.md"
 
 ---

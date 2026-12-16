@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-permissions-in-roles
 sidebar_label: "ロール内の権限"
-sidebar_position: 5
+sidebar_position: 17
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/permissions-in-roles/source.md"
 
 ---

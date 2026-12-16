@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-bucket-and-service-account
 sidebar_label: "Cloud Storage バケットとサービスアカウントの作成"
-sidebar_position: 1
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-service-account/source.md"
 
 ---

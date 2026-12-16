@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-cross-account-role
 sidebar_label: "クロスアカウント IAM ロールの作成"
-sidebar_position: 3
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-role/source.md"
 
 ---

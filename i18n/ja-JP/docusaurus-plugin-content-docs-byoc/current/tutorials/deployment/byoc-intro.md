@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-byoc-intro
 sidebar_label: "BYOC の概要"
-sidebar_position: 1
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/byoc-intro/source.md"
 
 ---
