@@ -77,6 +77,29 @@ test('scheduled CI replays the hermetic suites against the dev tip', () => {
   assert.match(devJob, /run: pnpm test:replay(?:\r?\n|$)/u)
 })
 
+test('the guides fetch lane routes promoted snapshot bytes through the canary before publishing', () => {
+  // Gate T2 of the dev-compatibility chain: the PR check (T1) and the sync
+  // candidate validation (T3) both test harness x dev data, but only the
+  // guides fetch publication mints new snapshot bytes. This step is the
+  // write-side induction link - incompatible data fails the assemble job
+  // closed before the checkpoint artifact exists, so "PR CI green implies sync
+  // green" holds even when no PR touched the harness.
+  const workflow = read('.github/workflows/_assemble-guides.yml')
+  const snapshot = /^  snapshot: '(.+)',$/mu.exec(read('scripts/docs-workflow/replay-cloud-pages.js'))?.[1]
+  assert.ok(snapshot, 'REAL_ASSET_PATHS.snapshot must stay defined')
+  const step = /      - name: Pre-write real-asset replay canary\r?\n(?:.*\r?\n)*?      - name: Create combined guides checkpoint/u.exec(workflow)?.[0]
+  assert.ok(step, 'the pre-write canary step must run before the checkpoint artifact is created')
+  // The en promoted snapshot is exactly REAL_ASSET_PATHS.snapshot; zh-CN
+  // promotes a separate file, so the step must stay en-scoped.
+  assert.match(step, /if: \$\{\{ inputs\.site == 'en' \}\}/u)
+  assert.ok(step.includes(snapshot), 'the canary must pin the REAL_ASSET_PATHS snapshot path')
+  assert.match(step, /Guides snapshot path drifted from the canary contract/u)
+  assert.match(step, /node --test scripts\/docs-workflow\/replay-cloud-pages\.test\.js/u)
+  // Fail-closed: a canary failure must skip the checkpoint, so the step may
+  // never swallow its own failure.
+  assert.doesNotMatch(step, /continue-on-error/u)
+})
+
 test('operator and agent prose name the replay harness selection contract', () => {
   const readme = read('README.md')
   const agents = read('AGENTS.md')
