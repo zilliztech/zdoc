@@ -360,7 +360,78 @@ function testChineseSidebarInventoryExceptionsAreExplicit() {
       summary: 'Revoke Role From Group',
       includeLangs: ['en-US', 'ja-JP'],
     },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys',
+      method: 'get',
+      summary: 'List Customer Managed Encryption Keys',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys',
+      method: 'post',
+      summary: 'Create Customer Managed Encryption Key Configuration',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys/{integrationId}',
+      method: 'get',
+      summary: 'Describe Customer Managed Encryption Key',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys/{integrationId}',
+      method: 'delete',
+      summary: 'Delete Customer Managed Encryption Key Configuration',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys/authorizationMaterials',
+      method: 'post',
+      summary: 'Prepare Customer Managed Encryption Key Authorization Materials',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      fileName: '41-customer-managed-encryption-keys-v2.json',
+      route: '/v2/customerManagedEncryptionKeys/validate',
+      method: 'post',
+      summary: 'Validate Customer Managed Encryption Key Configuration',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
   ])
+}
+
+async function testCmekGroupProducesNoChineseOutput() {
+  const spec = readJson(path.join(OPENAPI_DIR, '41-customer-managed-encryption-keys-v2.json'))
+  for (const [lang, expectedCount] of [['en-US', 7], ['ja-JP', 7], ['zh-CN', 0]]) {
+    await withTempDir(async targetPath => {
+      const refGen = new RefGen({
+        specifications: spec,
+        lang,
+        target: 'zilliz',
+        target_path: targetPath,
+      })
+      refGen.make_groups()
+      await refGen.write_refs()
+
+      const files = []
+      const visit = directory => {
+        for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+          const entryPath = path.join(directory, entry.name)
+          if (entry.isDirectory()) visit(entryPath)
+          else files.push(path.relative(targetPath, entryPath))
+        }
+      }
+      visit(targetPath)
+      const cmekFiles = files.filter(file => file.includes('customer-managed-encryption-key-operations-v2'))
+
+      assert.equal(cmekFiles.length, expectedCount, `${lang}: CMEK output file count`)
+    })
+  }
 }
 
 function validSpec() {
@@ -463,6 +534,7 @@ async function run() {
   await testSidebarCustomPropsUsesBlockYaml()
   testGroupDescriptionUsesLocalizedMetadata()
   testChineseSidebarInventoryExceptionsAreExplicit()
+  await testCmekGroupProducesNoChineseOutput()
   testMalformedI18nIsRejectedWithJsonPath()
   testAllRestSegmentsUseCanonicalI18nShape()
   testPrivateEndpointMetadataIsComplete()

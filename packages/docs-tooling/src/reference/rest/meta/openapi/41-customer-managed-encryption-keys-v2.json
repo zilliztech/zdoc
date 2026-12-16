@@ -11,6 +11,10 @@
       "x-include-target": [
         "zilliz"
       ],
+      "x-include-langs": [
+        "en-US",
+        "ja-JP"
+      ],
       "x-i18n": {
         "zh-CN": {
           "name": "Customer Managed Encryption Key Operations (V2)"
@@ -22,6 +26,10 @@
     "/v2/customerManagedEncryptionKeys": {
       "get": {
         "summary": "List Customer Managed Encryption Keys",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Lists accessible key configurations in a project, including unavailable keys. Filtering and counts respect API key permissions. Your API key needs the customer-managed encryption key view permission for the target project.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
@@ -614,6 +622,10 @@
       },
       "post": {
         "summary": "Create Customer Managed Encryption Key Configuration",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Revalidates and registers an external key configuration. This operation does not create a cloud KMS key. Your API key needs the customer-managed encryption key create permission. CMEK is available to Business Critical projects in supported regions.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
@@ -1024,6 +1036,10 @@
     "/v2/customerManagedEncryptionKeys/{integrationId}": {
       "get": {
         "summary": "Describe Customer Managed Encryption Key",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Gets a registered key configuration and its latest observed status. This read does not prepare identities or perform a new KMS probe. Your API key needs the customer-managed encryption key view permission for the target project.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
@@ -1513,6 +1529,10 @@
       },
       "delete": {
         "summary": "Delete Customer Managed Encryption Key Configuration",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Removes only the Zilliz configuration registration. Does not delete the cloud key, revoke IAM permissions, or delete a shared GCP identity. Repeated deletion of a known deleted configuration succeeds. Your API key needs the customer-managed encryption key delete permission. Deletion fails while a cluster still uses the configuration or the integrationId is unknown.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
@@ -1720,6 +1740,10 @@
     "/v2/customerManagedEncryptionKeys/authorizationMaterials": {
       "post": {
         "summary": "Prepare Customer Managed Encryption Key Authorization Materials",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Returns cloud-specific authorization materials. AWS initializes or reuses the project's stable External ID. GCP prepares or reuses a dedicated CMEK service account within the organization, project and region; retries reuse an existing preparation. Optionally supply externalCred.gcpProjectId and externalCred.serviceAccountEmail to reuse a prepared identity. Azure returns federation metadata resolved from the project and region. Cloud IAM authorization remains customer-managed. Your API key needs the customer-managed encryption key create permission. CMEK is available to Business Critical projects in supported regions.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
@@ -2261,6 +2285,10 @@
     "/v2/customerManagedEncryptionKeys/validate": {
       "post": {
         "summary": "Validate Customer Managed Encryption Key Configuration",
+        "x-include-langs": [
+          "en-US",
+          "ja-JP"
+        ],
         "description": "Verifies a candidate configuration without registering it and returns success and message, matching Storage Integration validation. A completed negative verification returns HTTP 200 with success=false. AWS checks role assumption, key metadata and enabled state without an encrypt/decrypt probe. GCP and Azure also probe encryption and decryption. Your API key needs the customer-managed encryption key create permission. CMEK is available to Business Critical projects in supported regions.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"

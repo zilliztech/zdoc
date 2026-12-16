@@ -90,7 +90,7 @@ describe('REST staged sidebar derivation', () => {
     ]);
   });
 
-  it('keeps the complete English and Chinese generated inventories aligned except for Upgrade Project', {timeout: 30000}, async () => {
+  it('keeps the complete English and Chinese generated inventories aligned except for x-include-langs operations', {timeout: 30000}, async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     try {
@@ -106,16 +106,23 @@ describe('REST staged sidebar derivation', () => {
         `${ID_PREFIX}/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2`,
         `${ID_PREFIX}/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2`,
         `${ID_PREFIX}/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-group-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/delete-customer-managed-encryption-key-configuration-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2`,
+        `${ID_PREFIX}/v2/control-plane/customer-managed-encryption-key-operations-v2/validate-customer-managed-encryption-key-configuration-v2`,
         `${ID_PREFIX}/v2/control-plane/project-operations-v2/upgrade-project-v2`,
       ]);
       expect(chineseOnly).toEqual([]);
-      expect(english.size).toBe(chinese.size + 6);
+      expect(english.size).toBe(chinese.size + 12);
       expect(SPECIFICATIONS.paths['/v2/projects/{projectId}/plan'].patch['x-include-langs']).toEqual(['en-US', 'ja-JP']);
+      expect(SPECIFICATIONS.paths['/v2/customerManagedEncryptionKeys'].get['x-include-langs']).toEqual(['en-US', 'ja-JP']);
 
       for (const id of [
-        `${ID_PREFIX}/v2/control-plane/on-demand-cluster-operations-v2/create-on-demand-cluster-v2`,
-        `${ID_PREFIX}/v2/control-plane/on-demand-cluster-operations-v2/list-on-demand-clusters-v2`,
-        `${ID_PREFIX}/v2/control-plane/on-demand-cluster-operations-v2/delete-on-demand-cluster-v2`,
+        `${ID_PREFIX}/v2/data-plane/lake-search-operations-v2/create-lake-search-cluster-v2`,
+        `${ID_PREFIX}/v2/data-plane/lake-search-operations-v2/list-lake-search-clusters-v2`,
+        `${ID_PREFIX}/v2/data-plane/lake-search-operations-v2/delete-lake-search-cluster-v2`,
       ]) {
         expect(english).toContain(id);
         expect(chinese).toContain(id);
