@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "afdfa1d90aaa9256a52810b8a7c667f70b02e07f",
+  "sourceCommit": "1a56d974bb6d3f0b79f126c4235276e60733ce37",
   "records": [
     {
       "manual": "cli",
@@ -780,7 +780,7 @@
     {
       "manual": "cli",
       "sourcePath": "content/en/reference/cli/cli/Overview.md",
-      "sourceHash": "a180c5ee20fb863ca6647094f68f5afe52a5f5186e68f3d57304bd2e5c873d3d"
+      "sourceHash": "f981c8b760c8fb47c2d5acebc96d5f53867d78267b9555f0438bf8b3193d0c08"
     },
     {
       "manual": "cpp",
