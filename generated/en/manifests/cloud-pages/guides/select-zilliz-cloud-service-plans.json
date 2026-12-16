@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "select-zilliz-cloud-service-plans",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "bf0961ba67bb541fbad88b4e5f54c51cdad0c2c052fc0e9951e13cc2dd4e2c94",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "80595b87de05c942a2a91c298e8a216b242fb23b0830be2df87973c005dc74be",
+      "sha256": "95124e65fc6c7d8ede5b22702201aed79f569dd98f3cba2b8980685c9a2090e4",
       "channels": {
         "current_sha256": "0d75375fa06c8e1fd8ed1513b9ef1976b8658e71ea9f539e0b7c4572393ce9f2",
         "next_sha256": "0d75375fa06c8e1fd8ed1513b9ef1976b8658e71ea9f539e0b7c4572393ce9f2"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "a7938d51573d8defb170249dfefddf70c497ca57f2b34ac4647b7938bbbaa95f",
+      "sha256": "79f3632f110e4f9141add6f779e2044c7c629f21885655d38789fdf33b3d753b",
       "channels": {
         "current_sha256": "6ef26cbfa135b3db0682a275b8c85d2394e9207c566abd4282d894642b56026b",
         "next_sha256": "6ef26cbfa135b3db0682a275b8c85d2394e9207c566abd4282d894642b56026b"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "integrate-with-gcp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "ba22c1e5aba0f98b39fd86b5b5433f4ee4ebf6f522d6342cec628c9634adaad9",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-gcp.md",
-      "sha256": "80ec69e4bc3ac137e71f738c4481060f12e1f9b513258b704935f1dd85c461ab",
+      "sha256": "674b55839bba8aa52bfb0e121c0028ea8ffd9565db89818a333a8876305c20c0",
       "channels": {
         "current_sha256": "74ee43d0b88a7dd814b73ca3b4db046dfa33f820b513ef93c9145dbd9e00ebbd",
         "next_sha256": "74ee43d0b88a7dd814b73ca3b4db046dfa33f820b513ef93c9145dbd9e00ebbd"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-gcp.md",
-      "sha256": "13f5eba3d63c6a5519bc502463213cdb58dabe86fd96a25691b763e82142ae69",
+      "sha256": "56c9323a0d840f4d37d0c6db0de3a9c6de01ed90119e2d8594e0cf183f694e67",
       "channels": {
         "current_sha256": "b0ec824869ae05bc2128d005922c146825d17308e14963187955639ef2c3fa58",
         "next_sha256": "b0ec824869ae05bc2128d005922c146825d17308e14963187955639ef2c3fa58"

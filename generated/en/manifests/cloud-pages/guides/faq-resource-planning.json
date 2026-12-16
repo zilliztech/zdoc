@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-resource-planning",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "925cec023a3e4a5fff7a1e0e16b98ac661547110b112bb8a7e307929591b9e03",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-resource-planning.md",
-      "sha256": "b384048821635bd3802883168b5a5a19613b1499a0807c46841f48e708c22265",
+      "sha256": "77e43f1f8c751fd8abc6a303dbbcd4923f670321f738bd26c2078e833d34bafe",
       "channels": {
         "current_sha256": "72f1e970c38b6cd437eee46644d513bcc0ca8bbeecdbfb2519d7bc557838e8ba",
         "next_sha256": "72f1e970c38b6cd437eee46644d513bcc0ca8bbeecdbfb2519d7bc557838e8ba"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-resource-planning.md",
-      "sha256": "bf2f405c22042c6117516a25439c4a321dfd86a8b3b54d9abbf8790a91a86c62",
+      "sha256": "7df3bc7551b1e2a0a623f3efc97c682e0d495dbdf53984089cf4bccf4c1bc9a6",
       "channels": {
         "current_sha256": "93e71575cfd723f43b2984e84c724ef77a71478fe1a4ff2ea8e2d58157ec4aaa",
         "next_sha256": "93e71575cfd723f43b2984e84c724ef77a71478fe1a4ff2ea8e2d58157ec4aaa"

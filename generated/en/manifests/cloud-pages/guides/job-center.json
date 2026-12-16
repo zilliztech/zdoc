@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "job-center",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "c6840d5cb3e1891bef0ec9db41de774d04aa0f24fa313b35efe632f85a33e89a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/projects/job-center.md",
-      "sha256": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740",
+      "sha256": "8cf19ef3db9754862e7dc8e9fc9677c844272d651164965c1f7e2bdceb9dcbb9",
       "channels": {
         "current_sha256": "b12044df6ea448e44d480fc832f0d46b5c6b13ca05877cb9b947aab28530a909",
         "next_sha256": "b12044df6ea448e44d480fc832f0d46b5c6b13ca05877cb9b947aab28530a909"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/projects/job-center.md",
-      "sha256": "5974b7c80a05a143834e49b591605c627cb2a7e06a1ed677d3ad5b96e80bc130",
+      "sha256": "d256cdf4bca02734916fbe22eb96b0467a56a865d0215343ae9e1c8a9d7c9407",
       "channels": {
         "current_sha256": "69ed3c6579ecb1f371f084acd1360061047c88a97982794ae0bf84d7e765a3fc",
         "next_sha256": "69ed3c6579ecb1f371f084acd1360061047c88a97982794ae0bf84d7e765a3fc"

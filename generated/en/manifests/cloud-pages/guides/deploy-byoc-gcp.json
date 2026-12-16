@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "deploy-byoc-gcp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "8631992616e3ef5cc610a0aa8068f1debbfd424b6574bf1be8353386b49df897",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp.md",
-      "sha256": "3de85b41fe90ec13e490cead0802af7729f5e69f169bba5143217b514ef412f6",
+      "sha256": "29ec68d74b70e1030b107f00f62c5d29ea5eb811a819e9dcf88ec3600da543fe",
       "channels": {
         "current_sha256": "a4fb771c84070babf63dd48a7a110a133157b37e6f4522e27e7e44fefc4b7407",
         "next_sha256": "a4fb771c84070babf63dd48a7a110a133157b37e6f4522e27e7e44fefc4b7407"

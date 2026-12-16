@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "view-scim-synced-groups",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "9d27c5399707225cf9067f70926c06e557e994e4624b1670439c1ab7b6162e4f",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
-      "sha256": "7d7dec4eaa60993e3f3344fdeb18dfb9f8a5dd3958bf05da0c2952d50cee34e6",
+      "sha256": "58101b792156353fc609aad7d2a573a8b355eed3b6ab1a19a272c9b88749c5d2",
       "channels": {
         "current_sha256": "27c02a47ba3c42e0c759e393cd38cfb1e9ab7930afed60b3d05341442e56f8c8",
         "next_sha256": "27c02a47ba3c42e0c759e393cd38cfb1e9ab7930afed60b3d05341442e56f8c8"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups.md",
-      "sha256": "ed8953c7f5b0e38dcf1e8416603649dda2573da254d3095e828e7f4c3faf7169",
+      "sha256": "a8c67ccff453f70dbfbfc45d95767d4fd4ba3710806935561d1526f709c347a3",
       "channels": {
         "current_sha256": "9763626ee9d526d15e888d01cb70a17c07fee1aa75458cb016b8ebfef2f9441c",
         "next_sha256": "9763626ee9d526d15e888d01cb70a17c07fee1aa75458cb016b8ebfef2f9441c"

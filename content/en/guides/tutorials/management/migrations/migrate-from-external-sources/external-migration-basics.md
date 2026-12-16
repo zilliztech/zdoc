@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-external-migration-basics
 sidebar_label: "External Migration Basics"
-sidebar_position: 1
+sidebar_position: 32
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-migration-basics/source.md"
 
 ---

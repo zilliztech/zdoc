@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-plugin-capabilities",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "0f6090416122f6123010cf3fb057aaafbf727f7ff50445380a02f21e50b3a44b",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
-      "sha256": "374c190c764e1b1540893ff8a79030227d406cfa65b5c82efe633c5df99a3b1b",
+      "sha256": "7265658fd120e37a704d4d17c44c837db95ac4bcadac3ee4c534093a28a3968a",
       "channels": {
         "current_sha256": "e4ee985cbce038331b03d81b9d3d0585249b89a528afadc95b34f4ecc98fc8be",
         "next_sha256": "e4ee985cbce038331b03d81b9d3d0585249b89a528afadc95b34f4ecc98fc8be"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
-      "sha256": "6a0bcc7cdae6dd4fb86c936a672841f6bb7e75412b94b57ea0d58f5c3b55e620",
+      "sha256": "1712479c8293fb47ae5654620627f477ea35a59167824d9ab393ec13ef4d4e68",
       "channels": {
         "current_sha256": "08b09659a208bef0947eee4afc8dda166546be2f16871354bca4983c48984ccb",
         "next_sha256": "08b09659a208bef0947eee4afc8dda166546be2f16871354bca4983c48984ccb"

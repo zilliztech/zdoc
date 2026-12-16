@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-prometheus-monitoring
 sidebar_label: "Prometheus"
-sidebar_position: 1
+sidebar_position: 31
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prometheus-monitoring/source.md"
 
 ---

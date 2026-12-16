@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "external-collection-limits",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "645c225ac8878f5d2c15c3d33fb3e95183014de183541fcd60fe020a3c9097af",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "8eac282832f145ee10ff5ef6718285f946d30cc1f63219b6f22a5d5bef810005",
+      "sha256": "cb2a4115c267473b4976252e3fe00a9da4cd04683e7a31f64061d40c8399e9be",
       "channels": {
         "current_sha256": "2f77fae1e8025db4136a6ba3e1ffc60a65fdca6840c2fe5e5b9372f430362ac2",
         "next_sha256": "af4bc670117c0b83abc77eae7b2e20d13903555d3aa32281e97a3f08c9a78a52"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "65324ed707e915c95da7285c747e6f4f386d19b59558d9d20e81ae361c8f534d",
+      "sha256": "481c30cad877617c5c92c0690c6378bc4fc7cb40cfb95540576ebfe6204d0ee2",
       "channels": {
         "current_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4",
         "next_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4"

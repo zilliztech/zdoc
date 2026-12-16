@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-gke-service-account
 sidebar_label: "Create GKE Service Account"
-sidebar_position: 2
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-gke-service-account/source.md"
 
 ---

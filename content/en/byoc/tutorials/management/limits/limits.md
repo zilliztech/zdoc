@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-limits
 sidebar_label: "Zilliz Cloud Limits"
-sidebar_position: 19
+sidebar_position: 131
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/limits/source.md"
 
 ---

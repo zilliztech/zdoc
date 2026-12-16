@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-import-numpy
 sidebar_label: "NumPy"
-sidebar_position: 3
+sidebar_position: 85
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-numpy/source.md"
 
 ---

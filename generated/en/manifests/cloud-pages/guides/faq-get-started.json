@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-get-started",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "084ec4b4f8184956d9fd4dee4f8a16fd168e146ddf08f8f1f1ce252a8d2c6591",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-get-started.md",
-      "sha256": "e6933054cb9cd54f7d22ddc964901bb6d4c7576e74eb38bc78cde9f4d8d8fb00",
+      "sha256": "71c1247e69ec78631fab3d65448606028cc75a4c83a85ae2ef4bc01a62a4f504",
       "channels": {
         "current_sha256": "95e64b14eaae12f703f0d77dd4fa9a8bd39f93263bb96f6e58f100f53f9ac732",
         "next_sha256": "95e64b14eaae12f703f0d77dd4fa9a8bd39f93263bb96f6e58f100f53f9ac732"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-get-started.md",
-      "sha256": "a8e7e2540c4a31000f180730d96eaf05cd2726c69d717c1b457e9628f6c7410d",
+      "sha256": "6a94c6450911bf37c11628cd64ace717cfb80518dab6ea88daa81b3bb3dcb109",
       "channels": {
         "current_sha256": "25ebf5cc34a35617fcd5d568913d513cae60c4eccc639046251b871b9e842fee",
         "next_sha256": "25ebf5cc34a35617fcd5d568913d513cae60c4eccc639046251b871b9e842fee"

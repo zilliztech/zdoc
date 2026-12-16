@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-datadog
 sidebar_label: "Datadog"
-sidebar_position: 2
+sidebar_position: 52
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-datadog/source.md"
 
 ---

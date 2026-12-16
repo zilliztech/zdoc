@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "view-invoice",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "801d20491f70df2c1edbd3bd1270743ab780795cc21f90268af23e54b5ad1377",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "07fbbcd21708d8c38c4f7be9e52c2e840a517a2e0dee999a0f40f65ef63b2895",
+      "sha256": "f4bfc6fa7578f0f830c340332ecba6997661fe69c735b9b09863184fb67067b6",
       "channels": {
         "current_sha256": "321f195bc51c2c6effde6936aa371a619b537962ccc382d58012dfac6f1816f8",
         "next_sha256": "321f195bc51c2c6effde6936aa371a619b537962ccc382d58012dfac6f1816f8"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89",
+      "sha256": "fa9e4701c8ebb441d527b2209930cedb9653dd6c4356f391f3c3e778e87d734a",
       "channels": {
         "current_sha256": "80e74835dd3d74d4418f22d8a0a2b08892f893575b416c80c4b4a0386c342d15",
         "next_sha256": "80e74835dd3d74d4418f22d8a0a2b08892f893575b416c80c4b4a0386c342d15"

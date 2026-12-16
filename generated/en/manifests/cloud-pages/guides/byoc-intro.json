@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "byoc-intro",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "250a44c822fe05c085e1313da4db93665bf2dc007f2e21468ea2b7db3ede2421",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/byoc-intro.md",
-      "sha256": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2",
+      "sha256": "be46acb6c0630aa02729ca6ea44c2f038285e1e7d33209cd3905272561fafb9f",
       "channels": {
         "current_sha256": "7a8f040de7b7782179c1926bad4b9fec930fa4f9161e0bb789291043043e05fb",
         "next_sha256": "7a8f040de7b7782179c1926bad4b9fec930fa4f9161e0bb789291043043e05fb"

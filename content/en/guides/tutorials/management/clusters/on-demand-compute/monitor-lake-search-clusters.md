@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-monitor-lake-search-clusters
 sidebar_label: "Monitor Lake-Search Clusters"
-sidebar_position: 5
+sidebar_position: 100
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-lake-search-clusters/source.md"
 
 ---

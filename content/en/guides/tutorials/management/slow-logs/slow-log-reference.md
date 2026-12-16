@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-slow-log-reference
 sidebar_label: "Slow Logs Reference"
-sidebar_position: 2
+sidebar_position: 51
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/slow-log-reference/source.md"
 
 ---

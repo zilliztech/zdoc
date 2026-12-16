@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-view-invoice
 sidebar_label: "Understand Invoices"
-sidebar_position: 6
+sidebar_position: 119
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-invoice/source.md"
 
 ---

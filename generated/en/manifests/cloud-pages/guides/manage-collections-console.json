@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-collections-console",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "0d5775bfd5834213ed52681ecf5e72df38279656d75600a67d0d7e81b3c8b94d",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "sha256": "1dd90520e1a569d8233649f96275ad746c07ee652f00bfd55676357af8329846",
+      "sha256": "54f1dc6f61eb98d6efc4043d56681beb982786047442aa8d5bf992127c888212",
       "channels": {
         "current_sha256": "0921342c024a295a70b0574b40be5be3b3080217e66c7ac419cfe47e2e0b7d6a",
         "next_sha256": "0921342c024a295a70b0574b40be5be3b3080217e66c7ac419cfe47e2e0b7d6a"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md",
-      "sha256": "5c22e18aac8d81e5358791f2850f7597ca9cc027992d94c37dd7bad37605c882",
+      "sha256": "3bb7be3176801f41bd6905dde9c194e9adb7c7bba8c5291815512be2e715afb3",
       "channels": {
         "current_sha256": "fb8b79d51d0f4674b6e9ed19531dda4a121a32cc0e0de3fd15bbcef333fe3578",
         "next_sha256": "fb8b79d51d0f4674b6e9ed19531dda4a121a32cc0e0de3fd15bbcef333fe3578"

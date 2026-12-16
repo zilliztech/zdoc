@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-lake-search-metrics-reference
 sidebar_label: "Lake-Search Metrics Reference"
-sidebar_position: 6
+sidebar_position: 116
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-metrics-reference/source.md"
 
 ---

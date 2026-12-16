@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-google-antigravity-plugin
 sidebar_label: "Google Antigravity Plugin"
-sidebar_position: 5
+sidebar_position: 15
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:

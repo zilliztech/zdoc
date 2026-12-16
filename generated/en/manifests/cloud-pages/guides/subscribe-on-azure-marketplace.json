@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-on-azure-marketplace",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "7c783b4f0cfbe00837018a16e1458d1d519f72d2a52df34f2d4b2962e689dd30",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
-      "sha256": "c5e82a4b0e596c48c62ff14bd4dea8010bb7c9b6ee200c5794327ccb410fa39c",
+      "sha256": "8b5f649ef8dc3f360402f2068e0c40d9247c0a40c37c3ab831e1a23ae1aa3f14",
       "channels": {
         "current_sha256": "3a490c37cdd385d802c88b2518b0f27d1d9bdf0db77530145a5a71af62f822db",
         "next_sha256": "3a490c37cdd385d802c88b2518b0f27d1d9bdf0db77530145a5a71af62f822db"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
-      "sha256": "0e781f17688b559fc58166cc4c98ef61684dbacabdc3f63c7f177aaf3fbd3810",
+      "sha256": "5dff4716087bd0de351a6289d6e394277ee1b5fa87479a263c34eeef196740cd",
       "channels": {
         "current_sha256": "e6072cf0448b80f26f2de2df14d5108caefdff519a2ec3c87a159fc8f3ab5b1d",
         "next_sha256": "e6072cf0448b80f26f2de2df14d5108caefdff519a2ec3c87a159fc8f3ab5b1d"

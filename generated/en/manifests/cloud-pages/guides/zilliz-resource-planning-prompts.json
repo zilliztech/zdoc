@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-resource-planning-prompts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "1baac93c28de48800cd7e08f3ca496084a8f468a0901d23bc560b3bf9b549740",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-      "sha256": "350bde303d1f7caf09031a2a7817aeaad2a04a855a6238fa9a59d95ef5b59a2c",
+      "sha256": "30203d0c11c927a7f7a2ff27670b31f16a4476ce96cc5b45e78b1a328e9ddd89",
       "channels": {
         "current_sha256": "5e6ca21cb6dad74d6c0ec47ee0142e5486946573774901419eaac39494e99c9a",
         "next_sha256": "5e6ca21cb6dad74d6c0ec47ee0142e5486946573774901419eaac39494e99c9a"

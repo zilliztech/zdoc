@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "access-log-overview",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "1ca8eb83402f240ca07024b91e3bdc1e6577484217008535b28a4194440fe0dd",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "8831fe29483ca6217c24816f993f46e8d828d8422b57a34c69956a5799bb5474",
+      "sha256": "46432e86b42fd11714352970618752c051d81dcfe64dfda74c8e4fc694b53d93",
       "channels": {
         "current_sha256": "718a3e3439a4b6489c5e1c32d6b52cbef7b766c1e283a1560562c6d6b977d190",
         "next_sha256": "718a3e3439a4b6489c5e1c32d6b52cbef7b766c1e283a1560562c6d6b977d190"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "129b61cb33ef7344add4de47556c27cfbf61aa1003a02c147d56c5d3e73f46b7",
+      "sha256": "b0c48c812a9668d6d56dd6cf94aade24031590728dd17d6a1e3bf568a4b4608b",
       "channels": {
         "current_sha256": "7ae80d0a0b50fdba7f05b8d2fad07f750fd81cf3b6d157b49ca7d8e9994a8e78",
         "next_sha256": "7ae80d0a0b50fdba7f05b8d2fad07f750fd81cf3b6d157b49ca7d8e9994a8e78"

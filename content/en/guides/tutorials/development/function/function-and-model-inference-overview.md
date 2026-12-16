@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-function-and-model-inference-overview
 sidebar_label: "Overview"
-sidebar_position: 1
+sidebar_position: 27
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/function-and-model-inference-overview/source.md"
 
 ---

@@ -1,121 +1,14 @@
 {
-  "generated_at": "2026-12-16T04:17:30.598Z",
-  "manual": "guides",
-  "build_env": "uat",
-  "mode": "full",
-  "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
-  "changed_records": [],
+  "mode": "incremental",
+  "control_plane_source": "git-toc",
+  "toc_tree_sha256": "66aded00ab964ba5f3c727bbd784c09d644743cb4c5fc44b611124ef12eea5ba",
+  "generated_at": "2026-12-16T07:14:19.376Z",
   "changed_tokens": [],
-  "expanded_tokens": [],
-  "removed_records": [],
+  "added_tokens": [],
   "removed_tokens": [],
-  "reasons_by_token": {},
-  "warnings": [
-    "Source cache is incomplete (134/428 canonical sources valid)."
-  ],
-  "affected_tables": [
-    "tbl9BeCMjBmalJVb",
-    "tblLMqwkNDtAEK5p",
-    "tblWv7PjNDsexddH",
-    "tblZMzoITXNsyKmQ",
-    "tblb929onfgAPW90",
-    "tblbIuN0ns3QWcQR",
-    "tblgHPdSvZP8gUz6",
-    "tblh7utKxg0dgdTo",
-    "tblm1SbEPZaZrGZQ"
-  ],
-  "current_table_targets": {
-    "tbl9BeCMjBmalJVb": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblb929onfgAPW90": [
-      "zilliz.saas"
-    ],
-    "tblbIuN0ns3QWcQR": [
-      "zilliz.saas"
-    ],
-    "tblgHPdSvZP8gUz6": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblh7utKxg0dgdTo": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblLMqwkNDtAEK5p": [
-      "zilliz.paas"
-    ],
-    "tblm1SbEPZaZrGZQ": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblWv7PjNDsexddH": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblZMzoITXNsyKmQ": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ]
-  },
-  "current_table_names": {
-    "tbl9BeCMjBmalJVb": "Get Started",
-    "tblb929onfgAPW90": "AI Models",
-    "tblbIuN0ns3QWcQR": "Solution",
-    "tblgHPdSvZP8gUz6": "Client Libraries",
-    "tblh7utKxg0dgdTo": "Architecture",
-    "tblLMqwkNDtAEK5p": "Deployment",
-    "tblm1SbEPZaZrGZQ": "Tools",
-    "tblWv7PjNDsexddH": "Development",
-    "tblZMzoITXNsyKmQ": "Management"
-  },
-  "previous_table_targets": {
-    "tbl9BeCMjBmalJVb": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblb929onfgAPW90": [
-      "zilliz.saas"
-    ],
-    "tblbIuN0ns3QWcQR": [
-      "zilliz.saas"
-    ],
-    "tblgHPdSvZP8gUz6": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblh7utKxg0dgdTo": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblLMqwkNDtAEK5p": [
-      "zilliz.paas"
-    ],
-    "tblm1SbEPZaZrGZQ": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblWv7PjNDsexddH": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ],
-    "tblZMzoITXNsyKmQ": [
-      "zilliz.paas",
-      "zilliz.saas"
-    ]
-  },
-  "previous_table_names": {
-    "tbl9BeCMjBmalJVb": "Get Started",
-    "tblb929onfgAPW90": "AI Models",
-    "tblbIuN0ns3QWcQR": "Solution",
-    "tblgHPdSvZP8gUz6": "Client Libraries",
-    "tblh7utKxg0dgdTo": "Architecture",
-    "tblLMqwkNDtAEK5p": "Deployment",
-    "tblm1SbEPZaZrGZQ": "Tools",
-    "tblWv7PjNDsexddH": "Development",
-    "tblZMzoITXNsyKmQ": "Management"
-  },
-  "snapshot_basis": null,
-  "source_scope": "full"
+  "changed_records": [],
+  "removed_records": [],
+  "expanded_tokens": [],
+  "affected_tables": [],
+  "table_records": {}
 }

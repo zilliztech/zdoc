@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "scale-global-cluster",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "f89f05ca07a295b120746b3d0eeffeef0bafa6c0d27935b32e9cb176b822eb28",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5",
+      "sha256": "71b84dc2a07128f9d64ecf48a44f7a7c01f84ee08305c1044d5e22d8a4697330",
       "channels": {
         "current_sha256": "d35b64b8186165d52f471a42e0d87c326f74953be7db28bdc2c0ff2f70983160",
         "next_sha256": "d35b64b8186165d52f471a42e0d87c326f74953be7db28bdc2c0ff2f70983160"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "4474ce4389bc5d794d0963b95a8f5ff0d51ef617f584d298985f9aaf2f7821f0",
+      "sha256": "313a94a1f6b217edc32529904b544934e65d01dba0a18f0bf9764ff136e499f4",
       "channels": {
         "current_sha256": "0755533f5c69289164007369ae5eeab4bc436c34e45fbe693b4c6c96d6ea2ff3",
         "next_sha256": "0755533f5c69289164007369ae5eeab4bc436c34e45fbe693b4c6c96d6ea2ff3"

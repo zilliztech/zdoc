@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-cluster
 sidebar_label: "Create Cluster"
-sidebar_position: 1
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---

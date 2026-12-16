@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "configure-vpc-gcp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6a2a38f923e1c3060d9ae16bffcfcaa4017b2fac2825ea27c1d8a6cd74669f58",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp.md",
-      "sha256": "293bd854954cc72af095f38280ea1c3fd7cbeafcb7d8f6ed08595323fa36ca7b",
+      "sha256": "a40f2917c22b33f022b0cfacbfe525d7e1e4f1705fd121b104663f167cd566d2",
       "channels": {
         "current_sha256": "66eec0f260795cf9fef1de489013d51d39765569cc82e151e786ab9e2c77e261",
         "next_sha256": "66eec0f260795cf9fef1de489013d51d39765569cc82e151e786ab9e2c77e261"

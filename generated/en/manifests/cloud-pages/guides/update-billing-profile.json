@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "update-billing-profile",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "4189902743b677070fe4093a98c84115367bcf0df0ac5b9834095cf1e04e04fc",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec",
+      "sha256": "7f4685bcf7db8e9b5727103a6eee74bf4457079d4e5b38871215939cbc89e15c",
       "channels": {
         "current_sha256": "6fefb8f0c06aff7f1599814066a1290288ea49e37b54152374c11712146b2e7c",
         "next_sha256": "6fefb8f0c06aff7f1599814066a1290288ea49e37b54152374c11712146b2e7c"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8",
+      "sha256": "fc126f61f15cd3465d1da12ca4e38aeccbfb96531dfeba6abe22e24d76388089",
       "channels": {
         "current_sha256": "05994e1c8763e01b2f018729514bc605a4de5a5dde77672b848985ea07c771f4",
         "next_sha256": "05994e1c8763e01b2f018729514bc605a4de5a5dde77672b848985ea07c771f4"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-credits
 sidebar_label: "Credits"
-sidebar_position: 1
+sidebar_position: 33
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/credits/source.md"
 
 ---

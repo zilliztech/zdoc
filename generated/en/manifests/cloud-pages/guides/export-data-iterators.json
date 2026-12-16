@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "export-data-iterators",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "253486e713b8a07a5bf8f70ddbf5b8c8689999334699d932433edb742fdcc8bf",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/data-export/export-data-iterators.md",
-      "sha256": "345bbf11e3e3e7a68adbc05aaa1497962ae03ab4806c731bfe9799aa6aac9fa4",
+      "sha256": "7db09b1d882978d251c445771f156a7868f2fbd1652dcceee80d82aa34724d93",
       "channels": {
         "current_sha256": "6f918b6616521bd52468a10bcfd72f9fe4313de656dc9055e904a549413a78e8",
         "next_sha256": "6f918b6616521bd52468a10bcfd72f9fe4313de656dc9055e904a549413a78e8"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/data-export/export-data-iterators.md",
-      "sha256": "caf035773e21008321a7776b0a6033813434bf82b9517dcaad5e38b6e8069bb0",
+      "sha256": "4c47a112b814e442738a8648092c51b7f88aecf373113955efbf3cc8d7659211",
       "channels": {
         "current_sha256": "11c0097cac28db2efc55203a55cad1c952ccb5a89959393543dec03b3a1f147d",
         "next_sha256": "11c0097cac28db2efc55203a55cad1c952ccb5a89959393543dec03b3a1f147d"

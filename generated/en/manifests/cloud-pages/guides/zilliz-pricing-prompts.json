@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-pricing-prompts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "cf1046f1cb1427811ab758e75dabcc6eaa5503a074354f1aaf368a1e21744c7a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
-      "sha256": "a56e2276720cea05ff7a0dadbbd4fad9a1e132b060f9c8fe8bafe77502fba1fd",
+      "sha256": "b8fcc2c34708aa07e23020b675286262c31418d4935923e1986fe96da0254d7b",
       "channels": {
         "current_sha256": "4e9f414f805357ac95c8f019eafc85c970e567731144650e9fa1d4b81fdd89b9",
         "next_sha256": "4e9f414f805357ac95c8f019eafc85c970e567731144650e9fa1d4b81fdd89b9"

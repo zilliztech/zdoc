@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "single-sign-on-with-okta",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "87f35e4b2193ff9d53a3627d0f95550b8786023409624f3f1ce615867342d0f2",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
-      "sha256": "25c5ccb7ab6609a5f50053fa1a6d20d954d3ce25103e3e0701c89e1c23d52288",
+      "sha256": "4637a95c285882d9d45df1de6e5f783fc4fa138471353ca20e470fe8f886e4fa",
       "channels": {
         "current_sha256": "02a5812f4647985a297e0971b612dc19e987819c38a1c5ccae3936731722ba15",
         "next_sha256": "02a5812f4647985a297e0971b612dc19e987819c38a1c5ccae3936731722ba15"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
-      "sha256": "2fa29da9c563f037d8b300eebf0117d0cf8d3121c24ba1619b12d47404d5164d",
+      "sha256": "31f041d2e65fc2eb038cbc226958ee43937c2db2a17469735f764b54e8021560",
       "channels": {
         "current_sha256": "ec40017e9d71ef7cdfbf3f795ccee5349758eb96613d2b2816b43198c2064335",
         "next_sha256": "ec40017e9d71ef7cdfbf3f795ccee5349758eb96613d2b2816b43198c2064335"

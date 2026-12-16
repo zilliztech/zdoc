@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-use-collection-from-a-dedicated-cluster-as-data-source
 sidebar_label: "Collection as Source"
-sidebar_position: 2
+sidebar_position: 59
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 
 ---

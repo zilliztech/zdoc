@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "limits",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "4a3455b8eafc908cfd82ecf33696223975ab53d706635bf5155a26ae6f2e7381",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/limits/limits.md",
-      "sha256": "9a7d3ad07d9f518a280dc2599d3bfba471b23eea24dc2ee94e1e8583dd9eef9d",
+      "sha256": "769e5018a8b6ca6838174cf8035e4b5f65cc81ebf844ce8cd671a7fbd5fd4b7a",
       "channels": {
         "current_sha256": "999ed8b88a023f000009fdb0d68f6a75fb660cb0bd88187f62cb93341f9f699e",
         "next_sha256": "999ed8b88a023f000009fdb0d68f6a75fb660cb0bd88187f62cb93341f9f699e"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/limits/limits.md",
-      "sha256": "5a843ca77e4f76369b49a5b8114b0559f4c260a3649c3cda688e8c3dbcc10e0a",
+      "sha256": "34b68966370cf5b8a8e71059961dc8e3c1171b61aba08530fc1dbffab21f573c",
       "channels": {
         "current_sha256": "579da5104f5fd1c59e30e0ae5434b8254d205ff4b3084b089c0d12fff19ecede",
         "next_sha256": "579da5104f5fd1c59e30e0ae5434b8254d205ff4b3084b089c0d12fff19ecede"

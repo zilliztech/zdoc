@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-projects",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "c014cf6d6ba79ea54cf867cc8f383a2f77cab93982037d5cc0125f4fa2ccf316",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc",
+      "sha256": "c346708598eaa924b36a0cdcdfedc410b3aa0ea943785828cad0854891ddcd69",
       "channels": {
         "current_sha256": "3d17029a6d5af6826c7a2b86fb16438702036a6364cc21b71d2af1b0f43f181e",
         "next_sha256": "3d17029a6d5af6826c7a2b86fb16438702036a6364cc21b71d2af1b0f43f181e"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/projects/manage-projects.md",
-      "sha256": "5575108faa1022844274ce01d092cf828e9180b7d47086c204a53bd32665a051",
+      "sha256": "cfbbf2030889aecb34b01d80408a393902e060794f6b336b211dd286ffd92fa6",
       "channels": {
         "current_sha256": "af32431f353261bf017ad18257475e5b7015574e32e25283bbdc2eb44545713e",
         "next_sha256": "af32431f353261bf017ad18257475e5b7015574e32e25283bbdc2eb44545713e"

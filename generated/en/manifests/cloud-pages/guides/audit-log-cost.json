@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "audit-log-cost",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3ab54893e7ff1f11a1ed178b8845db26daa13738ff3324d7ebb8f56579124f40",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
-      "sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c",
+      "sha256": "9b5796a787f01b084b5092d2c12de0a192524127df0fb36b99cc55c953dcde6e",
       "channels": {
         "current_sha256": "8c570226ac7ce5804df06cdf8c7412036cbbc36758966e9a5cb513220e03f4d7",
         "next_sha256": "8c570226ac7ce5804df06cdf8c7412036cbbc36758966e9a5cb513220e03f4d7"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-prepare-for-cluster-connection
 sidebar_label: "Prepare for Cluster Connection"
-sidebar_position: 7
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prepare-for-cluster-connection/source.md"
 
 ---

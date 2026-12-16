@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "platform-privileges",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "8c049f497780a90f5e72ae01e5443f913769b53777d5828e85d0c8b8761afe26",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "sha256": "d2d3c4eb2b803f2e3f360ec50fab2c2d655543a95e75dcc70467dd2f85f75fcf",
+      "sha256": "96761d4667e6dbe6db46ffe494a415e5743b33ef8125274a2fd9f73dd6e69763",
       "channels": {
         "current_sha256": "d8c742b3abc47ee8c2ea4c39a6fc4711e911d53040065f5391777fac2fef5a02",
         "next_sha256": "d8c742b3abc47ee8c2ea4c39a6fc4711e911d53040065f5391777fac2fef5a02"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "sha256": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f",
+      "sha256": "22e73c03a37f8b7fd23128596b38ed87e783c53a4c37866e3697b3c2416d4412",
       "channels": {
         "current_sha256": "b0c996ce03c23b7e5ab4a0637c2fa51028f5701df48be404f4a892347a069656",
         "next_sha256": "b0c996ce03c23b7e5ab4a0637c2fa51028f5701df48be404f4a892347a069656"

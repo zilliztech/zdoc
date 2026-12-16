@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "autoindex-explained",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "9c6b6f6f5dff7a8c50a90418a39c2e45d7425a698e63c5c98fe8cab0bf2cc401",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/index/autoindex-explained.md",
-      "sha256": "5edb6a5136fd921d3eca49b48c66053af6cf3ff073ac31898c2caf06b09ff782",
+      "sha256": "3dfda90d399f3dc19fb1e87e1126597e53dca4a2c3d7c824211e74dd282b7dbf",
       "channels": {
         "current_sha256": "f5601ab6103db6f2b790efd879974d57b87d18041373639a2dc6a46ee1e5a249",
         "next_sha256": "f5601ab6103db6f2b790efd879974d57b87d18041373639a2dc6a46ee1e5a249"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/index/autoindex-explained.md",
-      "sha256": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c",
+      "sha256": "c265af40d17e98af8dbb36316e03863022c1307594e90a3d90f7c5a1708cb7d5",
       "channels": {
         "current_sha256": "a8e1558f92848174492934dc1252fdb811270982fb462bffd83e10749c0600b0",
         "next_sha256": "a8e1558f92848174492934dc1252fdb811270982fb462bffd83e10749c0600b0"

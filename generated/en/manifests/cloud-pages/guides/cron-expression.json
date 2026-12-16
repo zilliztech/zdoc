@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "cron-expression",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e4a0f6bbc59774c2f945fa4613b3b1cf5eac43c01bb91e3906504e0dfb632082",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "sha256": "ca80b6853e3a7b1e1124fd8fb6b6b6e6a666b3ea3a7e7a48cac78915bf0a36bc",
+      "sha256": "6fc356a8156d6bb709f3b9f082682022ae830921ff6e55eed0a9669c64b1828c",
       "channels": {
         "current_sha256": "813283704a119deb98507dd54eb4f25396dd8115ada43e5a6e285f4e08c1a95f",
         "next_sha256": "813283704a119deb98507dd54eb4f25396dd8115ada43e5a6e285f4e08c1a95f"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "sha256": "bf26a2d90df14364e907140359b78073e2540ec54eacf330f75ea70d0641d2af",
+      "sha256": "7b22a6f4ced10808798c0ac32018bb55ecbfd8d81ee031517073dadb35347e64",
       "channels": {
         "current_sha256": "ced668776bb59a6644e4f979c3410427b5db93325a0d61194e6a1588474ea2f2",
         "next_sha256": "ced668776bb59a6644e4f979c3410427b5db93325a0d61194e6a1588474ea2f2"

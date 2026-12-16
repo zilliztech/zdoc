@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "prometheus-monitoring",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "09d6809b3d2f9d3b96e97214dd02e22867562fb50525540d396db86392e8fae7",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "sha256": "8178859b6c97ee27108c703b5905b9ccfb607eee3150ce92741c847b9176a30f",
+      "sha256": "4888a63ab4a7f8a29efc3be4ccce144442a0e04ba47005916e828dd8379b2a4a",
       "channels": {
         "current_sha256": "671558c6cdc297e74fa0f4fe06b45715f7c634a9d6eb155ed32b2dc3dbfb05ba",
         "next_sha256": "671558c6cdc297e74fa0f4fe06b45715f7c634a9d6eb155ed32b2dc3dbfb05ba"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "sha256": "8b9d71864a95a73d9249405c2dc2dd34b476297dc5427d58798c42d21d86fc07",
+      "sha256": "5170a308551472b80eb827ec3e50de38415f8035883d147c844f4f64b62e915c",
       "channels": {
         "current_sha256": "df4a282d2223cc58684e482faa54f56d2846a5ced174db51e6a5fb343d0fecb2",
         "next_sha256": "df4a282d2223cc58684e482faa54f56d2846a5ced174db51e6a5fb343d0fecb2"

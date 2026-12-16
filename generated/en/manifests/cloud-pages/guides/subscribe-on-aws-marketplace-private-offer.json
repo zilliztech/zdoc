@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-on-aws-marketplace-private-offer",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "fc538345acd3b1a72b6cec14c4a6e61f6dc3b29fbd452fbb7c9a4860d69657ca",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
-      "sha256": "1644427afc8394209c14e23e891bd0fd30c308f3d75bdc1267de56392c3cc38b",
+      "sha256": "6e87226883a20d0dbed205dce523f37eac0b0e1e17ec8d2d08374e4e86e4773b",
       "channels": {
         "current_sha256": "cacfaafbce00006f1b867308e2fedb29399baa2211b0cef12e8eb1ff39b90a0d",
         "next_sha256": "cacfaafbce00006f1b867308e2fedb29399baa2211b0cef12e8eb1ff39b90a0d"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
-      "sha256": "71b09ed778d06e760948a19816392937335ffc6cbc69e9bddf03cc834b04c2db",
+      "sha256": "9e3bd8a02d62fd12b39e72e668080a5dba7cef75a957d6f971d0d2929dda0bc1",
       "channels": {
         "current_sha256": "2a45b41f88efdbc97cb185a295aa077f081ab03a09b5ce0a087152dd094fede1",
         "next_sha256": "2a45b41f88efdbc97cb185a295aa077f081ab03a09b5ce0a087152dd094fede1"

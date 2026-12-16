@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "lake-search-cost",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "50c043f605721a848dffc87959e4791f112cfc79e7891b32be129651a0c98108",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
-      "sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae",
+      "sha256": "f128594868b133290322661dbcad6055884b3478cdfd8b33df223971e1e0a99f",
       "channels": {
         "current_sha256": "815d703fc7e27c6eba2c202947f6fce7c7a37b075de5b1ede77e4e7d140dc0c9",
         "next_sha256": "815d703fc7e27c6eba2c202947f6fce7c7a37b075de5b1ede77e4e7d140dc0c9"

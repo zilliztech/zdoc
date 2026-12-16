@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-failed-payments-organization-recovery
 sidebar_label: "Failed Payments and Organization Recovery"
-sidebar_position: 8
+sidebar_position: 127
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/failed-payments-organization-recovery/source.md"
 
 ---

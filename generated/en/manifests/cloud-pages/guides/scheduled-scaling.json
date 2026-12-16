@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "scheduled-scaling",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "cf5ff9a6bd58fd4a0ea849bcfaba4a15d3a748f132168714dbe5fa8d8fc24910",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "2730809b3059d4df7b3232204c3ea8b5f38bd981ea604428d9ebd9d3404ceec8",
+      "sha256": "2d66012f742611ea04603d4628529878111d7d06f95101b41acfcfea15b05f82",
       "channels": {
         "current_sha256": "2b0049f10e3206ebfff1feea3a6881bef388bf5811d4a8013e554356b3dbfe1f",
         "next_sha256": "2b0049f10e3206ebfff1feea3a6881bef388bf5811d4a8013e554356b3dbfe1f"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "3e56127506312fbf5daebbb6b86dcafddeebb3585f00f1b7a476818fc2a37c98",
+      "sha256": "43f7f4783eb435b8915ee90ded324ca95204711e72a0a5f2add5603edb4aecf1",
       "channels": {
         "current_sha256": "bb9503ddd04be8876bf80c10385e4b7c5effad829babf0047f6dc6b48f6ed7ce",
         "next_sha256": "bb9503ddd04be8876bf80c10385e4b7c5effad829babf0047f6dc6b48f6ed7ce"

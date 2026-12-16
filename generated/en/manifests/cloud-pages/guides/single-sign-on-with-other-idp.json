@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "single-sign-on-with-other-idp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "0871a87f60268c55ebb6709be8c6ef7cac212d35f59a75c09b4a086e8dbf6181",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
-      "sha256": "6fe4f2d8b0cd50e299c682a0ef12033dc8411c084d2003aa10ffd5d8912037bb",
+      "sha256": "b9ce5d592139eeeb3f2dca0ff26b10d9bc20e6dbaaccf89777ee7f8fe9245a1d",
       "channels": {
         "current_sha256": "a2287c39c4ee93485493b25e5053d481b263456936a494dd191cebfc2bf416ac",
         "next_sha256": "a2287c39c4ee93485493b25e5053d481b263456936a494dd191cebfc2bf416ac"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp.md",
-      "sha256": "839ae69a71ac2d88d5505dbfd3788bf4610ded1d410e5be2c6c1bf52fc836e7d",
+      "sha256": "299e77b52fa69a4889d69264d5692c7f356c54c019ba796e1f1125d99b71cf8f",
       "channels": {
         "current_sha256": "348a7aacaef22a364167a30d8f4d62597fdf2420ac848a653403ccc77b561ad7",
         "next_sha256": "348a7aacaef22a364167a30d8f4d62597fdf2420ac848a653403ccc77b561ad7"

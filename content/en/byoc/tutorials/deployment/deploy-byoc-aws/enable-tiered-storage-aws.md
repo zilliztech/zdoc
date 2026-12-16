@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-enable-tiered-storage-aws
 sidebar_label: "Enable Tiered Storage for Exisiting Clusters"
-sidebar_position: 6
+sidebar_position: 20
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enable-tiered-storage-aws/source.md"
 
 ---

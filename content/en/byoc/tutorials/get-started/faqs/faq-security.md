@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-security
 sidebar_label: "FAQ: Security"
-sidebar_position: 14
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-security/source.md"
 
 ---

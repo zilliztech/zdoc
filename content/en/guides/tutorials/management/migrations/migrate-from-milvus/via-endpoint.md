@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-via-endpoint
 sidebar_label: "Via Endpoint"
-sidebar_position: 1
+sidebar_position: 17
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/via-endpoint/source.md"
 
 ---

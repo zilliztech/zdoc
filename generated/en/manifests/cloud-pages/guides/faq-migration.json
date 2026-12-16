@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-migration",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6a840f79f92a1f241239a4671ce93ba41dad7b1a024574235f54d38f2d6b0373",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-migration.md",
-      "sha256": "876606d7aea91008eca76af500f7c60bfb41a6bb6bcd20b73cad8ea55aa2742f",
+      "sha256": "f09cac75f4ef12283b60f4ac3d930616941ce415f4a71d53fe9710b903fec324",
       "channels": {
         "current_sha256": "5aafead6226dd1c71ccd1eaab4a110ebdbc18840ecc46a27a6374cefe507cc33",
         "next_sha256": "5aafead6226dd1c71ccd1eaab4a110ebdbc18840ecc46a27a6374cefe507cc33"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-migration.md",
-      "sha256": "9df73c3221c49243269d1f1a321a2e4548a650de96ae14228ddc215b7cb8a959",
+      "sha256": "72e2390787e3045d9f5403eaad35fc1375debb1e266694886b9f99eec595bd1c",
       "channels": {
         "current_sha256": "2a7a4304d52fa3ebcc610441656e3f181c7302658673d834058158ff12b87bde",
         "next_sha256": "2a7a4304d52fa3ebcc610441656e3f181c7302658673d834058158ff12b87bde"

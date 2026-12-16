@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-from-opensearch
 sidebar_label: "OpenSearch"
-sidebar_position: 7
+sidebar_position: 123
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-opensearch/source.md"
 
 ---

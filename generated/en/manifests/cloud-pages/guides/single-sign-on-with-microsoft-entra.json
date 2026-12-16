@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "single-sign-on-with-microsoft-entra",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "7498181ea32602af09dd1f9e546245aadf67a8f4cc1bf50f71d1566f9e2765d6",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
-      "sha256": "9bb2ae2881454e02fe7f9fdc5349c429a5b44cb3ff2c490781173ea26af8f307",
+      "sha256": "4fa9b09ac5929c4fea141f37490cb9b98b5bc156e36a0ca2537dc880602d52bb",
       "channels": {
         "current_sha256": "9b8c83f051a25d76397490624166ebdaec8e0eba357efb3b01f8fe6de3626aac",
         "next_sha256": "9b8c83f051a25d76397490624166ebdaec8e0eba357efb3b01f8fe6de3626aac"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra.md",
-      "sha256": "262d543dedbf1930240f2ef9918c7e2efd2aa213268f7f7ca2802c990eff91c2",
+      "sha256": "1188c7fe237778a9407ce0cf00616aaa6caf407c82b24bcd06565d81f23b2b55",
       "channels": {
         "current_sha256": "ea9d2d269b92a3a30787a2b0dca06b8718a11b481b0d61bbebcc8bfa7eee7636",
         "next_sha256": "ea9d2d269b92a3a30787a2b0dca06b8718a11b481b0d61bbebcc8bfa7eee7636"

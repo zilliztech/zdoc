@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "use-recycle-bin",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "766f0a93acc0b38ab1d295b9322f3558388611b86904496c206083c5f8a1bc2d",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/organizations/use-recycle-bin.md",
-      "sha256": "fc568c697c92528a72bbffb1fe6e5b73616a180c26d00c218bab4390c258026f",
+      "sha256": "3e70280dc82d842439d7b30f679cc33d54c68369376ea2e9ae2b7d5f223bd442",
       "channels": {
         "current_sha256": "c9ffc07c177415d10859072a78cd77e1bdc72295128c1641735f21be0f395062",
         "next_sha256": "c9ffc07c177415d10859072a78cd77e1bdc72295128c1641735f21be0f395062"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/organizations/use-recycle-bin.md",
-      "sha256": "14041692203a2df729c96cc359dc11bcfe4108a14613af85cdc0dd30bb8bab17",
+      "sha256": "565f47dc1938b117492059efe58a78a43080ad120093798bf25e1abe484dd4fd",
       "channels": {
         "current_sha256": "58ccd76bfb663f5443ee316bac8826263e4ef11050a216b60ae9adefec8a9f01",
         "next_sha256": "58ccd76bfb663f5443ee316bac8826263e4ef11050a216b60ae9adefec8a9f01"

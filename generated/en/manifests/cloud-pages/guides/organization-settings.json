@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "organization-settings",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6f4ce00bdf3ae33ea5afb82a68d5cced23d2dcc401ddbdfdaf9bb2458f19d7c8",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/organizations/organization-settings.md",
-      "sha256": "704065c9c142ad0ff0d8ff6380f45e95a2a0aef3afaf8044376dcc0b24ee87b8",
+      "sha256": "d6e209ba22f0d3a2c05f1d31d3567f3b54fc8d07ef8b41ead5e90dffa2705d35",
       "channels": {
         "current_sha256": "f9f2966ed0b3761e320d218e87254afc56e37278f7456c7cccaddb5ef3e63234",
         "next_sha256": "f9f2966ed0b3761e320d218e87254afc56e37278f7456c7cccaddb5ef3e63234"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/organizations/organization-settings.md",
-      "sha256": "092059246abc93bb4f95f5dacbcc12c05dd72ad9f09f899ec1664030878aa681",
+      "sha256": "900c1fd6a10aa8603d688a1d873309776dca68e453c54229b1d5efa817655f53",
       "channels": {
         "current_sha256": "b85eb7c26ed16b54297960f067f1dd85758757ee53c624dc4e250688edd09d5a",
         "next_sha256": "b85eb7c26ed16b54297960f067f1dd85758757ee53c624dc4e250688edd09d5a"

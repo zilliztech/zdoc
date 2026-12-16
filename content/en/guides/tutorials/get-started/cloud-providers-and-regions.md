@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-cloud-providers-and-regions
 sidebar_label: "Cloud Providers & Regions"
-sidebar_position: 5
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cloud-providers-and-regions/source.md"
 
 ---

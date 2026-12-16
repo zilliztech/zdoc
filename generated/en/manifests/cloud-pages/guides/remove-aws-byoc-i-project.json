@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "remove-aws-byoc-i-project",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "621c7bb76e5d5070688eee641f9c948b8480b847c87e720b7505538fb8c490e8",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md",
-      "sha256": "cf4358fcb5265ae02489c5b27266f6a04e638e3254b31b8fb46a3d0c91448f4a",
+      "sha256": "a38a644ae5d43f31a9e5be0267786455fa414b6904e4d31c9d04b52628fd9dc6",
       "channels": {
         "current_sha256": "c037a8fea966cf00f022baf2d93331217303f9eff0cad4a6c39ceb18f0f97e90",
         "next_sha256": "c037a8fea966cf00f022baf2d93331217303f9eff0cad4a6c39ceb18f0f97e90"

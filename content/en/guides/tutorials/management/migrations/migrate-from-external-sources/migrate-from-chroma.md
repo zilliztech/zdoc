@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-from-chroma
 sidebar_label: "Chroma"
-sidebar_position: 8
+sidebar_position: 126
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-chroma/source.md"
 
 ---

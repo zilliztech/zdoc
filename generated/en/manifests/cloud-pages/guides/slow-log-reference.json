@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "slow-log-reference",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "801d1198bdef0a05e7d0f94313f59cb354edc6069f20f5f133487da88c31fa27",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md",
-      "sha256": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501",
+      "sha256": "3949cda32a4e44337fcaf35dbfd8af2b68863eb8270102b9a3de024af8bd95f4",
       "channels": {
         "current_sha256": "75e623b0fd0f8c8556d96d06ad7a250935848ef362fde995fd25366393e34f98",
         "next_sha256": "75e623b0fd0f8c8556d96d06ad7a250935848ef362fde995fd25366393e34f98"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/slow-logs/slow-log-reference.md",
-      "sha256": "bc75df6d78ee2cfc4e37a93b319583a7fab2a6dc8ae57fac21f3583de3cee7e3",
+      "sha256": "4922b344f69a0bbb43af3bbc8707877bdd51c35a7dbdad21172349d2823e18d6",
       "channels": {
         "current_sha256": "bfdacebd44bddcec509ea442208dd73fa3c08b0d6226a99fd9e14c6a4cae85cf",
         "next_sha256": "bfdacebd44bddcec509ea442208dd73fa3c08b0d6226a99fd9e14c6a4cae85cf"

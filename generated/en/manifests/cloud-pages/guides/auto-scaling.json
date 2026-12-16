@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "auto-scaling",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "79ea0545f29109fae288e140900f77111dafa964640464a679427fbe88cc3dd8",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "295d94e2ca82d838e4904f0d1404449a578bb8dad1920bc6c1c8a74025d68d40",
+      "sha256": "7c919bf792eff7893687b8c6ae492d571878b6eb9b0bd44d4acef57d8a6aaecc",
       "channels": {
         "current_sha256": "a2ecec2ceaf0f9898fd3e3b02ec726bf65201c8109bd19249d0451642776e46c",
         "next_sha256": "a2ecec2ceaf0f9898fd3e3b02ec726bf65201c8109bd19249d0451642776e46c"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "4037c2ee8632efcd8f2266564030e02bb2253d843d2ff0c3e6c2f0aaad6344f3",
+      "sha256": "64b4c06a8592baf5a59f1413b323474b4056d8fcca8aa19e0687387747e18a2f",
       "channels": {
         "current_sha256": "0f4d3bac6314bf88009e5ff770ad128083057b9ce18ee82dfc1a2172c8666721",
         "next_sha256": "0f4d3bac6314bf88009e5ff770ad128083057b9ce18ee82dfc1a2172c8666721"

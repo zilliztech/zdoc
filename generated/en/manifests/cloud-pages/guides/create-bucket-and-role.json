@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "create-bucket-and-role",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "c67c2e04471242e77a951076636b509b245dec30318061393ff659a329c9a0cb",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-bucket-and-role.md",
-      "sha256": "5ef5180ff118578bac744b81bf395e837584aa4d32e959118fab9ab98c060ed8",
+      "sha256": "21b6c88f31a1f5092c0b21dd904f53bd14e5889bd48ab203c206377c819137a4",
       "channels": {
         "current_sha256": "a96190e0ad49a92767aa9011e5c872c6926518cca873ee134ada9e5907ab9643",
         "next_sha256": "a96190e0ad49a92767aa9011e5c872c6926518cca873ee134ada9e5907ab9643"

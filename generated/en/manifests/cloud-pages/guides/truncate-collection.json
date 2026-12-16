@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "truncate-collection",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3798310b4ad39c4207c46d8ce6c7d7960bff10ce6458268c56d6f25229679e53",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
-      "sha256": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba",
+      "sha256": "e15b66ef3ee4f5ca8768a3b0f281e699881464c55214b228d9326ef72fc1c2a7",
       "channels": {
         "current_sha256": "e36c1a5eb2e267ada053864ed1c9398c1d9c8a7aae90381fe46bd7024665250f",
         "next_sha256": "e36c1a5eb2e267ada053864ed1c9398c1d9c8a7aae90381fe46bd7024665250f"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/collection/truncate-collection.md",
-      "sha256": "3093e52f25526b0fcd07935ef05f382fde0a6c8eb991c150bf527d8746b52eaf",
+      "sha256": "8f22d259142e0806ffd67cced75cd3c28ea78533b93e3d962d425f4d6d4fa1cf",
       "channels": {
         "current_sha256": "3c14c48224350b86b9f27b5b41430a72c004e22f5e0b8e550c935a84445936c7",
         "next_sha256": "3c14c48224350b86b9f27b5b41430a72c004e22f5e0b8e550c935a84445936c7"

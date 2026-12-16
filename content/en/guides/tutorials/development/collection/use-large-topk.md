@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-use-large-topk
 sidebar_label: "Large TopK"
-sidebar_position: 7
+sidebar_position: 133
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-large-topk/source.md"
 
 ---

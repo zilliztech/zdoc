@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-indexes
 sidebar_label: "Indexes"
-sidebar_position: 13
+sidebar_position: 24
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/indexes/source.md"
 
 ---

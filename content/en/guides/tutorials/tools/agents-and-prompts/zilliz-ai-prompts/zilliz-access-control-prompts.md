@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-access-control-prompts
 sidebar_label: "Access Control"
-sidebar_position: 9
+sidebar_position: 20
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-access-control-prompts/source.md"
 
 ---

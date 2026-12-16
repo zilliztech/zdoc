@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-backup
 sidebar_label: "Create Backup"
-sidebar_position: 1
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-backup/source.md"
 
 ---

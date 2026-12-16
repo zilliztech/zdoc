@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-base-prompts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "f2ce043b10c6d0d6d0ff2b11b44e31aab8b5d956138eb803e53950acd0f84008",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md",
-      "sha256": "814053141b73ccdd849bbc98c7fd1f23f4cb1341022cd8fcd62953421b460b9a",
+      "sha256": "395a71908adef5406faa7a4ef2192a8df393451ff8ceb59571ae192d7e0d6ec1",
       "channels": {
         "current_sha256": "4ca4a7729c9d447271852024ef8bfda18d34e416454bf4b98f69f88790d28f89",
         "next_sha256": "4ca4a7729c9d447271852024ef8bfda18d34e416454bf4b98f69f88790d28f89"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md",
-      "sha256": "29a4ba6d82b3a649a8174f324332190b5fa3d9a14c069ee6204f6a8dfb66f63d",
+      "sha256": "5db040c140e3b7db583a7782b60a1fefe8079fb1b59525d496a5dcee3d5e2b87",
       "channels": {
         "current_sha256": "9a741c0377bc0e723dcc892b7598be31e2d9b702da9e1f89673feca748c66a8b",
         "next_sha256": "9a741c0377bc0e723dcc892b7598be31e2d9b702da9e1f89673feca748c66a8b"

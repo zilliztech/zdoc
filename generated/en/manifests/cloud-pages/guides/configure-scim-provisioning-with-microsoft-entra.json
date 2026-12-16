@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "configure-scim-provisioning-with-microsoft-entra",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "b38d0dd7287d87da0940b8ecdbf291d1dc9b1c16ef678887e5ca0244cc393b8c",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
-      "sha256": "22c4b5c6528f20e488f0dfd827e18bfefebe40abdb8bed8b538906c35345e2ca",
+      "sha256": "d8c44a1b54995c7e648e58ed4cd32aa186527b368c4f71be6d8f85939fa13d81",
       "channels": {
         "current_sha256": "71d1355bcefe801e6e6e01ea8e9685448886ba49e696b54e3ec45dac985baf37",
         "next_sha256": "71d1355bcefe801e6e6e01ea8e9685448886ba49e696b54e3ec45dac985baf37"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
-      "sha256": "de069a939bfbb2e4e0d756144ac1d9da07ec66b51f1eec746fb78ac62eabab0b",
+      "sha256": "f03cf74e57a1e9115024582f36c3194cc62e31e2f3ecac4b1c48f375a59e484b",
       "channels": {
         "current_sha256": "e41b123d32e54315c4de3a2e1660054b742c3c51fccf8d80bff9070fb2c9a847",
         "next_sha256": "e41b123d32e54315c4de3a2e1660054b742c3c51fccf8d80bff9070fb2c9a847"

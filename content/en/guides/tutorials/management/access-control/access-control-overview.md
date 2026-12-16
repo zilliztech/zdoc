@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-access-control-overview
 sidebar_label: "Access Control Explained"
-sidebar_position: 1
+sidebar_position: 27
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-control-overview/source.md"
 
 ---

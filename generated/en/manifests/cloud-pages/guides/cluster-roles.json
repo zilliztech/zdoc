@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "cluster-roles",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "84cf27f43603ea6e86404ca331c349aa1e5f2fec995326fdad16fbe9b2a107ca",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "28322e0b0dff5e99a4a057f405bad2fe9cf5c4f71ac1d04eeba81ec05b50f9b1",
+      "sha256": "d2825827682a8b6ae930f3e8fd4c6d9fbb92cec335814bad2552872e2f6ca5f9",
       "channels": {
         "current_sha256": "2ca74cc14a581a65bf5bcc0cc0fa8c97d5cf1c674721cae21558d83e69071bfe",
         "next_sha256": "2ca74cc14a581a65bf5bcc0cc0fa8c97d5cf1c674721cae21558d83e69071bfe"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "b8a27b7572b0dafe054373f39f8116423c0c22ebda6060b360a911bb4eb898dd",
+      "sha256": "22840faa433da0c12f9f73b19d36c01cbb22e42e189046a825eca2dde351003f",
       "channels": {
         "current_sha256": "bf1828a128aa3c00122978fb59dbae573de8963f77c8e9e2df130d5179fd0364",
         "next_sha256": "bf1828a128aa3c00122978fb59dbae573de8963f77c8e9e2df130d5179fd0364"

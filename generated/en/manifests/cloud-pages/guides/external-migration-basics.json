@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "external-migration-basics",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a84e1533aaa99498a05a4fcd8e401410f6c3c562bf37c23b2201d92f437792eb",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-      "sha256": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af",
+      "sha256": "cbe2ea945206d71218dd910154597b0c78ae00da002073fb33a6c68b8cffecc8",
       "channels": {
         "current_sha256": "90f23f3ca4666cd7a2604a27a0ea31c3a39ab655b014757f6f2192bbb9ec2044",
         "next_sha256": "90f23f3ca4666cd7a2604a27a0ea31c3a39ab655b014757f6f2192bbb9ec2044"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "connect-to-clusters",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "04f5cde0988403710c20069dc04195fcf39d3304ab7b84cbf131889d9bb3a115",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "a0c1d195a4c62ecb4011b25e0bf7639f950feb9ce502bbb34f045f00e4481ae6",
+      "sha256": "9a1a194e3dd3356b69e0096230f43c94af0e821f589702c35318e733df0e57bb",
       "channels": {
         "current_sha256": "e16208837d00ad70de35ae83b76270a8afc47ccaf2b66e81d7efe5a1abef6af9",
         "next_sha256": "e16208837d00ad70de35ae83b76270a8afc47ccaf2b66e81d7efe5a1abef6af9"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "9d000712798c8e0ac72005da1b696c6237c479be1a40c5f6e134a354c7258887",
+      "sha256": "d5c277f52655f5590f00e6687b13605a5d7cfe28899202457129e6a335885b3e",
       "channels": {
         "current_sha256": "e784da32ebedfff86cddb412eb1af1a9058fb780ea00e7e753998cafa7a2cc95",
         "next_sha256": "e784da32ebedfff86cddb412eb1af1a9058fb780ea00e7e753998cafa7a2cc95"

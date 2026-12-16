@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-organization-alerts
 sidebar_label: "Manage Organization Alerts"
-sidebar_position: 3
+sidebar_position: 82
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-organization-alerts/source.md"
 
 ---

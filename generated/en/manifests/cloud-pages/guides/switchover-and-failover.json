@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "switchover-and-failover",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "1e730e15b5884928ee582ef96784813615e81acd92f368617a8a0ca9f4e40c5d",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56",
+      "sha256": "8e8789465a4a8f120228ce993556184a9b35ac6592b9b431d5a6b377c919f6b4",
       "channels": {
         "current_sha256": "dedecc8fbf6cf96639ff8204bcc8885861ab481156236e30f701d4e3650e5d8d",
         "next_sha256": "dedecc8fbf6cf96639ff8204bcc8885861ab481156236e30f701d4e3650e5d8d"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "da806b05e14d39cffa30955a78b38ce95748b371e26d466fa271e2fbf7e93bb7",
+      "sha256": "218a57153e0ee61a32671c98001012c4da7d59526cc2e15c2d94cbf2e05fe863",
       "channels": {
         "current_sha256": "7fc93d13bafd66de46279d0c0618257210a8c8dc1d767f20504712e317539768",
         "next_sha256": "7fc93d13bafd66de46279d0c0618257210a8c8dc1d767f20504712e317539768"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-api-keys",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a96615871cc3512a0e971c5a385256db98b908f9f9f9fe0eb96381e59685cb46",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6",
+      "sha256": "ba07fccff52aec35415bcf60bf5a0fa2e12a2d00fd78cd438981d63eadb7f2e8",
       "channels": {
         "current_sha256": "973ecaf6801bf096043c5903acf4d4ada3adb817f97bdc11e1b8cfbb99478628",
         "next_sha256": "973ecaf6801bf096043c5903acf4d4ada3adb817f97bdc11e1b8cfbb99478628"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "b444432ea0169c2b4aaa462978db2a7aa5258e9fcd2a669288858c5630e5b461",
+      "sha256": "e792b098d2c2b0083481305bf8761013e448c6fa96f9bbbdeba33263a71e9c67",
       "channels": {
         "current_sha256": "15f82428bf81c34265a2f88544faa1c09d6ac40c8d451ab18663e9afd83081d7",
         "next_sha256": "15f82428bf81c34265a2f88544faa1c09d6ac40c8d451ab18663e9afd83081d7"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-configure-vpc-gcp
 sidebar_label: "Configure a Customer-Managed VPC on GCP"
-sidebar_position: 4
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-vpc-gcp/source.md"
 
 ---

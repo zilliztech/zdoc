@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-monitor-billing-alerts
 sidebar_label: "Monitor Billing Alerts"
-sidebar_position: 10
+sidebar_position: 129
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-billing-alerts/source.md"
 
 ---

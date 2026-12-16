@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-global-cluster
 sidebar_label: "Manage Global Cluster"
-sidebar_position: 7
+sidebar_position: 121
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-global-cluster/source.md"
 
 ---

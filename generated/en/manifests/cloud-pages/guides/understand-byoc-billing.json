@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "understand-byoc-billing",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6ef7bd5c6f5f750de0a265ea63f3dfe0584fb986efcb4576b2373204fce31796",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
-      "sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b",
+      "sha256": "83aecaca95db168ac89b9af07a98a801b022a279617d1b587a79cdbb64859fd2",
       "channels": {
         "current_sha256": "e2be9191595c6fec8072b143dc54f81f5cdef367837d54c6154cfa0759db26c6",
         "next_sha256": "e2be9191595c6fec8072b143dc54f81f5cdef367837d54c6154cfa0759db26c6"

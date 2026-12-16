@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-view-activities
 sidebar_label: "Platform Audit Logs"
-sidebar_position: 3
+sidebar_position: 78
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-activities/source.md"
 
 ---

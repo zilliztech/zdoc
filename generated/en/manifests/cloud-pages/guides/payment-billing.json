@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "payment-billing",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "2dc1081fe7ae33954a505f344918df94b8fa974e618a8d01b3029c7eb984df49",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "978f124529ba9d6654f68b21b02676d5ec2a1f09b0b15eb79febd64c62432dee",
+      "sha256": "8414305bd0bd3b8fa9c80aef324a31ed03c7c22c02fa7a271320b521cf456274",
       "channels": {
         "current_sha256": "caa8cd31804c67cc9d47da596d65a47af4cb2af7897271ffa633bae2cd236d53",
         "next_sha256": "caa8cd31804c67cc9d47da596d65a47af4cb2af7897271ffa633bae2cd236d53"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "d592e1e42fd5aa13b6e96f4844a0369bd7c268a1feb8ad85554ef55e4d50ad99",
+      "sha256": "fe44a9240be3bca42c7b5852e55ca5c47cead9044c6261a4a94c8cf6116b32d5",
       "channels": {
         "current_sha256": "68e1be8e0e59820278939285f271ec528cecf9fce97d00448581a0b558e7fff3",
         "next_sha256": "68e1be8e0e59820278939285f271ec528cecf9fce97d00448581a0b558e7fff3"

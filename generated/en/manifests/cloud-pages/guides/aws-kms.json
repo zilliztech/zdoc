@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "aws-kms",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e8855d6767a7af5284fb55ccc3b8c94f9d77d6696922892e319760c2f57b7fd2",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
-      "sha256": "a095ecd3e92285191c99ef2969421e65274c82ac1215da0c22f4114009df4742",
+      "sha256": "54fbc954535e28a4e1a95c00cc77ce026666514e44716c85f459c3ad1f5bce7e",
       "channels": {
         "current_sha256": "de678ee889c0f66d33877b33ea142a5ecbb78df4ae01a3f8c4fbc6d326bc8346",
         "next_sha256": "26f9dc2a85f63972aaecdb8a7df431cb5aafdf58a47222c57348acdcf5eceba1"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
-      "sha256": "e107887645be755cfd56d8cb7cb612ae415ca30d3978435d342925fb1b5a49db",
+      "sha256": "6e1274974fd14467bdaba1a24ff568fd7dafd887fd66e369079de18a149a8efb",
       "channels": {
         "current_sha256": "eb488670a07ab6fe17b54e81ad7a8dbb64438bf21b077a5442b896d341b7f472",
         "next_sha256": "71c21702d3f85396cfa1652b97df85920c6397b73e143da0c08f86b7340a688b"

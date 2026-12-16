@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "prepare-for-cluster-connection",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "7ec087fe9e1be456151523946439cf4d3da31e4b8b1538026b2ccec43ae69c32",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/prepare-for-cluster-connection.md",
-      "sha256": "2b251ece6c995272776420291300dc2719a7cc9069953db6ced1096ac49d9753",
+      "sha256": "5ab9d460f971e7a1e91f366d0657920ae275e278b98e55e89755e8417f484320",
       "channels": {
         "current_sha256": "f660a5b7c7ce5af85a1d2b9cf3c114de836e9c420e53d0bbc691219c1dd8c2b7",
         "next_sha256": "f660a5b7c7ce5af85a1d2b9cf3c114de836e9c420e53d0bbc691219c1dd8c2b7"

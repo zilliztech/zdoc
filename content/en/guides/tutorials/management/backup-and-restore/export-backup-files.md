@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-export-backup-files
 sidebar_label: "Export Backup Files"
-sidebar_position: 5
+sidebar_position: 110
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-backup-files/source.md"
 
 ---

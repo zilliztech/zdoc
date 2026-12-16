@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-access-log-reference
 sidebar_label: "Access Log Reference"
-sidebar_position: 3
+sidebar_position: 71
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-reference/source.md"
 
 ---

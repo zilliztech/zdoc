@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-feature-availability
 sidebar_label: "Feature Availability"
-sidebar_position: 6
+sidebar_position: 14
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/feature-availability/source.md"
 
 ---

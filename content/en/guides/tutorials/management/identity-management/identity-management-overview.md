@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-identity-management-overview
 sidebar_label: "Identity Management Overview"
-sidebar_position: 1
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/identity-management-overview/source.md"
 
 ---

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "canary-upgrade",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a6c085dfa60e27c58f110bb22937d0a12c667a7621d16e00a85fcb0398605056",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "sha256": "22d4ebd4dcf935cd7808117fb2f022efe4761ca2bba9a830016335b3c5a82c60",
+      "sha256": "3a52d8425e22a526a383485f393fc95ca03daabb1ac3b39d125c7e0d1ab1a745",
       "channels": {
         "current_sha256": "ba5c537737723cf3ee66912f7320b0e28a629efac918f5ce1e349d70696b3228",
         "next_sha256": "ba5c537737723cf3ee66912f7320b0e28a629efac918f5ce1e349d70696b3228"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "sha256": "c8500e290275508f247a9855a59f1ce3ce18a61afa84a5ec3eff4e5f857a3fe5",
+      "sha256": "7f9e18c972354f090447e15159a58bba228fd587c2e5fe98cd9645e88907ca1f",
       "channels": {
         "current_sha256": "e07bc19c06c1488fd95de327eec40a09bf4d42aa469050889c88afe2620509b0",
         "next_sha256": "e07bc19c06c1488fd95de327eec40a09bf4d42aa469050889c88afe2620509b0"

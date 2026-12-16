@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-integrations-prompts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "63532e93c0094d50be44bd478ec5057dd621002c852296008fc914ed58914776",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
-      "sha256": "b2cf4ac73674d2890b8da8f7158c770869aeef339c0f52a2213dbbf8dacc2887",
+      "sha256": "3d577248e313d7cf608ccb8d10aad0f6d14a1d11399513736173ff40281bf813",
       "channels": {
         "current_sha256": "5fe0a80b0460416f25193474c8f99aca2498c8890e2d829cdf15862287bd7ae1",
         "next_sha256": "5fe0a80b0460416f25193474c8f99aca2498c8890e2d829cdf15862287bd7ae1"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
-      "sha256": "df73c2af6385db3a30105aeccb4dbdd735d1208fb45c1c84706aa20daf69e57a",
+      "sha256": "9b3b627094cf303dceff828d9fdb01c53303e513dd2ae13e397e4c910c24a4dc",
       "channels": {
         "current_sha256": "57463abc8c0675b9e82e2944569117998bfdd249b9d3f0af0f62b9ae1041761f",
         "next_sha256": "57463abc8c0675b9e82e2944569117998bfdd249b9d3f0af0f62b9ae1041761f"

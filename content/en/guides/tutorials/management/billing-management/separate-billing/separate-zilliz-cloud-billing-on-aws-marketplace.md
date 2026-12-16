@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-separate-zilliz-cloud-billing-on-aws-marketplace
 sidebar_label: "AWS Marketplace"
-sidebar_position: 1
+sidebar_position: 34
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/separate-zilliz-cloud-billing-on-aws-marketplace/source.md"
 
 ---

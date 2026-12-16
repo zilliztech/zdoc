@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-platform-users
 sidebar_label: "Manage Platform Users"
-sidebar_position: 2
+sidebar_position: 37
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-users/source.md"
 
 ---

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "search-in-lake-search",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "4b04067869812389eff50ce2144fc182949398e85fbb3cd4e935efe8454e2637",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-      "sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4",
+      "sha256": "8274631dd0524b1f68936845a7286b8b1c9f23ed62f4b0c9c3ca6360f5ab5d5a",
       "channels": {
         "current_sha256": "38c06c898205af0b56ea3a37cdb174423d2d80f8a9db5a8440003ac8eb6e61da",
         "next_sha256": "38c06c898205af0b56ea3a37cdb174423d2d80f8a9db5a8440003ac8eb6e61da"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-cluster-users
 sidebar_label: "Manage Cluster Users (Console)"
-sidebar_position: 1
+sidebar_position: 16
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-users/source.md"
 
 ---

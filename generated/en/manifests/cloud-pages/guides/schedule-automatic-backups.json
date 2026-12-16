@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "schedule-automatic-backups",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "9ebc6777475847d8335d435edb0678afe8162667c65c5f70cccb395de0129eff",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",
+      "sha256": "290a1a19c26897450327362ad98ea792bab9438d782aab8c9629f637e1c1955d",
       "channels": {
         "current_sha256": "e5f18bd76aca43ff98134a3e99c75121d200ff18795caa3ac13dda5fb4480b2e",
         "next_sha256": "e5f18bd76aca43ff98134a3e99c75121d200ff18795caa3ac13dda5fb4480b2e"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "15cea764a04b4018062a378226665b6d5b00b9c389368a53fd779ca1422d65d4",
+      "sha256": "59b251b71acf2ca1bccb043f144429136031865b480ff200f63ed3980d2e23dc",
       "channels": {
         "current_sha256": "19b03d2621c322e5d1d836dd1cd355e8236d6b3ef58f863a653b6ef14b440fc6",
         "next_sha256": "19b03d2621c322e5d1d836dd1cd355e8236d6b3ef58f863a653b6ef14b440fc6"

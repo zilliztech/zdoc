@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "view-activities",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3fd1a68b71d013af38dcc686885a3c8293aea94157d23428e67b7632bff48b34",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/auditing/view-activities.md",
-      "sha256": "6ee27bba87fe44627f8797153c964b51cb477e0e39a612de06dda8bd3d7bb43f",
+      "sha256": "46896e692704064c34324b7ec4aef885cb7183b96ca8213d51b3b091ef68d7d2",
       "channels": {
         "current_sha256": "87156ae307f05aa48776f00b5cf0e316147fe204c502dd804e2321df061000d8",
         "next_sha256": "87156ae307f05aa48776f00b5cf0e316147fe204c502dd804e2321df061000d8"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/auditing/view-activities.md",
-      "sha256": "022281458bbd3c51a78dd6a241d317288cff5fddff00c01ee4da027ac4822cb9",
+      "sha256": "7f7214fb6a4ad2a562704e393db81158b92f8f3d4b36108c919e7e3693f6af0c",
       "channels": {
         "current_sha256": "6572a18f44ffbf033aecb60966cbc45bb2d2ae14bb997e2cf636c5885b677ad1",
         "next_sha256": "6572a18f44ffbf033aecb60966cbc45bb2d2ae14bb997e2cf636c5885b677ad1"

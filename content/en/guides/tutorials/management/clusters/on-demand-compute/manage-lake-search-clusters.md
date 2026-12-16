@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-lake-search-clusters
 sidebar_label: "Manage Lake-Search Clusters"
-sidebar_position: 3
+sidebar_position: 80
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-lake-search-clusters/source.md"
 
 ---

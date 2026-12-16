@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-monitors-and-metrics
 sidebar_label: "FAQ: Monitors & Metrics"
-sidebar_position: 9
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-monitors-and-metrics/source.md"
 
 ---

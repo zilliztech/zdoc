@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-invoice
 sidebar_label: "Manage Invoices"
-sidebar_position: 7
+sidebar_position: 122
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-invoice/source.md"
 
 ---

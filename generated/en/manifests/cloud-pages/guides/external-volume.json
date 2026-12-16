@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "external-volume",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "df156476c2d1e32368fe7b9f15263f767a96949f43d69d0b50a0a18669d3f4d4",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/volume/external-volume.md",
-      "sha256": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b",
+      "sha256": "fac62eb92e67a362ecdf604de0692a9c1bb50ae8db560e93969063e7a92c9375",
       "channels": {
         "current_sha256": "d702cdac01eef3a21a458086d7bae80b2c040e42325abdbe1f69a44d46b180ed",
         "next_sha256": "d702cdac01eef3a21a458086d7bae80b2c040e42325abdbe1f69a44d46b180ed"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/volume/external-volume.md",
-      "sha256": "e5c146e51062edc7a9e4703e266913d42f5313ed46d2137d2f6a68535c7cf32a",
+      "sha256": "2b24f01ab57bcc0efbf02d872fbab9fd16bbf6dd7f8483f96ab427ffa0856e8d",
       "channels": {
         "current_sha256": "f76e0fbc65afb83ae87d2118ef2d27a834b9872d1cc192643837355c8c7685de",
         "next_sha256": "f76e0fbc65afb83ae87d2118ef2d27a834b9872d1cc192643837355c8c7685de"

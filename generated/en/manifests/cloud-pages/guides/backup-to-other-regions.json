@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "backup-to-other-regions",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e91a5980751915d302aae5dfe5f7d7b467b9fb6fa69599f1015b94b99c50252c",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",
+      "sha256": "7a17792e21c56b81433372d988e3cbf98f0f3e02b26988855547c0fcf6fdfc8e",
       "channels": {
         "current_sha256": "dcf36987ddcaf53059e1b24822a10d373c2650e953acf7bb88f376a927be3dfc",
         "next_sha256": "dcf36987ddcaf53059e1b24822a10d373c2650e953acf7bb88f376a927be3dfc"

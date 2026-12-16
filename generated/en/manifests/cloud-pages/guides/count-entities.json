@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "count-entities",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "7481b516dccdf1f794a581d0b722e68ee87700330cdf35476f3b494ba431b11a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/insert-and-delete/count-entities.md",
-      "sha256": "9479be4eb8a5860f43e948b63315ea8154f9be0a5c2f35a4a479653fdcfcafb7",
+      "sha256": "dd7e747eeb74675293a590cdca9f0fb263c2d36bbb375e00ac6478d83594979b",
       "channels": {
         "current_sha256": "f554fe51919461d512c3a38a1a7145d49208481ee48edbab2fc6d880516efb8f",
         "next_sha256": "f554fe51919461d512c3a38a1a7145d49208481ee48edbab2fc6d880516efb8f"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md",
-      "sha256": "726ac8811850ac3b0ed0912fd61ec76d739faee55fbaa5bd1b5d33d7cbd36552",
+      "sha256": "dad02a276d99e6595b4bceb5765caa05c734a8736020c6825d5f758f1151f833",
       "channels": {
         "current_sha256": "46113d3c1913e35890b674e36df8373c2dd67c517ad74e6fba1b81a2ad9b94a6",
         "next_sha256": "46113d3c1913e35890b674e36df8373c2dd67c517ad74e6fba1b81a2ad9b94a6"

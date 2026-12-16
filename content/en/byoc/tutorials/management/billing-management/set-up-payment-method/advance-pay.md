@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-advance-pay
 sidebar_label: "Advance Pay"
-sidebar_position: 3
+sidebar_position: 77
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/advance-pay/source.md"
 
 ---

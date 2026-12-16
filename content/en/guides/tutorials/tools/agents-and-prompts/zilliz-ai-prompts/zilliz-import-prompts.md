@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-import-prompts
 sidebar_label: "Import"
-sidebar_position: 7
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-import-prompts/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-connect-for-lake-search
 sidebar_label: "Connect for Lake-Search"
-sidebar_position: 2
+sidebar_position: 54
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-for-lake-search/source.md"
 
 ---

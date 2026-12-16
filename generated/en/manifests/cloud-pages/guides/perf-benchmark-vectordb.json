@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "perf-benchmark-vectordb",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a27072fba688375a5f5511c09a82deda8f21594b934ddf547cafc6fb761b0e63",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
-      "sha256": "9770aae251955db607d7fa42d0746a3343e38a9142b4b1e9b51f6a8903113577",
+      "sha256": "5212dc84a33d29ed6abe449ff41e0c578b13d1f7a8c37ce13c00bef25882b219",
       "channels": {
         "current_sha256": "b596d297a74d74d6343295e708e6494a93dc5d420cc99fd7c5540565306fb372",
         "next_sha256": "b596d297a74d74d6343295e708e6494a93dc5d420cc99fd7c5540565306fb372"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
-      "sha256": "08d73ca41e549cce1c9b40869fc662c9a003a981cbe3bd28ee999e8ad2e980ae",
+      "sha256": "d1036dbe2e69c0bccc2f0d5059d0f0af7fb4be3699b60af291b07fec3118d80c",
       "channels": {
         "current_sha256": "b5e45851beb1971140e874e302d5140d9dc8c940a314fd026bb85dd86e9ce3a8",
         "next_sha256": "b5e45851beb1971140e874e302d5140d9dc8c940a314fd026bb85dd86e9ce3a8"

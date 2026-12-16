@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-https-endpoint
 sidebar_label: "Integrate with an HTTPS Endpoint"
-sidebar_position: 3
+sidebar_position: 79
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-https-endpoint/source.md"
 
 ---

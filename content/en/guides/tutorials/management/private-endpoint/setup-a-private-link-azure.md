@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-setup-a-private-link-azure
 sidebar_label: "Set up a Private Link (Azure)"
-sidebar_position: 3
+sidebar_position: 67
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-azure/source.md"
 
 ---

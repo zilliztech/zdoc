@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "data-import-format-options",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "971f1a5c7e8b274d665ce6137e6c77e432deed8dbfc84b2e08f106226a4e859a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "sha256": "5a76418477136fb045ff1d64003d8ca8113e4cd40713eb2b4ba2b5f7dddb74c4",
+      "sha256": "1579676bd563dfa3728fcaf4c7cd27ff46547e7e8d9753594010eb15d681242d",
       "channels": {
         "current_sha256": "aec945c7ae3ee91b8232a9899466a33b8ecd2e167825f20879bb2e33177e532d",
         "next_sha256": "aec945c7ae3ee91b8232a9899466a33b8ecd2e167825f20879bb2e33177e532d"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "sha256": "8f2a6b3613c70c8d559902835e55a4670a3211e3a7d22c6f35661dcaea1463ee",
+      "sha256": "690c411ac66c0abc436f97fbf39ce73b11f606beea357aa881a526309bd80f77",
       "channels": {
         "current_sha256": "0095f94ef4d1b9c81d1c854249f769f673a91c27ec17636d948fc6c90683bb8e",
         "next_sha256": "0095f94ef4d1b9c81d1c854249f769f673a91c27ec17636d948fc6c90683bb8e"

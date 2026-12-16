@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-backup-to-other-regions
 sidebar_label: "Cross-Region Backup"
-sidebar_position: 3
+sidebar_position: 83
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/backup-to-other-regions/source.md"
 
 ---

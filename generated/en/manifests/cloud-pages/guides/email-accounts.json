@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "email-accounts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "fc2e16d9d8db1272136bf1c49dd1c59d5e6d7a7e24f2b01d2b1aa9ac9f5cc513",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/authentication/email-accounts.md",
-      "sha256": "3ebdb0bdd7e02a9a8d62c704716e1bea5b17d5f6252763b2550d3885d07afcea",
+      "sha256": "7783c3e1719b06deb43117b60f81ec36d306c3eced8e4fd589c573b0e9a80001",
       "channels": {
         "current_sha256": "c85b58fad30ceeb6346925e2d7aa3cd825ea25a41d282f86a34c8301bce8c713",
         "next_sha256": "c85b58fad30ceeb6346925e2d7aa3cd825ea25a41d282f86a34c8301bce8c713"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/authentication/email-accounts.md",
-      "sha256": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61",
+      "sha256": "e9d015db6cd2334d914acb838e3a55c33a213b45a984e1c3d5e3b34b1f6c18e7",
       "channels": {
         "current_sha256": "ca6220c1bf06cec5cb9dadbbd2931408d9b810950c68f577c9ebdf27f8d436a8",
         "next_sha256": "ca6220c1bf06cec5cb9dadbbd2931408d9b810950c68f577c9ebdf27f8d436a8"

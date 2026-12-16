@@ -296,12 +296,6 @@ module.exports = [
             "key": "doc:tutorials/get-started/faqs/faq-security"
           }
         ]
-      },
-      {
-        "type": "category",
-        "label": "Release notes",
-        "key": "category:tutorials/get-started/release-notes",
-        "items": []
       }
     ]
   },
@@ -1164,12 +1158,6 @@ module.exports = [
             "key": "doc:tutorials/development/function/bm25-function"
           },
           {
-            "type": "category",
-            "label": "Text Embedding Functions",
-            "key": "category:tutorials/development/function/text-embedding-funcs",
-            "items": []
-          },
-          {
             "type": "doc",
             "id": "tutorials/development/function/minhash-function",
             "label": "MinHash Function",
@@ -1241,12 +1229,6 @@ module.exports = [
                     "key": "doc:tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking"
                   }
                 ]
-              },
-              {
-                "type": "category",
-                "label": "Model-based Rerankers",
-                "key": "category:tutorials/development/function/reranking-functions/model-based-rerankers",
-                "items": []
               }
             ]
           }
@@ -1785,12 +1767,6 @@ module.exports = [
                 "key": "doc:tutorials/management/migrations/migrate-from-milvus/via-backup-files"
               }
             ]
-          },
-          {
-            "type": "category",
-            "label": "Migration from External Sources",
-            "key": "category:tutorials/management/migrations/migrate-from-external-sources",
-            "items": []
           }
         ]
       },
@@ -2081,12 +2057,6 @@ module.exports = [
       },
       {
         "type": "category",
-        "label": "Private Endpoint",
-        "key": "category:tutorials/management/private-endpoint",
-        "items": []
-      },
-      {
-        "type": "category",
         "label": "CMEK",
         "key": "category:tutorials/management/cmek",
         "link": {
@@ -2289,12 +2259,6 @@ module.exports = [
             "id": "tutorials/management/billing-management/manage-invoice",
             "label": "Manage Invoices",
             "key": "doc:tutorials/management/billing-management/manage-invoice"
-          },
-          {
-            "type": "category",
-            "label": "Separate Billing by Marketplace Account",
-            "key": "category:tutorials/management/billing-management/separate-billing",
-            "items": []
           }
         ]
       },
@@ -2303,12 +2267,6 @@ module.exports = [
         "label": "Cost Management",
         "key": "category:tutorials/management/cost-management",
         "items": [
-          {
-            "type": "category",
-            "label": "Understand Cost",
-            "key": "category:tutorials/management/cost-management/understand-cost",
-            "items": []
-          },
           {
             "type": "doc",
             "id": "tutorials/management/cost-management/analyze-cost",
@@ -2544,25 +2502,6 @@ module.exports = [
   },
   {
     "type": "category",
-    "label": "AI Models",
-    "key": "category:tutorials/ai-models",
-    "items": [
-      {
-        "type": "category",
-        "label": "Text Embedding Models",
-        "key": "category:tutorials/ai-models/text-embedding-models",
-        "items": []
-      },
-      {
-        "type": "category",
-        "label": "Reranking Models",
-        "key": "category:tutorials/ai-models/reranking-models",
-        "items": []
-      }
-    ]
-  },
-  {
-    "type": "category",
     "label": "Architecture",
     "key": "category:tutorials/architecture",
     "items": [
@@ -2611,4 +2550,4 @@ module.exports = [
       }
     ]
   }
-]
+];

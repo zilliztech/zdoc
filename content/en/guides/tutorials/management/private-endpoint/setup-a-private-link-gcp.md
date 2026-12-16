@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-setup-a-private-link-gcp
 sidebar_label: "Set up a Private Service Connect (GCP)"
-sidebar_position: 2
+sidebar_position: 45
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-gcp/source.md"
 
 ---

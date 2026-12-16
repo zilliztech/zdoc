@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-separate-zilliz-cloud-billing-on-azure-marketplace
 sidebar_label: "Microsoft Marketplace"
-sidebar_position: 2
+sidebar_position: 49
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/separate-zilliz-cloud-billing-on-azure-marketplace/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-aws-marketplace
 sidebar_label: "AWS Marketplace (Public Offer)"
-sidebar_position: 2
+sidebar_position: 53
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace/source.md"
 
 ---

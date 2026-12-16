@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-gcp-marketplace-private-offer
 sidebar_label: "Google Cloud Marketplace (Private Offer)"
-sidebar_position: 5
+sidebar_position: 108
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace-private-offer/source.md"
 
 ---

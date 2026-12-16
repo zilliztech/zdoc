@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "create-backup",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "870389f996e7e1b789c6b90c64433eefec887e55b03279d6c15341825718ba54",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "ff42335e65a1d7548c8770197616f11a2245436e1bacaf3544b1883dfb9c0eef",
+      "sha256": "c434fcebb0810b24ec2e0d1fa84b807e4596487abbba9bd66511d1a1ff14af8a",
       "channels": {
         "current_sha256": "0587e86e0563c799e788ccdff85bc71e246d80465d3c52092bf1692af121946e",
         "next_sha256": "0587e86e0563c799e788ccdff85bc71e246d80465d3c52092bf1692af121946e"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "73a2d099e8b01c0675e9fc1e114bbe46d349c0eed3dae962dd5f347b91754657",
+      "sha256": "8261912611791c394f2d882c8eb72ea06ce1ee477d9d97647c0c501d1ea8970b",
       "channels": {
         "current_sha256": "9efdd3c1640947572ba80cc336ed29cbf0f66afb0dcb0785887d28779838631b",
         "next_sha256": "9efdd3c1640947572ba80cc336ed29cbf0f66afb0dcb0785887d28779838631b"

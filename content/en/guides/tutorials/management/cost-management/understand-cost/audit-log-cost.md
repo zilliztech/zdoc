@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-audit-log-cost
 sidebar_label: "Audit Logs"
-sidebar_position: 7
+sidebar_position: 125
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-log-cost/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-bucket-and-role
 sidebar_label: "Create S3 Bucket and IAM Role"
-sidebar_position: 1
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-role/source.md"
 
 ---

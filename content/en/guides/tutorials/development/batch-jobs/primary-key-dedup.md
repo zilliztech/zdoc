@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-primary-key-dedup
 sidebar_label: "Primary-Key Deduplication"
-sidebar_position: 1
+sidebar_position: 26
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/primary-key-dedup/source.md"
 
 ---

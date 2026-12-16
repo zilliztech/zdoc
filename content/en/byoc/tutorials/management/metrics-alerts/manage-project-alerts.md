@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-project-alerts
 sidebar_label: "Manage Project Alerts"
-sidebar_position: 4
+sidebar_position: 99
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-project-alerts/source.md"
 
 ---

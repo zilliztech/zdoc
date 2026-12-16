@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on-with-other-idp
 sidebar_label: "Other IdP (SAML 2.0)"
-sidebar_position: 6
+sidebar_position: 113
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-other-idp/source.md"
 
 ---

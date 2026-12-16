@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-elasticsearch",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6087bde85b75e4f24a808fb94a98816ae0673bf2c2786a2b9ebdfb713b954bc1",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
-      "sha256": "bc9c05f088ad058458e45e153f5642a63be0b345fdda3a19eb893c0bfee4ee54",
+      "sha256": "bc64afd7cc06694314684f84508025de67b0a642153a7b9e686ded74659150c6",
       "channels": {
         "current_sha256": "aa15177e13ae37ae084e08ec5e758f2f4700895e76c30ac51ae13163f28f8876",
         "next_sha256": "aa15177e13ae37ae084e08ec5e758f2f4700895e76c30ac51ae13163f28f8876"

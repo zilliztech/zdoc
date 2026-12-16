@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "storage-request-cost",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "566c71a61dc3d4b064c6892956a03f2583fd563f08a162d618e31fdae7175b12",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb",
+      "sha256": "c480b48efaf17d5b103526b260a734b4d08e0ba78c95565c1efbbb26c300056b",
       "channels": {
         "current_sha256": "43ad90d4e124440c26f9da19087ecc6861760e073f0aa7adab9dca8cee617c34",
         "next_sha256": "43ad90d4e124440c26f9da19087ecc6861760e073f0aa7adab9dca8cee617c34"

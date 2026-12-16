@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-users-and-roles
 sidebar_label: "FAQ: Users & Roles"
-sidebar_position: 8
+sidebar_position: 17
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-users-and-roles/source.md"
 
 ---

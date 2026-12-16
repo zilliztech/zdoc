@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-gcp
 sidebar_label: "Google Cloud Storage"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---

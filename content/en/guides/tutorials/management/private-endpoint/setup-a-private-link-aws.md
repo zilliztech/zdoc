@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-setup-a-private-link-aws
 sidebar_label: "Set up a PrivateLink (AWS)"
-sidebar_position: 1
+sidebar_position: 20
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-a-private-link-aws/source.md"
 
 ---

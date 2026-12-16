@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-payment-and-billing
 sidebar_label: "FAQ: Payment & Billing"
-sidebar_position: 12
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-payment-and-billing/source.md"
 
 ---

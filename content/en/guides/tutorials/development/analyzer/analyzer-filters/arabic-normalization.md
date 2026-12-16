@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: shared-arabic-normalization
 sidebar_label: "Arabic Normalization"
-sidebar_position: 14
+sidebar_position: 13
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/filter/arabic-normalization-filter.md"
 
 ---

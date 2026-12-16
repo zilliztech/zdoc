@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "plan-cluster-scaling",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "25d9de8ff82525067c2099d8c8e16927edd3a307adc2400819bbcc23f48e68f2",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "sha256": "020d900bbddeafc0eff8b0d9f763090467628eb905100e620b87fc3966a612d1",
+      "sha256": "fa9755fcc1d2bdc8f04f6c6e9ea8b945dbde27490379984040f9e0b66cf7c223",
       "channels": {
         "current_sha256": "e3b77e30c7d774c9d6d1a71366ef2c028603a636c21b4aab5595a7a584f377da",
         "next_sha256": "e3b77e30c7d774c9d6d1a71366ef2c028603a636c21b4aab5595a7a584f377da"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "sha256": "5283e2745516f6655b8de6762dae1fa0c6b18b3010c3d7bf88956012af885bbe",
+      "sha256": "de957142a5898b4d31883ef531ddcb1e024a30a6c6bfc5dbf021e8f14b5125db",
       "channels": {
         "current_sha256": "91ffc01016a857ae83530f3beb2d6066399e82c4bb410514cb3b9d65d5f37ef7",
         "next_sha256": "91ffc01016a857ae83530f3beb2d6066399e82c4bb410514cb3b9d65d5f37ef7"

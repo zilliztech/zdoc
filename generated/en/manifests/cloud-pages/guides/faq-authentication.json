@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-authentication",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "28e8098bb83c5b1966b600522b05d783ceb6e9f3578a2da92214e13f6c7c0a86",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "c4e93bdaae79aeff00204c4afd54d2601dc63b2212b70a97636aed6a63f3d8fc",
+      "sha256": "f4fd42cc561e78de0c4c5f12b68b51c0215d8a87c84c51c1364a55599f263d27",
       "channels": {
         "current_sha256": "d96819e2e779db1d9a2dca0905d1afade85f087026b8bafd0b51677116a21348",
         "next_sha256": "d96819e2e779db1d9a2dca0905d1afade85f087026b8bafd0b51677116a21348"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "e23e27d86e935462840588b921f39fbdacb21de76bd4a4ea889c73d29bc9d70e",
+      "sha256": "11f2ff2acffd1c6bb2146578590c1a818f6b54701ffdb4d7c07d8eba8f8fd232",
       "channels": {
         "current_sha256": "f652bdeb331b94f157f27d84557c3edb0791a3983e1fb8aeb9e731ae3d0c7774",
         "next_sha256": "f652bdeb331b94f157f27d84557c3edb0791a3983e1fb8aeb9e731ae3d0c7774"

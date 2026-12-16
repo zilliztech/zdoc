@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-platform-users",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "d200ff8d5a241a4bd8b8cbf8c8976e1b1cf2cc0dcbf966e0a3312b335681c938",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",
+      "sha256": "28657fea49250a59f778c84316d6d3f580ebf2e91f8119eb2ebc56f0f94be634",
       "channels": {
         "current_sha256": "b410f76f1ae91057d1a3c1af62287accc1795ccf291e7587da83567105132cc6",
         "next_sha256": "b410f76f1ae91057d1a3c1af62287accc1795ccf291e7587da83567105132cc6"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "f174b99021d3f810fe0b8b0b131eca25d8f6f9048a91ccf74db9927e4639a511",
+      "sha256": "62175ba281028c52a4c8fbadb365b08c4bcbcd4047e467b22b593d1037afc335",
       "channels": {
         "current_sha256": "2e4edd844b13c236966ebdaf3cb5e4eda1dda7096ecf4fd6501afd335425abea",
         "next_sha256": "2e4edd844b13c236966ebdaf3cb5e4eda1dda7096ecf4fd6501afd335425abea"

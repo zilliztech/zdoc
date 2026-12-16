@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "setup-a-private-link-gcp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "857f639b2e69755e3caa58fd28b648d459e79d0711ec9b5ba6adcf7c58e10ced",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "sha256": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638",
+      "sha256": "2367195e4bc0035cefd0dcd030a61b0d6db31c673bae95c612d6a8a01591c5ad",
       "channels": {
         "current_sha256": "34bc0d393eb103da25049cf96a1fb8d7d9b46b7d05dd4cea73e4e6fb94dbfbd5",
         "next_sha256": "34bc0d393eb103da25049cf96a1fb8d7d9b46b7d05dd4cea73e4e6fb94dbfbd5"

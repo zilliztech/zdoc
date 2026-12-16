@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-eks-role
 sidebar_label: "Create EKS IAM Role"
-sidebar_position: 2
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-eks-role/source.md"
 
 ---

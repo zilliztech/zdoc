@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-chroma",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "2a1a16c56800ec8504e8136b1ab70b32682b2e042a5d74146a941db3924a6fee",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma.md",
-      "sha256": "22d6aa49eef9ac21b44d9086896f20e53bd0a7ba30cabcfbc921e030b33a3dc1",
+      "sha256": "78cd3f2a71e718742e2da8f2ac6b54ea17df44b2d4ab6e8b14c09acc4823af8d",
       "channels": {
         "current_sha256": "1653bde3153c2f3cbacf49ef0f6008b3be4ca23cf511021366899e4630529e7a",
         "next_sha256": "1653bde3153c2f3cbacf49ef0f6008b3be4ca23cf511021366899e4630529e7a"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-agent-plugins-and-extensions
 sidebar_label: "Agent Plugins and Extensions"
-sidebar_position: 14
+sidebar_position: 25
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agent-plugins-and-extensions/source.md"
 
 ---

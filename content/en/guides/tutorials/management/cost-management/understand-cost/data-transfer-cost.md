@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-transfer-cost
 sidebar_label: "Data Transfer"
-sidebar_position: 6
+sidebar_position: 114
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-transfer-cost/source.md"
 
 ---

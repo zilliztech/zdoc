@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "cluster-users",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "6494d0c7527fe9ae06b2f85386b70f306a9d02fdf4d895374ed86b312d198e08",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "sha256": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880",
+      "sha256": "70a82121d38f6caba9264afa3d8562d5e33ba3e4e0a939a7947c96eb8b4e74c9",
       "channels": {
         "current_sha256": "a36fed941d6401b942303ae85363dcf4be8fd929e07d9ef0fdf068347dae05c0",
         "next_sha256": "a36fed941d6401b942303ae85363dcf4be8fd929e07d9ef0fdf068347dae05c0"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "sha256": "629e933b1664bc3a4eaea120ee3fdd81cca5a26a51ea072d5d31bd9da2712c5c",
+      "sha256": "3293e8889aa6c56f9f327ec8e6ed5158e05d5da6225b732457489b4f96a8a731",
       "channels": {
         "current_sha256": "ca5a50731865d9bbc2d0cd0d4b034245249941de5bb3b8298be1e3edbca7fd0c",
         "next_sha256": "ca5a50731865d9bbc2d0cd0d4b034245249941de5bb3b8298be1e3edbca7fd0c"

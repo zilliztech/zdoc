@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "single-sign-on",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "d624acc18853afd0226a93e8a26301f50ac3bf61781f767afd6d4bc450472aa4",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on.md",
-      "sha256": "c8ce31c5e4d984529ef7b0a9e80f5501838232f353be069c0a3fdb1836b1cd76",
+      "sha256": "c63360e26234b5fc2a675047d3ff40852f98f8348cb7de64792408de2de1fcb7",
       "channels": {
         "current_sha256": "23aef3aef8bbea41488504810a356b818e3ced1936487da8a9fb974f3cea6f57",
         "next_sha256": "23aef3aef8bbea41488504810a356b818e3ced1936487da8a9fb974f3cea6f57"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on.md",
-      "sha256": "97f06ba36266f73e453298fe646a350e76f532f07bed7b171e6e970177ba5c2f",
+      "sha256": "116a6fcbb622fd2de40c3a3288f08416485286e17b945da180e0f7c4f65bb0f0",
       "channels": {
         "current_sha256": "a4b559bd8139078c6a75207cc9069218a1ee49edde867ac42e10c6bde17a87a4",
         "next_sha256": "a4b559bd8139078c6a75207cc9069218a1ee49edde867ac42e10c6bde17a87a4"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "access-control-overview",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "ca57377a60de59ebc36841dea1f82727e412ce6ae6402b535b47135eb158083e",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "c26ee65053b4941ea3cb550d44cf08bafb8074238b4f8d3b1cae5b8fa51ac599",
+      "sha256": "ca07606aef794402be6697b522568ac6f8b6ce71e8e201ca37ad8cbea3a5a15d",
       "channels": {
         "current_sha256": "be5564fee29727129e73222f230602f1939b29c3d52ef273801c9a5d65bca258",
         "next_sha256": "be5564fee29727129e73222f230602f1939b29c3d52ef273801c9a5d65bca258"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535",
+      "sha256": "681bf15f5330305c914411dcb2220825d7738fe813e11887ec1a428813970536",
       "channels": {
         "current_sha256": "58ba795992c82f8955e3cac45ebe2677fed7ba4d66472750f59bad10669f4ced",
         "next_sha256": "58ba795992c82f8955e3cac45ebe2677fed7ba4d66472750f59bad10669f4ced"

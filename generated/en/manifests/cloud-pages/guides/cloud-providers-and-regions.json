@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "cloud-providers-and-regions",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "9ebc97269208366fc9ca9b78b61879bae35a08dded19631613f3d0bad758eff0",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md",
-      "sha256": "b0e2e114b0b2f6803bf93d15179d9a00081707e2a3aa5723b148aeb000d6e06b",
+      "sha256": "70aa2c1e5d4046fcaa7018bd7d7847e61e45e68b684aec09f6fe97345a541604",
       "channels": {
         "current_sha256": "93bca629a1030ef4d9569bcbc05951917e44139493e99a38e5fc6557f6e5db1b",
         "next_sha256": "93bca629a1030ef4d9569bcbc05951917e44139493e99a38e5fc6557f6e5db1b"

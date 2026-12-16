@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-pinecone",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "c00c9a9de2067bd2fce2fb254bd5999275556f685d6f9ce1aeee12a155df53f2",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone.md",
-      "sha256": "35e5bfa7ea18def7c1812c2344bcd8aefce4a421fbbf961ccc2ee545d42963fc",
+      "sha256": "68c6346938e073814c746915e221aa10511fb52732350b17ca8c5ea90647a91d",
       "channels": {
         "current_sha256": "064fde3392c7d7222fa51d567d3187f2edb31ffc4b68c6fe9e1a7c2eec3c4dbe",
         "next_sha256": "064fde3392c7d7222fa51d567d3187f2edb31ffc4b68c6fe9e1a7c2eec3c4dbe"

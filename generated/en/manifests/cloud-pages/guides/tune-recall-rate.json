@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "tune-recall-rate",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3929fc3c5b1ac954cd76ba205673d4655aa804e4ae2e5e5804f061e537e2f756",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md",
-      "sha256": "4d7af33f29e6909f62ead07c842d299bd752b22522b5c5374ed3140198824ad5",
+      "sha256": "ee05f7b69fc7466400038278a7979fbb8686cbe9cab7d9dc09a71256479ef292",
       "channels": {
         "current_sha256": "628adb6a47da6778c4153d2e02092a4ced48ab14ba12ce89413a18ccb85dab11",
         "next_sha256": "628adb6a47da6778c4153d2e02092a4ced48ab14ba12ce89413a18ccb85dab11"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md",
-      "sha256": "07517eb405e28bc05710e859431b5e11bf5adb95ec03685975cdd5d6ce97fff9",
+      "sha256": "1c14c6a9484b6bc1b7f2f2dba1d214a08051e6badb0ec92c09eb1558391f9406",
       "channels": {
         "current_sha256": "3f35fcb05138a22a33836896381481a93f83033130152fca6d4aeaf70bcfc142",
         "next_sha256": "3f35fcb05138a22a33836896381481a93f83033130152fca6d4aeaf70bcfc142"

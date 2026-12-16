@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "managed-volume",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a92e876aa5a8be6f2881b13066ddb98d67277b6565716bff37ba2e51fb2e6a27",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/volume/managed-volume.md",
-      "sha256": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991",
+      "sha256": "2a7e37d012e90a103bdcb01844cd73cc9ea7996e69881af898c4c7f8251511d9",
       "channels": {
         "current_sha256": "91c5f41a0f0d006cbd76ed762ca328853f0b36b082e22807e53bded0e9bc77d8",
         "next_sha256": "91c5f41a0f0d006cbd76ed762ca328853f0b36b082e22807e53bded0e9bc77d8"

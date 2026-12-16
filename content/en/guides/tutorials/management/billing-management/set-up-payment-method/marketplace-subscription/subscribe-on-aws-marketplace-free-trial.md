@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-aws-marketplace-free-trial
 sidebar_label: "AWS Marketplace (Free Trial)"
-sidebar_position: 1
+sidebar_position: 13
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace-free-trial/source.md"
 
 ---

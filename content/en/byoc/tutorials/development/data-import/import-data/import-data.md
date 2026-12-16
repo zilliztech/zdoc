@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-import-data
 sidebar_label: "Import Data"
-sidebar_position: 4
+sidebar_position: 101
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-organization-settings
 sidebar_label: "Organization Settings"
-sidebar_position: 1
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/organization-settings/source.md"
 
 ---

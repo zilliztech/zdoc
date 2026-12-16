@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-prepare-data-import
 sidebar_label: "Convert Your Data"
-sidebar_position: 3
+sidebar_position: 81
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prepare-data-import/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-setup-console-ip-allowlist
 sidebar_label: "Set Up Console IP Allowlist"
-sidebar_position: 1
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-console-ip-allowlist/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-import-zero-to-hero
 sidebar_label: "Zero to Hero"
-sidebar_position: 5
+sidebar_position: 116
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-zero-to-hero/source.md"
 
 ---

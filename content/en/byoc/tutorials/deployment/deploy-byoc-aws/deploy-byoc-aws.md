@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-deploy-byoc-aws
 sidebar_label: "Deploy BYOC on AWS"
-sidebar_position: 2
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-aws/source.md"
 
 ---

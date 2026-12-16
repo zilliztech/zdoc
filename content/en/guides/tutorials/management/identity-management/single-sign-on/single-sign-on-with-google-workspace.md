@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on-with-google-workspace
 sidebar_label: "Google Workspace (SAML 2.0)"
-sidebar_position: 3
+sidebar_position: 70
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-google-workspace/source.md"
 
 ---

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "enforce-sso-in-your-organization",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e377cadf1350a9a277c8e025ab4b65ce0589681b903e9325797605381d1389de",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
-      "sha256": "a08a4a2e133da676b4f80592cdd609ff0d52338775f0072cf34183d2122617d9",
+      "sha256": "5f4c60bd0b502ce1f9d8b01a2ebc0c403aaa386a58c18c01b4ef5fdc9700e9a1",
       "channels": {
         "current_sha256": "3a7aa530b107c0ae9e3f769f03910d953dfdb7bba9be7b40a85954d054c3cce6",
         "next_sha256": "3a7aa530b107c0ae9e3f769f03910d953dfdb7bba9be7b40a85954d054c3cce6"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization.md",
-      "sha256": "5f9de43f2d0f7fbbd76f84ee201dcfe6f10170833b03a9167c907ba8309389fd",
+      "sha256": "b02fb5bc29853d0f31c2a8d9df02dc01eea3429adc10bf3eb6a1d7545ad22c9b",
       "channels": {
         "current_sha256": "49450e6e3ca87a687b4b13246269f40f037ffeacba1b8d85d7bb84b8f04576a9",
         "next_sha256": "49450e6e3ca87a687b4b13246269f40f037ffeacba1b8d85d7bb84b8f04576a9"

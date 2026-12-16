@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-configure-scim-provisioning-with-microsoft-entra
 sidebar_label: "Configure SCIM Provisioning with Microsoft Entra"
-sidebar_position: 3
+sidebar_position: 69
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-microsoft-entra/source.md"
 
 ---

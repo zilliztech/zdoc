@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-projects
 sidebar_label: "Projects"
-sidebar_position: 1
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-projects/source.md"
 
 ---

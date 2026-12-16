@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "semanticSourceGraphSha256": "323f0935237187fbb5a92c4a8896f6ff253bc4cfebf28ac4dbcf6ffeb2fdf7f8",
-  "navigationOwnershipSha256": "d177063b36c6916da58966e86200a251371358e0dbe10360f2a5d8142726450a",
-  "generatorFingerprintSha256": "ebeca072014f06f8033b4305583b913156bfbec78e18ca8f5976cbb7e486aeec",
-  "saasSidebarSha256": "1bb5a0479fab27a4c836b396830f275abf17a97cd9caac1d453d775cf942c607",
-  "byocSidebarSha256": "c61ca4cece8a38a3e0e3300805a0425d421c144a99d84da39e9e409eb042c2c7"
+  "semanticSourceGraphSha256": "3819183bcdf1a457a6a7a66947a31133db02090153e5d3ab9e98dc442ae90ad2",
+  "navigationOwnershipSha256": "fb774ef1a7439dc589b110e8f2360735a3f65f53b80ebc8a5d4c5f4f7855d71f",
+  "generatorFingerprintSha256": "3f1b7b4302668fb20b6e4d4cacca277ae34084d4ca923334c5e3f38383757c03",
+  "saasSidebarSha256": "0ca02e8aa3048e0a7d4f16982e6755f63d5080389fa47fb618330718b051f334",
+  "byocSidebarSha256": "0ace213c36f448b5851c17a1032f17086d47c86c8f91fd719f86e1871e507aa1",
+  "releasesSidebarSha256": "32dc3706509c700f6216b8adfcf04ebb0b04c2123d3a853cb5f6d2536ac77287"
 }

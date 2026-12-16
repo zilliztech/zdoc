@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-qdrant",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "46642eef108033c7d7962cb6b80334046683388ed58d790831d97af632a336af",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
-      "sha256": "ffff4466ddf3ff69329cb1575da9282113ddcb41de0ff488640bfb7a7effdf6d",
+      "sha256": "24629984bd0e85b838318f9bae19ca95e6eda8ab1d0a2b5f4b1599e3f895c5e1",
       "channels": {
         "current_sha256": "d4e8b6f1a749fdb7645e9cca2349af5e9d679d5da8f5e76e39a20e9271e94925",
         "next_sha256": "d4e8b6f1a749fdb7645e9cca2349af5e9d679d5da8f5e76e39a20e9271e94925"

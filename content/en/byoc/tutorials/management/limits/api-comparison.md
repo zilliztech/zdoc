@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-api-comparison
 sidebar_label: "API Availability"
-sidebar_position: 1
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/api-comparison/source.md"
 
 ---

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "restore-from-backup-files",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "07ec67e029f8e7f41d01f71b740365ce8cbdd3c4942ebd0052ddda0198450627",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "a38d60675c8a34fae7fb1a7b6c6f9583bea02f282713dd62920092a5086f102c",
+      "sha256": "17a867146f26402d1a7ba62f0935576d13d5fc44f895a801671529a6abafbe9b",
       "channels": {
         "current_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66",
         "next_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "ab5e6d3c62a6187a1c9221b9da8257db8f7d090763216b174cc7d3017927be3a",
+      "sha256": "2f48a79dc0c663ebd2bf6466e3b08f2ee43aaf4a0ef5f83466581ef5b75314f3",
       "channels": {
         "current_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30",
         "next_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30"

@@ -24,7 +24,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlW61fR9it6",
+      "last_seen_record_id": "toc3f85780544120edf0929fb98",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-model-providers.json",
       "outputs": [
         {
@@ -52,7 +52,7 @@
         "Choosing the right isolation strategy": "choosing-the-right-isolation-strategy",
         "choosing-the-right-isolation-strategy": "choosing-the-right-isolation-strategy"
       },
-      "last_seen_record_id": "recvm2llPcQKpN",
+      "last_seen_record_id": "toc8dacff79068509e3e2d803ac",
       "record": "generated/en/manifests/cloud-pages/guides/environment-isolation.json",
       "outputs": [
         {
@@ -112,7 +112,7 @@
         "Limits and considerations": "limits-and-considerations",
         "limits-and-considerations": "limits-and-considerations"
       },
-      "last_seen_record_id": "reczz28gWrxD04y4",
+      "last_seen_record_id": "tocacbc029302e703b2e991f32f",
       "record": "generated/en/manifests/cloud-pages/guides/multi-stage-reranking.json",
       "outputs": [
         {
@@ -152,7 +152,7 @@
         "View benchmarking results": "view-benchmarking-results",
         "view-benchmarking-results": "view-benchmarking-results"
       },
-      "last_seen_record_id": "recvm2lpUlriws",
+      "last_seen_record_id": "toc38f0ddef6116d34ec94600bf",
       "record": "generated/en/manifests/cloud-pages/guides/perf-benchmark-vectordb.json",
       "outputs": [
         {
@@ -206,7 +206,7 @@
         "Frequently Asked Questions (FAQ)": "frequently-asked-questions-faq",
         "frequently-asked-questions-faq": "frequently-asked-questions-faq"
       },
-      "last_seen_record_id": "recvm2l2JQGMEd",
+      "last_seen_record_id": "toca5a772040a15477c38f98e62",
       "record": "generated/en/manifests/cloud-pages/guides/data-resilience.json",
       "outputs": [
         {
@@ -256,7 +256,7 @@
         "VPC Isolation in BYOC": "vpc-isolation-in-byoc",
         "vpc-isolation-in-byoc": "vpc-isolation-in-byoc"
       },
-      "last_seen_record_id": "recvm2l3Q2MoBD",
+      "last_seen_record_id": "toc749e20727a9bc023d424d528",
       "record": "generated/en/manifests/cloud-pages/guides/data-security.json",
       "outputs": [
         {
@@ -296,7 +296,7 @@
         "Install C# SDK": "install-c-sdk-1",
         "install-c-sdk-1": "install-c-sdk-1"
       },
-      "last_seen_record_id": "recvm27Y8Z4pkq",
+      "last_seen_record_id": "toc54423faf1d1f0b38a2acbc73",
       "record": "generated/en/manifests/cloud-pages/guides/install-sdks.json",
       "outputs": [
         {
@@ -340,7 +340,7 @@
         "Cost management": "cost-management",
         "cost-management": "cost-management"
       },
-      "last_seen_record_id": "recvlPkewx7TAt",
+      "last_seen_record_id": "tocca49b36dd9fca6f499283d98",
       "record": "generated/en/manifests/cloud-pages/guides/byoc-intro.json",
       "outputs": [
         {
@@ -386,7 +386,7 @@
         "Step 4: Submit VPC information to Zilliz Cloud": "step-4-submit-vpc-information-to-zilliz-cloud",
         "step-4-submit-vpc-information-to-zilliz-cloud": "step-4-submit-vpc-information-to-zilliz-cloud"
       },
-      "last_seen_record_id": "recvlPlsU9loYA",
+      "last_seen_record_id": "toc9053f3fce2acac82c16a0e11",
       "record": "generated/en/manifests/cloud-pages/guides/configure-vpc.json",
       "outputs": [
         {
@@ -416,7 +416,7 @@
         "Step 3: Add permissions": "step-3-add-permissions",
         "step-3-add-permissions": "step-3-add-permissions"
       },
-      "last_seen_record_id": "recvlPlkNObtb4",
+      "last_seen_record_id": "toc78edb305b927d4502a0d2ddb",
       "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-role.json",
       "outputs": [
         {
@@ -442,7 +442,7 @@
         "Step 2: Add permissions": "step-2-add-permissions",
         "step-2-add-permissions": "step-2-add-permissions"
       },
-      "last_seen_record_id": "recvlPlsMowtcY",
+      "last_seen_record_id": "toc97c19b5113240fe7269a17f3",
       "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-role.json",
       "outputs": [
         {
@@ -472,7 +472,7 @@
         "Create inline policies": "create-inline-policies",
         "create-inline-policies": "create-inline-policies"
       },
-      "last_seen_record_id": "recvlPlpRvcKRo",
+      "last_seen_record_id": "toce78cf87d8015d1aeb0ea1083",
       "record": "generated/en/manifests/cloud-pages/guides/create-eks-role.json",
       "outputs": [
         {
@@ -512,7 +512,7 @@
         "Procedures": "procedures",
         "procedures": "procedures"
       },
-      "last_seen_record_id": "recvlPkm4XQO6N",
+      "last_seen_record_id": "toc5d8be4dfc8784c448a32334a",
       "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-aws.json",
       "outputs": [
         {
@@ -546,7 +546,7 @@
         "Step 6: Verify": "step-6-verify",
         "step-6-verify": "step-6-verify"
       },
-      "last_seen_record_id": "recvlPlt4incmE",
+      "last_seen_record_id": "toceea586b7321e04d991aa5a86",
       "record": "generated/en/manifests/cloud-pages/guides/enable-tiered-storage-aws.json",
       "outputs": [
         {
@@ -576,7 +576,7 @@
         "Cross-account role permissions": "cross-account-role-permissions",
         "cross-account-role-permissions": "cross-account-role-permissions"
       },
-      "last_seen_record_id": "recvlW7txLxq0L",
+      "last_seen_record_id": "toc6173e8b816f55c7b07c046cf",
       "record": "generated/en/manifests/cloud-pages/guides/permissions-in-roles.json",
       "outputs": [
         {
@@ -622,7 +622,7 @@
         "Step 5: (Optional) Create a PSC endpoint": "step-5-optional-create-a-psc-endpoint",
         "step-5-optional-create-a-psc-endpoint": "step-5-optional-create-a-psc-endpoint"
       },
-      "last_seen_record_id": "recvlPlToCnpPD",
+      "last_seen_record_id": "toc25d10314807fb4d8ce90424c",
       "record": "generated/en/manifests/cloud-pages/guides/configure-vpc-gcp.json",
       "outputs": [
         {
@@ -650,7 +650,7 @@
         "Step 2: Create a service account to access the bucket": "step-2-create-a-service-account-to-access-the-bucket",
         "step-2-create-a-service-account-to-access-the-bucket": "step-2-create-a-service-account-to-access-the-bucket"
       },
-      "last_seen_record_id": "recvlPlNC0A1sL",
+      "last_seen_record_id": "toc1721b277515d20a5c4fd3907",
       "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-service-account.json",
       "outputs": [
         {
@@ -684,7 +684,7 @@
         "Impersonate Zilliz Cloud's service account": "impersonate-zilliz-clouds-service-account",
         "impersonate-zilliz-clouds-service-account": "impersonate-zilliz-clouds-service-account"
       },
-      "last_seen_record_id": "recvlPlR3CmUaN",
+      "last_seen_record_id": "toc9254a0b86761e908635ba6ae",
       "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-sa.json",
       "outputs": [
         {
@@ -706,7 +706,7 @@
         "Procedure": "procedure",
         "procedure": "procedure"
       },
-      "last_seen_record_id": "recvlPlPupwziJ",
+      "last_seen_record_id": "toc8e0c08956cbf0fa42dc4a92c",
       "record": "generated/en/manifests/cloud-pages/guides/create-gke-service-account.json",
       "outputs": [
         {
@@ -744,7 +744,7 @@
         "Procedures": "procedures",
         "procedures": "procedures"
       },
-      "last_seen_record_id": "recvlPlLPRBcIZ",
+      "last_seen_record_id": "toc8d94a258c5575ebd859cdb59",
       "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-gcp.json",
       "outputs": [
         {
@@ -774,7 +774,7 @@
         "Using the gcloud CLI": "using-the-gcloud-cli",
         "using-the-gcloud-cli": "using-the-gcloud-cli"
       },
-      "last_seen_record_id": "recvlPlXeWA4cy",
+      "last_seen_record_id": "toc208404bfca5b8fd1fe158c16",
       "record": "generated/en/manifests/cloud-pages/guides/required-api-services-gcp.json",
       "outputs": [
         {
@@ -800,7 +800,7 @@
         "Cross-account service account": "cross-account-service-account",
         "cross-account-service-account": "cross-account-service-account"
       },
-      "last_seen_record_id": "recvlPlVNYA39i",
+      "last_seen_record_id": "toc3dc75b8c6e6c3345a8e2b448",
       "record": "generated/en/manifests/cloud-pages/guides/required-permissions-gcp.json",
       "outputs": [
         {
@@ -854,7 +854,7 @@
         "EKS cluster and related resource permissions": "eks-cluster-and-related-resource-permissions",
         "eks-cluster-and-related-resource-permissions": "eks-cluster-and-related-resource-permissions"
       },
-      "last_seen_record_id": "recvlPltDGGu9S",
+      "last_seen_record_id": "toc283ecf86e6464331f0c3ff46",
       "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-aws.json",
       "outputs": [
         {
@@ -898,7 +898,7 @@
         "Step 5: Destroy the AWS infrastructure.": "step-5-destroy-the-aws-infrastructure",
         "step-5-destroy-the-aws-infrastructure": "step-5-destroy-the-aws-infrastructure"
       },
-      "last_seen_record_id": "recvtW1on9E6ot",
+      "last_seen_record_id": "toc75e4fe5a4ff9ffe0daf40d14",
       "record": "generated/en/manifests/cloud-pages/guides/remove-aws-byoc-i-project.json",
       "outputs": [
         {
@@ -942,7 +942,7 @@
         "Technical support access": "technical-support-access",
         "technical-support-access": "technical-support-access"
       },
-      "last_seen_record_id": "recvlPlZDprhGU",
+      "last_seen_record_id": "toc1d7fb4769b8463a89342875b",
       "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-azure.json",
       "outputs": [
         {
@@ -978,7 +978,7 @@
         "Related": "related",
         "related": "related"
       },
-      "last_seen_record_id": "reczz28hIxX0ZHnT",
+      "last_seen_record_id": "toc051c9fc2fe30e9e009ce8aad",
       "record": "generated/en/manifests/cloud-pages/guides/use-custom-bucket-azure.json",
       "outputs": [
         {
@@ -1038,7 +1038,7 @@
         "Booter VM Permissions": "booter-vm-permissions",
         "booter-vm-permissions": "booter-vm-permissions"
       },
-      "last_seen_record_id": "recvoEluHmFlFG",
+      "last_seen_record_id": "toc58b607fda0da197123465afb",
       "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-gcp.json",
       "outputs": [
         {
@@ -1066,7 +1066,7 @@
         "Usage by projects": "usage-by-projects",
         "usage-by-projects": "usage-by-projects"
       },
-      "last_seen_record_id": "recvu1zXgsALeP",
+      "last_seen_record_id": "toc3683277f9cd19198c0849242",
       "record": "generated/en/manifests/cloud-pages/guides/license-usage.json",
       "outputs": [
         {
@@ -1142,7 +1142,7 @@
         "Troubshootings": "troubshootings",
         "troubshootings": "troubshootings"
       },
-      "last_seen_record_id": "recvlPm4T2tg5R",
+      "last_seen_record_id": "toc162f9bf3d2d3044669ae93c7",
       "record": "generated/en/manifests/cloud-pages/guides/prepare-for-cluster-connection.json",
       "outputs": [
         {
@@ -1172,7 +1172,7 @@
         "Technical support": "technical-support",
         "technical-support": "technical-support"
       },
-      "last_seen_record_id": "recvlPm697qiE0",
+      "last_seen_record_id": "toc69a156d05a49def922abf405",
       "record": "generated/en/manifests/cloud-pages/guides/shared-responsibilities.json",
       "outputs": [
         {
@@ -1212,7 +1212,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvsp9YoOB931",
+      "last_seen_record_id": "tocd2a7cb6362d70006a8d90979",
       "record": "generated/en/manifests/cloud-pages/guides/anomaly-detection.json",
       "outputs": [
         {
@@ -1262,7 +1262,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvsp9OcjDGNq",
+      "last_seen_record_id": "toc0583bac40638df54f92ab5eb",
       "record": "generated/en/manifests/cloud-pages/guides/batch-jobs.json",
       "outputs": [
         {
@@ -1300,7 +1300,7 @@
         "Next step": "next-step",
         "next-step": "next-step"
       },
-      "last_seen_record_id": "recvtjEZOgM47k",
+      "last_seen_record_id": "toc3d84709bacde7a7d115bc0ad",
       "record": "generated/en/manifests/cloud-pages/guides/data-backfill.json",
       "outputs": [
         {
@@ -1338,7 +1338,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvsp9X8DpI2F",
+      "last_seen_record_id": "toc0c7574935c0732067e3a4ebb",
       "record": "generated/en/manifests/cloud-pages/guides/k-means-clustering.json",
       "outputs": [
         {
@@ -1382,7 +1382,7 @@
         "Understand the cancel request behaviors": "understand-the-cancel-request-behaviors",
         "understand-the-cancel-request-behaviors": "understand-the-cancel-request-behaviors"
       },
-      "last_seen_record_id": "recvspa1EIhuIs",
+      "last_seen_record_id": "toc6a7f5b05dae0b4e91605a984",
       "record": "generated/en/manifests/cloud-pages/guides/manage-batch-jobs.json",
       "outputs": [
         {
@@ -1420,7 +1420,7 @@
         "Next step": "next-step",
         "next-step": "next-step"
       },
-      "last_seen_record_id": "recvsp9UCXcgMN",
+      "last_seen_record_id": "toc614085adc9f377eb6a249919",
       "record": "generated/en/manifests/cloud-pages/guides/primary-key-dedup.json",
       "outputs": [
         {
@@ -1460,7 +1460,7 @@
         "Next step": "next-step",
         "next-step": "next-step"
       },
-      "last_seen_record_id": "recvsp9VXckkUB",
+      "last_seen_record_id": "toc3f5b51ac2e2aa1bc5744415e",
       "record": "generated/en/manifests/cloud-pages/guides/vector-similarity-dedup.json",
       "outputs": [
         {
@@ -1503,7 +1503,7 @@
         "Preview collection data": "preview-collection-data",
         "preview-collection-data": "preview-collection-data"
       },
-      "last_seen_record_id": "recvlPsvZigTEf",
+      "last_seen_record_id": "toc2cb0f9ec6bb3ff4a6c864f63",
       "record": "generated/en/manifests/cloud-pages/guides/manage-collections-console.json",
       "outputs": [
         {
@@ -1535,7 +1535,7 @@
         "Drop an external collection": "drop-an-external-collection",
         "drop-an-external-collection": "drop-an-external-collection"
       },
-      "last_seen_record_id": "recvlPsAL7yguD",
+      "last_seen_record_id": "toc9371b7bf62bfbdb7ab6a283a",
       "record": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
       "outputs": [
         {
@@ -1559,7 +1559,7 @@
         "External Collection Limits": "external-collection-limits",
         "external-collection-limits": "external-collection-limits"
       },
-      "last_seen_record_id": "recvm1Rp4w1C43",
+      "last_seen_record_id": "toc812eeb4001e10c65cf48c982",
       "record": "generated/en/manifests/cloud-pages/guides/external-collection-limits.json",
       "outputs": [
         {
@@ -1593,7 +1593,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "reczz28WMex1Nyk4",
+      "last_seen_record_id": "toc55e5db9ebe2a8ab198be5471",
       "record": "generated/en/manifests/cloud-pages/guides/use-collection-from-a-dedicated-cluster-as-data-source.json",
       "outputs": [
         {
@@ -1617,7 +1617,7 @@
         "Example": "example",
         "example": "example"
       },
-      "last_seen_record_id": "recvlPsme8E56N",
+      "last_seen_record_id": "tocc9e6d4c7d1ea1dca729f740d",
       "record": "generated/en/manifests/cloud-pages/guides/truncate-collection.json",
       "outputs": [
         {
@@ -1671,7 +1671,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlPse1fBhGM",
+      "last_seen_record_id": "toc19e9051be714335d94e8ca13",
       "record": "generated/en/manifests/cloud-pages/guides/use-large-topk.json",
       "outputs": [
         {
@@ -1703,7 +1703,7 @@
         "When to Use This Connection": "when-to-use-this-connection",
         "when-to-use-this-connection": "when-to-use-this-connection"
       },
-      "last_seen_record_id": "recvlURuqRVAAw",
+      "last_seen_record_id": "toc284a4810ac54af52bd448ffc",
       "record": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
       "outputs": [
         {
@@ -1733,7 +1733,7 @@
         "Connect to Dedicated clusters": "connect-to-dedicated-clusters",
         "connect-to-dedicated-clusters": "connect-to-dedicated-clusters"
       },
-      "last_seen_record_id": "recvlPnjpHEiSf",
+      "last_seen_record_id": "tocf6e1c568b30ff8adc308f20d",
       "record": "generated/en/manifests/cloud-pages/guides/connect-to-serving-cluster.json",
       "outputs": [
         {
@@ -1766,7 +1766,7 @@
         "step-2-insert-randomly-generated-entities": "step-2-insert-randomly-generated-entities",
         "Export data using iterators": "export-data-using-iterators"
       },
-      "last_seen_record_id": "recvlWdDHOGnJI",
+      "last_seen_record_id": "tocfb6c7f190007f9d0d2db05ec",
       "record": "generated/en/manifests/cloud-pages/guides/export-data-iterators.json",
       "outputs": [
         {
@@ -1790,7 +1790,7 @@
         "Format Options": "format-options",
         "format-options": "format-options"
       },
-      "last_seen_record_id": "recvlPtZzDu4ca",
+      "last_seen_record_id": "tocf96482631dfcaaa0b5595feb",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-format-options.json",
       "outputs": [
         {
@@ -1828,7 +1828,7 @@
         "Limits": "limits",
         "limits": "limits"
       },
-      "last_seen_record_id": "recvlPualU1bR2",
+      "last_seen_record_id": "toc790e057be8eaa75a01cec446",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-json.json",
       "outputs": [
         {
@@ -1864,7 +1864,7 @@
         "Limits": "limits",
         "limits": "limits"
       },
-      "last_seen_record_id": "recvlPubU2YRFc",
+      "last_seen_record_id": "tocdd4ed100b55299aa9c1f7fc8",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-numpy.json",
       "outputs": [
         {
@@ -1902,7 +1902,7 @@
         "Limits": "limits",
         "limits": "limits"
       },
-      "last_seen_record_id": "recvlPu8ywM1Rh",
+      "last_seen_record_id": "toc2d0d81c11d37424369246f72",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-parquet.json",
       "outputs": [
         {
@@ -1932,7 +1932,7 @@
         "Azure Blob Storage": "azure-blob-storage",
         "azure-blob-storage": "azure-blob-storage"
       },
-      "last_seen_record_id": "recvlPtWHvLUet",
+      "last_seen_record_id": "toc2e889aef560858c9edc1ee01",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-storage-options.json",
       "outputs": [
         {
@@ -1980,7 +1980,7 @@
         "Recaps": "recaps",
         "recaps": "recaps"
       },
-      "last_seen_record_id": "recvlPu4NZkHZo",
+      "last_seen_record_id": "toc777ee50104c257c060e1674d",
       "record": "generated/en/manifests/cloud-pages/guides/data-import-zero-to-hero.json",
       "outputs": [
         {
@@ -2004,7 +2004,7 @@
         "Import Data": "import-data",
         "import-data": "import-data"
       },
-      "last_seen_record_id": "recvlPu38A4xlI",
+      "last_seen_record_id": "toc15329428daede80dc8e34f35",
       "record": "generated/en/manifests/cloud-pages/guides/import-data.json",
       "outputs": [
         {
@@ -2044,7 +2044,7 @@
         "Related topics": "related-topics",
         "related-topics": "related-topics"
       },
-      "last_seen_record_id": "recvlPueZxSlxt",
+      "last_seen_record_id": "toc29b07de4fed2b51d540e8eaf",
       "record": "generated/en/manifests/cloud-pages/guides/import-data-on-web-ui.json",
       "outputs": [
         {
@@ -2080,7 +2080,7 @@
         "Import data": "import-data",
         "import-data": "import-data"
       },
-      "last_seen_record_id": "recvlPuhDenl1t",
+      "last_seen_record_id": "tocfa7f60ef8fd3e73172662a67",
       "record": "generated/en/manifests/cloud-pages/guides/import-data-via-restful-api.json",
       "outputs": [
         {
@@ -2125,7 +2125,7 @@
         "related-topics": "related-topics",
         "import-data-1": "import-data-1"
       },
-      "last_seen_record_id": "recvlPuj4t62Jm",
+      "last_seen_record_id": "tocd0421e6f553a457603f98d8f",
       "record": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
       "outputs": [
         {
@@ -2149,7 +2149,7 @@
         "Convert Your Data": "convert-your-data",
         "convert-your-data": "convert-your-data"
       },
-      "last_seen_record_id": "recvlPu1cVScQt",
+      "last_seen_record_id": "toc94625a745804024f7d775792",
       "record": "generated/en/manifests/cloud-pages/guides/prepare-data-import.json",
       "outputs": [
         {
@@ -2181,7 +2181,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlPpBubkdio",
+      "last_seen_record_id": "tocbec73df95e4c4f6e8c5f8358",
       "record": "generated/en/manifests/cloud-pages/guides/database-concept.json",
       "outputs": [
         {
@@ -2217,7 +2217,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlPqqbOUNjn",
+      "last_seen_record_id": "tocae6fcb9ec92598bda143f039",
       "record": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
       "outputs": [
         {
@@ -2249,7 +2249,7 @@
         "Post-search Functions: Rerank candidate results": "post-search-functions-rerank-candidate-results",
         "post-search-functions-rerank-candidate-results": "post-search-functions-rerank-candidate-results"
       },
-      "last_seen_record_id": "recvlPuOwcPncT",
+      "last_seen_record_id": "toc614e473faf77b6c5bdbb1f83",
       "record": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
       "outputs": [
         {
@@ -2285,7 +2285,7 @@
         "Conclusion": "conclusion",
         "conclusion": "conclusion"
       },
-      "last_seen_record_id": "recvm207OeMoGa",
+      "last_seen_record_id": "toc704e80b5ced4bae9242ac9ac",
       "record": "generated/en/manifests/cloud-pages/guides/autoindex-explained.json",
       "outputs": [
         {
@@ -2325,7 +2325,7 @@
         "Set build_level on the Zilliz Cloud console": "set-buildlevel-on-the-zilliz-cloud-console",
         "set-buildlevel-on-the-zilliz-cloud-console": "set-buildlevel-on-the-zilliz-cloud-console"
       },
-      "last_seen_record_id": "recvlPuraXJQ1v",
+      "last_seen_record_id": "toc817860800bea934d6a9e897e",
       "record": "generated/en/manifests/cloud-pages/guides/tune-index-build-level.json",
       "outputs": [
         {
@@ -2365,7 +2365,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlPtSQmCgeP",
+      "last_seen_record_id": "toc2a2a79976b9df2bdd9ccd621",
       "record": "generated/en/manifests/cloud-pages/guides/count-entities.json",
       "outputs": [
         {
@@ -2389,7 +2389,7 @@
         "Best Practices for Schema Design": "best-practices-for-schema-design",
         "best-practices-for-schema-design": "best-practices-for-schema-design"
       },
-      "last_seen_record_id": "recvlPtAbhhqgZ",
+      "last_seen_record_id": "toc4fef02e15e7f95b58e686e48",
       "record": "generated/en/manifests/cloud-pages/guides/schema-best-practices.json",
       "outputs": [
         {
@@ -2421,7 +2421,7 @@
         "Close a session": "close-a-session",
         "close-a-session": "close-a-session"
       },
-      "last_seen_record_id": "recvlPqVRsdBRM",
+      "last_seen_record_id": "tocb85e83fbe44c85d8d5a17d26",
       "record": "generated/en/manifests/cloud-pages/guides/dql-sessions-external-collection.json",
       "outputs": [
         {
@@ -2452,7 +2452,7 @@
         "Limits": "limits",
         "limits": "limits"
       },
-      "last_seen_record_id": "recvlPoWlGoImL",
+      "last_seen_record_id": "tocf0cf7729789a341cd623a34a",
       "record": "generated/en/manifests/cloud-pages/guides/tune-recall-rate.json",
       "outputs": [
         {
@@ -2484,7 +2484,7 @@
         "Configure schedule policies": "configure-schedule-policies",
         "configure-schedule-policies": "configure-schedule-policies"
       },
-      "last_seen_record_id": "reczz28axHoNBF5v",
+      "last_seen_record_id": "toc7ac9deab37986885e7a81f9a",
       "record": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
       "outputs": [
         {
@@ -2520,7 +2520,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlPsPG3qxgt",
+      "last_seen_record_id": "toc34ae355fd8a574dae3c34c9f",
       "record": "generated/en/manifests/cloud-pages/guides/external-volume.json",
       "outputs": [
         {
@@ -2564,7 +2564,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlPsP1kFL8k",
+      "last_seen_record_id": "tocb75d3fa5b1831c7f08545992",
       "record": "generated/en/manifests/cloud-pages/guides/managed-volume.json",
       "outputs": [
         {
@@ -2640,7 +2640,7 @@
         "Security recommendations": "security-recommendations",
         "security-recommendations": "security-recommendations"
       },
-      "last_seen_record_id": "recvlW3pHDcZ0F",
+      "last_seen_record_id": "tocfc361a39e963ebe4d701df16",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-aws-s3.json",
       "outputs": [
         {
@@ -2704,7 +2704,7 @@
         "Security recommendations": "security-recommendations",
         "security-recommendations": "security-recommendations"
       },
-      "last_seen_record_id": "recvlW3FxUxn4I",
+      "last_seen_record_id": "tocc2e932d4e09c7881696d0a51",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-azure-blob-storage.json",
       "outputs": [
         {
@@ -2772,7 +2772,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvlW3DLYn8V4",
+      "last_seen_record_id": "toc37a2d90f980b7784511cb79c",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-gcp.json",
       "outputs": [
         {
@@ -2808,7 +2808,7 @@
         "Feature availability by region": "feature-availability-by-region",
         "feature-availability-by-region": "feature-availability-by-region"
       },
-      "last_seen_record_id": "recvlPmVTwwa51",
+      "last_seen_record_id": "toc7024bd9ca8857b02f43c739e",
       "record": "generated/en/manifests/cloud-pages/guides/cloud-providers-and-regions.json",
       "outputs": [
         {
@@ -2844,7 +2844,7 @@
         "Scenario breakdown": "scenario-breakdown",
         "scenario-breakdown": "scenario-breakdown"
       },
-      "last_seen_record_id": "recvlPmOb5GXqE",
+      "last_seen_record_id": "toc169fa327f8a5e2d8098c323e",
       "record": "generated/en/manifests/cloud-pages/guides/cu-types-explained.json",
       "outputs": [
         {
@@ -2882,7 +2882,7 @@
         "How can I unfreeze my organization?": "how-can-i-unfreeze-my-organization",
         "how-can-i-unfreeze-my-organization": "how-can-i-unfreeze-my-organization"
       },
-      "last_seen_record_id": "reczz28m1uuMPq0q",
+      "last_seen_record_id": "toc1a153ae7da30e9fb23b66f18",
       "record": "generated/en/manifests/cloud-pages/guides/faq-account.json",
       "outputs": [
         {
@@ -2908,7 +2908,7 @@
         "Why was I signed out of the Zilliz Cloud console?": "why-was-i-signed-out-of-the-zilliz-cloud-console",
         "why-was-i-signed-out-of-the-zilliz-cloud-console": "why-was-i-signed-out-of-the-zilliz-cloud-console"
       },
-      "last_seen_record_id": "reczz28m1uuMPGZ4",
+      "last_seen_record_id": "toc8e48e8ac8b270f62618678ab",
       "record": "generated/en/manifests/cloud-pages/guides/faq-authentication.json",
       "outputs": [
         {
@@ -2938,7 +2938,7 @@
         "Can I choose the Milvus version when restoring a cluster backup?": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup",
         "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup"
       },
-      "last_seen_record_id": "reczz28m1uuMRMVZ",
+      "last_seen_record_id": "toca28f896567bb65b53fe7d4e5",
       "record": "generated/en/manifests/cloud-pages/guides/faq-backup-and-restore.json",
       "outputs": [
         {
@@ -2988,7 +2988,7 @@
         "Can I connect Zilliz Cloud to Attu?": "can-i-connect-zilliz-cloud-to-attu",
         "can-i-connect-zilliz-cloud-to-attu": "can-i-connect-zilliz-cloud-to-attu"
       },
-      "last_seen_record_id": "reczz28m1uuMQYV2",
+      "last_seen_record_id": "toce7264e3be07a34174a9f9682",
       "record": "generated/en/manifests/cloud-pages/guides/faq-cluster.json",
       "outputs": [
         {
@@ -3038,7 +3038,7 @@
         "Can I configure custom parameters for different model providers?": "can-i-configure-custom-parameters-for-different-model-providers",
         "can-i-configure-custom-parameters-for-different-model-providers": "can-i-configure-custom-parameters-for-different-model-providers"
       },
-      "last_seen_record_id": "reczz28m1uuMPDQo",
+      "last_seen_record_id": "tocfe12ad56292037ed604f5a23",
       "record": "generated/en/manifests/cloud-pages/guides/faq-collection.json",
       "outputs": [
         {
@@ -3070,7 +3070,7 @@
         "What can I do if I receive ECONNRESET errors when importing data to or querying Zilliz Cloud clusters with Node.js SDK?": "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk",
         "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk": "what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk"
       },
-      "last_seen_record_id": "reczz28m1uuMPzMc",
+      "last_seen_record_id": "toc2522ca9555582614c380880d",
       "record": "generated/en/manifests/cloud-pages/guides/faq-data-import.json",
       "outputs": [
         {
@@ -3122,7 +3122,7 @@
         "Do I need to disable MFA before signing up with Google or GitHub?": "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github",
         "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github": "do-i-need-to-disable-mfa-before-signing-up-with-google-or-github"
       },
-      "last_seen_record_id": "reczz28m1uuMRIAL",
+      "last_seen_record_id": "toc5026f9813ec9007aa6f29ad9",
       "record": "generated/en/manifests/cloud-pages/guides/faq-get-started.json",
       "outputs": [
         {
@@ -3150,7 +3150,7 @@
         "Does Zilliz Cloud support LangChain?": "does-zilliz-cloud-support-langchain",
         "does-zilliz-cloud-support-langchain": "does-zilliz-cloud-support-langchain"
       },
-      "last_seen_record_id": "reczz28m1uuMSQ7y",
+      "last_seen_record_id": "tocaa8b0b25142ec0e76c95b4c5",
       "record": "generated/en/manifests/cloud-pages/guides/faq-integrations.json",
       "outputs": [
         {
@@ -3180,7 +3180,7 @@
         "Can I upgrade a free cluster to a Serverless or Dedicated cluster?": "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster",
         "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster": "can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster"
       },
-      "last_seen_record_id": "reczz28m1uuMRdKj",
+      "last_seen_record_id": "toc989e6dcf4e0b8873a155dfa9",
       "record": "generated/en/manifests/cloud-pages/guides/faq-migration.json",
       "outputs": [
         {
@@ -3212,7 +3212,7 @@
         "Why doesn't the memory consumption decrease even if I dropped a collection?": "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection",
         "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection": "why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection"
       },
-      "last_seen_record_id": "reczz28m1uuMSNfz",
+      "last_seen_record_id": "tocd0443f54c3800e97715cd4b1",
       "record": "generated/en/manifests/cloud-pages/guides/faq-monitors-and-metrics.json",
       "outputs": [
         {
@@ -3246,7 +3246,7 @@
         "Is data in the Recycle Bin charged?": "is-data-in-the-recycle-bin-charged",
         "is-data-in-the-recycle-bin-charged": "is-data-in-the-recycle-bin-charged"
       },
-      "last_seen_record_id": "reczz28m1uuMQSYs",
+      "last_seen_record_id": "tocf9a9e5521daf4986633cd611",
       "record": "generated/en/manifests/cloud-pages/guides/faq-payment-and-billing.json",
       "outputs": [
         {
@@ -3286,7 +3286,7 @@
         "Which type of cluster should I pick?": "which-type-of-cluster-should-i-pick",
         "which-type-of-cluster-should-i-pick": "which-type-of-cluster-should-i-pick"
       },
-      "last_seen_record_id": "reczz28m1uuMPmiP",
+      "last_seen_record_id": "tocbefb70b2e6998c2a7619316f",
       "record": "generated/en/manifests/cloud-pages/guides/faq-resource-planning.json",
       "outputs": [
         {
@@ -3322,7 +3322,7 @@
         "Does Zilliz Cloud support mTLS?": "does-zilliz-cloud-support-mtls",
         "does-zilliz-cloud-support-mtls": "does-zilliz-cloud-support-mtls"
       },
-      "last_seen_record_id": "reczz28m1uuMSZpv",
+      "last_seen_record_id": "toc35c6d4a75ca1df291a310446",
       "record": "generated/en/manifests/cloud-pages/guides/faq-security.json",
       "outputs": [
         {
@@ -3356,7 +3356,7 @@
         "Can I create a role with specific privileges or custom privilege groups?": "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups",
         "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups": "can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups"
       },
-      "last_seen_record_id": "reczz28m1uuMS269",
+      "last_seen_record_id": "toc3b23b3a2007a30367bb903fd",
       "record": "generated/en/manifests/cloud-pages/guides/faq-users-and-roles.json",
       "outputs": [
         {
@@ -3392,7 +3392,7 @@
         "Deprecated": "deprecated",
         "deprecated": "deprecated"
       },
-      "last_seen_record_id": "recvoRVD6RV6E0",
+      "last_seen_record_id": "tocb0787480fa3fee9eb4d252d3",
       "record": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
       "outputs": [
         {
@@ -3430,7 +3430,7 @@
         "What you can ask your agent to do": "what-you-can-ask-your-agent-to-do",
         "what-you-can-ask-your-agent-to-do": "what-you-can-ask-your-agent-to-do"
       },
-      "last_seen_record_id": "recvlPmALp9l1K",
+      "last_seen_record_id": "toc0957468361dd8cfa54fd244d",
       "record": "generated/en/manifests/cloud-pages/guides/cli-and-agent-integration-guide.json",
       "outputs": [
         {
@@ -3470,7 +3470,7 @@
         "Step 7: Serve your data.": "step-7-serve-your-data",
         "step-7-serve-your-data": "step-7-serve-your-data"
       },
-      "last_seen_record_id": "recvlPmEYWEaFY",
+      "last_seen_record_id": "tocedc2355f79a0ccf374bd02e7",
       "record": "generated/en/manifests/cloud-pages/guides/quick-start.json",
       "outputs": [
         {
@@ -3510,7 +3510,7 @@
         "Step 6: Conduct searches.": "step-6-conduct-searches",
         "step-6-conduct-searches": "step-6-conduct-searches"
       },
-      "last_seen_record_id": "recvlPmHUapDaN",
+      "last_seen_record_id": "toc88d032c99f3fccda0f8683ee",
       "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-external-data-lake-search.json",
       "outputs": [
         {
@@ -3548,7 +3548,7 @@
         "Step 7: Conduct searches.": "step-7-conduct-searches",
         "step-7-conduct-searches": "step-7-conduct-searches"
       },
-      "last_seen_record_id": "recvlPmGw8hWwY",
+      "last_seen_record_id": "tocb8cbd889a07a9c7931ed9b18",
       "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-lake-search.json",
       "outputs": [
         {
@@ -3592,7 +3592,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlPmobt0mM2",
+      "last_seen_record_id": "toc70f5b81d36b0b7a04b996eaf",
       "record": "generated/en/manifests/cloud-pages/guides/register-with-zilliz-cloud.json",
       "outputs": [
         {
@@ -3621,7 +3621,7 @@
         "Changelogs": "changelogs",
         "changelogs": "changelogs"
       },
-      "last_seen_record_id": "recvocT4hmmLEt",
+      "last_seen_record_id": "tocc432345f0e5361d69043f0ef",
       "record": "generated/en/manifests/cloud-pages/guides/changelogs.json",
       "outputs": [
         {
@@ -3641,7 +3641,7 @@
         "Release Notes (Nov 18, 2022)": "release-notes-nov-18-2022",
         "release-notes-nov-18-2022": "release-notes-nov-18-2022"
       },
-      "last_seen_record_id": "recvocTcHJjYUb",
+      "last_seen_record_id": "toc42a8497e21938454568ad0c5",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-008.json",
       "outputs": [
         {
@@ -3661,7 +3661,7 @@
         "Release Notes (Dec 5, 2022)": "release-notes-dec-5-2022",
         "release-notes-dec-5-2022": "release-notes-dec-5-2022"
       },
-      "last_seen_record_id": "recvocTcHJkvD4",
+      "last_seen_record_id": "tocd596362557c9c3342a21aaef",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-009.json",
       "outputs": [
         {
@@ -3681,7 +3681,7 @@
         "Release Notes (Jan 10, 2023)": "release-notes-jan-10-2023",
         "release-notes-jan-10-2023": "release-notes-jan-10-2023"
       },
-      "last_seen_record_id": "recvocTcHJu4S4",
+      "last_seen_record_id": "toc8ae4f8ddd30f0216cbed2220",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-010.json",
       "outputs": [
         {
@@ -3701,7 +3701,7 @@
         "Release Notes (Feb 13, 2023)": "release-notes-feb-13-2023",
         "release-notes-feb-13-2023": "release-notes-feb-13-2023"
       },
-      "last_seen_record_id": "recvocTcHJxe5L",
+      "last_seen_record_id": "toc72c838a194a78c8f9dbd1607",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-011.json",
       "outputs": [
         {
@@ -3721,7 +3721,7 @@
         "Release Notes (March 6, 2023)": "release-notes-march-6-2023",
         "release-notes-march-6-2023": "release-notes-march-6-2023"
       },
-      "last_seen_record_id": "recvocTcHJ3GCC",
+      "last_seen_record_id": "toc8d2e6f749c3f7a52827a3d3d",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-100.json",
       "outputs": [
         {
@@ -3741,7 +3741,7 @@
         "Release Notes (April 6, 2023)": "release-notes-april-6-2023",
         "release-notes-april-6-2023": "release-notes-april-6-2023"
       },
-      "last_seen_record_id": "recvocTcHJFhH2",
+      "last_seen_record_id": "toc627562a4a3f203f8d51c2ed8",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-110.json",
       "outputs": [
         {
@@ -3775,7 +3775,7 @@
         "JSON Type Support": "json-type-support",
         "json-type-support": "json-type-support"
       },
-      "last_seen_record_id": "recvocTcHJELBe",
+      "last_seen_record_id": "toc6c840a3bee8f0bb544969c1c",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-200.json",
       "outputs": [
         {
@@ -3803,7 +3803,7 @@
         "RESTful API Enhancements": "restful-api-enhancements",
         "restful-api-enhancements": "restful-api-enhancements"
       },
-      "last_seen_record_id": "recvocTcHJrInj",
+      "last_seen_record_id": "toc6687b35ddc883410d8f5209d",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-210.json",
       "outputs": [
         {
@@ -3847,7 +3847,7 @@
         "Other Enhancements": "other-enhancements",
         "other-enhancements": "other-enhancements"
       },
-      "last_seen_record_id": "recvocTcHJrYbZ",
+      "last_seen_record_id": "tocbc280425106782f140936c79",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2100.json",
       "outputs": [
         {
@@ -3883,7 +3883,7 @@
         "AWS Marketplace Free Trial": "aws-marketplace-free-trial",
         "aws-marketplace-free-trial": "aws-marketplace-free-trial"
       },
-      "last_seen_record_id": "recvocTcHJ5o3v",
+      "last_seen_record_id": "toc9261e7dbcce07fcf9c898508",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2102.json",
       "outputs": [
         {
@@ -3913,7 +3913,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJJFev",
+      "last_seen_record_id": "toc1b3cb6e5c0d3d1c826353db0",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2110.json",
       "outputs": [
         {
@@ -3949,7 +3949,7 @@
         "Recall Rate Estimation": "recall-rate-estimation",
         "recall-rate-estimation": "recall-rate-estimation"
       },
-      "last_seen_record_id": "recvocTcHJr8vo",
+      "last_seen_record_id": "toc869f9fb53b6811fda775d3b1",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2120.json",
       "outputs": [
         {
@@ -3977,7 +3977,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJo7QZ",
+      "last_seen_record_id": "toc93b9cb16b93c192e4321c53d",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2130.json",
       "outputs": [
         {
@@ -4005,7 +4005,7 @@
         "Other Enhancements": "other-enhancements",
         "other-enhancements": "other-enhancements"
       },
-      "last_seen_record_id": "recvocTcHJzH5P",
+      "last_seen_record_id": "toc81707b1323c11091ac5fb95f",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2140.json",
       "outputs": [
         {
@@ -4033,7 +4033,7 @@
         "Other Enhancements": "other-enhancements",
         "other-enhancements": "other-enhancements"
       },
-      "last_seen_record_id": "recvocTcHJUu0F",
+      "last_seen_record_id": "tocc5a9f3005e21098720a89479",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2150.json",
       "outputs": [
         {
@@ -4067,7 +4067,7 @@
         "Other Improvements": "other-improvements",
         "other-improvements": "other-improvements"
       },
-      "last_seen_record_id": "recvocTcHJjTTV",
+      "last_seen_record_id": "toc1c59c5737a17b35700e6f4ca",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2170.json",
       "outputs": [
         {
@@ -4103,7 +4103,7 @@
         "Other Enhancements": "other-enhancements",
         "other-enhancements": "other-enhancements"
       },
-      "last_seen_record_id": "recvocTcHJ7sJb",
+      "last_seen_record_id": "toc0201d1ce0ddaa46438c1ad70",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2180.json",
       "outputs": [
         {
@@ -4135,7 +4135,7 @@
         "Enhanced Data Import Capabilities": "enhanced-data-import-capabilities",
         "enhanced-data-import-capabilities": "enhanced-data-import-capabilities"
       },
-      "last_seen_record_id": "recvocTcHJ1YWl",
+      "last_seen_record_id": "tocd4f449726ce7dba9000a51d1",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-220.json",
       "outputs": [
         {
@@ -4165,7 +4165,7 @@
         "Other highlights": "other-highlights",
         "other-highlights": "other-highlights"
       },
-      "last_seen_record_id": "recvocTcHJVZLz",
+      "last_seen_record_id": "toc7ce027b75bc2b3d22b9dd9d0",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-221.json",
       "outputs": [
         {
@@ -4193,7 +4193,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJfKd4",
+      "last_seen_record_id": "toc884d898787abdd84dae78158",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-230.json",
       "outputs": [
         {
@@ -4225,7 +4225,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJrLVf",
+      "last_seen_record_id": "toc0a7d9a1e4d853aadb0193816",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-240.json",
       "outputs": [
         {
@@ -4255,7 +4255,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJwbYh",
+      "last_seen_record_id": "tocaab8c62ad644b04ebad01dbc",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-250.json",
       "outputs": [
         {
@@ -4285,7 +4285,7 @@
         "Support AWS Sydney Region": "support-aws-sydney-region",
         "support-aws-sydney-region": "support-aws-sydney-region"
       },
-      "last_seen_record_id": "recvocTcHJKW8p",
+      "last_seen_record_id": "toceed43c0bee75b7812c61063e",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2508.json",
       "outputs": [
         {
@@ -4319,7 +4319,7 @@
         "Support Azure North Europe (Ireland)": "support-azure-north-europe-ireland",
         "support-azure-north-europe-ireland": "support-azure-north-europe-ireland"
       },
-      "last_seen_record_id": "recvocTcHJPV3v",
+      "last_seen_record_id": "toc7ce4af7930d576b724d93171",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2510.json",
       "outputs": [
         {
@@ -4347,7 +4347,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJjU91",
+      "last_seen_record_id": "tocaa80e3f01332b9162efb8feb",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2511.json",
       "outputs": [
         {
@@ -4377,7 +4377,7 @@
         "MFA Security Upgrade:": "mfa-security-upgrade",
         "mfa-security-upgrade": "mfa-security-upgrade"
       },
-      "last_seen_record_id": "recvocTcHJAJ1i",
+      "last_seen_record_id": "tocc17aef0b460afc2a758cde5a",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2512.json",
       "outputs": [
         {
@@ -4403,7 +4403,7 @@
         "Collection Playground": "collection-playground",
         "collection-playground": "collection-playground"
       },
-      "last_seen_record_id": "recvocTcHJw6lY",
+      "last_seen_record_id": "toc82f06e5af1ac8ba5b8f4e584",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-260.json",
       "outputs": [
         {
@@ -4445,7 +4445,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJfRfu",
+      "last_seen_record_id": "toc72a842508a3f0e0986093993",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2601.json",
       "outputs": [
         {
@@ -4471,7 +4471,7 @@
         "New Region: 🇮🇪 AWS Ireland": "new-region-aws-ireland",
         "new-region-aws-ireland": "new-region-aws-ireland"
       },
-      "last_seen_record_id": "recvocTcHJpHYE",
+      "last_seen_record_id": "toc1a44fb7393875e972e82adbb",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
       "outputs": [
         {
@@ -4505,7 +4505,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJRgBL",
+      "last_seen_record_id": "tocf9d3cd82eca95a3310a73611",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
       "outputs": [
         {
@@ -4537,7 +4537,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJn8yH",
+      "last_seen_record_id": "tocb00ede2e19b686f506e82dab",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
       "outputs": [
         {
@@ -4563,7 +4563,7 @@
         "nullable-vector": "nullable-vector",
         "enhancements-2": "enhancements-2"
       },
-      "last_seen_record_id": "recvocTcHJzib3",
+      "last_seen_record_id": "toc339dad73553329b245db6890",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2606.json",
       "outputs": [
         {
@@ -4601,7 +4601,7 @@
         "byoc-i-now-available-on-gcp": "byoc-i-now-available-on-gcp",
         "enhancements-2": "enhancements-2"
       },
-      "last_seen_record_id": "recvoElQfmE1Z8",
+      "last_seen_record_id": "tocbde1bae638978b312c385584",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2607.json",
       "outputs": [
         {
@@ -4631,7 +4631,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvu9l6Byga4h",
+      "last_seen_record_id": "toc71ded2b6a905eddc5bbcdc7a",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2609.json",
       "outputs": [
         {
@@ -4663,7 +4663,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "reczz28PFYEuhTjg",
+      "last_seen_record_id": "tocd01e807e8526580178520db2",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2610.json",
       "outputs": [
         {
@@ -4685,7 +4685,7 @@
         "Lake-Search GA": "lake-search-ga",
         "lake-search-ga": "lake-search-ga"
       },
-      "last_seen_record_id": "reczz28frkCK9nWx",
+      "last_seen_record_id": "tocc24445613dcd46f39163dad0",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2611.json",
       "outputs": [
         {
@@ -4721,7 +4721,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "reczz28ifmD5o5D0",
+      "last_seen_record_id": "toc2c424409cf8a398f97af1b33",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
       "outputs": [
         {
@@ -4753,7 +4753,7 @@
         "Cross Cloud Data Import and Migration Enhancement": "cross-cloud-data-import-and-migration-enhancement",
         "cross-cloud-data-import-and-migration-enhancement": "cross-cloud-data-import-and-migration-enhancement"
       },
-      "last_seen_record_id": "recvocTcHJWeAv",
+      "last_seen_record_id": "toc7cd7860a65377e63f78c924b",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-270.json",
       "outputs": [
         {
@@ -4783,7 +4783,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJ2N0N",
+      "last_seen_record_id": "toc58c721952f79988451184144",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-280.json",
       "outputs": [
         {
@@ -4823,7 +4823,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJKR0G",
+      "last_seen_record_id": "toc78f83a4359bcb9bcab62f9f7",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-290.json",
       "outputs": [
         {
@@ -4857,7 +4857,7 @@
         "Enhancements": "enhancements",
         "enhancements": "enhancements"
       },
-      "last_seen_record_id": "recvocTcHJexYd",
+      "last_seen_record_id": "toc51bd79eef8a85fe03454cb4b",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-291.json",
       "outputs": [
         {
@@ -4881,7 +4881,7 @@
         "Select Plan": "select-plan",
         "select-plan": "select-plan"
       },
-      "last_seen_record_id": "recvlPmS9UHKQT",
+      "last_seen_record_id": "toc3cb5a18fe70d2d8444b7259e",
       "record": "generated/en/manifests/cloud-pages/guides/select-zilliz-cloud-service-plans.json",
       "outputs": [
         {
@@ -4919,7 +4919,7 @@
         "Best Practices": "best-practices",
         "best-practices": "best-practices"
       },
-      "last_seen_record_id": "recvlVYS5vciEa",
+      "last_seen_record_id": "tocbddb86ab90ddbdcbd04ed99d",
       "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
       "outputs": [
         {
@@ -4957,7 +4957,7 @@
         "Delete a custom cluster role": "delete-a-custom-cluster-role",
         "delete-a-custom-cluster-role": "delete-a-custom-cluster-role"
       },
-      "last_seen_record_id": "recvlVZcCPYZXo",
+      "last_seen_record_id": "toc042abda874105a6f64ae09bf",
       "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
       "outputs": [
         {
@@ -4993,7 +4993,7 @@
         "Drop a role": "drop-a-role",
         "drop-a-role": "drop-a-role"
       },
-      "last_seen_record_id": "recvlVZeAFVAWY",
+      "last_seen_record_id": "toc098937c407b8e5f712f56a87",
       "record": "generated/en/manifests/cloud-pages/guides/cluster-roles-sdk.json",
       "outputs": [
         {
@@ -5033,7 +5033,7 @@
         "Delete a custom project role": "delete-a-custom-project-role",
         "delete-a-custom-project-role": "delete-a-custom-project-role"
       },
-      "last_seen_record_id": "recvsCW1ZmsqfY",
+      "last_seen_record_id": "toc9bdf734948908ed2cf727918",
       "record": "generated/en/manifests/cloud-pages/guides/manage-platform-roles.json",
       "outputs": [
         {
@@ -5076,7 +5076,7 @@
         "Existing customized API keys": "existing-customized-api-keys",
         "existing-customized-api-keys": "existing-customized-api-keys"
       },
-      "last_seen_record_id": "reczz28gZwp6TSM9",
+      "last_seen_record_id": "toccc14736587e6f8e7d18ead4f",
       "record": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
       "outputs": [
         {
@@ -5122,7 +5122,7 @@
         "Object-level grants": "object-level-grants",
         "object-level-grants": "object-level-grants"
       },
-      "last_seen_record_id": "recvsCYtneQZ73",
+      "last_seen_record_id": "toc9bf2d9f7228a64571fb86bea",
       "record": "generated/en/manifests/cloud-pages/guides/platform-privileges.json",
       "outputs": [
         {
@@ -5156,7 +5156,7 @@
         "Get started": "get-started",
         "get-started": "get-started"
       },
-      "last_seen_record_id": "recvlW0XqrCpP4",
+      "last_seen_record_id": "toc20cf986bad76b34b96b71188",
       "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
       "outputs": [
         {
@@ -5202,7 +5202,7 @@
         "OTel example": "otel-example",
         "otel-example": "otel-example"
       },
-      "last_seen_record_id": "recvlW11C3ppzo",
+      "last_seen_record_id": "toc338d15970a2f4348567bf163",
       "record": "generated/en/manifests/cloud-pages/guides/access-log-reference.json",
       "outputs": [
         {
@@ -5234,7 +5234,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW0ZJIlsqj",
+      "last_seen_record_id": "tocaafad6d011db792e2a247dc3",
       "record": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
       "outputs": [
         {
@@ -5266,7 +5266,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW0B32Y5js",
+      "last_seen_record_id": "toc552796b811abd3caaca1e129",
       "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
       "outputs": [
         {
@@ -5312,7 +5312,7 @@
         "OTel example": "otel-example",
         "otel-example": "otel-example"
       },
-      "last_seen_record_id": "recvlW0BCEIdAX",
+      "last_seen_record_id": "toc11e28ad0a060a6ca7f0a95d5",
       "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
       "outputs": [
         {
@@ -5352,7 +5352,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW0ETSBp1j",
+      "last_seen_record_id": "toc6a48858e26b6aab84c07e2a1",
       "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
       "outputs": [
         {
@@ -5378,7 +5378,7 @@
         "Reset Password": "reset-password",
         "reset-password": "reset-password"
       },
-      "last_seen_record_id": "recvlVZrsuk75x",
+      "last_seen_record_id": "toc5dbccf71cd35cb3cff28138d",
       "record": "generated/en/manifests/cloud-pages/guides/cluster-credentials.json",
       "outputs": [
         {
@@ -5432,7 +5432,7 @@
         "Procedures": "procedures",
         "procedures": "procedures"
       },
-      "last_seen_record_id": "recvlVZjpSkRuw",
+      "last_seen_record_id": "toc08bfd4d06327078aa5e00c18",
       "record": "generated/en/manifests/cloud-pages/guides/email-accounts.json",
       "outputs": [
         {
@@ -5486,7 +5486,7 @@
         "Can I use my personal API key in production?": "can-i-use-my-personal-api-key-in-production",
         "can-i-use-my-personal-api-key-in-production": "can-i-use-my-personal-api-key-in-production"
       },
-      "last_seen_record_id": "reczz28gZyyTTGZ8",
+      "last_seen_record_id": "tocb959b2ab83c1d6b635d7bb28",
       "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
       "outputs": [
         {
@@ -5522,7 +5522,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvlVZvCcHckn",
+      "last_seen_record_id": "tocfad4ada6cb5787dc7ea34117",
       "record": "generated/en/manifests/cloud-pages/guides/multi-factor-auth.json",
       "outputs": [
         {
@@ -5556,7 +5556,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlVWa2ZEEkX",
+      "last_seen_record_id": "toccce9be16f2e421fb023e9e7b",
       "record": "generated/en/manifests/cloud-pages/guides/backup-to-other-regions.json",
       "outputs": [
         {
@@ -5598,7 +5598,7 @@
         "What will happen if I back up an encrypted cluster?": "what-will-happen-if-i-back-up-an-encrypted-cluster",
         "what-will-happen-if-i-back-up-an-encrypted-cluster": "what-will-happen-if-i-back-up-an-encrypted-cluster"
       },
-      "last_seen_record_id": "recvlVVZCZr8lP",
+      "last_seen_record_id": "toc216bdc48951b4b0adf6a06e6",
       "record": "generated/en/manifests/cloud-pages/guides/create-backup.json",
       "outputs": [
         {
@@ -5634,7 +5634,7 @@
         "Cancel export job": "cancel-export-job",
         "cancel-export-job": "cancel-export-job"
       },
-      "last_seen_record_id": "recvlVWd7SWHbe",
+      "last_seen_record_id": "tocfa26116999108ebed95828c1",
       "record": "generated/en/manifests/cloud-pages/guides/export-backup-files.json",
       "outputs": [
         {
@@ -5668,7 +5668,7 @@
         "via-web-console-1": "via-web-console-1",
         "via-restful-api-1": "via-restful-api-1"
       },
-      "last_seen_record_id": "recvlVWf0C2jG7",
+      "last_seen_record_id": "tocb228cec6a6b94a1629117727",
       "record": "generated/en/manifests/cloud-pages/guides/manage-backup-files.json",
       "outputs": [
         {
@@ -5710,7 +5710,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlVWbzPeqAs",
+      "last_seen_record_id": "tocbaecc24459bc01ba768298f0",
       "record": "generated/en/manifests/cloud-pages/guides/restore-from-backup-files.json",
       "outputs": [
         {
@@ -5752,7 +5752,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlVW8qzzuLi",
+      "last_seen_record_id": "toc229ddc9011bef164102ee12f",
       "record": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
       "outputs": [
         {
@@ -5796,7 +5796,7 @@
         "Avoid payment issues": "avoid-payment-issues",
         "avoid-payment-issues": "avoid-payment-issues"
       },
-      "last_seen_record_id": "recvlW1JOvm3DV",
+      "last_seen_record_id": "tocc60555820cf38cbe3510ab58",
       "record": "generated/en/manifests/cloud-pages/guides/failed-payments-organization-recovery.json",
       "outputs": [
         {
@@ -5824,7 +5824,7 @@
         "Download Invoice": "download-invoice",
         "download-invoice": "download-invoice"
       },
-      "last_seen_record_id": "recvlW1HTEKqMX",
+      "last_seen_record_id": "toc4b37f8d801bde08a107e13be",
       "record": "generated/en/manifests/cloud-pages/guides/manage-invoice.json",
       "outputs": [
         {
@@ -5854,7 +5854,7 @@
         "Best practices": "best-practices",
         "best-practices": "best-practices"
       },
-      "last_seen_record_id": "recvlW1Ojwsn6p",
+      "last_seen_record_id": "toc46e649c9c476d31b86a5eaf9",
       "record": "generated/en/manifests/cloud-pages/guides/monitor-billing-alerts.json",
       "outputs": [
         {
@@ -5888,7 +5888,7 @@
         "Related topics": "related-topics",
         "related-topics": "related-topics"
       },
-      "last_seen_record_id": "recvlW1vKq20wB",
+      "last_seen_record_id": "toc57ea52fa218b26ea339f7dcc",
       "record": "generated/en/manifests/cloud-pages/guides/payment-billing.json",
       "outputs": [
         {
@@ -5930,7 +5930,7 @@
         "Considerations": "considerations",
         "considerations": "considerations"
       },
-      "last_seen_record_id": "recvlW1Te1J9Wq",
+      "last_seen_record_id": "tocf35e1aa3f6dacb9b4827d775",
       "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-aws-marketplace.json",
       "outputs": [
         {
@@ -5968,7 +5968,7 @@
         "Considerations": "considerations",
         "considerations": "considerations"
       },
-      "last_seen_record_id": "recvlW1U4pYuXC",
+      "last_seen_record_id": "toc762271b3057fe9e9c8ed60ca",
       "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-azure-marketplace.json",
       "outputs": [
         {
@@ -5996,7 +5996,7 @@
         "Refund Advance Pay funds": "refund-advance-pay-funds",
         "refund-advance-pay-funds": "refund-advance-pay-funds"
       },
-      "last_seen_record_id": "recvlW1ZshHQS1",
+      "last_seen_record_id": "toc6457c45f1402224cdc449411",
       "record": "generated/en/manifests/cloud-pages/guides/advance-pay.json",
       "outputs": [
         {
@@ -6032,7 +6032,7 @@
         "Monitor credit alerts": "monitor-credit-alerts",
         "monitor-credit-alerts": "monitor-credit-alerts"
       },
-      "last_seen_record_id": "recvlW1XqYcJyc",
+      "last_seen_record_id": "tocf1475be7275983d480684f23",
       "record": "generated/en/manifests/cloud-pages/guides/credits.json",
       "outputs": [
         {
@@ -6060,7 +6060,7 @@
         "Considerations": "considerations",
         "considerations": "considerations"
       },
-      "last_seen_record_id": "recvlW22dFcBHg",
+      "last_seen_record_id": "toc828cca9cdcc4f0e205b5f017",
       "record": "generated/en/manifests/cloud-pages/guides/marketplace-subscription.json",
       "outputs": [
         {
@@ -6096,7 +6096,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvlW26qXHBdZ",
+      "last_seen_record_id": "toc99be26d72f384e9f8f5ee3a2",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace.json",
       "outputs": [
         {
@@ -6130,7 +6130,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW24lwv4bc",
+      "last_seen_record_id": "toc3e200ad0eedd19acf9ea5b44",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-free-trial.json",
       "outputs": [
         {
@@ -6162,7 +6162,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW2815YQmY",
+      "last_seen_record_id": "tocd28fac517a5a968ee8af2b05",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-private-offer.json",
       "outputs": [
         {
@@ -6196,7 +6196,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvlW2f6U37Y8",
+      "last_seen_record_id": "toc518621761e371d62ccfa7b2e",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-azure-marketplace.json",
       "outputs": [
         {
@@ -6230,7 +6230,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvlW29OgAfUL",
+      "last_seen_record_id": "tocefae58d1f035be5e59d7a4ff",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace.json",
       "outputs": [
         {
@@ -6266,7 +6266,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW2bB8cWgp",
+      "last_seen_record_id": "tocb1f56c1659a49d366b333b64",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace-private-offer.json",
       "outputs": [
         {
@@ -6300,7 +6300,7 @@
         "Remove credit card": "remove-credit-card",
         "remove-credit-card": "remove-credit-card"
       },
-      "last_seen_record_id": "recvlW1XViHcwy",
+      "last_seen_record_id": "toc04fa096ca35195471aacd094",
       "record": "generated/en/manifests/cloud-pages/guides/subscribe-by-adding-credit-card.json",
       "outputs": [
         {
@@ -6340,7 +6340,7 @@
         "Best practices": "best-practices",
         "best-practices": "best-practices"
       },
-      "last_seen_record_id": "recvoaZ4IIbWVp",
+      "last_seen_record_id": "tocc1c678f038c68f5f1e6c9d6e",
       "record": "generated/en/manifests/cloud-pages/guides/understand-byoc-billing.json",
       "outputs": [
         {
@@ -6363,7 +6363,7 @@
         "After you update the billing profile": "after-you-update-the-billing-profile",
         "after-you-update-the-billing-profile": "after-you-update-the-billing-profile"
       },
-      "last_seen_record_id": "recvlW1DGbADMk",
+      "last_seen_record_id": "toc73fd1e8464e7b6438eb8896c",
       "record": "generated/en/manifests/cloud-pages/guides/update-billing-profile.json",
       "outputs": [
         {
@@ -6403,7 +6403,7 @@
         "Switch from public offer to private offer": "switch-from-public-offer-to-private-offer",
         "switch-from-public-offer-to-private-offer": "switch-from-public-offer-to-private-offer"
       },
-      "last_seen_record_id": "recvlW1BENR5z2",
+      "last_seen_record_id": "toc5ec033e546e04feea0905d84",
       "record": "generated/en/manifests/cloud-pages/guides/update-payment-method.json",
       "outputs": [
         {
@@ -6441,7 +6441,7 @@
         "Troubleshooting / FAQ": "troubleshooting-faq",
         "troubleshooting-faq": "troubleshooting-faq"
       },
-      "last_seen_record_id": "recvlW1GbozHzN",
+      "last_seen_record_id": "tocfd2b5d630bdae55680bd543f",
       "record": "generated/en/manifests/cloud-pages/guides/view-invoice.json",
       "outputs": [
         {
@@ -6477,7 +6477,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlVUCtGcPVF",
+      "last_seen_record_id": "tocccb52376f91a42435af21aa5",
       "record": "generated/en/manifests/cloud-pages/guides/connect-to-clusters.json",
       "outputs": [
         {
@@ -6511,7 +6511,7 @@
         "Create a cluster": "create-a-cluster",
         "create-a-cluster": "create-a-cluster"
       },
-      "last_seen_record_id": "recvlVUzSLcB1y",
+      "last_seen_record_id": "tocd04ebe835dbe1f75410c70cf",
       "record": "generated/en/manifests/cloud-pages/guides/create-cluster.json",
       "outputs": [
         {
@@ -6549,7 +6549,7 @@
         "Drop": "drop",
         "drop": "drop"
       },
-      "last_seen_record_id": "recvlVUEVTk9b3",
+      "last_seen_record_id": "toc398727ec77564e8948ec3102",
       "record": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
       "outputs": [
         {
@@ -6595,7 +6595,7 @@
         "Limits and considerations": "limits-and-considerations",
         "limits-and-considerations": "limits-and-considerations"
       },
-      "last_seen_record_id": "recvnkLOI9f0wz",
+      "last_seen_record_id": "toc496602850f5eede5c18df0f5",
       "record": "generated/en/manifests/cloud-pages/guides/auto-scaling.json",
       "outputs": [
         {
@@ -6627,7 +6627,7 @@
         "What you may notice during scaling": "what-you-may-notice-during-scaling",
         "what-you-may-notice-during-scaling": "what-you-may-notice-during-scaling"
       },
-      "last_seen_record_id": "recvnkMjrnQhLx",
+      "last_seen_record_id": "toc739028e34333ffe4a9c54787",
       "record": "generated/en/manifests/cloud-pages/guides/canary-upgrade.json",
       "outputs": [
         {
@@ -6657,7 +6657,7 @@
         "Example schedules": "example-schedules",
         "example-schedules": "example-schedules"
       },
-      "last_seen_record_id": "recvnkM3VTdkVH",
+      "last_seen_record_id": "tocab3e5b25938a2409fa7f74c9",
       "record": "generated/en/manifests/cloud-pages/guides/cron-expression.json",
       "outputs": [
         {
@@ -6695,7 +6695,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvnkLHmY6gSp",
+      "last_seen_record_id": "toc9ef7d3a607373f01091f76a7",
       "record": "generated/en/manifests/cloud-pages/guides/manual-scaling.json",
       "outputs": [
         {
@@ -6737,7 +6737,7 @@
         "Plan global cluster scaling": "plan-global-cluster-scaling",
         "plan-global-cluster-scaling": "plan-global-cluster-scaling"
       },
-      "last_seen_record_id": "recvnkLuMYIWeN",
+      "last_seen_record_id": "tocb471fca773bc2c989c001493",
       "record": "generated/en/manifests/cloud-pages/guides/plan-cluster-scaling.json",
       "outputs": [
         {
@@ -6779,7 +6779,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvsD4J9r6PiT",
+      "last_seen_record_id": "tocc3c69fc33c9cbf1d63636245",
       "record": "generated/en/manifests/cloud-pages/guides/scheduled-scaling.json",
       "outputs": [
         {
@@ -6815,7 +6815,7 @@
         "Drop": "drop",
         "drop": "drop"
       },
-      "last_seen_record_id": "recvlVTB9Z37Yp",
+      "last_seen_record_id": "toc0bc7b4a97d8428f610f2733f",
       "record": "generated/en/manifests/cloud-pages/guides/free-and-serverless-clusters.json",
       "outputs": [
         {
@@ -6859,7 +6859,7 @@
         "SDK automatic reconnection": "sdk-automatic-reconnection",
         "sdk-automatic-reconnection": "sdk-automatic-reconnection"
       },
-      "last_seen_record_id": "recvlVU8oclC54",
+      "last_seen_record_id": "toc7d9a6c5571da041423b4243f",
       "record": "generated/en/manifests/cloud-pages/guides/connect-to-global-cluster.json",
       "outputs": [
         {
@@ -6887,7 +6887,7 @@
         "Create a global cluster": "create-a-global-cluster",
         "create-a-global-cluster": "create-a-global-cluster"
       },
-      "last_seen_record_id": "recvlVU6HDfP71",
+      "last_seen_record_id": "toccbabec683c6abf5785fa0425",
       "record": "generated/en/manifests/cloud-pages/guides/create-global-cluster.json",
       "outputs": [
         {
@@ -6921,7 +6921,7 @@
         "Considerations": "considerations",
         "considerations": "considerations"
       },
-      "last_seen_record_id": "recvlVU56EIavu",
+      "last_seen_record_id": "tocbcc819889a16301ab3d1b371",
       "record": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
       "outputs": [
         {
@@ -6955,7 +6955,7 @@
         "Drop global cluster": "drop-global-cluster",
         "drop-global-cluster": "drop-global-cluster"
       },
-      "last_seen_record_id": "recvlVUfCc7RKM",
+      "last_seen_record_id": "toc2cde2aa8f824e098e7cd10d3",
       "record": "generated/en/manifests/cloud-pages/guides/manage-global-cluster.json",
       "outputs": [
         {
@@ -6987,7 +6987,7 @@
         "Cluster metrics and alerts": "cluster-metrics-and-alerts",
         "cluster-metrics-and-alerts": "cluster-metrics-and-alerts"
       },
-      "last_seen_record_id": "recvlVUdKfqVbt",
+      "last_seen_record_id": "toc28ed2743f5c440c1e7df288a",
       "record": "generated/en/manifests/cloud-pages/guides/monitor-global-cluster.json",
       "outputs": [
         {
@@ -7024,7 +7024,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlVUc5CZukz",
+      "last_seen_record_id": "toc5cce2c6504388acba2397c24",
       "record": "generated/en/manifests/cloud-pages/guides/scale-global-cluster.json",
       "outputs": [
         {
@@ -7072,7 +7072,7 @@
         "Impact on in-progress tasks": "impact-on-in-progress-tasks",
         "impact-on-in-progress-tasks": "impact-on-in-progress-tasks"
       },
-      "last_seen_record_id": "recvlVUaa06jGP",
+      "last_seen_record_id": "tocf84ce0fcbdd6331e68b4ed30",
       "record": "generated/en/manifests/cloud-pages/guides/switchover-and-failover.json",
       "outputs": [
         {
@@ -7106,7 +7106,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlVUuLjtEkf",
+      "last_seen_record_id": "tocdd27737ba8760587d11effa8",
       "record": "generated/en/manifests/cloud-pages/guides/create-lake-search-cluster.json",
       "outputs": [
         {
@@ -7144,7 +7144,7 @@
         "Compute resources and lifecycle": "compute-resources-and-lifecycle",
         "compute-resources-and-lifecycle": "compute-resources-and-lifecycle"
       },
-      "last_seen_record_id": "reczz28brpPAKIVD",
+      "last_seen_record_id": "toc8a84eb57f616c9fd202003fb",
       "record": "generated/en/manifests/cloud-pages/guides/lake-search-metrics-reference.json",
       "outputs": [
         {
@@ -7206,7 +7206,7 @@
         "Related topics": "related-topics",
         "related-topics": "related-topics"
       },
-      "last_seen_record_id": "recvmj2HcIj79t",
+      "last_seen_record_id": "toc702d9270c372381dfbeaeda1",
       "record": "generated/en/manifests/cloud-pages/guides/manage-lake-search-clusters.json",
       "outputs": [
         {
@@ -7240,7 +7240,7 @@
         "Interpret readiness and missing data": "interpret-readiness-and-missing-data",
         "interpret-readiness-and-missing-data": "interpret-readiness-and-missing-data"
       },
-      "last_seen_record_id": "reczz28brpObPLan",
+      "last_seen_record_id": "toc3c4630ac98c14433bfffc780",
       "record": "generated/en/manifests/cloud-pages/guides/monitor-lake-search-clusters.json",
       "outputs": [
         {
@@ -7274,7 +7274,7 @@
         "Troubleshoot downloads": "troubleshoot-downloads",
         "troubleshoot-downloads": "troubleshoot-downloads"
       },
-      "last_seen_record_id": "reczz28brpPpcRhF",
+      "last_seen_record_id": "toc108bfc329b0c306294cec1a8",
       "record": "generated/en/manifests/cloud-pages/guides/understand-lake-search-usage.json",
       "outputs": [
         {
@@ -7318,7 +7318,7 @@
         "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
         "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file"
       },
-      "last_seen_record_id": "recvlVRshUU8wf",
+      "last_seen_record_id": "toc85e49bd1f8d2a7cf60b69c49",
       "record": "generated/en/manifests/cloud-pages/guides/aws-kms.json",
       "outputs": [
         {
@@ -7374,7 +7374,7 @@
         "The create-key command fails with ForbiddenByRbac": "the-create-key-command-fails-with-forbiddenbyrbac",
         "the-create-key-command-fails-with-forbiddenbyrbac": "the-create-key-command-fails-with-forbiddenbyrbac"
       },
-      "last_seen_record_id": "reczz28YJ79gEGVA",
+      "last_seen_record_id": "toc3e3f45b509a7106ba4ad875f",
       "record": "generated/en/manifests/cloud-pages/guides/azure-kms.json",
       "outputs": [
         {
@@ -7406,7 +7406,7 @@
         "Supported KMS providers": "supported-kms-providers",
         "supported-kms-providers": "supported-kms-providers"
       },
-      "last_seen_record_id": "recvlVRhA4KOpE",
+      "last_seen_record_id": "tocbbf5fbfa125983725088648a",
       "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
       "outputs": [
         {
@@ -7444,7 +7444,7 @@
         "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
         "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file"
       },
-      "last_seen_record_id": "recvwzEzmdF6u0",
+      "last_seen_record_id": "tocc8e35bfaa6f0575afabd6055",
       "record": "generated/en/manifests/cloud-pages/guides/gcp-kms.json",
       "outputs": [
         {
@@ -7478,7 +7478,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlW2CC3yvXZ",
+      "last_seen_record_id": "tocbdf2cefe8013b753e0ba2f8c",
       "record": "generated/en/manifests/cloud-pages/guides/analyze-cost.json",
       "outputs": [
         {
@@ -7564,7 +7564,7 @@
         "Summary": "summary",
         "summary": "summary"
       },
-      "last_seen_record_id": "recvlW2F306pmm",
+      "last_seen_record_id": "toce8ed5b398aa76c6aac0d6d6b",
       "record": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
       "outputs": [
         {
@@ -7592,7 +7592,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlW2zEf7DBX",
+      "last_seen_record_id": "toc6019500113c9ea43e54a308d",
       "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
       "outputs": [
         {
@@ -7624,7 +7624,7 @@
         "Example 3: Intra-region transfer": "example-3-intra-region-transfer",
         "example-3-intra-region-transfer": "example-3-intra-region-transfer"
       },
-      "last_seen_record_id": "recvlW2xuZnpJa",
+      "last_seen_record_id": "toc591a2bb32e92dbe7cec40abf",
       "record": "generated/en/manifests/cloud-pages/guides/data-transfer-cost.json",
       "outputs": [
         {
@@ -7654,7 +7654,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlW2pQmq3dU",
+      "last_seen_record_id": "toc31b0902a08bd7aab0c1a0090",
       "record": "generated/en/manifests/cloud-pages/guides/dedicated-cluster-cost.json",
       "outputs": [
         {
@@ -7685,7 +7685,7 @@
         "Example": "example",
         "example": "example"
       },
-      "last_seen_record_id": "recvlW2nZUCBal",
+      "last_seen_record_id": "toc5530255e46fe03d93dfc4eab",
       "record": "generated/en/manifests/cloud-pages/guides/lake-search-cost.json",
       "outputs": [
         {
@@ -7717,7 +7717,7 @@
         "Storage cost": "storage-cost",
         "storage-cost": "storage-cost"
       },
-      "last_seen_record_id": "recvlW2rFjP8Q1",
+      "last_seen_record_id": "toc1c08b62bbaeeca7ae8bad2e5",
       "record": "generated/en/manifests/cloud-pages/guides/serverless-cluster-cost.json",
       "outputs": [
         {
@@ -7753,7 +7753,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlW2tk3N880",
+      "last_seen_record_id": "tocd439aee59469c15e80bc2122",
       "record": "generated/en/manifests/cloud-pages/guides/storage-cost.json",
       "outputs": [
         {
@@ -7779,7 +7779,7 @@
         "Example": "example",
         "example": "example"
       },
-      "last_seen_record_id": "recvlW2vwEKKSL",
+      "last_seen_record_id": "toc6bb1800234f04e2d964c80f4",
       "record": "generated/en/manifests/cloud-pages/guides/storage-request-cost.json",
       "outputs": [
         {
@@ -7809,7 +7809,7 @@
         "Service accounts": "service-accounts",
         "service-accounts": "service-accounts"
       },
-      "last_seen_record_id": "recvsCWL9Rgyid",
+      "last_seen_record_id": "toca4d6a49e611ecd88b8db2daf",
       "record": "generated/en/manifests/cloud-pages/guides/identity-management-overview.json",
       "outputs": [
         {
@@ -7839,7 +7839,7 @@
         "Drop a cluster user": "drop-a-cluster-user",
         "drop-a-cluster-user": "drop-a-cluster-user"
       },
-      "last_seen_record_id": "recvsCXcDn9alW",
+      "last_seen_record_id": "toc56719dae1aaebda28f1257c8",
       "record": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
       "outputs": [
         {
@@ -7875,7 +7875,7 @@
         "Drop user": "drop-user",
         "drop-user": "drop-user"
       },
-      "last_seen_record_id": "recvsCXeckT6wm",
+      "last_seen_record_id": "tocf4a0f8be2f163005e090f914",
       "record": "generated/en/manifests/cloud-pages/guides/cluster-users-sdk.json",
       "outputs": [
         {
@@ -7923,7 +7923,7 @@
         "Leave a project": "leave-a-project",
         "leave-a-project": "leave-a-project"
       },
-      "last_seen_record_id": "recvsCWYizu2TS",
+      "last_seen_record_id": "toc096b9ec22c5c2709eb7fd6bc",
       "record": "generated/en/manifests/cloud-pages/guides/manage-platform-users.json",
       "outputs": [
         {
@@ -7961,7 +7961,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvs44Cg6HIEG",
+      "last_seen_record_id": "toc1fd26a608144442ffbd70cec",
       "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-microsoft-entra.json",
       "outputs": [
         {
@@ -8003,7 +8003,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "recvs44ibqtfTw",
+      "last_seen_record_id": "toc883f1c90b8f15cb09d9ed067",
       "record": "generated/en/manifests/cloud-pages/guides/configure-scim-provisioning-with-okta.json",
       "outputs": [
         {
@@ -8033,7 +8033,7 @@
         "Supported identity providers": "supported-identity-providers",
         "supported-identity-providers": "supported-identity-providers"
       },
-      "last_seen_record_id": "recvs43L1HW6b9",
+      "last_seen_record_id": "toc039d3ee13feae33c7325aede",
       "record": "generated/en/manifests/cloud-pages/guides/scim-provisioning-overview.json",
       "outputs": [
         {
@@ -8061,7 +8061,7 @@
         "View synced groups": "view-synced-groups",
         "view-synced-groups": "view-synced-groups"
       },
-      "last_seen_record_id": "recvs454feGPAG",
+      "last_seen_record_id": "toc3799264e17a6888e19a0a920",
       "record": "generated/en/manifests/cloud-pages/guides/view-scim-synced-groups.json",
       "outputs": [
         {
@@ -8095,7 +8095,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlVZL9YcR5M",
+      "last_seen_record_id": "toc55476403365593f5a4cc16af",
       "record": "generated/en/manifests/cloud-pages/guides/enforce-sso-in-your-organization.json",
       "outputs": [
         {
@@ -8147,7 +8147,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvlVZAkCYY3Q",
+      "last_seen_record_id": "toc7f18b09d69bebc44ec61b2dd",
       "record": "generated/en/manifests/cloud-pages/guides/openid-connect.json",
       "outputs": [
         {
@@ -8171,7 +8171,7 @@
         "Single Sign-on (SSO)": "single-sign-on-sso",
         "single-sign-on-sso": "single-sign-on-sso"
       },
-      "last_seen_record_id": "recvlVZy1Zsv8g",
+      "last_seen_record_id": "toc48e303398c7774d88eb70f50",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on.json",
       "outputs": [
         {
@@ -8223,7 +8223,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvlVZEFLgABN",
+      "last_seen_record_id": "toc207e9ab2497587826f8321ca",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-google-workspace.json",
       "outputs": [
         {
@@ -8275,7 +8275,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvlVZGN2tLnh",
+      "last_seen_record_id": "tocfeb3d7db7d97c21e5e00ddda",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-microsoft-entra.json",
       "outputs": [
         {
@@ -8327,7 +8327,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvlVZCHye36S",
+      "last_seen_record_id": "toc2ff0d641c2e7ac48da8c07c2",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-okta.json",
       "outputs": [
         {
@@ -8379,7 +8379,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvlVZIvULAED",
+      "last_seen_record_id": "toc53655a2d419a7d16ba20e542",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-other-idp.json",
       "outputs": [
         {
@@ -8433,7 +8433,7 @@
         "Can I configure multiple SSO providers for the same organization?": "can-i-configure-multiple-sso-providers-for-the-same-organization",
         "can-i-configure-multiple-sso-providers-for-the-same-organization": "can-i-configure-multiple-sso-providers-for-the-same-organization"
       },
-      "last_seen_record_id": "recvvrT0u0GSJy",
+      "last_seen_record_id": "toc603eaa605a8260ec476f2ada",
       "record": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-ping-one.json",
       "outputs": [
         {
@@ -8467,7 +8467,7 @@
         "FAQs": "faqs",
         "faqs": "faqs"
       },
-      "last_seen_record_id": "recvlW0h717mnD",
+      "last_seen_record_id": "toc31105f792f6c4dffc96fc6bc",
       "record": "generated/en/manifests/cloud-pages/guides/setup-console-ip-allowlist.json",
       "outputs": [
         {
@@ -8497,7 +8497,7 @@
         "Related topics": "related-topics",
         "related-topics": "related-topics"
       },
-      "last_seen_record_id": "recvlW0nCs5nX6",
+      "last_seen_record_id": "toc6b24ddcf6bae78d1a53f3408",
       "record": "generated/en/manifests/cloud-pages/guides/setup-whitelist.json",
       "outputs": [
         {
@@ -8519,7 +8519,7 @@
         "Scenario-specific privileges": "scenario-specific-privileges",
         "scenario-specific-privileges": "scenario-specific-privileges"
       },
-      "last_seen_record_id": "recvlW2PXMDhRo",
+      "last_seen_record_id": "toc25ca1495f29002edce3261d9",
       "record": "generated/en/manifests/cloud-pages/guides/api-comparison.json",
       "outputs": [
         {
@@ -8611,7 +8611,7 @@
         "Private Endpoints": "private-endpoints",
         "private-endpoints": "private-endpoints"
       },
-      "last_seen_record_id": "recvlW2LRPor2A",
+      "last_seen_record_id": "toc9219cc7598d84ec1adf3c9cd",
       "record": "generated/en/manifests/cloud-pages/guides/limits.json",
       "outputs": [
         {
@@ -8657,7 +8657,7 @@
         "Test connectivity": "test-connectivity",
         "test-connectivity": "test-connectivity"
       },
-      "last_seen_record_id": "recvlVXMAUCmgx",
+      "last_seen_record_id": "toca90ef00ada4c18778dbae651",
       "record": "generated/en/manifests/cloud-pages/guides/manage-notification-channels.json",
       "outputs": [
         {
@@ -8702,7 +8702,7 @@
         "How often will I receive alert notifications when an alert is triggered?": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
         "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered"
       },
-      "last_seen_record_id": "recvlVXI1pN2eW",
+      "last_seen_record_id": "tocc22db6da55cf6f5536b02506",
       "record": "generated/en/manifests/cloud-pages/guides/manage-organization-alerts.json",
       "outputs": [
         {
@@ -8751,7 +8751,7 @@
         "How often will I receive alert notifications when an alert is triggered?": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
         "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered"
       },
-      "last_seen_record_id": "recvlVXJOvP9KL",
+      "last_seen_record_id": "tocff90ffbde2c2a37f4b927c25",
       "record": "generated/en/manifests/cloud-pages/guides/manage-project-alerts.json",
       "outputs": [
         {
@@ -8789,7 +8789,7 @@
         "Pod & container resources": "pod-and-container-resources",
         "pod-and-container-resources": "pod-and-container-resources"
       },
-      "last_seen_record_id": "recvlVXyNY9lD9",
+      "last_seen_record_id": "toc22b56369fae131ee7d73efdb",
       "record": "generated/en/manifests/cloud-pages/guides/metrics-alerts-reference.json",
       "outputs": [
         {
@@ -8831,7 +8831,7 @@
         "Tags available to Datadog": "tags-available-to-datadog",
         "tags-available-to-datadog": "tags-available-to-datadog"
       },
-      "last_seen_record_id": "recvlVY1kqYfLO",
+      "last_seen_record_id": "toc9479c8962b21da361557c475",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-datadog.json",
       "outputs": [
         {
@@ -8861,7 +8861,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "reczz28b2hdJVXQJ",
+      "last_seen_record_id": "toc6a68b5e69fe83e10c82d5c48",
       "record": "generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json",
       "outputs": [
         {
@@ -8895,7 +8895,7 @@
         "Example Prometheus queries": "example-prometheus-queries",
         "example-prometheus-queries": "example-prometheus-queries"
       },
-      "last_seen_record_id": "recvlVXUrTSjZJ",
+      "last_seen_record_id": "toce085eb0b1d47a89dfbfc612a",
       "record": "generated/en/manifests/cloud-pages/guides/prometheus-monitoring.json",
       "outputs": [
         {
@@ -8923,7 +8923,7 @@
         "Collection charts": "collection-charts",
         "collection-charts": "collection-charts"
       },
-      "last_seen_record_id": "recvlVXG1nlQpa",
+      "last_seen_record_id": "toc096c15dce8e8cf310c2f27dc",
       "record": "generated/en/manifests/cloud-pages/guides/view-cluster-metric-charts.json",
       "outputs": [
         {
@@ -8947,7 +8947,7 @@
         "Zilliz to Zilliz Migrations": "zilliz-to-zilliz-migrations",
         "zilliz-to-zilliz-migrations": "zilliz-to-zilliz-migrations"
       },
-      "last_seen_record_id": "recvm110fDjU6D",
+      "last_seen_record_id": "tocb0a6a7b962c73389dae92fc4",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-between-clusters.json",
       "outputs": [
         {
@@ -8989,7 +8989,7 @@
         "Getting started": "getting-started",
         "getting-started": "getting-started"
       },
-      "last_seen_record_id": "recvm10dPTS5Uw",
+      "last_seen_record_id": "toc28a2ebed77d0f743106da4f3",
       "record": "generated/en/manifests/cloud-pages/guides/offline-migration.json",
       "outputs": [
         {
@@ -9039,7 +9039,7 @@
         "Cancel a migration": "cancel-a-migration",
         "cancel-a-migration": "cancel-a-migration"
       },
-      "last_seen_record_id": "recvxZ1O6mrDil",
+      "last_seen_record_id": "tocfcee9bfeaa7011a2ba9d8286",
       "record": "generated/en/manifests/cloud-pages/guides/zero-downtime-migration.json",
       "outputs": [
         {
@@ -9089,7 +9089,7 @@
         "Platform-specific migration guides": "platform-specific-migration-guides",
         "platform-specific-migration-guides": "platform-specific-migration-guides"
       },
-      "last_seen_record_id": "recvlVWtAOvPUk",
+      "last_seen_record_id": "toce290520f1710fea921566a9b",
       "record": "generated/en/manifests/cloud-pages/guides/external-migration-basics.json",
       "outputs": [
         {
@@ -9125,7 +9125,7 @@
         "Embeddings and distance metrics": "embeddings-and-distance-metrics",
         "embeddings-and-distance-metrics": "embeddings-and-distance-metrics"
       },
-      "last_seen_record_id": "reczz28SlxSSioWU",
+      "last_seen_record_id": "tocb23f975fc4b5cdcd69a93187",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-chroma.json",
       "outputs": [
         {
@@ -9159,7 +9159,7 @@
         "Migration considerations": "migration-considerations",
         "migration-considerations": "migration-considerations"
       },
-      "last_seen_record_id": "recvlVXnUqnsA5",
+      "last_seen_record_id": "toc2faa2f4801b09e222745605e",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-elasticsearch.json",
       "outputs": [
         {
@@ -9193,7 +9193,7 @@
         "Migration considerations": "migration-considerations",
         "migration-considerations": "migration-considerations"
       },
-      "last_seen_record_id": "recvlVXvwf4TrN",
+      "last_seen_record_id": "toc4c7d69271785332326ce0318",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-opensearch.json",
       "outputs": [
         {
@@ -9227,7 +9227,7 @@
         "Migration considerations": "migration-considerations",
         "migration-considerations": "migration-considerations"
       },
-      "last_seen_record_id": "recvlVXrKgEFx2",
+      "last_seen_record_id": "toc6c0131670c72e31af08c6531",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pgvector.json",
       "outputs": [
         {
@@ -9263,7 +9263,7 @@
         "Collection naming rules": "collection-naming-rules",
         "collection-naming-rules": "collection-naming-rules"
       },
-      "last_seen_record_id": "recvlVXk6Nl4BS",
+      "last_seen_record_id": "toc4d9b6519e47bb93576e1e130",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-pinecone.json",
       "outputs": [
         {
@@ -9299,7 +9299,7 @@
         "Collection naming rules": "collection-naming-rules",
         "collection-naming-rules": "collection-naming-rules"
       },
-      "last_seen_record_id": "recvlVXman137y",
+      "last_seen_record_id": "toc4f7b20c8ffcbc0f0fb5da73c",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-qdrant.json",
       "outputs": [
         {
@@ -9333,7 +9333,7 @@
         "Collection naming rules": "collection-naming-rules",
         "collection-naming-rules": "collection-naming-rules"
       },
-      "last_seen_record_id": "recvlVXtLt0snn",
+      "last_seen_record_id": "tocfbd774e7ec57c12449236d64",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-tencent-cloud.json",
       "outputs": [
         {
@@ -9363,7 +9363,7 @@
         "Azure": "azure",
         "azure": "azure"
       },
-      "last_seen_record_id": "recvlVXBVpkIcX",
+      "last_seen_record_id": "toc676cc3124750c90679531e91",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-cloud-ips.json",
       "outputs": [
         {
@@ -9383,7 +9383,7 @@
         "Migrate from Milvus to Zilliz Cloud": "migrate-from-milvus-to-zilliz-cloud",
         "migrate-from-milvus-to-zilliz-cloud": "migrate-from-milvus-to-zilliz-cloud"
       },
-      "last_seen_record_id": "recvlVWmEweOTS",
+      "last_seen_record_id": "toc28dce971ae8f2113b718865f",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-from-milvus.json",
       "outputs": [
         {
@@ -9421,7 +9421,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvm10eCrSmx8",
+      "last_seen_record_id": "tocb953bfd582b67202e51be645",
       "record": "generated/en/manifests/cloud-pages/guides/via-backup-files.json",
       "outputs": [
         {
@@ -9461,7 +9461,7 @@
         "Cancel migration job": "cancel-migration-job",
         "cancel-migration-job": "cancel-migration-job"
       },
-      "last_seen_record_id": "recvm10edNRApC",
+      "last_seen_record_id": "toc7061566f3c8758895997b1a3",
       "record": "generated/en/manifests/cloud-pages/guides/via-endpoint.json",
       "outputs": [
         {
@@ -9491,7 +9491,7 @@
         "Cancel migration job": "cancel-migration-job",
         "cancel-migration-job": "cancel-migration-job"
       },
-      "last_seen_record_id": "recvm10eKnXUKF",
+      "last_seen_record_id": "tocd55a1635d2d11dd83719157f",
       "record": "generated/en/manifests/cloud-pages/guides/via-stage.json",
       "outputs": [
         {
@@ -9523,7 +9523,7 @@
         "Delete organization": "delete-organization",
         "delete-organization": "delete-organization"
       },
-      "last_seen_record_id": "recvlVTqYVeQsH",
+      "last_seen_record_id": "toc29176e66f483dec9c0011383",
       "record": "generated/en/manifests/cloud-pages/guides/organization-settings.json",
       "outputs": [
         {
@@ -9551,7 +9551,7 @@
         "Restore a dropped cluster in the recycle bin": "restore-a-dropped-cluster-in-the-recycle-bin",
         "restore-a-dropped-cluster-in-the-recycle-bin": "restore-a-dropped-cluster-in-the-recycle-bin"
       },
-      "last_seen_record_id": "recvlVTsRSZdhY",
+      "last_seen_record_id": "tocbc05b074d4a038972923a597",
       "record": "generated/en/manifests/cloud-pages/guides/use-recycle-bin.json",
       "outputs": [
         {
@@ -9597,7 +9597,7 @@
         "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
         "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
       },
-      "last_seen_record_id": "recvlW0qbWwYt7",
+      "last_seen_record_id": "toc7f692e77940dfc3902d444d0",
       "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-aws.json",
       "outputs": [
         {
@@ -9643,7 +9643,7 @@
         "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
         "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
       },
-      "last_seen_record_id": "recvlW0w6UGmh5",
+      "last_seen_record_id": "toc0c9f8168b3a4952c6a4fd6f7",
       "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-azure.json",
       "outputs": [
         {
@@ -9695,7 +9695,7 @@
         "Can I create a private endpoint for an existing cluster?": "can-i-create-a-private-endpoint-for-an-existing-cluster",
         "can-i-create-a-private-endpoint-for-an-existing-cluster": "can-i-create-a-private-endpoint-for-an-existing-cluster"
       },
-      "last_seen_record_id": "recvlW0tzzRPIz",
+      "last_seen_record_id": "toc344daa6d127a227c2b78bcd3",
       "record": "generated/en/manifests/cloud-pages/guides/setup-a-private-link-gcp.json",
       "outputs": [
         {
@@ -9723,7 +9723,7 @@
         "Retry failed job": "retry-failed-job",
         "retry-failed-job": "retry-failed-job"
       },
-      "last_seen_record_id": "recvlVTzdN7K41",
+      "last_seen_record_id": "tocd3fc0b68b3b73cec2859d592",
       "record": "generated/en/manifests/cloud-pages/guides/job-center.json",
       "outputs": [
         {
@@ -9769,7 +9769,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvlVTvgmcd0O",
+      "last_seen_record_id": "toc7969449f32ee6dc78ac15157",
       "record": "generated/en/manifests/cloud-pages/guides/manage-projects.json",
       "outputs": [
         {
@@ -9801,7 +9801,7 @@
         "FAQ": "faq",
         "faq": "faq"
       },
-      "last_seen_record_id": "recvobbtOtXv8f",
+      "last_seen_record_id": "toc34abfafad802914f8bb595a1",
       "record": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
       "outputs": [
         {
@@ -9845,7 +9845,7 @@
         "OTel example": "otel-example",
         "otel-example": "otel-example"
       },
-      "last_seen_record_id": "recvobbu8h8iaO",
+      "last_seen_record_id": "toc90a63f06fe8c2059a6c0383e",
       "record": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
       "outputs": [
         {
@@ -9895,7 +9895,7 @@
         "Failure handling and rollback": "failure-handling-and-rollback",
         "failure-handling-and-rollback": "failure-handling-and-rollback"
       },
-      "last_seen_record_id": "recvtW3Frcstkf",
+      "last_seen_record_id": "toc6b916ebe323dbc1280308cab",
       "record": "generated/en/manifests/cloud-pages/guides/migrate-to-a-new-embedding-model.json",
       "outputs": [
         {
@@ -9935,7 +9935,7 @@
         "Next steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvtW3En35MmW",
+      "last_seen_record_id": "toc73d0e0248a83d6a35de27c08",
       "record": "generated/en/manifests/cloud-pages/guides/schema-evolution.json",
       "outputs": [
         {
@@ -9971,7 +9971,7 @@
         "What's more": "whats-more",
         "whats-more": "whats-more"
       },
-      "last_seen_record_id": "recvlW4qxS4J5B",
+      "last_seen_record_id": "toc85c0f22007e96bb3de736cd1",
       "record": "generated/en/manifests/cloud-pages/guides/agents-and-prompts.json",
       "outputs": [
         {
@@ -10011,7 +10011,7 @@
         "Troubleshooting": "troubleshooting",
         "troubleshooting": "troubleshooting"
       },
-      "last_seen_record_id": "reczz28hPwcJG5Nh",
+      "last_seen_record_id": "tocf18b5e94cf316f8f076afbd2",
       "record": "generated/en/manifests/cloud-pages/guides/google-antigravity-plugin.json",
       "outputs": [
         {
@@ -10039,7 +10039,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5lulwdG9",
+      "last_seen_record_id": "toca9501cd3a35d13e175164033",
       "record": "generated/en/manifests/cloud-pages/guides/agent-plugins-and-extensions.json",
       "outputs": [
         {
@@ -10067,7 +10067,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5g7cmaw5",
+      "last_seen_record_id": "toc1045127c554b631fba49c552",
       "record": "generated/en/manifests/cloud-pages/guides/backfill-and-schema-iteration.json",
       "outputs": [
         {
@@ -10091,7 +10091,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5kIX3Z0z",
+      "last_seen_record_id": "tocec95369f80a9b41f0424665e",
       "record": "generated/en/manifests/cloud-pages/guides/indexes.json",
       "outputs": [
         {
@@ -10119,7 +10119,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5emKwvoz",
+      "last_seen_record_id": "toc90f9b350649c98df4e9c6835",
       "record": "generated/en/manifests/cloud-pages/guides/search-in-lake-search.json",
       "outputs": [
         {
@@ -10143,7 +10143,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5aqH4Grd",
+      "last_seen_record_id": "tocc18d35252dd440b0352ceeac",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
       "outputs": [
         {
@@ -10173,7 +10173,7 @@
         "Prompts": "prompts",
         "prompts": "prompts"
       },
-      "last_seen_record_id": "recvlW4yumWZ5U",
+      "last_seen_record_id": "toc4c6cd89a8d3f9df36757782b",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-ai-prompts.json",
       "outputs": [
         {
@@ -10201,7 +10201,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW4QT5InBq",
+      "last_seen_record_id": "toc9871f78396f0d690a70a26f5",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-base-prompts.json",
       "outputs": [
         {
@@ -10229,7 +10229,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW4YPQjhY7",
+      "last_seen_record_id": "toc6927096ef4bdbd5e8c7898b2",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-cluster-connection-prompts.json",
       "outputs": [
         {
@@ -10253,7 +10253,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW56W7cqka",
+      "last_seen_record_id": "tocde3c8f663c4b17132f256cc8",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-import-prompts.json",
       "outputs": [
         {
@@ -10281,7 +10281,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW5cvc1wgl",
+      "last_seen_record_id": "toc3fecda0a3b59beb615f6ebf6",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-integrations-prompts.json",
       "outputs": [
         {
@@ -10309,7 +10309,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW58JEaRR5",
+      "last_seen_record_id": "toc510fd21d7e1e1ae02251b1c5",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-migration-prompts.json",
       "outputs": [
         {
@@ -10337,7 +10337,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW4XhGzKeG",
+      "last_seen_record_id": "toc20a7071aca6f3b277ee87e19",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-pricing-prompts.json",
       "outputs": [
         {
@@ -10361,7 +10361,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW4VCo7t21",
+      "last_seen_record_id": "toc1edb1dcc9f026a94080fe947",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-resource-planning-prompts.json",
       "outputs": [
         {
@@ -10385,7 +10385,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW54dFkL24",
+      "last_seen_record_id": "tocc878727e47e4b3bd37d1abfb",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-schema-design-prompts.json",
       "outputs": [
         {
@@ -10413,7 +10413,7 @@
         "Prompt": "prompt",
         "prompt": "prompt"
       },
-      "last_seen_record_id": "recvlW54V0JjMs",
+      "last_seen_record_id": "toce43b0ff8a30d7f838e20238e",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-search-prompts.json",
       "outputs": [
         {
@@ -10449,7 +10449,7 @@
         "Next step": "next-step",
         "next-step": "next-step"
       },
-      "last_seen_record_id": "recvtosSQMOgUL",
+      "last_seen_record_id": "toc6b405983f2ac8f15d0e543b8",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-codex-plugin.json",
       "outputs": [
         {
@@ -10487,7 +10487,7 @@
         "Next Step": "next-step",
         "next-step": "next-step"
       },
-      "last_seen_record_id": "recvlW4uHXoxv2",
+      "last_seen_record_id": "tocb6d228e34cb0205f16443327",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-gemini-extension.json",
       "outputs": [
         {
@@ -10525,7 +10525,7 @@
         "Next Steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlW4sOVxHHv",
+      "last_seen_record_id": "toc41861de8da5d866182a51b83",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin.json",
       "outputs": [
         {
@@ -10555,7 +10555,7 @@
         "Vector Operations": "vector-operations",
         "vector-operations": "vector-operations"
       },
-      "last_seen_record_id": "recvlW4Ex50rBt",
+      "last_seen_record_id": "toc12b75a414063f7f79a859241",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-capabilities.json",
       "outputs": [
         {
@@ -10587,7 +10587,7 @@
         "Example 4: Access Control": "example-4-access-control",
         "example-4-access-control": "example-4-access-control"
       },
-      "last_seen_record_id": "recvlW4G6REY5x",
+      "last_seen_record_id": "toc07f5e56a4fd7caa9c49283ca",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-examples.json",
       "outputs": [
         {
@@ -10623,7 +10623,7 @@
         "Next Steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlW4E2IKVAH",
+      "last_seen_record_id": "toc19b3a2a60bee796b809f2851",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-setup.json",
       "outputs": [
         {
@@ -10657,7 +10657,7 @@
         "Next Steps": "next-steps",
         "next-steps": "next-steps"
       },
-      "last_seen_record_id": "recvlW4ree1sUf",
+      "last_seen_record_id": "tocd95229707e4b47d1d2145947",
       "record": "generated/en/manifests/cloud-pages/guides/zilliz-skill.json",
       "outputs": [
         {
@@ -10709,7 +10709,7 @@
         "BYOC projects": "byoc-projects",
         "byoc-projects": "byoc-projects"
       },
-      "last_seen_record_id": "recvm21VNxG0wN",
+      "last_seen_record_id": "toc4d5b1a136d898be7e96a8f0b",
       "record": "generated/en/manifests/cloud-pages/guides/terraform-provider.json",
       "outputs": [
         {

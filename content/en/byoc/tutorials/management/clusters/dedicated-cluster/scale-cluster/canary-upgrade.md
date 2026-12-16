@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-canary-upgrade
 sidebar_label: "Canary Upgrade"
-sidebar_position: 6
+sidebar_position: 115
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/canary-upgrade/source.md"
 
 ---

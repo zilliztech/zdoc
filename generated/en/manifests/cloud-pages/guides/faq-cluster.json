@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-cluster",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "276c08292ed001ee8bb548539af0ad508edeaaac80f1886b5e25e47d3d8fb648",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "e56f74aca2d7184a4cbe15efd22f918d9ddd1f22a6f232ef1702413a46faa085",
+      "sha256": "d74695f443eb362cc6268b09e16666ced186a4afc2a3b1ed1390791a076a8a86",
       "channels": {
         "current_sha256": "9222b2ad30954f2ef9e0880052e9ddd971227ebb51b3a531d147183fede255fb",
         "next_sha256": "9222b2ad30954f2ef9e0880052e9ddd971227ebb51b3a531d147183fede255fb"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "ee053df92ce1350b0e09fd280a01e6b4ca8592968074f4c2e7f251c144fae1d2",
+      "sha256": "f2ca5634b057caf9cd48d57d758eaa3d92c197057d620be14cb126d1a2982677",
       "channels": {
         "current_sha256": "6300ea9a56e3d76b1cb94cfd32ac363a86532dc77ba3f895e2f86a37c1fd4c3e",
         "next_sha256": "6300ea9a56e3d76b1cb94cfd32ac363a86532dc77ba3f895e2f86a37c1fd4c3e"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "faq-integrations",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "49a2a5529e443a8a42a472d16a7a9477a8020398f5ae68f6e73f3fe45dce2f55",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-integrations.md",
-      "sha256": "bfbca764f8eec237dc7564d260df0644b68e563c0414ed8504b671ca2386f0ce",
+      "sha256": "ecb22f3817080f90b322d3c9a9f822f3f471ca3de69cc38938be685500a2e467",
       "channels": {
         "current_sha256": "294546de9382957b19d5bda448dffe45a82a2a8a799f691e553af7eb365ca707",
         "next_sha256": "294546de9382957b19d5bda448dffe45a82a2a8a799f691e553af7eb365ca707"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-integrations.md",
-      "sha256": "043bd36943a8c68cb402245035cfd4968944b39a6d01772fbdd4e3da9f678b32",
+      "sha256": "683c7eeafa278679f65f7aeb2b60d56da85df1d583c17070c7824a2f68fd6109",
       "channels": {
         "current_sha256": "dcaf21b7d144c44bfbb28d649b6612926e7b445a01bdd1fde8b206616e1ddb15",
         "next_sha256": "dcaf21b7d144c44bfbb28d649b6612926e7b445a01bdd1fde8b206616e1ddb15"

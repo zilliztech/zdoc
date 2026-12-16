@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "openid-connect",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3b27cd2382b863e740de503912bb75de3ae65b9e72858bb0007203772456f933",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/openid-connect.md",
-      "sha256": "bb72db20fff4dc8e5d39be2ed482537c2c9dfa5fb0244739197e98b2cce89628",
+      "sha256": "7cb999c31ef94a8091355f801f941ea4791b8a188d95f0855811219f2b1d52a6",
       "channels": {
         "current_sha256": "488e09f965c1efa310f08db5bbb32d775ea257cbb417732212a988aec54e09d1",
         "next_sha256": "488e09f965c1efa310f08db5bbb32d775ea257cbb417732212a988aec54e09d1"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/openid-connect.md",
-      "sha256": "a7fd386e4c2f022793b9a0bbbe11a4e226681c9f814dacb4207d6aa276a093c7",
+      "sha256": "f52baded83399668eb389d2ca5b4eb5a73d7eacd3306b4bfac6302b0e9a9d989",
       "channels": {
         "current_sha256": "6056f3eada507f24ef117bfc04af9fdfc3bd0164340a15527332c37449184d70",
         "next_sha256": "6056f3eada507f24ef117bfc04af9fdfc3bd0164340a15527332c37449184d70"

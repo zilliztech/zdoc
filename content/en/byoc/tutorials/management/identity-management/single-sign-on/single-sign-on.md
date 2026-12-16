@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on
 sidebar_label: "Single Sign-on (SSO)"
-sidebar_position: 4
+sidebar_position: 89
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on/source.md"
 
 ---

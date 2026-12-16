@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-openid-connect
 sidebar_label: "Okta (OIDC)"
-sidebar_position: 1
+sidebar_position: 19
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/openid-connect/source.md"
 
 ---

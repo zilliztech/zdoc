@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "deploy-byoc-aws",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "2dd6fe2b4b1b0c80aff1f369acacb3fb8827462e5becf2ce64cc5b74d971db99",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws.md",
-      "sha256": "2d9baa38bac265849254a38e2c1cbff26e50d18057a11d874ad37a74a1f81236",
+      "sha256": "21520844f2088bf9aec12fce0b12306b7b8c00427929ce88468fbb47b93571c3",
       "channels": {
         "current_sha256": "4e0bf445e32bd048764dafca693f3db4259868908aa6b452297a8495a94e94df",
         "next_sha256": "4e0bf445e32bd048764dafca693f3db4259868908aa6b452297a8495a94e94df"

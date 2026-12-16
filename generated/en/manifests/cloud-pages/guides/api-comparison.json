@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "api-comparison",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "ce094acf75eb271d4d20faae1eaf49cc9544510ea5b4b0c71d1788d456014b8e",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/limits/api-comparison.md",
-      "sha256": "f889d11e9cafcfefa08b3b0e5b24d34946fa2225c018a66e76bc653cdc11f047",
+      "sha256": "5602017371d337ecfb0394d0828b875e327fff6e02aef1e9677735eb2420b044",
       "channels": {
         "current_sha256": "8ccfec9c46ad679027a3f9764522380e6123af6dc042378d33318342a3761601",
         "next_sha256": "8ccfec9c46ad679027a3f9764522380e6123af6dc042378d33318342a3761601"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/limits/api-comparison.md",
-      "sha256": "f67da1687b08a02a3015bc69ddc8b7bf6d972a37e9cdb22d19fdee686884cd37",
+      "sha256": "05cbeddcdffb7080ae8b463af728bdfc5371ffb65c1da61067de5966e65c684a",
       "channels": {
         "current_sha256": "3eb950f5c98d0ccb91dd52b3ff9c5bf21b6a20ac3e78c97b3f3f813a2f2ef567",
         "next_sha256": "3eb950f5c98d0ccb91dd52b3ff9c5bf21b6a20ac3e78c97b3f3f813a2f2ef567"

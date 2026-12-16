@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-notification-channels
 sidebar_label: "Manage Notification Channels"
-sidebar_position: 5
+sidebar_position: 106
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-notification-channels/source.md"
 
 ---

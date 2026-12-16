@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "data-security",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3324085a91000b357c320951a71056031568711823c6d655c2d28f8a4be7eb1f",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/architecture/data-security.md",
-      "sha256": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",
+      "sha256": "4e4970e4fb725bafa2ecdf850010cd07f0737f1aab0809970009951e67c4e946",
       "channels": {
         "current_sha256": "4a4508dfb096efaefea72b162eb3838ee16bc7169188c3f8d1e133f646f29d9b",
         "next_sha256": "4a4508dfb096efaefea72b162eb3838ee16bc7169188c3f8d1e133f646f29d9b"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/architecture/data-security.md",
-      "sha256": "de639d7647e754340a4d90a50d8d8f6077f3ea17fe75a4c6c046d2743d680112",
+      "sha256": "9aa5b2c956031658cf4cc0a1fdedbe0d61018ea6767432523f3cbe191e71a744",
       "channels": {
         "current_sha256": "f1eba898df195d0d1c007f452abf1361d284d06aac141a8a6e73de648bbcb1b5",
         "next_sha256": "f1eba898df195d0d1c007f452abf1361d284d06aac141a8a6e73de648bbcb1b5"

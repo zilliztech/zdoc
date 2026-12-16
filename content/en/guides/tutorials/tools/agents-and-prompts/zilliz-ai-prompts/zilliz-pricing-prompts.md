@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-pricing-prompts
 sidebar_label: "Pricing"
-sidebar_position: 3
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-pricing-prompts/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-connect-to-global-cluster
 sidebar_label: "Connect to Global Cluster"
-sidebar_position: 3
+sidebar_position: 81
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-global-cluster/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-agents-and-prompts
 sidebar_label: "Agents & Prompts"
-sidebar_position: 1
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agents-and-prompts/source.md"
 
 ---

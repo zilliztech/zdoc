@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "setup-a-private-link-aws",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "d235e9b8d476e5b7e34f7e47722b7fcda56f909788dbdb6cd09b6f9cf680bc59",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "sha256": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28",
+      "sha256": "b272704cd3b515e72f71e24a12ec688d0499763b04e5895e60e27d5c302cc697",
       "channels": {
         "current_sha256": "fd9eb7440ca87a104e742153e2e21ee2e6bf258a4bbca5d116767aa7a3903d8d",
         "next_sha256": "fd9eb7440ca87a104e742153e2e21ee2e6bf258a4bbca5d116767aa7a3903d8d"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "single-sign-on-with-ping-one",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "820caa8371264a71bb657c28bc3e175a23980f2b9dc6c7835fd88c2287b11f04",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
-      "sha256": "04fb55e34bf49b645e0c8e92caca85990c4a2a2bec9d90e5b10dbce0b14d9b74",
+      "sha256": "f9630893d60d728c3ee3d7d6c8c6a2bc0b2b212e5719005b54a21da9dd42d448",
       "channels": {
         "current_sha256": "c7675a64f134e07bd99398c37094ca531742e6eaf9e48cd5a4252c6503399213",
         "next_sha256": "c7675a64f134e07bd99398c37094ca531742e6eaf9e48cd5a4252c6503399213"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one.md",
-      "sha256": "6784ae44b59a96ebe9542bf30a2a73ef45411b4772e3dc32a22567a8596d45aa",
+      "sha256": "34f4441d8587f538761162990e6cd9dc9d8e774eeeefe1c15c88a3961623ea65",
       "channels": {
         "current_sha256": "c1676685f7ef8b5d6c4ec0c268fad38284e616a7643528a7510c6a9f329980a1",
         "next_sha256": "c1676685f7ef8b5d6c4ec0c268fad38284e616a7643528a7510c6a9f329980a1"

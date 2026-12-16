@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "via-endpoint",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "2180577250757170be431285151484f913093a32c7e4db770145878b9bace490",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-      "sha256": "67919931fd14c5d3f42547241fbf3a8ef6a1da03c255ecb70477c7f29e627422",
+      "sha256": "8712e831c956c0830e4380993f2cbffb16edbc142b4c319a3c89fc6c67281bb0",
       "channels": {
         "current_sha256": "c7b2ab82fae70e1e42dcac5d3759d6f2f46bc5d8ea775d3f8fed09773b872a7a",
         "next_sha256": "c7b2ab82fae70e1e42dcac5d3759d6f2f46bc5d8ea775d3f8fed09773b872a7a"

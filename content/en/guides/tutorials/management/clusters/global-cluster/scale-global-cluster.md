@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-scale-global-cluster
 sidebar_label: "Scale Global Cluster"
-sidebar_position: 5
+sidebar_position: 101
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scale-global-cluster/source.md"
 
 ---

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "configure-vpc",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3cd0911852a988de64955903e9c8735785a3bb0e8ac42cb38ce9b028af9f4c84",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/configure-vpc.md",
-      "sha256": "59f4c8e4e86920b7ffc8488a6ca95f0e858fedba60fe36a516b2bd8637398cb6",
+      "sha256": "0c917502383c4e49e4872ccaf25240ea31abba114059a3bc514fe43cf7ac88bb",
       "channels": {
         "current_sha256": "8ce9c3b6fc58e20a658ab1a3530d7198c28d9996412a5145458234f37882fa3e",
         "next_sha256": "8ce9c3b6fc58e20a658ab1a3530d7198c28d9996412a5145458234f37882fa3e"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "required-permissions-gcp",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "b4827d0a44ba53b9a8f11374831646c7fffa53e90fc760cfd937be9c382e8bd8",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp.md",
-      "sha256": "a0dde4d9ce69ff60cfeeb6fcd9332df53d7c609936dbfa2a30d97f685729aaca",
+      "sha256": "9bac79f653849c1c1d3ed6ae3d1041452d490685a9773dbb5dd2a8b037166403",
       "channels": {
         "current_sha256": "18b95ea0d00bc8cffbee458a9ba23e9f8d456ee69ee2ec8119c3667e020f5f33",
         "next_sha256": "18b95ea0d00bc8cffbee458a9ba23e9f8d456ee69ee2ec8119c3667e020f5f33"

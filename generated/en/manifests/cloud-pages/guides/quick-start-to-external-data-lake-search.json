@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "quick-start-to-external-data-lake-search",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "1f4af1f333ddfc294af2c3bc43d1411c83c8187f2016849107d79c8f32a2e5e4",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "sha256": "88503b066582e0d95ccd1f4d36854a91cd4d173989899527aadb97d308828595",
+      "sha256": "cd32807d282962b7475e0bfd55ff7e8065589bc42c5cfc3db7fce970c9ba6437",
       "channels": {
         "current_sha256": "40513fb72d2b549a539e1001e74984c0a4fc4245de9d9d0755cf748d9931f292",
         "next_sha256": "40513fb72d2b549a539e1001e74984c0a4fc4245de9d9d0755cf748d9931f292"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "sha256": "24d7559030ffd0fe6696cec04a39311d4a05efd7f0da2bd333b10dacedeff5fe",
+      "sha256": "2ba68b6bf01b6ab71cabe5b430621e5deaa1166890bbdbf2d0bc3d7365871973",
       "channels": {
         "current_sha256": "90537079b964a40360aecae28a6857df244736a297b3bb41564364d2291d8240",
         "next_sha256": "90537079b964a40360aecae28a6857df244736a297b3bb41564364d2291d8240"

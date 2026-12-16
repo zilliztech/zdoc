@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "deploy-byoc-i-azure",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3c7a5b560bce994ec96a3edfe53518ba2a68ae32e19aac361559c6ec7b4c934a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md",
-      "sha256": "b3c86b9b9f21c83107992c15bd210cd665bee3bbfdca926f674ff26864a9490a",
+      "sha256": "3d5b501f5a5b5afe29fa15b999f7dfa0c4964a37382634d12cc3112a8171faef",
       "channels": {
         "current_sha256": "154ee8c6a5d86991a2e22476dc49a7f7ef1e20eb4a8330bf1030840518366642",
         "next_sha256": "154ee8c6a5d86991a2e22476dc49a7f7ef1e20eb4a8330bf1030840518366642"

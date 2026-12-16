@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-cluster-connection-prompts
 sidebar_label: "Cluster Connection"
-sidebar_position: 4
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-cluster-connection-prompts/source.md"
 
 ---

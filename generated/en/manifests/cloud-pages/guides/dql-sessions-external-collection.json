@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "dql-sessions-external-collection",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "cf242e8c9752154bfd53900451fbfd956b5fb241f6e7c3ff54288a0de729f572",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "sha256": "4c6648558425caf04720fd5866f95fa39ca241fc047b9be04f9fbcb9e5eb12af",
+      "sha256": "b9eac02d9c90b6494d3ee77109de755336e33d6d24f89647fc1c3a7df19e2593",
       "channels": {
         "current_sha256": "f0ae33dd6b917d427b8d332dd7afba4bd0cb83e1bb45b40e3251199bcf2ad0f5",
         "next_sha256": "f0ae33dd6b917d427b8d332dd7afba4bd0cb83e1bb45b40e3251199bcf2ad0f5"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "sha256": "8f0f7a4fadb24f2ae28a57c18602b12a9bb4b9917b41a1600013e6b5fbcd8712",
+      "sha256": "72e91a823b59561eb44cbe35291fde9b429b091d2ac293533d16ccec9a9d7abd",
       "channels": {
         "current_sha256": "7892ea1d823c86006045a8d3e9c1cc40b3ac31b595767081193f1137c3779bc6",
         "next_sha256": "7892ea1d823c86006045a8d3e9c1cc40b3ac31b595767081193f1137c3779bc6"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-milvus",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "b2c4d65ace17bd4f0ec3440e0f2efe4a00bf8ee042218b5ec1313681cebbca1a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
-      "sha256": "39539a48bc3de9e02106f815e3eed28d893f17dd7a7401d34f49f67ff43b0cbd",
+      "sha256": "336ffec584f41e9a8e84d2a06e2b4f1c8290ff605a416a8a135a0bfb78f2ddc1",
       "channels": {
         "current_sha256": "04e42917a90288edc8d34b71ceef9df2baceb3c05951378472be364bbfbeb8ed",
         "next_sha256": "04e42917a90288edc8d34b71ceef9df2baceb3c05951378472be364bbfbeb8ed"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
-      "sha256": "ada34a2b5be29297a08d7f2a8328936d88040a48b31132beec77c469ec6a5a6e",
+      "sha256": "f3c43d0c898af77deb48652aa365abe2619ebcd62656d47c4618fd2797c1eb8c",
       "channels": {
         "current_sha256": "85bfd944a540fd5ca4a2ded8bdc85836a78dd3f67656b877b7efc05e65f1c174",
         "next_sha256": "85bfd944a540fd5ca4a2ded8bdc85836a78dd3f67656b877b7efc05e65f1c174"

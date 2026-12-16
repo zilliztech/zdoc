@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "create-cross-account-sa",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "06d5457c6516d4d19320f0d14ad27f51695873d5922c411977124b567486c782",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa.md",
-      "sha256": "571294c9b686db360c27f5f64fe72d793adacf1570d0ca0449d79ee607888596",
+      "sha256": "ee43c62fd2d37afeff33de403cb80d5a2a31b7314759df3eb649bc5674631cdc",
       "channels": {
         "current_sha256": "c22ad597465ca5b6582f82a394866e9df17cdd55d27cc00c960ee9896cbca84b",
         "next_sha256": "c22ad597465ca5b6582f82a394866e9df17cdd55d27cc00c960ee9896cbca84b"

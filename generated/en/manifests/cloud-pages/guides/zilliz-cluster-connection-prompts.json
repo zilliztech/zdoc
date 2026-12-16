@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-cluster-connection-prompts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e8794656f89309f286f665015a993476db37bca59172f24678ca227eb18685ff",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
-      "sha256": "a7a5e6160222c6177fa0ff6a8fe58e41c681abd835dd4fbfd3776833e7a4219b",
+      "sha256": "f297d29004bb8d9b1c0e646439dddbc8b5a3a6dd3f48f945e9cf1bbc96824ffe",
       "channels": {
         "current_sha256": "8d4a0714b34d35fe206211763bff1d42a536a21ae5f5d4890a15b1b698373278",
         "next_sha256": "8d4a0714b34d35fe206211763bff1d42a536a21ae5f5d4890a15b1b698373278"

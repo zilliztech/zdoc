@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-gemini-extension",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "9244eabd290a8fa3373823c9a9374dbd6876483c0815e3cc112b3443070ef769",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
-      "sha256": "3da663b6665a4c52e4d5cdd4595b31af7217cb9747df6ad6ae97166d619a8b6b",
+      "sha256": "2849d4a72fd20428727eb4b3d449e4a5ee655718c5e33d30b293346f24a6bb15",
       "channels": {
         "current_sha256": "04ee23f9c5fb77721127ebf53f09b0c809c9a182b89b942aec86f24e3b096efb",
         "next_sha256": "04ee23f9c5fb77721127ebf53f09b0c809c9a182b89b942aec86f24e3b096efb"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
-      "sha256": "e4cbffbd95f0d53b05b34b7674527a11dc77fd65d3c06e52abb3a3142b922fff",
+      "sha256": "873d83dc8dd2df6544afeddedb9192dc4bf4bb0c16ffce86d7bd7b5cc5942143",
       "channels": {
         "current_sha256": "56a543c864e1f2635beeb6729d18274cfb91c067153eb385277164a83b2e1c35",
         "next_sha256": "56a543c864e1f2635beeb6729d18274cfb91c067153eb385277164a83b2e1c35"

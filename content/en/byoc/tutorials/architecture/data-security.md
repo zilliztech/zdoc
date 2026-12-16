@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-data-security
 sidebar_label: "Data Security"
-sidebar_position: 2
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-security/source.md"
 
 ---

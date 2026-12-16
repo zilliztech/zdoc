@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-plugin-examples
 sidebar_label: "More Examples"
-sidebar_position: 3
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-examples/source.md"
 
 ---

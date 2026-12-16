@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-resource-planning-prompts
 sidebar_label: "Resource Planning"
-sidebar_position: 2
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-resource-planning-prompts/source.md"
 
 ---

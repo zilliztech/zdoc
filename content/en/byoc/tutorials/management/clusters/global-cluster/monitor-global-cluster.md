@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-monitor-global-cluster
 sidebar_label: "Monitor Global Cluster"
-sidebar_position: 6
+sidebar_position: 111
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-global-cluster/source.md"
 
 ---

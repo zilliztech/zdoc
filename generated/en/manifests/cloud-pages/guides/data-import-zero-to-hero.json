@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "data-import-zero-to-hero",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "4b2fa326a9a9301e321c0314488f889eecc5949ddcf60ca0ec631a390e0168a1",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "sha256": "a62a34419997fb44aebbd331b1522f690c422ec04029efcd9266afe265491db6",
+      "sha256": "686059ebaa9aa38c06092d5cc3ca1ebd192d6e152b56afe26de418c08a03e2da",
       "channels": {
         "current_sha256": "ac32ea1187097d54987bdb7e392d2c762880dae26162d99f0a4f36749961a0fa",
         "next_sha256": "ac32ea1187097d54987bdb7e392d2c762880dae26162d99f0a4f36749961a0fa"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "sha256": "f217732ab23328dcecd7107f45cecabc71189e883ade8948b5367e6e567cb785",
+      "sha256": "e7d897f2440f29c1dee0a4927935508f5b38cc19e74b0a7cee7910b904b566d3",
       "channels": {
         "current_sha256": "4c0bebaaccdc2030c59971131f8788c738a990fd3fb98e4104410068df70f319",
         "next_sha256": "4c0bebaaccdc2030c59971131f8788c738a990fd3fb98e4104410068df70f319"

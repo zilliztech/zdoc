@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-external-collection-limits
 sidebar_label: "External Collection Limits"
-sidebar_position: 3
+sidebar_position: 80
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-collection-limits/source.md"
 
 ---

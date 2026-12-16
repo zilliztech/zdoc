@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "dedicated-cluster-cost",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "d23b0aa13e08a3195197f4aba2ee578c01dc9fc44c0bc08b11d9f0b4f899ae37",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
-      "sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82",
+      "sha256": "e26048c009766c3cdd42007e72895554e8427c4847e2d0dd7ba93fc788ca1684",
       "channels": {
         "current_sha256": "0ab3080673fddf3f17fcbbac5c0d5ba75f05d81c95a3e6d7ec7dfdaef7022536",
         "next_sha256": "0ab3080673fddf3f17fcbbac5c0d5ba75f05d81c95a3e6d7ec7dfdaef7022536"

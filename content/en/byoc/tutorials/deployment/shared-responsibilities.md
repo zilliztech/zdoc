@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-shared-responsibilities
 sidebar_label: "Shared Responsibilities"
-sidebar_position: 9
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/shared-responsibilities/source.md"
 
 ---

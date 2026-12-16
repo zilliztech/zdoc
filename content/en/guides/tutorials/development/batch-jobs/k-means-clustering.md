@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-k-means-clustering
 sidebar_label: "K-Means Clustering"
-sidebar_position: 3
+sidebar_position: 78
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/k-means-clustering/source.md"
 
 ---

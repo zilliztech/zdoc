@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-configure-scim-provisioning-with-okta
 sidebar_label: "Configure SCIM Provisioning with Okta"
-sidebar_position: 2
+sidebar_position: 50
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-scim-provisioning-with-okta/source.md"
 
 ---

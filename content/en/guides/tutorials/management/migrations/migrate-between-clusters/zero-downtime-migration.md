@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zero-downtime-migration
 sidebar_label: "Zero Downtime Migration"
-sidebar_position: 2
+sidebar_position: 66
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zero-downtime-migration/source.md"
 
 ---

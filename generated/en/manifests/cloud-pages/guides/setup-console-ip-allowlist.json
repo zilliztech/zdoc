@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "setup-console-ip-allowlist",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "83347be90a125b0249f0a42ea8855480857e194e767b15fadb4a9400c32e0f6a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "6dbbd4750e51342d87d780d15728b9e74671d01f46c2b3e914e43072a127f8f0",
+      "sha256": "22dcda3290ddcf772353e1cc6cdef42f19d80eb39bb0ba10ee9cbacfd0ce2825",
       "channels": {
         "current_sha256": "5e8d0a11b5edc750928de6687c5fae6d30414851405990af310065368354df72",
         "next_sha256": "5e8d0a11b5edc750928de6687c5fae6d30414851405990af310065368354df72"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "93421a004741f2f2ae7c69d2d42ee2dc2b432aa7a8e202c00f95df5fed640db1",
+      "sha256": "779a9ef56df26f063d5f8363dcc03c802b4a89c1b1247868307f8ac0956ada50",
       "channels": {
         "current_sha256": "f52c71fd535dd35dca33dff1ee33128259190d68c6112b47bfa3f592e9c02fb9",
         "next_sha256": "f52c71fd535dd35dca33dff1ee33128259190d68c6112b47bfa3f592e9c02fb9"

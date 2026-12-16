@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "azure-kms",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "3e5a44da23a2b7392f244ed345e3b0c8e2c3370d9b5fbe8a767ffc2585596e78",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/azure-kms.md",
-      "sha256": "494de71766ceb5ad39290ca341e3da6e6be1d87b60235194db9edb29dae990de",
+      "sha256": "581236b31614eff96d2bd581c7aa6be06792fc88862e402f7cd35114c112de49",
       "channels": {
         "current_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789",
         "next_sha256": "9759cd655ca0ab1f152b293390732f26f877e6af024347ad089ad5dc46245390"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/azure-kms.md",
-      "sha256": "6365b4eee0a8292ffa5d5f54cc2e77b540448c92c7b8f730e96dc3987a36c753",
+      "sha256": "ada7f0f046adc959912978817c6d7dc67bc6a25a3c43451ff474be9d0feac5e5",
       "channels": {
         "current_sha256": "f1508ce24e83c8506edb02cc3f576c54e78f32465c848772495bc01d6f858df7",
         "next_sha256": "f9c599c496fe41fd03b97ac6cce67037f5cf4119f09842c7ebdc53d627be5229"

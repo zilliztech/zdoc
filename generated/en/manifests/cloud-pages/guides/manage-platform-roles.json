@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-platform-roles",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "e424ab884ed1ea7b1aada09b1d14775f969b06227f36473755bdabe9161125a1",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "309cd193afd50ae79d07000cc0930d5c919c93f53207f121b7462def733b4153",
+      "sha256": "a387ccb4e7f401034537df6e6002539c79ab695c9d794840653994dd75346f53",
       "channels": {
         "current_sha256": "c77fbb411acdb42d353d343767c44e8341cc4f1bfda5618c70ec247fcafb783d",
         "next_sha256": "c77fbb411acdb42d353d343767c44e8341cc4f1bfda5618c70ec247fcafb783d"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1",
+      "sha256": "0dd086ce8075efe0e94711461429090edf6edcaf03c55842dd8330ac7452178c",
       "channels": {
         "current_sha256": "979362f342313b712efe24a3d3a78dd0bac1914f08938f4b9cef83965fdfc0e1",
         "next_sha256": "979362f342313b712efe24a3d3a78dd0bac1914f08938f4b9cef83965fdfc0e1"

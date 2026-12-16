@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "license-usage",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "ab950bfdd65a4274595d49b071307b5dddbed331afe685e40f260fbcb20dd333",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/deployment/license-usage.md",
-      "sha256": "599dc901f21eaa356e5880e71ed2ce2e193f32e550686d909b3ab6c61e035cfd",
+      "sha256": "0db8c8d2cb07d58d09cf94f7d274cebf810b95bea4b6bb9f0324466d3ce201be",
       "channels": {
         "current_sha256": "7a0d4e814a116897ee9ab5fd0de883eba2b93680593cbeccc82bf9e4a2e1b39d",
         "next_sha256": "7a0d4e814a116897ee9ab5fd0de883eba2b93680593cbeccc82bf9e4a2e1b39d"

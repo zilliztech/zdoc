@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-plan-cluster-scaling
 sidebar_label: "Plan Cluster Scaling"
-sidebar_position: 1
+sidebar_position: 25
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---

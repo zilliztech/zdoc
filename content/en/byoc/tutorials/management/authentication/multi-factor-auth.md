@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-multi-factor-auth
 sidebar_label: "MFA"
-sidebar_position: 4
+sidebar_position: 97
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-factor-auth/source.md"
 
 ---

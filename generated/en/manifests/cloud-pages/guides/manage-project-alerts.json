@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-project-alerts",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "a848a9eafdd56c1102b6f4a3df9d4b11944f84a1f4e3ebc66925a610273e8631",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "sha256": "db362c4c4075735a6156084a98461b68f7d8574bbcd0ed8849b08019e5d39eb4",
+      "sha256": "33eea7a9045599a0f8c3b641922c350e7f908d8fff27faf3007812cf4cda79cb",
       "channels": {
         "current_sha256": "3bb4dbe01b850710e8852d6b408a223e80582458e3da0d2d775e11814ef10c8d",
         "next_sha256": "3bb4dbe01b850710e8852d6b408a223e80582458e3da0d2d775e11814ef10c8d"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "sha256": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169",
+      "sha256": "21bbe035fe259a38bdf4e8db4dd8b3006a0bb5b7a82a2c886a778d78f891e4bd",
       "channels": {
         "current_sha256": "a8498bc2d5af1601c687f0281a794ad493ae059a5e5dec556c6485d6f5237b25",
         "next_sha256": "a8498bc2d5af1601c687f0281a794ad493ae059a5e5dec556c6485d6f5237b25"

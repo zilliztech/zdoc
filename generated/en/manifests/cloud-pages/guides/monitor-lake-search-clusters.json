@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "monitor-lake-search-clusters",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "27b450833503b64c659f501887d4f81bdc3e1c7bf424d33fa6db86804685d3fa",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "sha256": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",
+      "sha256": "f54048a9d33ed018fff932e5a829fd43d59a6bac2a86b794f0e31d25d9ac3492",
       "channels": {
         "current_sha256": "30ad76bfaa0aefdeac3f133bdc28d7b971b3d4c4d117961babe4ffc6afd836f4",
         "next_sha256": "30ad76bfaa0aefdeac3f133bdc28d7b971b3d4c4d117961babe4ffc6afd836f4"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "sha256": "e20ecdf8216899a1e29eb6c50b07fa63f8ad23bb4e5703f5e4c65d08a74bd147",
+      "sha256": "3f959958dc8f2dcdddb45e2482a18b795ca89070d756a2f55e520f857a6d59c7",
       "channels": {
         "current_sha256": "98575de37f41ecc1ebcd093497da14c7b7ef0f1b647d3d916a185fe48fad6709",
         "next_sha256": "98575de37f41ecc1ebcd093497da14c7b7ef0f1b647d3d916a185fe48fad6709"

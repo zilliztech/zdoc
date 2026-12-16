@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-from-qdrant
 sidebar_label: "Qdrant"
-sidebar_position: 3
+sidebar_position: 75
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-from-qdrant/source.md"
 
 ---

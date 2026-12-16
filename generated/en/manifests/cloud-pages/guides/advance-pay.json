@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "advance-pay",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "1ac6f0dd2083a35e89b4cd54b10a64d6d0eb9681fcc6cb39c7c849ddf40518fd",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "sha256": "5a5afd3b52cffeba3a03cfb119adcac1b03fc8e091800e7a3913cebbce99c3d1",
+      "sha256": "2b1712c32ab036f13a069e1e10fa75e99d3b3e7be9ddbf2de0a502f2dfeb4d62",
       "channels": {
         "current_sha256": "97a1abaee4a56214e04f3ef84a8cd74065f601cac14b878c9d77d754a2e5f43b",
         "next_sha256": "97a1abaee4a56214e04f3ef84a8cd74065f601cac14b878c9d77d754a2e5f43b"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "sha256": "d92be2efc48f262a515e4b41c17549568b094f8ad35d533fa88603fe30f3d0d3",
+      "sha256": "dd418f16ce37b0b988f822a1e6bb3ca047012171844ec1af65e99b5762c63a4d",
       "channels": {
         "current_sha256": "649f29a66d992fb41fea762b74fc4ded8896e171b66e6908b6fc25b9a58df89a",
         "next_sha256": "649f29a66d992fb41fea762b74fc4ded8896e171b66e6908b6fc25b9a58df89a"

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-account
 sidebar_label: "FAQ: Account"
-sidebar_position: 10
+sidebar_position: 19
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-account/source.md"
 
 ---

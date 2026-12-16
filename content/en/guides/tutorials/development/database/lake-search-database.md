@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-lake-search-database
 sidebar_label: "Databases in Lake-Search"
-sidebar_position: 3
+sidebar_position: 82
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-database/source.md"
 
 ---

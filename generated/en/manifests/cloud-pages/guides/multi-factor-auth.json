@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "multi-factor-auth",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "5bcfe2fdc201a4c826c8dab555c86689249cf7a05c86767c2d8dfcac6040ad0a",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "84d99427bc8706504e9d119f15899e0b13d32b02750f64abd6706abfdbb11593",
+      "sha256": "332aa4e2dfc44185d9028bbdb2d3523040c7591544bfa72177f283ccc95eb49b",
       "channels": {
         "current_sha256": "3b1a627c45316bf493bdb6232ae1524cefd08b0ce250f5dbdef5f47b8c628c8b",
         "next_sha256": "3b1a627c45316bf493bdb6232ae1524cefd08b0ce250f5dbdef5f47b8c628c8b"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "7cbfb491b5d08f994c376cc61a9961bd7505bc9199fd178622189c12684a7632",
+      "sha256": "7221d1ef780419e790ffebd5cc06280ec9b227f25dfcbb8f5dcbb3f8d159dbc1",
       "channels": {
         "current_sha256": "466230a1ad9c36e54856abacdb5f7f036a1f28efebf102bb0d2a275152235385",
         "next_sha256": "466230a1ad9c36e54856abacdb5f7f036a1f28efebf102bb0d2a275152235385"

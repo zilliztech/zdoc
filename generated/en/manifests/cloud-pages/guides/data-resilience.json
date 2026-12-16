@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "data-resilience",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "bc150efb65b2a8fef065adf8997ccfffcbcc92b0eb6c172e17330e5c80776c6b",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/architecture/data-resilience.md",
-      "sha256": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",
+      "sha256": "4105206c011f750239831647df7f4cf53cc4a234e56700061c83d399bc066058",
       "channels": {
         "current_sha256": "e1101c3f806f9cdd5424a41b123e091ee73450e41464ed840f894076987df0ff",
         "next_sha256": "e1101c3f806f9cdd5424a41b123e091ee73450e41464ed840f894076987df0ff"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/architecture/data-resilience.md",
-      "sha256": "281b1baf4a05f86062a3ec35e2208fa80c1b7daac161ae898441fd702095c782",
+      "sha256": "cb4df7ca0c757786f39602df023790f2df0d174eaebfd3d39f9cee0ae166be30",
       "channels": {
         "current_sha256": "e68ac777ea0adb7d9d8d6ae07e7fa557fdd3f6bf862fe2d195dbd9fe6c4fef27",
         "next_sha256": "e68ac777ea0adb7d9d8d6ae07e7fa557fdd3f6bf862fe2d195dbd9fe6c4fef27"

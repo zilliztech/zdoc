@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-offline-migration
 sidebar_label: "Offline Migration"
-sidebar_position: 1
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/offline-migration/source.md"
 
 ---

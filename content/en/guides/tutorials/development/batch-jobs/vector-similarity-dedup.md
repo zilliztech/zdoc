@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-vector-similarity-dedup
 sidebar_label: "Vector Similarity Deduplication"
-sidebar_position: 2
+sidebar_position: 58
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/vector-similarity-dedup/source.md"
 
 ---

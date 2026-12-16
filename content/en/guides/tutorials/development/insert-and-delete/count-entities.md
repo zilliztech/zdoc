@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-count-entities
 sidebar_label: "Count"
-sidebar_position: 3
+sidebar_position: 79
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/count-entities/source.md"
 
 ---

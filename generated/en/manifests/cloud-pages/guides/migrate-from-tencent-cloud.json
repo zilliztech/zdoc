@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "migrate-from-tencent-cloud",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "c0880292662e9aad5c6525f56a2668c73c00559ee35aa3b17d911c2d29c84d20",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
-      "sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d",
+      "sha256": "6fba5ea14f660393d7714a0d079f32715bea61c9fdbb78f0c203dea239b88b80",
       "channels": {
         "current_sha256": "39cf801fc4ce50cddf97e1ba4deee7c4ce7b46e5e2e9ea186521ef9520b89c5c",
         "next_sha256": "39cf801fc4ce50cddf97e1ba4deee7c4ce7b46e5e2e9ea186521ef9520b89c5c"

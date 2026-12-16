@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-notification-channels",
-  "master_sha": "9dc959c291af536e925188faac6e9fb2158198a4",
-  "dev_commit": "22c7b8210030073688553c070fac2428a1ed2fb3",
+  "master_sha": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+  "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
   "channel": null,
   "source_sha256": "f9250655311107cb174bb90b91c482440e03e9a8cfec9fd9afad109c3c3af645",
   "shared_config_sha256": "da9214d57e46c4085895f676a45ee73abbc27f3ab253f69043803609393e6065",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "sha256": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2",
+      "sha256": "03ee60041f3bd74f0ea30e2a9998590e6a1f8e63fcb9a9f126b35dcdb1af8e02",
       "channels": {
         "current_sha256": "7fd7daec3e50244640da612812edd7b41e3f1fee82a69fb959ecde565d71c133",
         "next_sha256": "7fd7daec3e50244640da612812edd7b41e3f1fee82a69fb959ecde565d71c133"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "sha256": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb",
+      "sha256": "0268e2e8f940bef1f5d75588a98c694a2f484d167cf6cf8351d0cd323126427f",
       "channels": {
         "current_sha256": "bdf7c3be99d61fe6cd3fc39dc9d1737d10a8b08aeb28c6c601a9c538c6509e18",
         "next_sha256": "bdf7c3be99d61fe6cd3fc39dc9d1737d10a8b08aeb28c6c601a9c538c6509e18"

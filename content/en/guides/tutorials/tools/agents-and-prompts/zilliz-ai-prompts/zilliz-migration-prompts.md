@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-migration-prompts
 sidebar_label: "Migration"
-sidebar_position: 8
+sidebar_position: 19
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-migration-prompts/source.md"
 
 ---

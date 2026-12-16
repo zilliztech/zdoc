@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-serverless-cluster-cost
 sidebar_label: "Serverless Cluster"
-sidebar_position: 3
+sidebar_position: 68
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/serverless-cluster-cost/source.md"
 
 ---

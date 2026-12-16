@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-integrations
 sidebar_label: "FAQ: Integrations"
-sidebar_position: 13
+sidebar_position: 22
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-integrations/source.md"
 
 ---

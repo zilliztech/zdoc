@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-collection
 sidebar_label: "FAQ: Collection"
-sidebar_position: 3
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-collection/source.md"
 
 ---

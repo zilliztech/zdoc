@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-import-data-via-restful-api
 sidebar_label: "RESTful API"
-sidebar_position: 2
+sidebar_position: 65
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-restful-api/source.md"
 
 ---

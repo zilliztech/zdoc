@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-enforce-sso-in-your-organization
 sidebar_label: "Enforce SSO in Your Organization"
-sidebar_position: 7
+sidebar_position: 124
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enforce-sso-in-your-organization/source.md"
 
 ---

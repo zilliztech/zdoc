@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-remove-aws-byoc-i-project
 sidebar_label: "Remove an AWS BYOC-I Project"
-sidebar_position: 1
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/remove-aws-byoc-i-project/source.md"
 
 ---

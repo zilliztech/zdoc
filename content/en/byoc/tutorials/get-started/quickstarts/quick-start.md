@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-quick-start
 sidebar_label: "Quickstart to Serving Cluster"
-sidebar_position: 2
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start/source.md"
 
 ---
