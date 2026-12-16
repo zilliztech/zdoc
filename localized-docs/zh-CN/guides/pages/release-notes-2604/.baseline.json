@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2604",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2604",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
+    "file_sha256": "61211573ff9a88d2bf00b9765d2e18c69f56ece0a87e01348862b41f3d378b36",
+    "channels": {
+      "current_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833",
+      "next_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "eba1146595bb283d81713f73666e2addd7ec2b02f779847b725f4c788eb58ac8",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:52.789Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0fee5b567ebef4222d3aa6fa154fbf193794e5be436b206e9f0f651093ff6c54",
+      "zh_sha256": "474d1d8291f3d9e2e4acaa68ddf951f60c8386a8976ba52b6d7c96dfd003eea2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "global-cluster",
+      "en_sha256": "cc2f32d8b8374a75efdfe46aee5c86263531031be5d6bbfaf4df705cd81720c1",
+      "zh_sha256": "fd57cb372551adce71f27e1bfd266e9b100767ac821b2018bde4642c83af255e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-level-metrics",
+      "en_sha256": "0d3a511cc8fdd1c9a2eebe619434839d1f57acfd1711f70045e5f1640b88d040",
+      "zh_sha256": "7e07a2a056742c67216a0b52c8267246afb4796b2f9ce8c4b4a4a7169b06621b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance-logs-access-logs",
+      "en_sha256": "f204fd5d186bf8c44b737c8587ec108d997d285c604854a4223fb12cd2bf0f1f",
+      "zh_sha256": "f6e284b075cb9e95d8dc2f05e7556b770c0556e41616ad7bc4b907cbfb73a239",
+      "code_blocks": []
+    },
+    {
+      "anchor": "maintenance-window",
+      "en_sha256": "43896bbe74be143cdbfdefe878efa25c61272633d270d7185476ed2588d79301",
+      "zh_sha256": "761ce3f809b31f2297b216de4569a46003c3dc6ba180fee9ed0806e7e368fcf3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-admin-role",
+      "en_sha256": "b7d36c80772c5e0dc0d00cb4ec7d593d9e0aa9675de6075609520c9eedc5f0d5",
+      "zh_sha256": "fff3c6b0eea770d584156949b21d4f2837fc306e59d841e916bd419b6f6732a6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-byoc-supports-tiered-storage-cluster",
+      "en_sha256": "bae621372a9e1a7055a923a349fd777413deb77193529705e5021330fcf42c43",
+      "zh_sha256": "a6a5fcbe890a3a0a0d4371368253d9002ab7d4aac9d1136b59c738eed8b78e51",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "bd2d672d089b96de87fe00178853ff1b9cea13a5f7aafeaee7dac8f1894742ff",
+      "zh_sha256": "009418f20fbf42d778425843c4d050dc31ade3a85b304b33949dbb9c7184c275",
+      "code_blocks": []
+    }
+  ]
+}

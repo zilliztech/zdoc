@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-270",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-270",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-270.json",
+    "file_sha256": "d94eaf2a3c8eb1f765108fa86fd1d179b197cfc4fbf1c11d9cb4ed18bbed8525",
+    "channels": {
+      "current_sha256": "2e12871218e84b33a0492399f6bce46381cc6726db36b3876a0727a7d7a9229b",
+      "next_sha256": "2e12871218e84b33a0492399f6bce46381cc6726db36b3876a0727a7d7a9229b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "96ec73ebcf39d2e9856754847ed8fc2e6b96b8b4506aa197d34b78e377e04bce",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:26.051Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "bea1b802cd0b6ddaf7cc190bdd9b452ecf668cf16f4d08933530dd4717ce1788",
+      "zh_sha256": "f013b352f47085e61150fa8c81542b6c0f34c85cadaba312d53b5da2bd30de63",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "b37100eb1dc001307cae3824cc7ed752106f89c664e726c94c9e42d03d99c9c4",
+      "zh_sha256": "8ec86ac136229812e0cddf78ed27d4d68a8aee6ec47d1ac74504e4a40550d5bb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "connectors",
+      "en_sha256": "87851ffce8074143ebf6d289122c01dcfff23417852840418c7ae6593bdcd2b3",
+      "zh_sha256": "98edc7ed03763c60d9f584b126c22915e3b3d0585f8182922e21f3ef261dd54c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rerankers",
+      "en_sha256": "540b90002ec919ba1982d372954927826b6e170c21fcd689296b3fc799aaf55a",
+      "zh_sha256": "2732ac8037a8c0470bb6978b4405b4ae137cb9eaa9ee351a525b29ae8c7a04e7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "query-metrics-api",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "106483659738a446e42cec6c3729f4fd5fe4900e8fa8c95dd552bfa6aec6b2e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cross-cloud-data-import-and-migration",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "782cd5b8a1135e4541f0d29ab2b01adf2962d0b33658065baaab8fe2264b9603",
+      "code_blocks": []
+    },
+    {
+      "anchor": "end-of-service-announcement-cost-optimized-cu",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "036ff6a912b2bad6d31760686d098f89b53b31eb83a28ee5afbe4b15396402e8",
+      "code_blocks": []
+    }
+  ]
+}

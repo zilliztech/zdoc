@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2605",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2605",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
+    "file_sha256": "4a1b919097cc8d278b4e4162eef9ef8dd12a5aacb14381643fcc51e4e3d14945",
+    "channels": {
+      "current_sha256": "1476dc80b8150b7aecd986dd7aeb39e782ebf65dbe3cbed8b37cd230f468199f",
+      "next_sha256": "1476dc80b8150b7aecd986dd7aeb39e782ebf65dbe3cbed8b37cd230f468199f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "081784b3cd900b4dd8671e7e7dda0e5b78e625541a1843bf85155e75270d25a4",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:21.276Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "1f0b7dcc18dcc96cc24b13ae318e9a92e6c6825043e68881f9518821655bc6c4",
+      "zh_sha256": "bda93bd0be4e22561262ee471965d34cd3361ff5fb91cc54cf8e3489a20f70fd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc",
+      "en_sha256": "3a540793d6a9f53e873a2a4b08a4b89b429008fd73aabcd6e603d518647b8ace",
+      "zh_sha256": "3ffb4278390f98194c48ad244bfbd54b8857b4a4556d599cb11863191e339da0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "public-preview",
+      "en_sha256": "38015b03c0a2341e88f4bf16ce235d84724ad992c19a6bba21372ca20470b851",
+      "zh_sha256": "a6dcd2669e58d7f19895e716b3f8776dc07096739c5844c1d89ae744dcf37b41",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-30-public-preview",
+      "en_sha256": "aaebbc12843f3b4b45969a54c1e20fcce2f13b0fcdbabfcf96bbf441d2b9e29a",
+      "zh_sha256": "a4ebe761aac51241bfc7cd78c9d1a80c1ad13256dea2b1faa7a205256cb00639",
+      "code_blocks": []
+    },
+    {
+      "anchor": "external-volumes",
+      "en_sha256": "0902829db285c233c27954038ecb38144dd33cc7b7de533b06caad88003a6439",
+      "zh_sha256": "1e670bb8de97b36c235fdc01782cba4431a20abddc2c2d37f5755277597d033e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "large-topk",
+      "en_sha256": "5f4fd2a95a3846bf5e6b1c3ffc6167b36153df56b632fdb3ee49cbba6773f590",
+      "zh_sha256": "40afb4c74988cd1d9ca684c84dbb18788c9e67049f6b8a631efd137c2310025c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "6b6330a333f53be94d805e4eb4adb1f67dcf740c9074ad8e5132cebf143adda6",
+      "zh_sha256": "7d832ce1b5f067195ec0a8c39c0a71b3483a867a07c40ce132adaca58444f553",
+      "code_blocks": []
+    }
+  ]
+}

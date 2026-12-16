@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-220",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-220",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-220.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-220.json",
+    "file_sha256": "27dd3a84521f8275641f14518a15a9e7b7c94a3998bb8a8ba84b19e56c5235d8",
+    "channels": {
+      "current_sha256": "660a7b402747ea3337e1b02151970a9b9382077d59373d9b75233cf167312b3f",
+      "next_sha256": "660a7b402747ea3337e1b02151970a9b9382077d59373d9b75233cf167312b3f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "a40006e757529524862a78141f1305751fc1559d7c9da5020ccb2cfb1f7aa8d3",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:27.901Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ff09ef2e1ee03239361139ef57b8607ac022172d1fcb8787281daa6bbee48412",
+      "zh_sha256": "2bfc802a415257164541a190fbb7634f234af21d93ccef02c3bb1c5b9202e2c4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "105e41daa5ecfc7192b2ca16e4ae713c0b864d247249798b4f488e479754d426",
+      "zh_sha256": "83e2dd9cec97e633a3a4a362b9dba139b2a62f9c4c4964cc87af764a4c25f9b2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "fde37e2c8ec64d4fdceca7e1b8a665e4d6718e003f03e1b9e4e3e64c990d5728",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-migration-across-zilliz-cloud-clusters",
+      "en_sha256": "9303d9f1805e94c8e43c8671b5c85678a2b26e08b94f631a58db2a79f7ae8fa4",
+      "zh_sha256": "a1bc0315f7073f972142e0f3081257d096aa2174ee58fbbbdfba203aa3b44657",
+      "code_blocks": []
+    },
+    {
+      "anchor": "easy-migration-from-elasticsearch-to-zilliz-cloud",
+      "en_sha256": "1a7145f44d99489e4795da1e67c7195c2c1c135fcbae70601dba51ed84516ad6",
+      "zh_sha256": "9de5b76c4ebd61da7d4f55eea907b2e587e47c09a2c4ad213424221b5d227e59",
+      "code_blocks": []
+    },
+    {
+      "anchor": "new-ticket-system-go-live",
+      "en_sha256": "3fd3b11ce604225c08d08b10f4a97e4346e6ac0b359cca94a8186f2b76013499",
+      "zh_sha256": "c850c015f3a300f831101c043603a21d8c0d3be704cbf90f311cff9d5417fdda",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhanced-data-import-capabilities",
+      "en_sha256": "02636bca1f62a5f85495d5ce464002dec052c81309ebed44ecfe1780e25ee544",
+      "zh_sha256": "6630e72491b59075fc8e9b5c8a44f5e723d544f004a7717f94115cc2eaf06ca1",
+      "code_blocks": []
+    }
+  ]
+}

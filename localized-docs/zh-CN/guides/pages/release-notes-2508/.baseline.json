@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2508",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2508",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2508.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2508.json",
+    "file_sha256": "74fe11d02006231dae8360217ba0f2fbd3ef99d5b99c793fdb547d95bb0b6b91",
+    "channels": {
+      "current_sha256": "33f463848efa1bf59ae59408ff99c31b8ce10ddd0e5b4138346e6fc5d1c4e8c2",
+      "next_sha256": "33f463848efa1bf59ae59408ff99c31b8ce10ddd0e5b4138346e6fc5d1c4e8c2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e0598fa28e80a6d95dae6a30b0681b23fbf710575cfd16e14282b4197de1943e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:23.162Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c0bc9b8d0914f99ccdf2bbd303647c3aa36fa05d73838a1ca6cd01f0c8e1ae2a",
+      "zh_sha256": "051d8dfd2fc36a3f9d3807dbd6d4056b600fc701c8c7694b7b0e006bc885b4e5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "autoscaling-upgrade",
+      "en_sha256": "1830756096d3684533e8d4bcb35e8cf54f73b5e0b9758074d8e2c2b28d694f6e",
+      "zh_sha256": "29794c633fafc409dad6438ca728ab540e39fb2fe9c72a929dcbc15f49a01a4d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "audit-log-ga",
+      "en_sha256": "ce24f9748de5837bfe043862352dee4a0333a98665cf543e2c04378504575ce0",
+      "zh_sha256": "576ad7edbe5e633c5b67f31dce6de62843d4eb16f9a5c95ba7c63e50b18f5a04",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "ea0e59e3c32309bf4fb374c20975f540002db5559f1e2684c8a6f7e07d4441b6",
+      "zh_sha256": "7f070119935a7051df9f78d817da7e1fbb4896ddd5c9cb7ff955aaea21daa010",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deprecation-notice",
+      "en_sha256": "1c46e256a16a0cf1d40061abef87318cf8d8b442f8620f2fba3f9cc3239395c3",
+      "zh_sha256": "6a70f01b917f2d62a8efe609f509a1971e62c93921263142eb77832c6b50b58c",
+      "code_blocks": []
+    }
+  ]
+}

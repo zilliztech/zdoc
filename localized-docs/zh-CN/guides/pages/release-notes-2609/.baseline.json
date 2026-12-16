@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2609",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2609",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2609.json",
+    "file_sha256": "c4c2438da9cb1949fe0bfe125518531b8bbc7a80dced0417d0df6420308a360d",
+    "channels": {
+      "current_sha256": "32ce7eadc8faa5dbbac589004c25b48b3ba26ed29eb2401d133bb57b5647e213",
+      "next_sha256": "32ce7eadc8faa5dbbac589004c25b48b3ba26ed29eb2401d133bb57b5647e213"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c6029e4fa47b8adafbc24f6811557799479ee3627806f1db9f6be539c7aa143c",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:19.848Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a5669ce695cdc897d00a14b7efaed7e33d74a7e99303435e6a32584a0b59c34d",
+      "zh_sha256": "ab62833df55a42fe82157329a3a942d6da4651e199b7be9ad0156f9bd501a862",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhanced-access-control-with-custom-project-roles",
+      "en_sha256": "fe6638b282dfab4b16502b8732b06932646a2e708aaae0ee63a308629680491e",
+      "zh_sha256": "1056132473549991674a334c4ac7d643c8817ed9f3de067ae76b8b8e9f70093e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dedicated",
+      "en_sha256": "9bb563971b7ada9409f90416fd524a58b9e98dd8260af417b2fb77cbbfd26ed7",
+      "zh_sha256": "2ac82c41a94ad12ace96f7a493027cfca426ecbe1a6033a7cca3f73fad0d6616",
+      "code_blocks": []
+    },
+    {
+      "anchor": "replicas-and-autoscaling-at-cluster-creation",
+      "en_sha256": "589f6ef9aaff29af33d14cb4be3f4e862a66b26c44cfc25cdcfc6cfbf3adef72",
+      "zh_sha256": "21fcf382e8f49a2d833d582ffde947dc9e85163bf68b76a65b552ae504c2aeb9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "region-aware-project-navigation",
+      "en_sha256": "f0b6df2a6a42f606bc350ef038be918abf834cdef52800c4562a463a4c292169",
+      "zh_sha256": "f8e9c628b27a924711a5a466ed054c1100fa71cff85377e1e28a31e5f1ea8c2d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements-0903",
+      "en_sha256": "ed02a7fea6e7505729754f34ff7dfe02a079e21af3fef3bece958374c2a712eb",
+      "zh_sha256": "755bf366cae683b7d093373c1a74677b42d2aba76003061677188a27981209e3",
+      "code_blocks": []
+    }
+  ]
+}
