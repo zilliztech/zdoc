@@ -610,8 +610,7 @@
             "summary": "Customer Managed Encryption Key の一覧取得",
             "description": "プロジェクト内でアクセス可能なキー構成（利用不可のキーを含む）を一覧表示します。フィルタリングと件数は API キーの権限に従います。 API キーには対象プロジェクトのカスタマー管理暗号キー閲覧権限が必要です。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "post": {
         "summary": "Create Customer Managed Encryption Key Configuration",
@@ -811,7 +810,6 @@
             "description": "外部キー構成を再検証して登録します。この操作はクラウド KMS キーを作成しません。 API キーにはカスタマー管理暗号キーの作成権限が必要です。CMEK は CMEK が有効で、プロジェクトが対応リージョン内の Business Critical プロジェクトで利用できます。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Cloud-specific customer-managed encryption key configuration.",
           "content": {
@@ -1511,8 +1509,7 @@
             "summary": "Customer Managed Encryption Key の取得",
             "description": "登録済みのキー構成とその最新の観測状態を取得します。この読み取りは ID の準備や新しい KMS プローブを行いません。 API キーには対象プロジェクトのカスタマー管理暗号キー閲覧権限が必要です。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "delete": {
         "summary": "Delete Customer Managed Encryption Key Configuration",
@@ -1717,8 +1714,7 @@
             "summary": "Customer Managed Encryption Key 設定の削除",
             "description": "Zilliz 側の構成登録のみを削除します。クラウドキーの削除、IAM 権限の取り消し、共有 GCP ID の削除は行いません。削除済み構成の再削除は成功として返されます。 API キーには対象プロジェクトのカスタマー管理暗号キー削除権限が必要です。クラスターがまだ設定を使用している場合や integrationId が存在しない場合は削除に失敗します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       }
     },
     "/v2/customerManagedEncryptionKeys/authorizationMaterials": {
@@ -2066,7 +2062,6 @@
             "description": "クラウド固有の認証材料を返します。AWS はプロジェクトの安定した External ID を初期化または再利用し、GCP は組織・プロジェクト・リージョン内に専用の CMEK サービスアカウントを準備または再利用します（再試行は既存の準備を再利用）。externalCred.gcpProjectId と externalCred.serviceAccountEmail を指定すると準備済みの ID を再利用できます。Azure はプロジェクトとリージョンから解決されたフェデレーション資料を返します。クラウド IAM 認可は引き続きお客様が管理します。 API キーにはカスタマー管理暗号キーの作成権限が必要です。CMEK は CMEK が有効で、プロジェクトが対応リージョン内の Business Critical プロジェクトで利用できます。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Prepare cloud authorization materials.",
           "content": {
@@ -2466,7 +2461,6 @@
             "description": "登録せずに候補構成を検証し、success と message を返します（Storage Integration の検証と同様）。完了した不成立の検証は HTTP 200 で success=false を返します。AWS はロールの引き受け・キーのメタデータ・有効状態を確認し、GCP と Azure も暗号化と復号をプローブします。 API キーにはカスタマー管理暗号キーの作成権限が必要です。CMEK は CMEK が有効で、プロジェクトが対応リージョン内の Business Critical プロジェクトで利用できます。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Cloud-specific customer-managed encryption key configuration.",
           "content": {

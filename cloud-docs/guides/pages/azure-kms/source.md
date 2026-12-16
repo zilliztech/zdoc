@@ -248,8 +248,6 @@ If the drop-down list in **Select an Existing Application** on the **Existing Ap
 
 </Procedures>
 
-<NextChannel action="include">
-
 Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate Key** and **Add**. Use the versionless key identifier as the `keyIdentifier`, and supply your application and tenant IDs in `externalCred`.
 
 ```bash
@@ -302,8 +300,6 @@ curl --request POST \
 #     }
 # }
 ```
-
-</NextChannel>
 
 ### Add an Azure Key Vault key using a new app
 
@@ -383,8 +379,6 @@ If the drop-down list in **Select an Existing Application** on the **Existing Ap
 
 </Procedures>
 
-<NextChannel action="include">
-
 Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the values of **Cluster issuer URL**, **Namespace**, and **Service account name**, instead of copying them from the Zilliz Cloud console.
 
 ```bash
@@ -413,8 +407,6 @@ curl --request POST \
 
 After adding the federated credential to your Entra application with the returned values, you can validate and add the key via the RESTful API as described in [Add an Azure Key Vault key using an existing app](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app).
 
-</NextChannel>
-
 ## Manage Azure Key Vault keys
 
 You can view the added Azure Key Vault keys on the Zilliz Cloud console.
@@ -432,8 +424,6 @@ You can view the added Azure Key Vault keys on the Zilliz Cloud console.
 1. (Optional) Click **Remove** to remove obsolete ones.
 
 </Procedures>
-
-<NextChannel action="include">
 
 Alternatively, you can manage the added keys programmatically. The following `GET` request lists all Key Vault keys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
 
@@ -485,8 +475,6 @@ curl --request DELETE \
 #     }
 # }
 ```
-
-</NextChannel>
 
 Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts).
 
