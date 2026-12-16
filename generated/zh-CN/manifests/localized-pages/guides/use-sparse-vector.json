@@ -5,8 +5,8 @@
   "page": "use-sparse-vector",
   "page_url": "tutorials/development/schema/use-sparse-vector",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d4fd029ae7e9be153dc0ccf64b7d983ca62e3ae07e4284e5188ef09a73bb0333",
+    "navigation_digest": "85fc73baacf9056b61235f0ffdb5ff7be99b94e9d8359d922708ad2fad04bd57",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-sparse-vector.md",
-    "sha256": "834b6e18d01ea0fffd417b4cd4ebcaf32e1c761788ec5b9d1c30ab014e26a5a6"
+    "sha256": "24d4ff6a7eb9a3e084daa1f5bfc75167c88fc705f73079120c439bfb59816ac7"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOciYu1Hr"
 }

@@ -5,8 +5,8 @@
   "page": "slt-sort-index-type",
   "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c6fa7882952f720567d0f949928a00f1a640bbbdc7fa7dd5764e24279e7eb194",
+    "navigation_digest": "b088f5ccb0284cfd9fba90f8c41f500ea796763117d7f40e3f34a09875f12ee1",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-    "sha256": "1160ebd31c66d1733f1b327da9f9379cf6b836b4487fc54f43267d365ba512a5"
+    "sha256": "e5ec02889e73ffbdafb66d3c4a87e6741b3b138f5784d2bcc1bd20b793729a6c"
   },
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKOO8v7iL"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何通过 Zilliz Cloud Web 控制台将数据导入现有 Collection 中。 | BYOC"
 type: origin
 token: zh-import-data-on-web-ui
-sidebar_position: 117
+sidebar_position: 115
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data-on-web-ui/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "data-backfill",
   "page_url": "tutorials/development/batch-jobs/data-backfill",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "bcbbd7dc51c26af8c3c8f7ff6bc04874ff99f471e76e39651225b9941bbe3c6a",
+    "navigation_digest": "1563acbbb90ffe07e0b57de8283a2ce1bf31c6cd2f492bf82570115cccd2bd8a",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/data-backfill.md",
-    "sha256": "91b1d248b136ef72075c1d0fb2c65edfee921352d04300bf0cdc311554de563e"
+    "sha256": "c05ed03edbc76343a3b55ce5302a2bbcf302ced8968aa3b6981d599c290e7dea"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/data-backfill.md",
-      "sha256": "91b1d248b136ef72075c1d0fb2c65edfee921352d04300bf0cdc311554de563e"
+      "sha256": "c05ed03edbc76343a3b55ce5302a2bbcf302ced8968aa3b6981d599c290e7dea"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvtopFQFydqH"
 }

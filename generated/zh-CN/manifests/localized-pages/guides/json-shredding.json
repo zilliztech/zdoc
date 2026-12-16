@@ -5,8 +5,8 @@
   "page": "json-shredding",
   "page_url": "tutorials/development/schema/json-fields/json-shredding",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1baa8409bf1eca1f740d7b5e31419c536cf483d1ed64aa407c17b9ac6d304bd9",
+    "navigation_digest": "f6b3bc4a651936f32a37d1e70388bfd2410d67ebca44503d66843011c9becc7c",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-shredding.md",
-    "sha256": "0242a6fb40cedd5f1837775ee619ff6ec9befb0e70d356a4dec6f15d590f38f4"
+    "sha256": "62dea251dcea97b2ba9397211e689479ac5d8b3c48c5d246074e3e05e26ec852"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOrJp82LH"
 }

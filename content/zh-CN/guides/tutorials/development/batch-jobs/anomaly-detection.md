@@ -10,7 +10,7 @@ notebook: FALSE
 description: "异常点检测能够识别输入的数据记录中与其它记录迥异的数据。您可以使用该类任务找出数据记录中代表数据质量问题、罕见异常、数据处理错误或者需要进一步采样分析的异常数据。 | Cloud"
 type: origin
 token: zh-anomaly-detection
-sidebar_position: 127
+sidebar_position: 125
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/anomaly-detection/source.md"
 displayed_sidebar: default
 

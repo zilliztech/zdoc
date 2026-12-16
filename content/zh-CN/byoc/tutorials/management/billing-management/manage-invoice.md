@@ -10,7 +10,7 @@ notebook: FALSE
 description: "一般情况下，现金充值到账后，Zilliz Cloud 会自动发起开票申请，您无需手动申请。如果您已与 Zilliz Cloud 签订合同，且合同中约定了账期，则继续按原有流程手动申请开票。通过云市场结算的费用，由对应云市场开具发票。 | BYOC"
 type: origin
 token: zh-manage-invoice
-sidebar_position: 127
+sidebar_position: 125
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-invoice/source.md"
 displayed_sidebar: default
 

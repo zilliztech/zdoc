@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何通过 RESTful API 将数据导入现有 Collection 中。 | Cloud"
 type: origin
 token: zh-import-data-via-restful-api
-sidebar_position: 118
+sidebar_position: 116
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data-via-restful-api/source.md"
 displayed_sidebar: default
 

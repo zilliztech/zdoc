@@ -1504,6 +1504,30 @@
       "last_seen_record_id": "recvmSOv6VAIMC"
     },
     {
+      "page": "integrate-with-alibaba-cloud-oss",
+      "page_url": "tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss",
+      "feishu_token": "IwAbwxWzQiGVc0khATdcOoCbnCg",
+      "feishu_aliases": [
+        "IwAbwxWzQiGVc0khATdcOoCbnCg",
+        "E1q5d9zxwo4gEOxrAp2cwkv8nTw"
+      ],
+      "anchors": {},
+      "activated_in": "49699632356",
+      "last_seen_record_id": "recvmSfw2RPKGG"
+    },
+    {
+      "page": "integrate-with-amazon-s3-cn",
+      "page_url": "tutorials/development/volume/storage-integration/integrate-with-amazon-s3-cn",
+      "feishu_token": "Bt3swdJKaigDQgkrzSwcoEEgnV4",
+      "feishu_aliases": [
+        "Bt3swdJKaigDQgkrzSwcoEEgnV4",
+        "MiwMd8rsVoqLvqxT1hzc5YeKnjg"
+      ],
+      "anchors": {},
+      "activated_in": "49699632356",
+      "last_seen_record_id": "recvmSfw2YKTyt"
+    },
+    {
       "page": "integrate-with-https-endpoint",
       "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
       "feishu_token": "WaxhwltQbiWbGhkQtNbcux6dnic",

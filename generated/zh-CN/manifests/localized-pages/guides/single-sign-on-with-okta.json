@@ -5,8 +5,8 @@
   "page": "single-sign-on-with-okta",
   "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a34e35b2c3ba119fb548fe4c8d14fd68dbb4389b57426e77083d7a540e2c01af",
+    "navigation_digest": "58ca4aa9cdf817762d8484d81e02e84cd597803ea962e381c6ec69e97d9b7fa2",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-    "sha256": "c934f80b87cf0c2120b9c7fb4d65b03dbe2bb750a580d1bbb474d491066a36b0"
+    "sha256": "fe1c182b8a27208744176dac4bd5d272992226fb10b443e0d59f8a8b7a2c0ab8"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "c934f80b87cf0c2120b9c7fb4d65b03dbe2bb750a580d1bbb474d491066a36b0"
+      "sha256": "fe1c182b8a27208744176dac4bd5d272992226fb10b443e0d59f8a8b7a2c0ab8"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "ec4bfef059b8fcb4bf6d243beb5d13a0b902c399ce0fb90a07ce9054d374100d"
+      "sha256": "4e843563826f60353aee3229b3bb8779c7a8ef68338df8ef80033acc18067bd9"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFoV9nh55"
 }

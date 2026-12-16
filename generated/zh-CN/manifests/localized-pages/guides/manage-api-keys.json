@@ -5,8 +5,8 @@
   "page": "manage-api-keys",
   "page_url": "tutorials/management/authentication/manage-api-keys",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "4f5d1b9116b8d325de3de778f0e88a76b7295a2cb40286322166313cd577a849",
+    "navigation_digest": "5c37cc83eaadb3b8f1d56cd72708b04ccaa9e51d3c6f0ae1fac1e7e4e300da35",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
-    "sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
+    "sha256": "d1249870ef1d6e3dfd762c3113cdc64694950eebbec1977144d94c13c0a58355"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
+      "sha256": "d1249870ef1d6e3dfd762c3113cdc64694950eebbec1977144d94c13c0a58355"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "b1b8684e7b138df557f90baa915ff2d684bdfcc25d69a73050ec22877a570fa3"
+      "sha256": "6244649dfa7346f7196152f4dbb59cac67dfa2eaa1c39e8b7c0624194ce0851e"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "reczz28ga02qfRDN"
 }

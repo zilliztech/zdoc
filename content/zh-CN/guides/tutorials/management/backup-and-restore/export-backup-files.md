@@ -10,7 +10,7 @@ notebook: FALSE
 description: "您可以通过 Zilliz Cloud 控制台将备份文件导出至对象存储。 | Cloud"
 type: origin
 token: zh-export-backup-files
-sidebar_position: 51
+sidebar_position: 49
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/export-backup-files/source.md"
 displayed_sidebar: default
 

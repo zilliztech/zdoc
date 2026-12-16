@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 引入了一个名为 `buildlevel` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 2% 的召回率，以换取 30% 至 40% 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。 | BYOC"
 type: origin
 token: zh-tune-index-build-level
-sidebar_position: 189
+sidebar_position: 187
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/tune-index-build-level/source.md"
 displayed_sidebar: default
 

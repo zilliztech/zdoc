@@ -5,8 +5,8 @@
   "page": "configure-slow-logs",
   "page_url": "tutorials/management/slow-logs/configure-slow-logs",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "667b466646cce006c1c179f6ec29ee1a3e04755b2f4c08c2fd13522fcb478096",
+    "navigation_digest": "2a2d140572476743ff5283f0812b67d5904006602b2bb48f4f7a0ab436a08ca3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",
-    "sha256": "63c72975ab1497809ac36868b6600575bfa67a2c101b43ea385b19f8b51c87fe"
+    "sha256": "18036a144d4615724485a94838ce64d18919b308e6a24f00622d6f3d1395ec2e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",
-      "sha256": "63c72975ab1497809ac36868b6600575bfa67a2c101b43ea385b19f8b51c87fe"
+      "sha256": "18036a144d4615724485a94838ce64d18919b308e6a24f00622d6f3d1395ec2e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
-      "sha256": "9b03067993d0439a226a64ca995028dd658cdfcdfdb09b6de453d8d87b27cf65"
+      "sha256": "6114bdd7c865cde83158af65fd68439010dc9508e25034dc7bed3468015ec6f2"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvsD5YLlpNla"
 }

@@ -5,8 +5,8 @@
   "page": "decompounder-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/decompounder-filter",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "8e0d5af16014e121a42dd4abb7d3545eeff3a87ce3bed63e3410798e428227e6",
+    "navigation_digest": "ec6a7d3f1de9799aabce2b4c29767c41cf686985ed8d4b7717f6188734143231",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/decompounder-filter.md",
-    "sha256": "c56fdb72a34ef1f9d441c8018c03778655de542556e884a9e3d3b7e9b2d65b17"
+    "sha256": "b116d6da782e290d54d78574d2fb57c340de06422c1825bce914d2dd690f4218"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzBUyAefe0"
 }

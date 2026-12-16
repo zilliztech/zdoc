@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供基于 Milvus 的完全托管的向量数据库解决方案，适合希望使用 Milvus 向量数据库但不想自己管理基础设施的用户。本文介绍如何通过备份文件从 Milvus 进行数据迁移。 | BYOC"
 type: origin
 token: zh-via-backup-files
-sidebar_position: 56
+sidebar_position: 54
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/via-backup-files/source.md"
 displayed_sidebar: default
 

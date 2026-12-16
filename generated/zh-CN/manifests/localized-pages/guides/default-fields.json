@@ -5,8 +5,8 @@
   "page": "default-fields",
   "page_url": "tutorials/development/schema/default-fields",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "5a9d7c30ceff2b6c4f55f022bf1b5dd803acf218fdacd5471fa165799b483128",
+    "navigation_digest": "22c215ebd39604ab98aa7f0e6d47ef6dbe5fefdd2a327569766f7882b81e6df0",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/default-fields.md",
-    "sha256": "75cb7c02fdf1e3edc2b0697e39948b8c1d8f75dbebf817717025234b2415be7c"
+    "sha256": "c317ab03a06355fa563ea662c9c0fe85a4fdeb613f6aeb0bad1925e965ff3ec6"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOQNyuNyb"
 }

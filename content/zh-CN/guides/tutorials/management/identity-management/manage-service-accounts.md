@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何在 Zilliz Cloud 中创建和管理服务账号。 | Cloud"
 type: origin
 token: zh-manage-service-accounts
-sidebar_position: 79
+sidebar_position: 77
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-service-accounts/source.md"
 displayed_sidebar: default
 

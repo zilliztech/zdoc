@@ -5,8 +5,8 @@
   "page": "via-backup-files",
   "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b1a5476f9d8d79d70d80ca3031fdb8d2bafa382e3f3e291c71490a12c8ebbe46",
+    "navigation_digest": "ad0ef1475c67484e9ff90b9d41da9485c3c518fee810df6d58b6f587862ade00",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-    "sha256": "2ba385604835ade54b6e6baf832f4981b222ea2b8fa6cb432bf486e6510ddef4"
+    "sha256": "1431fc874c2857dcab3c2ef16b2e62b33641cdbada59d595ee87761d990bb53f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "sha256": "2ba385604835ade54b6e6baf832f4981b222ea2b8fa6cb432bf486e6510ddef4"
+      "sha256": "1431fc874c2857dcab3c2ef16b2e62b33641cdbada59d595ee87761d990bb53f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "sha256": "3e1173e6ee30ec2190313779226d18fc11a0e2a673cc509e232a9bd5e838e1ed"
+      "sha256": "5212442bb4c8c7ffc8c3e78ec2480224c8c46ff0ea877c21919503be82db6083"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFNp5uiT3"
 }

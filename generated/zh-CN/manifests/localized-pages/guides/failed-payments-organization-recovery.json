@@ -5,8 +5,8 @@
   "page": "failed-payments-organization-recovery",
   "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "066bceaa279faa07e5ec7bd8cc28510dbd4e2cd922bd27f390681f97a5d9317f",
+    "navigation_digest": "ba78d383f23426121219be79984c653fe15bf8394f1a33008f501ccb9d40f4df",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-    "sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520"
+    "sha256": "7ce769d57824eb3a73e7813f1186d548787afbbd6c64ebeca18350e6c3ac1c01"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520"
+      "sha256": "7ce769d57824eb3a73e7813f1186d548787afbbd6c64ebeca18350e6c3ac1c01"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFC6cH09g"
 }

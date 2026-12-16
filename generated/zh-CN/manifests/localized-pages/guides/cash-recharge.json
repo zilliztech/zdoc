@@ -5,8 +5,8 @@
   "page": "cash-recharge",
   "page_url": "tutorials/management/billing-management/set-up-payment-method/cash-recharge",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "627c50db201e84ba721f67925b057d35b318672d1df205a124e301caaf293a3a",
+    "navigation_digest": "00fe10f6e273359723b80bdaa9744e874d72930458d1899269ec5c4a00b04c6d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/cash-recharge.md",
-    "sha256": "4164082a24fe6b44ccafe52d8e9f67eda6a47e92a5ec5286785839dd1ad6d776"
+    "sha256": "2012234d0a27dfab1e1596c1c2b6d3d6fc601ee0e3f0e36d0eaea6b0976cfe24"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/cash-recharge.md",
-      "sha256": "4164082a24fe6b44ccafe52d8e9f67eda6a47e92a5ec5286785839dd1ad6d776"
+      "sha256": "2012234d0a27dfab1e1596c1c2b6d3d6fc601ee0e3f0e36d0eaea6b0976cfe24"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/cash-recharge.md",
-      "sha256": "e6e5d53b126ea60b6323a2f7cbe6050a048ba8c92abad73345f5eaac0aa5e0e9"
+      "sha256": "e0d2411360cd1fa4d9c99c5ef5f36188cc699e2b620d1c5443092125ce45372a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFXhP5cmA"
 }

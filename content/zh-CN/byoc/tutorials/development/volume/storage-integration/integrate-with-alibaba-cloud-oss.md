@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何授权阿里云 BYOC 项目访问外部 OSS Bucket。您需要在 Bucket 所属阿里云账号中创建 RAM 权限策略和 RAM 角色，并使用 Zilliz Cloud 生成的可信主体与 External ID 配置信任策略。 | BYOC"
 type: origin
-token: R567wcMwgiiKkkkB1aKcWuCTnOb
-sidebar_position: 4
+token: zh-integrate-with-alibaba-cloud-oss
+sidebar_position: 69
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-alibaba-cloud-oss/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 阿里云对象存储
@@ -64,7 +63,7 @@ Zilliz Cloud 通过 STS 扮演您创建的 RAM 角色，并使用短期凭证访
 
 1. 输入唯一的**配置名称**和可选的**配置描述**。
 
-1. 选择 **Bucket 权限**：    
+1. 选择 **Bucket 权限**：
 
     - **只读**：用于 External Volume 或 External Collection。
 

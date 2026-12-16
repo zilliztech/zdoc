@@ -5,8 +5,8 @@
   "page": "update-billing-profile",
   "page_url": "tutorials/management/billing-management/update-billing-profile",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "74fb88c23811baab3f3ceb1ef011ab8c59239af247b1b0866732e80efaef309f",
+    "navigation_digest": "c724c6c3297b221f23e3b873ae5193abbeea71c694ef5e00501a9b94e5068a9d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/update-billing-profile.md",
-    "sha256": "1c50aaafa534c9f001107b1e81dbd9293e7dba88c48c4477f5df7d1fb666f249"
+    "sha256": "43dc7cb229206612c41f22d5a73e1733224722a3cdfe9403f5991264d00f77f3"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "1c50aaafa534c9f001107b1e81dbd9293e7dba88c48c4477f5df7d1fb666f249"
+      "sha256": "43dc7cb229206612c41f22d5a73e1733224722a3cdfe9403f5991264d00f77f3"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "07daead369a09950d51259ad100f2b708bb8e46d22c1f90c6fdc6c6550cd3390"
+      "sha256": "311ea5476b7546ad73e636e90c0536ec1efe93d627840850e8f27bf98f5e7c1c"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFzUwsB2d"
 }

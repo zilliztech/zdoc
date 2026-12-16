@@ -10,7 +10,7 @@ notebook: FALSE
 description: "信息检索系统 （IRS），也被称为搜索引擎，是各类 AI 应用的核心依赖，被广泛应用于检索增强生成（RAG）、图像搜索、产品推荐等场景中。开发一套 IRS 的第一步就是数据模型设计，涉及业务需求分析、确定信息组织方式以及为数据建立索引使其能够按语义进行查询。 | Cloud"
 type: origin
 token: zh-schema-design-hands-on
-sidebar_position: 101
+sidebar_position: 99
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schema-design-hands-on/source.md"
 displayed_sidebar: default
 

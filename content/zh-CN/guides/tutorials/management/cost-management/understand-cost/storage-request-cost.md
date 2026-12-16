@@ -10,7 +10,7 @@ notebook: FALSE
 description: "存储请求费用属于存储费用，包含由湖检索、索引构建任务以及 Volume 文件读写等操作产生的费用。 | Cloud"
 type: origin
 token: zh-storage-request-cost
-sidebar_position: 139
+sidebar_position: 137
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/storage-request-cost/source.md"
 displayed_sidebar: default
 

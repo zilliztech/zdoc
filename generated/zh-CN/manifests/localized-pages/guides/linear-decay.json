@@ -5,8 +5,8 @@
   "page": "linear-decay",
   "page_url": "tutorials/development/function/reranking-functions/decay-rankers/linear-decay",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b38b7b642eb74561ee817a93c077b5c757b69b6fd673d324557d5460c56361d9",
+    "navigation_digest": "54e3b23f8241ec6fd703945581148be3ba3d853b9cf9e661bca2194881295f01",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/linear-decay.md",
-    "sha256": "23d58b8fbf3379982f72488e1b157d94c2460f92ee01e22568492990dbc9506e"
+    "sha256": "c0ce558af5a8f29d138f2e6b5417e100915bf021b7ccbd27dc5724b5d8c5b766"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzHG5pf5nA"
 }

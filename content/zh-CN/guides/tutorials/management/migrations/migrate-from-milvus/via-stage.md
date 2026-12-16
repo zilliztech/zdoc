@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Zilliz Cloud。借助备份工具，用户可以更轻松地完成数据迁移，无需过多关注底层细节，从而显著提升迁移效率与易用性。 | Cloud"
 type: origin
 token: zh-via-stage
-sidebar_position: 57
+sidebar_position: 55
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/via-stage/source.md"
 displayed_sidebar: default
 

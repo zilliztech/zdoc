@@ -5,8 +5,8 @@
   "page": "use-bulkwriter",
   "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "cf67c75097425a496a5b604be564e55c0c192733784efd5c7ce4a3f6b20c2c70",
+    "navigation_digest": "7bddf7b1f3b6d6efcf8e610940ca852e82a79fe8ffd1d82136e687fc79cadd1e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md",
-    "sha256": "bf621e62a19cff1044afe6fd3029d53d09e5d8a4916ea8e4d8e9ae408d4fdf89"
+    "sha256": "c256fe8ff876aab79c796c8574e3ac05b979ff9d98d5b2152ebc3c807a19076f"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKwLYC944"
 }

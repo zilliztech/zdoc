@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本参考列出了 Zilliz Cloud 访问控制使用的平台资源权限，并展示内置组织角色和项目角色如何映射到这些权限。 | Cloud"
 type: origin
 token: zh-platform-privileges
-sidebar_position: 92
+sidebar_position: 90
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/platform-privileges/source.md"
 displayed_sidebar: default
 

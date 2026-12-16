@@ -5,8 +5,8 @@
   "page": "count-entities",
   "page_url": "tutorials/development/insert-and-delete/count-entities",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3dc17aaf7845e53cb94ba71220cba46024929e65455ef12bf96ef8e8e7a92e0c",
+    "navigation_digest": "46521978121729078432d60f199f4311106616e9f1f7ea1867834bc1ac06a1b5",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/count-entities.md",
-    "sha256": "bb966d10e96e9446d56dc7f4cd0d90528e54a899c1733d75df2079f02dce0dfe"
+    "sha256": "0f72aefe9ff554f6a5dbaa8deaee07baabc00abb0314530365890e9d89848867"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/count-entities.md",
-      "sha256": "bb966d10e96e9446d56dc7f4cd0d90528e54a899c1733d75df2079f02dce0dfe"
+      "sha256": "0f72aefe9ff554f6a5dbaa8deaee07baabc00abb0314530365890e9d89848867"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/insert-and-delete/count-entities.md",
-      "sha256": "2fa3848d443da7c4d9b88bcdf64f637fd81a3bff599e9495853bd3c44208ecca"
+      "sha256": "ada93b9b25f7f3294ecd45a9382679efcce6d817962bb108190fdbacd1523854"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKFq7bi3v"
 }

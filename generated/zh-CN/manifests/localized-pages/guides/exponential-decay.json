@@ -5,8 +5,8 @@
   "page": "exponential-decay",
   "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "4c817034f2d923549c90bad0126b92f8d1713dfa48980bc72f2e9225de3a1afd",
+    "navigation_digest": "2a46c05a3dee1ad00d74a11a7041b903e3e588cd3b4ae71b6ba86f9796c0909f",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md",
-    "sha256": "26d6e38f5413b8c1902e941c457fe02271fcdf467d91100954fdbf78d47d3d28"
+    "sha256": "a816d872b43198b5f3811fe98dd038e3de417dcfcea8b45c84bb8b5ef3b38c22"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzHEDfNJPD"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Binary 向量是一种特殊的数据表示形式，通过将传统的高维浮点向量转换为仅包含 0 和 1 的二进制向量。这种转换不仅压缩了向量的大小，还能够在保留语义信息的同时，减少存储和计算成本。在非关键特征的精度要求较低的情况下，Binary 向量能够有效保留大部分原始浮点向量的完整性和实用性。 | Cloud"
 type: origin
 token: zh-use-binary-vector
-sidebar_position: 76
+sidebar_position: 74
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-binary-vector/source.md"
 displayed_sidebar: default
 

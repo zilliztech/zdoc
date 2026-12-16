@@ -10,7 +10,7 @@ notebook: FALSE
 description: "中文文本搜索通常要求用户输入与索引文本中完全一致的汉字。在名称查找、自动补全和边输入边搜索等工作流中，用户经常输入拼音而不是汉字。例如，用户可能输入 `zuqiu` 来搜索 `足球`。`pinyin` 过滤器会在 Analyzer 输出中添加拼音 token，使中文文本无需维护单独的拼音字段即可匹配拼音输入。 | BYOC"
 type: origin
 token: zh-pinyin-filter
-sidebar_position: 171
+sidebar_position: 169
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/pinyin-filter/source.md"
 displayed_sidebar: default
 

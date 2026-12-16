@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 使用基于角色的访问控制（RBAC）管理对资源的访问。在这一模型中，权限被授予角色，角色再分配给用户和服务账号等主体。主体在相应作用域内获得其所分配角色包含的权限。 | BYOC"
 type: origin
 token: zh-access-control-overview
-sidebar_position: 86
+sidebar_position: 84
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/access-control-overview/source.md"
 displayed_sidebar: default
 

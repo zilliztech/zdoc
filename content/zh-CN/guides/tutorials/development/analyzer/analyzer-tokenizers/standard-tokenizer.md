@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 中的 `standard` 分词器将连续的 Unicode 字母和数字字符组成词项，并在其他字符处切分。 | Cloud"
 type: origin
 token: zh-standard-tokenizer
-sidebar_position: 158
+sidebar_position: 156
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/standard-tokenizer/source.md"
 displayed_sidebar: default
 

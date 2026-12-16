@@ -10,7 +10,7 @@ notebook: FALSE
 description: "BYOC 计费基于承诺 vCPU 容量。当您购买 BYOC 时，需要签订一份包含特定承诺 vCPU 容量的合同，该容量决定了您的 BYOC 组织可使用的许可容量。 | BYOC"
 type: origin
 token: zh-understand-byoc-billing
-sidebar_position: 118
+sidebar_position: 116
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/understand-byoc-billing/source.md"
 displayed_sidebar: default
 

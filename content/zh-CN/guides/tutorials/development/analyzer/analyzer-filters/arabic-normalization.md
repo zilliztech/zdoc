@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`arabicnormalization` 过滤器是用于阿拉伯语文本的内置 token 过滤器。它会规范化阿拉伯语特有的字母变体，并移除可选标记，避免等效的阿拉伯语词项在文本分析时呈现为不同形式。 | Cloud"
 type: origin
 token: zh-arabic-normalization
-sidebar_position: 179
+sidebar_position: 177
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/arabic-normalization/source.md"
 displayed_sidebar: default
 

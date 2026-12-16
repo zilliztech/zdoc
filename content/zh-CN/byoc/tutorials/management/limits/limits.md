@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍了 Zilliz Cloud 平台和集群的使用限制信息。如需了解更多限制信息，您可以使用 Zilliz Cloud 提供的 OPS 系统对大多数设置进行调整。如需更多帮助，可联系我们。 | BYOC"
 type: origin
 token: zh-limits
-sidebar_position: 144
+sidebar_position: 142
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/limits/source.md"
 displayed_sidebar: default
 

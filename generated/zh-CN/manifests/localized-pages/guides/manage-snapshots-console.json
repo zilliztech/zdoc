@@ -5,8 +5,8 @@
   "page": "manage-snapshots-console",
   "page_url": "tutorials/development/snapshots/manage-snapshots-console",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "af8490f2c9f1c672095f465d408ca86958dc182628e918708f6bc1742aeb3bd7",
+    "navigation_digest": "e7875f30b33d32e8f2fa945c21624bd6f844561833e8214a0079547f564e22d9",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-    "sha256": "0af7923272ef35d70005c49c17a3b3d49aa7e68d85689a7d1fcd320a5fb1b596"
+    "sha256": "34abb1af0124c55a2a3fc117bb0bf04802bba20f4ad2dd3bb62445a5d376595d"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-      "sha256": "0af7923272ef35d70005c49c17a3b3d49aa7e68d85689a7d1fcd320a5fb1b596"
+      "sha256": "34abb1af0124c55a2a3fc117bb0bf04802bba20f4ad2dd3bb62445a5d376595d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "reczz28dk9kXR5Pw"
 }

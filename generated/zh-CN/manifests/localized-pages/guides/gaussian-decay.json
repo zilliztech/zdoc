@@ -5,8 +5,8 @@
   "page": "gaussian-decay",
   "page_url": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d694b7ec89e545802ef199c4bc55c19b18aa37d9d5bf26f54361676f7d310494",
+    "navigation_digest": "0a1c2016e6355efdae974dfe0b5a3f1362e89935a3458e9b6038fc5d04161a72",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
-    "sha256": "f86aa933fdcb9daa6f4c1babe9d60ebbd0e2103574c0c66b18e690e6581a95d3"
+    "sha256": "f16f741dc60b7df28817a6137889ac6f19df61d92758e7a415ced027e273ee6e"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzHD0m1woB"
 }

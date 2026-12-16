@@ -5,8 +5,8 @@
   "page": "access-log-overview",
   "page_url": "tutorials/management/access-logs/access-log-overview",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "822757b348bbf574c5e8ea0c6da3d9eb11db94aac79a283f30982eee8839decd",
+    "navigation_digest": "7c9ab8827b06824f5d39038ae580631986ea3308b5c3dd64e037e3ad7ee33528",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-overview.md",
-    "sha256": "871c362f38f8bc91c9fb6d9c1e76f0cf538543634b07099286d3f85ea5665816"
+    "sha256": "b170372c2b8976738e8aa62b4ada450f1cfb392540404329ace006446fceef8f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "871c362f38f8bc91c9fb6d9c1e76f0cf538543634b07099286d3f85ea5665816"
+      "sha256": "b170372c2b8976738e8aa62b4ada450f1cfb392540404329ace006446fceef8f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "f5223618263a96a810c46e61c9a69e7b5fc3b9fc0c5cc4cdf21608034e0c7e8f"
+      "sha256": "30d5bc29cf8c1b8d1f3ebb7cf6d0963eb57badecc4b746037ff2f98dc9eb07f3"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFuzL2Pvn"
 }

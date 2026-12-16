@@ -10,7 +10,7 @@ notebook: FALSE
 description: "项目告警功能通过对集群指标（如 CU、Query QPS）进行主动监控，在满足指定条件时发送通知，帮助您主动监控 Zilliz Cloud 集群的状态。配置项目告警后，您能在潜在问题出现时立即收到通知，确保及时处理。 | BYOC"
 type: origin
 token: zh-manage-project-alerts
-sidebar_position: 72
+sidebar_position: 70
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-project-alerts/source.md"
 displayed_sidebar: default
 

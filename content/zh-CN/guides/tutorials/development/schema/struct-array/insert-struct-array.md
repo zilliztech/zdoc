@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当每个 Entity 包含有序的结构化元素列表时，可以向 StructArray Field 插入数据。在 insert payload 中，StructArray Field 表示为对象数组。每个对象表示一个 Struct 元素，并使用 Collection Schema 中定义的 Struct subfield 名称。 | Cloud"
 type: origin
 token: zh-insert-struct-array
-sidebar_position: 90
+sidebar_position: 88
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/insert-struct-array/source.md"
 displayed_sidebar: default
 

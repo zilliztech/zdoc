@@ -5,8 +5,8 @@
   "page": "amazon-marketplace-cn",
   "page_url": "tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "36f885acbe23421239ce717f26a13eb4909897af1d8d44df6f35ade1b6f20716",
+    "navigation_digest": "6be508898d3b06b7905e02fea677f4aa968ea1315b872e9a4259927a937654dd",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn.md",
-    "sha256": "f484c8f78c7709530dc9bfda2b362f08a229cda9bb00740d4d9b2914ee807464"
+    "sha256": "f5c2090f4a2d374b3284c71d945d09d28466c256c2cde0fbeef081879775c654"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn.md",
-      "sha256": "f484c8f78c7709530dc9bfda2b362f08a229cda9bb00740d4d9b2914ee807464"
+      "sha256": "f5c2090f4a2d374b3284c71d945d09d28466c256c2cde0fbeef081879775c654"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn.md",
-      "sha256": "139289fd09bdac1522d57aa8d07ebe20f485c20beea55d844f9cb0571da1ea71"
+      "sha256": "d5f6de0a9095977659f6a8e111311152d1e65b8ec08ba3269ba41cae71a78700"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFYC2jeRj"
 }

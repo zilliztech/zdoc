@@ -5,8 +5,8 @@
   "page": "enterprise-verification",
   "page_url": "tutorials/management/billing-management/set-up-payment-method/enterprise-verification",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0f0672d5d784452935283b116ed006918eebea9e5ed48d285cfcad076054b839",
+    "navigation_digest": "a1923296af80f0bcff36fa170cc56cc23ac0f47f8ab91f5a29f880e09298c8c3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-    "sha256": "9da728ea17341d6d20ae5774524ebce26c1c45c6836fca96b55301a621d49b33"
+    "sha256": "17a0c75824c2c087469e3b80b382df9452eb7f407b9061f5b220def80d9dc789"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-      "sha256": "9da728ea17341d6d20ae5774524ebce26c1c45c6836fca96b55301a621d49b33"
+      "sha256": "17a0c75824c2c087469e3b80b382df9452eb7f407b9061f5b220def80d9dc789"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-      "sha256": "a0d8839a8adf13456d075a883efb6c622fe7118c4d292b008e30c4d84ff580bd"
+      "sha256": "e4e3c65be57905f287196150cdeb300c5f9ef9b4399f61c1ad88c404df468d21"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFWqXNitK"
 }

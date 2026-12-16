@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Prometheus 监控系统能够在指定的时间间隔内从配置的目标收集指标，评估规则表达式，展示结果，并根据特定条件触发告警。 | Cloud"
 type: origin
 token: zh-prometheus-monitoring
-sidebar_position: 75
+sidebar_position: 73
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/prometheus-monitoring/source.md"
 displayed_sidebar: default
 

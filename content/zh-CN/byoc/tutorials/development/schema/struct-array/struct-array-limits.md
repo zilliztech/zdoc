@@ -10,7 +10,7 @@ notebook: FALSE
 description: "StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search mode，以及 StructArray 专用 Filter。在生产中依赖 StructArray 行为前，请使用本文作为限制参考。 | BYOC"
 type: origin
 token: zh-struct-array-limits
-sidebar_position: 89
+sidebar_position: 87
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/struct-array-limits/source.md"
 displayed_sidebar: default
 

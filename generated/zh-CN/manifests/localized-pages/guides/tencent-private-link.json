@@ -5,8 +5,8 @@
   "page": "tencent-private-link",
   "page_url": "tutorials/management/private-endpoint/tencent-private-link",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,22 +22,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b542d178a5d1d1ce380c4027c2f820ceb810e4e49847c945db550f7f773203ef",
+    "navigation_digest": "ece80199217dfb33b80cdafaeeab7b7c4dd23debe716377f500bc6d56c6acb5d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/private-endpoint/tencent-private-link.md",
-    "sha256": "79adf7c60e6529ca70d48029dd7d008b8b15713bdf502554922a1177bf30ee1c"
+    "sha256": "8bed7971fcf5a591891de85cf7dd6aa822ce980baae97745def517d2a4d6da06"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/private-endpoint/tencent-private-link.md",
-      "sha256": "79adf7c60e6529ca70d48029dd7d008b8b15713bdf502554922a1177bf30ee1c"
+      "sha256": "8bed7971fcf5a591891de85cf7dd6aa822ce980baae97745def517d2a4d6da06"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFVaDAXae"
 }

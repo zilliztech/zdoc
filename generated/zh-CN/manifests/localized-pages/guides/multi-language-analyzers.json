@@ -5,8 +5,8 @@
   "page": "multi-language-analyzers",
   "page_url": "tutorials/development/analyzer/multi-language-analyzers",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "68f962f5aef1e23486b23eaf4e248fa0c9eb26c027614c3e066103abed0eaf3a",
+    "navigation_digest": "538170cb35b3e92b3979175868223682e9a924d61ca1d1d6ec737aa3964ab4c3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/multi-language-analyzers.md",
-    "sha256": "56ce542866b61d7b43a43db59e7b0418c3eb7095599c1e62fa69b5adb0375233"
+    "sha256": "a376d6f060c25eaca69fe1cc9df0b081c8895a05bef540ff3df740cee1a98ea8"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzC40wIAjF"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本小节主要介绍如何在您的亚马逊云科技 VPC 终端节点和您托管在亚马逊云科技云上的 Zilliz Cloud 集群之间建立私网连接（PrivateLink）。 | Cloud"
 type: origin
 token: zh-setup-a-private-link-aws
-sidebar_position: 114
+sidebar_position: 112
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/setup-a-private-link-aws/source.md"
 displayed_sidebar: default
 

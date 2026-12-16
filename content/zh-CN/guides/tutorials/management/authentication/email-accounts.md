@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 注册账户后，您可对账户信息进行管理。您可以编辑账号设置以及删除账号。 | Cloud"
 type: origin
 token: zh-email-accounts
-sidebar_position: 106
+sidebar_position: 104
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/email-accounts/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "manage-backup-files",
   "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "70fc59735ed9a1af8144311ee9a50029eb4c0968f7e429147718e51d2569734b",
+    "navigation_digest": "ad2143b8c74a425b3f70b64809dbf13d9ec29dc827ba6f7adcb6379880c74d49",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
-    "sha256": "01a48aefaec4314002a546519a353d71b0cf41649bbefba0e932cf9d71d0231a"
+    "sha256": "29321a16c92a5b1b1631bf41a51db65cd8026e7f304bb487100cfee1b64b0ddd"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "01a48aefaec4314002a546519a353d71b0cf41649bbefba0e932cf9d71d0231a"
+      "sha256": "29321a16c92a5b1b1631bf41a51db65cd8026e7f304bb487100cfee1b64b0ddd"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "5cf61c6e438def6b47b296af4b62f7854f40325068636690e886150aff4796ad"
+      "sha256": "3350f1ec62a456530be0c1da0e6111bd99277d56f959579602deb1f996c412b8"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSF5vws1uz"
 }

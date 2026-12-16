@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Spark 批量任务异步执行，并在从提交到完成期间会经过多个不同的状态。本文将解释任务的生命周期，并展示如何查看任务列表、获取任务详情，以及取消一个处于可取消状态的任务。 | Cloud"
 type: origin
 token: zh-manage-batch-jobs
-sidebar_position: 129
+sidebar_position: 127
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-batch-jobs/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，备份指的是数据副本，用于在发生数据丢失或系统故障时恢复整个集群或集群中的部分 Collection。 | Cloud"
 type: origin
 token: zh-create-backup
-sidebar_position: 47
+sidebar_position: 45
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-backup/source.md"
 displayed_sidebar: default
 

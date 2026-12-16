@@ -10,7 +10,7 @@ notebook: FALSE
 description: "访问日志记录集群上的搜索和查询活动。您可以使用自己的分析工具了解请求性能，以及应用如何使用您的数据。 | Cloud"
 type: origin
 token: zh-access-log-overview
-sidebar_position: 99
+sidebar_position: 97
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/access-log-overview/source.md"
 displayed_sidebar: default
 

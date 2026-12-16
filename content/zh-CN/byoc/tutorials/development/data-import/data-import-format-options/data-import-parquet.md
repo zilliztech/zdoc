@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Apache Parquet 是一个开源的，基于列的数据文件格式。用来优化数据存储和检索效率。它提供了高性能的数据压缩和编码方案来管理复杂的打包数据，并提供多种编程语言和分析工具支持。 | BYOC"
 type: origin
 token: zh-data-import-parquet
-sidebar_position: 111
+sidebar_position: 109
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-parquet/source.md"
 displayed_sidebar: default
 

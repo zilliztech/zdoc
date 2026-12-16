@@ -10,7 +10,7 @@ notebook: FALSE
 description: "主键去重任务识别大规模数据集中主键相同的记录，并移除冗余的数据。当因重复导入、数据预处理流水线重试、数据迁移或数据源重叠等原因导致数据集中存在重复数据时，可以使用该任务进行主键去重。 | Cloud"
 type: origin
 token: zh-primary-key-dedup
-sidebar_position: 124
+sidebar_position: 122
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/primary-key-dedup/source.md"
 displayed_sidebar: default
 

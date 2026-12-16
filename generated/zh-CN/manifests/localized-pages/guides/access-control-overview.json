@@ -5,8 +5,8 @@
   "page": "access-control-overview",
   "page_url": "tutorials/management/access-control/access-control-overview",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d8b95fad666e04ebbafaa4705e580e86e0a3c9e99f990f02e58f6f602ed4af68",
+    "navigation_digest": "b2088adaff4c3f2e656e9b5beb700fecb66633b09e125f378d856efe57736770",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
-    "sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+    "sha256": "42692a7467cb461f334416221456ddc380d98b1f742c1efc1c63c65a8af5364f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+      "sha256": "42692a7467cb461f334416221456ddc380d98b1f742c1efc1c63c65a8af5364f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "d05114012a706cf8a3a97ea4e8fc67974d7dba566dd87bc93b8e7ad48b5dbe00"
+      "sha256": "55b030dbd42d14f9d7b0472688c9d9d97ac7f0c78fad860b0499536e74b8c9fb"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFiko38Pn"
 }

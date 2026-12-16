@@ -10,7 +10,7 @@ notebook: FALSE
 description: "外部迁移功能简化了将向量数据库和搜索系统迁移至 Zilliz Cloud 的过程。无论您是从 Qdrant 等向量数据库迁移，还是从 Elasticsearch、OpenSearch 等支持向量的搜索引擎迁移，Zilliz Cloud 均提供迁移工具，在确保数据完整性的同时最大限度降低迁移复杂度。 | Cloud"
 type: origin
 token: zh-external-migration-basics
-sidebar_position: 59
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/external-migration-basics/source.md"
 displayed_sidebar: default
 

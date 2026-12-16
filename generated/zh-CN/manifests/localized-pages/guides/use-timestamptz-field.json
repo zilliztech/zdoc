@@ -5,8 +5,8 @@
   "page": "use-timestamptz-field",
   "page_url": "tutorials/development/schema/use-timestamptz-field",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b16c8af9dd82218a52839a2c8d41429c38817635eda945dfb4660958c09d0f0c",
+    "navigation_digest": "22e4c0c71296e1c6d038b6b7b0c2f9af7377585a52594346f83d20c6ac010e17",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-timestamptz-field.md",
-    "sha256": "d0ac14219e49c75c779f7e208cad8c06db14f00b03eec7e926b4ea9feb551744"
+    "sha256": "b17e5dec7e63900baf151e03dac6bc2816efd9231533816ac17def2e681a9bcf"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOMcG2WYk"
 }

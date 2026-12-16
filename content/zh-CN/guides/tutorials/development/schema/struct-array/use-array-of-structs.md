@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当一个 Entity 需要存储有序的结构化元素列表时，可以使用 StructArray，例如一个文档包含多个片段、一个页面包含多个视觉块，或一个视频包含多个片段。StructArray 会把这些元素保留在父 Entity 内，同时仍允许对每个元素内部的 Field 执行 Vector Search 和 Scalar Filtering。 | Cloud"
 type: origin
 token: zh-use-array-of-structs
-sidebar_position: 87
+sidebar_position: 85
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-array-of-structs/source.md"
 displayed_sidebar: default
 

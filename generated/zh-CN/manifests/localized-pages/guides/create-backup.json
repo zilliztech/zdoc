@@ -5,8 +5,8 @@
   "page": "create-backup",
   "page_url": "tutorials/management/backup-and-restore/create-backup",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "6acdced37008df02d4c2b2fda451565fffa79711a023017e61c3570536b58156",
+    "navigation_digest": "773045e26d2179cc93c10df07a4babb8091ae6f99f1de3d6799b48adfad356ff",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-    "sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263"
+    "sha256": "ab03e4d9efdd60743a65a4e25b5118cf0a9cd3aa77a8a60bd6ab80c9f0bbb797"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263"
+      "sha256": "ab03e4d9efdd60743a65a4e25b5118cf0a9cd3aa77a8a60bd6ab80c9f0bbb797"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "ea540daf628eefb95de47edfdc12d2c6f6a64d23fac54d3cee26c82fcd92c83d"
+      "sha256": "0bc66f580a7e9065a539d2ee5e21b89c75c4e7b2cdf86c9025dd1aa2943a3468"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSF2wlJH44"
 }

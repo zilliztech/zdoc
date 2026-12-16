@@ -5,8 +5,8 @@
   "page": "enable-dynamic-field",
   "page_url": "tutorials/development/schema/enable-dynamic-field",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "e247c4edf470a8697b86834934e4fd9819250d8dacabf81e28c19eded3302b5a",
+    "navigation_digest": "a3af9968fd77ff5d8c1c69a84e0b23d8d61f770f87f6606a63a860b979a28d53",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/enable-dynamic-field.md",
-    "sha256": "aef9fff77e642ace86eb88b2a0daa8a71b6ae6ae550c4d19f1ab28139dfcd492"
+    "sha256": "73997c834d5858495b2108d06f58030639d84e19472c7b3ff7af7c7bfd46f99d"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzONOsmKmY"
 }

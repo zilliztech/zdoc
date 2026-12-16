@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
 token: zh-choose-the-right-analyzer-for-your-use-case
-sidebar_position: 181
+sidebar_position: 179
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case/source.md"
 displayed_sidebar: default
 

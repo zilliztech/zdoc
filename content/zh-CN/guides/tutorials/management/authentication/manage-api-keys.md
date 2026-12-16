@@ -10,7 +10,7 @@ notebook: FALSE
 description: "API 密钥用于验证向 Zilliz Cloud 发送请求的用户和应用程序的身份。本文介绍可用的密钥类型以及如何管理这些密钥。 | Cloud"
 type: origin
 token: zh-manage-api-keys
-sidebar_position: 107
+sidebar_position: 105
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-api-keys/source.md"
 displayed_sidebar: default
 

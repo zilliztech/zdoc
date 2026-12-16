@@ -5,8 +5,8 @@
   "page": "schema-design-with-structs",
   "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c65026036d6aedc1ffe497637915dd6d5462d0ae2b25e8591ed4bd0e876ceff2",
+    "navigation_digest": "f7c18912332dd3090de7c9d2e4e00eca8697f2389079e9bd4c3d88f628d06c23",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/schema-best-practices/schema-design-with-structs.md",
-    "sha256": "0a6ba9a8bc2c7f255770fb18ed384d1562c4092dafbc46fb6cebbb76d7b7fc0f"
+    "sha256": "3c195ef8a5580d23ab3ee93e49488e881f06f5b061dca2a9db4db706e5337ad3"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzP4kxLyLf"
 }

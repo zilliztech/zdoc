@@ -5,8 +5,8 @@
   "page": "bm25-function",
   "page_url": "tutorials/development/function/bm25-function",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "01bb29cc53e7db5abceee94214b878de2d5a5dd388eedf3bb5abb6014b9797a6",
+    "navigation_digest": "1a0c9e2c3a1e3c80cb0507293fb43fbd529dfb01c434c92eccc7122fd724a0d0",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/bm25-function.md",
-    "sha256": "d3c349a42afde09e534b914127f6c4905456b38e7133a4baf88d0599b7b014f5"
+    "sha256": "c85a58a0ae3d8f262fae348c14e44039025b129c80a843261cff6890b6129c9b"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzGCYROO4e"
 }

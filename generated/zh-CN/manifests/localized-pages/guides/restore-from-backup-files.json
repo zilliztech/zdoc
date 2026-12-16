@@ -5,8 +5,8 @@
   "page": "restore-from-backup-files",
   "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c2ff1c465d760e8755c1fd989cf1086b7120ee920657d5e3efdf3090ae4e8c49",
+    "navigation_digest": "8fb82c4df4efd2c9cfa6054b4b6cb66b2a9f331ea8ee62c9c83af3231678bf85",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-    "sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb"
+    "sha256": "8d4e2d3dc75cab98568bb9aad3deae8948885b59d77a545aeb9253d3fe8a9311"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb"
+      "sha256": "8d4e2d3dc75cab98568bb9aad3deae8948885b59d77a545aeb9253d3fe8a9311"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "9847acf3fa0b292f4b6697d5bfd387b77add511239950e8d2bdaec1a4b0234b9"
+      "sha256": "e638f999307b66cb79aa2bc95a89b3c19e31b3be4505df54e5de44c1b9751657"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSF4oXKE6z"
 }

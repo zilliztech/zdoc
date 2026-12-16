@@ -5,8 +5,8 @@
   "page": "import-data-via-sdks",
   "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1004e34a9d181807a848bf65a3cf0a3a492b33719fab6a3a3dfd913dd39e9ec4",
+    "navigation_digest": "272a2ae55bf63f3cae20aed474d8c506c8efd603c3e0676fadb3af902fceb22b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-    "sha256": "945b6c8b1ab408a67e402eb19d87c30b189ee4fb254d300fbd6f5d4c3f85d891"
+    "sha256": "0575035fbca0ff8e344df3ad855c99a61740c1d4d2090dbf09b2b86855024836"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "945b6c8b1ab408a67e402eb19d87c30b189ee4fb254d300fbd6f5d4c3f85d891"
+      "sha256": "0575035fbca0ff8e344df3ad855c99a61740c1d4d2090dbf09b2b86855024836"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "8a3165b154082de28b313cdbf4718f21d1e8eaa6c27a6da3fd1bb691907a0f99"
+      "sha256": "cfc2e76e2b2d5ce0d42db76c1e45f68f7cf846c63d67094ebd4f03a40b197e6a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKBxAX5re"
 }

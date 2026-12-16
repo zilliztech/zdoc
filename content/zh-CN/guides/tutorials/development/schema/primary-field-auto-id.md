@@ -10,7 +10,7 @@ notebook: FALSE
 description: "每个 Zilliz Cloud 的 Collection 都必须定义一个主键（Primary Field），用于唯一标识每个 Entity。 | Cloud"
 type: origin
 token: zh-primary-field-auto-id
-sidebar_position: 74
+sidebar_position: 72
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/primary-field-auto-id/source.md"
 displayed_sidebar: default
 

@@ -80,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         现在您可以通过 RESTful API 以编程方式管理存储集成。该 API 支持创建、列出、查看、验证和删除集成，并可在 RESTful API、CLI 与 Terraform 之间统一自动化工作流。
 
-        更多内容，可以查看[存储集成操作](/reference/restful/storage-integration-operations-v2)及[阿里云对象存储](./integrate-with-alibaba-cloud-oss#create-storage-integration-programmatically)。
+        更多内容，可以查看[存储集成操作](/reference/restful/storage-integration-operations-v2)及[阿里云对象存储](./integrate-with-alibaba-cloud-oss)。
 
         ## 用户和角色相关接口及操作界面提供描述字段\{#add-descriptions-to-users-and-roles}
 

@@ -5,8 +5,8 @@
   "page": "cluster-users-sdk",
   "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3d560c25f363799c90922016100715cd02312df4d5842e5dd1837ba3462018b1",
+    "navigation_digest": "d674a450c0137cca5dbdf9fd88500b3b690bfdf457bab55fb77819294d06b1a6",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-    "sha256": "9536022b6190fea6f3fde772e6426effdcb3e69a3a5c9fcd6e1299a1f277f891"
+    "sha256": "1353a438af8a5d7553b6c0c4174fac402b7cec03d810dc85e45785ff0a6fb815"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "sha256": "9536022b6190fea6f3fde772e6426effdcb3e69a3a5c9fcd6e1299a1f277f891"
+      "sha256": "1353a438af8a5d7553b6c0c4174fac402b7cec03d810dc85e45785ff0a6fb815"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "sha256": "b0704a5f7d5beb4bbccbfb7574253cee79c2f32aff607317380984d5c4e8d6b2"
+      "sha256": "9099302bf28444833cf4f03585ce26f8021adf014e98306cf4c29fb454ba9453"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFjng8WfD"
 }

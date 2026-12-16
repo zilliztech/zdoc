@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 的用量页为您提供可视化的成本分析能力，支持从多个维度查看 Zilliz Cloud 按量计费集群的使用和消费情况以及包年包月集群额外产生的存储和备份费用。 | Cloud"
 type: origin
 token: zh-analyze-cost
-sidebar_position: 142
+sidebar_position: 140
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/analyze-cost/source.md"
 displayed_sidebar: default
 

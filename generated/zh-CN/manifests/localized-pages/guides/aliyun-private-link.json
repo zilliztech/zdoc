@@ -5,8 +5,8 @@
   "page": "aliyun-private-link",
   "page_url": "tutorials/management/private-endpoint/aliyun-private-link",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,22 +22,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "7c66d52ffeab88a212fea0f345b9ccd1580339892dbc0f1f791ea9397529247c",
+    "navigation_digest": "afec2649e176fdb92d7bd4a217d173520d7736936d8b9e7f1eb5e848021b9cc1",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/private-endpoint/aliyun-private-link.md",
-    "sha256": "697e2b35db537b4f59cf16f9f2dff2fe0b034ba3b50c8ce704119868bf4d582f"
+    "sha256": "46a2ed92ab0881bf46f7f981da9294e04a5cf5f477a8c945f493b5372350439f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/private-endpoint/aliyun-private-link.md",
-      "sha256": "697e2b35db537b4f59cf16f9f2dff2fe0b034ba3b50c8ce704119868bf4d582f"
+      "sha256": "46a2ed92ab0881bf46f7f981da9294e04a5cf5f477a8c945f493b5372350439f"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFUxYuULG"
 }

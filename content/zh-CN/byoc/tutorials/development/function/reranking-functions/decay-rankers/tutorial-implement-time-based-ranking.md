@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在许多搜索应用中，内容的时效性与相关性同样重要。新闻文章、产品列表、社交媒体帖子和研究论文都受益于能平衡语义相关性与时效性的排名系统。本教程将展示如何使用 Decay Ranker 在 Zilliz Cloud 中实现基于时间的排名。 | BYOC"
 type: origin
 token: zh-tutorial-implement-time-based-ranking
-sidebar_position: 148
+sidebar_position: 146
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "manage-invoice",
   "page_url": "tutorials/management/billing-management/manage-invoice",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d0c7718196fcf8822cd43cf91702d8016614b6ea58a1afc68ff1d06cfa418755",
+    "navigation_digest": "e7c6ca4844fea92839ca33d084cf75f28c6e5397363a844a8bb6c898a5564d2d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-invoice.md",
-    "sha256": "9f2ad2ce2e4fd14de66de4646726837f6e67cadf1a8e3916d3d5cc3137ed2858"
+    "sha256": "1c8e59d9ce1d65f4c4410d403ef3e1c21bbc9653e68da488e36171d394390c28"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-invoice.md",
-      "sha256": "9f2ad2ce2e4fd14de66de4646726837f6e67cadf1a8e3916d3d5cc3137ed2858"
+      "sha256": "1c8e59d9ce1d65f4c4410d403ef3e1c21bbc9653e68da488e36171d394390c28"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/manage-invoice.md",
-      "sha256": "39e42f39f80c84c18afd08a420ee8d23689f033df4f37455371f7c61128bc4ec"
+      "sha256": "d42db564881f76d47108cc21ccd2ca2f6a0b4d8d37f600fecf049cf44fb1ebcf"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFBqVYToJ"
 }

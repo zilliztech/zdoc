@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文档说明腾讯云向量数据库迁移过程中 Zilliz Cloud 的数据类型映射规则、JSON 字段转换机制及 Collection 命名规范。 | Cloud"
 type: origin
 token: zh-migrate-from-tencent-cloud
-sidebar_position: 63
+sidebar_position: 61
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-tencent-cloud/source.md"
 displayed_sidebar: default
 

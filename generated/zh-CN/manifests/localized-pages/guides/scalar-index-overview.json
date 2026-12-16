@@ -5,8 +5,8 @@
   "page": "scalar-index-overview",
   "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
   "inputs": {
-    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "90f1583ab5c97aee0f45ab10e5b831ded29ca1b9caa0b9d869ba59c331504c02",
+    "navigation_digest": "498cf30176b0f4838a10ab73c6c55cd53d4afca97bc98aab7ba5eeb05957acb7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-    "sha256": "3890b7bda6597824216c20b6837c907cba505b59c683294b2b7b26b09243d0f3"
+    "sha256": "56a68a5e3f183762a7baf58a2eeaa56157bd97c351d9a36330c7dd97bb4d543d"
   },
   "channel": null,
-  "fetch_run_id": "49197812199",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "reczz28i70ruLHKb"
 }

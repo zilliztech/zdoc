@@ -5,8 +5,8 @@
   "page": "schedule-automatic-backups",
   "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1179f065acb680ff50be6f5b340e0be9096c5c80f3b433d89911d31484398640",
+    "navigation_digest": "84b3a83f332721ac0275a00e8b019b5274381f14eeda9b21abb17343ddcebd0f",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-    "sha256": "b860c9fceba57e95cd1feef3e489ff61fa083c90f28c7fd2e6eb622b27579424"
+    "sha256": "d9bb19a5c2e971292fd60cdfd9ba8f5b93e25a82396709546931964fa1847e93"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "b860c9fceba57e95cd1feef3e489ff61fa083c90f28c7fd2e6eb622b27579424"
+      "sha256": "d9bb19a5c2e971292fd60cdfd9ba8f5b93e25a82396709546931964fa1847e93"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "7ed7887d847a6738766270f4b8b4df50fbb62020e9f162ef9fc2ed4d3ff93306"
+      "sha256": "bc9ee4987c6ce6d2ce75ee30c2ff3a54cd2d4e9c4dfec2f779044c0649748f94"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSF39OqCrn"
 }

@@ -5,8 +5,8 @@
   "page": "data-transfer-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "97a1016bf58a22e160e04b31e6c8474c62eaf16ac18531d3f4ad3716c5954100",
+    "navigation_digest": "5eb8bbd6b9190b9bb759632557fbc7520133a83690fcbf446f99dae969d75a54",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
-    "sha256": "6463a0aeb252b55ef153cbd2b029d69da93d0e877ca523d10ee36fe1a67ba64b"
+    "sha256": "f31c1c0f017a91c16b5315269fd9f2be113432979038437401cd53e192420c8a"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
-      "sha256": "6463a0aeb252b55ef153cbd2b029d69da93d0e877ca523d10ee36fe1a67ba64b"
+      "sha256": "f31c1c0f017a91c16b5315269fd9f2be113432979038437401cd53e192420c8a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFIifzD97"
 }

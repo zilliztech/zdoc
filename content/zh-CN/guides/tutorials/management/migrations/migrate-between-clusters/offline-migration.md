@@ -10,7 +10,7 @@ notebook: FALSE
 description: "离线迁移允许您在计划的停机时间内，将现有集群数据从源集群迁移到目标集群。此方法支持在同一组织内或不同组织之间进行迁移，适用于可以接受短暂停机的场景，例如计划维护或小规模数据库迁移。 | Cloud"
 type: origin
 token: zh-offline-migration
-sidebar_position: 67
+sidebar_position: 65
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/offline-migration/source.md"
 displayed_sidebar: default
 

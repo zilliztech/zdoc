@@ -5,8 +5,8 @@
   "page": "trie-index-type",
   "page_url": "tutorials/development/index/scalar-index/trie-index-type",
   "inputs": {
-    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "9eedaa2e64a7166a04b285867aa7ce8f73ba71c4f0d8537a5b06237acb7ec2b1",
+    "navigation_digest": "d6f98cd71d9b25be3d258983e6788fe8c9936c72e9f52737f00b2cff258eeefd",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-    "sha256": "a79dbc1bca3a4a05519f537d4c3ae843e1a4ae1c4c8b8aa0d83ca58501e2406e"
+    "sha256": "7d6b8f8f6334ddbf37ef1c829dcfe0d453b61c6fae22e9744af3ee36996f1246"
   },
   "channel": null,
-  "fetch_run_id": "49197812199",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "reczz28iTfg19q8x"
 }

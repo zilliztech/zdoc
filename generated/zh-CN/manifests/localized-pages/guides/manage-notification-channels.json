@@ -5,8 +5,8 @@
   "page": "manage-notification-channels",
   "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
   "inputs": {
-    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
-    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "87dea3d3b77c71a9f1469e11f87b8b18ca342eac9d945f2dd7188bd35b8d3b29",
+    "navigation_digest": "ed4d2873fb6fcb6b3845a08cf2d7120fa58e467474be1012f8eaa2acd237f5a0",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
-    "sha256": "5ce76edd823703f62a956fbdd579209efce8dc68a9481d8e7088d6c04c8e54d4"
+    "sha256": "c7b198b1fede8d0fe6dbf87d7ed2f8b4df28b57f168cb62bed5501048fd190ac"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "sha256": "5ce76edd823703f62a956fbdd579209efce8dc68a9481d8e7088d6c04c8e54d4"
+      "sha256": "c7b198b1fede8d0fe6dbf87d7ed2f8b4df28b57f168cb62bed5501048fd190ac"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "sha256": "f7b8f5713777669874e368a8840a228fa83496b74e390f0c05e09d847fb6533b"
+      "sha256": "cc7609f6f3b077b341a3bbe19a5575b51bc0739ab14ffc8038a29c9df3ff8d27"
     }
   ],
   "channel": null,
-  "fetch_run_id": "48455823035",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFdIt8kqZ"
 }

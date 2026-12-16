@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍如何创建和管理 Snapshot，包括： | Cloud"
 type: origin
 token: zh-manage-snapshots
-sidebar_position: 184
+sidebar_position: 182
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-snapshots/source.md"
 displayed_sidebar: default
 

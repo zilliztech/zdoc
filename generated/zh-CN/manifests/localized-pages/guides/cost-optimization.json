@@ -5,8 +5,8 @@
   "page": "cost-optimization",
   "page_url": "tutorials/management/cost-management/cost-optimization",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "9f2babbcd69b7699ec200e3471f07c520f48630f318d518c2d71747b0509f190",
+    "navigation_digest": "fdaa37945e85bd39e23672745c698155ad0c6207552883a5b99e910202add2a5",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
-    "sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26"
+    "sha256": "26d14f671765365420ca9614000104c28117a74011425efa492894c3ebb3d224"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
-      "sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26"
+      "sha256": "26d14f671765365420ca9614000104c28117a74011425efa492894c3ebb3d224"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFKabl6E9"
 }

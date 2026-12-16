@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本小节为一个快速引导教程，旨在帮助您在 Zilliz Cloud 上快速开始包含数据准备、建立 Collection 到开始导入数据等子任务在内的全流程数据导入任务。通过本节，你将掌握： | BYOC"
 type: origin
 token: zh-data-import-zero-to-hero
-sidebar_position: 120
+sidebar_position: 118
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/source.md"
 displayed_sidebar: default
 

@@ -9,22 +9,20 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持与 Amazon Simple Storage Service（Amazon S3） 集成。 | Cloud"
 type: origin
-token: Bt3swdJKaigDQgkrzSwcoEEgnV4
-sidebar_position: 1
+token: zh-integrate-with-amazon-s3-cn
+sidebar_position: 68
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-amazon-s3-cn/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Amazon S3
 
-Zilliz Cloud 支持与 Amazon Simple Storage Service（[Amazon S3](https://docs.amazonaws.cn/AmazonS3/latest/userguide/Welcome.html)） 集成。
+Zilliz Cloud 支持与 Amazon Simple Storage Service（<a href="https://docs.amazonaws.cn/AmazonS3/latest/userguide/Welcome.html">Amazon S3</a>） 集成。
 
 该存储集成可用于：
 
@@ -96,7 +94,7 @@ Zilliz Cloud 支持与 Amazon Simple Storage Service（[Amazon S3](https://docs.
     <Admonition type="info" title="说明">
 
     - 创建存储桶的云地域必须与 Zilliz Cloud 集群所在地域一致。Zilliz Cloud 支持的区域可参考[云服务提供商和地域](/docs/cloud-providers-and-regions)。
-    
+
     - 如果集群运行在不同区域，需要分别为每个区域创建集成。
 
     </Admonition>
@@ -202,7 +200,7 @@ Zilliz Cloud 支持与 Amazon Simple Storage Service（[Amazon S3](https://docs.
     <Admonition type="info" title="说明">
 
     - `<bucket>` 需要替换为你的存储桶实际名称。
-    
+
     - `<region>`, `<account_id>`, and `<key_id>` 需要替换为对应的值。详情请参考 AWS 文档中的[密钥标识符](https://docs.amazonaws.cn/kms/latest/developerguide/concepts.html)一节的相关内容。
 
     </Admonition>
@@ -308,7 +306,7 @@ Zilliz Cloud 支持与 Amazon Simple Storage Service（[Amazon S3](https://docs.
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -423,7 +421,7 @@ Zilliz Cloud 支持与 Amazon Simple Storage Service（[Amazon S3](https://docs.
 
 ![IohLb8sC2oQHLUxn4GzcDLF4nth](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/iohlb8sc2oqhluxn4gzcdlf4nth.png "IohLb8sC2oQHLUxn4GzcDLF4nth")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **集成中心**。
 
@@ -541,4 +539,3 @@ curl --request DELETE \
 ```
 
 关于请求及响应中各字段的说明，可以参考[删除 Storage Integration](/reference/restful/delete-storage-integration-v2)。
-

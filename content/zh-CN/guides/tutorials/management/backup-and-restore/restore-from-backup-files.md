@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏或系统故障时，从备份文件中恢复数据，保障业务连续性。这是一种可靠的手段，可用于灾难恢复、撤销错误更改，或创建用于测试的集群副本，将业务中断最小化。 | Cloud"
 type: origin
 token: zh-restore-from-backup-files
-sidebar_position: 50
+sidebar_position: 48
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/restore-from-backup-files/source.md"
 displayed_sidebar: default
 

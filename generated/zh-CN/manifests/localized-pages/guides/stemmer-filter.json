@@ -5,8 +5,8 @@
   "page": "stemmer-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/stemmer-filter",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "af15c4864dd041f2ac5bbdda1a7f9c728acffb0d275cbd466310816a9980f22a",
+    "navigation_digest": "3c9f316f8f42fa253b9963b3124654bd272de4c1b5e6bd55b835ee9635ad8bf7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/stemmer-filter.md",
-    "sha256": "7e5cad15d5d4b6a04182a081620787c056769fc3d7146f66308697a230c7d814"
+    "sha256": "9f0e17c8f0dcfb146317ee3a9a29bef071c86333fa5e523ff84c380d5bbadc57"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzBWd2ihm5"
 }

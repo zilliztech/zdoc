@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 允许您通过 dynamic field 的特殊功能插入具有灵活、不断演进 schema 的 entity。此字段实现为名为 `$meta` 的隐藏 JSON 字段，它会自动存储数据中未在 collection schema 中明确定义的字段。 | Cloud"
 type: origin
 token: zh-enable-dynamic-field
-sidebar_position: 94
+sidebar_position: 92
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/enable-dynamic-field/source.md"
 displayed_sidebar: default
 

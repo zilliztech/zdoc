@@ -10,7 +10,7 @@ notebook: FALSE
 description: "使用 `upsert` 操作可以方便地在 Collection 中插入或更新 Entity。 | BYOC"
 type: origin
 token: zh-upsert-entities
-sidebar_position: 105
+sidebar_position: 103
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/upsert-entities/source.md"
 displayed_sidebar: default
 

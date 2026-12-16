@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`asciifolding` 过滤器将基本拉丁Unicode块（前127个ASCII字符）之外的字符转换为其ASCII等效字符。例如，它将字符如 í 转换为 i，使得文本处理更加简单和一致，特别是对于多语言内容。 | Cloud"
 type: origin
 token: zh-ascii-folding-filter
-sidebar_position: 167
+sidebar_position: 165
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/ascii-folding-filter/source.md"
 displayed_sidebar: default
 

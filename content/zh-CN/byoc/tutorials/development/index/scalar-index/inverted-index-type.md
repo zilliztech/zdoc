@@ -10,7 +10,7 @@ notebook: FALSE
 description: "倒排索引（Inverted Index）是一种用于提高文本字段查询性能的索引技术，特别适合快速全文检索。其工作原理是将每个词汇映射到包含该词汇的文档列表（即倒排列表），从而在进行关键词搜索时，可以快速定位相关文档，大大减少检索时间。 | BYOC"
 type: origin
 token: zh-inverted-index-type
-sidebar_position: 192
+sidebar_position: 190
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/inverted-index-type/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "inverted-index-type",
   "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "28e9fe3c4b9321939e5bbdf12a1676cd8274d819a7dae45a36f72d68e5db5fae",
+    "navigation_digest": "c21930312e09ab7d449fc902c1203244c879cc931ad582c877637d56c45958fa",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
-    "sha256": "6e4b077fa498391132578d4f61c99e1fdccc942c327ca856b27a9842f60ff8e1"
+    "sha256": "918f4bf81d3bf77db9cd425b65db94fe3558096d5cfa13a6594be9d68afa0c7a"
   },
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKOkQoE5D"
 }

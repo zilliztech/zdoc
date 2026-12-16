@@ -5,8 +5,8 @@
   "page": "monitor-billing-alerts",
   "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "abb488dd07c36eb2dfe19dba5bdd59b5662b91e63c0a3fcd0f20ca143b8b53fa",
+    "navigation_digest": "86c41c6bf130abd9153c906ffb03ca71feed34b4aff2a417c955eadf4b409301",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
-    "sha256": "e5f2ed6ca77eea40a00b8ee5045df62e96beaceb712e953616a74fc013998329"
+    "sha256": "f8a1ccc3dec8ffa9ae634f832e5ced10f272247a3222a6a829bcfed637159a4e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "sha256": "e5f2ed6ca77eea40a00b8ee5045df62e96beaceb712e953616a74fc013998329"
+      "sha256": "f8a1ccc3dec8ffa9ae634f832e5ced10f272247a3222a6a829bcfed637159a4e"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFDtM9e5z"
 }

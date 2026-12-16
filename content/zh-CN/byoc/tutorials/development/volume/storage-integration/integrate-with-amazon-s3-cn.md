@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何授权 Zilliz Cloud 亚马逊云科技（中国）BYOC 或 BYOC-I 项目访问外部 Amazon S3 Bucket。您需要在 Bucket 所属的中国区账号中创建客户管理的 IAM 权限策略和角色，再将角色注册到 Zilliz Cloud。 | BYOC"
 type: origin
-token: GlLAw4IUeiA2OfkM7ufcje9ZnIb
-sidebar_position: 3
+token: zh-integrate-with-amazon-s3-cn
+sidebar_position: 68
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-amazon-s3-cn/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Amazon S3
@@ -66,7 +65,7 @@ Bucket Integration 具有 Region 属性。中国（北京）Region ID 为 `cn-no
 
 1. 输入唯一的**配置名称**和可选的**配置描述**。
 
-1. 根据用途选择 **Bucket 权限**。    
+1. 根据用途选择 **Bucket 权限**。
 
     | Bucket 权限 | 适用场景 | 授予的操作 |
     | --- | --- | --- |
@@ -81,7 +80,7 @@ Bucket Integration 具有 Region 属性。中国（北京）Region ID 为 `cn-no
 
 1. 在 **Region** 中选择将访问 Bucket 的 BYOC 数据面 Region。
 
-1. 在 [Amazon S3 控制台（中国区）](https://console.amazonaws.cn/s3/home)中确认目标 Bucket 位于同一 Region。    
+1. 在 [Amazon S3 控制台（中国区）](https://console.amazonaws.cn/s3/home)中确认目标 Bucket 位于同一 Region。
 
     | Region | Region ID | S3 区域 Endpoint |
     | --- | --- | --- |
@@ -177,7 +176,7 @@ Bucket Integration 具有 Region 属性。中国（北京）Region ID 为 `cn-no
 
 1. 绑定步骤 3 创建的 IAM 权限策略。
 
-1. 输入角色名称，例如 `ZillizBucketIntegrationRole`，检查配置并创建角色。    
+1. 输入角色名称，例如 `ZillizBucketIntegrationRole`，检查配置并创建角色。
 
     ```json
     {
@@ -246,4 +245,3 @@ External ID 将角色与当前集成绑定，用于降低跨账号访问中的 c
 | `AccessDenied` for `GetBucketLocation` | IAM 权限策略缺失、未绑定，或被其他策略拒绝。 | 确认角色对目标 `arn:aws-cn:s3:::<BUCKET_NAME>` 拥有 `s3:GetBucketLocation`，并检查权限边界和 Bucket Policy。 |
 | 角色扮演失败 | 角色 ARN、可信主体、ARN 分区或 External ID 不匹配。 | 重新复制 Zilliz Cloud 生成的信任策略，确认双方 ARN 均以 `arn:aws-cn:` 开头，并核对客户角色所属账号。 |
 | 连接到了错误的服务 Endpoint | 配置使用了全球区域的 `amazonaws.com` Endpoint。 | 中国区 S3 和 STS Endpoint 的域名后缀应为 `amazonaws.com.cn`；在 Zilliz Cloud 中填写 Bucket 名称和 Region，不要手动填写全球 Endpoint。 |
-

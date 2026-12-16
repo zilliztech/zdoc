@@ -5,8 +5,8 @@
   "page": "upsert-entities",
   "page_url": "tutorials/development/insert-and-delete/upsert-entities",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "4923409652701d560602073db3f8698d1b614b2ac8aca7d0bd20f40460b76717",
+    "navigation_digest": "69f12f0ad8eaa950a86ab68a63a97f2b2bdf8791114240be9206cd02db12bb9d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/upsert-entities.md",
-    "sha256": "3a96d9c5cc5f7f883ffa5f6a6792a6d81137c9c0d527aeb7516a1b6ad67c776a"
+    "sha256": "a2051c79ccaa15a65917ffa663e026b0dbe981d57b6ffbecf6f24968c696c47d"
   },
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzKFiXsobA"
 }

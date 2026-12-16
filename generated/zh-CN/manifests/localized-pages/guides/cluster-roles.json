@@ -5,8 +5,8 @@
   "page": "cluster-roles",
   "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "64f57b312a9b5d663e63b230f7f93d1abe260e74efcfb371c42e919db00c2c15",
+    "navigation_digest": "37c919f3bbabc632e5b12fc736414437c2d73470d436b6b7a37a8e8468b929a7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-    "sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e"
+    "sha256": "38cb58be95f4a108c1c275b63f50b40d8d38386c06e365f37264262cdf2684a5"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e"
+      "sha256": "38cb58be95f4a108c1c275b63f50b40d8d38386c06e365f37264262cdf2684a5"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "57512d4dc9ac0360c9bbe5d6a1267c8c4b888029af4e65e2484366beebf8aa47"
+      "sha256": "36221cbd0455076315ded28a6bb5faa6bf9e124c267cfb6501975a5b86aa4d14"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFk0RRqRN"
 }

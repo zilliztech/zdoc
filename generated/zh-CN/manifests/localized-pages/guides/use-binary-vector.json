@@ -5,8 +5,8 @@
   "page": "use-binary-vector",
   "page_url": "tutorials/development/schema/use-binary-vector",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d4581223ecd97e62cbe762ef37d3a5a5f3a50f432bc1e157f01d9bf3d3922e7a",
+    "navigation_digest": "cef19935d1f615849a5c5b36ea04feb4b42590d4851113db1e9c556ecd63df76",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-binary-vector.md",
-    "sha256": "32f212572c970b7202e795409d2c9781c07e627afc3205012602d9f26fd26b36"
+    "sha256": "6ca0456189f988de220a139ddd77e229be62b973793b00ab06b7c2453d240833"
   },
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOb1BPA9R"
 }

@@ -5,8 +5,8 @@
   "page": "serverless-cluster-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fe088de03fd362bbd815793fa212dad73a688cba6eb1984e1f4ae7bfce524a53",
+    "navigation_digest": "a39e7e4662d517f8c7513c08c3a9b41bab2274c3ed854532eec7758865e1e85d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
-    "sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368"
+    "sha256": "0d2c945131821500f95dee462109b674287118d9e2f15c348222f48f4dbaeff0"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
-      "sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368"
+      "sha256": "0d2c945131821500f95dee462109b674287118d9e2f15c348222f48f4dbaeff0"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFGj3wr0l"
 }

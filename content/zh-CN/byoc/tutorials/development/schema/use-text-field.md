@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 AI 搜索应用中，向量搜索可帮助您找到语义相似的 Entity，但应用通常还需要获取每个匹配项背后的原始文本。LLM 或 Agent 可将这些文本用作上下文，以便读取、引用、总结结果，或将结果加入 Prompt。 | BYOC"
 type: origin
 token: zh-use-text-field
-sidebar_position: 79
+sidebar_position: 77
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-text-field/source.md"
 displayed_sidebar: default
 

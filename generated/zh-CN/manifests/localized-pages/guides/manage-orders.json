@@ -5,8 +5,8 @@
   "page": "manage-orders",
   "page_url": "tutorials/management/billing-management/manage-orders",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,22 +22,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "66c86e676fd25ab6f5301100e6cd6557a572f9e1b10590a4212f9b2666c3a169",
+    "navigation_digest": "2c4452f0842eaea112eebefdf9d7ecdd8eaf32a070717000d56880ac085e7fd8",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-orders.md",
-    "sha256": "d2d9be7744b003c92eee0373a7f8f55fb916c62971ee16a24ad515e94ac76d40"
+    "sha256": "33ebd3d81ab810f5043afbc42a352093707965790258843132a53bc68ace31ca"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-orders.md",
-      "sha256": "d2d9be7744b003c92eee0373a7f8f55fb916c62971ee16a24ad515e94ac76d40"
+      "sha256": "33ebd3d81ab810f5043afbc42a352093707965790258843132a53bc68ace31ca"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFZhMr3lA"
 }

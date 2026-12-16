@@ -5,8 +5,8 @@
   "page": "multi-factor-auth",
   "page_url": "tutorials/management/authentication/multi-factor-auth",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "4103f2aed6a9cc2c8b6f9ebe00f8bfc0bab0a156f3335e37b967c43a4998e625",
+    "navigation_digest": "7da68ff2399bb9217c69eebedf2c94a96666c10a097d17feeb93d4820cb49156",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
-    "sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b"
+    "sha256": "ead33ab15519c20ab8f478ea3114b9b412de2e273610b980cff9ce136ba2229e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b"
+      "sha256": "ead33ab15519c20ab8f478ea3114b9b412de2e273610b980cff9ce136ba2229e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "ecde8445547dd061e68a5dad8a8d6105420d4df53025f402b6d4e688b6217187"
+      "sha256": "9596c38e46a069fb98798f24961559aa11a4bdf21a919670491aab98402dcc14"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFnivOuko"
 }

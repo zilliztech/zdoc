@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持与阿里云对象存储 OSS 集成。 | Cloud"
 type: origin
-token: IwAbwxWzQiGVc0khATdcOoCbnCg
-sidebar_position: 2
+token: zh-integrate-with-alibaba-cloud-oss
+sidebar_position: 69
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-alibaba-cloud-oss/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 阿里云对象存储
@@ -145,7 +144,7 @@ Zilliz Cloud 支持与阿里云对象存储 OSS 集成。
     <Admonition type="info" title="说明">
 
     - `$bucket` 应替换为您实际的 OSS 存储空间名称。
-    
+
     - 上述示例中包含了读和写两种权限，适用于将备份文件、审计日志或访问日志导出到 Volume 的场景。您也可以创建只读的集成，只需从上述示例中移除 `oss:PutObject` 即可。
 
     </Admonition>
@@ -237,7 +236,7 @@ Zilliz Cloud 支持与阿里云对象存储 OSS 集成。
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/storageIntegrations/authorizationMaterials" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -352,7 +351,7 @@ Zilliz Cloud 支持与阿里云对象存储 OSS 集成。
 
 ![integrate-with-oss-6](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/integrate-with-oss-6.png "integrate-with-oss-6")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **集成中心**。
 

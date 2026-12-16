@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Jieba 分词器通过将中文文本拆分为其组成的单词来处理文本。 | BYOC"
 type: origin
 token: zh-jieba-tokenizer
-sidebar_position: 160
+sidebar_position: 158
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/jieba-tokenizer/source.md"
 displayed_sidebar: default
 

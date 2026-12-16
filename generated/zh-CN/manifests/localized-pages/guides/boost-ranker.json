@@ -5,8 +5,8 @@
   "page": "boost-ranker",
   "page_url": "tutorials/development/function/reranking-functions/boost-ranker",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "e3b76e77babc8df8c6c85d46904274f78d505f1417c5a30ffc1a72cb8b10dcc6",
+    "navigation_digest": "7cb72ea65085e5ef52c23015b43aba0c851e8c1eb0ca83fe92e8deec3cf51b13",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/boost-ranker.md",
-    "sha256": "7627ca3a85bd35f1ac3109404041900734083b945748be6648031e7a473f75d9"
+    "sha256": "96be8f6267fc8441a2c36dc8c1639ab48cffc5d0c41a01ed89233f4520799ca8"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzHrIhi2dz"
 }

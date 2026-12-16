@@ -5,8 +5,8 @@
   "page": "manage-batch-jobs",
   "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c278735c644e2aa860d8568d33f4abfbbcad99093e4e6f34fbd36e884410f451",
+    "navigation_digest": "ca788cac62ac473f3c90948a6db5cf3f3f6e5e5b2ec5d194844085449c4ad1b4",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-    "sha256": "437bdb0f5392ddc39c6155243c6796b8dfb9704ffb6d865ed01a8ce7ae943d5e"
+    "sha256": "aded675b37e713b4b870ae6d5c505baf9c66586a6b1eec8e5fd90fddb8c004d7"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "sha256": "437bdb0f5392ddc39c6155243c6796b8dfb9704ffb6d865ed01a8ce7ae943d5e"
+      "sha256": "aded675b37e713b4b870ae6d5c505baf9c66586a6b1eec8e5fd90fddb8c004d7"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvtjEXcw8q4Y"
 }

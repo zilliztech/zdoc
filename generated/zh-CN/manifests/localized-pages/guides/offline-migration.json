@@ -5,8 +5,8 @@
   "page": "offline-migration",
   "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c019cb5a9ad4d76eb4663ec15cfcd76365e1f2f49c441162352018602403dca8",
+    "navigation_digest": "664b1b511ecd340fb5c5ee0adc84d7d0d535cf9267617ed003cd4f2d657f4e7d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-    "sha256": "9d0e3af51d7756933c26065f2564a58b308d6aaf2014720dacc45dffa00c06ca"
+    "sha256": "df8032e2b3513471bde543de6292f92c3879949f13a6c58810a36a98d186a194"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "sha256": "9d0e3af51d7756933c26065f2564a58b308d6aaf2014720dacc45dffa00c06ca"
+      "sha256": "df8032e2b3513471bde543de6292f92c3879949f13a6c58810a36a98d186a194"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "sha256": "901d0ec32720476acaeb5d72f8aa3c709c7de6e5d41cf1d53df71ecf8e68d52f"
+      "sha256": "9e594fa054a791fef7fc2c711082e59fcb8baaa65d710959e8d7e3241f5e3057"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmSFM4FQR22"
 }

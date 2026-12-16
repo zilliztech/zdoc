@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本教程将介绍如何在 Zilliz Cloud 账号设置中管理多重身份认证（MFA）。目前，Zilliz Cloud 仅支持通过邮箱进行多重身份认证。 | Cloud"
 type: origin
 token: zh-multi-factor-auth
-sidebar_position: 109
+sidebar_position: 107
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-factor-auth/source.md"
 displayed_sidebar: default
 

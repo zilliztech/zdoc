@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文展示了如何统计 Collection 中的 Entity 数量，并解释了Entity 计数可能与实际数字不同的原因。 | BYOC"
 type: origin
 token: zh-count-entities
-sidebar_position: 106
+sidebar_position: 104
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/count-entities/source.md"
 displayed_sidebar: default
 

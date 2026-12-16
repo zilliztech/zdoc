@@ -5,8 +5,8 @@
   "page": "nullable-fields",
   "page_url": "tutorials/development/schema/nullable-fields",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "8a8eddd2099908ca14b503febe796e6af3f20081fe0b924dbaecffb30e717c13",
+    "navigation_digest": "deeb2038971fd04274bab9fc50ba00082c663656443dff78c2090768fbc1216e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/nullable-fields.md",
-    "sha256": "1dab393bcf1e4866449027ff94e6920f019148ee767c89f2f105b6a089db407e"
+    "sha256": "c57b147d4ff696de078d53749048882976b7fee44d4c2828e9b203f844bc07b9"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOPkFaJSQ"
 }

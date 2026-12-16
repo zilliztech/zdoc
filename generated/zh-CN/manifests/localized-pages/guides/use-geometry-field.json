@@ -5,8 +5,8 @@
   "page": "use-geometry-field",
   "page_url": "tutorials/development/schema/use-geometry-field",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,15 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a510e946acc1cdb16298fa5d7a6b8ddb7f23cab99ef072d936bbf68e68f7deee",
+    "navigation_digest": "5ac0da934e330435132e285bd5163a43d441229b2ff05cdde1521ac28de586ea",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-geometry-field.md",
-    "sha256": "ad56ef70555cd0a1da9dca6b5d394c7bb6385cdd98d31d8e68059d219a152359"
+    "sha256": "fa837cc6e102c7d33592b9a8e1ea2070a22b9ae32ca01fde3aefa44f89b05509"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzOHBHEoUv"
 }

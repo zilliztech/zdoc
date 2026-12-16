@@ -10,7 +10,7 @@ notebook: FALSE
 description: "组织告警功能监控您整个 Zilliz Cloud 组织的账单和账户相关指标。与专注于集群性能的项目告警不同，组织告警帮助您追踪现金余额、用量金额，以确保服务不中断并预防意外的账单问题。通过接收关于用量金额耗尽、支付失败和使用量阈值的及时通知，您可以随时掌握账户健康状况，避免服务中断。 | Cloud"
 type: origin
 token: zh-manage-organization-alerts
-sidebar_position: 71
+sidebar_position: 69
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-organization-alerts/source.md"
 displayed_sidebar: default
 

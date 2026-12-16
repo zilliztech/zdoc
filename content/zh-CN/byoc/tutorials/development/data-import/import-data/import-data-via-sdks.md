@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本节将帮助你了解如何使用 SDK 的 BulkWriter 和 BulkImport API 向 Collection 中导入数据。 | BYOC"
 type: origin
 token: zh-import-data-via-sdks
-sidebar_position: 119
+sidebar_position: 117
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/import-data-via-sdks/source.md"
 displayed_sidebar: default
 

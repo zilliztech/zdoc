@@ -5,8 +5,8 @@
   "page": "siliconflow-model-ranker",
   "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
+    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,22 +22,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "747d7bb0c5005f668f8344e1576de9f214609edc02fce6811697bb14b0330465",
+    "navigation_digest": "2e1a93f047a935df597041e31913611dcca47ac5df94fad75d97c0c5f71237a8",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md",
-    "sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9"
+    "sha256": "0043d3c28d7d934fc47d8be92aa2932f9f61253dd6709116749e4449c4c16c9d"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md",
-      "sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9"
+      "sha256": "0043d3c28d7d934fc47d8be92aa2932f9f61253dd6709116749e4449c4c16c9d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49699632356",
   "reference_record_id": "recvmzHJdxQi8b"
 }

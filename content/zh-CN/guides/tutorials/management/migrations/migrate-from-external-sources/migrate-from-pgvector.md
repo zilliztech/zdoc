@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文档说明从 PostgreSQL 迁移时，Zilliz Cloud 如何处理数据类型映射、Collection 命名规则及注意事项。 | Cloud"
 type: origin
 token: zh-migrate-from-pgvector
-sidebar_position: 62
+sidebar_position: 60
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-pgvector/source.md"
 displayed_sidebar: default
 
