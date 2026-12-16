@@ -1,37 +1,37 @@
 ---
-title: "Integrations | BYOC"
+title: "連携 | BYOC"
 slug: /zilliz-integrations-prompts
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | BYOC"
+description: "AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-integrations-prompts
-sidebar_label: "Integrations"
-sidebar_position: 10
+sidebar_label: "連携"
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-integrations-prompts/source.md"
 
 ---
 
-# Integrations
+# 連携
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
+AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。
 
-## これらのプロンプトの使い方\{#how-to-use-these-prompts}
+## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、その後チャット時に AI ツールへ含めてください。以下の表は、異なるツールでプロンプトをどこに配置するかを示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めます。次の表に、各ツールでプロンプトを配置する場所を示します。
 
-| **Tool** | **プロンプトを配置する場所** | **Reference** |
+| **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
-| Cursor | プロンプトを project rules に追加します。 | [project rules を設定する](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使って参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| Claude Code | `CLAUDE.md` ファイルにプロンプトを含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
+| Cursor | プロジェクトルールにプロンプトを追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Gemini CLI | `GEMINI.md` ファイルにプロンプトを含めます。 | [Gemini CLI コードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
-## Prompt\{#prompt}
+## プロンプト\{#prompt}
 
 ````plaintext
   # Zilliz Cloud Integrations Prompt

@@ -6,54 +6,54 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Skills は、Zilliz Cloud を扱うための特化機能を Claude Code に提供する再利用可能なスキルモジュールです。 | BYOC"
+description: "Zilliz Skills は、Zilliz Cloud を操作するための特化した機能を Claude Code に提供する、再利用可能なスキルモジュールです。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-skill
 sidebar_label: "Zilliz Skill"
-sidebar_position: 1
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-skill/source.md"
 
 ---
 
 # Zilliz Skill
 
-Zilliz Skills は、Zilliz Cloud を扱うための特化機能を Claude Code に提供する再利用可能なスキルモジュールです。
+Zilliz Skills は、Zilliz Cloud を操作するための特化した機能を Claude Code に提供する、再利用可能なスキルモジュールです。
 
 ## Zilliz Skills とは？\{#what-are-zilliz-skills}
 
-Skills は、Claude Code の機能を拡張するモジュール型の機能です。[Zilliz Skills repository](https://github.com/zilliztech/zilliz-skill) には、一般的な Zilliz Cloud 操作向けの事前構築済みスキルが含まれています。
+スキルは、Claude Code の機能を拡張するモジュール型の機能です。[Zilliz Skills リポジトリ](https://github.com/zilliztech/zilliz-skill) には、一般的な Zilliz Cloud 操作向けの事前構築済みスキルが含まれています。
 
 ## セットアップ\{#setup}
 
-以下のコマンドを実行して Zilliz skill をインストールします。Node.js がインストールされていることを確認してください。
+以下のコマンドを実行して Zilliz スキルをインストールします。Node.js がインストールされていることを確認してください。
 
 ```bash
 npx skills add zilliztech/zilliz-skill
 ```
 
-このコマンドは、対象ツールの選択とインストール範囲の決定をガイドします。
+このコマンドは、対象ツールの選択とインストール範囲の決定を案内します。
 
-## 利用可能な Skills\{#available-skills}
+## 利用可能なスキル\{#available-skills}
 
-| 領域 | できること |
+| 領域 | 実行できる操作 |
 | --- | --- |
 | クラスター | 作成、削除、一時停止、再開、変更 |
-| コレクション | Create with custom スキーマ, load, release, rename, drop |
-| ベクトル | search、query、insert、upsert、delete、hybrid search |
-| インデックス | 作成（AUTOINDEX）、一覧表示、詳細表示、drop |
-| データベース | 作成、一覧表示、詳細表示、drop |
-| Users & Roles | RBAC セットアップ、権限管理 |
-| Backups | 作成、restore、export、ポリシー管理 |
-| Import | S3/GCS/Azure Blob Storage からのバルクデータ import |
-| Partitions | 作成、load、release、管理 |
-| Monitoring | クラスター status, コレクション stats, load states |
-| Projects | project と region の管理 |
-| Billing | 使用量クエリ、請求書 |
+| コレクション | カスタムスキーマを使用した作成、ロード、リリース、名前変更、削除 |
+| ベクトル | 検索、クエリ、挿入、upsert、削除、ハイブリッド検索 |
+| インデックス | 作成（AUTOINDEX）、一覧表示、詳細表示、削除 |
+| データベース | 作成、一覧表示、詳細表示、削除 |
+| ユーザーとロール | RBAC の設定、権限の管理 |
+| バックアップ | 作成、復元、エクスポート、ポリシー管理 |
+| インポート | S3/GCS/Azure Blob Storage からの一括データインポート |
+| パーティション | 作成、ロード、リリース、管理 |
+| モニタリング | クラスターのステータス、コレクションの統計、ロード状態 |
+| プロジェクト | プロジェクトとリージョンの管理 |
+| 請求 | 使用量の照会、請求書 |
 
 ## 使用方法\{#how-to-use}
 
-Skills は、次のように適切な自然言語プロンプトで呼び出されます。
+スキルは、次のように適切な自然言語プロンプトで呼び出します。
 
 ```plaintext
 "Create a serverless cluster in <region> and set up a collection with 768-dimension vectors"

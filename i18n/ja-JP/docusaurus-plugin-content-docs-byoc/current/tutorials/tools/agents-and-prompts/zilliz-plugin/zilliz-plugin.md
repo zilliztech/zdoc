@@ -1,30 +1,30 @@
 ---
-title: "Zilliz Claude Code Plugin | BYOC"
+title: "Zilliz Claude Code プラグイン | BYOC"
 slug: /zilliz-plugin
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Claude Code 向けの Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を平易な言葉で記述すれば、プラグインがそれを処理します。 | BYOC"
+description: "Claude Code 用の Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり、Web コンソールに切り替えたりする代わりに、やりたいことを平易な言葉で記述すると、プラグインが処理します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-plugin
-sidebar_label: "Claude Code Plugin"
-sidebar_position: 3
+sidebar_label: "Claude Code プラグイン"
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin/source.md"
 
 ---
 
 import DocCardList from '@theme/DocCardList';
 
-# Zilliz Claude Code Plugin
+# Zilliz Claude Code プラグイン
 
-Claude Code 向けの Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を平易な言葉で記述すると、プラグインがそれを処理します。
+Claude Code 用の Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり、Web コンソールに切り替えたりする代わりに、やりたいことを平易な言葉で記述すると、プラグインが処理します。
 
-## Zilliz Plugin とは？\{#what-is-the-zilliz-plugin}
+## Zilliz プラグインとは？\{#what-is-the-zilliz-plugin}
 
-Zilliz CLI を自然言語機能でラップした Claude Code プラグインで、会話形式のコマンドを通じて Zilliz Cloud リソースを管理できます。
+Zilliz CLI を自然言語機能でラップする Claude Code プラグインです。これにより、会話形式のコマンドを通じて Zilliz Cloud リソースを管理できます。
 
 ## 主な機能\{#key-features}
 
@@ -32,7 +32,7 @@ Zilliz CLI を自然言語機能でラップした Claude Code プラグイン�
 
 - **クラスター**: クラスターの作成、削除、一時停止、再開、変更
 
-- **コレクション**: カスタムスキーマでの作成、ロード、リリース、名前変更、削除
+- **コレクション**: カスタムスキーマを使用した作成、ロード、リリース、名前変更、削除
 
 - **ベクトル**: ベクトルの検索、クエリ、挿入、アップサート、削除
 
@@ -40,23 +40,23 @@ Zilliz CLI を自然言語機能でラップした Claude Code プラグイン�
 
 - **データベース**: データベースの作成、一覧表示、詳細表示、削除
 
-- **Users & Roles**: RBAC の設定、権限管理
+- **ユーザーとロール**: RBAC の設定、権限管理
 
-- **Backups**: 作成、復元、エクスポート、ポリシー管理
+- **バックアップ**: バックアップの作成、復元、エクスポート、ポリシー管理
 
-- **Import**: クラウドストレージからの一括データインポート
+- **インポート**: クラウドストレージからのデータ一括インポート
 
-- **Partitions**: パーティションの作成、ロード、リリース、管理
+- **パーティション**: パーティションの作成、ロード、リリース、管理
 
-- **Monitoring**: クラスターのステータス、コレクションの統計
+- **モニタリング**: クラスターステータス、コレクション統計
 
-- **Billing**: 課金管理
+- **請求**: 請求管理
 
-- **Jobs**: ジョブ管理
+- **ジョブ**: ジョブ管理
 
 - **Project/Region**: プロジェクトとリージョンの設定
 
-- **Setup**: 初期設定とクイックスタート
+- **セットアップ**: 初期設定とクイックスタート
 
 ### 自然言語インターフェース\{#natural-language-interface}
 
@@ -70,21 +70,21 @@ Plugin: Executes vector search with filters
 
 ## 事前準備\{#prerequisites}
 
-- Python 3.10 以降
+- Python 3.10 以降であること。
 
-- Zilliz Cloud アカウント
+- Zilliz Cloud アカウントを持っていること。
 
-- Claude Code IDE
+- Claude Code IDE を利用できること。
 
 ## 簡単な例\{#quick-example}
 
-インストール後、クイックスタートを実行します：
+インストール後、クイックスタートを実行してください。
 
 ```plaintext
 /zilliz:quickstart
 ```
 
-このクイックスタートでは、次の内容を順に案内します：
+以下の手順を案内します。
 
 1. CLI のインストール
 

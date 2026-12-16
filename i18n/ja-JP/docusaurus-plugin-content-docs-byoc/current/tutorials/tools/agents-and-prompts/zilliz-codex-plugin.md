@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は Zilliz CLI のインストールと利用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定をサポートします。さらに、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロール、監視ステータスの管理など、一般的なクラウドおよびデータ操作を実行できます。 | BYOC"
+description: "Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は Zilliz CLI のインストールと使用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定を支援します。また、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロールの管理やステータスの監視など、一般的なクラウド操作およびデータ操作を実行できます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-codex-plugin
 sidebar_label: "Codex Plugin"
-sidebar_position: 2
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-codex-plugin/source.md"
 
 ---
@@ -22,9 +22,9 @@ import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Codex Plugin
 
-Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は Zilliz CLI のインストールと利用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定をサポートします。さらに、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロール、監視ステータスの管理など、一般的なクラウドおよびデータ操作を実行できます。
+Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は、Zilliz CLI のインストールと使用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定を支援します。また、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロールの管理やステータスの監視など、一般的なクラウド操作およびデータ操作を実行できます。
 
-## 前提条件\{#prerequisites}
+## 事前準備\{#prerequisites}
 
 - OpenAI Codex がインストールされていること。
 
@@ -46,27 +46,27 @@ Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz 
 
 </Procedures>
 
-[codex-marketplace](https://www.npmjs.com/package/codex-marketplace) を使用して、以下のように直接インストールすることも可能です。
+[codex-marketplace](https://www.npmjs.com/package/codex-marketplace) を使用して、次のように直接インストールすることもできます。
 
 ```plaintext
 npx codex-marketplace add zilliztech/zilliz-plugin --plugins
 ```
 
-## 初期設定\{#initial-setup}
+## 初期セットアップ\{#initial-setup}
 
-インストール完了後、Codex で `quickstart` スキルを呼び出します。たとえば、Codex に次のように問いかけます。
+インストール後、Codex で `quickstart` スキルを呼び出します。例として、Codex に次のように依頼します。
 
 ```plaintext
 Set up the Zilliz CLI.
 ```
 
-セットアップフローでは、以下の手順に沿って進めます。
+セットアップフローでは、次の手順を案内します。
 
 <Procedures>
 
-1. Zilliz CLI のインストール
+1. Zilliz CLI をインストールします。
 
-    このプラグインには Zilliz CLI が必要です。未インストールの場合は、以下のコマンドを実行してください。
+    このプラグインには Zilliz CLI が必要です。インストールされていない場合は、次のコマンドを実行してください。
 
     <Tabs groupId="cli-install" defaultValue='linux' values={[{"label":"macOS / Linux","value":"linux"},{"label":"Windows","value":"windows"}]}>
 
@@ -88,23 +88,23 @@ Set up the Zilliz CLI.
 
     </Tabs>
 
-    インストールを確認するには、以下を実行します。
+    インストールを確認します。
 
     ```bash
     zilliz --version
     ```
 
-1. 認証
+1. 認証します。
 
-    Zilliz Cloud アカウントを使用して認証を行います。
+    Zilliz Cloud アカウントで認証します。
 
     ```bash
     zilliz login
     ```
 
-    認証用のブラウザーウィンドウが開きます。ログインが完了すると、認証情報がローカルに保存されます。
+    認証用のブラウザーが開きます。ログイン後、認証情報はローカルに保存されます。
 
-1. クラスターへの接続
+1. クラスターに接続します。
 
     デフォルトのクラスター接続を設定します。
 
@@ -112,21 +112,21 @@ Set up the Zilliz CLI.
     zilliz context set --cluster-id <your-cluster-id>
     ```
 
-    または、プラグインを利用して利用可能なクラスター一覧から選択することもできます。
+    または、プラグインの支援を受けて、利用可能なクラスターから選択することもできます。
 
 </Procedures>
 
-## 動作確認\{#verification}
+## 検証\{#verification}
 
-簡単なリクエストを送信して、プラグインの動作を確認します。
+簡単なリクエストでプラグインをテストします。
 
 ```plaintext
 List my clusters.
 ```
 
-正常に動作していれば、Zilliz Cloud のクラスター一覧が表示されます。
+プラグインに Zilliz Cloud のクラスターが表示されるはずです。
 
-Codex に現在の環境状態を確認させることもできます。
+Codex に現在の環境を確認させることもできます。
 
 ```plaintext
 Show my Zilliz Cloud status.
@@ -136,7 +136,7 @@ Show my Zilliz Cloud status.
 
 - **プラグインが Codex に表示されない**
 
-    対処法: マーケットプレイスが正しく追加されているか確認してください。
+    対処法: マーケットプレイスが正常に追加されたことを確認してください。
 
     ```plaintext
     codex plugin marketplace add zilliztech/zilliz-plugin
@@ -144,7 +144,7 @@ Show my Zilliz Cloud status.
 
     その後、`/plugins` を開いて `zilliz` をインストールしてください。
 
-- **「CLI not found」と表示される**
+- **プラグインに「CLI not found」と表示される**
 
     対処法: Zilliz CLI をインストールしてください。
 
@@ -176,7 +176,7 @@ Show my Zilliz Cloud status.
 
     1. Zilliz Cloud アカウントが有効であることを確認してください。
 
-    1. ログアウトしてから再度ログインを試してください。
+    1. ログアウトしてから、もう一度ログインしてください。
 
     ```plaintext
     zilliz logout
@@ -193,4 +193,4 @@ Show my Zilliz Cloud status.
 
 ## 次のステップ\{#next-step}
 
-Zilliz Codex Plugin、Zilliz Claude Code Plugin、Zilliz Gemini CLI Extension はいずれも、基盤となる実行レイヤーとして Zilliz CLI を使用しています。プロンプトの作成方法については、[Zilliz Claude Code Plugin Capabilities](./zilliz-plugin-capabilities) および [Zilliz Claude Code Plugin Examples](./zilliz-plugin-examples) をご参照ください。
+Zilliz Codex Plugin、Zilliz Claude Code Plugin、Zilliz Gemini CLI Extension はすべて、基盤となる実行レイヤーとして Zilliz CLI を使用しています。プロンプトの作成方法については、[Zilliz Claude Code Plugin の機能](./zilliz-plugin-capabilities) および [Zilliz Claude Code Plugin の例](./zilliz-plugin-examples) を参照してください。

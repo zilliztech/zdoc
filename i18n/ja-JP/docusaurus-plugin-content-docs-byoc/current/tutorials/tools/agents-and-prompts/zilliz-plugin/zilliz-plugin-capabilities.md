@@ -6,45 +6,45 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するための、さまざまな領域にわたる機能を提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能を紹介します。 | BYOC"
+description: "Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するための機能を、さまざまな領域で提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能を紹介します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-plugin-capabilities
-sidebar_label: "主要な機能"
-sidebar_position: 2
+sidebar_label: "コア機能"
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-capabilities/source.md"
 
 ---
 
 # Zilliz Claude Code Plugin の機能
 
-Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するための、さまざまな領域にわたる機能を提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能を紹介します。
+Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するための機能を、さまざまな領域で提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能を紹介します。
 
 ## クラスター管理\{#cluster-management}
 
 **できること:**
 
-- Serverless または Dedicated クラスターを作成する
+- Serverless または Dedicated クラスターの作成
 
-- クラスターを一時停止および再開する
+- クラスターの一時停止と再開
 
-- クラスターを削除する
+- クラスターの削除
 
-- クラスター構成を変更する
+- クラスター構成の変更
 
-- クラスターを一覧表示し、詳細を表示する
+- クラスターの一覧表示と詳細の取得
 
 **自然言語の例:**
 
-- "Serverless クラスターを &lt;region&gt; に作成して"
+- 「&lt;region&gt; に Serverless クラスターを作成する」
 
-- "開発用クラスターを一時停止して"
+- 「開発用クラスターを一時停止する」
 
-- "すべてのクラスターを表示して"
+- 「すべてのクラスターを表示する」
 
-- "本番クラスターを再開して"
+- 「本番クラスターを再開する」
 
-**対応する CLI:**
+**同等の CLI:**
 
 ```bash
 zilliz cluster create --name my-cluster --type serverless --region <region>
@@ -57,23 +57,23 @@ zilliz cluster resume --cluster-id <id>
 
 **できること:**
 
-- カスタムスキーマを使用してコレクションを作成する
+- カスタムスキーマを使用したコレクションの作成
 
-- コレクションをロードおよびリリースする
+- コレクションのロードとリリース
 
-- コレクションの名前を変更および削除する
+- コレクションの名前変更と削除
 
-- コレクションの統計情報を取得する
+- コレクションの統計情報の取得
 
 **自然言語の例:**
 
-- "768 次元のベクトルを持つ products という名前のコレクションを作成して"
+- 「768 次元のベクトルを持つ products というコレクションを作成する」
 
-- "user_embeddings コレクションをロードして"
+- 「user_embeddings コレクションをロードする」
 
-- "コレクションの統計情報を表示して"
+- 「コレクションの統計情報を表示する」
 
-**対応する CLI:**
+**同等の CLI:**
 
 ```bash
 zilliz collection create --name products --dimension 768
@@ -85,27 +85,27 @@ zilliz collection getstats --name products
 
 **できること:**
 
-- ベクトルを挿入する
+- ベクトルの挿入
 
-- 類似ベクトルを検索する
+- 類似ベクトルの検索
 
-- フィルター付きでクエリする
+- フィルターを使用したクエリ
 
-- ベクトルを削除する
+- ベクトルの削除
 
-- Upsert（挿入または更新）する
+- Upsert（挿入または更新）
 
 **自然言語の例:**
 
-- "products コレクションで類似する 10 件のアイテムを検索して"
+- 「products コレクション内で類似する 10 件のアイテムを検索する」
 
-- "これらのベクトルをコレクションに挿入して"
+- 「これらのベクトルをコレクションに挿入する」
 
-- "age > 25 の users をクエリして"
+- 「age > 25 の users をクエリする」
 
-- "id が [1,2,3] のベクトルを削除して"
+- 「id が [1,2,3] のベクトルを削除する」
 
-**対応する CLI:**
+**同等の CLI:**
 
 ```bash
 zilliz vector search --collection products --limit 10
@@ -113,4 +113,4 @@ zilliz vector query --collection users --filter "age > 25"
 zilliz vector delete --collection products --ids 1,2,3
 ```
 
-さらに多くの機能については、[Zilliz CLI リファレンス](/reference/cli/cli/overview) のドキュメントを参照してください。
+その他の機能については、[Zilliz CLI reference](/reference/cli/cli/overview) ドキュメントを参照してください。
