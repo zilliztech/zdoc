@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-faq-resource-planning
 sidebar_label: "FAQ: リソースプランニング"
-sidebar_position: 6
+sidebar_position: 15
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-resource-planning/source.md"
 
 ---

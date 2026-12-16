@@ -6,38 +6,38 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud で発生する可能性のあるユーザー、ロール、アクセスに関する問題とその解決策について説明します。 | Cloud"
+description: "このトピックでは、Zilliz Cloud でユーザー、ロール、アクセスに関して発生する可能性のある問題と、その解決策を一覧表示します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-faq-users-and-roles
 sidebar_label: "FAQ: ユーザーとロール"
-sidebar_position: 8
+sidebar_position: 17
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-users-and-roles/source.md"
 
 ---
 
 # FAQ: ユーザーとロール
 
-このトピックでは、Zilliz Cloud で発生する可能性のあるユーザー、ロール、アクセスに関する問題とその解決策について説明します。
+このトピックでは、Zilliz Cloud でユーザー、ロール、アクセスに関して発生する可能性のある問題と、その解決策を一覧表示します。
 
 ## 目次\{#contents}
 
-- [組織を退会できますか？](#can-i-leave-my-organization)
+- [組織を脱退できますか？](#can-i-leave-my-organization)
 - [組織名を変更するにはどうすればよいですか？](#how-can-i-edit-my-organization-name)
 - [同僚やチームメンバーを共同作業者として招待するにはどうすればよいですか？](#how-can-i-invite-a-colleague-or-teammate-to-collaborate)
-- [特定の権限やカスタム権限グループを持つロールを作成できますか？](#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups)
+- [特定の権限またはカスタム権限グループを持つロールを作成できますか？](#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups)
 
 ## よくある質問\{#faqs}
 
-### 組織を退会できますか？\{#can-i-leave-my-organization}
+### 組織を脱退できますか？\{#can-i-leave-my-organization}
 
-組織のメンバーである場合は、自由に組織を退会できます。
+組織のメンバーである場合は、自由に組織を脱退できます。
 
-組織のオーナーは、自身が最後のオーナーでない場合に限り退会できます。組織には少なくとも1人のオーナーが必要であり、唯一のオーナーである場合は退会できません。
+組織のオーナーは、自身が組織内で最後のオーナーでない場合に限り、組織を脱退できます。組織には少なくとも 1 人のオーナーが必要であり、組織内で唯一のオーナーである場合は脱退できません。
 
 ### 組織名を変更するにはどうすればよいですか？\{#how-can-i-edit-my-organization-name}
 
-1. 対象の組織を選択します。
+1. 組織を選択します。
 
 1. 左側のナビゲーションで **Settings** をクリックします。
 
@@ -50,17 +50,17 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 ### 同僚やチームメンバーを共同作業者として招待するにはどうすればよいですか？\{#how-can-i-invite-a-colleague-or-teammate-to-collaborate}
 
 
-組織のオーナーであれば、組織にユーザーを招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
+組織のオーナーである場合は、組織にユーザーを招待できます。詳細な手順については、[プラットフォームユーザーの管理](/docs/manage-platform-users) を参照してください。
 
 
 
-組織のメンバーの場合は、組織のオーナーに連絡して他のユーザーを招待してもらってください。
+組織のメンバーである場合は、他のユーザーを招待するよう組織のオーナーに連絡できます。
 
 
-また、Zilliz Cloud ではプロジェクトへのユーザー招待もサポートしています。プロジェクト管理者であれば、他のプロジェクトユーザーをプロジェクトに招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
+さらに、Zilliz Cloud ではプロジェクトへのユーザー招待もサポートしています。プロジェクト管理者である場合は、他のプロジェクトユーザーをプロジェクトに招待できます。詳細な手順については、[プラットフォームユーザーの管理](/docs/manage-platform-users) を参照してください。
 
 
 
-### 特定の権限やカスタム権限グループを持つロールを作成できますか？\{#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups}
+### 特定の権限またはカスタム権限グループを持つロールを作成できますか？\{#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups}
 
-はい、作成可能です。まず [create a support ticket](http://support.zilliz.com) からサポートチケットを作成し、機能の有効化を依頼してください。機能が有効化された後、SDK を使用してロールの作成を行えます。詳細については、[Privileges & Privilege Groups](./cluster-privileges#custom-privilege-groups) を参照してください。
+はい。この機能を有効化できるよう、まず[サポートチケットを作成](http://support.zilliz.com)してください。この機能が有効になったら、SDK を使用してこのタスクを完了できます。詳細については、[権限と権限グループ](./cluster-privileges#custom-privilege-groups) を参照してください。

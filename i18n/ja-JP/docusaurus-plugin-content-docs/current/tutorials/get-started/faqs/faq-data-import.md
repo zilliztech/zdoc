@@ -6,41 +6,41 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、その解決策を一覧表示します。 | Cloud"
+description: "このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、対応する解決策を一覧で示します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-faq-data-import
 sidebar_label: "FAQ: データインポート"
-sidebar_position: 4
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/faq-data-import/source.md"
 
 ---
 
 # FAQ: データインポート
 
-このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、その解決策を一覧表示します。
+このトピックでは、Zilliz Cloud でデータをインポートする際に発生する可能性がある問題と、対応する解決策を一覧で示します。
 
 ## 目次\{#contents}
 
-- [オブジェクトストレージサービスからデータをインポートするときに短期認証情報を使用できますか？](#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service)
+- [オブジェクトストレージサービスからデータをインポートする際に、短期認証情報を使用できますか？](#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service)
 - [Zilliz Cloud のベクトルデータベースにデータを一括挿入できますか？](#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases)
 - [Node.js SDK を使用して Zilliz Cloud クラスターにデータをインポートするとき、またはクエリを実行するときに `ECONNRESET` エラーが発生した場合はどうすればよいですか？](#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk)
 
 ## よくある質問\{#faqs}
 
-### オブジェクトストレージサービスからデータをインポートするときに短期認証情報を使用できますか？\{#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service}
+### オブジェクトストレージサービスからデータをインポートする際に、短期認証情報を使用できますか？\{#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service}
 
-はい。データセキュリティ要件に応じて、オブジェクトストレージサービスからデータをインポートするときにセッショントークンを使用できます。
+はい。データセキュリティの要件に基づいて、オブジェクトストレージサービスからデータをインポートする際にセッショントークンを使用できます。
 
 1. セッショントークンを生成します。
 
-    - Amazon S3: [AWS リソースで一時的な認証情報を使用する](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)。
+    - Amazon S3: [AWS リソースで一時認証情報を使用する](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)。
 
-    - Google Cloud Storage: [サービスアカウントの短期間有効な認証情報を作成する](https://cloud.google.com/iam/docs/create-short-lived-credentials-direct)
+    - Google Cloud Storage: [サービスアカウントの短期認証情報を作成する](https://cloud.google.com/iam/docs/create-short-lived-credentials-direct)
 
-    - Azure Blog Storage: [ストレージコンテナの SAS トークンを作成する](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/create-sas-tokens?view=doc-intel-4.0.0)
+    - Azure Blog Storage: [ストレージコンテナーの SAS トークンを作成する](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/create-sas-tokens?view=doc-intel-4.0.0)
 
-1. データのインポート時に、以下のセッショントークン情報を入力します。
+1. データインポート時に次のセッショントークン情報を入力します。
 
     - Amazon S3: `accessKeyId`, `secretAccessKey`, `sessionToken`
 
@@ -51,7 +51,7 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 ### Zilliz Cloud のベクトルデータベースにデータを一括挿入できますか？\{#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases}
 
 
-はい。詳細については、[Import](/docs/zilliz-import-prompts) を参照してください。
+はい。詳細については、[インポート](/docs/zilliz-import-prompts) を参照してください。
 
 
 
