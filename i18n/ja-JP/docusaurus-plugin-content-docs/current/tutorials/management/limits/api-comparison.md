@@ -1,31 +1,31 @@
 ---
-title: "API の利用可否 | Cloud"
+title: "API の可用性 | Cloud"
 slug: /api-comparison
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "より優れたユーザー体験を提供するために、Zilliz Cloud は Milvus とはやや異なる動作をします。この記事では、API の観点から両プラットフォームの違いを明確にすることを目的としています。 | Cloud"
+description: "Zilliz Cloud は、より良いユーザーエクスペリエンスを提供するために、Milvus とは若干異なる動作をします。この記事では、両プラットフォーム間の API の違いを明確にすることを目的としています。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-api-comparison
-sidebar_label: "API の利用可否"
-sidebar_position: 1
+sidebar_label: "API の可用性"
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/api-comparison/source.md"
 
 ---
 
-# API の利用可否
+# API の可用性
 
-Zilliz Cloud は、より優れたユーザー体験を提供するために、Milvus とはやや異なる動作をします。この記事では、API の観点から両プラットフォームの違いを明確にすることを目的としています。
+Zilliz Cloud は、より良いユーザーエクスペリエンスを提供するために、Milvus とは若干異なる動作をします。この記事では、両プラットフォーム間の API の違いを明確にすることを目的としています。
 
-Milvus から Zilliz Cloud への移行を計画している場合は、既存のコードに必要な変更を加える必要があるかもしれません。
+Milvus から Zilliz Cloud への移行を計画している場合は、既存のコードに必要な変更を加える必要がある場合があります。
 
-## シナリオ別の権限\{#scenario-specific-privileges}
+## シナリオ固有の権限\{#scenario-specific-privileges}
 
 
-以下の表では、サービスティアごとの API の利用可否を比較しています。[Bring Your Own Cloud (BYOC)](/docs/byoc/byoc-intro) ソリューションの API の利用可否は、**Standard and Enterprise** ティアと一致していることに注意してください。
+次の表は、サービスプランごとの API の可用性を比較したものです。[Bring Your Own Cloud（BYOC）](/docs/byoc/byoc-intro) ソリューションの API の可用性は、**Standard および Enterprise** プランと一致していることに注意してください。
 
 
 
@@ -34,12 +34,12 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <th><p><strong>カテゴリ</strong></p></th>
      <th><p><strong>API</strong></p></th>
      <th><p><strong>コンソール</strong></p></th>
-     <th><p><strong>Free</strong></p></th>
+     <th><p><strong>無料</strong></p></th>
      <th><p><strong>Serverless</strong></p></th>
      <th><p><strong>Dedicated / BYOC</strong></p></th>
    </tr>
    <tr>
-     <td rowspan="5"><p>Alias</p></td>
+     <td rowspan="5"><p>エイリアス</p></td>
      <td><p>alterAlias()</p></td>
      <td><p>✘</p></td>
      <td><p>✘</p></td>
@@ -75,7 +75,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="4"><p>Authentication</p></td>
+     <td rowspan="4"><p>認証</p></td>
      <td><p>createCredential()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✘</p></td>
@@ -104,7 +104,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✘</p></td>
    </tr>
    <tr>
-     <td rowspan="3"><p>BulkInsert</p></td>
+     <td rowspan="3"><p>一括挿入</p></td>
      <td><p>bulkInsert()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✘</p></td>
@@ -297,7 +297,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="6"><p>Management</p></td>
+     <td rowspan="6"><p>管理</p></td>
      <td><p>getCompactionState()</p></td>
      <td><p>✘</p></td>
      <td><p>✔︎</p></td>
@@ -340,7 +340,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="7"><p>Partition</p></td>
+     <td rowspan="7"><p>パーティション</p></td>
      <td><p>createPartition()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✔︎</p></td>
@@ -390,7 +390,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="2"><p>Search & Query</p></td>
+     <td rowspan="2"><p>検索とクエリ</p></td>
      <td><p>search()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✔︎</p></td>
@@ -405,7 +405,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="12"><p>Role-based access control (RBAC)</p></td>
+     <td rowspan="12"><p>ロールベースアクセス制御（RBAC）</p></td>
      <td><p>addUserToRole()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✘</p></td>
@@ -490,7 +490,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="2"><p>System</p></td>
+     <td rowspan="2"><p>システム</p></td>
      <td><p>getVersion()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✔︎</p></td>

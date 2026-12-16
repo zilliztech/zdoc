@@ -1,17 +1,17 @@
 ---
-title: "組織アラートの管理 | Cloud"
+title: "組織アラートを管理する | Cloud"
 slug: /manage-organization-alerts
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "組織アラートは、Zilliz Cloud organization 全体の請求およびアカウント関連のメトリクスを監視します。クラスターのパフォーマンスに特化したプロジェクトアラートとは異なり、組織アラートではクレジット残高、支払い方法、利用状況を追跡でき、サービスの継続性を確保し、予期しない請求トラブルを未然に防げます。クレジットの枯渇、支払いの失敗、使用量の閾値に関する通知をタイムリーに受け取ることで、アカウントの健全性を把握し、サービス停止を回避できます。 | Cloud"
+description: "組織アラートは、Zilliz Cloud 組織全体にわたる請求およびアカウント関連のメトリクスを監視します。クラスターパフォーマンスに焦点を当てるプロジェクトアラートとは異なり、組織アラートは、クレジット残高、支払い方法、使用パターンを追跡することで、中断のないサービスを確保し、予期しない請求上の問題を防ぐのに役立ちます。クレジットの枯渇、支払いの失敗、使用量しきい値に関する通知をタイムリーに受け取り、アカウントの状態を把握するとともに、サービスの中断を回避してください。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-organization-alerts
-sidebar_label: "組織アラートの管理"
-sidebar_position: 3
+sidebar_label: "組織アラートを管理する"
+sidebar_position: 82
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-organization-alerts/source.md"
 
 ---
@@ -19,19 +19,19 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 import Supademo from '@site/src/components/Supademo';
 import Procedures from '@site/src/components/Procedures';
 
-# 組織アラートの管理
+# 組織アラートを管理する
 
-組織アラートは、Zilliz Cloud organization 全体の請求およびアカウント関連のメトリクスを監視します。クラスターのパフォーマンスに特化したプロジェクトアラートとは異なり、組織アラートではクレジット残高、支払い方法、利用状況を追跡でき、サービスの継続性を確保し、予期しない請求トラブルを未然に防げます。クレジットの枯渇、支払いの失敗、使用量の閾値に関する通知をタイムリーに受け取ることで、アカウントの健全性を把握し、サービス停止を回避できます。
+組織アラートは、Zilliz Cloud 組織全体にわたる請求およびアカウント関連のメトリクスを監視します。クラスターパフォーマンスに焦点を当てるプロジェクトアラートとは異なり、組織アラートは、クレジット残高、支払い方法、使用パターンを追跡することで、中断のないサービスを確保し、予期しない請求上の問題を防ぐのに役立ちます。クレジットの枯渇、支払いの失敗、使用量しきい値に関する通知をタイムリーに受け取り、アカウントの状態を把握するとともに、サービスの中断を回避できます。
 
-## 前提条件\{#before-you-start}
+## 事前準備\{#before-you-start}
 
-組織アラートを表示または管理する前に、以下の条件を満たしていることを確認してください。
+組織アラートを表示または管理する前に、以下を満たしていることを確認してください。
 
-- **Organization Owner** ロールの権限を有していること
+- **Organization Owner** ロールへのアクセス権があること。
 
-## 組織アラートの表示\{#view-organization-alerts}
+## 組織アラートを表示する\{#view-organization-alerts}
 
-左サイドバーの **Organization Alerts** から組織アラートダッシュボードにアクセスし、アカウントの財務状況を監視できます。
+左側のサイドバーで **Organization Alerts** に移動すると、組織アラートダッシュボードにアクセスして、アカウントの財務状態を監視できます。
 
 <Supademo id="cmb66uk3u3fadppkplclhnmdd" title="Zilliz Cloud - View Organization Alerts Demo" />
 
@@ -47,13 +47,13 @@ import Procedures from '@site/src/components/Procedures';
 
 ### アラート履歴\{#alert-history}
 
-**History** タブでは、過去のアラート履歴を確認し、請求の傾向を把握できます。支出の分析、クレジット消費状況の確認、ステークホルダーへのアカウント管理状況の説明などに活用できます。
+**History** タブを使用して、過去のアラートアクティビティを調査し、請求パターンを把握できます。これは、支出の傾向を分析したり、クレジットの使用状況を確認したり、関係者にアカウント管理を示したりするのに役立ちます。
 
 ### アラート設定\{#alert-settings}
 
-**Settings** タブでは、請求関連の全アラートの現在の状態を確認できます。組織を保護するために有効化されているアラートや、その設定内容を確認したい場合に利用します。
+**Settings** タブを使用すると、請求関連のすべてのアラートの現在のステータスを監視できます。組織を保護しているアラートを確認し、その設定を見直す必要がある場合は、ここで確認してください。
 
-アラート一覧には、以下の設定項目が表示されます。
+アラートを表示すると、次の設定項目が表示されます。
 
 <table>
    <tr>
@@ -62,59 +62,59 @@ import Procedures from '@site/src/components/Procedures';
    </tr>
    <tr>
      <td><p>名前</p></td>
-     <td><p>請求イベントを示すアラート識別子（例: &quot;Credit Balance Low&quot;、&quot;Payment Method Expiring&quot;）</p></td>
+     <td><p>請求イベントを説明するアラート識別子（例：&quot;Credit Balance Low&quot;、&quot;Payment Method Expiring&quot;）</p></td>
    </tr>
    <tr>
      <td><p>ステータス</p></td>
-     <td><p>アラートの現在の状態: Enabled（監視中）または Disabled（通知停止）</p></td>
+     <td><p>現在のアラート状態：Enabled（アクティブな監視）または Disabled（通知なし）</p></td>
    </tr>
    <tr>
-     <td><p>ターゲット</p></td>
-     <td><p>監視スコープ - 組織全体</p></td>
+     <td><p>対象</p></td>
+     <td><p>監視対象の範囲：組織全体</p></td>
    </tr>
    <tr>
      <td><p>メトリクスと条件</p></td>
-     <td><p>クレジットの閾値、支払いステータス、使用制限などのトリガーパラメーター</p></td>
+     <td><p>クレジットのしきい値、支払いステータス、使用量の上限を含むトリガーパラメーター</p></td>
    </tr>
    <tr>
-     <td><p>重大度レベル</p></td>
-     <td><p>影響度の分類</p><ul><li><p><strong>Warning:</strong> 制限に接近しています</p></li><li><p><strong>Critical:</strong> 即時対応が必要です</p></li></ul></td>
+     <td><p>重大度</p></td>
+     <td><p>影響の分類</p><ul><li><p><strong>Warning:</strong> 上限に近づいています</p></li><li><p><strong>Critical:</strong> 早急な対応が必要です</p></li></ul></td>
    </tr>
    <tr>
      <td><p>受信者</p></td>
-     <td><p>登録済みのメールアドレスや通信チャネルを含む通知の宛先</p></td>
+     <td><p>設定済みのメールアドレスやコミュニケーションチャネルを含む通知の受信者</p></td>
    </tr>
    <tr>
      <td><p>アクション</p></td>
-     <td><p>利用可能な操作: 編集、複製</p></td>
+     <td><p>利用可能な管理オプション：Edit、Clone</p></td>
    </tr>
 </table>
 
-## 組織アラートの管理\{#manage-organization-alerts}
+## 組織アラートを管理する\{#manage-organization-alerts}
 
-既存のアラートを調整・維持することで、組織のニーズや通知設定に適した効果的な請求監視を実現できます。
+既存のアラートを変更・維持して、組織のニーズと通知の設定に合った効果的な請求監視を確保します。
 
 <Supademo id="cmb67wl2i00ys1b0i2hcg3ls7" title="Manage Organization Alerts" isShowcase="true" />
 
-### アラートの無効化と有効化\{#disable-or-enable-an-alert}
+### アラートを無効化または有効化する\{#disable-or-enable-an-alert}
 
-アラート設定を保持したまま、監視の有無を切り替えられます。
+アラート設定を失わずに、アクティブな監視を制御します。
 
-- **無効なアラート:** 設定はすべて保持されますが、監視と通知は行われません
+- **無効なアラート：** すべての設定を保持したまま、監視と通知を停止します。
 
-- **有効なアラート:** 請求メトリクスを継続的に監視し、条件合致時に通知を送信します
+- **有効なアラート：** 請求メトリクスをアクティブに監視し、条件を満たしたときに通知を送信します。
 
-### アラートの編集\{#edit-an-alert}
+### アラートを編集する\{#edit-an-alert}
 
-既存のアラートについて、通知先のカスタマイズやトリガー条件の変更を行えます。
+既存のアラートの通知受信者をカスタマイズし、トリガー条件を変更します。
 
-### アラートの複製\{#clone-an-alert}
+### アラートを複製する\{#clone-an-alert}
 
-通知設定や閾値を変更した類似のアラートを新規作成できます。
+通知設定またはしきい値を変更して、類似したアラートを作成します。
 
-## アラート受信者設定の構成\{#configure-alert-receiver-settings}
+## アラート受信者の設定を構成する\{#configure-alert-receiver-settings}
 
-新規アラートに自動適用される組織共通のデフォルト通知設定を定義することで、組織全体で統一された請求通知運用を実現できます。
+新しいアラートに自動的に適用される組織全体の既定通知設定を構成し、組織全体で一貫した請求通知の運用を確保します。
 
 <Supademo id="cmb67pjbs3g31ppkpfd4l8mcv" title="Configure Alert Receiver Settings"/>
 
@@ -124,13 +124,13 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Alert Receiver Settings** をクリックします。
 
-1. 以下の設定を構成します。
+1. 次の設定を構成します：
 
-1. **Send to**: メール、Slack、Webhook など、デフォルトの通知チャネルを選択します。これらのチャネルは、新しいアラートに対して自動的に選択されます。
+1. **Send to**：メール、Slack、Webhook など、既定の通知チャネルを選択します。これらのチャネルは、新しいアラートに対して自動的に選択されます。
 
-1. **Alert Resolution Notification**: アラートが解決したときに通知を受け取るには、このオプションを有効にします。
+1. **Alert Resolution Notification**：アラートが解決したときに通知を受け取るには、このオプションを有効にします。
 
-1. **Apply Settings to Existing Alerts**: 新しいデフォルト設定をすべての既存アラートに適用するかどうかを選択します。
+1. **Apply Settings to Existing Alerts**：新しい既定の設定をすべての既存アラートに適用するかどうかを選択します。
 
 1. **Save** をクリックします。
 
@@ -138,18 +138,18 @@ import Procedures from '@site/src/components/Procedures';
 
 ## FAQ\{#faq}
 
-### アラート発生時、通知はどのくらいの頻度で届きますか？\{#how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered}
+### アラートがトリガーされた場合、アラート通知はどのくらいの頻度で届きますか？\{#how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered}
 
-アラート通知は、以下の自動スケジュールに従って送信されます。
+アラート通知は、次の自動頻度パターンに従います：
 
-- **初回通知**: アラート閾値を超えた時点で即座に送信されます
+- **1 回目の通知：** アラートしきい値を超えた時点で直ちに送信されます。
 
-- **2回目の通知**: 条件が継続している場合、1時間後に送信されます
+- **2 回目の通知：** 条件が継続している場合、1 時間後に送信されます。
 
-- **それ以降の通知**: アラート条件が解消されるまで、1日1回送信されます
+- **以降の通知：** アラート条件がアクティブな間、1 日 1 回送信されます。
 
-通知が多すぎる場合は、以下の対応が可能です。
+通知の頻度が高すぎる場合は、次の操作を実行できます：
 
-- [アラートを編集](./manage-organization-alerts#edit-an-alert)して、条件の閾値や期間要件を調整する
+- [アラートを編集](./manage-organization-alerts#edit-an-alert) して、条件のしきい値または継続時間の要件を調整します。
 
-- [アラートを無効化](./manage-organization-alerts#disable-or-enable-an-alert)して、設定を保持したまま一時的にすべての通知を停止する
+- [アラートを無効化](./manage-organization-alerts#disable-or-enable-an-alert) して、設定を保持したまますべての通知を一時的に停止します。

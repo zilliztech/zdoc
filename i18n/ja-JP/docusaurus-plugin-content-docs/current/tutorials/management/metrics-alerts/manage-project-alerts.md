@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "プロジェクトアラートを使用すると、指定した条件を満たしたときに通知が送信され、Zilliz Cloud クラスターをプロアクティブに監視できます。CU 容量やクエリパフォーマンスなどのクラスターメトリクスを監視するようにプロジェクトアラートを構成することで、対応が必要な潜在的な問題をすぐに把握できます。 | Cloud"
+description: "プロジェクトアラートを使用すると、指定した条件が満たされたときに通知を送信し、Zilliz Cloud クラスターをプロアクティブに監視できます。プロジェクトアラートを構成して、CU 容量やクエリパフォーマンスなどのクラスターメトリクスを監視し、注意が必要な潜在的な問題を即座に把握できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-project-alerts
 sidebar_label: "プロジェクトアラートの管理"
-sidebar_position: 4
+sidebar_position: 99
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-project-alerts/source.md"
 
 ---
@@ -24,7 +24,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # プロジェクトアラートの管理
 
-プロジェクトアラートを使用すると、指定した条件を満たしたときに通知が送信され、Zilliz Cloud クラスターをプロアクティブに監視できます。CU 容量やクエリパフォーマンスなどのクラスターメトリクスを監視するようにプロジェクトアラートを構成することで、対応が必要な潜在的な問題をすぐに把握できます。
+プロジェクトアラートを利用すると、指定した条件が満たされたときに通知を送信し、Zilliz Cloud クラスターをプロアクティブに監視できます。プロジェクトアラートを構成して、CU 容量、クエリパフォーマンスなどのクラスターメトリクスを監視することで、注意が必要な潜在的な問題を即座に把握できます。
 
 
 <Admonition type="info" title="Notes">
@@ -36,13 +36,13 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
-プロジェクトアラートを作成または管理する前に、以下の条件を満たしていることを確認してください。
+プロジェクトアラートを作成または管理する前に、以下を満たしていることを確認してください。
 
-- **Organization Owner** または **Project Admin** ロールの権限を持っていること
+- **Organization Owner** または **Project Admin** のロール権限を持っていること。
 
-## プロジェクトアラートの表示\{#view-project-alerts}
+## プロジェクトアラートを表示する\{#view-project-alerts}
 
-左サイドバーの **Project Alerts** に移動すると、プロジェクトアラートのダッシュボードにアクセスできます。
+プロジェクトアラートのダッシュボードにアクセスするには、左側のサイドバーで **Project Alerts** に移動します。
 
 <Supademo id="cmb5xa9pg39f6ppkpjwalrmro" title=""  />
 
@@ -50,15 +50,15 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Project Alerts** をクリックします。
 
-1. **History** でアラート履歴を表示します。
+1. **History** タブでアラート履歴を表示します。
 
-1. **Settings** でアラート設定を表示します。
+1. **Settings** タブでアラート設定を表示します。
 
 </Procedures>
 
 ### アラート履歴\{#alert-history}
 
-過去のイベントを調査したり、アラートのパターンを把握したり、システムの信頼性を示したりする必要がある場合は、**History** タブを使用します。
+過去のイベントを調査する必要がある場合、アラートのパターンを理解する場合、またはシステムの信頼性を実証する場合は、**History** タブを使用します。
 
 ### アラート設定\{#alert-settings}
 
@@ -66,53 +66,53 @@ import Procedures from '@site/src/components/Procedures';
 
 <TabItem value="Cloud Console">
 
-**Settings** タブでは、設定済みのすべてのアラートとその現在のステータスを確認できます。これにより、監視範囲を一元的に把握できます。
+設定済みのすべてのアラートと現在のステータスを確認するには、**Settings** タブを使用します。これにより、監視範囲を一元的に把握できます。
 
-アラートを表示すると、以下の設定項目が表示されます。
+アラートを表示すると、次の構成項目が表示されます：
 
 <table>
    <tr>
-     <th><p>フィールド</p></th>
+     <th><p>項目</p></th>
      <th><p>説明</p></th>
    </tr>
    <tr>
-     <td><p>Name</p></td>
-     <td><p>Descriptive identifier for your alert (e.g., &quot;High CU Usage - Dedicated Clusters&quot;, &quot;P99 Query Latency&quot;)</p></td>
+     <td><p>名前</p></td>
+     <td><p>アラートの説明的な識別子（例：&quot;High CU Usage - Dedicated Clusters&quot;、&quot;P99 Query Latency&quot;）</p></td>
    </tr>
    <tr>
      <td><p>ステータス</p></td>
-     <td><p>アラートの現在の状態を示すトグルスイッチ：Enabled（アクティブな監視）または Disabled（通知なし）</p></td>
+     <td><p>現在のアラート状態を示すトグルスイッチ：有効（アクティブな監視）または無効（通知なし）</p></td>
    </tr>
    <tr>
-     <td><p>対象クラスター</p></td>
-     <td><p>監視対象のクラスター。特定のクラスター（例：&quot;Dedicated-02, Dedicated-01&quot;）またはすべての Dedicated クラスター（今後作成されるクラスターを含む）です。</p></td>
+     <td><p>ターゲットクラスター</p></td>
+     <td><p>監視対象のクラスター。特定のクラスター（例：&quot;Dedicated-02, Dedicated-01&quot;）またはすべての Dedicated クラスター（後で作成されるクラスターを含む）です。</p></td>
    </tr>
    <tr>
      <td><p>メトリクスと条件</p></td>
-     <td><p>監視対象のパラメーターとトリガー設定を組み合わせて表示します（例：&quot;CU Capacity &gt; 80%, Duration &gt;= 10 min&quot;、&quot;Query Latency (P99) &gt; 1000 ms, Duration &gt;= 10 min&quot;）。</p></td>
+     <td><p>監視対象パラメーターとトリガー設定の組み合わせを表示します（例：&quot;CU Capacity &gt; 80%, Duration &gt;= 10 min&quot;、&quot;Query Latency (P99) &gt; 1000 ms, Duration &gt;= 10 min&quot;）。</p></td>
    </tr>
    <tr>
-     <td><p>重大度レベル</p></td>
-     <td><p>影響度の分類</p><ul><li><p><strong>Warning:</strong> 制限に近づいています</p></li><li><p><strong>Critical:</strong> 即時対応が必要です</p></li></ul></td>
+     <td><p>重大度</p></td>
+     <td><p>影響の分類です。</p><ul><li><p><strong>Warning:</strong> 制限に近づいています</p></li><li><p><strong>Critical:</strong> すぐに対応が必要です</p></li></ul></td>
    </tr>
    <tr>
      <td><p>受信者</p></td>
-     <td><p>設定済みのメールアドレスや通知チャネルを含む、通知の受信者です。</p><p>利用可能な通知チャネルの一覧については、<a href="./manage-notification-channels">通知チャネルの管理</a> を参照してください。</p></td>
+     <td><p>構成済みのメールアドレスや通知チャネルを含む通知の受信者です。</p><p>利用可能な通知チャネルの一覧については、<a href="./manage-notification-channels">通知チャネルの管理</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p>アラート間隔</p></td>
-     <td><p>各アラートの送信後、設定された時間だけ繰り返し通知を抑制します。</p><ul><li><p>アラートが継続している場合、その間隔の間は通知が再送されません。次の間隔に入る前に通知が再送されます。</p></li><li><p>アラートが解決されると、アラート間隔がリセットされ、アラートの評価が再開されます。</p></li></ul></td>
+     <td><p>各アラートの送信後、設定した時間の間、繰り返し通知を抑制します。</p><ul><li><p>アラートが継続している場合、その間隔中は通知が再送されません。次の間隔に入る前に通知が再送されます。</p></li><li><p>アラートが解決された場合、アラート間隔がリセットされ、アラートの評価が再開されます。</p></li></ul></td>
    </tr>
    <tr>
-     <td><p>操作</p></td>
-     <td><p>利用可能な管理操作：Edit、Clone、Delete</p></td>
+     <td><p>アクション</p></td>
+     <td><p>利用可能な管理オプション：Edit、Clone、Delete</p></td>
    </tr>
 </table>
 
 </TabItem>
 <TabItem value="Bash">
 
-特定のプロジェクトに作成されたアラートの一覧を表示できます。パラメーターの詳細については、[List Alert Rules](/reference/restful/list-alert-rules-v2) を参照してください。
+特定のプロジェクト用に作成されたアラート一覧を表示できます。パラメーターの詳細については、[List Alert Rules](/reference/restful/list-alert-rules-v2) を参照してください。
 
 ```bash
 export BASE_URL=https://api.cloud.zilliz.com
@@ -129,13 +129,13 @@ curl --request GET \
 </TabItem>
 </Tabs>
 
-## プロジェクトアラートの作成\{#create-a-project-alert}
+## プロジェクトアラートを作成する\{#create-a-project-alert}
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"Bash","value":"Bash"}]}>
 
 <TabItem value="Cloud Console">
 
-クラスターのパフォーマンスと健全性をさまざまな観点から監視するための新しいアラートを設定します。
+クラスターのパフォーマンスと健全性をさまざまな側面から監視する新しいアラートを設定します。
 
 <Supademo id="cmb5w29ip399appkp45y9k3u2" title=""  />
 
@@ -145,7 +145,7 @@ curl --request GET \
 
 1. **+ Alert** をクリックします。
 
-1. アラートを構成し、次の項目を設定します。
+1. アラートを構成し、次の項目を設定します：
 
     - アラート名
 
@@ -153,13 +153,13 @@ curl --request GET \
 
     - トリガー条件
 
-    - 重大度レベル
+    - 重大度
 
-    - 対象クラスター
+    - ターゲットクラスター
 
-    -  アラート受信者
+    - アラート受信者
 
-    -  通知方法
+    - 通知方法
 
 1. **Create** をクリックします。
 
@@ -210,63 +210,63 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## プロジェクトアラートの管理\{#manage-project-alerts}
+## プロジェクトアラートを管理する\{#manage-project-alerts}
 
-既存のアラートを変更、整理、保守して、監視を適切かつ効果的に維持します。
+既存のアラートを変更、整理、保守して、監視を関連性の高い効果的な状態に保ちます。
 
 <Supademo id="cmb5ywkim01nozo0iqfsmhy3q" title="Manage Project Alerts" isShowcase="true" />
 
 <Admonition type="info" title="Notes">
 
-プロジェクトアラートは RESTful API からも管理できます。詳細については、[Update Alert Rule](/reference/restful/update-alert-rule-v2) および [Delete Alert Rule](/reference/restful/delete-alert-rule-v2) を参照してください。
+RESTful API を使用してプロジェクトアラートを管理することもできます。詳細については、[Update Alert Rule](/reference/restful/update-alert-rule-v2) および [Delete Alert Rule](/reference/restful/delete-alert-rule-v2) を参照してください。
 
 </Admonition>
 
-### アラートの無効化または有効化\{#disable-or-enable-an-alert}
+### アラートを無効化または有効化する\{#disable-or-enable-an-alert}
 
-設定を失わずに、アクティブな監視を制御します。
+構成を失わずにアクティブな監視を制御します。
 
-- **無効化されたアラート：** 通知の送信は停止しますが、すべての設定は保持されます
+- **Disabled alerts:** 通知の送信を停止しますが、すべての設定は保持します。
 
-- **有効化されたアラート：** クラスターをアクティブに監視し、しきい値を超えたときに通知を送信します
+- **Enabled alerts:** クラスターをアクティブに監視し、しきい値を超えたときに通知を送信します。
 
-### アラートの編集\{#edit-an-alert}
+### アラートを編集する\{#edit-an-alert}
 
-監視要件が変更されたら、アラート設定を更新します。
+監視要件が変わったときにアラート構成を更新します。
 
-以下を含む、任意のアラートパラメーターを変更できます。
+次のような任意のアラートパラメーターを変更できます：
 
 - しきい値と比較演算子
 
-- 対象クラスターとメトリクスの種類
+- ターゲットクラスターとメトリクスタイプ
 
 - 通知チャネル、受信者、アラート間隔
 
-- 重大度レベルと期間の設定
+- 重大度と継続時間の設定
 
-### アラートの複製\{#clone-an-alert}
+### アラートを複製する\{#clone-an-alert}
 
-最小限の設定作業で類似のアラートを作成できます。複製では既存の設定がすべてコピーされるため、次のことが可能です。
+最小限の設定作業で類似のアラートを作成します。複製では既存の設定がすべてコピーされるため、次のことができます：
 
-- 異なるクラスター環境向けのバリエーションを作成する
+- さまざまなクラスター環境向けのバリアントを作成できます。
 
-- 他のパラメーターを維持したまましきい値を調整する
+- 他のパラメーターを維持しながら、しきい値を調整できます。
 
-- 複数のプロジェクトにわたって監視を拡張する
+- 複数のプロジェクトにまたがって監視を拡張できます。
 
-### アラートの削除\{#delete-an-alert}
+### アラートを削除する\{#delete-an-alert}
 
-不要になった監視ルールや重複した監視ルールを削除します。
+不要または重複した監視ルールを削除します。
 
 <Admonition type="danger" title="Danger">
 
-アラートの削除は永続的で、元に戻すことはできません。先に進む前に、そのアラートが不要であることを確認してください。
+アラートを削除すると完全に削除され、元に戻すことはできません。続行する前に、アラートが不要になったことを確認してください。
 
 </Admonition>
 
-## アラート受信者設定の構成\{#configure-alert-receiver-settings}
+## アラートの受信者設定を構成する\{#configure-alert-receiver-settings}
 
-プロジェクト全体のデフォルト通知設定を行い、チーム全体で一貫した監視運用を確保します。
+プロジェクト全体のデフォルト通知設定を構成し、チーム全体で一貫した監視を実施できるようにします。
 
 <Supademo id="cmb5zptc03acdppkpy0vk18f9" title="Zilliz Cloud - Configure Alert Receiver Settings Demo" />
 
@@ -276,32 +276,32 @@ curl --request POST \
 
 1. **Alert Receiver Settings** をクリックします。
 
-1. 以下の設定を構成します。
+1. 次の設定を構成します：
 
-1. **Send to**: メール、Slack、Webhook など、デフォルトの通知チャネルを選択します。これらのチャネルは、新しいアラートに対して自動的に選択されます。
+1. **Send to**：デフォルトの通知チャネル（メール、Slack、Webhook など）を選択します。これらのチャネルは、新しいアラートに対して自動的に選択されます。
 
-1. **Alert Resolution Notification**: アラートが解決したときに通知を受け取るには、このオプションを有効にします。
+1. **Alert Resolution Notification**：このオプションを有効にすると、アラートが解決されたときに通知を受け取れます。
 
-1. **Apply Settings to Existing Alerts**: 新しいデフォルト設定をすべての既存アラートに適用するかどうかを選択します。
+1. **Apply Settings to Existing Alerts**：新しいデフォルト設定をすべての既存アラートに適用するかどうかを選択します。
 
 1. **Save** をクリックします。
 
 </Procedures>
 
-## FAQ\{#faq}
+## よくある質問\{#faq}
 
 ### アラートがトリガーされたとき、アラート通知はどのくらいの頻度で届きますか？\{#how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered}
 
-アラート通知は、以下の自動的な頻度パターンに従います。
+アラート通知は、次の自動頻度パターンに従います：
 
-- **最初の通知**: アラートのしきい値を超えた時点で即座に送信されます
+- **最初の通知**：アラートのしきい値を超えた直後に送信されます。
 
-- **2 回目の通知**: 条件が継続している場合は、1 時間後に送信されます
+- **2 回目の通知**：条件が継続している場合、1 時間後に送信されます。
 
-- **以降の通知**: アラート条件が有効な間、1 日 1 回送信されます
+- **以降の通知**：アラート条件が続いている間、1 日 1 回送信されます。
 
-通知が頻繁すぎると感じる場合は、次の対応が可能です。
+通知が多すぎる場合は、次の操作を実行できます：
 
-- [アラートを編集](./manage-project-alerts#edit-an-alert)して、条件のしきい値や期間の要件を調整する
+- [アラートを編集する](./manage-project-alerts#edit-an-alert) ことで、条件のしきい値または継続時間の要件を調整できます。
 
-- [アラートを無効化](./manage-project-alerts#disable-or-enable-an-alert)して、設定を保持したまま、一時的にすべての通知を停止する
+- [アラートを無効化する](./manage-project-alerts#disable-or-enable-an-alert) ことで、構成を保持したまますべての通知を一時的に停止できます。
