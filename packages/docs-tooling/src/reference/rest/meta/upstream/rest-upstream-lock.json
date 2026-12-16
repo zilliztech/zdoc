@@ -9,14 +9,14 @@
         "path": "vdc/global/cloud-control-api/openapi.yaml"
       },
       "pin": {
-        "commit": "310aa70d375fdd560b040ecd5b97fe1f762005a5",
-        "contentSha256": "0a03c4e9fcac32d96430e1f35d3da2f7fb41ebc4e2296c72bf10a3b0cd863e8b"
+        "commit": "e5e7ca2e971c0677c53a85b36cd48e9bc2db19ec",
+        "contentSha256": "5733ef4b8549d8434488741853c63c9f5d3861f30bb573ae80bddbba7a173c90"
       },
       "trackedRef": "master",
       "apiSurface": "control-plane",
       "publicationTarget": "zilliz",
       "upstreamOasVersion": "3.1.0",
-      "lastVerifiedAt": "2026-12-15T04:28:57.234Z"
+      "lastVerifiedAt": "2026-12-16T04:21:58.395Z"
     },
     {
       "id": "milvus-data-plane",
@@ -28,12 +28,12 @@
         ]
       },
       "pin": {
-        "commit": "00fed55c977139c444502b6206c294b17995f446"
+        "commit": "925c1c14c3c89aba3a4af18c9020569720521241"
       },
       "trackedRef": "master",
       "apiSurface": "data-plane",
       "publicationTarget": "milvus",
-      "lastVerifiedAt": "2026-12-15T04:27:48.837Z"
+      "lastVerifiedAt": "2026-12-16T04:21:44.354Z"
     }
   ]
 }

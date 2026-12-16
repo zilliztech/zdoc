@@ -27,7 +27,7 @@
     "25-metrics-and-alerts-v2.json": "23b8ed766a4670efa5235beeb1f6708335100490b3497fe603d67472d4198d7c",
     "26-cloud-job-v2.json": "e5ca831ed91a5b0780adee153f2dbecbbde60519e85ecdb1de6dcf951ecbbf34",
     "27-invoices-v2.json": "467d3c1da70992297ff3e87f8ac1e697df2ad685a47adddc245f891519654165",
-    "28-usage-v2.json": "7cf11f5b0c8409cb79db98583890e983b06e2179d7fe465bc0eb325904f43686",
+    "28-usage-v2.json": "bf70cdb5ef83a86202343f22ff5393db5359dfd422319d48a43ee08c2a31ea4c",
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
     "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
@@ -40,10 +40,10 @@
     "38-snapshot-operations-v2.json": "a0ef4f538ad075d309eda7f40d351ab8683c7c0f638b0225d95a2732bd84874c",
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
-    "41-customer-managed-encryption-keys-v2.json": "a748e9ea1b35acaf3e8653feb36582039e891926a14247c3d625e0538c6872f3"
+    "41-customer-managed-encryption-keys-v2.json": "553693969075348b95655a9fa39e8ed565384b3124d0520477c78994220b4805"
   },
-  "generatedAt": "2026-12-16T05:35:22.226Z",
+  "generatedAt": "2026-12-16T08:47:42.348Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "34a4a8711d76c3dad242ada5539e908c6fc1d692"
+  "toolingSha": "36b63c1075d09bd47b3f5ae1ee6d90b39403467f"
 }
