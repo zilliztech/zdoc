@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on-with-ping-one
 sidebar_label: "PingOne (SAML 2.0)"
-sidebar_position: 5
+sidebar_position: 102
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-ping-one/source.md"
 
 ---

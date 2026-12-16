@@ -1,17 +1,17 @@
 ---
-title: "コンソール IP 許可リストを設定する | BYOC"
+title: "コンソール IP 許可リストの設定 | BYOC"
 slug: /setup-console-ip-allowlist
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、自社のオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。 | BYOC"
+description: "デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、コンソール IP 許可リストを構成し、オフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるようにします。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-setup-console-ip-allowlist
-sidebar_label: "コンソール IP 許可リストを設定する"
-sidebar_position: 1
+sidebar_label: "コンソール IP 許可リストの設定"
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-console-ip-allowlist/source.md"
 
 ---
@@ -20,39 +20,39 @@ import Admonition from '@theme/Admonition';
 import Supademo from '@site/src/components/Supademo';
 import Procedures from '@site/src/components/Procedures';
 
-# コンソール IP 許可リストを設定する
+# コンソール IP 許可リストの設定
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Enterprise プラン以上かつ BYOC デプロイでのみ利用できます。
+この機能は、Enterprise プラン以上および BYOC デプロイでのみ利用できます。
 
 </FeatureNote>
 
-デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、自社のオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。
+デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、コンソール IP 許可リストを構成し、オフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるようにします。
 
 
 
-コンソール IP 許可リストは、組織の Web コンソールにのみ適用されます。プロジェクトのクラスターへのアクセスは制御しません。
+コンソール IP 許可リストは組織の Web コンソールにのみ適用されます。プロジェクトのクラスターへのアクセスは制御しません。
 
 
-## 制限\{#limits}
+## 制限事項\{#limits}
 
 
-- **Organization Owner** である必要があります。
+- Organization Owner であること。
 
 - コンソール許可リストに追加できる IP は最大 100 個です。
 
-## IP アドレスを追加する\{#add-ip-address}
+## IP アドレスの追加\{#add-ip-address}
 
 許可リストには、IPv4 アドレス（例：`192.168.0.0`）または CIDR ブロック（`192.168.0.0/24`）を追加できます。
 
-ロックアウトを防ぐため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することをお勧めします。
+ロックアウトを防ぐため、現在の IP と頻繁に使用する IP を追加することをおすすめします。
 
 <Admonition type="info" title="Notes">
 
-`0.0.0.0/0` では、任意の IP アドレスからアクセスできます。
+`0.0.0.0/0` は、任意の IP からのアクセスを許可します。
 
-コンソール IP 許可リストの更新は 30 秒以内に反映されます。
+コンソール IP 許可リストへの更新は 30 秒以内に反映されます。
 
 </Admonition>
 
@@ -76,9 +76,9 @@ import Procedures from '@site/src/components/Procedures';
 
 </Procedures>
 
-## IP アドレスを表示する\{#view-ip-address}
+## IP アドレスの表示\{#view-ip-address}
 
-許可リストを構成した後は、いつでも IP アドレスを確認できます。
+許可リストを構成した後は、いつでも IP を確認できます。
 
 次のデモでは、許可リスト内の IP アドレスを表示する方法を示します。
 
@@ -88,19 +88,19 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Organization Settings** ページに移動します。
 
-1. **Console IP Allowlist** カードで、**\{n\} IP Address** ラベルをクリックします。
+1. **Console IP Allowlist** カードで **\{n\} IP Address** ラベルをクリックします。
 
-1. 許可リスト内の IP アドレスを確認します。
+1. 許可リスト内の IP を表示します。
 
 </Procedures>
 
-## IP アドレスを削除する\{#delete-ip-address}
+## IP アドレスの削除\{#delete-ip-address}
 
-IP または CIDR のエントリを削除すると、その送信元からのコンソールへのアクセスを拒否できます。すべてのエントリを削除すると、任意の IP アドレスからコンソールにアクセスできるようになります。
+IP または CIDR のエントリを削除すると、そのソースからのコンソールへのアクセスを拒否できます。すべてのエントリを削除すると、任意の IP からコンソールにアクセスできるようになります。
 
 <Admonition type="info" title="Notes">
 
-コンソール IP 許可リストの更新は 30 秒以内に反映されます。
+コンソール IP 許可リストへの更新は 30 秒以内に反映されます。
 
 </Admonition>
 
@@ -112,7 +112,7 @@ IP または CIDR のエントリを削除すると、その送信元からの�
 
 1. **Organization Settings** ページに移動します。
 
-1. **Console IP Allowlist** カードで、**\{n\} IP Address** ラベルをクリックします。
+1. **Console IP Allowlist** カードで **\{n\} IP Address** ラベルをクリックします。
 
 1. **Actions** の下にある **...** をクリックします。
 
@@ -126,36 +126,36 @@ IP または CIDR のエントリを削除すると、その送信元からの�
 
 1. **ロックアウトされた場合はどうすればよいですか？**
 
-    ロックアウトされると、次の画面が表示されます。
+    ロックアウトされると、以下の画面が表示されます。
 
     ![YGKLbTmW7oYJkIxuyx2cf6cvnwh](https://zdoc-images.s3.us-west-2.amazonaws.com/ygklbtmw7oyjkixuyx2cf6cvnwh.png "YGKLbTmW7oYJkIxuyx2cf6cvnwh")
 
-    次の復旧オプションを試してください。
+    次の復旧オプションを試してください：
 
-    - 許可リストに登録されている IP アドレスのネットワーク（例：オフィス VPN）から接続します。
+    - 許可リストに含まれる IP のネットワーク（オフィス VPN など）から接続します。
 
-    - まだアクセスできる Organization Owner に、新しい IP アドレスを追加するよう依頼します。
+    - 引き続きアクセスできる Organization Owner に、新しい IP の追加を依頼します。
 
-    - Organization Owner が誰もコンソールにアクセスできない場合は、[サポート](http://support.zilliz.com) に問い合わせて支援を依頼してください。
+    - どのオーナーもコンソールにアクセスできない場合は、[サポート](http://support.zilliz.com) に問い合わせて支援を受けてください。
 
 1. **コンソール IP 許可リストを更新すると、現在サインインしているユーザーはどうなりますか？**
 
-    更新は新規のサインインに適用されます。既存のセッションは通常、有効期限が切れるかユーザーがサインアウトするまで継続します。許可リストをすぐに適用するには、組織のユーザーにサインアウトして再度サインインするよう依頼してください。
+    更新は新規のサインインに適用されます。既存のセッションは通常、期限切れになるかユーザーがサインアウトするまで継続します。許可リストを直ちに適用するには、組織のユーザーにログアウトして再ログインするよう依頼してください。
 
 1. **SSO または MFA はコンソール IP 許可リストをバイパスしますか？**
 
 
 
-    いいえ。[SSO](./single-sign-on)、[MFA](/docs/byoc/multi-factor-auth)、組織のコンソール IP 許可リストは、それぞれ別のコントロールです。
+    いいえ。[SSO](./single-sign-on)、[MFA](/docs/byoc/multi-factor-auth)、組織のコンソール IP 許可リストは個別の制御です。
 
 
-1. **組織のコンソール IP 許可リストは、クラスターへのアクセスに影響しますか？**
+1. **組織のコンソール IP 許可リストはクラスターへのアクセスに影響しますか？**
 
 
 
     いいえ。コンソール IP 許可リストは、Web コンソールへのアクセスのみを制限します。
 
 
-1. **動的 IP アドレスを使用している場合はどうすればよいですか？**
+1. **動的 IP を使用している場合はどうすればよいですか？**
 
-    インターネットサービスプロバイダー（ISP）がアドレスを切り替える場合は、使用している範囲をカバーする小さな CIDR（例：`/29` または `/28`）を許可することを検討してください。
+    インターネットサービスプロバイダー（ISP）がアドレスをローテーションする場合は、範囲をカバーする小さな CIDR（例：`/29` または `/28`）の許可を検討してください。

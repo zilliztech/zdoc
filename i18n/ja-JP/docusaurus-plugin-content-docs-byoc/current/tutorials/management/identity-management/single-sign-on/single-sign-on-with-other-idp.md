@@ -1,5 +1,5 @@
 ---
-title: "Other IdP (SAML 2.0) | BYOC"
+title: "その他の IdP（SAML 2.0） | BYOC"
 slug: /single-sign-on-with-other-idp
 beta: FALSE
 added_since: FALSE
@@ -10,8 +10,8 @@ description: "このトピックでは、SAML 2.0 プロトコルに対応する
 type: origin
 displayed_sidebar: default
 token: cloud-single-sign-on-with-other-idp
-sidebar_label: "Other IdP (SAML 2.0)"
-sidebar_position: 6
+sidebar_label: "その他の IdP（SAML 2.0）"
+sidebar_position: 113
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-other-idp/source.md"
 
 ---
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 import Supademo from '@site/src/components/Supademo';
 import Procedures from '@site/src/components/Procedures';
 
-# Other IdP (SAML 2.0)
+# その他の IdP（SAML 2.0）
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
@@ -32,23 +32,23 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./single-sign-on-with-google-workspace)、[Microsoft Entra](./single-sign-on-with-microsoft-entra) 専用の連携ガイドを用意していますが、標準に準拠した SAML 2.0 IdP であれば **Other IdP (SAML 2.0)** オプションで使用できます。
+Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./single-sign-on-with-google-workspace)、[Microsoft Entra](./single-sign-on-with-microsoft-entra) の専用連携ガイドを用意していますが、標準に準拠した SAML 2.0 IdP であれば **Other IdP (SAML 2.0)** オプションを使用できます。
 
 </Admonition>
 
 ## 事前準備\{#before-you-start}
 
-- お使いの Zilliz Cloud 組織に **Dedicated (Enterprise)** クラスターが少なくとも 1 つ存在すること。
+- お使いの Zilliz Cloud 組織に、**Dedicated (Enterprise)** クラスターが少なくとも1つあること。
 
 - SSO を構成する Zilliz Cloud 組織で **Organization Owner** であること。
 
 - 使用する予定の IdP への管理者アクセス権を持っていること。
 
-- IdP 固有の設定の詳細については、お使いの IdP の公式ドキュメントを参照してください。
+- IdP 固有の設定の詳細については、お使いの IdP の公式ドキュメントを参照すること。
 
 ## 構成手順\{#configuration-steps}
 
-### 手順 1: Zilliz Cloud コンソールでサービスプロバイダー情報を確認する\{#step-1-access-service-provider-details-in-zilliz-cloud-console}
+### 手順 1: Zilliz Cloud コンソールでサービスプロバイダーの詳細を確認する\{#step-1-access-service-provider-details-in-zilliz-cloud-console}
 
 <Supademo id="cme6sledl274yh3py7hf96vo1" title="Step 1: Access service provider details in Zilliz Cloud" />
 
@@ -62,7 +62,7 @@ Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./
 
 1. 表示されるダイアログボックスで、IdP とプロトコルとして **Other IdP (SAML)** を選択します。
 
-1. **Service Provider Details** カードで、以下の値をコピーします。
+1. **Service Provider Details** カードで、次の値をコピーします。
 
     - **SP Entity ID**
 
@@ -70,11 +70,11 @@ Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./
 
 </Procedures>
 
-これらの値は、IdP で SAML アプリケーションを作成する際の [手順 2](./single-sign-on-with-other-idp#step-2-create-a-saml-app-in-your-idp-console) で必要になります。
+これらの値は、IdP で SAML アプリケーションを作成する際の[手順 2](./single-sign-on-with-other-idp#step-2-create-a-saml-app-in-your-idp-console) で必要になります。
 
 ### 手順 2: IdP コンソールで SAML アプリを作成する\{#step-2-create-a-saml-app-in-your-idp-console}
 
-正確な手順は IdP によって異なりますが、一般的には次のとおりです。
+正確な手順は IdP によって異なります。一般的には次のとおりです。
 
 <Procedures>
 
@@ -82,23 +82,23 @@ Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./
 
 1. 新しい SAML 2.0 アプリケーション（SAML 接続やインテグレーションと呼ばれることもあります）を作成します。
 
-1. サービスプロバイダー情報の入力を求められたら、以下を入力します。
+1. サービスプロバイダー情報の入力を求められたら、次を入力します。
 
-    - [手順 1](./single-sign-on-with-other-idp#step-1-access-service-provider-details-in-zilliz-cloud-console) で取得した **SP Entity ID**。
+    - [手順 1](./single-sign-on-with-other-idp#step-1-access-service-provider-details-in-zilliz-cloud-console) の **SP Entity ID**。
 
-    - [手順 1](./single-sign-on-with-other-idp#step-1-access-service-provider-details-in-zilliz-cloud-console) で取得した **ACS URL**。
+    - [手順 1](./single-sign-on-with-other-idp#step-1-access-service-provider-details-in-zilliz-cloud-console) の **ACS URL**。
 
-1. アプリケーションを保存し、次のいずれかの形式で IdP の構成情報を取得します。
+1. アプリケーションを保存し、次のいずれかの形式で IdP の構成を取得します。
 
-    - **オプション 1 – Metadata URL/File**: ほとんどの IdP では、必要な SAML メタデータをすべて含む XML ファイルをダウンロードできるほか、公開 URL も提供されています。
+    - **オプション 1 – Metadata URL/File**: ほとんどの IdP は、必要な SAML メタデータをすべて含むダウンロード可能な XML ファイルまたは公開 URL を提供しています。
 
-    - **オプション 2 – Manual**: メタデータを利用できない場合は、IdP から以下を収集します。
+    - **オプション 2 – Manual**: メタデータを利用できない場合は、IdP から次を収集します。
 
         - **IdP SSO URL**（Zilliz Cloud が認証リクエストを送信するエンドポイント）
 
         - **x.509 Certificate**（`-----BEGIN CERTIFICATE-----` 行と `-----END CERTIFICATE-----` 行を含む）
 
-    この情報は [手順 3](./single-sign-on-with-other-idp#step-3-configure-idp-settings-in-zilliz-cloud-console) で使用します。
+    この情報は[手順 3](./single-sign-on-with-other-idp#step-3-configure-idp-settings-in-zilliz-cloud-console) で使用します。
 
 </Procedures>
 
@@ -108,19 +108,19 @@ Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻ります。
 
-1. Configure Single Sign-On (SSO) ダイアログボックスの **Identity Provider Details** カードで、以下のいずれかの方法を選択します。
+1. Configure Single Sign-On (SSO) ダイアログボックスの **Identity Provider Details** カードで、次のいずれかの方法を選択します。
 
     **オプション 1 – Metadata URL/File**
 
     - IdP からコピーした **Metadata URL** を貼り付けるか、ダウンロードした Metadata XML ファイルをアップロードします。
 
-    - Zilliz Cloud によって、証明書を含む必要な IdP 情報が自動的にインポートされます。
+    - Zilliz Cloud は、証明書を含む必要な IdP の詳細を自動的にインポートします。
 
     **オプション 2 – Manual**
 
     - IdP の **IdP SSO URL** を入力します。
 
-    - X.509 形式の IdP 署名証明書をアップロードまたは貼り付けます。この証明書に `-----BEGIN CERTIFICATE-----` 行と `-----END CERTIFICATE-----` 行が含まれていることを確認してください。
+    - X.509 形式の IdP 署名証明書をアップロードまたは貼り付けます。証明書に `-----BEGIN CERTIFICATE-----` 行と `-----END CERTIFICATE-----` 行が含まれていることを確認してください。
 
 1. **Save** をクリックします。
 
@@ -140,17 +140,17 @@ Zilliz Cloud では、[Okta](./single-sign-on-with-okta)、[Google Workspace](./
 
 ユーザーが初めて SSO 経由で Zilliz Cloud にログインすると、**Organization Member** として登録されますが、デフォルトではどのプロジェクトにもアクセスできません。
 
-- **Organization Owner** が、該当するプロジェクトにユーザーを招待する必要があります。
+- **Organization Owner** は、該当するプロジェクトにユーザーを招待する必要があります。
 
 - ユーザーをプロジェクトに招待する手順については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
-プロジェクトに招待された後、**Organization** **Owner** はエンタープライズユーザーと Zilliz Cloud のログイン URL を共有し、そのユーザーが SSO 経由でサインインできるようにすることができます。
+プロジェクトに招待された後、**Organization** **Owner** は Zilliz Cloud のログイン URL をエンタープライズユーザーと共有し、ユーザーが SSO 経由でサインインできるようにします。
 
-セットアップやテストの過程で問題が発生した場合は、[Zilliz サポート](https://zilliz.com/contact-sales) にお問い合わせください。
+セットアップまたはテストの過程で問題が発生した場合は、[Zilliz サポート](https://zilliz.com/contact-sales) にお問い合わせください。
 
-### タスク 3: （任意）SSO の強制を有効にする\{#task-3-optional-enable-sso-enforcement}
+### タスク 3: （任意）SSO enforcement を有効にする\{#task-3-optional-enable-sso-enforcement}
 
-SSO 接続の構成とテストが完了したら、任意で **SSO enforcement** を有効にして、すべての組織メンバーに SSO 経由のログインを必須にすることができます。有効にすると、メンバーはメール/password やサードパーティーアカウント（Google、GitHub）を使用してサインインできなくなります。
+SSO 接続の構成とテストが完了したら、必要に応じて **SSO enforcement** を有効にし、すべての組織メンバーに SSO 経由でのみログインすることを要求できます。有効にすると、メンバーはメールアドレス/passwordまたはサードパーティーアカウント（Google、GitHub）を使用してサインインできなくなります。
 
 <Admonition type="warning" title="Warning">
 
@@ -164,18 +164,18 @@ SSO 接続の構成とテストが完了したら、任意で **SSO enforcement*
 
 ## FAQ\{#faq}
 
-### SSO で初めてログインするユーザーにはどのロールが割り当てられますか？\{#what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time}
+### SSO で初めてログインするユーザーには、どのロールが割り当てられますか？\{#what-role-is-assigned-to-users-who-log-in-via-sso-for-the-first-time}
 
-Zilliz Cloud アカウントをまだ持っていない新規ユーザーは、初回の SSO ログイン時に自動的に作成されます。これらのユーザーには、デフォルトで **Organization Member** ロールが割り当てられます。ロールは後から Zilliz Cloud コンソールで変更できます。詳しい手順については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
+Zilliz Cloud アカウントをまだお持ちでない新規ユーザーは、初回の SSO ログイン時に自動的に作成されます。これらのユーザーには、デフォルトで **Organization Member** ロールが割り当てられます。ロールは、後から Zilliz Cloud コンソールで変更できます。詳細な手順については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
-### SSO ログイン後、ユーザーはどのようにプロジェクトにアクセスできますか？\{#how-do-users-access-projects-after-sso-login}
+### SSO ログイン後、ユーザーはプロジェクトにどのようにアクセスしますか？\{#how-do-users-access-projects-after-sso-login}
 
-SSO でログインしたユーザーには、デフォルトで **Organization Member** ロールが付与されます。特定のプロジェクトにアクセスするには、**Organization Owner** または **Project Admin** がそのユーザーをプロジェクトに招待する必要があります。詳しい手順については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
+SSO でログインした後、ユーザーにはデフォルトで **Organization Member** ロールが付与されます。特定のプロジェクトにアクセスするには、**Organization Owner** または **Project Admin** がそのユーザーをプロジェクトに招待する必要があります。詳細な手順については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
-### SSO でログインする前にすでに Zilliz Cloud アカウントを持っているユーザーはどうなりますか？\{#what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso}
+### SSO でログインする前にユーザーがすでに Zilliz Cloud アカウントを持っている場合はどうなりますか？\{#what-happens-if-a-user-already-has-a-zilliz-cloud-account-before-logging-in-with-sso}
 
 メールアドレスに基づいてユーザーがすでに Zilliz Cloud 組織に存在する場合、SSO でログインしても元のロールと権限が維持されます。システムはメールアドレスでユーザーを照合し、既存のアカウントを上書きすることはありません。
 
 ### 同じ組織に複数の SSO プロバイダーを構成できますか？\{#can-i-configure-multiple-sso-providers-for-the-same-organization}
 
-現在、各 Zilliz Cloud 組織でサポートされているのは、一度に **1 つの有効な SAML SSO 構成** のみです。
+現在、各 Zilliz Cloud 組織が一度にサポートできるのは、**1つの有効な SAML SSO 構成** のみです。
