@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: IEqzwRohQiApM6kTrMLccyWcncb
-sidebar_position: 7
+token: zh-release-notes-2606
+sidebar_position: 34
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2606/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 版本说明书（2026/06）
@@ -56,7 +55,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 功能增强（Enhancements）\{#enhancements}
+        ## 功能增强（Enhancements）\{#enhancements-2}
 
         - **备份恢复支持选择大版本** — 从 30 天内创建的备份恢复集群时，您现在可以选择目标 Milvus 大版本。例如，将 2.5.x 备份恢复为 2.5.x 集群，而无需强制升级到 2.6.x——这对需要版本一致性的灾备场景尤为重要。更多详情，请参考[恢复备份](./restore-from-backup-files)及[回收站](./use-recycle-bin)。
 
@@ -102,7 +101,7 @@ import Grid from '@site/src/components/Grid';
 
         更多详情，请参考 [Nullable 属性](./nullable-fields) 及 [修改 Collection Schema](./add-fields-to-an-existing-collection)。
 
-        ## 功能增强（Enhancements）\{#enhancements}
+        ## 功能增强（Enhancements）\{#enhancements-3}
 
         - **湖检索型支持私网连接（Private Endpoint）** — 湖检索型现已支持 Private Endpoint，可通过私有网络安全访问湖检索工作负载。设置流程与 Serving Cluster 一致。更多详情，请参考 [配置 Private Endpoint](./aliyun-private-link)。
 
@@ -113,4 +112,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

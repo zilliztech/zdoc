@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "9b9b48959c06a0db8fcb093b5412ded35418b67c4c3854d44772936dd19a5d0c",
+  "effective_sha256": "db1b9713f7a3a80774f999db7a9aab141e60788509427c42c969fe7ba19ad037",
   "pages": [
     {
       "page": "access-control-overview",
@@ -214,6 +214,12 @@
       "page_url": "tutorials/management/billing-management/set-up-payment-method/cash-recharge",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cash-recharge.json",
       "output_sha256": "2012234d0a27dfab1e1596c1c2b6d3d6fc601ee0e3f0e36d0eaea6b0976cfe24"
+    },
+    {
+      "page": "changelogs",
+      "page_url": "tutorials/get-started/release-notes/changelogs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
+      "output_sha256": "f3fb032d1dd67aac916d1692ecc32d4dd49a585c16abfc34c2a534af09e7d5f2"
     },
     {
       "page": "chinese-analyzer",
@@ -594,6 +600,90 @@
       "output_sha256": "7ce769d57824eb3a73e7813f1186d548787afbbd6c64ebeca18350e6c3ac1c01"
     },
     {
+      "page": "faq-account",
+      "page_url": "tutorials/get-started/faqs/faq-account",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-account.json",
+      "output_sha256": "221d06b527348458dbb89b2db3b89b460f18f1109f0bfba94791f636a3016979"
+    },
+    {
+      "page": "faq-authentication",
+      "page_url": "tutorials/get-started/faqs/faq-authentication",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-authentication.json",
+      "output_sha256": "3d587c16bd40eabb4485a9399abe744763e3713883719f888d219420dfe9cd11"
+    },
+    {
+      "page": "faq-backup-and-restore",
+      "page_url": "tutorials/get-started/faqs/faq-backup-and-restore",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-backup-and-restore.json",
+      "output_sha256": "f7adce779002e43a79c08919e86116f589322dc4af4327b357fa5a70c3fbb629"
+    },
+    {
+      "page": "faq-cluster",
+      "page_url": "tutorials/get-started/faqs/faq-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-cluster.json",
+      "output_sha256": "00f17e222075812d3ea5028f817820359db03831ca0732d4e8c7bf32c974cc6d"
+    },
+    {
+      "page": "faq-collection",
+      "page_url": "tutorials/get-started/faqs/faq-collection",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-collection.json",
+      "output_sha256": "2db6088e564e28942017d1002570f52d75ce0929459e9d98646dc20c3fe12434"
+    },
+    {
+      "page": "faq-data-import",
+      "page_url": "tutorials/get-started/faqs/faq-data-import",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-data-import.json",
+      "output_sha256": "00192acefdb83455f7ac2399e835e984fbc8dc47db10a1a6bbdf55d480bf074d"
+    },
+    {
+      "page": "faq-get-started",
+      "page_url": "tutorials/get-started/faqs/faq-get-started",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-get-started.json",
+      "output_sha256": "8f14cf955f6b086ef5a98537f9dd893fcfcda34390907736202954696213187b"
+    },
+    {
+      "page": "faq-integrations",
+      "page_url": "tutorials/get-started/faqs/faq-integrations",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-integrations.json",
+      "output_sha256": "51a81c93067c3907a638caa3e5ebb7da2ab62846e47d721deb2bb07558cd4940"
+    },
+    {
+      "page": "faq-migration",
+      "page_url": "tutorials/get-started/faqs/faq-migration",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-migration.json",
+      "output_sha256": "2f625d6e35e4397c42bcfa04c280e92af1dfc8daf54ef39a6129cd9caf130cd5"
+    },
+    {
+      "page": "faq-monitors-and-metrics",
+      "page_url": "tutorials/get-started/faqs/faq-monitors-and-metrics",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-monitors-and-metrics.json",
+      "output_sha256": "928fdb647b45a0973feda66b5bcaebfd8c1c07fd72e11d2b6191dc61e73baea3"
+    },
+    {
+      "page": "faq-payment-and-billing",
+      "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-payment-and-billing.json",
+      "output_sha256": "b1f9ea0fd22fe507d3e3da4831ba89e35b3f42886dc1e5178cb102084d6b7438"
+    },
+    {
+      "page": "faq-resource-planning",
+      "page_url": "tutorials/get-started/faqs/faq-resource-planning",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-resource-planning.json",
+      "output_sha256": "f6c8966dd2f29c2419adca408b944487aa31dac578ed09588fd10fd568420b1f"
+    },
+    {
+      "page": "faq-security",
+      "page_url": "tutorials/get-started/faqs/faq-security",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-security.json",
+      "output_sha256": "1aa4a023b5aa738af42219402051fe4a4664d40cb6fae5ea4b88a41972577ad4"
+    },
+    {
+      "page": "faq-users-and-roles",
+      "page_url": "tutorials/get-started/faqs/faq-users-and-roles",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-users-and-roles.json",
+      "output_sha256": "f53daf80aa4817923847b3d07f687d9be85e0b7834713f46de20dd3aceb84317"
+    },
+    {
       "page": "feature-availability",
       "page_url": "tutorials/get-started/feature-availability",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
@@ -664,6 +754,12 @@
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
       "output_sha256": "890da61a35628a78adea33eb5bb759a48fe11fd701df138ce72de951a3b3f1c3"
+    },
+    {
+      "page": "google-antigravity-plugin",
+      "page_url": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/google-antigravity-plugin.json",
+      "output_sha256": "15b88c119b327cec493464ca709aae703096b90e74b15b4303c266ce3c6ca533"
     },
     {
       "page": "grouping-search",
@@ -1300,6 +1396,204 @@
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/register-with-zilliz-cloud.json",
       "output_sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+    },
+    {
+      "page": "release-notes-200",
+      "page_url": "tutorials/get-started/release-notes/release-notes-200",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-200.json",
+      "output_sha256": "14ddf8610b80fe52f7bfa1a2ada1eb85beaf0965a0ef70f21dbd2cc317393458"
+    },
+    {
+      "page": "release-notes-210",
+      "page_url": "tutorials/get-started/release-notes/release-notes-210",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-210.json",
+      "output_sha256": "c520fa57dd220ecc2a781c282bf6c0a2f5ffd7613f64ddebe91d018eff068ce0"
+    },
+    {
+      "page": "release-notes-2100",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2100",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
+      "output_sha256": "8f7be98518dbb7e263f9ddedabb2db24124fded4a6869c16816dd05bbe6f59ab"
+    },
+    {
+      "page": "release-notes-2110",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2110",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2110.json",
+      "output_sha256": "4a36f8f25ca4a58859337bd026c059bb8cf071a7d51dd8894d9d2bbca609d588"
+    },
+    {
+      "page": "release-notes-2120",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2120",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2120.json",
+      "output_sha256": "144821369797dfa10f4c5a2f00644ef528b29ec55804748e68b72254370f5177"
+    },
+    {
+      "page": "release-notes-2130",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2130",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2130.json",
+      "output_sha256": "dac7d8435edc75d6003e5ea0bdd40f4ed576b4b5ed3c9d9689a1b9457cf620c6"
+    },
+    {
+      "page": "release-notes-2140",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2140",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2140.json",
+      "output_sha256": "b15fba0471d3337eec8793308120d8ceb2f5085f44a2e2386f36b555cc432f9e"
+    },
+    {
+      "page": "release-notes-2150",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2150",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2150.json",
+      "output_sha256": "fe5b2e9ace3b401db919135b889c44ac7b2b9e3cfec1dd0c7d05247da00e09bb"
+    },
+    {
+      "page": "release-notes-2170",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2170",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2170.json",
+      "output_sha256": "7a2e91716ebbd4d9cf7cb752f5c89f0bb48b721fefd2882445b88f8ee4bfc3b5"
+    },
+    {
+      "page": "release-notes-2180",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2180",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2180.json",
+      "output_sha256": "583f7b864a89aa59b9702a3a58fe3239ff48bd4310cd5337a121b3efbd4e973b"
+    },
+    {
+      "page": "release-notes-220",
+      "page_url": "tutorials/get-started/release-notes/release-notes-220",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-220.json",
+      "output_sha256": "882e18ac16e2da15664913a509a8b0078d2c9917330233a168f490003d5e69e1"
+    },
+    {
+      "page": "release-notes-221",
+      "page_url": "tutorials/get-started/release-notes/release-notes-221",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-221.json",
+      "output_sha256": "9858f7749f97d015ba4da32f25a6cb93d7fce7d2f2de30339de33e8eb8e41ffb"
+    },
+    {
+      "page": "release-notes-230",
+      "page_url": "tutorials/get-started/release-notes/release-notes-230",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-230.json",
+      "output_sha256": "93475277234a22962c9c5521019573827d37df0276483f8f02f3c75470349586"
+    },
+    {
+      "page": "release-notes-240",
+      "page_url": "tutorials/get-started/release-notes/release-notes-240",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-240.json",
+      "output_sha256": "d4b0eb16987037e9cfc33e1ec628bfd50dc694ecc89429a58aeb993428ed7b91"
+    },
+    {
+      "page": "release-notes-2508",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2508",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2508.json",
+      "output_sha256": "401481bc432d9a2e43fa3aceab193ba0c5acc7e989598cd7ab46a55e3f4f51fe"
+    },
+    {
+      "page": "release-notes-2510",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2510",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2510.json",
+      "output_sha256": "f94a84dae7df0b24fdb72c4437f2c01666e7f41af82c78cdccea800573b37012"
+    },
+    {
+      "page": "release-notes-2511",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2511",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2511.json",
+      "output_sha256": "0360042afddfb31f4c7accf7713955b7857ec8961585feab78002f752f93f7c1"
+    },
+    {
+      "page": "release-notes-2512",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2512",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2512.json",
+      "output_sha256": "2e4f16eee0bb8e2a43957fc0d7fc08bf72e76b43ab72d5ff8959c3a87dca6872"
+    },
+    {
+      "page": "release-notes-260",
+      "page_url": "tutorials/get-started/release-notes/release-notes-260",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-260.json",
+      "output_sha256": "619c55947f74d9cd51b88784973cba7e01727f41ba31def7c689222653f6a03b"
+    },
+    {
+      "page": "release-notes-2601",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2601",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2601.json",
+      "output_sha256": "6ef6e0cd459d83533e087f0adac6e4b10e5fcfd1fd77d075bc0fbe47caee6177"
+    },
+    {
+      "page": "release-notes-2602",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2602",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
+      "output_sha256": "9fae9e0ee43edf6823e1464b2f181dc1e5fbf6125944bb864def60b0e65e34e2"
+    },
+    {
+      "page": "release-notes-2604",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2604",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2604.json",
+      "output_sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+    },
+    {
+      "page": "release-notes-2605",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2605",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2605.json",
+      "output_sha256": "32c0a3e86994ff9ae56e09eae5fd673fd962d3ffd826e421b52a860e9caaeaaa"
+    },
+    {
+      "page": "release-notes-2606",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2606",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2606.json",
+      "output_sha256": "1d4e0003fc548e50016e19a99cc563ae6dc2f87e15960a0500d767a4232d9eec"
+    },
+    {
+      "page": "release-notes-2607",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2607",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2607.json",
+      "output_sha256": "b5ee438cc13e3dceda24300b3239b5072a9b123b719cf5880cdf0df35b80fb1b"
+    },
+    {
+      "page": "release-notes-2609",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2609",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2609.json",
+      "output_sha256": "88243a5d9e7730420f8cdeb16f2e659b5c64001425f2bbd14dd252737cd99c9e"
+    },
+    {
+      "page": "release-notes-2610",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2610",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
+      "output_sha256": "0b19431b4779b91da5e1d0bd0940e1799f834756f427c705240c05c16519cc3d"
+    },
+    {
+      "page": "release-notes-2611",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2611",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2611.json",
+      "output_sha256": "d487230f66a40f057780f5a9086c29436ec9fd543ed731e9357d7bb9bafeb5a7"
+    },
+    {
+      "page": "release-notes-2612",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2612",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
+      "output_sha256": "a6909ce8718470ed6af58bab6c39d91ad812d1c9b5bb64b712d0bb829b58c01d"
+    },
+    {
+      "page": "release-notes-270",
+      "page_url": "tutorials/get-started/release-notes/release-notes-270",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-270.json",
+      "output_sha256": "1dcddfb8c07b30326132f92a2dbd53851e1c675ea618655705e280384fd922f8"
+    },
+    {
+      "page": "release-notes-280",
+      "page_url": "tutorials/get-started/release-notes/release-notes-280",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-280.json",
+      "output_sha256": "830b046c730cdba95bceef07cc71b58d796f8d7580774533f4367d3131227fc1"
+    },
+    {
+      "page": "release-notes-290",
+      "page_url": "tutorials/get-started/release-notes/release-notes-290",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-290.json",
+      "output_sha256": "f89235e9b8d88217ca3a4557f766d5d0e5bf4670b783222c7107565b0e9ede56"
+    },
+    {
+      "page": "release-notes-291",
+      "page_url": "tutorials/get-started/release-notes/release-notes-291",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-291.json",
+      "output_sha256": "7743d45f6bff26c11078be13cfac5a15d6ed2a60b65663ab4e0afbedfdf61491"
     },
     {
       "page": "remove-punct-filter",

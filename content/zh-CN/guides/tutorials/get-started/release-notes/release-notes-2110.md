@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本次发布推出了全新界面，为您带来全新体验。另外，Zilliz Cloud 目前已支持从 Qdrant 和 腾讯云 VectoDB 搬迁数据，提供了更加丝滑的支付流程，并重新设计了帐单页面。 | Cloud"
 type: origin
-token: FLPuwOsvjiiui0kuvgec2hkonVb
-sidebar_position: 22
+token: zh-release-notes-2110
+sidebar_position: 49
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2110/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2024/11/20）
 

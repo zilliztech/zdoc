@@ -3,11 +3,15 @@ title: "FAQ：用户和角色 | BYOC"
 slug: /faq-users-and-roles
 sidebar_label: "FAQ：用户和角色"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了 Zilliz Cloud 用户和角色相关的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 8
+token: zh-faq-users-and-roles
+sidebar_position: 20
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-users-and-roles/source.md"
 displayed_sidebar: default
 
 ---
@@ -23,9 +27,6 @@ displayed_sidebar: default
 - [如何邀请同事或团队成员进行协作？](#how-can-i-invite-a-colleague-or-teammate-to-collaborate)
 
 ## FAQs
-
-
-
 
 ### 是否可以离开组织？\{#can-i-leave-my-organization}
 

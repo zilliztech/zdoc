@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "我们很高兴地宣布，Zilliz Cloud 内测版现已推出在线迁移！无论您需要升级集群还是更改部署配置，例如从容量型 CU 切换到其它类型，您都可以轻松迁移数据，而不会中断任何服务。 | Cloud"
 type: origin
-token: S53KwdOb8i9D3xkawDXcJnDGnZe
-sidebar_position: 18
+token: zh-release-notes-2150
+sidebar_position: 45
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2150/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2025/04/24）
 

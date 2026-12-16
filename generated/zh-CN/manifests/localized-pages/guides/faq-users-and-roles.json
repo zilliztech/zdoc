@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "faq-users-and-roles",
+  "page_url": "tutorials/get-started/faqs/faq-users-and-roles",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-users-and-roles/.baseline.json",
+        "sha256": "058b0f5eda52464b5cb2fb7aa3271658148f16a52ffed4681dabb7dde43cd391"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-users-and-roles/page.yaml",
+        "sha256": "2ad4a4cf3f73633fac75b01a2b8c359561d0f31316878aa2c84ca98cab8da5f2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-users-and-roles/source.md",
+        "sha256": "6175263999fc4a9bfd31d36eae035fc28db43660267d36921ba78bcde936c9e3"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "49ecb77e88c3f1182d082778cd58d5d98b624dd9aa19a0c445097053fc151176",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-users-and-roles.md",
+    "sha256": "f53daf80aa4817923847b3d07f687d9be85e0b7834713f46de20dd3aceb84317"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-users-and-roles.md",
+      "sha256": "f53daf80aa4817923847b3d07f687d9be85e0b7834713f46de20dd3aceb84317"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-users-and-roles.md",
+      "sha256": "8661bb165d4ad609ebae93ec41f2f5a6bea15f394316dad699941baf93b77b7b"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "reczz28m6pTlMhOO"
+}

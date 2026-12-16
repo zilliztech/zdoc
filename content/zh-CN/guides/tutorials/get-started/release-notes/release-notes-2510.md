@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: T9nXwdrWqinfgCk4BFDcDhf8nOe
-sidebar_position: 14
+token: zh-release-notes-2510
+sidebar_position: 41
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2510/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -103,4 +101,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

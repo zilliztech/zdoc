@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: ZVtsw12VCipuFNkRdrdcz9U2nKN
-sidebar_position: 5
+token: zh-release-notes-2609
+sidebar_position: 32
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2609/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 版本说明书（2026/09）
@@ -47,11 +46,11 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="说明">
 
         - **Organization Owner 不再自动继承项目访问权限。** 组织角色现仅涵盖组织设置、成员、账单与认证；Organization Owner 需要持有项目角色，才能管理或访问项目内的资源。Organization Owner 自行创建项目时，会自动获得该项目的 Project Admin 角色。
-        
+
         - **现有 Organization Owner 的访问权限保持不变。** 系统已为其授予本次发布前可访问的所有项目的 Project Admin 角色。本次发布后由其他成员创建的项目，需在控制台或通过 API 显式分配项目角色。
-        
+
         - **现有角色分配自动映射。** Admin 映射为 Data Admin，Read-Write 映射为 Data Operator，Read-Only 映射为 Data Viewer；限定特定集群的分配会转换为带有相同限制的自定义角色，实际生效权限不变。
-        
+
         - **仅自动化管理角色的场景需要操作。** 如您通过 Terraform 或 API 管理角色，请更新流程，为 Organization Owner 显式分配项目角色，并改用新的角色名称。
 
         </Admonition>
@@ -109,4 +108,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

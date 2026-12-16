@@ -1,13 +1,17 @@
 ---
-title: "FAQ：账户 | CLOUD"
+title: "FAQ：账户 | Cloud"
 slug: /faq-account
 sidebar_label: "FAQ：账户"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了 Zilliz Cloud 账户相关的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了 Zilliz Cloud 账户相关的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 10
+token: zh-faq-account
+sidebar_position: 22
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-account/source.md"
 displayed_sidebar: default
 
 ---
@@ -26,9 +30,6 @@ displayed_sidebar: default
 - [如何解冻我的组织？](#how-to-unfreeze-my-organization)
 
 ## FAQs
-
-
-
 
 ### 如何修改账号电子邮箱？\{#how-can-i-change-my-account-email-address}
 

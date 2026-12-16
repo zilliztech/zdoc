@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "faq-security",
+  "page_url": "tutorials/get-started/faqs/faq-security",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-security/.baseline.json",
+        "sha256": "1a885fb0a8b052d9fc59b514dc5e1e03089f12ee87fc5099b7db6e264c4f55b9"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-security/page.yaml",
+        "sha256": "cbcb047fe67a8585a015cc69df117134e39c00022b6a423021fd4a1871f6cda4"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-security/source.md",
+        "sha256": "dda9e099312a2f96bc5c03bca45348183d923ebe55e3b55d183c55d25a50f7c0"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a51c33706cc2465b7553bcfc8f3d616236967d0f61bc90f318b1f6ef7470fc1c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-security.md",
+    "sha256": "1aa4a023b5aa738af42219402051fe4a4664d40cb6fae5ea4b88a41972577ad4"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-security.md",
+      "sha256": "1aa4a023b5aa738af42219402051fe4a4664d40cb6fae5ea4b88a41972577ad4"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-security.md",
+      "sha256": "d283527db38b0aec2e908279ce381560edaafe625b1d86ec7c54c66be41f6238"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "reczz28m6pTlMB4G"
+}

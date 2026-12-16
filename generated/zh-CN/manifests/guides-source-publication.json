@@ -1575,75 +1575,75 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "ccebeee72e9795f5759c0d9c8c14f570c60e79aef1ffdc46b36ed166108374a5",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "6884a8f54bf2c1ba62789cb317b3fd7e763ce684473c4b8906b9288851a22665",
+      "docToken": "zh-faq-authentication",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "e1dea94065a73134503306e8025c3c20839312989a8eb274ab201cff04f3e0c0",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "cf013dad6e5d7240f14b57da4fcc1af1c339fa48cce406f1ecde1e928aa41335",
+      "docToken": "zh-faq-backup-and-restore",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "5bf2ecebdbce4e71a146d9a003e2775c36ad10c8fcedf93b2ddebeb309025820",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "13c40db6124d9176cb0c3bfd684f3bb56f0592308c139c570bcef01de9036a34",
+      "docToken": "zh-faq-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-collection.md",
-      "sha256": "46a46efd10d704e0dd4ab599df05d2738075d169d83de55f172846414d74d1a7",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "3a75493d9fd85a7061d04a108a90412a5157bffe363dd55a8f785dc51a7b8797",
+      "docToken": "zh-faq-collection",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-data-import.md",
-      "sha256": "bcde22be77398c1dafa0e1147fa09f1e89b18104109f4171c3707e8d93cfd8d7",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "91fbc8f8dfaeca95a05ccd6296c4bfab0b33a96c2358f400edc09d6efe93124b",
+      "docToken": "zh-faq-data-import",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-get-started.md",
-      "sha256": "69c6b717f8c550088cb33b00009fcfd33789e934778911f6a3334cdb597efe15",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "af5c90b8121020fc24d76e5d00912bd4e4313b918538130cc59e2b478c594ced",
+      "docToken": "zh-faq-get-started",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-integrations.md",
-      "sha256": "b2f89ba0abd2e2ec7dd7fe11dbd46e2a052bd2d412d743686930cb8808a07842",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "e804f55ac8d0897de6429236436cb7785852fc0869082a0beff809492cabddae",
+      "docToken": "zh-faq-integrations",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-migration.md",
-      "sha256": "4f96b17efd421b821166715f193af42718ce2d5f97a6827f17c4f3f916a3231e",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "f3c76d17a3441ece6f3045aa162e71aecd22a4c67e7c6e732ad855fbcb86e6b9",
+      "docToken": "zh-faq-migration",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
-      "sha256": "3e44cfcb5f6d7e0675643fa810ab524162d60c5f58f7945400724145e2a2143a",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "9488e5461a571743cb24bcb59cf9751f0da60c83869a6111107dbfec736e988b",
+      "docToken": "zh-faq-monitors-and-metrics",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-resource-planning.md",
-      "sha256": "3d3ebf5195a6d56d181c62ee72d3d6ab095b5e19a6a1c298453ca994c37f7ec6",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "a37aaa80d99c8ca0020ff55344f057f8a26b9361b83fafe8cc2f948a8b5a89dd",
+      "docToken": "zh-faq-resource-planning",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-security.md",
-      "sha256": "0e8b187652260d4b8def1c9653d93f632466a958a8a505bd83a878c8650dbc9c",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "d283527db38b0aec2e908279ce381560edaafe625b1d86ec7c54c66be41f6238",
+      "docToken": "zh-faq-security",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-users-and-roles.md",
-      "sha256": "04482e3675ab4f3cb56392aebfe8c55076db8881e7a7df86c352d99086964461",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "8661bb165d4ad609ebae93ec41f2f5a6bea15f394316dad699941baf93b77b7b",
+      "docToken": "zh-faq-users-and-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
@@ -2199,9 +2199,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "sha256": "6e66206b926e519d97eaee9e7170f2c8d3c41ac6607ee9c2220398ce24cd1923",
-      "docToken": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
-      "revisionId": "74"
+      "sha256": "ba70c9c5f0b6517aeb17fca415b0e7eaf81d9ec86354b13830a9df683b43165e",
+      "docToken": "zh-google-antigravity-plugin",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
@@ -3333,87 +3333,87 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-account.md",
-      "sha256": "c4522e54b04d2c44207a837093b01dc1315da0a36f9c4b5e17d63b993f5a4913",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "221d06b527348458dbb89b2db3b89b460f18f1109f0bfba94791f636a3016979",
+      "docToken": "zh-faq-account",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "f6fcef39f66d21e8f7e6c5c2b3573ddef55ca23d66168eeec55981f4d79eeb19",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "3d587c16bd40eabb4485a9399abe744763e3713883719f888d219420dfe9cd11",
+      "docToken": "zh-faq-authentication",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "88da5beea9334e654462dee28406132d1824bf48e11ab81f3cd46694bdfc52ba",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "f7adce779002e43a79c08919e86116f589322dc4af4327b357fa5a70c3fbb629",
+      "docToken": "zh-faq-backup-and-restore",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "53777d07d935b7f8e26ef35cee32c93f6b6dae211dc8d3a17a879bfa114055be",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "00f17e222075812d3ea5028f817820359db03831ca0732d4e8c7bf32c974cc6d",
+      "docToken": "zh-faq-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-collection.md",
-      "sha256": "e96749fbfbad340032c2b6116eac080dc3e8d5902513826c550da4d9f82fa686",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "2db6088e564e28942017d1002570f52d75ce0929459e9d98646dc20c3fe12434",
+      "docToken": "zh-faq-collection",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-data-import.md",
-      "sha256": "e4d23993f4e5547b7f708ad784c3647cb8852baa72d723454799796a97fa7ad9",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "00192acefdb83455f7ac2399e835e984fbc8dc47db10a1a6bbdf55d480bf074d",
+      "docToken": "zh-faq-data-import",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-get-started.md",
-      "sha256": "4002e43d6fc70326936a6d3c31f3a95c2e5d78a2cf752625208ee9f96d812051",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "8f14cf955f6b086ef5a98537f9dd893fcfcda34390907736202954696213187b",
+      "docToken": "zh-faq-get-started",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-integrations.md",
-      "sha256": "d94a63c39d60fdee60593461c8a87e94a73501ac403e27f5ebcbff39b23a2051",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "51a81c93067c3907a638caa3e5ebb7da2ab62846e47d721deb2bb07558cd4940",
+      "docToken": "zh-faq-integrations",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-migration.md",
-      "sha256": "f3f6f7991aef99273dadeb0b26b7ba4240cba35622cdf3789a9d995b9273f16c",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "2f625d6e35e4397c42bcfa04c280e92af1dfc8daf54ef39a6129cd9caf130cd5",
+      "docToken": "zh-faq-migration",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-monitors-and-metrics.md",
-      "sha256": "3b1990d608c63f6aab4400adac3a1ec2708346ec8853cb7fbbdcc17fa6758b7b",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "928fdb647b45a0973feda66b5bcaebfd8c1c07fd72e11d2b6191dc61e73baea3",
+      "docToken": "zh-faq-monitors-and-metrics",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-payment-and-billing.md",
-      "sha256": "9d45303efcf6abbd9624aaab02e97891a4ca4d3962ce2daab7fbdb39f5a59f26",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "b1f9ea0fd22fe507d3e3da4831ba89e35b3f42886dc1e5178cb102084d6b7438",
+      "docToken": "zh-faq-payment-and-billing",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-resource-planning.md",
-      "sha256": "657b4efa3941176e7b8f4046a3c5aa94e2ace9964db474269e0d8f266f7a3172",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "f6c8966dd2f29c2419adca408b944487aa31dac578ed09588fd10fd568420b1f",
+      "docToken": "zh-faq-resource-planning",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-security.md",
-      "sha256": "25b2a29b38cd06dbb7b96535b759b261f3a02f012782292e15f45187ad7d87d5",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "1aa4a023b5aa738af42219402051fe4a4664d40cb6fae5ea4b88a41972577ad4",
+      "docToken": "zh-faq-security",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-users-and-roles.md",
-      "sha256": "8319a4e1f4a6df79c93fb86b3aa9874d793d306f7349eb9956d7143f11381ef7",
-      "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
-      "revisionId": "4855"
+      "sha256": "f53daf80aa4817923847b3d07f687d9be85e0b7834713f46de20dd3aceb84317",
+      "docToken": "zh-faq-users-and-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/feature-availability.md",
@@ -3453,207 +3453,207 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "29d835d589c8c69e61c8052c3bcce33389a7343253369f9bd8aefdf385a01d4c",
-      "docToken": "JziCwn071iCV1tkX4NZcwGSDnmc",
-      "revisionId": "2262"
+      "sha256": "f3fb032d1dd67aac916d1692ecc32d4dd49a585c16abfc34c2a534af09e7d5f2",
+      "docToken": "zh-changelogs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-200.md",
-      "sha256": "77efb4c83c582b00d8d246b9a5047c6a19dc41d0db0124a828f635243ade4c91",
-      "docToken": "X91KwMsQyiAv1Ukze3IcHxQgnic",
-      "revisionId": "100"
+      "sha256": "14ddf8610b80fe52f7bfa1a2ada1eb85beaf0965a0ef70f21dbd2cc317393458",
+      "docToken": "zh-release-notes-200",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-210.md",
-      "sha256": "fd4f9403e5abe936dada52c1069b82f778f4c7753d91e6cc739486a49197e3ea",
-      "docToken": "DsIxwJXnJiM2k7klUY0cr5dunBh",
-      "revisionId": "186"
+      "sha256": "c520fa57dd220ecc2a781c282bf6c0a2f5ffd7613f64ddebe91d018eff068ce0",
+      "docToken": "zh-release-notes-210",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2100.md",
-      "sha256": "390a6599ce32de10b324856d6998d5780e1557b9a66e44360be4d43469973fe0",
-      "docToken": "R8XCwgfEGiPOrLkI03WcdDVAnMg",
-      "revisionId": "433"
+      "sha256": "8f7be98518dbb7e263f9ddedabb2db24124fded4a6869c16816dd05bbe6f59ab",
+      "docToken": "zh-release-notes-2100",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2110.md",
-      "sha256": "ca5fcadec75c2ec5c078ca4dee43db13f51a3b17046f0c845432abfa322e23e3",
-      "docToken": "FLPuwOsvjiiui0kuvgec2hkonVb",
-      "revisionId": "421"
+      "sha256": "4a36f8f25ca4a58859337bd026c059bb8cf071a7d51dd8894d9d2bbca609d588",
+      "docToken": "zh-release-notes-2110",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2120.md",
-      "sha256": "debbad63270f0e2a877164c3cbd5163abd47e8913d665e37ac06f13bc174c804",
-      "docToken": "YLFKwQdzAiyVxckcvcecQ4DPnKf",
-      "revisionId": "1290"
+      "sha256": "144821369797dfa10f4c5a2f00644ef528b29ec55804748e68b72254370f5177",
+      "docToken": "zh-release-notes-2120",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-      "sha256": "3d4942f4f32585a28e5c131315a71dc824ccf9d832226ee68e26f18993ad49db",
-      "docToken": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
-      "revisionId": "863"
+      "sha256": "dac7d8435edc75d6003e5ea0bdd40f4ed576b4b5ed3c9d9689a1b9457cf620c6",
+      "docToken": "zh-release-notes-2130",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2140.md",
-      "sha256": "f4a89c8a40d8b5041405b01a2ee8ed7e1793688bce33ce7156289dfaf1b38546",
-      "docToken": "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
-      "revisionId": "533"
+      "sha256": "b15fba0471d3337eec8793308120d8ceb2f5085f44a2e2386f36b555cc432f9e",
+      "docToken": "zh-release-notes-2140",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2150.md",
-      "sha256": "a82ccf0f434d156d8154034bc9b5f63fcb3e470b821ef4133eae74f5e4e4b431",
-      "docToken": "S53KwdOb8i9D3xkawDXcJnDGnZe",
-      "revisionId": "168"
+      "sha256": "fe5b2e9ace3b401db919135b889c44ac7b2b9e3cfec1dd0c7d05247da00e09bb",
+      "docToken": "zh-release-notes-2150",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2170.md",
-      "sha256": "464ee5391308cf90a45050fc80536f0f187328ff2f692a9e82ea25b9697e6fbe",
-      "docToken": "TC2VwH24niqw5wk2S66ccMhxnFe",
-      "revisionId": "990"
+      "sha256": "7a2e91716ebbd4d9cf7cb752f5c89f0bb48b721fefd2882445b88f8ee4bfc3b5",
+      "docToken": "zh-release-notes-2170",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2180.md",
-      "sha256": "0e2e1d2acd21fca61aefd8bb679f4c19372d3efc98102142f4c33578b489d3d4",
-      "docToken": "QxMewBHpRisntJkA1NncBNSZnQc",
-      "revisionId": "698"
+      "sha256": "583f7b864a89aa59b9702a3a58fe3239ff48bd4310cd5337a121b3efbd4e973b",
+      "docToken": "zh-release-notes-2180",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-220.md",
-      "sha256": "1bca07f87d62cd279f85748945bd825cb2324526ac49345d3ae42495910e5ed9",
-      "docToken": "P1JAwZEf4i1ALqkidS9cYfLZnef",
-      "revisionId": "447"
+      "sha256": "882e18ac16e2da15664913a509a8b0078d2c9917330233a168f490003d5e69e1",
+      "docToken": "zh-release-notes-220",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-221.md",
-      "sha256": "0aad2a0d1eeba2abcdc3139ca3de8a7938116917a05675bacfa9ae4592fd19b9",
-      "docToken": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
-      "revisionId": "185"
+      "sha256": "9858f7749f97d015ba4da32f25a6cb93d7fce7d2f2de30339de33e8eb8e41ffb",
+      "docToken": "zh-release-notes-221",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-230.md",
-      "sha256": "ac330e6b445fe812322ec06e89e37a521fd43db0f4978115136c1e26b8ebb415",
-      "docToken": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
-      "revisionId": "237"
+      "sha256": "93475277234a22962c9c5521019573827d37df0276483f8f02f3c75470349586",
+      "docToken": "zh-release-notes-230",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-240.md",
-      "sha256": "2a4a4be5fa4a049134b6f5ea5f6c539204230a68c76da242ea88cadd0672b0df",
-      "docToken": "GKNPwvWhZi7D6mkag72cIDWqnbf",
-      "revisionId": "357"
+      "sha256": "d4b0eb16987037e9cfc33e1ec628bfd50dc694ecc89429a58aeb993428ed7b91",
+      "docToken": "zh-release-notes-240",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2508.md",
-      "sha256": "0cf5f835a1b4b8ac8bfe247ed7caf7443d76882eee7f930f7cb76e0a5d63d7b0",
-      "docToken": "RymVwbgxOiSKsDk60xtc8CXOn3c",
-      "revisionId": "312"
+      "sha256": "401481bc432d9a2e43fa3aceab193ba0c5acc7e989598cd7ab46a55e3f4f51fe",
+      "docToken": "zh-release-notes-2508",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2510.md",
-      "sha256": "c611d54b14f6f63beba19f6834f6ac637caba083fb409cd3694a9e40c36cfe81",
-      "docToken": "T9nXwdrWqinfgCk4BFDcDhf8nOe",
-      "revisionId": "958"
+      "sha256": "f94a84dae7df0b24fdb72c4437f2c01666e7f41af82c78cdccea800573b37012",
+      "docToken": "zh-release-notes-2510",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2511.md",
-      "sha256": "c8c6ad4dbd353c30262e4ad3712b58f923d9724e475e0df0c7e61a92079865da",
-      "docToken": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
-      "revisionId": "653"
+      "sha256": "0360042afddfb31f4c7accf7713955b7857ec8961585feab78002f752f93f7c1",
+      "docToken": "zh-release-notes-2511",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2512.md",
-      "sha256": "2c1c08e759438ec58c17f5ec631a9fe2e478f8f5fd33ea6c2eac3ba92263797a",
-      "docToken": "RkDPw7UlzivLdbkTSXecdUYEnbe",
-      "revisionId": "1168"
+      "sha256": "2e4f16eee0bb8e2a43957fc0d7fc08bf72e76b43ab72d5ff8959c3a87dca6872",
+      "docToken": "zh-release-notes-2512",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-260.md",
-      "sha256": "266c5d61f6717c77091cc42611cdb62777ded08562d0f1153ffe44ea48e0fc9d",
-      "docToken": "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
-      "revisionId": "199"
+      "sha256": "619c55947f74d9cd51b88784973cba7e01727f41ba31def7c689222653f6a03b",
+      "docToken": "zh-release-notes-260",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2601.md",
-      "sha256": "e6e077cb88b1ae39f182f2068e6ef5d4d8b9705e75130e4b4d308b5d3adbae64",
-      "docToken": "QIEew7qWOiHucGkw1qicgPUjnsc",
-      "revisionId": "1607"
+      "sha256": "6ef6e0cd459d83533e087f0adac6e4b10e5fcfd1fd77d075bc0fbe47caee6177",
+      "docToken": "zh-release-notes-2601",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2602.md",
-      "sha256": "7dc42dc71cbd3dba247cf7e7e75840334e8f65ec6c1e50b0aa9090e0ff11a4ac",
-      "docToken": "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
-      "revisionId": "105"
+      "sha256": "9fae9e0ee43edf6823e1464b2f181dc1e5fbf6125944bb864def60b0e65e34e2",
+      "docToken": "zh-release-notes-2602",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "a93e6935bec26ec87d2fa7c2035f1a704d3c8706449c4e0a939229f8c1f1bc5d",
-      "docToken": "Ahgkw1upqiFne0kMJBaciMyEnac",
-      "revisionId": "1241"
+      "sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906",
+      "docToken": "zh-release-notes-2604",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2605.md",
-      "sha256": "38cad9b5b75f8a1661cc878bee626d8c983cbba719eeea919fb4e2c92a423ffb",
-      "docToken": "A2JWwWmori22ZMkvZfEch3wZn5e",
-      "revisionId": "167"
+      "sha256": "32c0a3e86994ff9ae56e09eae5fd673fd962d3ffd826e421b52a860e9caaeaaa",
+      "docToken": "zh-release-notes-2605",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2606.md",
-      "sha256": "89d20ca8570ffa301a23dc2db845656063b1bc071a6994ed95f1a35ee89fffce",
-      "docToken": "IEqzwRohQiApM6kTrMLccyWcncb",
-      "revisionId": "276"
+      "sha256": "1d4e0003fc548e50016e19a99cc563ae6dc2f87e15960a0500d767a4232d9eec",
+      "docToken": "zh-release-notes-2606",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2607.md",
-      "sha256": "80c3495d4d9ca0706c36ee1cfed8c3a846ccaebb1a52e0358898c766e14f122c",
-      "docToken": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
-      "revisionId": "470"
+      "sha256": "b5ee438cc13e3dceda24300b3239b5072a9b123b719cf5880cdf0df35b80fb1b",
+      "docToken": "zh-release-notes-2607",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2609.md",
-      "sha256": "530b60969a0ef149133cfa21355853c9ca6f5c0a89e49217fc13cbd3334a15c0",
-      "docToken": "ZVtsw12VCipuFNkRdrdcz9U2nKN",
-      "revisionId": "172"
+      "sha256": "88243a5d9e7730420f8cdeb16f2e659b5c64001425f2bbd14dd252737cd99c9e",
+      "docToken": "zh-release-notes-2609",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2610.md",
-      "sha256": "53cc02aa00cbc0770eea9eb9fdd2a59c444f70c3305a0ce700cc0cd0a02a84db",
-      "docToken": "AmAGw7C78ir35FkC0n6c6cEGnBd",
-      "revisionId": "276"
+      "sha256": "0b19431b4779b91da5e1d0bd0940e1799f834756f427c705240c05c16519cc3d",
+      "docToken": "zh-release-notes-2610",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2611.md",
-      "sha256": "fc6437ac05e9ff3751cc7702ceb867d8015d81acb71510bd6f79ba485cf6ecbc",
-      "docToken": "F4J5w8103iNmMikf4cScAlhynkf",
-      "revisionId": "33"
+      "sha256": "d487230f66a40f057780f5a9086c29436ec9fd543ed731e9357d7bb9bafeb5a7",
+      "docToken": "zh-release-notes-2611",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md",
-      "sha256": "a4fea5fda52b837b41104262753cf0f07f41e8d4e87561d3588cdf21764e3278",
-      "docToken": "LxQXw1fDZiyPLLkYNLic9mXInwb",
-      "revisionId": "13"
+      "sha256": "a6909ce8718470ed6af58bab6c39d91ad812d1c9b5bb64b712d0bb829b58c01d",
+      "docToken": "zh-release-notes-2612",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-270.md",
-      "sha256": "8beb9ceb9132c388e2456ad7645fd3f2c1ed01577ef14479146a2940b8ee54ee",
-      "docToken": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
-      "revisionId": "748"
+      "sha256": "1dcddfb8c07b30326132f92a2dbd53851e1c675ea618655705e280384fd922f8",
+      "docToken": "zh-release-notes-270",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-280.md",
-      "sha256": "1256a039f7c2271faae62e6b89fb7d88495d85dd246d15e32b300b381cb3e311",
-      "docToken": "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
-      "revisionId": "876"
+      "sha256": "830b046c730cdba95bceef07cc71b58d796f8d7580774533f4367d3131227fc1",
+      "docToken": "zh-release-notes-280",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-290.md",
-      "sha256": "bd6d32d5b4fb0c19b8c3823c149d2c454549117c6e2efd2a8b185d02a93d7418",
-      "docToken": "XP0BwhWFFiazrikwL94cJIsSnYb",
-      "revisionId": "578"
+      "sha256": "f89235e9b8d88217ca3a4557f766d5d0e5bf4670b783222c7107565b0e9ede56",
+      "docToken": "zh-release-notes-290",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-291.md",
-      "sha256": "0f7f96567e7b2ecaca41b97cd37bf3303af59d1331435a76cf961682d0b9dba6",
-      "docToken": "MgXbwjdzeiJRpnkF562cE6cVnCf",
-      "revisionId": "209"
+      "sha256": "7743d45f6bff26c11078be13cfac5a15d6ed2a60b65663ab4e0afbedfdf61491",
+      "docToken": "zh-release-notes-291",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
@@ -4353,9 +4353,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "sha256": "31321bf4751de09b41e0d9562691853acf6b636511720120551e1898e342a393",
-      "docToken": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
-      "revisionId": "74"
+      "sha256": "15b88c119b327cec493464ca709aae703096b90e74b15b4303c266ce3c6ca533",
+      "docToken": "zh-google-antigravity-plugin",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",

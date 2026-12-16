@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "faq-get-started",
+  "page_url": "tutorials/get-started/faqs/faq-get-started",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-get-started/.baseline.json",
+        "sha256": "449ee92e55fce4f0095867fa7e52fb290be7908928cf785db8c9155711d28894"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-get-started/page.yaml",
+        "sha256": "9393235d50a160ec818320c340dc713dbb0716b246401ceb2b42217ee6eee3cd"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-get-started/source.md",
+        "sha256": "13599bba809e93c8578a3440e82a3e81dc5166911e73d711df9273ec0adc5ff6"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9e6b21ed31f0b162cc8c190239b3b5d1746c66c51e09e1e52d4651c09c1d290b",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-get-started.md",
+    "sha256": "8f14cf955f6b086ef5a98537f9dd893fcfcda34390907736202954696213187b"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-get-started.md",
+      "sha256": "8f14cf955f6b086ef5a98537f9dd893fcfcda34390907736202954696213187b"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-get-started.md",
+      "sha256": "af5c90b8121020fc24d76e5d00912bd4e4313b918538130cc59e2b478c594ced"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "reczz28m6pTlLstM"
+}

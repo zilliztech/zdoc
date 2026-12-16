@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "release-notes-2604",
+  "page_url": "tutorials/get-started/release-notes/release-notes-2604",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/release-notes-2604/.baseline.json",
+        "sha256": "db247df1a405c58cf466e564c061f50ea161278e6d9f96e39fccd0acf1a5187a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/release-notes-2604/page.yaml",
+        "sha256": "16d835b1c448aa3e5fcf2b1c53b5d89bda0b01bb5de560cd04ee793239fd634c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/release-notes-2604/source.md",
+        "sha256": "eba1146595bb283d81713f73666e2addd7ec2b02f779847b725f4c788eb58ac8"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "7723405bc539f98ecf5c781d60544881d726c3f5f4779ad724a560025b2fa949",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
+    "sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
+      "sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "recvqXb3WVMQE8"
+}

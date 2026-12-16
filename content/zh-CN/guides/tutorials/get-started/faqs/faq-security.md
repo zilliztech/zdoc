@@ -1,13 +1,17 @@
 ---
-title: "FAQ：安全 | CLOUD"
+title: "FAQ：安全 | Cloud"
 slug: /faq-security
 sidebar_label: "FAQ：安全"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文涵盖了在使用 Zilliz Cloud 平台期间与您的数据安全相关的问题，包括证书授权机构、证书有效期、检查证书是否过期的相关步骤、支持的传输层协议（TLS）版本及相应的鉴权方法。 | CLOUD"
+description: "本文涵盖了在使用 Zilliz Cloud 平台期间与您的数据安全相关的问题，包括证书授权机构、证书有效期、检查证书是否过期的相关步骤、支持的传输层协议（TLS）版本及相应的鉴权方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 14
+token: zh-faq-security
+sidebar_position: 26
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-security/source.md"
 displayed_sidebar: default
 
 ---
@@ -25,9 +29,6 @@ displayed_sidebar: default
 - [Zilliz Cloud 支持 mTLS 吗？](#does-zilliz-cloud-support-mtls)
 
 ## FAQs
-
-
-
 
 ### Zilliz Cloud 集群 Endpoint 的证书由哪个机构颁发？\{#what-is-the-certificate-authority-for-zilliz-cloud-cluster-endpoints}
 

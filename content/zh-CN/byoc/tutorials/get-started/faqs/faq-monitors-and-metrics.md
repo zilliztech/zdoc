@@ -3,11 +3,15 @@ title: "FAQ：监控与指标 | BYOC"
 slug: /faq-monitors-and-metrics
 sidebar_label: "FAQ：监控与指标"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 使用监控与指标时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 9
+token: zh-faq-monitors-and-metrics
+sidebar_position: 21
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-monitors-and-metrics/source.md"
 displayed_sidebar: default
 
 ---
@@ -24,9 +28,6 @@ displayed_sidebar: default
 
 ## FAQs
 
-
-
-
 ### 频繁进行数据插入和删除操作时，为什么集群 CU 加载容量和存储用量这两个指标会上升？\{#why-does-the-cluster-s-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations}
 
 频繁的插入和删除操作会触发内部的 *[Compaction](https://milvus.io/blog/2022-2-21-compact.md)* 机制。
@@ -35,7 +36,7 @@ displayed_sidebar: default
 
 - 对于删除操作：数据不会立即被删除，而是被标记为删除，只有在 Compaction 之后才会被彻底删除。
 
-Compaction 过程中会暂时创建新的 Segment，因此会导致 CU 加载容量和存储用量两个指标在短期内上升。而垃圾回收（GC）过程将删除旧的 Segment。因此 GC 后，CU 加载容量和存储用量两个指标将下降。 
+Compaction 过程中会暂时创建新的 Segment，因此会导致 CU 加载容量和存储用量两个指标在短期内上升。而垃圾回收（GC）过程将删除旧的 Segment。因此 GC 后，CU 加载容量和存储用量两个指标将下降。
 
 上述情况为预期内现象，不会影响您的系统性能。
 

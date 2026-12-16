@@ -3,11 +3,15 @@ title: "FAQ：数据导入 | BYOC"
 slug: /faq-data-import
 sidebar_label: "FAQ：数据导入"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 导入数据时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 4
+token: zh-faq-data-import
+sidebar_position: 16
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-data-import/source.md"
 displayed_sidebar: default
 
 ---
@@ -23,9 +27,6 @@ displayed_sidebar: default
 - [在使用 Node.js SDK 导入数据或查询时，遇到 `ECONNRESET`错误该怎么办？](#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk)
 
 ## FAQs
-
-
-
 
 ### 从对象存储服务导入数据时，我能否使用临时 Token？\{#can-i-use-session-tokens-when-importing-data-from-an-object-storage-service}
 
@@ -61,13 +62,13 @@ displayed_sidebar: default
 
     ```plaintext
     const channelOptions: ChannelOptions = {
-    
+
     // Send keepalive pings every 10 seconds, default is 2 hours.'grpc.keepalive_time_ms': 10 * 1000,
-    
+
     // Keepalive ping timeout after 5 seconds, default is 20 seconds.'grpc.keepalive_timeout_ms': 5 * 1000,
-    
+
     // Allow keepalive pings when there are no gRPC calls.'grpc.keepalive_permit_without_calls': 1,
-    
+
     };
     ```
 
@@ -75,7 +76,7 @@ displayed_sidebar: default
 
     ```javascript
     import { MilvusClient, DataType } from '@zilliz/milvus2-sdk-node';
-    
+
     new MilvusClient({
       address: 'your-zilliz-cloud-address',
       ssl: true,

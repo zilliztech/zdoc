@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "我们很高兴地宣布 Zilliz Cloud 2.3.0 的发布。此版本引入了一系列创新 Beta 特性和功能改进。 | Cloud"
 type: origin
-token: BuuSwsbhEiIHDJkB9YSc63xAnrh
-sidebar_position: 30
+token: zh-release-notes-230
+sidebar_position: 57
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-230/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2023/11/23）
 
@@ -83,4 +81,3 @@ import Admonition from '@theme/Admonition';
     我们解决了已知问题，以增强我们服务的可靠性。
 
 感谢您选择 Zilliz Cloud，创新与性能的结合！
-

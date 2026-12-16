@@ -1,13 +1,17 @@
 ---
-title: "FAQ：集群 | CLOUD"
+title: "FAQ：集群 | Cloud"
 slug: /faq-cluster
 sidebar_label: "FAQ：集群"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在使用 Zilliz Cloud 集群时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在使用 Zilliz Cloud 集群时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 2
+token: zh-faq-cluster
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-cluster/source.md"
 displayed_sidebar: default
 
 ---
@@ -29,9 +33,6 @@ displayed_sidebar: default
 - [能否将 Zilliz Cloud 连接到 Attu？                                                                      可以。[Attu](https://github.com/zilliztech/attu) 是一款适用于 Milvus 和 Zilliz Cloud 的开源可视化管理工具，支持 Docker 容器或桌面应用等运行方式。连接时，在 Attu 登录页面输入 Zilliz Cloud 的公共 Endpoint 和 API 密钥（或以 username:password 格式输入集群凭证）即可。](#zilliz-cloud-attu-attuhttpsgithubcomzilliztechattu-milvus-zilliz-cloud-docker-attu-zilliz-cloud-endpoint-api-usernamepassword)
 
 ## FAQs
-
-
-
 
 ### 集群创建完成后，是否能够修改集群类型？\{#can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created}
 

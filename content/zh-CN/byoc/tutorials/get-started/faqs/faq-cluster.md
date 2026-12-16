@@ -3,11 +3,15 @@ title: "FAQ：集群 | BYOC"
 slug: /faq-cluster
 sidebar_label: "FAQ：集群"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了在使用 Zilliz Cloud 集群时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 2
+token: zh-faq-cluster
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-cluster/source.md"
 displayed_sidebar: default
 
 ---
@@ -26,9 +30,6 @@ displayed_sidebar: default
 - [如何获取集群 URI？](#how-to-obtain-a-cluster-uri)
 
 ## FAQs
-
-
-
 
 ### 如何为 Dedicated 集群缩容？\{#how-can-i-scale-down-my-cluster-cu-size}
 

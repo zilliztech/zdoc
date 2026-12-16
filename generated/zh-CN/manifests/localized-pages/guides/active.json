@@ -424,6 +424,18 @@
       "last_seen_record_id": "recvmSFXhP5cmA"
     },
     {
+      "page": "changelogs",
+      "page_url": "tutorials/get-started/release-notes/changelogs",
+      "feishu_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
+      "feishu_aliases": [
+        "JziCwn071iCV1tkX4NZcwGSDnmc",
+        "RRNVdK24loVaN1xo5ZfcbAI7nwh"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVi6NT"
+    },
+    {
       "page": "chinese-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/chinese-analyzer",
       "feishu_token": "UlMPwmPO5iJBn1kDTLzc5cJVnXO",
@@ -1180,6 +1192,118 @@
       "last_seen_record_id": "recvmSFC6cH09g"
     },
     {
+      "page": "faq-account",
+      "page_url": "tutorials/get-started/faqs/faq-account",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlMyoT"
+    },
+    {
+      "page": "faq-authentication",
+      "page_url": "tutorials/get-started/faqs/faq-authentication",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlPeWw"
+    },
+    {
+      "page": "faq-backup-and-restore",
+      "page_url": "tutorials/get-started/faqs/faq-backup-and-restore",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlPlKK"
+    },
+    {
+      "page": "faq-cluster",
+      "page_url": "tutorials/get-started/faqs/faq-cluster",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlOdXF"
+    },
+    {
+      "page": "faq-collection",
+      "page_url": "tutorials/get-started/faqs/faq-collection",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlMyxm"
+    },
+    {
+      "page": "faq-data-import",
+      "page_url": "tutorials/get-started/faqs/faq-data-import",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlOB7D"
+    },
+    {
+      "page": "faq-get-started",
+      "page_url": "tutorials/get-started/faqs/faq-get-started",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlLstM"
+    },
+    {
+      "page": "faq-integrations",
+      "page_url": "tutorials/get-started/faqs/faq-integrations",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlLenU"
+    },
+    {
+      "page": "faq-migration",
+      "page_url": "tutorials/get-started/faqs/faq-migration",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlLm8U"
+    },
+    {
+      "page": "faq-monitors-and-metrics",
+      "page_url": "tutorials/get-started/faqs/faq-monitors-and-metrics",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlLptw"
+    },
+    {
+      "page": "faq-payment-and-billing",
+      "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlMezo"
+    },
+    {
+      "page": "faq-resource-planning",
+      "page_url": "tutorials/get-started/faqs/faq-resource-planning",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlNI8O"
+    },
+    {
+      "page": "faq-security",
+      "page_url": "tutorials/get-started/faqs/faq-security",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlMB4G"
+    },
+    {
+      "page": "faq-users-and-roles",
+      "page_url": "tutorials/get-started/faqs/faq-users-and-roles",
+      "feishu_token": null,
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28m6pTlMhOO"
+    },
+    {
       "page": "feature-availability",
       "page_url": "tutorials/get-started/feature-availability",
       "feishu_token": "EZ2jwCJD7iazqKkmSGRcBfjWnCh",
@@ -1322,6 +1446,18 @@
       "anchors": {},
       "activated_in": "49612936076",
       "last_seen_record_id": "recvmSETsFpUV7"
+    },
+    {
+      "page": "google-antigravity-plugin",
+      "page_url": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+      "feishu_token": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+      "feishu_aliases": [
+        "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
+        "TUOWdyXFcoqyiKxd51JcSuhgnTg"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28hPz50gUmI"
     },
     {
       "page": "grouping-search",
@@ -2593,6 +2729,402 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmzwlAZsDFb"
+    },
+    {
+      "page": "release-notes-200",
+      "page_url": "tutorials/get-started/release-notes/release-notes-200",
+      "feishu_token": "X91KwMsQyiAv1Ukze3IcHxQgnic",
+      "feishu_aliases": [
+        "X91KwMsQyiAv1Ukze3IcHxQgnic",
+        "K8sKd1VSxoNYcOxk37gcECzenZf"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVrFr7"
+    },
+    {
+      "page": "release-notes-210",
+      "page_url": "tutorials/get-started/release-notes/release-notes-210",
+      "feishu_token": "DsIxwJXnJiM2k7klUY0cr5dunBh",
+      "feishu_aliases": [
+        "DsIxwJXnJiM2k7klUY0cr5dunBh",
+        "IUmxdt83UozzK9xyENac8MtpnNh"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV3utn"
+    },
+    {
+      "page": "release-notes-2100",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2100",
+      "feishu_token": "R8XCwgfEGiPOrLkI03WcdDVAnMg",
+      "feishu_aliases": [
+        "R8XCwgfEGiPOrLkI03WcdDVAnMg",
+        "TjbRdXl3ZozPjPx4MR3cticfnLb"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVC5Xb"
+    },
+    {
+      "page": "release-notes-2110",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2110",
+      "feishu_token": "FLPuwOsvjiiui0kuvgec2hkonVb",
+      "feishu_aliases": [
+        "FLPuwOsvjiiui0kuvgec2hkonVb",
+        "YgVwd7KiAoqnBUxb6zWcAqpznZe"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WViACK"
+    },
+    {
+      "page": "release-notes-2120",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2120",
+      "feishu_token": "YLFKwQdzAiyVxckcvcecQ4DPnKf",
+      "feishu_aliases": [
+        "YLFKwQdzAiyVxckcvcecQ4DPnKf",
+        "RpnBdgm92oY2PUxaUl8cJak9nwf"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVRZPj"
+    },
+    {
+      "page": "release-notes-2130",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2130",
+      "feishu_token": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
+      "feishu_aliases": [
+        "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
+        "F42kdhuWIoknb2xh3LncqOBdnuT"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVxlSS"
+    },
+    {
+      "page": "release-notes-2140",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2140",
+      "feishu_token": "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
+      "feishu_aliases": [
+        "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
+        "PmKgdZNWiovrW8xOOhFc2TxGn1e"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV4XJy"
+    },
+    {
+      "page": "release-notes-2150",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2150",
+      "feishu_token": "S53KwdOb8i9D3xkawDXcJnDGnZe",
+      "feishu_aliases": [
+        "S53KwdOb8i9D3xkawDXcJnDGnZe",
+        "Da9educfkohSjkx3dSsc9uyanue"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVnA1f"
+    },
+    {
+      "page": "release-notes-2170",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2170",
+      "feishu_token": "TC2VwH24niqw5wk2S66ccMhxnFe",
+      "feishu_aliases": [
+        "TC2VwH24niqw5wk2S66ccMhxnFe",
+        "IqzDdZZDIohOPnxEM53cIGTWnbf"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVGlWw"
+    },
+    {
+      "page": "release-notes-2180",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2180",
+      "feishu_token": "QxMewBHpRisntJkA1NncBNSZnQc",
+      "feishu_aliases": [
+        "QxMewBHpRisntJkA1NncBNSZnQc",
+        "RTg5dPJbMortMGxZAUbcyFXYnnb"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVWADc"
+    },
+    {
+      "page": "release-notes-220",
+      "page_url": "tutorials/get-started/release-notes/release-notes-220",
+      "feishu_token": "P1JAwZEf4i1ALqkidS9cYfLZnef",
+      "feishu_aliases": [
+        "P1JAwZEf4i1ALqkidS9cYfLZnef",
+        "RBnpd3fY4o4EG8xKnuecEIewnLb"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVnaKj"
+    },
+    {
+      "page": "release-notes-221",
+      "page_url": "tutorials/get-started/release-notes/release-notes-221",
+      "feishu_token": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
+      "feishu_aliases": [
+        "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
+        "RnoOdVlBAoSsWOxfHR0cnsffnAd"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVmSQR"
+    },
+    {
+      "page": "release-notes-230",
+      "page_url": "tutorials/get-started/release-notes/release-notes-230",
+      "feishu_token": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
+      "feishu_aliases": [
+        "BuuSwsbhEiIHDJkB9YSc63xAnrh",
+        "DkQNddkKuoiGK0xxdd0cqxJLnIc"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVfaQ1"
+    },
+    {
+      "page": "release-notes-240",
+      "page_url": "tutorials/get-started/release-notes/release-notes-240",
+      "feishu_token": "GKNPwvWhZi7D6mkag72cIDWqnbf",
+      "feishu_aliases": [
+        "GKNPwvWhZi7D6mkag72cIDWqnbf",
+        "MMj9dUixqocVfcxHcmvcS7xFnMd"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV303C"
+    },
+    {
+      "page": "release-notes-2508",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2508",
+      "feishu_token": "RymVwbgxOiSKsDk60xtc8CXOn3c",
+      "feishu_aliases": [
+        "RymVwbgxOiSKsDk60xtc8CXOn3c",
+        "CUjIdVsGKouKkuxhVjTcbHjwnNd"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVsOsK"
+    },
+    {
+      "page": "release-notes-2510",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2510",
+      "feishu_token": "T9nXwdrWqinfgCk4BFDcDhf8nOe",
+      "feishu_aliases": [
+        "T9nXwdrWqinfgCk4BFDcDhf8nOe",
+        "NbnWdUFtvohW4nxZVwHcYPQgnJb"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV1R2u"
+    },
+    {
+      "page": "release-notes-2511",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2511",
+      "feishu_token": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
+      "feishu_aliases": [
+        "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
+        "EP0adoRhWo5J3pxqD51cmQhLn7g"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVIqzd"
+    },
+    {
+      "page": "release-notes-2512",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2512",
+      "feishu_token": "RkDPw7UlzivLdbkTSXecdUYEnbe",
+      "feishu_aliases": [
+        "RkDPw7UlzivLdbkTSXecdUYEnbe",
+        "Qm4rdabsWoW2GvxrNGPcCJI8nNe"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV5T9d"
+    },
+    {
+      "page": "release-notes-260",
+      "page_url": "tutorials/get-started/release-notes/release-notes-260",
+      "feishu_token": "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
+      "feishu_aliases": [
+        "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
+        "ZvGadXaAvoOrGPxTfTZc6Hjznrg"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVIW0x"
+    },
+    {
+      "page": "release-notes-2601",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2601",
+      "feishu_token": "QIEew7qWOiHucGkw1qicgPUjnsc",
+      "feishu_aliases": [
+        "QIEew7qWOiHucGkw1qicgPUjnsc",
+        "E7zZdL8JxoTxUjx2l3tcjE8QnVg"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVlaIN"
+    },
+    {
+      "page": "release-notes-2602",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2602",
+      "feishu_token": "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
+      "feishu_aliases": [
+        "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
+        "BecedVfoJomhSUxrcifcZRbXnfZ"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVsgEy"
+    },
+    {
+      "page": "release-notes-2604",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2604",
+      "feishu_token": "Ahgkw1upqiFne0kMJBaciMyEnac",
+      "feishu_aliases": [
+        "Ahgkw1upqiFne0kMJBaciMyEnac",
+        "Lp1idEorto1y6mxD34ecfHZKnkh"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVMQE8"
+    },
+    {
+      "page": "release-notes-2605",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2605",
+      "feishu_token": "A2JWwWmori22ZMkvZfEch3wZn5e",
+      "feishu_aliases": [
+        "A2JWwWmori22ZMkvZfEch3wZn5e",
+        "OZnOdw9F8oaR1QxRFRccynRdnBb"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVKrgL"
+    },
+    {
+      "page": "release-notes-2606",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2606",
+      "feishu_token": "IEqzwRohQiApM6kTrMLccyWcncb",
+      "feishu_aliases": [
+        "IEqzwRohQiApM6kTrMLccyWcncb",
+        "F2NMdNZDro4jb4xHsKqcdcX9nqv"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVqfYU"
+    },
+    {
+      "page": "release-notes-2607",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2607",
+      "feishu_token": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
+      "feishu_aliases": [
+        "F5GVwlcfjiYBK0kSxfDcpas7n8b",
+        "MuJndoAM2ohmgyxwjUqcyzKMnNc"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVVQ9s"
+    },
+    {
+      "page": "release-notes-2609",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2609",
+      "feishu_token": "ZVtsw12VCipuFNkRdrdcz9U2nKN",
+      "feishu_aliases": [
+        "ZVtsw12VCipuFNkRdrdcz9U2nKN",
+        "ItjndAlkkog003xAFmXcKnl8nog"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvu9mdaFXsXn"
+    },
+    {
+      "page": "release-notes-2610",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2610",
+      "feishu_token": "AmAGw7C78ir35FkC0n6c6cEGnBd",
+      "feishu_aliases": [
+        "AmAGw7C78ir35FkC0n6c6cEGnBd",
+        "WaNadCfuCoVj6XxW9gkcnnvNnxc"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28Pdi0ZSvBO"
+    },
+    {
+      "page": "release-notes-2611",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2611",
+      "feishu_token": "F4J5w8103iNmMikf4cScAlhynkf",
+      "feishu_aliases": [
+        "F4J5w8103iNmMikf4cScAlhynkf",
+        "CSi4ddC7Gow80qxPShRcPXIsnrf"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28fs4K619r2"
+    },
+    {
+      "page": "release-notes-2612",
+      "page_url": "tutorials/get-started/release-notes/release-notes-2612",
+      "feishu_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "feishu_aliases": [
+        "LxQXw1fDZiyPLLkYNLic9mXInwb",
+        "FZWzd3zCeoJZ3VxOOavcbda7nh9"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "reczz28ifn3LtQ1N"
+    },
+    {
+      "page": "release-notes-270",
+      "page_url": "tutorials/get-started/release-notes/release-notes-270",
+      "feishu_token": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
+      "feishu_aliases": [
+        "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
+        "KEaMdNogBoGn9ZxVtBBcp6CVnhd"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WV6Qym"
+    },
+    {
+      "page": "release-notes-280",
+      "page_url": "tutorials/get-started/release-notes/release-notes-280",
+      "feishu_token": "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
+      "feishu_aliases": [
+        "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
+        "UHPSdJjiRosz2JxKoaOcXyTHnCc"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVZmnb"
+    },
+    {
+      "page": "release-notes-290",
+      "page_url": "tutorials/get-started/release-notes/release-notes-290",
+      "feishu_token": "XP0BwhWFFiazrikwL94cJIsSnYb",
+      "feishu_aliases": [
+        "XP0BwhWFFiazrikwL94cJIsSnYb",
+        "Tx9gdMRo1ovrpKxdq7zcCA4Qnnd"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVNOql"
+    },
+    {
+      "page": "release-notes-291",
+      "page_url": "tutorials/get-started/release-notes/release-notes-291",
+      "feishu_token": "MgXbwjdzeiJRpnkF562cE6cVnCf",
+      "feishu_aliases": [
+        "MgXbwjdzeiJRpnkF562cE6cVnCf",
+        "RYztdDxd7oSor7xhob0cZ8lbnub"
+      ],
+      "anchors": {},
+      "activated_in": "49729073742",
+      "last_seen_record_id": "recvqXb3WVY6X4"
     },
     {
       "page": "remove-punct-filter",

@@ -1,13 +1,17 @@
 ---
-title: "FAQ：备份与恢复 | CLOUD"
+title: "FAQ：备份与恢复 | Cloud"
 slug: /faq-backup-and-restore
 sidebar_label: "FAQ：备份与恢复"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在 Zilliz Cloud 使用备份与恢复功能时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在 Zilliz Cloud 使用备份与恢复功能时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 7
+token: zh-faq-backup-and-restore
+sidebar_position: 19
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-backup-and-restore/source.md"
 displayed_sidebar: default
 
 ---
@@ -22,9 +26,6 @@ displayed_sidebar: default
 - [我能否在恢复集群备份时，选择集群的 Milvus 版本？](#can-i-choose-the-milvus-version-when-restoring-a-cluster-backup)
 
 ## FAQs
-
-
-
 
 ### 我是否可以免费试用备份和恢复功能？\{#is-the-backup-and-restore-feature-available-in-the-free-trial}
 

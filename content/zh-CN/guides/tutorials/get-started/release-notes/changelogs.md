@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "最近更新：2026 年 12 月 7 日 | Cloud"
 type: origin
-token: JziCwn071iCV1tkX4NZcwGSDnmc
-sidebar_position: 1
+token: zh-changelogs
+sidebar_position: 28
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/changelogs/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -260,13 +258,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🏠 Zilliz Cloud 从向量数据库产品演进为湖检索型平台，重点功能包括： 
+        - 🏠 Zilliz Cloud 从向量数据库产品演进为湖检索型平台，重点功能包括：
 
             - [湖检索](./connect-for-lake-search)
 
             - [外部数据湖搜索](./create-external-collection)
 
-        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对湖检索型能力进入公测（Public Review），主要功能包括：    
+        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对湖检索型能力进入公测（Public Review），主要功能包括：
 
             - [外部集合](./create-external-collection)与回填
 
@@ -943,4 +941,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

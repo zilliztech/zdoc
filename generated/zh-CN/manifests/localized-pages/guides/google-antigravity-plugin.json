@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "google-antigravity-plugin",
+  "page_url": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/google-antigravity-plugin/.baseline.json",
+        "sha256": "3f9879ffe03eb87a671e583dcf6ec72e929085014887cac0bc725cacb1b7b779"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/google-antigravity-plugin/page.yaml",
+        "sha256": "d8fbd82f335dcfce37331685428d9fb604d4b7fdf1f72e25af368f1ceb8e97f0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/google-antigravity-plugin/source.md",
+        "sha256": "420793158f7f5524b4123ebca0a47fcea4e79796d04dc61f615be5316ba369eb"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a0dc784b1ef73854e7cbf262d2580c205f430494924df05e9b1a8a9d22bf927c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+    "sha256": "15b88c119b327cec493464ca709aae703096b90e74b15b4303c266ce3c6ca533"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "sha256": "15b88c119b327cec493464ca709aae703096b90e74b15b4303c266ce3c6ca533"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+      "sha256": "ba70c9c5f0b6517aeb17fca415b0e7eaf81d9ec86354b13830a9df683b43165e"
+    }
+  ],
+  "channel": "next",
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "reczz28hPz50gUmI"
+}

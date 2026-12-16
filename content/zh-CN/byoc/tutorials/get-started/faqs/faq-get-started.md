@@ -3,11 +3,15 @@ title: "FAQ：快速入门 | BYOC"
 slug: /faq-get-started
 sidebar_label: "FAQ：快速入门"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了快速上手 Zilliz Cloud 时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 1
+token: zh-faq-get-started
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-get-started/source.md"
 displayed_sidebar: default
 
 ---
@@ -24,9 +28,6 @@ displayed_sidebar: default
 - [Zilliz Cloud 支持哪些索引类型？](#which-type-of-index-is-supported-by-zilliz-cloud)
 
 ## FAQs
-
-
-
 
 ### 是否提供 Zilliz Cloud 与其他竞品间的性能对比？\{#is-there-any-performance-comparison-between-zilliz-cloud-and-other-vector-search-solutions}
 

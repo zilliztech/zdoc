@@ -3,11 +3,15 @@ title: "FAQ：AI 模型集成 | BYOC"
 slug: /faq-integrations
 sidebar_label: "FAQ：AI 模型集成"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了在集成 Zilliz Cloud 与 AI 模型时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 11
+token: zh-faq-integrations
+sidebar_position: 25
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-integrations/source.md"
 displayed_sidebar: default
 
 ---
@@ -21,9 +25,6 @@ displayed_sidebar: default
 - [Zilliz Cloud 是否支持集成 LangChain？](#does-zilliz-cloud-support-langchain)
 
 ## FAQs
-
-
-
 
 ### Zilliz Cloud 是否支持集成 LangChain？\{#does-zilliz-cloud-support-langchain}
 

@@ -1,13 +1,17 @@
 ---
-title: "FAQ：资源规划 | CLOUD"
+title: "FAQ：资源规划 | Cloud"
 slug: /faq-resource-planning
 sidebar_label: "FAQ：资源规划"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在 Zilliz Cloud 规划资源和使用成本时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在 Zilliz Cloud 规划资源和使用成本时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 6
+token: zh-faq-resource-planning
+sidebar_position: 18
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-resource-planning/source.md"
 displayed_sidebar: default
 
 ---
@@ -27,9 +31,6 @@ displayed_sidebar: default
 - [如何估算使用 Zilliz Cloud 的成本？](#how-can-i-estimate-the-cost-of-using-zilliz-cloud)
 
 ## FAQs
-
-
-
 
 ### 什么是计算单元（Compute Unit, CU）?\{#what-is-a-compute-unit-cu}
 

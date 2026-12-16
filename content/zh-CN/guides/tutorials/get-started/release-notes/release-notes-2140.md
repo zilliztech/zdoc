@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本次发布在 PRIVATE PREVIEW 中引入了数据平面审计日志功能。旨在通过提供在数据平面上执行的操作的详细日志来增强数据安全性。除了该功能外，Zilliz Cloud还修订了其优惠券策略。 | Cloud"
 type: origin
-token: NYaTwrUG1iT6CCkUSnJcCQPqnsb
-sidebar_position: 19
+token: zh-release-notes-2140
+sidebar_position: 46
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2140/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2025/03/27）
 

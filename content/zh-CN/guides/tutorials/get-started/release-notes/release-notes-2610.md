@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: AmAGw7C78ir35FkC0n6c6cEGnBd
-sidebar_position: 4
+token: zh-release-notes-2610
+sidebar_position: 31
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2610/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # 版本说明书（2026/10）
@@ -73,11 +72,11 @@ import Grid from '@site/src/components/Grid';
         <Admonition type="info" title="说明">
 
         **Dedicated 集群可在控制台自助开启。** 部署运行 Milvus v2.6.x 的 Dedicated 集群后，在集群概览页点击 **升级至 Milvus v3.0.x**，即可升级至 Milvus v3.0.x。
-        
+
         **Milvus v2.5.x 集群需先升级至 v2.6.x。** 不支持从 v2.5.x 直接升级至 v3.0.x。
-        
+
         **升级不停机，无需重建 Index。** 升级期间集群持续提供服务，节点重启时可能出现短暂抖动；现有 Index 和 Analyzer 配置保持不变；升级后 Milvus v2.6.x 的功能仍可正常使用。
-        
+
         **暂不包含 Global Cluster。** Global Cluster 仍运行 Milvus v2.6.x。
 
         </Admonition>
@@ -125,4 +124,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

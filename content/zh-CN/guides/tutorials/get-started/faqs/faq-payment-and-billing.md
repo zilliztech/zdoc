@@ -1,13 +1,17 @@
 ---
-title: "FAQ：支付方式与账单 | CLOUD"
+title: "FAQ：支付方式与账单 | Cloud"
 slug: /faq-payment-and-billing
 sidebar_label: "FAQ：支付方式与账单"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了 Zilliz Cloud 支付方式与账单相关的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了 Zilliz Cloud 支付方式与账单相关的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 12
+token: zh-faq-payment-and-billing
+sidebar_position: 24
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-payment-and-billing/source.md"
 displayed_sidebar: default
 
 ---
@@ -24,9 +28,6 @@ displayed_sidebar: default
 - [Zilliz Cloud 组织冻结欠费后，为什么我在阿里云云市场充值了，Zilliz Cloud 组织仍未解冻？](#why-is-my-organization-still-frozen-even-if-i-recharge-my-aliyun-marketplace)
 
 ## FAQs
-
-
-
 
 ### 在使用阿里云市场或亚马逊科技 Marketplace 订阅 Zilliz Cloud 服务时，是否可以使用阿里云云市场和亚马逊云科技 Marketplace 提供的优惠券抵扣 Zilliz Cloud 产生的相关费用？\{#can-i-use-marketplace-credits-to-offset-zilliz-cloud-usage-when-subscribed-via-their-respective-marketplaces}
 

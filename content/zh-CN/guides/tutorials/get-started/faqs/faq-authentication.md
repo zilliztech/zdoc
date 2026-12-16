@@ -1,13 +1,17 @@
 ---
-title: "FAQ：鉴权 | CLOUD"
+title: "FAQ：鉴权 | Cloud"
 slug: /faq-authentication
 sidebar_label: "FAQ：鉴权"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在 Zilliz Cloud 鉴权时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在 Zilliz Cloud 鉴权时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 11
+token: zh-faq-authentication
+sidebar_position: 23
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-authentication/source.md"
 displayed_sidebar: default
 
 ---
@@ -22,9 +26,6 @@ displayed_sidebar: default
 - [为何我被自动登出了？](#why-was-i-signed-out-of-the-zilliz-cloud-console)
 
 ## FAQs
-
-
-
 
 ### 如何解决连接时身份验证失败？\{#what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster}
 

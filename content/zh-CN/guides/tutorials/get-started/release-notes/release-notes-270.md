@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "此次发布引入了诸多新工具和功能增加。主要包括：针对使用 Pipelines 从对象存储中采集数据的新 Connectors、提升搜索相关性的 Rerankers、针对系统静态分析的新指标监控 API、以及跨云数据导入功能。这些功能扩大了数据采集范围、提高了搜索精度和运维洞察能力，让云上向量数据度的管理更加便捷。 | Cloud"
 type: origin
-token: Y9hnwYoyIi9xgZkGG7Ycexl4nlb
-sidebar_position: 27
+token: zh-release-notes-270
+sidebar_position: 54
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-270/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2024/04/18）
 
@@ -67,4 +65,3 @@ Zilliz Cloud 用户可以方便的从他们的阿里云 OSS 或腾讯云 COS 向
 ## EOS 通告：经济型 CU 下线\{#end-of-service-announcement-cost-optimized-cu}
 
 本次发布后，为了保证我们能够集中资源为您提供更好服务，经济型 CU 不再提供服务。
-

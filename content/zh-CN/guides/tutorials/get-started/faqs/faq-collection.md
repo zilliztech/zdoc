@@ -1,13 +1,17 @@
 ---
-title: "FAQ：Collection | CLOUD"
+title: "FAQ：Collection | Cloud"
 slug: /faq-collection
 sidebar_label: "FAQ：Collection"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在使用 Zilliz Cloud Collection 时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在使用 Zilliz Cloud Collection 时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 3
+token: zh-faq-collection
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-collection/source.md"
 displayed_sidebar: default
 
 ---
@@ -31,9 +35,6 @@ displayed_sidebar: default
 - [是否可以为不同的模型提供方配置自定义参数？](#can-i-configure-custom-parameters-for-different-model-providers)
 
 ## FAQs
-
-
-
 
 ### 1 个集群中最多可创建多少个 Collection？\{#how-many-collections-are-allowed-in-a-single-cluster}
 

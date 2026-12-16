@@ -1,13 +1,17 @@
 ---
-title: "FAQ：数据迁移 | CLOUD"
+title: "FAQ：数据迁移 | Cloud"
 slug: /faq-migration
 sidebar_label: "FAQ：数据迁移"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
-description: "本文列举了在 Zilliz Cloud 进行数据迁移时可能遇到的常见问题及对应解决方法。 | CLOUD"
+description: "本文列举了在 Zilliz Cloud 进行数据迁移时可能遇到的常见问题及对应解决方法。 | Cloud"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 5
+token: zh-faq-migration
+sidebar_position: 17
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-migration/source.md"
 displayed_sidebar: default
 
 ---
@@ -21,9 +25,6 @@ displayed_sidebar: default
 - [如何将数据批量从 Elasticsearch 导入 Zilliz Cloud？](#how-to-migrate-data-from-elasticsearch-to-zilliz-cloud)
 
 ## FAQs
-
-
-
 
 ### 如何将数据批量从 Elasticsearch 导入 Zilliz Cloud？\{#how-to-migrate-data-from-elasticsearch-to-zilliz-cloud}
 

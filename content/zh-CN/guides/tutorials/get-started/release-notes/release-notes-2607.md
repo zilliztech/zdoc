@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: F5GVwlcfjiYBK0kSxfDcpas7n8b
-sidebar_position: 6
+token: zh-release-notes-2607
+sidebar_position: 33
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2607/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Grid from '@site/src/components/Grid';
 
@@ -96,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
         - [管理集群角色（SDK）](./cluster-roles-sdk)
 
-        ## 功能增强\{#enhancements}
+        ## 功能增强\{#enhancements-2}
 
         - **更高的规模限制**：最大 Replica 数现在为 100，Dedicated 集群的 Query CU 限制现在为 2,048。有关详细信息，请参阅[使用限制](./limits)。
 
@@ -118,11 +116,10 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## 功能增强（Enhancements）\{#enhancements}
+        ## 功能增强（Enhancements）\{#enhancements-3}
 
         - **湖检索型区域覆盖扩展** — 湖检索型现已开通阿里云所有区域，与 Serving Dedicated 支持区域对齐。
 
     </div>
 
 </Grid>
-

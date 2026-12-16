@@ -3,11 +3,15 @@ title: "FAQ：Collection | BYOC"
 slug: /faq-collection
 sidebar_label: "FAQ：Collection"
 beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
 notebook: FALSE
 description: "本文列举了在使用 Zilliz Cloud Collection 时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
-token: YVAzwqHdti7uHSkZL6icsY7hnpe
-sidebar_position: 3
+token: zh-faq-collection
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-collection/source.md"
 displayed_sidebar: default
 
 ---
@@ -30,9 +34,6 @@ displayed_sidebar: default
 - [Partition 的命名是否有规则限制？](#is-there-any-rules-for-partition-names)
 
 ## FAQs
-
-
-
 
 ### 1 个集群中最多可创建多少个 Collection？\{#how-many-collections-are-allowed-in-a-single-cluster}
 

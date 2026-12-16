@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "此次发布在 Zilliz Cloud 的多个功能中提供了更精致、更直观的用户体验。从重新设计的迁移控制台到基于策略的告警和改进的 mmap 控制，我们专注于让您的工作流程更快、更灵活且更易于管理。无论是管理基础设施、监控环境还是寻求支持，新的 AI 助手功能都让您与 Zilliz Cloud 的联络更加顺畅。 | Cloud"
 type: origin
-token: TC2VwH24niqw5wk2S66ccMhxnFe
-sidebar_position: 17
+token: zh-release-notes-2170
+sidebar_position: 44
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2170/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2025/06/09）
 
@@ -30,11 +28,11 @@ import Admonition from '@theme/Admonition';
 
 - **新的迁移控制台界面**：清晰简洁的界面帮助您快速定位数据源入口，选择最合适您的迁移方式。
 
-    Zilliz Cloud 支持在 Zilliz Cloud 集群间、从 Milvus、以及从外部数据源迁移数据。关于所有支持的数据源，可以查看[数据迁移](./migrate-from-milvus)。 
+    Zilliz Cloud 支持在 Zilliz Cloud 集群间、从 Milvus、以及从外部数据源迁移数据。关于所有支持的数据源，可以查看[数据迁移](./migrate-from-milvus)。
 
     ![Q9JWbgdiAoOXpFxl9RScyla6nZb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/q9jwbgdiaooxpfxl9rscyla6nzb.png "Q9JWbgdiAoOXpFxl9RScyla6nZb")
 
-- **高级 Collection 和字段配置工具**：更完善的数据类型支持、动态字段到静态字段转换能力以及一目了然的字段和 Shard 配置能力让您更加自信地处理从选定数据源到 Zilliz Cloud Collection 间的复杂字段映射关系。所有这一切都包含在这个对用户友好的响应式界面中。 
+- **高级 Collection 和字段配置工具**：更完善的数据类型支持、动态字段到静态字段转换能力以及一目了然的字段和 Shard 配置能力让您更加自信地处理从选定数据源到 Zilliz Cloud Collection 间的复杂字段映射关系。所有这一切都包含在这个对用户友好的响应式界面中。
 
     ![QCZdbszQXoJ1R6x3EilcYAyynHg](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/qczdbszqxoj1r6x3eilcyayynhg.png "QCZdbszQXoJ1R6x3EilcYAyynHg")
 
@@ -79,4 +77,3 @@ Zilliz Cloud 会根据您集群的 CU 类型和订阅计划为您的集群应用
 - 提升了告警设计和告警历史信息展示方式。
 
 - 优化了邀请注册和忘记密码的业务流程。
-

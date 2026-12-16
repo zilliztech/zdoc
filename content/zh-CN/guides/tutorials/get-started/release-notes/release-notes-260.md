@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "我们很高兴地宣布 Zilliz Cloud 发布新的版本。此版本引入了一系列增强和功能更新。主要涉及 Pipelines、数据导入、API 密钥以及指标和告警方面的功能性更新。 | Cloud"
 type: origin
-token: FR9Ww6TbRifhQFk1TV0c3a4tnfg
-sidebar_position: 28
+token: zh-release-notes-260
+sidebar_position: 55
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-260/source.md"
 displayed_sidebar: releasesSidebar
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 版本说明书（2024/02/27）
 
@@ -71,4 +69,3 @@ Zilliz Cloud 的权限设计遵循 RBAC（基于角色的访问控制）原则�
 - 数据指标： 深入了解集合数量、实体总数、用于搜索的加载实体数量以及索引实体数量。
 
 此外，我们的增强型警报系统允许您为上述所有指标设置自定义警报规则。这意味着，您可以针对每秒查询率（QPS）超过 1000 或 CU 满载率超过 70% 等情况创建警报，确保您随时了解系统的健康状况和性能并采取主动行动。请[参阅文档](./metrics-alerts-reference)了解详情。
-

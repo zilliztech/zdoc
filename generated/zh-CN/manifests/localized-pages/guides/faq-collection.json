@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "faq-collection",
+  "page_url": "tutorials/get-started/faqs/faq-collection",
+  "inputs": {
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-collection/.baseline.json",
+        "sha256": "f5ec7b7f7c97016848496f3ea5b4b8d2c8ff9fe03a6e18eeb48aef1cf4f4a99f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-collection/page.yaml",
+        "sha256": "d1983147ed3feb8b5668cdc0148c0c0d796060d713c029b5e566d31fa5436a76"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/faq-collection/source.md",
+        "sha256": "4b2a230ae4dfe815104b18feb6a9556fb9f67c10e12ddbe97cea4b6665e0edd1"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "70695f383591e3818f3feca72f54fb9740b21906b14fcd0768c62012df29cf71",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-collection.md",
+    "sha256": "2db6088e564e28942017d1002570f52d75ce0929459e9d98646dc20c3fe12434"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-collection.md",
+      "sha256": "2db6088e564e28942017d1002570f52d75ce0929459e9d98646dc20c3fe12434"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-collection.md",
+      "sha256": "3a75493d9fd85a7061d04a108a90412a5157bffe363dd55a8f785dc51a7b8797"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49729073742",
+  "reference_record_id": "reczz28m6pTlMyxm"
+}

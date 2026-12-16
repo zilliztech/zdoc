@@ -7,20 +7,19 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
+description: "Zilliz Cloud 官方 Google Antigravity 插件（zilliz）将 Zilliz Cloud 与 Milvus 向量数据库的全生命周期管理能力,直接带到 Antigravity App、Antigravity IDE 扩展以及 agy CLI 中。 | BYOC"
+type: origin
+token: zh-google-antigravity-plugin
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:
   channel: next
-description: "Zilliz Cloud 官方 Google Antigravity 插件（zilliz）将 Zilliz Cloud 与 Milvus 向量数据库的全生命周期管理能力,直接带到 Antigravity App、Antigravity IDE 扩展以及 agy CLI 中。 | BYOC"
-type: origin
-token: HZDCwkp1YiSh3Bku6lQcbDjZnJ9
-sidebar_position: 5
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Antigravity 插件
@@ -53,7 +52,7 @@ import Procedures from '@site/src/components/Procedures';
     <Admonition type="info" title="注意">
 
     - [点击此处免费注册 Zilliz Cloud 账号。](https://cloud.zilliz.com.cn)
-    
+
     - 在运行 Zilliz CLI 登录之前,请先在浏览器中登录一次 [https://cloud.zilliz.com.cn](https://cloud.zilliz.com.cn),以便 Zilliz Cloud 为你初始化默认组织。
 
     </Admonition>
@@ -97,10 +96,10 @@ import Procedures from '@site/src/components/Procedures';
         ```bash
         # Install from the official Antigravity Marketplace
         agy plugin install zilliz
-        
+
         # Or install directly from the official GitHub repository subdirectory
         agy plugin install https://github.com/zilliztech/zilliz-plugin/tree/main/plugins/zilliz
-        
+
         # Verify installation
         agy plugin list
         ```
