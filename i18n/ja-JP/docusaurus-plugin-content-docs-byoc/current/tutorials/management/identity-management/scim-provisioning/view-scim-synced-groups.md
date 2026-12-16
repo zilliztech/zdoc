@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-view-scim-synced-groups
 sidebar_label: "SCIM 同期グループの表示"
-sidebar_position: 4
+sidebar_position: 88
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-scim-synced-groups/source.md"
 
 ---

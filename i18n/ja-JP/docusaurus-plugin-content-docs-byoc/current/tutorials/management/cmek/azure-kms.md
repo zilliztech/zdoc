@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-azure-kms
 sidebar_label: "Microsoft Azure KMS"
-sidebar_position: 3
+sidebar_position: 73
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/azure-kms/source.md"
 
 ---
