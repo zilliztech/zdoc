@@ -86,9 +86,8 @@ pages:
         key: category:tutorials/development/volume/storage-integration
         pages:
           - { page: integrate-with-aws-s3, label: AWS S3 }
-          - { page: integrate-with-gcp, label: Google Cloud Storage, targets: [saas] }
+          - { page: integrate-with-gcp, label: Google Cloud Storage }
           - { page: integrate-with-azure-blob-storage, label: Azure Blob Storage }
-          - { page: integrate-with-gcp, label: Google Cloud Storage, targets: [paas] }
   - group: Schema
     key: category:tutorials/development/schema
     pages:
