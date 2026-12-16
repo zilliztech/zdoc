@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-global-cluster-explained
 sidebar_label: "グローバルクラスターの解説"
-sidebar_position: 1
+sidebar_position: 26
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/global-cluster-explained/source.md"
 
 ---

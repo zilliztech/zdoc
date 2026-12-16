@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-global-cluster
 sidebar_label: "グローバルクラスターの管理"
-sidebar_position: 7
+sidebar_position: 121
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-global-cluster/source.md"
 
 ---
@@ -139,7 +139,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **RESTful API を使用する場合**
 
-    次の例では、セカンダリクラスターを削除します。API の詳細については、[Delete Global Member Cluster](/reference/restful/delete-global-member-cluster-v2) を参照してください。
+    The following example removes a secondary クラスター. For details about the API, see [Delete Global Member Cluster](/reference/restful/delete-global-member-cluster-v2).
 
     ```bash
     export API_KEY="YOUR_API_KEY"
@@ -173,7 +173,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. すべてのセカンダリクラスターを[削除](./manage-global-cluster#drop-secondary-cluster)します。
 
-1. **Global Cluster** ページで、**Actions** ドロップダウンから **Remove Global Endpoint** をクリックします。
+1. On the **Global Cluster** page, click on **Remove Global Endpoint** from the **Actions** dropdown.
 
     ![Qg0Mw7gCGh9vlfbMpxockJPVnUg](https://zdoc-images.s3.us-west-2.amazonaws.com/Qg0Mw7gCGh9vlfbMpxockJPVnUg.png)
 
