@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Free および Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。 | Cloud"
+description: "Free クラスターと Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-free-and-serverless-clusters
 sidebar_label: "Free & Serverless クラスター"
-sidebar_position: 1
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/free-and-serverless-clusters/source.md"
 
 ---
@@ -22,29 +22,29 @@ import TabItem from '@theme/TabItem';
 
 # Free & Serverless クラスター
 
-Free および Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。
+Free クラスターと Serverless クラスターはベクトルデータベースです。このページでは、作成、接続、管理という基本的なライフサイクルについて説明します。
 
 <Admonition type="info" title="Note">
 
-Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイント経由で Lake-Search の Search に接続する方法については、[Connect for Search in Lake-Search](./connect-for-lake-search) を参照してください。
+Dedicated クラスターについては、[Dedicated クラスター](./manage-cluster) を参照してください。プロジェクトエンドポイント経由で Lake-Search の検索を使用する場合は、[Lake-Search での検索用に接続する](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
 ## 作成\{#create}
 
-Free または Serverless クラスターを作成する前に、Zilliz Cloud に登録済みであり、クラスターを作成する組織またはプロジェクトの所有権を持っていることを確認してください。
+Free クラスターまたは Serverless クラスターを作成する前に、Zilliz Cloud に登録済みであり、クラスターを作成する組織またはプロジェクトのオーナー権限を持っていることを確認してください。
 
 <Admonition type="info" title="Note">
 
-Free クラスターは組織ごとに 1つだけです。追加のベクトルデータベースには、Serverless または Dedicated を使用してください。
+Free クラスターは、組織ごとに 1 つだけです。追加のベクトルデータベースには、Serverless または Dedicated を使用してください。
 
-Free および Serverless クラスターの Milvus バージョンは Zilliz Cloud によって管理されており、作成時に選択することはできません。
+Free クラスターと Serverless クラスターの Milvus バージョンは Zilliz Cloud によって管理されており、作成時に選択することはできません。
 
 </Admonition>
 
-Zilliz Cloud コンソールから Free または Serverless クラスターを作成できます。クラスターのステータスが **Running** に変わると、クラスターの準備が整います。パスワードは一度しか表示されないため、作成時に表示されるクラスター認証情報を保存してください。
+Zilliz Cloud コンソールから Free クラスターまたは Serverless クラスターを作成できます。クラスターのステータスが **Running** に変わると、クラスターを使用できる状態になります。パスワードは一度しか表示されないため、作成時に表示されるクラスターの認証情報を保存してください。
 
-RESTful API を使用してクラスターを作成することもできます。
+また、RESTful API を使用してクラスターを作成することもできます。
 
 ### Free クラスターを作成する\{#create-a-free-cluster}
 
@@ -85,7 +85,7 @@ curl --request POST \
 
 ## 接続\{#connect}
 
-Free および Serverless クラスターでは、以下のサービングエンドポイントのパターンを使用します。
+Free クラスターと Serverless クラスターでは、次のサービングエンドポイントのパターンを使用します。
 
 ```bash
 https://{cluster-id}.serverless.{region}.cloud.zilliz.com
@@ -222,7 +222,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-接続を確認するには、コレクションの一覧表示などの軽量な操作を実行します。
+接続を確認するには、コレクションの一覧表示などの軽量な操作を実行してください。
 
 ```python
 collections = client.list_collections()
@@ -231,26 +231,26 @@ print(collections)
 
 ## 管理\{#manage}
 
-Free および Serverless クラスターは、クラスターの詳細ページから管理できます。
+Free クラスターと Serverless クラスターは、クラスターの詳細ページから管理できます。
 
 | 操作 | Free クラスター | Serverless クラスター |
 | --- | --- | --- |
-| Rename | サポートされています。 | サポートされています。 |
-| Resume | Free クラスターは、7 日間連続で非アクティブになると自動的に一時停止され、いつでも再開できます。 | Serverless クラスターは一時停止および再開操作をサポートしていません。 |
-| Upgrade deployment option | Serverless または Dedicated にアップグレードできます。Free から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Free クラスターからデータが移行されます。 | Dedicated にアップグレードできます。Serverless から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Serverless クラスターからデータが移行されます。 |
-| 削除 | サポートされています。Free クラスターは、削除後にごみ箱から復元できません。 | サポートされています。 |
+| 名前の変更 | サポートされています。 | サポートされています。 |
+| 再開 | Free クラスターは、7 日間連続で非アクティブになると自動的に一時停止され、いつでも再開できます。 | Serverless クラスターでは、一時停止と再開の操作はサポートされていません。 |
+| デプロイメントオプションのアップグレード | Serverless または Dedicated にアップグレードできます。Free から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Free クラスターからデータが移行されます。 | Dedicated にアップグレードできます。Serverless から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Serverless クラスターからデータが移行されます。 |
+| 削除 | サポートされています。Free クラスターは、削除後にリサイクルビンから復元できません。 | サポートされています。 |
 
-アップグレードによって新しい Dedicated クラスターが作成された場合は、アプリケーションコード内のクラスターエンドポイントを忘れずに更新してください。
+アップグレードで新しい Dedicated クラスターが作成された場合は、アプリケーションコードのクラスターエンドポイントを忘れずに更新してください。
 
 <Admonition type="info" title="Note">
 
-Milvus 3.0 を実行している Free または Serverless クラスターを Dedicated にアップグレードすると、新しい Dedicated クラスターは自動的に Milvus 3.0 を使用します。Milvus バージョンを選択する必要はありません。
+Milvus 3.0 を実行している Free クラスターまたは Serverless クラスターを Dedicated にアップグレードすると、新しい Dedicated クラスターは自動的に Milvus 3.0 を使用します。Milvus バージョンを選択する必要はありません。
 
 </Admonition>
 
 ## 削除\{#drop}
 
-プログラムからクラスターを削除するには、クラスター ID を指定してクラスター削除 API を呼び出します。
+プログラムからクラスターを削除するには、クラスター ID を指定してクラスター削除 API を呼び出してください。
 
 ```bash
 curl --request POST \

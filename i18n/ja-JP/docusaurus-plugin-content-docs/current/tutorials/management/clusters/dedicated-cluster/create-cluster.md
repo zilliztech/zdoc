@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Dedicated クラスターは、一貫した予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットと低レイテンシが重要なアプリケーションに最適です。 | Cloud"
+description: "Dedicated クラスターは、一貫して予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシーに敏感なアプリケーションに最適です。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-create-cluster
 sidebar_label: "クラスターを作成"
-sidebar_position: 1
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---
@@ -24,11 +24,11 @@ import Procedures from '@site/src/components/Procedures';
 
 # クラスターを作成
 
-Dedicated クラスターは、一貫した予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットと低レイテンシが重要なアプリケーションに最適です。
+Dedicated クラスターは、一貫して予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシーに敏感なアプリケーションに最適です。
 
 <Admonition type="info" title="Notes">
 
-このトピックでは、Dedicated クラスターの作成方法について説明します。Free クラスターまたは Serverless クラスターを作成する場合は、[Free／Serverless クラスター](./free-and-serverless-clusters) を参照してください。
+このトピックでは、Dedicated クラスターの作成方法について説明します。Free クラスターまたは Serverless クラスターを作成する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。
 
 </Admonition>
 

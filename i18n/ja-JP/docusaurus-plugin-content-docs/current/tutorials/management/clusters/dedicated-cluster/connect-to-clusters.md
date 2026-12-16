@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
+description: "アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含むコレクション API の全機能が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-connect-to-clusters
 sidebar_label: "クラスターへの接続"
-sidebar_position: 2
+sidebar_position: 63
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-clusters/source.md"
 
 ---
@@ -22,11 +22,11 @@ import TabItem from '@theme/TabItem';
 
 # クラスターへの接続
 
-アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
+アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含むコレクション API の全機能が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search の場合は、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -38,7 +38,7 @@ import TabItem from '@theme/TabItem';
 
 ## 事前準備\{#before-you-begin}
 
-Dedicated クラスターに接続する前に、以下を確認してください。
+Dedicated クラスターに接続する前に、以下の条件を満たしていることを確認してください。
 
 
 - Zilliz Cloud のアカウントを登録していること。詳細は、Zilliz Cloud への登録を参照してください。
@@ -51,18 +51,18 @@ Dedicated クラスターに接続する前に、以下を確認してくださ�
 
 - クラスターのパブリックエンドポイントを取得していること。
 
-- 認証トークンを用意していること。ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
+- 認証トークンを用意していること。対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
 
-本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](/docs/manage-service-accounts) に関連付けられた API キーを使用してください。[API Keys](/docs/manage-api-keys) の説明に従ってキーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用します。
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](/docs/manage-service-accounts) に関連付けられた API キーを使用してください。[API キー](/docs/manage-api-keys) の説明に従ってキーを作成し、保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用します。
 
 
 
 <Admonition type="info" title="Note">
 
-SDK の代わりに RESTful API を使用する場合、HTTP は要求と応答の通信モデルに従うため、継続的な接続は確立されません。
+SDK の代わりに RESTful API を使用する場合、HTTP はリクエストと応答の通信モデルに従うため、継続的な接続は確立されません。
 
 </Admonition>
 
@@ -210,7 +210,7 @@ curl --request POST \
 
 ## 接続を確認する\{#verify-the-connection}
 
-SDK で接続した後、コレクションの一覧表示などの軽量な操作を実行します。
+SDK で接続した後、コレクションの一覧表示など、軽量な操作を実行します。
 
 ```python
 collections = client.list_collections()

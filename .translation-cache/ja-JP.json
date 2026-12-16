@@ -3046,34 +3046,34 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "82d7bc4724ef3dc1bc0d8afa6f89d9d6c7574608abc63ee2db34f387ebb6e47a",
+      "sourceHash": "4aa8940c592f5830ed5faedf12ddd75744766a425420ae0706ae42b0b4cade58",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-12-14T19:21:06.287Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec",
+      "sourceHash": "7f4685bcf7db8e9b5727103a6eee74bf4457079d4e5b38871215939cbc89e15c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-14T19:21:06.287Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "9f8e37127ab66a0879c43e093eb969c79838571c5378cb3568f93a1cccedef4e",
+      "sourceHash": "1e2e1d23d238527187426b534d9e9c097e6efa4534dcb22ec84fa82d30d5a70b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-12-14T19:21:06.287Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "07fbbcd21708d8c38c4f7be9e52c2e840a517a2e0dee999a0f40f65ef63b2895",
+      "sourceHash": "f4bfc6fa7578f0f830c340332ecba6997661fe69c735b9b09863184fb67067b6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-12-14T19:21:06.287Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "a0c1d195a4c62ecb4011b25e0bf7639f950feb9ce502bbb34f045f00e4481ae6",
+      "sourceHash": "9a1a194e3dd3356b69e0096230f43c94af0e821f589702c35318e733df0e57bb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "ad1ae6bfe2449415845a9bcd724e77bc13ea5513f3e0c5a75a121b956d546415",
+      "sourceHash": "cbeeb2a02ef9d6dd8eed68159ab278625542e5a39fc5d61f3fa9e62573d6ecd9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
       "sourceHash": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
@@ -3081,49 +3081,49 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
-      "sourceHash": "295d94e2ca82d838e4904f0d1404449a578bb8dad1920bc6c1c8a74025d68d40",
+      "sourceHash": "7c919bf792eff7893687b8c6ae492d571878b6eb9b0bd44d4acef57d8a6aaecc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md": {
-      "sourceHash": "22d4ebd4dcf935cd7808117fb2f022efe4761ca2bba9a830016335b3c5a82c60",
+      "sourceHash": "3a52d8425e22a526a383485f393fc95ca03daabb1ac3b39d125c7e0d1ab1a745",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md": {
-      "sourceHash": "ca80b6853e3a7b1e1124fd8fb6b6b6e6a666b3ea3a7e7a48cac78915bf0a36bc",
+      "sourceHash": "6fc356a8156d6bb709f3b9f082682022ae830921ff6e55eed0a9669c64b1828c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md": {
-      "sourceHash": "49f00b2f6e0472e529bd737ef04451a61ec836312a26997dc0a21b616c92291e",
+      "sourceHash": "7ee6b15900453d6a76b134f65dec3c20d02bec1b9c7d481a8d14ec0b35802a43",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md": {
-      "sourceHash": "020d900bbddeafc0eff8b0d9f763090467628eb905100e620b87fc3966a612d1",
+      "sourceHash": "fa9755fcc1d2bdc8f04f6c6e9ea8b945dbde27490379984040f9e0b66cf7c223",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md": {
-      "sourceHash": "2730809b3059d4df7b3232204c3ea8b5f38bd981ea604428d9ebd9d3404ceec8",
+      "sourceHash": "2d66012f742611ea04603d4628529878111d7d06f95101b41acfcfea15b05f82",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md": {
-      "sourceHash": "436c0e93bbba36a9178c6d96b1b23088a262e0e29fa8a27750cae531dfa527d3",
+      "sourceHash": "b6dbf780320d8ed06ae05fd4bd5c3cc8d3ec657b0c0f3a72587a460f6f933753",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md": {
-      "sourceHash": "752a9264baaf4fa0b23dbeca882e8ff9d457e082ca53afa06327d7415a010a98",
+      "sourceHash": "d62a5b73f63749929501cca9561edb56f5b9c610a2d5f1b73930b42a28d6251b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md": {
-      "sourceHash": "dd82e5e946efa5cf32c0fd98d2f5b46343a5ce02b5231941dc1698c1441a536a",
+      "sourceHash": "27222eb7ce236d3a893ff90091b3c182148a9824874c3df1214c01e80c0e7b6f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "translatedAt": "2026-12-15T10:36:46.272Z"
+      "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
       "sourceHash": "744c11f662ef65c51d6bf7f3768f85a6b9a51cf2bad741b7118ef2126eeac44a",
