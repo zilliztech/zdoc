@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-aws-marketplace
 sidebar_label: "AWS Marketplace（パブリックオファー）"
-sidebar_position: 2
+sidebar_position: 53
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace/source.md"
 
 ---
@@ -34,7 +34,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - AWS Marketplace アカウントを持っていること。
 
-- AWS Buyer ID のデフォルトの支払い方法を Invoicing Plan に設定していること。[デフォルトの支払い方法の変更方法](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payment-method.html) を参照してください。
+- AWS Buyer ID のデフォルトの支払い方法を Invoicing Plan に設定していること。[デフォルトの支払い方法を変更する方法](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payment-method.html) を参照してください。
 
 - AWS アカウントが組織に属している場合は、請求管理者から購入を承認されていること。
 
@@ -88,13 +88,13 @@ import Procedures from '@site/src/components/Procedures';
 
 ## サブスクリプションまたは支払い方法を更新する\{#update-subscription-or-payment-method}
 
-Marketplace からサブスクリプションを正常に完了した後は、いつでも都合の良いタイミングでサブスクリプションを更新できます。
+Marketplace から正常にサブスクライブした後は、いつでも都合の良いタイミングでサブスクリプションを更新できます。
 
 具体的には、次のいずれかを実行できます。
 
-- サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更する
+- サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更できます。
 
-- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替える。
+- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替えることができます。
 
 詳細は、[支払い方法の更新](./update-payment-method) を参照してください。
 
@@ -138,7 +138,7 @@ Marketplace からサブスクリプションを正常に完了した後は、�
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合は、必要な権限がありません。サポートが必要な場合は、組織のオーナーに問い合わせてください。
+    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合は、必要な権限がありません。サポートが必要な場合は、組織のオーナーにお問い合わせください。
 
 - **すべての組織がすでに Marketplace サブスクリプションに正常にリンクされている**
 
@@ -146,7 +146,7 @@ Marketplace からサブスクリプションを正常に完了した後は、�
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
-    この場合、以下のようにします。
+    この場合、次の操作を実行できます。
 
     - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
 
@@ -158,7 +158,7 @@ Marketplace からサブスクリプションを正常に完了した後は、�
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
-    この場合は、次のいずれかを実行できます。
+    この場合、次の操作を実行できます。
 
     - [新しい組織を作成](./organization-settings#create-an-organization) します。
 

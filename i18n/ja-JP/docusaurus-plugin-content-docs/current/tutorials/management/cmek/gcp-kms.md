@@ -44,7 +44,7 @@ Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、
 
 Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択し、該当する Google Cloud リージョンを持つプロジェクトのいずれかに移動して、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスの手順に従ってプロセスを完了します。
 
-または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントと、キーに付与する権限を取得することもできます。
+または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントと、キーに付与する推奨ロールを取得できます。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -63,10 +63,9 @@ curl --request POST \
 #     "data": {
 #         "googleCloudServiceAccount": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com",
 #         "gcpProjectId": "zilliz-cmek-xxxxxx",
-#         "permission": [
-#             "cloudkms.cryptoKeyVersions.useToEncrypt",
-#             "cloudkms.cryptoKeyVersions.useToDecrypt",
-#             "cloudkms.cryptoKeys.get"
+#         "recommendedRoles": [
+#             "roles/cloudkms.cryptoKeyEncrypterDecrypter",
+#             "roles/cloudkms.cryptoKeyViewer"
 #         ]
 #     }
 # }
@@ -260,7 +259,7 @@ KMS キーを追加したら、次のようにして暗号化されたクラス�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
-1. 概要を確認してから、**Create Cluster** をクリックします。
+1. 概要を確認し、**Create Cluster** をクリックします。
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 

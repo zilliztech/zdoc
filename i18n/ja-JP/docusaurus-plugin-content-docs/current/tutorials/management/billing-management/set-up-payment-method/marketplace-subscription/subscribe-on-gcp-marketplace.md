@@ -1,17 +1,17 @@
 ---
-title: "Google Cloud Marketplace のパブリックオファーをサブスクライブする | Cloud"
+title: "Google Cloud Marketplace でパブリックオファーをサブスクライブする | Cloud"
 slug: /subscribe-on-gcp-marketplace
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、サブスクリプション手順をステップごとに説明し、GCP Marketplace における Zilliz Cloud の料金条件を概説します。 | Cloud"
+description: "このガイドでは、サブスクリプションのプロセスを順を追って説明し、GCP Marketplace での Zilliz Cloud の料金条件の概要を説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-subscribe-on-gcp-marketplace
 sidebar_label: "Google Cloud Marketplace（パブリックオファー）"
-sidebar_position: 4
+sidebar_position: 95
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace/source.md"
 
 ---
@@ -19,13 +19,13 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 import Admonition from '@theme/Admonition';
 import Procedures from '@site/src/components/Procedures';
 
-# Google Cloud Marketplace のパブリックオファーをサブスクライブする
+# Google Cloud Marketplace でパブリックオファーをサブスクライブする
 
-このガイドでは、サブスクリプション手順をステップごとに説明し、GCP Marketplace における Zilliz Cloud の料金条件を概説します。
+このガイドでは、サブスクリプションのプロセスを順を追って説明し、GCP Marketplace での Zilliz Cloud の料金条件の概要を説明します。
 
 <Admonition type="info" title="Note">
 
-サブスクリプションを完了すると、Google Cloud Marketplace 経由で Google Cloud クラスターの使用量を支払うことができます。他のクラウドプロバイダーにクラスターをデプロイしている場合も、Google Cloud Marketplace を使用して支払うことができます。
+サブスクライブすると、Google Cloud Marketplace 経由で Google Cloud クラスターの使用量を支払うことができます。他のクラウドプロバイダーにクラスターをデプロイしている場合も、Google Cloud Marketplace を使用して支払うことができます。
 
 </Admonition>
 
@@ -33,17 +33,17 @@ import Procedures from '@site/src/components/Procedures';
 
 - [GCP アカウント](https://cloud.google.com/apigee/docs/hybrid/v1.1/precog-gcpaccount)を持っていること。
 
-- サブスクリプションに使用する GCP プロジェクトに請求アカウントを設定していること。
+- サブスクリプションに使用する GCP プロジェクトの請求先アカウントを設定していること。
 
-- GCP Marketplace アカウントが組織の一部である場合は、請求管理者から購入を行う権限を付与されていること。
+- GCP Marketplace アカウントが組織に属している場合は、請求管理者から購入権限を付与されていること。
 
 ## GCP Marketplace でサブスクライブする\{#subscribe-on-gcp-marketplace}
 
-[GCP](https://console.cloud.google.com/marketplace)[ Marketplace](https://console.cloud.google.com/marketplace) にアクセスし、次のように Zilliz Cloud のサブスクリプションを開始します:
+[GCP](https://console.cloud.google.com/marketplace)[ Marketplace](https://console.cloud.google.com/marketplace) にアクセスし、次の手順で Zilliz Cloud のサブスクリプションを開始します：
 
 <Procedures>
 
-1. 検索ボックスで **Zilliz Cloud** を検索するか、[GCP Marketplace に移動](https://console.cloud.google.com/marketplace/product/zilliz-public/zilliz-cloud?project=zilliz-public&pli=1) して Zilliz Cloud のポータルページを表示します。
+1. 検索ボックスで **Zilliz Cloud** を検索するか、[GCP Marketplace に移動](https://console.cloud.google.com/marketplace/product/zilliz-public/zilliz-cloud?project=zilliz-public&pli=1)して Zilliz Cloud のポータルページを表示します。
 
     ![search_for_zilliz_on_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/searchforzillizongcp.png "search_for_zilliz_on_gcp")
 
@@ -51,13 +51,13 @@ import Procedures from '@site/src/components/Procedures';
 
     サービスと料金を確認してください。
 
-1. サブスクリプション対象のプロジェクトを選択し、**Subscribe** をクリックします。
+1. サブスクリプションに使用するプロジェクトを選択し、**Subscribe** をクリックします。
 
     ![click_subscribe_on_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/clicksubscribeongcp.png "click_subscribe_on_gcp")
 
-1. **New Zilliz Cloud subscription** ページで、次の手順を完了します:
+1. **New Zilliz Cloud subscription** ページで、次の手順を実行します：
 
-    1. **Purchase details** セクションのドロップダウンから請求アカウントを選択します。
+    1. **Purchase details** セクションのドロップダウンから請求先アカウントを選択します。
 
     1. **Terms** を確認して同意します。
 
@@ -77,7 +77,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 新しいタブで、次の手順に従ってサブスクリプションを完了します。
 
-    1. すでに Zilliz Cloud アカウントをお持ちの場合は、ログインするだけです。お持ちでない場合は、サインアップオプションを選択して手順に従います。
+    1. Zilliz Cloud アカウントをすでにお持ちの場合は、そのままログインします。お持ちでない場合は、サインアップオプションを選択し、そのプロセスに従います。
 
     1. サブスクリプションを既存の Zilliz Cloud 組織にリンクします。
 
@@ -93,21 +93,21 @@ import Procedures from '@site/src/components/Procedures';
 
 ## サブスクリプションまたは支払い方法を更新する\{#update-subscription-or-payment-method}
 
-Marketplace でのサブスクリプションが完了した後は、いつでもご都合のよいタイミングでサブスクリプションを更新できます。
+Marketplace で正常にサブスクライブした後は、必要に応じていつでもサブスクリプションを更新できます。
 
-具体的には、次のいずれかを実行できます:
+具体的には、次のいずれかを実行できます：
 
-- サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更できます。
+- サブスクリプションに使用している Marketplace アカウントを別のアカウントに変更する
 
-- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替えることができます。
+- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替える。
 
-詳細は、[支払い方法の更新](./update-payment-method) を参照してください。
+詳細は、[支払い方法を更新する](./update-payment-method) を参照してください。
 
 ## GCP Marketplace のサブスクリプションをキャンセルする\{#cancel-gcp-marketplace-subscription}
 
 <Admonition type="info" title="Note">
 
-サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合は、組織は直ちに凍結されます。
+サブスクリプションをキャンセルすると、組織は高度な Zilliz Cloud 機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合は、組織は直ちに凍結されます。
 
 </Admonition>
 
@@ -115,7 +115,7 @@ Marketplace でのサブスクリプションが完了した後は、いつで�
 
 1. [Google Cloud Orders](https://console.cloud.google.com/marketplace/orders) ページに移動します。
 
-1. キャンセルするプランの製品を選択します。
+1. キャンセルするプランのあるプロダクトを選択します。
 
 1. **Actions available to manage your orders** をクリックします。
 
@@ -127,38 +127,38 @@ Marketplace でのサブスクリプションが完了した後は、いつで�
 
 ## トラブルシューティング\{#troubleshooting}
 
-**Zilliz Cloud に Marketplace サブスクリプションをリンクする際に、利用可能な組織がない場合はどうすればよいですか？**
+**Zilliz Cloud に Marketplace サブスクリプションをリンクするときに、利用可能な組織がない場合はどうすればよいですか？**
 
 考えられる理由はいくつかあります。
 
-- **権限の不足**
+- **権限が不足している場合**
 
-    十分な権限がない場合に発生します。利用できない組織の横に **「Insufficient Permissions」** タグが表示されます。
+    権限が不足している場合に発生することがあります。使用できない組織の横に **"Insufficient Permissions"** タグが表示されます。
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    Marketplace サブスクリプションに組織をリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合、必要な権限がありません。支援については、組織のオーナーに問い合わせてください。
+    Marketplace サブスクリプションを組織にリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、**Organization Member** のみの場合は、必要な権限がありません。組織のオーナーに連絡して支援を求めてください。
 
-- **すべての組織がすでに Marketplace サブスクリプションに正常にリンクされている**
+- **すべての組織に Marketplace サブスクリプションがすでにリンクされている場合**
 
-    すべての組織がすでに Marketplace サブスクリプションにリンクされている場合に発生します。利用できない組織の横に **「Marketplace Linked」** タグが表示されます。
+    すべての組織に Marketplace サブスクリプションがすでにリンクされている場合に発生することがあります。使用できない組織の横に **"Marketplace Linked"** タグが表示されます。
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
-    この場合、
+    この場合、次のように対応します。
 
     - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
 
-    - 異なる Marketplace サブスクリプション用に複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization) できます。
+    - 異なる Marketplace サブスクリプションのために複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization) できます。
 
-- **リストに組織がない**
+- **一覧に組織がない場合**
 
-    - アカウントが閉鎖されている場合、またはすべての組織から退出している場合に発生します。UI は次のようになります。
+    - アカウントが閉鎖されている場合、またはすべての組織から退出している場合に発生することがあります。UI は次のようになります。
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
-    この場合、次のことができます:
+    この場合、次の操作を実行できます：
 
-    - [新しい組織を作成](./organization-settings#create-an-organization) できます。
+    - [新しい組織を作成](./organization-settings#create-an-organization) します。
 
-    - 他のユーザーに、そのユーザーの組織へ [招待](./manage-platform-users#invite-organization-members) してもらい、Organization Owner のロールを付与してもらうよう依頼できます。
+    - 他のユーザーに、そのユーザーの組織へ[招待](./manage-platform-users#invite-organization-members)してもらい、**Organization Owner** ロールを付与するよう依頼します。

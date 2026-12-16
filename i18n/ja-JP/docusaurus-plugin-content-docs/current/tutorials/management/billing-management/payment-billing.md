@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-payment-billing
 sidebar_label: "支払いと請求の概要"
-sidebar_position: 2
+sidebar_position: 47
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/payment-billing/source.md"
 
 ---
@@ -124,7 +124,7 @@ Marketplace サブスクリプションは支払い方法にすぎません。�
 
 ## Marketplace サブスクリプション\{#marketplace-subscription}
 
-Zilliz Cloud は、次の Marketplace を通じてサブスクライブできます。
+次の Marketplace を通じて Zilliz Cloud にサブスクライブできます。
 
 - [AWS Marketplace](./subscribe-on-aws-marketplace)
 
@@ -132,10 +132,10 @@ Zilliz Cloud は、次の Marketplace を通じてサブスクライブできま
 
 - [Microsoft Marketplace](./subscribe-on-azure-marketplace)
 
-Marketplace サブスクリプションを使用すると、組織はクラウド Marketplace の請求アカウントを通じて Zilliz Cloud の料金を受け取ることができます。これは、財務チームまたは調達チームが、既存のクラウド請求書に Zilliz Cloud の利用状況を表示させたい場合に便利です。
+Marketplace サブスクリプションを利用すると、組織はクラウドマーケットプレイスの請求アカウントを通じて Zilliz Cloud の利用料金の請求を受けられます。これは、財務チームまたは調達チームが、既存のクラウド請求書に Zilliz Cloud の利用状況を表示させたい場合に便利です。
 
 
-Marketplace の料金は、クラウドプロバイダー、リージョン、クラスタータイプ、およびクラスタープランによって異なる場合があります。詳細な料金については、[Zilliz Cloud Pricing](https://zilliz.com/pricing) を参照してください。
+Marketplace の料金は、クラウドプロバイダー、リージョン、クラスタータイプ、およびクラスタープランによって異なる場合があります。詳細な料金については、[Zilliz Cloud の料金](https://zilliz.com/pricing) を参照してください。
 
 
 
