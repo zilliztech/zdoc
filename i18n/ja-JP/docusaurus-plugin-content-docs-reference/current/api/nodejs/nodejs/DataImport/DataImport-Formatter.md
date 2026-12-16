@@ -47,6 +47,8 @@ interface Formatter
 
     バッファリングされたカラムを `dir` 配下のファイルにシリアル化し、生成されたローカルファイルパスを返します。
 
+    Parquet のリスト値は、配列または型付き配列にできます。構造体にネストされた配列フィールドでは、`element_type` が必須であり、`Bool`、`Int8`、`Int16`、`Int32`、`Int64`、`Float`、`Double`、`VarChar` のいずれかである必要があります。非 null の配列サブフィールド値は配列である必要があり、構造体配列のエントリは非 null のオブジェクトである必要があります。null 許容の構造体サブフィールドとリスト要素は保持され、`Int64` 配列内の `null` 要素は `null` のままです。
+
 ## Example\{#example}
 
 ```javascript
