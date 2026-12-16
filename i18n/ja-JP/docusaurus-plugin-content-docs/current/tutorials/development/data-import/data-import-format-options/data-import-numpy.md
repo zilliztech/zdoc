@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "`.npy` 形式は、配列の形状と dtype 情報を含む単一の配列を保存するための NumPy 標準のバイナリ形式](https//numpy.org/devdocs/reference/generated/numpy.lib.format.html) であり、異なるマシンでも正しく再構築できることを保証します。生データを Parquet ファイルに準備するには、[BulkWriter ツールを使用することをお勧めします。次の図は、生データを一連の `.npy` ファイルにマッピングする方法を示しています。 | Cloud"
+description: "`.npy` 形式は、単一の配列を保存するための NumPy の標準バイナリ形式](https//numpy.org/devdocs/reference/generated/numpy.lib.format.html) であり、形状と dtype 情報を含み、異なるマシンでも正しく再構築できることを保証します。[BulkWriter ツールを使用して生データを Parquet ファイルとして準備することをお勧めします。次の図は、生データを一連の `.npy` ファイルにマッピングできることを示しています。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-data-import-numpy
 sidebar_label: "NumPy"
-sidebar_position: 3
+sidebar_position: 85
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-numpy/source.md"
 
 ---
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # NumPy ファイルからインポート
 
-`.npy` 形式は、形状と dtype 情報を含む単一の配列を保存するための [NumPy 標準のバイナリ形式](https://numpy.org/devdocs/reference/generated/numpy.lib.format.html) であり、異なるマシンでも正しく再構築できることを保証します。 生データを Parquet ファイルに準備するには、[BulkWriter ツール](./use-bulkwriter) の使用をお勧めします。次の図は、生データを一連の `.npy` ファイルにマッピングする方法を示しています。
+`.npy` 形式は、単一の配列を保存するための [NumPy の標準バイナリ形式](https://numpy.org/devdocs/reference/generated/numpy.lib.format.html) であり、形状と dtype 情報を含み、異なるマシンでも正しく再構築できることを保証します。生データを Parquet ファイルとして準備するには、[BulkWriter ツール](./use-bulkwriter) を使用することをお勧めします。次の図は、生データを一連の `.npy` ファイルにマッピングできることを示しています。
 
 <Admonition type="warning" title="Caution">
 
@@ -28,27 +28,27 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-![numpy_file_structure](https://zdoc-images.s3.us-west-2.amazonaws.com/numpyfilestructure.png "numpy_file_structure")
+![NumPy ファイルの構造](https://zdoc-images.s3.us-west-2.amazonaws.com/numpyfilestructure.png "numpy_file_structure")
 
 <Admonition type="info" title="Notes">
 
 - **AutoID を有効にするかどうか**
 
-    **id** フィールドはコレクションの主フィールドとして機能します。主フィールドを自動インクリメントにするには、スキーマで **AutoID** を有効にできます。この場合、ソースデータの各行から **id** フィールドを除外してください。
+    **id** フィールドは、コレクションのプライマリフィールドとして機能します。プライマリフィールドを自動インクリメントするには、スキーマで **AutoID** を有効にします。この場合、ソースデータの各行から **id** フィールドを除外してください。
 
 - **動的フィールドを有効にするかどうか**
 
-    ターゲットコレクションで動的フィールドが有効になっている場合、事前定義されたスキーマに含まれていないフィールドを格納する必要があるときは、書き込み操作中に **&#36;meta** 列を指定し、対応するキーと値のデータを提供できます。
+    対象のコレクションで動的フィールドが有効になっている場合、事前定義されたスキーマに含まれていないフィールドを保存する必要があるときは、書き込み操作中に **&#36;meta** 列を指定し、対応するキーと値のデータを指定します。
 
 - **大文字と小文字の区別**
 
-    辞書のキーとコレクションのフィールド名では、大文字と小文字が区別されます。データ内の辞書のキーが、ターゲットコレクションのフィールド名と完全に一致していることを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティの辞書には **id.** という名前のキーが必要です。**ID** または **Id** を使用するとエラーが発生します。
+    ディクショナリのキーとコレクションのフィールド名は、大文字と小文字を区別します。データ内のディクショナリキーが、対象コレクションのフィールド名と完全に一致することを確認してください。対象コレクションに **id** というフィールドがある場合、各エンティティのディクショナリには **id** というキーが必要です。**ID** または **Id** を使用するとエラーが発生します。
 
 </Admonition>
 
 ## ディレクトリ構造\{#directory-structure}
 
-データを NumPy ファイルとして準備するには、同じサブセットのすべてのファイルを 1 つのフォルダーに配置し、次に以下のツリー図に示すように、これらのフォルダーをソースフォルダー内にまとめます。
+NumPy ファイルとしてデータを準備するには、同じサブセットのすべてのファイルをフォルダーに配置し、次のツリー図に示すように、これらのフォルダーをソースフォルダー内にグループ化します。
 
 ```bash
 ├── numpy-folders
@@ -66,9 +66,9 @@ import Admonition from '@theme/Admonition';
 │           └── $meta.npy
 ```
 
-## データのインポート\{#import-data}
+## データをインポートする\{#import-data}
 
-データの準備ができたら、次のいずれかの方法で Zilliz Cloud コレクションにインポートできます。
+データの準備ができたら、次のいずれかの方法を使用して、Zilliz Cloud コレクションにインポートできます。
 
 - [NumPy ファイルフォルダーのリストからファイルをインポートする（推奨）](./data-import-numpy#import-files-from-a-list-of-numpy-file-folders-recommended)
 
@@ -76,7 +76,7 @@ import Admonition from '@theme/Admonition';
 
 <Admonition type="info" title="Notes">
 
-ファイルが比較的小さい場合は、フォルダーまたは複数パスの方法を使用してすべてを一度にインポートすることをお勧めします。このアプローチにより、インポートプロセス中に内部最適化が可能になり、その後のリソース消費を削減できます。
+ファイルのサイズが比較的小さい場合は、フォルダーまたは複数パス方式を使用して一度にすべてインポートすることをお勧めします。この方法では、インポートプロセス中に内部最適化が行われるため、後でリソース消費を抑えるのに役立ちます。
 
 </Admonition>
 
@@ -84,7 +84,7 @@ Zilliz Cloud コンソールで Milvus SDK を使用してデータをインポ�
 
 ### NumPy ファイルフォルダーのリストからファイルをインポートする（推奨）\{#import-files-from-a-list-of-numpy-file-folders-recommended}
 
-複数のパスからファイルをインポートする場合は、各 NumPy ファイルフォルダーのパスを個別のリストに含め、次に以下のコード例のように、すべてのリストを上位レベルのリストにまとめます。
+複数のパスからファイルをインポートする場合は、各 NumPy ファイルフォルダーのパスを個別のリストに含め、次のコード例のように、すべてのリストを上位レベルのリストにグループ化します。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -110,7 +110,7 @@ curl --request POST \
 
 ### NumPy ファイルフォルダーからファイルをインポートする\{#import-files-from-a-numpy-file-folder}
 
-ソースフォルダーに、インポートする NumPy ファイルフォルダーのみが含まれている場合は、次のようにリクエストにソースフォルダーを含めるだけです。
+ソースフォルダーにインポートする NumPy ファイルフォルダーのみが含まれている場合は、次のようにソースフォルダーをリクエストに含めるだけで済みます。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -140,21 +140,21 @@ curl --request POST \
 
 ## ストレージパス\{#storage-paths}
 
-Zilliz Cloud は、お使いのクラウドストレージからのデータインポートをサポートしています。以下の表に、データファイルに使用できるストレージパスを示します。
+Zilliz Cloud は、クラウドストレージからのデータインポートをサポートしています。次の表に、データファイルに使用できるストレージパスを示します。
 
-| **クラウド** | **簡単な例** |
+| **クラウド** | **クイック例** |
 | --- | --- |
 | **AWS S3** | s3://*bucket-name*/*numpy-folder*/ |
 | **Google Cloud Storage** | gs://*bucket-name*/*numpy-folder*/ |
 | **Azure Bolb** | *https:*//*myaccount*.blob.core.windows.net/*bucket-name*/*numpy-folder*/ |
 
-## 制限事項\{#limits}
+## 制限\{#limits}
 
-クラウドストレージから NumPy ファイルのデータをインポートする際には、いくつかの制限事項に従う必要があります。
+クラウドストレージから NumPy ファイルでデータをインポートする際には、次のようないくつかの制限に従う必要があります。
 
 <Admonition type="info" title="Notes">
 
-有効な NumPy ファイルのセットは、ターゲットコレクションのスキーマ内のフィールドにちなんで命名する必要があり、その中のデータは対応するフィールド定義と一致している必要があります。
+有効な NumPy ファイル群は、対象コレクションのスキーマ内のフィールド名で命名し、含まれるデータが対応するフィールド定義と一致している必要があります。
 
 </Admonition>
 
@@ -162,7 +162,7 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
 <table>
    <tr>
      <th><p><strong>インポート方法</strong></p></th>
-     <th><p><strong>クラスタープラン</strong></p></th>
+     <th><p><strong>クラスタータイプ</strong></p></th>
      <th><p><strong>インポートあたりの最大サブディレクトリ数</strong></p></th>
      <th><p><strong>サブディレクトリあたりの最大サイズ</strong></p></th>
      <th><p><strong>最大合計インポートサイズ</strong></p></th>
@@ -188,4 +188,4 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
 
 
 
-[データファイルの準備](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) を参照して自分でデータを再構築するか、[BulkWriter ツール](./use-bulkwriter) を使用してソースデータファイルを生成できます。[上の図のスキーマに基づいて準備されたサンプルデータをダウンロードするには、ここをクリックしてください](https://assets.zilliz.com/prepared_numpy_data.zip)。
+データを独自に再構築するには、[データファイルの準備](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) を参照するか、[BulkWriter ツール](./use-bulkwriter) を使用してソースデータファイルを生成できます。[上の図のスキーマに基づいて準備されたサンプルデータをダウンロードするには、ここをクリックしてください](https://assets.zilliz.com/prepared_numpy_data.zip)。

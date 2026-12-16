@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、Zilliz Cloud コレクションからデータをエクスポートする方法の例を説明します。 | Cloud"
+description: "このガイドでは、Zilliz Cloud コレクションからデータをエクスポートする方法の例を紹介します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-export-data-iterators
 sidebar_label: "イテレーターの使用"
-sidebar_position: 1
+sidebar_position: 33
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-data-iterators/source.md"
 
 ---
@@ -22,31 +22,31 @@ import TabItem from '@theme/TabItem';
 
 # イテレーターを使用したデータのエクスポート
 
-このガイドでは、Zilliz Cloud コレクションからデータをエクスポートする方法の例を説明します。
+このガイドでは、Zilliz Cloud コレクションからデータをエクスポートする方法の例を紹介します。
 
 ## 概要\{#overview}
 
-Milvus の Python SDK と Java SDK はどちらも、メモリ効率の高い方法でコレクション内のエンティティを反復処理するためのイテレーター API セットを提供します。詳細については、[Search Iterator](./with-iterators) を参照してください。
+Milvus の Python SDK と Java SDK はどちらも、メモリ効率の高い方法でコレクション内のエンティティを反復処理するためのイテレーター API セットを提供しています。詳細は、[検索イテレーター](./with-iterators) を参照してください。
 
-イテレーターを使用すると、次の利点があります。
+イテレーターを使用すると、次のような利点があります。
 
-- **シンプルさ**: 複雑な **offset** と **limit** の設定を不要にします。
+- **シンプルさ**: 複雑な **offset** および **limit** 設定が不要になります。
 
 - **効率性**: 必要なデータのみを取得することで、スケーラブルなデータ取得を実現します。
 
-- **一貫性**: ブールフィルターを使用して、データセットサイズの一貫性を確保します。
+- **一貫性**: ブールフィルターを使用して、データセットのサイズを一定に保ちます。
 
-これらの API を使用すると、Zilliz Cloud コレクションから一部またはすべてのエンティティをエクスポートできます。
+これらの API を使用して、Zilliz Cloud コレクションから一部またはすべてのエンティティをエクスポートできます。
 
 <Admonition type="info" title="Notes">
 
-この機能は、Milvus 2.3.x 以降と互換性のある Zilliz Cloud クラスターで使用できます。
+この機能は、Milvus 2.3.x 以降と互換性のある Zilliz Cloud クラスターで利用できます。
 
 </Admonition>
 
 ## 事前準備\{#preparations}
 
-次の手順では、コードを転用して Zilliz Cloud クラスターに接続し、コレクションをすばやく作成して、10,000 を超えるランダムに生成されたエンティティをコレクションに挿入します。
+以下の手順では、Zilliz Cloud クラスターに接続し、コレクションをすばやく作成し、10,000 個を超えるランダムに生成されたエンティティをコレクションに挿入するコードを再利用します。
 
 ### ステップ 1: コレクションを作成する\{#step-1-create-a-collection}
 
@@ -527,21 +527,21 @@ await client.InsertAsync(new InsertReq { CollectionName = "quick_setup", RowsDat
 </TabItem>
 </Tabs>
 
-## イテレーターを使用したデータのエクスポート\{#export-data-using-iterators}
+## イテレーターを使用してデータをエクスポートする\{#export-data-using-iterators}
 
 イテレーターを使用してデータをエクスポートするには、次の手順を実行します。
 
-1. 検索パラメーターと出力フィールドを定義するために、検索イテレーターを初期化します。`batch_size` パラメーターを設定すると、反復処理ごとにエクスポートするエンティティの数を制限できます。
+1. 検索イテレーターを初期化して、検索パラメーターと出力フィールドを定義します。`batch_size` パラメーターを設定することで、1 回のイテレーションでエクスポートするエンティティ数を制限できます。
 
 1. ループ内で `next()` メソッドを使用して、検索結果をページングします。
 
     - メソッドが空の配列を返した場合、ループは終了します。
 
-    - それ以外の場合は、返されたデータを任意の方法で保存します。たとえば、返されたデータをファイルに追加したり、データベースに保存したり、他のコンシューマープログラムに渡したりできます。
+    - それ以外の場合は、戻り値を任意の方法で保存します。たとえば、戻り値をファイルに追加したり、データベースに保存したり、他のコンシューマープログラムに渡したりできます。
 
 1. すべてのデータを取得したら、`close()` メソッドを呼び出してイテレーターを閉じます。
 
-以下のコードスニペットでは、**QueryIterator** API を使用して、エクスポートしたデータをファイルに追加する方法を示します。
+以下のコードスニペットは、**QueryIterator** API を使用して、エクスポートしたデータをファイルに追加する方法を示しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

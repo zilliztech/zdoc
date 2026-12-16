@@ -1,17 +1,17 @@
 ---
-title: "データインポートハンズオン | Cloud"
+title: "データインポート実践 | Cloud"
 slug: /data-import-zero-to-hero
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "これは、データの準備とコレクションの設定から実際のデータインポート処理まで、Zilliz Cloud でのデータインポートをすぐに開始できるようにする速習コースです。このチュートリアルでは、次の内容を学びます | Cloud"
+description: "これは、データの準備とコレクションの設定から実際のデータインポート処理まで、Zilliz Cloud でのデータインポートをすばやく開始できるようにする速習コースです。このチュートリアルでは、次のことを学びます | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-data-import-zero-to-hero
-sidebar_label: "ゼロから実践まで"
-sidebar_position: 5
+sidebar_label: "ゼロからヒーロー"
+sidebar_position: 116
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-zero-to-hero/source.md"
 
 ---
@@ -20,35 +20,35 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# データインポートハンズオン
+# データインポート実践
 
-これは、データの準備とコレクションの設定から実際のデータインポート処理まで、Zilliz Cloud でのデータインポートをすぐに開始できるようにする速習コースです。このチュートリアルでは、次の内容を学びます：
+これは、データの準備とコレクションの設定から実際のデータインポート処理まで、Zilliz Cloud でのデータインポートをすばやく開始できるようにする速習コースです。このチュートリアルでは、次のことを学びます:
 
 - スキーマを定義し、ターゲットコレクションを設定する方法
 
 - **BulkWriter** を使用してソースデータを準備し、リモートストレージバケットに書き込む方法
 
-- bulk-import API を呼び出してデータをインポートする方法
+- 一括インポート API を呼び出してデータをインポートする方法
 
 <Admonition type="info" title="Notes">
 
-Zilliz Cloud では、クラスターをホストしているクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできるようになりました。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
+Zilliz Cloud では現在、クラスターをホストするクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできます。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
 
-低レイテンシで安定したエクスペリエンスを実現するには、ターゲットクラスターと同じプロバイダーかつ同じリージョンのバケットまたは BLOB コンテナを使用することをお勧めします。
+低レイテンシーで安定したエクスペリエンスを確保するには、ターゲットクラスターと同じプロバイダーかつ同じリージョンのバケットまたは Blob コンテナーを使用することをおすすめします。
 
 </Admonition>
 
 ## 事前準備\{#before-you-start}
 
-スムーズに進めるため、以下の設定を完了してください。
+スムーズに進めるため、次の設定が完了していることを確認してください:
 
-### Zilliz Cloud クラスターの設定\{#set-up-your-zilliz-cloud-cluster}
+### Zilliz Cloud クラスターを設定する\{#set-up-your-zilliz-cloud-cluster}
 
-- クラスターをまだ作成していない場合は、[クラスターを作成](./create-cluster) してください。
+- まだ作成していない場合は、[クラスターを作成](./create-cluster) してください。
 
-- **クラスター Endpoint**、**API Key**、**クラスター ID** を確認します。
+- **クラスター Endpoint**、**API Key**、**クラスター ID** の値を確認します。
 
-### 依存関係のインストール\{#install-dependencies}
+### 依存関係をインストールする\{#install-dependencies}
 
 現在、データインポート関連の API は Python または Java で使用できます。
 
@@ -66,7 +66,7 @@ python3 -m pip install --upgrade pymilvus minio
 
 <TabItem value='java'>
 
-- Apache Maven の場合は、**pom.xml** の依存関係に以下を追加してください：
+- Apache Maven を使用する場合は、**pom.xml** の dependencies に次を追加します:
 
 ```java
 <dependency>
@@ -81,7 +81,7 @@ python3 -m pip install --upgrade pymilvus minio
 </dependency>
 ```
 
-- Gradle/Grails, の場合は、次を実行してください：
+- Gradle/Grails, を使用する場合は、次を実行します:
 
 ```shell
 compile 'io.milvus:milvus-sdk-java:3.0.10'
@@ -92,22 +92,22 @@ compile 'io.milvus:milvus-sdk-java-bulkwriter:3.0.10'
 
 </Tabs>
 
-### リモートストレージバケットの設定\{#configure-your-remote-storage-bucket}
+### リモートストレージバケットを構成する\{#configure-your-remote-storage-bucket}
 
 
-- AWS S3、Google GCS、または Azure Blob を使用してリモートバケットを設定してください。
+- AWS S3、Google GCS、または Azure Blob を使用してリモートバケットを設定します。
 
 
 
-- 次の詳細を記録してください。
+- 次の値を控えます。
 
-    - S3 互換ブロックストレージサービスの場合は、**Access Key**、**Secret Key**、**Bucket Name** を記録してください。
+    - S3 互換ブロックストレージサービス用の **Access Key**、**Secret Key**、**Bucket Name**。
 
-    - Microsoft Azure BLOB ストレージサービスの場合は、**AccountName**、**AccountKey**、**ContainerName** を記録してください。
+    - Microsoft Azure Blob ストレージサービス用の **AccountName**、**AccountKey**、**ContainerName**。
 
-    これらの詳細は、バケットがホストされているクラウドプロバイダーのコンソールで確認できます。
+    これらの詳細は、バケットをホストしているクラウドプロバイダーのコンソールで確認できます。
 
-サンプルコードを活用しやすくするため、設定の詳細を変数に格納することをお勧めします：
+サンプルコードを活用しやすくするため、設定の詳細を変数に格納することをおすすめします:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -176,11 +176,11 @@ string SECRET_KEY = "";
 </TabItem>
 </Tabs>
 
-## ターゲットコレクションスキーマの設定\{#set-up-target-collection-schema}
+## ターゲットコレクションのスキーマを設定する\{#set-up-target-collection-schema}
 
-上記の出力に基づいて、ターゲットコレクションのスキーマを作成できます。
+上記の出力に基づいて、ターゲットコレクションのスキーマを決定できます。
 
-次のデモでは、事前定義されたスキーマに最初の 4 つのフィールドを含め、残りの 4 つを動的フィールドとして使用します。
+次のデモでは、定義済みスキーマの最初の 4 つのフィールドを含め、残りの 4 つを動的フィールドとして使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 
@@ -218,9 +218,9 @@ schema.verify()
 print(schema)
 ```
 
-上記のコードのパラメーターは次のとおりです。
+上記のコードのパラメーターは次のとおりです:
 
-- fields：
+- フィールド:
 
     - `id` はプライマリフィールドです。
 
@@ -236,11 +236,11 @@ print(schema)
 
 - `auto_id=False`
 
-    これがデフォルト値です。**True** に設定すると、**BulkWriter** が生成ファイルにプライマリフィールドを含めなくなります。
+    これはデフォルト値です。**True** に設定すると、**BulkWriter** が生成ファイルにプライマリフィールドを含めなくなります。
 
 - `enable_dynamic_field=True`
 
-    デフォルト値は **False** です。**True** に設定すると、**BulkWriter** は生成ファイルに未定義のフィールドとその値をキーと値のペアとして含め、**&#36;meta** という名前の予約済み JSON フィールドに配置できます。
+    値のデフォルトは **False** です。**True** に設定すると、**BulkWriter** は生成ファイル内の未定義フィールドとその値をキーと値のペアとして含め、**&#36;meta** という名前の予約済み JSON フィールドに格納できます。
 
 </TabItem>
 
@@ -378,13 +378,13 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 - `float_vector`、`binary_vector`、`float16_vector`、`sparse_vector` フィールドはベクトルフィールドです。
 
-- スキーマでは `withEnableDynamicField` が `true` に設定されています。これは、インポートするデータにスキーマで定義されていないフィールドを含められることを示します。
+- スキーマでは `withEnableDynamicField` が `true` に設定されています。これは、インポートするデータにスキーマで定義されていないフィールドを含めることができることを示します。
 
 </TabItem>
 
 </Tabs>
 
-スキーマを設定したら、次のようにターゲットコレクションを作成できます：
+スキーマを設定したら、次のようにターゲットコレクションを作成できます:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -496,13 +496,13 @@ client.createCollection(request);
 </TabItem>
 </Tabs>
 
-## ソースデータの準備\{#prepare-source-data}
+## ソースデータを準備する\{#prepare-source-data}
 
 **BulkWriter** は、データセットを JSON、Parquet、または NumPy ファイルに書き換えることができます。**RemoteBulkWriter** を作成し、このライターを使用してデータをこれらの形式に書き換えます。
 
-### RemoteBulkWriter の作成\{#create-remotebulkwriter}
+### RemoteBulkWriter を作成する\{#create-remotebulkwriter}
 
-スキーマの準備ができたら、そのスキーマを使用して **RemoteBulkWriter** を作成できます。**RemoteBulkWriter** は、リモートバケットへのアクセス権限を要求します。リモートバケットにアクセスするための接続パラメーターを **ConnectParam** オブジェクトに設定し、**RemoteBulkWriter** で参照する必要があります。
+スキーマの準備ができたら、そのスキーマを使用して **RemoteBulkWriter** を作成できます。**RemoteBulkWriter** は、リモートバケットへのアクセス権限を要求します。リモートバケットにアクセスするための接続パラメーターを **ConnectParam** オブジェクトに設定し、それを **RemoteBulkWriter** で参照する必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -599,19 +599,19 @@ storageConnectParam = AzureConnectParam.newBuilder()
 
 **endpoint** パラメーターは、クラウドプロバイダーのストレージサービス URI を指します。
 
-S3 互換ストレージサービスの場合、使用できる URI は次のとおりです：
+S3 互換ストレージサービスの場合、使用可能な URI は次のとおりです:
 
-- `s3.amazonaws.com`(AWS S3)
+- `s3.amazonaws.com`（AWS S3）
 
 - `storage.googleapis.com` (GCS)
 
-Azure BLOB ストレージコンテナの場合は、次のような[有効な接続文字列](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage#view-account-access-keys)を使用してください：
+Azure Blob ストレージコンテナーの場合は、次のような[有効な接続文字列](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage#view-account-access-keys)を使用します:
 
 `DefaultEndpointsProtocol=https;AccountName=<accountName>;AccountKey=<accountKey>;EndpointSuffix=core.windows.net`
 
 </Admonition>
 
-次に、次のように **RemoteBulkWriter** で接続パラメーターを参照できます：
+次に、次のように **RemoteBulkWriter** で接続パラメーターを参照できます:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 
@@ -634,17 +634,17 @@ writer = RemoteBulkWriter(
 # - BulkFileType.PARQUET
 ```
 
-上記のライターは、JSON 形式のファイルを生成し、指定されたバケットのルートフォルダにアップロードします。
+上記のライターは JSON 形式のファイルを生成し、指定したバケットのルートフォルダーにアップロードします。
 
 - `remote_path="/"`
 
-    生成されたファイルのリモートバケット内の出力パスを決定します。
+    これは、リモートバケット内の生成ファイルの出力パスを決定します。
 
-    `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスを設定します。
+    `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダーに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスに設定します。
 
 - `file_type=BulkFileType.PARQUET`
 
-    生成されるファイルの種類を指定します。使用できる値は次のとおりです：
+    これは、生成されるファイルの種類を決定します。使用可能な値は次のとおりです:
 
     - **BulkFileType.JSON**
 
@@ -658,7 +658,7 @@ writer = RemoteBulkWriter(
 
 - `segment_size=1024*1024*1024`
 
-    **BulkWriter** が生成されたファイルをセグメント化するかどうかを指定します。値はデフォルトで 1024 MB（1024 &ast; 1024 &ast; 1024）です。データセットに大量のレコードが含まれている場合は、**segment_size** を適切な値に設定してデータをセグメント化することをお勧めします。
+    これは、**BulkWriter** が生成ファイルをセグメント化するかどうかを決定します。値のデフォルトは 1024 MB（1024 &ast; 1024 &ast; 1024）です。データセットに大量のレコードが含まれている場合、**segment_size** を適切な値に設定してデータをセグメント化することをおすすめします。
 
 </TabItem>
 
@@ -682,17 +682,17 @@ RemoteBulkWriter writer = new RemoteBulkWriter(remoteBulkWriterParam);
 // - BulkFileType.CSV
 ```
 
-上記のライターは、Parquet 形式のファイルを生成し、指定されたバケットのルートフォルダにアップロードします。
+上記のライターは Parquet 形式のファイルを生成し、指定したバケットのルートフォルダーにアップロードします。
 
 - `withRemotePath("/")`
 
-    生成されたファイルのリモートバケット内の出力パスを決定します。
+    これは、リモートバケット内の生成ファイルの出力パスを決定します。
 
-    `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスを設定します。
+    `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダーに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスに設定します。
 
 - `withFileType(BulkFileType.PARQUET)`
 
-    生成されるファイルの種類を指定します。使用できる値は次のとおりです：
+    これは、生成されるファイルの種類を決定します。使用可能な値は次のとおりです:
 
     - **BulkFileType.PARQUET**
 
@@ -702,17 +702,17 @@ RemoteBulkWriter writer = new RemoteBulkWriter(remoteBulkWriterParam);
 
 - `withChunkSize(1024*1024*1024)`
 
-    **BulkWriter** が生成されたファイルをセグメント化するかどうかを指定します。値はデフォルトで 1024 MB（1024 &ast; 1024 &ast; 1024）です。データセットに大量のレコードが含まれている場合は、**withChunkSize** を適切な値に設定してデータをセグメント化することをお勧めします。
+    これは、**BulkWriter** が生成ファイルをセグメント化するかどうかを決定します。値のデフォルトは 1024 MB（1024 &ast; 1024 &ast; 1024）です。データセットに大量のレコードが含まれている場合、**withChunkSize** を適切な値に設定してデータをセグメント化することをおすすめします。
 
 </TabItem>
 
 </Tabs>
 
-### ライターの使用\{#use-the-writer}
+### ライターを使用する\{#use-the-writer}
 
-ライターには 2 つのメソッドがあります。1 つはソースデータセットから行を追加するためのもので、もう 1 つはデータをリモートファイルにコミットするためのものです。
+ライターには2つのメソッドがあります。1つはソースデータセットから行を追加するためのもので、もう1つはデータをリモートファイルにコミットするためのものです。
 
-次のように、ソースデータセットから行を追加できます：
+ソースデータセットから行を追加するには、次のようにします:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -886,9 +886,9 @@ for (int i = 0; i < 2000; ++i) {
 </TabItem>
 </Tabs>
 
-ライターの **append_row()** メソッドは、行ディクショナリを受け入れます。
+ライターの **append_row()** メソッドは、行ディクショナリを受け取ります。
 
-行ディクショナリには、スキーマで定義されたすべてのフィールドをキーとして含める必要があります。動的フィールドが許可されている場合は、未定義のフィールドを含めることもできます。詳細は、[Use BulkWriter](./use-bulkwriter#dynamic-schema-support) を参照してください。
+行ディクショナリには、スキーマで定義されたすべてのフィールドをキーとして含める必要があります。動的フィールドが許可されている場合は、未定義フィールドも含めることができます。詳細は、[BulkWriter の使用](./use-bulkwriter#dynamic-schema-support) を参照してください。
 
 **BulkWriter** は、**commit()** メソッドを呼び出した後にのみファイルを生成します。
 
@@ -910,7 +910,7 @@ writer.commit(false);
 </TabItem>
 </Tabs>
 
-ここまでで、**BulkWriter** は指定されたリモートバケットにソースデータを準備しました。
+これで、**BulkWriter** は指定したリモートバケットにソースデータを準備しました。
 
 生成されたファイルを確認するには、ライターの **data_path** プロパティを出力して実際の出力パスを取得できます。
 
@@ -939,19 +939,19 @@ System.out.println(batchFiles);
 
 <Admonition type="info" title="Notes">
 
-**BulkWriter** は UUID を生成し、指定された出力ディレクトリにその UUID を使用したサブフォルダを作成して、生成されたすべてのファイルをそのサブフォルダに配置します。
+**BulkWriter** は UUID を生成し、提供された出力ディレクトリにその UUID を使用したサブフォルダーを作成して、生成されたすべてのファイルをそのサブフォルダーに配置します。
 
 </Admonition>
 
-詳細は、[Use BulkWriter](./use-bulkwriter#verify-the-result) を参照してください。
+詳細は、[BulkWriter の使用](./use-bulkwriter#verify-the-result) を参照してください。
 
-## 準備済みデータのインポート\{#import-prepared-data}
+## 準備したデータをインポートする\{#import-prepared-data}
 
 この手順の前に、準備したデータが目的のバケットにすでにアップロードされていることを確認してください。
 
-### インポートの開始\{#start-importing}
+### インポートを開始する\{#start-importing}
 
-準備したソースデータをインポートするには、次のように **bulk_import()** 関数を呼び出す必要があります：
+準備したソースデータをインポートするには、次のように **bulk_import()** 関数を呼び出す必要があります:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1013,15 +1013,15 @@ System.out.println(jobId);
 
 <Admonition type="info" title="Notes">
 
-**object_url** は、リモートバケット内のファイルまたはフォルダへの有効な URL である必要があります。提供されているコードでは、**format()** メソッドを使用してバケット名とライターから返されたデータパスを結合し、有効なオブジェクト URL を作成しています。
+**object_url** は、リモートバケット内のファイルまたはフォルダーへの有効な URL である必要があります。提供されているコードでは、**format()** メソッドを使用してバケット名とライターから返されたデータパスを組み合わせ、有効なオブジェクト URL を作成しています。
 
-データとターゲットコレクションが AWS でホストされている場合、オブジェクト URL は **s3://remote-bucket/file-path**. のようになります。ライターから返されたデータパスに付加する URI については、[Storage Options](./data-import-storage-options) を参照してください。
+データとターゲットコレクションが AWS でホストされている場合、オブジェクト URL は **s3://remote-bucket/file-path**. のようになります。ライターから返されたデータパスの前に付加する適切な URI については、[Storage Options](./data-import-storage-options) を参照してください。
 
 </Admonition>
 
-### タスクの進捗確認\{#check-task-progress}
+### タスクの進行状況を確認する\{#check-task-progress}
 
-次のコードは、5 秒ごとに一括インポートの進行状況を確認し、その進行状況をパーセンテージで出力します。
+次のコードは 5 秒ごとに一括インポートの進行状況を確認し、進行状況をパーセンテージで出力します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1099,11 +1099,11 @@ while (true) {
 
 <Admonition type="info" title="Notes">
 
-**get_import_progress()** の **url** を、ターゲットコレクションのクラウドリージョンに対応するものに置き換えてください。
+**get_import_progress()** 内の **url** を、ターゲットコレクションのクラウドリージョンに対応するものに置き換えてください。
 
 </Admonition>
 
-次のように、すべての bulk-import ジョブを一覧表示できます：
+一括インポートジョブは次のように一覧表示できます:
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1157,14 +1157,14 @@ System.out.println(listImportJobsResult);
 
 ## まとめ\{#recaps}
 
-このコースでは、データインポートのプロセス全体を説明しました。以下に要点をまとめます：
+このコースでは、データインポートのプロセス全体を扱いました。ここで、振り返りのポイントをいくつか示します:
 
-- データを確認して、ターゲットコレクションのスキーマを作成します。
+- データを調査して、ターゲットコレクションのスキーマを決定します。
 
-- **BulkWriter** を使用する場合は、次の点に注意してください：
+- **BulkWriter** を使用する場合は、次の点に注意してください:
 
-    - 追加する各行のキーとして、スキーマで定義されたすべてのフィールドを含めます。動的フィールドが許可されている場合は、該当する未定義のフィールドも含めます。
+    - 追加する各行に、スキーマで定義されたすべてのフィールドをキーとして含めます。動的フィールドが許可されている場合は、該当する未定義フィールドも含めます。
 
-    - すべての行を追加した後、**commit()** を呼び出すことを忘れないでください。
+    - すべての行を追加した後に **commit()** を呼び出すことを忘れないでください。
 
-- **bulk_import()** を使用する場合は、準備したデータをホストしているクラウドプロバイダーのエンドポイントと、ライターから返されたデータパスを連結してオブジェクト URL を構築します。
+- **bulk_import()** を使用する場合は、準備したデータをホストするクラウドプロバイダーのエンドポイントと、ライターから返されたデータパスを連結してオブジェクト URL を構築します。

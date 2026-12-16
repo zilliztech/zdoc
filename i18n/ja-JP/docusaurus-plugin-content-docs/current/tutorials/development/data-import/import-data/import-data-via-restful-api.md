@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-import-data-via-restful-api
 sidebar_label: "RESTful API"
-sidebar_position: 2
+sidebar_position: 65
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-restful-api/source.md"
 
 ---
@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # データのインポート（RESTful API）
 
-このページでは、Zilliz Cloud RESTful API を使用して準備済みのデータをインポートする方法を紹介します。
+このページでは、Zilliz Cloud RESTful API を使用して、準備済みのデータをインポートする方法を紹介します。
 
 ## 事前準備\{#before-you-start}
 
@@ -32,26 +32,26 @@ import TabItem from '@theme/TabItem';
 
 - サポートされているいずれかの形式でデータを準備していること。
 
-    データの準備方法の詳細については、[ストレージオプション](./data-import-storage-options) および [形式オプション](./data-import-format-options) を参照してください。さらに詳細を確認するには、エンドツーエンドのノートブック [データインポートのハンズオン](./data-import-zero-to-hero) も参照できます。
+    データの準備方法の詳細については、[ストレージオプション](./data-import-storage-options) と [形式オプション](./data-import-format-options) を参照してください。さらに、エンドツーエンドのノートブック [データインポートの実践](./data-import-zero-to-hero) も参照してください。
 
 - サンプルデータセットに一致するスキーマを持つコレクションを作成していること。
 
-     コレクションの作成の詳細については、[コレクションの管理（コンソール）](./manage-collections-console) を参照してください。
+     コレクションの作成方法については、[コレクションの管理（コンソール）](./manage-collections-console) を参照してください。
 
-- ターゲットコレクションに StructArray フィールドがある場合は、ソースファイルがサポートされている形状でそれらを含んでいることを確認してください。形式ごとの形状とインポートルールについては、[ソースファイル内の StructArray フィールド](/docs/import-data-via-sdks#structarray-fields-in-source-files) を参照してください。バックアップの復元などの Binlog インポート、およびスナップショットソースからのインポートは、要素が null を許容するサブフィールドまたはスカラー配列サブフィールドを持つコレクションでは拒否されます。スキーマ側の制限については、[StructArray の制限](/docs/struct-array-limits) を参照してください。
+- 対象のコレクションに StructArray フィールドがある場合は、ソースファイルがサポートされている形式でそれらを含んでいることを確認してください。形式ごとの形式とインポートルールについては、[ソースファイル内の StructArray フィールド](/docs/import-data-via-sdks#structarray-fields-in-source-files) を参照してください。バックアップの復元などの Binlog インポート、およびスナップショットソースのインポートは、要素が null 許容のサブフィールドまたはスカラー配列のサブフィールドを持つコレクションでは拒否されます。スキーマ側の制限については、[StructArray の制限](/docs/struct-array-limits) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-Zilliz Cloud では現在、クラスターをホストするクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできます。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
+Zilliz Cloud では、クラスターをホストするクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできるようになりました。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
 
-低レイテンシで安定したエクスペリエンスを確保するには、ターゲットクラスターと同じプロバイダーかつ同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
+低レイテンシで安定したエクスペリエンスを確保するには、対象のクラスターと同じプロバイダーおよび同じリージョンのバケットまたは BLOB コンテナーを使用することをお勧めします。
 
 </Admonition>
 
 
 ## ボリュームからデータをインポートする\{#import-data-from-volumes}
 
-ボリュームからクラスターにデータをインポートするには、まず [マネージドボリュームまたは外部ボリューム](./managed-volume) を作成します。マネージドボリュームの場合は、データファイルをボリュームにアップロードします。外部ボリュームの場合は、データファイルがマッピングされたクラウドストレージバケットにあることを確認します。その後、データを次のようにインポートします。
+ボリュームからクラスターにデータをインポートするには、まず[マネージドボリュームまたは外部ボリューム](./managed-volume) を作成します。マネージドボリュームの場合は、データファイルをボリュームにアップロードします。外部ボリュームの場合は、データファイルがマッピングされたクラウドストレージバケットにあることを確認します。その後、次のようにデータをインポートします：
 
 <Tabs groupId="create-import">
 
@@ -110,7 +110,7 @@ curl --request POST \
 
 特定のパーティションにデータをインポートするには、リクエストに `partitionName` を含めます。
 
-Zilliz Cloud が上記のリクエストを処理すると、ジョブ ID を受信します。このジョブ ID を使用して、次のコマンドでインポートの進行状況を監視します。
+Zilliz Cloud が上記のリクエストを処理すると、ジョブ ID が返されます。このジョブ ID を使用して、次のコマンドでインポートの進行状況を監視します：
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -128,29 +128,29 @@ curl --request POST \
 
 ## 外部ストレージからデータをインポートする\{#import-data-from-external-storage}
 
-外部ストレージ経由でファイルからデータをインポートするには、まず AWS S3 や Google Cloud Storage（GCS）などのオブジェクトストレージバケットにファイルをアップロードする必要があります。アップロード後、リモートバケット内のファイルへのパスと、Zilliz Cloud がバケットからデータを取得するためのバケット認証情報を取得します。サポートされているオブジェクトパスの詳細については、[ストレージオプション](./data-import-storage-options) を参照してください。
+外部ストレージ経由でファイルからデータをインポートするには、まずファイルを AWS S3 や Google Cloud Storage（GCS）などのオブジェクトストレージバケットにアップロードする必要があります。アップロードしたら、リモートバケット内のファイルのパスと、Zilliz Cloud がバケットからデータを取得するためのバケット認証情報を取得します。サポートされているオブジェクトパスの詳細については、[ストレージオプション](./data-import-storage-options) を参照してください。
 
 
 
-データセキュリティ要件に基づいて、データのインポート中に長期または短期の認証情報を使用できます。
+データセキュリティの要件に応じて、データのインポート中に長期認証情報または短期認証情報のいずれかを使用できます。
 
-認証情報の取得の詳細については、次を参照してください。
+認証情報の取得の詳細については、次を参照してください：
 
-- Amazon S3: [長期認証情報を使用した認証](https://docs.aws.amazon.com/sdkref/latest/guide/access-iam-users.html)
+- Amazon S3: [長期的な認証情報を使用した認証](https://docs.aws.amazon.com/sdkref/latest/guide/access-iam-users.html)
 
-- Google Cloud Storage: [サービスアカウントの HMAC キーの管理](https://cloud.google.com/storage/docs/authentication/managing-hmackeys)
+- Google Cloud Storage: [サービスアカウントの HMAC キーを管理する](https://cloud.google.com/storage/docs/authentication/managing-hmackeys)
 
-- Azure Blob Storage: [アカウントアクセスキーの表示](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys)
+- Azure Blob Storage: [アカウントアクセスキーを表示する](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys)
 
 セッショントークンの使用の詳細については、[この FAQ](/docs/faq-data-import#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-データのインポートを成功させるには、ターゲットコレクションの実行中または保留中のインポートジョブが 10,000 件未満であることを確認してください。
+データのインポートを成功させるには、対象のコレクションで実行中または保留中のインポートジョブが 10,000 件未満であることを確認してください。
 
 </Admonition>
 
-オブジェクトパスとバケット認証情報を取得したら、次のように API を呼び出します。
+オブジェクトパスとバケット認証情報を取得したら、次のように API を呼び出します：
 
 
 <Tabs groupId="create-import">
@@ -208,7 +208,7 @@ curl --request POST \
 
 特定のパーティションにデータをインポートするには、リクエストに `partitionName` を含める必要があります。
 
-Zilliz Cloud が上記のリクエストを処理すると、ジョブ ID を受信します。このジョブ ID を使用して、次のコマンドでインポートの進行状況を監視します。
+Zilliz Cloud が上記のリクエストを処理すると、ジョブ ID が返されます。このジョブ ID を使用して、次のコマンドでインポートの進行状況を監視します：
 
 
 <Tabs groupId="create-import">
@@ -258,7 +258,7 @@ curl --request POST \
 
 ## 結果を確認する\{#verify-the-result}
 
-コマンド出力が次のようであれば、インポートジョブは正常に送信されています。
+コマンドの出力が次のようになっていれば、インポートジョブは正常に送信されています：
 
 ```json
 {
@@ -270,15 +270,15 @@ curl --request POST \
 ```
 
 
-また、RESTful API を呼び出して [get the progress of the current import job](/reference/restful/get-import-job-progress-v2) および [list all import jobs](/reference/restful/list-import-jobs-v2) を実行し、詳細を取得することもできます。代わりに、Zilliz Cloud コンソールの [ジョブセンター](/docs/job-center) に移動して、結果とジョブの詳細を確認することもできます。
+RESTful API を呼び出して、[get the progress of the current import job](/reference/restful/get-import-job-progress-v2) および [list all import jobs](/reference/restful/list-import-jobs-v2) を実行し、詳細を取得することもできます。または、Zilliz Cloud コンソールの [ジョブセンター](/docs/job-center) に移動して、結果とジョブの詳細を確認することもできます。
 
-## FAQ\{#faq}
+## よくある質問\{#faq}
 
-**外部ボリュームと外部ストレージからの直接インポートの違いは何ですか？**
+**外部ボリュームと外部ストレージから直接インポートすることの違いは何ですか？**
 
-どちらも、独自の S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです。
+どちらでも、独自の S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです：
 
-- 外部ボリュームでは、認証情報を管理するために、[AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナ](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は 1 回設定すれば、複数のボリュームと操作で再利用されます。データエンジニアはクラウドストレージのキーに直接アクセスする必要はありません。
+- 外部ボリュームでは、認証情報管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームと操作で再利用されます。データエンジニアはクラウドストレージのキーに直接アクセスする必要はありません。
 
-- 直接 [外部ストレージインポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) を行う場合は、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用はできません。
+- 直接の[外部ストレージインポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用はできません。
 

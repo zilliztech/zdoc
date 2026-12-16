@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Lake-Search で検索を実行する場合、または Lake-Search クラスターのコンピュートでクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。 | Cloud"
+description: "Lake-Search で Search を実行する場合、または Lake-Search クラスターのコンピューティングを使用してクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-connect-for-lake-search
 sidebar_label: "Lake-Search への接続"
-sidebar_position: 2
+sidebar_position: 54
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-for-lake-search/source.md"
 
 ---
@@ -22,33 +22,33 @@ import TabItem from '@theme/TabItem';
 
 # Lake-Search への接続
 
-Lake-Search で検索を実行する場合、または Lake-Search クラスターのコンピュートでクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。
+Lake-Search で Search を実行する場合、または Lake-Search クラスターのコンピューティングを使用してクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、Lake-Search での検索用のプロジェクトエンドポイントに接続する方法について説明します。Free、Serverless、または Dedicated のベクトルデータベースに接続する場合は、[Serving クラスターへの接続](./connect-to-clusters) を参照してください。
+このページでは、Lake-Search での Search 用のプロジェクトエンドポイントに接続する方法について説明します。Free、Serverless、Dedicated のベクトルデータベースに接続する場合は、[サービングクラスターへの接続](./connect-to-clusters) を参照してください。
 
 </Admonition>
 
 ## エンドポイント形式\{#endpoint-format}
 
-| エンドポイントタイプ | エンドポイントのパターン | 用途 |
+| エンドポイントタイプ | エンドポイントパターン | 用途 |
 | --- | --- | --- |
-| プロジェクトエンドポイント | `https://{project-id}.{region}.api.zillizcloud.com` | Lake-Search クラスターを介したデータインポート、バッチ検索、クエリ、get、検索、ハイブリッド検索。 |
+| プロジェクトエンドポイント | `https://{project-id}.{region}.api.zillizcloud.com` | Lake-Search クラスターを介したデータインポート、バッチ検索、クエリ、取得、検索、ハイブリッド検索。 |
 
 ## 事前準備\{#before-you-begin}
 
 - Zilliz Cloud コンソールからプロジェクトエンドポイントを取得すること。
 
-- 検索ワークロードにコンピュートリソースを提供する Lake-Search クラスター ID を取得すること。
+- 検索ワークロードにコンピューティングリソースを提供する Lake-Search クラスター ID を取得すること。
 
-- プロジェクトおよび対象データに対して十分な権限を持つ API キーを作成すること。
+- プロジェクトと対象データに対する十分な権限を持つ API キーを作成すること。
 
-- ユースケースに適した Milvus SDK をインストールすること。詳細は、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに適した Milvus SDK をインストールすること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
 ## プロジェクトエンドポイントへの接続\{#connect-to-a-project-endpoint}
 
-プロジェクトエンドポイントを使用して `MilvusClient` を作成し、リクエストを処理する Lake-Search クラスターを指定します。
+プロジェクトエンドポイントを指定して `MilvusClient` を作成し、リクエストを処理する Lake-Search クラスターを指定します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -161,7 +161,7 @@ using Milvus.Client.V2.Types;
 </TabItem>
 </Tabs>
 
-## 検索セッションを作成する\{#create-a-search-session}
+## 検索セッションの作成\{#create-a-search-session}
 
 セッションオブジェクトを使用して、操作を Lake-Search クラスターに関連付けます。
 
@@ -237,7 +237,7 @@ using Milvus.Client.V2;
 </TabItem>
 </Tabs>
 
-次に、セッションを使用して `query`、`get`、`search`、`hybrid_search` などの DQL 操作を実行します。
+その後、セッションを使用して、`query`、`get`、`search`、`hybrid_search` などの DQL 操作を実行します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -351,10 +351,10 @@ using Milvus.Client.V2;
 
 プロジェクトエンドポイントに接続する場合は、有効な API キーを認証トークンとして使用します。
 
-`username:password` 形式のクラスター認証情報は、ベクトルデータベースのエンドポイント用です。プロジェクトエンドポイントを介して Lake-Search で検索する場合は、必要なプロジェクト権限を持つ API キーを使用します。
+`username:password` 形式のクラスター認証情報は、ベクトルデータベースのエンドポイント用です。プロジェクトエンドポイントを介して Lake-Search で Search を実行する場合は、必要なプロジェクト権限を持つ API キーを使用します。
 
 ## この接続を使用する場合\{#when-to-use-this-connection}
 
-バッチ処理、探索、検証、実験など、常時稼働のサービングよりも Lake-Search の方が適しているワークロードには、プロジェクトエンドポイントを使用します。
+プロジェクトエンドポイントは、バッチ処理、探索、検証、実験など、常時稼働のサービングよりも Lake-Search が適しているワークロードに使用します。
 
-完全なコレクション API と常時稼働の低レイテンシサービングを必要とする本番アプリケーションでは、代わりに Free、Serverless、または Dedicated のベクトルデータベースに接続してください。ベクトルデータベースのエンドポイント形式と接続例については、[Serving クラスターへの接続](./connect-to-clusters) を参照してください。
+完全なコレクション API と、常時稼働の低レイテンシサービングを必要とする本番アプリケーションでは、代わりに Free、Serverless、Dedicated のベクトルデータベースに接続してください。ベクトルデータベースのエンドポイント形式と接続例については、[サービングクラスターへの接続](./connect-to-clusters) を参照してください。

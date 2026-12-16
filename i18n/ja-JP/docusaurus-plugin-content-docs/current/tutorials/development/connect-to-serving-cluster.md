@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、さまざまなビジネスニーズに対応する多様なベクトルデータベースのデプロイオプションを提供しています。 | Cloud"
+description: "Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなベクトルデータベースのデプロイオプションを提供します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-connect-to-serving-cluster
 sidebar_label: "Serving クラスターへの接続"
-sidebar_position: 1
+sidebar_position: 32
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-serving-cluster/source.md"
 
 ---
@@ -21,24 +21,24 @@ import TabItem from '@theme/TabItem';
 
 # Serving クラスターへの接続
 
-Zilliz Cloud は、さまざまなビジネスニーズに対応する多様なベクトルデータベースのデプロイオプションを提供しています。
+Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなベクトルデータベースのデプロイオプションを提供します。
 
-- **Free**: 学習および個人プロジェクトの出発点を提供します。ただし、ストレージ、vCU 消費量、コレクション数には制限があります。
+- **Free**: 学習や個人プロジェクトの出発点となるオプションで、ストレージ、vCU の消費量、コレクション数に制限があります。
 
-- **Serverless**: ワークロードに合わせて自動的にスケールする共有環境を提供します。リソースをプロビジョニングする必要はありません。このオプションは、予測不能なトラフィックや急増するトラフィックに対して、優れたコスト効率と伸縮性を提供します。
+- **Serverless**: ワークロードに合わせて自動的にスケーリングする共有環境を提供します。リソースをプロビジョニングする必要はありません。このオプションは、予測不能なトラフィックや急増するトラフィックに対して優れたコスト効率と伸縮性を実現します。
 
-- **Dedicated**: 一貫した予測可能なパフォーマンスが求められる本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシーに敏感なアプリケーションに最適です。
+- **Dedicated**: 一貫した予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、高いスループットが持続するアプリケーションや、レイテンシーに敏感なアプリケーションに最適です。
 
-## エンドポイントの形式\{#endpoint-formats}
+## エンドポイント形式\{#endpoint-formats}
 
 | クラスタータイプ | エンドポイントパターン | 備考 |
 | --- | --- | --- |
-| Free/Serverless | `https://{cluster-id}.serverless.{region}.cloud.zilliz.com` | Free/Serverless クラスターは、専用ポートを使用せずにリアルタイム Serving エンドポイントを使用します。 |
-| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` を使用してリアルタイム Serving エンドポイントを使用します。 |
+| Free/Serverless | `https://{cluster-id}.serverless.{region}.cloud.zilliz.com` | Free/Serverless クラスターは、専用ポートを使用せずにリアルタイムサービングエンドポイントを使用します。 |
+| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` を使用するリアルタイムサービングエンドポイントを使用します。 |
 
 ## Free/Serverless クラスターへの接続\{#connect-to-freeserverless-clusters}
 
-クラスターの詳細ページにある **Connect** カードから、クラスターのパブリックエンドポイントをコピーします。トークンには、クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター資格情報のいずれかを使用します。
+クラスターの詳細ページにある **Connect** カードから、クラスターのパブリックエンドポイントをコピーします。トークンには、クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報のいずれかを使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -171,7 +171,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-接続を確認するには、コレクションを一覧表示するなどの軽量な操作を実行してください。
+接続を確認するには、コレクションの一覧表示などの軽量な操作を実行してください。
 
 ```python
 collections = client.list_collections()
@@ -180,7 +180,7 @@ print(collections)
 
 ## Dedicated クラスターへの接続\{#connect-to-dedicated-clusters}
 
-各 SDK で、クラスターのエンドポイントとトークンを一貫して使用します。`YOUR_CLUSTER_ENDPOINT` は、クラスターの **Connect** カードからコピーしたパブリックエンドポイントであり、`YOUR_CLUSTER_TOKEN` は、ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター資格情報のいずれかです。
+SDK 全体で、クラスターのエンドポイントとトークンを一貫して使用します。`YOUR_CLUSTER_ENDPOINT` は、クラスターの **Connect** カードからコピーしたパブリックエンドポイントで、`YOUR_CLUSTER_TOKEN` は、ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -312,7 +312,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-接続を確認するには、コレクションを一覧表示するなどの軽量な操作を実行してください。
+接続を確認するには、コレクションの一覧表示などの軽量な操作を実行してください。
 
 ```python
 collections = client.list_collections()
