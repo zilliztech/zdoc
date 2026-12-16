@@ -325,7 +325,7 @@ export function createDocusaurusConfig(
          rendered as plain text. Restore the legacy grammar list here;
          `bash` also registers the `sh`/`shell` aliases. */
       prism: {
-        additionalLanguages: ['java', 'go', 'bash', 'json'],
+        additionalLanguages: ['java', 'go', 'bash', 'json', 'csharp'],
       },
     },
     customFields: {
