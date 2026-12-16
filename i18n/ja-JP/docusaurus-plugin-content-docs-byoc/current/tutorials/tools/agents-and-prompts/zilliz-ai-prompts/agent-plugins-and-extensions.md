@@ -1,5 +1,5 @@
 ---
-title: "Agent Plugins and Extensions | BYOC"
+title: "エージェントプラグインと拡張機能 | BYOC"
 slug: /agent-plugins-and-extensions
 beta: FALSE
 added_since: FALSE
@@ -10,25 +10,25 @@ description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシ
 type: origin
 displayed_sidebar: default
 token: cloud-agent-plugins-and-extensions
-sidebar_label: "Agent Plugins and Extensions"
-sidebar_position: 14
+sidebar_label: "エージェントプラグインと拡張機能"
+sidebar_position: 25
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agent-plugins-and-extensions/source.md"
 
 ---
 
-# Agent Plugins and Extensions
+# エージェントプラグインと拡張機能
 
 このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
-## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
+## プロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めてください。以下の表は、異なるツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールで読み込んでください。次の表は、各ツールでプロンプトを配置する場所を示しています。
 
-| **ツール** | **プロンプトの配置場所** | **参考** |
+| **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
-| Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使って参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [Store instructions and memories](https://code.claude.com/docs/en/memory) |
+| Cursor | プロンプトをプロジェクトルールに追加します。 | [Configure project rules](https://docs.cursor.com/en/context/rules) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Custom instructions in Copilot](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
 | Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}

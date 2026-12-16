@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Google Antigravity 向けの公式 Zilliz Cloud プラグイン（zilliz）は、Antigravity App、Antigravity IDE 拡張機能、agy CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。 | BYOC"
+description: "Google Antigravity 用の公式 Zilliz Cloud プラグイン（zilliz）は、Antigravity App、Antigravity IDE 拡張機能、および agy CLI を横断して、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体にわたる管理を直接提供します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-google-antigravity-plugin
 sidebar_label: "Google Antigravity プラグイン"
-sidebar_position: 5
+sidebar_position: 15
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:
@@ -24,44 +24,44 @@ import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Antigravity プラグイン
 
-**Google Antigravity** 向けの公式 **Zilliz Cloud** プラグイン（**zilliz**）は、Antigravity App、Antigravity IDE 拡張機能、および **agy** CLI 全体で、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体の管理を直接実現します。
+**Google Antigravity** 用の公式 **Zilliz Cloud** プラグイン（**zilliz**）は、Antigravity App、Antigravity IDE 拡張機能、および **agy** CLI を横断して、Zilliz Cloud と Milvus ベクトルデータベースのライフサイクル全体にわたる管理を直接提供します。
 
 ## 概要\{#overview}
 
-クラウドコンソール、オブジェクトストレージのスクリプト、評価用ノートブック、監視ダッシュボードを切り替える代わりに、目的を自然言語で説明するだけで、Antigravity がすべてをエンドツーエンドでオーケストレーションします。
+クラウドコンソール、オブジェクトストレージスクリプト、評価用ノートブック、監視ダッシュボードを切り替える代わりに、目標を平易な言葉で説明し、Antigravity にすべてをエンドツーエンドでオーケストレーションさせることができます。
 
-**24 個のプログレッシブ・ディスクロージャー対応 Agent Skills** とスタンドアロンの **zilliz-cli** バイナリを基盤として、Antigravity は現在のタスクに必要なスキルだけを読み込みます。これにより、検証済みのコントロールプレーンおよびデータプレーン操作を実行しながら、コンテキストウィンドウを無駄にせずに済みます。
+**24 のプログレッシブディスクロージャー Agent Skills** とスタンドアロンの **zilliz-cli** バイナリを基盤として、Antigravity は現在のタスクに必要なスキルだけを読み込みます。これにより、検証済みのコントロールプレーンおよびデータプレーン操作を実行しながら、コンテキストウィンドウをコンパクトに保つことができます。
 
-次の表に、このプラグインでできることを詳しく示します。
+以下の表では、このプラグインで実行できる内容を詳しく説明します。
 
 | **ライフサイクル領域** | **含まれるスキル** | **自然言語タスクの例** |
 | --- | --- | --- |
-| **オンボーディングとセットアップ** | quickstart, setup, status | zilliz-cli をインストールして検証し、ブラウザーでの OAuth ログインを案内し、アクティブなクラスターコンテキストをバインドし、ワークスペース全体の状態を確認します。 |
-| **クラウドコンピューティングとプロジェクト** | クラスター、オンデマンドクラスター、project-region, billing | Free、Serverless、Dedicated、または Vector Lake のクラスターをプロビジョニングし（例: **gcp-us-west1**）、CU とレプリカのスケール（CUs/replicas,）、クラスターの一時停止と再開（suspend/resume）、使用量や請求書の確認を行います。 |
-| **スキーマ、インデックス、ハイブリッド検索** | データベース、コレクション、パーティション、インデックス、ベクトル、外部コレクション | AUTOINDEX とネイティブ BM25 関数を使用してマルチベクトルスキーマを設計し、データを insert/upsert し、密ベクトル検索と RRF/weighted ハイブリッド検索をベンチマークします。 |
-| **ボリュームと一括取り込み** | ボリューム、storage-integration, import, job | マネージドボリュームを作成し、マルチシャードの Parquet データセットを並行してアップロードし、GCS/S3/Azure バケットに接続し、非同期インポートジョブを監視します。 |
-| **Day-2 運用、診断、バックアップ** | monitoring, diagnose, backup | コレクションのロード状態を監査し、**SEARCH_LATENCY_P99** メトリクスを確認し、低速なクエリをトラブルシューティングし、変更前のクラスターバックアップを作成します。 |
-| **セキュリティ、ネットワーキング、アーキテクチャ** | acl, user-role, privatelink, ask-zilliz | クラウドレベルの RBAC と Milvus データベースのロールを構成し、PrivateLink エンドポイントを管理し、CU をサイジングし、慣用的な **pymilvus** RAG および Agent Memory コードを生成します。 |
+| **オンボーディングとセットアップ** | quickstart, setup, status | zilliz-cli をインストールして検証し、ブラウザーでの OAuth ログインを案内し、アクティブなクラスターコンテキストをバインドし、ワークスペース全体の正常性を検査します。 |
+| **クラウドコンピューティングとプロジェクト** | クラスター, on-demand-クラスター, project-region, billing | Free、Serverless、Dedicated、または ベクトル Lake クラスターをプロビジョニングし（たとえば **gcp-us-west1** 上）、CU とレプリカ（CUs/replicas, suspend/resume）をスケールし、クラスターを一時停止または再開し、使用量または請求書を確認します。 |
+| **スキーマ、インデックス、ハイブリッド検索** | データベース, コレクション, partition, インデックス, vector, external-コレクション | AUTOINDEX とネイティブ BM25 関数を使用してマルチベクトルスキーマを設計し、データを insert/upsert し、密ベクトル検索と RRF/weighted ハイブリッド検索をベンチマークします。 |
+| **ボリュームと一括取り込み** | volume, storage-integration, import, job | マネージドボリュームを作成し、マルチシャード Parquet データセットを同時にアップロードし、GCS/S3/Azure バケットに接続し、非同期インポートジョブを監視します。 |
+| **Day-2 運用、診断、バックアップ** | monitoring, diagnose, backup | コレクションのロード状態を監査し、**SEARCH_LATENCY_P99** メトリクスを検査し、低速クエリをトラブルシューティングし、変更前のクラスターバックアップを作成します。 |
+| **セキュリティ、ネットワーク、アーキテクチャ** | acl, user-role, privatelink, ask-zilliz | クラウドレベルの RBAC と Milvus データベースロールを構成し、PrivateLink エンドポイントを管理し、CU のサイズを決定し、慣用的な **pymilvus** の RAG および Agent Memory コードを生成します。 |
 
 ## 事前準備\{#prerequisites}
 
-- **Google Antigravity** がインストールされていること（Antigravity App 2.0 以降、IDE 拡張機能、または **agy** CLI）。
+- **Google Antigravity** がインストールされていること（Antigravity App 2.0+、IDE 拡張機能、または **agy** CLI）。
 
-- **Zilliz Cloud アカウント**があること。
+- **Zilliz Cloud** アカウントを保有していること。
 
     <Admonition type="info" title="Notes">
 
-    - [無料の Zilliz Cloud アカウントにサインアップするには、こちらをクリックしてください。](https://cloud.zilliz.com)
+    - [無料の Zilliz Cloud アカウントにサインアップするには、ここをクリックしてください。](https://cloud.zilliz.com)
 
-        クレジットカードは不要で、無料枠のクラスターをすぐに利用できます。
+        無料枠のクラスターは、クレジットカードを必要とせず、すぐに利用できます。
 
     - Zilliz CLI のログインを実行する前に、ブラウザーで [https://cloud.zilliz.com](https://cloud.zilliz.com) に一度サインインして、Zilliz Cloud がデフォルトの組織を初期化できるようにしてください。
 
     </Admonition>
 
-- **ローカル Python ランタイムは不要**: プラグインには、macOS、Linux、Windows 用の監査済みインストーラースクリプトが同梱されており、必須の SHA-256 チェックサム検証を伴ってスタンドアロンの **zilliz-cli** バイナリをインストールします。
+- **ローカル Python ランタイムは不要**: プラグインには、macOS、Linux、および Windows 向けの監査済みインストーラースクリプトがバンドルされており、必須の SHA-256 チェックサム検証を実施してスタンドアロンの **zilliz-cli** バイナリをインストールすること。
 
-## 最初の数ステップ\{#first-few-steps}
+## 最初のステップ\{#first-few-steps}
 
 このセクションでは、Google Antigravity 用の Zilliz Cloud プラグインをインストールし、自動 CLI セットアップを開始して、OAuth 2.0 ログインを完了する方法を説明します。
 
@@ -69,7 +69,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. Google Antigravity 用の Zilliz Cloud プラグインをインストールします。
 
-    プラグインは、Antigravity Marketplace の UI、インタラクティブ TUI、またはターミナルからインストールできます。
+    プラグインは、Antigravity Marketplace の UI、対話型 TUI、またはターミナルからインストールできます。
 
     - **オプション A — Antigravity App（推奨）**
 
@@ -87,9 +87,9 @@ import Procedures from '@site/src/components/Procedures';
 
         </Procedures>
 
-    - **オプション B — Antigravity CLI のインタラクティブプロンプト**
+    - **オプション B — Antigravity CLI 対話型プロンプト**
 
-         アクティブなセッションで **/plugin** を実行し、**Discover** に切り替え、**zilliz** をハイライトして **Ctrl + S** を押します（または、以下のインラインコマンドを実行します）。
+        アクティブなセッションで **/plugin** を実行し、**Discover** に切り替えて **zilliz** をハイライトし、**Ctrl + S** を押します（または、以下のインラインコマンドを実行します）。
 
     - **オプション C — シェル CLI（agy）**
 
@@ -110,12 +110,12 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. Antigravity App で **Customizations > Installed > Zilliz Cloud** を開き、最初のスタータープロンプトチップをクリックします:
+    1. Antigravity App で **Customizations > Installed > Zilliz Cloud** を開き、最初のスタータープロンプトチップをクリックします。
 *「zilliz-cli をセットアップし、認証ステータスを確認して、Zilliz Cloud クラスターを選択する」*
 
-    1. **zilliz** がまだ PATH にない場合、Antigravity は同梱のローカルインストーラースクリプト（macOS/Linux では **skills/setup/scripts/install-cli.sh**、Windows では **install-cli.ps1**）を自動的に実行し、アーカイブを公式 GitHub Release の **sha256sums.txt** と照合して、**zilliz** を **~/.local/bin/zilliz**. にインストールします。
+    1. **zilliz** がまだ PATH にない場合、Antigravity はバンドルされたローカルインストーラースクリプト（macOS/Linux では **skills/setup/scripts/install-cli.sh**、Windows では **install-cli.ps1**）を自動的に実行し、アーカイブを公式 GitHub Release の **sha256sums.txt** と照合して、**zilliz** をインストールします。インストール先は **~/.local/bin/zilliz**.
 
-    1. **ご自身のターミナルで OAuth ログインを完了します**（仕様により、**zilliz login** は非対話型エージェントの標準入力をブロックするため、認証情報がチャットログに入ることはありません）:
+    1. **ご自身のターミナルで OAuth ログインを完了します**（設計上、**zilliz login** は非対話型エージェントの stdin をブロックするため、認証情報がチャットログに入ることはありません）。
 
         ```bash
         # Run in your own terminal window
@@ -131,9 +131,9 @@ import Procedures from '@site/src/components/Procedures';
 
 ## Antigravity でのエンドツーエンドワークフロー\{#end-to-end-workflows-in-antigravity}
 
-このセクションでは、自然言語を使用してクラスターをプロビジョニングし、データを取り込み、検索を実行し、再現率を調整し、低速なクエリや高レイテンシーを診断するためのいくつかのワークフローを説明します。
+このセクションでは、自然言語を使用してクラスターをプロビジョニングし、データを取り込み、検索を実行し、再現率を調整し、低速なクエリや高レイテンシを診断するためのいくつかのワークフローについて説明します。
 
-### ワークフロー 1: Day-0 GCP プロビジョニングと Parquet の一括取り込み\{#workflow-1-day-0-gcp-provisioning-and-bulk-parquet-ingestion}
+### ワークフロー 1: Day-0 の GCP プロビジョニングと Parquet の一括取り込み\{#workflow-1-day-0-gcp-provisioning-and-bulk-parquet-ingestion}
 
 **プロンプト**
 
@@ -143,7 +143,7 @@ Create a Serverless cluster in gcp-us-west1, create a managed Volume, upload my 
 
 **効果**
 
-上記のプロンプトでは、Antigravity が **クラスター**、**volume**、**コレクション**、**import**、**job** スキルを連携させてクラスターをプロビジョニングし、Parquet シャードを並行してアップロードし、非同期インポートジョブの完了まで監視し、コレクションの正確なエンティティ数を **zilliz collection get-stats** で検証します。
+上記のプロンプトを使用すると、Antigravity は **クラスター**、**volume**、**コレクション**、**import**、**job** の各スキルを連携させて、クラスターをプロビジョニングし、Parquet シャードを同時にアップロードし、非同期インポートジョブを完了まで監視し、**zilliz コレクション get-stats** で正確なエンティティ数を検証します。
 
 ### ワークフロー 2: Antigravity Artifacts を使用した対話型ハイブリッド検索の再現率調整\{#workflow-2-interactive-hybrid-search-recall-tuning-with-antigravity-artifacts}
 
@@ -155,9 +155,9 @@ Benchmark dense-only COSINE search vs. unfiltered RRF hybrid search on gcp_engin
 
 **効果**
 
-上記のプロンプトでは、Antigravity が `--output json` を使用して両方のクエリを実行し、並べて比較する Artifact を表示します。Artifact に直接インラインコメントを残すことができます。たとえば、*「ハイブリッドの重みを [0.7, 0.3] に変更し、year >= 2025 でフィルタリングして非推奨の SDK ドキュメントを除外する」* と入力すると、Antigravity は `zilliz vector hybrid-search` コマンドを自動的に再実行し、対象のランブックをランク 1 に引き上げ、本番投入可能な **pymilvus** スニペットを更新します。
+上記のプロンプトを使用すると、Antigravity は `--output json` を指定して両方のクエリを実行し、並べて比較する Artifact をレンダリングします。Artifact に直接インラインコメントを残すことができます。たとえば、*「ハイブリッドの重みを [0.7, 0.3] に変更し、year >= 2025 でフィルターして非推奨の SDK ドキュメントを除外する」* と入力すると、Antigravity は `zilliz vector hybrid-search` コマンドを自動的に再実行し、対象のランブックを Rank #1 に昇格させ、すぐにリリースできる **pymilvus** スニペットを更新します。
 
-### ワークフロー 3: Day-2 の P99 レイテンシートリアージと変更前の安全スナップショット\{#workflow-3-day-2-p99-latency-triage-and-pre-change-safety-snapshot}
+### ワークフロー 3: Day-2 の P99 レイテンシトリアージと変更前の安全スナップショット\{#workflow-3-day-2-p99-latency-triage-and-pre-change-safety-snapshot}
 
 **プロンプト**
 
@@ -167,18 +167,18 @@ Diagnose slow queries or high latency on my active Zilliz Cloud cluster, check S
 
 **効果**
 
-上記のプロンプトでは、Antigravity がクラスターのステータス、コレクションのロード状態、インデックスのカバレッジ、P99 レイテンシーのメトリクスにわたって読み取り専用のヘルスチェックを実行し、実行可能な診断結果を提示します。そして、確認に基づいて、`zilliz backup create` および `zilliz backup describe` コマンドを介してクラスターバックアップを作成および検証します。
+上記のプロンプトを使用すると、Antigravity はクラスターステータス、コレクションのロード状態、インデックスカバレッジ、および P99 レイテンシメトリクスにわたる読み取り専用のヘルスチェックを実行し、アクションにつながる診断を提示します。確認を得たうえで、`zilliz backup create` コマンドと `zilliz backup describe` コマンドを使用して、確認後にクラスターバックアップを作成および検証します。
 
 ## トラブルシューティング\{#troubleshooting}
 
-- **初回ログイン時の OAuth コールバックエラー（HTTP 400 / code 20014）。**
+- **初回ログイン時の OAuth コールバックエラー（HTTP 400 / code 20014）**。
 
-    メールアドレスで Zilliz Cloud 組織がまだ初期化されていません。ブラウザーで [https://cloud.zilliz.com](https://cloud.zilliz.com) に一度サインインして無料アカウントの初期化を完了してから、**zilliz login** を再実行してください。
+    このメールアドレスでは、Zilliz Cloud 組織がまだ初期化されていません。ブラウザーで [https://cloud.zilliz.com](https://cloud.zilliz.com) に一度サインインして無料アカウントの初期化を完了し、**zilliz login** を再実行してください。
 
-- **コマンドが見つかりません: zilliz**
+- **コマンドが見つかりません：zilliz**
 
-    **~/.local/bin** がシェル PATH に含まれていることを確認するか（**export PATH="&#36;HOME/.local/bin:&#36;PATH"**）、Antigravity に **setup** スキルのチェックを実行するよう依頼してください。
+    シェルの PATH に **~/.local/bin** が含まれていることを確認してください（**export PATH="&#36;HOME/.local/bin:&#36;PATH"**）。または、Antigravity に **setup** スキルのチェックを実行するよう依頼してください。
 
 - **zilliz-cli のアップグレード**
 
-    ターミナルでいつでも **zilliz upgrade** を実行すると、チェックサム検証済みの最新バイナリリリースを取得できます。
+    最新のチェックサム検証済みバイナリリリースを取得するには、いつでもターミナルで **zilliz upgrade** を実行してください。
