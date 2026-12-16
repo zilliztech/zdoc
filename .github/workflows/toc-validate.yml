@@ -177,7 +177,7 @@ jobs:
                 --summary-file "$GITHUB_STEP_SUMMARY" || pr_diff_status=$?
               if [[ "$pr_diff_status" -ne 0 ]]; then
                 echo "::warning title=TOC Production Publish Check unavailable::toc pr-diff exited with status ${pr_diff_status}; inspect the job logs."
-                printf '### TOC Production Publish Check\n\n> Warning: `toc pr-diff` exited with status `%s`; inspect the job logs.\n\n' "$pr_diff_status" >> "$GITHUB_STEP_SUMMARY"
+                printf '### TOC Production Publish Check\n\n> Warning: toc pr-diff exited with status %s; inspect the job logs.\n\n' "$pr_diff_status" >> "$GITHUB_STEP_SUMMARY"
               fi
             fi
           fi

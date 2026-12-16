@@ -668,7 +668,8 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     }
   }
 
-  // 3b. TOC_DUPLICATE_KEY: catch duplicate compiled sidebar keys per target before production Fetch
+  // 3b. TOC_DUPLICATE_KEY: catch duplicate compiled category/link sidebar keys per target before production Fetch
+  // (Doc slug/output-stem ambiguity is owned separately by TOC_DUPLICATE_SLUG and PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS.)
   const compiled = compileToc({ tree, inventory })
   const compiledSidebars: Array<{ sidebarName: string; items: readonly SidebarItem[] }> = [
     { sidebarName: 'guides', items: compiled.guidesSidebar },
@@ -676,19 +677,14 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     { sidebarName: 'releasesSidebar', items: compiled.releasesSidebar },
   ]
   for (const { sidebarName, items } of compiledSidebars) {
-    const seenKeys = new Map<string, { location: string; type: SidebarItem['type']; channel: TocChannel }>()
+    const seenKeys = new Map<string, { location: string }>()
     const walkCompiled = (nodes: readonly SidebarItem[], trail: readonly string[]): void => {
       for (const item of nodes) {
         const itemLabel = 'label' in item ? item.label : item.value
         const location = [...trail, itemLabel].join(' > ')
-        const itemChannel: TocChannel = item.customProps?.channel ?? 'current'
-        if (item.key) {
+        if ((item.type === 'category' || item.type === 'link') && item.key) {
           const prior = seenKeys.get(item.key)
-          const isPairedPageRewrite =
-            prior !== undefined &&
-            ((prior.type === 'doc' && item.type === 'link' && prior.channel === 'retire-in-next' && itemChannel === 'next') ||
-              (prior.type === 'link' && item.type === 'doc' && prior.channel === 'next' && itemChannel === 'retire-in-next'))
-          if (prior && !isPairedPageRewrite) {
+          if (prior) {
             errors.push(
               tocError(
                 'TOC_DUPLICATE_KEY',
@@ -696,8 +692,8 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
                 { site, file: 'index.yaml', key: item.key },
               ),
             )
-          } else if (!prior) {
-            seenKeys.set(item.key, { location, type: item.type, channel: itemChannel })
+          } else {
+            seenKeys.set(item.key, { location })
           }
         }
         if (item.type === 'category') {
