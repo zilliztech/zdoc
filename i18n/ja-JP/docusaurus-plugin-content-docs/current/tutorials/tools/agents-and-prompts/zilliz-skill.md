@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-skill
 sidebar_label: "Zilliz Skill"
-sidebar_position: 1
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-skill/source.md"
 
 ---

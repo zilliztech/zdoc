@@ -3611,14 +3611,14 @@
       "translatedAt": "2026-12-16T21:04:13.898Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md": {
-      "sourceHash": "374c190c764e1b1540893ff8a79030227d406cfa65b5c82efe633c5df99a3b1b",
+      "sourceHash": "7265658fd120e37a704d4d17c44c837db95ac4bcadac3ee4c534093a28a3968a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
-      "translatedAt": "2026-12-15T06:33:53.696Z"
+      "translatedAt": "2026-12-16T21:09:09.150Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md": {
-      "sourceHash": "fba2863c68ccf4d1fcd70f7d25205752c416849efe89e78ffe0c955519d5c484",
+      "sourceHash": "c8d643d2d1daeda537062a4eda72b43995872cd1f47a439e55a5d1c68e477176",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
-      "translatedAt": "2026-12-15T06:33:53.696Z"
+      "translatedAt": "2026-12-16T21:09:09.150Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md": {
       "sourceHash": "5156e7abb7c27f3b5622ebb58e23d9d9f1edc84f6ca815ce6a88a604af615018",
@@ -3626,19 +3626,19 @@
       "translatedAt": "2026-12-15T06:33:53.696Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md": {
-      "sourceHash": "1cd42b1e575d8ccc2549e80821d7a2c2d95322128845a77a51089d9b14f1d26e",
+      "sourceHash": "49bd7999d812cd50b08cf32a3e01931372f3e5e3599ba73640a6f2ad7c04b193",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
-      "translatedAt": "2026-12-15T06:38:46.265Z"
+      "translatedAt": "2026-12-16T21:09:09.150Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md": {
-      "sourceHash": "93b388b845b631207aab15b90d24e6adab5dc628bd70009351b6f4b7627c2d76",
+      "sourceHash": "d1b476892d902b3e6baa3a46dfd6c97492047e85dcc06c9af1e9246c64819b25",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-skill.md",
-      "translatedAt": "2026-12-15T06:38:46.265Z"
+      "translatedAt": "2026-12-16T21:09:09.150Z"
     },
     "content/en/guides/tutorials/tools/terraform-provider.md": {
-      "sourceHash": "f85636c7932adb771333858f3592d388969198d6bbbb73b5926490fb18bcc6af",
+      "sourceHash": "2bbb367d013757e2cd43e11facf48d6e06aa6a0a9caa07bdf038690db97de798",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/terraform-provider.md",
-      "translatedAt": "2026-12-15T06:38:46.265Z"
+      "translatedAt": "2026-12-16T21:09:09.150Z"
     },
     "content/en/reference/api/cpp/cpp/Authentication/Authentication-AddPrivilegesToGroup.md": {
       "sourceHash": "3f7973f9ea8cc46628a6f71093e9a3a82fa733a27ec91564cf1ac2daba9db805",
