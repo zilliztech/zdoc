@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-migrate-between-clusters
 sidebar_label: "Zilliz から Zilliz への移行"
-sidebar_position: 1
+sidebar_position: 24
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-between-clusters/source.md"
 
 ---
@@ -24,9 +24,9 @@ import DocCardList from '@theme/DocCardList';
 Zilliz から Zilliz への移行では、同一組織内または異なる組織間にある Zilliz Cloud クラスター間でデータを転送できます。主なユースケースには以下が含まれます。
 
 
-- 組織間でデータを安全に共有する。
+- 組織間でのデータの安全な共有。
 
-- パフォーマンス最適化のためにインフラストラクチャを再編成する。
+- パフォーマンス最適化のためのインフラストラクチャの再編成。
 
 
 <Admonition type="info" title="Notes">

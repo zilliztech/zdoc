@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-project-alerts
 sidebar_label: "プロジェクトアラートの管理"
-sidebar_position: 4
+sidebar_position: 99
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-project-alerts/source.md"
 
 ---
@@ -51,7 +51,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ### アラート履歴\{#alert-history}
 
-過去のイベントの調査、アラートパターンの把握、またはシステムの信頼性の確認が必要な場合は、**History** タブを使用します。
+過去のイベントを調査する場合、アラートのパターンを把握する場合、またはシステムの信頼性を示す必要がある場合は、**History** タブを使用します。
 
 ### アラート設定\{#alert-settings}
 
@@ -65,28 +65,28 @@ import Procedures from '@site/src/components/Procedures';
 
 <table>
    <tr>
-     <th><p>Field</p></th>
-     <th><p>Description</p></th>
+     <th><p>項目</p></th>
+     <th><p>説明</p></th>
    </tr>
    <tr>
      <td><p>Name</p></td>
-     <td><p>アラートのわかりやすい識別子（例：&quot;High CU Usage - Dedicated クラスター&quot;、&quot;P99 Query Latency&quot;）</p></td>
+     <td><p>アラートのわかりやすい識別子です（例：&quot;High CU Usage - Dedicated クラスター&quot;、&quot;P99 Query Latency&quot;）。</p></td>
    </tr>
    <tr>
      <td><p>Status</p></td>
-     <td><p>現在のアラート状態を示すトグルスイッチ：Enabled（監視有効）または Disabled（通知なし）</p></td>
+     <td><p>現在のアラート状態を示すトグルスイッチです。Enabled（監視有効）または Disabled（通知なし）があります。</p></td>
    </tr>
    <tr>
      <td><p>Target Cluster</p></td>
-     <td><p>監視対象のクラスター。特定のクラスター（例：&quot;Dedicated-02, Dedicated-01&quot;）またはすべての Dedicated クラスター（今後作成されるクラスターを含む）を指定できます。</p></td>
+     <td><p>監視対象のクラスターです。特定のクラスター（例：&quot;Dedicated-02, Dedicated-01&quot;）またはすべての Dedicated クラスター（今後作成されるクラスターを含む）を指定できます。</p></td>
    </tr>
    <tr>
      <td><p>Metric & Condition</p></td>
-     <td><p>監視対象パラメーターとトリガー設定を組み合わせて表示します（例：&quot;CU Capacity &gt; 80%, Duration &gt;= 10 min&quot;、&quot;Query Latency (P99) &gt; 1000 ms, Duration &gt;= 10 min&quot;）。</p></td>
+     <td><p>監視対象のパラメーターとトリガー設定を組み合わせて表示します（例：&quot;CU Capacity &gt; 80%, Duration &gt;= 10 min&quot;、&quot;Query Latency (P99) &gt; 1000 ms, Duration &gt;= 10 min&quot;）。</p></td>
    </tr>
    <tr>
      <td><p>Severity Level</p></td>
-     <td><p>影響度の分類</p><ul><li><p><strong>Warning:</strong> 制限値に近づいています</p></li><li><p><strong>Critical:</strong> 即時の対応が必要です</p></li></ul></td>
+     <td><p>影響度の分類です。</p><ul><li><p><strong>Warning:</strong> 制限値に近づいています。</p></li><li><p><strong>Critical:</strong> 即時の対応が必要です。</p></li></ul></td>
    </tr>
    <tr>
      <td><p>Receiver</p></td>
@@ -94,11 +94,11 @@ import Procedures from '@site/src/components/Procedures';
    </tr>
    <tr>
      <td><p>Alert Interval</p></td>
-     <td><p>アラート送信後、設定された時間内は重複する通知を抑制します。</p><ul><li><p>アラートが継続している場合、インターバル中は再通知されません。次のインターバルに入る前に再通知されます。</p></li><li><p>アラートが解消されると、アラートインターバルはリセットされ、アラートの評価が再開されます。</p></li></ul></td>
+     <td><p>アラートの送信後、設定された時間内は重複する通知を抑制します。</p><ul><li><p>アラートが継続している場合、インターバル中は再通知されません。次のインターバルに入る前に再通知されます。</p></li><li><p>アラートが解消されると、アラートインターバルはリセットされ、アラートの評価が再開されます。</p></li></ul></td>
    </tr>
    <tr>
      <td><p>Actions</p></td>
-     <td><p>利用可能な管理オプション：Edit、Clone、Delete</p></td>
+     <td><p>利用可能な管理オプションは、Edit、Clone、Delete です。</p></td>
    </tr>
 </table>
 
@@ -161,7 +161,7 @@ curl --request GET \
 </TabItem>
 <TabItem value="Bash">
 
-特定の Dedicated クラスター、またはすべてのクラスターを対象にアラートを作成できます。パラメーターの詳細については、[Create Alert Rule](/reference/restful/create-alert-rule-v2) を参照してください。
+特定の Dedicated クラスター、またはすべての Dedicated クラスターを対象にアラートを作成できます。パラメーターの詳細については、[Create Alert Rule](/reference/restful/create-alert-rule-v2) を参照してください。
 
 ```bash
 export BASE_URL=https://api.cloud.zilliz.com
@@ -253,7 +253,7 @@ RESTful API を使用してプロジェクトアラートを管理すること�
 
 <Admonition type="danger" title="Danger">
 
-アラートの削除は永続的であり、元に戻すことはできません。実行前に、そのアラートが不要であることを必ず確認してください。
+アラートの削除は永続的で、元に戻すことはできません。続行する前に、そのアラートが不要であることを確認してください。
 
 </Admonition>
 
@@ -287,14 +287,14 @@ RESTful API を使用してプロジェクトアラートを管理すること�
 
 アラート通知は、以下のスケジュールで自動的に送信されます。
 
-- **最初の通知**: アラートのしきい値を超えた時点で即座に送信されます
+- **最初の通知**: アラートのしきい値を超えた時点で即座に送信されます。
 
-- **2 回目の通知**: 条件が継続している場合、1 時間後に送信されます
+- **2 回目の通知**: 条件が継続している場合、1 時間後に送信されます。
 
-- **以降の通知**: アラート条件が継続している間、1 日 1 回送信されます
+- **以降の通知**: アラート条件が継続している間、1 日 1 回送信されます。
 
 通知が頻繁すぎると感じる場合は、以下の対応が可能です。
 
-- [アラートを編集](./manage-project-alerts#edit-an-alert)して、条件のしきい値や継続時間の要件を調整する
+- [アラートを編集](./manage-project-alerts#edit-an-alert)して、条件のしきい値や継続時間の要件を調整できます。
 
-- [アラートを無効化](./manage-project-alerts#disable-or-enable-an-alert)して、設定を保持したまま一時的に通知を停止する
+- [アラートを無効化](./manage-project-alerts#disable-or-enable-an-alert)して、設定を保持したまま、すべての通知を一時的に停止できます。
