@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-cu-types-explained
 sidebar_label: "クラスタータイプ"
-sidebar_position: 4
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cu-types-explained/source.md"
 
 ---

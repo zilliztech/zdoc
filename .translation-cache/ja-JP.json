@@ -426,9 +426,9 @@
       "translatedAt": "2026-12-16T08:48:12.054Z"
     },
     "content/en/byoc/tutorials/development/data-import/prepare-data-import/prepare-data-import.md": {
-      "sourceHash": "56f32ade201e6fb2e1fb160b9600692e3c7e900ea2a78e8ee953ac9a4d8a034f",
+      "sourceHash": "d1c4094de6c58709cd5ab7d56f973852ca4484f1cbbf75f0cb4f0a29a212bb1b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md": {
       "sourceHash": "8c8a7dfcd1e5bb806b4c44399398dc100d4ddddbcdb31631cd89ec628b1696ba",
@@ -436,9 +436,9 @@
       "translatedAt": "2026-12-07T17:44:34.297Z"
     },
     "content/en/byoc/tutorials/development/database/database-concept.md": {
-      "sourceHash": "09ed8aca0513733af25c91d5cbcc3bf030ceba0a25b6990c55c9c776c54055b7",
+      "sourceHash": "c1b0671559c6941cd0107ee52858288febdc6849503fac491607e0ce548cadf5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/database/database.md": {
       "sourceHash": "b0d0ca63b013d3d47e7240bc8d9e752252905512d89e0758319225a0ce3e3fe5",
@@ -446,9 +446,9 @@
       "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "6015593914c77cca370e841ee62af4de037f4331c1cbb301c584d1b8ece59b0b",
+      "sourceHash": "d422e6267ef62496957f568d2865b480faa227ba07e0872e85421395e8d43ad6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-12-14T17:51:08.557Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/function/bm25-function.md": {
       "sourceHash": "c881809c1aa4a8413323de92be367f84508ab00070f8b11451d4d1d67c5a337b",
@@ -456,9 +456,9 @@
       "translatedAt": "2026-11-19T03:42:23.854Z"
     },
     "content/en/byoc/tutorials/development/function/function-and-model-inference-overview.md": {
-      "sourceHash": "1565ad529c3189d536ab7c4150111d7f49fec9daaf66bf15d8fe30382cb7efb1",
+      "sourceHash": "3c957e1f1476a158f6a6fac1545484f7108303035e2dbe9ca35c6779f3c7a833",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/function-and-model-inference-overview.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/function/minhash-function.md": {
       "sourceHash": "d4a57ca1dba29e6d35f0b2d1851cb720cf7073952ffbfc09e55b1d37898594f5",
@@ -506,9 +506,9 @@
       "translatedAt": "2026-11-09T12:46:01.582Z"
     },
     "content/en/byoc/tutorials/development/index/autoindex-explained.md": {
-      "sourceHash": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c",
+      "sourceHash": "c265af40d17e98af8dbb36316e03863022c1307594e90a3d90f7c5a1708cb7d5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/autoindex-explained.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/bitmap-index-type.md": {
       "sourceHash": "d7e44542a6957eb95b6d903144695eb6ed3c420cb3e824aa22950165c47cf108",
@@ -556,14 +556,14 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "157a0a1e3a53b966ccbe923e60baa461a38b74c69a6f3401b9aadddfe3b959c8",
+      "sourceHash": "eba14bb3afd765364c9536d2996da6f992a0eec747e5a24fa41cae6417d9fdcc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md": {
-      "sourceHash": "726ac8811850ac3b0ed0912fd61ec76d739faee55fbaa5bd1b5d33d7cbd36552",
+      "sourceHash": "dad02a276d99e6595b4bceb5765caa05c734a8736020c6825d5f758f1151f833",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/count-entities.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/delete-entities.md": {
       "sourceHash": "4e7345f1b09d9615923d4a38a9784aae7cfdb0ef9f8e0941714f61fa749d4026",
@@ -631,9 +631,9 @@
       "translatedAt": "2026-11-09T12:49:41.519Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md": {
-      "sourceHash": "7e39c7ddf11cac9eba5d3fa7ea31671e1b9e88f293c16ebe500b1b2316eaa6f7",
+      "sourceHash": "ecf0f2bfc503db372109ef10a778fe23edb2d19211f703b0dd5567b127def6dc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
       "sourceHash": "dd5f24a8bf976ecd59253085a2dc45aca881606ca4cec2e99a6486699bc1d7ad",
@@ -726,9 +726,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
-      "sourceHash": "8f0f7a4fadb24f2ae28a57c18602b12a9bb4b9917b41a1600013e6b5fbcd8712",
+      "sourceHash": "72e91a823b59561eb44cbe35291fde9b429b091d2ac293533d16ccec9a9d7abd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md": {
       "sourceHash": "9c25a6f60edeb2f3a8c6d83c76e7c2d229214e5bb307a6c85e2f3b5894a17bb8",
@@ -881,9 +881,9 @@
       "translatedAt": "2026-12-11T14:51:37.674Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md": {
-      "sourceHash": "07517eb405e28bc05710e859431b5e11bf5adb95ec03685975cdd5d6ce97fff9",
+      "sourceHash": "1c14c6a9484b6bc1b7f2f2dba1d214a08051e6badb0ec92c09eb1558391f9406",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/tune-recall-rate.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/use-mmap.md": {
       "sourceHash": "d9c91657e2c30e7da33821d10f2eeb43abf85ec1a0287d39923098287f09551f",
@@ -901,29 +901,29 @@
       "translatedAt": "2026-11-09T12:54:24.094Z"
     },
     "content/en/byoc/tutorials/development/volume/external-volume.md": {
-      "sourceHash": "e5c146e51062edc7a9e4703e266913d42f5313ed46d2137d2f6a68535c7cf32a",
+      "sourceHash": "2b24f01ab57bcc0efbf02d872fbab9fd16bbf6dd7f8483f96ab427ffa0856e8d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/external-volume.md",
-      "translatedAt": "2026-12-14T17:51:08.557Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
-      "sourceHash": "85d308a5136c87a7f2cffa243d93e05fcda20c58b2602f353a403251f742e6cf",
+      "sourceHash": "fe331e7a579082b375796db6adeaa923cce26b152c1849bf5ea0c41c899751d1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
-      "translatedAt": "2026-12-16T05:44:26.578Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md": {
-      "sourceHash": "493394314278780c09de4343d73cdc04a5d6b8f56ebaf7b870117498fcb7e7f1",
+      "sourceHash": "35fee25a8a9f385dcb2fe630273c2eff38a11f5cbff2f7d5e2d5a218d03840b1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md",
-      "translatedAt": "2026-12-16T05:44:26.578Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-gcp.md": {
-      "sourceHash": "13f5eba3d63c6a5519bc502463213cdb58dabe86fd96a25691b763e82142ae69",
+      "sourceHash": "56c9323a0d840f4d37d0c6db0de3a9c6de01ed90119e2d8594e0cf183f694e67",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/storage-integration/integrate-with-gcp.md",
-      "translatedAt": "2026-12-16T05:44:26.578Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/get-started/cu-types-explained.md": {
-      "sourceHash": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c",
+      "sourceHash": "601904447b49f66b3002db66224805105cdbc66a504d771d09accb98827181bc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/cu-types-explained.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-authentication.md": {
       "sourceHash": "e23e27d86e935462840588b921f39fbdacb21de76bd4a4ea889c73d29bc9d70e",

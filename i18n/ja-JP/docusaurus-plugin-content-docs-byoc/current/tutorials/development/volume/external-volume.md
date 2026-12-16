@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-external-volume
 sidebar_label: "外部ボリューム"
-sidebar_position: 2
+sidebar_position: 56
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-volume/source.md"
 
 ---
@@ -726,3 +726,4 @@ import Procedures from '@site/src/components/Procedures';
      <td><p>ストレージ統合の検証に失敗しました。構成を確認して、再試行してください。</p><p>適用可能なストレージ統合は次のとおりです。</p><ul><li><a href="./integrate-with-aws-s3">AWS S3 バケット</a></li></ul></td>
    </tr>
 </table>
+

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-database-concept
 sidebar_label: "データベースの概要"
-sidebar_position: 1
+sidebar_position: 31
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/database-concept/source.md"
 
 ---

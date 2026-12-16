@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-tune-recall-rate
 sidebar_label: "Recall Rate を調整する"
-sidebar_position: 3
+sidebar_position: 86
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-recall-rate/source.md"
 
 ---
