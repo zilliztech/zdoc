@@ -6,30 +6,30 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できます。 | Cloud"
+description: "AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-pricing-prompts
 sidebar_label: "料金"
-sidebar_position: 3
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-pricing-prompts/source.md"
 
 ---
 
 # 料金
 
-AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できます。
+このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
 ## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めてください。以下の表は、さまざまなツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存してから、チャット時に AI ツールに含めます。次の表に、各種ツールでプロンプトを配置する場所を示します。
 
-| **ツール** | **プロンプトの配置場所** | **参考** |
+| **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリの保存](https://code.claude.com/docs/en/memory) |
-| Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールの設定](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI のコードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [Store instructions and memories](https://code.claude.com/docs/en/memory) |
+| Cursor | プロンプトをプロジェクトルールに追加します。 | [Configure project rules](https://docs.cursor.com/en/context/rules) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Custom instructions in Copilot](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}
 

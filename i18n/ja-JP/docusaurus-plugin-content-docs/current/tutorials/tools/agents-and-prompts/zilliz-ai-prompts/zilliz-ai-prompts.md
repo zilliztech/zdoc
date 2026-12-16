@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-ai-prompts
 sidebar_label: "AI プロンプト"
-sidebar_position: 6
+sidebar_position: 16
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-ai-prompts/source.md"
 
 ---

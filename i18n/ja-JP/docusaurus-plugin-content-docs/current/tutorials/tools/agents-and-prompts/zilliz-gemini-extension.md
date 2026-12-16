@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を自然言語で記述すると、プラグインが処理します。 | Cloud"
+description: "Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を平易な言葉で説明すると、プラグインが処理します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-gemini-extension
 sidebar_label: "Gemini CLI 拡張機能"
-sidebar_position: 4
+sidebar_position: 13
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-gemini-extension/source.md"
 
 ---
@@ -22,7 +22,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Gemini CLI 拡張機能
 
-Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を自然言語で記述すると、プラグインが処理します。
+Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を平易な言葉で説明すると、プラグインが処理します。
 
 ## 機能\{#what-it-does}
 
@@ -32,7 +32,7 @@ Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE �
 
 - 呼び出し時に `--help` の実際の出力を埋め込むため、アシスタントは常に最新のフラグ情報を利用できます
 
-- 破壊的な操作の前には、ユーザーの明示的な確認を求めます
+- 破壊的な操作を実行する前には、必ずユーザーによる明示的な確認を求めます
 
 ## 事前準備\{#prerequisites}
 
@@ -44,7 +44,7 @@ Gemini CLI 用の Zilliz Cloud 拡張機能は、Zilliz Cloud の操作を IDE �
 gemini extensions install https://github.com/zilliztech/gemini-cli-extension
 ```
 
-または、[このリポジトリ](https://github.com/zilliztech/gemini-cli-extension.git) を先にローカルへクローンし、次のコマンドを実行します。
+または、先に[このリポジトリ](https://github.com/zilliztech/gemini-cli-extension.git) をローカルにクローンしてから、次のコマンドを実行します。
 
 ```bash
 gemini extensions link /path/to/gemini-cli-extension
@@ -52,7 +52,7 @@ gemini extensions link /path/to/gemini-cli-extension
 
 ## 初期設定\{#initial-setup}
 
-インストール後、クイックスタートウィザードを実行します。
+インストール後にクイックスタートウィザードを実行します。
 
 ```bash
 /zilliz:setup
@@ -64,7 +64,7 @@ gemini extensions link /path/to/gemini-cli-extension
 
 1. Zilliz CLI をインストールします。
 
-    プラグインを使用するには、Zilliz CLI が必要です。インストールされていない場合は、次のコマンドを実行します。
+    プラグインを使用するには Zilliz CLI が必要です。インストールされていない場合は、次のコマンドを実行します。
 
     <Tabs groupId="cli-install" defaultValue='linux' values={[{"label":"macOS / Linux","value":"linux"},{"label":"Windows","value":"windows"}]}>
 
@@ -114,7 +114,7 @@ gemini extensions link /path/to/gemini-cli-extension
 
 </Procedures>
 
-## 動作確認\{#verification}
+## 検証\{#verification}
 
 簡単なコマンドでプラグインをテストします。
 
@@ -126,7 +126,7 @@ You: "List my clusters"
 
 ## トラブルシューティング\{#troubleshooting}
 
-- **プラグインに "CLI not found" が表示される**
+- **プラグインに「CLI not found」と表示される**
 
     **解決策**: Zilliz CLI をインストールします。
 
@@ -165,7 +165,7 @@ You: "List my clusters"
     zilliz login
     ```
 
-1. **"No クラスター configured"**
+1. **「No クラスター configured」**
 
     **解決策**: デフォルトのクラスターを設定します。
 
@@ -175,4 +175,4 @@ You: "List my clusters"
 
 ## 次のステップ\{#next-step}
 
-Zilliz Claude Code Plugin と Zilliz Gemini CLI 拡張機能は、どちらも基盤となる Zilliz CLI を共有しています。プロンプトの作成方法については、[Zilliz Claude Code Plugin の機能](./zilliz-plugin-capabilities) と [Zilliz Claude Code Plugin の例](./zilliz-plugin-examples) を参照してください。
+Zilliz Claude Code Plugin と Zilliz Gemini CLI 拡張機能は、どちらも内部で Zilliz CLI を共有しています。プロンプトの作成方法については、[Zilliz Claude Code Plugin の機能](./zilliz-plugin-capabilities) および [Zilliz Claude Code Plugin の例](./zilliz-plugin-examples) を参照してください。

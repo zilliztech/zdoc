@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-integrations-prompts
 sidebar_label: "統合"
-sidebar_position: 10
+sidebar_position: 21
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-integrations-prompts/source.md"
 
 ---

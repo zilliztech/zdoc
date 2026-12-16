@@ -6,25 +6,25 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるよう支援できます。 | Cloud"
+description: "AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-indexes
 sidebar_label: "インデックス"
-sidebar_position: 13
+sidebar_position: 24
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/indexes/source.md"
 
 ---
 
 # インデックス
 
-AI 搭載 IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるよう支援できます。
+AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。
 
 ## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud プロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールに含めます。次の表は、各ツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud プロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールに含めます。以下の表は、各ツールでプロンプトを配置する場所を示しています。
 
-| **ツール** | **プロンプトの配置場所** | **参照先** |
+| **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
 | Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [Store instructions and memories](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [Configure project rules](https://docs.cursor.com/en/context/rules) |

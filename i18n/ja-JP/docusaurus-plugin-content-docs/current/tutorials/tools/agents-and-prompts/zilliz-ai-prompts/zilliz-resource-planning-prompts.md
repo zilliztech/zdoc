@@ -6,30 +6,30 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | Cloud"
+description: "このプロンプトは AI を活用した IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-resource-planning-prompts
 sidebar_label: "リソース計画"
-sidebar_position: 2
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-resource-planning-prompts/source.md"
 
 ---
 
 # リソース計画
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
+このプロンプトは AI を活用した IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
 ## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud プロンプトをリポジトリ内のファイルに保存してから、チャット時に AI ツールに含めます。次の表は、各ツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud プロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールに含めてください。以下の表は、さまざまなツールでプロンプトを配置する場所を示しています。
 
 | **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
 | Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
 | GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI のコードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI の Codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}
 
