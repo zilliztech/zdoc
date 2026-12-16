@@ -1,37 +1,37 @@
 ---
-title: "Import | BYOC"
+title: "インポート | BYOC"
 slug: /zilliz-import-prompts
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。 | BYOC"
+description: "このプロンプトは AI を活用した IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: cloud-zilliz-import-prompts
-sidebar_label: "Import"
-sidebar_position: 7
+sidebar_label: "インポート"
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-import-prompts/source.md"
 
 ---
 
-# Import
+# インポート
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。
+このプロンプトは AI を活用した IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
-## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
+## プロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、AI ツールでのチャット時に含めてください。以下の表は、各種ツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めます。以下の表は、各ツールでプロンプトを配置する場所を示しています。
 
-| **ツール** | **プロンプトの配置場所** | **参考** |
+| **ツール** | **プロンプトの配置場所** | **参照先** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
+| Claude Code | `CLAUDE.md` ファイルにプロンプトを含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使って参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Gemini CLI | `GEMINI.md` ファイルにプロンプトを含めます。 | [Gemini CLI の Codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
-## Prompt\{#prompt}
+## プロンプト\{#prompt}
 
 ````plaintext
   # Zilliz Cloud Import Prompt
