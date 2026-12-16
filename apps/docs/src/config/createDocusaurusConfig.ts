@@ -318,6 +318,15 @@ export function createDocusaurusConfig(
         },
         items: profile.navigation.items.map(item => ({...item})),
       },
+      /* prism-react-renderer only bundles a small grammar set (python, go,
+         rust, cpp, json, ...). The legacy site config loaded the rest through
+         prismjs components; the profile-driven rewrite dropped that config,
+         so bash/java code blocks (guides' curl examples, API Java samples)
+         rendered as plain text. Restore the legacy grammar list here;
+         `bash` also registers the `sh`/`shell` aliases. */
+      prism: {
+        additionalLanguages: ['java', 'go', 'bash', 'json'],
+      },
     },
     customFields: {
       site: profile.id,

@@ -1048,6 +1048,13 @@ describe('createDocusaurusConfig', () => {
     }
   });
 
+  it('registers the prism grammars the content uses on both sites', () => {
+    for (const siteProfile of [profile({}), profile({id: 'zh-CN', language: 'zh-Hans', outputDir: 'build/zh-CN'})]) {
+      const prism = (createDocusaurusConfig(siteProfile, {}).themeConfig as {prism?: {additionalLanguages?: string[]}}).prism;
+      expect(prism?.additionalLanguages).toEqual(expect.arrayContaining(['java', 'go', 'bash', 'json']));
+    }
+  });
+
   it('keeps the application bootstrap thin and exact', () => {
     const bootstrap = readFileSync(
       path.join(process.cwd(), 'apps/docs/docusaurus.config.ts'),
