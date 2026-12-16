@@ -4386,6 +4386,12 @@ test('toc PR validation workflow policy rejects permission, queue, paths-filter,
     [s => s.replace('[[ -d toc/en/guides ]]', '[[ -f toc/en/guides/index.yaml ]]'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
     [s => s.replace('content/en/guides', 'content/en/guides/tutorials'), 'full dev content roots'],
     [s => s.replaceAll('pnpm docs-tooling toc validate', 'echo skipped validate'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [objectMutation(w => { delete step(w, 'validate', 'Validate TOC candidate').env.COMPARISON_BASE }), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('pnpm docs-tooling toc pr-diff', 'echo skipped pr-diff'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('--base-ref "$COMPARISON_BASE"', '--base-ref origin/master'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('--emit-github-annotations', '--json'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('--summary-file "$GITHUB_STEP_SUMMARY" || pr_diff_status=$?', '--summary-file "$GITHUB_STEP_SUMMARY" || true'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('-z "$unexpected_toc_entries" && ', ''), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
     [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
   ]
   try {
@@ -4419,10 +4425,18 @@ test('Guides assembly TOC shadow compare policy enforces read-only --report-only
   const stepById = (workflow, id) => workflow.jobs.assemble.steps.find(item => item.id === id)
   const fixtures = [
     [objectMutation(w => { delete stepById(w, 'toc_shadow_compare')['continue-on-error'] }), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [objectMutation(w => { delete stepById(w, 'toc_shadow_compare').env.GUIDES_TOC_SOURCE }), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [s => s.replace('if [[ "$GUIDES_TOC_SOURCE" == "git" ]]; then', 'if [[ "$GUIDES_TOC_SOURCE" == "never" ]]; then'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [objectMutation(w => {
+      const target = stepById(w, 'toc_shadow_compare')
+      const guard = 'if [[ "$GUIDES_TOC_SOURCE" == "git" ]]; then\n  echo \'Skipping legacy Feishu TOC shadow comparison when GUIDES_TOC_SOURCE=git\'\n  exit 0\nfi\n'
+      target.run = `${target.run.replace(guard, '')}\n${guard}`
+    }), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('--report-only', '--fail-on-diff'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('--candidate-snapshot "$candidate_snapshot"', '--snapshot "$candidate_snapshot"'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('$RUNNER_TEMP/toc-shadow-diff-${TOC_SHADOW_SITE}.json', 'generated/${TOC_SHADOW_SITE}/toc-shadow-diff.json'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('--site "$TOC_SHADOW_SITE"', '--site "${{ inputs.site }}"'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [objectMutation(w => { stepById(w, 'toc_shadow_upload').if = '${{ always() }}' }), 'TOC shadow diff report upload must run always'],
     [objectMutation(w => { stepById(w, 'toc_shadow_upload').with['if-no-files-found'] = 'error' }), 'TOC shadow diff report upload must run always'],
     [objectMutation(w => { stepById(w, 'toc_shadow_upload').with.name = 'wrong-artifact-${{ inputs.site }}' }), 'TOC shadow diff report upload must run always'],
     [objectMutation(w => { delete stepById(w, 'toc_shadow_upload').with.overwrite }), 'TOC shadow diff report upload must run always'],

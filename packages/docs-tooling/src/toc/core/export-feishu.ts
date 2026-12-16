@@ -1,7 +1,7 @@
 import { JSON_SCHEMA, dump as yamlDump } from 'js-yaml'
 import slugify from 'slugify'
-import { deriveGroupKey, deriveSectionKey, keyToCategoryPath, resolvePagePublishTargets } from './compile.ts'
-import { isValidTocPageId } from './schema.ts'
+import { deriveGroupKey, deriveLinkKey, deriveSectionKey, keyToCategoryPath, resolvePagePublishTargets } from './compile.ts'
+import { classifyTocLink, isValidTocPageId } from './schema.ts'
 import type {
   SidebarCategoryItem,
   SidebarDocItem,
@@ -111,6 +111,7 @@ export function extractReleaseNotesFromSidebar(
 
   const transformed = items.map(node => {
     if (node.type !== 'category' || node.label !== getStartedLabel) return node
+    const parentPath = keyToCategoryPath(node.key ?? 'category:tutorials/get-started')
     const nextItems = node.items.map(child => {
       if (child.type === 'category' && child.label === releaseNotesLabel) {
         releasesItems = child.items
@@ -122,6 +123,7 @@ export function extractReleaseNotesFromSidebar(
           type: 'link',
           label: child.label,
           href: RELEASE_NOTES_HREF,
+          key: deriveLinkKey(parentPath, { label: child.label }, classifyTocLink(RELEASE_NOTES_HREF)),
         }
         return linkItem
       }
@@ -537,6 +539,7 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
   const convertLinkItem = (
     linkItem: SidebarLinkItem,
     itemTargets: readonly TocTarget[],
+    parentPath: string,
     parentExplicitTargets: readonly TocTarget[] | undefined,
     parentChannel: TocChannel,
     forceExplicitTarget: boolean,
@@ -559,6 +562,9 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
       (itemTargets.length === 1 &&
         !(parentExplicitTargets && targetsEqual(parentExplicitTargets, itemTargets)))
 
+    const defaultKey = deriveLinkKey(parentPath, { label: linkItem.label }, classifyTocLink(linkValue))
+    const needsKey = linkItem.key !== undefined && linkItem.key !== defaultKey
+
     stats.totalNodes += 1
     stats.links += 1
 
@@ -566,7 +572,7 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
       kind: 'link',
       label: linkItem.label,
       link: linkValue,
-      ...(linkItem.key !== undefined ? { key: linkItem.key } : {}),
+      ...(needsKey ? { key: linkItem.key } : {}),
       ...(needsTargets ? { targets: itemTargets } : {}),
       ...(needsChannel ? { channel: itemChannel } : {}),
     }
@@ -592,7 +598,7 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
           )
         } else if (saasItem.type === 'link') {
           nodes.push(
-            convertLinkItem(saasItem, ['saas', 'paas'], parentExplicitTargets, parentChannel, false, true),
+            convertLinkItem(saasItem, ['saas', 'paas'], parentPath, parentExplicitTargets, parentChannel, false, true),
           )
         } else if (saasItem.type === 'category' && byocItem.type === 'category') {
           const groupKey = deriveGroupKey(parentPath, saasItem.label, saasItem.key)
@@ -654,6 +660,7 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
           convertLinkItem(
             item,
             itemTargets,
+            parentPath,
             parentExplicitTargets,
             parentChannel,
             pair.forceExplicitTarget,

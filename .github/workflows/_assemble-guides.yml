@@ -263,13 +263,20 @@ jobs:
           fi
       - name: Compare Git TOC against assembled Guides (shadow mode)
         id: toc_shadow_compare
+        # Stays unconditional so the observe-only assembly interval has no workflow-level conditions;
+        # short-circuits inside shell when GUIDES_TOC_SOURCE=git (runs only during feishu rollback).
         continue-on-error: true
         env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
           TOC_SHADOW_SITE: ${{ inputs.site }}
           TOC_SHADOW_MASTER_SHA: ${{ inputs.master_sha }}
           TOC_SHADOW_DEV_SHA: ${{ inputs.dev_baseline_sha }}
         run: |
           set -euo pipefail
+          if [[ "$GUIDES_TOC_SOURCE" == "git" ]]; then
+            echo 'Skipping legacy Feishu TOC shadow comparison when GUIDES_TOC_SOURCE=git'
+            exit 0
+          fi
           candidate_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
           shadow_snapshot="$candidate_snapshot"
           if [[ -f packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json ]]; then
@@ -527,7 +534,7 @@ jobs:
           if-no-files-found: ignore
       - id: toc_shadow_upload
         name: Upload TOC shadow diff report
-        if: ${{ always() }}
+        if: ${{ always() && inputs.guides_toc_source != 'git' }}
         continue-on-error: true
         uses: actions/upload-artifact@v6
         with:

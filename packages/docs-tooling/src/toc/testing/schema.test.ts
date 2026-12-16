@@ -39,6 +39,108 @@ extra_sidebars:
     })
   })
 
+  it('normalizes extra_sidebars.releasesSidebar string shorthand identically to { file } and rejects invalid shorthand', () => {
+    const shorthand = parseTocIndexYaml(
+      `sections:
+  - { group: Get Started, file: get-started.yaml }
+extra_sidebars:
+  releasesSidebar: releases.yaml
+`,
+      { site: 'en' },
+    )
+    expect('index' in shorthand).toBe(true)
+    if (!('index' in shorthand)) return
+    expect(shorthand.index.extra_sidebars?.releasesSidebar).toEqual({
+      file: 'releases.yaml',
+      line: 4,
+    })
+
+    const quoted = parseTocIndexYaml(
+      `sections:
+  - { group: Get Started, file: get-started.yaml }
+extra_sidebars:
+  releasesSidebar: 'releases.yaml' # trailing comment
+`,
+      { site: 'en' },
+    )
+    expect('index' in quoted).toBe(true)
+    if ('index' in quoted) {
+      expect(quoted.index.extra_sidebars?.releasesSidebar).toEqual({
+        file: 'releases.yaml',
+        line: 4,
+      })
+    }
+
+    const flowMappingForm = parseTocIndexYaml(
+      `sections:
+  - { group: Get Started, file: get-started.yaml }
+extra_sidebars:
+  releasesSidebar: { file: releases.yaml }
+`,
+      { site: 'en' },
+    )
+    expect('index' in flowMappingForm).toBe(true)
+    if ('index' in flowMappingForm) {
+      expect(flowMappingForm.index.extra_sidebars?.releasesSidebar).toEqual(
+        shorthand.index.extra_sidebars?.releasesSidebar,
+      )
+    }
+
+    const blockMappingForm = parseTocIndexYaml(
+      `sections:
+  - { group: Get Started, file: get-started.yaml }
+extra_sidebars:
+  releasesSidebar:
+    file: releases.yaml
+`,
+      { site: 'en' },
+    )
+    expect('index' in blockMappingForm).toBe(true)
+    if ('index' in blockMappingForm) {
+      expect(blockMappingForm.index.extra_sidebars?.releasesSidebar).toEqual({
+        file: 'releases.yaml',
+        line: 5,
+      })
+    }
+
+    // Invalid shorthand filenames and non-string/non-mapping values fail with TOC_SCHEMA_INVALID + line
+    for (const [label, rawValue, expectedPattern] of [
+      ['empty string', '""', /must be a nonempty string/],
+      ['self-reference', 'index.yaml', /must not reference "index\.yaml"/],
+      ['path traversal', '../releases.yaml', /Invalid section file/],
+      ['nested path', 'sub/releases.yaml', /Invalid section file/],
+      ['non-yaml extension', 'releases.txt', /Invalid section file/],
+      ['duplicate section file', 'get-started.yaml', /Duplicate file "get-started\.yaml"/],
+      ['number value', '123', /must be a filename string or a YAML mapping/],
+      ['null value', 'null', /must be a filename string or a YAML mapping/],
+      ['array value', '[releases.yaml]', /must be a filename string or a YAML mapping/],
+      ['boolean value', 'true', /must be a filename string or a YAML mapping/],
+    ] as const) {
+      const bad = parseTocIndexYaml(
+        `sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  releasesSidebar: ${rawValue}\n`,
+        { site: 'en' },
+      )
+      expect('errors' in bad, `expected failure for ${label}`).toBe(true)
+      if ('errors' in bad) {
+        expect(bad.errors[0].code, label).toBe('TOC_SCHEMA_INVALID')
+        expect(bad.errors[0].line, label).toBe(4)
+        expect(bad.errors[0].message, label).toMatch(expectedPattern)
+      }
+    }
+
+    // Only releasesSidebar is allowed inside extra_sidebars
+    const unknownExtra = parseTocIndexYaml(
+      `sections:\n  - { group: Get Started, file: get-started.yaml }\nextra_sidebars:\n  otherSidebar: releases.yaml\n`,
+      { site: 'en' },
+    )
+    expect('errors' in unknownExtra).toBe(true)
+    if ('errors' in unknownExtra) {
+      expect(unknownExtra.errors[0].code).toBe('TOC_SCHEMA_INVALID')
+      expect(unknownExtra.errors[0].line).toBe(4)
+      expect(unknownExtra.errors[0].message).toContain('extra_sidebars.otherSidebar')
+    }
+  })
+
   it('defaults schema_version to 1 when omitted and rejects unsupported versions', () => {
     const ok = parseTocIndexYaml('sections:\n  - { group: Get Started, file: get-started.yaml }\n')
     expect('index' in ok && ok.index.schema_version).toBe(1)

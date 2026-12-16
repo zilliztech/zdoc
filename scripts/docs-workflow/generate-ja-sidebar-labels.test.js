@@ -179,6 +179,7 @@ test('the committed dictionary covers every link-shaped key the publication lane
     { type: 'link', key: 'link:tutorials/client-libraries/nodejs', label: 'Node.js', href: '/reference/nodejs' },
     { type: 'link', key: 'link:tutorials/client-libraries/python', label: 'Python', href: '/reference/python' },
     { type: 'link', key: 'link:tutorials/client-libraries/restful-api', label: 'RESTful API', href: '/reference/restful' },
+    { type: 'link', key: 'link:tutorials/get-started/release-notes', label: 'Release notes', href: '/docs/changelogs' },
     { type: 'link', key: 'link:tutorials/tools/zilliz-cli', label: 'Zilliz CLI', href: '/reference/cli/cli/overview' },
     { type: 'link', key: 'ref:tutorials/ai-models/reranking-models/cohere-model-ranker', label: 'Cohere Ranker', href: '/docs/cohere-model-ranker' },
     { type: 'link', key: 'ref:tutorials/ai-models/reranking-models/hugging-face-ranker', label: 'Hugging Face Ranker', href: '/docs/hugging-face-ranker' },

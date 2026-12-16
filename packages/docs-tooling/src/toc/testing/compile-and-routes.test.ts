@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { deriveExpectedChannelRoutes, formatChannelRoutesFile } from '../core/channel-routes.ts'
-import { compileToc } from '../core/compile.ts'
+import { compileToc, deriveGroupKey, deriveLinkKey } from '../core/compile.ts'
 import { checkJaSidebarLabelCoverage } from '../core/ja-labels.ts'
-import { parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
+import { classifyTocLink, parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
 import type {
   SidebarCategoryItem,
   SidebarLinkItem,
@@ -149,10 +149,14 @@ pages:
     ])
     expect(byocGetStarted.items.map(i => ('label' in i ? i.label : i.value))).toEqual(['Quickstart'])
 
-    // Release notes link omits `key` so bare "Release notes" key matches ja-JP dictionary
+    // Release notes link derives a deterministic link: key when explicit key is omitted
     const releaseLink = saasGetStarted.items[2] as SidebarLinkItem
-    expect(releaseLink).toEqual({ type: 'link', label: 'Release notes', href: '/docs/changelogs' })
-    expect('key' in releaseLink).toBe(false)
+    expect(releaseLink).toEqual({
+      type: 'link',
+      label: 'Release notes',
+      href: '/docs/changelogs',
+      key: 'link:tutorials/get-started/release-notes',
+    })
 
     // Shortcut links expand to /docs/ vs /docs/byoc/ and preserve ref:/link: keys
     const saasAccess = (compiled.guidesSidebar[1] as SidebarCategoryItem).items[0] as SidebarCategoryItem
@@ -187,9 +191,10 @@ pages:
       },
     ])
 
-    // ja-JP dictionary coverage checks category:, ref:, link:, and bare "Release notes"
+    // ja-JP dictionary coverage checks category:, ref:, and derived/explicit link: keys
     const jaDict = {
       'Release notes': 'リリースノート',
+      'link:tutorials/get-started/release-notes': 'リリースノート',
       'category:tutorials/deployment': 'デプロイ',
       'category:tutorials/get-started': 'はじめに',
       'category:tutorials/get-started/saas-only': 'SaaS 専用',
@@ -202,7 +207,7 @@ pages:
     const coverage = checkJaSidebarLabelCoverage(compiled, jaDict)
     expect(coverage.missing).toEqual([])
     expect(coverage.coveredUniqueKeys).toBe(coverage.totalUniqueKeys)
-    expect(coverage.entriesByPlugin.guides['sidebar.default.link.Release notes']?.message).toBe('リリースノート')
+    expect(coverage.entriesByPlugin.guides['sidebar.default.link.link:tutorials/get-started/release-notes']?.message).toBe('リリースノート')
     expect(coverage.entriesByPlugin['guides-byoc']['sidebar.default.link.ref:tutorials/management/database']?.message).toBe('データベース')
   })
 
@@ -280,5 +285,111 @@ pages:
       '/ja-JP/docs/new-feature',
     ])
     expect(formatChannelRoutesFile(withJa.retiredRoutes)).toBe('/docs/old-feature\n/ja-JP/docs/old-feature\n')
+  })
+
+  it('derives Unicode-safe group keys without CJK collisions and deterministic link keys across shortcuts, C++, and CJK labels', () => {
+    // Explicit key always wins
+    expect(deriveGroupKey('tutorials/get-started', '快速开始', 'category:custom/explicit')).toBe(
+      'category:custom/explicit',
+    )
+    // ASCII labels keep strict ASCII slugification (100% unchanged for English & JA labels)
+    expect(deriveGroupKey('tutorials/development', 'Access Control & Roles')).toBe(
+      'category:tutorials/development/access-control-and-roles',
+    )
+    expect(deriveGroupKey('tutorials/management', 'Metrics & Alerts')).toBe(
+      'category:tutorials/management/metrics-and-alerts',
+    )
+    expect(deriveGroupKey('tutorials/management', 'Single Sign-on (SSO)')).toBe(
+      'category:tutorials/management/single-sign-on-sso',
+    )
+    // Pure CJK, mixed ASCII+CJK, and slugify charMap traps (元 -> yuan, & -> and) preserve Unicode with 0 collisions
+    const cjkLabels = [
+      '快速开始',
+      '集群管理',
+      '访问控制',
+      '数据导入 / 导出',
+      '版本说明书',
+      'FAQ：集群',
+      'FAQ：安全',
+      'AI 模型',
+      'AI 提示词',
+      '元数据管理',
+      '单元配置',
+      '权限 & 角色',
+      '用户 & 组',
+    ]
+    const derivedGroupKeys = cjkLabels.map(label => deriveGroupKey('tutorials/zh', label))
+    expect(derivedGroupKeys).toEqual([
+      'category:tutorials/zh/快速开始',
+      'category:tutorials/zh/集群管理',
+      'category:tutorials/zh/访问控制',
+      'category:tutorials/zh/数据导入-导出',
+      'category:tutorials/zh/版本说明书',
+      'category:tutorials/zh/faq-集群',
+      'category:tutorials/zh/faq-安全',
+      'category:tutorials/zh/ai-模型',
+      'category:tutorials/zh/ai-提示词',
+      'category:tutorials/zh/元数据管理',
+      'category:tutorials/zh/单元配置',
+      'category:tutorials/zh/权限-角色',
+      'category:tutorials/zh/用户-组',
+    ])
+    expect(new Set(derivedGroupKeys).size).toBe(cjkLabels.length)
+    // Punctuation-only label falls back to 'group'
+    expect(deriveGroupKey('tutorials/zh', '---!!!---')).toBe('category:tutorials/zh/group')
+
+    // Link keys: C++ -> cpp, Node.js -> nodejs, RESTful API -> restful-api, mixed C++ + CJK -> cpp-参考
+    expect(
+      deriveLinkKey('tutorials/client-libraries', { label: 'C++' }, classifyTocLink('/reference/cpp')),
+    ).toBe('link:tutorials/client-libraries/cpp')
+    expect(
+      deriveLinkKey('tutorials/client-libraries', { label: 'C++ 参考' }, classifyTocLink('/reference/cpp')),
+    ).toBe('link:tutorials/client-libraries/cpp-参考')
+    expect(
+      deriveLinkKey('tutorials/client-libraries', { label: 'Node.js' }, classifyTocLink('/reference/nodejs')),
+    ).toBe('link:tutorials/client-libraries/nodejs')
+    expect(
+      deriveLinkKey('tutorials/client-libraries', { label: 'RESTful API' }, classifyTocLink('/reference/restful')),
+    ).toBe('link:tutorials/client-libraries/restful-api')
+    // CJK external / absolute link keys preserve Unicode characters
+    expect(
+      deriveLinkKey('tutorials/get-started', { label: '版本说明书' }, classifyTocLink('/docs/changelogs')),
+    ).toBe('link:tutorials/get-started/版本说明书')
+    expect(
+      deriveLinkKey('tutorials/tools', { label: '开发者社区' }, classifyTocLink('https://milvus.io/community')),
+    ).toBe('link:tutorials/tools/开发者社区')
+    // Punctuation-only external link label falls back to 'link'
+    expect(
+      deriveLinkKey('tutorials/tools', { label: '***' }, classifyTocLink('https://example.com')),
+    ).toBe('link:tutorials/tools/link')
+    // Shortcut ref: with and without #anchor (and empty trailing #)
+    expect(
+      deriveLinkKey('tutorials/management', { label: 'Database' }, classifyTocLink('database')),
+    ).toBe('ref:tutorials/management/database')
+    expect(
+      deriveLinkKey(
+        'tutorials/development/search',
+        { label: 'Iterative Filtering' },
+        classifyTocLink('filtered-search#iterative-filtering'),
+      ),
+    ).toBe('ref:tutorials/development/search/filtered-search#iterative-filtering')
+    expect(
+      deriveLinkKey('tutorials/management', { label: 'Database' }, classifyTocLink('database#')),
+    ).toBe('ref:tutorials/management/database')
+    // Explicit key override always wins for both shortcut and external links
+    expect(
+      deriveLinkKey(
+        'tutorials/management',
+        { label: 'Database', key: 'ref:custom/db-key' },
+        classifyTocLink('database#overview'),
+      ),
+    ).toBe('ref:custom/db-key')
+    expect(
+      deriveLinkKey(
+        'tutorials/client-libraries',
+        { label: 'C++', key: 'link:custom/cpp-sdk' },
+        classifyTocLink('/reference/cpp'),
+      ),
+    ).toBe('link:custom/cpp-sdk')
   })
 })
