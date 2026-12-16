@@ -10,8 +10,8 @@ description: "別の Zilliz Cloud Dedicated クラスター上のコレクショ
 type: origin
 displayed_sidebar: default
 token: cloud-use-collection-from-a-dedicated-cluster-as-data-source
-sidebar_label: "ソースとしてのコレクション"
-sidebar_position: 2
+sidebar_label: "コレクションをソースとして使用"
+sidebar_position: 59
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 
 ---
@@ -24,35 +24,35 @@ import TabItem from '@theme/TabItem';
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は Enterprise（SaaS）でのみ利用できます。
+この機能は Enterprise（SaaS）でのみ使用できます。
 
 </FeatureNote>
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-この機能は AWS で利用できます。Google Cloud および Microsoft Azure では利用できません。
+この機能は AWS で使用できます。Google Cloud および Microsoft Azure では使用できません。
 
 </FeatureNote>
 
 別の Zilliz Cloud Dedicated クラスター上のコレクションを、外部コレクションのデータソースとして使用できます。
 
-Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の2つのスキームを受け付けます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある、Milvus v3.0.x と互換性のある別の Dedicated クラスター上のコレクションを指します。スキームは小文字である必要があり、3つのセグメントはすべて必須です（データベース名として `default` を含む）。また、末尾のスラッシュは1つまで許容されます。
+Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け入れます。`milvus://` スキームは、同じプロジェクトおよびリージョン内にある、Milvus v3.0.x と互換性のある別の Dedicated クラスター上のコレクションを指します。スキームは小文字である必要があり、3 つのセグメントはすべて必須です（データベース名としての `default` を含む）。末尾のスラッシュは 1 つだけ許容されます。
 
 ## 事前準備\{#before-you-start}
 
-- 十分な権限（ターゲットでの read/write、およびクロスクラスターソースの場合はソースでの読み取り）を持つ **API キー**を取得していること。ユーザー名:パスワード形式のトークンは受け付けられません。
+- 十分な権限を持つ **API キー**を取得していること（ターゲットに対する read/write、およびクロスクラスターソースの場合はソースに対する読み取り）。ユーザー名:パスワード形式のトークンは使用できません。
 
-- 別の Dedicated クラスターのコレクションを使用する場合、ソースは、ターゲットと同じプロジェクトおよびリージョン内にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットは、クエリクラスターを指定してプロジェクトエンドポイント経由でアクセスする Search in Lake-Search 用のデータベースです。
+- 別の Dedicated クラスターのコレクションをソースとする場合、ソースが、ターゲットと同じ**プロジェクトおよびリージョン**内にある、**Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではない）であり、ターゲットが、クエリクラスターを使用してプロジェクトエンドポイント経由でアクセスする Search in Lake-Search 用データベースであること。
 
-- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK と RESTful API を通じてのみ利用できます。コンソールはこのソースタイプをサポートしていません。`milvus://` スキームは **AWS リージョン**でのみサポートされていることに注意してください。
+- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK および RESTful API 経由でのみ利用できます。コンソールはこのソースタイプをサポートしていません。`milvus://` スキームは **AWS リージョン**でのみサポートされていることに注意してください。
 
 ## コレクションを作成する\{#create-the-collection}
 
-`external_source` をソースコレクションの `milvus://` URI に設定してスキーマを作成します。各フィールドについて、`external_field` をソースコレクション内の対応するフィールドの名前に設定します。この例ではソースのフィールド名を維持しています。`milvus://` ソースの形式はデフォルトで `milvus-table` になるため、`external_spec` は省略できます。
+ソースコレクションの `milvus://` URI を `external_source` に設定してスキーマを作成します。各フィールドについて、`external_field` にソースコレクション内の対応するフィールド名を設定します。この例では、ソースのフィールド名をそのまま使用します。`milvus://` ソースの形式はデフォルトで `milvus-table` になるため、`external_spec` は省略できます。
 
 <Admonition type="info" title="Notes">
 
-Python では、API キーと `option={"cluster_id": "<query cluster id>"}` を指定してプロジェクトエンドポイントに接続します。ここで、`<query cluster id>` は、ターゲットデータベースにコンピューティングを提供する Lake-Search の ID です。プロジェクトエンドポイントの詳細については、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。
+Python では、API キーと `option={"cluster_id": "<query cluster id>"}` を使用してプロジェクトエンドポイントに接続します。ここで、`<query cluster id>` は、ターゲットデータベースにコンピューティングリソースを提供する Lake-Search の ID です。プロジェクトエンドポイントの詳細については、[Search in Lake-Search 用の接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -149,13 +149,13 @@ curl --request POST \
 
 <NextChannel action="include">
 
-ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションは、ソースの Struct サブフィールドのサブセットを射影できます。これは、ソース行の NULL の StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドを対象とします。
+ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションは、ソースの Struct サブフィールドのサブセットを射影できます。これには、ソース行の NULL の StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素単位で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドが含まれます。
 
 </NextChannel>
 
 ## describe で確認する\{#verify-with-describe}
 
-コレクションを作成したら、describe を実行して、ソースコレクションにバインドされていることを確認します。
+コレクションを作成した後、describe を実行して、ソースコレクションにバインドされていることを確認します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -186,24 +186,24 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-`describe_collection` は、渡したとおりの `external_source` URI を返します。`external_spec` には、`format`（`milvus-table`）とソースバインディング（ソースインスタンス、データベース、コレクション）が含まれます。フィールド ID はソースコレクションから保持されます（`preserve_field_ids=true`）。認証情報は返されません。
+`describe_collection` は、渡したとおりの `external_source` URI を返します。`external_spec` には、`format`（`milvus-table`）とソースのバインディング（ソースインスタンス、データベース、コレクション）が含まれます。フィールド ID はソースコレクションから保持されます（`preserve_field_ids=true`）。認証情報は返されません。
 
-## データをリフレッシュする\{#refresh-data}
+## データを更新する\{#refresh-data}
 
-リフレッシュでは、外部コレクションをリクエストで渡された `external_source` に再バインドし、最新のデータを同期します。`external_source` を省略すると、永続化されたソースが再利用され、リフレッシュはそのソースから引き続き最新のデータを同期します。
+更新を実行すると、外部コレクションがリクエストで渡された `external_source` に再バインドされ、最新データが同期されます。`external_source` を省略した場合は、永続化されたソースが再利用され、そのソースから最新データが引き続き同期されます。
 
-リフレッシュジョブは、`RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。リフレッシュの実行中に別のリフレッシュを送信すると拒否されます。リフレッシュはインデックスの構築が完了するまで待機するため、その所要時間はデータサイズに応じて変化し、大規模なコレクションでは数秒から数時間になります。
+更新ジョブは、`RefreshInProgress` から `RefreshCompleted` または `RefreshFailed` に遷移します。進行中の更新がある間に送信された 2 回目の更新は拒否されます。更新はインデックスの構築が完了するまで待機するため、所要時間はデータサイズに応じて長くなり、大規模なコレクションでは数秒から数時間に及びます。
 
-リフレッシュリクエストを送信して進行状況を追跡する方法については、「外部コレクションを作成する」の [ステップ 5: データをリフレッシュする](./create-external-collection#step-5-refresh-data) を参照してください。
+更新リクエストの送信方法と進行状況の追跡方法については、外部コレクションの作成の[ステップ 5: データを更新する](./create-external-collection#step-5-refresh-data) を参照してください。
 
 ## トラブルシューティング\{#troubleshooting}
 
-次の表に、発生する可能性のあるエラーとその解決方法を示します。
+次の表に、発生する可能性があるエラーとその解決方法を示します。
 
 | シナリオ | エラーメッセージ | 解決方法 |
 | --- | --- | --- |
-| URI の形式が不正、またはセグメントが不足している | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI を3セグメント形式に修正します。 |
-| ソースインスタンスが存在しない、または読み取りできない | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
+| URI の形式が不正、またはセグメントが不足している | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI を 3 つのセグメント形式に修正します。 |
+| ソースインスタンスが存在しない、または読み取れない | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
 | ソースコレクションが存在しない | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | データベース名とコレクション名を確認します。 |
 | 形式の競合 | `external_spec.format must be "milvus-table" (or omitted) for a milvus:// source, got "parquet"` | `external_spec` を省略するか、その形式を `milvus-table` に設定します。 |
-| 同時リフレッシュ | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | 現在のリフレッシュジョブが完了するまで待機します。 |
+| 更新の同時実行 | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | 現在の更新ジョブが完了するまで待ちます。 |

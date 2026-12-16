@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-truncate-collection
 sidebar_label: "コレクションの Truncate"
-sidebar_position: 11
+sidebar_position: 150
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/truncate-collection/source.md"
 
 ---

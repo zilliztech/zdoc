@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "バッチジョブは非同期で実行され、送信から完了までの間に複数の状態を遷移します。このページでは、ジョブのライフサイクルについて説明したうえで、ジョブの一覧表示、ジョブの詳細の取得、およびキャンセル可能な状態にあるジョブのキャンセル方法を説明します。 | Cloud"
+description: "バッチジョブは非同期で実行され、送信から完了までに複数の状態を遷移します。このページでは、ジョブのライフサイクルを説明したうえで、ジョブの一覧表示、ジョブ詳細の取得、キャンセル可能な状態にあるジョブのキャンセル方法を説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-batch-jobs
 sidebar_label: "バッチジョブの管理"
-sidebar_position: 7
+sidebar_position: 126
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-batch-jobs/source.md"
 
 ---
@@ -20,11 +20,11 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-この機能は、対象となるすべての AWS リージョンでのみ利用できます。Google Cloud および Microsoft Azure では利用できません。有効にするには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。
+この機能は、対象となるすべての AWS リージョンでのみ利用できます。Google Cloud と Microsoft Azure では利用できません。有効にするには、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
 
 </FeatureNote>
 
-バッチジョブは非同期で実行され、送信から完了までの間に複数の状態を遷移します。このページでは、ジョブのライフサイクルについて説明したうえで、ジョブの一覧表示、ジョブの詳細の取得、およびキャンセル可能な状態にあるジョブのキャンセル方法を説明します。
+バッチジョブは非同期で実行され、送信から完了までに複数の状態を遷移します。このページでは、ジョブのライフサイクルを説明したうえで、ジョブの一覧表示、ジョブ詳細の取得、キャンセル可能な状態にあるジョブのキャンセル方法を説明します。
 
 ## ジョブの状態を理解する\{#understand-job-states}
 
@@ -32,17 +32,17 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 ![SWfawcEqhhLaP2bltqkcy9bUn8g](https://zdoc-images.s3.us-west-2.amazonaws.com/SWfawcEqhhLaP2bltqkcy9bUn8g.png)
 
-ジョブは通常、`PENDING` から `PREPARING`、そして `RUNNING` へと進み、その後で終了状態に達します。
+ジョブは通常、`PENDING` から `PREPARING`、次に `RUNNING` へと進み、その後で終端状態に到達します。
 
-`PENDING`、`PREPARING`、または `RUNNING` のジョブはキャンセルリクエストを受け付けますが、`SUCCEEDED`、`FAILED`、または `TIMEOUT` に達したジョブはキャンセルできません。すでにキャンセルフローにあるジョブに対する繰り返しのキャンセルリクエストは、冪等に処理されます。
+`PENDING`、`PREPARING`、または `RUNNING` のジョブはキャンセルリクエストを受け付けますが、`SUCCEEDED`、`FAILED`、または `TIMEOUT` に到達したジョブはキャンセルできなくなります。すでにキャンセルフローにあるジョブへの繰り返しのキャンセルリクエストは、冪等に処理されます。
 
 ## リージョン内のバッチジョブを一覧表示する\{#list-batch-jobs-in-a-region}
 
-特定のリージョン内のバッチジョブを一覧表示すると、アクセス可能なプロジェクト全体で送信されたジョブを確認できます。リクエストには、リージョン ID と `type=SPARK` が必要です。オプションのフィルターを組み合わせて、状態、ジョブ名のプレフィックス、または作成時刻で結果を絞り込むことができます。
+特定のリージョン内のバッチジョブを一覧表示すると、アクセスできるプロジェクトにまたがって送信されたジョブを確認できます。リクエストにはリージョン ID と `type=SPARK` が必要です。省略可能なフィルターを組み合わせて、状態、ジョブ名のプレフィックス、作成時刻で結果を絞り込めます。
 
-### リクエストの例\{#request-examples}
+### リクエスト例\{#request-examples}
 
-次の例では、`aws-us-west-2` 内でアクセス可能なすべてのプロジェクトのバッチジョブを一覧表示します。
+次の例では、`aws-us-west-2` 内でアクセスできるプロジェクトにまたがるすべてのバッチジョブを一覧表示します。
 
 ```bash
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -52,7 +52,7 @@ curl --request GET \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
-結果を絞り込むには、1 つ以上のオプションのフィルターを追加します。次の例では、名前が **`pk-dedup`** で始まる **`aws-us-west-2`** 内の **実行中** のバッチジョブを一覧表示します。1 ページあたり最大 **50** 件のジョブを返します。
+結果を絞り込むには、1 つ以上の省略可能なフィルターを追加します。次の例では、名前が **`pk-dedup`** で始まる **`aws-us-west-2`** 内の**実行中**のバッチジョブを一覧表示します。1 ページあたり最大 **50** 件のジョブを返します。
 
 ```bash
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -69,23 +69,23 @@ curl --request GET \
 
 ### 結果をフィルターする\{#filter-the-results}
 
-次の表に、ジョブ一覧リクエストに適用できるフィルターを示します。
+ジョブ一覧リクエストに適用できるフィルターは次の表のとおりです。
 
 | パラメーター | 必須 | 説明 |
 | --- | --- | --- |
 | `type` | はい | ジョブの種類です。このパラメーターには `SPARK` を指定します。 |
 | `regionId` | はい | バッチジョブを一覧表示するリージョンの ID です。 |
-| `status` | いいえ | `PENDING`、`RUNNING`、`SUCCEEDED` などの状態でジョブを絞り込みます。 |
-| `createdAfter` | いいえ | 指定した ISO 8601 タイムスタンプより後に作成されたジョブを返します。たとえば、`2026-07-30T00:00:00Z` です。 |
+| `status` | いいえ | 状態（`PENDING`、`RUNNING`、`SUCCEEDED` など）でジョブをフィルターします。 |
+| `createdAfter` | いいえ | 指定した ISO 8601 タイムスタンプ（`2026-07-30T00:00:00Z` など）より後に作成されたジョブを返します。 |
 | `createdBefore` | いいえ | 指定した ISO 8601 タイムスタンプより前に作成されたジョブを返します。 |
-| `pageSize` | いいえ | 1 ページあたりに返すジョブの数です。デフォルトは `20` で、有効範囲は `1`～`100` です。 |
+| `pageSize` | いいえ | 1 ページあたりに返すジョブ数です。デフォルトは `20` で、有効範囲は `1` から `100` です。 |
 | `pageToken` | いいえ | 前回のレスポンスで `nextPageToken` として返されたページネーショントークンです。 |
 
-オプションのフィルターは、上記のリクエスト例に示すように、同じリクエスト内で組み合わせることができます。
+省略可能なフィルターは、上記のリクエスト例に示すように、同じリクエスト内で組み合わせることができます。
 
 ### 結果をページネーションする\{#paginate-through-the-results}
 
-レスポンスに `nextPageToken` が含まれている場合は、その値を次のリクエストの `pageToken` として渡します。`nextPageToken` が存在しないか空になるまで繰り返します。
+レスポンスに `nextPageToken` が含まれている場合は、その値を次のリクエストの `pageToken` として渡します。`nextPageToken` が存在しないか空になるまで続けます。
 
 ```bash
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -103,7 +103,7 @@ curl --request GET \
 
 ### レスポンスを理解する\{#understand-the-response}
 
-成功したレスポンスでは、一致するジョブの総数、現在のページのジョブ、およびさらに結果がある場合に次のページを取得するためのトークンが返されます。
+成功レスポンスでは、条件に一致するジョブの総数、現在のページのジョブ、さらに結果が残っている場合に次のページを取得するためのトークンが返されます。
 
 ```json
 {
@@ -130,21 +130,21 @@ curl --request GET \
 }
 ```
 
-レスポンスの内容は次のとおりです。
+レスポンスには次の項目が含まれます。
 
-- `total`: リクエストのフィルターに一致するジョブの総数。
+- `total`: リクエストのフィルターに一致するジョブの総数です。
 
-- `items`: 現在のページで返されたバッチジョブ。
+- `items`: 現在のページで返されたバッチジョブです。
 
-- `nextPageToken`: 次のページを取得するために使用するトークン。これ以上結果がない場合、このフィールドは存在しないか空です。
+- `nextPageToken`: 次のページを取得するために使用するトークンです。これ以上結果がない場合、このフィールドは存在しないか空です。
 
-レスポンス内のパラメーターの詳細については、リファレンスページの [List batch jobs](/reference/restful/list-batch-jobs-v2) を参照してください。
+レスポンスのパラメーターの詳細については、リファレンスページ [List batch jobs](/reference/restful/list-batch-jobs-v2) を参照してください。
 
 ## プロジェクト内のバッチジョブの詳細を表示する\{#view-a-batch-job-details-in-a-project}
 
-ジョブ ID と、そのジョブが送信されたプロジェクトのプロジェクト ID を指定すると、バッチジョブの詳細を取得できます。
+バッチジョブの詳細は、ジョブ ID と、そのジョブが送信されたプロジェクトの ID を指定して取得できます。
 
-### リクエストの例\{#request-example}
+### リクエスト例\{#request-example}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
@@ -206,37 +206,37 @@ curl --request GET \
 }
 ```
 
-レスポンスの内容は次のとおりです。
+レスポンスには次の項目が含まれます。
 
-- **ジョブの状態と識別情報**: `jobId`、`jobName`、`status`、`regionId`、およびアプリケーションの識別子。
+- **ジョブの状態と識別情報**: `jobId`、`jobName`、`status`、`regionId`、およびアプリケーション識別子が含まれます。
 
-- **診断情報**: `failureReason`、履歴リンク、および利用可能な場合のドライバーログ URI。
+- **診断情報**: `failureReason`、履歴リンク、および利用可能な場合はドライバーログ URI が含まれます。
 
-- **出力契約**: オペレーター、出力形式、書き込みモード、入力列が保持されるかどうか、およびジョブによって生成された列。
+- **出力コントラクト**: オペレーター、出力形式、書き込みモード、入力列が保持されるかどうか、およびジョブによって生成された列が含まれます。
 
-- **タイミング情報**: ジョブの作成、キューイング、送信、実行、完了のタイムスタンプ。
+- **タイミング情報**: ジョブの作成、キューイング、送信、実行、完了のタイムスタンプが含まれます。
 
-失敗したジョブでは、まず `failureReason` を確認し、その後、より詳細なトラブルシューティングを行うために履歴またはドライバーログのリンクを使用してください。
+失敗したジョブの場合は、まず `failureReason` を確認し、その後、より詳細なトラブルシューティングのために履歴リンクまたはドライバーログリンクを使用します。
 
-### 出力契約を理解する\{#understand-the-output-contract}
+### 出力コントラクトを理解する\{#understand-the-output-contract}
 
-次の表に、`outputContract` エンベロープ内のフィールドを示します。
+`outputContract` エンベロープ内のフィールドは次の表のとおりです。
 
 | フィールド | 説明 |
 | --- | --- |
-| `operator` | バッチジョブによって実行される組み込みオペレーターです（`kmeans`、`pk_deduplicate`、`vector_deduplicate`、`anomaly_detection` など）。 |
-| `outputFormat` | 生成される出力の実際の形式です。通常、ジョブリクエストの `output.format` と一致します。 |
+| `operator` | バッチジョブによって実行される組み込みオペレーター（`kmeans`、`pk_deduplicate`、`vector_deduplicate`、`anomaly_detection` など）です。 |
+| `outputFormat` | 生成された出力の実際の形式です。通常、ジョブリクエストの `output.format` と一致します。 |
 | `writeMode` | 設定された出力パスがすでに存在する場合に使用される動作です。 |
-| `preservesInputColumns` | 出力に入力データセットの元の列が保持されるかどうかを示します。 |
-| `generatedColumns` | ジョブによって追加される列です。たとえば、K-Means クラスタリングの場合は `cluster_id`、異常検知の場合は `outlier_score` です。 |
+| `preservesInputColumns` | 出力が入力データセットの元の列を保持するかどうかを示します。 |
+| `generatedColumns` | ジョブによって追加された列です。たとえば、K-Means クラスタリングの場合は `cluster_id`、異常検出の場合は `outlier_score` です。 |
 
-たとえば、`preservesInputColumns` が `true` に設定され、`generatedColumns` に `cluster_id` が含まれる K-Means ジョブでは、元のデータセットにクラスター割り当て列が追加された出力が生成されます。
+たとえば、`preservesInputColumns` が `true` に設定され、`generatedColumns` に `cluster_id` が含まれる K-Means ジョブは、元のデータセットにクラスター割り当て列を追加したものを生成します。
 
 ## バッチジョブをキャンセルする\{#cancel-a-batch-job}
 
-`PENDING`、`PREPARING`、または `RUNNING` のジョブに対してキャンセルリクエストを送信できます。
+`PENDING`、`PREPARING`、または `RUNNING` のジョブには、キャンセルリクエストを送信できます。
 
-### リクエストの例\{#request-example-1}
+### リクエスト例\{#request-example-1}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
@@ -250,11 +250,11 @@ curl --request POST \
 
 ### キャンセルリクエストの動作を理解する\{#understand-the-cancel-request-behaviors}
 
-キャンセルの動作は、ジョブの現在の状態によって異なります。終了状態にないジョブはキャンセルリクエストを受け付けます。次の表に、ジョブの状態と、それらの状態でキャンセルリクエストを受信したときの対応する動作を示します。
+キャンセルの動作は、ジョブの現在の状態によって異なります。非終端状態のジョブはキャンセルリクエストを受け付けます。次の表は、ジョブの状態と、それらの状態でキャンセルリクエストを受信したときの対応する動作を示しています。
 
 | 現在の状態 | キャンセルリクエストの動作 |
 | --- | --- |
-| `PENDING`, `PREPARING`, `RUNNING` | `202 Accepted` を返し、ジョブをキャンセルフローに移行します。 |
-| `CANCELLING` | 既存のキャンセル処理を継続します。 |
+| `PENDING`、`PREPARING`、`RUNNING` | `202 Accepted` を返し、ジョブをキャンセルフローに移行します。 |
+| `CANCELLING` | 既存のキャンセルプロセスを継続します。 |
 | `CANCELED` | 別のキャンセル操作を開始せずに、現在のジョブを返します。 |
-| `SUCCEEDED`, `FAILED`, `TIMEOUT` | 状態エラーでリクエストを拒否します。 |
+| `SUCCEEDED`、`FAILED`、`TIMEOUT` | 状態エラーでリクエストを拒否します。 |

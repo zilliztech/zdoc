@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "arabic_normalization フィルターは、アラビア語の文字異形を正規化し、アラビア語の分音記号とタトウィールを削除します。 | Cloud"
+description: "arabic_normalization フィルターは、アラビア語の文字異体字を正規化し、アラビア語のダイアクリティカルマークとタトウィールを削除します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-arabic-normalization
 sidebar_label: "アラビア語の正規化"
-sidebar_position: 14
+sidebar_position: 13
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/filter/arabic-normalization-filter.md"
 
 ---
@@ -22,17 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # アラビア語の正規化
 
-`arabic_normalization` フィルターは、アラビア語テキスト用の組み込みトークンフィルターです。アラビア語固有の文字異形を正規化し、テキスト分析時に同等のアラビア語用語が異なるように見える可能性がある省略可能な記号を削除します。
+`arabic_normalization` フィルターは、アラビア語テキスト用の組み込みトークンフィルターです。アラビア語固有の文字異体を正規化し、テキスト分析中に同等のアラビア語語句が異なる表示になる可能性がある任意の記号を削除します。
 
 ## 設定\{#configuration}
 
 <Admonition type="info" icon="📘" title="Notes">
 
-アラビア語テキストには、ほとんどの場合、組み込みの [`arabic`](./arabic-analyzer) アナライザーを使用してください。組み込みアナライザーには、このフィルターと、標準のトークン化、小文字化、10 進数字の正規化、アラビア語のステミング、アラビア語のストップワード削除が含まれています。カスタムアナライザーパイプラインを構築する必要がある場合にのみ、`arabic_normalization` を直接使用してください。
+アラビア語テキストでは、ほとんどの場合、組み込みの [`arabic`](./arabic-analyzer) アナライザーを使用します。この組み込みアナライザーには、このフィルターに加えて、標準のトークン化、小文字化、10 進数字の正規化、アラビア語のステミング、アラビア語のストップワード削除が含まれています。カスタムアナライザーパイプラインを構築する必要がある場合に限り、`arabic_normalization` を直接使用します。
 
 </Admonition>
 
-カスタムアナライザーで `arabic_normalization` フィルターを使用するには、`analyzer_params` の `filter` セクションに追加します。
+カスタムアナライザーで `arabic_normalization` フィルターを使用するには、`analyzer_params` の `filter` セクションに追加します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -127,7 +127,7 @@ analyzerParams='{
 
 `arabic_normalization` フィルターには設定可能なパラメーターはありません。
 
-このフィルターは次の変換を適用します。
+このフィルターは次の変換を適用します：
 
 <table>
    <tr>
@@ -136,23 +136,23 @@ analyzerParams='{
      <th><p>変換後</p></th>
    </tr>
    <tr>
-     <td><p>ハムザ + アリフのバリアント</p></td>
+     <td><p>ハムザ + アレフの異体</p></td>
      <td><p><code>آ</code>, <code>أ</code>, <code>إ</code></p></td>
      <td><p><code>ا</code></p></td>
    </tr>
    <tr>
-     <td><p>テー・マルブータ</p></td>
+     <td><p>ター・マルブータ</p></td>
      <td><p><code>ة</code></p></td>
      <td><p><code>ه</code></p></td>
    </tr>
    <tr>
-     <td><p>アリフ・マクスーラ</p></td>
+     <td><p>アレフ・マクスーラ</p></td>
      <td><p><code>ى</code></p></td>
      <td><p><code>ي</code></p></td>
    </tr>
    <tr>
      <td><p>ハラカート</p></td>
-     <td><p><code>U+064B</code> から <code>U+065F</code></p></td>
+     <td><p><code>U+064B</code> から <code>U+065F</code> まで</p></td>
      <td><p>削除</p></td>
    </tr>
    <tr>
@@ -162,13 +162,13 @@ analyzerParams='{
    </tr>
 </table>
 
-このフィルターは、トークナイザーによって生成されたトークンに対して動作します。上記の設定は意図的にカスタムアナライザーの例として示したものであり、アラビア語処理パイプライン全体を含むものではありません。
+このフィルターは、トークナイザーによって生成されたトークンに対して動作します。上記の設定は意図的にカスタムアナライザーの例として示したものであり、アラビア語処理パイプラインの全体は含まれていません。
 
 ## 例\{#examples}
 
-アナライザーの設定をコレクションスキーマに適用する前に、`run_analyzer` メソッドを使用して動作を検証してください。
+アナライザー設定をコレクションスキーマに適用する前に、`run_analyzer` メソッドを使用してその動作を確認してください。
 
-### アナライザーの設定\{#analyzer-configuration}
+### アナライザー設定\{#analyzer-configuration}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -261,7 +261,7 @@ analyzerParams='{
 
 </Tabs>
 
-### `run_analyzer` を使用した検証\{#verification-using-runanalyzer}
+### `run_analyzer` を使用した確認\{#verification-using-runanalyzer}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -472,7 +472,7 @@ curl --request POST \
 
 </Tabs>
 
-### 期待される出力\{#expected-output}
+### 想定される出力\{#expected-output}
 
 ```
 ['ادم', 'احمد', 'اسلام', 'مدرسه', 'كبري', 'كتاب', 'عربي']
