@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、検索の再現率とパフォーマンスのバランスを取るための検索パラメーター `level` を提供しています。また、現在の検索の推定再現率を取得するための別の検索パラメーター `enablerecallcalculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の再現率を調整できます。 | Cloud"
+description: "Zilliz Cloud は、ユーザーが検索の再現率とパフォーマンスのバランスを取れるように、検索パラメーター `level` を導入しています。また、現在の検索の推定再現率を取得するための別の検索パラメーター `enablerecallcalculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の再現率を調整できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-tune-recall-rate
 sidebar_label: "再現率の調整"
-sidebar_position: 3
+sidebar_position: 86
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-recall-rate/source.md"
 
 ---
@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # 再現率の調整
 
-Zilliz Cloud は、検索の再現率とパフォーマンスのバランスを取るための検索パラメーター `level` を提供しています。また、現在の検索の推定再現率を取得するための別の検索パラメーター `enable_recall_calculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の再現率を調整できます。
+Zilliz Cloud は、ユーザーが検索の再現率とパフォーマンスのバランスを取れるように、検索パラメーター `level` を導入しています。また、現在の検索の推定再現率を取得するための別の検索パラメーター `enable_recall_calculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の再現率を調整できます。
 
 <Admonition type="info" title="Notes">
 
@@ -306,7 +306,7 @@ curl --request POST \
 
 `level` パラメーターの範囲は `1` から `10` で、デフォルト値は `1` です。デフォルト値では再現率が 90% になり、通常はほとんどのユースケースで十分です。
 
-高い再現率（**99%** 以上）が必要なシナリオでは、`level` パラメーターを `6` から `10` の整数に設定してみてください。検索効率を気にする必要がない場合は、このパラメーターを `10` に設定すると、最も精度の高い結果を得られます。
+高い再現率（**99%** 以上）が必要なシナリオでは、`level` パラメーターを `6` から `10` までの整数に設定してみてください。検索効率を気にする必要がない場合は、このパラメーターを `10` に設定すると、最も精度の高い結果を得られます。
 
 <Admonition type="info" title="Notes">
 
@@ -316,7 +316,7 @@ curl --request POST \
 
 ## 再現率の調整\{#tune-recall-rate}
 
-Zilliz Cloud は、調整プロセスを容易にするために、`enable_recall_calculation` という別の検索パラメーターも提供しています。このパラメーターを `True` に設定すると、Zilliz Cloud は現在の検索の再現率を推定し、その推定値を検索結果とともに返します。
+Zilliz Cloud は、調整プロセスを容易にするために、`enable_recall_calculation` という別の検索パラメーターも導入しています。このパラメーターを `True` に設定すると、Zilliz Cloud は現在の検索の再現率を推定し、その推定値を検索結果とともに返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -609,9 +609,9 @@ curl --request POST \
 
 推定プロセスでは、Zilliz Cloud は次の処理を行います。
 
-1. `level` パラメーターをユーザー定義の値に設定して検索します。
+1. `level` パラメーターをユーザー定義の値に設定して検索を実行します。
 
-1. 内部の高精度モードでもう一度検索します。
+1. 内部の高精度モードでもう一度検索を実行します。
 
 1. 2 回目の検索をグラウンドトゥルースとして使用し、再現率を推定します。
 

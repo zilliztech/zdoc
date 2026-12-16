@@ -1,17 +1,17 @@
 ---
-title: "Azure Blob Storage と統合する | Cloud"
+title: "Azure Blob Storage との連携 | Cloud"
 slug: /integrate-with-azure-blob-storage
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud では、Azure Blob Storage と統合して、バックアップファイルや監査ログを指定したコンテナにエクスポートできます。 | Cloud"
+description: "Zilliz Cloud では、Azure Blob Storage と連携して、バックアップファイルや監査ログを指定したコンテナーにエクスポートできます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-azure-blob-storage
 sidebar_label: "Azure Blob Storage"
-sidebar_position: 3
+sidebar_position: 83
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-azure-blob-storage/source.md"
 
 ---
@@ -19,10 +19,10 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 import Admonition from '@theme/Admonition';
 import Procedures from '@site/src/components/Procedures';
 
-# Azure Blob Storage と統合する
+# Azure Blob Storage との連携
 
 
-Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storage/blobs">Azure Blob Storage</a> と統合して、バックアップファイルや監査ログを指定したコンテナにエクスポートできます。
+Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storage/blobs">Azure Blob Storage</a> と連携して、バックアップファイルや監査ログを指定したコンテナーにエクスポートできます。
 
 次の図は、Zilliz Cloud と Azure Portal で必要な手順を示しています。
 
@@ -30,39 +30,39 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
 ## 事前準備\{#before-you-start}
 
-- Zilliz Cloud を Azure Blob と統合するには、プロジェクトに対する **Organization Owner** または **Project Admin** のアクセス権が必要です。必要な権限がない場合は、Zilliz Cloud の管理者にお問い合わせください。
+- Zilliz Cloud と Azure Blob を連携するには、プロジェクトに対する **Organization Owner** または **Project Admin** のアクセス権を持っていること。必要な権限がない場合は、Zilliz Cloud 管理者にお問い合わせください。
 
 - Azure Portal への管理者アクセス権を持っていること。
 
-## ステップ 1: Zilliz Cloud で統合を開始する\{#step-1-start-integration-on-zilliz-cloud}
+## ステップ 1: Zilliz Cloud で連携を開始する\{#step-1-start-integration-on-zilliz-cloud}
 
 <Procedures>
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインします。
 
-1. プロジェクトページで、左側のナビゲーションペインから **Integrations** に移動します。
+1. プロジェクトページで、左側のナビゲーションペインから **Integrations** を選択します。
 
 1. **Azure Blob Storage** セクションで、**+ Integration** をクリックします。
 
     ![Pxw7bG0keosOCDxfVdmcCC1rnBg](https://zdoc-images.s3.us-west-2.amazonaws.com/pxw7bg0keosocdxfvdmccc1rnbg.png "Pxw7bG0keosOCDxfVdmcCC1rnBg")
 
-1. 表示されるダイアログボックスで、**Basic Settings** を入力します。
+1. 表示されたダイアログボックスで、**Basic Settings** を完了します。
 
-    - **Integration Name**: この統合の一意の名前（例: `container_for_backup`）。
+    - **Integration Name**: この連携の一意の名前です（例: `container_for_backup`）。
 
-    - **Integration Description** *（任意）*: この統合の説明（例: `for backupfile export`）。
+    - **Integration Description** *（任意）*: この連携の説明です（例: `for backupfile export`）。
 
-    - **Bucket Permission**: この統合に必要なアクセスモードを選択します。
+    - **Bucket Permission**: この連携に必要なアクセスモードを選択します。
 
-        - **Read only**: Zilliz Cloud がコンテナからデータを読み取ることのみを許可します。統合を外部テーブルやその他の読み取り専用のシナリオで使用する場合は、このモードを選択します。
+        - **Read only**: Zilliz Cloud がコンテナーからデータを読み取ることのみを許可します。連携を外部テーブルやその他の読み取り専用のシナリオで使用する場合は、このモードを選択します。
 
-        - **Read write**: Zilliz Cloud がコンテナの読み取りと書き込みを行うことを許可します。バックアップをエクスポートしたり、監査ログをコンテナに書き込んだりする場合は、このモードを選択します。
+        - **Read write**: Zilliz Cloud がコンテナーからの読み取りとコンテナーへの書き込みを行うことを許可します。バックアップをエクスポートする場合、または監査ログをコンテナーに書き込む場合は、このモードを選択します。
 
     次に、**Next** をクリックして続行します。
 
 </Procedures>
 
-## ステップ 2: Azure Portal でコンテナを作成する\{#step-2-create-a-container-on-azure-portal}
+## ステップ 2: Azure Portal でコンテナーを作成する\{#step-2-create-a-container-on-azure-portal}
 
 <Procedures>
 
@@ -72,7 +72,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![integrate-with-azure-blob-1](https://zdoc-images.s3.us-west-2.amazonaws.com/integrate-with-azure-blob-1.png "integrate-with-azure-blob-1")
 
-1. **Storage accounts** ページで、既存のストレージアカウントを選択するか、**+ Create** をクリックして新しいアカウントを作成します。**Note:** ストレージアカウントは、Zilliz Cloud クラスターと同じリージョンに存在する必要があります。
+1. **Storage accounts** ページで、既存のストレージアカウントを選択するか、**+ Create** をクリックして新しいストレージアカウントを作成します。**Note:** ストレージアカウントは、Zilliz Cloud クラスターと同じリージョンにある必要があります。
 
     ![integrate-with-azure-blob-2](https://zdoc-images.s3.us-west-2.amazonaws.com/integrate-with-azure-blob-2.png "integrate-with-azure-blob-2")
 
@@ -80,7 +80,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![S3Evbdfp1o5JWnxhCkEcUZktnme](https://zdoc-images.s3.us-west-2.amazonaws.com/s3evbdfp1o5jwnxhckecuzktnme.png "S3Evbdfp1o5JWnxhCkEcUZktnme")
 
-1. 表示されるパネルで、コンテナ名を入力します。このコンテナ名は Zilliz Cloud コンソールで必要になるため、控えておいてください。
+1. 表示されたパネルで、コンテナー名を入力します。このコンテナー名は Zilliz Cloud コンソールで必要になるため、メモしておいてください。
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻り、**Create Azure Blob Storage Container** ステップで設定を完了します。
 
@@ -88,7 +88,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     - **Storage Account Name**: Azure ストレージアカウント名を入力します。
 
-    - **Container Name**: 作成したコンテナの名前を入力します。
+    - **Container Name**: 作成したコンテナーの名前を入力します。
 
     次に、**Next** をクリックして続行します。
 
@@ -96,7 +96,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
 </Procedures>
 
-## ステップ 3: アプリケーションを登録して認証情報を追加する\{#step-3-register-an-application-and-add-credential}
+## ステップ 3: アプリケーションを登録して資格情報を追加する\{#step-3-register-an-application-and-add-credential}
 
 <Procedures>
 
@@ -108,7 +108,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![integrate-with-azure-blob-5](https://zdoc-images.s3.us-west-2.amazonaws.com/integrate-with-azure-blob-5.png "integrate-with-azure-blob-5")
 
-1. **Register an application** パネルで、アプリケーションの名前を入力し、他のフィールドはデフォルト設定のままにして、**Register** をクリックします。
+1. **Register an application** パネルで、アプリケーションの名前を入力し、その他のフィールドは既定の設定のままにして、**Register** をクリックします。
 
     ![RLaubwh94oRrLqxf8R4cd3xvnPg](https://zdoc-images.s3.us-west-2.amazonaws.com/rlaubwh94orrlqxf8r4cd3xvnpg.png "RLaubwh94oRrLqxf8R4cd3xvnPg")
 
@@ -116,29 +116,29 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![Dgwnbb77ToK38Vx8WHdcN2ylnSh](https://zdoc-images.s3.us-west-2.amazonaws.com/dgwnbb77tok38vx8whdcn2ylnsh.png "Dgwnbb77ToK38Vx8WHdcN2ylnSh")
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻り、**Register a New Application** ステップで、コピーした **Application (client) ID** と **Directory (tenant) ID** を入力します。
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻り、コピーした **Application (client) ID** と **Directory (tenant) ID** を **Register a New Application** ステップで入力します。
 
-    また、Zilliz Cloud から提供される **Cluster Issuer URL**（クラスターの発行元 URL）、**Service Name**、**Service Account Name** も控えておいてください。これらの値は Azure Portal で必要になります。
+    また、Zilliz Cloud から提供される **クラスター Issuer URL**、**Service Name**、**Service Account Name** をメモしておいてください。これらの値は Azure Portal で必要になります。
 
 1. [Azure Portal](https://portal.azure.com/#home) のアプリケーションページに戻ります。**Manage** > **Certificates & secrets** > **Federated credentials** に移動し、**Add credential** をクリックします。
 
     ![UGgmb9dKnoPlk9xtrFvcDl3Dnfd](https://zdoc-images.s3.us-west-2.amazonaws.com/uggmb9dknoplk9xtrfvcdl3dnfd.png "UGgmb9dKnoPlk9xtrFvcDl3Dnfd")
 
-1. **Add a credential** パネルで、認証情報の設定を行います。
+1. **Add a credential** パネルで、資格情報の設定を構成します。
 
     - **Federated credential scenario**: **Kubernetes accessing Azure resources** を選択します。
 
-    - **Cluster issuer URL**: Zilliz Cloud から提供されたクラスターの発行元 URL を入力します。
+    - **クラスター issuer URL**: Zilliz Cloud から提供された値を入力します。
 
     - **Namespace**: **milvus-tool** に設定します。
 
     - **Service account name**: **milvus-bucket** に設定します。
 
-    - **Name**: 任意の名前を入力します（例: わかりやすくするために **zilliz** を含めます）。
+    - **Name**: カスタム名を入力します（例: 明確にするために **zilliz** を含めます）。
 
-    - **Audience**: デフォルト値を使用します。
+    - **Audience**: 既定値を使用します。
 
-    次に、**Add** をクリックして認証情報を保存します。
+    次に、**Add** をクリックして資格情報を保存します。
 
     ![integrate-with-azure-blob-7](https://zdoc-images.s3.us-west-2.amazonaws.com/integrate-with-azure-blob-7.png "integrate-with-azure-blob-7")
 
@@ -158,7 +158,7 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![BZ2lbDBZdoGylqxA0zwcsCvNnme](https://zdoc-images.s3.us-west-2.amazonaws.com/bz2lbdbzdogylqxa0zwcscvnnme.png "BZ2lbDBZdoGylqxA0zwcsCvNnme")
 
-1. **Members** タブで、ロールを割り当てる登録済みのアプリケーションを選択します。
+1. **Members** タブで、登録済みのアプリケーションを選択してロールを割り当てます。
 
     ![SbSgbe9tzo45z3xtKLicm64ingc](https://zdoc-images.s3.us-west-2.amazonaws.com/sbsgbe9tzo45z3xtklicm64ingc.png "SbSgbe9tzo45z3xtKLicm64ingc")
 
@@ -166,15 +166,15 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
 </Procedures>
 
-## ステップ 5: コンテナのロール割り当てを追加する\{#step-5-add-container-role-assignment}
+## ステップ 5: コンテナーのロール割り当てを追加する\{#step-5-add-container-role-assignment}
 
-[ステップ 1](./integrate-with-azure-blob-storage#step-1-start-integration-on-zilliz-cloud) で選択した **Bucket Permission** に基づいて、登録済みのアプリケーションに、対応するコンテナスコープのロールを割り当てます。
+[ステップ 1](./integrate-with-azure-blob-storage#step-1-start-integration-on-zilliz-cloud) で選択した **Bucket Permission** に基づいて、登録済みのアプリケーションに対応するコンテナースコープのロールを割り当てます。
 
 <Procedures>
 
-1. [Azure Portal](https://portal.azure.com/#home) で、[ステップ 2](./integrate-with-azure-blob-storage#step-2-create-a-container-on-azure-portal) で作成したコンテナを含むストレージアカウントに移動します。
+1. [Azure Portal](https://portal.azure.com/#home) で、[ステップ 2](./integrate-with-azure-blob-storage#step-2-create-a-container-on-azure-portal) で作成したコンテナーを含むストレージアカウントに移動します。
 
-1. **Data storage** の下の **Containers** に移動し、対象のコンテナを選択します。
+1. **Data storage** の **Containers** に移動し、対象のコンテナーを選択します。
 
 1. 左側のナビゲーションペインから **Access Control (IAM)** を選択し、**+ Add** > **Add role assignment** をクリックします。
 
@@ -186,39 +186,39 @@ Zilliz Cloud では、<a href="https://azure.microsoft.com/en-us/products/storag
 
     ![NsGcbvXTvojt4OxAnBGcqKNhnad](https://zdoc-images.s3.us-west-2.amazonaws.com/nsgcbvxtvojt4oxanbgcqknhnad.png "NsGcbvXTvojt4OxAnBGcqKNhnad")
 
-1. **Members** タブで、ロールを割り当てる登録済みのアプリケーションを選択します。
+1. **Members** タブで、登録済みのアプリケーションを選択してロールを割り当てます。
 
 1. **Review + assign** タブで、**Review + assign** をクリックして確認します。
 
 </Procedures>
 
-## ステップ 6: 統合を検証して作成する\{#step-6-validate-and-create-integration}
+## ステップ 6: 連携を検証して作成する\{#step-6-validate-and-create-integration}
 
 <Procedures>
 
-1. コンテナとロールの割り当て設定が有効であることを確認するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で **Validate Integration** をクリックします。
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) で、**Validate Integration** をクリックして、コンテナーとロール割り当ての設定が有効であることを確認します。
 
     <Admonition type="info" title="Notes">
 
-    検証は、Azure のロール割り当ての反映に時間がかかるため、完了するまでに最大で約 10 分かかる場合があります。
+    Azure のロール割り当てが反映されるまで時間がかかるため、検証の完了には最大で約 10 分かかる場合があります。
 
     </Admonition>
 
-1. 検証が成功したら、**Create** をクリックして統合を確定します。
+1. 検証が成功したら、**Create** をクリックして連携を確定します。
 
 </Procedures>
 
-Azure Blob Storage と Zilliz Cloud の統合が完了し、バックアップファイルをエクスポートできるようになりました。詳細については、[Export Backup Files](/docs/export-backup-files) を参照してください。
+Azure Blob Storage が Zilliz Cloud と連携され、バックアップファイルをエクスポートできるようになりました。詳細については、[バックアップファイルのエクスポート](/docs/export-backup-files) を参照してください。
 
-## プログラムでストレージ統合を作成する\{#create-storage-integration-programmatically}
+## プログラムでストレージ連携を作成する\{#create-storage-integration-programmatically}
 
-Zilliz Cloud コンソールでの操作に代えて、プログラムからストレージ統合を作成することもできます。
+Zilliz Cloud コンソールで操作する代わりに、ストレージ連携をプログラムで作成することもできます。
 
 <Procedures>
 
-1. コンテナを作成します。
+1. コンテナーを作成します。
 
-    詳細については、上記の [Azure Portal でコンテナを作成する](./integrate-with-gcp#step-3-create-a-bucket-in-google-admin-console) または [Create Container](https://learn.microsoft.com/en-us/rest/api/storageservices/create-container?tabs=microsoft-entra-id) API ドキュメントを参照してください。
+    詳細については、上記の [Azure Portal でコンテナーを作成する](./integrate-with-gcp#step-3-create-a-bucket-in-google-admin-console) または [Create Container](https://learn.microsoft.com/en-us/rest/api/storageservices/create-container?tabs=microsoft-entra-id) API ドキュメントを参照してください。
 
 1. 認証マテリアルを生成します。
 
@@ -238,9 +238,9 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
     }'
     ```
 
-    上記のリクエストにより、GCP 管理コンソールで権限とロールを作成するために必要な認証情報が生成されます。
+    上記のリクエストは、GCP 管理コンソールで権限とロールを作成するために必要な資格情報を生成します。
 
-    レスポンスの例は以下の通りです。
+    応答例は次のとおりです。
 
     ```bash
     {
@@ -257,13 +257,13 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
 
     パラメーターの説明の詳細については、[Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2) を参照してください。
 
-1. 返された `clusterIssuerUrl`、`namespace`、`serviceAccountName` を使用して、アプリケーションを登録し、認証情報を追加します。
+1. 返された `clusterIssuerUrl`、`namespace`、`serviceAccountName` を使用して、アプリケーションを登録し、資格情報を追加します。
 
-    詳細については、[アプリケーションを登録して認証情報を追加する](./integrate-with-azure-blob-storage#step-3-register-an-application-and-add-credential) を参照してください。
+    詳細については、[アプリケーションを登録して資格情報を追加する](./integrate-with-azure-blob-storage#step-3-register-an-application-and-add-credential) を参照してください。
 
-1. 取得した認証情報を検証します。
+1. 取得した資格情報を検証します。
 
-    リクエストでは、`externalCred.accountName` にポータルに表示される Azure ストレージアカウント名を設定し、`externalCred.clientId` と `externalCred.tenantId` には、アプリケーションの登録時に控えた値を設定します。
+    リクエストで、`externalCred.accountName` をポータルに表示される Azure ストレージアカウント名に設定し、`externalCred.clientId` と `externalCred.tenantId` を、アプリケーションの登録時にメモした値に設定します。
 
     ```bash
     curl --request POST \
@@ -283,7 +283,7 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
     }'
     ```
 
-    検証が成功した場合のレスポンスは以下の通りです。
+    検証成功時の応答は次のとおりです。
 
     ```bash
     {
@@ -297,9 +297,9 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
 
     パラメーターの説明の詳細については、[Validate Storage Integration](/reference/restful/validate-storage-integration-v2) を参照してください。
 
-1. ストレージ統合を作成します。
+1. ストレージ連携を作成します。
 
-    このリクエストは、`description` が追加されている点を除き、検証リクエストとほとんどのパラメーターを共有します。
+    このリクエストは、`description` が追加される点を除き、検証リクエストと同じパラメーターの大半を共有します。
 
     ```bash
     curl --request POST \
@@ -321,7 +321,7 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
     }'
     ```
 
-    レスポンスは以下の通りです。
+    応答は次の例のようになります。
 
     ```bash
     {
@@ -337,27 +337,27 @@ Zilliz Cloud コンソールでの操作に代えて、プログラムからス�
 
 </Procedures>
 
-## 統合を管理する\{#manage-integrations}
+## 連携の管理\{#manage-integrations}
 
-統合を追加すると、必要に応じてその詳細を表示したり、統合を削除したりできます。
+連携を追加した後、必要に応じてその詳細を表示したり、連携を削除したりできます。
 
 ![DN2GbaT6momqNzxZeLwc0fe2nuh](https://zdoc-images.s3.us-west-2.amazonaws.com/dn2gbat6momqnzxzelwc0fe2nuh.png "DN2GbaT6momqNzxZeLwc0fe2nuh")
 
 <Procedures>
 
-1. プロジェクトページで、左側のナビゲーションペインから **Integrations** に移動します。
+1. プロジェクトページで、左側のナビゲーションペインから **Integrations** を選択します。
 
-1. 対象の統合をクリックし、**Actions** の下にある **...** をクリックします。
+1. 対象の連携をクリックし、**Actions** の下にある **...** をクリックします。
 
 1. **View Details** または **Remove** をクリックします。
 
 </Procedures>
 
-### 統合 ID を取得する\{#obtain-the-integration-id}
+### 連携 ID の取得\{#obtain-the-integration-id}
 
-RESTful API を使用して、Zilliz Cloud と統合された AWS S3 バケットのいずれかにバックアップファイルをエクスポートする必要がある場合は、**View Details** をクリックして統合の詳細を表示し、その統合 ID をコピーします。
+RESTful API を使用して、Zilliz Cloud と連携されているいずれかの AWS S3 バケットにバックアップファイルをエクスポートする必要がある場合は、**View Details** をクリックして連携の詳細を表示し、その連携 ID をコピーします。
 
-または、次のコマンドを実行して統合 ID を取得することもできます。
+または、次のコマンドを実行して連携 ID を取得することもできます。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -369,7 +369,7 @@ curl --request GET \
 --header "Content-Type: application/json"
 ```
 
-レスポンスは以下の通りです。
+応答は次の例のようになります。
 
 ```bash
 {
@@ -394,9 +394,9 @@ curl --request GET \
 
 パラメーターの説明の詳細については、[List Storage Integrations](/reference/restful/list-storage-integrations-v2) を参照してください。
 
-### 統合の詳細を表示する\{#view-integration-details}
+### 連携の詳細の表示\{#view-integration-details}
 
-次のコマンドを使用して、統合の詳細を表示できます。
+次のコマンドを使用して、連携の詳細を表示できます。
 
 ```bash
 export integrationId="integ-xxxxxxxxxxxxxxxxxxx"
@@ -408,7 +408,7 @@ curl --request GET \
 --header "Content-Type: application/json"
 ```
 
-レスポンスは以下の通りです。
+応答は次の例のようになります。
 
 ```bash
 {
@@ -433,9 +433,9 @@ curl --request GET \
 
 パラメーターの説明の詳細については、[Describe Storage Integration](/reference/restful/describe-storage-integration-v2) を参照してください。
 
-### ストレージ統合を削除する\{#delete-storage-integration}
+### ストレージ連携の削除\{#delete-storage-integration}
 
-Zilliz Cloud コンソールで **Remove** をクリックする代わりに、次のコマンドを使用して不要なストレージ統合を削除できます。
+Zilliz Cloud コンソールで **Remove** をクリックする代わりに、次のコマンドを使用して不要なストレージ連携を削除できます。
 
 ```bash
 export integrationId="integ-xxxxxxxxxxxxxxxxxxx"
@@ -447,7 +447,7 @@ curl --request DELETE \
 --header "Content-Type: application/json"
 ```
 
-レスポンスは以下の通りです。
+応答は次の例のようになります。
 
 ```bash
 {
@@ -465,15 +465,14 @@ curl --request DELETE \
 
 - **検証エラー:**
 
-    統合の検証に失敗した場合は、次の点を確認してください。
+    連携の検証が失敗した場合は、次の点を確認してください。
 
     - Azure ストレージアカウントと Zilliz Cloud クラスターのリージョンが一致していること。
 
-    - すべてのアプリケーション ID、テナント ID、および認証情報の詳細が正しいこと。
+    - すべてのアプリケーション ID、テナント ID、資格情報の詳細が正しいこと。
 
 - **権限の問題:**
 
-    - Zilliz Cloud と Azure Portal の両方で、必要な権限があることを確認してください。
+    - Zilliz Cloud と Azure Portal の両方で必要な権限があることを確認してください。
 
-    - ロールを構成した直後に **AuthorizationPermissionMismatch** または同様の権限エラーが発生した場合は、待機して再試行してください。Azure のロール割り当ての反映には最大 10 分かかることがあり、管理グループのスコープが関与するまれなケースでは、反映に最大 12 時間かかることがあります。
-
+    - ロールの構成直後に **AuthorizationPermissionMismatch** または同様の権限エラーが表示された場合は、待機してから再試行してください。Azure のロール割り当てが反映されるまで最大 10 分かかる場合があります。管理グループスコープが関係するまれなケースでは、反映に最大 12 時間かかることがあります。

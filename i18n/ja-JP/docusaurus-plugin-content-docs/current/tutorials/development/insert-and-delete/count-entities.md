@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "この記事では、コレクション内のエンティティ数をカウントする方法を説明し、エンティティ数が実際の数と異なることがある理由を解説します。 | Cloud"
+description: "この記事では、コレクション内のエンティティ数をカウントする方法と、エンティティ数が実際の数と異なる場合がある理由について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-count-entities
 sidebar_label: "カウント"
-sidebar_position: 3
+sidebar_position: 79
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/count-entities/source.md"
 
 ---
@@ -22,15 +22,15 @@ import TabItem from '@theme/TabItem';
 
 # エンティティ数のカウント
 
-この記事では、コレクション内のエンティティ数をカウントする方法を説明し、エンティティ数が実際の数と異なることがある理由を解説します。
+この記事では、コレクション内のエンティティ数をカウントする方法と、エンティティ数が実際の数と異なる場合がある理由について説明します。
 
 ## 概要\{#overview}
 
-Zilliz Cloud では、コレクション内のエンティティ数をカウントする 2つの方法を提供しています。
+Zilliz Cloud では、コレクション内のエンティティ数をカウントする方法が 2 つあります。
 
-- **出力フィールドに `count(*)` を指定したクエリ**
+- **`count(*)` を出力フィールドとして使用するクエリ**
 
-    コレクション内の正確なエンティティ数を取得するには、この方法を使用し、次の点を確認してください。
+    コレクション内の正確なエンティティ数を取得するには、この方法を使用し、次の条件を満たしていることを確認してください。
 
     - 対象のコレクションをロードしていること。
 
@@ -38,27 +38,27 @@ Zilliz Cloud では、コレクション内のエンティティ数をカウン�
 
     - `output_field` を `['count(*)']` に設定していること。
 
-    このようなクエリを受け取ると、Zilliz Cloud はクエリノードにリクエストを送信し、すでにメモリにロードされているエンティティをカウントします。
+    このようなクエリを受信すると、Zilliz Cloud はクエリノードにリクエストを送信し、すでにメモリにロードされているエンティティをカウントします。
 
-    クエリで複数のパーティション名を指定すると、これらのパーティション内の対応するエンティティ数を取得できます。詳細については、[Query with count(&ast;) as the output field](./count-entities) を参照してください。
+    クエリで複数のパーティション名を指定すると、それらのパーティション内の対応するエンティティ数を取得できます。詳細は、[count(&ast;) を出力フィールドとして使用するクエリ](./count-entities) を参照してください。
 
 - **`get_collection_stats()` を使用する**
 
-    上記の方法を使用するとコレクションの正確なエンティティ数を取得できますが、すべての場面で使用することは推奨されません。この処理は基本的にクエリであり、頻繁に呼び出すとネットワークジッターが発生したり、ビジネスに関連する検索やクエリに影響を与えたりする可能性があります。
+    上記の方法を使用するとコレクションの正確なカウントを取得できますが、すべての場面で使用することは推奨されません。この処理は基本的にクエリであるため、頻繁に呼び出すとネットワークジッターが発生したり、ビジネスに関連する検索やクエリに影響したりする可能性があります。
 
-    精度が主な関心事でない場合は、代わりに `get_collection_stats()` と `get_partition_stats()` を使用してください。この呼び出しでは推定エンティティ数が得られますが、実行するために対象のコレクションをロードする必要はなく、内部トラッカーが記録した内容を報告するだけなので、コストは無視できるほど小さくなります。
+    精度が主な要件でない場合は、代わりに `get_collection_stats()` と `get_partition_stats()` を使用してください。この呼び出しでは推定エンティティ数が返されますが、対象のコレクションをロードせずに実行でき、内部トラッカーが記録した内容のみを報告するため、コストは無視できるほど小さいです。
 
-    参考として、すべてのデータ操作は非同期で実行されるため、内部トラッカーはエンティティ数をリアルタイムに反映できません。詳細については、[Use get_collection_stats()](./count-entities#use-getcollectionstats) を参照してください。
+    なお、すべてのデータ操作は非同期であるため、内部トラッカーはエンティティ数をリアルタイムに反映できません。詳細は、[get_collection_stats() の使用](./count-entities#use-getcollectionstats) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-前述の 2つの方法は、いずれも同じプライマリキーを持つエンティティを別々のエンティティとしてカウントします。
+上記のどちらの方法でも、同じプライマリキーを持つエンティティは別のエンティティとしてカウントされます。
 
 </Admonition>
 
-プログラムでエンティティ数を取得する代わりに、Zilliz Cloud コンソールでクラスター、コレクション、またはパーティションの数値を確認することもできます。詳細については、[Entity counts on the Zilliz Cloud console](./count-entities) を参照してください。
+プログラムでエンティティ数を取得する代わりに、Zilliz Cloud コンソールでクラスター、コレクション、またはパーティションの数値を確認することもできます。詳細は、[Zilliz Cloud コンソールでのエンティティ数](./count-entities) を参照してください。
 
-## 出力フィールドに `count(*)` を指定したクエリ\{#query-with-count-as-the-output-field}
+## `count(*)` を出力フィールドとして使用するクエリ\{#query-with-count-as-the-output-field}
 
 正確なエンティティ数を取得するには、コレクションをロードし、`count(*)` を出力フィールドとしてクエリを実行し、クエリの整合性レベルを `Strong` に設定します。
 
@@ -423,11 +423,11 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## Use `get_collection_stats()`\{#use-getcollectionstats}
+## `get_collection_stats()` の使用\{#use-getcollectionstats}
 
-前述したように、`get_collection_stats()` はコレクション内の推定エンティティ数を返しますが、これは実際のエンティティ数と異なる場合があります。コレクションをロードしなくても、これを参考値として使用できます。
+前述のとおり、`get_collection_stats()` はコレクション内の推定エンティティ数を返します。これは実際のエンティティ数と異なる場合があります。コレクションをロードせずに参照値として使用できます。
 
-The following example assumes that a コレクション named `test_collection` exists.
+次の例では、`test_collection` という名前のコレクションが存在することを前提としています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -631,42 +631,42 @@ curl --request POST \
 
 ## Zilliz Cloud コンソールでのエンティティ数\{#entity-counts-on-the-zilliz-cloud-console}
 
-プログラムでエンティティをカウントする代わりに、Zilliz Cloud コンソールにアクセスして、次のページでクラスター、コレクション、またはパーティションのエンティティ数を確認することもできます。
+プログラムでエンティティ数をカウントする代わりに、Zilliz Cloud コンソールにアクセスし、次のページでクラスター、コレクション、またはパーティションのエンティティ数を確認することもできます。
 
-### Metrics\{#metrics}
+### メトリクス\{#metrics}
 
-クラスターの **Entity Count** と **Loaded Entities (Approx.)** は、その **Metrics** タブで確認できます。どちらの値も推定値です。曲線内の値は、[using ](./count-entities#use-getcollectionstats)[`get_collection_stats()`](./count-entities#use-getcollectionstats) で取得されます。以降にデータの挿入や削除がなければ、**Entity Count** の曲線は最終的に現在のコレクション内の実際のエンティティ数を反映します。
+クラスターの **Metrics** タブで **Entity Count** と **Loaded Entities (Approx.)** を確認できます。どちらの値も推定値です。曲線内の値は、[使用](./count-entities#use-getcollectionstats) する [`get_collection_stats()`](./count-entities#use-getcollectionstats) によって取得されます。以降でデータの挿入や削除が行われなければ、**Entity Count** の曲線は最終的に現在のコレクション内の実際のエンティティ数を反映します。
 
 ![ZVYcwdlqAhOUqDb4vC3c2Hf8n5e](https://zdoc-images.s3.us-west-2.amazonaws.com/ZVYcwdlqAhOUqDb4vC3c2Hf8n5e.png)
 
-### コレクション Details\{#collection-details}
+### コレクションの詳細\{#collection-details}
 
-コレクションの実際のエンティティ数は、その詳細タブで確認できます。この値は、[queries with ](./count-entities)[`count(*)`](./count-entities)[ as the output field](./count-entities) を使用して取得されます。
+コレクションの実際のエンティティ数は、その詳細タブで確認できます。この値は、[クエリで ](./count-entities)[`count(*)`](./count-entities)[を出力フィールドとして使用する](./count-entities) ことで取得されます。
 
 ![PfXfwGQoLhW0OBbVMMfccM0Qnaf](https://zdoc-images.s3.us-west-2.amazonaws.com/PfXfwGQoLhW0OBbVMMfccM0Qnaf.png)
 
-### Partitions\{#partitions}
+### パーティション\{#partitions}
 
-コレクションの **Partitions** タブを使用して、その子パーティション内のロード済みエンティティの推定数を確認することもできます。この値は、`get_partition_stats()` を使用して取得されます。
+コレクションの **Partitions** タブを使用して、子パーティション内のロード済みエンティティの推定数を確認することもできます。この値は、`get_partition_stats()` を使用して取得されます。
 
 ![LKThwnS2fhTj8vbFJpEcjAMunwf](https://zdoc-images.s3.us-west-2.amazonaws.com/LKThwnS2fhTj8vbFJpEcjAMunwf.png)
 
 ## よくある質問\{#faqs}
 
-- **一部のエンティティを挿入した後、`get_collection_stats()` または `get_partition_stats()` を使用して取得したエンティティ数が、対象のコレクションまたはパーティション内の実際のエンティティ数を反映しないのはなぜですか？**
+- **`get_collection_stats()` または `get_partition_stats()` を使用して取得したエンティティ数が、エンティティをいくつか挿入した後も対象のコレクションまたはパーティション内の実際のエンティティ数を反映しないのはなぜですか？**
 
-    これらの方法は、内部トラッカーが記録した内容のみを報告します。すべてのデータ操作は非同期で実行されるため、これは実際のエンティティ数と異なる場合があります。
+    これらのメソッドは内部トラッカーが記録した内容のみを報告します。すべてのデータ操作が非同期であるため、実際のエンティティ数と異なる場合があります。
 
-- **エンティティを挿入または削除した後に、コレクションの Metrics タブにある Entity Count 曲線が変化しないのはなぜですか？**
+- **コレクションの Metrics タブにある Entity Count の曲線が、エンティティを挿入または削除した後に変化しないのはなぜですか？**
 
-    **Entity Count** 曲線内の値は、特定の時点で推定されたものです。すべてのデータ操作は非同期で実行されるため、曲線に反映されるまでに遅延が生じることがあります。
+    **Entity Count** 曲線の値は特定の時点で推定されたものです。すべてのデータ操作が非同期であるため、曲線に反映されるまでに遅延が生じる場合があります。
 
-- **エンティティを挿入または削除した後に、コレクションの Partitions タブにある Entity Count (Approx.) 列に表示される値が変化しないのはなぜですか？**
+- **コレクションの Partitions タブにある Entity Count (Approx.) 列に表示される値が、エンティティを挿入または削除した後に変化しないのはなぜですか？**
 
-    一覧表示されたパーティションに表示される値は、すべて推定値です。すべてのデータ操作は非同期で実行されるため、曲線に反映されるまでに遅延が生じることがあります。
+    一覧表示されるパーティションの値はすべて推定値です。すべてのデータ操作が非同期であるため、曲線に反映されるまでに遅延が生じる場合があります。
 
 - **コレクションの Overview タブにある Loaded Entities に表示される値が、コレクション内の実際のエンティティ数を反映しないのはなぜですか？**
 
-    **Loaded Entities** に表示される値は正確です。この値と通常のクエリで取得したエンティティ数との間に差がある場合、コレクション内の一部のエンティティが同じプライマリキーを持っている可能性があります。
+    **Loaded Entities** に表示される値は正確です。この値と通常のクエリで取得したエンティティ数に差がある場合、コレクション内の一部のエンティティに同じプライマリキーが設定されている可能性があります。
 
-    `count(*)` を出力フィールドとして使用するクエリでは、同じプライマリキーを持つエンティティを別々のエンティティとして扱いますが、その他のクエリでは、最終的な結果を返す前に同じプライマリキーを持つエンティティを省略します。
+    なお、`count(*)` を出力フィールドとするクエリでは、同じプライマリキーを持つエンティティが別々のエンティティとして扱われます。一方、その他のクエリでは、最終結果を返す前に同じプライマリキーを持つエンティティが省略されます。

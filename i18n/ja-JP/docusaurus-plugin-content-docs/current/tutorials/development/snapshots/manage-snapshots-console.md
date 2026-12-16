@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの設定方法について説明します。 | Cloud"
+description: "SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの構成方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-manage-snapshots-console
 sidebar_label: "スナップショットの管理（コンソール）"
-sidebar_position: 2
+sidebar_position: 61
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-snapshots-console/source.md"
 
 ---
@@ -22,13 +22,13 @@ import Procedures from '@site/src/components/Procedures';
 
 # スナップショットの管理（コンソール）
 
-SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでもスナップショットを管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの設定方法について説明します。
+SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの構成方法について説明します。
 
 <NextChannel action="exclude">
 
 <Admonition type="info" title="Note">
 
-この機能は Dedicated クラスターでのみ使用できます。
+この機能は Dedicated クラスターでのみ利用できます。
 
 </Admonition>
 
@@ -38,9 +38,9 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 <Admonition type="info" title="Note">
 
-この機能は Dedicated クラスターでのみ使用できます。
+この機能は Dedicated クラスターでのみ利用できます。
 
-スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+スナップショットはグローバルクラスターでは利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットはすべて利用できなくなります。
 
 </Admonition>
 
@@ -48,7 +48,7 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 ## スナップショットを作成する\{#create-a-snapshot}
 
-このデモでは、**Dedicated-02** という名前の Dedicated クラスターにある **medium_articles** という名前のコレクションのスナップショットを作成します。
+このデモでは、**Dedicated-02** という名前の Dedicated クラスターで、**medium_articles** という名前のコレクションのスナップショットを作成します。
 
 <Supademo id="cmwlhd6h70406qmp5nxi8f8p5" title=""  />
 
@@ -56,9 +56,9 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 1. 左側のナビゲーションツリーで **Serving クラスター** をクリックし、対象のクラスターを特定します。
 
-1. クラスターツリーで対象コレクションの名前をクリックします。
+1. クラスターツリーで対象のコレクションの名前をクリックします。
 
-1. **Snapshots** タブをクリックします。
+1. **Snapshots** タブを選択します。
 
 1. このコレクションのスナップショットを作成するには、**+ Snapshot** をクリックします。
 
@@ -76,9 +76,9 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 <Procedures>
 
-1. **Snapshots** タブで対象のスナップショットを探します。
+1. **Snapshots** タブで対象のスナップショットを特定します。
 
-1. **Actions** の **...** をクリックし、ドロップダウンリストから **Restore** をクリックします。
+1. **Actions** で **...** をクリックし、ドロップダウンリストから **Restore** をクリックします。
 
 1. 表示された **Restore snapshot** ダイアログで、
 
@@ -100,9 +100,9 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 <Procedures>
 
-1. **Snapshots** タブで対象のスナップショットを探します。
+1. **Snapshots** タブで対象のスナップショットを特定します。
 
-1. **Actions** の **...** をクリックし、ドロップダウンリストから **Delete** をクリックします。
+1. **Actions** で **...** をクリックし、ドロップダウンリストから **Delete** をクリックします。
 
 1. 表示された **Delete snapshot** ダイアログで、
 
@@ -114,15 +114,15 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 </Procedures>
 
-## スケジュールポリシーを設定する\{#configure-schedule-policies}
+## スケジュールポリシーを構成する\{#configure-schedule-policies}
 
-別の方法として、Zilliz Cloud がコレクションのスナップショットを作成するスケジュールポリシーを設定することもできます。
+別の方法として、Zilliz Cloud がコレクションのスナップショットを作成するスケジュールポリシーを構成できます。
 
 <Supademo id="cmwlihgrl004gqmbehn5lg209" title=""  />
 
 <Procedures>
 
-1. 対象のコレクションで **Snapshots** タブをクリックします。
+1. 対象のコレクションで **Snapshots** タブを選択します。
 
 1. **Snapshot policy** をオンにします。
 
@@ -134,9 +134,9 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
         - **Basic** モードでは、Zilliz Cloud が定期的にスナップショットを作成する頻度、曜日、時刻を設定できます。
 
-        - または、**Advanced** モードで `0 9 * * 1-5` などの cron 式を使用して、間隔を指定できます。詳細は、[Cron 式について](./cron-expression) を参照してください。
+        - または、**Advanced** モードでは、`0 9 * * 1-5` などの cron 式を使用して間隔を指定できます。詳細は、[Cron 式について](./cron-expression) を参照してください。
 
-    1. 保持期間を日単位で設定します。
+    1. 保持期間を日数で設定します。
 
         デフォルト値は 7 日です。最大 30 日まで延長できます。
 

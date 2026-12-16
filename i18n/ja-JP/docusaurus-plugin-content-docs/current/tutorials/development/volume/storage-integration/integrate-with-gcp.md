@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud では、Google Cloud Storage と連携して、監査ログやバックアップファイルを指定したバケットにエクスポートできます。 | Cloud"
+description: "Zilliz Cloud では、Google Cloud Storage と連携して、監査ログまたはバックアップファイルを指定のバケットにエクスポートできます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-integrate-with-gcp
 sidebar_label: "Google Cloud Storage"
-sidebar_position: 2
+sidebar_position: 57
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-gcp/source.md"
 
 ---
@@ -23,7 +23,7 @@ import Procedures from '@site/src/components/Procedures';
 # Google Cloud Storage との連携
 
 
-Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud Storage</a> と連携して、監査ログやバックアップファイルを指定したバケットにエクスポートできます。
+Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud Storage</a> と連携して、監査ログまたはバックアップファイルを指定のバケットにエクスポートできます。
 
 次の図は、Zilliz Cloud と Google Admin コンソールで必要な手順を示しています。
 
@@ -31,7 +31,7 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 ## 事前準備\{#before-you-start}
 
-- Zilliz Cloud と GCP を連携するには、プロジェクトに対する **Organization Owner** または **Project Admin** のアクセス権を持っていること。必要な権限がない場合は、Zilliz Cloud 管理者にお問い合わせください。
+- Zilliz Cloud と GCP を連携するには、プロジェクトに対する **Organization Owner** または **Project Admin** のアクセス権を持っていること。必要な権限がない場合は、Zilliz Cloud 管理者に連絡してください。
 
 - Google Admin コンソールへの管理者アクセス権を持っていること。
 
@@ -43,17 +43,17 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインします。
 
-1. プロジェクトページで、左側のナビゲーションペインから **Integrations** に移動します。
+1. プロジェクトページで、左側のナビゲーションペインから **Integrations** を選択します。
 
 1. **Google Cloud Storage Bucket** セクションで、**+ Integration** をクリックします。
 
-1. 表示されたダイアログボックスで、**Basic Settings** を設定します：
+1. 表示されたダイアログボックスで、**Basic Settings** を設定します:
 
-    - **Integration Name**: この連携の一意の名前（例: `bucket_for_auditlog`）。
+    - **Integration Name**: この連携の一意の名前です（例: `bucket_for_auditlog`）。
 
-    - **Integration Description** *（任意）*: この連携の説明（例: `for auditlog export`）。
+    - **Integration Description** *（任意）*: この連携の説明です（例: `for auditlog export`）。
 
-    次に、**Next** をクリックして、[ステップ 2](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) に進みます。
+    続いて、**Next** をクリックし、[ステップ 2](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) に進みます。
 
 </Procedures>
 
@@ -67,11 +67,11 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. [IAM & Admin / Roles](https://console.cloud.google.com/iam-admin/roles) ページに移動し、**+ Create role** をクリックします。
 
-1. 表示されたページで、ロールの設定を構成し、ロールに権限を追加します：
+1. 表示されたページで、ロールの設定を構成し、ロールに権限を追加します:
 
     1. ロールの **Title** と **ID** をカスタマイズし（例: `ZillizBucketRole`）、必要に応じて **Description** を追加します。
 
-    1. **+ Add permissions** をクリックし、ロールに次の最小権限を割り当てます：
+    1. **+ Add permissions** をクリックし、次の最小権限をロールに割り当てます:
 
         - `storage.buckets.get`
 
@@ -95,21 +95,21 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. **+ Create** をクリックします。
 
-1. **Create a bucket** ページで、バケット情報を入力します。次の各手順の後で **Continue** をクリックして、次の手順に進みます：
+1. **Create a bucket** ページで、バケット情報を入力します。次の各手順の後で **Continue** をクリックし、次の手順に進みます:
 
-    1. **Get started** セクションで、[バケット名の要件](https://cloud.google.com/storage/docs/buckets#naming) を満たすグローバルに一意の名前を入力します。Zilliz Cloud コンソールでこの名前を入力する必要があるため、バケット名を控えておいてください。
+    1. **Get started** セクションで、[バケット名の要件](https://cloud.google.com/storage/docs/buckets#naming) を満たすグローバルに一意の名前を入力します。バケット名は Zilliz Cloud コンソールで入力する必要があるため、忘れないようにしてください。
 
-    1. **Choose where to store your data** セクションで：
+    1. **Choose where to store your data** セクションで:
 
         1. [ロケーションタイプ](https://cloud.google.com/storage/docs/locations) として **Region** を選択します。**Multi-region** または **Dual-region** オプションは選択しないでください。
 
-        1. 次に、バケットを作成するリージョンを選択します。選択するロケーションは、Zilliz Cloud クラスターが存在するクラウドリージョンと同じである必要があります。
+        1. 次に、バケットを作成するリージョンを選択します。選択したロケーションは、Zilliz Cloud クラスターが存在するクラウドリージョンと同じである必要があります。
 
 1. **Create** をクリックします。
 
 </Procedures>
 
-バケットが作成されたら、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻り、次の操作を行います：
+バケットが作成されたら、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) に戻り、次の操作を行います:
 
 <Supademo id="cme0rnexv02mng56joiwb4wrg" title="Step 3: Create a bucket in Google Admin console (2)" />
 
@@ -117,17 +117,17 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 1. **Add Google Cloud Storage Integration** ダイアログボックスで、**Step 3 - Create Google Cloud Storage Bucket** に進みます。
 
-    1. **Zilliz Cloud クラスターリージョン** で、Zilliz Cloud クラスターのクラウドリージョンを選択します。このリージョンは、バケットを作成したリージョンと同じである必要があります。
+    1. **Zilliz Cloud クラスター Region** で、Zilliz Cloud クラスターのクラウドリージョンを選択します。このリージョンは、バケットが作成されたリージョンと同じである必要があります。
 
     1. **Bucket Name** に、作成したバケットの名前を入力します。
 
 1. 次に、**Next** をクリックします。
 
-1. その後、Zilliz Cloud コンソールから Google Cloud サービスアカウントをコピーします。これは、[ステップ 4](./integrate-with-gcp#step-4-grant-access-to-bucket-in-google-admin-console) でバケットへのアクセスを許可するときに必要になります。
+1. その後、Zilliz Cloud コンソールから Google Cloud Service Account をコピーします。[ステップ 4](./integrate-with-gcp#step-4-grant-access-to-bucket-in-google-admin-console) でバケットへのアクセス権を付与するときに必要になります。
 
 </Procedures>
 
-## ステップ 4: Google Admin コンソールでバケットへのアクセスを許可する\{#step-4-grant-access-to-bucket-in-google-admin-console}
+## ステップ 4: Google Admin コンソールでバケットへのアクセス権を付与する\{#step-4-grant-access-to-bucket-in-google-admin-console}
 
 <Supademo id="cme0s7wmr02phg56jw9hix3q1" title="Step 4: Grant access to bucket in Google Admin console" />
 
@@ -149,11 +149,11 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
 <Supademo id="cme0siceh02thg56jeh3wlbgw" title="Step 5: Validate and add integration" />
 
-バケットへのアクセスを許可したら、Zilliz Cloud コンソールに戻り、次の操作を行います：
+バケットへのアクセス権を付与したら、Zilliz Cloud コンソールに戻り、次の操作を行います:
 
 <Procedures>
 
-1. **Validate Integration** をクリックして、コンテナーとロールの割り当ての設定が有効であることを確認します。
+1. **Validate Integration** をクリックして、コンテナとロールの割り当て設定が有効であることを確認します。
 
     <Admonition type="info" title="Notes">
 
@@ -161,21 +161,21 @@ Zilliz Cloud では、<a href="https://cloud.google.com/storage">Google Cloud St
 
     </Admonition>
 
-1. 検証が成功したら、**Add** をクリックして連携を確定します。
+1. 検証に成功したら、**Add** をクリックして連携を完了します。
 
 </Procedures>
 
-Google Cloud Storage が Zilliz Cloud と連携され、監査ログやバックアップファイルをエクスポートできるようになりました。詳細については、[Audit Logging](/docs/audit-logs) または [Export Backup Files](/docs/export-backup-files) を参照してください。
+Google Cloud Storage は、監査ログまたはバックアップファイルをエクスポートするために Zilliz Cloud と連携されました。詳細については、[監査ログ](/docs/audit-logs) または [バックアップファイルのエクスポート](/docs/export-backup-files) を参照してください。
 
-## ストレージ連携をプログラムから作成する\{#create-storage-integration-programmatically}
+## ストレージ連携をプログラムで作成する\{#create-storage-integration-programmatically}
 
-Zilliz Cloud コンソールで操作する代わりに、ストレージ連携をプログラムから作成することもできます。
+Zilliz Cloud コンソールでの操作に代わる方法として、ストレージ連携をプログラムで作成することもできます。
 
 <Procedures>
 
 1. バケットを作成します。
 
-    詳細については、前述の [Google Admin コンソールでバケットを作成する](./integrate-with-gcp#step-3-create-a-bucket-in-google-admin-console) または [Create a bucket](https://docs.cloud.google.com/storage/docs/creating-buckets#console) API ドキュメントを参照してください。
+    詳細については、上記の [Google Admin コンソールでのバケットの作成](./integrate-with-gcp#step-3-create-a-bucket-in-google-admin-console) または [バケットの作成](https://docs.cloud.google.com/storage/docs/creating-buckets#console) API ドキュメントを参照してください。
 
 1. 認証情報を生成します。
 
@@ -197,7 +197,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
     上記のリクエストにより、GCP 管理コンソールで権限とロールを作成するために必要な認証情報が生成されます。
 
-    応答の例は以下の通りです。
+    考えられるレスポンスは次の通りです:
 
     ```bash
     {
@@ -216,13 +216,13 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
     パラメーターの説明の詳細については、[Generate Storage Integration Authorization Materials](/reference/restful/generate-storage-integration-authorization-materials-v2) を参照してください。
 
-1. 返された `permission` と `googleCloudServiceAccount` を使用して、バケットを操作するために十分な権限を持つロールを作成します。
+1. 返された `permission` と `googleCloudServiceAccount` を使用して、バケットを操作するための十分な権限を持つロールを作成します。
 
-    次のステップのために、作成したロールのサービスアカウントのメールアドレスを控えておきます。ロールの作成方法の詳細については、前述の [Google Admin コンソールでロールを作成する](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) を参照してください。
+    作成したロールのサービスアカウントのメールアドレスを、次のステップのために記録しておきます。ロールの作成方法の詳細については、上記の [Google Admin コンソールでのロールの作成](./integrate-with-gcp#step-2-create-a-role-in-google-admin-console) を参照してください。
 
 1. 取得した認証情報を検証します。
 
-    リクエストで、`externalCred.gcpProjectId` に GCP プロジェクト ID を設定し、`externalCred.serviceAccountEmail` に前の手順で作成したロールのものを設定します。
+    リクエストで、`externalCred.gcpProjectId` を GCP プロジェクト ID に設定し、`externalCred.serviceAccountEmail` を前のステップで作成したロールのものに設定します。
 
     ```bash
     curl --request POST \
@@ -241,7 +241,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
     }'
     ```
 
-    検証に成功した場合の応答は以下の通りです。
+    検証が成功した場合のレスポンスは次の通りです:
 
     ```bash
     {
@@ -257,7 +257,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
 1. ストレージ連携を作成します。
 
-    このリクエストは、`description` が追加されている点を除き、検証リクエストとほとんどのパラメーターを共有します。
+    このリクエストは、`description` を追加する点を除き、検証リクエストとほとんどのパラメーターが共通しています。
 
     ```bash
     curl --request POST \
@@ -278,7 +278,7 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
     }'
     ```
 
-    応答は以下の通りです。
+    レスポンスは次の通りです:
 
     ```bash
     {
@@ -294,15 +294,15 @@ Zilliz Cloud コンソールで操作する代わりに、ストレージ連携�
 
 </Procedures>
 
-## 連携の管理\{#manage-integrations}
+## 連携を管理する\{#manage-integrations}
 
-連携を追加したら、必要に応じてその詳細を表示したり、連携を削除したりできます。
+連携を追加すると、必要に応じてその詳細を表示したり、連携を削除したりできます。
 
 ![FKLYbB02LoDDA9xENiYccBTun5e](https://zdoc-images.s3.us-west-2.amazonaws.com/fklybb02lodda9xeniyccbtun5e.png "FKLYbB02LoDDA9xENiYccBTun5e")
 
 <Procedures>
 
-1. プロジェクトページで、左側のナビゲーションペインから **Integrations** に移動します。
+1. プロジェクトページで、左側のナビゲーションペインから **Integrations** を選択します。
 
 1. 対象の連携をクリックし、**Actions** の下にある **...** をクリックします。
 
@@ -326,7 +326,7 @@ curl --request GET \
 --header "Content-Type: application/json"
 ```
 
-応答は以下の通りです。
+レスポンスは次の通りです:
 
 ```bash
 {
@@ -365,7 +365,7 @@ curl --request GET \
 --header "Content-Type: application/json"
 ```
 
-応答は以下の通りです。
+レスポンスは次の通りです:
 
 ```bash
 {
@@ -391,7 +391,7 @@ curl --request GET \
 
 ### ストレージ連携を削除する\{#delete-storage-integration}
 
-Zilliz Cloud コンソールで **Remove** をクリックする方法の代替として、次のコマンドを使用して不要なストレージ連携を削除できます。
+Zilliz Cloud コンソールで **Remove** をクリックする代わりに、次のコマンドを使用して不要なストレージ連携を削除できます。
 
 ```bash
 export integrationId="integ-xxxxxxxxxxxxxxxxxxx"
@@ -403,7 +403,7 @@ curl --request DELETE \
 --header "Content-Type: application/json"
 ```
 
-応答は以下の通りです。
+レスポンスは次の通りです:
 
 ```bash
 {
@@ -419,19 +419,18 @@ curl --request DELETE \
 
 ## FAQ\{#faq}
 
-### 検証中に「bucket region not match」エラーが発生するのはなぜですか？\{#why-do-i-get-a-bucket-region-not-match-error-during-validation}
+### 検証時に「bucket region not match」エラーが発生するのはなぜですか？\{#why-do-i-get-a-bucket-region-not-match-error-during-validation}
 
-このエラーは 2 つの理由で発生する可能性があります：
+このエラーは、次の 2 つの理由で発生する可能性があります:
 
-1. バケットの **Location type** として **Multi-region** または **Dual-region** を選択しています。Zilliz Cloud は単一の **Region** バケットのみをサポートします。
+1. バケットの **Location type** として **Multi-region** または **Dual-region** を選択したためです。Zilliz Cloud は単一の **Region** バケットのみをサポートしています。
 
-1. **Location type** として **Region** を選択していますが、選択したリージョンが Zilliz Cloud クラスターのリージョンと正確に一致していません。
+1. **Location type** として **Region** を選択したものの、選択したリージョンが Zilliz Cloud クラスターのリージョンと完全には一致していないためです。
 
-たとえば、Zilliz Cloud クラスターが `us-east1` にある場合、バケットは `us-east1` リージョンに作成する必要があります。Multi-region の「United States」や、`us-west1` のような別の Region に作成しないでください。
+たとえば、Zilliz Cloud クラスターが `us-east1` にある場合は、バケットを `us-east1` リージョンに作成する必要があります。Multi-region の「United States」や、`us-west1` のような別のリージョンには作成しないでください。
 
-バケットを誤った **Location type** またはリージョンで作成した場合は、そのバケットを削除し、正しい単一の Region 設定で再作成します。
+バケットを誤った **Location type** またはリージョンで作成した場合は、バケットを削除し、正しい単一の Region 設定で再作成してください。
 
 ### 「403 PermissionDenied」エラーが発生するのはなぜですか？\{#why-do-i-get-a-403-permissiondenied-error}
 
-アクセスを許可した直後に **403 PermissionDenied** エラーが表示された場合は、待ってから再試行してください。GCP の権限変更は通常約 2 分以内に反映されますが、7 分以上かかることがあります。
-
+アクセス権を付与した直後に **403 PermissionDenied** エラーが表示された場合は、待ってから再試行してください。GCP の権限変更は通常約 2 分以内に反映されますが、7 分以上かかる場合もあります。

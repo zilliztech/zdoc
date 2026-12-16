@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-managed-volume
 sidebar_label: "マネージドボリューム"
-sidebar_position: 1
+sidebar_position: 30
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/managed-volume/source.md"
 
 ---

@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。 | Cloud"
+description: "Lake-Search の Search 用データベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは紐付けられていません。このページでは、プロジェクトエンドポイントを介してデータベースを作成、表示、削除する方法を説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-lake-search-database
 sidebar_label: "Lake-Search のデータベース"
-sidebar_position: 3
+sidebar_position: 82
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-database/source.md"
 
 ---
@@ -23,46 +23,46 @@ import Procedures from '@site/src/components/Procedures';
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Enterprise プラン以上でのみ利用できます。
+この機能は Enterprise プラン以上でのみ利用できます。
 
 </FeatureNote>
 
-Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは関連付けられていません。このページでは、プロジェクトエンドポイント経由でデータベースを作成、表示、削除する方法について説明します。
+Lake-Search の Search 用データベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースとは紐付けられていません。このページでは、プロジェクトエンドポイントを介してデータベースを作成、表示、削除する方法を説明します。
 
 <Admonition type="info" title="Notes">
 
-このページは、Lake-Search の Search で使用されるプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスター内のデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
+このページは、Lake-Search の Search で使用するプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの解説](./database-concept) を参照してください。
 
 </Admonition>
 
 ## 事前準備\{#before-you-begin}
 
-以下の条件を満たしていることを確認してください。
+以下を満たしていることを確認してください。
 
-- **Project Admin** へのアクセス権を持っていること。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
+- **Project Admin** のアクセス権を持っていること。ロールと権限の詳細については、[プラットフォームユーザーの管理](./manage-platform-users#project-users) を参照してください。
 
-- プロジェクトエンドポイント（例: `https://{project-id}.{region}.api.zillizcloud.com`）を取得していること。
+- プロジェクトエンドポイント（例: `https://{project-id}.{region}.api.zillizcloud.com`）を用意していること。
 
-- プロジェクトへのアクセス権を持つ API キーを持っていること。
+- プロジェクトへのアクセス権を持つ API キーを保有していること。
 
-各プロジェクトでは、Search in Lake-Search 用のデータベースを最大 100 個作成できます。
+各プロジェクトでは、Lake-Search の Search 用データベースを最大 100 個作成できます。
 
-## サポートされている操作\{#supported-operations}
+## サポートされる操作\{#supported-operations}
 
-| 操作 | サポート |
+| 操作 | サポート状況 |
 | --- | --- |
-| データベースの作成/drop | 可 |
-| コレクションの作成/drop | 可 |
+| データベースの作成/drop | はい |
+| コレクションの作成/drop | はい |
 | コレクションのロード/release | 不要 |
-| 検索/query | 可 |
-| インポート | 可 |
-| Insert/upsert/delete | 不可 |
+| 検索/query | はい |
+| インポート | はい |
+| 挿入/upsert/delete | いいえ |
 
-Lake-Search データベース内のマネージドコレクションと外部コレクションを含むすべてのコレクションは、インデックスのドロップをサポートしていません。
+Lake-Search データベース内のすべてのコレクション（マネージドコレクションおよび外部コレクションを含む）では、インデックスの削除はサポートされていません。
 
-## データベースの作成\{#create-database}
+## データベースを作成する\{#create-database}
 
-このデータベースは、プロジェクト内の Lake-Search クラスターで共有されるプロジェクトレベルのリソースです。
+このデータベースは、プロジェクト内の Lake-Search クラスターによって共有されるプロジェクトレベルのリソースです。
 
 ```bash
 curl --request POST \
@@ -92,7 +92,7 @@ Zilliz Cloud コンソールからデータベースを作成することもで�
 
 </Procedures>
 
-## データベースの表示\{#view-databases}
+## データベースを表示する\{#view-databases}
 
 ```bash
 curl --request POST \
@@ -102,13 +102,13 @@ curl --request POST \
   --data '{}'
 ```
 
-Zilliz Cloud コンソールでデータベースを表示するには、プロジェクトに移動し、**Lake-Search** をクリックしてから、**データベース** をクリックします。
+Zilliz Cloud コンソールでデータベースを表示するには、プロジェクトに移動し、**Lake-Search** をクリックしてから **データベース** をクリックします。
 
-## データベースの削除\{#drop-database}
+## データベースを削除する\{#drop-database}
 
 <Admonition type="danger" title="Danger">
 
-データベースを削除すると、直ちに削除され、復元できません。この操作は元に戻せません。
+データベースを削除すると、そのデータベースは直ちに削除され、復元できません。この操作は取り消せません。
 
 </Admonition>
 
@@ -124,10 +124,10 @@ curl --request POST \
   }'
 ```
 
-Zilliz Cloud コンソールからデータベースを削除するには、プロジェクトに移動し、**Lake-Search** をクリックし、**データベース** をクリックしてから、対象のデータベースを削除します。
+Zilliz Cloud コンソールからデータベースを削除するには、プロジェクトに移動し、**Lake-Search** をクリックし、**Databases** をクリックして、対象のデータベースを削除します。
 
 ## 次のステップ\{#next-steps}
 
-- [データベースの説明](./database-concept)
+- [データベースの解説](./database-concept)
 
-- [サービングクラスター内のデータベース](./database)
+- [Serving クラスターのデータベース](./database)

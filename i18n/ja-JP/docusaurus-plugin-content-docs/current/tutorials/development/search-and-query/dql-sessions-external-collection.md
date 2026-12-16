@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "オンデマンドコンピューティング向けにコレクションで実行する検索、クエリ、取得、ハイブリッド検索などの DQL 操作では、Lake-Search クラスターのコンピュートリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search のニーズに合わせてセッションを作成できます。 | Cloud"
+description: "オンデマンドコンピューティング向けにコレクション内で検索、クエリ、取得、ハイブリッド検索などの DQL 操作を行うには、Lake-Search クラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search の利用要件を満たすセッションを作成できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-dql-sessions-external-collection
 sidebar_label: "DQL セッション"
-sidebar_position: 2
+sidebar_position: 63
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dql-sessions-external-collection/source.md"
 
 ---
@@ -22,15 +22,15 @@ import TabItem from '@theme/TabItem';
 
 # Lake-Search DQL 操作
 
-オンデマンドコンピューティング向けにコレクションで実行する検索、クエリ、取得、ハイブリッド検索などの DQL 操作では、Lake-Search クラスターのコンピュートリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search のニーズに合わせてセッションを作成できます。
+オンデマンドコンピューティング向けにコレクション内で検索、クエリ、取得、ハイブリッド検索などの DQL 操作を行うには、Lake-Search クラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search の利用要件を満たすセッションを作成できます。
 
-この記事では、プロジェクトエンドポイントを使用してデータベースにコレクションを作成済みであることを前提としています。詳細は、[外部コレクションの作成](./create-external-collection) を参照してください。
+この記事では、プロジェクトエンドポイントを使用してデータベース内にコレクションを作成済みであることを前提としています。詳細については、[外部コレクションの作成](./create-external-collection) を参照してください。
 
-## プロジェクトエンドポイントに接続する\{#connect-to-a-project-endpoint}
+## プロジェクトエンドポイントへの接続\{#connect-to-a-project-endpoint}
 
-プロジェクトエンドポイントは、Lake-Search リソースへのアクセスを提供するために設計されています。これを使用して、Lake-Search とデータベースを管理し、コレクションに保存されているデータを操作できます。
+プロジェクトエンドポイントは、Lake-Search リソースへのアクセスを提供するために設計されています。これを使用すると、Lake-Search とデータベースを管理できるほか、コレクションに保存されているデータを操作できます。
 
-次のコード例では、デフォルトのデータベースに `my_collection` という名前の外部コレクションがあることを前提としています。また、接続を確立するには、十分な権限を持つ有効な API キーを常に使用してください。
+次のコード例では、デフォルトデータベースに `my_collection` という名前の外部コレクションがあることを前提としています。また、接続を設定する際は、十分な権限を持つ有効な API キーを常に使用してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -162,15 +162,15 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## セッションを作成する\{#create-a-session}
+## セッションの作成\{#create-a-session}
 
-プロジェクトエンドポイントへの接続を設定したら、セッションを作成して、指定した Lake-Search からコンピュートリソースをアタッチします。
+プロジェクトエンドポイントへの接続を設定したら、指定した Lake-Search からコンピューティングリソースをアタッチするためのセッションを作成します。
 
-次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` の Lake-Search クラスターをすでに作成していることを前提としています。
+次の例では、ID が `inxx-xxxxxxxxxxxxxxxxx` の Lake-Search クラスターをすでに作成済みであることを前提としています。
 
 <Admonition type="info" title="Notes">
 
-RESTful リクエストの場合は、セッションを作成する代わりに、クラスター ID をクエリパラメーターとして DQL 呼び出しに渡してください。
+RESTful リクエストでは、セッションを作成する代わりに、クラスター ID をクエリパラメーターとして DQL 呼び出しに渡してください。
 
 </Admonition>
 
@@ -243,9 +243,9 @@ export CLUSTER_ID="inxx-xxxxxxxxxxxxxxxxx"
 </TabItem>
 </Tabs>
 
-## DQL 操作を実行する\{#conduct-dql-operations}
+## DQL 操作の実行\{#conduct-dql-operations}
 
-セッションの準備ができたら、検索を実行できます。次の例では、基本的なベクトル検索を取り上げます。これは、クエリ、取得、ハイブリッド検索にも当てはまります。
+セッションの準備ができたら、検索を実行できます。次の例では、基本的なベクトル検索を例として使用しています。これは、クエリ、取得、ハイブリッド検索にも適用されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -409,9 +409,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## セッションを閉じる\{#close-a-session}
+## セッションの終了\{#close-a-session}
 
-オンデマンドコンピューティングタスクが完了したら、セッションを閉じることができます。閉じたセッションは、以降の DQL 操作に使用できません。
+オンデマンドコンピューティングのタスクが完了したら、セッションを終了できます。終了したセッションは、以降の DQL 操作には使用できません。
 
 <Admonition type="info" title="Notes">
 

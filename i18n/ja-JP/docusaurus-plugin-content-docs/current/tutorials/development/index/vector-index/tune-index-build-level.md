@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-tune-index-build-level
 sidebar_label: "ビルドレベルを調整する"
-sidebar_position: 2
+sidebar_position: 62
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-index-build-level/source.md"
 
 ---
