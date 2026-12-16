@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-database-concept
 sidebar_label: "データベースの説明"
-sidebar_position: 1
+sidebar_position: 31
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/database-concept/source.md"
 
 ---
@@ -30,13 +30,13 @@ Zilliz Cloud では、2つのデータベースモデルを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、データベースモデルについて説明します。データベースを作成および管理するには、[Serving クラスターのデータベース](./database) および [Search in Lake-Search 用のデータベース](./lake-search-database) を参照してください。
+このページでは、データベースモデルについて説明します。データベースを作成および管理するには、[Serving クラスター内のデータベース](./database) および [Search in Lake-Search 用のデータベース](./lake-search-database) を参照してください。
 
 </Admonition>
 
 ## ベクトルデータベース内のデータベース\{#database-in-vector-databases}
 
-ベクトルデータベース内のデータベースは、特定の Dedicated ベクトルデータベース内に作成されます。Dedicated クラスターを作成すると、それに伴ってデフォルトのデータベースが作成されます。同じベクトルデータベース内には、必要に応じて追加のデータベースを作成できます。
+ベクトルデータベース内のデータベースは、特定の Dedicated ベクトルデータベース内に作成されます。Dedicated クラスターを作成すると、それに伴ってデフォルトのデータベースが作成されます。必要に応じて、同じベクトルデータベース内に追加のデータベースを作成できます。
 
 ベクトルデータベース内のデータベースは、ホスト元のクラスターのライフサイクルに紐づきます。
 
@@ -44,7 +44,7 @@ Zilliz Cloud では、2つのデータベースモデルを使用します。
 
 - ベクトルデータベースが削除されると、そのデータベースとコレクションも削除されます。
 
-このモデルは、常時稼働で低レイテンシなデータアクセスを必要とする本番ワークロードに使用します。
+このモデルは、常時稼働かつ低レイテンシーなデータアクセスを必要とする本番ワークロードに使用します。
 
 ```plaintext
 Project
@@ -63,7 +63,7 @@ Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理する
 
 このモデルは、データベースとコレクションの管理、インポート、検索、クエリをサポートします。挿入、upsert、削除の操作はサポートしていません。
 
-このモデルは、クエリ頻度が低い、またはバースト的なワークロードで search される大規模データセットに使用します。
+このモデルは、クエリの頻度が低かったり、バースト的なワークロードで検索されたりする大規模データセットに使用します。
 
 ```plaintext
 Project
@@ -80,9 +80,9 @@ Project
 
 ## 比較\{#comparison}
 
-|  | **Serving クラスターのデータベース** | **Search in Lake-Search 用のデータベース** |
+|  | **Serving クラスター内のデータベース** | **Search in Lake-Search 用のデータベース** |
 | --- | --- | --- |
-| 最適な用途 | 常時稼働で低レイテンシーなデータアクセスを必要とする本番ワークロードです。 | バースト的な検索やクエリを伴う大規模データセットです。 |
+| 最適な用途 | 常時稼働かつ低レイテンシーなデータアクセスを必要とする本番ワークロードです。 | バースト的な検索やクエリを伴う大規模データセットです。 |
 | ホスト先 | ベクトルデータベース | プラットフォームで管理されるプロジェクトリソース |
 | エンドポイント | Serving クラスターのエンドポイント | プロジェクトエンドポイント |
 | コンピューティングリソース | ホスト元のベクトルデータベース | 指定された Lake-Search |
@@ -96,6 +96,6 @@ Project
 
 ## 次のステップ\{#next-steps}
 
-- [Serving クラスターのデータベース](./database)
+- [Serving クラスター内のデータベース](./database)
 
 - [Search in Lake-Search 用のデータベース](./lake-search-database)

@@ -6,12 +6,12 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "このページでは、Zilliz Cloud コンソールで準備したデータをインポートする方法を紹介します。 | Cloud"
+description: "このページでは、Zilliz Cloud コンソールで準備済みのデータをインポートする方法を紹介します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-import-data-on-web-ui
 sidebar_label: "コンソール"
-sidebar_position: 1
+sidebar_position: 23
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-on-web-ui/source.md"
 
 ---
@@ -22,9 +22,9 @@ import Procedures from '@site/src/components/Procedures';
 
 # データのインポート（コンソール）
 
-このページでは、Zilliz Cloud コンソールで準備したデータをインポートする方法を紹介します。
+このページでは、Zilliz Cloud コンソールで準備済みのデータをインポートする方法を紹介します。
 
-## Web UI でのデータのインポート\{#import-data-on-the-web-ui}
+## Web UI でデータをインポートする\{#import-data-on-the-web-ui}
 
 
 データファイルの準備ができたら、ローカルドライブから直接インポートするか、AWS S3、Google Cloud GCS、Azure Blob Storage などのオブジェクトストレージバケットにアップロードしてデータをインポートできます。
@@ -33,16 +33,16 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-- コレクション内では、実行中または保留中のインポートジョブを最大 10,000 件まで保持できます。
+- 1 つのコレクションで、実行中または保留中のインポートジョブを最大 10,000 個作成できます。
 
-- Web コンソールでは、最大 1 GB のローカル JSON または Parquet ファイルをアップロードできます。より大きなファイルの場合は、代わりに[オブジェクトストレージからアップロード](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)することをお勧めします。データのインポートで問題が発生した場合は、[サポートチケットを作成](https://support.zilliz.com/hc/en-us)してください。
+- Web コンソールでは、最大 1 GB のローカル JSON ファイルまたは Parquet ファイルをアップロードできます。より大きなファイルの場合は、代わりに [オブジェクトストレージからアップロード](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) することをお勧めします。データのインポートで問題が発生した場合は、[サポートチケットを作成](https://support.zilliz.com/hc/en-us) してください。
 
 </Admonition>
 
 
 ### ローカルファイル\{#local-file}
 
-Zilliz Cloud では、ローカル JSON または Parquet ファイルからデータをインポートできます。データが NumPy 形式で準備されている場合は、[オブジェクトストレージバケット](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)からインポートしてください。
+Zilliz Cloud は、ローカル JSON ファイルまたは Parquet ファイルからのデータインポートをサポートしています。データが NumPy 形式で準備されている場合は、[オブジェクトストレージバケット](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) からインポートしてください。
 
 ローカルファイルからデータをインポートするには、以下のデモに従ってください。
 
@@ -62,9 +62,9 @@ Zilliz Cloud では、ローカル JSON または Parquet ファイルからデ�
 
     - **Data Location** として **Local File** を選択します。
 
-    - データ形式を選択します。サポートされているデータ形式については、[データ形式のオプション](./data-import-format-options) を参照してください。
+    - データ形式を選択します。サポートされているデータ形式については、[フォーマットオプション](./data-import-format-options) を参照してください。
 
-    - ローカルファイルを **Select File** 領域にドラッグまたはドロップします。
+    - ローカルファイルを **Select File** エリアにドラッグまたはドロップします。
 
 1. **Import** をクリックします。
 
@@ -73,13 +73,13 @@ Zilliz Cloud では、ローカル JSON または Parquet ファイルからデ�
 
 ### オブジェクトストレージバケットからのリモートファイル\{#remote-files-from-an-object-storage-bucket}
 
-リモートファイルをインポートするには、まずリモートバケットにアップロードする必要があります。生データをサポートされている形式に簡単に変換し、結果ファイルを [BulkWriter ツールを使用して](./use-bulkwriter) アップロードできます。
+リモートファイルをインポートするには、まずそれらをリモートバケットにアップロードする必要があります。生データをサポートされている形式に簡単に変換し、[BulkWriter ツールを使用して](./use-bulkwriter) 結果ファイルをアップロードできます。
 
 準備したファイルをリモートバケットにアップロードしたら、オブジェクトストレージサービスを選択し、Zilliz Cloud がバケットからデータを取得できるように、リモートバケット内のファイルのパスとバケットの認証情報を入力します。
 
-データのセキュリティ要件に応じて、データのインポート時に長期的な認証情報または短期トークンのいずれかを使用できます。
+データのセキュリティ要件に応じて、データのインポート中に長期的な認証情報または短期トークンのいずれかを使用できます。
 
-認証情報の取得に関する詳細については、以下を参照してください。
+認証情報の取得について詳しくは、以下を参照してください。
 
 - Amazon S3: [長期的な認証情報を使用した認証](https://docs.aws.amazon.com/sdkref/latest/guide/access-iam-users.html)
 
@@ -87,13 +87,13 @@ Zilliz Cloud では、ローカル JSON または Parquet ファイルからデ�
 
 - Azure Blob Storage: [アカウントアクセスキーを表示する](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys)
 
-短期トークンの使用に関する詳細については、[この FAQ](/docs/faq-data-import#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service) を参照してください。
+短期トークンの使用について詳しくは、[こちらの FAQ](/docs/faq-data-import#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-Zilliz Cloud では現在、クラスターをホストしているクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできます。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
+Zilliz Cloud では、クラスターをホストしているクラウドプロバイダーに関係なく、任意のオブジェクトストレージサービスから任意の Zilliz Cloud クラスターにデータをインポートできるようになりました。たとえば、AWS S3 バケットから GCP にデプロイされた Zilliz Cloud クラスターにデータをインポートできます。
 
-低遅延で安定したエクスペリエンスを確保するには、ターゲットクラスターと同じプロバイダーおよび同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
+低レイテンシで安定したエクスペリエンスを確保するには、ターゲットクラスターと同じプロバイダーかつ同じリージョンにあるバケットまたは BLOB コンテナを使用することをお勧めします。
 
 </Admonition>
 
@@ -113,7 +113,7 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 
     - **Data Location** として **Object Storage Service** を選択します。
 
-    - データ形式を選択します。サポートされているデータ形式については、[データ形式のオプション](./data-import-format-options) を参照してください。
+    - データ形式を選択します。サポートされているデータ形式については、[フォーマットオプション](./data-import-format-options) を参照してください。
 
     - オブジェクトストレージサービスの認証情報を入力します。
 
@@ -124,9 +124,9 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 
 ### ボリュームから\{#from-a-volume}
 
-- **マネージドボリューム**: ローカルファイルが非常に大きい場合（1 GB 超）、先に[ファイルをマネージドボリュームにアップロード](./managed-volume)してから、そのボリュームからインポートできます。準備したファイルをボリュームにアップロードしたら、ファイルパスをコピーして、コレクションへのファイルのインポートを続行します。
+- **マネージドボリューム**: ローカルファイルが非常に大きい場合（1 GB を超える場合）は、まず[ファイルをマネージドボリュームにアップロード](./managed-volume)してから、そのボリュームからインポートできます。準備したファイルをボリュームにアップロードしたら、ファイルパスをコピーし、続けてそのファイルをコレクションにインポートします。
 
-- **外部ボリューム**: データファイルがクラウドオブジェクトストレージバケットにある場合は、そのバケットにマッピングする[外部ボリューム](./external-volume)を作成できます。その後、毎回認証情報を提供することなく、外部ボリュームから直接データをインポートできます。
+- **外部ボリューム**: データファイルがクラウドオブジェクトストレージバケットにある場合は、そのバケットにマッピングする[外部ボリューム](./external-volume)を作成できます。その後、毎回認証情報を提供することなく、外部ボリュームからデータを直接インポートできます。
 
 以下のデモでは、マネージドボリュームからデータをインポートする方法を示します。
 
@@ -150,7 +150,7 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 
     - **Data Location** として **Volume** を選択します。
 
-    - データ形式を選択します。サポートされているデータ形式については、[データ形式のオプション](./data-import-format-options) を参照してください。
+    - データ形式を選択します。サポートされているデータ形式については、[フォーマットオプション](./data-import-format-options) を参照してください。
 
     - 手順 2 でコピーしたファイルまたはフォルダーのパスを貼り付けます。
 
@@ -159,37 +159,37 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
 </Procedures>
 
 
-## 結果の確認\{#verify-results}
+## 結果を確認する\{#verify-results}
 
 
-[Jobs](/docs/job-center) ページで、インポートジョブの進行状況とステータスを確認できます。
+インポートジョブの進行状況とステータスは、[Jobs](/docs/job-center) ページで確認できます。
 
 
 
-## サポートされているオブジェクトパス\{#supported-object-paths}
+## サポートされるオブジェクトパス\{#supported-object-paths}
 
-該当するオブジェクトパスについては、[ストレージオプション](./data-import-storage-options) および [データ形式のオプション](./data-import-format-options) を参照してください。
+該当するオブジェクトパスについては、[ストレージオプション](./data-import-storage-options) および [フォーマットオプション](./data-import-format-options) を参照してください。
 
 
-## よくある質問\{#faq}
+## FAQ\{#faq}
 
-**外部ボリュームと外部ストレージから直接インポートする場合の違いは何ですか？**
+**外部ボリュームと外部ストレージから直接インポートする方法の違いは何ですか？**
 
-どちらも、独自の S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです。
+どちらも、独自の S3 バケットまたは GCS バケットからデータをインポートできます。主な違いは次のとおりです。
 
-- 外部ボリュームでは、認証情報の管理のために、[AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure Blob Storage コンテナ](./integrate-with-azure-blob-storage)を Zilliz Cloud と統合する必要があります。認証情報は一度設定すれば、複数のボリュームおよび操作で再利用されます。データエンジニアは、クラウドストレージのキーに直接アクセスする必要はありません。
+- 外部ボリュームでは、認証情報管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナ](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームおよび操作で再利用されます。データエンジニアはクラウドストレージキーに直接アクセスする必要はありません。
 
-- 外部ストレージから直接[インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)する場合は、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を提供する必要があります。1 回限りのインポートにはより簡単ですが、認証情報の分離や再利用性は提供されません。
+- 直接 [外部ストレージからインポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) する場合は、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を提供する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用はできません。
 
 
 ## 関連トピック\{#related-topics}
 
 - [ストレージオプション](./data-import-storage-options)
 
-- [データ形式のオプション](./data-import-format-options)
+- [フォーマットオプション](./data-import-format-options)
 
-- [RESTful API を使用したデータのインポート](./import-data-via-restful-api)
+- [RESTful API によるデータのインポート](./import-data-via-restful-api)
 
-- [SDK を使用したデータのインポート](./import-data-via-sdks)
+- [SDK によるデータのインポート](./import-data-via-sdks)
 
 - [データインポートのハンズオン](./data-import-zero-to-hero)
