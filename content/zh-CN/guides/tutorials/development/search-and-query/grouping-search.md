@@ -10,7 +10,7 @@ notebook: FALSE
 description: "如果搜索结果中所有 Entity 在某个标量字段上的取值都相同时，搜索结果可能并不能真实反映与查询向量相似的所有向量在向量空间中的分布情况。为了提升召回结果的多样性，可以考虑使用 Grouping Search。本节将介绍如何使用 Grouping Search 以及与之相关的注意事项。 | Cloud"
 type: origin
 token: zh-grouping-search
-sidebar_position: 8
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/grouping-search/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持为集群设置定时自动备份，帮助您在发生异常问题时及时恢复数据。自动备份适用于整个集群，不支持单独为某个 Collection 设置定时自动备份。 | Cloud"
 type: origin
 token: zh-schedule-automatic-backups
-sidebar_position: 46
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schedule-automatic-backups/source.md"
 displayed_sidebar: default
 

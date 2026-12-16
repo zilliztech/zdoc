@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 官方 Google Antigravity 插件（zilliz）将 Zilliz Cloud 与 Milvus 向量数据库的全生命周期管理能力,直接带到 Antigravity App、Antigravity IDE 扩展以及 agy CLI 中。 | Cloud"
 type: origin
 token: zh-google-antigravity-plugin
-sidebar_position: 8
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/google-antigravity-plugin/source.md"
 channel: next
 sidebar_custom_props:

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "数据安全是 Zilliz Cloud 不可或缺的一部分。本文档总结了 Zilliz Cloud 为全面保护您的数据而实施的关键措施和政策。 | BYOC"
 type: origin
 token: zh-data-security
-sidebar_position: 1
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-security/source.md"
 displayed_sidebar: default
 

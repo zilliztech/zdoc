@@ -5,8 +5,8 @@
   "page": "storage-request-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0b5155cc7531c380627cad37d83692735a1d7cf5a8c04e5ebcb4aade77c5ee93",
+    "navigation_digest": "40e077b53bece74b25d09f51a3a2ba5cfe34a60d5b69391e1a796ffc129d3a95",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-    "sha256": "24682cd96ef146ad951d2976e4f138ba3bd0bc2756ea68c57a3867067180fc90"
+    "sha256": "434bcf30072b516e624af87192002a5f67e8650788158b8809b45d2affcc1188"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "sha256": "24682cd96ef146ad951d2976e4f138ba3bd0bc2756ea68c57a3867067180fc90"
+      "sha256": "434bcf30072b516e624af87192002a5f67e8650788158b8809b45d2affcc1188"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFHDumTDA"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc078fab5122b69b877ee5de70"
 }

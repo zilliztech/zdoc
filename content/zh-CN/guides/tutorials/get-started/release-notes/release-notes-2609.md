@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-release-notes-2609
-sidebar_position: 32
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-2609/source.md"
 displayed_sidebar: releasesSidebar
 

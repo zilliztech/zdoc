@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍如何在 Claude Code 中安装和设置 Zilliz Plugin。 | Cloud"
 type: origin
 token: zh-zilliz-plugin-setup
-sidebar_position: 4
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-plugin-setup/source.md"
 displayed_sidebar: default
 

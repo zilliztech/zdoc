@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-indexes
-sidebar_position: 22
+sidebar_position: 13
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/indexes/source.md"
 displayed_sidebar: default
 

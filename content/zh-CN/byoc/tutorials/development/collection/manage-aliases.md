@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 为 Collection 提供了 Alias 管理能力。本节介绍如何创建、查看、删除 Alias。 | BYOC"
 type: origin
 token: zh-manage-aliases
-sidebar_position: 54
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-aliases/source.md"
 displayed_sidebar: default
 

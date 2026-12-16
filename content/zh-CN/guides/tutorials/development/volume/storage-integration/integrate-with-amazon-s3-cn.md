@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持与 Amazon Simple Storage Service（Amazon S3） 集成。 | Cloud"
 type: origin
 token: zh-integrate-with-amazon-s3-cn
-sidebar_position: 68
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-amazon-s3-cn/source.md"
 displayed_sidebar: default
 

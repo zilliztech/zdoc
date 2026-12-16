@@ -5,8 +5,8 @@
   "page": "data-import-numpy",
   "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "964ace8642cce481022e1c4a40d8def9a81821dad409d64549c4778b42cd60e3",
+    "navigation_digest": "e6d2e1d22fe14014ea75c10f1eeece6c1453a52698dcb77af8b7f2383dfa1554",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-    "sha256": "3d701860b8e7c9a97dd7433aa82a222fc3fcc40b5608f1abd875e9067eef2924"
+    "sha256": "b585ec2a65b22b8c02bc2c78fe065c2ce24d455ac3c5b63d49c562b052e66daf"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "sha256": "3d701860b8e7c9a97dd7433aa82a222fc3fcc40b5608f1abd875e9067eef2924"
+      "sha256": "b585ec2a65b22b8c02bc2c78fe065c2ce24d455ac3c5b63d49c562b052e66daf"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "sha256": "f97fc6bcb70037a8e93ec38c13720c0733d36f267783c9076ca02529d80da303"
+      "sha256": "43c6e26652880fceaf962ec2a31b715ce0a3eb8a5cc8b1d8fd89398f3f659cfd"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKuMe8cLM"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocdccc8b162ae12a197125011f"
 }

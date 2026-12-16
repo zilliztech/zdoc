@@ -5,8 +5,8 @@
   "page": "thai-analyzer",
   "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "5695aba9d9baca3ccc22a9b133977ab1f7e389f5c37dc3febfb3aed9730713b7",
+    "navigation_digest": "f15197c00a009f3da269032f90852db646c2ff922899d2289fca8ea0ba2b50a4",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md",
-    "sha256": "639fc996e58e544b485a7d4f86204a749761fbda8e930ba2bff36d650c33fadd"
+    "sha256": "b1b499dabc446c1b0d6bdc3c6d4b56b77963f64804222ceab4ddbcf74bdcd7b4"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md",
+      "sha256": "b1b499dabc446c1b0d6bdc3c6d4b56b77963f64804222ceab4ddbcf74bdcd7b4"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md",
+      "sha256": "56bee59eaa07a62eb055b6088df9e81885c1308cdd9d34b9b9066e71f96fa0db"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvrp4oAmWzX9"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc74d5469577f908ed429f92ec"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 鉴权时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-authentication
-sidebar_position: 23
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-authentication/source.md"
 displayed_sidebar: default
 

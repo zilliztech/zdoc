@@ -10,7 +10,7 @@ notebook: FALSE
 description: "湖检索型在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。 | Cloud"
 type: origin
 token: zh-lake-search-cost
-sidebar_position: 133
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lake-search-cost/source.md"
 displayed_sidebar: default
 

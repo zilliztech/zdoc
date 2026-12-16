@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍如何创建全球集群。 | BYOC"
 type: origin
 token: zh-create-global-cluster
-sidebar_position: 32
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-global-cluster/source.md"
 displayed_sidebar: default
 

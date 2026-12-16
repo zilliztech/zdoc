@@ -5,8 +5,8 @@
   "page": "scale-global-cluster",
   "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b2986547ac44ee3857cee8ec213fa77004655c569c7efbc55c610beaac9278b6",
+    "navigation_digest": "49ed7c075aeaa151e236e39bf758d6d9aaf9d121e3963fd4422570c1ca17a481",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-    "sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+    "sha256": "838116c976c3e9a27664777847a761f1cf72706cf2b4a46d207432b8700aa9ba"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+      "sha256": "838116c976c3e9a27664777847a761f1cf72706cf2b4a46d207432b8700aa9ba"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "515e9adaa77789af88be9e13684bceb43002422a8dc5633fd4b674cb21ff8542"
+      "sha256": "19126f02fb624d06e3d5a7528f8efa7cd0ccf96589ee2ee4ba09f4a116e0d57d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
-  "reference_record_id": "recvmSEW2tTeeV"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc03b1b85ea1efe81328258c69"
 }

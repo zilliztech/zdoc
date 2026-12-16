@@ -10,7 +10,7 @@ notebook: FALSE
 description: "要追查一次搜索、查询，或确认谁修改了 Collection、索引或数据，可以查看集群的 VectorDB 审计日志。本文介绍如何将审计日志转发到阿里云对象存储（OSS），并在存储桶中找到某次操作的记录。 | BYOC"
 type: origin
 token: zh-audit-logs
-sidebar_position: 95
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/audit-logs/source.md"
 displayed_sidebar: default
 

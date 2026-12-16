@@ -5,8 +5,8 @@
   "page": "use-array-fields",
   "page_url": "tutorials/development/schema/use-array-fields",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "ce1768dceaa68b536d19f4e5dce125bd1266787595c81be9c6ee53c1e1203795",
+    "navigation_digest": "8b28684d146260ab2070e9479d4abd8971c1fde8739185b3554fd7ae467c3d67",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-    "sha256": "896fdadb08f0368a1de0ee76b0d151cbc3a67406edd54b2ba2e0136dd113f2be"
+    "sha256": "5999d98a9d51538331a24722e3b49617d91893274d51f967c2b898e050574e5f"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
+      "sha256": "5999d98a9d51538331a24722e3b49617d91893274d51f967c2b898e050574e5f"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-array-fields.md",
+      "sha256": "cd59bd1912d0ceb31a7c2e37dcfc7de653a8c7c81f1ed787906c1d6f65ec7ade"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzOt7oanCp"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc60cc6a0a76db920a5514ea39"
 }

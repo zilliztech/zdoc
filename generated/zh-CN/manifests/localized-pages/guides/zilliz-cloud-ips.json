@@ -5,8 +5,8 @@
   "page": "zilliz-cloud-ips",
   "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "5b1bf9761aa4964de337c9513db903833dcaa05bef5d91fb1ce9e6fac950d268",
+    "navigation_digest": "46f467994e938ec5df367343cf8cd901c1bdd6dcaa953c1913820cce69b74a57",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
-    "sha256": "be0460918b680549d6a80dd1a2c992992e6632424c3cd90b4c6131f3f9e35d3a"
+    "sha256": "3424393b8656bef9bd71440ec8d8afd0af27cbc1269dbfcf0195928124674749"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
-      "sha256": "be0460918b680549d6a80dd1a2c992992e6632424c3cd90b4c6131f3f9e35d3a"
+      "sha256": "3424393b8656bef9bd71440ec8d8afd0af27cbc1269dbfcf0195928124674749"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFbcFwDK7"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc2390abb2ecfc451d77247884"
 }

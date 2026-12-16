@@ -10,7 +10,7 @@ notebook: FALSE
 description: "集群是一组用于运行您的向量数据库工作负载的计算资源。Zilliz Cloud 提供两种类型的集群：Serving 集群和湖检索型。其中，Serving 集群始终保持运行，适用于需要始终在线、低延迟访问的生产工作负载；湖检索型仅在请求到达时启动，并在空闲时缩容至 0 CU。 | Cloud"
 type: origin
 token: zh-create-lake-search-cluster
-sidebar_position: 23
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-lake-search-cluster/source.md"
 displayed_sidebar: default
 

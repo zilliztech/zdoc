@@ -5,8 +5,8 @@
   "page": "boost-ranker",
   "page_url": "tutorials/development/function/reranking-functions/boost-ranker",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "7cb72ea65085e5ef52c23015b43aba0c851e8c1eb0ca83fe92e8deec3cf51b13",
+    "navigation_digest": "9a3f648f2ab05cab54a8cb9f57e720d55d4f40c0f7866da6e37f3df06836f435",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/boost-ranker.md",
-    "sha256": "96be8f6267fc8441a2c36dc8c1639ab48cffc5d0c41a01ed89233f4520799ca8"
+    "sha256": "7db187cc1369b47de40fd485c7ac0a22cb097cd02be0e92169ca44d1682ba62d"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/boost-ranker.md",
+      "sha256": "7db187cc1369b47de40fd485c7ac0a22cb097cd02be0e92169ca44d1682ba62d"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/function/reranking-functions/boost-ranker.md",
+      "sha256": "f055457a6a13712c3b938f8ff8cb026a2f5290f55eae6848375e694bbf4f6aa4"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzHrIhi2dz"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc77a537fd289c50bc8bb2efb3"
 }

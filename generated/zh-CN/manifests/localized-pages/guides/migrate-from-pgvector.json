@@ -5,8 +5,8 @@
   "page": "migrate-from-pgvector",
   "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "5f1b53259f0ed69e153fcd3dfc632ace82085969c3220053264af3484874c738",
+    "navigation_digest": "a875624c663c4d788df98652f25954f6ea38b740d675897b5f61a4dc39b40254",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
-    "sha256": "7f8140a5dd78ad480bce1a31e4c576ea117009f2d83747233c77f9f529339637"
+    "sha256": "5c623c31d802a7fda8574bfc6d7193d30be9f93f755a3e7adb72aa16e78c9598"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
-      "sha256": "7f8140a5dd78ad480bce1a31e4c576ea117009f2d83747233c77f9f529339637"
+      "sha256": "5c623c31d802a7fda8574bfc6d7193d30be9f93f755a3e7adb72aa16e78c9598"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSF8QSYLuv"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc2b5321f964197adfad597e67"
 }

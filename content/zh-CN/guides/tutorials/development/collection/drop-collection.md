@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当 Collection 不再使用时，可以考虑删除 Collection。 | Cloud"
 type: origin
 token: zh-drop-collection
-sidebar_position: 56
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/drop-collection/source.md"
 displayed_sidebar: default
 

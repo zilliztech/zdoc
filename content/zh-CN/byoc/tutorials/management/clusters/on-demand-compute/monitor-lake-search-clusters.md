@@ -10,7 +10,7 @@ notebook: FALSE
 description: "使用 Zilliz Cloud 控制台监控湖检索型集群的活动、排查单个请求，并查看与某次计算运行关联的请求。这些视图可以帮助你区分资源准备耗时和请求处理耗时。 | BYOC"
 type: origin
 token: zh-monitor-lake-search-clusters
-sidebar_position: 27
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/monitor-lake-search-clusters/source.md"
 displayed_sidebar: default
 

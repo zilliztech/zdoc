@@ -10,7 +10,7 @@ notebook: FALSE
 description: "支付失败可能会影响您组织的账单状态，以及对 Zilliz Cloud 付费功能的访问。 | Cloud"
 type: origin
 token: zh-failed-payments-organization-recovery
-sidebar_position: 128
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/source.md"
 displayed_sidebar: default
 

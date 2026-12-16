@@ -5,8 +5,8 @@
   "page": "create-lake-search-cluster",
   "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a4af8c939ca2164334f16b2f4b0326489528b3f5bcd7d5c12511be54afed473e",
+    "navigation_digest": "c18823bbf3bb3788dcd2d50eba3387baaa4881ec961a195589e02c21d3880724",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-    "sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
+    "sha256": "d4422396b19f8933899a6c376de1f96d715daac544e4922660dc888e6839e816"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
+      "sha256": "d4422396b19f8933899a6c376de1f96d715daac544e4922660dc888e6839e816"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "sha256": "d54af304e59f4fe9757ce87e26a806a26d5baa3840b45520d1ffc426a07dd2b5"
+      "sha256": "419b54deb3f2a00ce7d6fc7e3e00cc6cf45cd454255234414e6e65a020dd58fd"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
-  "reference_record_id": "recvnkHtVQeiNh"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc5fd0d34664a6905308d35848"
 }

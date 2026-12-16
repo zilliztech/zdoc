@@ -5,8 +5,8 @@
   "page": "data-import-format-options",
   "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "cb9ca03243ff1d221acf0a97f4bccc5da1d38cf46f22f63714779a1c93ebee50",
+    "navigation_digest": "fe16d66fa834b7fdbe8ce14f5fa569b03663b71e2cf5d1181d71aba9199a45e3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-    "sha256": "6504042da1f9c7414bf867d39a758825de5287d209f1699d813b62edcf3e047d"
+    "sha256": "2031ea204736de314731daa4124fb70ee03feb373c4dc56c4be7e48b747e48f9"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "sha256": "6504042da1f9c7414bf867d39a758825de5287d209f1699d813b62edcf3e047d"
+      "sha256": "2031ea204736de314731daa4124fb70ee03feb373c4dc56c4be7e48b747e48f9"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "sha256": "2092bcc1d8e870c6865714b65943970b524d887e9be51162c568cc74a51588eb"
+      "sha256": "0e7bbf187e1303a396355b3f994a35a520fe3ecf2c5e860414038cd7f59c5600"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKhKU8Koh"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc3cb5098a13b2e2adbe8ee951"
 }

@@ -5,8 +5,8 @@
   "page": "whitespace-tokenizer",
   "page_url": "tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0448bd14e85d03b6f710590e428609145bcab8f1843e7b77c12bcf2a7f80da71",
+    "navigation_digest": "d7f0a84f393e97445979e8d42a147fa903ed9da1086555c3b946357ecf77f2c3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md",
-    "sha256": "ad5634bfa5cdf0f7c8d6c4fb99315813634a6ebb905d3e07252827b9dc3fde56"
+    "sha256": "afca7e68874008a3df962adb60aef84a8ce1535eb9e8b98b7d9297d0afe6ed44"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md",
+      "sha256": "afca7e68874008a3df962adb60aef84a8ce1535eb9e8b98b7d9297d0afe6ed44"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md",
+      "sha256": "1da73d12671aa240eef481adc7bac5fd1e4ab93b2523b7df71c4d70edb80fe25"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBAMl3y4x"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc1e54adf7df06f63ca8a62288"
 }

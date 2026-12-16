@@ -5,8 +5,8 @@
   "page": "use-sparse-vector",
   "page_url": "tutorials/development/schema/use-sparse-vector",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "85fc73baacf9056b61235f0ffdb5ff7be99b94e9d8359d922708ad2fad04bd57",
+    "navigation_digest": "5925aaeda9216945d19f07d991752faebe0100d7cc1dc74b91ab0d09126fb273",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-sparse-vector.md",
-    "sha256": "24d4ff6a7eb9a3e084daa1f5bfc75167c88fc705f73079120c439bfb59816ac7"
+    "sha256": "5639f5a10049ef5e98ac45d301025e7da4e659ee6e29d2efea30b725b0380a47"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-sparse-vector.md",
+      "sha256": "5639f5a10049ef5e98ac45d301025e7da4e659ee6e29d2efea30b725b0380a47"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-sparse-vector.md",
+      "sha256": "9a3bab27c2da4ba351a0c5f60a686f1343cada14f4664ba74ee69e3e6163feba"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzOciYu1Hr"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocbfda240be3b767a52cb09d42"
 }

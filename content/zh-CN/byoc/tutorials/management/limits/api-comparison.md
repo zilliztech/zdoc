@@ -10,7 +10,7 @@ notebook: FALSE
 description: "为了提供更好的用户体验，Zilliz Cloud 的运行方式与 Milvus 略有不同。本文将介绍 Zilliz Cloud 和 Milvus 在 API 操作方面的差异。 | BYOC"
 type: origin
 token: zh-api-comparison
-sidebar_position: 143
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/api-comparison/source.md"
 displayed_sidebar: default
 

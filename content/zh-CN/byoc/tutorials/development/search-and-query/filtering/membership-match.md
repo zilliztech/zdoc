@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
 token: zh-membership-match
-sidebar_position: 23
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/membership-match/source.md"
 displayed_sidebar: default
 

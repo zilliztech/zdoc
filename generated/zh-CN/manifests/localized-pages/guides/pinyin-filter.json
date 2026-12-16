@@ -5,8 +5,8 @@
   "page": "pinyin-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "68a41e056729addf044e16be7f217053f3d261ba4571abbc69bc32fdee647e19",
+    "navigation_digest": "b82c03cc1a335cafaf2a4b195293dd75792e147534b55d15b46c3f97b1d68f25",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/pinyin-filter.md",
-    "sha256": "0735c755bfac59f5982c6c63ad7115f8d3b9a4cdcbb05f619d18ad4719e228e7"
+    "sha256": "a66316984d894bf4847bb2403c5db81b7bf626ab56412c3c5c71802226540857"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/pinyin-filter.md",
+      "sha256": "a66316984d894bf4847bb2403c5db81b7bf626ab56412c3c5c71802226540857"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-filters/pinyin-filter.md",
+      "sha256": "d752a5e4b2cdb4766b62cf5a257afc26c1dc8754ce2d79d0b9d26b1810d88803"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvthX8kAb6BD"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc98c66ba4f226016d78ab2cca"
 }

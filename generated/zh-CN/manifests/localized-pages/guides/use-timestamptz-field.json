@@ -5,8 +5,8 @@
   "page": "use-timestamptz-field",
   "page_url": "tutorials/development/schema/use-timestamptz-field",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "22e4c0c71296e1c6d038b6b7b0c2f9af7377585a52594346f83d20c6ac010e17",
+    "navigation_digest": "66777a1e61ac4807da42df83e340de5cbad1a6a8dfba9ce1a55fb2afff95c3ce",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-timestamptz-field.md",
-    "sha256": "b17e5dec7e63900baf151e03dac6bc2816efd9231533816ac17def2e681a9bcf"
+    "sha256": "08b9841048f7f9527bdf9b09ee76a54429ef9506775c344d820877019706013d"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-timestamptz-field.md",
+      "sha256": "08b9841048f7f9527bdf9b09ee76a54429ef9506775c344d820877019706013d"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-timestamptz-field.md",
+      "sha256": "b8543d141ffeec5f107435d8e606aa644677c7cc8a47b6d1ceec7bad2f30593e"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzOMcG2WYk"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd50531eec35f6bada8dd4cb7"
 }

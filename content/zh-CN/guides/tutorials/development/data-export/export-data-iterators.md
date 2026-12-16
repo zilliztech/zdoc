@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持您将您的数据完整导出。本文将使用 Iterator 接口演示如何从 Zilliz Cloud Collection 中导出数据。 | Cloud"
 type: origin
 token: zh-export-data-iterators
-sidebar_position: 120
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/export-data-iterators/source.md"
 displayed_sidebar: default
 

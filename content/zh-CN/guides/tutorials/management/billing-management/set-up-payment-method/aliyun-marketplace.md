@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 现已登录阿里云云市场。本章主要介绍如何在阿里云云市场上订阅 Zilliz Cloud。 | Cloud"
 type: origin
 token: zh-aliyun-marketplace
-sidebar_position: 121
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/aliyun-marketplace/source.md"
 displayed_sidebar: default
 

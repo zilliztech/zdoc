@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Database 是项目内 Collection 的逻辑容器。 | BYOC"
 type: origin
 token: zh-database-concept
-sidebar_position: 42
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/database-concept/source.md"
 displayed_sidebar: default
 

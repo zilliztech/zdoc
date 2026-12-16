@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何添加和删除从集群、将全球集群转换为普通集群，以及完全删除全球集群。 | Cloud"
 type: origin
 token: zh-manage-global-cluster
-sidebar_position: 37
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-global-cluster/source.md"
 displayed_sidebar: default
 

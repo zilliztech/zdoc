@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供多种 Serving 集群部署选项，以满足不同的业务需求。 | Cloud"
 type: origin
 token: zh-connect-to-serving-cluster
-sidebar_position: 0
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/connect-to-serving-cluster/source.md"
 displayed_sidebar: default
 

@@ -6,7 +6,7 @@
   "page_url": "tutorials/get-started/release-notes/release-notes-2604",
   "inputs": {
     "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "7723405bc539f98ecf5c781d60544881d726c3f5f4779ad724a560025b2fa949",
+    "navigation_digest": "97381777205aa7e8f165bf162e610cb178fbbfb51c5208b9093f1e5134d4756b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-    "sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+    "sha256": "72e12996818845af53803c22d5accf4978711a4253811e76745f295c6709359c"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+      "sha256": "72e12996818845af53803c22d5accf4978711a4253811e76745f295c6709359c"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49729073742",
-  "reference_record_id": "recvqXb3WVMQE8"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocf8143b99775d516590890292"
 }

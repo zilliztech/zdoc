@@ -10,7 +10,7 @@ notebook: FALSE
 description: "标量索引可以加速对非向量字段的[过滤](./filtering-overview)。您可以使用本概览选择索引、检查字段兼容性并了解自动选择机制。 | Cloud"
 type: origin
 token: zh-scalar-index-overview
-sidebar_position: 194
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/scalar-index-overview/source.md"
 displayed_sidebar: default
 

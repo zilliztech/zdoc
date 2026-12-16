@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如了集群的生命周期，以便您能够充分利用 Zilliz Cloud 控制台来管理集群。 | Cloud"
 type: origin
 token: zh-manage-cluster
-sidebar_position: 13
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-cluster/source.md"
 displayed_sidebar: default
 

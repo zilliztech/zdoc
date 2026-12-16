@@ -5,8 +5,8 @@
   "page": "select-zilliz-cloud-service-plans",
   "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "94f8b0bdbc6f981eca4751e5974f9a400b44610e0dbb82219e77e07cbc825f26",
+    "navigation_digest": "14c0d6f75f3c515d55dd306ffd1743153821f9de8482ddc700c3f210deb6d532",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-    "sha256": "c0f84aa092b89c97687f7ec6c6b8f7ff12919c38d45ff15be4f7034b96f3d843"
+    "sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "c0f84aa092b89c97687f7ec6c6b8f7ff12919c38d45ff15be4f7034b96f3d843"
+      "sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "eaf99cc35cfd1c129f63331b0a55eb785ff324f6292d65bb58514c01113c2a96"
+      "sha256": "b7f92b0beca25ecabd2d48b32011ec737ed24187289c0ec19cf34b09c2c3fb9c"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwBiEXPjm"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8e7dc00171f102e39b97f076"
 }

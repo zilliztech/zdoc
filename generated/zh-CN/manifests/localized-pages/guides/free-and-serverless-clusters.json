@@ -5,8 +5,8 @@
   "page": "free-and-serverless-clusters",
   "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "acaf81d5bd9baf4dab1b10a7e77d871865fcd9e6fd009d1a6cda19b63990b9a0",
+    "navigation_digest": "79873312bcfd0af4292a5b3ed33499bf5e356a4451f632d5846c31f898e77a47",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-    "sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+    "sha256": "6cbcff00c4c404cebafd3c80dfd4fb67896bc1cf54cd545dd387270566888243"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+      "sha256": "6cbcff00c4c404cebafd3c80dfd4fb67896bc1cf54cd545dd387270566888243"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "1386b4c58e6c8184cafd9ed27a34b335a344b2404b9fb3fd1c3317f1ce5e5774"
+      "sha256": "644e2217619ba1ce8e4f84a2585f3948cb69d27b67e7e1af9da6eb45ce36102d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
-  "reference_record_id": "reczz28iVQsX67vC"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc3e047ca668cb8295165e87b0"
 }

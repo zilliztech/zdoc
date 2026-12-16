@@ -5,8 +5,8 @@
   "page": "lindera-tokenizer",
   "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "81050a16e4b9f540f442902823b97eb1490b51b2e3c9c2cfde9b397b0f7d5205",
+    "navigation_digest": "cc8c5fdc36f6152b253db8674bccc5dfdae3c26b2cb4bde9ab453b617911e8c5",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
-    "sha256": "d034515e10a73ad265066e22fc6738e4e9460fc736db1045a0fcd860a2774f43"
+    "sha256": "ab7eb939251f08cb4653481343164ee853f07d53a9a6baa3699bf33e12792651"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
+      "sha256": "ab7eb939251f08cb4653481343164ee853f07d53a9a6baa3699bf33e12792651"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
+      "sha256": "b735413d506cf22ec5f375893a3f00e80c5b25ef7696fbe2460db2a5036ad1ac"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBE9CEH1L"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc4c42d5e7159bf56992bba408"
 }

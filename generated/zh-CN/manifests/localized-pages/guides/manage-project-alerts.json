@@ -5,8 +5,8 @@
   "page": "manage-project-alerts",
   "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "faab57c14fd9fcd588d5726f5ac7d3cfb4ceb3737ff41a5026b33a98ac33aa3a",
+    "navigation_digest": "c5fc1ce2b815aeaa0b2e00615a1d5cad96507a28603b60eb502914d6c4642e2e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
-    "sha256": "e34d3eaeff5f61537cd60a5f9d0fe3bc4bbae837ba3aa9759ca5f5991e1df53f"
+    "sha256": "9079c996dbdc2e4c7d4d79d6076ce068e1cb98bde4fd5da540ab684332f3d437"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "sha256": "e34d3eaeff5f61537cd60a5f9d0fe3bc4bbae837ba3aa9759ca5f5991e1df53f"
+      "sha256": "9079c996dbdc2e4c7d4d79d6076ce068e1cb98bde4fd5da540ab684332f3d437"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "sha256": "86c007803193f772d9f92c8ee333fecdf24749453195c3d5afdb4ab88f628eed"
+      "sha256": "7466eb39067448bbe4aad000e0cda16e3e4d615198b4a0ce5ef0a5e8985ec93c"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFd9ZGiTE"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocfc06e9e937fedb61907203c8"
 }

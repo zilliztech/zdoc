@@ -5,8 +5,8 @@
   "page": "tune-index-build-level",
   "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "570d3d6b59c365b54e20476e0f13d53f48efcd675395b7b72450a556c9773c92",
+    "navigation_digest": "21df7ed365973b436ef0a0cdcd6bce2cb40099c62fc784b9e6da7a71b2082794",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-    "sha256": "57f8910c6f5c55694b29dd210424a4cc9bfa10ca709171bda8ed7798d2dbf2df"
+    "sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "57f8910c6f5c55694b29dd210424a4cc9bfa10ca709171bda8ed7798d2dbf2df"
+      "sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "0a762ea3336d88614a007b496d013b639e67974d46f45d43d0c139da930eb851"
+      "sha256": "a3431daa69ecbffb8c24ee4878e035743bc4cab2c4f01f0fb5ab9eb5e5300ae2"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzL103jRMy"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc773fbdb298ddc97f5a93d68d"
 }

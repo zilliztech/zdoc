@@ -5,8 +5,8 @@
   "page": "integrate-with-alibaba-cloud-oss",
   "page_url": "tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "38c0bd6f2d2af48ae5458fc94e6328be109ea649d93bef9bbb1651da504ec52d",
+    "navigation_digest": "1bb55c1965c881ba8b21832f4ef9a69d060f94cb7e1993eb623c550433078ac1",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss.md",
-    "sha256": "42895a83c036fd5bb45253967533c267af06dde49315b3cfd04812e8d2fe94e7"
+    "sha256": "7448f6a85bc79eda84f6b56b10fbd21e41e82a4e11c80978a3c2e9d3b9953e5b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss.md",
-      "sha256": "42895a83c036fd5bb45253967533c267af06dde49315b3cfd04812e8d2fe94e7"
+      "sha256": "7448f6a85bc79eda84f6b56b10fbd21e41e82a4e11c80978a3c2e9d3b9953e5b"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss.md",
-      "sha256": "dd1fbb6c2932e81225bbb785441653eb6b4a80ea99e2729b163c9bd3c0b05e61"
+      "sha256": "f5fb049cd654ad21597d9f6c421649bb4a59c620290a017660d7c28f1599ac1e"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSfw2RPKGG"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8b1cbac19ec072ab95f7036e"
 }

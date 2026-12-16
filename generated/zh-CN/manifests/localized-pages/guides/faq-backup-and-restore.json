@@ -6,7 +6,7 @@
   "page_url": "tutorials/get-started/faqs/faq-backup-and-restore",
   "inputs": {
     "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a71f9227b7667a4a1b801e04d88ea891535d46117712596e0eb7422d0bf61133",
+    "navigation_digest": "37c5439f05e4d74f3f42583bff02c1e55e02cd20759899b9ac6c37b2061cc9f7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-    "sha256": "f7adce779002e43a79c08919e86116f589322dc4af4327b357fa5a70c3fbb629"
+    "sha256": "7ee4f27e37647e49ace1c1ccdf5928f71acc65cb9ab9ecab411882d2b7594149"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "f7adce779002e43a79c08919e86116f589322dc4af4327b357fa5a70c3fbb629"
+      "sha256": "7ee4f27e37647e49ace1c1ccdf5928f71acc65cb9ab9ecab411882d2b7594149"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "cf013dad6e5d7240f14b57da4fcc1af1c339fa48cce406f1ecde1e928aa41335"
+      "sha256": "1a4288a066a02c7d608bcaea048a2796426e3a9ef3f13fd8de30fca609defe53"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49729073742",
-  "reference_record_id": "reczz28m6pTlPlKK"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc80f3c6206e4bcc622d75d219"
 }

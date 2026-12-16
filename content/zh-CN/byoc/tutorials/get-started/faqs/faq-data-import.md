@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 导入数据时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-data-import
-sidebar_position: 16
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-data-import/source.md"
 displayed_sidebar: default
 

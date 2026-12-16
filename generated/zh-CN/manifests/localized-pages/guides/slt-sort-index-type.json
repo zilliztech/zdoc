@@ -5,8 +5,8 @@
   "page": "slt-sort-index-type",
   "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b088f5ccb0284cfd9fba90f8c41f500ea796763117d7f40e3f34a09875f12ee1",
+    "navigation_digest": "270a473df942099016625165dff281542fb01aa93a649f972fd564f6f93db7c8",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-    "sha256": "e5ec02889e73ffbdafb66d3c4a87e6741b3b138f5784d2bcc1bd20b793729a6c"
+    "sha256": "f42a9b3a52a8c228bd92598d8e41562466a3137bdfa1684d9071d921393ec3d3"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
+      "sha256": "f42a9b3a52a8c228bd92598d8e41562466a3137bdfa1684d9071d921393ec3d3"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md",
+      "sha256": "c17af615b6f61d6639d6e952dcff68a4552c22f18698834f9ea1250e340d688f"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKOO8v7iL"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc152524b11cb519e16bc28ee0"
 }

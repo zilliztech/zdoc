@@ -10,7 +10,7 @@ notebook: FALSE
 description: "全球集群的扩缩容方式与普通 Dedicated 集群不同。部分资源设置由主集群统一控制，其余则由各集群独立配置。 | Cloud"
 type: origin
 token: zh-scale-global-cluster
-sidebar_position: 35
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/scale-global-cluster/source.md"
 displayed_sidebar: default
 

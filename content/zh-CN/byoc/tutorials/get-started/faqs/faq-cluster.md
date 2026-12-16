@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在使用 Zilliz Cloud 集群时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-cluster
-sidebar_position: 14
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-cluster/source.md"
 displayed_sidebar: default
 

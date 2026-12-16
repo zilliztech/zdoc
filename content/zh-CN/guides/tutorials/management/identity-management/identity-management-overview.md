@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 使用身份来表示访问其资源的人员和应用程序。身份管理控制这些身份如何被创建、邀请、同步、移除或认证。访问控制概览则决定每个身份可以访问哪些资源以及执行哪些操作。 | Cloud"
 type: origin
 token: zh-identity-management-overview
-sidebar_position: 76
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/identity-management-overview/source.md"
 displayed_sidebar: default
 

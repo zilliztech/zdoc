@@ -5,8 +5,8 @@
   "page": "zilliz-schema-design-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "2238491fbdc186cac17268ac9f9eb61765dd901f44e44f3389751f2f93f5611c",
+    "navigation_digest": "55b49ff3db6c629b25f30a006dc1737f3c5adadb0d40b05f64607238cdd7ae0c",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
-    "sha256": "d1337c8e1dc737ddb7a9e311cad9c13e84d25be47dadfe7cad438089cdf51926"
+    "sha256": "3045735d03d3ca0173c4aef800f3cf74321f8f784c49671621ec42e61787954a"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
-      "sha256": "d1337c8e1dc737ddb7a9e311cad9c13e84d25be47dadfe7cad438089cdf51926"
+      "sha256": "3045735d03d3ca0173c4aef800f3cf74321f8f784c49671621ec42e61787954a"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
-      "sha256": "59adefaeee39f4ebd43d183b444d6090da1eba31406ccaaf775ddd1eb3a44e3c"
+      "sha256": "1e710c7409e2d5440794fb2d319586fd93d7c9f4bc134bd0d2499e084bdadd16"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTiyFoxxWY"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc6fb0a9cfa3ecf5754bb929dd"
 }

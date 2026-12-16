@@ -5,8 +5,8 @@
   "page": "autoindex-explained",
   "page_url": "tutorials/development/index/autoindex-explained",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "35fd767de9e84c9b93642e96932f0b6ab0e80907847d071e2388cedfe49282e9",
+    "navigation_digest": "496a42147e0c7cd81351f3d704c0b51e224e89b1fa497a50a7d33ac2f241354a",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/autoindex-explained.md",
-    "sha256": "a64c5161574ccc515d341a4fdd1ba311fe53843cde936aa9f49d35e19d3f824a"
+    "sha256": "4bade6ca635dd6a1fee26e3e13f73394c3730288973f1429228bf709dba0511a"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/index/autoindex-explained.md",
-      "sha256": "a64c5161574ccc515d341a4fdd1ba311fe53843cde936aa9f49d35e19d3f824a"
+      "sha256": "4bade6ca635dd6a1fee26e3e13f73394c3730288973f1429228bf709dba0511a"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/index/autoindex-explained.md",
-      "sha256": "fc2a54322b7135062636a1a16c66ff322cc888b645d1215485bf3ec5dab7bcf5"
+      "sha256": "8ba178b27cfc7ead60b431625bad6324332ae9971792518bff4be4a6bba5df51"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKXUfEXso"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocc5659ec3448d2b761a1e7768"
 }

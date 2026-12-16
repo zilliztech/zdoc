@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Milvus 是一个开源向量数据库，以高性能和易用性著称，广泛应用于管理大规模的向量数据。 | Cloud"
 type: origin
 token: zh-migrate-from-milvus
-sidebar_position: 52
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-milvus/source.md"
 displayed_sidebar: default
 

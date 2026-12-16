@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在传统的向量搜索中，结果纯粹是按照向量相似度来排序的，即向量在数学空间中的匹配程度。但在实际应用中，使内容真正相关的因素往往不仅仅取决于语义相似度。 | BYOC"
 type: origin
 token: zh-decay-ranker-oveview
-sidebar_position: 142
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/decay-ranker-oveview/source.md"
 displayed_sidebar: default
 

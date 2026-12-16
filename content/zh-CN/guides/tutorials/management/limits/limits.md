@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍了 Zilliz Cloud 平台和集群的使用限制信息。如需了解更多限制信息，可向我们提交请求。 | Cloud"
 type: origin
 token: zh-limits
-sidebar_position: 142
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/limits/source.md"
 displayed_sidebar: default
 

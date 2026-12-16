@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供了湖检索型资源，允许您按需运行相似性搜索和查询任务。如下图所示，集群在没有请求需要处理时会自动挂起，挂起的计算资源不产生任何费用。 | Cloud"
 type: origin
 token: zh-quick-start-to-lake-search
-sidebar_position: 5
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/quick-start-to-lake-search/source.md"
 displayed_sidebar: default
 

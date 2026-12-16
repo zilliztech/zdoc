@@ -5,8 +5,8 @@
   "page": "truncate-collection",
   "page_url": "tutorials/development/collection/truncate-collection",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "7211b382c222e5fdf92380bad3f86dcfbd022c552cc283fec34af257b6f0c8e5",
+    "navigation_digest": "ae10200e19aeaaee36c5ffd1498e3f11a75fda4ccbbd0a455370470cd537332e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/truncate-collection.md",
-    "sha256": "eaa54f1456d399bf6f48308bd3ca2e7097cc5b14538926f77a3ce3b15c47cac8"
+    "sha256": "f1803fa2842b0a1500d046e1a9fc6b3af65f527b3f88ca0cbcbbf3c4f34842cd"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/collection/truncate-collection.md",
-      "sha256": "eaa54f1456d399bf6f48308bd3ca2e7097cc5b14538926f77a3ce3b15c47cac8"
+      "sha256": "f1803fa2842b0a1500d046e1a9fc6b3af65f527b3f88ca0cbcbbf3c4f34842cd"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/collection/truncate-collection.md",
-      "sha256": "82c4e9c5732b4ba4888c7cef340472297f23e9afde34e14da12fd387b273e952"
+      "sha256": "925ed7bb511da7b86ca4054adad64475bbc810f10ddf49e9fe3019de580b126a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzQpYFQYfT"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocb5624041c16b14bbae183068"
 }

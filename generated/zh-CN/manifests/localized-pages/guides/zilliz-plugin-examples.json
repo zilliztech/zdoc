@@ -5,8 +5,8 @@
   "page": "zilliz-plugin-examples",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fbc6aef92d8fbc5c0458b52f1ecf2ed857ee75102a48627610d06c2b45da53e9",
+    "navigation_digest": "cbd7511ce020c00a9d58a98e57de720688e33bf3c966617fd56169adef6fbe21",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
-    "sha256": "847a451f40001942d354c953de1502ce70b533da7e1dbddf4ce5ac9479d60954"
+    "sha256": "ca638fa03cdd461c580c9696d5f99565fda0a635ca1f7de8682898288e351b67"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
-      "sha256": "847a451f40001942d354c953de1502ce70b533da7e1dbddf4ce5ac9479d60954"
+      "sha256": "ca638fa03cdd461c580c9696d5f99565fda0a635ca1f7de8682898288e351b67"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
-      "sha256": "498ccd47b8cc02a35146a398e0da321c2b19751fe8da0796d02d3737b9396918"
+      "sha256": "36267f16934690e5d867a08bca7d9824da1871b66048ebc970180c4a38c872b0"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTisbtRcpJ"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc143703755b9e7144bee45e98"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "湖检索型中的数据库由平台管理，您无需为其预配置或维护集群。您可以指定集群，对这类数据库中的数据执行 Query 和 Search。详情请参见 Database。 | BYOC"
 type: origin
 token: zh-lake-search-database
-sidebar_position: 44
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lake-search-database/source.md"
 displayed_sidebar: default
 

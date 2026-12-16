@@ -10,7 +10,7 @@ notebook: FALSE
 description: "自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Serving 集群。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。 | BYOC"
 type: origin
 token: zh-auto-scaling
-sidebar_position: 17
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/auto-scaling/source.md"
 displayed_sidebar: default
 

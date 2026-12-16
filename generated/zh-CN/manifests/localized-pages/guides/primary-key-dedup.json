@@ -5,8 +5,8 @@
   "page": "primary-key-dedup",
   "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "9bca3c8c6e79a29a95241df294855166f7925bfeddb9d5abfa5afd5517793675",
+    "navigation_digest": "e9df0a1b58a699ac0a9f43a1c1316e476d68dbcabc5f33098730634182d8427e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
-    "sha256": "264fc512394a262c3e5d867d893e75a1353556b46d70b8e037bc3d113861eec8"
+    "sha256": "e049660156586b24fdbfa71b2bfc559115504f4d88f07caba381db08b5376e4d"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
-      "sha256": "264fc512394a262c3e5d867d893e75a1353556b46d70b8e037bc3d113861eec8"
+      "sha256": "e049660156586b24fdbfa71b2bfc559115504f4d88f07caba381db08b5376e4d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvtjEQdd9Qcx"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd6c60ea53c7fffb2f6fb93ce"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供了丰富的基本操作符，可帮助您高效过滤和查询数据。您可以使用这些操作符，根据标量字段、数值计算、逻辑条件等细化搜索条件。掌握这些操作符的用法，是构建精确查询并提升搜索效率的关键。 | Cloud"
 type: origin
 token: zh-basic-filtering-operators
-sidebar_position: 15
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/basic-filtering-operators/source.md"
 displayed_sidebar: default
 

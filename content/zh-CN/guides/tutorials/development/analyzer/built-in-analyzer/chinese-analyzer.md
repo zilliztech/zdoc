@@ -10,7 +10,7 @@ notebook: FALSE
 description: "中文 Analyzer 专门设计用于处理中文文本，提供有效的分段和分词。 | Cloud"
 type: origin
 token: zh-chinese-analyzer
-sidebar_position: 152
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/chinese-analyzer/source.md"
 displayed_sidebar: default
 

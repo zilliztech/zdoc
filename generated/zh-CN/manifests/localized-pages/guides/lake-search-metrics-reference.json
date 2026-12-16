@@ -5,8 +5,8 @@
   "page": "lake-search-metrics-reference",
   "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "05d48fb712afe7cd588738955ee1bba852c8412cfe52c424fdc79682425950f3",
+    "navigation_digest": "fe054733dbda5b90c93e3836ba3b698cd79e018f952f9309e28d16ac7ece4e55",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-    "sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+    "sha256": "809ec3abff8e4a28dacb81bf2647cff6028be35a3d5049f50c707ef4b0750252"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+      "sha256": "809ec3abff8e4a28dacb81bf2647cff6028be35a3d5049f50c707ef4b0750252"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "sha256": "71fa8dfe1dd3033f33b17c37af2907754fdbb61e8708efa625a667bc668247ab"
+      "sha256": "92a6559247bb30689ae6a792fbcbcb7374bd2111314247e6186bd13fc895ec8d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
-  "reference_record_id": "reczz28iVlaKFmZr"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8f2f4f0aebcf0993ab88a04e"
 }

@@ -5,8 +5,8 @@
   "page": "lowercase-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/lowercase-filter",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "8d6047d51a1c61b2875072339a14da57d16dcd7d543b04002e6139fd49b4b857",
+    "navigation_digest": "44bcf96f72fde1466aeb652db7abcb182e344a16c2453568e7927a5eafae7b16",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/lowercase-filter.md",
-    "sha256": "8d91ffd7b5e9a003a3a381b8e96d046a269c167783ffcb09c1e206a175c17e95"
+    "sha256": "405dc1195677ffc8bf3f13d9c6075262650477bf9a96abc0aa4fe6f1b26ef74c"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/lowercase-filter.md",
+      "sha256": "405dc1195677ffc8bf3f13d9c6075262650477bf9a96abc0aa4fe6f1b26ef74c"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-filters/lowercase-filter.md",
+      "sha256": "0b7cee7c247a4b43bc45559cc7ac3d2114a41e3ee3d7a151452f9e084ddc3e94"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBJFUgDtf"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocdc39e92d4c6cf253ac627344"
 }

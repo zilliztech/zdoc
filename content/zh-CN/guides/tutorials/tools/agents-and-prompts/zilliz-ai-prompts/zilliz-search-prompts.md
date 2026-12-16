@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-zilliz-search-prompts
-sidebar_position: 15
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-search-prompts/source.md"
 displayed_sidebar: default
 

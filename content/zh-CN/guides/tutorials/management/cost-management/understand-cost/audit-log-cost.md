@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，当您启用审计日志功能时，系统会部署日志服务。日志的采集、处理与转发过程会消耗额外的系统资源，因此会产生相应的费用。 | Cloud"
 type: origin
 token: zh-audit-log-cost
-sidebar_position: 139
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/audit-log-cost/source.md"
 displayed_sidebar: default
 

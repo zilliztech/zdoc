@@ -5,8 +5,8 @@
   "page": "ngram-index-type",
   "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "5ca45df949b7d8de433c09aaa64021d5dd7c0f9859ba814dd023e0b9efa30fc2",
+    "navigation_digest": "4bd2f400b3405cb1a8cfd43277104bcbaa2c4fbb78aa3c1628e17d0fdd832a2b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-    "sha256": "393e73f4294a76032de32076608c2b31ab04ad93111519a9ba5a9dd6c5802722"
+    "sha256": "1866defae7f71cba0c3b1416370bb655a413ffef5fa2f37ddf8fee588838b2d3"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
+      "sha256": "1866defae7f71cba0c3b1416370bb655a413ffef5fa2f37ddf8fee588838b2d3"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/ngram-index-type.md",
+      "sha256": "7d09a8ac8c00b8cc6cda9dea692b8b8734eaa67b5dce7b9db5a08342c98ee99a"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKOvTNeuj"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toca5fde875b2a8257cf8c21c80"
 }

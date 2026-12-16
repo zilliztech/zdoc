@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 使用监控与指标时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-monitors-and-metrics
-sidebar_position: 21
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-monitors-and-metrics/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-search-in-lake-search
-sidebar_position: 20
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/search-in-lake-search/source.md"
 displayed_sidebar: default
 

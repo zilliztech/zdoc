@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍 Zilliz Cloud 中的两类平台角色：组织角色和项目角色，并说明如何管理它们。 | BYOC"
 type: origin
 token: zh-manage-platform-roles
-sidebar_position: 85
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-platform-roles/source.md"
 displayed_sidebar: default
 

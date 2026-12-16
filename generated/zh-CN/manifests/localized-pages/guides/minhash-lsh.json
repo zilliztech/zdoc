@@ -5,8 +5,8 @@
   "page": "minhash-lsh",
   "page_url": "tutorials/development/index/vector-index/minhash-lsh",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "aadc0b16853698596dfea7fcb2f629e1efa79b9caf26d1191d017d0c6ea05ca9",
+    "navigation_digest": "49889344ef92f5ca9e1b13d438a768efeefe2c4ecc0f216be1908305a3983cbc",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/vector-index/minhash-lsh.md",
-    "sha256": "74b6e726f04a0411429cdc0f07522d7573b3538a9466368e0304ad9d86c4d586"
+    "sha256": "8c439de0613f9bdf0dadb702a1ade60c9dd956b6014124a38591df6929edc26b"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/index/vector-index/minhash-lsh.md",
+      "sha256": "8c439de0613f9bdf0dadb702a1ade60c9dd956b6014124a38591df6929edc26b"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/minhash-lsh.md",
+      "sha256": "b8c5de578b5d3ed738ae68aae730374cf374f5ad9a7b626da632b718f354045e"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzL0RbStFo"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc669ce7a263330ff6746f4949"
 }

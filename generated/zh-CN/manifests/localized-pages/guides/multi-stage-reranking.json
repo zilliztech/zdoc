@@ -5,8 +5,8 @@
   "page": "multi-stage-reranking",
   "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b2d3122b8239ce679e401c6eff8e016fd2803985f6b6ee638357123d94ca5cd0",
+    "navigation_digest": "c5965d730aeeb25d89fbbcbf5746523863a8bc241df5d44c11af2c668ec63f47",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-    "sha256": "e33edd58016a1477456003c3327c4193ef27f29f2cae89132f439de6802d0aad"
+    "sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-      "sha256": "e33edd58016a1477456003c3327c4193ef27f29f2cae89132f439de6802d0aad"
+      "sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-      "sha256": "2b035d50578a8833f28f04cbcab79abdb780a2b13eb87f0f84abc4b33fce2f1e"
+      "sha256": "e8d74963a24c472b852cf8b218c27c8ef04067bfac328ffb55dacc3e84447b70"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "reczz28gXBuNvGcD"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toca1f1d7f86b1ed6a53d25dd43"
 }

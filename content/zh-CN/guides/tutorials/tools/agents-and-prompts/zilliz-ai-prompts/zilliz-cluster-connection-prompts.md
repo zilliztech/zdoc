@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-zilliz-cluster-connection-prompts
-sidebar_position: 13
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-cluster-connection-prompts/source.md"
 displayed_sidebar: default
 

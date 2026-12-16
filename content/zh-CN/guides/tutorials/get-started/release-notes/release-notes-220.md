@@ -10,7 +10,7 @@ notebook: FALSE
 description: "我们很高兴地宣布Zilliz Cloud 2.2.0的发布。此版本引入了一系列增强和功能，包括集群间数据迁移、从 ElasticSearch 迁移数据，全新的问题单系统和数据导入能力的全面增强。 | Cloud"
 type: origin
 token: zh-release-notes-220
-sidebar_position: 59
+sidebar_position: 32
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-220/source.md"
 displayed_sidebar: releasesSidebar
 

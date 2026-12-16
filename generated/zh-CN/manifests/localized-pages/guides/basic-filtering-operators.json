@@ -5,8 +5,8 @@
   "page": "basic-filtering-operators",
   "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
   "inputs": {
-    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "2064c37d9ce1e78b708a6efa1902f8d90371a21c0c0ac92ea567160e44961483",
+    "navigation_digest": "f97d8f6ade767cbcd08f1719a331e2af28a77d4aee94d75e2b7b484d93a58a69",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-    "sha256": "93aaa06e9dc4a7f60c00b2fcfbba61e659d41134a407bf2d4075998a623e90e4"
+    "sha256": "c2486aa7e915a2179d3323f41cee936ed8dfa13c2af00310e9a8c4d9842087ba"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
+      "sha256": "c2486aa7e915a2179d3323f41cee936ed8dfa13c2af00310e9a8c4d9842087ba"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
+      "sha256": "24e9e0db07249fd6bbcb62d060c60aac1c4110b4e56b90e8a6faa8ae74daaafb"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49197812199",
-  "reference_record_id": "recvmB4n2hM4OM"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc6016dba7a3de910ecf510eaf"
 }

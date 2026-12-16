@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 按月度出账单，您可以根据账单数据与 Zilliz Cloud 进行实际结算。 | Cloud"
 type: origin
 token: zh-view-invoice
-sidebar_position: 124
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/view-invoice/source.md"
 displayed_sidebar: default
 

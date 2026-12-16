@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供了一套统一的搜索架构，用于构建现代检索系统，包括语义搜索、词法搜索、混合搜索以及智能重排。与将这些能力作为孤立功能暴露给用户不同，Zilliz Cloud 将它们统一组织在一个核心抽象之下：Function。 | BYOC"
 type: origin
 token: zh-function-and-model-inference-overview
-sidebar_position: 129
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/function-and-model-inference-overview/source.md"
 displayed_sidebar: default
 

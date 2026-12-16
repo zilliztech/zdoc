@@ -10,7 +10,7 @@ notebook: FALSE
 description: "JSON Shredding 通过将传统的行式存储转换为优化后的列式存储来加速 JSON 查询。在保持 JSON 数据建模灵活性的同时，Zilliz Cloud 在后台执行列式优化，大幅提升数据访问与查询效率。 | Cloud"
 type: origin
 token: zh-json-shredding
-sidebar_position: 82
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/json-shredding/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 智能体与提示词生态提供由 AI 驱动的工具，帮助开发者通过自然语言和智能辅助更高效地使用 Zilliz Cloud 进行构建。 | BYOC"
 type: origin
 token: zh-agents-and-prompts
-sidebar_position: 0
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/agents-and-prompts/source.md"
 displayed_sidebar: default
 

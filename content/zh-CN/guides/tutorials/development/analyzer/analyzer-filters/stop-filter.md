@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`stop` 过滤器删除分词文本中的指定停用词，帮助消除常见且意义不大的词。您可以使用 `stopwords` 参数配置停用词列表。 | Cloud"
 type: origin
 token: zh-stop-filter
-sidebar_position: 171
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/stop-filter/source.md"
 displayed_sidebar: default
 

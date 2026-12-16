@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 作为全托管的向量数据库服务，提供企业级的高可用性（High Availability, HA）和灾难恢复（Disaster Recovery, DR）能力，确保您的关键业务数据和服务在各种故障场景下的持续可用性。 | BYOC"
 type: origin
 token: zh-data-resilience
-sidebar_position: 0
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-resilience/source.md"
 displayed_sidebar: default
 

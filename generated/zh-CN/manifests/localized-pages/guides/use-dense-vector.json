@@ -5,8 +5,8 @@
   "page": "use-dense-vector",
   "page_url": "tutorials/development/schema/use-dense-vector",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a4928f9aee1e7ec8fbafbed41b253c324287645d63deb0924db592d6deab70ab",
+    "navigation_digest": "b4ee2e4ee678df379fce2e719bb57792097c4e36f9c3e7ad893aba4fc64e86b0",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-dense-vector.md",
-    "sha256": "fda299bcd421a528243d7b12d9bf672fafbb145c6e894df6b61e783a518cf180"
+    "sha256": "80f3596bdd2611d9087fdb4792c7ca713228a15215bb17b9818989c241c95ee1"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-dense-vector.md",
+      "sha256": "80f3596bdd2611d9087fdb4792c7ca713228a15215bb17b9818989c241c95ee1"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-dense-vector.md",
+      "sha256": "fae2f13bd5c146a4f87a69d8955620758238e454405b822a81da5e1cf089cfe1"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzO9z06HcH"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc9a15805fec3c7aa8675790a7"
 }

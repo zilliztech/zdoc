@@ -5,8 +5,8 @@
   "page": "manage-partitions",
   "page_url": "tutorials/development/collection/manage-partitions",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "f10bb2171c5f0e96631e78b69f0fc113755031ef7fa8e599bc1735ef83903a2b",
+    "navigation_digest": "271ac98932bd4f0cd7320a0c8700e9c2a42a6e6c4df2a9293823fd2b2c133528",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/manage-partitions.md",
-    "sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
+    "sha256": "fdc788c41ab9538721aebf366b2c5b08091fbd4dda1e92dd6070fb812c976a19"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/collection/manage-partitions.md",
+      "sha256": "fdc788c41ab9538721aebf366b2c5b08091fbd4dda1e92dd6070fb812c976a19"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/collection/manage-partitions.md",
+      "sha256": "b960e51cf449292d22927b109b88e171d7c3de57afd4f61dff10cb63d7762253"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "48127823336",
-  "reference_record_id": "recvmzPK9zr4hO"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocec83ae6b466f0025c5374953"
 }

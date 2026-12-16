@@ -5,8 +5,8 @@
   "page": "email-accounts",
   "page_url": "tutorials/management/authentication/email-accounts",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "de56efa5f3fac79fb26403f6d89c452738f3e7eea13523f0d2565971a7df602d",
+    "navigation_digest": "3276c4f88793f6b5390990a9a5f7bd9050bcee7927ff6f8a07efc4b23661c32e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
-    "sha256": "8466b59d16573b48d8b442c9b94e186a78e110f4172f5d7e7410567db43cf869"
+    "sha256": "9b3f1f392998622b32b10a923eae95a603325855747fe539d25c9b1cb2f8db7e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
-      "sha256": "8466b59d16573b48d8b442c9b94e186a78e110f4172f5d7e7410567db43cf869"
+      "sha256": "9b3f1f392998622b32b10a923eae95a603325855747fe539d25c9b1cb2f8db7e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/authentication/email-accounts.md",
-      "sha256": "9a20cbdd43f984b05965d7e3d1d1d912e6602ac65d8d4a15746e927ce17aab07"
+      "sha256": "b1d7df0c6d00f392888aae2cd298abdbf3d76ffe45a5d53b8136d6020b395714"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFlC3VdDF"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc67acc41b086eacef9809b7fd"
 }

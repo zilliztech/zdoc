@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持通过过滤表达式批量删除 Entity，也支持基于指定的主键值删除 Entity。对于不再需要的 Entity，可以执行删除操作。 | BYOC"
 type: origin
 token: zh-delete-entities
-sidebar_position: 105
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/delete-entities/source.md"
 displayed_sidebar: default
 

@@ -6,7 +6,7 @@
   "page_url": "tutorials/get-started/faqs/faq-cluster",
   "inputs": {
     "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a2857eee7ea89645d555466eb1c06af81e9fdc59dce9249b7f660f2668e6088f",
+    "navigation_digest": "151c06faf36a12fe206d7914df62b5c05f0482d293586f1e0a7d587eadbcc775",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-cluster.md",
-    "sha256": "00f17e222075812d3ea5028f817820359db03831ca0732d4e8c7bf32c974cc6d"
+    "sha256": "8731c4279c665da0a720fce08ecea71b80fc98a1bfd57f4403e5c16c02d770c1"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "00f17e222075812d3ea5028f817820359db03831ca0732d4e8c7bf32c974cc6d"
+      "sha256": "8731c4279c665da0a720fce08ecea71b80fc98a1bfd57f4403e5c16c02d770c1"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "13c40db6124d9176cb0c3bfd684f3bb56f0592308c139c570bcef01de9036a34"
+      "sha256": "dbffdc6347306e363bceba7a16de6776496157424f52fc72018489879b6612e8"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49729073742",
-  "reference_record_id": "reczz28m6pTlOdXF"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd89563ff58bce6ae0deaca6a"
 }

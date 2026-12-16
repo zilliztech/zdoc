@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在度量向量相似性时，相似度类型发挥着关键作用。选择恰当的相似度类型可以极大地提升分类与聚类的效果。 | BYOC"
 type: origin
 token: zh-search-metrics-explained
-sidebar_position: 40
+sidebar_position: 22
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/search-metrics-explained/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何连接到 Zilliz Cloud 集群。 | Cloud"
 type: origin
 token: zh-connect-to-clusters
-sidebar_position: 12
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/connect-to-clusters/source.md"
 displayed_sidebar: default
 

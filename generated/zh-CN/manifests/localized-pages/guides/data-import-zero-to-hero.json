@@ -5,8 +5,8 @@
   "page": "data-import-zero-to-hero",
   "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1af19b4489b1e24349bdf6a173d6f749165291837692dccadbefde6933445d8d",
+    "navigation_digest": "a93245465386ee9763759299f7275069ce3d649a33f14b96f7d24d1abe3c9c82",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
-    "sha256": "c6754df7e094f7e3c8e5529768c669c01fde24b4e05407786c032d4300b8e339"
+    "sha256": "22817fe4612a41b7922db65b53c74a08592d718da667bac63ebc845d0c5dab26"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "sha256": "c6754df7e094f7e3c8e5529768c669c01fde24b4e05407786c032d4300b8e339"
+      "sha256": "22817fe4612a41b7922db65b53c74a08592d718da667bac63ebc845d0c5dab26"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "sha256": "b047ee8cd8b867f45771c801d026656046e4d967475ab42356135de5fe34e831"
+      "sha256": "aa5c839867cebc7c57bbdefd7bafe3d45ea7beac5ed796eb371571ea16ae0664"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKqcNgIEq"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8fa190d92adbd9cc04eef597"
 }

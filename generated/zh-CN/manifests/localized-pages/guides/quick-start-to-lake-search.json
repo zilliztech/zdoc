@@ -5,8 +5,8 @@
   "page": "quick-start-to-lake-search",
   "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c9e48dbb1a55c3aae4c10c45611484b34ca66992162a69b564d107e74b8b4607",
+    "navigation_digest": "e7f193014a887582900ce98fcfecff9fd9aadfbc1e32771c659d6f33a1f0f423",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-    "sha256": "16c52fdd1df2ec9543300668e9da02bb135831b2acd3a7a8f9e26615828341ac"
+    "sha256": "a5ce540943bf9d913cfc2f92762c627c104ec05ab7993c884ed241c1561515d1"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "sha256": "16c52fdd1df2ec9543300668e9da02bb135831b2acd3a7a8f9e26615828341ac"
+      "sha256": "a5ce540943bf9d913cfc2f92762c627c104ec05ab7993c884ed241c1561515d1"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "sha256": "5c692e9f6a2fc4075189834e2cf71ad29d4f9e8bdb101535a212c1c27f46e6a2"
+      "sha256": "add6a6b0be7be41cb0efe20c4a59418dad0f40c6b084245b38e16da4b40470cd"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwt5AEi96"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd277042665571f16c041d2ed"
 }

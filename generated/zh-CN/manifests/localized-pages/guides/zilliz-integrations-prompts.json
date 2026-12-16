@@ -5,8 +5,8 @@
   "page": "zilliz-integrations-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3ee9254377becbbbccd951da22757843cf768252febeaeb9116ed6f9f440505a",
+    "navigation_digest": "6fd0ebfe73b90d8bef2b54db4e6946c69f5b15482b200c536359c9c295f2c043",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
-    "sha256": "04baa18126a2c4fb04fa2a8b9e6f5563d5991ec88502c2ef197397daf5046ca5"
+    "sha256": "6a870ffa7af7d483061e42f96b2c2690029e37f351fa55cf45220797b2c5faab"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
-      "sha256": "04baa18126a2c4fb04fa2a8b9e6f5563d5991ec88502c2ef197397daf5046ca5"
+      "sha256": "6a870ffa7af7d483061e42f96b2c2690029e37f351fa55cf45220797b2c5faab"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
-      "sha256": "eba269d8f9f59a6871c5d78cf8f7fa93e406e22aa7396e9c73972b3042841dda"
+      "sha256": "d0903c12f891e8af295411e8c30998df7c866e930a5b0a3666339861199c9750"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTiEQjH1fn"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8408b1cb6a63b92ce227e87f"
 }

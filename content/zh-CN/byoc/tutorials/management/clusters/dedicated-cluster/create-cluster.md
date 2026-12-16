@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供多种部署方式和计费方式的集群，方便您根据需求灵活选择合适的集群。 | BYOC"
 type: origin
 token: zh-create-cluster
-sidebar_position: 9
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-cluster/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "集群角色定义了用户在集群中的权限。具体而言，集群角色控制集群用户在集群、Database 和 Collection 层级的权限。 | Cloud"
 type: origin
 token: zh-cluster-roles
-sidebar_position: 87
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-roles/source.md"
 displayed_sidebar: default
 

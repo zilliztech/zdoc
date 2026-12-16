@@ -10,7 +10,7 @@ notebook: FALSE
 description: "最近更新：2026 年 12 月 7 日 | Cloud"
 type: origin
 token: zh-changelogs
-sidebar_position: 28
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/changelogs/source.md"
 displayed_sidebar: releasesSidebar
 

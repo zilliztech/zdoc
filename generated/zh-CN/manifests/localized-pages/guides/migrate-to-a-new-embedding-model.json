@@ -5,8 +5,8 @@
   "page": "migrate-to-a-new-embedding-model",
   "page_url": "tutorials/solutions/schema-evolution/migrate-to-a-new-embedding-model",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,7 +26,7 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "e48560a0c4ab4dfa56c26806f44ddcb8ef6016e6845b744b1f94305d2216ea3e",
+    "navigation_digest": "e986ae929342428209b664bcfc153a0e469aad3a538423dd78c72a48c0d71779",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvtW2TSqfEbS"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toca4ae928256711acf8240bd82"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Snapshot 是 Zilliz Cloud Collection 在某一时间点的镜像。它会捕获 Collection 在指定时间戳的状态，并且只保存 metadata 和 manifest 文件，例如 Schema、Index 以及向量数据文件（binlogs），从而提升存储和恢复效率。 | Cloud"
 type: origin
 token: zh-snapshots
-sidebar_position: 181
+sidebar_position: 14
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/snapshots/source.md"
 displayed_sidebar: default
 

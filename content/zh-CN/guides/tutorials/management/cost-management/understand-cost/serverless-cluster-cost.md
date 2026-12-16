@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud Serverless 集群主要根据读写操作所消耗的资源收费。您只需为实际产生的用量付费，无需提前预留固定资源。 | Cloud"
 type: origin
 token: zh-serverless-cluster-cost
-sidebar_position: 135
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/serverless-cluster-cost/source.md"
 displayed_sidebar: default
 

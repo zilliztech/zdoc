@@ -5,8 +5,8 @@
   "page": "icu-tokenizer",
   "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a7e6704018e5ca3867e5472b0d6d9a7af8cf61aa73367d34de0647ea8ec13392",
+    "navigation_digest": "69a70e4e38ee649a20735066833f28d97b19a4ac17c02181bb6c7a94ffe18b85",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
-    "sha256": "5ac024e16f11d287525df6b4726a9564569975cf5155fbfc38da98de3931d9e0"
+    "sha256": "b89e25084f4d711eb8befa19a39e624026fcc32e1d77d51d9b9b04d9dd555300"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
+      "sha256": "b89e25084f4d711eb8befa19a39e624026fcc32e1d77d51d9b9b04d9dd555300"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
+      "sha256": "5ff6f6ec32ccbeafce57426655da8696a405a3247fcf93a9dd477233e2df0622"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBFPamoqj"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc3155d3505dbc78545e29850e"
 }

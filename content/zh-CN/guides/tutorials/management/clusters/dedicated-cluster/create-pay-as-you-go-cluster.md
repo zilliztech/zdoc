@@ -10,7 +10,7 @@ notebook: FALSE
 description: "集群对应一组用于运行向量数据库工作负载的计算资源。Zilliz Cloud 提供两种集群：Serving Clusters（持续运行，适用于需要持续在线、低延迟访问的生产负载）和 On-demand 集群（仅在请求到达时自动拉起，空闲时自动缩容至 0）。 | Cloud"
 type: origin
 token: zh-create-pay-as-you-go-cluster
-sidebar_position: 10
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-pay-as-you-go-cluster/source.md"
 displayed_sidebar: default
 

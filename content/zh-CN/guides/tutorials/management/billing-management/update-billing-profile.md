@@ -10,7 +10,7 @@ notebook: FALSE
 description: "账单接收信息包含用于接收账单和发票的联系人信息和地址。请及时更新账单接收信息。 | Cloud"
 type: origin
 token: zh-update-billing-profile
-sidebar_position: 123
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/update-billing-profile/source.md"
 displayed_sidebar: default
 

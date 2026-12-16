@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，您可以创建集群用户并为其分配集群角色以定义权限，从而实现数据安全。 | Cloud"
 type: origin
 token: zh-cluster-users
-sidebar_position: 80
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-users/source.md"
 displayed_sidebar: default
 

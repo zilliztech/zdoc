@@ -10,7 +10,7 @@ notebook: FALSE
 description: "对于湖检索型 Collection，DQL 操作（例如 search、query、get 和 hybrid search）需要从按需 cluster 挂载计算资源。Zilliz Cloud 允许你创建 session 来满足湖检索型需求。 | Cloud"
 type: origin
 token: zh-dql-sessions-external-collection
-sidebar_position: 4
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/dql-sessions-external-collection/source.md"
 displayed_sidebar: default
 

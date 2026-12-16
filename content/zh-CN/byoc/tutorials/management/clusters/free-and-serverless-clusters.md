@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍集群的基本生命周期：创建、连接和管理。 | BYOC"
 type: origin
 token: zh-free-and-serverless-clusters
-sidebar_position: 7
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/source.md"
 displayed_sidebar: default
 

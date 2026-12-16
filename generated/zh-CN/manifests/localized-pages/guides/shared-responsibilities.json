@@ -5,8 +5,8 @@
   "page": "shared-responsibilities",
   "page_url": "tutorials/get-started/shared-responsibilities",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0bcd88d8dc27c75241b1c734b4b16c3471be0cd9e00838a32aa74d6e242b1de7",
+    "navigation_digest": "6d8dd37b9add5e90a8a41b09cf79cb230b56f698ca281f609797d653b809a97c",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/byoc/tutorials/get-started/shared-responsibilities.md",
-    "sha256": "539184cdd78f13628edb365e0898572b0f2da3b1cef987cef6e7c497f4cdd66a"
+    "sha256": "2aaa373fc5b82d1b3c30b5cb63e0dade10275e148033644b2f259eefbc229267"
   },
   "outputs": [
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/shared-responsibilities.md",
-      "sha256": "539184cdd78f13628edb365e0898572b0f2da3b1cef987cef6e7c497f4cdd66a"
+      "sha256": "2aaa373fc5b82d1b3c30b5cb63e0dade10275e148033644b2f259eefbc229267"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvtodBMUJ4Ev"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocf001ec4112f9231fcb6478c5"
 }

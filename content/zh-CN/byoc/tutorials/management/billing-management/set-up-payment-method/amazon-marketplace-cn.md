@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 现已登录亚马逊云科技 Marketplace。本章主要介绍如何在亚马逊云科技 Marketplace上订阅 Zilliz Cloud。 | BYOC"
 type: origin
 token: zh-amazon-marketplace-cn
-sidebar_position: 122
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/amazon-marketplace-cn/source.md"
 displayed_sidebar: default
 

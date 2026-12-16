@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持您根据业务和数据量的变化灵活变更集群配置。您可以为通过修改集群 Query CU 数量进行扩缩容，或者增加集群 Replica 数量从而提高 QPS。 | Cloud"
 type: origin
 token: zh-notice-on-config-changes
-sidebar_position: 126
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/notice-on-config-changes/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "StructArray 操作符通过评估 StructArray Field 内标量子字段上的谓词来过滤 Entity。本页可作为 `elementfilter` 和 `MATCH` 操作符族的语法参考。 | Cloud"
 type: origin
 token: zh-struct-array-filtering
-sidebar_position: 20
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/struct-array-filtering/source.md"
 displayed_sidebar: default
 

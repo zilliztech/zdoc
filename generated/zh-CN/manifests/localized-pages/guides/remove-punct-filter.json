@@ -5,8 +5,8 @@
   "page": "remove-punct-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/remove-punct-filter",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "694f3f9c93bb35855e2c11b6200c4eedb0fa1fcba62f3b50de8a21c2132bf949",
+    "navigation_digest": "3ebe24b70e8828c82e4c8313a4c0e95dc669ceb0ad806e72fce5ffd7cb39bd8f",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/remove-punct-filter.md",
-    "sha256": "fa7e9e61abdca5e4bb580a2155f42beaad186e6e01175e75f6e11a66cb372aad"
+    "sha256": "fbc3e706917dd9030cf6ca7639eb9451c5f66f8f9752106bd49bffc98c01d7f8"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/remove-punct-filter.md",
+      "sha256": "fbc3e706917dd9030cf6ca7639eb9451c5f66f8f9752106bd49bffc98c01d7f8"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-filters/remove-punct-filter.md",
+      "sha256": "71fc6791209a95bb15dd60efbbbaf5b9d63487f7cb34c6eb72d66b8505531624"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBYakgQsz"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocaa5eccf3e7255f4d6fa436aa"
 }

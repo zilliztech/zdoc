@@ -5,8 +5,8 @@
   "page": "database",
   "page_url": "tutorials/development/database/database",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "ec2e9272e63b51049896c3f2adec892a3f52c8014606e98174bf9c2df84c6bb3",
+    "navigation_digest": "faaabac9e6274e73a43ee846ac9506d189bb34eca1e12b9c44c715e1546455be",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/database/database.md",
-    "sha256": "192b78114edb930e1cbe8b9889389ec49ba278d096bc18489271d16d28b253d4"
+    "sha256": "cc85995dee9e18d64e12a5b6b52fc8c22b31d39b3d4f52c39713650c5a55ee47"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/database/database.md",
+      "sha256": "cc85995dee9e18d64e12a5b6b52fc8c22b31d39b3d4f52c39713650c5a55ee47"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/database/database.md",
+      "sha256": "e605942d1837e92b3873854281dd91dea31a6343a2d10ef0c5379be693f8eb51"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "48127823336",
-  "reference_record_id": "recvmzUorQUoQN"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc50fd95448a1b6a0013ba3097"
 }

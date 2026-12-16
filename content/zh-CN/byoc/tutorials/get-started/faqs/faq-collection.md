@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在使用 Zilliz Cloud Collection 时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-collection
-sidebar_position: 15
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-collection/source.md"
 displayed_sidebar: default
 

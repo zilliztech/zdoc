@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了 Zilliz Cloud 支付方式与账单相关的常见问题及对应解决方法。 | Cloud"
 type: origin
 token: zh-faq-payment-and-billing
-sidebar_position: 24
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-payment-and-billing/source.md"
 displayed_sidebar: default
 

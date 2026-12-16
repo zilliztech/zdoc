@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了 Zilliz Cloud 账户相关的常见问题及对应解决方法。 | Cloud"
 type: origin
 token: zh-faq-account
-sidebar_position: 22
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-account/source.md"
 displayed_sidebar: default
 

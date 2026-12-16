@@ -5,8 +5,8 @@
   "page": "audit-logs-ref",
   "page_url": "tutorials/management/auditing/audit-logs-ref",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fba7511c8c2dcadd5eac6c18215ca954731fbdba3e2271af1a6290381f42efc7",
+    "navigation_digest": "454bbb52ca11e1aaf0ad855fa6c673df8964c20e5a2e78078aa14edb0470ef55",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/auditing/audit-logs-ref.md",
-    "sha256": "09d7815b74a3133bcc1358153dfc56600400a8fe017f983bad3195c56b5d6cda"
+    "sha256": "e3b742d8825475e613397446ba3b2a9ae17da91de851f0d150de0a6ae933376c"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/auditing/audit-logs-ref.md",
-      "sha256": "09d7815b74a3133bcc1358153dfc56600400a8fe017f983bad3195c56b5d6cda"
+      "sha256": "e3b742d8825475e613397446ba3b2a9ae17da91de851f0d150de0a6ae933376c"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/auditing/audit-logs-ref.md",
-      "sha256": "e5b6a345446d96343952607a8622cb8efc84e8ffb09f07d798e23af535b660b2"
+      "sha256": "6672e99a12741410d91aa618b03ea875778eddea85913fcf4dee622d2720dbc6"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFtdkU9AT"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd44d1e1f3ed70f50eb73d965"
 }

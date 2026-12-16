@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`TRIE` 以前缀树结构组织字符串，从而加速精确查找和前缀过滤，例如 `name LIKE \"abc%\"`。 | BYOC"
 type: origin
 token: zh-trie-index-type
-sidebar_position: 195
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/trie-index-type/source.md"
 displayed_sidebar: default
 

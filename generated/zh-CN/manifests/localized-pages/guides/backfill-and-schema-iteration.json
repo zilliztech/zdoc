@@ -5,8 +5,8 @@
   "page": "backfill-and-schema-iteration",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "91a220aa652855354e9d02e92c1aba89c0441475a3e93a0ea441fe0a0697f235",
+    "navigation_digest": "826349ab32b74d0c0c70aeea5deb94cccb734da4c53e46afeb8baeaf15c3c9e5",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
-    "sha256": "8af270fb4197c3cb12c69a3e48eec70eafa6a11152adc4fed10c091ef4f969b3"
+    "sha256": "6958ffe35aee374bd53db93b184e83651b2374f50c64d13433412fb216db83fa"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
-      "sha256": "8af270fb4197c3cb12c69a3e48eec70eafa6a11152adc4fed10c091ef4f969b3"
+      "sha256": "6958ffe35aee374bd53db93b184e83651b2374f50c64d13433412fb216db83fa"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTiWZgbmHG"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc84f6665504538d400cc9179c"
 }

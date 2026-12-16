@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在导入数据前，您需要了解 Zilliz Cloud 支持的存储方式及对应的 URL 格式，以确保 Zilliz Cloud 可以正确处理您的上传请求，避免验证失败。 | Cloud"
 type: origin
 token: zh-data-import-storage-options
-sidebar_position: 107
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-storage-options/source.md"
 displayed_sidebar: default
 

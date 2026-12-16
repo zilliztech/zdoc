@@ -5,8 +5,8 @@
   "page": "dedicated-cluster-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "2af27668952c6576f60d9340a19f409005955da0f385ab00277bb3fd9ed40dea",
+    "navigation_digest": "afd25d72adb7fc622c2fc79d932f6deb92ab02d75f19fb7604bf96466b26bcee",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
-    "sha256": "2c481a609c5b54d870fb96e059a587ea36d316b20ff254b937e8039084320a8b"
+    "sha256": "b9eef5178f9f0f44a0fbd127c34d409d9f68ac3751f7adddd4247dfc443adfa7"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
-      "sha256": "2c481a609c5b54d870fb96e059a587ea36d316b20ff254b937e8039084320a8b"
+      "sha256": "b9eef5178f9f0f44a0fbd127c34d409d9f68ac3751f7adddd4247dfc443adfa7"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFFBBJBiA"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocea117e20d14dce6356db3f99"
 }

@@ -5,8 +5,8 @@
   "page": "reranking-rrf",
   "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "6bf230310e7eefeac42a9bf5bf41b6a99b6538507e4179cdbb34d32570aa0e8c",
+    "navigation_digest": "162993fb25a3f6d547ddb9f88256f5fdd62291fb05daa47b94a36735a409732e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-    "sha256": "f0a652db24e6527ffa2afc16a97a8a48c5a516390a37ad6a77c50940510468a3"
+    "sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
+      "sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
+      "sha256": "ac363131df481d1933653f8ca4d637f1fecf65a94bd50e2a02a696b79bf32ba0"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzHq2itMHw"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd3c7b3957625aef84a161bab"
 }

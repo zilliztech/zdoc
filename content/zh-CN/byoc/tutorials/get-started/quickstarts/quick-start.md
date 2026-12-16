@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Serving Cluster 同时集成了计算和存储能力，用于实时生产服务。在通过 Extract-Transform-Load（ETL）流水线清洗数据之后，您可以将数据导入 Serving Cluster。 | BYOC"
 type: origin
 token: zh-quick-start
-sidebar_position: 4
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/quick-start/source.md"
 displayed_sidebar: default
 

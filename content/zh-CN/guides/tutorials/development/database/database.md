@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 在集群和 Collection 之间引入了一层 Database，可帮助您更高效地组织和管理数据，同时满足您的多租需求。 | Cloud"
 type: origin
 token: zh-database
-sidebar_position: 43
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/database/source.md"
 displayed_sidebar: default
 

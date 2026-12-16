@@ -5,8 +5,8 @@
   "page": "integrate-with-model-providers",
   "page_url": "tutorials/ai-models/integrate-with-model-providers",
   "inputs": {
-    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
-    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c813f82cae64d7fb3329ae087aa866ff078d68b453c529cb839b5c861b3df09c",
+    "navigation_digest": "b5f6a5c0e0b76053f888c94bda999f8294653a49a182f1858e21fd8eefaae0d3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md",
-    "sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+    "sha256": "cc6d624dcaed2aec8cbedaeb00f9fc3c4c45171af320ab08afcd1a926620c208"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md",
-      "sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+      "sha256": "cc6d624dcaed2aec8cbedaeb00f9fc3c4c45171af320ab08afcd1a926620c208"
     }
   ],
   "channel": null,
-  "fetch_run_id": "48455823035",
-  "reference_record_id": "recvnetUC9j1AK"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocfbd6f2d86e0da36b9930390d"
 }

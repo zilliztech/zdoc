@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Truncate Collection 会移除 Collection 中的所有 Entity，同时保留 Collection 的 Schema、约束和 Index。相比删除 Entity，Truncate Collection 更高效，因为它会从 Search 和 Query 中隐藏当前时间戳之前已 flush 的所有 Entity，并在后台删除这些 Entity。 | Cloud"
 type: origin
 token: zh-truncate-collection
-sidebar_position: 55
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/truncate-collection/source.md"
 displayed_sidebar: default
 

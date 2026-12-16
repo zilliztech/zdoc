@@ -10,7 +10,7 @@ notebook: FALSE
 description: "要确认谁执行了一次数据库操作，先查看 `user` 和 `action`。要确认操作是否成功，再用 `traceid` 找到对应的响应记录，查看其中的 `status` 和 `result`。有关转发设置，请参阅VectorDB 审计日志。 | Cloud"
 type: origin
 token: zh-audit-logs-ref
-sidebar_position: 93
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/audit-logs-ref/source.md"
 displayed_sidebar: default
 

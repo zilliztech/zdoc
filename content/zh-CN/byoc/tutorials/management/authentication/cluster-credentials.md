@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文将介绍如何使用集群身份凭证完成身份认证。 | BYOC"
 type: origin
 token: zh-cluster-credentials
-sidebar_position: 106
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-credentials/source.md"
 displayed_sidebar: default
 

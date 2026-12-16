@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了在 Zilliz Cloud 规划资源和使用成本时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-resource-planning
-sidebar_position: 18
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-resource-planning/source.md"
 displayed_sidebar: default
 

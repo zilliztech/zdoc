@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 支持与阿里云对象存储 OSS 集成。 | Cloud"
 type: origin
 token: zh-integrate-with-alibaba-cloud-oss
-sidebar_position: 69
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-alibaba-cloud-oss/source.md"
 displayed_sidebar: default
 

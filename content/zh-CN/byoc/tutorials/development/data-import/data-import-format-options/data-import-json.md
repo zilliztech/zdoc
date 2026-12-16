@@ -10,7 +10,7 @@ notebook: FALSE
 description: "JSON 文件是一个轻量化的，对人和机器都友好的数据格式。因为它的语言无关特性，并遵循类 C 语言程序员熟悉的规范，JSON 是一个非常理想的数据交换格式。 | BYOC"
 type: origin
 token: zh-data-import-json
-sidebar_position: 110
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-json/source.md"
 displayed_sidebar: default
 

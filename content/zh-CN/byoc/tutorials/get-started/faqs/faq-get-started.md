@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文列举了快速上手 Zilliz Cloud 时可能遇到的常见问题及对应解决方法。 | BYOC"
 type: origin
 token: zh-faq-get-started
-sidebar_position: 13
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/faq-get-started/source.md"
 displayed_sidebar: default
 

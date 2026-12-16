@@ -10,7 +10,7 @@ notebook: FALSE
 description: "K-Means 聚类会将嵌入特征相似的记录归入指定数量的聚类中。可通过该任务探索向量数据的分布情况，将记录整理为粗略的语义分组，或是为采样、分析及其他下游工作流准备数据集。 | Cloud"
 type: origin
 token: zh-k-means-clustering
-sidebar_position: 124
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/k-means-clustering/source.md"
 displayed_sidebar: default
 

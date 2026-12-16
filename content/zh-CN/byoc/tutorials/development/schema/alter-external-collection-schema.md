@@ -10,7 +10,7 @@ notebook: FALSE
 description: "创建 External Collection 后，外部数据源通常还会继续演进。例如，已经存储 Embedding 的 Lakehouse 表之后可能会新增 score、category 或 timestamp 等标量字段，而你可能希望在查询结果中返回这些字段，或在过滤表达式中使用它们。 | BYOC"
 type: origin
 token: zh-alter-external-collection-schema
-sidebar_position: 97
+sidebar_position: 19
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/alter-external-collection-schema/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "insert-entities",
   "page_url": "tutorials/development/insert-and-delete/insert-entities",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "648ce172331ea84b5d18716a44f01e0a565f9f15027178a9e133a38478ec1b8e",
+    "navigation_digest": "8b9090f39282db2936cc8d208dc3d3e8f4d4590711a814ccc447eb82ee7d23ca",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/insert-entities.md",
-    "sha256": "aa59b20ac038147aa0dae589de9ea0851f2694af70ec0f8d64eabb79955084c7"
+    "sha256": "8b82db424a4a034fe63bba50a10f8aec50df5581f96b55dcba12f70d006f378b"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/insert-entities.md",
+      "sha256": "8b82db424a4a034fe63bba50a10f8aec50df5581f96b55dcba12f70d006f378b"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/insert-and-delete/insert-entities.md",
+      "sha256": "446179e20b7563b2feaedb7d0782c31676c6b434de0af8e255f76e006771a907"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKERG0kMd"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd667a4572ca7a37149c84518"
 }

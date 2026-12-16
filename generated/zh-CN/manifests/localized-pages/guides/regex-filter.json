@@ -5,8 +5,8 @@
   "page": "regex-filter",
   "page_url": "tutorials/development/analyzer/analyzer-filters/regex-filter",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3e4f08a453445de6b1fefcc7642f6f50de926ade3f65fd3789d087149c101654",
+    "navigation_digest": "b2e1f78687e5fe36f536c98d6e9d66ec4cfd1480d827b6c8bb7f2cb7cb6194c6",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/regex-filter.md",
-    "sha256": "441a2eeb641fb1e8978807056959b842174667a5b8fd141bf280e3ea7ffe9dac"
+    "sha256": "e12c2923d41d0cddbdfbd9d0ec74d40ad3c2e72169ef82229eece1423c51abcd"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/regex-filter.md",
+      "sha256": "e12c2923d41d0cddbdfbd9d0ec74d40ad3c2e72169ef82229eece1423c51abcd"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-filters/regex-filter.md",
+      "sha256": "1a285a7c19bfd25f47d6de91a8b35f7ed5e6c3f80297621983f2cc7d688ecc29"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzBZGP7OTk"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc3177e3c4f6e16d21806a3e56"
 }

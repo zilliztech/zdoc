@@ -10,7 +10,7 @@ notebook: FALSE
 description: "扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Serving 集群健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容： | BYOC"
 type: origin
 token: zh-plan-cluster-scaling
-sidebar_position: 15
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/plan-cluster-scaling/source.md"
 displayed_sidebar: default
 

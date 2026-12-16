@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，数据传输可以指流入 Zilliz Cloud 的流量、从 Zilliz Cloud 输出到公网的流量，或在 Zilliz Cloud 内部两个资源之间的流量。数据传输费用基于传输的数据量计费。 | Cloud"
 type: origin
 token: zh-data-transfer-cost
-sidebar_position: 138
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-transfer-cost/source.md"
 displayed_sidebar: default
 

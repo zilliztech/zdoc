@@ -5,8 +5,8 @@
   "page": "zilliz-migration-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0e916cb3e934409c17036b31ed9b731b82cda36316fdea119c8674d27cb5a1b7",
+    "navigation_digest": "c08b63459c877f079727413b3e1398a2fb398d2e19128b9ede2c55d244a039fa",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
-    "sha256": "98ce89d4fcd4348e1f264e4be03757ba4943bcd9bd8045a2a78341c017689588"
+    "sha256": "a9432ca79d1677ebb8825ffd030df0d4264d7c1c89c11fc9d504f8237d7c191f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
-      "sha256": "98ce89d4fcd4348e1f264e4be03757ba4943bcd9bd8045a2a78341c017689588"
+      "sha256": "a9432ca79d1677ebb8825ffd030df0d4264d7c1c89c11fc9d504f8237d7c191f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
-      "sha256": "d6619593dd7c012d8003cba6da732f7e13d03c78deb53ce14d40a38cd5d053b4"
+      "sha256": "e962b32883beb4f281dbb5f76c9beba0fb1e6462916fc7c125629d18cfc0f975"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTiCoLdZqH"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc1b4500a02d5a7a7472f46621"
 }

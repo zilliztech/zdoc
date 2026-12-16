@@ -10,7 +10,7 @@ notebook: FALSE
 description: "我们很高兴地宣布 Zilliz Cloud 2.4.0 的发布。此版本引入了一系列增强和功能更新。主要包括 Partition SDK、集群管理接口以及其它方面的功能性增强。 | Cloud"
 type: origin
 token: zh-release-notes-240
-sidebar_position: 56
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-240/source.md"
 displayed_sidebar: releasesSidebar
 

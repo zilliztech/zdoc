@@ -3,1189 +3,1189 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "db1b9713f7a3a80774f999db7a9aab141e60788509427c42c969fe7ba19ad037",
+  "effective_sha256": "c63daf0e12b3d83f4a9d33ddc9d73e8a9ac1ba4e0338516a5abf2c92787b8112",
   "pages": [
     {
       "page": "access-control-overview",
       "page_url": "tutorials/management/access-control/access-control-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-control-overview.json",
-      "output_sha256": "42692a7467cb461f334416221456ddc380d98b1f742c1efc1c63c65a8af5364f"
+      "output_sha256": "5834632cd9a65ffdfb5ed5ab65302783c59485de702328492ab604048eef5bc7"
     },
     {
       "page": "access-log-overview",
       "page_url": "tutorials/management/access-logs/access-log-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-log-overview.json",
-      "output_sha256": "b170372c2b8976738e8aa62b4ada450f1cfb392540404329ace006446fceef8f"
+      "output_sha256": "7cd1e57ed634321609d5df5630a075f2e0361eb3c183c2822496b703636f6ff8"
     },
     {
       "page": "access-log-reference",
       "page_url": "tutorials/management/access-logs/access-log-reference",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-log-reference.json",
-      "output_sha256": "6cd90b020053d1ed4c19ce51cebf79fc5c7085c215a6875467bb68d941c2d412"
+      "output_sha256": "ae6dd0decddf8cc9bd4ab8db4ec3c0164fcb1cbb52d3d96b07dbaf5e3d5823f5"
     },
     {
       "page": "add-fields-to-an-existing-collection",
       "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json",
-      "output_sha256": "2df80cb614c96c3cec4a4d53c68ce85581272843db791c1ad390b19d04f0e121"
+      "output_sha256": "c389653dee125ed1a1b997194cfef0699e62700d38322673c9f55736e6446489"
     },
     {
       "page": "agent-plugins-and-extensions",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/agent-plugins-and-extensions.json",
-      "output_sha256": "2dbfc8363617d991dc4d5109534807975526fdda29f361446b957031b96c0493"
+      "output_sha256": "7a6599b938e26a75e55f3980ecf3d6ae131d206ae1d21a4b75a40e485d8099a8"
     },
     {
       "page": "agents-and-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/agents-and-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/agents-and-prompts.json",
-      "output_sha256": "e6810923a50576bd4f7170b88ec5489bf2a3edd6e61cebc3094afbc3621393d4"
+      "output_sha256": "1c6569c965668e3a97545a31cfb9f9ea3ce01655917d9b632b1156798edd16e1"
     },
     {
       "page": "aliyun-marketplace",
       "page_url": "tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/aliyun-marketplace.json",
-      "output_sha256": "42b678cf45cc6976a8a0de94324e8fab7ec68a097fe6a15fffdb1f521fe5ff87"
+      "output_sha256": "dd724eef7ebd1b953403a7331a6fe7d5d6ddd8b31e2a57c13d72285c542385de"
     },
     {
       "page": "aliyun-private-link",
       "page_url": "tutorials/management/private-endpoint/aliyun-private-link",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/aliyun-private-link.json",
-      "output_sha256": "46a2ed92ab0881bf46f7f981da9294e04a5cf5f477a8c945f493b5372350439f"
+      "output_sha256": "0cf5f3cc25162732235ef65660cfef6de382837dfd2bd316249e74197ca93237"
     },
     {
       "page": "alphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/alphanumonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alphanumonly-filter.json",
-      "output_sha256": "779adcd30b09c965d14207a00cdef11b53e3f8000719f2d7b96b8ef72a9853a7"
+      "output_sha256": "03c29cfa7dafbf4b908650de104fc797f84053bf35baeed3a63679cde488bee7"
     },
     {
       "page": "alter-collection-field",
       "page_url": "tutorials/development/schema/alter-collection-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-collection-field.json",
-      "output_sha256": "758fbab10010e1bf848145341f0f5620441718088f6c5c89d164ebc0054f2d82"
+      "output_sha256": "2b954d91ca3b2578ba82e03a0b2bbd1a5574f378523ad34d4e37f5be403f0db4"
     },
     {
       "page": "alter-external-collection-schema",
       "page_url": "tutorials/development/schema/alter-external-collection-schema",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json",
-      "output_sha256": "ee9f058bea1410074fc982ee281606501d6aff4585ffc6c09bc3aa596f81ebef"
+      "output_sha256": "5146dd523d787e88524f1b1cd5fa73a1cabe20855b58ed3b9a4b61695766ef1d"
     },
     {
       "page": "amazon-marketplace-cn",
       "page_url": "tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/amazon-marketplace-cn.json",
-      "output_sha256": "f5c2090f4a2d374b3284c71d945d09d28466c256c2cde0fbeef081879775c654"
+      "output_sha256": "45019d739b0e40af68c0cf0dcf5cbf0542383da96cfad7a0752d04a676678bff"
     },
     {
       "page": "analyze-cost",
       "page_url": "tutorials/management/cost-management/analyze-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
-      "output_sha256": "dfabf747076128fcf281100abdc4176e768113b64bc59a34646d50f1ab1c75fa"
+      "output_sha256": "5fa84ddf7f2c70d5f8eebabed3f218db2829e2025fe3bf16e8f76ac48ca74996"
     },
     {
       "page": "analyzer-overview",
       "page_url": "tutorials/development/analyzer/analyzer-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyzer-overview.json",
-      "output_sha256": "ac0deac9d385fc8984ed956e99f10ef3adf921d54df4e066d1b3862806aad2b8"
+      "output_sha256": "9c9ccdc7bd6120481649af1bf0bf7275a32aeb06ee36ddf1af06253cb4d201a0"
     },
     {
       "page": "anomaly-detection",
       "page_url": "tutorials/development/batch-jobs/anomaly-detection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/anomaly-detection.json",
-      "output_sha256": "3044c5f6f58c4216a3226585df0d82b22bfbb958c1754857988329f9156f945a"
+      "output_sha256": "6ea46cdbaf59ed99c7f63ccc32804085f865b0d8312b5be7ddc617f9af53b94e"
     },
     {
       "page": "api-comparison",
       "page_url": "tutorials/management/limits/api-comparison",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/api-comparison.json",
-      "output_sha256": "e90d815bbb6e84b0b4c388f6b25f4ae84ab81b1752641cb3a99d95bea82d1079"
+      "output_sha256": "e1c07f8861c3b3b7201d9597d0cecb1342e8e24099f741291815be8e9f031e57"
     },
     {
       "page": "arabic-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/arabic-analyzer.json",
-      "output_sha256": "3c82d6ab2259d7af82edcc1e6d2a55fd9d3834a4cf77d900b28340015545e5df"
+      "output_sha256": "7a64b5c3e71041da3f8ad97e2851b0a3ad13a75e629a3ed9ec40047e09f09bae"
     },
     {
       "page": "arabic-normalization",
       "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/arabic-normalization.json",
-      "output_sha256": "cde60254d411e60a718b83be5eda1ba4394b316748d0671d85c8e0c840c6a600"
+      "output_sha256": "c28ea5e2ad45992de4da359eef088d48335692ce12b3489d585481ff1a0cda89"
     },
     {
       "page": "array-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/array-filtering-operators.json",
-      "output_sha256": "0ba8984f532fc5afd451c0f2c80ce406d618f5555fe5efbdc52651420dc7282c"
+      "output_sha256": "1d552aaae653831fcd9d7f25cc16689a8c96e04b096b3caad6f7d3e8a7d6d9e8"
     },
     {
       "page": "ascii-folding-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/ascii-folding-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ascii-folding-filter.json",
-      "output_sha256": "3c2ae92a0939404ecf71c61fc772f4893e8d8b279f672f9a085e59609b8891c9"
+      "output_sha256": "4b9a915f81d863d6566c004a6ba9f5b47f553ff3dfb6c45a4119abd0dfa96760"
     },
     {
       "page": "audit-log-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-log-cost.json",
-      "output_sha256": "f1ed72c1edd83a31497a793e4b8a0eedb9fb6566a375cdd2214f03ee14153d2d"
+      "output_sha256": "cf3f05a4e9292beed35939a07bed2ab150f6fd0dff548b2e276098ac032c4026"
     },
     {
       "page": "audit-logs",
       "page_url": "tutorials/management/auditing/audit-logs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-logs.json",
-      "output_sha256": "35de9a5369929d08a31a20ee209890569a30fb7050f644fed57f604fbc091b77"
+      "output_sha256": "a2e44cd6d3ed473f644ca8a2d6f687c510e325d47fee5d8d076660c07d5805ba"
     },
     {
       "page": "audit-logs-ref",
       "page_url": "tutorials/management/auditing/audit-logs-ref",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-logs-ref.json",
-      "output_sha256": "09d7815b74a3133bcc1358153dfc56600400a8fe017f983bad3195c56b5d6cda"
+      "output_sha256": "e3b742d8825475e613397446ba3b2a9ae17da91de851f0d150de0a6ae933376c"
     },
     {
       "page": "auto-scaling",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/auto-scaling.json",
-      "output_sha256": "7bb08c9907a63915ec3c39555d5b91737e508326972d8afcbe4b1e340fd11af0"
+      "output_sha256": "d14848ff7c6a6044a1e8f2b488959ace28146c3c02bdb625d92e4717be6775cd"
     },
     {
       "page": "autoindex-explained",
       "page_url": "tutorials/development/index/autoindex-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/autoindex-explained.json",
-      "output_sha256": "a64c5161574ccc515d341a4fdd1ba311fe53843cde936aa9f49d35e19d3f824a"
+      "output_sha256": "4bade6ca635dd6a1fee26e3e13f73394c3730288973f1429228bf709dba0511a"
     },
     {
       "page": "backfill-and-schema-iteration",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/backfill-and-schema-iteration.json",
-      "output_sha256": "8af270fb4197c3cb12c69a3e48eec70eafa6a11152adc4fed10c091ef4f969b3"
+      "output_sha256": "6958ffe35aee374bd53db93b184e83651b2374f50c64d13433412fb216db83fa"
     },
     {
       "page": "backup-to-other-regions",
       "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/backup-to-other-regions.json",
-      "output_sha256": "4189405259c71248f0e7187611fbf25c264cd379468d1a9cb77d0b4271ec6a70"
+      "output_sha256": "d0e886b4d86a817536de5fc1a7c27e60c999da0def78f8f71ecbf66494e3bd0c"
     },
     {
       "page": "basic-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json",
-      "output_sha256": "93aaa06e9dc4a7f60c00b2fcfbba61e659d41134a407bf2d4075998a623e90e4"
+      "output_sha256": "c2486aa7e915a2179d3323f41cee936ed8dfa13c2af00310e9a8c4d9842087ba"
     },
     {
       "page": "batch-jobs",
       "page_url": "tutorials/development/batch-jobs/batch-jobs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/batch-jobs.json",
-      "output_sha256": "0a2baf357df122ddb604c4500ef8ea546695af64550c378c37f44a2f5e18c6a6"
+      "output_sha256": "eebb38ce88d2c553e5d16c49e0f56c3f96b8ba6164250205dca45b10ed8be939"
     },
     {
       "page": "bitmap-index-type",
       "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json",
-      "output_sha256": "04dafb70c1c160a77c49c9c7ae3eca50d509e59ac7112e86e7a9a2b17c266709"
+      "output_sha256": "2f9d526a470987f442246f863793bfe36c278bb66c0f184257f8456dcd70041a"
     },
     {
       "page": "bm25-function",
       "page_url": "tutorials/development/function/bm25-function",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/bm25-function.json",
-      "output_sha256": "c85a58a0ae3d8f262fae348c14e44039025b129c80a843261cff6890b6129c9b"
+      "output_sha256": "b22043afe6c0501506a61478a599e0413d2b811095951e88c71e3a7aa1bdeca7"
     },
     {
       "page": "boost-ranker",
       "page_url": "tutorials/development/function/reranking-functions/boost-ranker",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/boost-ranker.json",
-      "output_sha256": "96be8f6267fc8441a2c36dc8c1639ab48cffc5d0c41a01ed89233f4520799ca8"
+      "output_sha256": "7db187cc1369b47de40fd485c7ac0a22cb097cd02be0e92169ca44d1682ba62d"
     },
     {
       "page": "byoc-intro",
       "page_url": "tutorials/get-started/byoc-intro",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/byoc-intro.json",
-      "output_sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+      "output_sha256": "4f257d43f1673aa0079756f5d508d286bb9ddd946431390f620798789592d66f"
     },
     {
       "page": "canary-upgrade",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/canary-upgrade.json",
-      "output_sha256": "ffd16ea14e07071e5475bc5f7c95190fc08cfb4691bf170ad1f839056d38d1e0"
+      "output_sha256": "b3ea4d1600b8931a84c32f72bcbccc11d9b28d78a5e111c133c7d7a9fb143aac"
     },
     {
       "page": "cash-recharge",
       "page_url": "tutorials/management/billing-management/set-up-payment-method/cash-recharge",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cash-recharge.json",
-      "output_sha256": "2012234d0a27dfab1e1596c1c2b6d3d6fc601ee0e3f0e36d0eaea6b0976cfe24"
+      "output_sha256": "d1b6786c44f8476b7cb165b304bb6b035a1a76f1c103cbe569d38ffba45144c8"
     },
     {
       "page": "changelogs",
       "page_url": "tutorials/get-started/release-notes/changelogs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
-      "output_sha256": "f3fb032d1dd67aac916d1692ecc32d4dd49a585c16abfc34c2a534af09e7d5f2"
+      "output_sha256": "56e3535deb63d5d6664378e57aacb405d8c681f4f74e5e87493b414bcd5f33bb"
     },
     {
       "page": "chinese-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/chinese-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/chinese-analyzer.json",
-      "output_sha256": "42dade1493dac98b9be77438225324d42d99024eab43bc7c303232e676b87fac"
+      "output_sha256": "335df80aefaba60f098da39545f10c6c447d055dd2f0d0de352ed1c653ca5927"
     },
     {
       "page": "choose-the-right-analyzer-for-your-use-case",
       "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/choose-the-right-analyzer-for-your-use-case.json",
-      "output_sha256": "1884c30339584a61c8ee29cccc222081d19b6324553e8181d65b408119a8858d"
+      "output_sha256": "d897e91a0d1948083f9d201ef6c26bb552eff9a34d573aa684378e992aa7368a"
     },
     {
       "page": "cli-and-agent-integration-guide",
       "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cli-and-agent-integration-guide.json",
-      "output_sha256": "2fc8707096f29644822277b43407ce63eaa1ca0abbe064935a0c47e67ce4316b"
+      "output_sha256": "d39fadf68ab73adc9260cf35c5cb6490213b0a85898f4034333af8bf2c04c698"
     },
     {
       "page": "cloud-providers-and-regions",
       "page_url": "tutorials/get-started/cloud-providers-and-regions",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cloud-providers-and-regions.json",
-      "output_sha256": "59596647392550bd7973c4b3c67b9bc80efd58c6a735ce470c38cac2e2eb4973"
+      "output_sha256": "e1ea650256bbd2751676d8181c34e1cab305941e81ab4ea8d807581320788a9c"
     },
     {
       "page": "cluster-credentials",
       "page_url": "tutorials/management/authentication/cluster-credentials",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-credentials.json",
-      "output_sha256": "24eea2376532c684c6edbaa86829136b0e40a4f2b8f84d206ee5e9223825a510"
+      "output_sha256": "55cc3d2321fc675df7096d310adec01a2bdb1b01881a739f4bbd6fe2173fa3f5"
     },
     {
       "page": "cluster-privileges",
       "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json",
-      "output_sha256": "78a2cfff4341712738d146b17b532e327217443444caa3f73814bdbc50acb927"
+      "output_sha256": "935904ee7da17284b6d1cf4d5f279639e0082f22c2be437b23352647a0fdc983"
     },
     {
       "page": "cluster-roles",
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
-      "output_sha256": "38cb58be95f4a108c1c275b63f50b40d8d38386c06e365f37264262cdf2684a5"
+      "output_sha256": "1280d3036c40016e7a95c1f39b8116cb74d37709668ce2b3eba27619ce01bbef"
     },
     {
       "page": "cluster-roles-sdk",
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles-sdk.json",
-      "output_sha256": "e09036863687416c3fd18f151320b6b71a77484cc73b93ff29fe1df05fabdfa7"
+      "output_sha256": "f6628d5189d1f72ba12bcb80330c81aec9572d680cb37a8a8a2502391556cf2b"
     },
     {
       "page": "cluster-users",
       "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-users.json",
-      "output_sha256": "43dc249054b1ca8db6ca5b2d4856d3d3d3ddd0ec22c8b4f527b1817de16b0195"
+      "output_sha256": "af6cc34e261e2bb34d76b3274eb258f482230f24fdf8bf11ad5fd0d029ffa40d"
     },
     {
       "page": "cluster-users-sdk",
       "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-users-sdk.json",
-      "output_sha256": "1353a438af8a5d7553b6c0c4174fac402b7cec03d810dc85e45785ff0a6fb815"
+      "output_sha256": "59cbd952b61463345f371a3d3484498ebf5c9cc6c5501af5b2140071002f1ffd"
     },
     {
       "page": "cnalphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cnalphanumonly-filter.json",
-      "output_sha256": "48d4c9c10b4d658f129b4f62f17d450695a78694a5a5633ea68c42564675e94c"
+      "output_sha256": "0bb1f23557d08caf1dfb71f73b3ff5efda9a293315401488bd2ea4784e9e309d"
     },
     {
       "page": "cncharonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cncharonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cncharonly-filter.json",
-      "output_sha256": "73af083d15d34d4f60a9fba70c488a5370e2cca3023c610512a39e469f72df6a"
+      "output_sha256": "89371512f52617eae3eed236af1b328073783c314d071c67fdb393672db89b20"
     },
     {
       "page": "configure-access-logs",
       "page_url": "tutorials/management/access-logs/configure-access-logs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/configure-access-logs.json",
-      "output_sha256": "1e9411d985c7f9951ded69014659e53061379badd028b6b01cf2c7437bb2c972"
+      "output_sha256": "7d45eeb5849e900e78177138348c1251d47dc27ef614cec68f7e3bd6dd8a4fde"
     },
     {
       "page": "configure-slow-logs",
       "page_url": "tutorials/management/slow-logs/configure-slow-logs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/configure-slow-logs.json",
-      "output_sha256": "18036a144d4615724485a94838ce64d18919b308e6a24f00622d6f3d1395ec2e"
+      "output_sha256": "1f5ee916fcf8c4b6b9575ee253d45fd1ceed20de16a47f0cb0f2f0615a7aaaa1"
     },
     {
       "page": "connect-for-lake-search",
       "page_url": "tutorials/development/connect-for-lake-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-for-lake-search.json",
-      "output_sha256": "eb2be693a46df47f347782b88d8998d42825ef75a899a08ff5d5bd490b287611"
+      "output_sha256": "07f4486e20c4f7da84f1282dfaa3692c8b4f78b2be3bc1e6c45ceb68c5cf5be0"
     },
     {
       "page": "connect-to-clusters",
       "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-to-clusters.json",
-      "output_sha256": "a0cc9932d06b179edc8290c579aef8ac600014198d7bfb37aeea2f9d39b7abd4"
+      "output_sha256": "65be9130310f84d8007ae67be2140cdf437e34361f2c2db791159efa5e1e046c"
     },
     {
       "page": "connect-to-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-to-global-cluster.json",
-      "output_sha256": "2a007d3d1d8785ce06de6b04f9d939ca0cce3b5df048b04e3c12b0b4b63e5592"
+      "output_sha256": "af46060913b81c7225d41219b2888de336b3fa11ca643423a97362bd9e1c05e9"
     },
     {
       "page": "connect-to-serving-cluster",
       "page_url": "tutorials/development/connect-to-serving-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-to-serving-cluster.json",
-      "output_sha256": "e0ba23306588965a98c0dfc1af6e8931b0a42f6d9b4e1de3dbc31c5e657a5236"
+      "output_sha256": "85b4edc123d5593666486abf9c2cdfb65d1f138be972f2d11b23b803bb429f6a"
     },
     {
       "page": "consistency-level",
       "page_url": "tutorials/development/search-and-query/consistency-level",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/consistency-level.json",
-      "output_sha256": "e5b9a0c5babe2a28eccf3cddaa87e96f98093d4dc38089bb0c2bbe31b390db46"
+      "output_sha256": "f08de2e3f73301c89a10612353a2dad036e029fba26e5ab393e79a0bddb6a290"
     },
     {
       "page": "cost-optimization",
       "page_url": "tutorials/management/cost-management/cost-optimization",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
-      "output_sha256": "26d14f671765365420ca9614000104c28117a74011425efa492894c3ebb3d224"
+      "output_sha256": "2264697d71314fc25530042ec7bfdad06cd80ba0a0782393f9357c7feed70fb1"
     },
     {
       "page": "count-entities",
       "page_url": "tutorials/development/insert-and-delete/count-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/count-entities.json",
-      "output_sha256": "0f72aefe9ff554f6a5dbaa8deaee07baabc00abb0314530365890e9d89848867"
+      "output_sha256": "807310f62c912481e53027e355b8737f9ebbbe49110610675554181aae06f8a8"
     },
     {
       "page": "create-annual-subscription-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-annual-subscription-cluster.json",
-      "output_sha256": "b1c9d1f7ca969658b8bd397305a39f0930559215c21fb0d46278389131209203"
+      "output_sha256": "e49bb648ab692de57d3c1082494bb2076764f5833912584c251f327f41e8d818"
     },
     {
       "page": "create-backup",
       "page_url": "tutorials/management/backup-and-restore/create-backup",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-backup.json",
-      "output_sha256": "ab03e4d9efdd60743a65a4e25b5118cf0a9cd3aa77a8a60bd6ab80c9f0bbb797"
+      "output_sha256": "d5cc3469536eb09f281d1275e78fdd6ce30719076d67ef921eaca3d9237f9000"
     },
     {
       "page": "create-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
-      "output_sha256": "2e861f2098e56c6b926652bf99fb29b79d6872533e75e0409a747d5ac537906e"
+      "output_sha256": "fa492f5b62790ac95c3a47fdd0253fe830623f0032dfffdb289ede753d323f8c"
     },
     {
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
-      "output_sha256": "9add5724349cc56b73b70c9d87f99f1f3717537b206aa7ba9a15fb1d19542205"
+      "output_sha256": "bde027a4de2d54a59e00a96a3fa648843a5946ef66ea532513d82555e4392ef8"
     },
     {
       "page": "create-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
-      "output_sha256": "765b9404ed7bcf8734d18b6f9563999d23917a05b9d9bbac8765a2752f6f2d65"
+      "output_sha256": "91a0ddfe6a0aaee332b2968d724ecb64d177dc3349147020ca8ac967180233ed"
     },
     {
       "page": "create-lake-search-cluster",
       "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-lake-search-cluster.json",
-      "output_sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
+      "output_sha256": "d4422396b19f8933899a6c376de1f96d715daac544e4922660dc888e6839e816"
     },
     {
       "page": "create-pay-as-you-go-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-pay-as-you-go-cluster.json",
-      "output_sha256": "90d0b1d0edb37eced5c442ce22ea1253dac304b37a3777670903bba7fc92476c"
+      "output_sha256": "0698a48b39b2d9fb268c3e6300186526ebdb545aa4899e35522300f58179dfde"
     },
     {
       "page": "create-struct-array",
       "page_url": "tutorials/development/schema/struct-array/create-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json",
-      "output_sha256": "d64581f5038468d9a3c23c1eab4b45b72486a5a43df356b6d0f626cbd4c9e251"
+      "output_sha256": "a3f8444729a001dbde4c727ba42eb0bc4da056e4c30f48f855c70eedbf8ff213"
     },
     {
       "page": "cron-expression",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cron-expression.json",
-      "output_sha256": "dd05c709cddad02c103615d5dc18df9994e584f33a1d6f1e268207fd6eea79f1"
+      "output_sha256": "28602ffaa76947853f0fdd58ce79088aa1fa644a209e3822c9adb833f92d37c3"
     },
     {
       "page": "cu-types-explained",
       "page_url": "tutorials/get-started/cu-types-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cu-types-explained.json",
-      "output_sha256": "777a5d0a262d937682dddc9d87232cb61433f05e3ca4c529c5573db842250f08"
+      "output_sha256": "8ecd836b60e0bf852fb7103cb5c727e3519ffb3e57fc80c80a51c5da360cfeae"
     },
     {
       "page": "data-backfill",
       "page_url": "tutorials/development/batch-jobs/data-backfill",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-backfill.json",
-      "output_sha256": "c05ed03edbc76343a3b55ce5302a2bbcf302ced8968aa3b6981d599c290e7dea"
+      "output_sha256": "c3866fbb868d4aaeda4956b68d4008ef4ba831b40f469acfa0fbcd2da1f15139"
     },
     {
       "page": "data-import-format-options",
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-format-options.json",
-      "output_sha256": "6504042da1f9c7414bf867d39a758825de5287d209f1699d813b62edcf3e047d"
+      "output_sha256": "2031ea204736de314731daa4124fb70ee03feb373c4dc56c4be7e48b747e48f9"
     },
     {
       "page": "data-import-json",
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-json.json",
-      "output_sha256": "8b2a4bc2bcc598e3e8b11fc720ab7618ee1845acab7ddd2fa94fc50b9943b040"
+      "output_sha256": "628b53e818dc51049b5618efba282b9b26a04bd92f0b1e3873a8d6dd8e5dc469"
     },
     {
       "page": "data-import-numpy",
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-numpy.json",
-      "output_sha256": "3d701860b8e7c9a97dd7433aa82a222fc3fcc40b5608f1abd875e9067eef2924"
+      "output_sha256": "b585ec2a65b22b8c02bc2c78fe065c2ce24d455ac3c5b63d49c562b052e66daf"
     },
     {
       "page": "data-import-parquet",
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-parquet.json",
-      "output_sha256": "bb17e2f3de1d0e320ad6f6d6848aea021a02ddbb89ab84ff4b2fce0728898cc1"
+      "output_sha256": "7b92709e62635443a1580f8b1940c2741b18dc48d53a8a7a7d5af7d281d056fe"
     },
     {
       "page": "data-import-storage-options",
       "page_url": "tutorials/development/data-import/data-import-storage-options",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-storage-options.json",
-      "output_sha256": "2243fb6e32be12f5d4e83008832f57af592e259f39573fb0299eb4cd9ebdcc6e"
+      "output_sha256": "38aa4721b95e7125b02e02ee9c250cdc34d6834ee33c689f569cf588ffd59b74"
     },
     {
       "page": "data-import-zero-to-hero",
       "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-import-zero-to-hero.json",
-      "output_sha256": "c6754df7e094f7e3c8e5529768c669c01fde24b4e05407786c032d4300b8e339"
+      "output_sha256": "22817fe4612a41b7922db65b53c74a08592d718da667bac63ebc845d0c5dab26"
     },
     {
       "page": "data-resilience",
       "page_url": "tutorials/product-architecture/data-resilience",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-resilience.json",
-      "output_sha256": "3d2587d308389be4033b72afbdcd193944f9aa3d0eb9c3dd71732aaf9ca48789"
+      "output_sha256": "62bd4b57576fac661ea7f3a7dedd65b04f9448b6aa2fedace476d3bce169c398"
     },
     {
       "page": "data-security",
       "page_url": "tutorials/product-architecture/data-security",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-security.json",
-      "output_sha256": "3164a0be8cce3be4d083037dd22c5c5b8acd6527a6d4f3ac75548f91aa3e0c37"
+      "output_sha256": "43be07312fc36b62be2b703380382056906a63cf63537fdd4ffe3488fe547916"
     },
     {
       "page": "data-transfer-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
-      "output_sha256": "f31c1c0f017a91c16b5315269fd9f2be113432979038437401cd53e192420c8a"
+      "output_sha256": "6913b91ddead1738d58709681a66528c542b50a3497efe09347c36cf7875b9e6"
     },
     {
       "page": "database",
       "page_url": "tutorials/development/database/database",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/database.json",
-      "output_sha256": "192b78114edb930e1cbe8b9889389ec49ba278d096bc18489271d16d28b253d4"
+      "output_sha256": "cc85995dee9e18d64e12a5b6b52fc8c22b31d39b3d4f52c39713650c5a55ee47"
     },
     {
       "page": "database-concept",
       "page_url": "tutorials/development/database/database-concept",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/database-concept.json",
-      "output_sha256": "12105d17777beb304d7ced33e191196d9a95d38e0601a9f84ef1a5fbce532cfb"
+      "output_sha256": "30e14cd494f165d2fa4bf42a4547cb5d69f473f9f433e0984ab981ee0a8a5ec6"
     },
     {
       "page": "decay-ranker-oveview",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/decay-ranker-oveview.json",
-      "output_sha256": "66682ba85f7816dbe7d6bdce6589e94a3782adddb92d335c363a0750fb41b6d5"
+      "output_sha256": "ca4d8b18982450e071264fe2e6d6d5d89f26f95aa95050a082379e6b079a33c1"
     },
     {
       "page": "decompounder-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/decompounder-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/decompounder-filter.json",
-      "output_sha256": "b116d6da782e290d54d78574d2fb57c340de06422c1825bce914d2dd690f4218"
+      "output_sha256": "a57315d64834ec876fd9cb28b473ae8c6a73329f243ffac179990140ac0b4e71"
     },
     {
       "page": "dedicated-cluster-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/dedicated-cluster-cost.json",
-      "output_sha256": "2c481a609c5b54d870fb96e059a587ea36d316b20ff254b937e8039084320a8b"
+      "output_sha256": "b9eef5178f9f0f44a0fbd127c34d409d9f68ac3751f7adddd4247dfc443adfa7"
     },
     {
       "page": "default-fields",
       "page_url": "tutorials/development/schema/default-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/default-fields.json",
-      "output_sha256": "c317ab03a06355fa563ea662c9c0fe85a4fdeb613f6aeb0bad1925e965ff3ec6"
+      "output_sha256": "cd96d252c5d810fb507aa08cfea3379238fd4a8c2c6c195ebe469d14eee167d0"
     },
     {
       "page": "delete-entities",
       "page_url": "tutorials/development/insert-and-delete/delete-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/delete-entities.json",
-      "output_sha256": "ff47df428d07b768d2819f3eafc0ef86239d7bd3ddc84a8979b354c170935412"
+      "output_sha256": "87d5b6f32708edc6ece0452eeec4dc71c95898319944bb9d0b2816ec3950c926"
     },
     {
       "page": "dql-sessions-external-collection",
       "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/dql-sessions-external-collection.json",
-      "output_sha256": "f7fe3f23ba5c92d34dbde94bd0cf7aafceccb13c42f21fef289b2ddbdf1860d3"
+      "output_sha256": "8d70a3c47c191711c84315c83665212466541eed94fc410bcb9cf7b285f50cb0"
     },
     {
       "page": "drop-collection",
       "page_url": "tutorials/development/collection/drop-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/drop-collection.json",
-      "output_sha256": "f9d0c44889caf117557b1a64c81576a5d84fa2e4335b16acc84a1fbc1b26a5ba"
+      "output_sha256": "6588c57d7e328741a5ec8914c69450ff28597f67ee21a04275f11d05d8e6577c"
     },
     {
       "page": "elasticsearch-queries-to-milvus",
       "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/elasticsearch-queries-to-milvus.json",
-      "output_sha256": "707758b535db97b9fff57888acde34828a782e87b6e71ee30c504d20783ee09e"
+      "output_sha256": "3c4df2e9a0d42e4e95116e59dac19a52b528f1c717fd3b2158eb6251a3aef5a7"
     },
     {
       "page": "email-accounts",
       "page_url": "tutorials/management/authentication/email-accounts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/email-accounts.json",
-      "output_sha256": "8466b59d16573b48d8b442c9b94e186a78e110f4172f5d7e7410567db43cf869"
+      "output_sha256": "9b3f1f392998622b32b10a923eae95a603325855747fe539d25c9b1cb2f8db7e"
     },
     {
       "page": "enable-dynamic-field",
       "page_url": "tutorials/development/schema/enable-dynamic-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json",
-      "output_sha256": "73997c834d5858495b2108d06f58030639d84e19472c7b3ff7af7c7bfd46f99d"
+      "output_sha256": "b27b8cc00863bda80f7806fcae98d799df40c05cbdbdb87cf3582b6bb14963f2"
     },
     {
       "page": "english-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/english-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/english-analyzer.json",
-      "output_sha256": "f152b552b434ce5e0b707d525b5f1c536e117331bf8dc2c0288bda3427f40964"
+      "output_sha256": "6b143a21b61ce01e5e98c93cf44c2f29aac7ae4466b17d66bbcfca6dae456db2"
     },
     {
       "page": "enterprise-verification",
       "page_url": "tutorials/management/billing-management/set-up-payment-method/enterprise-verification",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/enterprise-verification.json",
-      "output_sha256": "17a0c75824c2c087469e3b80b382df9452eb7f407b9061f5b220def80d9dc789"
+      "output_sha256": "52e187e6670495f7f93fb0ab11719e6c04b105a2acb6f584725e6761e6f21165"
     },
     {
       "page": "environment-isolation",
       "page_url": "tutorials/product-architecture/best-practices/environment-isolation",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/environment-isolation.json",
-      "output_sha256": "828efe70153547e7ab31611b3a8717ca23988094a7383a96a641f7e066d5cafc"
+      "output_sha256": "ca3db6bc3bacee49de59ac674df1de2f7500deeda788ca003126206fa500bc32"
     },
     {
       "page": "exponential-decay",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/exponential-decay.json",
-      "output_sha256": "a816d872b43198b5f3811fe98dd038e3de417dcfcea8b45c84bb8b5ef3b38c22"
+      "output_sha256": "4d953703cb6b7498b168eb7df3b90bcb7ca5c10dff8ec3a9ba7b62bb0d150fc5"
     },
     {
       "page": "export-backup-files",
       "page_url": "tutorials/management/backup-and-restore/export-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/export-backup-files.json",
-      "output_sha256": "1324a72382e5c8d6da06c4aa8bbd4602c761bbe41b3d17a6e7a5456afad43235"
+      "output_sha256": "1e9ae32ef9b44648d4a33a62b05a5f9a1aeaf9f25fbdfe652f271db9220558aa"
     },
     {
       "page": "export-data-iterators",
       "page_url": "tutorials/development/data-export/export-data-iterators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/export-data-iterators.json",
-      "output_sha256": "2eabf13f99d0cde08d3b0383a2e72b30b0cb99898ba020be2c0bd9c05f359a14"
+      "output_sha256": "336acceab17c0120015fc24bb18261b4d917965c5146f0f479f14d1f700825d8"
     },
     {
       "page": "external-collection-limits",
       "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-collection-limits.json",
-      "output_sha256": "40a5deee4a15a461c1439f69f0cd49a1bb9f84baaf0c900ab865e3b103c05bab"
+      "output_sha256": "e40c147b94c5c047e5af960ab2960a09546f3556ef57410c8386cb4738b3fd49"
     },
     {
       "page": "external-migration-basics",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-migration-basics.json",
-      "output_sha256": "10daab2b35c48d6fd846292043759128e11d35f42cd07feeeeea6c1fd4265623"
+      "output_sha256": "0d7bf68a723de6f22068a0ebde999f8f7d74cd57bf5cade7f257bcf4bfe2f18d"
     },
     {
       "page": "external-volume",
       "page_url": "tutorials/development/volume/external-volume",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-volume.json",
-      "output_sha256": "3ffa07176440845eae5cc23b083d7a93e9a89997db03c5ce009885def04ee999"
+      "output_sha256": "d7fe58d97edeff7d2530b7faba73604f4fd70e08fc10cfee6312375439dffe9d"
     },
     {
       "page": "failed-payments-organization-recovery",
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
-      "output_sha256": "7ce769d57824eb3a73e7813f1186d548787afbbd6c64ebeca18350e6c3ac1c01"
+      "output_sha256": "a893ae90255c465954e13e6f5b3a48857894d544842eca11835b2f5d5b74fafc"
     },
     {
       "page": "faq-account",
       "page_url": "tutorials/get-started/faqs/faq-account",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-account.json",
-      "output_sha256": "221d06b527348458dbb89b2db3b89b460f18f1109f0bfba94791f636a3016979"
+      "output_sha256": "18af633fcb714dc3a30ca587021bd88bff65d0701ac6690599a65b1cd2449775"
     },
     {
       "page": "faq-authentication",
       "page_url": "tutorials/get-started/faqs/faq-authentication",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-authentication.json",
-      "output_sha256": "3d587c16bd40eabb4485a9399abe744763e3713883719f888d219420dfe9cd11"
+      "output_sha256": "715eadc1e72375c32869a82fcc6e408d6896dad1d38660532135893ee3b8664e"
     },
     {
       "page": "faq-backup-and-restore",
       "page_url": "tutorials/get-started/faqs/faq-backup-and-restore",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-backup-and-restore.json",
-      "output_sha256": "f7adce779002e43a79c08919e86116f589322dc4af4327b357fa5a70c3fbb629"
+      "output_sha256": "7ee4f27e37647e49ace1c1ccdf5928f71acc65cb9ab9ecab411882d2b7594149"
     },
     {
       "page": "faq-cluster",
       "page_url": "tutorials/get-started/faqs/faq-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-cluster.json",
-      "output_sha256": "00f17e222075812d3ea5028f817820359db03831ca0732d4e8c7bf32c974cc6d"
+      "output_sha256": "8731c4279c665da0a720fce08ecea71b80fc98a1bfd57f4403e5c16c02d770c1"
     },
     {
       "page": "faq-collection",
       "page_url": "tutorials/get-started/faqs/faq-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-collection.json",
-      "output_sha256": "2db6088e564e28942017d1002570f52d75ce0929459e9d98646dc20c3fe12434"
+      "output_sha256": "559184dc1ee45420cd258cbf9e1bffc134fd62552c48ccb6888ecaed4893d7e2"
     },
     {
       "page": "faq-data-import",
       "page_url": "tutorials/get-started/faqs/faq-data-import",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-data-import.json",
-      "output_sha256": "00192acefdb83455f7ac2399e835e984fbc8dc47db10a1a6bbdf55d480bf074d"
+      "output_sha256": "5a3750045d3b20ebad37f4d9cef7deaa62057363174d23434090e74b2e0af144"
     },
     {
       "page": "faq-get-started",
       "page_url": "tutorials/get-started/faqs/faq-get-started",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-get-started.json",
-      "output_sha256": "8f14cf955f6b086ef5a98537f9dd893fcfcda34390907736202954696213187b"
+      "output_sha256": "8e2ceca2a8bf603897e3103bfbab8414e98b758f7bf6ee7b2a4cbb696666acbd"
     },
     {
       "page": "faq-integrations",
       "page_url": "tutorials/get-started/faqs/faq-integrations",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-integrations.json",
-      "output_sha256": "51a81c93067c3907a638caa3e5ebb7da2ab62846e47d721deb2bb07558cd4940"
+      "output_sha256": "ac6ee74922fa9d76ecd49f041e8115cab7576db923ce0b6ed7ffc4ec7619ab5a"
     },
     {
       "page": "faq-migration",
       "page_url": "tutorials/get-started/faqs/faq-migration",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-migration.json",
-      "output_sha256": "2f625d6e35e4397c42bcfa04c280e92af1dfc8daf54ef39a6129cd9caf130cd5"
+      "output_sha256": "1f16ec43c070dd3bf7ce8ed7bbd507cde9ecdcf66f598d159979e42a8838b067"
     },
     {
       "page": "faq-monitors-and-metrics",
       "page_url": "tutorials/get-started/faqs/faq-monitors-and-metrics",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-monitors-and-metrics.json",
-      "output_sha256": "928fdb647b45a0973feda66b5bcaebfd8c1c07fd72e11d2b6191dc61e73baea3"
+      "output_sha256": "88022159cc2dbeb2358dff12d56e96dc37ae93cb79a9a62d1418ec7c1f1a10db"
     },
     {
       "page": "faq-payment-and-billing",
       "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-payment-and-billing.json",
-      "output_sha256": "b1f9ea0fd22fe507d3e3da4831ba89e35b3f42886dc1e5178cb102084d6b7438"
+      "output_sha256": "43d3c8020bf17bdc21132e492e33b4758f2d8dd9bf96ad643bcd9e305e16d383"
     },
     {
       "page": "faq-resource-planning",
       "page_url": "tutorials/get-started/faqs/faq-resource-planning",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-resource-planning.json",
-      "output_sha256": "f6c8966dd2f29c2419adca408b944487aa31dac578ed09588fd10fd568420b1f"
+      "output_sha256": "5c0f3d73530538f2f502aac3b30bdfb0ecabe7d1e8f6f6b387d915be23f4bc27"
     },
     {
       "page": "faq-security",
       "page_url": "tutorials/get-started/faqs/faq-security",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-security.json",
-      "output_sha256": "1aa4a023b5aa738af42219402051fe4a4664d40cb6fae5ea4b88a41972577ad4"
+      "output_sha256": "c72b2fe7cf3eeed6df14372067dfe1f8ba7be55a7838ff748101bd3999c220b4"
     },
     {
       "page": "faq-users-and-roles",
       "page_url": "tutorials/get-started/faqs/faq-users-and-roles",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/faq-users-and-roles.json",
-      "output_sha256": "f53daf80aa4817923847b3d07f687d9be85e0b7834713f46de20dd3aceb84317"
+      "output_sha256": "29ff15e412b2ddddceb4f82f20e0bee4d3dcf848ba7a3ed3b8e366f56dc9f4be"
     },
     {
       "page": "feature-availability",
       "page_url": "tutorials/get-started/feature-availability",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
-      "output_sha256": "6ca0f07e68f4d941212a3f9ff4a4a4f6b8ef024bb820123d222e7a90541ff0bb"
+      "output_sha256": "a34a55cd35b14f18937d9df0c315e6d76574be2449fa6e2946bab021b3649db7"
     },
     {
       "page": "filtered-search",
       "page_url": "tutorials/development/search-and-query/filtered-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtered-search.json",
-      "output_sha256": "32a2f0b26f2a874eb65ef83e19eebcacc8f7b0fef5999a52ba7848ec37625566"
+      "output_sha256": "0d3ea2a11a8a63262ac07ea25ea9f21d356a25e6925f72c9fe4e36c5c857d2b1"
     },
     {
       "page": "filtered-search-with-struct-arrays",
       "page_url": "tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtered-search-with-struct-arrays.json",
-      "output_sha256": "ce44d26e119c36f0d09a65070512cc5ec12c2d8d9d9ce8c09489c2d529c99fe8"
+      "output_sha256": "5dfc6763542faf048a6551d0f394f11acec68edc58a8ef3b2b1f2e77fb2eff94"
     },
     {
       "page": "filtering-overview",
       "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json",
-      "output_sha256": "8b66e74747c13a5dcfb9cb803f78804daed7e1065e8950d2743ea7bc5b17ea5a"
+      "output_sha256": "46978c3208b228c7bd042e54954559f19618817175f84965ebbf48f79063701f"
     },
     {
       "page": "filtering-templating",
       "page_url": "tutorials/development/search-and-query/filtering/filtering-templating",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-templating.json",
-      "output_sha256": "9271c2fe215d22dc665c4fc0224f2ad752caac1f309f60e9624edc947593fa81"
+      "output_sha256": "8a924811cee322cec775988adf9865a229d3777ed994213b7c6ba1f29cc45353"
     },
     {
       "page": "free-and-serverless-clusters",
       "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/free-and-serverless-clusters.json",
-      "output_sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+      "output_sha256": "6cbcff00c4c404cebafd3c80dfd4fb67896bc1cf54cd545dd387270566888243"
     },
     {
       "page": "full-text-search",
       "page_url": "tutorials/development/search-and-query/full-text-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/full-text-search.json",
-      "output_sha256": "9f0ce1042428c926460d9ef54151989305acde5432a1a194de8bd321c57ef1ed"
+      "output_sha256": "18f8c92353c9dc45a872ac8dcd80ad6fb7e5fd6dd185b0c6929b98685345b466"
     },
     {
       "page": "function-and-model-inference-overview",
       "page_url": "tutorials/development/function/function-and-model-inference-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/function-and-model-inference-overview.json",
-      "output_sha256": "56b361256ade19f65d3cf2978d3ba828cc0d775bdafe9e8ce3ef48840559ccdc"
+      "output_sha256": "cef504601b17c98725ed719ad992ec5a1a42e72452815e3b8d4415ec7b3bef21"
     },
     {
       "page": "gaussian-decay",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/gaussian-decay.json",
-      "output_sha256": "f16f741dc60b7df28817a6137889ac6f19df61d92758e7a415ced027e273ee6e"
+      "output_sha256": "194a228cafb5bad62aea076df73823237913f37a2c63fc2ba0f9114d59e9d986"
     },
     {
       "page": "geometry-operators",
       "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/geometry-operators.json",
-      "output_sha256": "5bf557e4e8249f20ddc91d2b0c00236934e38451962ae6968c88aa33c9dd8719"
+      "output_sha256": "3e1d28c7965da1e9ae4e0c5d163691ac99f510d6be02584e22d8728e9e9bd0d9"
     },
     {
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
-      "output_sha256": "5449bb6f4c85ac043e73692b682537d249e4319fa859263d083cfd48fe509b26"
+      "output_sha256": "b1aaeca4d72a92516126d5a1a7cc72f39d69d6f2acfd88c7b67499395ffd9f39"
     },
     {
       "page": "global-cluster-explained",
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
-      "output_sha256": "890da61a35628a78adea33eb5bb759a48fe11fd701df138ce72de951a3b3f1c3"
+      "output_sha256": "e879308095ab5f2f3869496f8f8fe2768d70b3c45189aa30d19d6e0166d33b19"
     },
     {
       "page": "google-antigravity-plugin",
       "page_url": "tutorials/tools/agents-and-prompts/google-antigravity-plugin",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/google-antigravity-plugin.json",
-      "output_sha256": "15b88c119b327cec493464ca709aae703096b90e74b15b4303c266ce3c6ca533"
+      "output_sha256": "2846dfc86f185425294a945ff3325d32de8d00261df6a95433f153284785b8e9"
     },
     {
       "page": "grouping-search",
       "page_url": "tutorials/development/search-and-query/grouping-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json",
-      "output_sha256": "2bea990ba2bd4939f5b2b3dcb0df2be68f8133fe5f162b557003ffb2837fede7"
+      "output_sha256": "3fcebb7fbd83681921b18259e15e1357be8d9465572f6ec722e694ee47070ebb"
     },
     {
       "page": "grouping-search-with-struct-array",
       "page_url": "tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search-with-struct-array.json",
-      "output_sha256": "3b6a601d6cb416e3cba8ee994e3944394bb91bd1da9709640d95d35e8bdbe97b"
+      "output_sha256": "9d582651ca2a2d252a8b35d0010707bde0a743857c8918d4cbd279dd80741231"
     },
     {
       "page": "hybrid-search",
       "page_url": "tutorials/development/search-and-query/hybrid-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json",
-      "output_sha256": "8a0e517b367185004a0a98f83e4597cb2ea45130303c185d54720528accde978"
+      "output_sha256": "7fa0f757a091ff1dc8b77eae52415bb3c70af7b48b62939daba321888cdb5051"
     },
     {
       "page": "hybrid-search-with-struct-array",
       "page_url": "tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search-with-struct-array.json",
-      "output_sha256": "60d86498198ecf0b548b4ba755ce143579ce8676820dd6ee76b58785fb0b1fc5"
+      "output_sha256": "914da2d29594956027d04184edc3d837349e24c961d52bfad361a37d832837d1"
     },
     {
       "page": "icu-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json",
-      "output_sha256": "5ac024e16f11d287525df6b4726a9564569975cf5155fbfc38da98de3931d9e0"
+      "output_sha256": "b89e25084f4d711eb8befa19a39e624026fcc32e1d77d51d9b9b04d9dd555300"
     },
     {
       "page": "identity-management-overview",
       "page_url": "tutorials/management/identity-management/identity-management-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/identity-management-overview.json",
-      "output_sha256": "58309d2d5d42d36d0f1a4861c99f04ef9227ba2c7711e1c05bc8e64a44abf18e"
+      "output_sha256": "4ef934432d68df9d2be1bef5c4f5fc521a8a2980c36962ca9e3b4e91f9d8ed21"
     },
     {
       "page": "import-data",
       "page_url": "tutorials/development/data-import/import-data/import-data",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data.json",
-      "output_sha256": "8313a47d15f94a4c9702dc9c631336e30d5acf8cbd03df2d32259746dd643cfe"
+      "output_sha256": "49e3e7f374b3fbbd515762b238565f468c235d2a7226832269ec895f192cce1e"
     },
     {
       "page": "import-data-on-web-ui",
       "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data-on-web-ui.json",
-      "output_sha256": "4f5eb16a7f000154e26afccaaa9021f6c8f5a5dd34c915c5db1fac94e239a4f5"
+      "output_sha256": "442caaa27ff9530a5026414acd7d295b8be2bb0c084a28d10e400015c48c5547"
     },
     {
       "page": "import-data-via-restful-api",
       "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-restful-api.json",
-      "output_sha256": "dfde79fc6d9be32621bf630273b8304996e7224a965f5a2e5b5309334793fcc6"
+      "output_sha256": "b007e0cee7d16114359e45d7c6cf2446d89601aff5bd5b71d91a894f971a47b5"
     },
     {
       "page": "import-data-via-sdks",
       "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
-      "output_sha256": "0575035fbca0ff8e344df3ad855c99a61740c1d4d2090dbf09b2b86855024836"
+      "output_sha256": "51753efe36b91b02faf75c287af56fa5ceb9d21bf7d5918e99c768945a0e54af"
     },
     {
       "page": "index-struct-array",
       "page_url": "tutorials/development/schema/struct-array/index-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/index-struct-array.json",
-      "output_sha256": "70faeb5ae0745cf0a28eb2887b81ec1145824907fb4182844bd5113ed709027c"
+      "output_sha256": "1c3a662b94a6d3fbeef412e15d87ace3e65d29634c2785ff639e6ea413622041"
     },
     {
       "page": "indexes",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/indexes.json",
-      "output_sha256": "1ecabf329a748d5def12b94e1c388980f386afa55686dd72900fb0e6e37b4465"
+      "output_sha256": "e62e9c21f673dce752add185dc596c3ced46130d2c4dec4e40fbde96ad41a5d5"
     },
     {
       "page": "insert-entities",
       "page_url": "tutorials/development/insert-and-delete/insert-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/insert-entities.json",
-      "output_sha256": "aa59b20ac038147aa0dae589de9ea0851f2694af70ec0f8d64eabb79955084c7"
+      "output_sha256": "8b82db424a4a034fe63bba50a10f8aec50df5581f96b55dcba12f70d006f378b"
     },
     {
       "page": "insert-struct-array",
       "page_url": "tutorials/development/schema/struct-array/insert-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/insert-struct-array.json",
-      "output_sha256": "61c2569d6a14abfe059fa4ba7ab3d8a4a21e4ff53ca2f4e650e8b4f4ba82d630"
+      "output_sha256": "f740844320d1e8c023e0ce4c51aa10a3a932e157dc19d8f0a2fce2a1ac8da621"
     },
     {
       "page": "install-sdks",
       "page_url": "tutorials/client-libraries/install-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/install-sdks.json",
-      "output_sha256": "e24eb08161cbfe1da374477a433efcc5a392ba4179f128a6bdb3fedc9e6c5df1"
+      "output_sha256": "a15ee5b8548d1e17671e380a23618c753ff3a485701df37d5c9f8a6c307e3f7f"
     },
     {
       "page": "integrate-with-alibaba-cloud-oss",
       "page_url": "tutorials/development/volume/storage-integration/integrate-with-alibaba-cloud-oss",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-alibaba-cloud-oss.json",
-      "output_sha256": "42895a83c036fd5bb45253967533c267af06dde49315b3cfd04812e8d2fe94e7"
+      "output_sha256": "7448f6a85bc79eda84f6b56b10fbd21e41e82a4e11c80978a3c2e9d3b9953e5b"
     },
     {
       "page": "integrate-with-amazon-s3-cn",
       "page_url": "tutorials/development/volume/storage-integration/integrate-with-amazon-s3-cn",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-amazon-s3-cn.json",
-      "output_sha256": "096f8c6c6bdba7408f06b2a0d06d45fddc0c15a0542cc6413d4abb7621ddce7c"
+      "output_sha256": "619598b12dc703ae0996e8be8f5cf8e860be5fbc0934646e1022b404047b5409"
     },
     {
       "page": "integrate-with-https-endpoint",
       "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-https-endpoint.json",
-      "output_sha256": "7c3ff2be011a9008e39790c8f129238e951441502a1e8d54758025331c25fcdf"
+      "output_sha256": "56ce85e8456c273b65317bde7e2f6031ecc2d8adc5d6741b11cf1544209d9e20"
     },
     {
       "page": "integrate-with-model-providers",
       "page_url": "tutorials/ai-models/integrate-with-model-providers",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-model-providers.json",
-      "output_sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+      "output_sha256": "cc6d624dcaed2aec8cbedaeb00f9fc3c4c45171af320ab08afcd1a926620c208"
     },
     {
       "page": "inverted-index-type",
       "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json",
-      "output_sha256": "918f4bf81d3bf77db9cd425b65db94fe3558096d5cfa13a6594be9d68afa0c7a"
+      "output_sha256": "87631c82e36f2a98cc8c100cff896de7ce6d902ec3fd2d7fc8404941c4bd37f3"
     },
     {
       "page": "jieba-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json",
-      "output_sha256": "d45097b115c230d04b9f6c5e3350c9505599aa917a8f59997acbbc0e703320aa"
+      "output_sha256": "350a8f036dbb2db3da492ab392dc43fabcef37158d261e51ce9fe89a8894ab04"
     },
     {
       "page": "job-center",
       "page_url": "tutorials/management/projects/job-center",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/job-center.json",
-      "output_sha256": "26f554b618b443c545225b25f5f6052207280621fda573c7d03c871279031764"
+      "output_sha256": "5b8420f9bc3e7363462243eea3741e3c88d28c31c4e88ebdc4f1ff973a0a9907"
     },
     {
       "page": "json-field-overview",
       "page_url": "tutorials/development/schema/json-fields/json-field-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-field-overview.json",
-      "output_sha256": "9e1ebf4cad891e12b42abc8b4c39fbadbf8fd85f62d1925b5b0e9c1f65689cd7"
+      "output_sha256": "e4b6669c760cac2b13caea6b2514bec69009a84b1d33d464db392b455c6940bd"
     },
     {
       "page": "json-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/json-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-filtering-operators.json",
-      "output_sha256": "d8af7e1c83aad668f15f924cc789a7b07a83643330bc50e964150f5613cf1429"
+      "output_sha256": "beb5f8f7f0f7ed6db636d4449072e366fa41ae4f9e0e1bdef0d1c2af29b4154a"
     },
     {
       "page": "json-indexing",
       "page_url": "tutorials/development/schema/json-fields/json-indexing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json",
-      "output_sha256": "3342810e6166f6ad49d66ffa114303a184566b71b428024588e01e66b9f51d8c"
+      "output_sha256": "fff51bbdb692be1417db9368eacb87344874d91251e11bc2ce0b38491f1ad38e"
     },
     {
       "page": "json-shredding",
       "page_url": "tutorials/development/schema/json-fields/json-shredding",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-shredding.json",
-      "output_sha256": "62dea251dcea97b2ba9397211e689479ac5d8b3c48c5d246074e3e05e26ec852"
+      "output_sha256": "a60a2a4699aff4d4b3d1c0f60d8cc68fc8c8bd9c5ea1d2503be11a6b405479ad"
     },
     {
       "page": "k-means-clustering",
       "page_url": "tutorials/development/batch-jobs/k-means-clustering",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/k-means-clustering.json",
-      "output_sha256": "1e5913e09c43ad8b453a35e623fdd9b368ed0763f7fa7da92eb73dd443008273"
+      "output_sha256": "b47eb90ba1495d33b58467500f192087e97ffefc811120771ca502be3b6bfdfe"
     },
     {
       "page": "lake-search-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lake-search-cost.json",
-      "output_sha256": "81934528402a8f7cfbe61791232c40c8b596257610076cd3e640bb4de2c2b648"
+      "output_sha256": "e514c5f0c442e6540c34de496c358c4202558af993c7d7db94bda94ec99ca01d"
     },
     {
       "page": "lake-search-database",
       "page_url": "tutorials/development/database/lake-search-database",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lake-search-database.json",
-      "output_sha256": "81a65680d05ecb3c7286693539494191a35fa32bb6412801837f23f2d8c99967"
+      "output_sha256": "a3e3a268a0d6d72e09830e9b9a21db90081fbacf99a7e9e9922c255e0084cd4b"
     },
     {
       "page": "lake-search-metrics-reference",
       "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lake-search-metrics-reference.json",
-      "output_sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+      "output_sha256": "809ec3abff8e4a28dacb81bf2647cff6028be35a3d5049f50c707ef4b0750252"
     },
     {
       "page": "language-identifier-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/language-identifier-tokenizer.json",
-      "output_sha256": "1adb6edb20a39b04613966b5b804ce50ab318f57010712fdede930c4ee98790f"
+      "output_sha256": "47653011699bb6b494749427077fb18ca189968109ea13cf93573cd29e611a2b"
     },
     {
       "page": "length-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/length-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/length-filter.json",
-      "output_sha256": "559048ef004c9ae31f20fc13fc153efed85eef41ed1494351287f0be8010c0a2"
+      "output_sha256": "2caa4277b27d265872fedd561c2d30d65a1c3217921cb44aa515f840f7c00127"
     },
     {
       "page": "limits",
       "page_url": "tutorials/management/limits/limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/limits.json",
-      "output_sha256": "63554020ad1332e05dc3650b8ce26314097c14e337b1a6559c03bad2a2d24eef"
+      "output_sha256": "03e51f90e303f0f4adcf9c291cbe9ef6d2b1905db3efdfd5cc93b5e68c28b8a5"
     },
     {
       "page": "lindera-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lindera-tokenizer.json",
-      "output_sha256": "d034515e10a73ad265066e22fc6738e4e9460fc736db1045a0fcd860a2774f43"
+      "output_sha256": "ab7eb939251f08cb4653481343164ee853f07d53a9a6baa3699bf33e12792651"
     },
     {
       "page": "linear-decay",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/linear-decay",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/linear-decay.json",
-      "output_sha256": "c0ce558af5a8f29d138f2e6b5417e100915bf021b7ccbd27dc5724b5d8c5b766"
+      "output_sha256": "f4a05ce8e7241937d4b042dc6a246d9c8263a68e824773a1900847ece2c06d6b"
     },
     {
       "page": "load-release-collections",
       "page_url": "tutorials/development/collection/load-release-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/load-release-collections.json",
-      "output_sha256": "98337f06b805584fc40bbcd25ee1689905a22a4702a573ca76dc75698deb3802"
+      "output_sha256": "b754dedca9947ac27ec55ac24f32f7d03d9045b69c8aacf479006a8a89655805"
     },
     {
       "page": "lowercase-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/lowercase-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lowercase-filter.json",
-      "output_sha256": "8d91ffd7b5e9a003a3a381b8e96d046a269c167783ffcb09c1e206a175c17e95"
+      "output_sha256": "405dc1195677ffc8bf3f13d9c6075262650477bf9a96abc0aa4fe6f1b26ef74c"
     },
     {
       "page": "manage-aliases",
       "page_url": "tutorials/development/collection/manage-aliases",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-aliases.json",
-      "output_sha256": "d970455931ef67229f020d44716cddccdd6289d2bb87ae94be1dc7fd67796a9e"
+      "output_sha256": "3f4a9da74279ac57befaa400ca90682fd970cdd3970955607473fedf9f814ce4"
     },
     {
       "page": "manage-api-keys",
       "page_url": "tutorials/management/authentication/manage-api-keys",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-api-keys.json",
-      "output_sha256": "d1249870ef1d6e3dfd762c3113cdc64694950eebbec1977144d94c13c0a58355"
+      "output_sha256": "566f5dafa6abee985d0106f8e8847e9fcdb15006f80fc49c70fef72e22fb3a94"
     },
     {
       "page": "manage-backup-files",
       "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-backup-files.json",
-      "output_sha256": "29321a16c92a5b1b1631bf41a51db65cd8026e7f304bb487100cfee1b64b0ddd"
+      "output_sha256": "25e8e7f4d10a7c954cf37835898ee364b64d997f25874e9fd9984279891550df"
     },
     {
       "page": "manage-batch-jobs",
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-batch-jobs.json",
-      "output_sha256": "aded675b37e713b4b870ae6d5c505baf9c66586a6b1eec8e5fd90fddb8c004d7"
+      "output_sha256": "9cee8ed5909a430acdfbe05fa7ab382ab1028fbc19ee229c7e337878aa989721"
     },
     {
       "page": "manage-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
-      "output_sha256": "40916f480f321545fa312d6903309c5803b49c701e9e78ae923edd98bf01dcbc"
+      "output_sha256": "c51133c12e5857b74cd1608b89657ef232c46e54e2c2239fd4546869c2a82ca5"
     },
     {
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json",
-      "output_sha256": "6ae291860bfc5d654046f269c46803ecc069c28b528e8155e804b9fef877776e"
+      "output_sha256": "b7a9596699292dac909d278c8ed67da53f9a936f2b9888538dd12e2d94380b96"
     },
     {
       "page": "manage-collections-console",
       "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-console.json",
-      "output_sha256": "1d667e62895e1efd9559da1e679e5333ed6f7cd4b4848313e8ca730980ff19b9"
+      "output_sha256": "0d8b410964a3ca83de959d7d60d97de4e1e638132a221a6b728978257e60b198"
     },
     {
       "page": "manage-collections-sdks",
       "page_url": "tutorials/development/collection/manage-collections-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-sdks.json",
-      "output_sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0"
+      "output_sha256": "c7cf127beb6a6f226708d4629321eb0175f443e90717f4dd7550c1830325d52c"
     },
     {
       "page": "manage-external-collections-console",
       "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-external-collections-console.json",
-      "output_sha256": "9328b9c639519499d57d14e2bb7f4a118c068c713272d03f7c929425c57a3793"
+      "output_sha256": "5a4ff0aecce284efd7856cae7885c4debfef800c3fc4b8dd44544351687560ce"
     },
     {
       "page": "manage-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-global-cluster.json",
-      "output_sha256": "9d50048bb27151387b160dffca781d27c39bbc527150454dac7d93ec3d51ac50"
+      "output_sha256": "522dca7bb26e6e022ffb291e142f411b0c13ee98b3c680bb2cbae4b21abd37ea"
     },
     {
       "page": "manage-invoice",
       "page_url": "tutorials/management/billing-management/manage-invoice",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
-      "output_sha256": "1c8e59d9ce1d65f4c4410d403ef3e1c21bbc9653e68da488e36171d394390c28"
+      "output_sha256": "0011ef2576040a02d6d1e48d1e2695ba9e2fbfab28b9a8ac50495e0a10538b30"
     },
     {
       "page": "manage-lake-search-clusters",
       "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-lake-search-clusters.json",
-      "output_sha256": "69481c02a030f697ff985313c5ef9c5f8f5393bc20944a8ff9699ecd13c5df32"
+      "output_sha256": "c87240e75263f1cb7a0d8a1248d5d54d96ddd136d2c312cd9f04db1183c6b5ae"
     },
     {
       "page": "manage-notification-channels",
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-notification-channels.json",
-      "output_sha256": "c7b198b1fede8d0fe6dbf87d7ed2f8b4df28b57f168cb62bed5501048fd190ac"
+      "output_sha256": "11bb1a942c99d2e190edd0362840b433ac9f81857b6476f418f15b7eff080be0"
     },
     {
       "page": "manage-orders",
       "page_url": "tutorials/management/billing-management/manage-orders",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-orders.json",
-      "output_sha256": "33ebd3d81ab810f5043afbc42a352093707965790258843132a53bc68ace31ca"
+      "output_sha256": "6665d3c452fecee9ab3b5ec05c19f8bf9e43ffbcbfa86cc115bfa319c30ac4ca"
     },
     {
       "page": "manage-organization-alerts",
       "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-organization-alerts.json",
-      "output_sha256": "e036d45552b06d8d71ac3a75c16b55b88e9b7aabcd480a76f0f33e9a99277607"
+      "output_sha256": "b51bd7a101b835aa042d06f73a51bde29119f819d90d2a9759017010e8219dc3"
     },
     {
       "page": "manage-partitions",
       "page_url": "tutorials/development/collection/manage-partitions",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-partitions.json",
-      "output_sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
+      "output_sha256": "fdc788c41ab9538721aebf366b2c5b08091fbd4dda1e92dd6070fb812c976a19"
     },
     {
       "page": "manage-platform-roles",
       "page_url": "tutorials/management/access-control/manage-platform-roles",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-roles.json",
-      "output_sha256": "03ae95d8549e303bd822367aeee54117d13c8d8601b92041cd65377afc29d979"
+      "output_sha256": "94b49282cb7ac7bcff7250501ebd30b6265f9d65a3aa1c9636f3bcff60e50c28"
     },
     {
       "page": "manage-platform-users",
       "page_url": "tutorials/management/identity-management/manage-platform-users",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-users.json",
-      "output_sha256": "63f96ac7b793c3a7fca44439f23eb14d0068fa3f9444e53bf714678384ffd4c3"
+      "output_sha256": "8b51ad26fbfee07528e987e0541ed574938cec18f1bfa81c00d725026e6fbc33"
     },
     {
       "page": "manage-project-alerts",
       "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-project-alerts.json",
-      "output_sha256": "e34d3eaeff5f61537cd60a5f9d0fe3bc4bbae837ba3aa9759ca5f5991e1df53f"
+      "output_sha256": "9079c996dbdc2e4c7d4d79d6076ce068e1cb98bde4fd5da540ab684332f3d437"
     },
     {
       "page": "manage-projects",
       "page_url": "tutorials/management/projects/manage-projects",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-projects.json",
-      "output_sha256": "1fc9adeabf3b1fb6fe72101bed22263027829600e5d5577149ea784cc38eca64"
+      "output_sha256": "58bbd533a418fc89a0253889f9cda9e47066b1bebbe61d01521ac9ebec63b5a4"
     },
     {
       "page": "manage-service-accounts",
       "page_url": "tutorials/management/identity-management/manage-service-accounts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-service-accounts.json",
-      "output_sha256": "dc63b9a07dc6252bf9181187f23e75844965a35b947724b02a9357fb00f59def"
+      "output_sha256": "afc355fb47289ff3597a1fc806555415294baa12d2cf378ddf4578bcc12fd8f0"
     },
     {
       "page": "manage-snapshots",
       "page_url": "tutorials/development/snapshots/manage-snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots.json",
-      "output_sha256": "b6e072e3651a3da7704f334eabb87a0ff6b75891ee873289117f2039f0bd4a76"
+      "output_sha256": "5089304655592ea03392993a2eaffc763fe5f2b0281afb8dc5bf1452fde3ae95"
     },
     {
       "page": "manage-snapshots-console",
       "page_url": "tutorials/development/snapshots/manage-snapshots-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
-      "output_sha256": "34abb1af0124c55a2a3fc117bb0bf04802bba20f4ad2dd3bb62445a5d376595d"
+      "output_sha256": "2247675ab2a614cef84ccc1adf93c7dee0c10b76e42c9bd9a83e2087e1224261"
     },
     {
       "page": "managed-volume",
       "page_url": "tutorials/development/volume/managed-volume",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/managed-volume.json",
-      "output_sha256": "b3de714743183f09cd1fabb42f9dd109a406417708d3809a57158d58db9e929f"
+      "output_sha256": "fcdfbf27abef2f4e27d31cff642b9115460184469b3922004bbf4c42a329fbd5"
     },
     {
       "page": "manual-scaling",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manual-scaling.json",
-      "output_sha256": "69ed72b97170da90e5eb18a0af66faf7b11bd2445231482e0797df5f84c6fcbd"
+      "output_sha256": "53fd62e536dbef2de338c51cd83c22607f77815bc111ebf4bce167f567701c22"
     },
     {
       "page": "membership-match",
       "page_url": "tutorials/development/search-and-query/filtering/membership-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json",
-      "output_sha256": "35d80cd36933340ec3ae7a41129a358971f80a0a0fe181600ec08f5173f119a0"
+      "output_sha256": "080ff2f6eb8a9c4270ddeaa9d39f6fb87f92562ece33b58a9ffecd28a99ccb79"
     },
     {
       "page": "metrics-alerts-reference",
       "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/metrics-alerts-reference.json",
-      "output_sha256": "4b02e80ed18576e6685cb10db46965f58531ade429fb6af098ee0d87b92bcd6f"
+      "output_sha256": "85bafce36a47fd653342ea1a7d371407a500cd7a1aa74878bd9ba08590efa7fd"
     },
     {
       "page": "migrate-between-clusters",
       "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-between-clusters.json",
-      "output_sha256": "0640ce0298a4f06c272ca31178a88ad56bcc3de3c07ba70e438647a7351b9f5b"
+      "output_sha256": "3d3056a20179523dfa888b05c64f186e0c77af945f637872617607ba77dc73b1"
     },
     {
       "page": "migrate-from-elasticsearch",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-elasticsearch.json",
-      "output_sha256": "164a5251d8c5016e3f4e293755d81073e29d7b08c0265ca5e3b5ff945be09680"
+      "output_sha256": "37b791deca9f85405f2478821c990cdae5e6bc40d9f9335e55b78bb0b08a9a37"
     },
     {
       "page": "migrate-from-milvus",
       "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-milvus.json",
-      "output_sha256": "3ece2973d0b3b121624d4adf4dfd98723730ea04e34328f922862a49a21ab38f"
+      "output_sha256": "532c3dc4e6a45bc73767f9a6b6d9f938e7d40002ce6052598869c8cd9bee8823"
     },
     {
       "page": "migrate-from-opensearch",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-opensearch.json",
-      "output_sha256": "cd94be63cbbad710345cad992211bc8a1efad7f686b96077924607c2d7eb2707"
+      "output_sha256": "805775d49db58b2b04ed25e18c686c4a74bf6d4c265f58cb30d911795dbc2eba"
     },
     {
       "page": "migrate-from-pgvector",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-pgvector.json",
-      "output_sha256": "7f8140a5dd78ad480bce1a31e4c576ea117009f2d83747233c77f9f529339637"
+      "output_sha256": "5c623c31d802a7fda8574bfc6d7193d30be9f93f755a3e7adb72aa16e78c9598"
     },
     {
       "page": "migrate-from-qdrant",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-qdrant.json",
-      "output_sha256": "5b947df8accd0ae2cc82592c171588a09be0dc7a5a6fcc1b714c1850d078c9a1"
+      "output_sha256": "82c5fdcde7b41ad3ea78da7fbc0fcf33a7c11fe3fda4f50ac50085ea7462a753"
     },
     {
       "page": "migrate-from-tencent-cloud",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-tencent-cloud.json",
-      "output_sha256": "2d7508fc7ae146d0e4550cad2fc7639b199f847a34621b7ac4b065f6d3ab40fc"
+      "output_sha256": "7926fabd05f81d2cda8e958920408b121d91c8add459ce37887560b87efe09f8"
     },
     {
       "page": "migrate-to-a-new-embedding-model",
@@ -1197,85 +1197,85 @@
       "page": "minhash-function",
       "page_url": "tutorials/development/function/minhash-function",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/minhash-function.json",
-      "output_sha256": "509a688c1d066c80e93e095e0341b00f0e08882af2f351185222a314197f45f4"
+      "output_sha256": "81a00a51fbdf0e8734be2f9e204b0393281da0466268cd2093d3dd69f54b2984"
     },
     {
       "page": "minhash-lsh",
       "page_url": "tutorials/development/index/vector-index/minhash-lsh",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/minhash-lsh.json",
-      "output_sha256": "74b6e726f04a0411429cdc0f07522d7573b3538a9466368e0304ad9d86c4d586"
+      "output_sha256": "8c439de0613f9bdf0dadb702a1ade60c9dd956b6014124a38591df6929edc26b"
     },
     {
       "page": "modify-collections",
       "page_url": "tutorials/development/collection/modify-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json",
-      "output_sha256": "c76713dad84c2f5f7a2b606f86258ce5a196ec7ed096f51f96942c46f200281b"
+      "output_sha256": "6108f86c4778e31b9068be6b2940ba82082882fd3d3e4b7e78a5418a5beac7cc"
     },
     {
       "page": "monitor-billing-alerts",
       "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
-      "output_sha256": "f8a1ccc3dec8ffa9ae634f832e5ced10f272247a3222a6a829bcfed637159a4e"
+      "output_sha256": "539ca76188b1e9cf03da1049f1b0d79c1d83f2186ff597444869a36c32335989"
     },
     {
       "page": "monitor-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-global-cluster.json",
-      "output_sha256": "162d531727bd16791bdb5510d10f2119b144162cb5108c52e5d52c6a455e59b4"
+      "output_sha256": "0985378d5ba2bf28d60108896b312eb74ce49c25d886e078ec9e2e66a1c9a605"
     },
     {
       "page": "monitor-lake-search-clusters",
       "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-lake-search-clusters.json",
-      "output_sha256": "bdf0a5b8594508174346db8231676f08aed978a60c363c645367369a3fde9b32"
+      "output_sha256": "1921056fe4b86e949cf6c86b6a6fae3028fee64285074d41e407b65bd18b6759"
     },
     {
       "page": "multi-factor-auth",
       "page_url": "tutorials/management/authentication/multi-factor-auth",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-factor-auth.json",
-      "output_sha256": "ead33ab15519c20ab8f478ea3114b9b412de2e273610b980cff9ce136ba2229e"
+      "output_sha256": "1d1847aff4112f8dffbb902da696a81b55eb470fa173155a622c8fd5400abd3a"
     },
     {
       "page": "multi-language-analyzers",
       "page_url": "tutorials/development/analyzer/multi-language-analyzers",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-language-analyzers.json",
-      "output_sha256": "a376d6f060c25eaca69fe1cc9df0b081c8895a05bef540ff3df740cee1a98ea8"
+      "output_sha256": "f1559040452aaaf577508c282cc36a0c78632cb3aa96068a8892ca52ee92fc42"
     },
     {
       "page": "multi-stage-reranking",
       "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
-      "output_sha256": "e33edd58016a1477456003c3327c4193ef27f29f2cae89132f439de6802d0aad"
+      "output_sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
     },
     {
       "page": "multi-tenancy",
       "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json",
-      "output_sha256": "64f44bd266d66b5038b5a527ad452c16c9360f3c139fb582b6c6ce773c9ef523"
+      "output_sha256": "7cdcc12e5d85f3787f962ca975490c8228d48b7013dc52dab3be738c8c295951"
     },
     {
       "page": "ngram-index-type",
       "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json",
-      "output_sha256": "393e73f4294a76032de32076608c2b31ab04ad93111519a9ba5a9dd6c5802722"
+      "output_sha256": "1866defae7f71cba0c3b1416370bb655a413ffef5fa2f37ddf8fee588838b2d3"
     },
     {
       "page": "notice-on-config-changes",
       "page_url": "tutorials/management/billing-management/notice-on-config-changes",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/notice-on-config-changes.json",
-      "output_sha256": "475e747b2cbe44b6f9426b9693e94ec2c0271f6a37bb8a491abe413363d67308"
+      "output_sha256": "07216da1b987ef5142a8f7179f07a03ee9852c5be4e40bdfbca485fb87ff0618"
     },
     {
       "page": "nullable-fields",
       "page_url": "tutorials/development/schema/nullable-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/nullable-fields.json",
-      "output_sha256": "c57b147d4ff696de078d53749048882976b7fee44d4c2828e9b203f844bc07b9"
+      "output_sha256": "bc4a0e49554e8714b05e3d71661121adec9c861833fed27825d9198590cbb95e"
     },
     {
       "page": "offline-migration",
       "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/offline-migration.json",
-      "output_sha256": "df8032e2b3513471bde543de6292f92c3879949f13a6c58810a36a98d186a194"
+      "output_sha256": "e765ba766ea5fec989e7df4d4bb3b1dae52adbdc5f67baec4fd250d1ae907282"
     },
     {
       "page": "organization-settings",
@@ -1287,721 +1287,721 @@
       "page": "pattern-match",
       "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json",
-      "output_sha256": "871b84ea0d3ac97f93d61b13a9f838f095ee30c4674708800593dfdf23f787aa"
+      "output_sha256": "89284b9d47e8f7eaefaacb668af4bf460280f218b9fdd9ccaa2730957444bf6a"
     },
     {
       "page": "payment-billing",
       "page_url": "tutorials/management/billing-management/payment-billing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
-      "output_sha256": "e51f82a10c28a56892c3ba69e274b873a47ef2e6a43085e1c58686f112c99cca"
+      "output_sha256": "afeb364590dc4c021f1e22652444f9f8c8c223ec223bed5fcc42af15726ddd22"
     },
     {
       "page": "phrase-match",
       "page_url": "tutorials/development/search-and-query/phrase-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json",
-      "output_sha256": "0b0634dd562cd78170f4927bb0bf3c5d3e66dac5edd054ae59e1243735a8efda"
+      "output_sha256": "145af26f372b7b7261320a34ad14b4549f1aa7d0bf4000e10dd9ea5f8304bf6f"
     },
     {
       "page": "pinyin-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pinyin-filter.json",
-      "output_sha256": "0735c755bfac59f5982c6c63ad7115f8d3b9a4cdcbb05f619d18ad4719e228e7"
+      "output_sha256": "a66316984d894bf4847bb2403c5db81b7bf626ab56412c3c5c71802226540857"
     },
     {
       "page": "plan-cluster-scaling",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/plan-cluster-scaling.json",
-      "output_sha256": "3983600a37aff4cdba1f0c2e5860ee9960bc700ec47ff605cfa520af1bc559a9"
+      "output_sha256": "7809cffe181ee95d25b502c54309a13cc25a0defa8ff64ea2b8e67d2a763abc4"
     },
     {
       "page": "platform-privileges",
       "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/platform-privileges.json",
-      "output_sha256": "d2b6cc835a83da5c0dffde99b4396e197f8032d6be343b48b3cc814db041be00"
+      "output_sha256": "5918ca1e5a3384d17cfee43dea7c5ad692df4ea0f2369c678bd806fb083f1e6d"
     },
     {
       "page": "prepare-data-import",
       "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/prepare-data-import.json",
-      "output_sha256": "815c94dad4ac43f6b55a67de7842ac3c71796aa670e7b0fbabef81cb1881f54e"
+      "output_sha256": "d2387a64d66204c7d96bd9c6eee4403c9060e0b7bfa8ea2f90976ea401dd06bf"
     },
     {
       "page": "primary-field-auto-id",
       "page_url": "tutorials/development/schema/primary-field-auto-id",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-field-auto-id.json",
-      "output_sha256": "ffbda25c4d1e8b5936cb33e025c124a376cbebc2ed77db8f12fe4e74aeafe6e3"
+      "output_sha256": "dbff944808e26451801f85988d6c9bcf6faf1a2d6008c13d79c442cd5bebc3d2"
     },
     {
       "page": "primary-key-dedup",
       "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-key-dedup.json",
-      "output_sha256": "264fc512394a262c3e5d867d893e75a1353556b46d70b8e037bc3d113861eec8"
+      "output_sha256": "e049660156586b24fdbfa71b2bfc559115504f4d88f07caba381db08b5376e4d"
     },
     {
       "page": "primary-key-search",
       "page_url": "tutorials/development/search-and-query/primary-key-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-key-search.json",
-      "output_sha256": "eb449cc2c4ce365826696a716eee41169c43cd6c879fc9fe025c233cc139af33"
+      "output_sha256": "af83cff3ab5f8442e6cfa4b863796466d17f6faaabf7fce481e97e3615eff8fc"
     },
     {
       "page": "prometheus-monitoring",
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/prometheus-monitoring.json",
-      "output_sha256": "06b78524af7fe988661e31b7a070110c2c99f603b99337675456ade123cce04e"
+      "output_sha256": "860b4e6ad8046777d1e1fc71fe77ec2c5a7c08e97457ef745001b1714b967afd"
     },
     {
       "page": "quick-start",
       "page_url": "tutorials/get-started/quickstarts/quick-start",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/quick-start.json",
-      "output_sha256": "14bac25113c6b95b70f80e3da49b31a48ab5da844015fa93bc56deb07b04b35b"
+      "output_sha256": "e48b0f71739c3c4c6939c55e8e0428e35769d0a6c2a9e49c594840e669ff5e23"
     },
     {
       "page": "quick-start-to-external-data-lake-search",
       "page_url": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/quick-start-to-external-data-lake-search.json",
-      "output_sha256": "544abc9723d8dace2e636c4fb7b30a5038f1bd465f39aa943ce65d9603325183"
+      "output_sha256": "6436e46daf76a0bf95b75f50dd0e23cd7b7b0ef9b2b9fafe8add8f4b85ff3c1e"
     },
     {
       "page": "quick-start-to-lake-search",
       "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/quick-start-to-lake-search.json",
-      "output_sha256": "16c52fdd1df2ec9543300668e9da02bb135831b2acd3a7a8f9e26615828341ac"
+      "output_sha256": "a5ce540943bf9d913cfc2f92762c627c104ec05ab7993c884ed241c1561515d1"
     },
     {
       "page": "ramdom-sampling",
       "page_url": "tutorials/development/search-and-query/filtering/ramdom-sampling",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ramdom-sampling.json",
-      "output_sha256": "206d76fd7893947f2af65be0247f9960c90eba7177cb3d94463b4754ae7ee7ac"
+      "output_sha256": "fca1b8d213c9073062257e5ab754b65048984bac7db75e5be5d70c6d166aab74"
     },
     {
       "page": "range-search",
       "page_url": "tutorials/development/search-and-query/range-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search.json",
-      "output_sha256": "b1b783165537a6abfe812a780b19930c7bf63fcb114d04ba1511e818c473386e"
+      "output_sha256": "683d0271e73cbedeb31654deaffbd750ee66665c49739735bc25cc0ee93cde1f"
     },
     {
       "page": "range-search-with-struct-arrays",
       "page_url": "tutorials/development/search-and-query/struct-array-search/range-search-with-struct-arrays",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search-with-struct-arrays.json",
-      "output_sha256": "5c2c949dca22eb0d1454af242dd7b4b84befaca25a60b0479d09de16d6fb7efe"
+      "output_sha256": "d9656609f4bbe4c6c4c86707086452391f390778f3dbe88b8ebaa42041719b76"
     },
     {
       "page": "regex-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/regex-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/regex-filter.json",
-      "output_sha256": "441a2eeb641fb1e8978807056959b842174667a5b8fd141bf280e3ea7ffe9dac"
+      "output_sha256": "e12c2923d41d0cddbdfbd9d0ec74d40ad3c2e72169ef82229eece1423c51abcd"
     },
     {
       "page": "register-with-zilliz-cloud",
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/register-with-zilliz-cloud.json",
-      "output_sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+      "output_sha256": "e9e99e738aaa93a4185b0ab4d0ccfeffba2297db3ec29fa5c6b6fe3680cf16fd"
     },
     {
       "page": "release-notes-200",
       "page_url": "tutorials/get-started/release-notes/release-notes-200",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-200.json",
-      "output_sha256": "14ddf8610b80fe52f7bfa1a2ada1eb85beaf0965a0ef70f21dbd2cc317393458"
+      "output_sha256": "184255eb97d77026d35c6750257bc359278dca31b13f2cfedde4aeb7b5b4a6b4"
     },
     {
       "page": "release-notes-210",
       "page_url": "tutorials/get-started/release-notes/release-notes-210",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-210.json",
-      "output_sha256": "c520fa57dd220ecc2a781c282bf6c0a2f5ffd7613f64ddebe91d018eff068ce0"
+      "output_sha256": "bfba518c405ffaf69a6bfae93f222dcb33d720e4bdb05875c7c2ed9ac429ef35"
     },
     {
       "page": "release-notes-2100",
       "page_url": "tutorials/get-started/release-notes/release-notes-2100",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
-      "output_sha256": "8f7be98518dbb7e263f9ddedabb2db24124fded4a6869c16816dd05bbe6f59ab"
+      "output_sha256": "ffa923856565ba3d4fb80f8f93f81bcbf372636bc5ef5471be5f40da358b03d1"
     },
     {
       "page": "release-notes-2110",
       "page_url": "tutorials/get-started/release-notes/release-notes-2110",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2110.json",
-      "output_sha256": "4a36f8f25ca4a58859337bd026c059bb8cf071a7d51dd8894d9d2bbca609d588"
+      "output_sha256": "5943fd5156dfc00fe1abf7f5500dd1f40610f0bc7c21f9e03bd01b8bb3ef1a4a"
     },
     {
       "page": "release-notes-2120",
       "page_url": "tutorials/get-started/release-notes/release-notes-2120",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2120.json",
-      "output_sha256": "144821369797dfa10f4c5a2f00644ef528b29ec55804748e68b72254370f5177"
+      "output_sha256": "234cd5efba68e3f49d91fca9faf18a239204f72733a12b049f60f538fe616620"
     },
     {
       "page": "release-notes-2130",
       "page_url": "tutorials/get-started/release-notes/release-notes-2130",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2130.json",
-      "output_sha256": "dac7d8435edc75d6003e5ea0bdd40f4ed576b4b5ed3c9d9689a1b9457cf620c6"
+      "output_sha256": "cb97c91861d9daab82996a5e1c900b38d5164867edb0165d2949b49d943f3e53"
     },
     {
       "page": "release-notes-2140",
       "page_url": "tutorials/get-started/release-notes/release-notes-2140",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2140.json",
-      "output_sha256": "b15fba0471d3337eec8793308120d8ceb2f5085f44a2e2386f36b555cc432f9e"
+      "output_sha256": "0bedde58642c028fb2c6ece598c91cf49699cb533bf2e1bfdb9aaa057e73dff2"
     },
     {
       "page": "release-notes-2150",
       "page_url": "tutorials/get-started/release-notes/release-notes-2150",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2150.json",
-      "output_sha256": "fe5b2e9ace3b401db919135b889c44ac7b2b9e3cfec1dd0c7d05247da00e09bb"
+      "output_sha256": "f382e658ada50aed90af566266e3c9fc764d7383124f4e7157e089d850392ee3"
     },
     {
       "page": "release-notes-2170",
       "page_url": "tutorials/get-started/release-notes/release-notes-2170",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2170.json",
-      "output_sha256": "7a2e91716ebbd4d9cf7cb752f5c89f0bb48b721fefd2882445b88f8ee4bfc3b5"
+      "output_sha256": "135515061df2b014413e174380b647e66646a1e8cc88b3c067d7e1e2124c327b"
     },
     {
       "page": "release-notes-2180",
       "page_url": "tutorials/get-started/release-notes/release-notes-2180",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2180.json",
-      "output_sha256": "583f7b864a89aa59b9702a3a58fe3239ff48bd4310cd5337a121b3efbd4e973b"
+      "output_sha256": "d2f047042eae2f30e7110db792e0c4dd7093ba7ab078ed2355ee03b0c5375d55"
     },
     {
       "page": "release-notes-220",
       "page_url": "tutorials/get-started/release-notes/release-notes-220",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-220.json",
-      "output_sha256": "882e18ac16e2da15664913a509a8b0078d2c9917330233a168f490003d5e69e1"
+      "output_sha256": "4f35501711e3339ac4cdd8a6c8b6c3990f7d4049777fc323d2fee2fccdc0e0ef"
     },
     {
       "page": "release-notes-221",
       "page_url": "tutorials/get-started/release-notes/release-notes-221",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-221.json",
-      "output_sha256": "9858f7749f97d015ba4da32f25a6cb93d7fce7d2f2de30339de33e8eb8e41ffb"
+      "output_sha256": "50a212c1e39fe6c070e7c9786d434c2c957e5f297ab22fb087d73c5b93092c9f"
     },
     {
       "page": "release-notes-230",
       "page_url": "tutorials/get-started/release-notes/release-notes-230",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-230.json",
-      "output_sha256": "93475277234a22962c9c5521019573827d37df0276483f8f02f3c75470349586"
+      "output_sha256": "71687f2a6ac0026be47d36aa0ad635d9954cd03cd616b96120cfe764a63de7f0"
     },
     {
       "page": "release-notes-240",
       "page_url": "tutorials/get-started/release-notes/release-notes-240",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-240.json",
-      "output_sha256": "d4b0eb16987037e9cfc33e1ec628bfd50dc694ecc89429a58aeb993428ed7b91"
+      "output_sha256": "dc68fe55b74b4d7d70a83ebb6857a476b491cfc264f436bad98fb9026716d9a7"
     },
     {
       "page": "release-notes-2508",
       "page_url": "tutorials/get-started/release-notes/release-notes-2508",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2508.json",
-      "output_sha256": "401481bc432d9a2e43fa3aceab193ba0c5acc7e989598cd7ab46a55e3f4f51fe"
+      "output_sha256": "a78463e12bcff610d5b915ea47bba9c810fdb17b48e15e5ce558d335ba75192d"
     },
     {
       "page": "release-notes-2510",
       "page_url": "tutorials/get-started/release-notes/release-notes-2510",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2510.json",
-      "output_sha256": "f94a84dae7df0b24fdb72c4437f2c01666e7f41af82c78cdccea800573b37012"
+      "output_sha256": "acd3d6df0ece0c95bace9e55fbddbd3dc1f59dd5e63f8980863ac70353145da3"
     },
     {
       "page": "release-notes-2511",
       "page_url": "tutorials/get-started/release-notes/release-notes-2511",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2511.json",
-      "output_sha256": "0360042afddfb31f4c7accf7713955b7857ec8961585feab78002f752f93f7c1"
+      "output_sha256": "49016b79970a69f60a3bd8b33d684a22c8756ccf41f1a1048da9ddc8ab6416bb"
     },
     {
       "page": "release-notes-2512",
       "page_url": "tutorials/get-started/release-notes/release-notes-2512",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2512.json",
-      "output_sha256": "2e4f16eee0bb8e2a43957fc0d7fc08bf72e76b43ab72d5ff8959c3a87dca6872"
+      "output_sha256": "55a913213ddc1a8e4c5a4925e6ab16289a47b979c8e1c754d29f4731c64c25e0"
     },
     {
       "page": "release-notes-260",
       "page_url": "tutorials/get-started/release-notes/release-notes-260",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-260.json",
-      "output_sha256": "619c55947f74d9cd51b88784973cba7e01727f41ba31def7c689222653f6a03b"
+      "output_sha256": "4f6f1a8bd4cbc38fabc82ea36b407f895d4445dc384faef99498f3bd2455430a"
     },
     {
       "page": "release-notes-2601",
       "page_url": "tutorials/get-started/release-notes/release-notes-2601",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2601.json",
-      "output_sha256": "6ef6e0cd459d83533e087f0adac6e4b10e5fcfd1fd77d075bc0fbe47caee6177"
+      "output_sha256": "5a61c116c20bb82e4968354458b15894b4ef3b32b28319d0af773c6b12c1f31b"
     },
     {
       "page": "release-notes-2602",
       "page_url": "tutorials/get-started/release-notes/release-notes-2602",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
-      "output_sha256": "9fae9e0ee43edf6823e1464b2f181dc1e5fbf6125944bb864def60b0e65e34e2"
+      "output_sha256": "c5612c4b190c32cc88f26bd090950d148ceb752883b057fa372c7cec32e6f0e2"
     },
     {
       "page": "release-notes-2604",
       "page_url": "tutorials/get-started/release-notes/release-notes-2604",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2604.json",
-      "output_sha256": "816d75950183b288f83e4474d0a8927d843f71ed812b6d3af0f7c635cffae906"
+      "output_sha256": "72e12996818845af53803c22d5accf4978711a4253811e76745f295c6709359c"
     },
     {
       "page": "release-notes-2605",
       "page_url": "tutorials/get-started/release-notes/release-notes-2605",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2605.json",
-      "output_sha256": "32c0a3e86994ff9ae56e09eae5fd673fd962d3ffd826e421b52a860e9caaeaaa"
+      "output_sha256": "9fc144f96425e2682c0960b0a457d1962881b85b45f47df84d98c9b6d17d117d"
     },
     {
       "page": "release-notes-2606",
       "page_url": "tutorials/get-started/release-notes/release-notes-2606",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2606.json",
-      "output_sha256": "1d4e0003fc548e50016e19a99cc563ae6dc2f87e15960a0500d767a4232d9eec"
+      "output_sha256": "bed7bd7ee0c3e781c25c7fb4bac87ce10fc2163e9ac3223740b4b7329d8e2864"
     },
     {
       "page": "release-notes-2607",
       "page_url": "tutorials/get-started/release-notes/release-notes-2607",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2607.json",
-      "output_sha256": "b5ee438cc13e3dceda24300b3239b5072a9b123b719cf5880cdf0df35b80fb1b"
+      "output_sha256": "6d1f6a2427182de301187e5c2cf944ca7784380e5074a75db229cabc638d4ae0"
     },
     {
       "page": "release-notes-2609",
       "page_url": "tutorials/get-started/release-notes/release-notes-2609",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2609.json",
-      "output_sha256": "88243a5d9e7730420f8cdeb16f2e659b5c64001425f2bbd14dd252737cd99c9e"
+      "output_sha256": "b90dbfb3047a35f79482c22dcee4b4ba37f453dcf48c22cfd79b262dfd30171c"
     },
     {
       "page": "release-notes-2610",
       "page_url": "tutorials/get-started/release-notes/release-notes-2610",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
-      "output_sha256": "0b19431b4779b91da5e1d0bd0940e1799f834756f427c705240c05c16519cc3d"
+      "output_sha256": "70e38ed4a6d35309f0171179352a57e78c8dcc16cd4ee975845c9b1c4dc59375"
     },
     {
       "page": "release-notes-2611",
       "page_url": "tutorials/get-started/release-notes/release-notes-2611",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2611.json",
-      "output_sha256": "d487230f66a40f057780f5a9086c29436ec9fd543ed731e9357d7bb9bafeb5a7"
+      "output_sha256": "9658b9980035c29d25328bbc11fff3374667e941447d5b3eed5c7ac5ff43d609"
     },
     {
       "page": "release-notes-2612",
       "page_url": "tutorials/get-started/release-notes/release-notes-2612",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
-      "output_sha256": "a6909ce8718470ed6af58bab6c39d91ad812d1c9b5bb64b712d0bb829b58c01d"
+      "output_sha256": "4fd65f3a518f8633c4ae04b74e192760c66942500ea75cb56a61f4c619e90a12"
     },
     {
       "page": "release-notes-270",
       "page_url": "tutorials/get-started/release-notes/release-notes-270",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-270.json",
-      "output_sha256": "1dcddfb8c07b30326132f92a2dbd53851e1c675ea618655705e280384fd922f8"
+      "output_sha256": "bc82316b126db4842ed7a5da6d300cb8e0b9dc7c8d116a33dde43ceffff2fb60"
     },
     {
       "page": "release-notes-280",
       "page_url": "tutorials/get-started/release-notes/release-notes-280",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-280.json",
-      "output_sha256": "830b046c730cdba95bceef07cc71b58d796f8d7580774533f4367d3131227fc1"
+      "output_sha256": "cee7478fa240c76936f0379893ced4c3165ecaf455f078bbc11bc05dae5bffa6"
     },
     {
       "page": "release-notes-290",
       "page_url": "tutorials/get-started/release-notes/release-notes-290",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-290.json",
-      "output_sha256": "f89235e9b8d88217ca3a4557f766d5d0e5bf4670b783222c7107565b0e9ede56"
+      "output_sha256": "96a22f2ab93c692aac145f0b0374a476ca8e2f1ef00c65156f36f1795f62e0fa"
     },
     {
       "page": "release-notes-291",
       "page_url": "tutorials/get-started/release-notes/release-notes-291",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-291.json",
-      "output_sha256": "7743d45f6bff26c11078be13cfac5a15d6ed2a60b65663ab4e0afbedfdf61491"
+      "output_sha256": "18b38c3a51f3e37d371f3bf724d9bef387041628e48d5b5a541f232aac6c3438"
     },
     {
       "page": "remove-punct-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/remove-punct-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/remove-punct-filter.json",
-      "output_sha256": "fa7e9e61abdca5e4bb580a2155f42beaad186e6e01175e75f6e11a66cb372aad"
+      "output_sha256": "fbc3e706917dd9030cf6ca7639eb9451c5f66f8f9752106bd49bffc98c01d7f8"
     },
     {
       "page": "renew-annual-subscription",
       "page_url": "tutorials/management/billing-management/renew-annual-subscription",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/renew-annual-subscription.json",
-      "output_sha256": "060d302c55698783e14e7f25f2e77b9505d553f174546a0997fbe32858363755"
+      "output_sha256": "61a743f372738a2aa4a4d292798be23546ef74df6b7e3b3a692058545bced455"
     },
     {
       "page": "reranking-rrf",
       "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/reranking-rrf.json",
-      "output_sha256": "f0a652db24e6527ffa2afc16a97a8a48c5a516390a37ad6a77c50940510468a3"
+      "output_sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
     },
     {
       "page": "reranking-weighted-reranker",
       "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/reranking-weighted-reranker.json",
-      "output_sha256": "a194a456e663f1e7cc09efbd0698a3962124733af9018cca20d884d501285a56"
+      "output_sha256": "56dcf143557d42c77d8a567cb2ddfadf0759129dd58022eacf1d5a2da2e2540e"
     },
     {
       "page": "restore-from-backup-files",
       "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
-      "output_sha256": "8d4e2d3dc75cab98568bb9aad3deae8948885b59d77a545aeb9253d3fe8a9311"
+      "output_sha256": "9b67c343cb5c9a9ee92e5f00867c800b0b4507820cbd0b1be6cab368d80e6b7f"
     },
     {
       "page": "rtree-index-type",
       "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json",
-      "output_sha256": "8f3eed706df44c8442d1133a60d718707886530667c3ead36b6ea7fb0a23d2a1"
+      "output_sha256": "ba271aaef778d9c61e661a15dd43033723fdd0c0e49e3146db8249e9b9400c76"
     },
     {
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "56a68a5e3f183762a7baf58a2eeaa56157bd97c351d9a36330c7dd97bb4d543d"
+      "output_sha256": "f685d17b341807da1525e6e795591c32674d9e8b2db720389668bd9192de0301"
     },
     {
       "page": "scale-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scale-global-cluster.json",
-      "output_sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+      "output_sha256": "838116c976c3e9a27664777847a761f1cf72706cf2b4a46d207432b8700aa9ba"
     },
     {
       "page": "schedule-automatic-backups",
       "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
-      "output_sha256": "d9bb19a5c2e971292fd60cdfd9ba8f5b93e25a82396709546931964fa1847e93"
+      "output_sha256": "e150af0058ebf993a99f12b0d86f29e6c7f14574ce7883136cfe96f2bd7f5deb"
     },
     {
       "page": "scheduled-scaling",
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scheduled-scaling.json",
-      "output_sha256": "8705ffc132760b800139afc7c33ce7258b668b431ae79b31b76133107622c48e"
+      "output_sha256": "460d5ac028a750f6cc710cac0344deb91d9f855207a6696594a7b3ef9c550516"
     },
     {
       "page": "schema-design-hands-on",
       "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-design-hands-on.json",
-      "output_sha256": "457c1a6c467335dc6fbd6a702aee1767cdc1b1e506e680e6886b5f4aa477aca1"
+      "output_sha256": "b9345f91540ab9f9bd838e13a4913f07e5744246eaab2c0a4477d10bcf24acca"
     },
     {
       "page": "schema-design-with-structs",
       "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-design-with-structs.json",
-      "output_sha256": "3c195ef8a5580d23ab3ee93e49488e881f06f5b061dca2a9db4db706e5337ad3"
+      "output_sha256": "f11b8076f40547a2eb0c6be699a4ed104b577c844f9e525b004da24c91a7641b"
     },
     {
       "page": "schema-evolution",
       "page_url": "tutorials/solutions/schema-evolution/schema-evolution",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-evolution.json",
-      "output_sha256": "5efc3935e27a3078b7e75dc75d059c68f49cf6bbd40adced5498d242e5d8b040"
+      "output_sha256": "b729abee330e32120aaa2b783b169812ffa31995a17f3c9d717b0a97c180647a"
     },
     {
       "page": "schema-explained",
       "page_url": "tutorials/development/schema/schema-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-explained.json",
-      "output_sha256": "74efc843c4517eb1c555a3d9b37018659cc5f4309d67480efa24d8b590409fab"
+      "output_sha256": "e263f7dbe364f7a91fed9f57bcad7a04d91ba04d448eab5030d9fd458cf28c81"
     },
     {
       "page": "search-aggregation",
       "page_url": "tutorials/development/search-and-query/search-aggregation",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-aggregation.json",
-      "output_sha256": "afb947f71d1a3a58b79af8f637ad4d4e3e53f104e06a46356eff42f521a3f378"
+      "output_sha256": "a694a6568808fd611ec3935cba0656c4760b3f31088e2bc6457087344e2ad51a"
     },
     {
       "page": "search-in-lake-search",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-in-lake-search.json",
-      "output_sha256": "cb32b319836bc7c0f40af2bbd80bec4205fb45ea8cbc06c8efe8e3876cefef1b"
+      "output_sha256": "6fb50346f001814b7c3dc09eb31d626c8483a33ee570feb852354704230ef141"
     },
     {
       "page": "search-metrics-explained",
       "page_url": "tutorials/development/search-and-query/search-metrics-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-metrics-explained.json",
-      "output_sha256": "42bc7c6c077866fafb64a9cce617c9b20096340b4c051ae909584e000b43f5eb"
+      "output_sha256": "5cb15be8f3213849195a618e26730bd50892daa431247b3095750913dcff9bbb"
     },
     {
       "page": "search-with-struct-array",
       "page_url": "tutorials/development/search-and-query/struct-array-search/search-with-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-with-struct-array.json",
-      "output_sha256": "75bc3dc0e1ef8faa22e66f9acd7f3378649142896f1811c6cff911989b4775ae"
+      "output_sha256": "5a6bd9a06f2b769bc3b1a07095c6235d93bbbfaa377936c47199ce9ac4187cea"
     },
     {
       "page": "select-zilliz-cloud-service-plans",
       "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/select-zilliz-cloud-service-plans.json",
-      "output_sha256": "c0f84aa092b89c97687f7ec6c6b8f7ff12919c38d45ff15be4f7034b96f3d843"
+      "output_sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
     },
     {
       "page": "serverless-cluster-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/serverless-cluster-cost.json",
-      "output_sha256": "0d2c945131821500f95dee462109b674287118d9e2f15c348222f48f4dbaeff0"
+      "output_sha256": "a65937a82a8b351d860a3f0be47d5ed9223fc6e6d5a68e5f03685806b9fa8260"
     },
     {
       "page": "set-collection-ttl",
       "page_url": "tutorials/development/collection/set-collection-ttl",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json",
-      "output_sha256": "87115c9298b4ba29f7184287a02746a707795b34f27799426022cd1a7c93f728"
+      "output_sha256": "d79fbcd3007ebc2048e043eae100fac7b288e3371744be0076e1d501ca3c9c1f"
     },
     {
       "page": "setup-a-private-link-aws",
       "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-a-private-link-aws.json",
-      "output_sha256": "ff4b5fd6cf51675b860ed8f1399e138d9572601467283a06bae1c5b7ee6d0f60"
+      "output_sha256": "fa2b6bf30db3611e329d106caeb2e089d3376064bbd24807bbcbd2d08d31de9c"
     },
     {
       "page": "setup-console-ip-allowlist",
       "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-console-ip-allowlist.json",
-      "output_sha256": "4af306b47981ced7a3b68fc790308eab6f37953e7e3f247d64197466adb9b819"
+      "output_sha256": "2b8abfe7b7357cc84a2c971f5d33f94f9a5bec23e0b63efa49cea43d79fae54f"
     },
     {
       "page": "setup-whitelist",
       "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-whitelist.json",
-      "output_sha256": "a689e1937c1eda6fba7e0d44dbb7319c2f7dead372fe06630861e20d7fbe0f4f"
+      "output_sha256": "86f334c520f4c2a8662407c2bc2e33f93a6f922d42e11ac7f1ff06841e7fbda0"
     },
     {
       "page": "shared-responsibilities",
       "page_url": "tutorials/get-started/shared-responsibilities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/shared-responsibilities.json",
-      "output_sha256": "539184cdd78f13628edb365e0898572b0f2da3b1cef987cef6e7c497f4cdd66a"
+      "output_sha256": "2aaa373fc5b82d1b3c30b5cb63e0dade10275e148033644b2f259eefbc229267"
     },
     {
       "page": "siliconflow",
       "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/siliconflow.json",
-      "output_sha256": "b6bea62b161383151149eeaa217962b949d2c6a5937771e9c386a6bacef2d77f"
+      "output_sha256": "cbde45545b3b721e28a2dcee8dce0a18196e37e1e2382010c4602b9676c96a15"
     },
     {
       "page": "siliconflow-model-ranker",
       "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/siliconflow-model-ranker.json",
-      "output_sha256": "0043d3c28d7d934fc47d8be92aa2932f9f61253dd6709116749e4449c4c16c9d"
+      "output_sha256": "e423eeb66dee49a556799e729dbf88d6a110255ac0dd22abf203f05048d90906"
     },
     {
       "page": "single-sign-on-with-okta",
       "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-sign-on-with-okta.json",
-      "output_sha256": "fe1c182b8a27208744176dac4bd5d272992226fb10b443e0d59f8a8b7a2c0ab8"
+      "output_sha256": "a161d11dd7605d1937f167e879cf3c9bf75c597ec908239a8e69f8629d2d018b"
     },
     {
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
-      "output_sha256": "a9009e8d131f19c713349356715989fb793923ec49c8af501fddbd743da4f507"
+      "output_sha256": "2dc817bcd9895af26a9edfe5420de05b257647c7f28fd92b2351a9dbcdfa2003"
     },
     {
       "page": "slow-log-reference",
       "page_url": "tutorials/management/slow-logs/slow-log-reference",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/slow-log-reference.json",
-      "output_sha256": "a901a315f37720d0853720df08d051cbb83b00905aaecbc32a24bba670e47570"
+      "output_sha256": "1053919d727274775c370204e4ae6577f059e567805380d841606ded9a00d365"
     },
     {
       "page": "slt-sort-index-type",
       "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json",
-      "output_sha256": "e5ec02889e73ffbdafb66d3c4a87e6741b3b138f5784d2bcc1bd20b793729a6c"
+      "output_sha256": "f42a9b3a52a8c228bd92598d8e41562466a3137bdfa1684d9071d921393ec3d3"
     },
     {
       "page": "snapshots",
       "page_url": "tutorials/development/snapshots/snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
-      "output_sha256": "b2754cd4721cd8fd5a8fba2587abd737633c15726a2140c53b6cb0376592042b"
+      "output_sha256": "ac53dea114ac33fe3f4c206ae7486cd1cfff89ee254baffda7e89dda8c8f0b9e"
     },
     {
       "page": "standard-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/standard-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/standard-analyzer.json",
-      "output_sha256": "8a14e9fad2eda66cb861e9d859ab75477218b88f09017f7a4db49d7d5f1f789d"
+      "output_sha256": "7cf87407ef64261fe5ba79ce049e7f82d09b77dc4e755682f047f2d8fa394b87"
     },
     {
       "page": "standard-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/standard-tokenizer.json",
-      "output_sha256": "5cac0c769290af9c5231ba3ef390e0c03066c0c0a9d74154037eebce7c367db5"
+      "output_sha256": "2504eb453dfe7f339813f8bc7394c53e465fa5e8e18e0871a9208c7e5d089204"
     },
     {
       "page": "stemmer-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/stemmer-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/stemmer-filter.json",
-      "output_sha256": "9f0e17c8f0dcfb146317ee3a9a29bef071c86333fa5e523ff84c380d5bbadc57"
+      "output_sha256": "e8dac848d0a47efef809eb3db31a37aad144d09b79e7e5215c8a081bf4ee9ed1"
     },
     {
       "page": "stop-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/stop-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/stop-filter.json",
-      "output_sha256": "f10deb06eaa2f96dafec25e488ff0f49e2bfc17420cb32beea36907d7bc86641"
+      "output_sha256": "1f1aabe7e7410eb7cf946f21d63aaebff7119dada28e8751a5dc98350fee0687"
     },
     {
       "page": "storage-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
-      "output_sha256": "f20db8ec860748ffaeb2330e058f8e1adcf836619a2ed7aa4b42566603c02914"
+      "output_sha256": "d02d5dec5f761acaa48bdf1ef6220a1b32f1ccb7527690604ac491951ae501db"
     },
     {
       "page": "storage-request-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/storage-request-cost.json",
-      "output_sha256": "24682cd96ef146ad951d2976e4f138ba3bd0bc2756ea68c57a3867067180fc90"
+      "output_sha256": "434bcf30072b516e624af87192002a5f67e8650788158b8809b45d2affcc1188"
     },
     {
       "page": "struct-array-filtering",
       "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-filtering.json",
-      "output_sha256": "cb29ed9057599cca7b3a59ebf97c896952989266b8ac92608c99f66befa3968d"
+      "output_sha256": "2ae4f5ca2fbf8b8c680ced8c597927673072fcf2721694c9c87cb492a121b757"
     },
     {
       "page": "struct-array-limits",
       "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json",
-      "output_sha256": "041026a2e6127e4ce6bc8d27ab54eff15ea1296c4afc21be70d24b6b63f80b55"
+      "output_sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
     },
     {
       "page": "switchover-and-failover",
       "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/switchover-and-failover.json",
-      "output_sha256": "59cca2e9b92b71e563408817fbe5ee603f7bab58007a45f81cbbb5db5ea0f59b"
+      "output_sha256": "717f0d23c899fb58b439769442c4a37c847dcb59f4e09c5ff8436fe0d2227e13"
     },
     {
       "page": "tencent-private-link",
       "page_url": "tutorials/management/private-endpoint/tencent-private-link",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tencent-private-link.json",
-      "output_sha256": "8bed7971fcf5a591891de85cf7dd6aa822ce980baae97745def517d2a4d6da06"
+      "output_sha256": "7484c6ebb6eef456214a4b176614a56efa4ee0350f42870161c77af5140c3943"
     },
     {
       "page": "terraform-provider",
       "page_url": "tutorials/tools/terraform-provider",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/terraform-provider.json",
-      "output_sha256": "7d84eeeabc498347e0715b69a9d7e22b442cefc64b100b3df8c475c3bf3df28d"
+      "output_sha256": "06f2b03570535e75c5d438c79981e6ca936deb670cb3ca7eebb112f953649d74"
     },
     {
       "page": "text-highlighter",
       "page_url": "tutorials/development/search-and-query/text-highlighter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-highlighter.json",
-      "output_sha256": "b29860c04747a46055dd159b493386e3f0cbb9b9d9a3b2f5dfac5b669fa32673"
+      "output_sha256": "f00aa74df2d88ed618741f0db9f35935e0b4b355d0ff2587531b752950ad9a0c"
     },
     {
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
-      "output_sha256": "f48d17d6cb6658619be0febdbc1ab882f16b9d5e20b388c25d8ef69923c00605"
+      "output_sha256": "acbf5b945ad855a8946a923c8830b9477531cf93bf88df9f282f22b124b20083"
     },
     {
       "page": "thai-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/thai-analyzer.json",
-      "output_sha256": "639fc996e58e544b485a7d4f86204a749761fbda8e930ba2bff36d650c33fadd"
+      "output_sha256": "b1b499dabc446c1b0d6bdc3c6d4b56b77963f64804222ceab4ddbcf74bdcd7b4"
     },
     {
       "page": "thai-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json",
-      "output_sha256": "028ecb34bb3e7322546628c4a0dd094e41f7c8ccf52893a4ed7e1027799631f3"
+      "output_sha256": "f1c2a52726511c684e2cfd51d19059f42788f7f350999f75a600af205089dc0c"
     },
     {
       "page": "trie-index-type",
       "page_url": "tutorials/development/index/scalar-index/trie-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
-      "output_sha256": "7d6b8f8f6334ddbf37ef1c829dcfe0d453b61c6fae22e9744af3ee36996f1246"
+      "output_sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
     },
     {
       "page": "truncate-collection",
       "page_url": "tutorials/development/collection/truncate-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/truncate-collection.json",
-      "output_sha256": "eaa54f1456d399bf6f48308bd3ca2e7097cc5b14538926f77a3ce3b15c47cac8"
+      "output_sha256": "f1803fa2842b0a1500d046e1a9fc6b3af65f527b3f88ca0cbcbbf3c4f34842cd"
     },
     {
       "page": "tune-index-build-level",
       "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tune-index-build-level.json",
-      "output_sha256": "57f8910c6f5c55694b29dd210424a4cc9bfa10ca709171bda8ed7798d2dbf2df"
+      "output_sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320"
     },
     {
       "page": "tune-recall-rate",
       "page_url": "tutorials/development/search-and-query/tune-recall-rate",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tune-recall-rate.json",
-      "output_sha256": "cfced53786c3572ecd2389b2bc276ca8fbfe348afa6e38ac0c41b3306b34c531"
+      "output_sha256": "fd6b2f41e03ab5565ee9c608099e91403ad2174d39b6c57f769a76663a40d865"
     },
     {
       "page": "tutorial-colbert-colpali",
       "page_url": "tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tutorial-colbert-colpali.json",
-      "output_sha256": "93d6ed5cd8a8b1b8f0b75a6e501494dc5cc8a87aa43724eddaf0dce462dfd735"
+      "output_sha256": "edaf1d73f5931e7fccb54c5a747f02b4500c14281c800d0fccbafefceb5da8f9"
     },
     {
       "page": "tutorial-implement-time-based-ranking",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tutorial-implement-time-based-ranking.json",
-      "output_sha256": "012097be8dcddd76a1bf1745d4314c4600ca20ae961e8dc35c1cfd3c9b5f4a7f"
+      "output_sha256": "7d182d0a2a74de99a652e8dd3bb65b58057897a536f8baa5fd90b99c26b3fe4f"
     },
     {
       "page": "understand-byoc-billing",
       "page_url": "tutorials/management/billing-management/understand-byoc-billing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
-      "output_sha256": "7c7f79bf3f6a9f130893e3fb01b655472b0250d6c8418b77c6107d4311db59e6"
+      "output_sha256": "4d9b3141dba5a64642c10e57e4bae5f1f709e22a0b9bc8b647bb83d345cd43f7"
     },
     {
       "page": "understand-lake-search-usage",
       "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-lake-search-usage.json",
-      "output_sha256": "cb3b1a12673921eb33bd077b5db2240ba8559c21e7e7d9dcf9e88a552db9d526"
+      "output_sha256": "9901d891f69df5098dca2f3cc44c764c874e049cd4b969c89074fd69af894321"
     },
     {
       "page": "update-billing-profile",
       "page_url": "tutorials/management/billing-management/update-billing-profile",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/update-billing-profile.json",
-      "output_sha256": "43dc7cb229206612c41f22d5a73e1733224722a3cdfe9403f5991264d00f77f3"
+      "output_sha256": "1808d086a393224e4c4633dcc3f6de1c5e290315173259b577048a5a0bc23173"
     },
     {
       "page": "upsert-entities",
       "page_url": "tutorials/development/insert-and-delete/upsert-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json",
-      "output_sha256": "a2051c79ccaa15a65917ffa663e026b0dbe981d57b6ffbecf6f24968c696c47d"
+      "output_sha256": "617bca55d27d6099d0dce215c901712067f31d6cb8d7e24f172f1a2ad5f12c8b"
     },
     {
       "page": "use-array-fields",
       "page_url": "tutorials/development/schema/use-array-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json",
-      "output_sha256": "896fdadb08f0368a1de0ee76b0d151cbc3a67406edd54b2ba2e0136dd113f2be"
+      "output_sha256": "5999d98a9d51538331a24722e3b49617d91893274d51f967c2b898e050574e5f"
     },
     {
       "page": "use-array-of-structs",
       "page_url": "tutorials/development/schema/struct-array/use-array-of-structs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-of-structs.json",
-      "output_sha256": "e895d90d89becc99107d70c11f47d16a0a2c591a8500948fc5ce8a5d73108694"
+      "output_sha256": "9657e087f99bb95966d93caf143513e32bf24f6e8f1ffb2ffc08eefe2005864a"
     },
     {
       "page": "use-binary-vector",
       "page_url": "tutorials/development/schema/use-binary-vector",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-binary-vector.json",
-      "output_sha256": "6ca0456189f988de220a139ddd77e229be62b973793b00ab06b7c2453d240833"
+      "output_sha256": "ecc31fca33a41d858a12ba9771aa1df1311863529f178946e759c563b7ac938e"
     },
     {
       "page": "use-bulkwriter",
       "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json",
-      "output_sha256": "c256fe8ff876aab79c796c8574e3ac05b979ff9d98d5b2152ebc3c807a19076f"
+      "output_sha256": "78cbc151e25431d0a0353c4748153bf58abb6517eb9cf89dd99f1b494f4931f1"
     },
     {
       "page": "use-collection-from-a-dedicated-cluster-as-data-source",
       "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-collection-from-a-dedicated-cluster-as-data-source.json",
-      "output_sha256": "d51fd1745afc7d7e9eb65960f8c6054d12d87697e73a9fe2576c70b38eff0437"
+      "output_sha256": "f616066bf38f1747386a05bcd4ac6a841da0476076adc1b954fae115121981f6"
     },
     {
       "page": "use-dense-vector",
       "page_url": "tutorials/development/schema/use-dense-vector",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-dense-vector.json",
-      "output_sha256": "fda299bcd421a528243d7b12d9bf672fafbb145c6e894df6b61e783a518cf180"
+      "output_sha256": "80f3596bdd2611d9087fdb4792c7ca713228a15215bb17b9818989c241c95ee1"
     },
     {
       "page": "use-geometry-field",
       "page_url": "tutorials/development/schema/use-geometry-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json",
-      "output_sha256": "fa837cc6e102c7d33592b9a8e1ea2070a22b9ae32ca01fde3aefa44f89b05509"
+      "output_sha256": "b9e62fc18f7e7fe6cd52cba3c1277485751067ab6c43e7ee2b72dc7368bf89b9"
     },
     {
       "page": "use-large-topk",
       "page_url": "tutorials/development/collection/use-large-topk",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-large-topk.json",
-      "output_sha256": "d3e99429924614547e918823876dde125ffc2c5ca4baacb7217f3b06c8cc1f9e"
+      "output_sha256": "66b6bef6283ce4f25c08522f5a38184c3dc4d661bc747c36e369a2a81f552d6b"
     },
     {
       "page": "use-mmap",
       "page_url": "tutorials/development/search-and-query/use-mmap",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-mmap.json",
-      "output_sha256": "60cab0d3560c600a82c84b55cc4159595f9101843ed928b1a528799c03238d8c"
+      "output_sha256": "80b2859cd430fde5afbc406a70dae67a99c2f8ef683573632e2d11ab9e6ae736"
     },
     {
       "page": "use-number-field",
       "page_url": "tutorials/development/schema/use-number-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-number-field.json",
-      "output_sha256": "7917bf4362004f04168482fefbff63004c0481b4910e86e78f2ed3c9d1c6fc48"
+      "output_sha256": "77d79914adaad2001756aa231513d21b5cef8bc11728da169d6b41224dc1d679"
     },
     {
       "page": "use-partition-key",
       "page_url": "tutorials/development/search-and-query/use-partition-key",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-partition-key.json",
-      "output_sha256": "49d55551363266ac7bb847f928d906f36214b45af89f2e041d77accdef3babae"
+      "output_sha256": "6ee3381e755dc8aa5f9b8bf013fb3744d2ee94504183fd91a89dd0a904280884"
     },
     {
       "page": "use-recycle-bin",
@@ -2013,115 +2013,115 @@
       "page": "use-sparse-vector",
       "page_url": "tutorials/development/schema/use-sparse-vector",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-sparse-vector.json",
-      "output_sha256": "24d4ff6a7eb9a3e084daa1f5bfc75167c88fc705f73079120c439bfb59816ac7"
+      "output_sha256": "5639f5a10049ef5e98ac45d301025e7da4e659ee6e29d2efea30b725b0380a47"
     },
     {
       "page": "use-string-field",
       "page_url": "tutorials/development/schema/use-string-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-string-field.json",
-      "output_sha256": "9f2e58f071e78b5460f1cc9a03a6124754f742068a844042c64484cc986c3d27"
+      "output_sha256": "1331de9618a044cc73fb46cc5fe9e6168e59376b7c0ebe07bcf1a1d13d91eac2"
     },
     {
       "page": "use-text-field",
       "page_url": "tutorials/development/schema/use-text-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json",
-      "output_sha256": "f649cb5a0a9346d48899e7ff01f04764a34905aa7476a1f0a8bd1798a6620d6b"
+      "output_sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
     },
     {
       "page": "use-timestamptz-field",
       "page_url": "tutorials/development/schema/use-timestamptz-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-timestamptz-field.json",
-      "output_sha256": "b17e5dec7e63900baf151e03dac6bc2816efd9231533816ac17def2e681a9bcf"
+      "output_sha256": "08b9841048f7f9527bdf9b09ee76a54429ef9506775c344d820877019706013d"
     },
     {
       "page": "vector-similarity-dedup",
       "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/vector-similarity-dedup.json",
-      "output_sha256": "8a4209fc003a32b0dd7b02b333c022a3f1b830eeb6b995da74d0ba26813aebd7"
+      "output_sha256": "20c4ddd5e39c524a3bc4909795548cf6c0f5106eeb641cc926a39a1b73c09612"
     },
     {
       "page": "via-backup-files",
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-backup-files.json",
-      "output_sha256": "1431fc874c2857dcab3c2ef16b2e62b33641cdbada59d595ee87761d990bb53f"
+      "output_sha256": "b3fba1958d52610fb2f109336e25a905ef72464e67a5747529719e2463be6d2c"
     },
     {
       "page": "via-endpoint",
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-endpoint.json",
-      "output_sha256": "56da11813b3a530e6fa6427236a2d3cf35ad6d268fee7cfcb60968a6fd75650d"
+      "output_sha256": "32ca6e0b2e92feb2e2acc7ecddebbd98b94d1eeb89d63f587c2b32f75d2a5986"
     },
     {
       "page": "via-stage",
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-stage.json",
-      "output_sha256": "b497bc870335dade88bd5be1d085af57f8214cb8d45a010d2cc89c9712acf4d8"
+      "output_sha256": "fa05670100ea1cbb098320163e784794c8fb658188203b85b21f308e0117383b"
     },
     {
       "page": "view-activities",
       "page_url": "tutorials/management/auditing/view-activities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-activities.json",
-      "output_sha256": "98a5e6eae975c573a49ca2b200b830aae0d884e56bb7a338a2aa6211ffb92461"
+      "output_sha256": "056be69a0a537f4cae3be26c6fd5039964477b6d41a8d3d8ac0800b46b175225"
     },
     {
       "page": "view-cluster-metric-charts",
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-cluster-metric-charts.json",
-      "output_sha256": "3611a73607c8e59e677e968c64986ad7551f779ce57922b6cb18257edbe63b80"
+      "output_sha256": "283110eb0d1d5d9e2776155089c89966f134999f105a87b90e0e9b369b8f27ea"
     },
     {
       "page": "view-collections",
       "page_url": "tutorials/development/collection/view-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-collections.json",
-      "output_sha256": "c2220348268ad04a6a8a200b338b175f7ae078767c753d51c3f4d622bcd27353"
+      "output_sha256": "015936d2fbe6d8303d4fcd89252035ebe35a9e53e29c4f62ace73970d54d0e7f"
     },
     {
       "page": "view-invoice",
       "page_url": "tutorials/management/billing-management/view-invoice",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
-      "output_sha256": "756378890a11563fad8996f3fccb0da3fd245e0ff90e056a7d61f3b0a36e88c3"
+      "output_sha256": "1d862217a0b5e4956f45ec28fdaff69dc17db30bd787e7a24a17619963234c9a"
     },
     {
       "page": "whitespace-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/whitespace-tokenizer.json",
-      "output_sha256": "ad5634bfa5cdf0f7c8d6c4fb99315813634a6ebb905d3e07252827b9dc3fde56"
+      "output_sha256": "afca7e68874008a3df962adb60aef84a8ce1535eb9e8b98b7d9297d0afe6ed44"
     },
     {
       "page": "with-iterators",
       "page_url": "tutorials/development/search-and-query/with-iterators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/with-iterators.json",
-      "output_sha256": "4dbb75fa48da02a537d50a3bf520828effa027aa5008d4871d865d520a86adea"
+      "output_sha256": "836c586660dcf9abb9023bb18fdc78866811357613f958aadf52383053f3a461"
     },
     {
       "page": "zilliz-access-control-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-access-control-prompts.json",
-      "output_sha256": "6b130bbe9442d7be3264e64f1a5f02e717575130a4ec3eaac769bea4c4b3616d"
+      "output_sha256": "2db70052237ab24ad00ed94ef04368f41f1eea726c63e66fd45f6d0ce8e7fcaa"
     },
     {
       "page": "zilliz-ai-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-ai-prompts.json",
-      "output_sha256": "79d8cb24f2778597c0bd02aebe4b76d3ffb2761e7c4f453d8bf11d7d3e1cdebb"
+      "output_sha256": "5059089f555f5b6206891523b4da76ff0c3d0f3c65f0016b6dcfca1ccc723ad1"
     },
     {
       "page": "zilliz-base-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-base-prompts.json",
-      "output_sha256": "89d57af4774220071f1d8687c96e33bcb62401c81fec1f9be699de6d6d8c6d86"
+      "output_sha256": "843976d9afc4afd87503d7bae88b0e7393c685f9aed22af063ede37a859e890b"
     },
     {
       "page": "zilliz-cloud-ips",
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-cloud-ips.json",
-      "output_sha256": "be0460918b680549d6a80dd1a2c992992e6632424c3cd90b4c6131f3f9e35d3a"
+      "output_sha256": "3424393b8656bef9bd71440ec8d8afd0af27cbc1269dbfcf0195928124674749"
     },
     {
       "page": "zilliz-cluster-connection-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-cluster-connection-prompts.json",
-      "output_sha256": "8098eb33ebea328419f6676f6ee896f69448809178380fb6fc444b51edbbf99f"
+      "output_sha256": "306b99d056034f76312e91d9939483831b30474a33341fac1c9abe7b8cd4340a"
     },
     {
       "page": "zilliz-codex-plugin",
@@ -2133,25 +2133,25 @@
       "page": "zilliz-gemini-extension",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-gemini-extension.json",
-      "output_sha256": "2f5448870da80ab7d7e048f8f850c39838503c8c8b551d68be08756db6af06f4"
+      "output_sha256": "4db0eff4c18524378351e34fac9b883cde62365901834551c3095b9e2105ef63"
     },
     {
       "page": "zilliz-import-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-import-prompts.json",
-      "output_sha256": "f9829d47c2672ed52b87036c440c852adaa78eca58423c81629ddc56aef4ebd1"
+      "output_sha256": "732754c362248529ba63147275c57d069614bafff86eaba8e0dd52ccf801b16e"
     },
     {
       "page": "zilliz-integrations-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-integrations-prompts.json",
-      "output_sha256": "04baa18126a2c4fb04fa2a8b9e6f5563d5991ec88502c2ef197397daf5046ca5"
+      "output_sha256": "6a870ffa7af7d483061e42f96b2c2690029e37f351fa55cf45220797b2c5faab"
     },
     {
       "page": "zilliz-migration-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-migration-prompts.json",
-      "output_sha256": "98ce89d4fcd4348e1f264e4be03757ba4943bcd9bd8045a2a78341c017689588"
+      "output_sha256": "a9432ca79d1677ebb8825ffd030df0d4264d7c1c89c11fc9d504f8237d7c191f"
     },
     {
       "page": "zilliz-plugin",
@@ -2163,43 +2163,43 @@
       "page": "zilliz-plugin-capabilities",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-plugin-capabilities.json",
-      "output_sha256": "80de3775c4b69776da248a268cda8927c17245541149009a7ab27618b9f05f09"
+      "output_sha256": "f23d7bd232b4dabbfd0c393ae65cabcbe362fd523993aa79355c63edfc8c6d00"
     },
     {
       "page": "zilliz-plugin-examples",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-plugin-examples.json",
-      "output_sha256": "847a451f40001942d354c953de1502ce70b533da7e1dbddf4ce5ac9479d60954"
+      "output_sha256": "ca638fa03cdd461c580c9696d5f99565fda0a635ca1f7de8682898288e351b67"
     },
     {
       "page": "zilliz-plugin-setup",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-plugin-setup.json",
-      "output_sha256": "69742890c363ebe915e3826a3377196032729c719854efa846f5135f3c021c69"
+      "output_sha256": "ebd75fbc74b1be4ac63176937b4e4e1e8284e97d775444691d2de3907033eb2c"
     },
     {
       "page": "zilliz-pricing-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-pricing-prompts.json",
-      "output_sha256": "efa0a98e89c9bcf5dcfc8c4be409bfe706b601f4ebcb88d32e03913ffdeb57cb"
+      "output_sha256": "a22e527949d14f14d758f8da333a872b459453f5279413e8208fb4616ab6c370"
     },
     {
       "page": "zilliz-resource-planning-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-resource-planning-prompts.json",
-      "output_sha256": "27cfdb239cca696e29143d59fbf13cd9add958b581c4517c65f9e776e5210ef0"
+      "output_sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
     },
     {
       "page": "zilliz-schema-design-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-schema-design-prompts.json",
-      "output_sha256": "d1337c8e1dc737ddb7a9e311cad9c13e84d25be47dadfe7cad438089cdf51926"
+      "output_sha256": "3045735d03d3ca0173c4aef800f3cf74321f8f784c49671621ec42e61787954a"
     },
     {
       "page": "zilliz-search-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-search-prompts.json",
-      "output_sha256": "772f59418638e69ebfc8f3ff4542f20453382b7379a0e7523767e9e9570ee4c3"
+      "output_sha256": "0b081af75f1a9244600392113c6a2b88ffd7a9c3f84011bb38da4318bf5390ff"
     },
     {
       "page": "zilliz-skill",

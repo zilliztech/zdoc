@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud Dedicated 集群采用按量计费的模式，主要根据集群实际消耗的计算资源计费。您无需提前过度预留资源，只需为实际使用的部分付费。 | Cloud"
 type: origin
 token: zh-dedicated-cluster-cost
-sidebar_position: 134
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/dedicated-cluster-cost/source.md"
 displayed_sidebar: default
 

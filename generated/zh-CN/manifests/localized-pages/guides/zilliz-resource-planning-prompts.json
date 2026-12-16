@@ -5,8 +5,8 @@
   "page": "zilliz-resource-planning-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1e5ec56aeb27826c6a182f44ddc27d9652e24ee761c3f26eb9fb37189673131a",
+    "navigation_digest": "25da00d571a9bc9131d570e86ef47aa0db2c3e5252a2386487fef56f2b3a6cdb",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-    "sha256": "27cfdb239cca696e29143d59fbf13cd9add958b581c4517c65f9e776e5210ef0"
+    "sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-      "sha256": "27cfdb239cca696e29143d59fbf13cd9add958b581c4517c65f9e776e5210ef0"
+      "sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmTiuIUZXgp"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocbe55d549ce6fea36ce765ab4"
 }

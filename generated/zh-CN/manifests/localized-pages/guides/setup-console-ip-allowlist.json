@@ -5,8 +5,8 @@
   "page": "setup-console-ip-allowlist",
   "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "00ec89abf012d9f0fcebe881d4ecf40551e838538493839db5a3e3c31d842b94",
+    "navigation_digest": "195b734a46fa19087be044c4fa127fe899634f826e7b2c45413468c88c3bfd67",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-    "sha256": "4af306b47981ced7a3b68fc790308eab6f37953e7e3f247d64197466adb9b819"
+    "sha256": "2b8abfe7b7357cc84a2c971f5d33f94f9a5bec23e0b63efa49cea43d79fae54f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "4af306b47981ced7a3b68fc790308eab6f37953e7e3f247d64197466adb9b819"
+      "sha256": "2b8abfe7b7357cc84a2c971f5d33f94f9a5bec23e0b63efa49cea43d79fae54f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "110e92416c3b2dbdea80ea29a3ed8f1436a51243252e12cb4f9a5860badb8552"
+      "sha256": "3a353fcf334e95f0915bf2f753348635a7a3c496f4a6144fecddf4282bf4afee"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFqLMk6j9"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc44aab9e927afbedd04b6b09f"
 }

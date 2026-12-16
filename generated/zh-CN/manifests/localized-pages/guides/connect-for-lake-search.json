@@ -5,8 +5,8 @@
   "page": "connect-for-lake-search",
   "page_url": "tutorials/development/connect-for-lake-search",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "9d989b6e7bafa44e2f847efb5f8a4418b621e1daf4efb752f0cd5aeec83ac8d8",
+    "navigation_digest": "71f03e78ef10cd5cc14d780064fbf9cff97b8b1ae19ab372e4dc9efb61ec3933",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/connect-for-lake-search.md",
-    "sha256": "eb2be693a46df47f347782b88d8998d42825ef75a899a08ff5d5bd490b287611"
+    "sha256": "07f4486e20c4f7da84f1282dfaa3692c8b4f78b2be3bc1e6c45ceb68c5cf5be0"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/connect-for-lake-search.md",
-      "sha256": "eb2be693a46df47f347782b88d8998d42825ef75a899a08ff5d5bd490b287611"
+      "sha256": "07f4486e20c4f7da84f1282dfaa3692c8b4f78b2be3bc1e6c45ceb68c5cf5be0"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/connect-for-lake-search.md",
-      "sha256": "761b7cb6298ace3ef98168d11d92596a8ae83c29e967ad88fadc7e175a21d8b7"
+      "sha256": "f06e2da6c96d035c36b8de616001508490d41bede30db969fa06cb8809d9722b"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzypn17K8X"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocc626455345258bbd1dcc402c"
 }

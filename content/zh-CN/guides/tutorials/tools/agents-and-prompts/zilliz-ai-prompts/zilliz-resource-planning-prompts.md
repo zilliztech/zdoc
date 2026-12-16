@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-zilliz-resource-planning-prompts
-sidebar_position: 11
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/source.md"
 displayed_sidebar: default
 

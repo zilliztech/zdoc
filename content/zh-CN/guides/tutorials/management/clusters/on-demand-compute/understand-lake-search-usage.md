@@ -10,7 +10,7 @@ notebook: FALSE
 description: "湖检索型用量明细可帮助你了解账单中包含的查询和索引计算用量。你可以将已有账单的用量明细下载为 CSV 文件，并结合账单查看。 | Cloud"
 type: origin
 token: zh-understand-lake-search-usage
-sidebar_position: 29
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/understand-lake-search-usage/source.md"
 displayed_sidebar: default
 

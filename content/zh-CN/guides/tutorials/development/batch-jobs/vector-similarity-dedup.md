@@ -10,7 +10,7 @@ notebook: FALSE
 description: "向量近似去重识别数据集中高度近似的向量数据，并将它们组织成一个语义重复组。您可以使用向量近似去重任务来减少诸如重述文本、稍作修改的图片或者多个版本的相似内容等冗余数据。 | Cloud"
 type: origin
 token: zh-vector-similarity-dedup
-sidebar_position: 123
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/vector-similarity-dedup/source.md"
 displayed_sidebar: default
 

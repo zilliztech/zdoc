@@ -5,8 +5,8 @@
   "page": "external-migration-basics",
   "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "ab741b12f7b156865daab03aa81498c307130fee0376c30cbb493f468dc4a7ce",
+    "navigation_digest": "a72b141686efb495d94ad4e7b61bb3ab88895c2736c33f0d8132be87bf96a05c",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-    "sha256": "10daab2b35c48d6fd846292043759128e11d35f42cd07feeeeea6c1fd4265623"
+    "sha256": "0d7bf68a723de6f22068a0ebde999f8f7d74cd57bf5cade7f257bcf4bfe2f18d"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-      "sha256": "10daab2b35c48d6fd846292043759128e11d35f42cd07feeeeea6c1fd4265623"
+      "sha256": "0d7bf68a723de6f22068a0ebde999f8f7d74cd57bf5cade7f257bcf4bfe2f18d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSF6Dbewy7"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocab807839150749a0b345f39c"
 }

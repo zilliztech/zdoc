@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Schema 定义了 Collection 的数据结构。在创建 Collection 之前，您需要根据业务需要，设计并创建好 Collection 的 Schema。本章将介绍设计与创建 Schema 时需要注意的相关事项。 | BYOC"
 type: origin
 token: zh-schema-explained
-sidebar_position: 71
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schema-explained/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "enterprise-verification",
   "page_url": "tutorials/management/billing-management/set-up-payment-method/enterprise-verification",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "a1923296af80f0bcff36fa170cc56cc23ac0f47f8ab91f5a29f880e09298c8c3",
+    "navigation_digest": "ca8e01abb9782b3e2e606f209bba0f088f893583d9b509056e4403d7eb9cecbc",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-    "sha256": "17a0c75824c2c087469e3b80b382df9452eb7f407b9061f5b220def80d9dc789"
+    "sha256": "52e187e6670495f7f93fb0ab11719e6c04b105a2acb6f584725e6761e6f21165"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-      "sha256": "17a0c75824c2c087469e3b80b382df9452eb7f407b9061f5b220def80d9dc789"
+      "sha256": "52e187e6670495f7f93fb0ab11719e6c04b105a2acb6f584725e6761e6f21165"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/enterprise-verification.md",
-      "sha256": "e4e3c65be57905f287196150cdeb300c5f9ef9b4399f61c1ad88c404df468d21"
+      "sha256": "33892a66206da4324ef941311d99457d545688e28dcea4af24a774077c80ba65"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFWqXNitK"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc919998898b8a31b071079c39"
 }

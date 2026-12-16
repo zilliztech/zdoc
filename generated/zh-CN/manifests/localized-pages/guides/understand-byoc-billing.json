@@ -5,8 +5,8 @@
   "page": "understand-byoc-billing",
   "page_url": "tutorials/management/billing-management/understand-byoc-billing",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b5ff9cec3e1d1560ef1c23e826b0bcbdbfcf191a05e4f374fee79d37f6d71cd3",
+    "navigation_digest": "684f41b1781ed1b83806738e0ab1f296be3cd2d48b4a6ad5215d6d045cd0e900",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
-    "sha256": "7c7f79bf3f6a9f130893e3fb01b655472b0250d6c8418b77c6107d4311db59e6"
+    "sha256": "4d9b3141dba5a64642c10e57e4bae5f1f709e22a0b9bc8b647bb83d345cd43f7"
   },
   "outputs": [
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
-      "sha256": "7c7f79bf3f6a9f130893e3fb01b655472b0250d6c8418b77c6107d4311db59e6"
+      "sha256": "4d9b3141dba5a64642c10e57e4bae5f1f709e22a0b9bc8b647bb83d345cd43f7"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvqPPe3Jp2OT"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd01b050c505db7a6e6d3cd22"
 }

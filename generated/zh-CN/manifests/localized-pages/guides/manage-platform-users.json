@@ -5,8 +5,8 @@
   "page": "manage-platform-users",
   "page_url": "tutorials/management/identity-management/manage-platform-users",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fdb6af255db263d8d48f9a92bf13c69571c33b2646f92497f979faccdb10151f",
+    "navigation_digest": "0b96db690aafb6d6fa71b9951bdab0c37065eb941ceb544caac88a6f9e0efba3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
-    "sha256": "63f96ac7b793c3a7fca44439f23eb14d0068fa3f9444e53bf714678384ffd4c3"
+    "sha256": "8b51ad26fbfee07528e987e0541ed574938cec18f1bfa81c00d725026e6fbc33"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "63f96ac7b793c3a7fca44439f23eb14d0068fa3f9444e53bf714678384ffd4c3"
+      "sha256": "8b51ad26fbfee07528e987e0541ed574938cec18f1bfa81c00d725026e6fbc33"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "0ad4aec53ebdb04bcba7d58e4ef13d5babe8a1dddd2816b1cb44220c2385ed4c"
+      "sha256": "38e69f52cafb97199ba5aadb4b6d94c72eb357240cfcb387ba4214023b748cb2"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvsCZj1qcN4V"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc7147ef9030640230b1b87df1"
 }

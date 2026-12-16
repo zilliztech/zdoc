@@ -5,8 +5,8 @@
   "page": "anomaly-detection",
   "page_url": "tutorials/development/batch-jobs/anomaly-detection",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "8b415a56a386662ee449e261d1cbfee76efe4e7ebe24fa2f03e5926ce02eb898",
+    "navigation_digest": "9c8493304f8cb4fe3bcb194f88acd783b4037af6d782bcb9c4a9cca24836d7ba",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/anomaly-detection.md",
-    "sha256": "3044c5f6f58c4216a3226585df0d82b22bfbb958c1754857988329f9156f945a"
+    "sha256": "6ea46cdbaf59ed99c7f63ccc32804085f865b0d8312b5be7ddc617f9af53b94e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/anomaly-detection.md",
-      "sha256": "3044c5f6f58c4216a3226585df0d82b22bfbb958c1754857988329f9156f945a"
+      "sha256": "6ea46cdbaf59ed99c7f63ccc32804085f865b0d8312b5be7ddc617f9af53b94e"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvtjEVpCHXZc"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc023d4bec5bceb2fbc2aa8b86"
 }

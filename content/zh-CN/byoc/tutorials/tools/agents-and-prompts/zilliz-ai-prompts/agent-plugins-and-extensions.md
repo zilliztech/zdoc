@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
 token: zh-agent-plugins-and-extensions
-sidebar_position: 23
+sidebar_position: 14
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/agent-plugins-and-extensions/source.md"
 displayed_sidebar: default
 

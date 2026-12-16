@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域： | Cloud"
 type: origin
 token: zh-switchover-and-failover
-sidebar_position: 34
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/switchover-and-failover/source.md"
 displayed_sidebar: default
 

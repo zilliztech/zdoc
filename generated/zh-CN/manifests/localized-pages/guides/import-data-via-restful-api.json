@@ -5,8 +5,8 @@
   "page": "import-data-via-restful-api",
   "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "30182e406901463f8cc3095d117bbce987634b12f255ae998c9fbb4ff009c859",
+    "navigation_digest": "5d57d70757dc90c45b9d8ba710eaf03e56d0b09734e07139ade393ca65620ec7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-    "sha256": "dfde79fc6d9be32621bf630273b8304996e7224a965f5a2e5b5309334793fcc6"
+    "sha256": "b007e0cee7d16114359e45d7c6cf2446d89601aff5bd5b71d91a894f971a47b5"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "sha256": "dfde79fc6d9be32621bf630273b8304996e7224a965f5a2e5b5309334793fcc6"
+      "sha256": "b007e0cee7d16114359e45d7c6cf2446d89601aff5bd5b71d91a894f971a47b5"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "sha256": "9254a41b2c298ade66d3690d08e1dd1a69eeb83267cfdf1e347de72570abc751"
+      "sha256": "28bda5d3a634a85f54cb3646322c29aa61811c3ea2b3c9685ab003ac06e5a269"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzKA6gFzSY"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc077636a9c92e61d27f9f3b1a"
 }

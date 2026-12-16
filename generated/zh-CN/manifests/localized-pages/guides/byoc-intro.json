@@ -5,8 +5,8 @@
   "page": "byoc-intro",
   "page_url": "tutorials/get-started/byoc-intro",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fba0d9e946b60ae29814840092d7bb49b971b93feada755b8434d5ac22c9e7c2",
+    "navigation_digest": "ab5edba8549adca3d23655b424e6b989b6852139fa77c0d8967d2e2977b9f71b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/byoc/tutorials/get-started/byoc-intro.md",
-    "sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+    "sha256": "4f257d43f1673aa0079756f5d508d286bb9ddd946431390f620798789592d66f"
   },
   "outputs": [
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/byoc-intro.md",
-      "sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+      "sha256": "4f257d43f1673aa0079756f5d508d286bb9ddd946431390f620798789592d66f"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwl1mHWWB"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocb4bf50fdfadde138d708a423"
 }

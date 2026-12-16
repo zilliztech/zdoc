@@ -5,8 +5,8 @@
   "page": "switchover-and-failover",
   "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
   "inputs": {
-    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
-    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "aa65bb995f3e28fb61d5fdc351d09ef395c82c04823fbe757ba9f9c50de0d778",
+    "navigation_digest": "1fcdc31940b9b93b76a7d910ae32db9271f9de894575c6cf97300886a2f8e179",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-    "sha256": "59cca2e9b92b71e563408817fbe5ee603f7bab58007a45f81cbbb5db5ea0f59b"
+    "sha256": "717f0d23c899fb58b439769442c4a37c847dcb59f4e09c5ff8436fe0d2227e13"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "59cca2e9b92b71e563408817fbe5ee603f7bab58007a45f81cbbb5db5ea0f59b"
+      "sha256": "717f0d23c899fb58b439769442c4a37c847dcb59f4e09c5ff8436fe0d2227e13"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "c5a69c17581465d10602ea6d7c6b9bbf2c0efcdac69fa577417b6a5b3ff76841"
+      "sha256": "a91057633d4fcb29eb59be39345411fa224dd526d9a03e0ee0c216d6868cac1f"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49612936076",
-  "reference_record_id": "recvmSEVoF8KN1"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocc5660cddd8802de473cdf460"
 }

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍 Zilliz Cloud 中的两类平台用户：组织用户和项目用户，并说明如何管理它们。 | BYOC"
 type: origin
 token: zh-manage-platform-users
-sidebar_position: 78
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-platform-users/source.md"
 displayed_sidebar: default
 

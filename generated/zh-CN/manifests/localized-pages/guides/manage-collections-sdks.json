@@ -5,8 +5,8 @@
   "page": "manage-collections-sdks",
   "page_url": "tutorials/development/collection/manage-collections-sdks",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "047093b18c3bc15b9b021855ad27ed206ee23ff5114222a17da5f918c477f1dd",
+    "navigation_digest": "a2db127c592a71d3aa228bdaa784c40efd96c5d5528a34d02d281fe3af62d2fd",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/manage-collections-sdks.md",
-    "sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0"
+    "sha256": "c7cf127beb6a6f226708d4629321eb0175f443e90717f4dd7550c1830325d52c"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/collection/manage-collections-sdks.md",
+      "sha256": "c7cf127beb6a6f226708d4629321eb0175f443e90717f4dd7550c1830325d52c"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/collection/manage-collections-sdks.md",
+      "sha256": "0f850654aed54661b0a2872419ff8cc32d3feb85fb6defd9165c3cbd437f2f6c"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "48279005867",
-  "reference_record_id": "recvmzPu0ncw4j"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocc5f2632ed84859b60a4195c8"
 }

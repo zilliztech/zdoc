@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-backfill-and-schema-iteration
-sidebar_position: 21
+sidebar_position: 12
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/backfill-and-schema-iteration/source.md"
 displayed_sidebar: default
 

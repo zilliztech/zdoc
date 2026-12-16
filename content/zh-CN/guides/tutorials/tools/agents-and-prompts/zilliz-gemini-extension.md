@@ -10,7 +10,7 @@ notebook: FALSE
 description: "面向 Gemini CLI 的 Zilliz Cloud 扩展是一个自然语言接口，可将 Zilliz Cloud 操作直接带入你的 IDE。无需记忆 CLI 命令或切换到 Web 控制台，只需用日常语言描述你想要的操作，插件会负责处理。 | Cloud"
 type: origin
 token: zh-zilliz-gemini-extension
-sidebar_position: 7
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-gemini-extension/source.md"
 displayed_sidebar: default
 

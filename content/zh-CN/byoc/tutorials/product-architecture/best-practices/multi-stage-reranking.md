@@ -10,7 +10,7 @@ notebook: FALSE
 description: "向量搜索根据向量相似度对候选结果进行排序。应用也可能需要考虑其他因素，例如热度或时效性。多级重排允许你在搜索过程中的不同位置，分别在候选结果合并之前和之后应用不同的排序逻辑。 | BYOC"
 type: origin
 token: zh-multi-stage-reranking
-sidebar_position: 5
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-stage-reranking/source.md"
 displayed_sidebar: default
 

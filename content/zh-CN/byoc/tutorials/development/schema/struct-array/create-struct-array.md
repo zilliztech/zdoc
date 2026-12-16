@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当一个 Entity 需要包含有序的结构化元素列表时，可以创建 StructArray Field。StructArray Field 是一个 element type 为 Struct 的 Array Field。每个 Struct 元素都遵循相同的 Schema，并且可以包含 Scalar subfield、Vector subfield，或二者同时包含。 | BYOC"
 type: origin
 token: zh-create-struct-array
-sidebar_position: 86
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-struct-array/source.md"
 displayed_sidebar: default
 

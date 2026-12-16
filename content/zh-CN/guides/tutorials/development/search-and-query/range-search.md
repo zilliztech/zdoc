@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Range Search 是一种通过指定搜索结果的相似度得分范围的方式提升 ANN Search 的召回质量的搜索增强方法。本节将介绍如何使用 Range Search 以及相关注意事项。 | Cloud"
 type: origin
 token: zh-range-search
-sidebar_position: 7
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/range-search/source.md"
 displayed_sidebar: default
 

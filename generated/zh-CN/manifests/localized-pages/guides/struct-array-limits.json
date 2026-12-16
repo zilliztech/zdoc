@@ -5,8 +5,8 @@
   "page": "struct-array-limits",
   "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "b9414e7873b54890ac4104229657055991eff49b04211c11fade7e80303797f7",
+    "navigation_digest": "afc5f29318c7e041ffd594317567906edf3617b39ec40ee0ea1aa9bcb8aa6cda",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
-    "sha256": "041026a2e6127e4ce6bc8d27ab54eff15ea1296c4afc21be70d24b6b63f80b55"
+    "sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
+      "sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/struct-array-limits.md",
+      "sha256": "4edf265db112f8f8a3962adec155bb282209274dd5f8197dee3f82dc1cb0290b"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzPfo5dwzo"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc5f2a88b69938e4783d4ffebf"
 }

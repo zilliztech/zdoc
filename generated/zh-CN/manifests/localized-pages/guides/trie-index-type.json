@@ -5,8 +5,8 @@
   "page": "trie-index-type",
   "page_url": "tutorials/development/index/scalar-index/trie-index-type",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d6f98cd71d9b25be3d258983e6788fe8c9936c72e9f52737f00b2cff258eeefd",
+    "navigation_digest": "b23c2d7cdd048045a30a0d288a59ebad3a888433c689a9685fa6a40ea88ad2de",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-    "sha256": "7d6b8f8f6334ddbf37ef1c829dcfe0d453b61c6fae22e9744af3ee36996f1246"
+    "sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
+      "sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/trie-index-type.md",
+      "sha256": "5d49d98ad64c6869672ecd92e496f41e657ac92b51eee87c6fd6aa8b5c8a5d28"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "reczz28iTfg19q8x"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc19fb14b351d0557ff6f46607"
 }

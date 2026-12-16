@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何授权 Zilliz Cloud 亚马逊云科技（中国）BYOC 或 BYOC-I 项目访问外部 Amazon S3 Bucket。您需要在 Bucket 所属的中国区账号中创建客户管理的 IAM 权限策略和角色，再将角色注册到 Zilliz Cloud。 | BYOC"
 type: origin
 token: zh-integrate-with-amazon-s3-cn
-sidebar_position: 68
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-amazon-s3-cn/source.md"
 displayed_sidebar: default
 

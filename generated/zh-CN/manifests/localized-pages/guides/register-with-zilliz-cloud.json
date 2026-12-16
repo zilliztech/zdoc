@@ -5,8 +5,8 @@
   "page": "register-with-zilliz-cloud",
   "page_url": "tutorials/get-started/register-with-zilliz-cloud",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3e382b589a03fc5b889c98a7f23a617f976338f2f65dc75515b2f23d4f0a7192",
+    "navigation_digest": "ac40f3a851f1b160c18930bbf1b93c65625043dcf7303fb155fca91121dc3e11",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/register-with-zilliz-cloud.md",
-    "sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+    "sha256": "e9e99e738aaa93a4185b0ab4d0ccfeffba2297db3ec29fa5c6b6fe3680cf16fd"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/register-with-zilliz-cloud.md",
-      "sha256": "5f4a1a39e01abf9488f697f54a964637bf27cca189603b1b85beb24d6b39f39c"
+      "sha256": "e9e99e738aaa93a4185b0ab4d0ccfeffba2297db3ec29fa5c6b6fe3680cf16fd"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
-      "sha256": "3296b9402c62cbf05499f2fb77902716ced19b44cee45b6d3eaf96b4837c3e16"
+      "sha256": "cf7e56db581dae3519d5f7efbe9bc8f5fb14c23c1c1f7f2a5f6d9f89d1cce3a5"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwlAZsDFb"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc3f47e219df4c99b0dce39c78"
 }

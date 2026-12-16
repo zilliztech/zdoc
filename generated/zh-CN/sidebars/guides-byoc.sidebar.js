@@ -143,12 +143,6 @@ module.exports = [
             "key": "doc:tutorials/get-started/faqs/faq-security"
           }
         ]
-      },
-      {
-        "type": "category",
-        "label": "版本说明书",
-        "key": "category:tutorials/get-started/release-notes",
-        "items": []
       }
     ]
   },
@@ -914,12 +908,6 @@ module.exports = [
             "key": "doc:tutorials/development/function/bm25-function"
           },
           {
-            "type": "category",
-            "label": "Text Embedding Function",
-            "key": "category:tutorials/development/function/text-embedding-funcs",
-            "items": []
-          },
-          {
             "type": "doc",
             "id": "tutorials/development/function/minhash-function",
             "label": "MinHash Function",
@@ -948,12 +936,6 @@ module.exports = [
                     "key": "doc:tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf"
                   }
                 ]
-              },
-              {
-                "type": "category",
-                "label": "Model Reranker",
-                "key": "category:tutorials/development/function/reranking-functions/model-based-rerankers",
-                "items": []
               },
               {
                 "type": "doc",
@@ -1602,12 +1584,6 @@ module.exports = [
           },
           {
             "type": "category",
-            "label": "从外部数据源迁移",
-            "key": "category:tutorials/management/migrations/migrate-from-external-sources",
-            "items": []
-          },
-          {
-            "type": "category",
             "label": "Zilliz Cloud 跨集群迁移",
             "key": "category:tutorials/management/migrations/migrate-between-clusters",
             "link": {
@@ -1903,12 +1879,6 @@ module.exports = [
       },
       {
         "type": "category",
-        "label": "私网连接",
-        "key": "category:tutorials/management/private-endpoint",
-        "items": []
-      },
-      {
-        "type": "category",
         "label": "账单管理",
         "key": "category:tutorials/management/billing-management",
         "items": [
@@ -1980,12 +1950,6 @@ module.exports = [
         "label": "成本管理",
         "key": "category:tutorials/management/cost-management",
         "items": [
-          {
-            "type": "category",
-            "label": "了解费用",
-            "key": "category:tutorials/management/cost-management/understand-cost",
-            "items": []
-          },
           {
             "type": "doc",
             "id": "tutorials/management/cost-management/analyze-cost",
@@ -2263,4 +2227,4 @@ module.exports = [
       }
     ]
   }
-]
+];

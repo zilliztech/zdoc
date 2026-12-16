@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 提供了一个直观的任务中心页面，将同一项目下的所有历史和异步数据任务整合在一起。 | Cloud"
 type: origin
 token: zh-job-center
-sidebar_position: 5
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/job-center/source.md"
 displayed_sidebar: default
 

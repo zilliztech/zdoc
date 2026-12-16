@@ -5,8 +5,8 @@
   "page": "api-comparison",
   "page_url": "tutorials/management/limits/api-comparison",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "c875c0478aa9dcfe9f0a45d922e5fe9626f2ad56aeb87d89872a63c1c04e1800",
+    "navigation_digest": "b692785133e86259b8aecf93043695832d5739a8d995c89b82d3bea464fd2dda",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/limits/api-comparison.md",
-    "sha256": "e90d815bbb6e84b0b4c388f6b25f4ae84ab81b1752641cb3a99d95bea82d1079"
+    "sha256": "e1c07f8861c3b3b7201d9597d0cecb1342e8e24099f741291815be8e9f031e57"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/limits/api-comparison.md",
-      "sha256": "e90d815bbb6e84b0b4c388f6b25f4ae84ab81b1752641cb3a99d95bea82d1079"
+      "sha256": "e1c07f8861c3b3b7201d9597d0cecb1342e8e24099f741291815be8e9f031e57"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/limits/api-comparison.md",
-      "sha256": "7c7443f5351eb0389668a022fd9633dadb8829cfe80be7b83193cb852b8b8052"
+      "sha256": "44a47fdd095140d938138fd270239999d06867f9d66222120fee34e1dd7da19e"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFLrvCcWP"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc0ec03b556f5efa47bd797616"
 }

@@ -5,8 +5,8 @@
   "page": "schema-design-hands-on",
   "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "f2014a9ad8f1fd0330264b8aeec7e4757e30966060fa96c3343b1957ef9c29e1",
+    "navigation_digest": "09c268ba18105798f2e6fd1e4cc7174e9ac5f09537543d1271c45693e8cfbfb3",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md",
-    "sha256": "457c1a6c467335dc6fbd6a702aee1767cdc1b1e506e680e6886b5f4aa477aca1"
+    "sha256": "b9345f91540ab9f9bd838e13a4913f07e5744246eaab2c0a4477d10bcf24acca"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md",
+      "sha256": "b9345f91540ab9f9bd838e13a4913f07e5744246eaab2c0a4477d10bcf24acca"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md",
+      "sha256": "f8342660d5ecab9c62cb56aaade556bf15e8f8968ea078bf8fd2963d1ca9c465"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzP2qI3gTl"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc354e22d32dc210b6f80fd0f6"
 }

@@ -5,8 +5,8 @@
   "page": "use-text-field",
   "page_url": "tutorials/development/schema/use-text-field",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "7d26a4ffee70eb906cf5fbf3910e6bd1f320526adaa114903cae6488b02b4bf5",
+    "navigation_digest": "674b4bc1ab7fd4344e56e0356fa7b0f5680aa061bb68adb7cda4809cbc849178",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-    "sha256": "f649cb5a0a9346d48899e7ff01f04764a34905aa7476a1f0a8bd1798a6620d6b"
+    "sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
+      "sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-text-field.md",
+      "sha256": "41821bb114a135517783abd212b38a6fd5140ee5ad69005c52cda5663f4220f5"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzOh1c7yck"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc722c9f43a472808274bd8128"
 }

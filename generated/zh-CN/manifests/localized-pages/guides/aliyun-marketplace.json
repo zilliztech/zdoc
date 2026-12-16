@@ -5,8 +5,8 @@
   "page": "aliyun-marketplace",
   "page_url": "tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "f49c87b04c051b09568aedabd21268c2562b9723c0b8817b84d9c36322e20e8d",
+    "navigation_digest": "39257435daf5b3bf3d6eefb2ed724a68d8e866e42d305874c319529b437df03b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
-    "sha256": "42b678cf45cc6976a8a0de94324e8fab7ec68a097fe6a15fffdb1f521fe5ff87"
+    "sha256": "dd724eef7ebd1b953403a7331a6fe7d5d6ddd8b31e2a57c13d72285c542385de"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
-      "sha256": "42b678cf45cc6976a8a0de94324e8fab7ec68a097fe6a15fffdb1f521fe5ff87"
+      "sha256": "dd724eef7ebd1b953403a7331a6fe7d5d6ddd8b31e2a57c13d72285c542385de"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
-      "sha256": "30c70676de29f3f17db5f89dae04c0329f5fbf0f772fde4d7e91df100a04ae1e"
+      "sha256": "759eb90bb2e7e6969c1f1cc12bb7b68cb5e7861486c091b58b5d04064bc13494"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFY1DYkAb"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc1d703f3dec443ed8a3432e3c"
 }

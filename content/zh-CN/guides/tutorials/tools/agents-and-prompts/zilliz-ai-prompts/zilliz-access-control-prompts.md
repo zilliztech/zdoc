@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
 token: zh-zilliz-access-control-prompts
-sidebar_position: 18
+sidebar_position: 9
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-access-control-prompts/source.md"
 displayed_sidebar: default
 

@@ -5,8 +5,8 @@
   "page": "k-means-clustering",
   "page_url": "tutorials/development/batch-jobs/k-means-clustering",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0db34adf3993874fb18ecb37956d0247fbd45c32c64df1dc346e742c232f18c2",
+    "navigation_digest": "e98bab1f7cf2d6d9d41cd5d1b2d51fa8d4b95efaff36b4d466a21a0a63e9f5c9",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/k-means-clustering.md",
-    "sha256": "1e5913e09c43ad8b453a35e623fdd9b368ed0763f7fa7da92eb73dd443008273"
+    "sha256": "b47eb90ba1495d33b58467500f192087e97ffefc811120771ca502be3b6bfdfe"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/k-means-clustering.md",
-      "sha256": "1e5913e09c43ad8b453a35e623fdd9b368ed0763f7fa7da92eb73dd443008273"
+      "sha256": "b47eb90ba1495d33b58467500f192087e97ffefc811120771ca502be3b6bfdfe"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvtjETHtZBq5"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc5aa333898e4c7eb56e0a69f1"
 }

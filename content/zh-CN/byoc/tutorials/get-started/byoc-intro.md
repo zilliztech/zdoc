@@ -10,7 +10,7 @@ notebook: FALSE
 description: "BYOC 部署方案可以帮助有需要的组织在自己的云账户下托管应用和数据，而无须使用 Zilliz Cloud 提供的基础设施。该方案适合因特定安全合规要求而需要拥有完整数据主权的组织使用。 | BYOC"
 type: origin
 token: zh-byoc-intro
-sidebar_position: 0
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/byoc-intro/source.md"
 displayed_sidebar: default
 

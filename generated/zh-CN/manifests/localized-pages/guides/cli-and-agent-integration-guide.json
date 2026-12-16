@@ -5,8 +5,8 @@
   "page": "cli-and-agent-integration-guide",
   "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "cb2924a9ad80a931a9cf62254663f1c843a233ef49035fb25786163b49ac664d",
+    "navigation_digest": "b14521bd7a0327bf5520bee193d3c89f22760b8c0f58caab4ace92896873c7a0",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
-    "sha256": "2fc8707096f29644822277b43407ce63eaa1ca0abbe064935a0c47e67ce4316b"
+    "sha256": "d39fadf68ab73adc9260cf35c5cb6490213b0a85898f4034333af8bf2c04c698"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
-      "sha256": "2fc8707096f29644822277b43407ce63eaa1ca0abbe064935a0c47e67ce4316b"
+      "sha256": "d39fadf68ab73adc9260cf35c5cb6490213b0a85898f4034333af8bf2c04c698"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
-      "sha256": "f48f4fbf0df158fe979c7489f639c9e9db19915d61d6a53172e1424f9a330403"
+      "sha256": "3ebd59545ff2fc1a6c635c2cafe7564c6090d9711c59f8a2f3abd9a1d6ff78e8"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwsu4DTeB"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc426d58fc270ef677c0fec5b3"
 }

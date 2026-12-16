@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何监控全球集群的状态、数据同步状态和性能。 | BYOC"
 type: origin
 token: zh-monitor-global-cluster
-sidebar_position: 36
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/monitor-global-cluster/source.md"
 displayed_sidebar: default
 

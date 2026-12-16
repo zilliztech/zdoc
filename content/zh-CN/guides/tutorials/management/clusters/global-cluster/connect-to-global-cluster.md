@@ -10,7 +10,7 @@ notebook: FALSE
 description: "全球集群开始运行后，您可以使用 Endpoint 和身份验证 Token 连接集群。本文介绍两种 Endpoint 类型、各自的适用场景，以及在优雅切换和强切期间的路由行为。 | Cloud"
 type: origin
 token: zh-connect-to-global-cluster
-sidebar_position: 33
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/connect-to-global-cluster/source.md"
 displayed_sidebar: default
 

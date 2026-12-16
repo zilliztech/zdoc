@@ -5,8 +5,8 @@
   "page": "vector-similarity-dedup",
   "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "ac04efc2b633fdb8fff0325a1630a92b99000b62001cefa00caac8e1ba6b4b07",
+    "navigation_digest": "25e0b7cc19c1c34dad0437bdbaf6bc463eb065c0872fb1c6b58cc19c6742ecd7",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
-    "sha256": "8a4209fc003a32b0dd7b02b333c022a3f1b830eeb6b995da74d0ba26813aebd7"
+    "sha256": "20c4ddd5e39c524a3bc4909795548cf6c0f5106eeb641cc926a39a1b73c09612"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
-      "sha256": "8a4209fc003a32b0dd7b02b333c022a3f1b830eeb6b995da74d0ba26813aebd7"
+      "sha256": "20c4ddd5e39c524a3bc4909795548cf6c0f5106eeb641cc926a39a1b73c09612"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvtjESaDjMf1"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd1d5b38a81349b63265ef959"
 }

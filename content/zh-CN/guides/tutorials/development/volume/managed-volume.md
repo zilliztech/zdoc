@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Managed Volume 是由 Zilliz Cloud 提供的存储空间，用于存放导入和迁移所需的数据文件。 | Cloud"
 type: origin
 token: zh-managed-volume
-sidebar_position: 65
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/managed-volume/source.md"
 displayed_sidebar: default
 

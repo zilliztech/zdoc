@@ -5,8 +5,8 @@
   "page": "setup-whitelist",
   "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "6271d35e822f9511c06e3a9ebe13922a344aea48ea3d3c02ed152f52266ddcd6",
+    "navigation_digest": "900909b38001f3417f38f12b1c72930e15b46d0ea9e185d3b4e0c3c2baa2dde5",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
-    "sha256": "a689e1937c1eda6fba7e0d44dbb7319c2f7dead372fe06630861e20d7fbe0f4f"
+    "sha256": "86f334c520f4c2a8662407c2bc2e33f93a6f922d42e11ac7f1ff06841e7fbda0"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
-      "sha256": "a689e1937c1eda6fba7e0d44dbb7319c2f7dead372fe06630861e20d7fbe0f4f"
+      "sha256": "86f334c520f4c2a8662407c2bc2e33f93a6f922d42e11ac7f1ff06841e7fbda0"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFrnwzchG"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocf0eb466b1b780ba45fe50fcb"
 }

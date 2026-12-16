@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本页介绍如何按父 Entity 对 StructArray Element-level Search 结果进行分组。当多个 Struct 元素匹配查询时，Element-level Search 可能从同一个 Entity 返回多个命中。Grouping 会折叠这些元素命中，使每个父 Entity 最多出现一次。 | BYOC"
 type: origin
 token: zh-grouping-search-with-struct-array
-sidebar_position: 32
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/grouping-search-with-struct-array/source.md"
 displayed_sidebar: default
 

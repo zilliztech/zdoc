@@ -10,7 +10,7 @@ notebook: FALSE
 description: "我们很高兴地宣布Zilliz Cloud 2.1.0的发布。此版本引入了一系列增强和功能，包括 RESTful API 接口和阿里云云市场。 | Cloud"
 type: origin
 token: zh-release-notes-210
-sidebar_position: 60
+sidebar_position: 33
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/release-notes-210/source.md"
 displayed_sidebar: releasesSidebar
 

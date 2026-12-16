@@ -5,8 +5,8 @@
   "page": "use-binary-vector",
   "page_url": "tutorials/development/schema/use-binary-vector",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "cef19935d1f615849a5c5b36ea04feb4b42590d4851113db1e9c556ecd63df76",
+    "navigation_digest": "4cb1d68b07dc6ae3448553ed94981f2e620691cf642976674bfa7650ae112412",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-binary-vector.md",
-    "sha256": "6ca0456189f988de220a139ddd77e229be62b973793b00ab06b7c2453d240833"
+    "sha256": "ecc31fca33a41d858a12ba9771aa1df1311863529f178946e759c563b7ac938e"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/schema/use-binary-vector.md",
+      "sha256": "ecc31fca33a41d858a12ba9771aa1df1311863529f178946e759c563b7ac938e"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/schema/use-binary-vector.md",
+      "sha256": "cb915e36a174ffb1a9793df639381a94b7824b7a4aeb38f74eaea3c773433494"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzOb1BPA9R"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toca3ca4ab65b3afe57adb19064"
 }

@@ -5,8 +5,8 @@
   "page": "arabic-analyzer",
   "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "3f73e06f29b02e5c15021eca38fdf4d3e32cdcace2d507addcd42848a39b72db",
+    "navigation_digest": "3977705fe19e26f3511a4d1a8f042792563718b9a8910ee89099b7148e433794",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md",
-    "sha256": "3c82d6ab2259d7af82edcc1e6d2a55fd9d3834a4cf77d900b28340015545e5df"
+    "sha256": "7a64b5c3e71041da3f8ad97e2851b0a3ad13a75e629a3ed9ec40047e09f09bae"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md",
+      "sha256": "7a64b5c3e71041da3f8ad97e2851b0a3ad13a75e629a3ed9ec40047e09f09bae"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md",
+      "sha256": "d5f0f1d3ce149320e446b6e1f4207ce38cf6a37da4fca5cc03242f1904c3f069"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvrp4lblDV4J"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc8c279b259be90f5d87e76005"
 }

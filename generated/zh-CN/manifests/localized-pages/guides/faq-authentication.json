@@ -6,7 +6,7 @@
   "page_url": "tutorials/get-started/faqs/faq-authentication",
   "inputs": {
     "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "f4c16779dd35077f19b742a0d9551cbab3890c85a5eacaa1d69f86127f883011",
+    "navigation_digest": "657d7681028dbbd8f7b0cc4a038828260d0e45bf4445bcb0cd5f20ec28cc5ad2",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-authentication.md",
-    "sha256": "3d587c16bd40eabb4485a9399abe744763e3713883719f888d219420dfe9cd11"
+    "sha256": "715eadc1e72375c32869a82fcc6e408d6896dad1d38660532135893ee3b8664e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "3d587c16bd40eabb4485a9399abe744763e3713883719f888d219420dfe9cd11"
+      "sha256": "715eadc1e72375c32869a82fcc6e408d6896dad1d38660532135893ee3b8664e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "6884a8f54bf2c1ba62789cb317b3fd7e763ce684473c4b8906b9288851a22665"
+      "sha256": "94b32e3ecdc8ca6295f30398b9fe0849dc7d3fe7c4530a711aa2e06e07a5ca0b"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49729073742",
-  "reference_record_id": "reczz28m6pTlPeWw"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc11a8ec78fd4e75b02bfe297f"
 }

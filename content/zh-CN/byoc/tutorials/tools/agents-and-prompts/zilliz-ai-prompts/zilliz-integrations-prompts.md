@@ -10,7 +10,7 @@ notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
 token: zh-zilliz-integrations-prompts
-sidebar_position: 19
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-integrations-prompts/source.md"
 displayed_sidebar: default
 

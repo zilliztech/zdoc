@@ -10,7 +10,7 @@ notebook: FALSE
 description: "最后更新时间：2025 年 10 月 13 日 | Cloud"
 type: origin
 token: zh-feature-availability
-sidebar_position: 11
+sidebar_position: 8
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/feature-availability/source.md"
 displayed_sidebar: default
 

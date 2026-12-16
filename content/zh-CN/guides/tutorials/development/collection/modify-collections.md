@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Collection 创建完成后，您还可以对 Collection 的名称及相关设置进行修改。本文主要介绍如何修改 Collection 及进行修改操作时的注意事项。 | Cloud"
 type: origin
 token: zh-modify-collections
-sidebar_position: 49
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/modify-collections/source.md"
 displayed_sidebar: default
 

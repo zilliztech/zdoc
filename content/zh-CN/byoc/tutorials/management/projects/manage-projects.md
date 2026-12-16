@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，项目位于组织和集群层级之间，用于分组集群、Volume 和相关资源。同一项目下所有资源都部署在同一云地域中。 | BYOC"
 type: origin
 token: zh-manage-projects
-sidebar_position: 4
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-projects/source.md"
 displayed_sidebar: default
 

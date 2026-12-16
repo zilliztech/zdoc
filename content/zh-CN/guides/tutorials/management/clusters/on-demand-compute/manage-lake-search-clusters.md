@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本指南介绍如何管理湖检索型。 | Cloud"
 type: origin
 token: zh-manage-lake-search-clusters
-sidebar_position: 25
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-lake-search-clusters/source.md"
 displayed_sidebar: default
 

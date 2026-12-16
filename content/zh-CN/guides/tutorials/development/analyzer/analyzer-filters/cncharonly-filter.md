@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`cncharonly` 过滤器删除包含任何非汉字的词项。当您希望专注于中文文本时，该过滤器非常有用，可以过滤掉包含其他文字、数字或符号的词项。 | Cloud"
 type: origin
 token: zh-cncharonly-filter
-sidebar_position: 168
+sidebar_position: 5
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cncharonly-filter/source.md"
 displayed_sidebar: default
 

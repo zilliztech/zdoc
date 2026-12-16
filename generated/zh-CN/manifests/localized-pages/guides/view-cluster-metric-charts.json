@@ -5,8 +5,8 @@
   "page": "view-cluster-metric-charts",
   "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "fbb25f21318c42113e360e8f39cb7ca27bc77bac77421cd294f71ce5a8b9f496",
+    "navigation_digest": "16f1f86c6c06de994395ab17aa7fcba9217420e37d63ad26d747e6095d110b5d",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-    "sha256": "3611a73607c8e59e677e968c64986ad7551f779ce57922b6cb18257edbe63b80"
+    "sha256": "283110eb0d1d5d9e2776155089c89966f134999f105a87b90e0e9b369b8f27ea"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "sha256": "3611a73607c8e59e677e968c64986ad7551f779ce57922b6cb18257edbe63b80"
+      "sha256": "283110eb0d1d5d9e2776155089c89966f134999f105a87b90e0e9b369b8f27ea"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "sha256": "1994584e1f954acc2469beb27e3b6bcf5a67e39f2142851b37844d804d1052f3"
+      "sha256": "73dc7706c8cb2eaf5c638383a4b884fb75cf05cd6fdc1b6231caa63b8d7b99e2"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFbKFMWXI"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocb86ba2370e57b524bd5563d2"
 }

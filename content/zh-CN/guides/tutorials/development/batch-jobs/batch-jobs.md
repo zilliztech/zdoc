@@ -10,7 +10,7 @@ notebook: FALSE
 description: "批量任务让你可以以分布式、离线的方式处理托管在 Zilliz Cloud 上的大规模数据集。具体来说，您可以创建批量任务，完成去重、聚类等任务，或分析您的向量数据。 | Cloud"
 type: origin
 token: zh-batch-jobs
-sidebar_position: 121
+sidebar_position: 11
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/batch-jobs/source.md"
 displayed_sidebar: default
 

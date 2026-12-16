@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，无论集群是否运行，只要存储了数据或备份文件，就会产生存储费用。 | Cloud"
 type: origin
 token: zh-storage-cost
-sidebar_position: 136
+sidebar_position: 4
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/storage-cost/source.md"
 displayed_sidebar: default
 

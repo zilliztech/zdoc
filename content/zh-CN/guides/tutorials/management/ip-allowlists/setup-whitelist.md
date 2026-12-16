@@ -10,7 +10,7 @@ notebook: FALSE
 description: "在 Zilliz Cloud 中，白名单是项目级别的安全设置，适用于项目下的所有集群。设置后，仅白名单中的 IP 地址可以访问您项目下的所有集群。白名单能够有效降低受到恶意攻击的风险 | Cloud"
 type: origin
 token: zh-setup-whitelist
-sidebar_position: 110
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/setup-whitelist/source.md"
 displayed_sidebar: default
 

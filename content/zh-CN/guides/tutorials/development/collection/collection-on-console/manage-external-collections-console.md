@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本页介绍如何通过 Zilliz Cloud Web 控制台管理 External Collection。 | Cloud"
 type: origin
 token: zh-manage-external-collections-console
-sidebar_position: 59
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-external-collections-console/source.md"
 displayed_sidebar: default
 

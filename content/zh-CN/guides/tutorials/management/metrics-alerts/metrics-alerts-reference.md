@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍 Zilliz Cloud 的组织级指标、Serving 集群的资源、性能和数据指标，以及可按单个 Collection 查看的性能和数据指标。 | Cloud"
 type: origin
 token: zh-metrics-alerts-reference
-sidebar_position: 67
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/metrics-alerts-reference/source.md"
 displayed_sidebar: default
 

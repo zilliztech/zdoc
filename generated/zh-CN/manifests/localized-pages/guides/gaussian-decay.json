@@ -5,8 +5,8 @@
   "page": "gaussian-decay",
   "page_url": "tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "0a1c2016e6355efdae974dfe0b5a3f1362e89935a3458e9b6038fc5d04161a72",
+    "navigation_digest": "0a74996e85eea5c92411c27f94ba0106e76100441577adc6528e6c46aabdf46a",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
-    "sha256": "f16f741dc60b7df28817a6137889ac6f19df61d92758e7a415ced027e273ee6e"
+    "sha256": "194a228cafb5bad62aea076df73823237913f37a2c63fc2ba0f9114d59e9d986"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
+      "sha256": "194a228cafb5bad62aea076df73823237913f37a2c63fc2ba0f9114d59e9d986"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/function/reranking-functions/decay-rankers/gaussian-decay.md",
+      "sha256": "07e7015cab0e4e93bf5ad9e851969d74f0f42afb81da021c1f97b758cd3bbc61"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmzHD0m1woB"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc1961d325c15c513870ed13cd"
 }

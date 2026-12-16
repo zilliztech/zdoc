@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz Cloud 跨集群迁移允许您在集群之间传输数据，无论它们位于同一组织内还是跨不同组织。主要使用场景包括： | BYOC"
 type: origin
 token: zh-migrate-between-clusters
-sidebar_position: 64
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-between-clusters/source.md"
 displayed_sidebar: default
 

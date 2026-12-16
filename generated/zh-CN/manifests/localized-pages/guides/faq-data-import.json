@@ -6,7 +6,7 @@
   "page_url": "tutorials/get-started/faqs/faq-data-import",
   "inputs": {
     "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "db77ea3c596495aeb35d7398cac13ded9b8cf849",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "513d09f3c546cb03a597ff77b24ae35736a938fc6f4cd9f47f3b8b281846f34b",
+    "navigation_digest": "4eaa4963e4c4b200ef2de68732f4ea95a82e42533d9f104638a74632dfc8870e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-data-import.md",
-    "sha256": "00192acefdb83455f7ac2399e835e984fbc8dc47db10a1a6bbdf55d480bf074d"
+    "sha256": "5a3750045d3b20ebad37f4d9cef7deaa62057363174d23434090e74b2e0af144"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-data-import.md",
-      "sha256": "00192acefdb83455f7ac2399e835e984fbc8dc47db10a1a6bbdf55d480bf074d"
+      "sha256": "5a3750045d3b20ebad37f4d9cef7deaa62057363174d23434090e74b2e0af144"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-data-import.md",
-      "sha256": "91fbc8f8dfaeca95a05ccd6296c4bfab0b33a96c2358f400edc09d6efe93124b"
+      "sha256": "900d6b52f53fb35c8cad9de4c91e569a9cd9c5b4a371de8eec67e9c228281c3a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49729073742",
-  "reference_record_id": "reczz28m6pTlOB7D"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocd7ea709138c79e27c91e2656"
 }

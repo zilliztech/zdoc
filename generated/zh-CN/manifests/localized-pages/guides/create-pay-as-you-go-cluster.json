@@ -5,8 +5,8 @@
   "page": "create-pay-as-you-go-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -22,27 +22,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "f343db7e419501feee55a4b81b1e7bdc6b48a75a713ef0a1ecc7b5703dca560f",
+    "navigation_digest": "3d0a1d7de055044bf865e47ca198cb999eb53311fea8e192f212115d54f4227b",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-    "sha256": "90d0b1d0edb37eced5c442ce22ea1253dac304b37a3777670903bba7fc92476c"
+    "sha256": "0698a48b39b2d9fb268c3e6300186526ebdb545aa4899e35522300f58179dfde"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "90d0b1d0edb37eced5c442ce22ea1253dac304b37a3777670903bba7fc92476c"
+      "sha256": "0698a48b39b2d9fb268c3e6300186526ebdb545aa4899e35522300f58179dfde"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "ef067151ffbfdcfc68adf5f091a18cee5e4fdae39d70a3a3de72110a9ce3857b"
+      "sha256": "ac21f5cb782ce2562ecbe9f2e89de43528d465c7ce9038b6d54d9299490c797a"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvu1X5ZCjDPi"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc552ffea6bdbfd4e1dc06f7cb"
 }

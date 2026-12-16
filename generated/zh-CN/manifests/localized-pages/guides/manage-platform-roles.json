@@ -5,8 +5,8 @@
   "page": "manage-platform-roles",
   "page_url": "tutorials/management/access-control/manage-platform-roles",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "1f47ca64d0d408ed93d8c182a33fcd886c0ef4366676cecd41b502871052fc42",
+    "navigation_digest": "1528d2b4781426b89ffdda57cd83d61291c051f5d42de1a10a2d700bf5f6f07e",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
-    "sha256": "03ae95d8549e303bd822367aeee54117d13c8d8601b92041cd65377afc29d979"
+    "sha256": "94b49282cb7ac7bcff7250501ebd30b6265f9d65a3aa1c9636f3bcff60e50c28"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "03ae95d8549e303bd822367aeee54117d13c8d8601b92041cd65377afc29d979"
+      "sha256": "94b49282cb7ac7bcff7250501ebd30b6265f9d65a3aa1c9636f3bcff60e50c28"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "65d6306e878a8e1b2033ec794f8c251823ab58e9d8b4a87aa17d03088433e4b6"
+      "sha256": "bfed3e3cff4ab3e5c687eca001bfe3b07bd6bbc1f82b0ebfaa154866b349ad41"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvsD0ybkGHdy"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc6fd45515392b6e763cefa70d"
 }

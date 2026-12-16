@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文介绍如何安装 Milvus SDK，以连接到 Zilliz Cloud 集群。 | Cloud"
 type: origin
 token: zh-install-sdks
-sidebar_position: 0
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/install-sdks/source.md"
 displayed_sidebar: default
 

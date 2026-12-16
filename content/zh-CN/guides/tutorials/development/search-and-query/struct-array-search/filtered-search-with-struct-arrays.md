@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本页介绍如何为 StructArray Field 上的向量搜索添加标量过滤。StructArray 过滤分为两个层级：Row-level 过滤器用于选择父 Entity，Element-level 过滤器用于限制哪些 Struct 元素参与 Element-level Vector Search。 | Cloud"
 type: origin
 token: zh-filtered-search-with-struct-arrays
-sidebar_position: 30
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/filtered-search-with-struct-arrays/source.md"
 displayed_sidebar: default
 

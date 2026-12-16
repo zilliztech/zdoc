@@ -5,8 +5,8 @@
   "page": "migrate-from-qdrant",
   "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "d4f14ba618b7dd950d463c8712d86777362db21a7b7529e1ba8a9f87b26b214c",
+    "navigation_digest": "7791ea843738eda573eba1e316e327aeccfd1d3960811f7b92786a86b8c60a21",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
-    "sha256": "5b947df8accd0ae2cc82592c171588a09be0dc7a5a6fcc1b714c1850d078c9a1"
+    "sha256": "82c5fdcde7b41ad3ea78da7fbc0fcf33a7c11fe3fda4f50ac50085ea7462a753"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
-      "sha256": "5b947df8accd0ae2cc82592c171588a09be0dc7a5a6fcc1b714c1850d078c9a1"
+      "sha256": "82c5fdcde7b41ad3ea78da7fbc0fcf33a7c11fe3fda4f50ac50085ea7462a753"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSF7Jidnfu"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc4b5aa751c9c276e2c0a3f6fb"
 }

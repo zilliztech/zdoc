@@ -5,8 +5,8 @@
   "page": "cu-types-explained",
   "page_url": "tutorials/get-started/cu-types-explained",
   "inputs": {
-    "master_commit": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "560ab34a09799f04ecb59166d7310d2277d51056472a956f96dffc4396ec563d",
+    "navigation_digest": "0ca1a40d65019ac582c6b52ac6f5f32b4a8c4d3e8a25cd0d9bbbeb3812264f05",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/cu-types-explained.md",
-    "sha256": "777a5d0a262d937682dddc9d87232cb61433f05e3ca4c529c5573db842250f08"
+    "sha256": "8ecd836b60e0bf852fb7103cb5c727e3519ffb3e57fc80c80a51c5da360cfeae"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/cu-types-explained.md",
-      "sha256": "777a5d0a262d937682dddc9d87232cb61433f05e3ca4c529c5573db842250f08"
+      "sha256": "8ecd836b60e0bf852fb7103cb5c727e3519ffb3e57fc80c80a51c5da360cfeae"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/cu-types-explained.md",
-      "sha256": "f546817fb5095193511476b7f6adb11c8473c798a9408c26a6807167deb40430"
+      "sha256": "ca1f8da37b02a9a33c8ead2e39f2cde6f833d2e89d6f3798396fe33bddb74ddc"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49498466099",
-  "reference_record_id": "recvmzwEzqBHA3"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocdc3bd6f1925baa586ba44647"
 }

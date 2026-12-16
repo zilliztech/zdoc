@@ -10,7 +10,7 @@ notebook: FALSE
 description: "本文将介绍如何查看、重命名和删除已有的备份文件。 | Cloud"
 type: origin
 token: zh-manage-backup-files
-sidebar_position: 50
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-backup-files/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "`length` 过滤器删除不符合指定长度要求的词项，使您能够控制在文本处理过程中保留的词项长度。 | Cloud"
 type: origin
 token: zh-length-filter
-sidebar_position: 170
+sidebar_position: 7
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/length-filter/source.md"
 displayed_sidebar: default
 

@@ -10,7 +10,7 @@ notebook: FALSE
 description: "Zilliz 提供全托管 Milvus 服务，在安全设计的基础上简化向量搜索应用的部署和扩展，并避免你构建和维护复杂基础设施，包括 Zilliz 提供的云基础设施以及你自己的基础设施。 | Cloud"
 type: origin
 token: zh-terraform-provider
-sidebar_position: 24
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/terraform-provider/source.md"
 displayed_sidebar: default
 

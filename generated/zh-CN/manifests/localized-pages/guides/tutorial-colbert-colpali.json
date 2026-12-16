@@ -5,8 +5,8 @@
   "page": "tutorial-colbert-colpali",
   "page_url": "tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,15 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "dd9027a8306e3eb32003164d0077b5dcc740e4e82eab0610ece2e7fb39e649d5",
+    "navigation_digest": "4d76f3cde1bbd551e2d8f7d226ed0f9fcbe0d816958c2815a54293c1f3d71c99",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md",
-    "sha256": "93d6ed5cd8a8b1b8f0b75a6e501494dc5cc8a87aa43724eddaf0dce462dfd735"
+    "sha256": "edaf1d73f5931e7fccb54c5a747f02b4500c14281c800d0fccbafefceb5da8f9"
   },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md",
+      "sha256": "edaf1d73f5931e7fccb54c5a747f02b4500c14281c800d0fccbafefceb5da8f9"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md",
+      "sha256": "523cbc1dfedb0a54f645aad51280cbb9e9591fc762475225d945f2650a0e3a3b"
+    }
+  ],
   "channel": null,
-  "fetch_run_id": "48127823336",
-  "reference_record_id": "recvmB4WDe8LyN"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "tocac3a43ccbf9af3b3b1c251a1"
 }

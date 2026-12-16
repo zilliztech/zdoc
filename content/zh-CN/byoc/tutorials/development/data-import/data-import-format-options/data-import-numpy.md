@@ -10,7 +10,7 @@ notebook: FALSE
 description: "作为 Numpy 标准二进制文件格式，`.npy` 格式用于存放单个数组及其形状和数据类型信息，以便在不同机器上正确重构。 | BYOC"
 type: origin
 token: zh-data-import-numpy
-sidebar_position: 111
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-import-numpy/source.md"
 displayed_sidebar: default
 

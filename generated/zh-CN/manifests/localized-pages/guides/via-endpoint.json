@@ -5,8 +5,8 @@
   "page": "via-endpoint",
   "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,22 +26,22 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "e1f8b9ffd947dfa0d82187f0183c307170fb62053a975618d6cd536526a3aeaa",
+    "navigation_digest": "7e5a576e54be90c33eff5be146943fbc724161cde7686b90b60595785ad09afd",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-    "sha256": "56da11813b3a530e6fa6427236a2d3cf35ad6d268fee7cfcb60968a6fd75650d"
+    "sha256": "32ca6e0b2e92feb2e2acc7ecddebbd98b94d1eeb89d63f587c2b32f75d2a5986"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-      "sha256": "56da11813b3a530e6fa6427236a2d3cf35ad6d268fee7cfcb60968a6fd75650d"
+      "sha256": "32ca6e0b2e92feb2e2acc7ecddebbd98b94d1eeb89d63f587c2b32f75d2a5986"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFMKZ2roh"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc56e7f861b5ad24969ecb03de"
 }

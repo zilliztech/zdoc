@@ -10,7 +10,7 @@ notebook: FALSE
 description: "为满足用户不同需求，Zilliz Cloud 提供多种不同能力的计算单元（CU）供您选择。但是，为不同类型 CU 集群中的 Collection 创建索引时，通常需要根据所选择的 CU 类型调整索引参数。为了方便您创建索引，免去调节参数的麻烦，Zilliz Cloud 使用 AUTOINDEX 的索引类型。 | Cloud"
 type: origin
 token: zh-autoindex-explained
-sidebar_position: 196
+sidebar_position: 3
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/autoindex-explained/source.md"
 displayed_sidebar: default
 

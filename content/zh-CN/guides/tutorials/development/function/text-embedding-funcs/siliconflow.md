@@ -10,7 +10,7 @@ notebook: FALSE
 description: "了解如何在 Zilliz Cloud 中使用硅基流动的 Embedding 模型。 | Cloud"
 type: origin
 token: zh-siliconflow
-sidebar_position: 132
+sidebar_position: 1
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/siliconflow/source.md"
 displayed_sidebar: default
 

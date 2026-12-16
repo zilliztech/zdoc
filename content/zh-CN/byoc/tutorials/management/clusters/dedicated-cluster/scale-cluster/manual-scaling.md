@@ -10,7 +10,7 @@ notebook: FALSE
 description: "当您明确知道所需的目标资源配置时，可以使用手动扩缩容来调整 Dedicated 服务集群的规格。您可以增加或减少 Query CU 来调整集群容量，也可以增加或减少 Replica 来调整查询吞吐和可用性。 | BYOC"
 type: origin
 token: zh-manual-scaling
-sidebar_position: 16
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manual-scaling/source.md"
 displayed_sidebar: default
 

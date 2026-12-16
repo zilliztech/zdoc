@@ -10,7 +10,7 @@ notebook: FALSE
 description: "您可以将另一 Zilliz Cloud Serving 集群上的 Collection 用作 External Collection 的数据源。 | Cloud"
 type: origin
 token: zh-use-collection-from-a-dedicated-cluster-as-data-source
-sidebar_position: 62
+sidebar_position: 2
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 displayed_sidebar: default
 

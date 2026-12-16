@@ -5,8 +5,8 @@
   "page": "payment-billing",
   "page_url": "tutorials/management/billing-management/payment-billing",
   "inputs": {
-    "master_commit": "f6c741eaa3c6450bc898b76e7065f4e6ee380736",
-    "dev_commit": "3066db15285d6016e3d8655da4917a6aae91de3e",
+    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
+    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -26,27 +26,27 @@
       }
     ],
     "md2md_version": "1.3.0",
-    "navigation_digest": "afd5b6a08a1af3e046e4b65249fdc5dd617a11efae81973d1fd10ba1e2532461",
+    "navigation_digest": "63fc975194ff702fa86ea2dc10f2fc8488d61c90b9ed88789519d75a79fefb33",
     "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
     "images": []
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
-    "sha256": "e51f82a10c28a56892c3ba69e274b873a47ef2e6a43085e1c58686f112c99cca"
+    "sha256": "afeb364590dc4c021f1e22652444f9f8c8c223ec223bed5fcc42af15726ddd22"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "e51f82a10c28a56892c3ba69e274b873a47ef2e6a43085e1c58686f112c99cca"
+      "sha256": "afeb364590dc4c021f1e22652444f9f8c8c223ec223bed5fcc42af15726ddd22"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "8a5877de0970c8567eaaa3f41caa6bb55b609e1334a733d611c3467ddc050aa1"
+      "sha256": "2e7d52ad8d9182f36e21db678a9c2ed562a2186da7186b75be9490df1befa7e9"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49699632356",
-  "reference_record_id": "recvmSFyy3xAp1"
+  "fetch_run_id": "49741344361",
+  "reference_record_id": "toc0e41617b31123204b8efc1d7"
 }
