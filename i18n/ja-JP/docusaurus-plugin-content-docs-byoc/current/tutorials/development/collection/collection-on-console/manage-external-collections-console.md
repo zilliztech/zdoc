@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-external-collections-console
 sidebar_label: "外部コレクションの管理（コンソール）"
-sidebar_position: 1
+sidebar_position: 29
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-external-collections-console/source.md"
 
 ---

@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-create-cross-account-sa
 sidebar_label: "クロスアカウントサービスアカウントを作成する"
-sidebar_position: 3
+sidebar_position: 10
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-sa/source.md"
 
 ---

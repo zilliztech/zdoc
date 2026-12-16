@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-deploy-byoc-i-azure
 sidebar_label: "Microsoft Azure での BYOC-I のデプロイ"
-sidebar_position: 6
+sidebar_position: 18
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-azure/source.md"
 
 ---

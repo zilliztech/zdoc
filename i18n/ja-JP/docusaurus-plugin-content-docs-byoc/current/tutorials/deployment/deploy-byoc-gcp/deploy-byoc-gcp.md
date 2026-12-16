@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-deploy-byoc-gcp
 sidebar_label: "GCP に BYOC をデプロイ"
-sidebar_position: 4
+sidebar_position: 13
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-gcp/source.md"
 
 ---
@@ -163,7 +163,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     バケットの設定およびサービスアカウントの作成の詳細については、[Create Cloud Storage Bucket and Service Account](./create-bucket-and-service-account) を参照してください。
 
-1. **GKE Settings** で、GKE 管理用の **GKE Cluster Name** と **Service Account Email** を設定します。
+1. In **GKE Settings**, set **GKE Cluster Name** and **Service Account Email** for GKE management.
 
     Zilliz Cloud は、指定したサービスアカウントを使用して、指定した名前の GKE クラスターをお客様に代わってデプロイし、その GKE クラスターにデータプレーンをデプロイします。
 

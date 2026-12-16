@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-required-api-services-gcp
 sidebar_label: "必要な GCP API サービス"
-sidebar_position: 6
+sidebar_position: 19
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-api-services-gcp/source.md"
 
 ---

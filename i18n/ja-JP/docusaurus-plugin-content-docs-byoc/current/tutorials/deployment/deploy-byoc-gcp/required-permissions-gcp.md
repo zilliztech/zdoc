@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-required-permissions-gcp
 sidebar_label: "必要な権限"
-sidebar_position: 5
+sidebar_position: 15
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-permissions-gcp/source.md"
 
 ---
