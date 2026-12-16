@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "page_id": "google-antigravity-plugin",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "google-antigravity-plugin",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/google-antigravity-plugin.json",
+    "file_sha256": "ec6741eba564080e81cdeb66f4c7e2651e73d8439a1ab2023d5f1686305269ec",
+    "channels": {
+      "current_sha256": "46632c61009686191078467be7b0cb59f4406787bfc26b443378cdb81fe984a2",
+      "next_sha256": "46632c61009686191078467be7b0cb59f4406787bfc26b443378cdb81fe984a2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "420793158f7f5524b4123ebca0a47fcea4e79796d04dc61f615be5316ba369eb",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:00:04.260Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "646656028cd62be5095e70599cef83418832191604291dd75a941584d3397652",
+      "zh_sha256": "7196df0504426bf86e2b89bfdaadc15fcdf5d7fafb9439d7fc4cc47167f6837b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "概述",
+      "en_sha256": "8b1d26ee60326905472983c94590b00fe59105345816682486202360d04908ba",
+      "zh_sha256": "bba322481674b361349ba73ce98cab965d088c42a7970407fb6507b78ef1521c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "前提条件",
+      "en_sha256": "61726bd3f294f8fbb475fe3fcc5f9327626bb8e52b0df1ce644a397e0c07adcb",
+      "zh_sha256": "7300f73c7b21931819571b9971a2c4b6365119865f7f704c8776eb84cb0e30b1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "初始步骤",
+      "en_sha256": "ba7a7757750673e2e981fdcdd24488310b429d1462edc7958a0423804c18c947",
+      "zh_sha256": "e2311a45f93e5568a55b7b30ebc4572ce050651e16521af454c982d2753ae1e6",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "8541f33f4db49a83456dfa9d054a9d87a59df28ed67539e32e6d8c496c85e45a"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "f3fee7f77309b96088a42fc0ba9dc18ea497282c259cc0727888f1c6fcb78cf1"
+        }
+      ]
+    },
+    {
+      "anchor": "antigravity",
+      "en_sha256": "909ccc3b9e0f7cd595ccc95e78c07eb35bb1b923f4966642a10990783907a2c0",
+      "zh_sha256": "e0ab5ad27284c9d842fedcea71db392d0f6f46b90e5d1335324d6d88d9c91ad9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "1day-0-gcp-parquet",
+      "en_sha256": "e048052f8d655119b079f8b05cbb4d61ee2ec946840307420b982843a4d95aa4",
+      "zh_sha256": "35afe6a13e12b6b9c78a5f9050b325b81c4111ce24c0606882b295d6673188cc",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "e754e0cafafad949208639d1f9752e427b5e5ae83b8a3254cfead157a9aa63cf"
+        }
+      ]
+    },
+    {
+      "anchor": "2-antigravity-artifacts",
+      "en_sha256": "3bd629730ad074f588f335fe6d16d07f5eb1d79cc46967b3bd564b5dd7b2b511",
+      "zh_sha256": "021f9a26e667052529ae4b01e2058252c37715dca006556fddd3f1ca86b4d7c3",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "e58cbf6ce4717e25e1f8409cea563d4a47a3899d77a3b136144cf7de3f8876b2"
+        }
+      ]
+    },
+    {
+      "anchor": "3day-2-p99",
+      "en_sha256": "f7eecfd403cdb66540d5f9cf1444be5cc611948f3d14c8fb60cf307caf59bb2a",
+      "zh_sha256": "10c435b006157f2ac589dffa30d5c78a98495d67f01e5a3a3c1a7cef66c61095",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "e1527a4e2e149541561a8b407d32e8a0708f2b39118304b84e557886cd407e1d"
+        }
+      ]
+    },
+    {
+      "anchor": "故障排查",
+      "en_sha256": "b2fb76275525aa40fe7fbe9b57d549673e83e2ab214b3ddb7111d571c5e14f92",
+      "zh_sha256": "0b04ad530e0fa5ca3ae68f25bb77f1637f0e544a7f579af78468b1b51066ed49",
+      "code_blocks": []
+    }
+  ]
+}

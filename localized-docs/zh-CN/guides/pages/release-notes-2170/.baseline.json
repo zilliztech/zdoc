@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2170",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2170",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2170.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2170.json",
+    "file_sha256": "6fe0fe2aeecb66fb2829fad77feb9c4b72134b9626d550b56487c3244499ddf0",
+    "channels": {
+      "current_sha256": "f7386efce87cdadef36da75727df2ba14a8365a722bafe03fc351e9765d76f95",
+      "next_sha256": "f7386efce87cdadef36da75727df2ba14a8365a722bafe03fc351e9765d76f95"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "113fe019aab0657f4ad928177bb07eea1be95a90b29d14dea8d68dfdf38cfb9d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:24.109Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "183b91c6837bb8b38f409000e90d28cb282ddfa3daf9be017791c2dda5457188",
+      "zh_sha256": "5c13c9adf40010228b16ace71458ddcc1c9b7a2a05a5bd6b96f13df06156974d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "52d1ee8d4555d47016c591f9e644255caed9b20bc064310d606cfbe223408189",
+      "zh_sha256": "8ff3c85cfeebe29bafcef0a21da77e82f23eb1f29eac3106d4be5d6d32e34bc0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "refined-user-interface-and-best-practice-docs-improving-the-migration-experience",
+      "en_sha256": "e966552671e45424c6eb338ac881c4d1a2a8aaff2f523e2678b803a2284e4288",
+      "zh_sha256": "964a29a36d2c8f61c2baebf3c7b569bdbe44e95d3edf80fc42fab8c5a6190e5d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "policy-based-alerts-for-granular-and-flexible-monitoring",
+      "en_sha256": "05a81ac1246afc50db88950b8d572e129c279875e491dde73d2cc54924f0255b",
+      "zh_sha256": "397b38293026e96d0715557574b63cf9c8d10a188deabe6cad5080281e992497",
+      "code_blocks": []
+    },
+    {
+      "anchor": "ui-support-for-mmap-settings",
+      "en_sha256": "d6b0c1bc49db4b57f8fe4f9758ab8eadd36a9e994dbd1d95ffed8d3579b03011",
+      "zh_sha256": "a44e2a8caf5ee2fed804204377486c4bfa2539c94eccdbbc4c10324e77c96289",
+      "code_blocks": []
+    },
+    {
+      "anchor": "well-designed-ai-assistance-connects-you-directly-to-zilliz-supports",
+      "en_sha256": "d51de823b3ca8dd70cca151711a32db5576361867a8bb7f1c5c926558569d749",
+      "zh_sha256": "e7e4d908a7214652b206d50f731727a5b3e7c8188fd3048c249e02a1cf922b9f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-improvements",
+      "en_sha256": "84781a5bd28848498fe8ca9138a939331cb24ba782463dc697d3d25011bb5dd5",
+      "zh_sha256": "9deeda69e0ab837775659b50007ed9c139e6ec2801832755f6899b3dcdd8d1f9",
+      "code_blocks": []
+    }
+  ]
+}

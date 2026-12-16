@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2610",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2610",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2610.json",
+    "file_sha256": "8f417ef9f48d12fb514faea3d4c9d98a941b6be6c2ca9f41e967f3cc14f59106",
+    "channels": {
+      "current_sha256": "7fdd613fe231b35d64ba720400d5f7c9d41887dfd966b231db3597e20fbeb75a",
+      "next_sha256": "7fdd613fe231b35d64ba720400d5f7c9d41887dfd966b231db3597e20fbeb75a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "374b59c4b89d42c0195ee9c8c62f28fc693308bbc6337457e81e3c67c53204df",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:19.356Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "906b5d76b20503a333bb75e447e0b4ef18eb691986f74dea151ba78105e47d3a",
+      "zh_sha256": "4233964dca21c9ed5bbcf6951a4b326af3596b086dc653f0c606cc5f8513c61e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-v30x-public-preview",
+      "en_sha256": "acd193c1dbaa13ed1921f6fa411cf4fb34da3a8d749d0ad97c40a4a014f9450a",
+      "zh_sha256": "baaf8f8570873ffbb585e33733817234f4176887a1ba097edcf2c69998362c83",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-back-fill",
+      "en_sha256": "2e0ff09b43c2dd21094cc74b9f2423620a929d8d0550848e95f15079e95e022e",
+      "zh_sha256": "8fbc0701316566bc3a379bbc2b9ca575c799a8f88550fc2a7696a66de36144ac",
+      "code_blocks": []
+    },
+    {
+      "anchor": "lake-search-on-tencent-cloud",
+      "en_sha256": "bf6f5a5ea38e756e3ef957f43d56fa62153110527dd3baa8e20ee138edd4864f",
+      "zh_sha256": "bc120a635196813f453c2b1643a7c5cafea9de9af6bd0d592d9b6d47f989487e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "44988a3fba30db6ab672d5dfc7c0dd4b4cea1fbdf44bd04c5bef838433b0577e",
+      "zh_sha256": "111768278f244c12ae320bbd65574826ceebc939858e3e9f9f0d4a59e9dfaed9",
+      "code_blocks": []
+    }
+  ]
+}

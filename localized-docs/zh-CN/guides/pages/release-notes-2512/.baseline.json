@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2512",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2512",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2512.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2512.json",
+    "file_sha256": "2254a16bef9e24b28e64b68a94ef06e9ff9b65448dbf8a0550a6de11008fb67f",
+    "channels": {
+      "current_sha256": "cedae8210a8e26be2a3b5608bed7e92911bba79b74d8693d63ba28a6b417c5fc",
+      "next_sha256": "cedae8210a8e26be2a3b5608bed7e92911bba79b74d8693d63ba28a6b417c5fc"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "67eb96021e7e34fe50a815e2981af6f7d6f836a101f3d852a49e4222337607f5",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:54.113Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0e1e2f59f18d140d8fa2f161266fa270ac0affaf0d4aef90f7b7a883c8cdb43f",
+      "zh_sha256": "de07f13e1d34ce019e6339305b9bd386695d8582306cfea037f4db8efaf0f66a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-v26-ga",
+      "en_sha256": "7cfa0c6356e379c3acfe58b2a13a13690ad53887d3b6166bab40caacf64db51c",
+      "zh_sha256": "24ed540b93feb3ce0d5ff39bf8b404b97795c93e2ae0cc50a429c8ce929e6d12",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "54a89e9cb779dad7dfe8b0f07da401a125a88a3b3ae2dc66c72e5b44d0058dc5",
+      "zh_sha256": "fa7c1ebde5f0c5e0f3c237cd91d095a6a9ee5859c00e8b7df5f16c66f60ac0e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "volume-ga-formerly-stage",
+      "en_sha256": "96fffcb2bc904625b6a6a4b62fae53cd64a7673d8bc04133215eed2dd4b71a20",
+      "zh_sha256": "e0b2328cd1086e38e4fcc1430f97af3218a3885ba97cfa7aa0299b97015fef7e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-level-ip-access-allowlist",
+      "en_sha256": "5e500571cc60918078c22e3608aa010a8023ec471de1fddd5ddb31ec9e7a5f33",
+      "zh_sha256": "9e5936e1e9a60d1bc342af77166511fcad62cf1816c230e681a835de9e6a6862",
+      "code_blocks": []
+    },
+    {
+      "anchor": "mfa-security-upgrade",
+      "en_sha256": "bf714e6a9052d6ec3427177059b8327d08d145108ed6c729797a98eef5348070",
+      "zh_sha256": "963ac44142230fff5e358d2927c000a5a19a70e9172d2b8da383df94356d949b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "support-for-aliyun-singapore-region",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "d6fe4cb585e123397ac6894fc213722e184e3c988fe0ee4bd5a7067974391fbf",
+      "code_blocks": []
+    }
+  ]
+}

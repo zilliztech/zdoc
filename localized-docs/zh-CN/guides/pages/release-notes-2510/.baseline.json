@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2510",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2510",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2510.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2510.json",
+    "file_sha256": "cb4c59c329ab539f2306f69a9108d2a0c8692aa699b275b3c58ee7552e730a8c",
+    "channels": {
+      "current_sha256": "44f9547e10106e2b5d1c42956a184b8357623ccef73f7d715c622ae5bba54547",
+      "next_sha256": "44f9547e10106e2b5d1c42956a184b8357623ccef73f7d715c622ae5bba54547"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "049de46c4993dac6bee300fba8e9a5d4e17f67fb1b666b28b9b07e69ffea554d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:22.693Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3940f88c8743bad6945cb9fdf78e1d672cd730f79ebb19ecc8969346af77c717",
+      "zh_sha256": "c9c720510f1b3bbeac9343167c866675871fb08beec09fbf5efb2e3f75345e54",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-v26x-public-preview",
+      "en_sha256": "6185bc9779d096dd1ef6338ba27fb84ac30fdbfb39c2f473ff30d62149d5ff0d",
+      "zh_sha256": "0f6ecbf363a7f4905e678663332ce07f7f8aac32c1de32952bdb267f9f0b7532",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tiered-storage-upgrade",
+      "en_sha256": "3cb637493e4d2fa94ee168ca6b91c1bcfdefc4467932553b09f66459c4e0a839",
+      "zh_sha256": "87489ac85e2f8ffd7466de12c2bddf9bfe318a5614e03a28ea801f6051407534",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cross-region-backup",
+      "en_sha256": "f5680ddcf615029f4400abe1fa9341cb11a8f3e98d4ae70aff0580200602393c",
+      "zh_sha256": "fdc9a4000248a15abd79c4997509a1105e079119452e7d87f58280506825649d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-build-level",
+      "en_sha256": "9c8be3ae8d900ddee5d2f00e62da8128d066c21844db5999f34d1b5bec695385",
+      "zh_sha256": "28b23514379921d396e4b845e9549a58ac546021d0b95e51f36be69604cb378d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enhancements",
+      "en_sha256": "f05a56177f7e20d8a56be0088ceeff429fe45fb45c9e685c83ac933f9d20b21a",
+      "zh_sha256": "2d234374c5f7b231d95ac0891e073e329e6974f25a55f7f128ff171bf4c2457d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deprecation-notice",
+      "en_sha256": "bf3291f4770674996f9a2ae11b66423dbd62d6154ed9ae124180832dc0919717",
+      "zh_sha256": "e3a6fd46bd3fe75e2a558bf1e87b640229c77d9db770e30acb506b077ca27170",
+      "code_blocks": []
+    }
+  ]
+}

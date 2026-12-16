@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: changelogs
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/changelogs
+metadata:
+  displayed_sidebar: releasesSidebar

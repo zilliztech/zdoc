@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2120",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2120",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2120.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2120.json",
+    "file_sha256": "91f44a57d08b48630e73aa889b1c6d16a5885810191abbc7333e29198d63f10e",
+    "channels": {
+      "current_sha256": "11d457bbff7fa3bba84909d81d37ee599d70930c39b67d14706b1f0c10b519ac",
+      "next_sha256": "11d457bbff7fa3bba84909d81d37ee599d70930c39b67d14706b1f0c10b519ac"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e5d7b2dc48da0b95d6078d36f1abd7cff0a391a7f8662cb89ca875d024d00be9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T04:59:58.053Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0ff14315d76612b4d3c9d8d4c905b970e80ba41be8aefe757dda311b3f89d54a",
+      "zh_sha256": "b281a559b4d2bd6b687a70d9454b1ebde491406d7a5a79a0ea57e6f5fe4ecc0d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-compatibility",
+      "en_sha256": "f77aecc5fc28ddab3b00e2030aa64be0115739f7313fedfd73af6cedd842d835",
+      "zh_sha256": "9ac839cd5907cf3c4413bcb7cef311ba79d5f57b3858d8560df178f82e8888db",
+      "code_blocks": []
+    },
+    {
+      "anchor": "pre-paid-subscription",
+      "en_sha256": "ca3e23a620627a1b43a2cd0cd40e5c5196fab2764877ed687b06a18d18c04b65",
+      "zh_sha256": "c148545d4b823fcaa3fb69a4ccd78f4aaf84fb290e55f987b17f385cdf111fa1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "support-for-database-layer",
+      "en_sha256": "9c21a9410e8fa753f1eb86da7222718cc8e43f2005ee8b2935ce408a131ef98c",
+      "zh_sha256": "7e5b4f56d5547932a6cc87fb4aa891565e24a273f47b3a830080b779ae1fcc5e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "mmap-support-for-expanded-data-capacity",
+      "en_sha256": "e820cedc80ed0288316d4ff853c3c42059694d5f49f0dfff0569185719cfe1b4",
+      "zh_sha256": "8dc40f9d69166786fba75ae305d833b8096fa9bfc299b878345c9ed62f6c76ec",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-level-rbac-support",
+      "en_sha256": "3676b92a70e9520ab6771a846393225e44e87b795bff2d1f2e891d1a6eb53ef5",
+      "zh_sha256": "435bcbb32f316d99eba4ca0e4c69dccbcec194395198b3359ec64f25cd2c1b2c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "high-recall-rate",
+      "en_sha256": "18477de61e5e7fa03ddbde7579f4cfb63a2109ddea4fb9e7ab7f00f0064bff0d",
+      "zh_sha256": "f8328d27319685039b546c8d6bfd28b11fcfd005d43100dcb401d4e8342dead2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "recall-rate-estimation",
+      "en_sha256": "ba3d645d0bfcc6387e07224b429012c2d7d6a945b20338ffb58a75735a80fb21",
+      "zh_sha256": "7f86f3a96eb80561f54895b5e0e02c7380d6b5ed9534c4ce61a495d0b250c4cc",
+      "code_blocks": []
+    }
+  ]
+}

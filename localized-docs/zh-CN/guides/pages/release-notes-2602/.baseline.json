@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "page_id": "release-notes-2602",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "release-notes-2602",
+    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
+    "file_sha256": "a862e617236eca32fdb220821851b127aae4128a94196a8c8fc1fe1a3f2010b1",
+    "channels": {
+      "current_sha256": "5f6106a07bdbf16cb9ea21ff2624beb07b5aac4040a423f00ac19febe1b43929",
+      "next_sha256": "5f6106a07bdbf16cb9ea21ff2624beb07b5aac4040a423f00ac19febe1b43929"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "23a11a016eec2a40c411d7b69b24c224bf4d49805b58c5c9bdb64db4f1f74ad0",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-16T05:04:21.760Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "565b4f79bc5ff81defe1259c821a1b50dfaefe0224c21e5d124eb21ef2e2f693",
+      "zh_sha256": "25e69379c37f6dc3f5a35c0992316d3ab8e5c1d99aea71eac19def5ce9739aa7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-level-access-control",
+      "en_sha256": "df2e6feb67684ffad0e09c0423447bc99b9563672dbc9babe7c9745a431b8e77",
+      "zh_sha256": "c39181c2735c3acafc5515b5dcb108d6fba34c46fd0108291f9d2b4db3ef5bbd",
+      "code_blocks": []
+    }
+  ]
+}
