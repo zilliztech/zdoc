@@ -1,0 +1,208 @@
+# Cloud SDK reference pipeline
+
+Operator reference for the generated zilliz-sdk (Python) reference: the daily
+upstream loop (`watchdog → dispatch → refresh → Draft PR`), how to review and
+absorb a refresh PR, and how to stop the loop. Fragment contract, generator,
+extractor, and parity gate details live in
+[`packages/docs-tooling/src/reference/cloud-sdk/README.md`](../packages/docs-tooling/src/reference/cloud-sdk/README.md);
+the shared loop contract is design 14 (`design/14-shared-cloud-reference-upstream-loop.md`
+in the design repository) and design 15. The dispatch-plan reasons are the
+shared closed vocabulary documented in
+[CLI reference pipeline § Plan reasons](cli-reference-pipeline.md#plan-reasons).
+
+The upstream is the `vdc/zilliz-cloud-sdk` directory of the private
+`zilliztech/zilliz-cloud` monorepo. The annotated `zilliz-sdk-v<x.y.z>` tags
+are applied automatically on PyPI publish, so a release maps to exactly one
+commit and the lock pins that commit.
+
+## What runs on its own
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `cloud-sdk-upstream-drift-watchdog.yml` | daily `57 5 * * *` UTC (disjoint from REST `17 4`, CLI `43 4` and Terraform `31 5`) + manual | Runs the lane suite, compares the newest **stable** `zilliz-sdk-v*` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-runs the vendored extractor on the pinned commit to prove the committed skeleton is reproducible. |
+| `cloud-sdk-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Sparse-checks out the target commit, re-runs the extractor, diffs the skeleton semantically, regenerates the fragments and the inventory with the curated layer mirrored back, and opens one Draft PR against `master`. |
+
+Unlike the Terraform lane there is no verified no-op refresh: the skeleton's
+`source` block names the release and commit, so it moves with every bump. A
+newer stable release is **always** a PR; a pin that is already current is a
+no-op that opens nothing.
+
+"Automatic" ends at the Draft PR: nothing merges without a reviewed PR. Drift
+is data, not a job failure (design 14 §3.3) — a green watchdog with drift in
+its step summary is the normal new-release signal; a **red** watchdog means
+the scan, the dispatch, or the skeleton reproducibility gate failed.
+
+The refresh PR is authored by `github-actions[bot]` (built-in
+`GITHUB_TOKEN`), so it triggers no `pull_request` workflows on its own; the
+refresh workflow dispatches site-validation, shared-docs-validate, and
+localized-docs-validate explicitly after creating the PR. A green validation
+on such a PR comes from those dispatched runs.
+
+## Reading the daily evidence
+
+The watchdog uploads `cloud-sdk-upstream-drift-<run_id>` (14 days) and appends
+the same `.md` files to the step summary:
+
+- `watchdog-report.json` / `.md` — drift is `{kind: "new-release", from, to}`.
+  Pre-releases are report info only and never dispatch. Tag listing
+  truncation is surfaced as report data (`pinTag.state: "unverified"`) —
+  verify that a target release exists before trusting a plan built on a
+  truncated scan. The scan is also the only step that can see a moved pin tag:
+  it compares the pin tag's commit from the tag listing with the lock and
+  fails as `CLOUD_SDK_UPSTREAM_PIN_TAG_MOVED` (re-pointed) or
+  `CLOUD_SDK_UPSTREAM_PIN_TAG_MISSING` (deleted).
+- `dispatch-plan.json` / `.md` — the shared plan v2 and reason vocabulary
+  (`drift-with-no-open-refresh-pr`, `no-drift`, `open-refresh-pr`,
+  `recent-refresh-failure`, `already-refreshed-at-target`,
+  `unverified-no-token`, `dispatch-failed`).
+- `skeleton-verify.json` / `.md` — the reproducibility gate: the pinned commit
+  is checked out by SHA, the vendored reflection+AST extractor runs in a clean
+  Python environment, and the committed skeleton must match byte-for-byte. It
+  fetches by SHA, so a moved tag does not show up here (the scan reports it).
+
+Each fragment is independent: a scan failure leaves no watchdog report, but
+the reproducibility gate still runs and its evidence still reaches the
+summary.
+
+## Reviewing and absorbing a refresh PR
+
+The PR moves the lane's meta tree in one commit — the lock, the skeleton,
+every fragment it touched (`meta/landing.json`, `meta/categories.json`,
+`meta/services/*.json`) and `meta/fragment-inventory.json` — and its body
+**is** `refresh-plan.md` from the run artifact. Mechanical fields (params,
+HTTP triples, pagination, iter pairing, returns, REST anchors) are copied from
+the new skeleton and gated by parity, so the review is about what changed
+upstream and about the curated layer:
+
+1. **Read the skeleton diff** (`+added / ~changed / -removed` for services,
+   methods and REST anchors). It decides everything below. A removed service
+   or method must be an intended upstream removal.
+2. **Curate the seeded summaries.** New pages and new methods carry the first
+   line of the upstream docstring; that is the only prose a refresh writes.
+3. **Place new pages.** Surviving pages keep their committed title, sidebar
+   `order` and summary; a new page is appended after the last surviving page.
+   Move it with `order` in the same PR if it belongs elsewhere.
+4. **Re-read the flagged summaries.** A surviving page or method whose
+   upstream docstring changed keeps its reviewed wording and is listed under
+   "preserved summaries whose upstream docstring changed" — decide whether the
+   wording still fits; the refresh does not re-seed it.
+5. **Changed methods**: read the params / http / pagination rows of the
+   affected pages.
+6. **Gate the result**: `pnpm test:cloud-sdk-publication-contract`,
+   `pnpm test:cloud-sdk-upstream`, and `git diff --check`.
+
+The published pages, sidebar and derivation manifest are dev-owned
+publication state: the refresh only proves that they generate (a page/sidebar/
+manifest smoke gate runs in a scratch directory), and the master→dev sync
+regenerates them.
+
+### Release channel
+
+The manual is staged whole on NEXT: every fragment carries the per-page gate
+`nextChannel: "include"`, and a pin bump never flips a channel — surviving
+pages get back exactly the gate they had, and new pages take the manual's
+current gate. Promotion to CURRENT is a reviewed master PR that deletes the
+field from every fragment **and** drops it from the `required` list of
+`contracts/cloud-sdk-page-fragment.schema.json` in the same change (the gate
+resolver already treats an absent gate as "no gate", but the schema lists the
+field as required, so deleting it alone fails the contract), then re-runs
+`node scripts/generate-reference-presentation.js`.
+
+## Stopping and rearming
+
+- **Stop dispatching, keep planning**: set the repository variable
+  `CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED` to any value. The dispatch plan
+  is still computed and uploaded; a notice explains the suppression.
+- **Stop everything**: disable the watchdog workflow. The refresh workflow is
+  dispatch-only and cannot start on its own.
+- **Tokens**: the scan and the reproducibility gate read the private monorepo
+  with `CLOUD_SDK_UPSTREAM_GITHUB_TOKEN`, falling back to
+  `REST_UPSTREAM_GITHUB_TOKEN` and then `PRODUCT_DOC_LINKS_GITHUB_TOKEN`
+  (each a `contents:read` token on `zilliztech/zilliz-cloud`); the watchdog's
+  dispatch step rides the shared `REST_UPSTREAM_REFRESH_PAT` (the job itself
+  holds only `contents: read`). Without the PAT the plan stays unverified and
+  nothing is dispatched.
+- **Single flight**: an open `cloud-sdk-upstream-refresh/zilliz-sdk-<7-40 hex>`
+  PR blocks the next dispatch (`open-refresh-pr`). Merge or close it to
+  rearm. A refresh run that failed recently holds the next dispatch for 24
+  hours (`recent-refresh-failure`).
+
+## Running one refresh by hand
+
+Use this when a dispatch was skipped, the kill switch was on, or a release
+needs an immediate bump:
+
+```bash
+gh workflow run cloud-sdk-upstream-refresh.yml \
+  -f source=zilliz-sdk \
+  -f release=0.1.3 \
+  -f base_ref=master \
+  -f draft_pr=true
+```
+
+`release` empty means the newest stable release; `base_ref` must be `master`
+and `source` must equal the lock's source id — the workflow validates both
+before any checkout. A pre-release, an unknown version and a version older
+than the pin are each refused. The gate job refuses when an open refresh PR
+already exists.
+
+To see the plan locally without opening a PR (read-only; exits 1 when a newer
+release is available and 2 on a failure):
+
+```bash
+CLOUD_SDK_UPSTREAM_GITHUB_TOKEN=… node scripts/cloud-sdk-upstream/refresh.js \
+  --out tmp/cloud-sdk-upstream-refresh
+```
+
+This needs a Python environment with
+`packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt`
+installed and a `contents:read` token on the private monorepo; pass the token
+through the environment only, never on the command line. `--apply` rewrites
+the meta tree in place on the current branch — use it in a scratch worktree,
+then review the result exactly as you would a refresh PR.
+
+## When the watchdog fails
+
+1. Read `gh run view <run_id> --log-failed` for the failing step.
+2. **Scan failure** (`CLOUD_SDK_UPSTREAM_LOCK_INVALID` on a malformed lock,
+   `CLOUD_SDK_UPSTREAM_GITHUB_API_FAILED` on a token or API failure, no
+   stable release tags, or the pin tag having been re-pointed or deleted):
+   real errors — fix the cause and re-run; do not "fix" the report. A moved
+   pin tag is never absorbed silently: move the pin through a reviewed
+   change once the tag is stable again.
+3. **Reproducibility-gate failure**: the committed skeleton is not
+   byte-identical to the re-extracted pinned source
+   (`CLOUD_SDK_SKELETON_STALE`). Re-run locally with
+   `node packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkSkeleton.js --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json --out tmp/cloud-sdk-verify`
+   (add `--python-bin` for a venv interpreter), then move the baseline only
+   through a reviewed change that moves the lock and the skeleton together.
+   Never hand-edit the skeleton.
+4. **Dispatch failure**: the plan still uploads and names the reason; check
+   the PAT and re-run after fixing.
+
+## When the refresh run fails
+
+The refresh job uploads `cloud-sdk-upstream-refresh-<run_id>` (14 days) with
+whatever the resolve step managed to write, including the extracted target
+skeleton, and appends `refresh-plan.md` to the step summary when one exists.
+
+- **Before the checkout**: `CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT` means
+  the committed skeleton names another commit than the lock. The two must
+  move together; reconcile them in a reviewed change first.
+- **At the checkout or extraction** (`CLOUD_SDK_UPSTREAM_CHECKOUT_FAILED`,
+  `CLOUD_SDK_UPSTREAM_PIN_MISMATCH`,
+  `CLOUD_SDK_UPSTREAM_EXTRACT_SOURCE_MISMATCH`): the target tag no longer
+  resolves to the commit the plan named, or the vendored extractor cannot read
+  the release's source layout. A re-pointed tag is never absorbed silently;
+  re-dispatch once the tag is stable, and treat an extractor failure on a new
+  layout as a tooling fix, not a refresh.
+- **After the regenerate** (parity, the generation smoke gate, or the
+  publication contract): the installed tree is on the runner only; nothing
+  was committed. The staged tree was inconsistent with the new skeleton.
+- **At the staging step**: the refresh wrote outside the lane's meta tree, a
+  fragment is ignored by `.gitignore` and would be missing from the commit, or
+  the diff has a whitespace error. Each refusal names the files; fix the
+  cause (an ignore rule, a tooling bug) rather than bypassing the step.
+
+In every failed case the committed `master` tree is untouched: a run only
+pushes a branch after the staging step, and it never targets `dev`.

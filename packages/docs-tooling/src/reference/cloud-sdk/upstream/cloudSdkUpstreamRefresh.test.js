@@ -17,6 +17,7 @@ const {pathToFileURL} = require('node:url')
 const {
     diffAnchors,
     diffSkeletons,
+    installMetaTree,
     mirrorNarrativeLayer,
     refreshedLock,
     renderRefreshReportMarkdown,
@@ -170,10 +171,12 @@ function setupFixture() {
     const nextFile = path.join(root, 'next-skeleton.json')
     fs.writeFileSync(nextFile, `${JSON.stringify(next, null, 2)}\n`)
 
-    // Reviewed narrative on the committed side: a curated page summary and a
-    // curated summary on the method whose upstream docstring moves.
+    // Reviewed narrative on the committed side: a curated page title and
+    // summary, and a curated summary on the method whose upstream docstring
+    // moves.
     const aclPath = path.join(metaDir, 'services', 'acl.json')
     const acl = readJson(aclPath)
+    acl.title = 'CURATED acl title.'
     acl.summary = 'CURATED acl page summary.'
     acl.sections[0].methods.find(method => method.name === 'list_acl_groups').summary = 'CURATED list_acl_groups summary.'
     fs.writeFileSync(aclPath, `${JSON.stringify(acl, null, 2)}\n`)
@@ -302,12 +305,20 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         assert.equal(widgets.nextChannel, 'include')
         assert.equal(widgets.summary, 'Widgets client.')
         assert.equal(widgets.sections[0].methods.length, ALERTS_METHODS)
+        // A new page lands after the last surviving page instead of taking
+        // its skeleton position, so no neighbour file changes.
+        assert.equal(widgets.order, PINNED_PAGES + 1)
 
         // Curated prose survives: the page summary and the summary of the
         // method whose upstream docstring was reworded. The added method
         // carries its docstring seed.
         const acl = readJson(path.join(fixture.metaDir, 'services', 'acl.json'))
         assert.equal(acl.summary, 'CURATED acl page summary.')
+        // The page heading is narrative too: the bootstrap re-seeds it from
+        // the mount, the mirror gives the committed title back.
+        assert.equal(acl.title, 'CURATED acl title.')
+        assert.equal(widgets.title, 'widgets', 'a new page keeps the mount as its title seed')
+        assert.equal(alertsOf(fixture.metaDir).title, alertsOf(COMMITTED_META).title)
         const aclMethods = acl.sections[0].methods
         assert.equal(aclMethods.find(method => method.name === 'list_acl_groups').summary, 'CURATED list_acl_groups summary.')
         const added = aclMethods.find(method => method.name === 'list_widget_links')
@@ -332,8 +343,11 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
 
         // Pages the release did not touch are byte-identical to the committed
         // bootstrap output: the mirror rewrites nothing it did not have to.
+        // Every name must be a real fragment, or the comparison is vacuous.
         const after = treeDigest(fixture.metaDir)
-        for (const file of ['landing.json', 'categories.json', 'services/clusters.json', 'services/models.gateway.json']) {
+        const untouched = ['landing.json', 'categories.json', 'services/clusters.json', 'services/volumes.json', 'services/projects.json']
+        for (const file of untouched) {
+            assert.ok(Object.hasOwn(committedDigest, file), `${file} exists in the committed meta tree`)
             assert.equal(after[file], committedDigest[file], `${file} is untouched`)
         }
 
@@ -343,6 +357,7 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
             gate: {include: PINNED_PAGES + 1, none: 0},
+            appendedPages: ['widgets'],
             // The reviewed summaries stay over the reworded docstrings — the
             // models page kept its committed summary, the reworded
             // list_acl_groups method its committed one — and the plan names
@@ -367,11 +382,65 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
         assert.match(markdown, /status: \*\*applied\*\*/)
         assert.match(markdown, /### Narrative layer/)
+        assert.match(markdown, new RegExp(`reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${PINNED_PAGES} page\\(s\\)`))
         assert.match(markdown, /new pages: `widgets`/)
+        assert.match(markdown, /new pages are appended after the last surviving page .*: `widgets`/)
         assert.match(markdown, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 1 method\(s\)/)
         assert.match(markdown, /  - pages: `models`/)
         assert.match(markdown, /  - methods: `acl#list_acl_groups`/)
         assert.match(markdown, /### Review checklist/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('installMetaTree installs fragments, then the shared files, then the skeleton, and the lock last', async () => {
+    const fixture = setupFixture()
+    try {
+        const {bootstrapFromSkeleton} = await import(pathToFileURL(path.join(LANE_ROOT, 'scripts', 'bootstrap-from-skeleton.mjs')).href)
+        const staged = path.join(fixture.root, 'staged-meta')
+        bootstrapFromSkeleton({skeleton: path.join(fixture.root, 'next-skeleton.json'), restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
+        const lock = refreshedLock(COMMITTED_LOCK, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT, now: NOW.toISOString()})
+        const SKELETON = 'cloud-sdk-upstream-skeleton.json'
+        const LOCK = 'cloud-sdk-upstream-lock.json'
+        const committedLock = fs.readFileSync(path.join(fixture.metaDir, 'upstream', LOCK), 'utf8')
+
+        // A target replaced by a directory makes the rename onto it fail,
+        // which stops the install exactly at that file.
+        const installStoppedAt = blockedName => {
+            const metaDir = path.join(fixture.root, `stopped-at-${blockedName}`)
+            fs.cpSync(fixture.metaDir, metaDir, {recursive: true})
+            const blocked = path.join(metaDir, 'upstream', blockedName)
+            fs.rmSync(blocked)
+            fs.mkdirSync(blocked)
+            assert.throws(
+                () => installMetaTree({
+                    from: staged,
+                    to: metaDir,
+                    skeletonPath: path.join(metaDir, 'upstream', SKELETON),
+                    lockPath: path.join(metaDir, 'upstream', LOCK),
+                    lock,
+                }),
+                /EISDIR|ENOTDIR|EEXIST|ENOTEMPTY/,
+            )
+            return metaDir
+        }
+
+        const atSkeleton = installStoppedAt(SKELETON)
+        assert.ok(fs.existsSync(path.join(atSkeleton, 'services', 'widgets.json')), 'fragments are installed before the skeleton')
+        assert.equal(
+            fs.readFileSync(path.join(atSkeleton, 'fragment-inventory.json'), 'utf8'),
+            fs.readFileSync(path.join(staged, 'fragment-inventory.json'), 'utf8'),
+            'the shared files are installed before the skeleton',
+        )
+        assert.equal(fs.readFileSync(path.join(atSkeleton, 'upstream', LOCK), 'utf8'), committedLock, 'the lock is never written before the skeleton')
+
+        const atLock = installStoppedAt(LOCK)
+        assert.equal(
+            fs.readFileSync(path.join(atLock, 'upstream', SKELETON), 'utf8'),
+            fs.readFileSync(path.join(staged, 'upstream', SKELETON), 'utf8'),
+            'the skeleton is installed before the lock',
+        )
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
@@ -425,6 +494,11 @@ test('mirrorNarrativeLayer gives every surviving node back its committed summary
         assert.equal(Object.hasOwn(readJson(path.join(stagedNone, 'services', 'widgets.json')), 'nextChannel'), false)
         const stagedLanding = readJson(path.join(stagedNone, 'landing.json'))
         assert.equal(stagedLanding.nextChannel, 'include')
+        // Sidebar order is mirrored with the rest of the narrative.
+        const committedOrders = fs.readdirSync(path.join(COMMITTED_META, 'services')).map(name => readJson(path.join(COMMITTED_META, 'services', name)).order)
+        assert.equal(stagedAcl.order, readJson(path.join(COMMITTED_META, 'services', 'acl.json')).order)
+        assert.equal(readJson(path.join(stagedNone, 'services', 'widgets.json')).order, Math.max(...committedOrders) + 1, 'a new page lands after the last surviving page')
+        assert.equal(alertsOf(staged).order, alertsOf(fixture.metaDir).order)
         assert.deepEqual(Object.keys(stagedLanding), Object.keys(readJson(path.join(COMMITTED_META, 'landing.json'))))
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
@@ -562,6 +636,16 @@ test('diffSkeletons aligns services by mount and methods by name, reporting mech
     const rewordedOnly = structuredClone(before)
     serviceOf(rewordedOnly, 'acl').docstring = 'acl doc (reworded)'
     assert.deepEqual(diffSkeletons(before, rewordedOnly).services, {added: [], removed: [], changed: [], docstringOnly: ['acl'], docstringChanged: ['acl']})
+
+    // Pages follow the `root` flag: a sub-client promoted to a root client
+    // gains a page without being a new service, a demotion loses it.
+    const withKids = structuredClone(after)
+    withKids.services.push(service('acl.kids', [method('kid', 'k')], {root: false}))
+    const promoted = structuredClone(withKids)
+    serviceOf(promoted, 'acl.kids').root = true
+    serviceOf(promoted, 'new').root = false
+    assert.deepEqual(diffSkeletons(withKids, promoted).services, {added: [], removed: [], changed: ['acl.kids', 'new'], docstringOnly: [], docstringChanged: []})
+    assert.deepEqual(diffSkeletons(withKids, promoted).pages, {added: ['acl.kids'], removed: ['new']})
 })
 
 test('diffAnchors previews the computed REST anchors gained and lost', () => {
@@ -618,6 +702,7 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links'],
             gate: {include: 26, none: 0},
+            appendedPages: ['widgets'],
             preservedDocstringChanged: {pages: ['environments'], methods: ['models#chat', 'models#embed']},
         },
         parity: {pages: 27, services: 43, methods: 452, anchored: 144, restOps: 280},
@@ -629,6 +714,7 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
     assert.match(applied, /needs summary curation .*: 1 page\(s\), 1 method\(s\)/)
     assert.match(applied, /a pin bump never flips a channel/)
     assert.match(applied, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 2 method\(s\)/)
+    assert.match(applied, /new pages are appended after the last surviving page .*: `widgets`/)
     assert.match(applied, /  - pages: `environments`/)
     assert.match(applied, /  - methods: `models#chat`, `models#embed`/)
     assert.match(applied, /### Review checklist/)

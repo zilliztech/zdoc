@@ -10,8 +10,9 @@
 //     -> semantic diff against the committed skeleton (mount, method, http)
 //     -> (with --apply) regenerate the meta tree in a staging directory:
 //          bootstrap fragments + inventory, mirror the narrative layer
-//          (summaries, per-page release-channel gate) onto surviving nodes,
-//          run parity and a page/derivation-manifest generation smoke gate
+//          (titles, sidebar order, summaries, per-page release-channel gate)
+//          onto surviving nodes, run parity and a page/derivation-manifest
+//          generation smoke gate
 //     -> install fragments + inventory + skeleton, then the lock
 //
 // Read-only by default. Nothing here commits, pushes, or opens a PR — the
@@ -133,12 +134,14 @@ function diffSkeletons(previous, next) {
     }
     for (const key of Object.keys(methods)) methods[key].sort()
     for (const key of Object.keys(services)) services[key].sort()
+    // Pages follow the `root` flag, not the service list: a sub-client
+    // promoted to a root client gains a page without being a new service.
     return {
         clientChanged: !isDeepStrictEqual(previous?.client, next?.client),
         services,
         pages: {
-            added: services.added.filter(mount => after.get(mount).root),
-            removed: services.removed.filter(mount => before.get(mount).root),
+            added: [...after].filter(([mount, service]) => service.root && !before.get(mount)?.root).map(([mount]) => mount).sort(),
+            removed: [...before].filter(([mount, service]) => service.root && !after.get(mount)?.root).map(([mount]) => mount).sort(),
         },
         methods,
         methodCount: {before: countMethods(previous), after: countMethods(next)},
@@ -180,10 +183,9 @@ function resolveTargetTag(tags, targetVersion) {
         return latest
     }
     // findSdkReleaseTag fails closed on anything but an exact stable x.y.z
-    // (a pre-release suffix is not a version to the strict parser).
-    const match = findSdkReleaseTag(tags, targetVersion)
-    if (match.preRelease !== null) fail('CLOUD_SDK_UPSTREAM_RELEASE_INVALID', `${targetVersion} is not a stable x.y.z release`)
-    return match
+    // (CLOUD_SDK_UPSTREAM_VERSION_INVALID): a pre-release suffix is not a
+    // version to the strict parser, so it can never become a target.
+    return findSdkReleaseTag(tags, targetVersion)
 }
 
 // The committed lock is the only source of identity: a refresh moves release,
@@ -207,16 +209,20 @@ function refreshedLock(lock, {version, tag, commit, now}) {
 // ---------------------------------------------------------------------------
 // Narrative layer
 //
-// The reviewed part of a fragment is narrative: page summaries, method
-// summaries and the per-page release-channel gate. The bootstrap re-seeds
-// summaries from docstrings and stamps one gate on every page, so a refresh
-// mirrors the committed narrative back onto every surviving node (design/15
-// §8: align by semantic key). New nodes keep their seed and are listed in the
-// plan for curation. A surviving node whose upstream docstring was reworded
-// keeps its committed summary too — that is the point of the mirror — and is
-// listed as well, because the preserved wording may now lag upstream. A pin
-// bump therefore never rewrites reviewed prose and never flips a release
-// channel; promotion stays a reviewed PR of its own.
+// The reviewed part of a fragment is narrative: page titles, summaries and
+// sidebar order, method summaries and the per-page release-channel gate. The
+// bootstrap re-seeds a page title from the mount, summaries from docstrings,
+// stamps one gate on every page and numbers pages by skeleton position, so a
+// refresh mirrors the committed narrative back onto every surviving node
+// (design/15 §8: align by semantic key). New nodes keep their seed and are
+// listed in the plan for curation; a new page lands after the last surviving
+// one, so an inserted page never shifts its neighbours' files or a curated
+// sidebar order (the loader only requires the orders to be distinct). A
+// surviving node whose upstream docstring was reworded keeps its committed
+// summary too — that is the point of the mirror — and is listed as well,
+// because the preserved wording may now lag upstream. A pin bump therefore
+// never rewrites reviewed prose and never flips a release channel; promotion
+// stays a reviewed PR of its own.
 
 function readNarrativeLayer(metaDir) {
     const landing = JSON.parse(fs.readFileSync(path.join(metaDir, 'landing.json'), 'utf8'))
@@ -226,12 +232,16 @@ function readNarrativeLayer(metaDir) {
     for (const name of fs.readdirSync(servicesRoot).sort()) {
         if (!name.endsWith('.json')) continue
         const page = JSON.parse(fs.readFileSync(path.join(servicesRoot, name), 'utf8'))
-        pages.set(page.mount, {summary: page.summary, nextChannel: page.nextChannel})
+        pages.set(page.mount, {title: page.title, order: page.order, summary: page.summary, nextChannel: page.nextChannel})
         for (const section of page.sections) {
             for (const method of section.methods) methods.set(methodKey(section.mount, method.name), method.summary)
         }
     }
-    return {landing: {summary: landing.summary, nextChannel: landing.nextChannel}, pages, methods}
+    return {
+        landing: {title: landing.title, order: landing.order, summary: landing.summary, nextChannel: landing.nextChannel},
+        pages,
+        methods,
+    }
 }
 
 // The bootstrap writes `nextChannel` between `summary` and `sections`; an
@@ -260,6 +270,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         preservedMethods: 0,
         seededPages: [],
         seededMethods: [],
+        appendedPages: [],
         gate: {include: 0, none: 0},
         preservedDocstringChanged: {pages: [], methods: []},
     }
@@ -268,17 +279,26 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     // was told to stamp.
     const landingPath = path.join(to, 'landing.json')
     let landing = JSON.parse(fs.readFileSync(landingPath, 'utf8'))
+    if (typeof previous.landing.title === 'string') landing.title = previous.landing.title
     if (typeof previous.landing.summary === 'string') landing.summary = previous.landing.summary
     landing = setPageGate(landing, previous.landing.nextChannel)
     writeJsonAtomic(landingPath, landing)
 
     const servicesRoot = path.join(to, 'services')
-    for (const name of fs.readdirSync(servicesRoot).sort()) {
-        if (!name.endsWith('.json')) continue
-        const filePath = path.join(servicesRoot, name)
-        let page = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+    const fragments = fs.readdirSync(servicesRoot)
+        .filter(name => name.endsWith('.json'))
+        .sort()
+        .map(name => ({filePath: path.join(servicesRoot, name), page: JSON.parse(fs.readFileSync(path.join(servicesRoot, name), 'utf8'))}))
+    // Sidebar order: every surviving page keeps its committed position and a
+    // new page takes the next free one after the last surviving page, in the
+    // order the bootstrap gave the new pages.
+    let nextOrder = fragments.reduce((last, {page}) => Math.max(last, previous.pages.get(page.mount)?.order ?? -1), previous.landing.order ?? -1) + 1
+    for (const {filePath, page: staged} of fragments.sort((left, right) => left.page.order - right.page.order)) {
+        let page = staged
         const before = previous.pages.get(page.mount)
         if (before) {
+            page.title = before.title
+            page.order = before.order
             if (typeof before.summary === 'string') {
                 page.summary = before.summary
                 if (rewordedPages.has(page.mount)) narrative.preservedDocstringChanged.pages.push(page.mount)
@@ -286,7 +306,10 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
             page = setPageGate(page, before.nextChannel)
             narrative.preservedPages += 1
         } else {
+            page.order = nextOrder
+            nextOrder += 1
             narrative.seededPages.push(page.mount)
+            narrative.appendedPages.push(page.mount)
         }
         narrative.gate[page.nextChannel === undefined ? 'none' : 'include'] += 1
         for (const section of page.sections) {
@@ -306,6 +329,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     }
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
+    narrative.appendedPages.sort()
     for (const list of Object.values(narrative.preservedDocstringChanged)) list.sort()
     return narrative
 }
@@ -366,11 +390,11 @@ function renderRefreshReportMarkdown(report) {
         list('anchors lost', anchors.lost)
     }
     if (report.narrative) {
-        const {preservedPages, preservedMethods, seededPages, seededMethods, gate, preservedDocstringChanged} = report.narrative
+        const {preservedPages, preservedMethods, seededPages, seededMethods, appendedPages, gate, preservedDocstringChanged} = report.narrative
         lines.push('')
         lines.push('### Narrative layer')
         lines.push('')
-        lines.push(`- reviewed summaries mirrored onto surviving nodes: ${preservedPages} page(s), ${preservedMethods} method(s)`)
+        lines.push(`- reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${preservedPages} page(s), ${preservedMethods} method summaries`)
         lines.push(`- per-page release-channel gate preserved: ${gate.include} staged on NEXT, ${gate.none} without a gate (a pin bump never flips a channel)`)
         lines.push(`- needs summary curation (seeded from the upstream docstring): ${seededPages.length} page(s), ${seededMethods.length} method(s)`)
         const list = (label, items) => {
@@ -378,6 +402,9 @@ function renderRefreshReportMarkdown(report) {
         }
         list('new pages', seededPages)
         list('new methods', seededMethods)
+        if (appendedPages.length > 0) {
+            lines.push(`- new pages are appended after the last surviving page in the sidebar (surviving pages keep their committed order); move them with \`order\` in this PR if they belong elsewhere: ${appendedPages.map(mount => `\`${mount}\``).join(', ')}`)
+        }
         lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
         list('pages', preservedDocstringChanged.pages)
         list('methods', preservedDocstringChanged.methods)
@@ -461,9 +488,13 @@ async function runRefresh({
     }
 
     // The diff — and the narrative mirror after it — start from the pinned
-    // skeleton. A committed skeleton naming another commit is a stale
-    // baseline (what the watchdog gate reports as CLOUD_SDK_SKELETON_STALE):
-    // diffing it would describe the wrong "from" to the reviewer.
+    // skeleton, so the identity of the baseline is checked first: a
+    // committed skeleton naming another commit is a stale baseline whose
+    // "from" would mislead the reviewer. This is an identity check only; a
+    // content-stale skeleton at the same commit (a changed extractor, a hand
+    // edit) is what the watchdog's reproducibility gate reports as
+    // CLOUD_SDK_SKELETON_STALE, and the installed tree is self-consistent
+    // either way.
     const committed = JSON.parse(fs.readFileSync(committedSkeleton, 'utf8'))
     if (committed?.source?.commit !== source.pin.commit) {
         fail(

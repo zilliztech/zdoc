@@ -64,21 +64,29 @@ gates), with the pinned SDK source as the capability truth.
   tag, sparse-check out its commit through the same extraction path as the
   reproducibility gate (`extractSourceSkeleton`), diff the skeleton
   semantically (services by mount, methods by `<mount>#<name>`, mechanical
-  changes apart from docstring-only ones, computed REST anchors gained/lost),
-  then regenerate the meta tree in a staging directory — bootstrap fragments
-  + inventory, mirror the narrative layer (page/method summaries, per-page
-  `nextChannel`) onto surviving nodes, run parity and a page/sidebar/
+  changes apart from docstring-only ones, pages by root transition, computed
+  REST anchors gained/lost), then regenerate the meta tree in a staging
+  directory — bootstrap fragments + inventory, mirror the narrative layer
+  (page titles, sidebar order, page/method summaries, per-page `nextChannel`;
+  the landing's title and summary too) onto surviving nodes and append new
+  pages after the last surviving page, run parity and a page/sidebar/
   derivation-manifest generation smoke gate — and only then install
   fragments, inventory, skeleton and (last) the lock together. The diff (and
   the mirror after it) must start from the pinned skeleton: a committed
   skeleton naming another commit fails closed as
-  `CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT`. `refresh-plan.md` lists the
-  nodes seeded from a docstring and the preserved summaries whose upstream
-  docstring changed, so a reviewer knows exactly what to curate or re-read. A
+  `CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT` (an identity check only — a
+  committed skeleton whose content is stale is the watchdog gate's
+  `CLOUD_SDK_SKELETON_STALE`). A pin bump never flips a release channel and
+  never rewrites reviewed prose. `refresh-plan.md` lists the
+  nodes seeded from a docstring, the appended pages and the preserved summaries whose upstream
+  docstring changed, so a reviewer knows exactly what to curate, place or re-read. A
   current pin is a no-op; a newer release becomes one draft PR
   (`refresh-plan.md` is the
   PR body) delivered with GITHUB_TOKEN as `github-actions[bot]`, with the
-  validation workflows dispatched explicitly. The published pages, sidebar
+  validation workflows dispatched explicitly. The workflow's staging step is
+  the last gate before the commit: it refuses any write outside the lane's
+  meta tree, a fragment the ignore rules kept out of the commit, and a
+  whitespace error. The published pages, sidebar
   and derivation manifest are dev-owned publication state: the refresh only
   proves they generate, the master→dev sync regenerates them.
 - **Not yet built (design/15 P3):** the zh-CN overlay flip.
@@ -114,8 +122,10 @@ publish, so the release→commit mapping is exact):
 - `meta/landing.json` and `meta/services/<mount>.json` are the reviewed source
   of truth for published pages. Mechanical fields (params, HTTP triples,
   pagination, iter pairing, returns) are bootstrap copies of the pinned
-  skeleton and are gated by `cloudSdkParity.js`; `summary` prose is the
-  curated layer.
+  skeleton and are gated by `cloudSdkParity.js`; the page `title`, the
+  sidebar `order` and the `summary` prose are the curated layer (the refresh
+  lane mirrors all three onto surviving pages, so a pin bump never resets
+  them).
 - `meta/upstream/cloud-sdk-upstream-skeleton.json` is the extractor output
   (reflection for signatures/docstrings/defaults/pagination, AST for the
   `_call(plane, METHOD, PATH)` / `_call_region_raw(METHOD, PATH)` constants).
@@ -128,11 +138,14 @@ publish, so the release→commit mapping is exact):
   operations with no REST counterpart (the whole Region face) record `null`
   and are fine. REST growth does not create SDK obligations.
 - Summaries are seeded from the first docstring line (falling back to the
-  method name); the landing body is curated in the generator.
+  method name), titles from the mount, and `order` is numbered by skeleton
+  position (the refresh appends a new page after the last surviving one, in
+  bootstrap order); the landing body is curated in the generator.
 
-Bootstrap (re-running overwrites curated summaries; the refresh lane mirrors
-the narrative layer back after calling it, a hand re-run does not — diff the
-summary layer the way the terraform description reconciliation does):
+Bootstrap (re-running overwrites curated titles, orders and summaries; the
+refresh lane mirrors the narrative layer back after calling it, a hand re-run
+does not — diff the curated layer the way the terraform description
+reconciliation does):
 
 ```bash
 /tmp/zcsdk-venv/bin/python packages/docs-tooling/src/reference/cloud-sdk/python/extract_sdk_skeleton.py \
@@ -154,7 +167,10 @@ plus sidebar `customProps`, and
 `manuals/derive/referencePresentation.ts` reads the landing gate
 (`readCloudSdkLandingGate`) into the docs-ui `landingChannel` flag so the
 nav entry hides on CURRENT deployments. Promotion deletes the fragment
-fields and reruns `scripts/generate-reference-presentation.js`.
+fields — and drops `nextChannel` from the `required` list of
+`contracts/cloud-sdk-page-fragment.schema.json` in the same change (the gate
+resolver accepts a gate-less page, but the schema lists the field as
+required) — and reruns `scripts/generate-reference-presentation.js`.
 
 ## Navigation
 

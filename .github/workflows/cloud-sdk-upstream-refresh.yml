@@ -45,9 +45,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The gate only lists pull requests, so it drops the workflow's write
+  # permissions to the two reads the listing needs.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       proceed: ${{ steps.single_flight.outputs.proceed }}
     env:
@@ -59,6 +64,12 @@ jobs:
         run: |
           # The branch shape is the discriminator, matching the dispatch
           # engine's branchShapeRegex: <prefix>/<source slug>-<7-40 hex>.
+          # A dispatch input is operator text: a plain id keeps a crafted
+          # value from forging workflow commands in this job's log.
+          printf '%s' "$SOURCE" | grep -Eq '^[A-Za-z0-9._-]+$' || {
+            echo "source must be a plain id (letters, digits, dot, underscore, dash)" >&2
+            exit 1
+          }
           slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
           matching=$(printf '%s\n' "$open_prs" | grep -E "^cloud-sdk-upstream-refresh/${slug}-[0-9a-f]{7,40}$" || true)
@@ -179,18 +190,27 @@ jobs:
         run: |
           # The refresh owns exactly the lane's meta tree: a write anywhere
           # else (content/, generated/) is a bug that must not ride the commit.
-          if git status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cloud-sdk/meta/'; then
+          # Rename detection stays off so a page replaced upstream is two
+          # plain entries, a delete and an add, on both sides of `git add`.
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cloud-sdk/meta/'; then
             echo "the refresh changed paths outside $META:" >&2
             git status --porcelain >&2
             exit 1
           fi
           git add "$META"
-          # Everything the refresh derived must be staged: a fragment the
-          # ignore rules kept out would publish a page set that differs from
-          # the committed fragments.
-          if git status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
+          # Everything the refresh derived must be staged. Parity and the
+          # suites ran against the working tree, so a fragment left out of
+          # the commit — an ignored file never appears in a plain status, an
+          # untracked or partly staged one appears with a second-column
+          # status — would publish a page set that differs from what passed.
+          if git -c status.renames=false status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
             echo "files under $META remain unstaged or untracked after git add:" >&2
             git status --porcelain -- "$META" >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META")" ]; then
+            echo "files under $META are ignored and would be missing from the commit:" >&2
+            git ls-files --others --ignored --exclude-standard -- "$META" >&2
             exit 1
           fi
           git diff --cached --check
@@ -258,8 +278,11 @@ jobs:
             -f base_sha="$base_sha"
           echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
 
+      # Whatever the resolve step managed to write rides along, so a failed
+      # staged gate still leaves the extracted target skeleton as evidence;
+      # a run that failed before extracting anything uploads nothing.
       - name: Upload refresh evidence
-        if: ${{ always() && hashFiles('tmp/cloud-sdk-upstream-refresh/refresh-plan.json') != '' }}
+        if: ${{ always() && hashFiles('tmp/cloud-sdk-upstream-refresh/**') != '' }}
         uses: actions/upload-artifact@v6
         with:
           name: cloud-sdk-upstream-refresh-${{ github.run_id }}
