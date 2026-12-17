@@ -242,7 +242,7 @@ client.delete(collection_name="quick_setup")
       writeFileSync(path.join(root, 'Variables.json'), VALID_GROUP_VARIABLES_JSON)
       writeFileSync(
         path.join(pageDir, 'page.yaml'),
-        `schema_version: 1\nmode: incremental\nen_source:\n  manual: guides\n  shared_page: new-page\n`,
+        `schema_version: 1\nmode: incremental\nen_source:\n  shared_page: new-page\n`,
       )
 
       const enNewFile = path.join(dir, 'new-page.md')

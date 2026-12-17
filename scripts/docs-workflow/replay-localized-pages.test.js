@@ -26,6 +26,9 @@ test('[ZH-WP6b-1] cold publish and warm zero-drift reuse against isolated local 
   assert.ok(cold.changed.includes('generated/zh-CN/manifests/localized-pages/guides/active.json'))
   assert.ok(cold.changed.includes('generated/zh-CN/manifests/localized-pages/guides/delete-entities.json'))
   assert.ok(cold.changed.includes('content/zh-CN/guides/tutorials/manage-data/delete-entities.md'))
+  for (const page of ['delete-entities', 'insert-entities']) {
+    assert.ok(cold.changed.includes(`content/zh-CN/byoc/tutorials/manage-data/${page}.md`))
+  }
   replay.assertStrictWriteBoundaryIsolation(fx, cold.pubResult.resultSha, initialDev)
 
   const warm = await replay.runLocalizedRound(fx, { expectNoChange: true, runId: 'test-1-warm' })

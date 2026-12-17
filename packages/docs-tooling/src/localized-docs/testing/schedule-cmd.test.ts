@@ -330,6 +330,29 @@ describe('commands/schedule CLI argument parsing & empty-root handling', () => {
 })
 
 describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake LLM)', () => {
+  it('blocks an initial translation that cannot inherit guides before drafting a PR', async () => {
+    const work = await makeTempDir()
+    const root = join(work, 'localized-docs/zh-CN/guides')
+    const out = join(work, 'out')
+    await seedGroupRoot(root)
+    const page = join(root, 'pages/intro')
+    const english = join(work, 'cloud-docs/guides/pages/byoc-intro')
+    await mkdir(page, { recursive: true })
+    await mkdir(english, { recursive: true })
+    await writeFile(join(page, 'page.yaml'), 'schema_version: 1\nmode: incremental\nen_source:\n  manual: guides-byoc\n  cloud_page: byoc-intro\n')
+    await writeFile(join(english, 'page.yaml'), 'schema_version: 1\npublish:\n  - { manual: guides-byoc, path: tutorials/byoc-intro }\n')
+
+    const githubAdapter = new FakeGitHubPrAdapter()
+    const code = await runSchedule(
+      { root, out, localeContractRoot: REPO_ROOT },
+      { write: () => {}, repositoryRoot: work, githubAdapter, llmProvider: new FakeDraftLlmProvider() },
+    )
+    expect(code).toBe(0)
+    const summary = JSON.parse(await readFile(join(out, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
+    expect(summary.blocked).toMatchObject([{ pageId: 'intro', message: expect.stringContaining('byoc-intro') }])
+    expect(githubAdapter.pushCalls).toHaveLength(0)
+  })
+
   it('opens a rolling PR, updates it on subsequent EN change, handles deferred silent skip & dual-diff notify once, and dispatches validation', async () => {
     const work = await makeTempDir()
     const root = join(work, 'localized-docs/zh-CN/guides')
@@ -348,7 +371,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     await mkdir(pageDir, { recursive: true })
     await writeFile(
       join(pageDir, 'page.yaml'),
-      'schema_version: 1\nmode: incremental\nen_source:\n  manual: guides\n  shared_page: delete-entities\n',
+      'schema_version: 1\nmode: incremental\nen_source:\n  shared_page: delete-entities\n',
       'utf8',
     )
     await writeFile(join(pageDir, 'source.md'), zhV1, 'utf8')
@@ -714,7 +737,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     ])
   })
 
-  it('skips zh_only pages with skip-zh-only and schedules cloud_page (guides-byoc + multi-manual publish) via CloudPageReceipt', async () => {
+  it.each(['guides', 'guides-byoc'] as const)('skips zh_only and drafts a first cloud translation from the %s receipt output', async manual => {
     const work = await makeTempDir()
     const root = join(work, 'localized-docs/zh-CN/guides')
     const devRoot = join(work, 'dev')
@@ -724,22 +747,26 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     await mkdir(join(root, 'pages/zh-only-page'), { recursive: true })
     await writeFile(
       join(root, 'pages/zh-only-page/page.yaml'),
-      'schema_version: 1\nmode: zh_only\npublish:\n  - manual: guides\n    path: tutorials/zh-only-page\n',
+      'schema_version: 1\nmode: zh_only\n',
       'utf8',
     )
     await writeFile(join(root, 'pages/zh-only-page/source.md'), '# 仅中文\n\n仅中文说明。\n', 'utf8')
 
-    // Page 2: cloud_page + guides-byoc + dual-manual publish
+    // Page 2: the same dual-manual English source with either default or explicit input and outputs.
     const cloudMdx = makeEnMdx('Cloud BYOC', '# Cloud BYOC\n\n## Overview {#overview}\n\nDeploy BYOC cluster.\n')
     const strippedCloud = stripEnShell(cloudMdx)
     if ('errors' in strippedCloud) throw new Error('stripEnShell failed')
     const cloudChannels = computeChannelDigests(strippedCloud.body)
-    const enPath = 'content/en/byoc/cloud-byoc-guide.md'
+    const byocPath = 'content/en/byoc/cloud-byoc-guide.md'
+    const guidesPath = 'content/en/guides/cloud-byoc-guide.md'
     const receiptRel = cloudReceiptPath('cloud-byoc-guide')
     const cloudSha = sha256Hex(cloudMdx)
-    await mkdir(dirname(join(devRoot, enPath)), { recursive: true })
+    const channels = { current_sha256: cloudChannels.currentSha256, next_sha256: cloudChannels.nextSha256 }
+    for (const enPath of [byocPath, guidesPath]) {
+      await mkdir(dirname(join(devRoot, enPath)), { recursive: true })
+      await writeFile(join(devRoot, enPath), cloudMdx, 'utf8')
+    }
     await mkdir(dirname(join(devRoot, receiptRel)), { recursive: true })
-    await writeFile(join(devRoot, enPath), cloudMdx, 'utf8')
     await writeFile(
       join(devRoot, receiptRel),
       `${JSON.stringify({
@@ -750,19 +777,19 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
         channel: null,
         source_sha256: sha256Hex('source'),
         shared_config_sha256: sha256Hex('shared-config'),
-        outputs: [{
-          manual: 'guides-byoc',
-          path: enPath,
-          sha256: cloudSha,
-          channels: { current_sha256: cloudChannels.currentSha256, next_sha256: cloudChannels.nextSha256 },
-        }],
+        outputs: [
+          { manual: 'guides-byoc', path: byocPath, sha256: cloudSha, channels },
+          { manual: 'guides', path: guidesPath, sha256: cloudSha, channels },
+        ],
       }, null, 2)}\n`,
       'utf8',
     )
     await mkdir(join(root, 'pages/cloud-byoc-guide'), { recursive: true })
     await writeFile(
       join(root, 'pages/cloud-byoc-guide/page.yaml'),
-      `schema_version: 1
+      manual === 'guides'
+        ? 'schema_version: 1\nmode: incremental\nen_source:\n  cloud_page: cloud-byoc-guide\n'
+        : `schema_version: 1
 mode: incremental
 en_source:
   manual: guides-byoc
@@ -798,6 +825,7 @@ publish:
       fakeGh.pushCalls[0].files['localized-docs/zh-CN/guides/pages/cloud-byoc-guide/.baseline.json'],
     ) as BaselineJson
     expect(baseline.en_baseline.cloud_page).toBe('cloud-byoc-guide')
-    expect(baseline.en_baseline.manual).toBe('guides-byoc')
+    expect(baseline.en_baseline.manual).toBe(manual)
+    expect(baseline.en_baseline.en_path).toBe(manual === 'guides' ? guidesPath : byocPath)
   })
 })

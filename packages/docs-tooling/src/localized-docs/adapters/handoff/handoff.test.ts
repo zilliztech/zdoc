@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { sha256Hex } from '../../core/types.ts'
-import { buildLocalizedFetchPage, resolveLocalizedGuidesOutputPath, resolveLocalizedOutputPath } from './fetch-build.ts'
+import { buildLocalizedFetchPage, resolveLocalizedFetchTargets, resolveLocalizedGuidesOutputPath, resolveLocalizedOutputPath } from './fetch-build.ts'
 import {
   computeLocalizedCacheIdentity,
   computePinnedLocalizedInputDigests,
@@ -135,6 +135,30 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     const sha2 = commitAll(repo, 'symlink page')
     const linkEvil = 'https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/evil-link'
     expect(pinnedLocalizedPages(repo, sha2, [linkCommitted, linkEvil])).toEqual(['delete-entities'])
+  })
+
+  it('pins English paths and advertises SaaS-only defaults to Feishu even for unchanged page URLs', () => {
+    const repo = makeTempDir('localized-inherited-target-')
+    initGitRepo(repo)
+    const file = 'cloud-docs/guides/pages/cloud-source/page.yaml'
+    const pageUrl = 'tutorials/new-page'
+    const byoc = 'publish:\n  - { manual: guides-byoc, path: tutorials/byoc/cloud-source }\n'
+    writeRel(repo, file, byoc)
+    const onlyByoc = commitAll(repo, 'only BYOC')
+    writeRel(repo, file, `${byoc}  - { manual: guides, path: ${pageUrl} }\n`)
+    const input = { repositoryRoot: repo, masterCommit: commitAll(repo, 'add SaaS'), page: 'new-page', pageUrl }
+    writeRel(repo, file, byoc)
+    const config = {
+      schema_version: 1, mode: 'incremental', en_source: { manual: 'guides', cloud_page: 'cloud-source' },
+    } as const
+    const targets = [{ manual: 'guides', path: pageUrl }]
+    const feishu = { targets, publish: targets, emitOutputsArray: true }
+    expect(resolveLocalizedFetchTargets(input, config)).toEqual(feishu)
+    expect(resolveLocalizedFetchTargets(input, { schema_version: 1, mode: 'zh_only' })).toEqual(feishu)
+    expect(() => resolveLocalizedFetchTargets({ ...input, masterCommit: onlyByoc }, config))
+      .toThrow(/LOCALIZED_PUBLISH_SOURCE_MISSING/)
+    // A Git read failure must never be mistaken for an old standalone snapshot.
+    expect(() => resolveLocalizedFetchTargets({ ...input, masterCommit: '0'.repeat(40) }, config)).toThrow()
   })
 
   it('builds strictly from pinned master_sha (ignoring dirty worktree edits) and validates receipt', async () => {
@@ -406,7 +430,7 @@ BYOC 专属计费说明。
     expect(byocOut.mdx).toContain('beta: PUBLIC')
   })
 
-  it('routes en_source.manual: guides-byoc without publish to content/zh-CN/byoc/...', async () => {
+  it('preserves a legacy Feishu BYOC input when no English Git source exists', async () => {
     const repo = makeTempDir('localized-byoc-default-repo-')
     initGitRepo(repo)
     const devCommit = 'e'.repeat(40)

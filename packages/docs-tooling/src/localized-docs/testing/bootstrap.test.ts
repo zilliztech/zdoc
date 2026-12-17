@@ -622,8 +622,7 @@ describe('localized-docs bootstrap CLI & command safety', () => {
       const baselineRaw = readFileSync(baselinePath, 'utf8')
       const reportMd = readFileSync(reportPath, 'utf8')
 
-      expect(pageYaml).not.toContain('owner')
-      expect(pageYaml).not.toContain('feishu_record_id')
+      expect(pageYaml).toBe('schema_version: 1\nmode: incremental\nen_source:\n  shared_page: delete-entities\n')
       expect(sourceMd).not.toContain('slug:')
       expect(sourceMd).not.toContain("import Tabs from '@theme/Tabs'")
 
@@ -1053,7 +1052,8 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
 
       const pageDir = path.join(outDir, 'pages/integrate-with-https-endpoint')
       const pageYaml = readFileSync(path.join(pageDir, 'page.yaml'), 'utf8')
-      expect(pageYaml).toContain('cloud_page: integrate-with-https-endpoint')
+      expect(pageYaml).toContain('en_source:\n  cloud_page: integrate-with-https-endpoint\n')
+      expect(pageYaml).not.toContain('sync_policy:')
       expect(pageYaml).not.toContain('shared_page:')
       expect(pageYaml).toContain('publish:\n  - manual: guides\n    path: tutorials/management/metrics-alerts/integrate-with-https-endpoint\n  - manual: guides-byoc\n    path: tutorials/management/metrics-alerts/integrate-with-https-endpoint\n')
 
@@ -1092,6 +1092,7 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
           '--page', 'integrate-with-https-endpoint',
           '--cloud-page', 'integrate-with-https-endpoint',
           '--manual', 'guides-byoc',
+          '--sync-policy', 'bilingual_sync',
           '--dev-root', devRoot,
           '--zh-legacy-file', zhLegacyFile,
           '--publish', 'guides-byoc:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
@@ -1101,6 +1102,9 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
         () => {},
       )
       expect(byocCode).toBe(0)
+      const byocYaml = readFileSync(path.join(byocOutDir, 'pages/integrate-with-https-endpoint/page.yaml'), 'utf8')
+      expect(byocYaml).toContain('en_source:\n  manual: guides-byoc\n  cloud_page: integrate-with-https-endpoint\n')
+      expect(byocYaml).toContain('sync_policy: bilingual_sync\n')
       const byocBaseline = JSON.parse(
         readFileSync(path.join(byocOutDir, 'pages/integrate-with-https-endpoint/.baseline.json'), 'utf8'),
       ) as BaselineJson

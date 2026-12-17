@@ -584,13 +584,16 @@ test('[CD-WP6-5] single-page build failure falls back by page_url across EN clou
   const zhFallback = await replay.runZhLocalizedRound(fx, { records: zhRecords, runId: 'cd-wp6-5-zh-fallback' })
   assert.equal(zhFallback.bundle.cache_eligible, false)
   assert.equal(zhFallback.bundle.outcomes.find(o => o.page === 'billing-overview').status, 'fallback')
-  assert.equal(zhFallback.bundle.outcomes.find(o => o.page === 'aliyun-marketplace').status, 'success')
+  const aliyun = zhFallback.bundle.outcomes.find(o => o.page === 'aliyun-marketplace')
+  assert.equal(aliyun.status, 'success')
+  assert.equal(aliyun.page_url, 'tutorials/management/aliyun-marketplace')
+  assert.deepEqual(aliyun.outputs.map(output => output.path), ['content/zh-CN/guides/tutorials/aliyun-marketplace.md'])
   assert.deepEqual(
     fs.readFileSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/management/billing-overview.md')),
     savedZhBilling,
   )
   assert.match(
-    fs.readFileSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/management/aliyun-marketplace.md'), 'utf8'),
+    fs.readFileSync(path.join(fx.devRoot, aliyun.output.path), 'utf8'),
     /健康兄弟页面更新成功/,
   )
 })
