@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { parseLock } from '../../core/lock'
+import { SHARED_DOC_GROUPS } from '../../core/groups'
 
 export const pilotLockPath = 'shared-docs/guides/pages/json-field-overview/lock.yaml'
 export const fetchTreeLimit = 32 * 1024 * 1024
@@ -61,15 +62,11 @@ const GUIDES_FETCH_WORKFLOWS = new Set([
   '_monitor-docs-progress.yml',
 ])
 
-const NON_GUIDES_SHARED_GROUPS = new Set([
-  'node',
-  'rust',
-  'python',
-  'java',
-  'go',
-  'cpp',
-  'cli',
-])
+// Derived from the pinned group list instead of restated: this predicate answers
+// "is this shared-docs path outside the Guides lane", which is exactly
+// SHARED_DOC_GROUPS minus guides. `guides` keeps its own answer through
+// GUIDES_FETCH_WORKFLOWS, so leaving it out here is deliberate.
+const NON_GUIDES_SHARED_GROUPS = new Set(SHARED_DOC_GROUPS.filter(group => group !== 'guides'))
 
 const NON_GUIDES_FETCH_EXACT = new Set([
   'README.md',

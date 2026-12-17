@@ -20,6 +20,7 @@ import { readBatchPublicationInventory, type BatchPublishedOutput } from '../../
 import { isBatchMasterProtectedPath } from '../../adapters/updates/batch-github'
 import { collectBatchPublishedDependencies } from '../../adapters/updates/batch-scope-published-dependencies'
 import { BatchGitStore, batchBudget } from '../../adapters/updates/batch-source'
+import { SHARED_DOC_GROUPS } from '../../core/groups'
 import { isNonGuidesFetchProfilePath } from '../../adapters/updates/fetch-producer-profile'
 import { observedRecord, readReviewedObservation } from '../../adapters/updates/selected-lifecycle'
 
@@ -202,6 +203,21 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(isNonGuidesFetchProfilePath('toc/zh-CN/guides/get-started.yaml', 'blob')).toBe(true)
     expect(isNonGuidesFetchProfilePath('toc/en/guides/index.yaml', 'blob')).toBe(false)
     expect(isNonGuidesFetchProfilePath('packages/docs-tooling/src/toc/adapters/control-plane.ts', 'blob')).toBe(false)
+  })
+
+  it('answers the non-Guides group question from the pinned group list, not a restated copy', () => {
+    // The predicate is SHARED_DOC_GROUPS minus guides. Restating it as a literal is
+    // how the previous copy drifted: it listed python, java and cli, none of which
+    // has a shared-docs/ directory, while omitting nothing real.
+    for (const group of SHARED_DOC_GROUPS) {
+      const path = `shared-docs/${group}/manual.yaml`
+      expect(isNonGuidesFetchProfilePath(path, 'blob')).toBe(group !== 'guides')
+    }
+    // A group with no shared-docs/ overlay is never a non-Guides shared group.
+    for (const absent of ['python', 'java', 'cli']) {
+      expect(SHARED_DOC_GROUPS).not.toContain(absent)
+      expect(isNonGuidesFetchProfilePath(`shared-docs/${absent}/manual.yaml`, 'blob')).toBe(false)
+    }
   })
 
   it('accepts optional controlPlaneSource on batch contract schemas while preserving legacy omission', () => {

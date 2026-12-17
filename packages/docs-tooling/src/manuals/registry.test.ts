@@ -328,6 +328,51 @@ describe('manual registry contract', () => {
     ])).toThrow(/publication output.*overlap/i);
   });
 
+  it('publishes unique navOrder inside each navigation group', () => {
+    // The shipped registry is valid, so the negative cases below are what prove the
+    // guard. Assert the real registry first: a collision there would fail the module
+    // import itself, so this only documents the intent.
+    expect(manualRegistry.length).toBeGreaterThan(0);
+
+    const navEntry = (id: string, order: number, navGroup?: 'ops') => manual({
+      id,
+      publications: {
+        en: {
+          ...manual().publications.en!,
+          outputDir: `content/en/reference/${id}`,
+          sidebarPath: `generated/en/sidebars/${id}.sidebar.js`,
+        },
+      },
+      presentation: {
+        ...manual().presentation!,
+        referenceKind: id,
+        sidebar: id,
+        sidebarKey: `${id}Sidebar`,
+        href: `/reference/${id}`,
+        prefix: `/reference/${id}`,
+        documentIdPrefix: id,
+        landingPage: `${id}/${id}.md`,
+        navOrder: {en: order, 'zh-CN': order},
+        ...(navGroup ? {navGroup} : {}),
+      },
+    });
+
+    // Two manuals sharing a number inside one dropdown is the regression this guards:
+    // orderedBy() sorts by that number alone, so the tie would silently fall back to
+    // the order of `definitions` in registry.ts.
+    expect(() => validateManualRegistry([navEntry('alpha', 5), navEntry('beta', 5)]))
+      .toThrow(/share navOrder 5 in the api-sdk navigation group/i);
+    expect(() => validateManualRegistry([navEntry('alpha', 5, 'ops'), navEntry('beta', 5, 'ops')]))
+      .toThrow(/share navOrder 5 in the ops navigation group/i);
+
+    // Across groups the same number is harmless: the dropdowns are built from
+    // separate filters, and the flat projections that sort them together never
+    // render. The shipped registry relies on this (cli/ops 6 with cpp/api-sdk 6,
+    // terraform/ops 8 with rest/api-sdk 8).
+    expect(() => validateManualRegistry([navEntry('alpha', 5), navEntry('beta', 5, 'ops')])).not.toThrow();
+    expect(() => validateManualRegistry([navEntry('alpha', 5), navEntry('beta', 6)])).not.toThrow();
+  });
+
   it('publishes REST documents at the generator document-id root', () => {
     const english = resolveManualPublication('rest', 'en');
     const chinese = resolveManualPublication('rest', 'zh-CN');
