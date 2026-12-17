@@ -197,7 +197,7 @@ function writeCurrentLocaleReports(site, { generatedAt = '2026-07-17T01:05:00.00
     },
     files: [],
   })
-  writeJson(report('guides-incremental-fetch-plan.json'), {
+  writeJson(report(`guides-${site}-incremental-fetch-plan.json`), {
     generated_at: generatedAt,
     mode: 'incremental',
     build_env: 'uat',
@@ -238,6 +238,122 @@ test('current v5 Guides cache persistence report is accepted', () => {
     assert.equal(cacheGenerationNote(), '- Cache persistence: skipped-valid-v5')
   })
 })
+
+function collectFetchReports(dir, source, startedAt = '2026-07-17T01:00:00Z') {
+  const output = path.join(dir, 'github-output')
+  const result = spawnSync(process.execPath, [path.join(__dirname, 'collect-build-card-notes.js')], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      GITHUB_OUTPUT: output,
+      CARD_GUIDES_REPORTS_ROOT: 'tmp/card-guides-reports',
+      CARD_GUIDES_TOC_SOURCE: source,
+      CARD_REPORT_STARTED_AT: startedAt,
+      CARD_EXPECT_EN_GUIDES_REPORTS: 'true',
+      CARD_EXPECT_ZH_GUIDES_REPORTS: 'true',
+      CARD_REPORT_ARTIFACT_URL_EN: 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/100',
+      CARD_REPORT_ARTIFACT_URL_ZH_CN: 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/101',
+    },
+  })
+  assert.equal(result.status, 0, result.stderr)
+  return { markdown: JSON.parse(result.stdout).join('\n'), diagnostics: fs.readFileSync(output, 'utf8') }
+}
+
+test('Git Guides skip both canonical audits even with an English report in the artifact', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    fs.unlinkSync('tmp/card-guides-reports/zh-CN/guides-zh-CN-canonical-link-audit.json')
+    const { markdown, diagnostics } = collectFetchReports(dir, 'git')
+    assert.doesNotMatch(markdown, /canonical link audit|reports unavailable/i)
+    assert.match(markdown, /English Guides media/)
+    assert.match(markdown, /Chinese Guides assembly/)
+    assert.doesNotMatch(diagnostics, /canonical-links/)
+    assert.match(diagnostics, /^guides_reports_missing=$/m)
+  })
+})
+
+test('Git Guides link each incremental plan to the fresh JSON, even with stale or absent Markdown', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    fs.writeFileSync('tmp/card-guides-reports/en/guides-en-incremental-fetch-plan.md', 'previous full plan')
+
+    const { markdown } = collectFetchReports(dir, 'git')
+    const artifacts = 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/'
+    assert.ok(markdown.includes('Current-run report: [guides-en-incremental-fetch-plan.json](' + artifacts + '100)'))
+    assert.ok(markdown.includes('Current-run report: [guides-zh-CN-incremental-fetch-plan.json](' + artifacts + '101)'))
+    assert.doesNotMatch(markdown, /incremental-fetch-plan\.md/)
+  })
+})
+
+test('a site using a fresh generic plan links to the generic file in its own artifact', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    const root = 'tmp/card-guides-reports/en/'
+    fs.renameSync(root + 'guides-en-incremental-fetch-plan.json', root + 'guides-incremental-fetch-plan.json')
+    writeJson(root + 'guides-en-incremental-fetch-plan.json', { generated_at: '2026-07-16T01:05:00.000Z' })
+
+    const { markdown } = collectFetchReports(dir, 'feishu')
+    assert.match(markdown, /Current-run report: \[guides-incremental-fetch-plan\.json\]\(.*\/artifacts\/100\)/)
+    assert.doesNotMatch(markdown, /guides-en-incremental-fetch-plan/)
+  })
+})
+
+test('Git Guides still flag missing required reports and reject stale JSON and Markdown', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN', { generatedAt: '2026-07-16T01:05:00.000Z' })
+    fs.writeFileSync('tmp/card-guides-reports/zh-CN/guides-zh-CN-incremental-fetch-plan.md', 'previous plan')
+    const { markdown, diagnostics } = collectFetchReports(dir, 'git')
+    assert.match(markdown, /Chinese Guides reports unavailable/)
+    assert.doesNotMatch(markdown, /previous plan|canonical link audit|English Guides reports unavailable/i)
+    assert.match(diagnostics, /^guides_reports_missing=.*zh-CN:incremental-plan/m)
+  })
+})
+
+test('a valid epoch boundary still disables Markdown fallbacks for site reports', () => {
+  withTempCwd(dir => {
+    const root = 'tmp/card-guides-reports/en/'
+    fs.mkdirSync(root, { recursive: true })
+    for (const name of ['incremental-fetch-plan', 'canonical-link-audit', 'mdx-structure-audit']) {
+      fs.writeFileSync(root + 'guides-en-' + name + '.md', 'previous report')
+    }
+
+    const { markdown, diagnostics } = collectFetchReports(dir, 'feishu', '1970-01-01T00:00:00Z')
+    assert.doesNotMatch(markdown, /previous report/)
+    assert.match(diagnostics, /^guides_reports_found=$/m)
+  })
+})
+
+test('Feishu Guides require fresh canonical audits for both sites', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    writeJson('tmp/card-guides-reports/en/guides-en-canonical-link-audit.json', {
+      generated_at: '2026-07-16T01:05:00.000Z',
+    })
+    const { markdown, diagnostics } = collectFetchReports(dir, 'feishu')
+    assert.match(markdown, /# Chinese Guides canonical link audit/)
+    assert.match(markdown, /# English Guides reports unavailable/)
+    assert.match(diagnostics, /^guides_reports_missing=en:canonical-links$/m)
+  })
+})
+
+for (const boundary of ['', 'invalid', '0', '2026-02-31T00:00:00Z', '2026-07-17']) {
+  test('site-qualified Fetch reports reject an absent or invalid time boundary (' + boundary + ')', () => {
+    withTempCwd(dir => {
+      writeCurrentLocaleReports('en')
+      writeCurrentLocaleReports('zh-CN')
+      fs.writeFileSync('tmp/card-guides-reports/en/guides-en-mdx-structure-audit.md', 'previous audit')
+      const { markdown, diagnostics } = collectFetchReports(dir, 'feishu', boundary)
+      assert.doesNotMatch(markdown, /previous audit|Current-run report|Generated:/)
+      assert.match(diagnostics, /^guides_reports_found=$/m)
+      assert.match(diagnostics, /^guides_reports_missing=.*en:canonical-links.*zh-CN:canonical-links/m)
+    })
+  })
+}
 
 test('collects complete site-qualified English and Chinese Guides report sets', () => {
   withTempCwd(() => {
