@@ -197,7 +197,7 @@ function writeCurrentLocaleReports(site, { generatedAt = '2026-07-17T01:05:00.00
     },
     files: [],
   })
-  writeJson(report('guides-incremental-fetch-plan.json'), {
+  writeJson(report(`guides-${site}-incremental-fetch-plan.json`), {
     generated_at: generatedAt,
     mode: 'incremental',
     build_env: 'uat',
@@ -273,6 +273,34 @@ test('Git Guides skip both canonical audits even with an English report in the a
   })
 })
 
+test('Git Guides link each incremental plan to the fresh JSON, even with stale or absent Markdown', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    fs.writeFileSync('tmp/card-guides-reports/en/guides-en-incremental-fetch-plan.md', 'previous full plan')
+
+    const { markdown } = collectFetchReports(dir, 'git')
+    const artifacts = 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/'
+    assert.ok(markdown.includes('Current-run report: [guides-en-incremental-fetch-plan.json](' + artifacts + '100)'))
+    assert.ok(markdown.includes('Current-run report: [guides-zh-CN-incremental-fetch-plan.json](' + artifacts + '101)'))
+    assert.doesNotMatch(markdown, /incremental-fetch-plan\.md/)
+  })
+})
+
+test('a site using a fresh generic plan links to the generic file in its own artifact', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    const root = 'tmp/card-guides-reports/en/'
+    fs.renameSync(root + 'guides-en-incremental-fetch-plan.json', root + 'guides-incremental-fetch-plan.json')
+    writeJson(root + 'guides-en-incremental-fetch-plan.json', { generated_at: '2026-07-16T01:05:00.000Z' })
+
+    const { markdown } = collectFetchReports(dir, 'feishu')
+    assert.match(markdown, /Current-run report: \[guides-incremental-fetch-plan\.json\]\(.*\/artifacts\/100\)/)
+    assert.doesNotMatch(markdown, /guides-en-incremental-fetch-plan/)
+  })
+})
+
 test('Git Guides still flag missing required reports and reject stale JSON and Markdown', () => {
   withTempCwd(dir => {
     writeCurrentLocaleReports('en')
@@ -282,6 +310,20 @@ test('Git Guides still flag missing required reports and reject stale JSON and M
     assert.match(markdown, /Chinese Guides reports unavailable/)
     assert.doesNotMatch(markdown, /previous plan|canonical link audit|English Guides reports unavailable/i)
     assert.match(diagnostics, /^guides_reports_missing=.*zh-CN:incremental-plan/m)
+  })
+})
+
+test('a valid epoch boundary still disables Markdown fallbacks for site reports', () => {
+  withTempCwd(dir => {
+    const root = 'tmp/card-guides-reports/en/'
+    fs.mkdirSync(root, { recursive: true })
+    for (const name of ['incremental-fetch-plan', 'canonical-link-audit', 'mdx-structure-audit']) {
+      fs.writeFileSync(root + 'guides-en-' + name + '.md', 'previous report')
+    }
+
+    const { markdown, diagnostics } = collectFetchReports(dir, 'feishu', '1970-01-01T00:00:00Z')
+    assert.doesNotMatch(markdown, /previous report/)
+    assert.match(diagnostics, /^guides_reports_found=$/m)
   })
 })
 
@@ -299,7 +341,7 @@ test('Feishu Guides require fresh canonical audits for both sites', () => {
   })
 })
 
-for (const boundary of ['', 'invalid']) {
+for (const boundary of ['', 'invalid', '0', '2026-02-31T00:00:00Z', '2026-07-17']) {
   test('site-qualified Fetch reports reject an absent or invalid time boundary (' + boundary + ')', () => {
     withTempCwd(dir => {
       writeCurrentLocaleReports('en')

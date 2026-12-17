@@ -28,8 +28,9 @@ function guidesHeading(label, suffix) {
 
 function reportStartedAt() {
   const raw = process.env.CARD_REPORT_STARTED_AT || ''
-  const timestamp = Date.parse(raw)
-  return Number.isNaN(timestamp) ? null : timestamp
+  // Fetch emits UTC seconds. Also accept the millisecond precision used by JSON reports.
+  const iso = raw.replace(/(T\d{2}:\d{2}:\d{2})Z$/, '$1.000Z')
+  return isExactIsoTimestamp(iso) ? Date.parse(iso) : null
 }
 
 function isFreshGeneratedAt(value) {
@@ -195,7 +196,7 @@ function canonicalLinkNote({ directory, label, site, artifactUrl } = {}) {
   const mdFile = guidesReportFile(directory, `${prefix}.md`)
   const report = freshJsonReport(jsonFile)
   if (!report) {
-    const fallback = reportStartedAt() ? '' : readIfExists(mdFile)
+    const fallback = reportStartedAt() === null ? readIfExists(mdFile) : ''
     return fallback ? `${compactMarkdown(fallback, 40)}\n\n${reportFileLine(mdFile)}` : null
   }
 
@@ -274,15 +275,16 @@ function brokenContentLinksNote({ site } = {}) {
 }
 
 function incrementalPlanNote({ directory, label, site, artifactUrl } = {}) {
-  const planName = site ? `guides-${site}-incremental-fetch-plan.json` : 'guides-incremental-fetch-plan.json'
-  const mdName = site ? `guides-${site}-incremental-fetch-plan.md` : 'guides-incremental-fetch-plan.md'
-  const jsonFile = guidesReportFile(directory, planName)
-  const mdFile = guidesReportFile(directory, mdName)
-  const plan = freshJsonReport(jsonFile) || (site
-    ? freshJsonReport(guidesReportFile(directory, 'guides-incremental-fetch-plan.json'))
-    : null)
+  const genericName = 'guides-incremental-fetch-plan.json'
+  let planName = site ? `guides-${site}-incremental-fetch-plan.json` : genericName
+  let plan = freshJsonReport(guidesReportFile(directory, planName))
+  if (site && !plan) {
+    planName = genericName
+    plan = freshJsonReport(guidesReportFile(directory, planName))
+  }
+  const mdFile = guidesReportFile(directory, 'guides-incremental-fetch-plan.md')
   if (!plan) {
-    const fallback = reportStartedAt() ? '' : readIfExists(mdFile)
+    const fallback = reportStartedAt() === null ? readIfExists(mdFile) : ''
     return fallback ? `${compactMarkdown(fallback, 40)}\n\n${reportFileLine(mdFile)}` : null
   }
 
@@ -303,7 +305,7 @@ function incrementalPlanNote({ directory, label, site, artifactUrl } = {}) {
     ...warnings.slice(0, 5).map(warning => `- ${warning}`),
     warnings.length > 5 ? `- ...and ${warnings.length - 5} more warnings` : null,
     '',
-    site ? runtimeReportFileLine(mdName, artifactUrl) : reportFileLine(mdFile, artifactUrl),
+    site ? runtimeReportFileLine(planName, artifactUrl) : reportFileLine(mdFile, artifactUrl),
   ].filter(Boolean).join('\n')
 }
 
@@ -334,7 +336,7 @@ function mdxStructureNote({ directory, label, site, artifactUrl } = {}) {
   const mdFile = guidesReportFile(directory, `${prefix}.md`)
   const report = freshJsonReport(jsonFile)
   if (!report) {
-    const fallback = reportStartedAt() ? '' : readIfExists(mdFile)
+    const fallback = reportStartedAt() === null ? readIfExists(mdFile) : ''
     return fallback ? `${compactMarkdown(fallback, 40)}\n\n${reportFileLine(mdFile)}` : null
   }
 
