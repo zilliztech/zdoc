@@ -205,6 +205,13 @@ skeleton, and appends `refresh-plan.md` to the step summary when one exists.
   (`CLOUD_SDK_INVENTORY_MISMATCH`): the mirrored fragments and the mirrored
   inventory disagree — a tooling bug in the mirror, not a content fix. The
   committed `master` tree is untouched.
+- **In the lane suite, before anything runs** ("the refresh fixture scenario
+  assumes the committed skeleton still carries …"): the refresh fixture's
+  scenario inputs (`alerts`, `models`, `models.credentials`, `acl`,
+  `list_acl_groups`) are gone from the committed skeleton. The workflow stops
+  before staging and opens no PR. Update the scenario mounts in
+  `packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkUpstreamRefresh.test.js`
+  on a reviewed master PR; nothing else is wrong.
 - **At parity or the generation smoke gate** (and at the workflow's
   publication-contract step, which runs on the installed tree before the
   commit): the staged or installed tree is inconsistent with the new skeleton

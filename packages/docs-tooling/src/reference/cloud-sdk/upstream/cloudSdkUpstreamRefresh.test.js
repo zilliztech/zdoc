@@ -57,13 +57,19 @@ const CREDENTIALS_METHODS = CREDENTIALS_SERVICE.methods.length
 
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 // The fixture scenario assumes specific mounts of the committed skeleton
-// (a root client to curate and clone from, a nested sub-client to remove).
-// They are scenario inputs, not claims about the world: when upstream removes
-// one, this must say so instead of crashing deep inside `structuredClone`.
+// (a root client to curate and clone from, a nested sub-client to remove)
+// and one named method of the curated client. They are scenario inputs, not
+// claims about the world: when upstream removes one, this must say so
+// instead of crashing deep inside `structuredClone`.
 const requireService = (skeleton, mount) => {
     const service = serviceOf(skeleton, mount)
     if (!service) throw new Error(`the refresh fixture scenario assumes the committed skeleton still carries \`${mount}\`; update the scenario mounts in this file when upstream removes it`)
     return service
+}
+const requireMethod = (service, name) => {
+    const method = service.methods.find(candidate => candidate.name === name)
+    if (!method) throw new Error(`the refresh fixture scenario assumes \`${service.mount}\` still carries the method \`${name}\`; update the scenario mounts in this file when upstream renames or removes it`)
+    return method
 }
 const alertsOf = metaDir => readJson(path.join(metaDir, 'services', 'alerts.json'))
 const serviceOf = (skeleton, mount) => skeleton.services.find(service => service.mount === mount)
@@ -140,7 +146,7 @@ function nextSkeleton() {
     const next = structuredClone(COMMITTED_SKELETON)
     next.source = {...next.source, version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT}
     const acl = requireService(next, 'acl')
-    const groups = acl.methods.find(method => method.name === 'list_acl_groups')
+    const groups = requireMethod(acl, 'list_acl_groups')
     acl.methods.unshift({...structuredClone(groups), name: 'list_widget_links', docstring: 'List widget links.', http: {...groups.http, path: '/v2/widget-links'}})
     // The last acl method gains a user-facing parameter (a mechanical
     // change); `list_acl_groups` only has its docstring reworded.
@@ -152,7 +158,7 @@ function nextSkeleton() {
         required: false,
         plumbing: false,
     })
-    acl.methods.find(method => method.name === 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
+    requireMethod(acl, 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
     const models = requireService(next, 'models')
     next.services.splice(next.services.findIndex(service => service.mount === 'models.credentials'), 1)
     models.nested = models.nested.filter(mount => mount !== 'models.credentials')
@@ -194,7 +200,7 @@ function setupFixture() {
     const acl = readJson(aclPath)
     acl.title = 'CURATED acl title.'
     acl.summary = 'CURATED acl page summary.'
-    acl.sections[0].methods.find(method => method.name === 'list_acl_groups').summary = 'CURATED list_acl_groups summary.'
+    requireMethod(acl.sections[0], 'list_acl_groups').summary = 'CURATED list_acl_groups summary.'
     fs.writeFileSync(aclPath, `${JSON.stringify(acl, null, 2)}\n`)
 
     const checkoutRoots = []
@@ -261,6 +267,10 @@ test('runRefresh: --apply without metaDir derives the meta tree from the lock (t
         const {metaDir: _omitted, ...withoutMeta} = runOptions(fixture, {apply: true})
         const report = await runRefresh(withoutMeta)
         assert.equal(report.status, 'applied')
+        // The install must land in the tree the lock names, not anywhere else
+        // (a wrong-but-plausible default would still write the lock, which is
+        // the only thing the lock assertion alone can see).
+        assert.ok(fs.existsSync(path.join(fixture.metaDir, 'services', 'widgets.json')), 'the mirrored pages landed in the meta tree the lock lives in')
         assert.equal(readJson(path.join(fixture.metaDir, 'upstream', 'cloud-sdk-upstream-lock.json')).source.release.version, NEXT_VERSION, 'the install landed in the tree the lock names')
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})

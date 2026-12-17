@@ -215,10 +215,16 @@ test('the gate step rejects a non-plain-id source before any GitHub call', {skip
         const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
         const step = workflow.jobs.gate.steps.find(candidate => candidate.name === 'Gate the single-flight refresh')
         assert.equal(typeof step?.run, 'string', 'the gate step exists')
-        return spawnSync('bash', ['-e', '-c', step.run], {cwd: fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gate-')), encoding: 'utf8', env: {...process.env, ...env}})
+        const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gate-'))
+        try {
+            return spawnSync('bash', ['-e', '-c', step.run], {cwd, encoding: 'utf8', env: {...process.env, ...env}})
+        } finally {
+            fs.rmSync(cwd, {recursive: true, force: true})
+        }
     }
     const forged = runGate({SOURCE: 'zilliz-sdk\n::warning::forged-by-input'})
     assert.equal(forged.status, 1, `the multi-line source is refused (${forged.stderr.trim()})`)
+    assert.match(forged.stderr, /source must be a plain id/, 'the refusal is the validation itself, not a failing gh')
     assert.equal(forged.stdout, '', 'nothing reaches stdout, so no forged workflow command can be parsed')
     const junk = runGate({SOURCE: 'zilliz sdk'})
     assert.equal(junk.status, 1, 'a value with a space is refused')
