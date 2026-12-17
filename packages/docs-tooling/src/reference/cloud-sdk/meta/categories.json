@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "landing": {
+    "documentId": "cloud-sdk/index",
+    "labels": {
+      "en": "Zilliz SDK (Python)",
+      "zh-CN": "Zilliz SDK (Python)"
+    }
+  },
+  "categories": [
+    {
+      "dir": "global-plane",
+      "labels": {
+        "en": "Global Control Plane",
+        "zh-CN": "全局控制面"
+      }
+    },
+    {
+      "dir": "region-plane",
+      "labels": {
+        "en": "Region Control Plane",
+        "zh-CN": "区域控制面"
+      }
+    },
+    {
+      "dir": "data-plane",
+      "labels": {
+        "en": "Data Plane",
+        "zh-CN": "数据面"
+      }
+    }
+  ]
+}

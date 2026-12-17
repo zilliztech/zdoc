@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "billing",
+  "file": "services/billing.md",
+  "slug": "/cloud-sdk/services/billing",
+  "title": "billing",
+  "order": 4,
+  "plane": "global",
+  "clientClass": "BillingClient",
+  "summary": "Global Billing control-plane namespace (`client.billing.usage` and `client.billing.invoices`).",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "billing",
+      "clientClass": "BillingClient",
+      "generated": false,
+      "plane": "global",
+      "methods": []
+    },
+    {
+      "mount": "billing.usage",
+      "clientClass": "GeneratedUsageClient",
+      "generated": true,
+      "plane": "global",
+      "methods": [
+        {
+          "name": "query_usage",
+          "signatureClass": "GeneratedUsageClient",
+          "generated": true,
+          "summary": "Query Daily Usage (POST /v2/usage/query).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/usage/query"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/28-usage-v2.json",
+            "method": "POST",
+            "path": "/v2/usage/query"
+          },
+          "params": [
+            {
+              "name": "start",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "end",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    },
+    {
+      "mount": "billing.invoices",
+      "clientClass": "InvoicesClient",
+      "generated": false,
+      "plane": "global",
+      "methods": [
+        {
+          "name": "list_invoices",
+          "signatureClass": "GeneratedInvoicesClient",
+          "generated": true,
+          "summary": "List Invoices (GET /v2/invoices).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/invoices"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/27-invoices-v2.json",
+            "method": "GET",
+            "path": "/v2/invoices"
+          },
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "invoices",
+            "count_field": "count"
+          },
+          "iterVariant": "iter_invoices",
+          "returns": "Any"
+        },
+        {
+          "name": "iter_invoices",
+          "signatureClass": "GeneratedInvoicesClient",
+          "generated": true,
+          "summary": "Iterate all items from list_invoices across pages.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "max_pages",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 1000
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Iterator[dict[str, Any]]"
+        },
+        {
+          "name": "get_invoices",
+          "signatureClass": "GeneratedInvoicesClient",
+          "generated": true,
+          "summary": "Describe Invoice (GET /v2/invoices/{INVOICE_ID}).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/invoices/{INVOICE_ID}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/27-invoices-v2.json",
+            "method": "GET",
+            "path": "/v2/invoices/{INVOICE_ID}"
+          },
+          "params": [
+            {
+              "name": "invoice_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": "iter_invoices",
+          "returns": "Any"
+        },
+        {
+          "name": "download_invoice_pdf",
+          "signatureClass": "GeneratedInvoicesClient",
+          "generated": true,
+          "summary": "Download Invoice PDF (GET /v2/invoices/{INVOICE_ID}/downloadPdf).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/invoices/{INVOICE_ID}/downloadPdf"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/27-invoices-v2.json",
+            "method": "GET",
+            "path": "/v2/invoices/{INVOICE_ID}/downloadPdf"
+          },
+          "params": [
+            {
+              "name": "invoice_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "download_invoice_pdf_bytes",
+          "signatureClass": "InvoicesClient",
+          "generated": false,
+          "summary": "Download an invoice PDF and decode the Base64 JSON payload into raw PDF bytes.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "invoice_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "bytes"
+        }
+      ]
+    }
+  ]
+}

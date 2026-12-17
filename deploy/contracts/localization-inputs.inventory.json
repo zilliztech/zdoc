@@ -3,6 +3,7 @@
   "paths": [
     ".translation-cache/ja-JP.json",
     "generated/en/sidebars/cli.sidebar.js",
+    "generated/en/sidebars/cloud-sdk.sidebar.js",
     "generated/en/sidebars/cpp.sidebar.js",
     "generated/en/sidebars/go.sidebar.js",
     "generated/en/sidebars/guides-byoc.items.js",

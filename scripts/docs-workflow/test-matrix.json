@@ -938,7 +938,8 @@
         "pnpm vitest run packages/docs-tooling/src/manuals",
         "pnpm vitest run packages/docs-tooling/src/validation/referenceNavigation.test.ts",
         "node --test scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/group-paths.test.js scripts/docs-workflow/prepare-shared-upstream.test.js",
-        "pnpm vitest run packages/docs-tooling/src/workflows/groups.test.ts"
+        "pnpm vitest run packages/docs-tooling/src/workflows/groups.test.ts",
+        "pnpm check:reference-presentation"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -2434,6 +2435,28 @@
         "git diff --check"
       ],
       "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas, inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go onboarding precedent). The per-page `nextChannel` fragment gate stages pages on the NEXT release channel (front matter channel, sidebar customProps, navigation landingChannel) and promotion deletes the fragment field, so the gate vocabulary and its generated markers are pinned by the next-channel suite."
+    },
+    {
+      "id": "cloud-sdk-reference-fragments",
+      "paths": [
+        "packages/docs-tooling/src/reference/cloud-sdk/**"
+      ],
+      "focusedTests": [
+        "pnpm check:reference-presentation",
+        "pnpm test:cloud-sdk-publication-contract",
+        "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkFragments.test.js",
+        "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkGen.test.js",
+        "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkDerivationManifest.test.js",
+        "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkParity.test.mjs"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:terraform-publication-contract",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Cloud SDK reference fragments are the source truth for the generated zilliz-sdk service pages (design 13 section 5 + design 15); the contract gate validates the four schemas, inventory, generator, derivation manifest, and the computed rest-anchor parity against the pinned zilliz-sdk release skeleton (reflection+AST extraction), so a fragment or skeleton change cannot silently drift from the upstream package (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go/terraform onboarding precedent). The per-page `nextChannel` fragment gate stages pages on the NEXT release channel (front matter channel, sidebar customProps, navigation landingChannel) and promotion deletes the fragment field, so the gate vocabulary and its generated markers are pinned by the suite."
     },
     {
       "id": "terraform-upstream-watchdog",

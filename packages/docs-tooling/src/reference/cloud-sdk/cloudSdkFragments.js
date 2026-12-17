@@ -1,0 +1,294 @@
+'use strict'
+
+// Fragment loading and publication-contract checks for the cloud-sdk reference
+// (the zilliz-sdk Python lane, design/13 §5 + design/15).
+//
+// One fragment file is the source of truth for one published page:
+// meta/landing.json for the manual landing page and
+// meta/services/<mount>.json for each service client. The mechanical fields
+// (params, HTTP triples, pagination, iter pairing, returns) are copied from
+// the pinned skeleton by scripts/bootstrap-from-skeleton.mjs; the parity
+// suite compares them against meta/upstream/cloud-sdk-upstream-skeleton.json
+// and computes the rest anchors against the REST fragment universe.
+//
+// The lane is narrower than REST/CLI on purpose (design/15 §5.1): no
+// titles.json (the mount is the slug for every locale), no dual-target or
+// release-track metadata, and P0 publishes English only (`localizedSites: []`
+// in the manual registry; zh-CN is the P3 flip). The zh-CN prose will live in
+// meta/i18n/zh-CN.json as an overlay keyed by the English summary string —
+// the loader already accepts it so the P3 flip is a data change, but a
+// missing overlay fails closed at generation time.
+
+const fs = require('node:fs')
+const path = require('node:path')
+const Ajv2020 = require('ajv/dist/2020')
+
+const CONTRACTS_DIR = path.join(__dirname, 'contracts')
+const META_DIR = path.join(__dirname, 'meta')
+
+const pageSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-page-fragment.schema.json'), 'utf8'))
+const inventorySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-fragment-inventory.schema.json'), 'utf8'))
+const categoriesSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['schemaVersion', 'landing', 'categories'],
+  properties: {
+    schemaVersion: {const: '1.0'},
+    landing: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['documentId', 'labels'],
+      properties: {
+        documentId: {type: 'string', minLength: 1},
+        labels: {type: 'object', additionalProperties: false, required: ['en', 'zh-CN'], properties: {en: {type: 'string', minLength: 1}, 'zh-CN': {type: 'string', minLength: 1}}},
+      },
+    },
+    categories: {
+      type: 'array',
+      minItems: 1,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['dir', 'labels'],
+        properties: {
+          dir: {enum: ['global-plane', 'region-plane', 'data-plane']},
+          labels: {type: 'object', additionalProperties: false, required: ['en', 'zh-CN'], properties: {en: {type: 'string', minLength: 1}, 'zh-CN': {type: 'string', minLength: 1}}},
+        },
+      },
+    },
+  },
+}
+
+// P0 publishes English only (D8 defers ja-JP; `localizedSites: []` in the
+// registry keeps cloud-sdk out of translation units and landing reconciliation
+// until the P3 zh flip adds the zh-CN root here).
+const LOCALE_ROOTS = Object.freeze({
+  en: 'content/en/reference/cloud-sdk',
+})
+const LOCALES = Object.freeze(['en'])
+const SUPPORTED_LOCALES = Object.freeze(['en'])
+const TRANSLATED_LOCALES = Object.freeze([])
+
+const PLANE_CATEGORIES = Object.freeze({
+  global: 'global-plane',
+  region: 'region-plane',
+  data: 'data-plane',
+})
+
+const validatePage = new Ajv2020({allErrors: true, strict: false}).compile(pageSchema)
+const validateInventory = new Ajv2020({allErrors: true, strict: false}).compile(inventorySchema)
+const validateCategories = new Ajv2020({allErrors: true, strict: false}).compile(categoriesSchema)
+
+function fail(code, message) {
+  throw new Error(`${code}: ${message}`)
+}
+
+function formatAjvErrors(validate) {
+  return validate.errors.map(error => `${error.instancePath || '/'} ${error.message}`).join('; ')
+}
+
+function assertPageShape(page, label) {
+  if (!validatePage(page)) fail('CLOUD_SDK_FRAGMENT_SCHEMA_INVALID', `${label}: ${formatAjvErrors(validatePage)}`)
+}
+
+function assertInventoryShape(inventory, label = 'fragment-inventory.json') {
+  if (!validateInventory(inventory)) fail('CLOUD_SDK_INVENTORY_SCHEMA_INVALID', `${label}: ${formatAjvErrors(validateInventory)}`)
+}
+
+function fragmentPathFor(page) {
+  return page.kind === 'landing' ? 'landing.json' : `services/${page.mount}.json`
+}
+
+function outputPathFor(page) {
+  return page.file
+}
+
+function loadCategories(categoriesPath = path.join(META_DIR, 'categories.json')) {
+  let categories
+  try {
+    categories = JSON.parse(fs.readFileSync(categoriesPath, 'utf8'))
+  } catch (error) {
+    fail('CLOUD_SDK_CATEGORIES_INVALID', `${categoriesPath}: ${error.message}`)
+  }
+  if (!validateCategories(categories)) fail('CLOUD_SDK_CATEGORIES_INVALID', formatAjvErrors(validateCategories))
+  const dirs = categories.categories.map(category => category.dir)
+  if (new Set(dirs).size !== dirs.length) fail('CLOUD_SDK_CATEGORIES_DUPLICATE', dirs.join(', '))
+  return categories
+}
+
+function loadPages(fragmentRoot = META_DIR) {
+  if (!fs.existsSync(fragmentRoot)) fail('CLOUD_SDK_FRAGMENT_ROOT_MISSING', fragmentRoot)
+  const landingPath = path.join(fragmentRoot, 'landing.json')
+  if (!fs.existsSync(landingPath)) fail('CLOUD_SDK_LANDING_FRAGMENT_MISSING', landingPath)
+  const files = [landingPath]
+  const servicesRoot = path.join(fragmentRoot, 'services')
+  if (!fs.existsSync(servicesRoot)) fail('CLOUD_SDK_SERVICES_ROOT_MISSING', servicesRoot)
+  for (const name of fs.readdirSync(servicesRoot).sort()) {
+    if (name.endsWith('.json')) files.push(path.join(servicesRoot, name))
+  }
+  const pages = []
+  const mounts = new Map()
+  const slugs = new Map()
+  const orders = new Set()
+  for (const file of files) {
+    const relative = path.relative(fragmentRoot, file).split(path.sep).join('/')
+    const page = JSON.parse(fs.readFileSync(file, 'utf8'))
+    assertPageShape(page, relative)
+    if (fragmentPathFor(page) !== relative) {
+      fail('CLOUD_SDK_FRAGMENT_FILE_NAME', `${relative}: expected ${fragmentPathFor(page)}`)
+    }
+    if (page.kind === 'landing' && page.mount !== 'index') {
+      fail('CLOUD_SDK_LANDING_MOUNT', `${relative}: landing mount must be index`)
+    }
+    if (page.kind === 'service' && page.file !== `services/${page.mount}.md`) {
+      fail('CLOUD_SDK_FRAGMENT_FILE_NAME', `${relative}: service file must be services/${page.mount}.md`)
+    }
+    if (page.kind === 'service') {
+      for (const section of page.sections) {
+        const expected = section.mount === page.mount ? page.mount : page.mount === section.mount.split('.')[0] ? section.mount : null
+        if (expected === null) {
+          fail('CLOUD_SDK_SECTION_MOUNT', `${relative}: section ${section.mount} is not nested under ${page.mount}`)
+        }
+      }
+    }
+    if (mounts.has(page.mount)) fail('CLOUD_SDK_FRAGMENT_MOUNT_DUPLICATE', `${page.mount} (${mounts.get(page.mount)} and ${relative})`)
+    mounts.set(page.mount, relative)
+    if (slugs.has(page.slug)) fail('CLOUD_SDK_FRAGMENT_SLUG_DUPLICATE', `${page.slug} (${slugs.get(page.slug)} and ${relative})`)
+    slugs.set(page.slug, relative)
+    if (orders.has(page.order)) fail('CLOUD_SDK_FRAGMENT_ORDER_DUPLICATE', `${page.order} is used twice`)
+    orders.add(page.order)
+    pages.push(page)
+  }
+  const landingPages = pages.filter(page => page.kind === 'landing')
+  if (landingPages.length !== 1) fail('CLOUD_SDK_LANDING_FRAGMENT_COUNT', String(landingPages.length))
+  pages.sort((left, right) => (left.kind === 'landing' ? 0 : 1) - (right.kind === 'landing' ? 0 : 1) || left.order - right.order)
+  return {pages, byMount: new Map(pages.map(page => [page.mount, page]))}
+}
+
+// Release-channel vocabulary for the per-page gate (fragment `nextChannel`),
+// shared with cloudSdkGen.js and the manuals/derive presentation layer.
+// Greenfield references stage whole-manual on NEXT (terraform P0 precedent);
+// promotion is a reviewed master PR that deletes the fragment fields.
+const NEXT_CHANNEL_VOCABULARY = Object.freeze({
+  include: 'next',
+})
+
+function resolveNextChannel(page) {
+  if (page.nextChannel === undefined) return null
+  const channel = NEXT_CHANNEL_VOCABULARY[page.nextChannel]
+  if (channel === undefined) {
+    fail(
+      'CLOUD_SDK_NEXT_CHANNEL_INVALID',
+      `${page.mount}: nextChannel ${JSON.stringify(page.nextChannel)}; vocabulary is ${Object.keys(NEXT_CHANNEL_VOCABULARY).join(', ')}`,
+    )
+  }
+  return channel
+}
+
+/** Release channel of the manual's landing page, the signal the reference
+ * navigation derives its `landingChannel` entry flag from. */
+function readCloudSdkLandingGate(fragmentRoot = META_DIR) {
+  const landingPath = path.join(fragmentRoot, 'landing.json')
+  if (!fs.existsSync(landingPath)) fail('CLOUD_SDK_LANDING_FRAGMENT_MISSING', landingPath)
+  const page = JSON.parse(fs.readFileSync(landingPath, 'utf8'))
+  assertPageShape(page, 'landing.json')
+  return resolveNextChannel(page)
+}
+
+// zh-CN overlay (P3): summaries keyed by page slug, method summaries keyed by
+// `<mount>#<method>` (docstrings repeat across services far less than schema
+// descriptions do, so path keys stay readable). Loading here keeps the P3
+// flip a data change; completeness is asserted by the generator when the
+// locale is actually generated.
+function translationsPath(fragmentRoot, locale) {
+  return path.join(fragmentRoot, 'i18n', `${locale}.json`)
+}
+
+function loadTranslations(fragmentRoot, locale) {
+  const file = translationsPath(fragmentRoot, locale)
+  if (!fs.existsSync(file)) return null
+  const value = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (value.locale !== locale) fail('CLOUD_SDK_TRANSLATION_LOCALE', `${file}: ${value.locale}`)
+  for (const key of ['summaries', 'methodSummaries']) {
+    if (value[key] !== undefined && (typeof value[key] !== 'object' || Array.isArray(value[key]))) {
+      fail('CLOUD_SDK_TRANSLATION_SECTION', `${file}: ${key}`)
+    }
+  }
+  return value
+}
+
+function pageSummary(page, locale, translations) {
+  if (locale === 'en') return page.summary
+  return translations.summaries[page.slug]
+}
+
+function methodSummary(section, method, locale, translations) {
+  if (locale === 'en') return method.summary
+  return translations.methodSummaries[`${section.mount}#${method.name}`]
+}
+
+function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
+  return {
+    schemaVersion: '1.0',
+    pageCount: pages.length,
+    locales: Object.fromEntries(Object.entries(localeRoots).map(([locale, root]) => [locale, {root}])),
+    pages: pages.map(page => ({
+      filePath: outputPathFor(page),
+      kind: page.kind,
+      mount: page.mount,
+      slug: page.slug,
+      fragment: fragmentPathFor(page),
+      order: page.order,
+    })),
+  }
+}
+
+function assertInventoryMatches(inventory, pages, localeRoots = LOCALE_ROOTS) {
+  assertInventoryShape(inventory)
+  const expected = buildInventory(pages, localeRoots)
+  const expectedRoots = expected.locales
+  const actualRoots = inventory.locales
+  if (Object.keys(actualRoots).length !== Object.keys(expectedRoots).length) {
+    fail('CLOUD_SDK_INVENTORY_LOCALE_ROOTS', JSON.stringify(actualRoots))
+  }
+  for (const [locale, root] of Object.entries(expectedRoots)) {
+    if (actualRoots[locale]?.root !== root.root) fail('CLOUD_SDK_INVENTORY_LOCALE_ROOT', `${locale}: ${actualRoots[locale]?.root}`)
+  }
+  const bySlug = new Map(inventory.pages.map(page => [page.slug, page]))
+  if (bySlug.size !== inventory.pages.length) fail('CLOUD_SDK_INVENTORY_PAGE_DUPLICATE', 'inventory pages must be slug-unique')
+  for (const page of expected.pages) {
+    const recorded = bySlug.get(page.slug)
+    if (!recorded) fail('CLOUD_SDK_INVENTORY_ORPHAN', `${page.slug} is generated but not inventoried`)
+    if (JSON.stringify(recorded) !== JSON.stringify(page)) {
+      fail('CLOUD_SDK_INVENTORY_MISMATCH', `${page.slug}: inventory entry differs from fragments`)
+    }
+    bySlug.delete(page.slug)
+  }
+  if (bySlug.size > 0) fail('CLOUD_SDK_INVENTORY_ORPHAN', `inventory lists unknown pages: ${[...bySlug.keys()].join(', ')}`)
+  if (inventory.pageCount !== expected.pageCount || inventory.pageCount !== inventory.pages.length) {
+    fail('CLOUD_SDK_INVENTORY_PAGE_COUNT', `inventory declares ${inventory.pageCount}, fragments define ${expected.pageCount}`)
+  }
+  return expected
+}
+
+module.exports = {
+  LOCALES,
+  LOCALE_ROOTS,
+  META_DIR,
+  NEXT_CHANNEL_VOCABULARY,
+  PLANE_CATEGORIES,
+  SUPPORTED_LOCALES,
+  TRANSLATED_LOCALES,
+  assertInventoryMatches,
+  assertInventoryShape,
+  buildInventory,
+  fragmentPathFor,
+  loadCategories,
+  loadPages,
+  loadTranslations,
+  methodSummary,
+  outputPathFor,
+  pageSummary,
+  readCloudSdkLandingGate,
+  resolveNextChannel,
+}

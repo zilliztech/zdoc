@@ -40,6 +40,16 @@ const TERRAFORM_DERIVED_PATHS = Object.freeze([
   'generated/zh-CN/sidebars/terraform.sidebar.js',
 ]);
 
+// Cloud-sdk is en-only at P0 (`localizedSites: []`, design 15): the sync
+// candidate regenerates the en pages, sidebar and derivation manifest from the
+// committed fragments. The P3 zh flip extends this phase's paths and sites
+// like terraform's.
+const CLOUD_SDK_DERIVED_PATHS = Object.freeze([
+  'content/en/reference/cloud-sdk',
+  'generated/en/manifests/cloud-sdk-derivation.json',
+  'generated/en/sidebars/cloud-sdk.sidebar.js',
+]);
+
 const REST_DERIVED_PATHS = Object.freeze([
   'content/en/reference/api/restful/restful',
   'content/zh-CN/reference/api/restful/restful',
@@ -79,6 +89,13 @@ function restPublicationCommands() {
 
 function cliPublicationCommands() {
   return publicationCommands('cli');
+}
+
+function cloudSdkPublicationCommands() {
+  return ['en'].flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
+    command: 'pnpm',
+    args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'cloud-sdk', '--stage', stage]),
+  })));
 }
 
 function terraformPublicationCommands() {
@@ -182,7 +199,7 @@ function changedPathsBetween(cwd, left, right) {
 }
 
 function assertPhasesMatchContract(contract) {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   const declared = [...contract.candidateDerivedPaths].sort();
   const supported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].sort();
   if (JSON.stringify(phases) !== JSON.stringify(supported)) {
@@ -215,11 +232,11 @@ function regenerateSyncCandidate({
   requireCleanTree(cwd, 'before regeneration');
 
   const generatedEnvironment = {...environment, ZDOC_REST_TOOLING_SHA: toolingSha};
-  for (const step of [...restPublicationCommands(), ...cliPublicationCommands(), ...terraformPublicationCommands()]) {
+  for (const step of [...restPublicationCommands(), ...cliPublicationCommands(), ...terraformPublicationCommands(), ...cloudSdkPublicationCommands()]) {
     log(`[sync-candidate] ${step.command} ${step.args.join(' ')}`);
     run(step, {cwd, env: generatedEnvironment});
   }
-  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS];
+  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS];
   const generatedChanges = assertChangesWithin(cwd, generatedPaths, 'Generated publication');
   if (stagePaths(cwd, generatedPaths)) runGit(cwd, ['commit', '--amend', '--no-edit']);
   const restCandidateSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
@@ -317,7 +334,9 @@ module.exports = {
   CLI_DERIVED_PATHS,
   REST_DERIVED_PATHS,
   TERRAFORM_DERIVED_PATHS,
+  CLOUD_SDK_DERIVED_PATHS,
   terraformPublicationCommands,
+  cloudSdkPublicationCommands,
   ZH_CN_PUBLICATION_ENVIRONMENT,
   referenceManifestCommand,
   regenerateSyncCandidate,

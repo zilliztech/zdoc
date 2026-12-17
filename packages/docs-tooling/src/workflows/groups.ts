@@ -128,6 +128,7 @@ function deriveCommitMessages(): Readonly<Record<string, string>> {
     if (referenceKind === 'cli') messages[manual.id] = `docs(${manual.id}): publish CLI reference`;
     else if (referenceKind === 'restful') messages[manual.id] = `docs(${manual.id}): publish REST reference`;
     else if (referenceKind === 'terraform') messages[manual.id] = `docs(${manual.id}): publish Terraform reference`;
+    else if (referenceKind === 'cloud-sdk') messages[manual.id] = `docs(${manual.id}): publish cloud-sdk reference`;
     else messages[manual.id] = `docs(${manual.id}): publish SDK reference`;
   }
   return Object.freeze(messages);
@@ -188,6 +189,9 @@ function createGroup(site: SiteId, group: string): PublicationGroup {
       ...(group === 'terraform' ? (site === 'en'
         ? ['generated/en/manifests/terraform-derivation.json']
         : ['generated/zh-CN/manifests/terraform-derivation.json']) : []),
+      ...(group === 'cloud-sdk' ? (site === 'en'
+        ? ['generated/en/manifests/cloud-sdk-derivation.json']
+        : ['generated/zh-CN/manifests/cloud-sdk-derivation.json']) : []),
     ]),
     ...(site === 'zh-CN' && group === 'guides' ? {
       publicationManifest: ZH_CN_GUIDES_PUBLICATION_MANIFEST,

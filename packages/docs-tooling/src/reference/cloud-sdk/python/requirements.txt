@@ -1,0 +1,10 @@
+# Runtime dependency of the pinned zilliz-sdk, installed only in the extractor
+# environment (design/13 §5.3, design/15 §5.1): the SDK package itself is never
+# installed, the extractor imports it from the pinned source tree. requests is
+# the SDK's only base dependency (extras stay lazy), so a clean venv can import
+# zilliz_sdk without touching pymilvus / ray / pyspark.
+#
+# Exact pin: the extractor's output is the committed skeleton baseline, so the
+# reflection environment must be reproducible. Bump only together with a
+# re-extraction and a reviewed pin (CLI lane precedent).
+requests==2.32.5

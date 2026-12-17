@@ -11,7 +11,7 @@ const {
 } = require('./content-groups');
 
 test('lists content groups in publication order', () => {
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform', 'cloud-sdk']);
 });
 
 test('defines the Python content group ownership contract', () => {
@@ -32,9 +32,9 @@ test('defines the Python content group ownership contract', () => {
 });
 
 test('exposes publication-registry snapshots for revision inventory generation', () => {
-  // rest, cli, and terraform are spec-generated, and node, rust, cpp, and go
-  // generate from the shared-docs Git lock; none of them resolves a Lark
-  // source snapshot.
+  // rest, cli, terraform, and cloud-sdk are spec-generated, and node, rust,
+  // cpp, and go generate from the shared-docs Git lock; none of them resolves
+  // a Lark source snapshot.
   assert.equal(getContentGroup('rest').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').hasLarkSources, false);
@@ -50,7 +50,7 @@ test('exposes publication-registry snapshots for revision inventory generation',
   assert.equal(getContentGroup('go').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('go').hasLarkSources, false);
   assert.equal(getContentGroup('go').hasSharedSources, true);
-  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'node', 'rust', 'cpp', 'go'].includes(name))) {
+  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'cloud-sdk', 'node', 'rust', 'cpp', 'go'].includes(name))) {
     assert.ok(getContentGroup(group).sourceSnapshots.length > 0, group);
     assert.equal(Object.isFrozen(getContentGroup(group).sourceSnapshots), true, group);
     assert.equal(getContentGroup(group).hasSharedSources, false, group);
@@ -91,7 +91,10 @@ test('defines a bounded translation-only landing group', () => {
   assert.deepEqual(landings.forceTranslationPaths, landings.ownedPaths);
   assert.equal(Object.isFrozen(landings.forceTranslationPaths), true);
   for (const group of listContentGroups()) assert.equal(getContentGroup(group).forceTranslationPaths, undefined, group);
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
+  // cloud-sdk stays out of the translation-only landing group at P0
+  // (`localizedSites: []`, the terraform-before-P3 shape); the P3 zh flip
+  // lands it here like the terraform landing did.
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform', 'cloud-sdk']);
 });
 
 test('consumes the Chinese manifest-owned Guides registry contract', () => {
