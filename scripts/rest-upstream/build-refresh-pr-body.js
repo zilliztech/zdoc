@@ -719,6 +719,7 @@ function buildRefreshPrBody({
   runId,
   repository = null,
   bodyBudget = BODY_BUDGET,
+  summary = null,
 }) {
   const effectiveCap = Math.min(bodyBudget, HARD_BODY_CAP)
   const artifactRef = formatArtifactRef(runId, repository)
@@ -1530,6 +1531,12 @@ function buildRefreshPrBody({
     : new Set(appliedLog.map(entry => entry.targetFragment).filter(Boolean)).size
   const isLockOnly = appliedLog.length === 0 && touchedFragmentCount === 0
   const openCategoryCount = decisionSummaryRows.length
+  if (summary) Object.assign(summary, {
+    isLockOnly,
+    openCategoryCount,
+    standingDescriptionsOnly: decisionSections.length === 1 && decisionSections[0].key === 'descriptionDrift' &&
+      allDescriptionDrift.every(entry => entry.freshness === 'standing'),
+  })
 
   let verdictLine
   if (isLockOnly) {

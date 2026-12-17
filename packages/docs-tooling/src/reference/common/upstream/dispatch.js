@@ -38,6 +38,7 @@ const SKIP_REASONS = Object.freeze(new Set([
   'open-refresh-pr',
   'recent-refresh-failure',
   'already-refreshed-at-target',
+  'verified-noop',
   'dispatch-failed',
 ]))
 
@@ -256,6 +257,23 @@ async function runDispatch({lane, adapter, argv = process.argv.slice(2), env = p
         source.reason = 'already-refreshed-at-target'
         writer.write()
         continue
+      }
+      if (env.GITHUB_REF === 'refs/heads/master' && env.GITHUB_ACTIONS === 'true') {
+        const {receiptKey, findReceipt} = require('./noop')
+        let run
+        try {
+          const key = receiptKey(lane.id, source.id, reportSource.head, reportSource.drift?.to ?? null, 'HEAD')
+          run = await findReceipt(fetchImpl, {apiBase, repository, token, workflow: lane.refreshWorkflow, key})
+        } catch {
+          console.warn('No verifiable no-op receipt for ' + source.id + '. Refreshing normally.')
+        }
+        if (run) {
+          source.dispatchable = false
+          source.reason = 'verified-noop'
+          source.verificationRun = run
+          writer.write()
+          continue
+        }
       }
       try {
         dispatch({lane: lane.id, repository, sourceId: source.id, source: reportSource, report, inputs: adapter.dispatchInputs(reportSource, report)})

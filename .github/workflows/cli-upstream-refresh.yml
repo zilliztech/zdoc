@@ -185,13 +185,29 @@ jobs:
             packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-skeleton.json
           git commit -m "chore(cli-upstream): pin zilliz-cli ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
 
+      - name: Check for a verified no-op
+        id: noop
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: node packages/docs-tooling/src/reference/common/upstream/noop.js cli
+
+      - name: Retain the verification receipt
+        if: ${{ steps.noop.outputs.receipt != '' && inputs.base_ref == 'master' && github.ref == 'refs/heads/master' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.noop.outputs.receipt }}
+          path: packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json
+          if-no-files-found: error
+          retention-days: 14
+
       # Gate 10 (REST/Terraform-lane pattern): create the branch and PR with
       # the built-in GITHUB_TOKEN so the PR author is github-actions[bot]. A
       # GITHUB_TOKEN-created PR never triggers pull_request workflows (the
       # bot-PR phantom CI lesson), so the validation workflows are dispatched
       # explicitly once the PR exists. The PAT is never read here.
       - name: Open the refresh pull request
-        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        if: ${{ steps.refresh.outputs.changed == 'true' && steps.noop.outputs.receipt == '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
