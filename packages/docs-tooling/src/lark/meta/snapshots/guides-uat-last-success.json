@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-17T07:04:33.089Z",
+  "generated_at": "2026-12-17T10:14:02.248Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -27,7 +27,7 @@
       "shared_page": {
         "group": "guides",
         "page": "snapshots",
-        "inputs_sha256": "29dc0bb6221f8234fa814d9e0c68014e36d9be92c590ceb27fe94b09d0288658",
+        "inputs_sha256": "e24af2ef4879a751468fa5ed991874a002bc6d39f0408984dde8dea35d6c11a9",
         "record": "generated/en/manifests/shared-pages/guides/snapshots.json"
       },
       "source_file": null,
@@ -28127,7 +28127,7 @@
       "shared_page": {
         "group": "guides",
         "page": "snapshots",
-        "inputs_sha256": "29dc0bb6221f8234fa814d9e0c68014e36d9be92c590ceb27fe94b09d0288658",
+        "inputs_sha256": "e24af2ef4879a751468fa5ed991874a002bc6d39f0408984dde8dea35d6c11a9",
         "record": "generated/en/manifests/shared-pages/guides/snapshots.json"
       }
     },
@@ -35088,7 +35088,7 @@
     "toctbl50f53683be512111f9": "9cc90996dcb5ea81e54b83e95e4842e2e33996271d264ea5e26363b19dcb27d0",
     "toctbl779fffec6e9b107942": "50bb8f0fde2a3c9bf64a2c6660f438490978916d380668a2e263b57e914fdc28",
     "toctbl7e5a75dc5815e160a3": "63d14c97e90088a5d33877cc247cf4e6d700aa4f86d044db763bd55a26767cde",
-    "toctblb6524bed8b6d3d994e": "c4f014c27f7a48709c5df6b41a11644aeee5769776b1ce9229f14511941808df",
+    "toctblb6524bed8b6d3d994e": "9f6e0340bb2f0d7c068b67554f33b0a4e137545f4c9b128e5d4199b4d1e333e8",
     "toctblbeafc990c780167d83": "cb5763d7928a28dc6d9534d6bb0ed1ce87be549a3147557d38644603dcb93280",
     "toctblbed7849ab09bc3ebdf": "b6d6a53ebd9c23c35df14d4229c80fe6ed6298f94f48abee4262a0bba9f835e4",
     "toctbld24284967097ff5d48": "401e072466a2920917134df2b2c63127e2e8bdcf410e0436b8e43c3c10f66803"

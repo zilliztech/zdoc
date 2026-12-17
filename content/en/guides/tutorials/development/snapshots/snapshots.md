@@ -76,12 +76,27 @@ Once Zilliz Cloud references a segment or index file in a snapshot, it does not 
 
 ## Limits and restrictions\{#limits-and-restrictions}
 
+<NextChannel action="exclude">
+
 - Snapshots become immutable after creation.
 - You can restore a snapshot only to a new collection within the same cluster as the original.
 - Restored collections retain the same schema, number of shards, and partition count.
 - Restored historical data may conflict with TTL policies. You are advised to disable TTL or adjust TTL settings before creating snapshots.
 - To use a snapshot as a `milvus-table` external source on Zilliz Cloud, point `external_source` to the source collection with the `milvus://` scheme (`milvus://<instance_id>/<db_name>/<collection_name>`) — see [Create an External Collection](./create-external-collection). Snapshots of external collections cannot be used as sources.
 - Snapshots are not yet available on global clusters compatible with Milvus v3.0.x (planned for January).
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- Snapshots become immutable after creation.
+- You can restore a snapshot only to a new collection within the same cluster as the original.
+- Restored collections retain the same schema, number of shards, and partition count.
+- Restored historical data may conflict with TTL policies. You are advised to disable TTL or adjust TTL settings before creating snapshots.
+- To use a snapshot as a `milvus-table` external source on Zilliz Cloud, point `external_source` to the source collection with the `milvus://` scheme (`milvus://<instance_id>/<db_name>/<collection_name>`) — see [Create an External Collection](./create-external-collection). Snapshots of external collections cannot be used as sources.
+- Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
+</NextChannel>
 
 ## Further readings\{#further-readings}
 
