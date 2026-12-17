@@ -15,7 +15,7 @@ description: "湖检索型用量明细可帮助你了解账单中包含的查询
 
 - **Indexing CU 用量**衡量托管 Collection 和外部 Collection 的索引构建工作负载消耗的计算资源。
 
-用量明细以 CU-minutes 为单位。费用取决于用量和适用的单价。有关费用计算和计费规则，请参阅 [湖检索型费用](/docs/on-demand-compute-cost)。
+用量明细以 CU-minutes 为单位。费用取决于用量和适用的单价。有关费用计算和计费规则，请参阅 [湖检索型费用](/docs/lake-search-cost)。
 
 ## 下载用量明细\{#download-usage-details}
 
