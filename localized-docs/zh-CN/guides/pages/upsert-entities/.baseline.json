@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "453a66b0a926a8f47502a839d94315d71d4ba79dc6aea16c574274155280833e",
+    "source_sha256": "d6bb9975dc66ed31ede9b4dba9fe39eef39166bbb9aa80933fb187c92948da42",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T00:14:47.356Z"
+    "updated_at": "2026-12-17T07:52:43.555Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -149,7 +149,7 @@
     {
       "anchor": "upsert-entities-in-merge-mode",
       "en_sha256": "40d02f7f212b3eb594965a6f7f2ea815537f75a6356c7eab251f56af1846da5c",
-      "zh_sha256": "ee2ed5353d8204eba8282cfb4f5f4a1ca1c5b64ab8a6a6b7fd587b8c496f391d",
+      "zh_sha256": "9aa824f17fd2c4ec6bfb40ac0fc4eb11b7bc7063ca68becaffc7923ae3b911a3",
       "code_blocks": [
         {
           "lang": "python",
@@ -189,9 +189,9 @@
       ]
     },
     {
-      "anchor": "upsert-array-fields-with-partial-update-operators",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "26aa9252c0d16b7d3f2f64d18fcf83a840b8a96989f25c2636548dfec2064207",
+      "anchor": "upsert-array-fields-in-merge-mode",
+      "en_sha256": "8b6e357c4d8c6ed4655aaff7551bc009bd58674822608f4683a2955f158e70d4",
+      "zh_sha256": "a64d065e92e1bf2993bc2c384994fed8474c7d552b9b7e1b8926837d655f1a86",
       "code_blocks": [
         {
           "lang": "python",
