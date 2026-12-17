@@ -46,10 +46,25 @@ const NEXT_COMMIT = 'b'.repeat(40)
 const NOW = new Date('2026-12-17T00:00:00.000Z')
 const PINNED_METHODS = COMMITTED_SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0)
 const PINNED_PAGES = COMMITTED_SKELETON.services.filter(service => service.root).length
-const ALERTS_METHODS = COMMITTED_SKELETON.services.find(service => service.mount === 'alerts').methods.length
-const CREDENTIALS_METHODS = COMMITTED_SKELETON.services.find(service => service.mount === 'models.credentials').methods.length
+// Guarded at load: these are scenario inputs, and upstream may remove them.
+const ALERTS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'alerts')
+const CREDENTIALS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'models.credentials')
+if (!ALERTS_SERVICE || !CREDENTIALS_SERVICE) {
+    throw new Error('the refresh fixture scenario assumes the committed skeleton still carries `alerts` and `models.credentials`; update the scenario mounts in this file when upstream removes them')
+}
+const ALERTS_METHODS = ALERTS_SERVICE.methods.length
+const CREDENTIALS_METHODS = CREDENTIALS_SERVICE.methods.length
 
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
+// The fixture scenario assumes specific mounts of the committed skeleton
+// (a root client to curate and clone from, a nested sub-client to remove).
+// They are scenario inputs, not claims about the world: when upstream removes
+// one, this must say so instead of crashing deep inside `structuredClone`.
+const requireService = (skeleton, mount) => {
+    const service = serviceOf(skeleton, mount)
+    if (!service) throw new Error(`the refresh fixture scenario assumes the committed skeleton still carries \`${mount}\`; update the scenario mounts in this file when upstream removes it`)
+    return service
+}
 const alertsOf = metaDir => readJson(path.join(metaDir, 'services', 'alerts.json'))
 const serviceOf = (skeleton, mount) => skeleton.services.find(service => service.mount === mount)
 const methodCount = skeleton => skeleton.services.reduce((sum, service) => sum + service.methods.length, 0)
@@ -124,7 +139,7 @@ function fakePython(root, skeletonFile) {
 function nextSkeleton() {
     const next = structuredClone(COMMITTED_SKELETON)
     next.source = {...next.source, version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT}
-    const acl = serviceOf(next, 'acl')
+    const acl = requireService(next, 'acl')
     const groups = acl.methods.find(method => method.name === 'list_acl_groups')
     acl.methods.unshift({...structuredClone(groups), name: 'list_widget_links', docstring: 'List widget links.', http: {...groups.http, path: '/v2/widget-links'}})
     // The last acl method gains a user-facing parameter (a mechanical
@@ -138,13 +153,13 @@ function nextSkeleton() {
         plumbing: false,
     })
     acl.methods.find(method => method.name === 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
-    const models = serviceOf(next, 'models')
+    const models = requireService(next, 'models')
     next.services.splice(next.services.findIndex(service => service.mount === 'models.credentials'), 1)
     models.nested = models.nested.filter(mount => mount !== 'models.credentials')
     // The surviving models page changes both mechanically (its nested list)
     // and in its upstream docstring.
     models.docstring = 'Models client (reworded upstream).'
-    const widgets = structuredClone(serviceOf(next, 'alerts'))
+    const widgets = structuredClone(requireService(next, 'alerts'))
     widgets.key = 'widgets'
     widgets.mount = 'widgets'
     widgets.client_class = 'WidgetsClient'
@@ -231,6 +246,22 @@ test('runRefresh: a pin equal to the newest stable release is current and extrac
         assert.deepEqual(fixture.checkoutRoots, [], 'a current pin checks nothing out')
         assert.ok(fs.existsSync(path.join(fixture.outDir, 'refresh-plan.json')))
         assert.ok(fs.existsSync(path.join(fixture.outDir, 'refresh-plan.md')))
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: --apply without metaDir derives the meta tree from the lock (the workflow and runbook invocation shape)', async () => {
+    // Neither the refresh workflow nor the runbook's --apply passes --meta:
+    // the default must resolve to the meta tree the lock lives in, not two
+    // levels above it. The dry run never reads the tree, so only an apply
+    // run can catch a wrong default.
+    const fixture = setupFixture()
+    try {
+        const {metaDir: _omitted, ...withoutMeta} = runOptions(fixture, {apply: true})
+        const report = await runRefresh(withoutMeta)
+        assert.equal(report.status, 'applied')
+        assert.equal(readJson(path.join(fixture.metaDir, 'upstream', 'cloud-sdk-upstream-lock.json')).source.release.version, NEXT_VERSION, 'the install landed in the tree the lock names')
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }

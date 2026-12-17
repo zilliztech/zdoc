@@ -72,9 +72,7 @@ gates), with the pinned SDK source as the capability truth.
   pages after the last surviving page (the fragment inventory's order column
   is rewritten with them, and the staged tree is checked by the fragment
   loader, the inventory contract, parity and the generator before anything is
-  installed), run parity and a
-  page/sidebar/derivation-manifest generation smoke gate — and only then
-  install
+  installed) — and only then install
   fragments, inventory, skeleton and (last) the lock together. The diff (and
   the mirror after it) must start from the pinned skeleton: a committed
   skeleton naming another commit fails closed as

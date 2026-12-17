@@ -205,6 +205,25 @@ test('the staging step refuses a fragment the ignore rules kept out of the commi
     assert.match(result.stderr, /hidden\.json/)
 })
 
+test('the gate step rejects a non-plain-id source before any GitHub call', {skip: process.platform === 'win32'}, () => {
+    // Behavioural pin for the whole-string `case` glob: `grep -Eq` matches
+    // per line, so a multi-line value could smuggle a forged workflow
+    // command past a text-only pin. The check runs before `gh`, so a
+    // throwaway directory is enough; `gh` would fail anyway and the test
+    // asserts nothing reached it (exit 1, empty stdout).
+    const runGate = (env = {}) => {
+        const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+        const step = workflow.jobs.gate.steps.find(candidate => candidate.name === 'Gate the single-flight refresh')
+        assert.equal(typeof step?.run, 'string', 'the gate step exists')
+        return spawnSync('bash', ['-e', '-c', step.run], {cwd: fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gate-')), encoding: 'utf8', env: {...process.env, ...env}})
+    }
+    const forged = runGate({SOURCE: 'zilliz-sdk\n::warning::forged-by-input'})
+    assert.equal(forged.status, 1, `the multi-line source is refused (${forged.stderr.trim()})`)
+    assert.equal(forged.stdout, '', 'nothing reaches stdout, so no forged workflow command can be parsed')
+    const junk = runGate({SOURCE: 'zilliz sdk'})
+    assert.equal(junk.status, 1, 'a value with a space is refused')
+})
+
 test('the staging step refuses any write outside the lane meta tree', {skip: process.platform === 'win32'}, () => {
     const result = runStagingStep(root => {
         fs.mkdirSync(path.join(root, 'content', 'en', 'reference', 'cloud-sdk'), {recursive: true})

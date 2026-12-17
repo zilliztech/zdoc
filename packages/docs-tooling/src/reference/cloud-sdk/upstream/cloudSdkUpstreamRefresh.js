@@ -469,7 +469,10 @@ async function runRefresh({
     now = new Date(),
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
-    const committedMeta = metaDir ?? path.resolve(path.dirname(lockPath), '..', '..')
+    // The lock lives one level below meta/ (`meta/upstream/`), so the default
+    // meta tree — what the workflow and the runbook's --apply use, neither of
+    // which passes --meta — is exactly one level up from the lock.
+    const committedMeta = metaDir ?? path.resolve(path.dirname(lockPath), '..')
     const committedSkeleton = skeletonPath ?? path.join(path.dirname(lockPath), SKELETON_NAME)
 
     const {lock, source} = loadCloudSdkUpstreamLock(lockPath)

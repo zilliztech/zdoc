@@ -82,9 +82,15 @@ test('parameter tables escape pipes inside annotations', () => {
 
 test('a nested sub-client renders as a section of its parent page', () => {
   const {root} = generateInto()
+  // Follow the committed tree: the section headings come from whatever
+  // nested sub-clients the committed billing fragment actually has, so a
+  // release that removes one does not fail this file.
+  const billing = JSON.parse(fs.readFileSync(path.join(META_DIR, 'services/billing.json'), 'utf8'))
   const page = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/services/billing.md'), 'utf8')
-  assert.match(page, /### `billing.invoices` — `InvoicesClient`/)
-  assert.match(page, /### `billing.usage` — `GeneratedUsageClient`/)
+  assert.ok(billing.sections.length > 1, 'the committed billing fragment has nested sub-clients to render')
+  for (const section of billing.sections) {
+    assert.match(page, new RegExp(`### \`${section.mount}\` — \`${section.clientClass}\``))
+  }
 })
 
 test('the landing page renders install, construction and the extras note', () => {
