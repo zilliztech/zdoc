@@ -31,7 +31,7 @@ it('expands the upstream tree into virtual pages with merged metadata', () => {
   expect(JSON.parse(client.pageYaml).source.file).toBe(`${sourceDir}/Client/MilvusClientV2.md`)
 })
 
-it('rejects unused metadata keys, basename collisions, and invalid page IDs', () => {
+it('allows repeated basenames but rejects unused metadata keys and invalid page IDs', () => {
   const manual: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'node' },
     metadata: { 'Collections/createCollectionn.md': { added_since: 'v2.3.x' }, 'Collections/DataType.md': { beta: 'ON REQUEST' } } }
   const { errors } = expandManualPages([`${sourceDir}/Collections/createCollection.md`, `${sourceDir}/Collections/DataType.md`], manual)
@@ -39,9 +39,12 @@ it('rejects unused metadata keys, basename collisions, and invalid page IDs', ()
   expect(errors.some(error => error.code === 'CONFIG_PATH_UNKNOWN' && error.message.includes('createCollectionn.md'))).toBe(true)
   expect(errors.filter(error => error.code === 'CONFIG_PATH_UNKNOWN')).toHaveLength(1)
 
+  // Repeated basenames in different modules are legal: manual links resolve them by
+  // source-relative path, while the page IDs stay distinct through the parent module.
   const collision = expandManualPages([`${sourceDir}/A/install.md`, `${sourceDir}/B/install.md`],
     { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'node' } })
-  expect(collision.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('basename'))).toBe(true)
+  expect(collision.errors).toEqual([])
+  expect([...collision.pages.keys()].sort()).toEqual(['A-install', 'B-install'])
 
   const invalid = expandManualPages([`${sourceDir}/Collections/dotted.name.md`],
     { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'node' } })
@@ -697,6 +700,22 @@ it('lets a published page win its basename over an excluded upstream duplicate',
     [`${sourceDir}/Collections/createCollection.md`, `${sourceDir}/Client/MilvusClientV2.md`], manual)
   expect(reserved.errors).toEqual([])
   expect([...reserved.excluded]).toEqual(['createcollection.md'])
+})
+
+it('uses each method’s own source for relative links and fragment checks', async () => {
+  const demo = await createManualDemo(await temp('manual-methods-'), {
+    upstream: {
+      'Writers/Local/close.md': '# close()\n\nCloses the writer.\n\n## Local\n',
+      'Writers/Remote/close.md': '# close()\n\nCloses the writer.\n\n## Remote\n',
+      'Writers/Local/example.md': '# Example\n\n[local](close.md#Local) and [remote](../Remote/close.md#Remote).\n',
+    } })
+  await write(demo.sharedDocs, 'lock.yaml', `schema_version: 1\ncurrent: ${demo.commit}\nnext: ${demo.commit}\n`)
+  let output = ''
+  const code = await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
+    text => { output += text }, { toolingCommit: TOOLING })
+  expect(code, output).toBe(0)
+  const built = await readFile(join(demo.out, 'node/Writers/Local/Local-example.md'), 'utf8')
+  expect(built).toContain('[local](./Local-close#local) and [remote](./Remote-close#remote)')
 })
 
 it('accepts lowercase cloud-slug anchors and rewrites them to the heading id', async () => {

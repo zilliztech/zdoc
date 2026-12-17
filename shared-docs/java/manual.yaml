@@ -1,0 +1,4112 @@
+schema_version: 1
+source:
+  dir: API_Reference/milvus-sdk-java/v3.0.x/v2
+publish:
+  manual: java
+metadata:
+  Authentication/:
+    sidebar_position: 1
+  Client/:
+    sidebar_position: 2
+  Collections/:
+    sidebar_position: 3
+  DataImport/:
+    title: Data Import
+    sidebar_position: 4
+  Database/:
+    sidebar_position: 5
+  FileResources/:
+    title: File Resources
+    sidebar_position: 6
+  Management/:
+    sidebar_position: 7
+  Partitions/:
+    sidebar_position: 8
+  Snapshots/:
+    sidebar_position: 9
+  Vector/:
+    sidebar_position: 10
+  Collections/BaseVector/:
+    sidebar_position: 1
+  Collections/CollectionSchema/:
+    sidebar_position: 2
+  Collections/EmbeddingList/:
+    sidebar_position: 3
+  Collections/Function/:
+    sidebar_position: 4
+  Collections/StructFieldSchema/:
+    sidebar_position: 5
+  DataImport/BulkImport/:
+    sidebar_position: 1
+  DataImport/LocalBulkWriter/:
+    sidebar_position: 2
+  DataImport/RemoteBulkWriter/:
+    sidebar_position: 3
+  DataImport/VolumeBulkWriter/:
+    sidebar_position: 4
+  Vector/FunctionChain/:
+    sidebar_position: 1
+  Vector/FunctionScore/:
+    sidebar_position: 2
+  Vector/Highlighter/:
+    sidebar_position: 3
+  Volume/:
+    sidebar_position: 11
+  Authentication/addPrivilegesToGroup.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation adds privileges to a specific privilege group.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Zk2sduIEOoytTDxSFy0cUxiinpg
+    sidebar_position: 1
+    keywords:
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addPrivilegesToGroup()
+      - javaV230
+  Authentication/alterRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation updates the description of an existing role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ufpqdh2gaossHmxZ4CacIO0Hnyc
+    sidebar_position: 21
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterRole()
+      - javaV230
+  Authentication/createPrivilegeGroup.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation creates a privilege group.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VDGtd5FmbobsfdxpGCZcQQlwnHf
+    sidebar_position: 2
+    keywords:
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createPrivilegeGroup()
+      - javaV230
+  Authentication/createRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates a role and optionally stores a description for that role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IzfldHDU4o8dDRx377ecqJmlnSf
+    sidebar_position: 3
+    keywords:
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createRole()
+      - javaV230
+  Authentication/createUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates a user and optionally stores a description for that user.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DMr4dKSItoNvtYx2XFscQA8RnWf
+    sidebar_position: 4
+    keywords:
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createUser()
+      - javaV230
+  Authentication/describeRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation returns the privileges granted to a role and the role description.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZmeDd4zoPo7EynxnyGOckvzvnsh
+    sidebar_position: 5
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeRole()
+      - javaV230
+  Authentication/describeUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation returns the roles assigned to a user and the user description.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TR9OdLX5PoMZbMx4l2tcWKVmn3b
+    sidebar_position: 6
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeUser()
+      - javaV230
+  Authentication/dropPrivilegeGroup.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation creates a privilege group.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CPCydbcK5oiXF4xm20ycwXu5nSh
+    sidebar_position: 7
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropPrivilegeGroup()
+      - javaV230
+  Authentication/dropRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops a custom role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EzGSdmnVYoWJ0WxiglLcoxn2neb
+    sidebar_position: 8
+    keywords:
+      - nlp search
+      - hallucinations llm
+      - Multimodal search
+      - vector search algorithms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropRole()
+      - javaV230
+  Authentication/dropUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops a user.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: KOkDdGDXQo1yA5x3lalcmtglnUe
+    sidebar_position: 9
+    keywords:
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropUser()
+      - javaV230
+  Authentication/grantPrivilege.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation assigns a privilege to a role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LcitdP8NuoIahexCUMQcOgg2nYg
+    sidebar_position: 10
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - grantPrivilege()
+      - javaV230
+  Authentication/grantPrivilegeV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation grants privileges or privilege groups to a specific role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: FQqadrhPqoTo3zxCjRWc6ryUnne
+    sidebar_position: 11
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - grantPrivilegeV2()
+      - javaV230
+  Authentication/grantRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation grants a role to a user.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: YjXDdG9vjoCXmJxnysrci2Y0nZd
+    sidebar_position: 12
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - grantRole()
+      - javaV230
+  Authentication/listPrivilegeGroups.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation lists all privilege groups.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AxcldAxjAocxVVxW6WgcIu6Lnsd
+    sidebar_position: 13
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listPrivilegeGroups()
+      - javaV230
+  Authentication/listRoles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation lists all custom roles.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: M4KYdO6CWofowQxFYDecYxjknEg
+    sidebar_position: 14
+    keywords:
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listRoles()
+      - javaV230
+  Authentication/listUsers.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation lists the names of all existing users.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ewtkdz0gSo38D4xf9eecRyzynRd
+    sidebar_position: 15
+    keywords:
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listUsers()
+      - javaV230
+  Authentication/removePrivilegesFromGroup.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation removes privileges from a specific privilege group.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PsIEd5UbFoIHIzxkXyCcgKwXnoe
+    sidebar_position: 16
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - removePrivilegesFromGroup()
+      - javaV230
+  Authentication/revokePrivilege.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation revokes a privilege already assigned to a role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SOiMdD68wohoLqxFmltc6vwDnTf
+    sidebar_position: 17
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revokePrivilege()
+      - javaV230
+  Authentication/revokePrivilegeV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation revokes privileges or privilege groups from a specific role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ai9jdBRUdoOaD4xOrtAcrwj2nEe
+    sidebar_position: 18
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revokePrivilegeV2()
+      - javaV230
+  Authentication/revokeRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation revokes the role assigned to a user.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: H5vPdKb4botW9IxeVC1cNyOJnSf
+    sidebar_position: 19
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revokeRole()
+      - javaV230
+  Authentication/updatePassword.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation updates a user password and can also update the user description.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AnuCd3jgDojhA8x2kNFcddCynLh
+    sidebar_position: 20
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - updatePassword()
+      - javaV230
+  Authentication/updateUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation updates the description of an existing user without changing the user password.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AAudd8xDRoRfNLx6OpgcsfkpnVb
+    sidebar_position: 22
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - updateUser()
+      - javaV230
+  Client/ConnectConfig.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A ConnectConfig instance holds the connection configuration used when creating a `MilvusClientV2`. Use the builder pattern to configure all connection parameters, including authentication, TLS, timeouts, and keepalive settings.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ErNidktYPodbDxxow0xcV5qHnof
+    sidebar_position: 5
+    keywords:
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ConnectConfig
+      - javaV230
+  Client/MilvusClientV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A MilvusClientV2 instance represents a Java client that connects to a specific Zilliz Cloud cluster.
+    last_modified: v2.5.x
+    notebook: false
+    type: docx
+    token: IeOWd0yR2onm5Ex6XyqcrGjKnpS
+    sidebar_position: 1
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MilvusClientV2
+      - javaV230
+  Client/MilvusClientV2Pool.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A MilvusClientV2Pool instance is a connection pool for MilvusClientV2 objects. The number of MilvusClientV2 objects automatically increases or decreases to avoid frequent opening and closing connections, improving your application's performance.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Trm7dn8V2o4jEUxPJFmcuO15nkc
+    sidebar_position: 2
+    keywords:
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MilvusClientV2Pool
+      - javaV230
+  Client/TelemetryConfig.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A TelemetryConfig instance holds the client telemetry configuration used to report metrics, heartbeats, and server-pushed commands.
+    notebook: false
+    type: docx
+    token: C5PrdABXTokjv0xcpb9cZQd5nSb
+    sidebar_position: 10
+    keywords:
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - TelemetryConfig
+      - javaV230
+  Client/clientIsReady.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation checks whether the client connection to the server is ready.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: I1sMd0t6qoNuIWx3mjecEfjwnyc
+    sidebar_position: 3
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - clientIsReady()
+      - javaV230
+  Client/getServerVersionV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets server version information. Use `detail(true)` when you need build time, Git commit, Go version, and deploy mode in addition to the version string.
+    notebook: false
+    type: docx
+    token: KrSgdfCaJosFp5xwHIAcV0tAnec
+    sidebar_position: 6
+    keywords:
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getServerVersionV2()
+      - javaV230
+  Client/getTelemetry.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation returns the telemetry manager for the connected client.
+    notebook: false
+    type: docx
+    token: OykrdeI7zobXOuxXsxBcId4pn8c
+    sidebar_position: 7
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getTelemetry()
+      - javaV230
+  Client/startTelemetry.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation starts a telemetry manager whose worker was intentionally deferred during connection setup.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NLr1dU4t1oyTHcxZvXUc10Aundb
+    sidebar_position: 9
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - startTelemetry()
+      - javaV230
+  Collections/CollectionSchema/CollectionSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A CollectionSchema instance represents the schema of a collection. A schema sketches the structure of a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IXVHdXVncoEp64xD6vdcvUJwnlH
+    sidebar_position: 2
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CollectionSchema
+      - javaV230
+  Collections/CollectionSchema/addField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation adds a field to the schema of a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: XB9idvIRPo2fEix50dvcAsQHnCg
+    sidebar_position: 1
+    keywords:
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addField()
+      - javaV230
+  Collections/CollectionSchema/addFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation adds a function to convert raw data into vector representations.
+    notebook: false
+    type: docx
+    token: WI76dwejQosQWcxuhkccHOl7nXf
+    sidebar_position: 4
+    keywords:
+      - IVF
+      - knn
+      - Image Search
+      - LLMs
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addFunction()
+      - javaV230
+  Collections/CollectionSchema/getField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation gets the details of a specific field, including schema information.
+    notebook: false
+    type: docx
+    token: AXWod56QkoprlXxOXkwcPXfonHg
+    sidebar_position: 3
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getField()
+      - javaV230
+  Collections/CollectionSchema/getFieldSchemaList.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the list of all field schemas in the collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: XssmdFjdZoXgyXxMDxWceywrnud
+    sidebar_position: 5
+    keywords:
+      - private llms
+      - nn search
+      - llm eval
+      - Sparse vs Dense
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getFieldSchemaList()
+      - javaV230
+  Collections/CollectionSchema/getFunctionList.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the list of functions defined in the collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: UJg8dnXiUoB6FnxanBicIzcLnsb
+    sidebar_position: 6
+    keywords:
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getFunctionList()
+      - javaV230
+  Collections/CollectionSchema/getStructField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a struct field schema by name from the collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: KJSvdrks9o6WOsxr0rZcPXe5ngn
+    sidebar_position: 7
+    keywords:
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getStructField()
+      - javaV230
+  Collections/CollectionSchema/getStructFields.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns all struct field schemas in the collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: S0Iudxn6NoqusZx4xjRcLWLpnGc
+    sidebar_position: 8
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getStructFields()
+      - javaV230
+  Collections/CollectionSchema/isEnableDynamicField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns whether the dynamic field is enabled for the collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: XoUqdHpskoe2mOxPtITcHpPUnHg
+    sidebar_position: 9
+    keywords:
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - nn search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - isEnableDynamicField()
+      - javaV230
+  Collections/ConsistencyLevel.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A ConsistencyLevel instance is an enumeration constant that sets the consistency level of search and query operations on a collection.
+    notebook: false
+    type: docx
+    token: Q8IidbqKMopplgxSxaicS2o9nwc
+    sidebar_position: 5
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ConsistencyLevel
+      - javaV230
+  Collections/CreateSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation creates a collection schema.
+    notebook: false
+    type: docx
+    token: DAIfdXKk5oCHeNxOUvCc1KcpnNh
+    sidebar_position: 21
+    keywords:
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateSchema()
+      - javaV230
+  Collections/DataType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A DataType instance is an enumeration constant that sets the data type of a field in a collection schema.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: RZ8idPxaho5yMoxJzGdc7QAcnNf
+    sidebar_position: 9
+    keywords:
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DataType
+      - javaV230
+  Collections/EmbeddingList/EmbeddingList.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: An EmbeddingList instance represents a list of vector embeddings. You can use an EmbeddingList instance to build the query vectors in a search against a vector field in an Array of Structs field.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NQgpd7JHBoAgzzxU5PXcYml5nSd
+    sidebar_position: 32
+    keywords:
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - EmbeddingList
+      - javaV230
+  Collections/EmbeddingList/add.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation adds vector embeddings to an EmbeddingList instance.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CJcWdpdqLoZiEExhfagc9A0jnag
+    sidebar_position: 36
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add()
+      - javaV230
+  Collections/FieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A FieldSchema instance defines the data type and related attributes of a specific field in a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZwKPdk2rzoQUU7xm4CHcPiZqnjh
+    sidebar_position: 33
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FieldSchema
+      - javaV230
+  Collections/Function/BoostRanker.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A BoostRanker instance is a rerank function that boosts the scores of entities matching a filter expression, extending the Function class with extra parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Gl75dvp4MoxJRAxNsPYcdtunnFc
+    sidebar_position: 39
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BoostRanker
+      - javaV230
+  Collections/Function/DecayRanker.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A DecayRanker instance is a rerank function that adjusts search rankings based on numeric field values, extending the Function class with extra parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Knf4dT9GFopG6Hx89JKcl9CLnWN
+    sidebar_position: 40
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DecayRanker
+      - javaV230
+  Collections/Function/Function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A Function instance is used for generating vector embeddings from user-provided raw data or configuring rerankers for searches.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: FktXdVmoQoR9pcxSzlgcp3Iknjh
+    sidebar_position: 1
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Function
+      - javaV230
+  Collections/Function/FunctionType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A FunctionType instance represents one of the supported server-side function types and provides conversion by name or numeric code.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HShjdZsU3oknh2x1ezkcRqGqn6b
+    sidebar_position: 2
+    keywords:
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionType
+      - javaV230
+  Collections/Function/ModelRanker.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A ModelRanker instance is a rerank function that uses a language model to compute relevance scores between queries and documents, extending the Function class with extra parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZKj1dLHd2otxtAxRL33cxVZznDb
+    sidebar_position: 44
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ModelRanker
+      - javaV230
+  Collections/Function/RRFRanker.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A RRFRanker instance is a rerank function that merges results from multiple searches by reciprocal rank fusion, extending the Function class with extra parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AVK9dgWG5oqvmgxYkxocGKLqnWb
+    sidebar_position: 45
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RRFRanker
+      - javaV230
+  Collections/Function/WeightedRanker.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A WeightedRanker instance is a rerank function that re-scores results by averaging the weighted scores of multiple search paths, extending the Function class with extra parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WNqcdscscoj64pxr24jcITJKnLb
+    sidebar_position: 46
+    keywords:
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - Zilliz database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - WeightedRanker
+      - javaV230
+  Collections/StructFieldSchema/StructFieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A StructFieldSchema instance represents the schema of the Struct elements in an Array of Structs field. A schema sketches the structure of its Struct elements.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: E48jdYsExowaeux0GV5cfKZTnPp
+    sidebar_position: 34
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - StructFieldSchema
+      - javaV230
+  Collections/addCollectionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation adds a new scalar or vector field to an existing collection without recreating the collection. Existing rows do not have values for the new field, so added vector fields must be nullable.
+    last_modified: v3.0.1
+    notebook: false
+    type: docx
+    token: LaHmdGNGZog0JbxA8amcblpsnDR
+    sidebar_position: 27
+    keywords:
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - Zilliz database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addCollectionField()
+      - javaV230
+  Collections/addCollectionFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation adds a function definition to an existing collection. In Milvus 3.0, use addFunctionField() when the function output field and its index must be added together.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Qbvcd9DG1ofMpuxVdEqcToU1nIb
+    sidebar_position: 28
+    keywords:
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addCollectionFunction()
+      - javaV230
+  Collections/addCollectionStructField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation adds a struct field to an existing collection. Use it to extend a collection schema with a structured array field after the collection has already been created.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: RQT1dGVPloPOLAx8G2mcifFEnCc
+    sidebar_position: 37
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addCollectionStructField()
+      - javaV230
+  Collections/addFunctionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation adds a function-backed field and its explicitly configured bound index to an existing Milvus 3.0 collection.
+    notebook: false
+    type: docx
+    token: GTZHdG3fMoBZi0x23BNctsO7nEE
+    sidebar_position: 38
+    keywords:
+      - Vector store
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addFunctionField()
+      - javaV230
+  Collections/alterAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation reassigns the alias of one collection to another.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SkdsdSZ9lo79GYx31YEcvaSon4c
+    sidebar_position: 1
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterAlias()
+      - javaV230
+  Collections/alterCollectionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation modifies the properties of a specified collection field.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NRGzdPUvRoyltmxsdqKchWFTnTe
+    sidebar_position: 2
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterCollectionField()
+      - javaV230
+  Collections/alterCollectionFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation alters an existing function in a collection by replacing it with a new function definition.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DfZadsub8olf6gx6HIKc3QIVnAg
+    sidebar_position: 29
+    keywords:
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterCollectionFunction()
+      - javaV230
+  Collections/alterCollectionProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation modifies the properties of a specified collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NzCuda5k8oJHOOxVLk0cg7HInMg
+    sidebar_position: 3
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterCollectionProperties()
+      - javaV230
+  Collections/batchDescribeCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves the descriptions of multiple collections in a batch.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: B4CpdqvN7oZy3zxB9fscTAG8n7E
+    sidebar_position: 30
+    keywords:
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - batchDescribeCollection()
+      - javaV230
+  Collections/createAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates an alias for an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PA3Ad6PPYom1wexoyqgcGvNanyV
+    sidebar_position: 6
+    keywords:
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createAlias()
+      - javaV230
+  Collections/createCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates a collection with either default or customized settings.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LhrNdndqnoYPaZxCAMscINykno8
+    sidebar_position: 7
+    keywords:
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - Zilliz database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createCollection()
+      - javaV230
+  Collections/describeAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation displays the details of an alias.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VStqdo03iougInxoHwMc8SJKnCe
+    sidebar_position: 10
+    keywords:
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeAlias()
+      - javaV230
+  Collections/describeCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation lists detailed information about a specific collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WEE6ddFntowCIixVMCmc3pESnug
+    sidebar_position: 11
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeCollection()
+      - javaV230
+  Collections/describeReplicas.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation returns information about the replicas of a specific collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: E2hHdOb5BoCYhnxR9FWcerHrnsb
+    sidebar_position: 22
+    keywords:
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeReplicas()
+      - javaV230
+  Collections/dropAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops a specified collection alias.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: OfL3da2p1oeJcRxMrxQcb1lbnd2
+    sidebar_position: 12
+    keywords:
+      - Machine Learning
+      - RAG
+      - NLP
+      - Neural Network
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropAlias()
+      - javaV230
+  Collections/dropCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WzKzdXYFxodRQqxqBu8cNihTnPc
+    sidebar_position: 13
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropCollection()
+      - javaV230
+  Collections/dropCollectionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation drops an existing collection field by field name or field ID.
+    notebook: false
+    type: docx
+    token: PcFWdgr7VoPK74xt1mmcmH8gndf
+    sidebar_position: 41
+    keywords:
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropCollectionField()
+      - javaV230
+  Collections/dropCollectionFieldProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation drops the specified properties of a field.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DU5gdncRGoDE0exDDUXcxAOsnIi
+    sidebar_position: 23
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropCollectionFieldProperties()
+      - javaV230
+  Collections/dropCollectionFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation removes a function definition from an existing collection without removing its output field. Use `dropFunctionField()` to remove both.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: K0wedJ57uoHCyXxOFtNc673tnuA
+    sidebar_position: 31
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropCollectionFunction()
+      - javaV230
+  Collections/dropCollectionProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation resets the properties of a specified collection to their default values.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EM0nd4Q6toGP0zx0I40cX4OmnHh
+    sidebar_position: 14
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropCollectionProperties()
+      - javaV230
+  Collections/dropFunctionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation drops a function and the output field owned by that function.
+    notebook: false
+    type: docx
+    token: LUUvdGTqrog0AIxfea7cc9a1nCd
+    sidebar_position: 42
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropFunctionField()
+      - javaV230
+  Collections/getCollectionStats.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation returns the complete collection statistics map in addition to the entity count.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: RSNDdgCQ2oRIMWxeVafcNf8LnAc
+    sidebar_position: 15
+    keywords:
+      - Dense embedding
+      - Faiss vector database
+      - Chroma vector database
+      - nlp search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getCollectionStats()
+      - javaV230
+  Collections/getLoadStateV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets detailed load-state information for a collection or partition. Use it when you need both the current load state and loading progress.
+    notebook: false
+    type: docx
+    token: JEgudTxxYocs2VxLjgccpB7SnOb
+    sidebar_position: 43
+    keywords:
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getLoadStateV2()
+      - javaV230
+  Collections/getRefreshExternalCollectionProgress.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation returns the progress and current state of a previously started external collection refresh job.
+    notebook: false
+    type: docx
+    token: FzEydqTwRoajhnxZOftcKxKpndg
+    sidebar_position: 29
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getRefreshExternalCollectionProgress()
+      - javaV230
+  Collections/hasCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation checks whether a specific collection exists.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NpcZdo5JooJWWnxh4RAcwPEOnOf
+    sidebar_position: 16
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - hasCollection()
+      - javaV230
+  Collections/listAliases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation lists all existing aliases for a specific collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DqOKdIhSZoQpDWxsUeocILbXn4g
+    sidebar_position: 17
+    keywords:
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listAliases()
+      - javaV230
+  Collections/listCollections.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation lists all existing collections.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VtCvd8vpoo1P7hxhJltcAIldnDg
+    sidebar_position: 18
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listCollections()
+      - javaV230
+  Collections/listCollectionsV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation lists all existing collections in a specified database.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ot93dm25goTTYOxcXsWcbjq0nsb
+    sidebar_position: 26
+    keywords:
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListCollectionsV2()
+      - javaV230
+  Collections/listRefreshExternalCollectionJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists all external-collection refresh jobs, optionally filtered by collection name.
+    notebook: false
+    type: docx
+    token: P9MFdEHMKoAfshxQhamcWrGknWg
+    sidebar_position: 30
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listRefreshExternalCollectionJobs()
+      - javaV230
+  Collections/refreshExternalCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation triggers a refresh job that pulls data from an external source into a Milvus collection. Returns a job ID that can be passed to `getRefreshExternalCollectionProgress()` to track progress.
+    notebook: false
+    type: docx
+    token: G8JydoIzPoKb2MxASemcW2spnbe
+    sidebar_position: 32
+    keywords:
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - refreshExternalCollection()
+      - javaV230
+  Collections/renameCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation renames an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: U7Ipdm0FTo8FCVxaxbZcwMygnWd
+    sidebar_position: 19
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - renameCollection()
+      - javaV230
+  Collections/truncateCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.16
+    description: This operation removes all data from a collection while preserving the collection schema, indexes, and aliases.
+    last_modified: v2.6.16
+    notebook: false
+    type: docx
+    token: JiLLdfLlPoKWL6xEgOAcdCU3nol
+    sidebar_position: 35
+    keywords:
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - truncateCollection()
+      - javaV230
+  DataImport/BulkFileType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A BulkFileType instance holds one of the bulk data file types supported by the Milvus BulkWriter, together with its numeric code and file name suffix.
+    notebook: false
+    type: docx
+    token: FGZadH85KoLEhRxkbLxcc1zbn4c
+    sidebar_position: 1
+    keywords:
+      - milvus benchmark
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BulkFileType
+      - javaV230
+  DataImport/BulkImport/abortImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation aborts an existing bulk-import job.
+    notebook: false
+    type: docx
+    token: RayydoBX1oNrb0xAiOtciVyen9c
+    sidebar_position: 5
+    keywords:
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - abortImport()
+      - javaV230
+  DataImport/BulkImport/bulkImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: Creates a bulk import job from prepared data files in Milvus or Zilliz Cloud.
+    notebook: false
+    type: docx
+    token: HlcKdFOnpouIUjxL5hLcUU1GnFb
+    sidebar_position: 2
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - bulkImport()
+      - javaV230
+  DataImport/BulkImport/commitImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation commits a prepared bulk-import job.
+    notebook: false
+    type: docx
+    token: DFyndL57goJMr0xAcMEcVq5Lnhh
+    sidebar_position: 6
+    keywords:
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commitImport()
+      - javaV230
+  DataImport/BulkImport/getImportProgress.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: Retrieves the current state and progress of a bulk import job in Milvus or Zilliz Cloud.
+    notebook: false
+    type: docx
+    token: OFZ3dUGwmoarOBx6FHScZwwtn8f
+    sidebar_position: 3
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getImportProgress()
+      - javaV230
+  DataImport/BulkImport/listImportJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: Lists bulk import jobs in Milvus or Zilliz Cloud.
+    notebook: false
+    type: docx
+    token: KZc2dLt74oh6VzxS4EYc7cEsn3d
+    sidebar_position: 4
+    keywords:
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listImportJobs()
+      - javaV230
+  DataImport/LocalBulkWriter/LocalBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A LocalBulkWriter instance rewrites your raw data locally in a format that Milvus understands.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: N9dldTSNMopDzfxXCTmcKSGynvd
+    sidebar_position: 5
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LocalBulkWriter
+      - javaV230
+  DataImport/LocalBulkWriter/appendRow.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation validates and appends one row to the writer. When buffered data exceeds the configured `chunkSize`, the writer commits the current file automatically.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LzctdSxZ9ogGTwxx1yXcTc7ynvf
+    sidebar_position: 6
+    keywords:
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - appendRow()
+      - javaV230
+  DataImport/LocalBulkWriter/close.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation closes the current LocalBulkWriter instance.
+    notebook: false
+    type: docx
+    token: OEcUdoX1yoc94axfwpjcdA2jnEf
+    sidebar_position: 2
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - close()
+      - javaV230
+  DataImport/LocalBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation commits the appended data.
+    notebook: false
+    type: docx
+    token: OUhTdWnXBoHqKdxTA0HcdMY5n4b
+    sidebar_position: 3
+    keywords:
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - javaV230
+  DataImport/LocalBulkWriter/getBatchFiles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation returns a list of files passed to the current LocalBulkWriter instance.
+    notebook: false
+    type: docx
+    token: BLFEde4BuoCjTSxjYSUcZerEnOb
+    sidebar_position: 4
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getBatchFiles()
+      - javaV230
+  DataImport/LocalBulkWriter/getTotalRowCount.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the total number of rows written by this LocalBulkWriter instance.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: AUQvd5EdFomWEWx3DrwcffYHnmb
+    sidebar_position: 7
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getTotalRowCount()
+      - javaV230
+  DataImport/RemoteBulkWriter/RemoteBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A RemoteBulkWriter instance writes your raw data in a format that Milvus understands into an AWS-S3-compatible bucket.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: JETLdPGdboaeksx2o7acgo8lnMc
+    sidebar_position: 5
+    keywords:
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - IVF
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RemoteBulkWriter
+      - javaV230
+  DataImport/RemoteBulkWriter/appendRow.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation validates and appends one row to the writer. When buffered data exceeds the configured `chunkSize`, the writer commits the current file automatically.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZWoqd1OFgoYwGyxWmz9ciWwsnZx
+    sidebar_position: 6
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - appendRow()
+      - javaV230
+  DataImport/RemoteBulkWriter/close.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation closes the current LocalBulkWriter instance.
+    notebook: false
+    type: docx
+    token: ByKadzyxVodrkxxhaGuc4HtFnWh
+    sidebar_position: 2
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - close()
+      - javaV230
+  DataImport/RemoteBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation commits the appended data.
+    notebook: false
+    type: docx
+    token: SJ3ndk2d7oQbAOxP5iHcGtr1nrb
+    sidebar_position: 3
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - javaV230
+  DataImport/RemoteBulkWriter/getBatchFiles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation returns a list of files passed to the current LocalBulkWriter instance.
+    notebook: false
+    type: docx
+    token: YlpQdEUnKoFR3xxizt2cCV8UnZb
+    sidebar_position: 4
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getBatchFiles()
+      - javaV230
+  DataImport/RemoteBulkWriter/getTotalRowCount.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the total number of rows written by this RemoteBulkWriter instance.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: QH3hdlzwDoxHjTxPj39c6qMSnbg
+    sidebar_position: 7
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getTotalRowCount()
+      - javaV230
+  DataImport/VolumeBulkWriter/VolumeBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A VolumeBulkWriter instance holds the collection schema, output path, and volume connection used to write data to a Zilliz Cloud Volume.
+    notebook: false
+    type: docx
+    token: NtxedWgOpof2Qtx8BU2ckktunWc
+    sidebar_position: 7
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeBulkWriter
+      - javaV230
+  DataImport/VolumeBulkWriter/appendRow.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation validates and appends one row to the writer. When buffered data exceeds the configured `chunkSize`, the writer commits the current file automatically.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IBAFdWOAKogmCIxHzVIc4NaDn4g
+    sidebar_position: 1
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - appendRow()
+      - javaV230
+  DataImport/VolumeBulkWriter/close.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation closes the current VolumeBulkWriter instance.
+    notebook: false
+    type: docx
+    token: XNDudZqpgo0Fj3xnXYnckQlYn3d
+    sidebar_position: 2
+    keywords:
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - close()
+      - javaV230
+  DataImport/VolumeBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation commits the appended data.
+    notebook: false
+    type: docx
+    token: V39Ady6thoD9cCxBcopcquFKnzc
+    sidebar_position: 3
+    keywords:
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - nn search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - javaV230
+  DataImport/VolumeBulkWriter/getBatchFiles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of files passed to the current VolumeBulkWriter instance.
+    notebook: false
+    type: docx
+    token: VlvQdg0fHoy8Uhxr8d6cpUnLn5y
+    sidebar_position: 4
+    keywords:
+      - Unstructured Data
+      - vector database
+      - IVF
+      - knn
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getBatchFiles()
+      - javaV230
+  DataImport/VolumeBulkWriter/getTotalRowCount.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the total number of rows written by this VolumeBulkWriter instance.
+    notebook: false
+    type: docx
+    token: JgY9doHQjoNBfMxVnpfcZeHongb
+    sidebar_position: 5
+    keywords:
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getTotalRowCount()
+      - javaV230
+  DataImport/VolumeBulkWriter/getVolumeUploadResult.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves the result of the update to the specified volume.
+    notebook: false
+    type: docx
+    token: GoMYdKZRforUT0x23CDcyDKgnFf
+    sidebar_position: 6
+    keywords:
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getVolumeUploadResult()
+      - javaV230
+  Database/alterDatabaseProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation alters a database's properties.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HQXgddhkMoC3onxxjFjc46W3nNf
+    sidebar_position: 1
+    keywords:
+      - Machine Learning
+      - RAG
+      - NLP
+      - Neural Network
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterDatabaseProperties()
+      - javaV230
+  Database/createDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation creates a database with the specified name.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LirKdHD5lomrfSxXrZzcOAWpnMf
+    sidebar_position: 2
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createDatabase()
+      - javaV230
+  Database/currentUsedDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the name of the database currently being used by this client.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: UCpTdpkNEoHDyjxxCqqcZLSXnAe
+    sidebar_position: 8
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - currentUsedDatabase()
+      - javaV230
+  Database/describeDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation retrieves detailed information about a specific database.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VZ64davS5osZHKxxbPac3Ixtnlc
+    sidebar_position: 3
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeDatabase()
+      - javaV230
+  Database/dropDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation drops a database with the specified name.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: N4TUdZOmso4MVfxTYFbcVQ3Kn1c
+    sidebar_position: 4
+    keywords:
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropDatabase()
+      - javaV230
+  Database/dropDatabaseProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation resets the database properties to their default values.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IeNKdLhpKovMZ4x6sYtc6ZEsnqg
+    sidebar_position: 5
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropDatabaseProperties()
+      - javaV230
+  Database/listDatabases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation lists all the database names.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: X2dbdeazuofnEVxVQtgcBHujnvf
+    sidebar_position: 6
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listDatabases()
+      - javaV230
+  Database/useDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation changes the database in use.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: I0cddYcHmorxaYxChficr214nAf
+    sidebar_position: 7
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - useDatabase()
+      - javaV230
+  FileResources/addFileResource.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation uploads a local file as a named resource so it can be referenced by other Milvus operations (e.g., functions, analyzers). Names are unique per database — re-using a name overwrites the existing resource.
+    notebook: false
+    type: docx
+    token: H0kadFay8oD1d0xserJcuL8wnhf
+    sidebar_position: 1
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addFileResource()
+      - javaV230
+  FileResources/listFileResources.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists all uploaded file resources in the current database.
+    notebook: false
+    type: docx
+    token: JbG0d6GAdoOpkixsVUpcE0YMnPd
+    sidebar_position: 2
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listFileResources()
+      - javaV230
+  FileResources/removeFileResource.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation removes a previously uploaded file resource by name. Removing a resource that is still referenced by an active function or analyzer fails with an error.
+    notebook: false
+    type: docx
+    token: I5yTdfJXNoHDICxSwWXcNjwxnoc
+    sidebar_position: 3
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - removeFileResource()
+      - javaV230
+  Management/IndexParam.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A IndexParam instance holds the parameters for configuring an index on a collection field.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PpTcd5ptzoYJjZxRPdMcQvSjnDc
+    sidebar_position: 10
+    keywords:
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - IndexParam
+      - javaV230
+  Management/IndexType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A IndexType instance is an enumeration constant. The enumeration provides the following constants.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Zh6adGbCBoqXsPxnvGXcfrMwnhc
+    sidebar_position: 11
+    keywords:
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - IndexType
+      - javaV230
+  Management/MetricType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: A MetricType instance is an enumeration constant. The enumeration provides the following constants.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: GEcrdVWnboOetOx08RrcRHVhn3g
+    sidebar_position: 14
+    keywords:
+      - Multimodal search
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MetricType
+      - javaV230
+  Management/alterIndexProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation modifies the properties of a specified index.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NNiQd9MxVocy3ux400jcUabhnsh
+    sidebar_position: 1
+    keywords:
+      - Zilliz vector database
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alterIndexProperties()
+      - javaV230
+  Management/checkHealth.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation checks the health status of the current Milvus instance.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TSuFdRAGiopuefxPbEVczwlCnRg
+    sidebar_position: 19
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - checkHealth()
+      - javaV230
+  Management/compact.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation compacts the collection by merging small segments into larger ones. We recommend calling this operation after inserting a large amount of data into a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LDQsdzUJQotV2GxWGaqcFkDenuq
+    sidebar_position: 2
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - compact()
+      - javaV230
+  Management/createIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates an index for a specific collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Mz7NdzJkfo3A17x7YAlc3m0Xnbc
+    sidebar_position: 3
+    keywords:
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createIndex()
+      - javaV230
+  Management/describeIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation describes a specific index.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HH9bdZvbuoblNfxXeLycoHsSn9g
+    sidebar_position: 4
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeIndex()
+      - javaV230
+  Management/dropIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops an index from the specified collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: XFs1dqEocoNydExQDjicp4V2n7d
+    sidebar_position: 5
+    keywords:
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropIndex()
+      - javaV230
+  Management/dropIndexProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation resets the specified index properties to their default values.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NQSXdTousodlN4xy1WZc7Nc8n2e
+    sidebar_position: 6
+    keywords:
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropIndexProperties()
+      - javaV230
+  Management/flush.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation flushes the streaming data to disk and seals the current segment.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SfTCdUemEoNBDbxvn7PcHguFnPn
+    sidebar_position: 7
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - flush()
+      - javaV230
+  Management/flushAll.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation flushes insert buffers for all collections in a database. Use it before backup, verification, or workflows that require all recent writes to be persisted.
+    notebook: false
+    type: docx
+    token: KQqgduahOo13yOxiRMgcfXQxnxd
+    sidebar_position: 22
+    keywords:
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - flushAll()
+      - javaV230
+  Management/getCompactionPlans.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: BDNBdbEOioqnlKxRd3DcY7wRncg
+    sidebar_position: 23
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getCompactionPlans()
+      - javaV230
+  Management/getCompactionState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation gets the state of a specific compact operation.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: A2Vpd1kXsoF5uexKYb8ckcGMnWe
+    sidebar_position: 8
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getCompactionState()
+      - javaV230
+  Management/getFlushAllState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation checks whether a previous flush-all action has finished. Use it when you call `flushAll` asynchronously and need to poll for completion.
+    notebook: false
+    type: docx
+    token: U55Vd0IR9oz8m9xS76scr4KDnNh
+    sidebar_position: 24
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getFlushAllState()
+      - javaV230
+  Management/getLoadState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation displays whether a specified collection or partition is loaded or not.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: UN0oddDrNoaIq2xDGCLcG9XCnob
+    sidebar_position: 9
+    keywords:
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getLoadState()
+      - javaV230
+  Management/getPersistentSegmentInfo.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation gets information about persistent segments of a collection from the data nodes, including the number of entities.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Qg8wdRoRdoan3pxQnJLcOW5jnub
+    sidebar_position: 20
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getPersistentSegmentInfo()
+      - javaV230
+  Management/getQuerySegmentInfo.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation gets information about persistent segments of a collection from the query nodes, including the number of entities.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QuXrdxjjro2u25xZChncXfBunlO
+    sidebar_position: 21
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getQuerySegmentInfo()
+      - javaV230
+  Management/getServerVersion.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the version string of the connected .
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: FuDHdadxHoX9qSxe4aac4wzNnRh
+    sidebar_position: 26
+    keywords:
+      - hnsw algorithm
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getServerVersion()
+      - javaV230
+  Management/listIndexes.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation lists the indexes on a field in a specific collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Lq2vdHAmAo7m6axzZOpcWdkcnzd
+    sidebar_position: 12
+    keywords:
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listIndexes()
+      - javaV230
+  Management/loadCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation loads the data of a specific collection into memory.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EHnydLjdkoNJCUxSM4ocd6Cfnrb
+    sidebar_position: 13
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - loadCollection()
+      - javaV230
+  Management/optimize.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation optimizes the physical layout of a collection's data, for example by compacting segments to a target size or rebuilding indexes.
+    notebook: false
+    type: docx
+    token: SxrVdEzD4oLV9MxZbuzc6ltNnKe
+    sidebar_position: 31
+    keywords:
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - optimize()
+      - javaV230
+  Management/refreshLoad.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation is mainly used when new segments are generated by bulkImport request, forcing the new segments to be loaded into memory.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Njodd6A2romru0xEX3cckwPlnpb
+    sidebar_position: 15
+    keywords:
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - refreshLoad()
+      - javaV230
+  Management/releaseCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation releases the data of a specific collection from memory.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AjbDdUJTuoB9MqxN5PDcyYeLnRe
+    sidebar_position: 16
+    keywords:
+      - IVF
+      - knn
+      - Image Search
+      - LLMs
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - releaseCollection()
+      - javaV230
+  Management/updateReplicateConfiguration.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation updates replication configuration across Milvus clusters. This is used to configure cross-cluster data replication by defining cluster connections and the replication topology.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EQ2LdAQqIo79HAxVl45cS8pknTe
+    sidebar_position: 28
+    keywords:
+      - Machine Learning
+      - RAG
+      - NLP
+      - Neural Network
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - updateReplicateConfiguration()
+      - javaV230
+  Partitions/createPartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation creates a partition in the target collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Un23d2Ac7ovfQsxFDIsczDYzn9d
+    sidebar_position: 1
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createPartition()
+      - javaV230
+  Partitions/dropPartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation drops a specified partition from the current collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GfGfd7P5Aong4Fx4bctc4SQPn1g
+    sidebar_position: 2
+    keywords:
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropPartition()
+      - javaV230
+  Partitions/getPartitionStats.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation returns the complete partition statistics map in addition to the entity count.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TOfvdLLzaoWJydxBTPQcKevfndd
+    sidebar_position: 3
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getPartitionStats()
+      - javaV230
+  Partitions/hasPartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation checks whether the specified partition exists in the specified collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NF0FdJbD7o5HHtx9kxwczbq0nwf
+    sidebar_position: 4
+    keywords:
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - hasPartition()
+      - javaV230
+  Partitions/listPartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation lists the partitions in a specified collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Jj60dRCiVoLLRzxVCiGcjI37nHc
+    sidebar_position: 5
+    keywords:
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - Vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listPartitions()
+      - javaV230
+  Partitions/loadPartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation loads the partitions in a specified collection into memory.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QHhAd0ObroZgicxARuKcOqEmnfb
+    sidebar_position: 6
+    keywords:
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - loadPartitions()
+      - javaV230
+  Partitions/releasePartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation releases the partitions in a specified collection from memory.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DykedGfgOo5JM7x6ZmncT5i9nVf
+    sidebar_position: 7
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - releasePartitions()
+      - javaV230
+  Snapshots/createSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation creates a snapshot for a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: JhCEdppKrowJIqxFusBc2TXsnSg
+    sidebar_position: 1
+    keywords:
+      - hnsw algorithm
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createSnapshot()
+      - javaV230
+  Snapshots/describeSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets detailed metadata for a snapshot.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CJEzd0riyoJkcUxdYvjcKPoWn3c
+    sidebar_position: 2
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describeSnapshot()
+      - javaV230
+  Snapshots/dropSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation permanently drops a snapshot from a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EeWldhw4AoT5WqxO8GgcSfjEnpb
+    sidebar_position: 3
+    keywords:
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dropSnapshot()
+      - javaV230
+  Snapshots/getRestoreSnapshotState.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets the state and progress of a restore snapshot job.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: KXdUdGpt7oD3dkxHZcfcIAQBnNg
+    sidebar_position: 4
+    keywords:
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getRestoreSnapshotState()
+      - javaV230
+  Snapshots/listRestoreSnapshotJobs.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists restore snapshot jobs, optionally scoped to a database and collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: I98vddTeco48kYxHEkOccG9ynYe
+    sidebar_position: 5
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listRestoreSnapshotJobs()
+      - javaV230
+  Snapshots/listSnapshots.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists snapshots, optionally scoped to a database and collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZhiOdVH0uoMI0axpcYMcfhQXnkf
+    sidebar_position: 6
+    keywords:
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listSnapshots()
+      - javaV230
+  Snapshots/pinSnapshotData.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation pins snapshot data for a limited time so it is not garbage-collected while being copied or inspected.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BBYgdwIV5onkWxxowAhcCl5rnzc
+    sidebar_position: 7
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - pinSnapshotData()
+      - javaV230
+  Snapshots/restoreSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation starts an asynchronous job to restore a snapshot into a target collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SF5wdcArioRIsxxVzNjcgIhJnrc
+    sidebar_position: 8
+    keywords:
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - restoreSnapshot()
+      - javaV230
+  Snapshots/unpinSnapshotData.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation releases a snapshot data pin created by `pinSnapshotData()`.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SachdJS5AopAZyxEfloceBnnnqg
+    sidebar_position: 9
+    keywords:
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - unpinSnapshotData()
+      - javaV230
+  Vector/FunctionChain/FunctionChain.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionChain instance is an ordered rerank/refine plan applied to search results. It composes `map`, `sort`, and `limit` operations that post-process the result columns of a `search()` call.
+    notebook: false
+    type: docx
+    token: U0mKd1nlXoWkDqxf9zRcoURVnCb
+    sidebar_position: 1
+    keywords:
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChain
+      - javaV230
+  Vector/FunctionChain/FunctionChainArg.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionChainArg instance is a single argument of a function-chain expression either a column reference or a literal value.
+    notebook: false
+    type: docx
+    token: RoiCd1E9QosTydxlBr9cURj5nne
+    sidebar_position: 2
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChainArg
+      - javaV230
+  Vector/FunctionChain/FunctionChainExpr.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionChainExpr instance is a function invocation expression used by a function-chain operation, such as `numcombine`, `decay`, or `rounddecimal`.
+    notebook: false
+    type: docx
+    token: RyvBdUjTKo2sF4xtwoRc2FNbn3d
+    sidebar_position: 3
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChainExpr
+      - javaV230
+  Vector/FunctionChain/FunctionChainOp.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionChainOp instance is a single operation in a function-chain pipeline, such as `map`, `sort`, or `limit`.
+    notebook: false
+    type: docx
+    token: A6jodK8uxonu3Gx8pS6ccsJtnte
+    sidebar_position: 4
+    keywords:
+      - milvus benchmark
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChainOp
+      - javaV230
+  Vector/FunctionChain/FunctionChainStage.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionChainStage instance specifies the execution stage where a function chain runs. Numeric values mirror the gRPC `FunctionChainStage` message.
+    notebook: false
+    type: docx
+    token: E1GAdX9woo39BTxEwfocb6fVnCb
+    sidebar_position: 5
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChainStage
+      - javaV230
+  Vector/FunctionChain/FunctionParamValue.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: A FunctionParamValue instance is a typed value used for function-chain expression and operation parameters.
+    notebook: false
+    type: docx
+    token: HYTwdAVAEo85oqxQPI4ctxErnDh
+    sidebar_position: 6
+    keywords:
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionParamValue
+      - javaV230
+  Vector/FunctionScore/FunctionScore.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A FunctionScore instance is a list of `Function` instances used as rerankers.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QwsCdrceioo36Bxu2ricF15knUh
+    sidebar_position: 2
+    keywords:
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionScore
+      - javaV230
+  Vector/FunctionScore/addFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation adds a function to the `FunctionScore` instance.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WMdhdOQGWooN4axfpQQcIRGTnsb
+    sidebar_position: 1
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - addFunction()
+      - javaV230
+  Vector/FunctionScore/getFunctions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the list of functions defined in this FunctionScore object.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: RsqKdZaMnoHbaRxYr1fcqRbRnth
+    sidebar_position: 3
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getFunctions()
+      - javaV230
+  Vector/FunctionScore/getParams.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the parameters map of this FunctionScore object.
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: DUJsdflImor0joxV14ecSwpnnDb
+    sidebar_position: 4
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getParams()
+      - javaV230
+  Vector/Highlighter/Highlighter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A `Highlighter` instance configures post-processing term highlighting for text fields in search results. There are two types of highlighters, namely lexical highlighters and semantic highlighters.
+    notebook: false
+    type: docx
+    token: XzmYdQU59oMUagxiKVicyG8zn6f
+    sidebar_position: 1
+    keywords:
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Highlighter
+      - javaV230
+  Vector/Highlighter/LexicalHighlighter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A LexicalHighlighter instance configures post-processing term highlighting for text fields in search results. Highlighting annotates matched spans using customizable tags, and can return fragment-based snippets for improved readability and UI rendering. It does not affect retrieval, filtering, ranking, or scoring.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VNw2dXf4wopDtYxVSvlc21aDn2g
+    sidebar_position: 2
+    keywords:
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - IVF
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LexicalHighlighter
+      - javaV230
+  Vector/Highlighter/SemanticHighlighter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: A SemanticHighlighter instance configures post-processing semantic highlighting for text fields in search results. Unlike lexical highlighting which matches exact terms, semantic highlighting identifies and marks relevant text segments based on semantic similarity to the query. Highlighting annotates matched spans using customizable tags. It does not impact retrieval, filtering, ranking, or scoring.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Q1M5dNmqoo9wizxhCD6cSJVcn8b
+    sidebar_position: 3
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SemanticHighlighter
+      - javaV230
+  Vector/delete.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation deletes entities by their IDs or with a boolean expression.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: FrMNdXnZYo0oZ9xfs0xcjbVmn2c
+    sidebar_position: 1
+    keywords:
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - image similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - delete()
+      - javaV230
+  Vector/get.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation gets specific entities by their IDs.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Xl3QdxmFxo3MNCxWlrxc9jFbnFc
+    sidebar_position: 2
+    keywords:
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get()
+      - javaV230
+  Vector/getAsync.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.7
+    description: This operation gets specific entities by their IDs asynchronously and returns a future.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BvuWd2mJUotj3kxXhbqczE9Zn3U
+    sidebar_position: 13
+    keywords:
+      - Vector store
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - getAsync()
+      - javaV230
+  Vector/hybridSearch.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation performs multi-vector search on a collection and returns search results after reranking.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: R1NDdFPnVo4wTuxvHjFcozc8nMa
+    sidebar_position: 3
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - hybridSearch()
+      - javaV230
+  Vector/hybridSearchAsync.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.7
+    description: This operation runs a multi-vector similarity search with a ranker asynchronously and returns a future.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BqO8dsvRBoAZ5Mxgqhscqattnzh
+    sidebar_position: 15
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - hybridSearchAsync()
+      - javaV230
+  Vector/insert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation inserts rows into a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DKs7dzHI5oaJvlxezuAcuMVzn9c
+    sidebar_position: 4
+    keywords:
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - insert()
+      - javaV230
+  Vector/query.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation queries entities by primary key or filter, with optional ordering through `orderByFields`.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: U7eQdBzB0opJOXxRUcncnRDInSf
+    sidebar_position: 5
+    keywords:
+      - Chroma vector database
+      - nlp search
+      - hallucinations llm
+      - Multimodal search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - query()
+      - javaV230
+  Vector/queryAsync.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.7
+    description: This operation queries entities in a collection asynchronously and returns a future.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PWzJdbh5ZoT8K7xo1j4cbvNsnWe
+    sidebar_position: 16
+    keywords:
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - queryAsync()
+      - javaV230
+  Vector/queryIterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation returns a query iterator to iterate data.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HnxQdhvGQotpwfxgo4pcviKNn4g
+    sidebar_position: 6
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - queryIterator()
+      - javaV230
+  Vector/runAnalyzer.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation processes the input data and generates tokenized output.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZtsPdcamWoCjzhxZMnDc3aIZnxc
+    sidebar_position: 10
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - runAnalyzer()
+      - javaV230
+  Vector/search.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation performs vector search with optional result ordering, aggregation requests and buckets, and execution metrics.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ANw4d8gGEo46B4xxde3cC0xqndf
+    sidebar_position: 7
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - search()
+      - javaV230
+  Vector/searchAsync.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.7
+    description: This operation performs a vector search asynchronously and returns a future.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DONndM4QbouPN1xdGujcWedRnXb
+    sidebar_position: 17
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - searchAsync()
+      - javaV230
+  Vector/searchIterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: This operation returns a search iterator to iterate search results.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: X7Ybdk6yRoVRPZxeHklct1i2n8c
+    sidebar_position: 8
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - searchIterator()
+      - javaV230
+  Vector/searchIteratorV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: This operation creates an iterator for you to iterate over the search results. It is useful, especially when the search result contains a large volume of data.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZouQdklUsoSZEDxWkJvc90pvnmg
+    sidebar_position: 11
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SearchIteratorV2()
+      - javaV230
+  Vector/upsert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: This operation upserts rows into a collection. Partial updates can apply field operations, and each row is validated against the collection schema.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: I7UWdVnAJobbSSxSPdHc024unMe
+    sidebar_position: 9
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - upsert()
+      - javaV230
+  Client/close.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation closes the client and releases the underlying gRPC channel, cancelling pending async retries and waiting up to one minute for in-flight calls to finish.
+    notebook: false
+    type: docx
+    token: TX2vdOOxtomTrQxK4EbcjxPCn1g
+    sidebar_position: 4
+    keywords:
+      - hnsw algorithm
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - close()
+      - javaV230
+  Client/session.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.2
+    description: This operation creates a session bound to a specific cluster ID for global-cluster deployments. Use it when you need DML or DQL operations to route to a chosen cluster instead of the current primary cluster.
+    notebook: false
+    type: docx
+    token: Ay5BdddEboorRGxq3XacHXYHnwf
+    sidebar_position: 8
+    keywords:
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - session()
+      - javaV230
+  Collections/WaitForDropCollection.md:
+    beta: false
+    deprecate_since: v2.6.x
+    added_since: v2.4.x
+    description: This operation halts the process until the collection is dropped. You can use this method to encapsulate the request for a collection drop, ensuring the drop is fully complete before proceeding with further actions.
+    notebook: false
+    type: docx
+    token: K9E6dtYlJojtOCxTG0EcGBVnnKe
+    sidebar_position: 20
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - WaitForDropCollection()
+      - javaV230
+  DataImport/BulkImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: A BulkImport instance provides methods for you to manipulate data import jobs.
+    notebook: false
+    type: docx
+    token: NIm8dRx2Aozt4Qxv1Q6cAm3Fn97
+    sidebar_position: 1
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BulkImport
+      - javaV230
+  Management/waitForCollectionRelease.md:
+    beta: false
+    deprecate_since: v2.6.x
+    added_since: v2.4.x
+    description: This operation halts the process until the collection is released. You can use this method to encapsulate the request for collection release, ensuring the release is fully complete before proceeding with further actions.
+    notebook: false
+    type: docx
+    token: HRicdDwU4oUDWEx6DrlcARGrn1c
+    sidebar_position: 17
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - waitForCollectionRelease()
+      - javaV230
+  Management/waitForLoadCollection.md:
+    beta: false
+    deprecate_since: v2.6.x
+    added_since: v2.4.x
+    description: This operation halts the process until the collection is loaded. You can use this method to check the load status of a collection at an interval of 0.5 seconds until the load process is complete.
+    notebook: false
+    type: docx
+    token: LMsOdAVFQopadPx1N2UcOn0unCf
+    sidebar_position: 18
+    keywords:
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - waitForLoadCollection()
+      - javaV230
+  Volume/VolumeFileManager.md:
+    beta: false
+    deprecate_since: false
+    description: A `VolumeFileManager` instance maintains a connection to a specific volume on Zilliz Cloud's Volume service. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance.
+    notebook: false
+    type: docx
+    token: DK7ZdxRCyoepyxx0odzcH66xnu3
+    sidebar_position: 2
+    keywords:
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeFileManager
+      - javaV230
+  Volume/VolumeFileManager/shutdownGracefully.md:
+    beta: false
+    deprecate_since: false
+    description: This operation closes the current Volume storage session and releases its resources.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: F1GvdNp0rosDfCxonr7cJpzcn9w
+    sidebar_position: 3
+    keywords:
+      - Zilliz vector database
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - shutdownGracefully()
+      - javaV230
+  Volume/VolumeFileManager/uploadFiles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation synchronously uploads a file or directory to a Zilliz Cloud volume with retry, concurrency, multipart, and progress controls.
+    notebook: false
+    type: docx
+    token: FiyGdmoSHoDbrPxhSdncsMWbnhc
+    sidebar_position: 4
+    keywords:
+      - IVF
+      - knn
+      - Image Search
+      - LLMs
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - uploadFiles()
+      - javaV230
+  Volume/VolumeFileManager/uploadFilesAsync.md:
+    beta: false
+    deprecate_since: false
+    description: This operation asynchronously uploads a file or directory to a Zilliz Cloud volume with configurable retry, concurrency, multipart, and progress reporting.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Op8ydBXyZo2rlZxhgfNcaC3unRg
+    sidebar_position: 1
+    keywords:
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - uploadFilesAsync()
+      - javaV230
+  Volume/VolumeManager.md:
+    beta: false
+    deprecate_since: false
+    description: A `VolumeManager` instance maintains a connection to Zilliz Cloud's Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance.
+    notebook: false
+    type: docx
+    token: QHyGdm4FyoFwCzxDgUUc9yQrnPf
+    sidebar_position: 4
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeManager
+      - javaV230
+  Volume/VolumeManager/createVolume.md:
+    beta: false
+    deprecate_since: false
+    description: Creates a volume backed by the specified storage integration and path.
+    notebook: false
+    type: docx
+    token: ZQwMd6bo5otETvxWWHDcUpTMn8g
+    sidebar_position: 1
+    keywords:
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - createVolume()
+      - javaV230
+  Volume/VolumeManager/deleteVolume.md:
+    beta: false
+    deprecate_since: false
+    description: This operation deletes a volume.
+    notebook: false
+    type: docx
+    token: OalndLUMRoUqpMxr2QscYTCenre
+    sidebar_position: 2
+    keywords:
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - deleteVolume()
+      - javaV230
+  Volume/VolumeManager/listVolumes.md:
+    beta: false
+    deprecate_since: false
+    description: Lists volumes with optional project, type, and pagination filters.
+    notebook: false
+    type: docx
+    token: CWVPd10ixoosYHxkJSScNe8mnoh
+    sidebar_position: 3
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - listVolumes()
+      - javaV230
+exclude:
+  - CDC/
+  - ResourceGroup/
+  - RLS/
+  - Management/CompactionState.md
+  - Management/CompactionTaskState.md
+  - Management/CompactionType.md
+  - Management/cancelRequests.md
+  - Management/listCompactionTasks.md
+  - Management/listRunningRequests.md
+milvus_values:
+  endpoint: http://localhost:19530
+  token: root:Milvus
+cloud_pages:
+  Client/close.md:
+    file: Client-close.md
+  Client/session.md:
+    file: Client-session.md
+  Collections/WaitForDropCollection.md:
+    file: Collections-WaitForDropCollection.md
+  DataImport/BulkImport.md:
+    file: DataImport-BulkImport.md
+  Management/waitForCollectionRelease.md:
+    file: Management-waitForCollectionRelease.md
+  Management/waitForLoadCollection.md:
+    file: Management-waitForLoadCollection.md
+  Volume/VolumeFileManager.md:
+    file: Volume-VolumeFileManager.md
+  Volume/VolumeFileManager/shutdownGracefully.md:
+    file: VolumeFileManager-shutdownGracefully.md
+  Volume/VolumeFileManager/uploadFiles.md:
+    file: VolumeFileManager-uploadFiles.md
+  Volume/VolumeFileManager/uploadFilesAsync.md:
+    file: VolumeFileManager-uploadFilesAsync.md
+  Volume/VolumeManager.md:
+    file: Volume-VolumeManager.md
+  Volume/VolumeManager/createVolume.md:
+    file: VolumeManager-createVolume.md
+  Volume/VolumeManager/deleteVolume.md:
+    file: VolumeManager-deleteVolume.md
+  Volume/VolumeManager/listVolumes.md:
+    file: VolumeManager-listVolumes.md

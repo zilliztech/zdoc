@@ -207,7 +207,7 @@ export class FakeLinkInputReader implements LinkInputReader {
   }
 }
 
-/** Layout sources (source_dir) carry no front matter; the globally unique basename is the public ID. */
+/** Layout sources (source_dir) carry no front matter; the basename is the legacy lookup key. */
 export const layoutPageMetadata = (path: string): { id: string; title: string } => ({ id: posix.basename(path), title: '' })
 
 export interface UpstreamLayout { sourceRoot?: string; pathLinks?: boolean }
@@ -239,6 +239,7 @@ async function readTargetIndex(commit: string, reader: LinkInputReader, wanted: 
       const content = await reader.readFile(commit, path)
       const meta = layout?.sourceRoot ? layoutPageMetadata(path) : milvusPageMetadata(path, content)
       if (meta && targets.get(meta.id) === null) targets.set(meta.id, content)
+      if (layout?.sourceRoot && targets.get(path) === null) targets.set(path, content)
     }
   }
   return targets
@@ -254,13 +255,15 @@ export async function prepareLinkInputs(markdown: string, sourceFile: string, co
   requireCommit(commit)
   requirePath(sourceFile)
   const refs = collectReferences(markdown)
-  const pageKey = (url: string) => {
-    const head = url.split('#')[0]
-    return layout?.pathLinks && classifyLink(url) === 'page-path' ? head.slice(head.lastIndexOf('/') + 1) : head
+  const wanted = new Set<string>()
+  for (const ref of refs.links) {
+    const kind = classifyLink(ref.url)
+    if (kind !== 'page' && !(layout?.pathLinks && kind === 'page-path')) continue
+    const head = ref.url.split('#')[0]
+    wanted.add(posix.basename(head))
+    if (layout?.pathLinks) wanted.add(posix.join(posix.dirname(sourceFile), head))
   }
-  const targets = await readTargetIndex(commit, reader,
-    new Set(refs.links.filter(ref => { const kind = classifyLink(ref.url); return kind === 'page' || (layout?.pathLinks && kind === 'page-path') })
-      .map(ref => pageKey(ref.url))), layout)
+  const targets = await readTargetIndex(commit, reader, wanted, layout)
   const images = new Map<string, ImageContent>()
   const errors: NonNullable<PreparedLinkInputs['errors']> = []
   const attempts = new Map<string, { content?: ImageContent; code?: string; reason?: string }>()

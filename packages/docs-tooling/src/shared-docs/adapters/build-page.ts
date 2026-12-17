@@ -177,7 +177,7 @@ export function createBuildRuntime(input: { sharedDocs: SharedDocsInputs; reader
   const manuals = new Map<string, Promise<{ reader: ZdocContentReader; pages: readonly ZdocPage[] }>>()
   const accepted = new Map<string, Promise<Uint8Array>>()
   const replay = createPairedImageFetcher(input.fetcher)
-  // Layout sources (source_dir) resolve group-relative links by their globally unique basename.
+  // Layout sources resolve Markdown paths within their source tree.
   const layout = input.sharedDocs.sourceConfig.source_dir
     ? { sourceRoot: input.sharedDocs.sourceConfig.source_dir, pathLinks: true } : undefined
   let records: ReturnType<GuidesBase['getRecords']> | undefined
@@ -240,19 +240,32 @@ export function createBuildRuntime(input: { sharedDocs: SharedDocsInputs; reader
     sharedPages(commit) {
       if (!registries.has(commit)) registries.set(commit, (async () => {
         const result = new Map<string, string>()
+        const ambiguousBasenames = new Set<string>()
         for (const [pageId, page] of input.sharedDocs.pages) {
-          // Manual cloud pages project under their manual.yaml logical path, not the
-          // content/ file name links never see; upstream pages keep the basename identity.
-          // Every link lookup reduces to the basename, so cloud pages key the same way.
-          let id = page.cloud ? basename(page.cloud.logical) : basename(page.config.source.file)
+          // Cloud links address the logical page, independent of its local content filename.
+          const sourcePath = page.cloud
+            ? `${input.sharedDocs.sourceConfig.source_dir ?? ''}/${page.cloud.logical}`
+            : page.config.source.file
+          let id = page.cloud ? basename(page.cloud.logical) : basename(sourcePath)
           try {
             const meta = page.cloud ? undefined : await readMilvusPageMetadata(input.reader, commit, page.config.source.file)
             if (meta) id = meta.id
             else if (!page.cloud && !layout) throw new Error(`Shared page ${pageId} has no usable public front-matter ID at ${commit}:${page.config.source.file}`)
           }
           catch (error) { if ((error as { code?: string }).code !== 'MISSING_FILE') throw error }
-          if (result.has(id)) throw new Error(`Shared pages ${result.get(id)} and ${pageId} project to the same public ID ${id} at ${commit}`)
-          result.set(id, pageId)
+          // Manual layouts resolve links by the source-relative path first, so duplicate
+          // basenames are legal; the basename key is retained only while it is unambiguous.
+          if (layout) result.set(sourcePath, pageId)
+          if (!layout) {
+            if (result.has(id)) throw new Error(`Shared pages ${result.get(id)} and ${pageId} project to the same public ID ${id} at ${commit}`)
+            result.set(id, pageId)
+          } else if (!ambiguousBasenames.has(id)) {
+            const existing = result.get(id)
+            if (existing !== undefined && existing !== pageId) {
+              result.delete(id)
+              ambiguousBasenames.add(id)
+            } else if (existing === undefined) result.set(id, pageId)
+          }
         }
         return result
       })())

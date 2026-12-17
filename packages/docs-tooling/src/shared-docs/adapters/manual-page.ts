@@ -180,8 +180,8 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   const upstreamFiles = [...new Set([...listing.current, ...listing.next])].sort()
   const byId = new Map<string, string>()
   const byPublishPath = new Map<string, string>()
-  // Link rewrite resolves manual-internal targets by globally unique basename.
-  const byBasename = new Map<string, string>()
+  const byBasename = new Set<string>()
+  const repeated = new Set<string>()
   const consumedMetadata = new Set<string>()
   const consumedTransforms = new Set<string>()
   const prefix = `${manual.source.dir}/`
@@ -228,7 +228,6 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   const collisions = (identity: { pageId: string; publishPath: string; basename: string }, logical: string): string | undefined => {
     if (byId.has(identity.pageId.toLowerCase())) return `derives the page ID ${identity.pageId} already claimed by ${byId.get(identity.pageId.toLowerCase())}`
     if (byPublishPath.has(identity.publishPath.toLowerCase())) return `publishes to ${identity.publishPath}, already claimed by ${byPublishPath.get(identity.publishPath.toLowerCase())}`
-    if (byBasename.has(identity.basename)) return `shares the basename ${identity.basename} with ${byBasename.get(identity.basename)}; manual links resolve by basename`
     if (reserved.id.has(identity.pageId.toLowerCase())) return `derives the page ID ${identity.pageId} of the excluded upstream page ${reserved.id.get(identity.pageId.toLowerCase())}`
     if (reserved.publishPath.has(identity.publishPath.toLowerCase())) return `publishes to ${identity.publishPath}, the address of the excluded upstream page ${reserved.publishPath.get(identity.publishPath.toLowerCase())}`
     return undefined
@@ -242,7 +241,8 @@ export function expandManualPages(files: readonly string[] | { current: readonly
     }
     byId.set(derived.pageId.toLowerCase(), logical)
     byPublishPath.set(derived.publishPath.toLowerCase(), logical)
-    byBasename.set(derived.basename, logical)
+    if (byBasename.has(derived.basename)) repeated.add(derived.basename)
+    byBasename.add(derived.basename)
     return true
   }
   for (const file of upstreamFiles) {
@@ -308,7 +308,8 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       if (visibleChannels(page).includes(channel)) continue
       const file = page.cloud ? page.cloud.logical : page.config.source.file
       const name = file.slice(file.lastIndexOf('/') + 1).toLowerCase()
-      if (!excludedBasenames.has(name)) absent.add(name)
+      if (repeated.has(name)) absent.add(page.cloud ? prefix + file : file)
+      else if (!excludedBasenames.has(name)) absent.add(name)
     }
     channelAbsent.set(channel, absent)
   }
@@ -420,7 +421,10 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
   // answer the rest from the pinned upstream tree, since their content has no commit.
   const manualChannel = (channel: Channel) => inspected!.manualChannels?.get(target.manual)?.[channel] ?? inspected!.channels[channel]
   const manualCloudPages = new Map<string, string>()
-  for (const [logical, content] of shared.cloudFiles) manualCloudPages.set(logical.slice(logical.lastIndexOf('/') + 1), content.text)
+  for (const [logical, content] of shared.cloudFiles) {
+    manualCloudPages.set(`${shared.manualConfig.source.dir}/${logical}`, content.text)
+    manualCloudPages.set(basename(logical), content.text)
+  }
   const versions = new Map<'current' | 'next', ManualChannelVersion>()
   for (const channel of channels) {
     const location = { page: pageId, channel, file: sourceFile }
@@ -448,7 +452,9 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
       targets = new Map<string, string | null>()
       for (const entry of shared.pages.values()) {
         if (entry.cloud || !visibleChannels(entry).includes(channel)) continue
-        targets.set(basename(entry.config.source.file), await reader.readFile(commit, entry.config.source.file))
+        const content = await reader.readFile(commit, entry.config.source.file)
+        targets.set(entry.config.source.file, content)
+        if (!targets.has(basename(entry.config.source.file))) targets.set(basename(entry.config.source.file), content)
       }
     } else {
       const version = manualChannel(channel)
@@ -461,6 +467,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
     }
     const sharedPages = await runtime.sharedPages(commit)
     const rewritten = rewriteLinksAndImages({ targets, images, markdown: content, sourceFile, sharedPages,
+      linkSourceFile: page.cloud ? `${shared.manualConfig.source.dir}/${page.cloud.logical}` : sourceFile,
       linkMap: EMPTY_LINK_MAP, cloudPages: [], excluded: shared.excluded, channelAbsent: shared.channelAbsent.get(channel),
       anchorCloudFallback: true, manualCloudPages, context: location, pathLinks: true })
     if ('errors' in rewritten) { errors.push(...rewritten.errors); continue }

@@ -223,7 +223,7 @@ describe('Chinese Reference sidebar derivation', () => {
 
     const published = zhReferenceSidebarNames().filter(sidebar => sidebar !== unpublished);
     expect(entries.map(([relativePath]) => relativePath)).toEqual([
-      ...published.map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
+      ...sidebars.filter(sidebar => sidebar !== unpublished).map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
       ...published.map(sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`),
     ]);
     expect(entries.find(([relativePath]) => relativePath === `generated/en/sidebars/${unpublished}.sidebar.js`))
