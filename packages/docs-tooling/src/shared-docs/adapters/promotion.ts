@@ -9,11 +9,12 @@ import { pathToFileURL } from 'node:url'
 import { canonicalRouteKey, resolveSiteProfile } from '@zilliz/site-config'
 import { rewriteDocHref } from '../../../../docs-ui/src/shared/links/rewriteDocLinks'
 import { openEnglishUatEvidence, validateReleaseRecord } from '../../../../../deploy/contracts/verify-image.mjs'
+import { readCurrentUat } from '../../../../../scripts/docs-workflow/shared-guides-promote/deployment.mjs'
 import { readSharedDocs } from '../commands/build'
 import { safeHandoffPath, sharedReceiptPath, validateActiveState, validateSharedReceipt } from '../core/handoff/source-state'
 import type { ActivePage, SharedReceipt } from '../core/handoff/source-state'
 import { parseLock } from '../core/lock'
-import { collectHeadings, collectReferences } from '../core/links'
+import { collectExplicitAnchors, collectHeadings, collectReferences, maskMarkdownRanges } from '../core/links'
 import { parsePageConfig } from '../core/config'
 import { parseYaml } from '../core/yaml'
 import type { Channel, PageConfig, PageLock } from '../core/types'
@@ -22,6 +23,7 @@ import { buildPage, createBuildReader, createBuildRuntime } from './build-page'
 import type { BuildPageObservation, BuiltPage } from './build-page'
 import { GitMilvusDocsReader } from './git-milvus-docs-reader'
 import { RealMd2md } from './md2md'
+import { createPromotionImageLoader } from './promotion-images'
 import { createZdocContentReader } from './zdoc-content'
 import type { ZdocContentReader } from './zdoc-content'
 import { classifyPromotion, decidePromotion, previewNotices, promotionPageId, selectPromotionPages } from '../core/promotion'
@@ -520,6 +522,7 @@ function advanceRules(page: PageReplay): { yaml: string; config: PageConfig } {
 
 interface PromotionNode {
   type: string
+  position?: { start: { offset: number }; end: { offset: number } }
   name?: string
   attributes?: { type: string; name: string; value: unknown }[]
   children?: PromotionNode[]
@@ -531,7 +534,7 @@ const importEsm = compileFunction('return import(url)', ['url'], {
   importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
 }) as (url: string) => Promise<unknown>
 
-async function renderedView(markdown: string, channel?: Channel) {
+async function renderedView(markdown: string, channel?: Channel, hidden?: [number, number][]) {
   const frontMatter = /^---[ \t]*\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(markdown)?.[0]
   if (!frontMatter) throw new Error('Missing generated front matter')
   if (codeChannel.test(markdown)) throw new Error('Channel-specific code directives require manual review')
@@ -553,7 +556,15 @@ async function renderedView(markdown: string, channel?: Channel) {
         || node.attributes?.length !== 1 || action?.type !== 'mdxJsxAttribute' || action.name !== 'action'
         || (action.value !== 'include' && action.value !== 'exclude')) throw new Error('Cannot prove generated channel projection')
       const children = (node.children ?? []).flatMap(child => project(child))
-      return (action.value === 'include') === (channel === 'next') ? children : []
+      if ((action.value === 'include') === (channel === 'next')) return children
+      if (hidden) {
+        const position = node.position
+        if (!position || !Number.isSafeInteger(position.start.offset) || !Number.isSafeInteger(position.end.offset)) {
+          throw new Error('Cannot establish hidden channel bounds')
+        }
+        hidden.push([frontMatter.length + position.start.offset, frontMatter.length + position.end.offset])
+      }
+      return []
     }
     const document = root as unknown as PromotionNode
     document.children = document.children!.flatMap(node => project(node, true))
@@ -564,12 +575,29 @@ async function renderedView(markdown: string, channel?: Channel) {
 function explicitAnchors(markdown: string) {
   const anchors = new Set<string>()
   const lines = markdown.split(/\r?\n/)
-  for (const heading of collectHeadings(markdown)) {
+  for (const [index, heading] of collectHeadings(markdown).entries()) {
     const anchor = /\\?\{#([^{}]+)\\?\}\s*$/.exec(lines[heading.line - 1])?.[1]?.replace(/\\$/, '')
+    // adaptPage leaves the leading page title unanchored. It is still part of
+    // the rendered-view proof. Every section must retain a unique explicit ID.
+    if (index === 0 && heading.level === 1 && !anchor) continue
     if (heading.level === 1 || !anchor || anchors.has(anchor)) throw new Error('Cannot establish an unambiguous heading anchor map')
     anchors.add(anchor)
   }
+  // Include the same static <a> and <details> aliases used by link rewriting.
+  // Dynamic IDs and code samples cannot prove a link destination.
+  for (const { id } of collectExplicitAnchors(markdown)) {
+    if (anchors.has(id)) throw new Error('Cannot establish an unambiguous explicit anchor map')
+    anchors.add(id)
+  }
   return anchors
+}
+
+async function currentDependencyAnchors(markdown: string) {
+  // Derive exclusions from the MDX tree. Masking keeps offsets and code fences
+  // intact, including when CURRENT and NEXT have aliases with the same ID.
+  const hidden: [number, number][] = []
+  if (authoredChannel.test(markdown)) await renderedView(markdown, 'current', hidden)
+  return explicitAnchors(maskMarkdownRanges(markdown, hidden))
 }
 
 async function finalized(markdown: string, receipt: SharedReceipt) {
@@ -578,14 +606,19 @@ async function finalized(markdown: string, receipt: SharedReceipt) {
 }
 
 async function buildReplay(page: PageReplay, configuration: LoadedConfiguration, options: {
-  reader: ReturnType<typeof createBuildReader>; devReaders: ReadonlyMap<string, ZdocContentReader>;
+  reader: ReturnType<typeof createBuildReader>; devReaders: ReadonlyMap<string, ZdocContentReader>
+  acceptedImages?: ReadonlyMap<string, Uint8Array>
 }) {
   const { receipt } = page
   const fetchContext = { page: page.page, targets: receipt.inputs.fetch.render_targets!.targets,
     recordedImages: new Map(receipt.inputs.images.map(image => [image.source, image.sha256])), records: [] }
   const runtime = createBuildRuntime({ sharedDocs: configuration, reader: options.reader, zdoc: options.devReaders,
     guides: { async getRecords() { return [] } }, fetchContext,
-    fetcher: { async fetch(url) { throw new Error(`No offline bytes for external image ${url}`) } } })
+    fetcher: { async fetch(url) {
+      const bytes = options.acceptedImages?.get(url)
+      if (!bytes) throw new Error('External image missing from verified replay inputs')
+      return Uint8Array.from(bytes)
+    } } })
   let observation: BuildPageObservation | undefined
   const result = await buildPage({ pageId: page.page, sharedDocs: configuration, reader: options.reader, runtime, md2md: new RealMd2md(),
     observe(value) { observation = value } })
@@ -614,7 +647,7 @@ async function checkPage(page: PageReplay, pins: PageLock, options: Parameters<t
   const pages = new Map(configuration.pages)
   pages.set(page.page, { ...loadedPage, lockYaml: lock, pageYaml: rules.yaml, config: rules.config })
 
-  const original = await buildReplay(page, configuration, { reader: options.reader, devReaders: options.historicalReaders })
+  const original = await buildReplay(page, configuration, { ...options, devReaders: options.historicalReaders })
   const candidate = await buildReplay(page, { ...configuration, pages }, options)
   const imageKeys = (outputs: BuiltPage[]) => [...new Set(outputs.flatMap(output =>
     output.images.map(image => JSON.stringify([image.original, image.sha256, image.address]))))].sort(compareUtf8)
@@ -739,7 +772,7 @@ async function checkDependencies(
       }
       if (anchor) {
         const targetMdx = text(await readFile(join(devRoot, target.root, existing.path)))
-        if (authoredChannel.test(targetMdx) || !explicitAnchors(targetMdx).has(anchor)) {
+        if (!(await currentDependencyAnchors(targetMdx)).has(anchor)) {
           throw new Error(`Unproved current anchor dependency: ${manual} ${url}`)
         }
       }
@@ -859,8 +892,29 @@ function evidencePreview(input: { build: string; page?: string }) {
 }
 
 export type UatEvidenceEnvironment = {
+  GUIDES_UAT_BOT_ID?: string
+  githubUat?: Awaited<ReturnType<typeof readCurrentUat>>
   VDC_JENKINS_EVIDENCE_ROOT?: string
   VDC_JENKINS_EVIDENCE_PROTECTION?: string
+}
+
+async function observeUatRecord(input: { build: string; requestDirectories: string[]; uatEvidenceEnvironment: UatEvidenceEnvironment }) {
+  const env = input.uatEvidenceEnvironment
+  const mounted = env.githubUat ? undefined : await openEnglishUatEvidence(input.build, input.requestDirectories, {
+    VDC_JENKINS_EVIDENCE_ROOT: env.VDC_JENKINS_EVIDENCE_ROOT,
+    VDC_JENKINS_EVIDENCE_PROTECTION: env.VDC_JENKINS_EVIDENCE_PROTECTION,
+  })
+  const read = async () => mounted ? { record: await mounted() } : readCurrentUat(env.GUIDES_UAT_BOT_ID)
+  const observation = env.githubUat ?? await read()
+  const record: ReplayUatRelease = observation.record
+  if (record.jenkinsBuildIdentity !== input.build) throw new Error('English UAT build identity changed')
+  return {
+    deployment: { status: 'record-validated' as const, ...observation, recordSha256: sha256(canonicalBytes(record)) },
+    sourceSha: record.sourceSha,
+    reobserve: async (phase: string) => {
+      if (!isDeepStrictEqual(await read(), observation)) throw new Error(`Release record changed during UAT ${phase}`)
+    },
+  }
 }
 
 export async function previewUatEvidence(
@@ -868,17 +922,13 @@ export async function previewUatEvidence(
   scratch: string,
 ): Promise<UatEvidencePreview> {
   const report: UatEvidencePreview = {
-    ...evidencePreview(input), observation: 'uat-evidence',
+    ...evidencePreview(input), observation: input.uatEvidenceEnvironment.githubUat ? 'github-deployment' : 'uat-evidence',
     deployment: { status: 'unavailable', reason: 'No verified release record' },
   }
   try {
-    const read = await openEnglishUatEvidence(input.build, input.requestDirectories, input.uatEvidenceEnvironment)
-    const record: ReplayUatRelease = await read()
-    const recordSha256 = sha256(canonicalBytes(record))
-    report.deployment = { status: 'record-validated', record, recordSha256 }
-    await compareEvidencePreview(input, report, record.sourceSha, scratch, async () => {
-      if (sha256(canonicalBytes(await read())) !== recordSha256) throw new Error('Release record changed during UAT preview')
-    })
+    const observed = await observeUatRecord(input)
+    report.deployment = observed.deployment
+    await compareEvidencePreview(input, report, observed.sourceSha, scratch, () => observed.reobserve('preview'))
   } catch (error) {
     report.deployment = { status: 'unavailable', reason: promotionError(error) }
   }
@@ -915,12 +965,12 @@ async function evaluateMultiPageEvidence(input: PromotionRepositories, sourceSha
   const classified: UatPromotionPage[] = []
   const toCompare: { page: PromotionPage; replay: PageReplay }[] = []
   for (const page of pages) {
-    if (page.status === 'blocked') {
+    // A verified unchanged page never enters the promotion set. Single-site
+    // pages must still prove both targets before any change can be promoted.
+    if (page.status !== 'eligible') {
       classified.push(page)
     } else if (!hasAllEnglishTargets(page.targets)) {
       classified.push({ ...page, status: 'blocked', reason: 'A UAT evidence preview requires both English Cloud and BYOC targets' })
-    } else if (page.status === 'unnecessary') {
-      classified.push(page)
     } else {
       classified.push(page)
       toCompare.push({ page, replay: pageReplays.get(page.page)! })
@@ -957,7 +1007,7 @@ async function compareEvidencePreview(
         }
         throw new Error(page.reason)
       }
-      if (!hasAllEnglishTargets(page.targets)) {
+      if (page.status !== 'unnecessary' && !hasAllEnglishTargets(page.targets)) {
         throw new Error('A UAT evidence preview requires both English Cloud and BYOC targets')
       }
       if (page.status === 'unnecessary') {
@@ -1055,6 +1105,7 @@ async function compareUatPages(
   const reader = createBuildReader(input.upstream)
   const checks = new Map<string, Awaited<ReturnType<typeof checkPage>>>()
   const outcomes = new Map<string, { views: PromotionViewCheck[] } | { reason: string }>()
+  const loadImages = createPromotionImageLoader()
   let gatedRoutes = new Set<string>()
   try {
     for (const { page, replay } of candidates) {
@@ -1063,7 +1114,8 @@ async function compareUatPages(
         if (!historical.has(baseline)) historical.set(baseline, historicalDev(input.dev, baseline, scratch))
         const acceptedDev = await historical.get(baseline)!
         verifyHistoricalDev(replay.receipt, acceptedDev.inventory)
-        checks.set(page.page, await checkPage(replay, page.lock!, { reader, devReaders, historicalReaders: acceptedDev.readers }))
+        const acceptedImages = await loadImages(replay.receipt.inputs)
+        checks.set(page.page, await checkPage(replay, page.lock!, { reader, devReaders, historicalReaders: acceptedDev.readers, acceptedImages }))
       } catch (error) {
         outcomes.set(page.page, { reason: promotionError(error) })
       }
@@ -1101,7 +1153,7 @@ export async function prepareUatEvidencePromotion(
 ): Promise<{ result: UatEvidencePromotionResult; patch?: string }> {
   const result: UatEvidencePromotionResult = {
     schema_version: 1,
-    observation: 'uat-evidence',
+    observation: input.uatEvidenceEnvironment.githubUat ? 'github-deployment' : 'uat-evidence',
     status: 'paused',
     build: input.build,
     deployment: { status: 'unavailable', reason: 'No verified release record' },
@@ -1111,17 +1163,9 @@ export async function prepareUatEvidencePromotion(
     notices: [],
     ...evidenceHonesty(),
   }
-  return prepareEvidencePromotion(input, result, '--uat-build', async () => {
-    const read = await openEnglishUatEvidence(input.build, input.requestDirectories, input.uatEvidenceEnvironment)
-    const record: ReplayUatRelease = await read()
-    const recordSha256 = sha256(canonicalBytes(record))
-    return {
-      deployment: { status: 'record-validated' as const, record, recordSha256 },
-      sourceSha: record.sourceSha,
-      reobserve: async () => {
-        if (sha256(canonicalBytes(await read())) !== recordSha256) throw new Error('Release record changed during UAT prepare')
-      },
-    }
+  return prepareEvidencePromotion(input, result, input.uatEvidenceEnvironment.githubUat ? '--github-uat' : '--uat-build', async () => {
+    const observed = await observeUatRecord(input)
+    return { ...observed, reobserve: () => observed.reobserve('prepare') }
   }, scratch)
 }
 
@@ -1164,7 +1208,7 @@ export async function prepareJenkinsUatPromotion(
 async function prepareEvidencePromotion<T extends UatEvidencePromotionResult | JenkinsUatPromotionResult>(
   input: PromotionRepositories & { build: string; previewPath: string; selection: 'all-eligible' | readonly string[] },
   result: T,
-  flag: '--uat-build' | '--jenkins-build',
+  flag: '--uat-build' | '--jenkins-build' | '--github-uat',
   observe: () => Promise<{ deployment: T['deployment']; sourceSha: string; reobserve: () => Promise<void> }>,
   scratch: string,
 ): Promise<{ result: T; patch?: string }> {

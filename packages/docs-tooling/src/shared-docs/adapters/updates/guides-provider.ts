@@ -704,7 +704,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
       const activePages = []
       for (const entry of baseActive.pages) {
         const hasReceipt = tocControlPlane.baselineActive?.pages.some(p => p.page === entry.page)
-          || await devProof.optionalFile(request.pins.dev, sharedReceiptPath('guides', entry.page)) !== null
+          || await devProof.optionalGuidesReceipt(request.pins.dev, entry.page) !== null
         if (hasReceipt) activePages.push(entry)
       }
       const syntheticActive = { schema_version: 1 as const, pages: activePages }
@@ -1195,7 +1195,7 @@ import {isMeasuredBatchContext, type MeasuredBatchContext} from './trusted-fetch
 import {retainedMetadata} from './github'
 import {classifyLifecycle} from '../../core/updates/lifecycle'
 import {BatchGitStore, batchBudget} from './batch-source'
-import {isBatchFetchRun, successfulJob, stepWindow} from './guides-run-metadata'
+import {isBatchFetchRun, successfulJob, guidesScanWindow} from './guides-run-metadata'
 
 /** Fixed group worker. Input contains identity and material digests only. The
  * issuer is an ordinary bootstrap call, never a request property or ready fact. */
@@ -1220,7 +1220,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     if (hasGitTocSource !== hasGitTocToken) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
     const isGitTocStage = hasGitTocSource
     const common = await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
-    const scan = stepWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
+    const scan = guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), stage.snapshot)
     if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
     const devStore = await BatchGitStore.open(request.devRepository, batchBudget())
     let active: ReturnType<typeof validateActiveState> | null = null
@@ -1321,7 +1321,9 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       const classified = classifyLifecycle({reasons: [], records: [{record_id: record.record.record_id, table_id: record.record.table_id, slug: record.record.slug, placement_type: record.record.placement_type, release_channel: record.record.release_channel, source_kind: record.record.source_kind, shared_page: record.record.shared_page, output_paths: observed.outputPaths}],
         generatedAt: observed.observedAt, observedPage: page.pageId, identity: {}}, page.pageId, config.publish, clockMs)
       if (classified.state !== 'active' || classified.reasons.length) throw Error(classified.reasons[0] ?? 'BATCH_CLASSIFICATION_INVALID')
-      const receiptPath = record.record.shared_page.record, receiptBlob = await devStore.file(pins.dev, receiptPath)
+      const receiptPath = record.record.shared_page.record
+      const receiptBlob = isGitTocStage ? await devStore.guidesReceipt(pins.dev, page.pageId, receiptPath)
+        : await devStore.file(pins.dev, receiptPath)
       const receipt = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(receiptBlob.bytes))
       // v2-specific current ownership: M lock facts come from the one profiled raw
       // transaction, not the caller's material.current or F's normalized lock.

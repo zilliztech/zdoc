@@ -57,24 +57,24 @@ function checkpointFixture(options = {}) {
   return {root, archive, manifest}
 }
 
-test('all selection contains the exact fourteen Fetch units in canonical business order', () => {
+test('all selection contains the exact Fetch units in canonical business order', () => {
   const selection = buildFetchPublicationSelection(input())
   assert.deepEqual(FETCH_UNIT_KEYS, [
     'source/python', 'source/java', 'source/node', 'source/go', 'source/cli',
-    'source/cpp', 'source/rust', 'source/rest', 'source/terraform', 'source/rest-zh-CN', 'source/cli-zh-CN',
-    'source/terraform-zh-CN', 'source/guides-en', 'source/guides-zh-CN',
+    'source/cpp', 'source/rust', 'source/rest', 'source/terraform', 'source/cloud-sdk',
+    'source/rest-zh-CN', 'source/cli-zh-CN', 'source/terraform-zh-CN', 'source/guides-en', 'source/guides-zh-CN',
   ])
   assert.deepEqual(selection.units.map(unit => unit.unitKey), FETCH_UNIT_KEYS)
   assert.deepEqual(selection.units.map(unit => unit.producerJob), [
     'produce_python', 'produce_java', 'produce_node', 'produce_go', 'produce_cli',
-    'produce_cpp', 'produce_rust', 'produce_rest', 'produce_terraform', 'publish_rest_zh-CN', 'publish_cli_zh-CN',
-    'publish_terraform_zh-CN', 'produce_guides', 'produce_zh_guides',
+    'produce_cpp', 'produce_rust', 'produce_rest', 'produce_terraform', 'produce_cloud-sdk',
+    'publish_rest_zh-CN', 'publish_cli_zh-CN', 'publish_terraform_zh-CN', 'produce_guides', 'produce_zh_guides',
   ])
   assert.ok(selection.units.every(unit => unit.strategy === 'checkpoint'))
 })
 
 test('single groups select one unit while Guides, REST and CLI select both locale units', () => {
-  for (const group of ['java', 'node', 'go', 'cpp', 'python']) {
+  for (const group of ['java', 'node', 'go', 'cpp', 'python', 'cloud-sdk']) {
     const selection = buildFetchPublicationSelection(input({selectedGroup: group}))
     assert.deepEqual(selection.units.map(unit => unit.unitKey), [`source/${group}`])
   }

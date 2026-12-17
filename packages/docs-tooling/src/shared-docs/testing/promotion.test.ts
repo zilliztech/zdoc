@@ -25,6 +25,8 @@ vi.setConfig({ testTimeout: 60_000 })
 const imageBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==', 'base64')
 const imageObject = `shared/${sha256(imageBytes)}.png`
 const imageBase = 'https://images.example.invalid'
+const publishedImageBase = 'https://zdoc-images.s3.us-west-2.amazonaws.com'
+const externalImage = 'https://upstream.example.invalid/diagram.png'
 const images = [{ source: './diagram.png', sha256: sha256(imageBytes), object: imageObject }]
 
 afterEach(() => {
@@ -73,23 +75,26 @@ function targetsFor(page: string): SharedRenderTarget[] {
   }))
 }
 
-async function buildFixture(master: string, upstream: string, dev: string, page: string, out: string, targets: SharedRenderTarget[] = targetsFor(page)) {
+async function buildFixture(master: string, upstream: string, dev: string, page: string, out: string, targets: SharedRenderTarget[] = targetsFor(page), external = false) {
   let built: readonly BuiltPage[] = []
   let log = ''
   const status = await runBuild({ sharedDocs: join(master, group), repo: upstream, dev, page, out }, text => { log += text }, {
     repositoryRoot: master, onBuilt(outputs) { built = outputs },
     fetchContext: { page, targets, records: [] },
-    fetcher: { async fetch(url) { throw new Error(`Unexpected network image: ${url}`) } },
+    fetcher: { async fetch(url) {
+      if (external && url === externalImage) return imageBytes
+      throw new Error(`Unexpected network image: ${url}`)
+    } },
   })
   expect(status, log).toBe(0)
-  return new Map(built.map(output => [output.manual, output.mdx.replaceAll(imageObject, `${imageBase}/${imageObject}`)]))
+  return new Map(built.map(output => [output.manual, output.mdx.replaceAll(imageObject, `${external ? publishedImageBase : imageBase}/${imageObject}`)]))
 }
 
 async function fixture(options: { secondEligible?: boolean; missingTarget?: boolean; badDigest?: boolean; mismatchedOutput?: string;
   omittedTarget?: boolean; channelRules?: boolean; openUpdatePages?: readonly string[];
   devInventory?: 'missing' | 'mismatched'; dependencyHref?: string; snapshotMismatch?: 'targets' | 'navigation';
   malformedYaml?: 'lock.yaml' | 'page.yaml'; nextAliasForSelected?: boolean; reverseActive?: boolean;
-  cloudOnlyPage?: string; emptyActive?: boolean } = {}) {
+  cloudOnlyPage?: string; emptyActive?: boolean; title?: string; externalImages?: boolean } = {}) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'wp13-replay-')))
   scratch.push(root)
   const repos = Object.fromEntries(['master', 'dev', 'upstream'].map(name => {
@@ -112,7 +117,10 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
     for (const page of pages) {
       const href = page === 'first' ? options.dependencyHref
         : page === 'second' && options.dependencyHref ? 'https://external.example/docs/byoc/other' : undefined
-      put(upstream, `site/en/${page}.md`, md(page, version, href))
+      let source = md(page, version, href)
+      if (options.title) source = source.replace('## Setup', `${options.title}\n\n## Setup`)
+      if (options.externalImages) source = source.replace('./diagram.png', externalImage)
+      put(upstream, `site/en/${page}.md`, source)
     }
   }
   writeUpstreamVersion('A')
@@ -153,7 +161,7 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
   const historicalBuilds = new Map<string, Awaited<ReturnType<typeof buildFixture>>>()
   for (const page of pages) {
     const buildTargets = options.cloudOnlyPage === page ? targetsFor(page).slice(0, 1) : targetsFor(page)
-    historicalBuilds.set(page, await buildFixture(master, upstream, dev, page, join(root, `built-${page}`), buildTargets))
+    historicalBuilds.set(page, await buildFixture(master, upstream, dev, page, join(root, `built-${page}`), buildTargets, options.externalImages))
   }
   const active = [], records = [], navigationRecords = []
   for (const page of pages) {
@@ -186,9 +194,10 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
       milvus_docs: { repository: 'milvus-io/milvus-docs', current, next: b, files: upstreamFiles },
       zdoc: { repository: 'zilliztech/zdoc', commit: acceptedMaster, files: overlay },
       dev: { commit: devBaseline, files: historicalFiles },
-      fetch: { navigation: { navigationRecords: [navigation], tableDigests: {} }, image_base_url: imageBase,
+      fetch: { navigation: { navigationRecords: [navigation], tableDigests: {} }, image_base_url: options.externalImages ? publishedImageBase : imageBase,
         render_targets: { schema_version: 1, targets: [...targets] }, active: null },
-      tools: { zdoc: acceptedMaster, md2md: '1.3.0' }, images,
+      tools: { zdoc: acceptedMaster, md2md: '1.3.0' },
+      images: options.externalImages ? [{ ...images[0], source: externalImage }] : images,
     }, outputs, channel: null, notes: [] }
     const identity = renderIdentity(receiptProjection(receipt.inputs, page))
     expect(identity.record).toBe(path)
@@ -755,6 +764,78 @@ it('ignores untrusted checkout dotenv for --uat-build and isolates Git child env
   expect(new Set(traceLines)).toEqual(new Set(['|1|/dev/null|']))
 })
 
+it('accepts a single page title before explicit section anchors and rejects multiple H1s', async () => {
+  for (const title of ['# NGRAM', '# NGRAM\n\n# Duplicate']) {
+    const f = await fixture({ title })
+    const out = join(f.root, 'headings')
+    const command = deploymentPreview(f, deploymentFixture(f), out)
+    const report = JSON.parse(readFileSync(join(out, 'promotion-preview.json'), 'utf8'))
+    if (title === '# NGRAM') {
+      expect(command.status, command.stderr || command.stdout).toBe(0)
+      expect(report.comparison.status).toBe('matched')
+    } else {
+      expect(command.status).toBe(1)
+      expect(report.comparison).toMatchObject({ status: 'blocked', reason: expect.stringMatching(/heading anchor map/) })
+    }
+  }
+})
+
+it('proves only unique static anchors visible on the current target, including disclosure aliases', async () => {
+  const f = await fixture({
+    dependencyHref: 'https://docs.zilliz.com/docs/byoc/other#Filter-execution',
+    title: '# Index\n\n<details id="String-pattern-indexes">\n<summary>Filters</summary>\n</details>\n\n[Filters](#String-pattern-indexes)',
+  })
+  const evidence = deploymentFixture(f)
+  const alias = '<a id="Filter-execution"></a>'
+  const disclosure = '<details id="Filter-execution">\n<summary>Filters</summary>\n</details>'
+  const next = `<NextChannel action="include">\n\n${alias}\n\n</NextChannel>`
+  for (const [name, body, blocked] of [
+    ['current', `<NextChannel action="exclude">\n\n${disclosure}\n\n</NextChannel>\n\n${next}`, false],
+    ['next-only', next, true],
+    ['code', '```html\n' + alias + '\n```', true],
+    ['duplicate', disclosure + '\n\n' + alias, true],
+  ] as const) {
+    put(f.dev, 'content/en/byoc/tutorials/other.md', `---\nslug: /other\ntitle: Other\ntoken: feishu-old-other\n---\n\n${body}\n`)
+    commit(f.dev, `Target anchor ${name}`)
+    const out = join(f.root, name)
+    const command = deploymentPreview(f, evidence, out)
+    const report = JSON.parse(readFileSync(join(out, 'promotion-preview.json'), 'utf8'))
+    expect(command.status, JSON.stringify(report.comparison)).toBe(blocked ? 1 : 0)
+    if (blocked) expect(report.comparison.reason).toMatch(/anchor dependency|unambiguous explicit anchor map/)
+    else expect(report.comparison.status).toBe('matched')
+  }
+})
+
+it('stages each immutable image once for both renditions and channels, keeping local replay offline', async () => {
+  const f = await fixture({ secondEligible: true, externalImages: true, title: '# NGRAM' })
+  const mounted = deploymentFixture(f)
+  const preload = join(f.root, 'published-image.cjs')
+  const log = join(f.root, 'image-requests.txt')
+  writeFileSync(preload, `
+    globalThis.fetch = async (url, options) => {
+      require('node:fs').appendFileSync(${JSON.stringify(log)}, url + '\\n')
+      if (url !== '${publishedImageBase}/${imageObject}' || options.redirect !== 'error') throw Error('Unsafe image request')
+      return new Response(Buffer.from('${imageBytes.toString('base64')}', 'base64'))
+    }
+  `)
+  const evidence = { ...mounted, env: { ...mounted.env, NODE_OPTIONS: `--require=${preload}` } }
+  const out = join(f.root, 'images')
+  const command = deploymentPreview(f, evidence, out, null)
+  expect(command.status, command.stderr || command.stdout).toBe(0)
+  const path = join(out, 'promotion-preview.json')
+  const report = JSON.parse(readFileSync(path, 'utf8'))
+  expect(report.pages.filter((row: { status: string }) => row.status === 'eligible').map((row: { page: string }) => row.page))
+    .toEqual(['first', 'second'])
+  const prepared = deploymentPrepare(f, evidence, path, 'all-eligible', join(f.root, 'image-prepare'))
+  expect(prepared.command.status, prepared.command.stderr || prepared.command.stdout).toBe(0)
+  expect(prepared.report.status).toBe('prepared')
+  preview(f)
+  const offline = prepare(f, 'first', 'local-replay', ['--require', preload])
+  expect(offline.command.status).toBe(1)
+  expect(offline.report.pages[0].reason).toContain('IMAGE_FETCH_FAILED')
+  expect(readFileSync(log, 'utf8')).toEqual(`${publishedImageBase}/${imageObject}\n`.repeat(2))
+})
+
 it('holds a deployment preview for a page whose next pin advanced after deployment', async () => {
   const f = await fixture()
   const out = join(f.root, 'stale')
@@ -1147,6 +1228,13 @@ it('classifies all active Guides pages deterministically for multi-page --uat-bu
 })
 
 it('blocks single-target, tampered, and empty-manifest pages accurately in multi-page --uat-build previews', async () => {
+  const unchanged = await fixture({ cloudOnlyPage: 'second' })
+  const unchangedOut = join(unchanged.root, 'already-promoted')
+  const verified = deploymentPreview(unchanged, deploymentFixture(unchanged), unchangedOut, null)
+  expect(verified.status, verified.stderr || verified.stdout).toBe(0)
+  const existing = JSON.parse(readFileSync(join(unchangedOut, 'promotion-preview.json'), 'utf8'))
+  expect(existing.pages[1]).toMatchObject({ page: 'second', status: 'unnecessary' })
+
   const missingByoc = await fixture({ secondEligible: true, cloudOnlyPage: 'first' })
   const missingByocOut = join(missingByoc.root, 'cloud-only')
   const missingByocRun = deploymentPreview(missingByoc, deploymentFixture(missingByoc), missingByocOut, null)

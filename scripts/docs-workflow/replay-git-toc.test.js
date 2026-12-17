@@ -1892,7 +1892,8 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
         status: 'completed',
         conclusion: 'success',
         steps: [
-          { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'success', started_at: new Date(scanStart).toISOString(), completed_at: new Date(scanEnd).toISOString() },
+          { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'skipped' },
+          { name: 'Synthesize Git TOC Guides fetch inputs', status: 'completed', conclusion: 'success', started_at: new Date(scanStart).toISOString(), completed_at: new Date(scanEnd).toISOString() },
           { name: 'Generate selected shared Guides sources', status: 'completed', conclusion: 'success', started_at: new Date(scanEnd).toISOString(), completed_at: new Date(uploadStart).toISOString() },
           { name: 'Run actions/upload-artifact@v6', status: 'completed', conclusion: 'success', started_at: new Date(uploadStart).toISOString(), completed_at: new Date(uploadEnd).toISOString() },
         ],

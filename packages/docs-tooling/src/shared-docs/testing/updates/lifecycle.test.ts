@@ -49,10 +49,27 @@ it('derives producer success, attempt, source steps and requested-mode uncertain
   const facts = () => ({ run: { id: 1, run_attempt: 2, path: '.github/workflows/fetch-docs.yml', head_branch: 'master', head_sha: head,
     status: 'completed', conclusion: 'success', event: 'schedule', referenced_workflows: [{ path: `zilliztech/zdoc/.github/workflows/_fetch-guides-sources.yml@${head}`, sha: head }] },
     jobs: [{ id: 3, name: 'produce_guides_sources / fetch', run_id: 1, run_attempt: 2, head_sha: head, conclusion: 'success', started_at: started,
-      completed_at: '2026-11-02T00:04:00Z', steps: ['Fetch shared guides sources', 'Create shared source artifact'].map(name => ({ name, conclusion: 'success' })) }],
+      completed_at: '2026-11-02T00:04:00Z', steps: ['Fetch shared guides sources', 'Create shared source artifact'].map(name => ({ name, conclusion: 'success', started_at: started, completed_at: created })) }],
     artifact: { created_at: uploaded } })
   const manifest = { files: [], createdAt: created }, snapshot = { generated_at: generated }
   expect(producerReasons(facts(), manifest, snapshot)).toEqual([])
+  const gitSnapshot = { ...snapshot, control_plane_source: 'git-toc' }
+  const gitFacts = facts()
+  const steps = gitFacts.jobs[0].steps
+  const gitScan = { ...steps[0], name: 'Synthesize Git TOC Guides fetch inputs' }
+  const pre = { ...gitScan, name: gitScan.name + ' (pre-upstream)', completed_at: started }
+  steps[0].conclusion = 'skipped'
+  steps.unshift(pre)
+  expect(producerReasons(gitFacts, manifest, gitSnapshot)).toContain('SOURCE_STAGE_UNPROVEN')
+  steps.push(gitScan)
+  expect(producerReasons(gitFacts, manifest, gitSnapshot)).toEqual([])
+  expect(producerReasons(gitFacts, manifest, snapshot)).toContain('SOURCE_STAGE_UNPROVEN')
+  expect(producerReasons(facts(), manifest, gitSnapshot)).toContain('SOURCE_STAGE_UNPROVEN')
+  steps[1].conclusion = 'success'
+  expect(producerReasons(gitFacts, manifest, gitSnapshot)).toContain('SOURCE_STAGE_UNPROVEN')
+  steps[1].conclusion = 'skipped'
+  steps.push(gitScan)
+  expect(producerReasons(gitFacts, manifest, gitSnapshot)).toContain('SOURCE_STAGE_UNPROVEN')
   for (const mutate of [
     (f: ReturnType<typeof facts>) => { f.run.conclusion = 'failure' },
     (f: ReturnType<typeof facts>) => { f.run.event = 'workflow_dispatch' },

@@ -44,6 +44,7 @@ async function createDualBranchFixture(options: {
   includeDevSnapshot?: boolean
   duplicateStem?: boolean
   tamperToken?: boolean
+  largeReceipt?: boolean
 } = {}) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'zdoc-git-toc-updates-')))
   roots.push(root)
@@ -166,7 +167,14 @@ async function createDualBranchFixture(options: {
   })
 
   await put(alphaPath, alphaDoc)
-  await put('generated/en/manifests/shared-pages/guides/alpha.json', makeReceipt('alpha', alphaPath, alphaDoc, null, true))
+  const alphaReceipt = makeReceipt('alpha', alphaPath, alphaDoc, null, true)
+  // Git TOC receipts include site-wide navigation and regularly exceed 1 MiB.
+  if (options.largeReceipt) {
+    const navigation = alphaReceipt.inputs.fetch.navigation
+    if (typeof navigation === 'string') throw Error('Expected a navigation record')
+    navigation.navigationRecords[0].title = 'x'.repeat(1024 * 1024)
+  }
+  await put('generated/en/manifests/shared-pages/guides/alpha.json', alphaReceipt)
   await put(betaPath, betaDoc)
   await put('generated/en/manifests/shared-pages/guides/beta-next.json', makeReceipt('beta-next', betaPath, betaDoc, 'next', false))
   if (options.includeDevSnapshot) {
@@ -306,6 +314,47 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(byId.get('unmounted')).toMatchObject({ active: false, published: false, reasons: [] })
   })
 
+  it('charges Git TOC receipt bodies separately, retains their proofs and fails closed on exhaustion', async () => {
+    const fx = await createDualBranchFixture({ largeReceipt: true })
+    const pins = { master: fx.master, dev: fx.dev, source: oid }
+    const pages: BatchPageObservation[] = ['alpha', 'beta-next', 'gamma-retire'].map(pageId => ({
+      pageId, sourceFile: `site/en/${pageId}.md`, current: oid, oldNext: oid, target: oid,
+      publish: [{ manual: 'guides', path: `tutorials/get-started/${pageId}` }],
+      active: null, published: null, intervals: [], seedKeys: [], reasons: [], evidence: [],
+    }))
+    const budget = batchBudget()
+    // Simulate a nearly full ordinary Git budget, leaving room for tree and output checks.
+    budget.gitBytes = 64 * 1024 ** 2 - 128 * 1024
+    const store = await BatchGitStore.open(fx.root, budget)
+    await readBatchPublicationInventory(store, { pins, pages, reasons: [] })
+    await store.verify()
+    expect(pages.map(p => p.active)).toEqual([true, true, false])
+    expect(pages[0].published).toBe(true)
+    const receiptOid = pages[0].evidence.find(e => e.startsWith('receipt:'))!.slice('receipt:'.length)
+    const proof = store.evidenceObjects().find(e => e.oid === receiptOid)!
+    expect(proof.kind).toBe('blob')
+    expect(proof.bytes.length).toBeGreaterThan(1024 ** 2)
+    expect(JSON.parse(proof.bytes.toString()).page).toBe('alpha')
+    expect(budget.receiptBytes).toBeGreaterThan(proof.bytes.length)
+    expect(budget.gitBytes).toBeLessThan(64 * 1024 ** 2)
+
+    const before = budget.receiptBytes
+    const receiptPath = 'generated/en/manifests/shared-pages/guides/alpha.json'
+    const reread = await store.guidesReceipt(pins.dev, 'alpha', receiptPath)
+    expect(reread.oid).toBe(receiptOid)
+    expect(reread.bytes.equals(proof.bytes)).toBe(true)
+    expect(budget.receiptBytes).toBe(before)
+    await expect(store.guidesReceipt(pins.dev, 'beta-next', receiptPath)).rejects.toThrow('GIT_RECEIPT_PATH_MISMATCH')
+    await expect(store.guidesReceipt(pins.dev, 'gamma-retire', receiptPath.replace('alpha', 'gamma-retire')))
+      .rejects.toThrow('GIT_PATH_MISSING')
+
+    // A failed receipt read cannot turn a published page into an inactive page.
+    const nextStore = await BatchGitStore.open(fx.root, budget)
+    budget.receiptBytes = 256 * 1024 ** 2 - 1
+    await expect(readBatchPublicationInventory(nextStore, { pins, pages, reasons: [] }))
+      .rejects.toThrow('GIT_RECEIPT_BYTE_LIMIT')
+  })
+
   it('readBatchPublicationInventory holds duplicate output stem ownership in git-toc mode', async () => {
     const fx = await createDualBranchFixture({ duplicateStem: true })
     const store = await BatchGitStore.open(fx.root, batchBudget())
@@ -381,7 +430,7 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
   })
 
   it('collectBatchPublishedDependencies verifies receipts and frontmatter token in git-toc mode without dev snapshot', async () => {
-    const fx = await createDualBranchFixture()
+    const fx = await createDualBranchFixture({ largeReceipt: true })
     const result = await collectBatchPublishedDependencies({
       zdocRepository: fx.root,
       pins: { master: fx.master, dev: fx.dev, source: oid },
@@ -796,7 +845,8 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
             status: 'completed',
             conclusion: 'success',
             steps: [
-              { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:00:00Z', completed_at: '2026-12-15T10:02:00Z' },
+              { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'skipped' },
+              { name: 'Synthesize Git TOC Guides fetch inputs', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:00:00Z', completed_at: '2026-12-15T10:02:00Z' },
               { name: 'Generate selected shared Guides sources', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:02:00Z', completed_at: '2026-12-15T10:03:00Z' },
               { name: 'Run actions/upload-artifact@v6', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:03:00Z', completed_at: '2026-12-15T10:04:00Z' },
             ],

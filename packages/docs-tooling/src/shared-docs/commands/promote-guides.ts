@@ -2,6 +2,7 @@ import { link, mkdir, mkdtemp, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { isEnglishUatBuildIdentity } from '../../../../../deploy/contracts/verify-image.mjs'
+import { readCurrentUat } from '../../../../../scripts/docs-workflow/shared-guides-promote/deployment.mjs'
 import { isJenkinsBuildNumber, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
 import { collectPromotionPreview, prepareJenkinsUatPromotion, preparePromotion, prepareUatEvidencePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
 import { gitMetadataDirectories } from '../adapters/updates/git'
@@ -13,6 +14,9 @@ const noticeSuffix = (notices?: readonly PromotionNotice[]) =>
   notices?.length ? ` Notices: ${notices.map(notice => `${notice.code}${notice.page ? `(${notice.page})` : ''}`).join(', ')}.` : ''
 
 const usage = [
+  'shared-docs promote-guides --mode preview --github-uat current [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode prepare --github-uat current --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
+  'GitHub UAT requires GUIDES_UAT_BOT_ID from the trusted runner and the current successful shared-guides-uat-en deployment.',
   'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode prepare --jenkins-build NUMBER --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'shared-docs promote-guides --mode preview --uat-build vdc-jenkins/english-uat/BUILD [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
@@ -29,9 +33,9 @@ const usage = [
 
 type Options = { upstream: string; dev: string; out: string } & (
   | { mode: 'preview'; record: string }
-  | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' }
+  | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' | 'github' }
   | { mode: 'prepare'; record: string; preview: string; selection: 'all-eligible' | string[] }
-  | { mode: 'prepare'; build: string; source: 'mount' | 'jenkins'; preview: string; selection: 'all-eligible' | string[] }
+  | { mode: 'prepare'; build: string; source: 'mount' | 'jenkins' | 'github'; preview: string; selection: 'all-eligible' | string[] }
 )
 
 function parseSelection(input: string): 'all-eligible' | string[] {
@@ -44,7 +48,7 @@ function parseSelection(input: string): 'all-eligible' | string[] {
 }
 
 function argumentsFor(argv: string[], root: string): Options {
-  const flags = new Set(['--mode', '--uat-record', '--uat-build', '--jenkins-build', '--page', '--repo', '--dev', '--out', '--preview', '--pages'])
+  const flags = new Set(['--mode', '--uat-record', '--uat-build', '--jenkins-build', '--github-uat', '--page', '--repo', '--dev', '--out', '--preview', '--pages'])
   const values = new Map<string, string>()
   for (let index = 0; index < argv.length; index += 2) {
     const [flag, value] = argv.slice(index, index + 2)
@@ -63,11 +67,15 @@ function argumentsFor(argv: string[], root: string): Options {
   const path = (flag: string) => resolve(root, required(flag))
   const requestPaths = () => ({ upstream: path('--repo'), dev: path('--dev'), out: path('--out') })
   if (values.has('--uat-build') && values.has('--jenkins-build')) throw new Error('--uat-build and --jenkins-build are mutually exclusive')
-  const buildFlag = values.has('--jenkins-build') ? '--jenkins-build' : '--uat-build'
+  if (values.has('--github-uat') && (values.has('--uat-build') || values.has('--jenkins-build'))) {
+    throw new Error('--github-uat and explicit builds are mutually exclusive')
+  }
+  const buildFlag = values.has('--github-uat') ? '--github-uat' : values.has('--jenkins-build') ? '--jenkins-build' : '--uat-build'
   if (values.has(buildFlag)) {
     if (values.has('--uat-record')) throw new Error(`${buildFlag} and --uat-record are mutually exclusive`)
     const build = required(buildFlag)
-    const source = buildFlag === '--jenkins-build' ? 'jenkins' : 'mount'
+    const source = buildFlag === '--github-uat' ? 'github' : buildFlag === '--jenkins-build' ? 'jenkins' : 'mount'
+    if (source === 'github' && build !== 'current') throw new Error('--github-uat requires current')
     if (source === 'jenkins' && !isJenkinsBuildNumber(build)) throw new Error('--jenkins-build requires an exact positive build number')
     if (source === 'mount' && !isEnglishUatBuildIdentity(build)) throw new Error('--uat-build requires an exact English UAT build identity')
     if (mode === 'preview') {
@@ -151,6 +159,11 @@ export async function runGuidesPromotion(
   let requestDirectories: string[]
   try {
     options = argumentsFor(argv, master)
+    if ('source' in options && options.source === 'github') {
+      const githubUat = await readCurrentUat(uatEvidenceEnvironment.GUIDES_UAT_BOT_ID)
+      options.build = githubUat.record.jenkinsBuildIdentity
+      uatEvidenceEnvironment = { ...uatEvidenceEnvironment, githubUat }
+    }
     if ('source' in options && options.source === 'jenkins') readJenkins = openJenkinsUatEvidence(options.build, jenkinsEnvironment)
     requestDirectories = await reserveOutput(options, master, uatEvidenceEnvironment)
   } catch (error) {
@@ -205,7 +218,7 @@ export async function runGuidesPromotion(
         const reason = promotionError(error)
         report = {
           schema_version: 1,
-          observation: options.source === 'jenkins' ? 'jenkins-direct' : 'uat-evidence',
+          observation: options.source === 'jenkins' ? 'jenkins-direct' : options.source === 'github' ? 'github-deployment' : 'uat-evidence',
           status: 'paused',
           build: options.build,
           deployment: { status: 'unavailable', reason },
