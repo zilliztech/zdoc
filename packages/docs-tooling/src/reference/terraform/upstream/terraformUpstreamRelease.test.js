@@ -40,8 +40,13 @@ test('loadTerraformUpstreamLock reads the committed pin', () => {
     assert.equal(source.id, 'zillizcloud-provider')
     assert.equal(source.repository, 'zilliztech/terraform-provider-zillizcloud')
     assert.equal(source.provider, 'zillizcloud')
-    assert.equal(source.release.version, '0.6.47')
-    assert.equal(source.release.tag, 'v0.6.47')
+    // The pin moves through reviewed refresh PRs, so this asserts the *shape*
+    // of the committed pin, not one frozen version: a bumped lock is
+    // legitimate data, never a test failure.
+    assert.match(source.release.version, /^\d+\.\d+\.\d+$/)
+    assert.equal(source.release.tag, `v${source.release.version}`)
+    assert.equal(source.trackedRef, source.release.tag)
+    assert.ok(source.release.asset.name.includes(source.release.version))
     assert.match(source.release.asset.name, /_SHA256SUMS$/)
     assert.match(source.release.asset.sha256, /^[a-f0-9]{64}$/)
     assert.match(source.pin.commit, /^[a-f0-9]{40}$/)
