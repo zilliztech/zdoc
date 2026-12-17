@@ -375,7 +375,7 @@ Record the run URLs and retain these facts before handing off to Jenkins:
 - every successful result SHA is an ancestor of the final target;
 - source publication barrier and final verification passed;
 - localization input inventory and English revision inventory passed;
-- Guides reports were collected for both `en` and `zh-CN`, and the final card contains exactly nine available notes with no `Unavailable` entry;
+- when Guides are selected, confirm that both `en` and `zh-CN` have current media, cache persistence, incremental plan and assembly reports, with no missing-report warning. Feishu TOC also requires a canonical link audit per site. Git TOC skips this audit. Check the report names and artifact links. For each incremental plan, open the JSON file named on the card in the corresponding site artifact. Optional MDX and shared publication notes can change the count. Fetch uses its preparation timestamp to reject older reports even when Feishu notifications are disabled.
 - if Translation ran, its own selection/results, reconciliation result, FIFO order, ancestry, and absence of unknown remote state — for a split run, the selection/results live in the producer run while the publication progress/results artifacts are uploaded by the publisher run (linked from the producer's `dispatch_publication` job and the `docs-translation-publication-handoff-*` metadata artifact);
 - the exact `dev` SHA that Jenkins builds.
 
