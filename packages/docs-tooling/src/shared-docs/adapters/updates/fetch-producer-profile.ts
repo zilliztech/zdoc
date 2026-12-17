@@ -5,6 +5,20 @@ export const pilotLockPath = 'shared-docs/guides/pages/json-field-overview/lock.
 export const fetchTreeLimit = 32 * 1024 * 1024
 export type FetchTreeEntry = Readonly<{ mode: string; type: 'tree' | 'blob'; oid: string; path: string }>
 export const validFetchOid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && value !== '0'.repeat(40)
+
+// The only symlinks a Fetch tree may carry, each pinned to its exact blob OID.
+// Fetch authenticates a measured profile over this tree, so a symlink is a
+// trusted alias only when both its path and its target blob are known here; a
+// new symlink must be added explicitly (and its OID re-pinned) rather than
+// inheriting trust from sharing a directory with a known one.
+const TRUSTED_FETCH_SYMLINKS: ReadonlyMap<string, string> = new Map([
+  ['CLAUDE.md', '47dc3e3d863cfb5727b87d785d09abf9743c0a72'],
+  // Workspace skill aliases point into .agents/skills/ so a checkout sees the
+  // same skill through the documented path (PR #2379).
+  ['.claude/skills/zdoc-guides-writer', '56f1cdb0e012f0c3bdcbbb315d98b41ec063da64'],
+])
+
+const isTrustedFetchSymlink = (path: string, oid: string) => TRUSTED_FETCH_SYMLINKS.get(path) === oid
 export const gitBlobOid = (bytes: Uint8Array) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
 
 /** Raw Git bytes only. No pathname decoding, trimming or filesystem traversal. */
@@ -20,7 +34,7 @@ function parseTree(bytes: Uint8Array, requirePilot: boolean, check = () => {}): 
     if (!match || !validFetchOid(match[2])) throw new Error('Invalid Fetch tree entry')
     const [mode, type] = match[1].split(' ') as [string, FetchTreeEntry['type']], path = match[3]
     if (/[\x00-\x1f\x7f\\]/u.test(path) || path.startsWith('/') || path.split('/').some(part => !part || part === '.' || part === '..' || part.toLowerCase() === '.git') || entries.has(path)) throw new Error('Unsafe Fetch tree path')
-    if (mode === '120000' && (path !== 'CLAUDE.md' || match[2] !== '47dc3e3d863cfb5727b87d785d09abf9743c0a72')) throw new Error('Unsupported Fetch symlink')
+    if (mode === '120000' && !isTrustedFetchSymlink(path, match[2])) throw new Error('Unsupported Fetch symlink')
     entries.set(path, Object.freeze({mode, type, oid: match[2], path}))
   }
   for (const entry of entries.values()) {
