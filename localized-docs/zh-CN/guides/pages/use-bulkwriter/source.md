@@ -219,7 +219,7 @@ private static byte[] genBinaryVector() {
 - 从 Zilliz Cloud 3.0.6 开始，如果 Struct 元素中的子字段允许为空（element-nullable），缺少该子字段的键或将值设为 `null` 都会导入为 `null`。因此，新增此类子字段之前写入的文件仍可导入。对于数组子字段，`null` 表示内层数组本身为 `null`。如果该子字段允许，内层数组中的元素也可以为 `null`。在不允许为空的位置使用 `null` 会导致导入失败。
 - 从 Zilliz Cloud 3.0.6 开始，如果 Collection 包含元素可为空的子字段或标量数组子字段，则不支持 Binlog 导入（例如备份恢复）和快照源导入。
 
-PyMilvus 的 [BulkWriter](#create-a-bulkwriter) 支持上述各格式的 StructArray 数据，包括元素可为空的子字段和可为空的 StructArray 字段。调用 `add_row()` 时，请按相同的结构传入每行数据。
+使用 PyMilvus 的 [BulkWriter](#create-a-bulkwriter) 时，请选择支持 StructArray 的输出格式，并调用 `writer.append_row(row)` 逐行写入数据。用 Python 字典 `row` 表示一行数据，用字典列表表示 StructArray 字段中的各个 Struct 元素。对于元素可为空的子字段和可为空的 StructArray 字段，请遵循上述空值规则。
 
 Schema 相关限制请参见 [StructArray 限制](./struct-array-limits#import-and-storage-limits)。
 
