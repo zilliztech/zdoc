@@ -9,7 +9,7 @@ import { GitLinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
 import { isFetchProducerContext, isMeasuredBatchContext, isMeasuredPageGrant, type MeasuredBatchContext, type PageGrant, type FetchProducerContext, type ProducerAuthentication } from './trusted-fetch-producer'
 import { gitRead, sha } from './git'
-import { batchSelectionArtifact, exactlyOne, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
+import { batchSelectionArtifact, exactlyOne, guidesScanWindow, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
 export { latestGuidesRun } from './guides-run-metadata'
 import { boundArtifact, object, type ReadonlyGitHub, type retainedMetadata } from './github'
 import { assertScopedForwardCompare, isBatchDevProtectedPath } from './batch-github'
@@ -286,7 +286,7 @@ export async function readReviewedObservation(api: ReadonlyGitHub, facts: Metada
   const { run, jobs, artifact } = facts
   if (run.event === 'workflow_dispatch' && !common?.selectionArtifact) return unknown('BATCH_MANUAL_FETCH_UNPROVEN')
   const job = successfulJob(jobs, 'produce_guides_sources / fetch', run)
-  const scan = stepWindow(job, 'Fetch shared guides sources')
+  const scan = guidesScanWindow(job, snapshot)
   if (!scan || !during(snapshot.generated_at, scan) || !stepWindow(job, 'Generate selected shared Guides sources') ||
     !during(artifact.created_at, stepWindow(job, 'Run actions/upload-artifact@v6'))) return unknown('BASE_SCAN_ATTEMPT_UNPROVEN')
 
@@ -649,7 +649,7 @@ export async function acquireReviewedCommon(api: ReadonlyGitHub, facts: Metadata
   const publication = await acquirePublication(api, snapshot)
   if ('reason' in publication) throw Error(publication.reason)
   const selectionArtifact = snapshot.run.event === 'workflow_dispatch' ? await acquireManualSelection(api, snapshot, publication, source?.manifest) : undefined
-  const scan = stepWindow(successfulJob(snapshot.jobs, 'produce_guides_sources / fetch', snapshot.run), 'Fetch shared guides sources')
+  const scan = guidesScanWindow(successfulJob(snapshot.jobs, 'produce_guides_sources / fetch', snapshot.run), source?.snapshot)
   if (!scan || !await latestGuidesRun(api, snapshot.run, scan.start)) throw Error('LATEST_OBSERVATION_UNPROVEN')
   if (!await verifyDevTipFresh(api, dev)) throw Error('DEV_TIP_CHANGED')
   let sourceFacts

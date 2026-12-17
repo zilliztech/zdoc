@@ -572,6 +572,37 @@ class PreparationTest(unittest.TestCase):
                 with self.assertRaises(p.Hold):
                     f.verify()
 
+    def test_fetch_binds_only_the_successful_final_scan(self):
+        git = "Synthesize Git TOC Guides fetch inputs"
+        legacy = "Fetch shared guides sources"
+        pre = {"name": git + " (pre-upstream)", "conclusion": "success",
+               "started_at": (START - timedelta(minutes=1)).isoformat()}
+        for active, skipped in ((git, legacy), (legacy, git)):
+            with self.subTest(active=active):
+                f = Fetch()
+                final = dict(f.job["steps"][0], name=active)
+                f.job["steps"] = [pre, dict(final, name=skipped, conclusion="skipped"), final]
+                f.record["scanStart"] = START.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+                f.verify()
+                f.record["scanStart"] = pre["started_at"]
+                with self.assertRaisesRegex(p.Hold, "SCAN_TIME_DRIFT"):
+                    f.verify()
+
+    def test_fetch_rejects_ambiguous_or_unproven_final_scans(self):
+        legacy = Fetch().job["steps"][0]
+        git = dict(legacy, name="Synthesize Git TOC Guides fetch inputs")
+        skipped = dict(legacy, conclusion="skipped")
+        for steps in (
+                [], [dict(git, name=git["name"] + " (pre-upstream)"), skipped],
+                [dict(git, name=git["name"] + " extra")], [dict(git, conclusion="failure")],
+                [dict(git, conclusion="skipped"), skipped], [git, legacy], [git, git], [legacy, legacy],
+                [git, skipped, skipped], [legacy, skipped], [git, dict(legacy, conclusion="failure")],
+                [dict(git, started_at=None)]):
+            with self.subTest(steps=steps), self.assertRaisesRegex(p.Hold, "SCAN_TIME_DRIFT"):
+                f = Fetch()
+                f.job["steps"] = steps
+                f.verify()
+
     def test_new_observation_and_old_run_rerun_each_supersede(self):
         for idx, status, updated, should_hold in (
                 (1, "completed", START, True), (0, "in_progress", START - timedelta(hours=4), True),

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import * as z from 'zod'
 import { resolveManualPublication } from '../../../manuals/registry'
 import { validateCloudSnapshotRecord } from '../../../cloud-docs/core/handoff/source-state'
-import { sharedReceiptPath, validateActiveState, validateSharedReceipt, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
+import { validateActiveState, validateSharedReceipt, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
 import { parseLock } from '../../core/lock'
 import { canonicalBytes, parseStrictJson, compareUtf8 } from '../../core/updates/canonical'
 import { discoverBatches, type BatchDiscoveryInput, type BatchPageObservation, type BatchInterval, type BatchPathChange,
@@ -117,7 +117,7 @@ export async function readBatchPublicationInventory(store: BatchGitStore, input:
         p.published = false
         continue
       }
-      const receiptBlob = await store.optionalFile(dev, sharedReceiptPath('guides', p.pageId)).catch(() => null)
+      const receiptBlob = await store.optionalGuidesReceipt(dev, p.pageId)
       if (!receiptBlob) {
         p.active = false
         p.published = false
