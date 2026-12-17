@@ -337,3 +337,57 @@ test('--execute without a token is rejected before any read', async () => {
     fs.rmSync(dir, {recursive: true, force: true})
   }
 })
+test('only matching, unexpired evidence from the master refresh can suppress dispatch', async t => {
+  const {receiptKey} = require('./noop')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'upstream-receipt-'))
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}))
+  const key = receiptKey('test', 'alpha', source().head, null, 'HEAD')
+  const run = {id: 42, run_attempt: 1, path: '.github/workflows/test-upstream-refresh.yml',
+    head_branch: 'master', event: 'workflow_dispatch', conclusion: 'success', head_repository: {full_name: 'o/r'}}
+  for (const [override, expired, expected] of [
+    [{}, false, 0], [{}, true, 1], [{conclusion: 'failure'}, false, 1],
+    [{head_branch: 'dev'}, false, 1], [{path: 'other'}, false, 1], [{run_attempt: 2}, false, 1],
+  ]) {
+    const routes = [...routesFor(),
+      ['/actions/artifacts?name=' + key, jsonResponse({artifacts: [{name: key, expired, workflow_run: {id: 42}}]})],
+      ['/actions/runs/42', jsonResponse({...run, ...override})]]
+    const {plan, dispatchedCount} = await runWith(dir, {argvExtra: ['--execute'], routes,
+      env: {GH_TOKEN: 't', GITHUB_REF: 'refs/heads/master', GITHUB_ACTIONS: 'true'}})
+    assert.equal(dispatchedCount, expected)
+    if (!expected) assert.equal(plan.sources[0].reason, 'verified-noop')
+  }
+  assert.notEqual(key, receiptKey('test', 'alpha', 'c'.repeat(40), null, 'HEAD'))
+  assert.notEqual(key, receiptKey('test', 'beta', source().head, null, 'HEAD'))
+})
+
+test('release metadata alone can be quiet, command, gap and schema changes require review', () => {
+  const {releaseQuiet} = require('./noop')
+  const plan = {status: 'applied', gap: {summary: {newVisibleCommands: 0, removedCommands: 0, shapeChanges: 0, driftedCommands: 0}}}
+  const before = {source: {commit: 'a', release: '1'}, cli: {commands: ['list']}}
+  const after = {...before, source: {commit: 'b', release: '2'}}
+  assert.equal(releaseQuiet('cli', before, after, plan), true)
+  assert.equal(releaseQuiet('cli', before, {...after, cli: {commands: []}}, plan), false)
+  plan.gap.summary.shapeChanges++
+  assert.equal(releaseQuiet('cli', before, after, plan), false)
+  assert.equal(releaseQuiet('terraform', {provider: 1}, {provider: 1}, plan), true)
+  assert.equal(releaseQuiet('terraform', {provider: 1}, {provider: 2}, plan), false)
+  assert.equal(releaseQuiet('terraform', {}, {}, {...plan, tagsTruncated: true}), false)
+})
+
+test('release lock suppression preserves repository and tracked path policy', () => {
+  const {releaseMetadataOnly} = require('./noop')
+  for (const id of ['cli', 'terraform']) {
+    const lock = require('../../' + id + '/meta/upstream/' + id + '-upstream-lock.json')
+    const candidate = structuredClone(lock)
+    const next = id === 'cli' ? candidate.sources[0] : candidate.source
+    const from = {version: next.release.version, commit: next.pin.commit}
+    next.pin.commit = 'a'.repeat(40)
+    next.release.version = '9.0.0'
+    next.release.tag = 'v9.0.0'
+    if (id === 'terraform') next.trackedRef = next.release.tag
+    const plan = {from, to: {...next.release, commit: next.pin.commit}}
+    assert.equal(releaseMetadataOnly(id, next.id, structuredClone(lock), candidate, plan), true)
+    next.repository = 'changed/repository'
+    assert.equal(releaseMetadataOnly(id, next.id, structuredClone(lock), candidate, plan), false)
+  }
+})

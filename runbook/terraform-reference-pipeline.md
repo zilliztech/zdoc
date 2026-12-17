@@ -16,7 +16,11 @@ the shared closed vocabulary documented in
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `terraform-upstream-drift-watchdog.yml` | daily `31 5 * * *` UTC (disjoint from REST `17 4` and CLI `43 4`) + manual | Compares the newest **stable** `zilliztech/terraform-provider-zillizcloud` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-extracts the pinned schema to prove the committed skeleton is reproducible. |
-| `terraform-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Re-resolves the target release through the checksum-anchored offline extraction, rewrites the lock + skeleton together, and opens **one Draft PR** against `master`. |
+| `terraform-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Re-resolves the target release through the checksum-anchored offline extraction, rewrites the lock + skeleton together, and opens a Draft PR against `master` when review is needed. |
+
+When the full provider skeleton is unchanged and release discovery was complete,
+the refresh retains its evidence and skips the PR. The reviewed pin stays
+in place. See [verified no-op refreshes](rest-reference-pipeline.md#verified-no-op-refreshes).
 
 "Automatic" ends at the Draft PR: nothing merges and no fragment changes
 without a reviewed PR. Drift is data, not a job failure (design 14 §3.3) — a
@@ -48,7 +52,7 @@ the same `.md` files to the step summary:
   exists before trusting a plan built on a truncated scan.
 - `dispatch-plan.json` / `.md` — shared plan v2 and reason vocabulary
   (`drift-with-no-open-refresh-pr`, `no-drift`, `open-refresh-pr`,
-  `recent-refresh-failure`, `already-refreshed-at-target`,
+  `recent-refresh-failure`, `verified-noop`, `already-refreshed-at-target`,
   `unverified-no-token`, `dispatch-failed`).
 - `skeleton-verify.md` — the reproducibility gate's evidence: the pinned
   release is downloaded (~30 MB), both checksum anchors are verified

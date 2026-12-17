@@ -647,6 +647,22 @@ jobs:
             ${{ runner.temp }}/${{ env.APPLIED }}
           if-no-files-found: error
           retention-days: 14
+      - name: Check for a verified no-op
+        id: noop
+        env:
+          SOURCE: ${{ inputs.source }}
+          UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
+        run: node packages/docs-tooling/src/reference/common/upstream/noop.js rest
+
+      - name: Retain the verification receipt
+        if: ${{ steps.noop.outputs.receipt != '' && inputs.base_ref == 'master' && github.ref == 'refs/heads/master' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.noop.outputs.receipt }}
+          path: packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json
+          if-no-files-found: error
+          retention-days: 14
+
       # Gate 10: create the branch and PR with the built-in GITHUB_TOKEN so the
       # PR author is github-actions[bot]. That token is repo-scoped only; the
       # private upstream reads above keep using REST_UPSTREAM_GITHUB_TOKEN.
@@ -655,6 +671,7 @@ jobs:
       # explicitly once the PR exists. The agent holds no git credentials at
       # any point.
       - name: Open the refresh pull request
+        if: ${{ steps.noop.outputs.receipt == '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}

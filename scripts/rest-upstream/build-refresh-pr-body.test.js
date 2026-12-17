@@ -713,3 +713,38 @@ test('renders the freshness delta and the settled-outside sections', () => {
     assert.ok(external.some(line => line.includes('`GET /v2/y`') || line.includes('get /v2/y')), 'external operation row missing')
     assert.ok(external.some(line => line.includes('2 new') && line.includes('3 standing')))
 })
+
+test('both REST sources require complete standing evidence and no decisions to skip review', () => {
+  const {restQuiet} = require('../../packages/docs-tooling/src/reference/common/upstream/noop')
+  for (const source of ['milvus-data-plane', 'zilliz-cloud-control-plane']) {
+    const summary = {}
+    buildRefreshPrBody(minimalInputs({source, summary}))
+    const inputs = {
+      report: {source, upstreamPin: 'new', summary: {rejectedLines: 0}},
+      describeReport: {degraded: []}, translateReport: {degraded: []},
+      applied: {changedFiles: [], appliedLog: [], titleLog: [], ledgerDrafts: []},
+      diffDocument: {source, upstreamPin: 'new', entries: [{freshness: 'standing'}],
+        delta: {previousPin: 'old', new: 0, standing: 1}},
+    }
+    const quiet = () => restQuiet(inputs, summary, 'old', source, 'new')
+    assert.equal(quiet(), true)
+    summary.openCategoryCount++
+    assert.equal(quiet(), false)
+    const descriptions = {}
+    buildRefreshPrBody(minimalInputs({source, summary: descriptions, assembleReports: {
+      descriptionDrift: [{id: 'a', opKey: 'get /items', before: 'a', after: 'b', freshness: 'standing'}],
+    }}))
+    assert.equal(restQuiet(inputs, descriptions, 'old', source, 'new', true), true)
+    assert.equal(restQuiet(inputs, descriptions, 'old', source, 'new', false), false)
+    assert.equal(restQuiet(inputs, summary, 'old', source, 'new', true), false)
+    summary.openCategoryCount--
+    inputs.diffDocument.delta.new++
+    assert.equal(quiet(), false)
+    inputs.diffDocument.delta.new--
+    inputs.translateReport.degraded.push({})
+    assert.equal(quiet(), false)
+    inputs.translateReport.degraded = []
+    delete inputs.diffDocument.delta
+    assert.equal(quiet(), false)
+  }
+})
