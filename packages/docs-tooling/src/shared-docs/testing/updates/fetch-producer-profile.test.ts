@@ -43,7 +43,12 @@ it('rejects the exact tree-byte and entry-count boundaries without omitting memb
   expect(() => parseFetchTree(listing(lock(), Array.from({length: 20_000}, (_, i) => `100644 blob ${'a'.repeat(40)}\tfile${i}\0`).join('')))).toThrow(/entry limit/)
 })
 
-it('validates deep shared prefixes within the existing tree bounds without rebuilding every ancestor', () => {
+// The fixture builds 1800 nested prefixes x 7800 leaves and profiles the tree
+// twice. It runs in ~1.8 s alone but 7-9 s under the grouped harness's parallel
+// load, which trips vitest's default 5000 ms budget. The bounds are byte/size
+// assertions, not timing assertions, so the budget is raised explicitly rather
+// than shrinking the fixture (the terraform/CLI heavy-phase precedent).
+it('validates deep shared prefixes within the existing tree bounds without rebuilding every ancestor', {timeout: 120_000}, () => {
   const depth = 1800, leaves = 7800, blob = oid(Buffer.alloc(0)), directory = 'c'.repeat(40)
   const prefixes = Array.from({length: depth}, (_, i) => 'd/'.repeat(i + 1).slice(0, -1))
   const nested = prefixes.at(-1)!
