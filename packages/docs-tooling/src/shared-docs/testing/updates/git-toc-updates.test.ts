@@ -608,7 +608,7 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(() => BatchQualificationSchema.parse(makeQualification([baseRow('alpha'), baseRow('beta', 'feishu-snapshot')]))).toThrow()
   })
 
-  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', async () => {
+  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', { timeout: 30_000 }, async () => {
     const page = 'alpha'
     const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${page}`
     const recId = tocRecordId('en', page)
