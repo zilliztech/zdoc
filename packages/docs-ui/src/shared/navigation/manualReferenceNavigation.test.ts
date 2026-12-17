@@ -12,13 +12,16 @@ describe('getManualReferenceNavigation', () => {
     expect(navigation.toolsHref).toBe('/docs/agents-and-prompts');
     // The terraform manual's landing page is gated to NEXT, so the CURRENT
     // default (fail closed) must not offer a dead entry.
+    // cloud-sdk joins NEXT-gated like terraform (whole-manual gate), so the
+    // CURRENT default list omits it; the navOrder shift lands CLI before C++
+    // on the shared navOrder-6 tie (registry order is the tiebreaker).
     expect(navigation.targets.map(target => [target.kind, target.label])).toEqual([
       ['python', 'Python SDK'],
       ['java', 'Java SDK'],
       ['nodejs', 'Node.js SDK'],
       ['go', 'Go SDK'],
-      ['cpp', 'C++ SDK'],
       ['cli', 'CLI'],
+      ['cpp', 'C++ SDK'],
       ['rust', 'Rust SDK'],
       ['restful', 'REST API'],
     ]);
@@ -75,8 +78,8 @@ describe('getManualReferenceNavigation', () => {
       ['java', 'Java SDK'],
       ['nodejs', 'Node.js SDK'],
       ['go', 'Go SDK'],
-      ['cpp', 'C++ SDK'],
       ['cli', 'Zilliz CLI'],
+      ['cpp', 'C++ SDK'],
       ['rust', 'Rust SDK'],
       ['restful', 'RESTful API'],
     ]);

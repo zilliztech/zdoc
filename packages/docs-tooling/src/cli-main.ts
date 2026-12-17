@@ -282,7 +282,7 @@ async function validateCommittedRevisionInventories(argv: string[], repositoryRo
     // this validation runs, so the unseeded-sidebar tolerance above cannot
     // cover it there.
     if (manual?.kind === 'reference' && manual.publications.en
-      && manual.sources[manual.publications.en.source]?.sourceType === 'terraform') {
+      && ['terraform', 'cloud-sdk'].includes(manual.sources[manual.publications.en.source]?.sourceType ?? '')) {
       continue;
     }
     const relativePath = `generated/en/manifests/lark-revisions/${group}.json`;

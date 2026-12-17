@@ -38,6 +38,7 @@ const restorePaths = [
   'generated/en/manifests/cli-derivation.json',
   'generated/en/manifests/rest-derivation.json',
   'generated/en/manifests/terraform-derivation.json',
+  'generated/en/manifests/cloud-sdk-derivation.json',
   'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
   'generated/zh-CN',

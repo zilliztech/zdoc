@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "jobs",
+  "file": "services/jobs.md",
+  "slug": "/cloud-sdk/services/jobs",
+  "title": "jobs",
+  "order": 10,
+  "plane": "global",
+  "clientClass": "GeneratedJobsClient",
+  "summary": "Generated global control-plane operations for jobs.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "jobs",
+      "clientClass": "GeneratedJobsClient",
+      "generated": true,
+      "plane": "global",
+      "methods": [
+        {
+          "name": "list_jobs",
+          "signatureClass": "GeneratedJobsClient",
+          "generated": true,
+          "summary": "List Jobs (GET /v2/jobs).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/jobs"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/32-spark-job-v2.json",
+            "method": "GET",
+            "path": "/v2/jobs"
+          },
+          "params": [
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "status",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "created_after",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "created_before",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe_job",
+          "signatureClass": "GeneratedJobsClient",
+          "generated": true,
+          "summary": "Describe Job (GET /v2/jobs/{JOB_ID}).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/jobs/{JOB_ID}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/26-cloud-job-v2.json",
+            "method": "GET",
+            "path": "/v2/jobs/{JOB_ID}"
+          },
+          "params": [
+            {
+              "name": "job_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

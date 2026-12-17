@@ -25,7 +25,7 @@ const NullableString = z.string().nullable();
 
 const SourceIdentityEntrySchema = z.object({
   key: z.string().min(1),
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'cloud-sdk', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']),
   root: NullableString,
   base: NullableString,
@@ -193,6 +193,7 @@ export function publicationOwnedTargets(site: SiteId, publication: PublicationId
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...terraformDerivationManifestTargets(site, publication).map(target => target.manifestPath),
+    ...cloudSdkDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...(publication.preservedPaths ?? []),
     ...(publication.retiredPaths ?? []).map(retiredPath => `content/${site}/${retiredPath}`),
   ].sort((left, right) => left.localeCompare(right, 'en')));
@@ -227,6 +228,17 @@ export function terraformDerivationManifestTargets(site: SiteId, publication: Pu
   return Object.freeze(locales.map(locale => Object.freeze({
     locale: locale as 'en' | 'zh-CN' | 'ja-JP',
     manifestPath: `generated/${locale}/manifests/terraform-derivation.json`,
+  })));
+}
+
+// The cloud-sdk reference is English-only at P0 (`localizedSites: []`), so the
+// locale set mirrors the Terraform shape and gains zh-CN at the P3 flip.
+export function cloudSdkDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
+  if (!publication.sidebarPath.endsWith('/cloud-sdk.sidebar.js')) return Object.freeze([]);
+  const locales = site === 'en' ? ['en'] : [site];
+  return Object.freeze(locales.map(locale => Object.freeze({
+    locale: locale as 'en' | 'zh-CN' | 'ja-JP',
+    manifestPath: `generated/${locale}/manifests/cloud-sdk-derivation.json`,
   })));
 }
 

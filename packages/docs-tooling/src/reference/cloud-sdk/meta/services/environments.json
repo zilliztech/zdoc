@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "environments",
+  "file": "services/environments.md",
+  "slug": "/cloud-sdk/services/environments",
+  "title": "environments",
+  "order": 17,
+  "plane": "region",
+  "clientClass": "EnvironmentsClient",
+  "summary": "Regional metadata client for compute specs and Ray runtime info.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "environments",
+      "clientClass": "EnvironmentsClient",
+      "generated": false,
+      "plane": "region",
+      "methods": [
+        {
+          "name": "get_ray_runtime_info",
+          "signatureClass": "GeneratedEnvironmentsClient",
+          "generated": true,
+          "summary": "Read the active Ray cluster Python and Ray runtime versions in this region (GET /v2/environments/ray-runtime).",
+          "http": {
+            "plane": "region",
+            "method": "GET",
+            "path": "/v2/environments/ray-runtime"
+          },
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list_compute_specs",
+          "signatureClass": "GeneratedEnvironmentsClient",
+          "generated": true,
+          "summary": "List active compute specs in a region (GET /v2/environments/specs).",
+          "http": {
+            "plane": "region",
+            "method": "GET",
+            "path": "/v2/environments/specs"
+          },
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "compute_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

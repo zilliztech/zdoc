@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "observability",
+  "file": "services/observability.md",
+  "slug": "/cloud-sdk/services/observability",
+  "title": "observability",
+  "order": 19,
+  "plane": "region",
+  "clientClass": "GeneratedObservabilityClient",
+  "summary": "Generated region control-plane operations for observability.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "observability",
+      "clientClass": "GeneratedObservabilityClient",
+      "generated": true,
+      "plane": "region",
+      "methods": [
+        {
+          "name": "export_observability_metrics",
+          "signatureClass": "GeneratedObservabilityClient",
+          "generated": true,
+          "summary": "Scrape low-cardinality production compute metrics in OpenMetrics 1.0 format (GET /v2/observability/metrics/export).",
+          "http": {
+            "plane": "region",
+            "method": "GET",
+            "path": "/v2/observability/metrics/export"
+          },
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_observability_usage",
+          "signatureClass": "GeneratedObservabilityClient",
+          "generated": true,
+          "summary": "Read aggregated CU usage and top Pipelines for a project and region (GET /v2/observability/usage).",
+          "http": {
+            "plane": "region",
+            "method": "GET",
+            "path": "/v2/observability/usage"
+          },
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "window_hours",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

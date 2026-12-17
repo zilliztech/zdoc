@@ -2,16 +2,20 @@ import {createRequire} from 'node:module';
 import {manualRegistry} from '../registry.ts';
 import type {ReferencePresentation, SiteId} from '../schema.ts';
 
-// The terraform axis is the only reference that carries per-page release-channel
-// gates (fragment `nextChannel`, resolved by terraformFragments.js). The
-// landing gate decides whether the manual's navigation entries are hidden on
-// CURRENT deployments (docs-ui releaseChannel.ts).
+// The terraform and cloud-sdk references carry per-page release-channel gates
+// (fragment `nextChannel`, resolved by their fragments modules). The landing
+// gate decides whether the manual's navigation entries are hidden on CURRENT
+// deployments (docs-ui releaseChannel.ts).
 const requireFromDerive = createRequire(import.meta.url);
 const {readTerraformLandingGate} = requireFromDerive('../../reference/terraform/terraformFragments.js') as {
   readTerraformLandingGate: (fragmentRoot?: string) => 'next' | null;
 };
+const {readCloudSdkLandingGate} = requireFromDerive('../../reference/cloud-sdk/cloudSdkFragments.js') as {
+  readCloudSdkLandingGate: (fragmentRoot?: string) => 'next' | null;
+};
 
 let cachedTerraformLandingChannel: 'next' | null | undefined;
+let cachedCloudSdkLandingChannel: 'next' | null | undefined;
 
 function terraformLandingChannel(): 'next' | null {
   if (cachedTerraformLandingChannel === undefined) {
@@ -20,10 +24,20 @@ function terraformLandingChannel(): 'next' | null {
   return cachedTerraformLandingChannel;
 }
 
+function cloudSdkLandingChannel(): 'next' | null {
+  if (cachedCloudSdkLandingChannel === undefined) {
+    cachedCloudSdkLandingChannel = readCloudSdkLandingGate();
+  }
+  return cachedCloudSdkLandingChannel;
+}
+
 /** Release channel of a manual's landing page, or null when the manual has no
- * gate. Only the terraform reference implements the fragment gate today. */
+ * gate. The terraform and cloud-sdk references implement the fragment gate
+ * (both greenfield lanes stage whole-manual on NEXT). */
 function landingChannelFor(referenceKind: string): 'next' | null {
-  return referenceKind === 'terraform' ? terraformLandingChannel() : null;
+  if (referenceKind === 'terraform') return terraformLandingChannel();
+  if (referenceKind === 'cloud-sdk') return cloudSdkLandingChannel();
+  return null;
 }
 
 type PresentationManual = Readonly<{

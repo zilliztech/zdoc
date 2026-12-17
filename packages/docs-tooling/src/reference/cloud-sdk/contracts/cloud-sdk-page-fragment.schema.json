@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-page-fragment.schema.json",
+  "title": "Cloud SDK Page Fragment",
+  "description": "One fragment is the source of truth for one published page: meta/landing.json for the manual landing page and meta/services/<mount>.json for each service client. Mechanical fields (params, HTTP triples, pagination, iter pairing, returns) are copied from the pinned skeleton by the bootstrap script and are gated by the parity suite against meta/upstream/cloud-sdk-upstream-skeleton.json; summary prose and rest anchors are the curated layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "mount", "file", "slug", "title", "order", "plane", "clientClass", "summary", "nextChannel"],
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "service" } } },
+      "then": { "required": ["sections"], "properties": { "sections": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "landing" } } },
+      "then": {
+        "properties": {
+          "mount": { "const": "index" },
+          "file": { "const": "index.md" },
+          "slug": { "const": "/cloud-sdk" },
+          "plane": { "enum": ["global"] },
+          "clientClass": { "const": "ZillizCloudClient" },
+          "sections": { "maxItems": 0 }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "enum": ["landing", "service"] },
+    "mount": {
+      "description": "Dotted client mount, `index` for the landing page.",
+      "type": "string",
+      "pattern": "^(?:index|[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*)$"
+    },
+    "file": { "type": "string", "pattern": "^(?:index\\.md|services/[a-z][a-z0-9_.]*\\.md)$" },
+    "slug": { "type": "string", "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_.]*)?$" },
+    "title": { "type": "string", "minLength": 1 },
+    "order": { "type": "integer", "minimum": 0 },
+    "plane": { "enum": ["global", "region", "data"] },
+    "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "summary": { "type": "string", "minLength": 1 },
+    "nextChannel": {
+      "description": "Release-channel gate for this page (terraform P0 precedent: greenfield references stage whole-manual on NEXT; promotion is a reviewed master PR that deletes the field).",
+      "enum": ["include"]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mount", "clientClass", "generated", "plane", "methods"],
+        "properties": {
+          "mount": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$" },
+          "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+          "generated": { "type": "boolean" },
+          "plane": { "enum": ["global", "region", "data"] },
+          "methods": { "type": "array", "items": { "$ref": "#/$defs/method" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "signatureClass", "generated", "summary", "http", "restAnchor", "params", "pagination", "iterVariant", "returns"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "signatureClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "generated": { "type": "boolean" },
+        "summary": {
+          "description": "First line of the upstream docstring (curated; bootstrap seeds it, reviewers may tighten it).",
+          "type": "string",
+          "minLength": 1
+        },
+        "http": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["plane", "method", "path"],
+              "properties": {
+                "plane": { "enum": ["global", "region"] },
+                "method": { "type": "string", "pattern": "^[A-Z]+$" },
+                "path": { "type": "string", "pattern": "^/" }
+              }
+            }
+          ]
+        },
+        "restAnchor": {
+          "description": "Cross-reference to the zdoc REST fragment carrying the same method+path (computed, design/15 §4): present if and only if the REST fragment universe contains the pair. `linkText` is rendered as a pointer to the RESTful reference.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fragment", "method", "path"],
+              "properties": {
+                "fragment": { "type": "string", "pattern": "^packages/docs-tooling/src/reference/rest/meta/openapi/[a-z0-9._-]+\\.json$" },
+                "method": { "type": "string", "pattern": "^[A-Z]+$" },
+                "path": { "type": "string", "pattern": "^/" }
+              }
+            }
+          ]
+        },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+        "pagination": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "page_param", "size_param"],
+              "properties": {
+                "mode": { "type": "string", "minLength": 1 },
+                "page_param": { "type": "string", "minLength": 1 },
+                "size_param": { "type": "string", "minLength": 1 },
+                "items_field": { "type": "string", "minLength": 1 },
+                "next_cursor_field": { "type": "string", "minLength": 1 },
+                "count_field": { "type": "string", "minLength": 1 }
+              }
+            }
+          ]
+        },
+        "iterVariant": {
+          "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^iter_[a-z0-9_]*$" }]
+        },
+        "returns": { "oneOf": [{ "type": "null" }, { "type": "string" }] }
+      }
+    },
+    "param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "variadic", "annotation", "default", "plumbing"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "variadic": { "type": "boolean" },
+        "annotation": { "oneOf": [{ "type": "null" }, { "type": "string" }] },
+        "default": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "additionalProperties": false, "required": ["literal"], "properties": { "literal": {} } },
+            { "type": "object", "additionalProperties": false, "required": ["repr"], "properties": { "repr": { "type": "string" } } }
+          ]
+        },
+        "required": { "type": "boolean" },
+        "plumbing": { "type": "boolean" }
+      }
+    }
+  }
+}

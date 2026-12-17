@@ -73,7 +73,7 @@ describe('site-owned publication groups', () => {
         'generated/en/sidebars/python.sidebar.js',
       ],
     });
-    expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
+    expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform', 'cloud-sdk']);
     expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'onpremise', 'rest', 'terraform']);
   });
 
