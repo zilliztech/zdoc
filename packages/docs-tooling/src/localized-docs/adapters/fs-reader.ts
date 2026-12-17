@@ -2,8 +2,10 @@ import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, 
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { findForbiddenImageFiles } from '../../cloud-docs/core/images.ts'
 import { resolveGuidesSharedConfigSafe } from '../../shared-docs/adapters/guides-config.ts'
+import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { parseLocalizedPageConfig, parseLocalizedVariables, resolvePageLifecycleState, validatePageId } from '../core/config.ts'
 import { parseBaselineJson } from '../core/baseline.ts'
+import { englishGuidesPublish, resolveLocalizedPublish } from '../core/publish.ts'
 import type {
   BaselineJson,
   LocalizedDocsError,
@@ -181,6 +183,41 @@ async function readRegularFileIfPresent(
   }
 }
 
+// Standalone groups and sparse checkouts may omit English source files.
+// When present, check the same inheritance contract as TOC before drafting or previewing.
+async function validateInheritedPublish(
+  treeRoot: string | null,
+  pageId: string,
+  config: PageConfig,
+): Promise<LocalizedDocsError | undefined> {
+  if (!treeRoot || config.publish || !config.en_source) return
+  const { shared_page, cloud_page } = config.en_source
+  const owner = shared_page ? 'shared-docs' : 'cloud-docs'
+  const file = `${owner}/guides/pages/${shared_page ?? cloud_page}/page.yaml`
+  const filename = join(treeRoot, file)
+  const context = { file, page: pageId }
+  let english
+  try {
+    if (await assertNoSymlinkedComponents(dirname(filename), 'English page directory') === 'absent') return
+    english = await readRegularFileIfPresent(filename, dirname(filename))
+  } catch (error) {
+    return localizedError('SYMLINK_FORBIDDEN', error instanceof Error ? error.message : String(error), context, 1)
+  }
+  if (!english.exists) return
+  const parsed = parseYaml(english.text, 'CONFIG_SYNTAX_INVALID', context)
+  if ('errors' in parsed) return parsed.errors[0]
+  try {
+    resolveLocalizedPublish(pageId, config, englishGuidesPublish(parsed.document.value))
+  } catch (error) {
+    const { code, message } = error as Error & { code?: string }
+    if (code !== 'LOCALIZED_PUBLISH_SOURCE_MISSING') throw error
+    return localizedError(code, message.replace(/^LOCALIZED_PUBLISH_SOURCE_MISSING: /, ''), {
+      file: `pages/${pageId}/page.yaml`,
+      page: pageId,
+    }, 1)
+  }
+}
+
 export async function readLocalizedGroup(options: {
   root: string
   page?: string
@@ -213,6 +250,7 @@ export async function readLocalizedGroup(options: {
     repositoryRoot: options.repositoryRoot,
     sharedConfigRoot: options.sharedConfigRoot,
   })
+  let treeRoot: string | null = null
   let sharedConfigRoot = realRoot
   let sharedConfigPath = 'Variables.json'
   let sharedConfigResolved = false
@@ -223,6 +261,7 @@ export async function readLocalizedGroup(options: {
       errors.push(localizedError(err.code, err.message, { ...(err.file ? { file: err.file } : {}) }, err.line ?? 1))
     }
   } else {
+    treeRoot = resolvedConfig.treeRoot ? await realpath(resolvedConfig.treeRoot) : null
     sharedConfigRoot = resolvedConfig.realConfigRoot
     sharedConfigPath = resolvedConfig.configPath
     sharedConfigResolved = true
@@ -421,6 +460,11 @@ export async function readLocalizedGroup(options: {
       })
       if ('errors' in parsedConfig) {
         errors.push(...parsedConfig.errors)
+        continue
+      }
+      const publishError = await validateInheritedPublish(treeRoot, pageId, parsedConfig.config)
+      if (publishError) {
+        errors.push(publishError)
         continue
       }
 

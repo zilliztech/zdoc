@@ -202,12 +202,8 @@ function listGitTree(repositoryRoot: string, commit: string, treePath: string, r
   assertPinnedCommitSha(commit)
   const resolvedRoot = resolve(repositoryRoot)
   const args = ['-C', resolvedRoot, 'ls-tree', ...(recursive ? ['-r'] : []), '-z', commit, '--', treePath]
-  let raw: Buffer
-  try {
-    raw = execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024 })
-  } catch {
-    return []
-  }
+  // ls-tree succeeds with no rows for an absent path. A read failure is not absence.
+  const raw = execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024 })
   const entries: GitTreeEntry[] = []
   for (const record of raw.toString('utf8').split('\0')) {
     if (!record) continue
@@ -222,18 +218,25 @@ function listGitTree(repositoryRoot: string, commit: string, treePath: string, r
 }
 
 export function readPinnedGitBlob(repositoryRoot: string, commit: string, repoRelativePath: string): Buffer {
+  const bytes = readOptionalPinnedGitBlob(repositoryRoot, commit, repoRelativePath)
+  if (!bytes) {
+    throw Object.assign(
+      new Error(`Pinned file not found at ${commit}: ${repoRelativePath}`),
+      { code: 'OWNERSHIP_CONFIG_MISSING', path: repoRelativePath },
+    )
+  }
+  return bytes
+}
+
+/** Absence is distinct from an unsafe entry or a Git read failure. */
+export function readOptionalPinnedGitBlob(repositoryRoot: string, commit: string, repoRelativePath: string): Buffer | null {
   assertPinnedCommitSha(commit)
   if (!safeHandoffPath(repoRelativePath)) {
     throw new Error(`Unsafe Git path: ${repoRelativePath}`)
   }
   const entries = listGitTree(repositoryRoot, commit, repoRelativePath, false)
   const match = entries.find(entry => entry.path === repoRelativePath)
-  if (!match) {
-    throw Object.assign(
-      new Error(`Pinned file not found at ${commit}: ${repoRelativePath}`),
-      { code: 'OWNERSHIP_CONFIG_MISSING', path: repoRelativePath },
-    )
-  }
+  if (!match) return null
   if (match.mode === '120000' || match.type !== 'blob') {
     throw Object.assign(
       new Error(`Pinned path must be a regular non-symlink file at ${commit}: ${repoRelativePath} (mode=${match.mode}, type=${match.type})`),

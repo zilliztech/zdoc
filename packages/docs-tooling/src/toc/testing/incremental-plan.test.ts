@@ -46,10 +46,24 @@ describe('planGuidesIncrementalPublish', () => {
     expect(plan.zh.rebuildAll).toBe(true)
   })
 
-  it('classifies shared-docs/guides/pages/<id>/** as page-scoped EN Guides needing upstream milvus-docs', () => {
+  it.each(['shared-docs', 'cloud-docs'])('checks inherited ZH paths incrementally when %s page.yaml changes', owner => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: [`${owner}/guides/pages/english-id/page.yaml`],
+    })
+    expect(plan.route).toBe('guides-only')
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.rebuildAll).toBe(false)
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(owner === 'shared-docs')
+    expect(plan.zh.affected).toBe(true)
+    expect(plan.zh.rebuildAll).toBe(false)
+    expect(plan.zh.tocChanged).toBe(false)
+    expect(plan.zh.localizedPages).toEqual([])
+    expect(plan.zh.reasons).toEqual(['inherited-english-publish'])
+  })
+
+  it('keeps shared Guides locks and variants scoped to EN pages needing upstream milvus-docs', () => {
     const plan = planGuidesIncrementalPublish({
       changedPaths: [
-        'shared-docs/guides/pages/delete-entities/page.yaml',
         'shared-docs/guides/pages/delete-entities/lock.yaml',
         'shared-docs/guides/pages/insert-entities/variants/cloud.md',
       ],

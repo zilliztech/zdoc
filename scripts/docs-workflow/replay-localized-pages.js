@@ -53,9 +53,7 @@ function makePageYaml(page) {
   return `schema_version: 1
 mode: incremental
 en_source:
-  manual: guides
   shared_page: ${page}
-sync_policy: independent
 `
 }
 
@@ -331,6 +329,8 @@ function assertStrictWriteBoundaryIsolation(fixture, commitSha, baseCommitSha) {
         file !== 'content/zh-CN/guides/tutorials/home.md' &&
         file !== 'content/zh-CN/guides/home.md' &&
         file !== 'content/zh-CN/guides/index.md') ||
+      file === 'content/zh-CN/byoc/tutorials/manage-data/delete-entities.md' ||
+      file === 'content/zh-CN/byoc/tutorials/manage-data/insert-entities.md' ||
       file.startsWith('generated/zh-CN/manifests/localized-pages/guides/')
     assert.ok(allowed, `Checkpoint commit violated zh-CN Guides write boundary: ${file}`)
   }
@@ -368,6 +368,11 @@ async function runAllReplayScenarios({ evidenceRoot = null } = {}) {
       ['delete-entities', 'success'],
       ['insert-entities', 'success'],
     ])
+    for (const outcome of r1.bundle.outcomes) {
+      const byoc = `content/zh-CN/byoc/tutorials/manage-data/${outcome.page}.md`
+      assert.ok(outcome.outputs.some(item => item.path === byoc))
+      assert.ok(fs.existsSync(path.join(fx.devRoot, byoc)))
+    }
     assertStrictWriteBoundaryIsolation(fx, r1.pubResult.resultSha, initialDevSha)
 
     const r1Warm = await runLocalizedRound(fx, { expectNoChange: true, runId: 's1-warm' })

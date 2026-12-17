@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto'
+import { parseLocalizedPageConfig } from '../../localized-docs/core/config.ts'
+import { englishGuidesPublish, resolveLocalizedPublish } from '../../localized-docs/core/publish.ts'
+import type { EnSourceConfig } from '../../localized-docs/core/types.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { compileToc } from '../core/compile.ts'
 import {
@@ -109,7 +112,8 @@ export interface ParsedPageYamlMeta {
   hasExplicitPublish: boolean
   title?: string
   unlisted: boolean
-  enSource?: { manual?: TocManual; shared_page?: string; cloud_page?: string }
+  enSource?: EnSourceConfig
+  inheritableGuides?: TocPagePublishEntry[]
 }
 
 export interface ParsedMarkdownFrontmatter {
@@ -168,7 +172,17 @@ export function extractMarkdownTitleAndMetaLite(markdown: string): ParsedMarkdow
   return result
 }
 
-export function parsePageYamlMeta(text: string): ParsedPageYamlMeta {
+export function parsePageYamlMeta(text: string, localizedPageId?: string): ParsedPageYamlMeta {
+  if (localizedPageId !== undefined) {
+    const result = parseLocalizedPageConfig(localizedPageId, text)
+    if ('errors' in result) {
+      const error = result.errors[0]
+      throw new Error(`${error.code} (${error.file}:${error.line}): ${error.message}`)
+    }
+    const { publish, en_source } = result.config
+    return { publish: publish ?? [], hasExplicitPublish: !!publish, unlisted: false, enSource: en_source }
+  }
+
   const empty: ParsedPageYamlMeta = { publish: [], hasExplicitPublish: false, unlisted: false }
   const parsed = parseYaml(text, 'TOC_YAML_SYNTAX_INVALID', {})
   if ('errors' in parsed) return empty
@@ -194,22 +208,30 @@ export function parsePageYamlMeta(text: string): ParsedPageYamlMeta {
     if (typeof meta.title === 'string' && meta.title.trim()) title = meta.title.trim()
     if (meta.unlisted === true) unlisted = true
   }
-  let enSource: ParsedPageYamlMeta['enSource']
-  if (record.en_source && typeof record.en_source === 'object' && !Array.isArray(record.en_source)) {
-    const src = record.en_source as Record<string, unknown>
-    enSource = {
-      ...(src.manual === 'guides' || src.manual === 'guides-byoc' ? { manual: src.manual } : {}),
-      ...(typeof src.shared_page === 'string' ? { shared_page: src.shared_page } : {}),
-      ...(typeof src.cloud_page === 'string' ? { cloud_page: src.cloud_page } : {}),
-    }
-  }
   return {
     publish,
     hasExplicitPublish,
+    // Validate the raw list before malformed entries can hide duplicate manuals.
+    inheritableGuides: englishGuidesPublish(record),
     ...(title !== undefined ? { title } : {}),
     unlisted,
-    ...(enSource !== undefined ? { enSource } : {}),
   }
+}
+
+// The staged and dev inventories can supply metadata but cannot override current paths.
+export function localizedPagePublish(
+  pageId: string,
+  info: ParsedPageYamlMeta,
+  shared: ReadonlyMap<string, { info: ParsedPageYamlMeta }>,
+  cloud: ReadonlyMap<string, { info: ParsedPageYamlMeta }>,
+): TocPagePublishEntry[] {
+  const source = info.enSource
+  const english = source?.shared_page ? shared.get(source.shared_page)
+    : source?.cloud_page ? cloud.get(source.cloud_page) : undefined
+  return resolveLocalizedPublish(pageId, {
+    publish: info.hasExplicitPublish ? info.publish : undefined,
+    en_source: source,
+  }, english?.info.inheritableGuides)
 }
 
 export function formatDiagnosticsError(prefix: string, diagnostics: readonly TocDiagnostic[]): Error {
@@ -460,30 +482,19 @@ export function buildTocGuidesControlPlaneFromBlobs(
       })
     }
   } else {
-    const parsedShared = new Map<string, ParsedPageYamlMeta>()
-    const parsedCloud = new Map<string, ParsedPageYamlMeta>()
-    for (const [pageId, entry] of sharedPageFiles) parsedShared.set(pageId, parsePageYamlMeta(entry.pageYaml))
-    for (const [pageId, entry] of cloudPageFiles) parsedCloud.set(pageId, parsePageYamlMeta(entry.pageYaml))
+    const parsedShared = new Map<string, { info: ParsedPageYamlMeta }>()
+    const parsedCloud = new Map<string, { info: ParsedPageYamlMeta }>()
+    for (const [pageId, entry] of sharedPageFiles) parsedShared.set(pageId, { info: parsePageYamlMeta(entry.pageYaml) })
+    for (const [pageId, entry] of cloudPageFiles) parsedCloud.set(pageId, { info: parsePageYamlMeta(entry.pageYaml) })
 
     for (const [pageId, entry] of localizedPageFiles) {
-      const info = parsePageYamlMeta(entry.pageYaml)
+      const info = parsePageYamlMeta(entry.pageYaml, pageId)
       const dev = devFallbackInventory.pages.get(pageId)
       const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMetaLite(entry.sourceMd) : {}
       const title = info.title ?? mdMeta.title ?? dev?.title
       const sourceAnchors = entry.sourceMd && extractAnchors ? extractAnchors(entry.sourceMd) : null
       const hasNext = entry.sourceMd && detectInlineChannelDirectives ? detectInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
-      let publish: TocPagePublishEntry[] = info.publish
-      if (!info.hasExplicitPublish) {
-        if (dev && dev.publish.length > 0) {
-          publish = [...dev.publish]
-        } else if (info.enSource?.shared_page && parsedShared.has(info.enSource.shared_page)) {
-          publish = parsedShared.get(info.enSource.shared_page)!.publish
-        } else if (info.enSource?.cloud_page && parsedCloud.has(info.enSource.cloud_page)) {
-          publish = parsedCloud.get(info.enSource.cloud_page)!.publish
-        } else {
-          publish = [{ manual: info.enSource?.manual ?? 'guides', path: `tutorials/${pageId}` }]
-        }
-      }
+      const publish = localizedPagePublish(pageId, info, parsedShared, parsedCloud)
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
       for (const pub of publish) {
         anchorsByManual.set(pub.manual, sourceAnchors ?? dev?.anchorsByManual?.get(pub.manual) ?? null)

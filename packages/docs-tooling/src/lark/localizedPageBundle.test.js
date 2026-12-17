@@ -536,7 +536,11 @@ test('zh-CN Guides full Fetch -> Generate -> Audit -> Offline Render -> Sidebars
       masterSha: fx.masterCommit,
       devBaselineSha: fx.devCommit,
     })
-    assert.equal(finalized.outputPaths.length, 4)
+    // Each of these four same-ID translations has a historical dual publication.
+    const expectedOutputs = [deleteSnap, mtSnap, sltSnap, scalarSnap].flatMap(record =>
+      ['guides', 'byoc'].map(root => `content/zh-CN/${root}/${record.localized_page.page_url}.md`),
+    )
+    assert.deepEqual(finalized.outputPaths, expectedOutputs.sort())
 
     const promoted = localizedWorkflow.promoteLocalizedSnapshot({
       workspace: fx.workspace,

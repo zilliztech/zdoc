@@ -260,6 +260,24 @@ test('selector maps localized zh-CN Guides onboarding inputs before the first pa
   }
 })
 
+test('localized publish rules select both Fetch handoff and Git TOC replay when changed alone', () => {
+  const root = 'packages/docs-tooling/src/localized-docs'
+  for (const file of ['core/config.ts', 'core/publish.ts', 'core/legacy-publish.ts', 'adapters/handoff/fetch-build.ts']) {
+    const selected = selectTests([`${root}/${file}`])
+    for (const command of [
+      'pnpm test:replay:localized-pages',
+      'pnpm test:replay:fetch',
+      'pnpm test:replay:git-toc',
+      'pnpm test:replay:pure-git-publish',
+    ]) {
+      assert.ok(selected.commands.includes(command), `${file}: ${command}`)
+    }
+    assert.ok(selected.commands.some(command => command.includes('guides-toc-control-plane.test.js')), file)
+    assert.ok(selected.commands.some(command => command.includes('guides-localized-sources.test.js')), file)
+  }
+  assert.deepEqual(selectTests([`${root}/core/draft.ts`]).areas.map(area => area.id), ['localized-docs-core'])
+})
+
 test('selector maps shared MDX normalization to its regression and aggregate replay', () => {
   const selected = selectTests(['packages/docs-tooling/src/mdx/validate.cjs'])
   assert.deepEqual(selected.areas.map(area => area.id), ['shared-mdx-normalization'])

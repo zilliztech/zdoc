@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { buildTocGuidesControlPlaneFromBlobs, localizedPagePublish, parsePageYamlMeta } from '../adapters/control-plane-blobs.ts'
 import {
   assertZeroUnmigratedPages,
   createTocIdFactory,
@@ -589,5 +590,64 @@ describe('toc control-plane', () => {
     await expect(
       loadTocGuidesControlPlane({ site: 'en', repositoryRoot: badWs }),
     ).rejects.toThrow(/must not use symlinks/)
+  })
+})
+
+describe('Chinese page configuration across TOC readers', () => {
+  it('matches the workspace, pinned Git and blob inventories even when dev has stale paths and manuals', async () => {
+    const root = makeTempDir('toc-localized-')
+    const devRoot = makeTempDir('toc-localized-dev-')
+    const index = 'sections:\n  - { group: 入门, file: start.yaml, key: category:tutorials/start }\n'
+    const section = 'pages:\n  - shared-intro\n  - cloud-guide\n  - local-note\n'
+    const english = (id: string) => `publish:\n  - { manual: guides-byoc, path: tutorials/byoc/${id} }\n  - { manual: guides, path: tutorials/start/${id} }\n`
+    const localizedPageFiles = new Map([
+      ['shared-intro', { pageYaml: 'schema_version: 1\nmode: incremental\nen_source:\n  shared_page: shared-intro\n', sourceMd: '# 共享介绍\n' }],
+      ['cloud-guide', { pageYaml: 'schema_version: 1\nmode: incremental\nen_source:\n  cloud_page: cloud-guide\n', sourceMd: '# 云服务\n' }],
+      ['local-note', { pageYaml: 'schema_version: 1\nmode: zh_only\n', sourceMd: '# 中文原创\n' }],
+    ])
+    writeFileTree(root, {
+      'toc/zh-CN/guides/index.yaml': index,
+      'toc/zh-CN/guides/start.yaml': section,
+      'shared-docs/guides/pages/shared-intro/page.yaml': english('shared-intro'),
+      'cloud-docs/guides/pages/cloud-guide/page.yaml': english('cloud-guide'),
+    })
+    for (const [id, entry] of localizedPageFiles) {
+      const dir = `localized-docs/zh-CN/guides/pages/${id}`
+      writeFileTree(root, { [`${dir}/page.yaml`]: entry.pageYaml, [`${dir}/source.md`]: entry.sourceMd })
+    }
+    writeFileTree(devRoot, {
+      'content/zh-CN/guides/tutorials/previous/cloud-guide.md': '---\nslug: /cloud-guide\n---\n# 旧页面\n',
+      'content/zh-CN/guides/tutorials/previous/local-note.md': '---\nslug: /local-note\n---\n# 旧页面\n',
+      'content/zh-CN/byoc/tutorials/byoc/cloud-guide.md': '---\nslug: /cloud-guide\n---\n# 旧页面\n',
+    })
+    const site = 'zh-CN'
+    const masterCommit = initGitCommit(root)
+    const workspace = await loadTocGuidesControlPlane({ site, repositoryRoot: root, devRoot })
+    const pinned = await loadTocGuidesControlPlaneFromGit({ site, masterRepository: root, masterCommit })
+    const blobs = buildTocGuidesControlPlaneFromBlobs({
+      site,
+      tocYamlBlobs: new Map([['index.yaml', Buffer.from(index)], ['start.yaml', Buffer.from(section)]]),
+      sharedPageFiles: new Map([['shared-intro', { pageYaml: english('shared-intro') }]]),
+      cloudPageFiles: new Map([['cloud-guide', { pageYaml: english('cloud-guide') }]]),
+      localizedPageFiles,
+    })
+    for (const { view } of [workspace, pinned, blobs]) {
+      expect(view.pages.flatMap(page => page.outputPaths).sort()).toEqual([
+        'content/zh-CN/guides/tutorials/local-note.md',
+        'content/zh-CN/guides/tutorials/start/cloud-guide.md',
+        'content/zh-CN/guides/tutorials/start/shared-intro.md',
+      ])
+    }
+  })
+
+  it('rejects ambiguous inheritance even if the second English guides path is malformed', () => {
+    const page = parsePageYamlMeta('schema_version: 1\nmode: incremental\nen_source:\n  shared_page: example\n', 'example')
+    const info = parsePageYamlMeta('publish:\n  - { manual: guides, path: tutorials/example }\n  - { manual: guides, path: null }\n')
+    expect(() => localizedPagePublish('example', page, new Map([['example', { info }]]), new Map()))
+      .toThrow(/LOCALIZED_PUBLISH_SOURCE_MISSING/)
+  })
+
+  it.each(['[]', 'null', '[{ manual: guides, path: ../unsafe }]'])('rejects invalid publish: %s instead of treating it as omitted', value => {
+    expect(() => parsePageYamlMeta(`schema_version: 1\nmode: zh_only\npublish: ${value}\n`, 'example')).toThrow(/CONFIG_/)
   })
 })

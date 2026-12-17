@@ -96,8 +96,8 @@ export const DEFAULT_MASTER_AUTHORITATIVE_PATHS: readonly string[] = Object.free
   'content/en/reference/cli/cli/Overview.md',
 ])
 
-const SHARED_GUIDES_PAGE_RE = /^shared-docs\/guides\/pages\/([^/]+)\/.+$/u
-const CLOUD_GUIDES_PAGE_RE = /^cloud-docs\/guides\/pages\/([^/]+)\/.+$/u
+const SHARED_GUIDES_PAGE_RE = /^shared-docs\/guides\/pages\/([^/]+)\/(.+)$/u
+const CLOUD_GUIDES_PAGE_RE = /^cloud-docs\/guides\/pages\/([^/]+)\/(.+)$/u
 const LOCALIZED_GUIDES_PAGE_RE = /^localized-docs\/zh-CN\/guides\/pages\/([^/]+)\/.+$/u
 const TEST_ONLY_PATH_RE = /(?:\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)testing\/)/u
 
@@ -167,6 +167,7 @@ export function planGuidesIncrementalPublish(
   const enReasons = new Set<string>()
   let enRebuildAll = false
   let enTocChanged = false
+  let enPageConfigChanged = false
   let enNeedsUpstreamMilvusRepo = false
 
   const zhLocalizedPages = new Set<string>()
@@ -204,6 +205,7 @@ export function planGuidesIncrementalPublish(
     if (sharedPageMatch) {
       guidesPaths.push(filePath)
       enSharedPages.add(sharedPageMatch[1])
+      enPageConfigChanged ||= sharedPageMatch[2] === 'page.yaml'
       enNeedsUpstreamMilvusRepo = true
       enReasons.add(`shared-page:${sharedPageMatch[1]}`)
       continue
@@ -221,6 +223,7 @@ export function planGuidesIncrementalPublish(
     if (cloudPageMatch) {
       guidesPaths.push(filePath)
       enCloudPages.add(cloudPageMatch[1])
+      enPageConfigChanged ||= cloudPageMatch[2] === 'page.yaml'
       enReasons.add(`cloud-page:${cloudPageMatch[1]}`)
       continue
     }
@@ -360,8 +363,11 @@ export function planGuidesIncrementalPublish(
 
   const enAffected =
     enRebuildAll || enTocChanged || enSharedPages.size > 0 || enCloudPages.size > 0
+  // A translation may inherit an English path under a different page ID.
+  // Let the ZH receipt checks identify changed outputs and reuse the rest.
+  if (enPageConfigChanged) zhReasons.add('inherited-english-publish')
   const zhAffected =
-    zhRebuildAll || zhTocChanged || zhLocalizedPages.size > 0
+    zhRebuildAll || zhTocChanged || zhLocalizedPages.size > 0 || enPageConfigChanged
 
   const hasGuides = enAffected || zhAffected
   const hasTooling = toolingPaths.length > 0

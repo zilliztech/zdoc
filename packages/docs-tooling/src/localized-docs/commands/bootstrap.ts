@@ -32,6 +32,7 @@ import {
 } from '../core/bootstrap.ts'
 import { parseLocalizedVariables, validatePageId } from '../core/config.ts'
 import type { DraftLlmProvider, LocaleContractSupport } from '../core/draft.ts'
+import { localizedPublishManuals } from '../core/publish.ts'
 import type { ManualId, PublishTarget, SyncPolicy, Variables } from '../core/types.ts'
 import { formatDiagnostic } from '../core/types.ts'
 
@@ -645,9 +646,7 @@ export async function runBootstrap(
           hasFragmentsDir,
         })
 
-        const manualsToPrecheck: ManualId[] = output.pageConfig.publish?.length
-          ? output.pageConfig.publish.map(target => target.manual)
-          : [manual]
+        const manualsToPrecheck = localizedPublishManuals(output.pageId, output.pageConfig)
 
         for (const targetManual of manualsToPrecheck) {
           const assembled = await assembleLocalizedPage({

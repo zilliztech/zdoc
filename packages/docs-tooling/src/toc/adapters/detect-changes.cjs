@@ -9,6 +9,13 @@ const { execFileSync } = require('node:child_process')
 
 const TOC_WATCHED_PATHS = [
   'toc/',
+  // Page targets and inherited paths affect navigation without editing toc/.
+  ':(glob)localized-docs/zh-CN/guides/pages/*/page.yaml',
+  ':(glob)shared-docs/guides/pages/*/page.yaml',
+  ':(glob)cloud-docs/guides/pages/*/page.yaml',
+  'packages/docs-tooling/src/localized-docs/core/config.ts',
+  'packages/docs-tooling/src/localized-docs/core/legacy-publish.ts',
+  'packages/docs-tooling/src/localized-docs/core/publish.ts',
   'packages/docs-tooling/src/toc/',
   'config/translation/ja-JP-sidebar-labels.json',
 ]

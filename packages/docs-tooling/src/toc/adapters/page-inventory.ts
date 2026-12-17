@@ -13,6 +13,7 @@ import type {
   TocSite,
 } from '../core/types.ts'
 import { hasInlineChannelDirectives } from '../core/validate.ts'
+import { localizedPagePublish, parsePageYamlMeta, type ParsedPageYamlMeta } from './control-plane-blobs.ts'
 import { loadDevSnapshotRecords, type DevSnapshotRecord } from './dev-sidebar-reader.ts'
 
 export interface LoadTocPageInventoryOptions {
@@ -72,64 +73,6 @@ export function extractMarkdownTitleAndMeta(markdown: string): ParsedFrontmatter
   return result
 }
 
-interface RawPageYamlInfo {
-  publish: TocPagePublishEntry[]
-  hasExplicitPublish: boolean
-  title?: string
-  unlisted: boolean
-  enSource?: { manual?: TocManual; shared_page?: string; cloud_page?: string }
-}
-
-function parseRawPageYaml(text: string): RawPageYamlInfo {
-  const empty: RawPageYamlInfo = { publish: [], hasExplicitPublish: false, unlisted: false }
-  const parsed = parseYaml(text, 'TOC_YAML_SYNTAX_INVALID', {})
-  if ('errors' in parsed) return empty
-  const value = parsed.document.value
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return empty
-  const record = value as Record<string, unknown>
-
-  const publish: TocPagePublishEntry[] = []
-  let hasExplicitPublish = false
-  if (Array.isArray(record.publish)) {
-    for (const item of record.publish) {
-      if (!item || typeof item !== 'object' || Array.isArray(item)) continue
-      const entry = item as Record<string, unknown>
-      if ((entry.manual === 'guides' || entry.manual === 'guides-byoc') && typeof entry.path === 'string') {
-        publish.push({ manual: entry.manual, path: entry.path })
-        hasExplicitPublish = true
-      }
-    }
-  }
-
-  let title: string | undefined
-  let unlisted = record.unlisted === true
-  if (record.metadata && typeof record.metadata === 'object' && !Array.isArray(record.metadata)) {
-    const meta = record.metadata as Record<string, unknown>
-    if (typeof meta.title === 'string' && meta.title.trim()) {
-      title = meta.title.trim()
-    }
-    if (meta.unlisted === true) unlisted = true
-  }
-
-  let enSource: RawPageYamlInfo['enSource']
-  if (record.en_source && typeof record.en_source === 'object' && !Array.isArray(record.en_source)) {
-    const src = record.en_source as Record<string, unknown>
-    enSource = {
-      ...(src.manual === 'guides' || src.manual === 'guides-byoc' ? { manual: src.manual } : {}),
-      ...(typeof src.shared_page === 'string' ? { shared_page: src.shared_page } : {}),
-      ...(typeof src.cloud_page === 'string' ? { cloud_page: src.cloud_page } : {}),
-    }
-  }
-
-  return {
-    publish,
-    hasExplicitPublish,
-    ...(title !== undefined ? { title } : {}),
-    unlisted,
-    ...(enSource !== undefined ? { enSource } : {}),
-  }
-}
-
 async function readRegularFileIfExists(filePath: string): Promise<string | undefined> {
   if (!existsSync(filePath)) return undefined
   const stat = await lstat(filePath)
@@ -140,8 +83,8 @@ async function readRegularFileIfExists(filePath: string): Promise<string | undef
 async function scanGitPagesDir(
   pagesDir: string,
   owner: Exclude<TocPageOwner, 'dev-fallback'>,
-): Promise<Map<string, { info: RawPageYamlInfo; sourceMd?: string }>> {
-  const result = new Map<string, { info: RawPageYamlInfo; sourceMd?: string }>()
+): Promise<Map<string, { info: ParsedPageYamlMeta; sourceMd?: string }>> {
+  const result = new Map<string, { info: ParsedPageYamlMeta; sourceMd?: string }>()
   if (!existsSync(pagesDir)) return result
   const dirStat = await lstat(pagesDir)
   if (dirStat.isSymbolicLink() || !dirStat.isDirectory()) return result
@@ -154,7 +97,7 @@ async function scanGitPagesDir(
     if (pageStat.isSymbolicLink() || !pageStat.isDirectory()) continue
     const pageYamlText = await readRegularFileIfExists(join(pageDir, 'page.yaml'))
     if (pageYamlText === undefined) continue
-    const info = parseRawPageYaml(pageYamlText)
+    const info = parsePageYamlMeta(pageYamlText, owner === 'localized-docs' ? entry.name : undefined)
     const sourceMd = await readRegularFileIfExists(join(pageDir, 'source.md'))
     result.set(entry.name, { info, ...(sourceMd !== undefined ? { sourceMd } : {}) })
   }
@@ -375,10 +318,10 @@ export async function loadTocPageInventory(
       const needsEnFallback = [...localizedMap.values()].some(entry => !entry.info.hasExplicitPublish)
       const enShared = needsEnFallback
         ? await scanGitPagesDir(join(repo, 'shared-docs/guides/pages'), 'shared-docs')
-        : new Map<string, { info: RawPageYamlInfo; sourceMd?: string }>()
+        : new Map<string, { info: ParsedPageYamlMeta; sourceMd?: string }>()
       const enCloud = needsEnFallback
         ? await scanGitPagesDir(join(repo, 'cloud-docs/guides/pages'), 'cloud-docs')
-        : new Map<string, { info: RawPageYamlInfo; sourceMd?: string }>()
+        : new Map<string, { info: ParsedPageYamlMeta; sourceMd?: string }>()
 
       for (const [pageId, entry] of localizedMap) {
         const dev = devPages.get(pageId)
@@ -388,20 +331,7 @@ export async function loadTocPageInventory(
         const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
         const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (staged?.hasNextChannel ?? dev?.hasNextChannel ?? false)
 
-        let publish: TocPagePublishEntry[] = entry.info.publish
-        if (!entry.info.hasExplicitPublish) {
-          if (staged && staged.publish.size > 0) {
-            publish = [...staged.publish.entries()].map(([manual, path]) => ({ manual, path }))
-          } else if (dev && dev.publish.size > 0) {
-            publish = [...dev.publish.entries()].map(([manual, path]) => ({ manual, path }))
-          } else if (entry.info.enSource?.shared_page && enShared.has(entry.info.enSource.shared_page)) {
-            publish = enShared.get(entry.info.enSource.shared_page)!.info.publish
-          } else if (entry.info.enSource?.cloud_page && enCloud.has(entry.info.enSource.cloud_page)) {
-            publish = enCloud.get(entry.info.enSource.cloud_page)!.info.publish
-          } else {
-            publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: `tutorials/${pageId}` }]
-          }
-        }
+        const publish = localizedPagePublish(pageId, entry.info, enShared, enCloud)
 
         const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
         for (const pub of publish) {
