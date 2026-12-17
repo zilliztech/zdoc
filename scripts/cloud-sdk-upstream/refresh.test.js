@@ -106,8 +106,15 @@ test('the refresh workflow keeps the lane-specific wiring the shared contract do
     assert.equal(byName('Upload refresh evidence').if, "${{ always() && hashFiles('tmp/cloud-sdk-upstream-refresh/**') != '' }}")
 
     // The gate job only lists pull requests, so it holds read permissions
-    // only, and nothing in the refresh job ever reads the dispatch PAT.
+    // only, and nothing in the refresh job ever reads the dispatch PAT. The
+    // single-flight check validates the source with a whole-string `case`
+    // glob (not `grep -E`, which matches per line and would let a multi-line
+    // value slip a forged line past).
     assert.deepEqual(workflow.jobs.gate.permissions, {contents: 'read', 'pull-requests': 'read'})
+    const gateRun = workflow.jobs.gate.steps.find(step => step.name === 'Gate the single-flight refresh').run
+    assert.match(gateRun, /case "\$SOURCE" in/)
+    assert.match(gateRun, /\*\[!A-Za-z0-9\._-\]\*/)
+    assert.doesNotMatch(gateRun, /grep -Eq .*SOURCE/)
     assert.doesNotMatch(JSON.stringify(workflow.jobs.refresh), /REST_UPSTREAM_REFRESH_PAT/)
 })
 

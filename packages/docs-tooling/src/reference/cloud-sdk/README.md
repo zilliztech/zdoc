@@ -70,8 +70,9 @@ gates), with the pinned SDK source as the capability truth.
   (page titles, sidebar order, page/method summaries, per-page `nextChannel`;
   the landing's title and summary too) onto surviving nodes and number new
   pages after the last surviving page (the fragment inventory's order column
-  is rewritten with them, and the staged tree is checked against the
-  publication contract before anything is installed), run parity and a
+  is rewritten with them, and the staged tree is checked by the fragment
+  loader, the inventory contract, parity and the generator before anything is
+  installed), run parity and a
   page/sidebar/derivation-manifest generation smoke gate — and only then
   install
   fragments, inventory, skeleton and (last) the lock together. The diff (and

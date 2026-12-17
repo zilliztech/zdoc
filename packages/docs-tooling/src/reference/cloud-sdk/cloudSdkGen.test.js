@@ -9,6 +9,11 @@ const test = require('node:test')
 const {generateReference, mdxSafeText, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
 
 const META_DIR = path.join(__dirname, 'meta')
+// Derived from the committed skeleton, not pinned: the refresh workflow runs
+// this suite against an installed tree, so a release that adds or removes a
+// page would fail a stale literal (see cloudSdkParity.test.mjs).
+const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
+const PAGE_COUNT = SKELETON.services.filter(service => service.root).length + 1
 const TOOLING_SHA = '0'.repeat(40)
 const GENERATED_AT = '2026-12-16T00:00:00.000Z'
 
@@ -20,7 +25,7 @@ function generateInto() {
 
 test('generates the landing plus every service page for en', () => {
   const {root, result} = generateInto()
-  assert.equal(result.files.length, 26)
+  assert.equal(result.files.length, PAGE_COUNT)
   const contentRoot = path.join(root, 'content/en/reference/cloud-sdk')
   assert.ok(fs.existsSync(path.join(contentRoot, 'index.md')))
   assert.ok(fs.existsSync(path.join(contentRoot, 'services/clusters.md')))
