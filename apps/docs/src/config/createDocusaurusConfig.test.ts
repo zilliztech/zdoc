@@ -890,7 +890,7 @@ describe('createDocusaurusConfig', () => {
     const zhPolicy = resolveMarkdownPolicy({remarkPlugins: [], rehypePlugins: []}, 'zh-CN');
     for (const [, options] of docsPlugins(config)) {
       expect(options.beforeDefaultRemarkPlugins).toEqual(zhPolicy.beforeDefaultRemarkPlugins);
-      expect(options.remarkPlugins).toEqual([]);
+      expect(options.remarkPlugins).toEqual(zhPolicy.remarkPlugins);
       expect(options.rehypePlugins).toEqual([]);
     }
     expect(config.stylesheets).toEqual([]);

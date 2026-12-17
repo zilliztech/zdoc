@@ -21,6 +21,28 @@ describe('filterTOCItemsWithoutTargets', () => {
     expect(filtered).toEqual([{id: 'present-section', value: 'Present section'}, {id: 'trailing-section', value: 'Trailing section'}]);
   });
 
+  it('filters the same flat TOC before hydration and on the runtime channel', () => {
+    const items = [
+      {id: 'overview'},
+      {id: 'next-only', releaseChannel: 'next'},
+      {id: 'current-only', releaseChannel: 'current'},
+      {id: 'follow-ups'},
+    ] as const;
+    expect(filterTOCItemsWithoutTargets(items, () => true, 'current')).toEqual([items[0], items[2], items[3]]);
+    expect(filterTOCItemsWithoutTargets(items, () => true, 'next')).toEqual([items[0], items[1], items[3]]);
+    expect(filterTOCItemsWithoutTargets(items, id => id !== 'follow-ups', 'next')).toEqual([items[0], items[1]]);
+  });
+
+  it('shows one label for an anchor shared by mutually exclusive headings', () => {
+    const items = [
+      {id: 'overview', value: '新版概览', releaseChannel: 'next'},
+      {id: 'overview', value: 'Overview', releaseChannel: 'current'},
+    ] as const;
+    const hasTarget = (id: string) => id === 'overview';
+    expect(filterTOCItemsWithoutTargets(items, hasTarget)).toEqual([items[1]]);
+    expect(filterTOCItemsWithoutTargets(items, hasTarget, 'next')).toEqual([items[0]]);
+  });
+
   it('keeps every item when all anchors exist', () => {
     const items: readonly Item[] = [
       {id: 'a', value: 'A', children: [{id: 'a-1', value: 'A.1'}]},
