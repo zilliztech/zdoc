@@ -7,11 +7,12 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
 
+const { listContentGroups } = require('./content-groups');
 const { buildFetchPublicationSelection } = require('./fetch-publication-selection');
 const { validatePublicationResults } = require('./publication-contracts');
 const { verifySourcePublicationBarrier, verifySourcePublicationResults } = require('./source-publication-barrier');
 
-const groups = ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform'];
+const groups = listContentGroups('en');
 const successful = Object.fromEntries(groups.map(group => [group, 'success']));
 const published = Object.fromEntries(groups.map(group => [group, 'published']));
 
@@ -43,6 +44,14 @@ function publication(status = 'published') {
 
 test('accepts every successfully published source group for a full run', () => {
   assert.equal(verifySourcePublicationBarrier({ selectedGroup: 'all', results: successful, statuses: published }), true);
+});
+
+test('a full run requires Cloud SDK publication even though it has no translation units', () => {
+  const results = { ...successful };
+  delete results['cloud-sdk'];
+  assert.throws(() => verifySourcePublicationBarrier({
+    selectedGroup: 'all', results, statuses: published,
+  }), /cloud-sdk=missing/);
 });
 
 test('accepts only the selected source group for a focused run', () => {

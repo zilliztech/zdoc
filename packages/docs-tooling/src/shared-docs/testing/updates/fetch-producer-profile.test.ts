@@ -38,6 +38,24 @@ it('retains empty directories, executable modes, paths, and the exact existing C
   expect(() => parseFetchTree(listing(lock(), alias.replace('47dc', '57dc')))).toThrow()
 })
 
+it('accepts only the exact Guides writer alias and an ordinary checked-in skill target in both profiles', () => {
+  const target = '.agents/skills/zdoc-guides-writer'
+  const link = '.claude/skills/zdoc-guides-writer'
+  const parents = ['.claude', '.claude/skills', '.agents', '.agents/skills']
+    .map(path => `040000 tree ${'c'.repeat(40)}\t${path}\0`).join('')
+  const alias = `120000 blob ${oid(Buffer.from('../../' + target))}\t${link}\0`
+  const directory = `040000 tree ${'d'.repeat(40)}\t${target}\0`
+  const skill = `100644 blob ${'b'.repeat(40)}\t${target}/SKILL.md\0`
+  for (const parse of [parseFetchTree, parseFetchTreeV2]) {
+    const read = (extra: string) => parse(listing(lock(), parents + extra))
+    expect(read(alias + directory + skill).some(entry => entry.path === link)).toBe(true)
+    expect(() => read(alias + directory)).toThrow(/alias/)
+    expect(() => read(alias + directory + skill.replace('100644', '100755'))).toThrow(/alias/)
+    expect(() => read(alias.replace(link, link + '-other') + directory + skill)).toThrow(/symlink/)
+    expect(() => read(alias.replace(/blob [0-9a-f]+/, 'blob ' + 'e'.repeat(40)) + directory + skill)).toThrow(/symlink/)
+  }
+})
+
 it('rejects the exact tree-byte and entry-count boundaries without omitting members', () => {
   expect(() => parseFetchTree(Buffer.alloc(32 * 1024 * 1024 + 1))).toThrow()
   expect(() => parseFetchTree(listing(lock(), Array.from({length: 20_000}, (_, i) => `100644 blob ${'a'.repeat(40)}\tfile${i}\0`).join('')))).toThrow(/entry limit/)

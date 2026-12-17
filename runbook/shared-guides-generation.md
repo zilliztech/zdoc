@@ -299,6 +299,88 @@ first attempt and rechecks the live inputs before using that candidate.
 A changed input requires a new read-only run. To check repeat delivery, use
 the same accepted run ID and check the writer's result and the open PR list.
 
+## Review an upstream batch
+
+Check the **Shared Guides upstream update** summary and the retained
+`shared-guides-batch-decision-<run>-1` artifact. A successful job with
+`held` has no candidate. Investigate the reason codes before repeating it.
+`no-group` means no group qualified. `unchanged` means the checked pages
+have no changes. For `prepared`, inspect the writer job separately.
+
+In Git TOC mode the tool reads the navigation snapshot in each page receipt.
+Only validated Guides receipt paths get the separate 256 MiB Git read allowance.
+`GIT_RECEIPT_BYTE_LIMIT` stops the batch. Check receipt sizes and duplication.
+`GIT_BYTE_LIMIT` still protects ordinary Git input. A missing Git object or
+failed read cannot establish that a page is inactive.
+
+## Publish English UAT evidence
+
+The release team owns the external deployment job. Use a dedicated GitHub App
+installed on `zilliztech/zdoc` with deployment write permission. Set the
+repository Actions variable `GUIDES_UAT_BOT_ID` to the **numeric bot user ID**
+reported as `creator.id` on its deployments and statuses. Configure the same
+value in the trusted release job. Use a dedicated installation token in
+`GUIDES_UAT_DEPLOYMENT_TOKEN` there only. Keep the signing key and token out
+of Actions and builds of candidate content. Run the publisher from a trusted,
+reviewed revision of the tooling. The shared GitHub Actions bot is rejected.
+
+1. Serialize English UAT deployments, including rollbacks. Before changing
+   the running version, mark the previous deployment inactive through the
+   release integration. Stop if this fails. This prevents using a stale
+   success during a rollout or an outage in the reporting step.
+2. Verify the deployed image and its revision and build labels. Bind
+   `ZDOC_SHA` to the full deployed `dev` commit, `DEPLOYED_IMAGE_DIGEST` to
+   the observed immutable digest and `BUILD_NUMBER` to the Jenkins build.
+   Produce one successful English UAT rebuild record in the
+   [release format](../deploy/contracts/release.schema.json). The build
+   identity must be `vdc-jenkins/english-uat/<BUILD_NUMBER>`. Keep credentials
+   and private links out of the record. The deployment data is public.
+3. Check the record locally in the trusted release job. Only after successful
+   English UAT rollout and verification, publish the record from the same job.
+
+   ```bash
+   node scripts/docs-workflow/shared-guides-promote/publish-uat.mjs --check < release.json
+   node scripts/docs-workflow/shared-guides-promote/publish-uat.mjs --publish < release.json
+   ```
+
+   The check is offline. Publication creates a GitHub deployment for that
+   exact SHA in `shared-guides-uat-en` with automatic merging disabled, then
+   posts a success status for its ID. Record both returned IDs. If either
+   response is lost, inspect the deployment and its statuses before retrying.
+   A rollback needs fresh evidence for the version actually restored.
+4. Run a page-only dry run and compare its summary with the production
+   release log and both English UAT views. Check image labels and operator
+   approval independently. Once reviewed, a new dispatch with dry run disabled
+   can open a single PR against `master`. The deployment is resolved again
+   for each dispatch. If it changed since review, repeat the review.
+
+Automatic preview and prepare use the public GitHub API without credentials.
+Missing configuration, rate limits, untrusted authors, pending or inactive
+deployments, and evidence drift stop promotion. The reader checks only the
+latest deployment and its latest status. The deployed commit must belong to
+pinned `dev` history. The tool checks the published receipts and both Cloud and
+BYOC views for changes. External images are fetched only from the fixed
+content-addressed English image store and must match the receipt digest.
+Local `--uat-record` replay remains offline and cannot authorize PR creation.
+
+For a partial `all-eligible` run, review each `PROMOTE_PAGE_BLOCKED` notice.
+A selection with blocked pages and no eligible change pauses. An explicit
+blocked page stops the selection. Already promoted pages require no action.
+The PR writer rechecks the deployment, status and `dev` before its first write.
+
+### Operator overrides
+
+- `jenkins_build` requires an HTTPS route from the runner, repository variables
+  `VDC_JENKINS_PREVIEW_ORIGIN` and `VDC_JENKINS_PREVIEW_JOB`, and read-only
+  secrets `VDC_JENKINS_PREVIEW_USER` and `VDC_JENKINS_PREVIEW_API_TOKEN`.
+  The build must expose the successful `uat-en` stage and archived `output.json`.
+- `uat_build` requires the trusted evidence mount described in
+  [release verification](../README.md#release-verification-uat--production).
+  The hosted workflow does not provision this mount. The CLI accepts
+  `--uat-build vdc-jenkins/english-uat/<BUILD>` on a provisioned host.
+
+Only one override may be supplied. Neither is needed for automatic lookup.
+
 ## Manual target Check validation and finalization
 
 The single-page target Check path uses two independently dispatched runs on

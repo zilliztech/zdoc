@@ -111,15 +111,16 @@ export async function collectBatchPublishedDependencies(options: {zdocRepository
     }
   }
   const incompleteImageSources = [...selected].filter(id => captured.get(id)!.length !== registry.get(id)!.publish.length)
-  // Receipt bodies are much larger than the published MDX. Their optional budget and
-  // settlement are independent of the exact D document observations.
-  const receiptStore = await BatchGitStore.open(options.zdocRepository, batchBudget()).catch(() => undefined)
+  // Git TOC already authenticated these blobs against D during inventory. Reuse
+  // that proof instead of reading the entire receipt set under a second budget.
+  const receiptStore = controlPlaneSource === 'git-toc' ? store
+    : await BatchGitStore.open(options.zdocRepository, batchBudget()).catch(() => undefined)
   async function publishedReceipt(page: Page, outputs: readonly ReadOutput[]): Promise<ReceiptEvidence> {
     if (controlPlaneSource === 'git-toc') {
       if (!outputs.length || outputs.length !== page.publish.length) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_OUTPUT_COVERAGE_UNAVAILABLE'}
       if (!outputs.some(output => output.references.images.length)) return {state: 'not-read', reason: 'NO_PUBLISHED_IMAGE_REFERENCES'}
-      const blob = await receiptStore?.file(pins.dev, sharedReceiptPath('guides', page.pageId)).catch(() => undefined)
-      if (!blob || blob.bytes.length > receiptLimit) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_BLOB_UNAVAILABLE'}
+      const blob = await store.optionalGuidesReceipt(pins.dev, page.pageId)
+      if (!blob) return {state: 'unavailable', reason: 'PUBLISHED_RECEIPT_BLOB_UNAVAILABLE'}
       try {
         const receipt = validateSharedReceipt(JSON.parse(utf8.decode(blob.bytes)), {group: 'guides', page: page.pageId})
         if (receipt.outputs.length !== outputs.length) throw Error('PUBLISHED_RECEIPT_MANUAL_MISMATCH')

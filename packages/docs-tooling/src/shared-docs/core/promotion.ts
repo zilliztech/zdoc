@@ -149,11 +149,12 @@ type UatGuidesPreview = UatGuidesSinglePagePreview | UatGuidesMultiPagePreview
 type UatEvidenceFailure = { status: 'unavailable' | 'changed'; reason: string }
 
 export type UatEvidenceDeployment =
-  | { status: 'record-validated'; record: ReplayUatRelease; recordSha256: string }
+  | { status: 'record-validated'; record: ReplayUatRelease; recordSha256: string
+      github?: { deploymentId: number; statusId: number; botId: number } }
   | UatEvidenceFailure
 
 export type UatEvidencePreview = UatGuidesPreview & {
-  observation: 'uat-evidence'
+  observation: 'uat-evidence' | 'github-deployment'
   deployment: UatEvidenceDeployment
 }
 
@@ -218,7 +219,7 @@ interface UatGuidesPromotionResultBase {
 }
 
 export interface UatEvidencePromotionResult extends UatGuidesPromotionResultBase {
-  observation: 'uat-evidence'
+  observation: 'uat-evidence' | 'github-deployment'
   deployment: UatEvidenceDeployment
 }
 

@@ -4,7 +4,7 @@ import type { Readable, Writable } from 'node:stream'
 import { parseStrictJson } from '../../core/updates/canonical'
 import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
-import { latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
+import { latestGuidesRun, guidesScanWindow, successfulJob } from './guides-run-metadata'
 
 const maximumRequests = 100 // repo, run, jobs/artifacts, two histories, non-Guides run checks, dev
 const requestBytes = 33
@@ -102,7 +102,7 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
     async zip() { throw new Error('Guides metadata channel does not serve archives') },
   }
   const {run, jobs} = await retainedMetadata(api, runId)
-  const scan = stepWindow(successfulJob(jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
+  const scan = guidesScanWindow(successfulJob(jobs, 'produce_guides_sources / fetch', run))
   if (scan && await latestGuidesRun(api, run, scan.start)) {
     const tip = await api.get('repos/zilliztech/zdoc/branches/dev') as Record<string, any> | null
     const tipSha = tip && typeof tip === 'object' && !Array.isArray(tip) && tip.name === 'dev' &&

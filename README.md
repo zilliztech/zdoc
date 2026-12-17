@@ -507,6 +507,18 @@ earlier attempts. If a write loses its response, inspect the run’s journal,
 matching branches and PRs before taking further action. Reconcile remaining
 staging or target branches after a Draft is closed or merged.
 
+### Promote Shared Guides after English UAT
+
+Open [Shared Guides promote](.github/workflows/shared-docs-promote-guides.yml)
+on protected `master`. Once the release team has enabled
+[English UAT deployment records](runbook/shared-guides-generation.md#publish-english-uat-evidence),
+leave both build fields empty. Enter page IDs separated by commas or keep
+`all-eligible`. Run with `dry_run=true` first. Verify the deployed SHA, image
+digest, page changes and blocked pages in the summary. A second dispatch
+with `dry_run=false` reads the current deployment again and can open one PR.
+Review the actual PR against the preview before merging. Fetch, deployment
+and production approval remain separate steps.
+
 ### Manual updates for json-field-overview
 
 To use the single-page pilot, dispatch the workflow on `master` with

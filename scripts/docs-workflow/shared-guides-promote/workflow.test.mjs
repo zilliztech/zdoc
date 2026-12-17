@@ -7,6 +7,8 @@ import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { deflateRawSync } from 'node:zlib'
 import yaml from 'js-yaml'
+import { publishUat } from './publish-uat.mjs'
+import { readCurrentUat } from './deployment.mjs'
 import {
   buildIsolatedCliEnv,
   classifyWorkflowSelection,
@@ -112,6 +114,113 @@ test('workflow YAML enforces workflow_dispatch-only, dry_run default true, privi
   }
 })
 
+function deploymentFixture() {
+  const creator = { type: 'Bot', id: 1234 }
+  const environment = 'shared-guides-uat-en'
+  const payload = {
+    site: 'en', environment: 'uat', mode: 'rebuild', sourceRepository: 'zdoc', sourceSha: 'd'.repeat(40),
+    finalDeployedDigest: 'sha256:' + 'f'.repeat(64), jenkinsBuildIdentity: 'vdc-jenkins/english-uat/42', status: 'succeeded',
+  }
+  const deployment = {
+    creator, id: 10, task: 'deploy', environment, original_environment: environment,
+    production_environment: false, sha: payload.sourceSha, payload,
+  }
+  const status = {
+    creator, id: 20, environment, state: 'success',
+    deployment_url: 'https://api.github.com/repos/zilliztech/zdoc/deployments/10',
+  }
+  return { deployment, status, evidence: { record: payload, github: { deploymentId: 10, statusId: 20, botId: creator.id } } }
+}
+
+test('release publisher checks rollout inputs offline and only posts a success for the exact created deployment', async () => {
+  const { deployment, status } = deploymentFixture()
+  const record = deployment.payload
+  const env = { ZDOC_SHA: deployment.sha, DEPLOYED_IMAGE_DIGEST: record.finalDeployedDigest, BUILD_NUMBER: '42' }
+  const offline = await publishUat(record, env, false, () => assert.fail())
+  assert.equal(offline.deployment.auto_merge, false)
+  assert.equal(offline.deployment.ref, record.sourceSha)
+  assert.deepEqual(offline.deployment.payload, record)
+  const config = { ...env, GUIDES_UAT_BOT_ID: '1234', GUIDES_UAT_DEPLOYMENT_TOKEN: 'fixture' }
+  for (const key of Object.keys(env)) {
+    await assert.rejects(publishUat(record, { ...config, [key]: 'wrong' }, true, () => assert.fail()), /differs/)
+  }
+  await assert.rejects(publishUat({ ...record, status: 'failed' }, config, true, () => assert.fail()), /successful/)
+  const calls = []
+  const run = created => publishUat(record, config, true, async (url, options) => {
+    assert.equal(options.method, 'POST')
+    assert.equal(options.redirect, 'error')
+    assert.equal(options.headers.Authorization, 'Bearer fixture')
+    calls.push(url)
+    assert.deepEqual(JSON.parse(options.body), calls.length === 1 ? offline.deployment : offline.status)
+    return Response.json(calls.length === 1 ? created : status, { status: 201 })
+  })
+  await assert.rejects(run({ ...deployment, sha: 'c'.repeat(40) }), /differs/)
+  assert.equal(calls.length, 1)
+  calls.length = 0
+  assert.deepEqual(await run(deployment), { deploymentId: 10, statusId: 20 })
+  const api = 'https://api.github.com/repos/zilliztech/zdoc/deployments'
+  assert.deepEqual(calls, [api, api + '/10/statuses'])
+})
+
+test('automatic dispatch needs a dedicated release bot and isolates Jenkins and GitHub credentials', () => {
+  const jobs = yaml.load(readFileSync(new URL('../../../.github/workflows/shared-docs-promote-guides.yml', import.meta.url), 'utf8')).jobs
+  const validate = jobs.prepare_promotion.steps[0]
+  const command = env => execFileSync('bash', ['-c', validate.run], {
+    env: { JENKINS_BUILD: '', UAT_BUILD: '', DRY_RUN: 'true', PAGES: 'all-eligible', GUIDES_UAT_BOT_ID: '', ...env },
+    stdio: 'pipe',
+  })
+  assert.throws(() => command({}), /GUIDES_UAT_BOT_ID/)
+  assert.throws(() => command({ GUIDES_UAT_BOT_ID: '41898282' }), /GUIDES_UAT_BOT_ID/)
+  command({ GUIDES_UAT_BOT_ID: '1234' })
+  command({ JENKINS_BUILD: '42' })
+  command({ UAT_BUILD: 'vdc-jenkins/english-uat/42' })
+  const prepare = jobs.prepare_promotion.steps.find(step => step.id === 'prepare')
+  const writer = jobs.open_promotion_pr.steps.find(step => step.id === 'open_pr')
+  for (const step of [validate, prepare, writer]) assert.equal(step.env.GUIDES_UAT_BOT_ID, '${{ vars.GUIDES_UAT_BOT_ID }}')
+  assert.match(writer.env.PROMOTION_SOURCE, /github-deployment/)
+  assert.match(prepare.env.VDC_JENKINS_PREVIEW_API_TOKEN, /inputs.jenkins_build && secrets/)
+  const clean = buildIsolatedCliEnv({
+    GUIDES_UAT_BOT_ID: '1234', VDC_JENKINS_PREVIEW_USER: 'jenkins', GH_TOKEN: 'secret', VDC_JENKINS_EVIDENCE_ROOT: '/fake',
+  }, 'github', 'token')
+  assert.equal(clean.GUIDES_UAT_BOT_ID, '1234')
+  assert.ok(!Object.keys(clean).some(key => /TOKEN|JENKINS/.test(key)))
+})
+
+test('only the newest English deployment and its latest success by the configured bot qualify', async () => {
+  const { deployment, status, evidence } = deploymentFixture()
+  const read = (first, last = status) => readCurrentUat('1234', async (url, options) => {
+    assert.equal(options.redirect, 'error')
+    assert.equal(options.headers.Authorization, undefined)
+    const base = 'https://api.github.com/repos/zilliztech/zdoc/deployments'
+    if (url === base + '?environment=shared-guides-uat-en&per_page=1') return Response.json(first ? [first] : [])
+    assert.equal(url, base + '/10/statuses?per_page=1')
+    return Response.json(last ? [last] : [])
+  })
+  assert.deepEqual(await read(deployment), evidence)
+  for (const id of ['', '41898282', '1.1', '0012', undefined]) {
+    await assert.rejects(readCurrentUat(id, () => assert.fail()), /GUIDES_UAT_BOT_ID/)
+  }
+  await assert.rejects(read(null), /No English UAT/)
+  await assert.rejects(read(deployment, null), /No English UAT/)
+  const human = { type: 'User', id: 1234 }
+  for (const delta of [{ creator: human }, { creator: { type: 'Bot', id: 4321 } }, { environment: 'prod' }]) {
+    await assert.rejects(read({ ...deployment, ...delta }), /Untrusted/)
+    await assert.rejects(read(deployment, { ...status, ...delta }), /Untrusted/)
+  }
+  for (const delta of [{ sha: 'b'.repeat(40) }, { production_environment: true }, { original_environment: 'test' }, { task: 'other' }]) {
+    await assert.rejects(read({ ...deployment, ...delta }), /Expected a successful/)
+  }
+  for (const delta of [{ status: 'pending' }, { finalDeployedDigest: 'tag' }, { site: 'zh-CN' }, { extra: 'value' }]) {
+    await assert.rejects(read({ ...deployment, payload: { ...deployment.payload, ...delta } }))
+  }
+  for (const state of ['inactive', 'error', 'pending', 'failure', 'in_progress']) {
+    await assert.rejects(read(deployment, { ...status, state }), /no matching successful/)
+  }
+  await assert.rejects(read(deployment, { ...status, deployment_url: 'https://other.invalid' }), /no matching successful/)
+  await assert.rejects(readCurrentUat('1234', async () => new Response('', { status: 403 })), /HTTP 403/)
+  await assert.rejects(readCurrentUat('1234', async () => new Response('x'.repeat(524289))), /512 KiB/)
+})
+
 test('parsePromotionDispatchInputs validates build exclusivity, page IDs, and dry_run', () => {
   assert.deepEqual(parsePromotionDispatchInputs({ JENKINS_BUILD: '150', PAGES: 'first,second', DRY_RUN: 'false' }), {
     source: 'jenkins',
@@ -126,7 +235,9 @@ test('parsePromotionDispatchInputs validates build exclusivity, page IDs, and dr
     dryRun: true,
   })
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '1', UAT_BUILD: 'vdc-jenkins/english-uat/1' }), /not both/)
-  assert.throws(() => parsePromotionDispatchInputs({}), /exactly one/)
+  assert.deepEqual(parsePromotionDispatchInputs({}), {
+    source: 'github', build: 'current', pages: 'all-eligible', dryRun: true,
+  })
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '0' }), /positive integer/)
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: '../escape' }), /comma-separated list/)
   assert.throws(() => parsePromotionDispatchInputs({ JENKINS_BUILD: '12', PAGES: 'first,' }), /comma-separated list/)
@@ -172,6 +283,15 @@ test('classifyWorkflowSelection surfaces PROMOTE_PAGE_NOT_FOUND and PROMOTE_NOTH
   const blocked = classifyWorkflowSelection(preview, ['first', 'third'])
   assert.equal(blocked.blocked.length, 1)
   assert.match(blocked.blocked[0], /^third: Locked next changed/)
+
+  const automatic = classifyWorkflowSelection(preview, 'all-eligible')
+  assert.deepEqual(automatic.eligible, ['first'])
+  assert.deepEqual(automatic.blocked, [])
+  assert.equal(automatic.notices[0].code, 'PROMOTE_PAGE_BLOCKED')
+  assert.match(automatic.notices[0].message, /Locked next changed/)
+  const allBlocked = classifyWorkflowSelection({...preview, pages: preview.pages.slice(1)}, 'all-eligible')
+  assert.deepEqual(allBlocked.blocked, ['third: Locked next changed after UAT'])
+  assert.ok(!allBlocked.notices.some(n => n.code === 'PROMOTE_NOTHING_TO_DO'))
 
   const summary = formatPromotionSummary({
     status: 'noop',
@@ -313,6 +433,7 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
     GITHUB_RUN_ID: '999',
     GITHUB_RUN_ATTEMPT: '1',
     GITHUB_ACTOR: 'alice',
+    PROMOTION_SOURCE: 'jenkins-direct',
     HANDOFF_ARTIFACT_ID: '555',
     HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
     HANDOFF_SHA256: sha256(handoffBytes),
@@ -634,7 +755,10 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
     resultBuild = '150',
     deploymentStatus = 'build-validated',
   } = {}) {
-    const previewBytes = Buffer.from(JSON.stringify({ schema_version: 1, observation: resultObservation, status: 'preview', build: resultBuild, pages: [] }) + '\n')
+    const automatic = resultObservation === 'github-deployment'
+    const deployment = { status: deploymentStatus, ...(automatic ? deploymentFixture().evidence : {}) }
+    const baseline = { master: masterSha, dev: 'd'.repeat(40), upstream: 'c'.repeat(40) }
+    const previewBytes = Buffer.from(JSON.stringify({ schema_version: 1, observation: resultObservation, status: 'preview', build: resultBuild, pages: [], deployment, baseline }) + '\n')
     const resultBytes = Buffer.from(JSON.stringify({
       schema_version: 1,
       observation: resultObservation,
@@ -642,7 +766,7 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
       build: resultBuild,
       previewSha256: sha256(previewBytes),
       baseline: { master: masterSha, dev: 'd'.repeat(40), upstream: 'c'.repeat(40) },
-      deployment: { status: deploymentStatus },
+      deployment,
       selected: ['first'],
       pages: [{ page: 'first', lock: { from: { current: a, next: b }, to: { current: b, next: b } }, edits: [lockPath] }],
       reasons: [],
@@ -654,7 +778,7 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
       runId: 999,
       runAttempt: 1,
       actor: handoffActor,
-      source: 'jenkins',
+      source: automatic ? 'github' : 'jenkins',
       observation: handoffObservation,
       build: handoffBuild,
       requestedPages: ['first'],
@@ -690,6 +814,8 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
       GITHUB_RUN_ID: '999',
       GITHUB_RUN_ATTEMPT: '1',
       GITHUB_ACTOR: 'alice',
+      PROMOTION_SOURCE: resultObservation,
+      GUIDES_UAT_BOT_ID: '1234',
       HANDOFF_ARTIFACT_ID: '555',
       HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
       HANDOFF_SHA256: sha256(handoffBytes),
@@ -743,6 +869,46 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
     deploymentStatus: 'record-validated',
   })
   assert.equal((await authenticatePromotionHandoff(okUat.api, okUat.ctx)).result.observation, 'uat-evidence')
+
+  const { evidence } = deploymentFixture()
+  const { api, ctx } = makeScenario({
+    handoffObservation: 'github-deployment', resultObservation: 'github-deployment',
+    handoffBuild: evidence.record.jenkinsBuildIdentity, resultBuild: evidence.record.jenkinsBuildIdentity,
+    deploymentStatus: 'record-validated',
+  })
+  await assert.rejects(authenticatePromotionHandoff(okJenkins.api, { ...okJenkins.ctx, expectedObservation: 'github-deployment' }),
+    /observation or build mismatch/)
+  let devSha = 'd'.repeat(40)
+  const mutations = []
+  const writerApi = {
+    async request(path, options) {
+      if (options?.method === 'POST') {
+        mutations.push({ path, body: options.body })
+        return { data: { sha: 'e'.repeat(40), number: 42 } }
+      }
+      if (path === '/collaborators/alice/permission') return { data: { permission: 'write' } }
+      if (path === '/git/ref/heads/master') return { data: { object: { sha: masterSha } } }
+      if (path === '/git/ref/heads/dev') return { data: { object: { sha: devSha } } }
+      if (path.startsWith('/pulls?')) return { data: [] }
+      if (path.startsWith('/git/ref/heads/shared-docs-promote/')) return { status: 404, data: null }
+      if (path.startsWith('/git/commits/')) return { data: { tree: { sha: 'a'.repeat(40) } } }
+      return api.request(path, options)
+    },
+  }
+  const open = current => openSinglePromotionPr({
+    api: writerApi, ctx, workspace: repoDir, readUat: async bot => {
+      assert.equal(bot, '1234')
+      return current
+    },
+  })
+  await assert.rejects(open({ ...evidence, github: { ...evidence.github, statusId: 21 } }), /deployment changed/)
+  devSha = 'a'.repeat(40)
+  await assert.rejects(open(evidence), /dev baseline moved/)
+  assert.deepEqual(mutations, [])
+  devSha = 'd'.repeat(40)
+  assert.equal((await open(evidence)).status, 'created')
+  assert.deepEqual(mutations.map(m => m.path), ['/git/trees', '/git/commits', '/git/refs', '/pulls'])
+  assert.ok(mutations.at(-1).body.body.includes(evidence.record.finalDeployedDigest))
 
   // Rejects each missing binding
   const completedRun = makeScenario({ runStatus: 'completed' })

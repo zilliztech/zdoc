@@ -7,6 +7,16 @@ export type FetchTreeEntry = Readonly<{ mode: string; type: 'tree' | 'blob'; oid
 export const validFetchOid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && value !== '0'.repeat(40)
 export const gitBlobOid = (bytes: Uint8Array) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
 
+// Authenticate these repository aliases by their literal link bytes. Never
+// resolve a working-tree symlink or allow any other path to use the same blob.
+const writerSkill = '.agents/skills/zdoc-guides-writer'
+const aliases = new Map([
+  ['CLAUDE.md', { oid: gitBlobOid(Buffer.from('AGENTS.md')), target: 'AGENTS.md' }],
+  ['.claude/skills/zdoc-guides-writer', {
+    oid: gitBlobOid(Buffer.from('../../' + writerSkill)), target: writerSkill + '/SKILL.md',
+  }],
+])
+
 /** Raw Git bytes only. No pathname decoding, trimming or filesystem traversal. */
 function parseTree(bytes: Uint8Array, requirePilot: boolean, check = () => {}): readonly FetchTreeEntry[] {
   if (!bytes.length || bytes.length > fetchTreeLimit || bytes[bytes.length - 1] !== 0) throw new Error('Invalid Fetch tree framing')
@@ -20,7 +30,7 @@ function parseTree(bytes: Uint8Array, requirePilot: boolean, check = () => {}): 
     if (!match || !validFetchOid(match[2])) throw new Error('Invalid Fetch tree entry')
     const [mode, type] = match[1].split(' ') as [string, FetchTreeEntry['type']], path = match[3]
     if (/[\x00-\x1f\x7f\\]/u.test(path) || path.startsWith('/') || path.split('/').some(part => !part || part === '.' || part === '..' || part.toLowerCase() === '.git') || entries.has(path)) throw new Error('Unsafe Fetch tree path')
-    if (mode === '120000' && (path !== 'CLAUDE.md' || match[2] !== '47dc3e3d863cfb5727b87d785d09abf9743c0a72')) throw new Error('Unsupported Fetch symlink')
+    if (mode === '120000' && aliases.get(path)?.oid !== match[2]) throw new Error('Unsupported Fetch symlink')
     entries.set(path, Object.freeze({mode, type, oid: match[2], path}))
   }
   for (const entry of entries.values()) {
@@ -29,7 +39,10 @@ function parseTree(bytes: Uint8Array, requirePilot: boolean, check = () => {}): 
     // transitively without rebuilding every ancestor for every shared prefix.
     const slash = entry.path.lastIndexOf('/')
     if (slash !== -1 && entries.get(entry.path.slice(0, slash))?.type !== 'tree') throw new Error('Missing Fetch parent directory')
-    if (entry.mode === '120000' && entries.get('AGENTS.md')?.mode !== '100644') throw new Error('Missing Fetch alias target')
+    if (entry.mode === '120000') {
+      const alias = aliases.get(entry.path)
+      if (!alias || entries.get(alias.target)?.mode !== '100644') throw new Error('Missing Fetch alias target')
+    }
   }
   const lock = entries.get(pilotLockPath)
   if (requirePilot && (!lock || lock.mode !== '100644' || lock.type !== 'blob')) throw new Error('Missing ordinary pilot lock')

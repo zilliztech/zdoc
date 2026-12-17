@@ -416,6 +416,48 @@ it('[PROMOTE_NOTHING_TO_DO] emits non-error PROMOTE_NOTHING_TO_DO notices when s
   expect(wfAll.summaryMarkdown).toContain('PROMOTE_NOTHING_TO_DO')
 })
 
+it('resolves a page-only dispatch across both CLI processes and refuses a superseded deployment', async () => {
+  const f = await promotionFixture({ secondEligible: true })
+  const { preparePromotionWorkflow } = await import(pathToFileURL(join(toolingRoot, 'scripts/docs-workflow/shared-guides-promote/prepare.mjs')).href)
+  const run = (drift: boolean) => {
+    const wrapper = 'deployment-' + drift + '.cjs'
+    put(f.root, wrapper, `
+      const assert = require('node:assert/strict')
+      const environment = 'shared-guides-uat-en'
+      const creator = { id: 1234, type: 'Bot' }
+      const payload = ${JSON.stringify(f.release)}
+      const api = 'https://api.github.com/repos/zilliztech/zdoc/deployments'
+      const changed = ${drift} && process.argv.includes('prepare')
+      assert.ok(!process.env.VDC_JENKINS_EVIDENCE_ROOT)
+      assert.ok(process.argv.includes('--github-uat'))
+      globalThis.fetch = async (url) => {
+        if (url === api + '?environment=' + environment + '&per_page=1') {
+          return Response.json([{ id: 10, task: 'deploy', environment, original_environment: environment,
+            production_environment: false, sha: payload.sourceSha, payload, creator }])
+        }
+        assert.equal(url, api + '/10/statuses?per_page=1')
+        return Response.json([{ id: changed ? 12 : 11, deployment_url: api + '/10', state: 'success', environment, creator }])
+      }
+      require(${JSON.stringify(launcher)})
+    `)
+    return preparePromotionWorkflow({
+      workspace: f.master, workDir: join(f.root, 'wf-auto-' + drift), upstreamRepo: f.upstream, devRepo: f.dev,
+      launcherPath: join(f.root, wrapper), masterSha: f.acceptedMaster,
+      env: { ...f.env, GUIDES_UAT_BOT_ID: '1234', PAGES: 'first', DRY_RUN: 'false' },
+    })
+  }
+  const prepared = run(false)
+  expect(prepared.status, prepared.summaryMarkdown).toBe('prepared')
+  expect(prepared.summaryMarkdown).toContain(f.release.finalDeployedDigest)
+  expect(JSON.parse(readFileSync(join(prepared.handoffDir, 'promotion-handoff.json'), 'utf8'))).toMatchObject({
+    source: 'github', observation: 'github-deployment', build: f.buildId, selectedPages: ['first'],
+  })
+  const superseded = run(true)
+  expect(superseded.status).toBe('paused')
+  expect(superseded.summaryMarkdown).toMatch(/Preview no longer matches/)
+  expect(superseded.handoffDir).toBeUndefined()
+})
+
 it('[8-1] enforces write-permission gating, read/write privilege split, and single-PR handoff in the Guides promotion workflow', async () => {
   const workflow = yaml.load(readFileSync(join(toolingRoot, '.github/workflows/shared-docs-promote-guides.yml'), 'utf8')) as {
     on: Record<string, { inputs: Record<string, { default: unknown }> }>
@@ -476,6 +518,7 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
     GITHUB_RUN_ID: '7001',
     GITHUB_RUN_ATTEMPT: '1',
     GITHUB_ACTOR: 'release-eng',
+    PROMOTION_SOURCE: 'uat-evidence',
     HANDOFF_ARTIFACT_ID: '8001',
     HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
     HANDOFF_SHA256: prepared.handoffSha256,

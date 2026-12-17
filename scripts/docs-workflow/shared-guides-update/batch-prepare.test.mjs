@@ -9,7 +9,7 @@ import {PassThrough} from 'node:stream'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {authenticateBatchShardInventory, batchDecisionSummary, collectorEnvironment, extractShardZipToTar, forwardBatchProgressStream, parseShardPlan, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
+import {authenticateBatchShardInventory, batchDecisionSummary, collectorEnvironment, extractShardZipToTar, formatBatchDecision, forwardBatchProgressStream, parseShardPlan, prepareContext, preparePaths, readBatchMeasurements, settleBatchPrepare} from './batch-prepare.mjs'
 
 const master = '1'.repeat(40)
 const producer = '2'.repeat(40)
@@ -177,6 +177,14 @@ test('keeps holds, no group, and a no-op out of the upload directory', t => {
   assert.throws(() => settleBatchPrepare({...held(), localCandidate: result.localCandidate}, paths, ctx), /BATCH_PREPARE_RESULT/)
   assert.throws(() => settleBatchPrepare(held('held', ['credential=raw']), paths, ctx), /BATCH_PREPARE_RESULT/)
   assert.equal(existsSync(paths.upload), false)
+})
+
+test('reports a held batch separately from a verified no-op and never announces a PR before writing', () => {
+  const decision = formatBatchDecision({status: 'held', reasons: ['GIT_RECEIPT_BYTE_LIMIT', 'GIT_RECEIPT_BYTE_LIMIT'], stderr: 'private'})
+  assert.equal(decision, 'Batch held. No PR was prepared. GIT_RECEIPT_BYTE_LIMIT')
+  assert.match(formatBatchDecision({status: 'unchanged', pageCount: 134}), /134 checked pages are up to date/)
+  assert.match(formatBatchDecision({status: 'no-group'}), /No group qualified/)
+  assert.match(formatBatchDecision({status: 'prepared', pageCount: 134, changeCount: 3}), /3 changes across 134.*writer job/)
 })
 
 test('projects only bounded page measurements and material progress from the owned journal', t => {
