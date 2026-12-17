@@ -16,10 +16,16 @@ describe('evidence group authority', () => {
     expect(group.contentRoots).toContain('content/zh-CN/guides/tutorials');
     expect(group.contentRoots).toContain('content/zh-CN/byoc/tutorials');
     expect(group.contentRoots).toContain('content/zh-CN/onpremise');
-    // English SDK Reference manuals are fetched (C++ is registered even though
-    // its content has not been published to dev yet).
+    // Only python still resolves a Lark source among the English SDK references:
+    // cpp, rust, go and node moved to the shared-docs Git producer, so their
+    // content is not fetch-owned here (the shared-docs gate carries them). The
+    // assertion is pinned in both directions so a future migration back to a
+    // Lark source cannot pass silently.
     expect(group.contentRoots).toContain('content/en/reference/api/python/python');
-    expect(group.contentRoots).toContain('content/en/reference/api/cpp/cpp');
+    for (const shared of ['cpp', 'rust', 'go', 'node']) {
+      expect(group.contentRoots, `${shared} is shared-docs sourced, not fetch-owned`)
+        .not.toContain(`content/en/reference/api/${shared}/${shared}`);
+    }
     // CLI left the Lark family with the fragment cutover; it is spec-derived now.
     expect(group.contentRoots).not.toContain('content/en/reference/cli/cli');
     // Translated Chinese Reference output is not fetch-owned.
