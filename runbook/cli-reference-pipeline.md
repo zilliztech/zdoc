@@ -13,7 +13,11 @@ in the design repository) and design 13 §6.
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `cli-upstream-drift-watchdog.yml` | daily `43 4 * * *` UTC + manual | Reads the public mirror's release tags, compares them with the lock's pin, writes report v2 and a dispatch plan, and dispatches the refresh workflow for a newer published release. |
-| `cli-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Resolves the target release to its monorepo version-bump commit, re-extracts the Click skeleton, re-verifies the committed baseline, rewrites the lock + skeleton, and opens **one Draft PR** against `master`. |
+| `cli-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Resolves the target release to its monorepo version-bump commit, re-extracts the Click skeleton, re-verifies the committed baseline, rewrites the lock + skeleton, and opens a Draft PR against `master` when review is needed. |
+
+When the CLI command tree is unchanged apart from source commit and release, and the gap report has no outstanding drift,
+the refresh retains its evidence and skips the PR. The reviewed pin stays
+in place. See [verified no-op refreshes](rest-reference-pipeline.md#verified-no-op-refreshes).
 
 "Automatic" ends at the Draft PR: nothing merges, nothing adopts a pin, and no
 fragment changes without a reviewed PR. The CLI lane has no Feishu card (the
@@ -48,6 +52,7 @@ verification failed — that is the error signal.
 | `no-drift` | Pin equals the newest published release. |
 | `open-refresh-pr` | Single flight: an open `cli-upstream-refresh/<slug>-<7-40 hex>` PR exists. Merge or close it to rearm. |
 | `recent-refresh-failure` | Some refresh run failed within 24 hours. Inspect it; the next daily cycle retries. |
+| `verified-noop` | A matching successful refresh already verified this release. |
 | `already-refreshed-at-target` | TOCTOU: the master lock already pins the target release (a refresh PR merged inside the scan-to-execute window). |
 | `unverified-no-token` | No PAT: the plan is `verification: partial` and nothing is dispatched. |
 | `dispatch-failed` | `gh workflow run` failed; the plan keeps the partial evidence and the job fails. |
