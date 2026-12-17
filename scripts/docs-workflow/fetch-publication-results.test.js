@@ -153,12 +153,13 @@ test('projects canonical group states and preserves later-unit continuation outc
       'source/guides-zh-CN': 'published',
     }, resultShas: {'source/guides-zh-CN': SHA('e')}}),
   })
-  assert.deepEqual(projected.requestedGroups, ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform'])
+  assert.deepEqual(projected.requestedGroups, ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform', 'cloud-sdk'])
   assert.equal(projected.groups.java.source, 'fetch_failed')
   assert.equal(projected.groups.node.source, 'validation_failed')
   assert.equal(projected.groups.go.source, 'publish_failed')
   assert.deepEqual(projected.groups.guides, {source: 'source_published', sourceCommitSha: SHA('e')})
   assert.equal(projected.groups.python.source, 'source_published')
+  assert.equal(projected.groups['cloud-sdk'].source, 'source_published')
 })
 
 test('projects comma-separated artifact-only selections into individual group rows', () => {

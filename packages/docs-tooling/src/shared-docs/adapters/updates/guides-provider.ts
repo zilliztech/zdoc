@@ -704,7 +704,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
       const activePages = []
       for (const entry of baseActive.pages) {
         const hasReceipt = tocControlPlane.baselineActive?.pages.some(p => p.page === entry.page)
-          || await devProof.optionalFile(request.pins.dev, sharedReceiptPath('guides', entry.page)) !== null
+          || await devProof.optionalGuidesReceipt(request.pins.dev, entry.page) !== null
         if (hasReceipt) activePages.push(entry)
       }
       const syntheticActive = { schema_version: 1 as const, pages: activePages }
@@ -1321,7 +1321,9 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       const classified = classifyLifecycle({reasons: [], records: [{record_id: record.record.record_id, table_id: record.record.table_id, slug: record.record.slug, placement_type: record.record.placement_type, release_channel: record.record.release_channel, source_kind: record.record.source_kind, shared_page: record.record.shared_page, output_paths: observed.outputPaths}],
         generatedAt: observed.observedAt, observedPage: page.pageId, identity: {}}, page.pageId, config.publish, clockMs)
       if (classified.state !== 'active' || classified.reasons.length) throw Error(classified.reasons[0] ?? 'BATCH_CLASSIFICATION_INVALID')
-      const receiptPath = record.record.shared_page.record, receiptBlob = await devStore.file(pins.dev, receiptPath)
+      const receiptPath = record.record.shared_page.record
+      const receiptBlob = isGitTocStage ? await devStore.guidesReceipt(pins.dev, page.pageId, receiptPath)
+        : await devStore.file(pins.dev, receiptPath)
       const receipt = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(receiptBlob.bytes))
       // v2-specific current ownership: M lock facts come from the one profiled raw
       // transaction, not the caller's material.current or F's normalized lock.

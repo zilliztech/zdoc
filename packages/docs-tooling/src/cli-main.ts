@@ -980,6 +980,7 @@ async function main(): Promise<void> {
       const {captureJenkinsPreviewEnvironment} = await import('./shared-docs/adapters/jenkins-promotion-evidence.ts');
       const environment = captureJenkinsPreviewEnvironment();
       const uatEvidenceEnvironment = {
+        GUIDES_UAT_BOT_ID: process.env.GUIDES_UAT_BOT_ID,
         VDC_JENKINS_EVIDENCE_ROOT: process.env.VDC_JENKINS_EVIDENCE_ROOT,
         VDC_JENKINS_EVIDENCE_PROTECTION: process.env.VDC_JENKINS_EVIDENCE_PROTECTION,
       };

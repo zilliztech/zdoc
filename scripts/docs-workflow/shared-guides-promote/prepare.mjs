@@ -4,6 +4,8 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { deploymentSummary, inlineReason } from './deployment.mjs'
 import { pathToFileURL } from 'node:url'
 
 const WORKFLOW_PATH = '.github/workflows/shared-docs-promote-guides.yml'
@@ -39,17 +41,19 @@ export function parsePromotionDispatchInputs(env) {
   const jenkinsBuild = String(env.JENKINS_BUILD ?? '').trim()
   const uatBuild = String(env.UAT_BUILD ?? '').trim()
   need(!(jenkinsBuild && uatBuild), 'Provide either JENKINS_BUILD or UAT_BUILD, not both.')
-  need(Boolean(jenkinsBuild || uatBuild), 'Provide exactly one of JENKINS_BUILD or UAT_BUILD.')
   let source
   let build
   if (jenkinsBuild) {
     need(JENKINS_BUILD_RE.test(jenkinsBuild), 'JENKINS_BUILD must be a positive integer.')
     source = 'jenkins'
     build = jenkinsBuild
-  } else {
+  } else if (uatBuild) {
     need(UAT_BUILD_RE.test(uatBuild), 'UAT_BUILD must match vdc-jenkins/english-uat/<positive-integer>.')
     source = 'mount'
     build = uatBuild
+  } else {
+    source = 'github'
+    build = 'current'
   }
   const rawDryRun = env.DRY_RUN === undefined || env.DRY_RUN === '' ? 'true' : String(env.DRY_RUN).trim()
   need(rawDryRun === 'true' || rawDryRun === 'false', 'DRY_RUN must be true or false.')
@@ -85,11 +89,18 @@ export function classifyWorkflowSelection(preview, selection) {
   if (selection === 'all-eligible') {
     for (const row of preview.pages) {
       if (row.status === 'eligible') eligible.push(row.page)
+      else if (row.status !== 'unnecessary') {
+        notices.push({ code: 'PROMOTE_PAGE_BLOCKED', page: row.page, message: row.reason ?? 'Blocked by promotion checks' })
+      }
+    }
+    if (!eligible.length && notices.length) {
+      for (const notice of notices) blocked.push(`${notice.page}: ${notice.message}`)
+      return { eligible, blocked, notices: [] }
     }
     if (eligible.length === 0) {
       notices.push({
         code: 'PROMOTE_NOTHING_TO_DO',
-        message: 'No eligible pages require promotion (all active pages are already at current === next or blocked).',
+        message: 'No active pages require promotion.',
       })
     }
     return { eligible, blocked, notices }
@@ -238,6 +249,7 @@ export function formatPromotionSummary(summary) {
     `- **Dry run**: \`${summary.dryRun}\``,
     `- **Requested pages**: \`${Array.isArray(summary.requestedPages) ? summary.requestedPages.join(',') : summary.requestedPages}\``,
   ]
+  lines.push(...deploymentSummary(summary.deployment))
   if (summary.baseline) {
     lines.push(`- **Pinned master**: \`${summary.baseline.master}\``)
     lines.push(`- **Pinned dev**: \`${summary.baseline.dev}\``)
@@ -255,13 +267,13 @@ export function formatPromotionSummary(summary) {
   if (summary.notices?.length) {
     lines.push('', '### Notices (Non-Error)', '')
     for (const notice of summary.notices) {
-      lines.push(`- \`${notice.code}\`${notice.page ? ` (\`${notice.page}\`)` : ''}: ${notice.message}`)
+      lines.push(`- \`${notice.code}\`${notice.page ? ` (\`${notice.page}\`)` : ''}: ${inlineReason(notice.message)}`)
     }
   }
   if (summary.reasons?.length) {
     lines.push('', '### Blocked / Paused Reasons', '')
     for (const reason of summary.reasons) {
-      lines.push(`- ${reason}`)
+      lines.push(`- ${inlineReason(reason)}`)
     }
   }
   lines.push(
@@ -296,6 +308,8 @@ export function buildIsolatedCliEnv(env, source, capturedJenkinsToken) {
     if (env.VDC_JENKINS_PREVIEW_JOB) clean.VDC_JENKINS_PREVIEW_JOB = env.VDC_JENKINS_PREVIEW_JOB
     if (env.VDC_JENKINS_PREVIEW_USER) clean.VDC_JENKINS_PREVIEW_USER = env.VDC_JENKINS_PREVIEW_USER
     if (capturedJenkinsToken) clean.VDC_JENKINS_PREVIEW_API_TOKEN = capturedJenkinsToken
+  } else if (source === 'github') {
+    clean.GUIDES_UAT_BOT_ID = env.GUIDES_UAT_BOT_ID
   } else {
     if (env.VDC_JENKINS_EVIDENCE_ROOT) clean.VDC_JENKINS_EVIDENCE_ROOT = env.VDC_JENKINS_EVIDENCE_ROOT
     if (env.VDC_JENKINS_EVIDENCE_PROTECTION) clean.VDC_JENKINS_EVIDENCE_PROTECTION = env.VDC_JENKINS_EVIDENCE_PROTECTION
@@ -315,6 +329,25 @@ function runPromoteCli({ workspace, launcherPath, args, env, secrets }) {
     stdout: scrubSecrets(result.stdout, secrets),
     stderr: scrubSecrets(result.stderr, secrets),
   }
+}
+
+// Rendering can print many diagnostics before the final decision. Prefer the
+// structured refusal and never let earlier compiler output obscure it.
+function pauseReason(path, run, phase, secrets) {
+  if (existsSync(path)) {
+    try {
+      const report = JSON.parse(readFileSync(path, 'utf8'))
+      if (report.status === 'paused') {
+        const reason = report.reason || report.reasons?.[0] || report.deployment?.reason ||
+          report.pages?.find(row => row.reason)?.reason
+        if (typeof reason === 'string' && reason.trim()) return scrubSecrets(reason, secrets)
+      }
+    } catch {
+      // A failed process can leave an incomplete report. Never trust it for a handoff.
+    }
+  }
+  const diagnostic = run.stdout.split(/\r?\n/).findLast(line => line.startsWith('Guides '))
+  return scrubSecrets(diagnostic || run.stderr.trim() || run.stdout.trim() || 'Guides promotion ' + phase + ' failed.', secrets)
 }
 
 export function preparePromotionWorkflow({
@@ -344,7 +377,7 @@ export function preparePromotionWorkflow({
   const prepareDir = join(workDir, 'prepare')
   const handoffDir = join(workDir, 'handoff')
 
-  const buildFlag = inputs.source === 'jenkins' ? '--jenkins-build' : '--uat-build'
+  const buildFlag = { jenkins: '--jenkins-build', mount: '--uat-build', github: '--github-uat' }[inputs.source]
   const cliEnv = buildIsolatedCliEnv(env, inputs.source, capturedToken)
 
   const previewRun = runPromoteCli({
@@ -356,7 +389,7 @@ export function preparePromotionWorkflow({
   })
   const previewPath = join(previewDir, 'promotion-preview.json')
   if (previewRun.status !== 0 || !existsSync(previewPath)) {
-    const reason = scrubSecrets(previewRun.stdout.trim() || previewRun.stderr.trim() || 'Guides promotion preview failed.', secrets)
+    const reason = pauseReason(previewPath, previewRun, 'preview', secrets)
     const summaryMarkdown = formatPromotionSummary({
       status: 'paused',
       source: inputs.source,
@@ -389,13 +422,20 @@ export function preparePromotionWorkflow({
     return { status: 'paused', exitCode: 1, summaryFile, summaryMarkdown, reasons: [reason], notices: preview.notices ?? [] }
   }
 
+  const { build, deployment } = preview
+  if (inputs.source === 'github') {
+    need(preview.observation === 'github-deployment' && deployment?.github && UAT_BUILD_RE.test(build) &&
+      deployment.record?.jenkinsBuildIdentity === build, 'Expected a verified current English UAT deployment.')
+  } else {
+    need(build === inputs.build, 'Preview build differs from dispatch input.')
+  }
   const classified = classifyWorkflowSelection(preview, inputs.pages)
   if (classified.blocked.length > 0) {
     const summaryMarkdown = formatPromotionSummary({
       status: 'paused',
       source: inputs.source,
       observation: preview.observation,
-      build: inputs.build,
+      build, deployment,
       dryRun: inputs.dryRun,
       requestedPages: inputs.pages,
       baseline: preview.baseline,
@@ -411,7 +451,7 @@ export function preparePromotionWorkflow({
       status: 'noop',
       source: inputs.source,
       observation: preview.observation,
-      build: inputs.build,
+      build, deployment,
       dryRun: inputs.dryRun,
       requestedPages: inputs.pages,
       baseline: preview.baseline,
@@ -439,12 +479,12 @@ export function preparePromotionWorkflow({
   const resultPath = join(prepareDir, 'promotion-result.json')
   const patchPath = join(prepareDir, 'promotion.patch')
   if (prepareRun.status !== 0 || !existsSync(resultPath) || !existsSync(patchPath)) {
-    const reason = scrubSecrets(prepareRun.stdout.trim() || prepareRun.stderr.trim() || 'Guides promotion prepare failed.', secrets)
+    const reason = pauseReason(resultPath, prepareRun, 'prepare', secrets)
     const summaryMarkdown = formatPromotionSummary({
       status: 'paused',
       source: inputs.source,
       observation: preview.observation,
-      build: inputs.build,
+      build, deployment,
       dryRun: inputs.dryRun,
       requestedPages: inputs.pages,
       baseline: preview.baseline,
@@ -464,6 +504,9 @@ export function preparePromotionWorkflow({
   const actualResultSha = sha256(resultBytes)
 
   need(result.status === 'prepared', `Expected prepared result status, got ${result.status}.`)
+  need(result.build === build && result.observation === preview.observation &&
+    isDeepStrictEqual(result.deployment, deployment), 'UAT evidence changed between preview and preparation.')
+  need(isDeepStrictEqual([...result.selected].sort(), [...classified.eligible].sort()), 'Prepared pages differ from selection.')
   need(SHA64_RE.test(result.patchSha256) && result.patchSha256 === actualPatchSha, 'Prepared patch SHA-256 mismatch.')
   need(SHA64_RE.test(result.previewSha256) && result.previewSha256 === actualPreviewSha, 'Prepared preview SHA-256 mismatch.')
   if (masterSha) {
@@ -476,7 +519,7 @@ export function preparePromotionWorkflow({
       status: 'preview-only',
       source: inputs.source,
       observation: result.observation,
-      build: inputs.build,
+      build, deployment,
       dryRun: true,
       requestedPages: inputs.pages,
       baseline: result.baseline,
@@ -506,7 +549,7 @@ export function preparePromotionWorkflow({
     actor,
     source: inputs.source,
     observation: result.observation,
-    build: inputs.build,
+    build,
     requestedPages: inputs.pages,
     selectedPages: result.selected,
     touchedPaths,
@@ -534,7 +577,7 @@ export function preparePromotionWorkflow({
     status: 'prepared',
     source: inputs.source,
     observation: result.observation,
-    build: inputs.build,
+    build, deployment,
     dryRun: false,
     requestedPages: inputs.pages,
     baseline: result.baseline,

@@ -1640,10 +1640,13 @@ async function executeQualification(operation: QualificationOperation, publish: 
     if ((pageNamespace.controlPlaneSource ?? 'feishu-snapshot') !== batchControlPlaneSource ||
       pageNamespace.controlPlaneSource !== row.controlPlaneSource) invalid()
     const outputs = []
-    const receipt = await dev.file(row.sampledDev, row.receiptPath); check()
+    const readReceipt = (commit: string) => batchControlPlaneSource === 'git-toc'
+      ? dev.guidesReceipt(commit, row.pageId, row.receiptPath)
+      : dev.file(commit, row.receiptPath)
+    const receipt = await readReceipt(row.sampledDev); check()
     if (receipt.oid !== row.receiptOid || receipt.bytes.length !== row.receiptBytes || batchSha256(receipt.bytes) !== row.receiptSha256) invalid()
     for (const commit of new Set([row.resultSha, ...(row.outcomeKind === 'reused' ? [row.baseline] : [])])) {
-      const originalBytes = await dev.file(commit, row.receiptPath); check()
+      const originalBytes = await readReceipt(commit); check()
       if (originalBytes.oid !== row.receiptOid || !Buffer.from(originalBytes.bytes).equals(Buffer.from(receipt.bytes))) invalid()
     }
     const receiptRef = await retain(receipt.bytes)

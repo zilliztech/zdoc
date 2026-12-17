@@ -7,6 +7,8 @@ import { appendFileSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFil
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
+import { deploymentSummary, inlineReason, readCurrentUat } from './deployment.mjs'
 import { inflateRawSync } from 'node:zlib'
 
 const REPO = 'zilliztech/zdoc'
@@ -28,7 +30,7 @@ const LOCK_NEXT_LINE_RE = /^next:[ \t]*(?:([0-9a-f]{40})|'([0-9a-f]{40})'|"([0-9
 const SHA40_RE = /^[0-9a-f]{40}$/
 const SHA64_RE = /^[0-9a-f]{64}$/
 const ALLOWED_PERMISSIONS = new Set(['admin', 'maintain', 'write'])
-const ALLOWED_OBSERVATIONS = new Set(['uat-evidence', 'jenkins-direct'])
+const ALLOWED_OBSERVATIONS = new Set(['uat-evidence', 'jenkins-direct', 'github-deployment'])
 const MAX_ARCHIVE_BYTES = 4 * 1024 * 1024
 const MAX_MEMBER_BYTES = 2 * 1024 * 1024
 const MAX_OPEN_PULL_PAGES = 10
@@ -129,12 +131,15 @@ export function validateWriterContext(env) {
   need(env.GITHUB_WORKFLOW_REF === `${REPO}/${WORKFLOW_PATH}@refs/heads/master`, 'Untrusted workflow ref')
   need(env.GITHUB_JOB === 'open_promotion_pr' && env.GITHUB_RUN_ATTEMPT === '1', 'Untrusted job or attempt')
   need(typeof env.GITHUB_ACTOR === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(env.GITHUB_ACTOR), 'Invalid GITHUB_ACTOR')
+  need(ALLOWED_OBSERVATIONS.has(env.PROMOTION_SOURCE), 'Missing or invalid promotion evidence source')
   const artifactDigest = String(env.HANDOFF_ARTIFACT_DIGEST ?? '')
   const handoffSha256 = String(env.HANDOFF_SHA256 ?? '')
   need(SHA64_RE.test(artifactDigest), 'Invalid HANDOFF_ARTIFACT_DIGEST')
   need(SHA64_RE.test(handoffSha256), 'Invalid HANDOFF_SHA256')
   return {
     master: env.GITHUB_SHA,
+    expectedObservation: env.PROMOTION_SOURCE,
+    uatBotId: env.GUIDES_UAT_BOT_ID,
     run: positiveInt(env.GITHUB_RUN_ID, 'GITHUB_RUN_ID'),
     attempt: 1,
     actor: env.GITHUB_ACTOR,
@@ -388,7 +393,7 @@ export async function authenticatePromotionHandoff(api, ctx) {
   need(handoff.masterSha === ctx.master && result.baseline?.master === ctx.master, 'Handoff master SHA mismatch')
   need(result.status === 'prepared', 'Promotion result is not in prepared status')
   need(
-    ALLOWED_OBSERVATIONS.has(result.observation) &&
+    ALLOWED_OBSERVATIONS.has(result.observation) && result.observation === ctx.expectedObservation &&
     handoff.observation === result.observation &&
     handoff.build === result.build,
     'Handoff observation or build mismatch',
@@ -399,6 +404,14 @@ export async function authenticatePromotionHandoff(api, ctx) {
   need(sha256(previewBytes) === handoff.previewSha256 && handoff.previewSha256 === result.previewSha256, 'Preview digest mismatch')
   need(sha256(resultBytes) === handoff.resultSha256, 'Result digest mismatch')
   need(sha256(patchBytes) === handoff.patchSha256 && handoff.patchSha256 === result.patchSha256, 'Patch digest mismatch')
+  if (result.observation === 'github-deployment') {
+    const preview = JSON.parse(previewBytes.toString('utf8'))
+    need(handoff.source === 'github' && result.build === result.deployment.record?.jenkinsBuildIdentity &&
+      preview.status === 'preview' && preview.observation === result.observation && preview.build === result.build &&
+      isDeepStrictEqual(preview.deployment, result.deployment) && isDeepStrictEqual(preview.baseline, result.baseline) &&
+      handoff.devSha === result.baseline.dev && handoff.upstreamSha === result.baseline.upstream,
+      'Inconsistent GitHub deployment handoff')
+  }
   need(Array.isArray(result.selected) && result.selected.length > 0, 'No selected pages in promotion result')
   need(JSON.stringify(handoff.selectedPages) === JSON.stringify(result.selected), 'Selected pages mismatch between handoff and result')
 
@@ -531,6 +544,7 @@ export function formatPromotionPrBody({ ctx, handoff, result }) {
     `Promote verified English UAT Guides pages from build \`${handoff.build}\` (\`${handoff.observation}\`).`,
     '',
     '### Audit Trail',
+    ...deploymentSummary(result.deployment),
     `- **UAT Build**: \`${handoff.build}\` (\`${handoff.observation}\`)`,
     `- **Pinned \`master\` SHA**: \`${handoff.masterSha}\``,
     `- **Pinned \`dev\` baseline SHA**: \`${handoff.devSha}\``,
@@ -547,7 +561,7 @@ export function formatPromotionPrBody({ ctx, handoff, result }) {
   if (handoff.notices?.length) {
     lines.push('', '### Non-Error Notices', '')
     for (const notice of handoff.notices) {
-      lines.push(`- \`${notice.code}\`${notice.page ? ` (\`${notice.page}\`)` : ''}: ${notice.message}`)
+      lines.push(`- \`${notice.code}\`${notice.page ? ` (\`${notice.page}\`)` : ''}: ${inlineReason(notice.message)}`)
     }
   }
   lines.push(
@@ -562,7 +576,7 @@ export function formatPromotionPrBody({ ctx, handoff, result }) {
   return lines.join('\n')
 }
 
-export async function openSinglePromotionPr({ api, workspace, ctx, journal = () => {} }) {
+export async function openSinglePromotionPr({ api, workspace, ctx, journal = () => {}, readUat = readCurrentUat }) {
   let mutationRequested = false
   const record = entry => {
     journal(entry)
@@ -591,6 +605,14 @@ export async function openSinglePromotionPr({ api, workspace, ctx, journal = () 
     if (!recheck.ok) {
       record({ state: 'paused', mutationRequested: false, reason: recheck.reason })
       return { status: 'paused', mutationRequested: false, reason: recheck.reason }
+    }
+
+    if (result.observation === 'github-deployment') {
+      const { data: dev } = await api.request('/git/ref/heads/dev')
+      need(dev?.object?.sha === handoff.devSha, 'The dev baseline moved. Run a fresh preview.')
+      const { record: release, github } = result.deployment
+      need(isDeepStrictEqual(await readUat(ctx.uatBotId), { record: release, github }),
+        'English UAT deployment changed. Run a fresh preview.')
     }
 
     record({ state: 'requested', step: 'create-tree' })
