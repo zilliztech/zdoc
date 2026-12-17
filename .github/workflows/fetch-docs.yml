@@ -78,6 +78,7 @@ jobs:
       media_upload_mode: ${{ steps.refs.outputs.media_upload_mode }}
       force_full_fetch: ${{ steps.refs.outputs.force_full_fetch }}
       guides_toc_source: ${{ steps.refs.outputs.guides_toc_source }}
+      reports_started_at: ${{ steps.refs.outputs.reports_started_at }}
       selected_group: ${{ steps.refs.outputs.selected_group }}
       has_translation_units: ${{ steps.translation_units.outputs.has_translation_units }}
       retention_days: ${{ steps.refs.outputs.retention_days }}
@@ -109,6 +110,8 @@ jobs:
           GUIDES_TOC_SOURCE_VAR: ${{ vars.GUIDES_TOC_SOURCE || '' }}
         run: |
           set -euo pipefail
+          # Report freshness must also work when Feishu notifications are disabled.
+          echo "reports_started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           if [[ "$TARGET_BRANCH" == -* || "$TARGET_BRANCH" == *:* || "$TARGET_BRANCH" == *$'\n'* || "$TARGET_BRANCH" == *$'\r'* ]]; then
             echo 'target_branch contains forbidden characters' >&2
             exit 2
@@ -1007,7 +1010,8 @@ jobs:
         if: ${{ always() }}
         continue-on-error: true
         env:
-          CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.card_started_at }}
+          CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.reports_started_at }}
+          CARD_GUIDES_TOC_SOURCE: ${{ needs.prepare.outputs.guides_toc_source }}
           CARD_REPORT_REF: ${{ needs.publish_ready.outputs.final_target_sha }}
           CARD_REPORT_ARTIFACT_URL_EN: ${{ steps.report_artifact_links.outputs.en_url }}
           CARD_REPORT_ARTIFACT_URL_ZH_CN: ${{ steps.report_artifact_links.outputs.zh_cn_url }}
