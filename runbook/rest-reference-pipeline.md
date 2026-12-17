@@ -312,15 +312,24 @@ decisions that only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.
 
-An empty change set is a legal round (2026-11-30): when every diff entry is
-accounted for by ledger attribution, cross-track reports, or skipped stances,
-the assembler emits zero entries, apply passes, and the run lands a
-lock-only pin bump ("verified at HEAD, nothing adoptable") that opens a
-refresh PR with the full report body — check the unaddressed-diff list and
-the cross-track sections before merging it. Merging quiets the drift
-watchdog; the dispatcher then reports `no-drift` until upstream moves again.
-A schema-invalid change set still rejects the whole run — legality is about
-the entry count, not about skipping validation.
+### Verified no-op refreshes
+
+Both REST sources keep the reviewed pin when the candidate only updates
+verification metadata, all differences are standing against that pin, and
+there are no open decisions or degraded stages. For a byte-identical control-plane
+spec, standing description differences alone stay in the report without
+opening another PR. The workflow still validates
+the local commit and retains the full report. Missing freshness evidence,
+new differences or decisions keep the PR review path open.
+
+The REST, CLI and Terraform workflows retain a verification artifact for
+14 days. The master watchdog records `verified-noop` and the verification
+run ID in the dispatch plan when the source, upstream revision, release and
+tracked lane inputs match a successful master refresh. The scan still shows
+drift against the reviewed pin. A changed input, expired artifact or failed
+lookup allows another refresh. Dispatch the refresh workflow directly to
+recheck immediately. The next substantive change compares against the last
+reviewed pin.
 
 Settled field-level semantic facts ("what the upstream IS") go into
 `packages/docs-tooling/src/reference/rest/meta/upstream/adjudications.json`
