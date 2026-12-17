@@ -14,12 +14,18 @@ const {lane, renderWatchdogMarkdown, runWatchdog} = require('../../../../../../s
 
 const LOCK = path.join(__dirname, '..', 'meta', 'upstream', 'cloud-sdk-upstream-lock.json')
 
-function tagFetch(names) {
+// `commits` maps a tag name to the commit it peels to; the pinned tag defaults
+// to the lock's pin so a case only states what it varies.
+function tagFetch(names, commits = {}) {
+    const {source} = require('./cloudSdkUpstreamRelease').loadCloudSdkUpstreamLock(LOCK)
     const fetchImpl = async () => ({
         ok: true,
         status: 200,
         headers: new Headers(),
-        json: async () => names.map(name => ({name, commit: {sha: 'a'.repeat(40)}})),
+        json: async () => names.map(name => ({
+            name,
+            commit: {sha: commits[name] ?? (name === source.release.tag ? source.pin.commit : 'a'.repeat(40))},
+        })),
     })
     return fetchImpl
 }
@@ -89,4 +95,45 @@ test('a scan error propagates (the entry point exits non-zero)', async () => {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-watchdog-'))
     const fetchImpl = async () => ({ok: false, status: 401, headers: new Headers(), json: async () => ({message: 'Bad credentials'})})
     await assert.rejects(() => runWatchdog({lockPath: LOCK, outDir, fetchImpl}), /CLOUD_SDK_UPSTREAM_GITHUB_API_FAILED/)
+})
+
+test('the pinned tag peeling to the pinned commit is recorded as verified', async () => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-watchdog-'))
+    const {source} = require('./cloudSdkUpstreamRelease').loadCloudSdkUpstreamLock(LOCK)
+    const report = await runWatchdog({lockPath: LOCK, outDir, fetchImpl: tagFetch([source.release.tag])})
+    assert.deepEqual(report.sources[0].details.pinTag, {state: 'verified'})
+})
+
+test('a re-pointed pin tag fails the scan (the CD1 failure mode)', async () => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-watchdog-'))
+    const {source} = require('./cloudSdkUpstreamRelease').loadCloudSdkUpstreamLock(LOCK)
+    await assert.rejects(
+        () => runWatchdog({lockPath: LOCK, outDir, fetchImpl: tagFetch([source.release.tag], {[source.release.tag]: 'b'.repeat(40)})}),
+        /CLOUD_SDK_UPSTREAM_PIN_TAG_MOVED/,
+    )
+})
+
+test('a deleted pin tag fails the scan instead of reporting no-drift', async () => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-watchdog-'))
+    await assert.rejects(
+        () => runWatchdog({lockPath: LOCK, outDir, fetchImpl: tagFetch(['zilliz-sdk-v9.9.9', 'unrelated-tag'])}),
+        /CLOUD_SDK_UPSTREAM_PIN_TAG_MISSING/,
+    )
+})
+
+test('a truncated listing that lacks the pin tag is unverified, not a failure', async () => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-watchdog-'))
+    // Ten full pages of unrelated tags, each with a next link: the page limit
+    // is reached before the pin tag could appear.
+    const page = Array.from({length: 100}, (_, index) => ({name: `other-${index}`, commit: {sha: 'c'.repeat(40)}}))
+    const fetchImpl = async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({link: '<https://api.github.com/next>; rel="next"'}),
+        json: async () => page,
+    })
+    const report = await runWatchdog({lockPath: LOCK, outDir, fetchImpl})
+    assert.equal(report.sources[0].details.pinTag.state, 'unverified')
+    assert.equal(report.sources[0].details.tagsTruncated, true)
+    assert.match(renderWatchdogMarkdown(report), /could not be confirmed/)
 })

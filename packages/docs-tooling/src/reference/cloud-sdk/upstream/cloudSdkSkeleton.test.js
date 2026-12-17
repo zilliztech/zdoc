@@ -187,16 +187,11 @@ test('verifySkeleton fails closed on a stale skeleton and writes evidence first'
 
     // A matching skeleton verifies.
     fs.writeFileSync(pythonBin, `#!/bin/sh\nout=""\nwhile [ $# -gt 0 ]; do case "$1" in --out) shift; out="$1";; esac; shift; done\ncp ${JSON.stringify(skeletonPath)} "$out"\n`)
-    await assert.rejects(
-        () => verifySkeleton({lockPath, outDir: path.join(root, 'out2'), pythonBin, gitBin, checkoutRootFactory}),
-        (error) => {
-            // The committed skeleton's own source block must match; here it does,
-            // so the only acceptable failure path would be none — assert success.
-            assert.fail(`expected verification to succeed: ${error.message}`)
-        },
-    ).catch(error => {
-        if (/expected verification to succeed/.test(error.message)) throw error
-    })
+    const verified = await verifySkeleton({lockPath, outDir: path.join(root, 'out2'), pythonBin, gitBin, checkoutRootFactory})
+    assert.equal(verified.status, 'verified')
+    assert.equal(verified.pin.verified, true)
+    const written = JSON.parse(fs.readFileSync(path.join(root, 'out2', 'skeleton-verify.json'), 'utf8'))
+    assert.equal(written.status, 'verified')
 })
 
 test('verifySkeleton rejects a moved tag (checked-out commit != pin)', async () => {
@@ -218,6 +213,14 @@ test('verifySkeleton rejects a moved tag (checked-out commit != pin)', async () 
         }),
         /CLOUD_SDK_UPSTREAM_PIN_MISMATCH/,
     )
+    // The artifact must say why: the failure writes its own evidence.
+    const fact = JSON.parse(fs.readFileSync(path.join(root, 'out', 'skeleton-verify.json'), 'utf8'))
+    assert.equal(fact.status, 'error')
+    assert.equal(fact.pin.verified, false)
+    assert.match(fact.error, /CLOUD_SDK_UPSTREAM_PIN_MISMATCH/)
+    const markdown = fs.readFileSync(path.join(root, 'out', 'skeleton-verify.md'), 'utf8')
+    assert.match(markdown, /ERROR/)
+    assert.match(markdown, /MISMATCH/)
 })
 
 test('renderVerifyMarkdown states the pin equality and the stale reason', () => {

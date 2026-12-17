@@ -30,7 +30,14 @@ gates), with the pinned SDK source as the capability truth.
   `always()` reproducibility gate then sparse-checks out the pinned commit
   with `http.extraHeader` authentication, re-runs the vendored extractor, and
   requires the committed skeleton to match byte-for-byte (`CLOUD_SDK_SKELETON_STALE`
-  otherwise; a re-pointed tag fails as `CLOUD_SDK_UPSTREAM_PIN_MISMATCH`).
+  otherwise). The gate fetches the pinned commit by SHA, so it cannot see a
+  moved tag; the scan does: it compares the pin tag's peeled commit from the
+  tag listing with the lock and fails the scan as
+  `CLOUD_SDK_UPSTREAM_PIN_TAG_MOVED` (re-pointed) or
+  `CLOUD_SDK_UPSTREAM_PIN_TAG_MISSING` (deleted); a truncated listing records
+  `pinTag.state: unverified` instead. Any gate failure (pin mismatch, checkout,
+  extraction) still writes `skeleton-verify.json`/`.md` with `status: error`,
+  and the step summary appends each evidence fragment independently.
   Drift exits 0 and rides the report artifact + step summary (design 14
   §3.3). The dispatch step is a **pinned shadow**: the plan is always computed
   with the kill switch forced on and nothing dispatches, because the refresh

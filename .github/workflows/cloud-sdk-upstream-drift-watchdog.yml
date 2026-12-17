@@ -105,10 +105,20 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      # Each fragment is independent: a scan failure leaves no watchdog report,
+      # but the reproducibility gate still ran (always()) and its evidence must
+      # reach the summary exactly then.
       - name: Append report to step summary
         if: ${{ always() }}
         run: |
-          test -f tmp/cloud-sdk-upstream-watchdog/watchdog-report.md || { echo '::notice::No watchdog report was produced; see the scan step for the failure.'; exit 0; }
-          cat tmp/cloud-sdk-upstream-watchdog/watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
-          test ! -f tmp/cloud-sdk-upstream-watchdog/dispatch-plan.md || cat tmp/cloud-sdk-upstream-watchdog/dispatch-plan.md >> "$GITHUB_STEP_SUMMARY"
-          test ! -f tmp/cloud-sdk-upstream-watchdog/skeleton-verify.md || cat tmp/cloud-sdk-upstream-watchdog/skeleton-verify.md >> "$GITHUB_STEP_SUMMARY"
+          out=tmp/cloud-sdk-upstream-watchdog
+          found=0
+          for fragment in watchdog-report.md dispatch-plan.md skeleton-verify.md; do
+            if [ -f "$out/$fragment" ]; then
+              cat "$out/$fragment" >> "$GITHUB_STEP_SUMMARY"
+              found=1
+            fi
+          done
+          if [ "$found" = 0 ]; then
+            echo '::notice::No watchdog evidence was produced; see the failing step.'
+          fi

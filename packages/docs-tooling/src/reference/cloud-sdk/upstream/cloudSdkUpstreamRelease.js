@@ -123,19 +123,41 @@ function releaseState({pinned, latestStable}) {
     return compareVersions(latestStable.triple, pinned.triple) > 0 ? 'ahead' : 'current'
 }
 
+/** Is the lock's release tag still the tag the lock was pinned from?
+ *
+ * The reproducibility gate fetches the pinned commit by SHA, so it can never
+ * observe a re-pointed or deleted tag: its pin-equality check is satisfied by
+ * construction. The tag list already carries each tag's peeled commit, so this
+ * is the one place CD1's guarantee ("zilliz-sdk-v<X.Y.Z> is applied once, on
+ * PyPI publish") is actually compared against the lock.
+ *
+ *   verified    the tag exists and peels to the pinned commit
+ *   moved       the tag exists but peels to a different commit
+ *   missing     the listing is complete and carries no such tag
+ *   unverified  the listing was truncated (or the commit was not reported), so
+ *               absence proves nothing
+ */
+function checkPinnedTag(tags, {release, pin}, {truncated = false} = {}) {
+    const match = tags.find(candidate => candidate.tag === release.tag)
+    if (!match) return {state: truncated ? 'unverified' : 'missing', tag: release.tag, expected: pin.commit, actual: null}
+    if (typeof match.commit !== 'string') return {state: 'unverified', tag: release.tag, expected: pin.commit, actual: null}
+    return {state: match.commit === pin.commit ? 'verified' : 'moved', tag: release.tag, expected: pin.commit, actual: match.commit}
+}
+
 /** Exact tag lookup for a dispatch input. An unknown version fails closed
  * instead of silently pinning the newest release (CLI lane precedent). */
 function findSdkReleaseTag(tags, version) {
     parseVersion(version, {errorPrefix: 'CLOUD_SDK_UPSTREAM_VERSION_INVALID'})
     const tag = `zilliz-sdk-v${version}`
     const match = tags.find(candidate => candidate.tag === tag)
-    if (!match) fail('CLOUD_SDK_UPSTREAM_RELEASE_TAG_NOT_FOUND', `${tag} is not on ${'the monorepo'}`)
+    if (!match) fail('CLOUD_SDK_UPSTREAM_RELEASE_TAG_NOT_FOUND', `${tag} is not on the monorepo`)
     return match
 }
 
 module.exports = {
     GITHUB_API,
     PINNED_TAG,
+    checkPinnedTag,
     findSdkReleaseTag,
     latestOf,
     latestPreRelease,

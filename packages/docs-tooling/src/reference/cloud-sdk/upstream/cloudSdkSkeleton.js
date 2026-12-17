@@ -208,40 +208,57 @@ async function verifySkeleton({
     if (!outDir) throw new Error('CLOUD_SDK_UPSTREAM_OUT_DIR_REQUIRED: pass outDir')
     const {source} = loadCloudSdkUpstreamLock(lockPath)
     const checkoutRoot = checkoutRootFactory()
+    const extractedRoot = path.join(outDir, 'extracted-skeleton.json')
+    const base = {
+        generatedOn: now.toISOString(),
+        source: {id: source.id, repository: source.repository, path: source.path},
+        release: {version: source.release.version, tag: source.release.tag},
+    }
     let extracted
-    let commit
+    let commit = null
     try {
         const materialized = materializeUpstreamSource({source, root: checkoutRoot, gitBin, token})
         commit = materialized.commit
-        const skeletonPath = path.join(outDir, 'extracted-skeleton.json')
         fs.mkdirSync(outDir, {recursive: true})
-        runExtractor({pythonBin, sdkRoot: materialized.sdkRoot, source, outFile: skeletonPath})
-        extracted = JSON.parse(fs.readFileSync(skeletonPath, 'utf8'))
+        runExtractor({pythonBin, sdkRoot: materialized.sdkRoot, source, outFile: extractedRoot})
+        extracted = JSON.parse(fs.readFileSync(extractedRoot, 'utf8'))
+    } catch (error) {
+        // A pin mismatch, a failed checkout or a failed extraction is exactly
+        // what the artifact must explain: write the evidence before rethrowing,
+        // the same as the stale path below.
+        writeVerifyEvidence(outDir, {
+            ...base,
+            pin: {commit: source.pin.commit, checkedOut: commit, verified: commit === source.pin.commit},
+            status: 'error',
+            error: String(error?.message ?? error).slice(0, 1200),
+        })
+        throw error
     } finally {
         removeTree(checkoutRoot)
     }
 
-    const extractedRoot = path.join(outDir, 'extracted-skeleton.json')
     const committedPath = path.join(path.dirname(lockPath), 'cloud-sdk-upstream-skeleton.json')
     const committed = JSON.parse(fs.readFileSync(committedPath, 'utf8'))
     const difference = firstDifference(committed, extracted)
 
     const fact = {
-        generatedOn: now.toISOString(),
-        source: {id: source.id, repository: source.repository, path: source.path},
-        release: {version: source.release.version, tag: source.release.tag},
+        ...base,
         pin: {commit: source.pin.commit, checkedOut: commit, verified: commit === source.pin.commit},
         extractedSkeleton: path.relative(process.cwd(), extractedRoot).split(path.sep).join('/'),
         status: difference ? 'stale' : 'verified',
         ...(difference ? {difference} : {}),
     }
-    fs.mkdirSync(outDir, {recursive: true})
-    fs.writeFileSync(path.join(outDir, 'skeleton-verify.json'), `${JSON.stringify(fact, null, 2)}\n`)
-    fs.writeFileSync(path.join(outDir, 'skeleton-verify.md'), renderVerifyMarkdown(fact))
+    writeVerifyEvidence(outDir, fact)
     if (difference) {
         fail('CLOUD_SDK_SKELETON_STALE', `the committed skeleton differs from the pinned source at ${difference}`)
     }
     return fact
+}
+
+function writeVerifyEvidence(outDir, fact) {
+    fs.mkdirSync(outDir, {recursive: true})
+    fs.writeFileSync(path.join(outDir, 'skeleton-verify.json'), `${JSON.stringify(fact, null, 2)}\n`)
+    fs.writeFileSync(path.join(outDir, 'skeleton-verify.md'), renderVerifyMarkdown(fact))
 }
 
 function renderVerifyMarkdown(fact) {
@@ -249,9 +266,11 @@ function renderVerifyMarkdown(fact) {
         `## cloud-sdk pinned-source reproducibility — ${fact.generatedOn}`,
         '',
         `- release: \`${fact.release.tag}\` @ \`${fact.source.repository}/${fact.source.path}\``,
-        `- pin: \`${fact.pin.commit.slice(0, 7)}\` (checked out \`${fact.pin.checkedOut.slice(0, 7)}\`, ${fact.pin.verified ? 'verified' : 'MISMATCH'})`,
+        `- pin: \`${fact.pin.commit.slice(0, 7)}\` (checked out ${fact.pin.checkedOut ? `\`${fact.pin.checkedOut.slice(0, 7)}\`` : 'nothing'}, ${fact.pin.verified ? 'verified' : 'MISMATCH'})`,
     ]
-    if (fact.status === 'verified') {
+    if (fact.status === 'error') {
+        lines.push(`- result: **ERROR** — the pinned source could not be reproduced: ${fact.error}`)
+    } else if (fact.status === 'verified') {
         lines.push('- result: **verified** — the committed skeleton equals the pinned source extraction')
     } else {
         lines.push(`- result: **STALE** — the committed skeleton differs at \`${fact.difference}\`; refresh work is fail-closed until the baseline is re-derived`)
@@ -298,6 +317,7 @@ if (require.main === module) {
     const token = process.env[args['token-env']]
         || process.env.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN
         || process.env.REST_UPSTREAM_GITHUB_TOKEN
+        || process.env.PRODUCT_DOC_LINKS_GITHUB_TOKEN
         || process.env.GITHUB_TOKEN
         || null
     verifySkeleton({lockPath: args.lock, outDir: args.out, pythonBin: args['python-bin'], token})

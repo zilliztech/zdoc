@@ -65,12 +65,22 @@ test('evidence uploads and the step summary are unconditional', () => {
     assert.match(source, /uses: actions\/upload-artifact@v6/)
     assert.match(source, /name: cloud-sdk-upstream-drift-\$\{\{ github\.run_id \}\}/)
     assert.match(source, /if: \$\{\{ always\(\) && hashFiles\('tmp\/cloud-sdk-upstream-watchdog\/\*\*'\) != '' \}\}/)
-    assert.match(source, /cat tmp\/cloud-sdk-upstream-watchdog\/watchdog-report\.md >> "\$GITHUB_STEP_SUMMARY"/)
-    assert.match(source, /skeleton-verify\.md >> "\$GITHUB_STEP_SUMMARY"/)
+    assert.match(source, /cat "\$out\/\$fragment" >> "\$GITHUB_STEP_SUMMARY"/)
 })
 
 test('the lane suite runs before the network scan', () => {
     const suite = source.indexOf('pnpm test:cloud-sdk-upstream')
     const scan = source.indexOf('id: scan')
     assert.ok(suite > 0 && suite < scan, 'the offline suite gates the network step')
+})
+
+test('the step summary reports each evidence fragment independently', () => {
+    const summary = source.slice(source.indexOf('name: Append report to step summary'))
+    // A failed scan leaves no watchdog report; the gate's evidence must still
+    // reach the summary, so no fragment may gate another.
+    assert.doesNotMatch(summary, /exit 0/)
+    for (const fragment of ['watchdog-report.md', 'dispatch-plan.md', 'skeleton-verify.md']) {
+        assert.ok(summary.includes(fragment), `${fragment} is appended when present`)
+    }
+    assert.match(summary, /\[ -f "\$out\/\$fragment" \]/)
 })

@@ -19,6 +19,7 @@ const path = require('node:path')
 
 const DEFAULT_ROOT = path.join(__dirname, '..', '..')
 const {
+    checkPinnedTag,
     latestPreRelease,
     latestStableRelease,
     loadCloudSdkUpstreamLock,
@@ -48,6 +49,16 @@ async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetc
         markdown: renderWatchdogMarkdown,
         scan: async () => {
             const {tags, truncated: tagsTruncated} = await scanSdkTags(fetchImpl, {repository: source.repository, token})
+            // Integrity before drift: the pin is only meaningful while its tag
+            // still peels to the pinned commit. A moved or deleted tag is a
+            // failed scan, not report data (the CD1 failure mode).
+            const pinTag = checkPinnedTag(tags, source, {truncated: tagsTruncated})
+            if (pinTag.state === 'moved') {
+                throw new Error(`CLOUD_SDK_UPSTREAM_PIN_TAG_MOVED: ${pinTag.tag} now peels to ${pinTag.actual} but the lock pins ${pinTag.expected}`)
+            }
+            if (pinTag.state === 'missing') {
+                throw new Error(`CLOUD_SDK_UPSTREAM_PIN_TAG_MISSING: ${pinTag.tag} is not on ${source.repository} (the lock pins ${pinTag.expected})`)
+            }
             const latestStable = latestStableRelease(tags)
             const latestPre = latestPreRelease(tags)
             const state = releaseState({pinned, latestStable})
@@ -66,6 +77,7 @@ async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetc
                         package: source.package,
                         monorepoPath: source.path,
                         pinRelease: {version: source.release.version, tag: source.release.tag},
+                        pinTag: {state: pinTag.state},
                         latestStableRelease: latestStable ? {version: latestStable.version, tag: latestStable.tag} : null,
                         latestPreRelease: latestPre ? {version: latestPre.version, tag: latestPre.tag, note: 'pre-releases are informational only'} : null,
                         ...(tagsTruncated ? {tagsTruncated: true} : {}),
@@ -86,6 +98,9 @@ function renderWatchdogMarkdown(report) {
     }
     if (details.latestPreRelease) {
         lines.push(`- info: pre-release ${details.latestPreRelease.version} (\`${details.latestPreRelease.tag}\`) exists; pre-releases are never a drift signal`)
+    }
+    if (details.pinTag?.state === 'unverified') {
+        lines.push('- warning: the pinned tag could not be confirmed against the pinned commit (tag listing truncated)')
     }
     if (details.tagsTruncated) {
         lines.push('- warning: tag listing reached its page limit and may be truncated')

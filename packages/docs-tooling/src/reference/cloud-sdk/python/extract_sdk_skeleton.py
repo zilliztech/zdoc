@@ -172,23 +172,40 @@ def http_endpoints_of(module_file: Path | None, class_name: str) -> dict[str, di
         for item in node.body:
             if not isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
+            found: set[tuple[str, str, str]] = set()
             for sub in ast.walk(item):
                 if not (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute)):
                     continue
-                if sub.func.attr == "_call" and len(sub.args) >= 3:
-                    constants = [sub.args[index] for index in range(3)]
-                    if all(isinstance(node, ast.Constant) and isinstance(node.value, str) for node in constants):
-                        endpoints[item.name] = {
-                            "plane": constants[0].value,
-                            "method": constants[1].value,
-                            "path": constants[2].value,
-                        }
-                        break
-                if sub.func.attr == "_call_region_raw" and len(sub.args) >= 2:
-                    constants = [sub.args[index] for index in range(2)]
-                    if all(isinstance(node, ast.Constant) and isinstance(node.value, str) for node in constants):
-                        endpoints[item.name] = {"plane": "region", "method": constants[0].value, "path": constants[1].value}
-                        break
+                if sub.func.attr == "_call":
+                    arity, region_raw = 3, False
+                elif sub.func.attr == "_call_region_raw":
+                    arity, region_raw = 2, True
+                else:
+                    continue
+                constants = sub.args[:arity]
+                # Fail closed: a call whose plane/method/path is not a string
+                # constant cannot be read statically, and silently skipping it
+                # would drop the operation's HTTP triple from the skeleton.
+                if len(constants) < arity or not all(
+                    isinstance(arg, ast.Constant) and isinstance(arg.value, str) for arg in constants
+                ):
+                    fail(
+                        f"{class_name}.{item.name} calls {sub.func.attr}(...) with non-constant "
+                        "plane/method/path arguments; the upstream call convention changed — "
+                        "fix the extractor before producing a skeleton"
+                    )
+                values = [arg.value for arg in constants]
+                found.add(("region", values[0], values[1]) if region_raw else (values[0], values[1], values[2]))
+            if len(found) > 1:
+                # ast.walk is breadth-first, so "first match wins" would be an
+                # arbitrary pick between genuinely different operations.
+                fail(
+                    f"{class_name}.{item.name} issues {len(found)} different HTTP calls; "
+                    "one method must map to one operation — fix the extractor before producing a skeleton"
+                )
+            if found:
+                plane, method, path = next(iter(found))
+                endpoints[item.name] = {"plane": plane, "method": method, "path": path}
     return endpoints
 
 
