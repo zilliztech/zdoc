@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "view-invoice",
-  "master_sha": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
-  "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
+  "master_sha": "0b4fb4ac5408a77a37c4ef8492e618479d77af6b",
+  "dev_commit": "0089d7b07ae6662ebabc4b9619b10e516ea6963d",
   "channel": null,
-  "source_sha256": "801d20491f70df2c1edbd3bd1270743ab780795cc21f90268af23e54b5ad1377",
-  "shared_config_sha256": "031deeebee90717da1da2f7d5c454c1bbd0f07c68505042fe7f02c1f1b7e4847",
+  "source_sha256": "b120dbb9f73319d676acdb60bc1170a36815aa5e7810404b3bed26ecb6b81294",
+  "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "f4bfc6fa7578f0f830c340332ecba6997661fe69c735b9b09863184fb67067b6",
+      "sha256": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da",
       "channels": {
         "current_sha256": "321f195bc51c2c6effde6936aa371a619b537962ccc382d58012dfac6f1816f8",
-        "next_sha256": "321f195bc51c2c6effde6936aa371a619b537962ccc382d58012dfac6f1816f8"
+        "next_sha256": "652c018590563c8669008a10dde2f9f5b00dd207951f86a4d9438c40d24424be"
       }
     },
     {

@@ -24,19 +24,21 @@ import Procedures from '@site/src/components/Procedures';
 
 In Zilliz Cloud, a backup is a copy of the data that allows you to restore the entire cluster or specific collections in the event of data loss or system failure.
 
-
 Backup creation incurs additional [charges](/docs/storage-cost), with pricing based on the cloud region where the backup is stored. All backup files are stored in the same cloud region as the source cluster. For example, a cluster in `AWS us-west-2` will have its backups stored in `AWS us-west-2`.
 
+<NextChannel action="include">
+
+For clusters running Milvus 3.0.x, backups include built index files. You cannot exclude these files when creating a backup. Their size is included in the backup storage charges.
+
+</NextChannel>
 
 This guide explains how to **manually create backups**. To automate backup creation, see [Schedule Automatic Backups](./schedule-automatic-backups).
-
 
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
-
 
 ## Limits\{#limits}
 
@@ -66,10 +68,7 @@ This feature is available only to **Dedicated** clusters.
 
 ## Create cluster backup\{#create-cluster-backup}
 
-
 You can create a backup of an entire cluster and later restore either the whole cluster or selected collections. If you need to copy your backup file to other cloud regions for disaster recover, you can configure the copy policies while creating a backup. For details, refer to [Copy To Other Regions](./backup-to-other-regions).
-
-
 
 ### Via web console\{#via-web-console}
 
@@ -111,10 +110,7 @@ curl --request POST \
       }'
 ```
 
-
 The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/job-center).
-
-
 
 ```bash
 {
@@ -129,10 +125,7 @@ The following is an example output. A backup job is generated and you can check 
 
 ## Create collection backup\{#create-collection-backup}
 
-
 To back up a specific collection or a subset of collections in a cluster, create a collection-level backup. If you need to copy your backup file to other cloud regions for disaster recover, you can configure the copy policies while creating a backup. For details, refer to [Copy To Other Regions](./backup-to-other-regions).
-
-
 
 ### Via web console\{#via-web-console-1}
 
@@ -177,10 +170,7 @@ curl --request POST \
 }'
 ```
 
-
 The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/job-center).
-
-
 
 ```bash
 {
@@ -207,7 +197,6 @@ It is recommended to avoid major DDL (Data Definition Language) operations—suc
 
 This depends on the creation method of the backup file. All [automatic backups](./schedule-automatic-backups) are deleted along with the original cluster. But manual cluster backups are retained permanently and will not be deleted when the cluster is deleted. You must delete them manually if no longer needed.
 
-
 ### What will happen if I back up an encrypted cluster?\{#what-will-happen-if-i-back-up-an-encrypted-cluster}
 
 When you back up an encrypted cluster, all data within the encryption scope remains encrypted, and a key icon appears next to the name in the **Backup File** column.
@@ -217,4 +206,3 @@ When you back up an encrypted cluster, all data within the encryption scope rema
 When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption.
 
 For details, refer to [Restore from an encrypted backup](./restore-from-backup-files#restore-from-an-encrypted-backup-file).
-

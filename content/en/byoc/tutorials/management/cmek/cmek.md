@@ -48,6 +48,8 @@ All data-related files stored in the following locations are encrypted:
 
 ## Limitations\{#limitations}
 
+<NextChannel action="exclude">
+
 - Customer-managed encryption keys are managed at the project level.
 
 - You can add up to 20 unique keys to each project. Adding duplicate keys will cause failures.
@@ -60,6 +62,23 @@ All data-related files stored in the following locations are encrypted:
 
 - Clusters compatible with Milvus v3.0.x do not support CMEK yet. Zilliz Cloud will skip clusters with CMEK enabled during automatic upgrades, and a manual upgrade attempt will return an error, leaving the cluster compatible with Milvus v2.6.x.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- Customer-managed encryption keys are managed at the project level.
+
+- You can add up to 20 unique keys to each project. Adding duplicate keys will cause failures.
+
+- Once a cluster is encrypted, migrating collections across databases is prohibited.
+
+- Always ensure that the cloud provider and region of a KMS key match those of the Zilliz Cloud cluster using that key.
+
+- To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.  Upgrading clusters does not encrypt data prior to the upgrade.
+
+- CMEK is not supported on clusters running Milvus 3.0.x. Zilliz Cloud will skip clusters with CMEK enabled during automatic upgrades, and a manual upgrade attempt will return an error, leaving the cluster compatible with Milvus v2.6.x.
+
+</NextChannel>
 
 ## Supported KMS providers\{#supported-kms-providers}
 

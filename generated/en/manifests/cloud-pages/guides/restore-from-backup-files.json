@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "restore-from-backup-files",
-  "master_sha": "9c9928dc3bdc8b28f4f1a11e0cc6064454a023a0",
-  "dev_commit": "55da8656b2d1e15701b5ab3843f65e905d397791",
+  "master_sha": "0b4fb4ac5408a77a37c4ef8492e618479d77af6b",
+  "dev_commit": "0089d7b07ae6662ebabc4b9619b10e516ea6963d",
   "channel": null,
-  "source_sha256": "07ec67e029f8e7f41d01f71b740365ce8cbdd3c4942ebd0052ddda0198450627",
-  "shared_config_sha256": "031deeebee90717da1da2f7d5c454c1bbd0f07c68505042fe7f02c1f1b7e4847",
+  "source_sha256": "6c8dc058954f8d67ea12b54942413ff7089377bf74a0145040e87c9924da0e4a",
+  "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "17a867146f26402d1a7ba62f0935576d13d5fc44f895a801671529a6abafbe9b",
+      "sha256": "f0fbd7cded0f3dc670c3b955a9cec80692139833691e382787ea40bdaad82190",
       "channels": {
         "current_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66",
-        "next_sha256": "0a26329697e6d658b945260661faa33012b57583b7f1932d2921e5d5558d1a66"
+        "next_sha256": "001b35f206b3262e3994d0622adc2698a77be05aee046069e2b2b6a39fb1ba1f"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "2f48a79dc0c663ebd2bf6466e3b08f2ee43aaf4a0ef5f83466581ef5b75314f3",
+      "sha256": "048ef56d3b2c8a4ebd890e1a6bf2f24819893e7175d2f6fbf4a6498e9388654f",
       "channels": {
         "current_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30",
-        "next_sha256": "056bb0635b37118471cae9f5bad989e13c94cebe7407e77f0e71f1d335168b30"
+        "next_sha256": "70f3475474b9104e2864ce4a283720dab872b3711d8985378fb7b554c8ce67c1"
       }
     }
   ],

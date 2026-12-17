@@ -24,6 +24,8 @@ In Zilliz Cloud, storage costs are incurred when you store data or backup files,
 
 You will be billed for storage in the following scenarios:
 
+<NextChannel action="exclude">
+
 - Dedicated cluster: data stored in your Dedicated cluster.
 
 - Serverless cluster: data stored in your Serverless cluster.
@@ -38,17 +40,51 @@ You will be billed for storage in the following scenarios:
 
 - [Managed volume](./managed-volume) storage: either structured data or collections of unstructured data files stored in a volume.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- Dedicated cluster: data stored in your Dedicated cluster.
+
+- Serverless cluster: data stored in your Serverless cluster.
+
+- [Database](./database): data stored in your databases used for Search in Lake-Search.
+
+    - Data and indexes in your managed collections.
+
+    - Indexes in your external collections.
+
+- [Backup](./create-backup) storage: backup files you create for disaster recovery. Backups of clusters running Milvus 3.0.x include built index files. Backups of clusters running Milvus 2.6.x do not.
+
+- [Managed volume](./managed-volume) storage: either structured data or collections of unstructured data files stored in a volume.
+
+</NextChannel>
+
 ## Cost calculation\{#cost-calculation}
 
 ```plaintext
 Storage Cost = Storage Unit Price x Data Size x Duration
 ```
 
+<NextChannel action="exclude">
+
 - Storage Unit Price: Determined by the cloud region and the cluster type. For detailed rates, refer to [Zilliz Cloud Pricing](https://zilliz.com/pricing).
 
 - Data Size: The size of all data stored or the size of backup files which is measured in GB.
 
 - Duration: The length of time data or backup files are stored in Zilliz Cloud.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- Storage Unit Price: Determined by the cloud region and the cluster type. For detailed rates, refer to [Zilliz Cloud Pricing](https://zilliz.com/pricing).
+
+- Data Size: The size of all data stored or the size of backup files which is measured in GB. For clusters running Milvus 3.0.x, the billable backup file size includes built index files. This may increase backup storage costs compared with Milvus 2.6.x, even though the backup storage unit price remains unchanged.
+
+- Duration: The length of time data or backup files are stored in Zilliz Cloud.
+
+</NextChannel>
 
 ## Billing rules\{#billing-rules}
 
@@ -84,6 +120,8 @@ The total data storage cost is `$0.025 x 500 × 1 = $12.50`.
 
 Suppose your cluster configuration is as follows:
 
+<NextChannel action="exclude">
+
 - **Cloud Provider & Region**: AWS us-east-1 (Virginia)
 
 - **Cluster Type**: Performance-optimized
@@ -91,6 +129,20 @@ Suppose your cluster configuration is as follows:
 - **Backup File Size**: 20 GB
 
 - **Backup File Retention Period**: 44 days 6 hours
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Cloud Provider & Region**: AWS us-east-1 (Virginia)
+
+- **Cluster Type**: Performance-optimized
+
+- **Backup File Size**: 20 GB (including built index files for a cluster running Milvus 3.0.x)
+
+- **Backup File Retention Period**: 44 days 6 hours
+
+</NextChannel>
 
 With the cloud provider and region, and the cluster type information, you can find on the [Pricing Page](https://zilliz.com/pricing) that the storage unit price is **&#36;0.025/GB per month**.
 

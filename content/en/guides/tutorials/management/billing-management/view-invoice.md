@@ -38,9 +38,7 @@ Each invoice is composed of several key components. This section will walk throu
 
 The billing cycle, displayed at the top of your invoice, shows the period during which charges are calculated, along with the payment due date.
 
-
 ![Vp6Rwz3Eph1IuXbQgKScVcSEnZg](https://zdoc-images.s3.us-west-2.amazonaws.com/Vp6Rwz3Eph1IuXbQgKScVcSEnZg.png)
-
 
 - **Billing Cycle:** Typically a month-long period starting at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month. For example, Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC). Charges accumulate for your usage throughout this period and your invoice status remains “**unbilled**”.
 
@@ -52,8 +50,6 @@ The billing cycle, displayed at the top of your invoice, shows the period during
 - **Grace Period:** A 14-day window during which payments can still be made. During this time, daily email reminders are sent, and the invoice status remains “**unpaid**” until successful payment.
 
 - **Overdue Date:** If the payment remains unpaid, the invoice status becomes “**overdue**”. It is recommended to pay promptly, as your organization may be frozen the next day. Without payment within one day of freezing, all clusters (Serverless and Dedicated) will be automatically moved to [recycle bin](./use-recycle-bin) and will be retained there for 30 days.
-
-
 
 ## Invoice status\{#invoice-status}
 
@@ -85,7 +81,6 @@ The summary section provides a high-level overview of the charges on your invoic
 
 - **Amount Due/Amount Paid:** The final amount you need to pay or have paid.
 
-
 ## Summary by cluster plan\{#summary-by-cluster-plan}
 
 Zilliz Cloud offers three cluster types: Free, Serverless, and Dedicated. Charges apply only for Serverless and Dedicated clusters.
@@ -102,6 +97,8 @@ Zilliz Cloud offers three cluster types: Free, Serverless, and Dedicated. Charge
 
 Additional charges include:
 
+<NextChannel action="exclude">
+
 - **Backup Costs:** Calculated as `Backup File Size x Backup Retention Period` and measured in  "GB-month", which refers to the usage of 1 GB of backup file retained for 1 month. <strong>Backup is billed at a minimum of 1 day, even for shorter retention period.</strong> This means if the backup file is created but kept for less than one day, it will still be charged at the rate for one day.
 
 - **Storage Costs:** Calculated as `Current Storage Size x Cluster Runtime` and measured in "GB-Hour", which refers to the usage of 1 GB of data stored for 1 hour. **Storage is billed at a minimum of 1 hour, even for shorter storage durations.**
@@ -112,6 +109,23 @@ Additional charges include:
 
     </Admonition>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Backup Costs:** Calculated as `Backup File Size x Backup Retention Period` and measured in  "GB-month", which refers to the usage of 1 GB of backup file retained for 1 month. <strong>Backup is billed at a minimum of 1 day, even for shorter retention period.</strong> This means if the backup file is created but kept for less than one day, it will still be charged at the rate for one day.
+
+    For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files.
+
+- **Storage Costs:** Calculated as `Current Storage Size x Cluster Runtime` and measured in "GB-Hour", which refers to the usage of 1 GB of data stored for 1 hour. **Storage is billed at a minimum of 1 hour, even for shorter storage durations.**
+
+    <Admonition type="info" title="Notes">
+
+    For storage cost, runtime is defined as the period during which the cluster status is "**Running**", "**Modifying**", "**Frozen**", etc. Cluster under the following status is not charged: "**Creating**".
+
+    </Admonition>
+
+</NextChannel>
 
 ## Invoice details\{#invoice-details}
 
@@ -205,4 +219,3 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
     - Deleted clusters are retained in the recycle bin for 30 days. If you still need the clusters, pease make the overdue payments within 30 days from cluster deletion.
 
     - If you have any problems when making the payment or restoring the clusters, please [submit a support ticket](http://support.zilliz.com).
-

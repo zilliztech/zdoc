@@ -26,17 +26,27 @@ The restore feature in Zilliz Cloud lets you recover data from backup files in c
 
 This guide walks you through how to restore a full or partial cluster from backup files.
 
-
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
 
-
 ## Limits\{#limits}
 
+<NextChannel action="exclude">
+
 - **Access Control**: You must be a project admin, organization owner, or have a custom role with backup privileges.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Access Control**: You must be a project admin, organization owner, or have a custom role with backup privileges.
+
+- **Encryption**: You cannot enable CMEK if the target cluster runs Milvus 3.0.x.
+
+</NextChannel>
 
 ## Restore a full cluster\{#restore-a-full-cluster}
 
@@ -54,8 +64,6 @@ During restoration, you may also configure the followings:
 
 
 - Select whether to enable encryption at rest with CMEK. For details, see [Customer-Managed Encryption Keys](/docs/cmek).
-
-
 
 After the restore, **a new password** is generated for the `db_admin` user. Use this password to connect to the restored cluster.
 
@@ -132,10 +140,7 @@ The following table explains the parameters.
    </tr>
 </table>
 
-
 The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
-
-
 
 ```bash
 {
@@ -239,10 +244,7 @@ curl --request POST \
 }'
 ```
 
-
 The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
-
-
 
 ```bash
 {
@@ -252,7 +254,6 @@ The following is an example output. A restore job is generated and you can check
   }
 }
 ```
-
 
 ## Restore from an encrypted backup file\{#restore-from-an-encrypted-backup-file}
 
@@ -273,7 +274,6 @@ The restoration procedure from an encrypted backup is almost the same as a norma
 - When this option is enabled, the cluster created after the restoration is encrypted using the KMS key specified below.
 
 - When this option is disabled, the cluster created after the restoration is unencrypted.
-
 
 ## FAQ\{#faq}
 
