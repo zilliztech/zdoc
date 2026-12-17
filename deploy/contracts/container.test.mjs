@@ -578,7 +578,7 @@ test('every English nginx 301 rule is mirrored to ja-JP or recorded as an exempt
 test('the 2026-10-31 GA-derived cleanup fixes wrong targets and sends dead CLI leaves to the live CLI hub', () => {
   const en = read('deploy/en/nginx.conf');
   // /reference/api/go/Vector/Insert() used to target the Query successor page.
-  assert.match(en, /location = \/reference\/api\/go\/Vector\/Insert\(\) \{\s*return 301 \/reference\/go\/go\/v2-Vector-Insert;\s*\}/);
+  assert.match(en, /location = \/reference\/api\/go\/Vector\/Insert\(\) \{\s*return 301 \/reference\/go\/go\/Vector-Insert;\s*\}/);
   // The CLI reference was PARTIALLY retired: the section root /reference/cli and
   // a leaf set (Completion-*, MilvusStandalone-*) are gone, but the
   // /reference/cli/cli/overview hub and most leaves are still published (verified
@@ -599,8 +599,8 @@ test('the 2026-10-31 GA-derived cleanup fixes wrong targets and sends dead CLI l
   assert.match(en, /location = \/ja-JP\/docs\/byoc\/zilliz-cloud-ips \{ return 301 \/ja-JP\/docs\/zilliz-cloud-ips; \}/);
   assert.match(read('deploy/zh-CN/nginx.conf'), /location = \/docs\/byoc\/zilliz-cloud-ips \{ return 301 \/docs\/zilliz-cloud-ips; \}/);
   // GA-evidenced retired SDK reference paths, targets verified live 2026-10-31.
-  assert.match(en, /location = \/reference\/go\/v2-Vector-Query \{ return 301 \/reference\/go\/go\/v2-Vector-Query; \}/);
-  assert.match(en, /location = \/reference\/go\/v2-Vector-Search \{ return 301 \/reference\/go\/go\/v2-Vector-Search; \}/);
+  assert.match(en, /location = \/reference\/go\/v2-Vector-Query \{ return 301 \/reference\/go\/go\/Vector-Query; \}/);
+  assert.match(en, /location = \/reference\/go\/v2-Vector-Search \{ return 301 \/reference\/go\/go\/Vector-Search; \}/);
   assert.match(en, /location = \/reference\/go\/v1-Collection-Insert \{ return 301 \/reference\/go; \}/);
   assert.match(en, /location = \/reference\/python\/Rerankers \{ return 301 \/reference\/python; \}/);
   assert.match(en, /location = \/reference\/python\/Vector-GroupBy \{ return 301 \/reference\/python; \}/);
