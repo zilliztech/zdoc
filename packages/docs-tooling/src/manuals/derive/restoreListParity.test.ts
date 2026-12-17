@@ -11,9 +11,17 @@ import {referenceSidebars} from './workflowUnits';
 // selector runs the manuals vitest suite) — a lagging shell list fails the PR
 // instead of the production fetch readiness gate (the #1515 -> #1595 outage
 // pattern this guards against).
+// Sidebars the shell list must restore that are NOT reference-manual sidebars:
+// the TOC control-plane workstream (its own registry) publishes the English
+// release-notes sidebar, and the restore list is the only place that knows it.
+const EXTRA_MANAGED_SIDEBARS = [
+  'generated/en/sidebars/releases.sidebar.js',
+];
+
 const expectedManagedSidebars = [
   'generated/en/sidebars/guides.sidebar.js',
   'generated/en/sidebars/guides-byoc.sidebar.js',
+  ...EXTRA_MANAGED_SIDEBARS,
   ...referenceSidebars().map((sidebar) => `generated/en/sidebars/${sidebar}.sidebar.js`),
 ];
 

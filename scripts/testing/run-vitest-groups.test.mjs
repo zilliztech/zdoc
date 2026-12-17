@@ -366,6 +366,33 @@ test('an owned child that ignores TERM receives bounded KILL escalation',async()
   const delay=result.signals[1].at-result.signals[0].at
   assert.ok(delay>=100&&delay<190,`one fixed100ms grace, observed ${delay}ms`)
 })
+test('continue-on-failure runs every phase and still reports the failure',async()=>{
+  const started=[]
+  const r=await runPhases(
+    [{name:'a',files:['a']},{name:'b',files:['b']},{name:'c',files:['c']}],
+    async phase=>{started.push(phase.name);return {...phase,success:phase.name!=='b'}},
+    {continueOnFailure:true},
+  )
+  assert.deepEqual(started,['a','b','c'])
+  assert.equal(r.success,false)
+  assert.deepEqual(r.unrun,[])
+  assert.deepEqual(r.completed.filter(p=>!p.success).map(p=>p.name),['b'])
+})
+test('the fail-fast default is unchanged when continue-on-failure is off',async()=>{
+  const started=[]
+  const r=await runPhases(
+    [{name:'a',files:['a']},{name:'b',files:['b']}],
+    async phase=>{started.push(phase.name);return {...phase,success:false}},
+  )
+  assert.deepEqual(started,['a'])
+  assert.deepEqual(r.unrun,['b'])
+})
+test('continue-on-failure accepts only the full scope',()=>{
+  assert.equal(parseOptions(['--scope','all','--continue-on-failure']).continueOnFailure,true)
+  assert.equal(parseOptions(['--scope','all']).continueOnFailure,false)
+  assert.throws(()=>parseOptions(['--scope','shared-docs','--continue-on-failure']),/full-scope diagnostic mode/)
+})
+
 test('controller exception prevents subsequent phases and is not an ordinary skip',async()=>{
   let calls=0
   const r=await runPhases([{name:'a',files:['a']},{name:'b',files:['b']}],async()=>{calls++;throw new Error('controller failed')})

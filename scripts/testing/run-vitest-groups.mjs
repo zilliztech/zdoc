@@ -84,8 +84,10 @@ export async function withGateDeadline(work,{milliseconds=15*60*1000,evidenceRoo
 
 const PHASE_NAMES=[...LIGHT_PHASE_NAMES,'reference-integration',...ISOLATED_SHARED_PHASE_NAMES]
 export function parseOptions(args) {
-  const options={scope:null,output:null,reporters:[],phases:null}
+  const options={scope:null,output:null,reporters:[],phases:null,continueOnFailure:false}
   for(let i=0;i<args.length;i++) {
+    // Bare switches carry no value; checked before the value-consuming branch.
+    if(args[i]==='--continue-on-failure'){options.continueOnFailure=true;continue}
     const [key,...rest]=args[i].split('='),value=rest.length?rest.join('='):args[++i]
     if(!value||value.startsWith('--'))throw new Error(`Missing value or unsupported option: ${key}`)
     if(key==='--scope'&&options.scope===null&&['all','shared-docs'].includes(value))options.scope=value
@@ -101,6 +103,7 @@ export function parseOptions(args) {
     else throw new Error(`Unsupported grouped-gate option: ${key}; use direct Vitest for narrowed diagnostics`)
   }
   if(!options.scope)throw new Error('Expected --scope all or --scope shared-docs')
+  if(options.continueOnFailure&&options.scope!=='all')throw new Error('--continue-on-failure is a full-scope diagnostic mode')
   return options
 }
 
@@ -373,7 +376,7 @@ export function comparePlatformSkips(observed,declared) {
   return problems.sort()
 }
 
-export async function runPhases(phases,execute) {
+export async function runPhases(phases,execute,{continueOnFailure=false}={}) {
   const completed=[]
   const runOne=async phase=>{
     try{return await execute(phase)}
@@ -382,12 +385,18 @@ export async function runPhases(phases,execute) {
   // The phases run in order. The isolated phases are measured against their own
   // per-case deadlines, so running them together only adds scheduler contention:
   // a measured local run lost a 15s case to that contention.
+  //
+  // `continueOnFailure` keeps going after a failed phase so one local run
+  // surfaces every failing phase instead of only the first (the CI gate keeps
+  // the fail-fast default: its jobs are per-phase already).
   for(let index=0;index<phases.length;index++) {
     const phase=phases[index]
     const result=await runOne(phase)
     completed.push(result)
-    if(!result.success)return {success:false,completed,unrun:phases.slice(index+1).flatMap(p=>p.files)}
+    if(!result.success&&!continueOnFailure)return {success:false,completed,unrun:phases.slice(index+1).flatMap(p=>p.files)}
   }
+  const failed=completed.filter(phase=>!phase.success)
+  if(failed.length)return {success:false,completed,unrun:[]}
   return {success:true,completed,unrun:[]}
 }
 
@@ -724,7 +733,7 @@ export async function runGate(options) {
         console.log(`${phase.name}: ${completed.success?'PASS':'FAIL'}; evidence ${directory}`)
         if(!completed.success)await reportPhaseFailure(phase,completed,directory)
         return completed
-      })
+      },{continueOnFailure:options.continueOnFailure})
       const declaredSkips=await step('platform skip declaration',()=>readPlatformSkipDeclaration(cwd))
       observedSkips=observedPlatformSkips(result.completed.map(phase=>phase.raw).filter(Boolean),cwd)
       const skipProblems=result.completed.every(phase=>phase.success)?comparePlatformSkips(observedSkips,declaredSkips):[]
