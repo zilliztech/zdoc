@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "d46346b10ef28f4af8cce6cec5746de6ca3131dd161f5bbfd0dcc7ffa41b5c29",
+    "source_sha256": "de76cd3346b53afdaaf2bc746cf19d73a3edc672841544e8fd7c313d5cd1e177",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T00:14:47.356Z"
+    "updated_at": "2026-12-17T07:52:43.555Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -556,7 +556,7 @@
     {
       "anchor": "example-2-using-exponentiation",
       "en_sha256": "4a2a885fa774ca4ceac958b1df0d3373681f9547f9994d75d02e41f668f4ee83",
-      "zh_sha256": "af37a38c3c5af0e5aa3a6a81042b1e08b884ac0c6c4e61b01c38b0dfd76341e0",
+      "zh_sha256": "bbb9242faad1a695fe2ce9ad4ef593f5f97ed02a375ee1e1e8b564b5ee23808f",
       "code_blocks": [
         {
           "lang": "python",
@@ -601,9 +601,9 @@
       ]
     },
     {
-      "anchor": "bitwise-operators-or-public",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "089ebaba90245526c8f7ded50db3fcc4033cf935da023feb63a8eecef281f832",
+      "anchor": "bitwise-operators",
+      "en_sha256": "cf10eeb5a5303c4b6003fe09c0c93dcfba913729f8bb6557933d40ed138af136",
+      "zh_sha256": "7e6bfdba16e63bca291db86ab1ce40b1ef545942618d60f427db800409cc9a37",
       "code_blocks": []
     },
     {

@@ -164,7 +164,7 @@ while (results.hasNext()) {
 
 - 包含 element-nullable 子字段或标量 array 子字段的 Collection 不支持 binlog 导入（如备份恢复）和快照源导入。
 
-pymilvus BulkWriter 在所有支持的格式中都支持上述 StructArray 形态，包括 element-nullable 子字段和可空的 StructArray 值。请在 writer 的 `add_row()` 调用中使用相同的行形态。
+使用 PyMilvus 的 BulkWriter 时，请选择支持 StructArray 的输出格式，并调用 `writer.append_row(row)` 逐行写入数据。用 Python 字典 `row` 表示一行数据，用字典列表表示 StructArray 字段中的各个 Struct 元素。对于元素可为空的子字段和可为空的 StructArray 字段，请遵循上述空值规则。
 
 Schema 侧的限制详见 [StructArray 限制](./struct-array-limits)。
 
