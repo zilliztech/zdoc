@@ -1,0 +1,124 @@
+name: cloud-sdk upstream drift watchdog
+
+on:
+  schedule:
+    # Disjoint from REST (17 4), CLI (43 4) and Terraform (31 5); the lane
+    # joins the shared disjoint-schedule assertion when it registers at P2.
+    # 57 5 is the slot design/15 §11.3 proposed.
+    - cron: '57 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-sdk-upstream-drift-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out immutable tooling revision
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      # The extractor imports the pinned zilliz-sdk; requests is its only base
+      # dependency (extras stay lazy), so the reproduction environment is one
+      # exact pin (design/13 §5.3).
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt
+
+      - name: Install extractor dependencies
+        run: pip install -r packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the cloud-sdk upstream suite
+        run: pnpm test:cloud-sdk-upstream
+
+      # Read-only: the lock pins a released version and is never written here.
+      # The scan follows the shared exit contract (design/14 §3.3): a newer
+      # stable release is data in the report, not a failed job. Every secret in
+      # this fallback chain is a contents:read token on the private monorepo
+      # (design/13 D9 reuses the REST credentials); the dedicated
+      # CLOUD_SDK_UPSTREAM_GITHUB_TOKEN wins when provisioned.
+      - name: Scan release drift
+        id: scan
+        env:
+          CLOUD_SDK_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud-sdk-upstream/drift-watchdog.js --out tmp/cloud-sdk-upstream-watchdog
+
+      # P1 SHADOW dispatch (design/15 §6): the refresh workflow does not exist
+      # until P2, so the plan is always computed and never executed — the kill
+      # switch is pinned below regardless of the repo variable. P2 flips this
+      # step to the Terraform shape (variable-gated --execute).
+      - name: Compute the dispatch plan (shadow, never dispatches at P1)
+        id: dispatch
+        if: ${{ steps.scan.conclusion == 'success' }}
+        env:
+          CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED: '1'
+        run: |
+          echo "::notice::P1 shadow mode: the dispatch plan is computed but nothing is dispatched (the refresh lane lands at P2)."
+          node scripts/cloud-sdk-upstream/dispatch-refresh.js \
+            --report tmp/cloud-sdk-upstream-watchdog/watchdog-report.json \
+            --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json \
+            --out tmp/cloud-sdk-upstream-watchdog/dispatch-plan.json \
+            --repo "$GITHUB_REPOSITORY"
+
+      # Reproducibility gate: sparse-checkout the pinned commit from the
+      # private monorepo, re-run the vendored extractor, and require the
+      # committed skeleton to match it exactly. A mismatch fails the job so a
+      # stale baseline (or a moved tag) cannot pass silently. Runs after a scan
+      # failure too, so the evidence covers the whole lane.
+      - name: Verify the pinned source against the committed skeleton
+        id: verify
+        if: ${{ always() }}
+        env:
+          CLOUD_SDK_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkSkeleton.js --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json --out tmp/cloud-sdk-upstream-watchdog
+
+      - name: Upload drift report
+        if: ${{ always() && hashFiles('tmp/cloud-sdk-upstream-watchdog/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-sdk-upstream-drift-${{ github.run_id }}
+          path: tmp/cloud-sdk-upstream-watchdog
+          if-no-files-found: error
+          retention-days: 14
+
+      # Each fragment is independent: a scan failure leaves no watchdog report,
+      # but the reproducibility gate still ran (always()) and its evidence must
+      # reach the summary exactly then.
+      - name: Append report to step summary
+        if: ${{ always() }}
+        run: |
+          out=tmp/cloud-sdk-upstream-watchdog
+          found=0
+          for fragment in watchdog-report.md dispatch-plan.md skeleton-verify.md; do
+            if [ -f "$out/$fragment" ]; then
+              cat "$out/$fragment" >> "$GITHUB_STEP_SUMMARY"
+              found=1
+            fi
+          done
+          if [ "$found" = 0 ]; then
+            echo '::notice::No watchdog evidence was produced; see the failing step.'
+          fi

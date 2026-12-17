@@ -22,11 +22,36 @@ gates), with the pinned SDK source as the capability truth.
   `fetch-docs.yml --group cloud-sdk` dispatch after the master→dev tooling
   sync publishes them. Reviewers reproduce the full page set locally with the
   generation command below.
-- **Not yet built (design/15 P1–P3):** the read-only drift watchdog (P1), the
-  refresh lane and the shared `common/upstream/lanes.js` registration (P2),
-  and the zh-CN overlay flip (P3). The lane is deliberately absent from the
-  upstream loop until P1/P2; `CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED` does
-  not exist yet either.
+- **P1 landed (2026-12-17):** the read-only upstream loop.
+  `.github/workflows/cloud-sdk-upstream-drift-watchdog.yml` runs daily
+  (`57 5 * * *`, disjoint from REST `17 4`, CLI `43 4`, Terraform `31 5`) with
+  `contents: read`. The scan compares the newest stable `zilliz-sdk-v*` tag on
+  the private monorepo against the pin (pre-releases are report info only); an
+  `always()` reproducibility gate then sparse-checks out the pinned commit
+  with `http.extraHeader` authentication, re-runs the vendored extractor, and
+  requires the committed skeleton to match byte-for-byte (`CLOUD_SDK_SKELETON_STALE`
+  otherwise). The gate fetches the pinned commit by SHA, so it cannot see a
+  moved tag; the scan does: it compares the pin tag's peeled commit from the
+  tag listing with the lock and fails the scan as
+  `CLOUD_SDK_UPSTREAM_PIN_TAG_MOVED` (re-pointed) or
+  `CLOUD_SDK_UPSTREAM_PIN_TAG_MISSING` (deleted); a truncated listing records
+  `pinTag.state: unverified` instead. Any gate failure (pin mismatch, checkout,
+  extraction) still writes `skeleton-verify.json`/`.md` with `status: error`,
+  and the step summary appends each evidence fragment independently.
+  Drift exits 0 and rides the report artifact + step summary (design 14
+  §3.3). The dispatch step is a **pinned shadow**: the plan is always computed
+  with the kill switch forced on and nothing dispatches, because the refresh
+  workflow does not exist until P2. The lane is deliberately **not registered**
+  in `common/upstream/lanes.js` yet — registration obliges a refresh workflow
+  by lane-contract (design 14 §5), so P1 uses a local lane descriptor and its
+  own workflow shape test (`cloudSdkWatchdog.workflow.test.js`), which retires
+  when P2 registers the lane (the Terraform P1 precedent). First real-run
+  evidence (2026-12-17): scan `no-drift` (pin 0.1.2 = newest stable) and the
+  full gate verified the committed skeleton against the pinned
+  `ec51f7a` checkout.
+- **Not yet built (design/15 P2–P3):** the refresh lane and the
+  `common/upstream/lanes.js` registration + live dispatch (P2), and the zh-CN
+  overlay flip (P3).
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
@@ -142,6 +167,15 @@ node -e "console.log(require('./packages/docs-tooling/src/reference/cloud-sdk/cl
 
 # P0 contract suite
 pnpm test:cloud-sdk-publication-contract
+
+# P1 upstream suite (fully stubbed: fetch/git/python injected)
+pnpm test:cloud-sdk-upstream
+
+# Live read-only loop (needs a contents:read token on the private monorepo)
+node scripts/cloud-sdk-upstream/drift-watchdog.js --out tmp/cloud-sdk-upstream-watchdog
+node packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkSkeleton.js \
+  --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json \
+  --out tmp/cloud-sdk-upstream-watchdog [--python-bin /path/to/venv/bin/python3]
 ```
 
 The fetch/publish pipeline calls the same generator through

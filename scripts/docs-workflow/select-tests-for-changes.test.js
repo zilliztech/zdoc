@@ -66,7 +66,10 @@ test('grouped Vitest support maps every new path to its contract and both comple
   }
   const scripts = JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'package.json'), 'utf8')).scripts
   assert.equal(scripts['test:shared-docs'], 'node scripts/testing/run-vitest-groups.mjs --scope shared-docs')
-  assert.equal(scripts['test:frontend'], 'node scripts/testing/run-vitest-groups.mjs --scope all')
+  // The local full-scope gate reports every failing phase in one run; the
+  // fail-fast form stays available as test:frontend:phase for a single result.
+  assert.equal(scripts['test:frontend'], 'node scripts/testing/run-vitest-groups.mjs --scope all --continue-on-failure')
+  assert.equal(scripts['test:frontend:phase'], 'node scripts/testing/run-vitest-groups.mjs --scope all')
 })
 
 // Real representative paths for a matrix/path-filter pattern: exact patterns
