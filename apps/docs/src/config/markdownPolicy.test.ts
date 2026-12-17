@@ -93,9 +93,61 @@ describe('channel-gated page TOC', () => {
   const headings = docsRequire('@docusaurus/mdx-loader/lib/remark/headings').default;
   const toc = docsRequire('@docusaurus/mdx-loader/lib/remark/toc').default;
 
-  it.each(['en', 'zh-CN'] as const)('annotates the generated %s TOC after heading IDs are assigned', async site => {
+  function evaluateHeadings(source: string[], site: 'en' | 'zh-CN') {
     const policy = resolveMarkdownPolicy({remarkPlugins: [], rehypePlugins: []}, site);
-    const mdx = await evaluate([
+    return evaluate(source.join('\n\n'), {
+      ...runtime,
+      baseUrl: import.meta.url,
+      remarkPlugins: [
+        ...policy.beforeDefaultRemarkPlugins,
+        [headings, {anchorsMaintainCase: false}],
+        toc,
+        ...policy.remarkPlugins,
+      ],
+    });
+  }
+
+  it.each([
+    {first: 'exclude', second: 'include', overview: 'current', replacement: 'next'},
+    {first: 'include', second: 'exclude', overview: 'next', replacement: 'current'},
+  ])('keeps a shared slug on its own channel with $first first', async ({first, second, overview, replacement}) => {
+    const mdx = await evaluateHeadings([
+      '<NextChannel action="' + first + '">',
+      '## Overview',
+      '</NextChannel>',
+      '<NextChannel action="' + second + '">',
+      '## 新版概览\\{#overview}',
+      '</NextChannel>',
+    ], 'zh-CN');
+    expect(mdx.toc).toEqual([
+      {level: 2, id: 'overview', value: 'Overview', releaseChannel: overview},
+      {level: 2, id: 'overview', value: '新版概览', releaseChannel: replacement},
+    ]);
+  });
+
+  it('aligns headings when Docusaurus skips titles and empty headings or spreads an imported TOC', async () => {
+    // A self-contained MDX import supplies a TOC slice without loading a fixture file.
+    const mdx = await evaluateHeadings([
+      'import Partial from "data:text/javascript,export default () => null; export const toc = [{id: \'partial\'}]#partial.mdx"',
+      '# Title',
+      '##',
+      '## ![Logo](logo.svg)',
+      '<Partial />',
+      '<NextChannel action="include">',
+      '## Future',
+      '</NextChannel>',
+      '## More',
+    ], 'en');
+    expect(mdx.toc).toEqual([
+      {level: 2, id: 'logo', value: 'Logo'},
+      {id: 'partial'},
+      {level: 2, id: 'future', value: 'Future', releaseChannel: 'next'},
+      {level: 2, id: 'more', value: 'More'},
+    ]);
+  });
+
+  it.each(['en', 'zh-CN'] as const)('annotates the generated %s TOC after heading IDs are assigned', async site => {
+    const mdx = await evaluateHeadings([
       '## Overview',
       '<NextChannel action="include">',
       '## 故障排查\\{#troubleshooting}',
@@ -108,15 +160,7 @@ describe('channel-gated page TOC', () => {
       '## Another section',
       '</NextChannel>',
       '## More',
-    ].join('\n\n'), {
-      ...runtime,
-      remarkPlugins: [
-        ...policy.beforeDefaultRemarkPlugins,
-        [headings, {anchorsMaintainCase: false}],
-        toc,
-        ...policy.remarkPlugins,
-      ],
-    });
+    ], site);
     expect(mdx.toc).toEqual([
       {level: 2, id: 'overview', value: 'Overview'},
       {level: 2, id: 'troubleshooting', value: '故障排查', releaseChannel: 'next'},
