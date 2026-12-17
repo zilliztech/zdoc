@@ -137,6 +137,13 @@ allow:
   - 'Clusters compatible with Milvus v3.0.x do not support CMEK yet. Zilliz Cloud will skip clusters with CMEK enabled during automatic upgrades, and a manual upgrade attempt will return an error, leaving the cluster compatible with Milvus v2.6.x.'
   - 'Clusters with CMEK enabled cannot be upgraded to be compatible with Milvus v3.0.x yet. Zilliz Cloud will skip such clusters during automatic upgrades, and a manual upgrade attempt will return an error.'
   - 'Snapshots are not yet available on global clusters compatible with Milvus v3.0.x (planned for January).'
+  # Preserve the CMEK-on-Milvus-3.0.x limitation statements split across
+  # publication channels; the versions name the engine, not the product.
+  - 'Clusters compatible with Milvus v3.0.x do not support CMEK yet.'
+  - 'CMEK is not supported on clusters running Milvus 3.0.x.'
+  - 'Customer-managed encryption keys (CMEK) are not supported on clusters running Milvus 3.0.x.'
+  - 'You cannot enable CMEK if the target cluster runs Milvus 3.0.x.'
+  - 'Zilliz Cloud will skip clusters with CMEK enabled during automatic upgrades, and a manual upgrade attempt will return an error, leaving the cluster compatible with Milvus v2.6.x.'
 
   # Exact AWS Marketplace listing selected in the subscription instructions.
   - 'Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)'
