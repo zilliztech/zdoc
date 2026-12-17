@@ -38,6 +38,7 @@ import {
   buildPrBodyInputFromDraftResult,
   renderPrBody,
 } from '../core/pr-body.ts'
+import { localizedPublishManuals } from '../core/publish.ts'
 import {
   appendScheduleMetaToPrBody,
   parseDeferredReviewDate,
@@ -1114,9 +1115,7 @@ export async function runSchedule(
       }
 
       // Validate candidate MDX / channels / UI tags across every configured manual before pushing anything
-      const manualsToAssemble: ManualId[] = page.config.publish?.length
-        ? page.config.publish.map(target => target.manual)
-        : [page.config.en_source?.manual ?? 'guides']
+      const manualsToAssemble = localizedPublishManuals(page.pageId, page.config)
       let assemblyErrors: LocalizedDocsError[] | null = null
       for (const manual of manualsToAssemble) {
         const assembled = await assembleLocalizedPage({

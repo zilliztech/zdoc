@@ -394,9 +394,10 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
   // Editing any toc/<site>/guides/*.yaml file invalidates the git-mode generator fingerprint
   const copyRoot = makeTempDir('toc-fp-copy-')
   try {
-    const tempToc = path.join(copyRoot, 'toc/en/guides')
-    fs.mkdirSync(tempToc, { recursive: true })
-    fs.cpSync(path.join(repoRoot, 'toc/en/guides'), tempToc, { recursive: true })
+    for (const site of ['en', 'zh-CN']) {
+      const toc = `toc/${site}/guides`
+      fs.cpSync(path.join(repoRoot, toc), path.join(copyRoot, toc), { recursive: true })
+    }
     const identitySrc = fs.readFileSync(path.join(repoRoot, 'scripts/docs-workflow/guides-assembly-identity.js'), 'utf8')
     const relPaths = [...identitySrc.matchAll(/'((?:config|packages|scripts|sidebar-overrides)\/[^']+)'/g)].map(m => m[1])
     for (const rel of new Set(relPaths)) {
@@ -419,6 +420,7 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
     // Editing any newly covered TOC runtime module (P1-8) invalidates git fingerprint without touching feishu
     for (const relModule of [
       'packages/docs-tooling/src/toc/core/schema.ts',
+      'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts',
       'packages/docs-tooling/src/toc/adapters/page-inventory.ts',
       'scripts/docs-workflow/guides-toc-control-plane.js',
     ]) {
@@ -429,6 +431,22 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
       const fpFeishuModAfter = generatorFingerprint({ repositoryRoot: copyRoot, masterSha, guidesTocSource: 'feishu', site: 'en' })
       assert.notEqual(fpModBefore, fpModAfter, `Editing ${relModule} must invalidate git generator fingerprint`)
       assert.equal(fpFeishuModBefore, fpFeishuModAfter, `Editing ${relModule} must not affect feishu fingerprint`)
+    }
+
+    const fingerprint = (site, guidesTocSource) => generatorFingerprint({ repositoryRoot: copyRoot, masterSha, site, guidesTocSource })
+    for (const module of [
+      'packages/docs-tooling/src/localized-docs/core/config.ts',
+      'packages/docs-tooling/src/localized-docs/core/publish.ts',
+      'packages/docs-tooling/src/localized-docs/core/legacy-publish.ts',
+      'packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts',
+    ]) {
+      const gitZh = fingerprint('zh-CN', 'git')
+      const feishuZh = fingerprint('zh-CN', 'feishu')
+      const gitEn = fingerprint('en', 'git')
+      fs.appendFileSync(path.join(copyRoot, module), '\n// changed localized targets\n')
+      assert.notEqual(fingerprint('zh-CN', 'git'), gitZh, module)
+      assert.notEqual(fingerprint('zh-CN', 'feishu'), feishuZh, module)
+      assert.equal(fingerprint('en', 'git'), gitEn, module)
     }
   } finally {
     fs.rmSync(copyRoot, { recursive: true, force: true })

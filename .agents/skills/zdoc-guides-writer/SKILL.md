@@ -14,7 +14,7 @@ Thin operational router and guardrails for pairing with a technical writer in `z
 | Shared Milvus and Cloud content or generic SDK code | `milvus-io/milvus-docs` (`v3.0.x`) → `site/en/userGuide/...` |
 | Cloud override or Cloud CLI tab on a shared guide | `zilliztech/zdoc` (`master`) → `shared-docs/guides/pages/<page-id>/` |
 | Cloud-only English guide (SaaS and BYOC) | `zilliztech/zdoc` (`master`) → `cloud-docs/guides/pages/<page-id>/` |
-| Chinese user guide (translated or `zh_only`, SaaS only) | `zilliztech/zdoc` (`master`) → `localized-docs/zh-CN/guides/pages/<page-id>/` |
+| Chinese user guide (translated or `zh_only`) | `zilliztech/zdoc` (`master`) → `localized-docs/zh-CN/guides/pages/<page-id>/` |
 | Shared variables (`Variables.json`) and EN product-name rules (`product-names.yaml`) | `zilliztech/zdoc` (`master`) → `config/guides/en/` or `config/guides/zh-CN/` (`Variables.json` only) |
 | Sidebar placement, order, groups, and page channels | `zilliztech/zdoc` (`master`) → `toc/en/guides/` or `toc/zh-CN/guides/` |
 | Retired-page 301 redirects (deployed after page removal) | `zilliztech/zdoc` (`master`) → `deploy/en/nginx.conf` or `deploy/zh-CN/nginx.conf` |
@@ -52,7 +52,10 @@ Always inspect live repo state before creating or editing files: check a sibling
 
 ### Chinese guides (`zh-CN`)
 
-- Keep the China site (`docs.zilliz.com.cn`) SaaS-only: never add `guides-byoc` publish targets or BYOC text, and never use `<include target="saas|paas">` or `<exclude>` (dual-target English `cloud-docs/` only).
+- Start a translation with `schema_version: 1`, `mode: incremental`, and `en_source` containing either `shared_page` or `cloud_page`. The default input manual is `guides` and the default sync policy is `independent`. New pages inherit only the English `guides` path. If the source has no such target, check the manual and declare `publish` explicitly.
+- For a Chinese original, set only `schema_version: 1` and `mode: zh_only` and write `source.md`. Its default path is `tutorials/<page-id>` in `guides`.
+- Set navigation in `toc/zh-CN/guides/` by page ID. Mount a pending first translation with `status: hidden` until `source.md` and `.baseline.json` have merged, then remove the hidden status.
+- Preserve existing `publish` blocks and historical implicit dual publications. Use explicit `publish` for custom paths or intentional BYOC output. On dual-target pages, keep `<include>` and `<exclude>` blocks for differences between the SaaS and BYOC manuals.
 - Never write deprecated `owner` or `feishu_record_id` keys in localized `page.yaml` (review routing uses `.github/CODEOWNERS`).
 - On translation PRs (`translate/zh-guides-*`), required `master` CI checks dispatch automatically on PR creation. Preserve `<NextChannel>` pairs, `<UI>` labels, escaped heading anchors (`\{#anchor-id}`), and enforced terminology (`External Collection` / `Managed Collection`, `Partition Key` / `Clustering Key`). Checking confirmation boxes in the PR body auto-retriggers `localized-docs-validate` (~40s).
 
