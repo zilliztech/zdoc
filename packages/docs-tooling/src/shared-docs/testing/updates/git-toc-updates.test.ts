@@ -845,7 +845,8 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
             status: 'completed',
             conclusion: 'success',
             steps: [
-              { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:00:00Z', completed_at: '2026-12-15T10:02:00Z' },
+              { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'skipped' },
+              { name: 'Synthesize Git TOC Guides fetch inputs', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:00:00Z', completed_at: '2026-12-15T10:02:00Z' },
               { name: 'Generate selected shared Guides sources', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:02:00Z', completed_at: '2026-12-15T10:03:00Z' },
               { name: 'Run actions/upload-artifact@v6', status: 'completed', conclusion: 'success', started_at: '2026-12-15T10:03:00Z', completed_at: '2026-12-15T10:04:00Z' },
             ],

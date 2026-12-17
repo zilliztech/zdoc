@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import type { LifecycleEvidence } from '../../core/updates/lifecycle'
 import type { FetchProducerContext } from './trusted-fetch-producer'
-import { isBatchFetchRun } from './guides-run-metadata'
+import { guidesScanWindow, isBatchFetchRun } from './guides-run-metadata'
 import { selectedObservation, type SelectedPage } from './selected-lifecycle'
 import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { tocBaseAppToken } from '../toc-guides'
@@ -128,7 +128,7 @@ export async function readLifecycle(api: ReadonlyGitHub, runId: number, director
 }
 
 /** Facts come from the GET response and validated stage, never a CLI authentication flag. */
-export function producerReasons({ run, jobs, artifact }: Pick<Awaited<ReturnType<typeof retainedMetadata>>, 'run' | 'jobs' | 'artifact'>, manifest: { files: { path: string }[]; createdAt: string }, snapshot: { generated_at: string }, mode?: 'batch') {
+export function producerReasons({ run, jobs, artifact }: Pick<Awaited<ReturnType<typeof retainedMetadata>>, 'run' | 'jobs' | 'artifact'>, manifest: { files: { path: string }[]; createdAt: string }, snapshot: { generated_at: string; control_plane_source?: unknown }, mode?: 'batch') {
   const reasons: string[] = []
   if (run.path !== '.github/workflows/fetch-docs.yml' || run.head_branch !== 'master' || run.status !== 'completed' || run.conclusion !== 'success') reasons.push('PRODUCER_NOT_SUCCESSFUL')
   if ((mode === 'batch' ? !isBatchFetchRun(run) : run.event !== 'schedule') || manifest.files.some((f: { path: string }) => /guides-requested-fetch/.test(f.path))) reasons.push('COLLECTION_MODE_UNPROVEN')
@@ -137,7 +137,8 @@ export function producerReasons({ run, jobs, artifact }: Pick<Awaited<ReturnType
   const source = jobs.filter(j => j.name === 'produce_guides_sources / fetch')
   const job = source.length === 1 ? source[0] : undefined
   if (!job || job.run_id !== run.id || job.run_attempt !== run.run_attempt || job.head_sha !== run.head_sha || job.conclusion !== 'success' ||
-    !['Fetch shared guides sources', 'Create shared source artifact'].every(name => job.steps?.filter((s: any) => s.name === name && s.conclusion === 'success').length === 1)) reasons.push('SOURCE_STAGE_UNPROVEN')
+    !guidesScanWindow(job, snapshot) || job.steps.filter((s: any) => s.name === 'Create shared source artifact' && s.conclusion === 'success').length !== 1)
+    reasons.push('SOURCE_STAGE_UNPROVEN')
   const generated = Date.parse(snapshot.generated_at), created = Date.parse(manifest.createdAt), uploaded = Date.parse(artifact.created_at)
   if (!job || ![generated, created, uploaded, Date.parse(job.started_at), Date.parse(job.completed_at)].every(Number.isFinite) ||
     generated < Date.parse(job.started_at) || generated > created || created > uploaded || uploaded > Date.parse(job.completed_at)) reasons.push('SOURCE_TIME_BINDING_UNPROVEN')

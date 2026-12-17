@@ -1195,7 +1195,7 @@ import {isMeasuredBatchContext, type MeasuredBatchContext} from './trusted-fetch
 import {retainedMetadata} from './github'
 import {classifyLifecycle} from '../../core/updates/lifecycle'
 import {BatchGitStore, batchBudget} from './batch-source'
-import {isBatchFetchRun, successfulJob, stepWindow} from './guides-run-metadata'
+import {isBatchFetchRun, successfulJob, guidesScanWindow} from './guides-run-metadata'
 
 /** Fixed group worker. Input contains identity and material digests only. The
  * issuer is an ordinary bootstrap call, never a request property or ready fact. */
@@ -1220,7 +1220,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     if (hasGitTocSource !== hasGitTocToken) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
     const isGitTocStage = hasGitTocSource
     const common = await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
-    const scan = stepWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
+    const scan = guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), stage.snapshot)
     if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
     const devStore = await BatchGitStore.open(request.devRepository, batchBudget())
     let active: ReturnType<typeof validateActiveState> | null = null

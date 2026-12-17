@@ -287,7 +287,7 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
 }
 
 import {retainedMetadata, boundArtifact, object, type ReadonlyGitHub} from './github'
-import {batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, stepWindow, successfulJob} from './guides-run-metadata'
+import {batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, guidesScanWindow, successfulJob} from './guides-run-metadata'
 import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
 import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
 
@@ -468,7 +468,7 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   checkArtifact(boundArtifact(facts.artifacts, run, `publication-results-fetch-${run.id}-1`), expected.publicationArtifact)
   if (selection && expected.selectionArtifact) checkArtifact(selection, expected.selectionArtifact)
   const sourceJob = successfulJob(facts.jobs, 'produce_guides_sources / fetch', run)
-  const scan = stepWindow(sourceJob, 'Fetch shared guides sources')
+  const scan = guidesScanWindow(sourceJob)
   if (!scan || scan.start !== expected.scanStartMs || sourceJob?.id !== expected.sourceJobId) throw Error('BATCH_FINAL_SCAN_CHANGED')
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
   if (!await latestGuidesRun(api, run, scan.start)) throw Error('BATCH_FINAL_HISTORY_CHANGED')
