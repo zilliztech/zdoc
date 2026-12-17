@@ -5,8 +5,7 @@
 // Pure data: the shared modules read it and no lane directory is required from
 // here. A lane joins the loop by adding an entry, its two workflows and its
 // adapter; lane-contract.test.js then asserts those workflows against the
-// uniform shape in design/14 §3.4. Terraform and zilliz-sdk register when they
-// land.
+// uniform shape in design/14 §3.4.
 
 const LANES = Object.freeze({
   rest: Object.freeze({
@@ -88,6 +87,35 @@ const LANES = Object.freeze({
     driftArtifact: 'terraform-upstream-drift',
     refreshArtifact: 'terraform-upstream-refresh',
     testCommand: 'pnpm test:terraform-upstream',
+  }),
+  'cloud-sdk': Object.freeze({
+    id: 'cloud-sdk',
+    displayName: 'Cloud SDK',
+    watchdogWorkflow: 'cloud-sdk-upstream-drift-watchdog.yml',
+    refreshWorkflow: 'cloud-sdk-upstream-refresh.yml',
+    lockPath: 'packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json',
+    lockApiPath: 'packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json',
+    branchPrefix: 'cloud-sdk-upstream-refresh',
+    prLabel: 'cloud-sdk-upstream-refresh',
+    killSwitchVar: 'CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED',
+    // The cloud-sdk lane reuses the REST PAT (design/15 §5.1, the CLI/Terraform
+    // ruling) for the watchdog dispatch step only: the watchdog job holds
+    // contents: read, so dispatching needs the PAT's actions:write. The refresh
+    // PR is delivered with the repo-scoped GITHUB_TOKEN so the PR author is
+    // github-actions[bot], and the refresh workflow dispatches the validation
+    // workflows explicitly (a bot PR never triggers pull_request runs).
+    patSecret: 'REST_UPSTREAM_REFRESH_PAT',
+    refreshDeliveryToken: 'github-token',
+    // The SDK source and its release tags live in the private monorepo
+    // (CD1), so this is the CLI lane's class: the same contents:read fallback
+    // chain, with a dedicated token winning when provisioned.
+    privateTokenEnvs: ['CLOUD_SDK_UPSTREAM_GITHUB_TOKEN', 'REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
+    publicTokenEnvs: ['GITHUB_TOKEN'],
+    driftDir: 'tmp/cloud-sdk-upstream-watchdog',
+    refreshDir: 'tmp/cloud-sdk-upstream-refresh',
+    driftArtifact: 'cloud-sdk-upstream-drift',
+    refreshArtifact: 'cloud-sdk-upstream-refresh',
+    testCommand: 'pnpm test:cloud-sdk-upstream',
   }),
 })
 

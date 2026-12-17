@@ -16,10 +16,12 @@
 // line (falling back to the method name) and are the layer reviewers curate
 // in place — re-running the bootstrap overwrites curated summaries, so a
 // refresh absorption must diff the summary layer the way the Terraform lane
-// reconciles descriptions (design/13 §4.3.4). The bootstrap never stamps
-// anything it does not derive: nextChannel comes from the bootstrap argument,
-// matching the Terraform rule that a refresh regeneration drops the gate and
-// the releaser re-applies it.
+// reconciles descriptions (design/13 §4.3.4); the refresh lane
+// (upstream/cloudSdkUpstreamRefresh.js) mirrors the narrative layer back after
+// calling this. The bootstrap never stamps anything it does not derive:
+// nextChannel comes from the bootstrap argument (a hand re-run decides the
+// gate); the refresh lane passes the manual's landing gate and then mirrors
+// each page's committed gate back, so a pin bump never flips a channel.
 //
 // Usage:
 //   node scripts/bootstrap-from-skeleton.mjs \
@@ -28,11 +30,14 @@
 //     --verified-at 2026-12-16T00:00:00.000Z \
 //     [--out packages/docs-tooling/src/reference/cloud-sdk/meta] \
 //     [--next-channel include]
+//
+// The module exports bootstrapFromSkeleton for the refresh lane; the CLI runs
+// only when the file is executed directly.
 
 import fs from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const laneRoot = path.resolve(HERE, '..')
@@ -73,6 +78,10 @@ function parseArgs(argv) {
     else if (flag === '--next-channel') args.nextChannel = value
     else fail(`unknown argument ${flag}`)
   }
+  return validateOptions(args)
+}
+
+function validateOptions(args) {
   if (!args.skeleton) fail('--skeleton is required')
   if (!args.restMeta) fail('--rest-meta is required (repo-relative openapi fragment directory)')
   if (!args.verifiedAt) fail('--verified-at is required (canonical ISO timestamp)')
@@ -145,8 +154,11 @@ function buildSection(service, methodsByMount, universe) {
   }
 }
 
-function main() {
-  const args = parseArgs(process.argv.slice(2))
+// Writes the whole meta/ tree for one skeleton. `nextChannel` is the gate the
+// bootstrap stamps on every page ('include' stages the whole manual on the
+// NEXT release channel, 'none' stamps nothing).
+export function bootstrapFromSkeleton(options) {
+  const args = validateOptions({out: path.join(laneRoot, 'meta'), nextChannel: 'include', ...options})
   const skeleton = JSON.parse(fs.readFileSync(args.skeleton, 'utf8'))
   const universe = restUniverse(path.resolve(args.restMeta))
 
@@ -260,7 +272,8 @@ function main() {
       provenance: {kind: 'release-tag', ref: `zilliztech/zilliz-cloud/releases/tag/${skeleton.source.tag}`},
     },
   }
-  fs.writeFileSync(path.join(out, 'upstream', 'cloud-sdk-upstream-lock.json'), `${JSON.stringify(lock, null, 2)}\n`)
+  const lockOut = path.join(out, 'upstream', 'cloud-sdk-upstream-lock.json')
+  fs.writeFileSync(lockOut, `${JSON.stringify(lock, null, 2)}\n`)
 
   const counts = {pages: pages.length, services: skeleton.services.length}
   for (const page of pages.filter(candidate => candidate.kind === 'service')) {
@@ -271,8 +284,23 @@ function main() {
       0,
     )
   }
+  return {
+    out,
+    counts,
+    pages,
+    inventory,
+    skeleton: {path: skeletonOut, ...skeleton.source},
+    lock: {path: lockOut, ...lock},
+  }
+}
+
+function main() {
+  const {out, counts} = bootstrapFromSkeleton(parseArgs(process.argv.slice(2)))
   console.log(JSON.stringify(counts))
   console.log(`bootstrap written: ${out}`)
 }
 
-main()
+const executedDirectly = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+if (executedDirectly) {
+  main()
+}

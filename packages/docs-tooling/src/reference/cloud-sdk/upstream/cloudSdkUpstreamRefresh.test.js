@@ -1,0 +1,638 @@
+'use strict'
+
+// cloud-sdk refresh lane tests. git, python and the network are injected the
+// same way as the reproducibility-gate suite: nothing here runs the real
+// toolchain. The fixtures are the committed meta tree and skeleton, so the
+// regeneration under test is the real bootstrap + parity + generator stack
+// against a realistically shaped next release.
+
+const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+const {pathToFileURL} = require('node:url')
+
+const {
+    diffAnchors,
+    diffSkeletons,
+    mirrorNarrativeLayer,
+    refreshedLock,
+    renderRefreshReportMarkdown,
+    resolveTargetTag,
+    runRefresh,
+    setPageGate,
+} = require('./cloudSdkUpstreamRefresh')
+const {parseSdkTag} = require('./cloudSdkUpstreamRelease')
+const {restUniverse} = require('../cloudSdkParity')
+
+const LANE_ROOT = path.join(__dirname, '..')
+const COMMITTED_META = path.join(LANE_ROOT, 'meta')
+const REPO_ROOT = path.resolve(LANE_ROOT, '..', '..', '..', '..', '..')
+const REST_META = path.join(REPO_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'meta', 'openapi')
+
+const COMMITTED_LOCK = JSON.parse(fs.readFileSync(path.join(COMMITTED_META, 'upstream', 'cloud-sdk-upstream-lock.json'), 'utf8'))
+const COMMITTED_SKELETON = JSON.parse(fs.readFileSync(path.join(COMMITTED_META, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
+// The pin moves through reviewed refresh PRs, so the "next" release is derived
+// from whatever is pinned instead of freezing one version.
+const PIN = COMMITTED_SKELETON.source.commit
+const [MAJOR, MINOR, PATCH] = COMMITTED_SKELETON.source.version.split('.').map(Number)
+const NEXT_VERSION = `${MAJOR}.${MINOR}.${PATCH + 1}`
+const NEXT_TAG = `zilliz-sdk-v${NEXT_VERSION}`
+const NEXT_COMMIT = 'b'.repeat(40)
+const NOW = new Date('2026-12-17T00:00:00.000Z')
+const PINNED_METHODS = COMMITTED_SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0)
+const PINNED_PAGES = COMMITTED_SKELETON.services.filter(service => service.root).length
+const ALERTS_METHODS = COMMITTED_SKELETON.services.find(service => service.mount === 'alerts').methods.length
+const CREDENTIALS_METHODS = COMMITTED_SKELETON.services.find(service => service.mount === 'models.credentials').methods.length
+
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
+const alertsOf = metaDir => readJson(path.join(metaDir, 'services', 'alerts.json'))
+const serviceOf = (skeleton, mount) => skeleton.services.find(service => service.mount === mount)
+const methodCount = skeleton => skeleton.services.reduce((sum, service) => sum + service.methods.length, 0)
+
+// The REST universe, computed independently of the module under test: which
+// `<mount>#<method>` keys of a skeleton have an http triple the REST
+// fragments carry (the anchor rule of design/15 §4).
+const UNIVERSE = restUniverse(REST_META)
+const anchoredKeys = skeleton => new Set(
+    skeleton.services.flatMap(service => service.methods
+        .filter(method => method.http && UNIVERSE.has(`${method.http.method} ${method.http.path}`))
+        .map(method => `${service.mount}#${method.name}`)),
+)
+const gainedAndLost = (before, after) => ({
+    before: before.size,
+    after: after.size,
+    gained: [...after].filter(key => !before.has(key)).sort(),
+    lost: [...before].filter(key => !after.has(key)).sort(),
+})
+
+function treeDigest(root) {
+    const entries = {}
+    const walk = (directory, relative = '') => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((left, right) => left.name.localeCompare(right.name, 'en'))) {
+            const childRelative = relative ? `${relative}/${entry.name}` : entry.name
+            if (entry.isDirectory()) walk(path.join(directory, entry.name), childRelative)
+            else entries[childRelative] = crypto.createHash('sha256').update(fs.readFileSync(path.join(directory, entry.name))).digest('hex')
+        }
+    }
+    walk(root)
+    return entries
+}
+
+// A fake git that records argv and simulates the parts of a sparse checkout
+// the adapter inspects: `rev-parse HEAD` echoes `head`, the checkout creates
+// the layout directory.
+function fakeGit(root, {head = NEXT_COMMIT} = {}) {
+    const log = path.join(root, 'git-argv.log')
+    const script = path.join(root, 'fake-git.sh')
+    fs.writeFileSync(script, [
+        '#!/bin/sh',
+        `printf '%s\\n' "$*" >> ${JSON.stringify(log)}`,
+        'if [ "$1" = "rev-parse" ]; then',
+        `  printf '%s\\n' ${JSON.stringify(head)}`,
+        '  exit 0',
+        'fi',
+        `if [ "$1" = "checkout" ]; then mkdir -p ${JSON.stringify(path.join(root, 'checkout', COMMITTED_SKELETON.source.path))}; fi`,
+        'exit 0',
+        '',
+    ].join('\n'))
+    fs.chmodSync(script, 0o755)
+    return script
+}
+
+// A fake python standing in for the vendored extractor: it copies a prepared
+// skeleton to `--out`.
+function fakePython(root, skeletonFile) {
+    const pythonBin = path.join(root, 'fake-python.sh')
+    fs.writeFileSync(pythonBin, [
+        '#!/bin/sh',
+        'out=""',
+        'while [ $# -gt 0 ]; do case "$1" in --out) shift; out="$1";; esac; shift; done',
+        `cp ${JSON.stringify(skeletonFile)} "$out"`,
+        '',
+    ].join('\n'))
+    fs.chmodSync(pythonBin, 0o755)
+    return pythonBin
+}
+
+// The next release: one added page, one added method, one mechanically
+// changed method, one docstring-only change and one removed sub-client.
+function nextSkeleton() {
+    const next = structuredClone(COMMITTED_SKELETON)
+    next.source = {...next.source, version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT}
+    const acl = serviceOf(next, 'acl')
+    const groups = acl.methods.find(method => method.name === 'list_acl_groups')
+    acl.methods.unshift({...structuredClone(groups), name: 'list_widget_links', docstring: 'List widget links.', http: {...groups.http, path: '/v2/widget-links'}})
+    // The last acl method gains a user-facing parameter (a mechanical
+    // change); `list_acl_groups` only has its docstring reworded.
+    acl.methods[acl.methods.length - 1].params.push({
+        name: 'extra_filter',
+        variadic: false,
+        annotation: 'str | None',
+        default: {literal: null},
+        required: false,
+        plumbing: false,
+    })
+    acl.methods.find(method => method.name === 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
+    const models = serviceOf(next, 'models')
+    next.services.splice(next.services.findIndex(service => service.mount === 'models.credentials'), 1)
+    models.nested = models.nested.filter(mount => mount !== 'models.credentials')
+    // The surviving models page changes both mechanically (its nested list)
+    // and in its upstream docstring.
+    models.docstring = 'Models client (reworded upstream).'
+    const widgets = structuredClone(serviceOf(next, 'alerts'))
+    widgets.key = 'widgets'
+    widgets.mount = 'widgets'
+    widgets.client_class = 'WidgetsClient'
+    widgets.module = 'zilliz_sdk.control.widgets'
+    widgets.docstring = 'Widgets client.'
+    next.services.push(widgets)
+    return next
+}
+
+function tagsFetch(tags) {
+    return async url => {
+        assert.match(String(url), /\/repos\/zilliztech\/zilliz-cloud\/tags/)
+        return {ok: true, status: 200, headers: new Headers(), json: async () => tags.map(tag => ({name: tag.name, commit: {sha: tag.commit ?? null}}))}
+    }
+}
+
+const pinnedTag = () => ({name: COMMITTED_SKELETON.source.tag, commit: PIN})
+const nextTag = () => ({name: NEXT_TAG, commit: NEXT_COMMIT})
+
+function setupFixture() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-refresh-test-'))
+    const metaDir = path.join(root, 'meta')
+    fs.cpSync(COMMITTED_META, metaDir, {recursive: true})
+    const next = nextSkeleton()
+    const nextFile = path.join(root, 'next-skeleton.json')
+    fs.writeFileSync(nextFile, `${JSON.stringify(next, null, 2)}\n`)
+
+    // Reviewed narrative on the committed side: a curated page summary and a
+    // curated summary on the method whose upstream docstring moves.
+    const aclPath = path.join(metaDir, 'services', 'acl.json')
+    const acl = readJson(aclPath)
+    acl.summary = 'CURATED acl page summary.'
+    acl.sections[0].methods.find(method => method.name === 'list_acl_groups').summary = 'CURATED list_acl_groups summary.'
+    fs.writeFileSync(aclPath, `${JSON.stringify(acl, null, 2)}\n`)
+
+    const checkoutRoots = []
+    return {
+        root,
+        metaDir,
+        next,
+        lockPath: path.join(metaDir, 'upstream', 'cloud-sdk-upstream-lock.json'),
+        outDir: path.join(root, 'out'),
+        fetchImpl: tagsFetch([pinnedTag(), nextTag()]),
+        pythonBin: fakePython(root, nextFile),
+        gitBin: fakeGit(root),
+        checkoutRootFactory: () => {
+            const checkoutRoot = path.join(root, 'checkout')
+            checkoutRoots.push(checkoutRoot)
+            return checkoutRoot
+        },
+        checkoutRoots,
+    }
+}
+
+function runOptions(fixture, overrides = {}) {
+    return {
+        lockPath: fixture.lockPath,
+        metaDir: fixture.metaDir,
+        restMetaDir: REST_META,
+        outDir: fixture.outDir,
+        fetchImpl: fixture.fetchImpl,
+        pythonBin: fixture.pythonBin,
+        gitBin: fixture.gitBin,
+        checkoutRootFactory: fixture.checkoutRootFactory,
+        now: NOW,
+        ...overrides,
+    }
+}
+
+test('runRefresh: a pin equal to the newest stable release is current and extracts nothing', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        const report = await runRefresh(runOptions(fixture, {
+            fetchImpl: tagsFetch([pinnedTag()]),
+            pythonBin: path.join(fixture.root, 'must-not-run'),
+        }))
+        assert.equal(report.status, 'current')
+        assert.equal(report.to, null)
+        assert.equal(report.diff, undefined)
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a current pin writes nothing')
+        assert.deepEqual(fixture.checkoutRoots, [], 'a current pin checks nothing out')
+        assert.ok(fs.existsSync(path.join(fixture.outDir, 'refresh-plan.json')))
+        assert.ok(fs.existsSync(path.join(fixture.outDir, 'refresh-plan.md')))
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: dry run reports refresh-available with the semantic diff and touches nothing', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        const report = await runRefresh(runOptions(fixture))
+        assert.equal(report.status, 'refresh-available')
+        assert.deepEqual(report.to, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT})
+        assert.deepEqual(report.from, {version: COMMITTED_SKELETON.source.version, tag: COMMITTED_SKELETON.source.tag, commit: PIN})
+        assert.equal(report.diff.clientChanged, false)
+        assert.deepEqual(report.diff.services, {added: ['widgets'], removed: ['models.credentials'], changed: ['models'], docstringOnly: [], docstringChanged: ['models']})
+        assert.deepEqual(report.diff.pages, {added: ['widgets'], removed: []})
+        assert.deepEqual(
+            report.diff.methods,
+            {
+                added: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
+                removed: serviceOf(COMMITTED_SKELETON, 'models.credentials').methods.map(method => `models.credentials#${method.name}`).sort(),
+                changed: [`acl#${serviceOf(fixture.next, 'acl').methods.at(-1).name}`],
+                docstringOnly: ['acl#list_acl_groups'],
+                docstringChanged: ['acl#list_acl_groups'],
+            },
+        )
+        assert.deepEqual(report.diff.methodCount, {before: PINNED_METHODS, after: methodCount(fixture.next)})
+        assert.deepEqual(report.diff.anchors, gainedAndLost(anchoredKeys(COMMITTED_SKELETON), anchoredKeys(fixture.next)))
+        assert.equal(report.narrative, undefined, 'nothing is regenerated without --apply')
+        assert.equal(report.parity, undefined)
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a dry run writes nothing under meta/')
+        // The checkout is a temp directory by contract; the extracted
+        // skeleton rides the evidence directory instead.
+        assert.equal(fs.existsSync(fixture.checkoutRoots[0]), false)
+        assert.equal(
+            readJson(path.join(fixture.outDir, 'extracted-skeleton.json')).source.commit,
+            NEXT_COMMIT,
+        )
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /status: \*\*refresh-available\*\*/)
+        assert.match(markdown, /### Skeleton diff/)
+        assert.match(markdown, /added services: `widgets`/)
+        assert.match(markdown, /removed services: `models\.credentials`/)
+        assert.match(markdown, /Re-run with `--apply`/)
+        assert.doesNotMatch(markdown, /### Review checklist/, 'the checklist belongs to an applied plan')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: --apply moves lock, skeleton, fragments and inventory together and mirrors the narrative layer', async () => {
+    const fixture = setupFixture()
+    try {
+        const committedDigest = treeDigest(COMMITTED_META)
+        const report = await runRefresh(runOptions(fixture, {apply: true}))
+        assert.equal(report.status, 'applied')
+
+        // Lock: release, pin and provenance moved; identity untouched.
+        assert.deepEqual(
+            readJson(fixture.lockPath),
+            refreshedLock(COMMITTED_LOCK, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT, now: NOW.toISOString()}),
+        )
+
+        // Skeleton: the extracted bytes, verbatim.
+        assert.equal(
+            fs.readFileSync(path.join(fixture.metaDir, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'),
+            fs.readFileSync(path.join(fixture.root, 'next-skeleton.json'), 'utf8'),
+        )
+
+        // Fragments: the new page exists, staged like the manual's landing
+        // gate, with its summaries seeded.
+        const widgets = readJson(path.join(fixture.metaDir, 'services', 'widgets.json'))
+        assert.equal(widgets.nextChannel, 'include')
+        assert.equal(widgets.summary, 'Widgets client.')
+        assert.equal(widgets.sections[0].methods.length, ALERTS_METHODS)
+
+        // Curated prose survives: the page summary and the summary of the
+        // method whose upstream docstring was reworded. The added method
+        // carries its docstring seed.
+        const acl = readJson(path.join(fixture.metaDir, 'services', 'acl.json'))
+        assert.equal(acl.summary, 'CURATED acl page summary.')
+        const aclMethods = acl.sections[0].methods
+        assert.equal(aclMethods.find(method => method.name === 'list_acl_groups').summary, 'CURATED list_acl_groups summary.')
+        const added = aclMethods.find(method => method.name === 'list_widget_links')
+        assert.equal(added.summary, 'List widget links.')
+        assert.equal(added.http.path, '/v2/widget-links')
+        // The gate keeps its committed value and the bootstrap's key position
+        // (between summary and sections): a pin bump never flips a channel,
+        // and a regenerated fragment stays byte-stable.
+        assert.deepEqual(Object.keys(acl), Object.keys(readJson(path.join(COMMITTED_META, 'services', 'acl.json'))))
+        assert.equal(acl.nextChannel, 'include')
+        assert.equal(alertsOf(fixture.metaDir).nextChannel, 'include')
+        assert.deepEqual(Object.keys(alertsOf(fixture.metaDir)), Object.keys(alertsOf(COMMITTED_META)))
+
+        // The removed sub-client leaves its parent page.
+        const models = readJson(path.join(fixture.metaDir, 'services', 'models.json'))
+        assert.deepEqual(models.sections.map(section => section.mount), ['models', 'models.gateway', 'models.endpoints', 'models.integrations'])
+
+        // Inventory tracks the page set.
+        const inventory = readJson(path.join(fixture.metaDir, 'fragment-inventory.json'))
+        assert.equal(inventory.pageCount, PINNED_PAGES + 2)
+        assert.ok(inventory.pages.some(page => page.mount === 'widgets'))
+
+        // Pages the release did not touch are byte-identical to the committed
+        // bootstrap output: the mirror rewrites nothing it did not have to.
+        const after = treeDigest(fixture.metaDir)
+        for (const file of ['landing.json', 'categories.json', 'services/clusters.json', 'services/models.gateway.json']) {
+            assert.equal(after[file], committedDigest[file], `${file} is untouched`)
+        }
+
+        assert.deepEqual(report.narrative, {
+            preservedPages: PINNED_PAGES,
+            preservedMethods: PINNED_METHODS - CREDENTIALS_METHODS,
+            seededPages: ['widgets'],
+            seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
+            gate: {include: PINNED_PAGES + 1, none: 0},
+            // The reviewed summaries stay over the reworded docstrings — the
+            // models page kept its committed summary, the reworded
+            // list_acl_groups method its committed one — and the plan names
+            // them so the reviewer re-reads exactly those.
+            preservedDocstringChanged: {pages: ['models'], methods: ['acl#list_acl_groups']},
+        })
+        assert.equal(readJson(path.join(fixture.metaDir, 'services', 'models.json')).summary, readJson(path.join(COMMITTED_META, 'services', 'models.json')).summary)
+        assert.deepEqual(report.parity, {
+            pages: PINNED_PAGES + 2,
+            services: fixture.next.services.length,
+            methods: methodCount(fixture.next),
+            anchored: anchoredKeys(fixture.next).size,
+            restOps: UNIVERSE.size,
+        })
+        assert.deepEqual(report.generation, {pages: PINNED_PAGES + 2, manifests: ['en']})
+        // The generation smoke gate wrote into the scratch root, never into
+        // the committed tree (pages, sidebar and manifest are dev-owned
+        // publication state).
+        assert.ok(fs.existsSync(path.join(fixture.outDir, 'stage', 'generated', 'generated', 'en', 'manifests', 'cloud-sdk-derivation.json')))
+        assert.equal(Object.keys(after).some(file => file.startsWith('content/') || file.startsWith('generated/')), false)
+
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /status: \*\*applied\*\*/)
+        assert.match(markdown, /### Narrative layer/)
+        assert.match(markdown, /new pages: `widgets`/)
+        assert.match(markdown, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 1 method\(s\)/)
+        assert.match(markdown, /  - pages: `models`/)
+        assert.match(markdown, /  - methods: `acl#list_acl_groups`/)
+        assert.match(markdown, /### Review checklist/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('mirrorNarrativeLayer gives every surviving node back its committed summary and gate, whatever the committed gate state', async () => {
+    const fixture = setupFixture()
+    try {
+        const {bootstrapFromSkeleton} = await import(pathToFileURL(path.join(LANE_ROOT, 'scripts', 'bootstrap-from-skeleton.mjs')).href)
+        const nextFile = path.join(fixture.root, 'next-skeleton.json')
+
+        // A page promoted off NEXT keeps no gate even though the bootstrap
+        // stamped one (the Terraform promotion precedent: delete the field),
+        // and a new page follows the gate the bootstrap was told to stamp. The
+        // landing's own gate is mirrored the same way, not inferred from the
+        // bootstrap argument.
+        const alertsPath = path.join(fixture.metaDir, 'services', 'alerts.json')
+        const {nextChannel: omitted, ...promoted} = readJson(alertsPath)
+        fs.writeFileSync(alertsPath, JSON.stringify(promoted))
+        const landingPath = path.join(fixture.metaDir, 'landing.json')
+        const {nextChannel: landingGate, ...promotedLanding} = readJson(landingPath)
+        fs.writeFileSync(landingPath, JSON.stringify(promotedLanding))
+        const staged = path.join(fixture.root, 'staged')
+        bootstrapFromSkeleton({skeleton: nextFile, restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
+        const narrative = mirrorNarrativeLayer({from: fixture.metaDir, to: staged})
+        assert.equal(Object.hasOwn(alertsOf(staged), 'nextChannel'), false)
+        assert.deepEqual(Object.keys(alertsOf(staged)), Object.keys(promoted))
+        assert.equal(readJson(path.join(staged, 'services', 'widgets.json')).nextChannel, 'include')
+        assert.equal(readJson(path.join(staged, 'services', 'acl.json')).summary, 'CURATED acl page summary.')
+        assert.deepEqual(narrative.gate, {include: PINNED_PAGES, none: 1})
+        assert.deepEqual(Object.keys(readJson(path.join(staged, 'landing.json'))), Object.keys(promotedLanding))
+
+        // The reverse: a page still gated while the bootstrap stamped nothing
+        // gets its gate back in the bootstrap's key position.
+        const stagedNone = path.join(fixture.root, 'staged-none')
+        bootstrapFromSkeleton({skeleton: nextFile, restMeta: REST_META, verifiedAt: NOW.toISOString(), out: stagedNone, nextChannel: 'none'})
+        // The ledger names only nodes that were really mirrored: `ghost` and
+        // `widgets#nope` never had a committed summary, so they stay out.
+        const ledger = mirrorNarrativeLayer({
+            from: COMMITTED_META,
+            to: stagedNone,
+            docstringChanged: {
+                pages: new Set(['acl', 'ghost']),
+                methods: new Set(['acl#list_acl_groups', 'widgets#nope']),
+            },
+        }).preservedDocstringChanged
+        assert.deepEqual(ledger, {pages: ['acl'], methods: ['acl#list_acl_groups']})
+        const stagedAcl = readJson(path.join(stagedNone, 'services', 'acl.json'))
+        assert.equal(stagedAcl.nextChannel, 'include')
+        assert.deepEqual(Object.keys(stagedAcl), Object.keys(readJson(path.join(COMMITTED_META, 'services', 'acl.json'))))
+        assert.equal(Object.hasOwn(readJson(path.join(stagedNone, 'services', 'widgets.json')), 'nextChannel'), false)
+        const stagedLanding = readJson(path.join(stagedNone, 'landing.json'))
+        assert.equal(stagedLanding.nextChannel, 'include')
+        assert.deepEqual(Object.keys(stagedLanding), Object.keys(readJson(path.join(COMMITTED_META, 'landing.json'))))
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: a regeneration that cannot pass the staged gates installs nothing', async () => {
+    const fixture = setupFixture()
+    try {
+        // An orphaned sub-client: the bootstrap refuses a nested mount whose
+        // parent fragment does not exist.
+        const broken = structuredClone(fixture.next)
+        const jobs = serviceOf(broken, 'spark.jobs')
+        broken.services.push({...structuredClone(jobs), key: 'kids', mount: 'ghost.kids', root: false})
+        const brokenFile = path.join(fixture.root, 'broken-skeleton.json')
+        fs.writeFileSync(brokenFile, `${JSON.stringify(broken, null, 2)}\n`)
+        const before = treeDigest(fixture.metaDir)
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {apply: true, pythonBin: fakePython(fixture.root, brokenFile)})),
+            /CLOUD_SDK_BOOTSTRAP: nested mount ghost\.kids has no parent fragment ghost/,
+        )
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a failed regeneration leaves the committed tree untouched')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: refuses a committed skeleton that is not the lock pin before any checkout', async () => {
+    const fixture = setupFixture()
+    try {
+        // A stale baseline: the skeleton names another commit than the lock
+        // pins, so a diff against it would describe the wrong "from".
+        const stale = structuredClone(COMMITTED_SKELETON)
+        stale.source.commit = 'e'.repeat(40)
+        fs.writeFileSync(path.join(fixture.metaDir, 'upstream', 'cloud-sdk-upstream-skeleton.json'), JSON.stringify(stale))
+        const before = treeDigest(fixture.metaDir)
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {apply: true})),
+            /CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT: the committed skeleton names .* @ e{40} but the lock pins/,
+        )
+        assert.deepEqual(fixture.checkoutRoots, [], 'an inconsistent baseline never reaches the checkout')
+        assert.deepEqual(treeDigest(fixture.metaDir), before)
+        assert.equal(fs.existsSync(fixture.outDir), false, 'no plan is written for a baseline that never held')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: the extracted skeleton must name the target release and commit', async () => {
+    const fixture = setupFixture()
+    try {
+        const drifted = structuredClone(fixture.next)
+        drifted.source.commit = 'c'.repeat(40)
+        const driftedFile = path.join(fixture.root, 'drifted-skeleton.json')
+        fs.writeFileSync(driftedFile, JSON.stringify(drifted))
+        const before = treeDigest(fixture.metaDir)
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {apply: true, pythonBin: fakePython(fixture.root, driftedFile)})),
+            /CLOUD_SDK_UPSTREAM_EXTRACT_SOURCE_MISMATCH/,
+        )
+        assert.deepEqual(treeDigest(fixture.metaDir), before)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('resolveTargetTag: newest stable by default, exact stable on request, fail-closed otherwise', () => {
+    const entry = (name, commit) => ({...parseSdkTag(name), commit})
+    const tags = [
+        entry(COMMITTED_SKELETON.source.tag, PIN),
+        entry(`${NEXT_TAG}-rc1`, 'd'.repeat(40)),
+        entry(NEXT_TAG, NEXT_COMMIT),
+    ]
+    assert.equal(resolveTargetTag(tags, null).tag, NEXT_TAG, 'the pre-release is never the default target')
+    assert.equal(resolveTargetTag(tags, NEXT_VERSION).tag, NEXT_TAG)
+    assert.throws(() => resolveTargetTag(tags, `${NEXT_VERSION}-rc1`), /CLOUD_SDK_UPSTREAM_VERSION_INVALID/)
+    assert.throws(() => resolveTargetTag(tags, '9.9.9'), /CLOUD_SDK_UPSTREAM_RELEASE_TAG_NOT_FOUND/)
+    assert.throws(() => resolveTargetTag([], null), /CLOUD_SDK_UPSTREAM_RELEASE_NOT_FOUND/)
+})
+
+test('runRefresh: refuses a target older than the pin and a tag without a commit', async () => {
+    const fixture = setupFixture()
+    try {
+        const older = PATCH > 0 ? `${MAJOR}.${MINOR}.${PATCH - 1}` : `${MAJOR}.${MINOR - 1}.0`
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {
+                targetVersion: older,
+                fetchImpl: tagsFetch([pinnedTag(), {name: `zilliz-sdk-v${older}`, commit: 'f'.repeat(40)}]),
+            })),
+            /CLOUD_SDK_UPSTREAM_RELEASE_OLDER/,
+        )
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {
+                fetchImpl: tagsFetch([pinnedTag(), {name: NEXT_TAG}]),
+            })),
+            /CLOUD_SDK_UPSTREAM_RELEASE_COMMIT_MISSING/,
+        )
+        assert.deepEqual(fixture.checkoutRoots, [], 'neither case reaches the checkout')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('diffSkeletons aligns services by mount and methods by name, reporting mechanical and docstring changes apart', () => {
+    const method = (name, docstring, params = []) => ({name, docstring, params, http: {method: 'GET', path: `/v2/${name}`}, returns: 'Any'})
+    const service = (mount, methods, extra = {}) => ({mount, root: true, plane: 'global', client_class: mount, nested: [], docstring: `${mount} doc`, methods, ...extra})
+    const before = {
+        client: {class: 'ZillizCloudClient'},
+        services: [service('acl', [method('list', 'old'), method('get', 'same')]), service('gone', [method('drop', 'x')])],
+    }
+    const after = {
+        client: {class: 'ZillizCloudClient'},
+        services: [
+            service('acl', [method('list', 'new'), method('get', 'same', [{name: 'q'}]), method('create', 'fresh')], {nested: ['acl.kids']}),
+            service('new', [method('only', 'y')]),
+        ],
+    }
+    const diff = diffSkeletons(before, after)
+    assert.equal(diff.clientChanged, false)
+    assert.deepEqual(diff.services, {added: ['new'], removed: ['gone'], changed: ['acl'], docstringOnly: [], docstringChanged: []})
+    assert.deepEqual(diff.pages, {added: ['new'], removed: ['gone']})
+    assert.deepEqual(diff.methods, {added: ['acl#create', 'new#only'], removed: ['gone#drop'], changed: ['acl#get'], docstringOnly: ['acl#list'], docstringChanged: ['acl#list']})
+    assert.deepEqual(diff.methodCount, {before: 3, after: 4})
+    assert.equal(diffSkeletons(before, {...before, client: {class: 'Other'}}).clientChanged, true)
+    assert.equal(diffSkeletons(before, structuredClone(before)).clientChanged, false)
+    assert.deepEqual(diffSkeletons(before, structuredClone(before)).methods, {added: [], removed: [], changed: [], docstringOnly: [], docstringChanged: []})
+
+    // A node that moved both mechanically and in its docstring lands in
+    // `changed` and in `docstringChanged`, never in `docstringOnly`.
+    const reworded = structuredClone(after)
+    serviceOf(reworded, 'acl').docstring = 'acl doc (reworded)'
+    reworded.services[0].methods[1].docstring = 'same (reworded)'
+    assert.deepEqual(diffSkeletons(before, reworded).services, {added: ['new'], removed: ['gone'], changed: ['acl'], docstringOnly: [], docstringChanged: ['acl']})
+    assert.deepEqual(diffSkeletons(before, reworded).methods, {added: ['acl#create', 'new#only'], removed: ['gone#drop'], changed: ['acl#get'], docstringOnly: ['acl#list'], docstringChanged: ['acl#get', 'acl#list']})
+    const rewordedOnly = structuredClone(before)
+    serviceOf(rewordedOnly, 'acl').docstring = 'acl doc (reworded)'
+    assert.deepEqual(diffSkeletons(before, rewordedOnly).services, {added: [], removed: [], changed: [], docstringOnly: ['acl'], docstringChanged: ['acl']})
+})
+
+test('diffAnchors previews the computed REST anchors gained and lost', () => {
+    const universe = new Map([['GET /v2/kept', 'kept.json'], ['POST /v2/added', 'added.json']])
+    const method = (name, verb, requestPath) => ({name, http: {method: verb, path: requestPath}})
+    const before = {services: [{mount: 'acl', methods: [method('kept', 'GET', '/v2/kept'), method('gone', 'GET', '/v2/kept')]}]}
+    const after = {services: [{mount: 'acl', methods: [method('kept', 'GET', '/v2/kept'), method('fresh', 'POST', '/v2/added'), method('region', 'GET', '/v2/region-only')]}]}
+    assert.deepEqual(diffAnchors(before, after, universe), {before: 2, after: 2, gained: ['acl#fresh'], lost: ['acl#gone']})
+})
+
+test('refreshedLock moves release, pin and provenance and nothing else', () => {
+    const next = refreshedLock(COMMITTED_LOCK, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT, now: NOW.toISOString()})
+    assert.deepEqual(next.source, {
+        ...COMMITTED_LOCK.source,
+        release: {version: NEXT_VERSION, tag: NEXT_TAG},
+        pin: {commit: NEXT_COMMIT},
+        trackedRef: NEXT_TAG,
+        lastVerifiedAt: NOW.toISOString(),
+        provenance: {kind: 'release-tag', ref: `zilliztech/zilliz-cloud/releases/tag/${NEXT_TAG}`},
+    })
+    assert.deepEqual(Object.keys(next.source), Object.keys(COMMITTED_LOCK.source), 'key order is preserved')
+    assert.equal(COMMITTED_LOCK.source.release.version, COMMITTED_SKELETON.source.version, 'the input lock is not mutated')
+})
+
+test('setPageGate keeps the bootstrap key position when a gate is inserted', () => {
+    const gated = {schemaVersion: '1.0', summary: 's', nextChannel: 'include', sections: []}
+    const plain = {schemaVersion: '1.0', summary: 's', sections: []}
+    assert.deepEqual(setPageGate(gated, 'include'), gated)
+    assert.deepEqual(setPageGate(gated, undefined), plain)
+    assert.deepEqual(setPageGate(plain, 'include'), gated)
+    assert.deepEqual(Object.keys(setPageGate(plain, 'include')), ['schemaVersion', 'summary', 'nextChannel', 'sections'])
+})
+
+test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the review checklist', () => {
+    const empty = {added: [], removed: [], changed: [], docstringOnly: []}
+    const applied = renderRefreshReportMarkdown({
+        schemaVersion: '1.0',
+        generatedAt: NOW.toISOString(),
+        status: 'applied',
+        source: {id: 'zilliz-sdk', repository: 'zilliztech/zilliz-cloud'},
+        from: {version: COMMITTED_SKELETON.source.version, tag: COMMITTED_SKELETON.source.tag, commit: PIN},
+        to: {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT},
+        diff: {
+            clientChanged: false,
+            services: {...empty, added: ['widgets']},
+            pages: {added: ['widgets'], removed: []},
+            methods: {...empty, added: ['acl#list_widget_links'], changed: ['acl#get_acl_group'], docstringOnly: ['models#list']},
+            methodCount: {before: 451, after: 452},
+            anchors: {before: 144, after: 144, gained: [], lost: []},
+        },
+        narrative: {
+            preservedPages: 25,
+            preservedMethods: 451,
+            seededPages: ['widgets'],
+            seededMethods: ['acl#list_widget_links'],
+            gate: {include: 26, none: 0},
+            preservedDocstringChanged: {pages: ['environments'], methods: ['models#chat', 'models#embed']},
+        },
+        parity: {pages: 27, services: 43, methods: 452, anchored: 144, restOps: 280},
+        generation: {pages: 27, manifests: ['en']},
+    })
+    assert.match(applied, /status: \*\*applied\*\*/)
+    assert.ok(applied.includes(`- to: \`${NEXT_TAG}\` (\`bbbbbbb\`)`))
+    assert.match(applied, /methods: \+1 \/ ~1 \/ -0 \(451 -> 452\)/)
+    assert.match(applied, /needs summary curation .*: 1 page\(s\), 1 method\(s\)/)
+    assert.match(applied, /a pin bump never flips a channel/)
+    assert.match(applied, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 2 method\(s\)/)
+    assert.match(applied, /  - pages: `environments`/)
+    assert.match(applied, /  - methods: `models#chat`, `models#embed`/)
+    assert.match(applied, /### Review checklist/)
+    assert.match(applied, /- \[ \] Preserved summaries over a changed upstream docstring/)
+    assert.match(applied, /docstring-only methods: `models#list`/)
+    assert.match(applied, /pnpm test:cloud-sdk-publication-contract/)
+})

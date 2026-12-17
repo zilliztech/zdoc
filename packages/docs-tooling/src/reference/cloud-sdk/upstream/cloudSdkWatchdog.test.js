@@ -9,10 +9,13 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
+const yaml = require('js-yaml')
 
-const {lane, renderWatchdogMarkdown, runWatchdog} = require('../../../../../../scripts/cloud-sdk-upstream/drift-watchdog')
+const {DEFAULT_LOCK, lane, renderWatchdogMarkdown, runWatchdog} = require('../../../../../../scripts/cloud-sdk-upstream/drift-watchdog')
 
 const LOCK = path.join(__dirname, '..', 'meta', 'upstream', 'cloud-sdk-upstream-lock.json')
+// upstream -> cloud-sdk -> reference -> src -> docs-tooling -> packages -> repo root.
+const WORKFLOW = path.join(__dirname, '..', '..', '..', '..', '..', '..', '.github', 'workflows', 'cloud-sdk-upstream-drift-watchdog.yml')
 
 // `commits` maps a tag name to the commit it peels to; the pinned tag defaults
 // to the lock's pin so a case only states what it varies.
@@ -30,12 +33,13 @@ function tagFetch(names, commits = {}) {
     return fetchImpl
 }
 
-test('the P1 descriptor is a local lane shape (not the shared registry)', () => {
+test('the committed lock is the default scan target and the lane is the registry entry', () => {
+    assert.equal(fs.existsSync(DEFAULT_LOCK), true)
     assert.equal(lane.id, 'cloud-sdk')
-    // P1 deliberately avoids lanes.js: registration would oblige a refresh
-    // workflow by lane-contract, and that lands at P2.
+    // The shared lane contract asserts both workflows against the registry
+    // entry; the watchdog and the dispatch adapter read the same object.
     const {laneById} = require('../../common/upstream/lanes')
-    assert.throws(() => laneById('cloud-sdk'), /UPSTREAM_LANE_UNKNOWN: cloud-sdk/)
+    assert.equal(laneById('cloud-sdk'), lane)
 })
 
 test('a pin equal to the newest stable release reports no-drift', async () => {
@@ -73,7 +77,8 @@ test('a newer stable release reports drift with a from/to pair and still exits c
     // The shared status vocabulary is success/fail (reportStatus); a drifting
     // source makes the report status fail and carries the action line.
     assert.match(markdown, /status: \*\*fail\*\*/)
-    assert.match(markdown, /dispatch the cloud-sdk refresh workflow \(P2\)/)
+    assert.match(markdown, /dispatch the cloud-sdk refresh workflow to open a reviewed draft PR/)
+    assert.equal(report.sources[0].head, 'a'.repeat(40), 'the drift head is the new release commit the dispatch TOCTOU keys on')
 })
 
 test('a pre-release is report info only and never drift', async () => {
@@ -136,4 +141,55 @@ test('a truncated listing that lacks the pin tag is unverified, not a failure', 
     assert.equal(report.sources[0].details.pinTag.state, 'unverified')
     assert.equal(report.sources[0].details.tagsTruncated, true)
     assert.match(renderWatchdogMarkdown(report), /could not be confirmed/)
+})
+
+// Lane-local workflow wiring beyond the shared lane contract (design/14 keeps
+// lane-specific assertions lane-owned). The P1 shape test carried these; the
+// shared contract asserts the dispatch shape, the cron disjointness, the
+// permissions and the artifact naming, so they live here and the rest retired.
+test('the watchdog workflow keeps the lane-specific reproducibility wiring', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+    const steps = workflow.jobs.watchdog.steps
+
+    const index = id => steps.findIndex(step => step.id === id)
+    const python = steps.findIndex(step => step.uses === 'actions/setup-python@v5')
+    const pip = steps.findIndex(step => String(step.run || '').startsWith('pip install -r '))
+    const suite = steps.findIndex(step => step.run === 'pnpm test:cloud-sdk-upstream')
+    const scan = index('scan')
+    const dispatch = index('dispatch')
+    const verify = index('verify')
+    const upload = steps.findIndex(step => String(step.uses || '').startsWith('actions/upload-artifact'))
+    const summary = steps.findIndex(step => String(step.run || '').includes('GITHUB_STEP_SUMMARY'))
+    assert.ok(python >= 0 && pip > python, 'the extractor environment is installed before anything imports the SDK')
+    assert.equal(steps[pip].run, 'pip install -r packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt', 'the one exact pin, never an extras install')
+    assert.equal(steps[python].with['cache-dependency-path'], 'packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt')
+    assert.ok(suite > pip && suite < scan, 'the offline suite gates the network scan')
+    assert.ok(scan > 0 && dispatch > scan && verify > dispatch && upload > verify && summary > upload)
+
+    // Every private-repo probe rides the same contents:read fallback chain
+    // (design/14 §3.5, the CLI lane reuse); the dedicated token wins when
+    // provisioned. The dispatch step is the one exception by contract: it
+    // rides the REST PAT, and lane-contract asserts that.
+    const chain = '${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}'
+    for (const step of [steps[scan], steps[verify]]) {
+        assert.equal(step.env.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN, chain)
+        assert.equal(step.env.GITHUB_TOKEN, '${{ github.token }}')
+    }
+    assert.match(String(steps[scan].run), /node scripts\/cloud-sdk-upstream\/drift-watchdog\.js --out tmp\/cloud-sdk-upstream-watchdog$/)
+
+    const gate = steps[verify]
+    assert.equal(gate.if, '${{ always() }}', 'the reproducibility gate runs even after a scan failure')
+    assert.match(String(gate.run), /^node packages\/docs-tooling\/src\/reference\/cloud-sdk\/upstream\/cloudSdkSkeleton\.js --lock packages\/docs-tooling\/src\/reference\/cloud-sdk\/meta\/upstream\/cloud-sdk-upstream-lock\.json --out tmp\/cloud-sdk-upstream-watchdog$/)
+
+    assert.equal(steps[upload].with['if-no-files-found'], 'error', 'the evidence upload fails closed on no files')
+
+    // A scan failure leaves no watchdog report, but the reproducibility gate
+    // still ran (always()) and its evidence must reach the summary exactly
+    // then: no fragment may gate another.
+    const summaryRun = String(steps[summary].run)
+    for (const fragment of ['watchdog-report.md', 'dispatch-plan.md', 'skeleton-verify.md']) {
+        assert.ok(summaryRun.includes(fragment), `${fragment} is appended when present`)
+    }
+    assert.match(summaryRun, /\[ -f "\$out\/\$fragment" \]/)
+    assert.doesNotMatch(summaryRun, /exit 0/, 'a missing fragment is not an early exit')
 })

@@ -2,7 +2,7 @@
 'use strict'
 
 // cloud-sdk lane adapter on the shared upstream dispatch engine (design/13
-// §5.4, design/14 §2.2), P1 shadow mode.
+// §5.4, design/14 §2.2).
 //
 // Every lane-neutral judgment — argument parsing, single-flight, 24h backoff,
 // TOCTOU re-read, plan schema and the gh dispatch — lives in
@@ -13,10 +13,10 @@
 //   TOCTOU            master lock's source.release.version === reported target
 //   dispatch inputs   -f source=zilliz-sdk -f release=<to> -f base_ref=master -f draft_pr=true
 //
-// P1 runs it as a SHADOW: the refresh workflow does not exist yet, so the
-// workflow always computes the plan (kill switch set) and never dispatches.
-// P2 registers the lane and the refresh workflow, and the same adapter turns
-// into the live dispatch path.
+// The lane is registered in common/upstream/lanes.js, so the watchdog's
+// dispatch step runs this adapter live: the plan is always computed, and
+// `--execute` (gated by the kill-switch variable and the dispatch PAT in the
+// workflow) turns a dispatchable row into one cloud-sdk-upstream-refresh run.
 
 const path = require('node:path')
 
@@ -27,16 +27,9 @@ const {
     runDispatch,
     validatePlan: validateSharedPlan,
 } = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'dispatch'))
+const {laneById} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lanes'))
 
-// Local lane descriptor (P1 shadow): the registry entry lands at P2 together
-// with the refresh workflow the lane contract requires.
-const lane = Object.freeze({
-    id: 'cloud-sdk',
-    displayName: 'cloud-sdk',
-    branchPrefix: 'cloud-sdk-upstream-refresh',
-    refreshWorkflow: 'cloud-sdk-upstream-refresh.yml',
-    killSwitchVar: 'CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED',
-})
+const lane = laneById('cloud-sdk')
 
 function fail(message) {
     throw new Error(message)
@@ -73,7 +66,7 @@ const adapter = Object.freeze({
     planDetailText: source => (typeof source.to === 'string'
         ? `release \`${source.from}\` -> \`${source.to}\``
         : `release \`${source.pinRelease}\` current`),
-    planTitle: 'cloud-sdk upstream auto-refresh dispatch plan (P1 shadow)',
+    planTitle: 'cloud-sdk upstream auto-refresh dispatch',
     assertDispatchable(source) {
         if (typeof source.to !== 'string' || source.to.length === 0) {
             fail(`dispatch plan source ${source.id} is dispatchable without a target release`)

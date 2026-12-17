@@ -2,9 +2,9 @@ name: cloud-sdk upstream drift watchdog
 
 on:
   schedule:
-    # Disjoint from REST (17 4), CLI (43 4) and Terraform (31 5); the lane
-    # joins the shared disjoint-schedule assertion when it registers at P2.
-    # 57 5 is the slot design/15 §11.3 proposed.
+    # Disjoint from REST (17 4), CLI (43 4) and Terraform (31 5); the shared
+    # lane contract asserts the four slots stay disjoint. 57 5 is the slot
+    # design/15 §11.3 proposed.
     - cron: '57 5 * * *'
   workflow_dispatch:
 
@@ -66,22 +66,36 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/cloud-sdk-upstream/drift-watchdog.js --out tmp/cloud-sdk-upstream-watchdog
 
-      # P1 SHADOW dispatch (design/15 §6): the refresh workflow does not exist
-      # until P2, so the plan is always computed and never executed — the kill
-      # switch is pinned below regardless of the repo variable. P2 flips this
-      # step to the Terraform shape (variable-gated --execute).
-      - name: Compute the dispatch plan (shadow, never dispatches at P1)
+      # Auto-refresh linkage (design/14 §3.4): turn the drift report into a
+      # validated dispatch plan and, unless the kill switch var is set, dispatch
+      # one cloud-sdk-upstream-refresh run for the drifting source. The
+      # watchdog job holds contents: read, so the dispatch rides the REST PAT
+      # (design/15 §5.1: the CLI/Terraform ruling — no new secret); the refresh
+      # PR itself is delivered by the refresh workflow with GITHUB_TOKEN. Runs
+      # before the reproducibility gate so the dispatch plan always lands even
+      # if the baseline is stale; the gate still runs with always().
+      - name: Dispatch refresh for the drifting source
         id: dispatch
         if: ${{ steps.scan.conclusion == 'success' }}
         env:
-          CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED: '1'
+          GH_TOKEN: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+          CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED: ${{ vars.CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED || '' }}
         run: |
-          echo "::notice::P1 shadow mode: the dispatch plan is computed but nothing is dispatched (the refresh lane lands at P2)."
+          args=()
+          if [ -n "$CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED" ]; then
+            echo "::notice::CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED is set; the dispatch plan is computed but nothing is dispatched."
+          elif [ -z "$GH_TOKEN" ]; then
+            echo "::notice::REST_UPSTREAM_REFRESH_PAT is not configured; the dispatch plan stays unverified and nothing is dispatched."
+          else
+            args+=(--execute)
+          fi
           node scripts/cloud-sdk-upstream/dispatch-refresh.js \
             --report tmp/cloud-sdk-upstream-watchdog/watchdog-report.json \
             --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json \
             --out tmp/cloud-sdk-upstream-watchdog/dispatch-plan.json \
-            --repo "$GITHUB_REPOSITORY"
+            --repo "$GITHUB_REPOSITORY" \
+            --token-env GH_TOKEN \
+            "${args[@]}"
 
       # Reproducibility gate: sparse-checkout the pinned commit from the
       # private monorepo, re-run the vendored extractor, and require the
