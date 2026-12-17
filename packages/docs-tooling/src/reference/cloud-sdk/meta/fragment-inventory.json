@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0",
+  "pageCount": 26,
+  "locales": {
+    "en": {
+      "root": "content/en/reference/cloud-sdk"
+    }
+  },
+  "pages": [
+    {
+      "filePath": "index.md",
+      "kind": "landing",
+      "mount": "index",
+      "slug": "/cloud-sdk",
+      "fragment": "landing.json",
+      "order": 0
+    },
+    {
+      "filePath": "services/acl.md",
+      "kind": "service",
+      "mount": "acl",
+      "slug": "/cloud-sdk/services/acl",
+      "fragment": "services/acl.json",
+      "order": 1
+    },
+    {
+      "filePath": "services/alerts.md",
+      "kind": "service",
+      "mount": "alerts",
+      "slug": "/cloud-sdk/services/alerts",
+      "fragment": "services/alerts.json",
+      "order": 2
+    },
+    {
+      "filePath": "services/backups.md",
+      "kind": "service",
+      "mount": "backups",
+      "slug": "/cloud-sdk/services/backups",
+      "fragment": "services/backups.json",
+      "order": 3
+    },
+    {
+      "filePath": "services/billing.md",
+      "kind": "service",
+      "mount": "billing",
+      "slug": "/cloud-sdk/services/billing",
+      "fragment": "services/billing.json",
+      "order": 4
+    },
+    {
+      "filePath": "services/clouds.md",
+      "kind": "service",
+      "mount": "clouds",
+      "slug": "/cloud-sdk/services/clouds",
+      "fragment": "services/clouds.json",
+      "order": 5
+    },
+    {
+      "filePath": "services/clusters.md",
+      "kind": "service",
+      "mount": "clusters",
+      "slug": "/cloud-sdk/services/clusters",
+      "fragment": "services/clusters.json",
+      "order": 6
+    },
+    {
+      "filePath": "services/customer_managed_encryption_key_operations.md",
+      "kind": "service",
+      "mount": "customer_managed_encryption_key_operations",
+      "slug": "/cloud-sdk/services/customer_managed_encryption_key_operations",
+      "fragment": "services/customer_managed_encryption_key_operations.json",
+      "order": 7
+    },
+    {
+      "filePath": "services/global_clusters.md",
+      "kind": "service",
+      "mount": "global_clusters",
+      "slug": "/cloud-sdk/services/global_clusters",
+      "fragment": "services/global_clusters.json",
+      "order": 8
+    },
+    {
+      "filePath": "services/imports.md",
+      "kind": "service",
+      "mount": "imports",
+      "slug": "/cloud-sdk/services/imports",
+      "fragment": "services/imports.json",
+      "order": 9
+    },
+    {
+      "filePath": "services/jobs.md",
+      "kind": "service",
+      "mount": "jobs",
+      "slug": "/cloud-sdk/services/jobs",
+      "fragment": "services/jobs.json",
+      "order": 10
+    },
+    {
+      "filePath": "services/metrics.md",
+      "kind": "service",
+      "mount": "metrics",
+      "slug": "/cloud-sdk/services/metrics",
+      "fragment": "services/metrics.json",
+      "order": 11
+    },
+    {
+      "filePath": "services/private_links.md",
+      "kind": "service",
+      "mount": "private_links",
+      "slug": "/cloud-sdk/services/private_links",
+      "fragment": "services/private_links.json",
+      "order": 12
+    },
+    {
+      "filePath": "services/projects.md",
+      "kind": "service",
+      "mount": "projects",
+      "slug": "/cloud-sdk/services/projects",
+      "fragment": "services/projects.json",
+      "order": 13
+    },
+    {
+      "filePath": "services/regions.md",
+      "kind": "service",
+      "mount": "regions",
+      "slug": "/cloud-sdk/services/regions",
+      "fragment": "services/regions.json",
+      "order": 14
+    },
+    {
+      "filePath": "services/service_accounts.md",
+      "kind": "service",
+      "mount": "service_accounts",
+      "slug": "/cloud-sdk/services/service_accounts",
+      "fragment": "services/service_accounts.json",
+      "order": 15
+    },
+    {
+      "filePath": "services/storage_integrations.md",
+      "kind": "service",
+      "mount": "storage_integrations",
+      "slug": "/cloud-sdk/services/storage_integrations",
+      "fragment": "services/storage_integrations.json",
+      "order": 16
+    },
+    {
+      "filePath": "services/environments.md",
+      "kind": "service",
+      "mount": "environments",
+      "slug": "/cloud-sdk/services/environments",
+      "fragment": "services/environments.json",
+      "order": 17
+    },
+    {
+      "filePath": "services/notebooks.md",
+      "kind": "service",
+      "mount": "notebooks",
+      "slug": "/cloud-sdk/services/notebooks",
+      "fragment": "services/notebooks.json",
+      "order": 18
+    },
+    {
+      "filePath": "services/observability.md",
+      "kind": "service",
+      "mount": "observability",
+      "slug": "/cloud-sdk/services/observability",
+      "fragment": "services/observability.json",
+      "order": 19
+    },
+    {
+      "filePath": "services/pipelines.md",
+      "kind": "service",
+      "mount": "pipelines",
+      "slug": "/cloud-sdk/services/pipelines",
+      "fragment": "services/pipelines.json",
+      "order": 20
+    },
+    {
+      "filePath": "services/milvus.md",
+      "kind": "service",
+      "mount": "milvus",
+      "slug": "/cloud-sdk/services/milvus",
+      "fragment": "services/milvus.json",
+      "order": 21
+    },
+    {
+      "filePath": "services/models.md",
+      "kind": "service",
+      "mount": "models",
+      "slug": "/cloud-sdk/services/models",
+      "fragment": "services/models.json",
+      "order": 22
+    },
+    {
+      "filePath": "services/ray.md",
+      "kind": "service",
+      "mount": "ray",
+      "slug": "/cloud-sdk/services/ray",
+      "fragment": "services/ray.json",
+      "order": 23
+    },
+    {
+      "filePath": "services/spark.md",
+      "kind": "service",
+      "mount": "spark",
+      "slug": "/cloud-sdk/services/spark",
+      "fragment": "services/spark.json",
+      "order": 24
+    },
+    {
+      "filePath": "services/volumes.md",
+      "kind": "service",
+      "mount": "volumes",
+      "slug": "/cloud-sdk/services/volumes",
+      "fragment": "services/volumes.json",
+      "order": 25
+    }
+  ]
+}

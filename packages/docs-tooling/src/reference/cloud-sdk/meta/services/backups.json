@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "backups",
+  "file": "services/backups.md",
+  "slug": "/cloud-sdk/services/backups",
+  "title": "backups",
+  "order": 3,
+  "plane": "global",
+  "clientClass": "GeneratedBackupsClient",
+  "summary": "Generated global control-plane operations for backups.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "backups",
+      "clientClass": "GeneratedBackupsClient",
+      "generated": true,
+      "plane": "global",
+      "methods": [
+        {
+          "name": "list_backups",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "List Backups (GET /v2/backups).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/backups"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "GET",
+            "path": "/v2/backups"
+          },
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "creation_method",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "backup_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "start",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "end",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "backups",
+            "count_field": "count"
+          },
+          "iterVariant": "iter_backups",
+          "returns": "Any"
+        },
+        {
+          "name": "iter_backups",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Iterate all items from list_backups across pages.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "creation_method",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "backup_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "start",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "end",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "max_pages",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 1000
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Iterator[dict[str, Any]]"
+        },
+        {
+          "name": "create_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Create backup (POST /v2/clusters/{CLUSTER_ID}/backups/create).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/create"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/create"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_type",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "db_collections",
+              "variadic": false,
+              "annotation": "list[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cross_region_copies",
+              "variadic": false,
+              "annotation": "list[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_backup_policy",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Get Backup Policy (GET /v2/clusters/{CLUSTER_ID}/backups/policy).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/policy"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "GET",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/policy"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "set_backup_policy",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Set Backup Policy (POST /v2/clusters/{CLUSTER_ID}/backups/policy).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/policy"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/policy"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "enabled",
+              "variadic": false,
+              "annotation": "bool",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "frequency",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "start_time",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "retention_days",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cross_region_copies",
+              "variadic": false,
+              "annotation": "list[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "delete_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Delete Backup (DELETE /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}).",
+          "http": {
+            "plane": "global",
+            "method": "DELETE",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "DELETE",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "describe_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Describe Backup (GET /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}).",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "GET",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "export_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Export Backup Files (POST /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "integration_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "directory",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "restore_cluster_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Restore Cluster Backup (POST /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "cu_size",
+              "variadic": false,
+              "annotation": "int",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "collection_status",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "restore_version_policy",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "version",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "restore_collection_backup",
+          "signatureClass": "GeneratedBackupsClient",
+          "generated": true,
+          "summary": "Restore Collection Backup (POST /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCollection).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCollection"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+            "method": "POST",
+            "path": "/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCollection"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "backup_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "dest_cluster_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "db_collections",
+              "variadic": false,
+              "annotation": "list[Mapping[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        }
+      ]
+    }
+  ]
+}

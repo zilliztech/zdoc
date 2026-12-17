@@ -22,6 +22,7 @@ import {
   capturePublicationDiagnostics,
   cliDerivationManifestTargets,
   terraformDerivationManifestTargets,
+  cloudSdkDerivationManifestTargets,
   localizedRestTargets,
   optionalGuidesSidebarTargets,
   publicationDiagnosticsOwnedTargets,
@@ -101,6 +102,15 @@ const {generateReference: generateTerraformReference} = requireFromCli('./refere
 };
 const {validateTerraformDerivationManifest} = requireFromCli('./reference/terraform/terraformDerivationManifest.js') as {
   validateTerraformDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
+const {generateReference: generateCloudSdkReference} = requireFromCli('./reference/cloud-sdk/cloudSdkGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; localeRoots: Record<string, string>;
+    sidebarLocales: string[]; toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateCloudSdkDerivationManifest} = requireFromCli('./reference/cloud-sdk/cloudSdkDerivationManifest.js') as {
+  validateCloudSdkDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
 const {injectOpenApiDownloads, resolveOpenApiDownloadTargets} = requireFromCli('./reference/rest/openapiDownloads.js') as {
   injectOpenApiDownloads: (content: string, lang: 'en-US' | 'zh-CN' | 'ja-JP') => string;
@@ -1448,6 +1458,13 @@ async function validatePublicationFilesystem(
       validateTerraformDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'cloud-sdk') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of cloudSdkDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'cloud-sdk derivation manifest', {finalKind: 'file'});
+      validateCloudSdkDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
   const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
   const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
@@ -1727,6 +1744,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     });
     return;
   }
+  if (source.sourceType === 'cloud-sdk') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/cloud-sdk/meta/categories.json',
+      'cloud-sdk sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const isEnglish = context.request.site === 'en';
+    generateCloudSdkReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales: [isEnglish ? 'en' : 'zh-CN'],
+      localeRoots: isEnglish ? {en: 'content/en/reference/cloud-sdk'} : {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
   if (source.sourceType === 'shared') {
     // Whole-manual producer (design 10 R2): the fetch workflow prepares the upstream
     // checkout and the image scratch; both arrive through the environment, so a missing
@@ -1769,7 +1809,8 @@ async function defaultPublish(
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
   const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
   const terraformDerivationTargets = terraformDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
-  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets];
+  const cloudSdkDerivationTargets = cloudSdkDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets, ...cloudSdkDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const optionalSidebars = optionalGuidesSidebarTargets(context.request.site, context.publication as ManualPublication);

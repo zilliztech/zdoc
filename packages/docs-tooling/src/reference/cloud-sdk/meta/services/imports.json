@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "imports",
+  "file": "services/imports.md",
+  "slug": "/cloud-sdk/services/imports",
+  "title": "imports",
+  "order": 9,
+  "plane": "global",
+  "clientClass": "GeneratedImportsClient",
+  "summary": "Generated global control-plane operations for imports.",
+  "nextChannel": "include",
+  "sections": [
+    {
+      "mount": "imports",
+      "clientClass": "GeneratedImportsClient",
+      "generated": true,
+      "plane": "global",
+      "methods": [
+        {
+          "name": "create_import_job",
+          "signatureClass": "GeneratedImportsClient",
+          "generated": true,
+          "summary": "Create Import Jobs (POST /v2/vectordb/jobs/import/create).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/create"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/create"
+          },
+          "params": [
+            {
+              "name": "idempotency_key",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "partition_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "object_url",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "object_urls",
+              "variadic": false,
+              "annotation": "list[list[str]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "access_key",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "secret_key",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "token",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "inner_call",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "options",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "stage_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "data_paths",
+              "variadic": false,
+              "annotation": "list[list[str]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "get_import_job_progress",
+          "signatureClass": "GeneratedImportsClient",
+          "generated": true,
+          "summary": "Get Import Job Progress (POST /v2/vectordb/jobs/import/describe).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/describe"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/describe"
+          },
+          "params": [
+            {
+              "name": "job_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Any"
+        },
+        {
+          "name": "list_imports",
+          "signatureClass": "GeneratedImportsClient",
+          "generated": true,
+          "summary": "List Import Jobs (POST /v2/vectordb/jobs/import/list).",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/list"
+          },
+          "restAnchor": {
+            "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json",
+            "method": "POST",
+            "path": "/v2/vectordb/jobs/import/list"
+          },
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "records",
+            "count_field": "count"
+          },
+          "iterVariant": "iter_imports",
+          "returns": "Any"
+        },
+        {
+          "name": "iter_imports",
+          "signatureClass": "GeneratedImportsClient",
+          "generated": true,
+          "summary": "Iterate all items from list_imports across pages.",
+          "http": null,
+          "restAnchor": null,
+          "params": [
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "max_pages",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 1000
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "iterVariant": null,
+          "returns": "Iterator[dict[str, Any]]"
+        }
+      ]
+    }
+  ]
+}

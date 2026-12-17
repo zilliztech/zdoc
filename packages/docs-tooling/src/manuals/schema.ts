@@ -21,7 +21,7 @@ const RepositoryRelativePathSchema = z.string().min(1).superRefine((value, conte
 });
 
 export const ManualSourceSchema = z.object({
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'cloud-sdk', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']).default('active'),
   root: z.string().min(1).optional(),
   base: z.string().min(1).optional(),
@@ -32,7 +32,7 @@ export const ManualSourceSchema = z.object({
   fallbackSource: z.string().min(1).optional(),
 }).strict().superRefine((source, context) => {
   const isLocal = source.sourceType === 'local';
-  const isGenerated = source.sourceType === 'rest' || source.sourceType === 'cli' || source.sourceType === 'terraform' || source.sourceType === 'shared';
+  const isGenerated = source.sourceType === 'rest' || source.sourceType === 'cli' || source.sourceType === 'terraform' || source.sourceType === 'cloud-sdk' || source.sourceType === 'shared';
   const isLark = source.sourceType === 'wiki' || source.sourceType === 'drive' || source.sourceType === 'onePager';
   if (isLark && (!source.root || !source.base)) {
     context.addIssue({

@@ -477,6 +477,11 @@ describe('docs-tooling executable composition root', () => {
     }
     seedReferenceSidebars(repositoryRoot, groups);
     writeFileSync(path.join(repositoryRoot, 'generated/en/sidebars/terraform.sidebar.js'), 'module.exports = []\n');
+    // cloud-sdk P0 joins the same pinned-fragment class (design 15): a
+    // committed sidebar with no fetch unit and no receipt pipeline. The
+    // terraform-only skip predicate would demand a lark-revisions/cloud-sdk
+    // inventory on the first sync candidate (#2147 replay).
+    writeFileSync(path.join(repositoryRoot, 'generated/en/sidebars/cloud-sdk.sidebar.js'), 'module.exports = []\n');
 
     const result = runCli(repositoryRoot, ['validate-revision-inventory', '--site', 'en']);
 

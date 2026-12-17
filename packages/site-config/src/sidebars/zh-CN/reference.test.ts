@@ -6,13 +6,15 @@ import {describe, expect, it} from 'vitest';
 import sidebars from './reference';
 import {loadPublishedSidebar} from './referenceLoader';
 
+// Order follows the derived zh sidebar registration order (registry navOrder;
+// the navOrder shift lands CLI before C++ on the shared navOrder-6 tie).
 const names = [
   'pythonSidebar',
   'javaSidebar',
   'nodeSidebar',
   'goSidebar',
-  'cppSidebar',
   'cliSidebar',
+  'cppSidebar',
   'rustSidebar',
   'restfulSidebar',
   'terraformSidebar',
