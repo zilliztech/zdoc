@@ -177,6 +177,41 @@ export function validateManualRegistry(input: unknown): ManualDefinition[] {
     }
   }
 
+  // navOrder drives the order of every derived navigation surface, and the sort
+  // that applies it (derive/referencePresentation.ts orderedBy) is a plain numeric
+  // subtraction with no tiebreaker, so a repeated value inside one dropdown group
+  // silently falls back to `definitions` array order. That order is an accident of
+  // how this file happens to be laid out, not a navigation decision, so a reorder
+  // commit would move the published navigation with nothing to catch it.
+  //
+  // Checked after the publication-overlap sweep so a fixture that is broken in both
+  // ways still reports the structural defect first.
+  //
+  // Uniqueness is per navGroup because that is the granularity the dropdowns
+  // render. The two collisions the registry ships are across groups (cli/ops shares
+  // 6 with cpp/api-sdk, terraform/ops shares 8 with rest/api-sdk) and are harmless:
+  // the flat projections that sort across every group (referenceTargetKinds,
+  // config/reference-navigation.json) never render, so their tie order carries no
+  // meaning.
+  for (const group of ['api-sdk', 'ops'] as const) {
+    for (const site of ['en', 'zh-CN'] as const) {
+      const taken = new Map<number, string>();
+      for (const manual of registry) {
+        const presentation = manual.presentation;
+        if (manual.kind !== 'reference' || !presentation || (presentation.navGroup ?? 'api-sdk') !== group) continue;
+        // Mirror orderedBy: only an enabled publication for this site renders a
+        // navigation entry, so only those can collide.
+        if (manual.publications[site]?.enabled !== true) continue;
+        const order = presentation.navOrder[site];
+        const owner = taken.get(order);
+        if (owner !== undefined) {
+          throw new Error(`Manuals ${owner} and ${manual.id} share navOrder ${order} in the ${group} navigation group for ${site}; give one of them a distinct value`);
+        }
+        taken.set(order, manual.id);
+      }
+    }
+  }
+
   const activeTargets = entries
     .filter(entry => entry.publication.enabled)
     .flatMap(entry => [entry.publication.outputDir, entry.publication.sidebarPath]);
@@ -670,7 +705,14 @@ export type RegisteredManualId = (typeof definitions)[number]['id'];
 export const manualRegistry = deepFreeze(validateManualRegistry(definitions));
 
 /** Localized sites a registered manual publishes beyond English. Unknown ids and
- * manuals that predate the field keep the legacy both-locales default. */
+ * manuals that predate the field keep the legacy both-locales default.
+ *
+ * The default is deliberate, not an oversight: a newly registered manual joins the
+ * Chinese and Japanese translation lanes automatically, and opting out is an
+ * explicit declaration (`localizedSites: []` for an English-only lane such as
+ * cloud-sdk P0, `['zh-CN']` for terraform). Inverting it would make every future
+ * manual silently English-only until someone remembered to opt in, which is the
+ * failure mode this default avoids. */
 export function manualLocalizedSites(manualId: string): readonly ('zh-CN' | 'ja-JP')[] {
   const manual = manualRegistry.find(candidate => candidate.id === manualId);
   return manual?.presentation?.localizedSites ?? ['zh-CN', 'ja-JP'];
