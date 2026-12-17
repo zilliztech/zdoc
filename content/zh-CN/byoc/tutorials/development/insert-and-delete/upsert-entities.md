@@ -850,7 +850,9 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 </TabItem>
 </Tabs>
 
-## 使用部分更新操作符对 ARRAY 字段执行 Upsert \{#upsert-array-fields-with-partial-update-operators}
+<a id="upsert-array-fields-with-partial-update-operators"></a>
+
+## 使用部分更新操作符对 ARRAY 字段执行 Upsert \{#upsert-array-fields-in-merge-mode}
 
 在引入部分更新操作符（`ARRAY_APPEND` 和 `ARRAY_REMOVE`）之前，如果您需要更新 `ARRAY` 字段中的部分元素，通常需要在客户端执行读取-修改-写入流程：先查询现有数组，在应用代码中修改数组，然后通过 Upsert 写入完整的新数组。部分更新操作符允许您只发送需要追加或移除的元素，从而减少客户端逻辑，并避免在 Upsert 前额外查询一次现有数组。
 

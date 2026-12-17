@@ -23,7 +23,9 @@ import Procedures from '@site/src/components/Procedures';
 
 本指南介绍如何创建全球集群。
 
+
 如需为已有的普通集群开启全球集群功能，请参考[管理集群](./manage-cluster#convert-to-a-global-cluster)。
+
 
 <Admonition type="info" title="说明">
 

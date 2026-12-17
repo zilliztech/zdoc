@@ -5,8 +5,8 @@
   "page": "create-global-cluster",
   "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "dee26278c94363a4365f19f622ce1f0530289301",
+    "dev_commit": "a684f4c25b755d271b434a323101727c8de966e9",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/.baseline.json",
-        "sha256": "9f96c347d105e3ba88730c5daae082b85913d640614a3620b1fb7c4a0df01f3e"
+        "sha256": "763250083ccdf493062ed284b03a0600cda7544b33a18a8370aed5acedb062d4"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/source.md",
-        "sha256": "638cc3982313dc50bb6624828b09010e35ff8a5cf2024bcdea1d98d27f636846"
+        "sha256": "824246c3d2b09b40db7c47b38633c932f57b5f051b64952047d5f3f6e9ac47c9"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-    "sha256": "91a0ddfe6a0aaee332b2968d724ecb64d177dc3349147020ca8ac967180233ed"
+    "sha256": "d6e01245e483c36ec9b56e450206b2a38705871cb33df3ee5f194eef461a420e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "91a0ddfe6a0aaee332b2968d724ecb64d177dc3349147020ca8ac967180233ed"
+      "sha256": "d6e01245e483c36ec9b56e450206b2a38705871cb33df3ee5f194eef461a420e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "eac34b9e63efebf843cf8b93cb3b056251ff5addb58c2d10f0a3580bb87655a6"
+      "sha256": "bad623c421958c7e7393fd31b30be9c6f057127ad6b2955a51e3e498f08c9476"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50028311495",
   "reference_record_id": "toc0bc5b5c9978656966dbc24d7"
 }

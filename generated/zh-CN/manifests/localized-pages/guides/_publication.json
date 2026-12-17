@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "bf4a88cc6e15bee9c1e45d96b697e80ca04ba8c5d966e33aca6bf758938fb2d8",
+  "effective_sha256": "ddc6c61e7e32cf8737c79e2c8a99d74baa3c6066d0cd884fec972978d8fe3e4e",
   "pages": [
     {
       "page": "access-control-overview",
@@ -171,7 +171,7 @@
       "page": "basic-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json",
-      "output_sha256": "c2486aa7e915a2179d3323f41cee936ed8dfa13c2af00310e9a8c4d9842087ba"
+      "output_sha256": "3fb6d5444e4733db7274887cc3b3f81a9c2e9d9360d7d5491e208262811f0357"
     },
     {
       "page": "batch-jobs",
@@ -375,7 +375,7 @@
       "page": "create-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
-      "output_sha256": "91a0ddfe6a0aaee332b2968d724ecb64d177dc3349147020ca8ac967180233ed"
+      "output_sha256": "d6e01245e483c36ec9b56e450206b2a38705871cb33df3ee5f194eef461a420e"
     },
     {
       "page": "create-lake-search-cluster",
@@ -819,7 +819,7 @@
       "page": "import-data-via-sdks",
       "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
-      "output_sha256": "51753efe36b91b02faf75c287af56fa5ceb9d21bf7d5918e99c768945a0e54af"
+      "output_sha256": "9c5cd2d7e17459daf57e5ac39220216d878e21ef7cfeaebf7063088fe99dc619"
     },
     {
       "page": "index-struct-array",
@@ -879,7 +879,7 @@
       "page": "inverted-index-type",
       "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json",
-      "output_sha256": "87631c82e36f2a98cc8c100cff896de7ce6d902ec3fd2d7fc8404941c4bd37f3"
+      "output_sha256": "0fb0159ca879e5e97d483b405cfe03075328a443da8f1295c6f97b4506d0b3f3"
     },
     {
       "page": "jieba-tokenizer",
@@ -1923,7 +1923,7 @@
       "page": "understand-lake-search-usage",
       "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-lake-search-usage.json",
-      "output_sha256": "9901d891f69df5098dca2f3cc44c764c874e049cd4b969c89074fd69af894321"
+      "output_sha256": "50ae0892f0d94fc23cb8d28ff0795da226e369bd7183baa3841a7e02e55c7072"
     },
     {
       "page": "update-billing-profile",
@@ -1935,13 +1935,13 @@
       "page": "upsert-entities",
       "page_url": "tutorials/development/insert-and-delete/upsert-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json",
-      "output_sha256": "617bca55d27d6099d0dce215c901712067f31d6cb8d7e24f172f1a2ad5f12c8b"
+      "output_sha256": "9f1212ff105e45c3a36f9e654fa295e6df8df904c4f2a45516e4409555abcc80"
     },
     {
       "page": "use-array-fields",
       "page_url": "tutorials/development/schema/use-array-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json",
-      "output_sha256": "5999d98a9d51538331a24722e3b49617d91893274d51f967c2b898e050574e5f"
+      "output_sha256": "571f8347038d361783577faa0410a05e1c39a9481033e5bf9e40bc7019c63b0c"
     },
     {
       "page": "use-array-of-structs",
@@ -1959,7 +1959,7 @@
       "page": "use-bulkwriter",
       "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json",
-      "output_sha256": "78cbc151e25431d0a0353c4748153bf58abb6517eb9cf89dd99f1b494f4931f1"
+      "output_sha256": "bce90cbef8d958d75cefc9b8ac4f28c123853697d770aa470c32333689f59524"
     },
     {
       "page": "use-collection-from-a-dedicated-cluster-as-data-source",

@@ -311,6 +311,32 @@ export indexParams='[
 </TabItem>
 </Tabs>
 
+<a id="array-index-support"></a>
+<details id="Array-index-support">
+<summary><strong>Array 索引类型与可加速的过滤条件</strong></summary>
+
+普通 Array 字段的标量索引按数组元素建立。您可以根据元素类型选择索引。
+
+| 元素类型 | 可指定的索引类型 |
+| --- | --- |
+| `BOOL`、`INT8`、`INT16`、`INT32`、`INT64`、`VARCHAR` | `INVERTED`、`BITMAP` |
+| `FLOAT`、`DOUBLE` | `INVERTED` |
+
+也可以指定 `AUTOINDEX`，让 Zilliz Cloud 自动选择索引。各元素类型的默认索引请参见[标量索引](./scalar-index-overview#autoindex-behavior)。
+
+不同过滤条件使用索引的方式如下。
+
+| 过滤条件 | 索引行为 |
+| --- | --- |
+| `ARRAY_CONTAINS`、`ARRAY_CONTAINS_ANY`、`ARRAY_CONTAINS_ALL` | `INVERTED`、`BITMAP` 或 `AUTOINDEX` 选出的适用索引可以查找数组中任意位置的元素。 |
+| 对布尔、整数或 `VARCHAR` 数组使用 `==` 或 `!=` 比较整个数组 | `INVERTED` 可以先筛选候选数组，再根据原始数组检查元素顺序和数组长度。`BITMAP` 不支持这种候选筛选方式。 |
+| 比较整个浮点数数组 | 通过扫描进行比较。 |
+| 按位置访问元素（例如 `tags[0]`）或获取数组长度 | 无法使用按元素建立的索引加速。 |
+
+过滤表达式的语法请参见 [Array 操作符](./array-filtering-operators)。
+
+</details>
+
 ## 创建 Collection\{#create-collection}
 
 使用定义好的 Schema 和索引参数来创建 Collection：

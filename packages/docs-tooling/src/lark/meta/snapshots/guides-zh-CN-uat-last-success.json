@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-17T07:03:49.531Z",
+  "generated_at": "2026-12-17T10:13:14.176Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -827,7 +827,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "98dd1d15a6773cdfcdcefb13f707e739faacfad5d91d6a54eb2da4d2f25a8f80",
+        "inputs_sha256": "0957c2e039ebe527c6512e38780524701b3818195c9647e05bfb13eb85c32328",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -2567,7 +2567,7 @@
         "group": "guides",
         "page": "use-bulkwriter",
         "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
-        "inputs_sha256": "c83afc3e250baffd5e0220a8cd0323faffd6d4aada5145fd4d0968265dbfc5e9",
+        "inputs_sha256": "518119e475ccc34c11e340dff1bad9f8a0528a7faf9515c52627154851464a2d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
       }
     },
@@ -4844,7 +4844,7 @@
         "group": "guides",
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
-        "inputs_sha256": "654d9be2c8f3b1da4d9f4b19d9d545d32fb44ca11fe75b057e17148c9c17fecc",
+        "inputs_sha256": "d49569c89808e7e3539197f91b266c85701a9142a0a8bcfc55023825b801e65c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
         "publish": [
           {
@@ -6586,7 +6586,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "2ec723cdc73ba47df20785c7dc3173d8d15d4baa5f76d36ae40b75a03091554d",
+        "inputs_sha256": "abf30a37d749fac16823cc406cdfe6cb0e9cdb90ddb960ac91877b214f9d3d5c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -6723,7 +6723,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "39dd05163e24dec90ca7923cc39f349f342081f6b85f38529ff2d4cea6a86405",
+        "inputs_sha256": "999c1f228f9ccfd6c310ade8bc19846d2e8dffadd549671174890048a864f549",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       }
     },
@@ -11196,7 +11196,7 @@
         "group": "guides",
         "page": "understand-lake-search-usage",
         "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
-        "inputs_sha256": "c7ee1f950cf11ee79fe3db28448b963671171f1217c6a6f60a6b5c817b93ecae",
+        "inputs_sha256": "24430c86e3f8eb9fea8de675056e1b4ee10b07b3f95728043671b436f25b101d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/understand-lake-search-usage.json",
         "publish": [
           {
@@ -12560,7 +12560,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "f1c63674c3b7d620ff30c146ac9cde2323a9788f45617aaee3c661411a172ac4",
+        "inputs_sha256": "f6af6212e996a865a17ab06856a9af3d78954052f60cdb7128e7604130e24e77",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       }
     },
@@ -15136,7 +15136,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "8a9161fa3b41d838ef6d8ebcb06ff7b21ed6a648d5cbfa68eaa01772851a08b6",
+        "inputs_sha256": "25816a6c7a40ba72ee42b14d4b2295bcc8064874e6a3c2d9101d01c2cd614f00",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       }
     },
@@ -18239,7 +18239,7 @@
         "group": "guides",
         "page": "use-bulkwriter",
         "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
-        "inputs_sha256": "c83afc3e250baffd5e0220a8cd0323faffd6d4aada5145fd4d0968265dbfc5e9",
+        "inputs_sha256": "518119e475ccc34c11e340dff1bad9f8a0528a7faf9515c52627154851464a2d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
       }
     },
@@ -19438,7 +19438,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "2ec723cdc73ba47df20785c7dc3173d8d15d4baa5f76d36ae40b75a03091554d",
+        "inputs_sha256": "abf30a37d749fac16823cc406cdfe6cb0e9cdb90ddb960ac91877b214f9d3d5c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -19757,7 +19757,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "f1c63674c3b7d620ff30c146ac9cde2323a9788f45617aaee3c661411a172ac4",
+        "inputs_sha256": "f6af6212e996a865a17ab06856a9af3d78954052f60cdb7128e7604130e24e77",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       }
     },
@@ -20030,7 +20030,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "8a9161fa3b41d838ef6d8ebcb06ff7b21ed6a648d5cbfa68eaa01772851a08b6",
+        "inputs_sha256": "25816a6c7a40ba72ee42b14d4b2295bcc8064874e6a3c2d9101d01c2cd614f00",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       }
     },
@@ -20205,7 +20205,7 @@
         "group": "guides",
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
-        "inputs_sha256": "654d9be2c8f3b1da4d9f4b19d9d545d32fb44ca11fe75b057e17148c9c17fecc",
+        "inputs_sha256": "d49569c89808e7e3539197f91b266c85701a9142a0a8bcfc55023825b801e65c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
         "publish": [
           {
@@ -22604,7 +22604,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "39dd05163e24dec90ca7923cc39f349f342081f6b85f38529ff2d4cea6a86405",
+        "inputs_sha256": "999c1f228f9ccfd6c310ade8bc19846d2e8dffadd549671174890048a864f549",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       }
     },
@@ -24845,7 +24845,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "98dd1d15a6773cdfcdcefb13f707e739faacfad5d91d6a54eb2da4d2f25a8f80",
+        "inputs_sha256": "0957c2e039ebe527c6512e38780524701b3818195c9647e05bfb13eb85c32328",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -27723,7 +27723,7 @@
         "group": "guides",
         "page": "understand-lake-search-usage",
         "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
-        "inputs_sha256": "c7ee1f950cf11ee79fe3db28448b963671171f1217c6a6f60a6b5c817b93ecae",
+        "inputs_sha256": "24430c86e3f8eb9fea8de675056e1b4ee10b07b3f95728043671b436f25b101d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/understand-lake-search-usage.json",
         "publish": [
           {

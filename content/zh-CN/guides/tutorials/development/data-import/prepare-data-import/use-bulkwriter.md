@@ -217,6 +217,29 @@ private static byte[] genBinaryVector() {
 </TabItem>
 </Tabs>
 
+### 源文件中的 StructArray 字段\{#structarray-fields-in-source-files}
+
+如果 Collection 包含 [StructArray](./use-array-of-structs) 字段，请按源文件格式组织字段值。
+
+| 文件格式 | StructArray 字段的表示方式 |
+| --- | --- |
+| JSON、JSONL | 字段值为对象列表。每个对象表示一个 Struct 元素，以子字段名为键，例如 `"chunks": [{"text": "...", "section": "index", "emb": [0.1, 0.2]}, ...]`。 |
+| CSV | 单元格中存放与 JSON 格式相同的 JSON 文本。可以使用导入任务配置的 `nullkey` 或 JSON `null` 表示整个 StructArray 字段的值为 `null`。 |
+| Parquet | 每个 StructArray 字段对应一个 `list<struct<...>>` 列，Struct 的每个子字段对应一个子列。标量子字段使用标量列，向量子字段使用元素类型的列表，例如 `list<float32>`。从 Zilliz Cloud 3.0.6 开始，数组子字段使用 `list<T>` 子列。 |
+| NumPy | 不支持 StructArray。NumPy 为每个顶层字段单独存储一个文件，无法表示 StructArray 字段。请改用 JSON、CSV 或 Parquet 文件。 |
+
+在所有支持的格式中，StructArray 值都必须遵循以下规则。
+
+- 在每个 Struct 元素内使用子字段名。导入时会拒绝名为 `chunks[text]` 这类路径的扁平列或键。
+- Struct 元素本身不能为 `null`，例如 `[null, {...}]`。只有将 StructArray 字段设为可空时，整个字段值才能为 `null`。在 Zilliz Cloud 3.0.6 之前，每个 Struct 元素都必须包含所有子字段。
+- 导入时会忽略未在 Collection 中定义的键或 Parquet 子列，包括已删除的子字段。
+- 从 Zilliz Cloud 3.0.6 开始，如果 Struct 元素中的子字段允许为空（element-nullable），缺少该子字段的键或将值设为 `null` 都会导入为 `null`。因此，新增此类子字段之前写入的文件仍可导入。对于数组子字段，`null` 表示内层数组本身为 `null`。如果该子字段允许，内层数组中的元素也可以为 `null`。在不允许为空的位置使用 `null` 会导致导入失败。
+- 从 Zilliz Cloud 3.0.6 开始，如果 Collection 包含元素可为空的子字段或标量数组子字段，则不支持 Binlog 导入（例如备份恢复）和快照源导入。
+
+使用 PyMilvus 的 [BulkWriter](#create-a-bulkwriter) 时，请选择支持 StructArray 的输出格式，并调用 `writer.append_row(row)` 逐行写入数据。用 Python 字典 `row` 表示一行数据，用字典列表表示 StructArray 字段中的各个 Struct 元素。对于元素可为空的子字段和可为空的 StructArray 字段，请遵循上述空值规则。
+
+Schema 相关限制请参见 [StructArray 限制](./struct-array-limits#import-and-storage-limits)。
+
 ### 创建 BulkWriter\{#create-a-bulkwriter}
 
 PyMilvus 中有两种 BulkWriter。在本小节中，我们将了解如何创建这两种 BulkWriter。

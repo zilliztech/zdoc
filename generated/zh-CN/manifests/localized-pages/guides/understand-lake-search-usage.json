@@ -5,8 +5,8 @@
   "page": "understand-lake-search-usage",
   "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "dee26278c94363a4365f19f622ce1f0530289301",
+    "dev_commit": "a684f4c25b755d271b434a323101727c8de966e9",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/understand-lake-search-usage/.baseline.json",
-        "sha256": "197551f41a60700d7714eda8376a1195a4debcacd094b95ab0b9adb8bac35d57"
+        "sha256": "46eef906abe131fc99507cfa3eec68dab0787601953e3e858a08e08114f9c5d4"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/understand-lake-search-usage/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/understand-lake-search-usage/source.md",
-        "sha256": "54a5fab02469ebdf42ae67fb96439d62e94d432db80b69d13b780e196467331a"
+        "sha256": "439f0b3f03fd630d9582e81a9c35e86e2ccfe32dda22ca0ffe893c721ddfa6af"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-    "sha256": "9901d891f69df5098dca2f3cc44c764c874e049cd4b969c89074fd69af894321"
+    "sha256": "50ae0892f0d94fc23cb8d28ff0795da226e369bd7183baa3841a7e02e55c7072"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "sha256": "9901d891f69df5098dca2f3cc44c764c874e049cd4b969c89074fd69af894321"
+      "sha256": "50ae0892f0d94fc23cb8d28ff0795da226e369bd7183baa3841a7e02e55c7072"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "sha256": "4ce95badc98f666d216d3bcf3917d2168d4f5b295af34495b51ae6f610154b87"
+      "sha256": "95082284d4b9325994a9260e49e3f183ea7dbf015c96760f7a5472da993b12ce"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50028311495",
   "reference_record_id": "toca5711884c09f6d9896d10c60"
 }

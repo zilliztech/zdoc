@@ -50,6 +50,9 @@ import TabItem from '@theme/TabItem';
 
 通过这种方式，倒排索引能够快速锁定包含特定词汇的文档，大大提高检索效率。
 
+<a id="queries-accelerated-by-inverted"></a>
+<a id="Queries-accelerated-by-INVERTED"></a>
+
 ### 索引目标和过滤器\{#index-targets-and-filters}
 
 下表列出了受支持的 `INVERTED` 索引目标，以及各自可以利用该索引的过滤条件：
