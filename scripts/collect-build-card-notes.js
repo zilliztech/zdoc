@@ -383,7 +383,10 @@ const CURRENT_GUIDES_REPORTS = Object.freeze([
 function collectGuidesReportSet({ reports, expected, directory, label, site, artifactUrl, diagnosticPrefix = '' }) {
   const found = []
   const collected = new Map()
-  for (const report of reports) {
+  // Locale artifacts can contain restored files from dev. Without a run
+  // boundary we cannot attribute any of those files to this Fetch.
+  const eligible = site && reportStartedAt() === null ? [] : reports
+  for (const report of eligible) {
     const note = report.collect({ directory, label, site, artifactUrl })
     if (!note) continue
     found.push(report.key)
@@ -435,9 +438,13 @@ function currentGuidesReportSets() {
 function guidesReportNotes() {
   const sites = currentGuidesReportSets()
   if (sites) {
+    // Git TOC skips the Feishu canonical link audit on both sites.
+    const reports = process.env.CARD_GUIDES_TOC_SOURCE === 'git'
+      ? CURRENT_GUIDES_REPORTS.filter(report => report.key !== 'canonical-links')
+      : CURRENT_GUIDES_REPORTS
     const results = sites.map(config => collectGuidesReportSet({
       ...config,
-      reports: CURRENT_GUIDES_REPORTS,
+      reports,
       diagnosticPrefix: config.site,
     }))
     return {

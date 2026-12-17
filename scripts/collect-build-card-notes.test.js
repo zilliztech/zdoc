@@ -239,6 +239,80 @@ test('current v5 Guides cache persistence report is accepted', () => {
   })
 })
 
+function collectFetchReports(dir, source, startedAt = '2026-07-17T01:00:00Z') {
+  const output = path.join(dir, 'github-output')
+  const result = spawnSync(process.execPath, [path.join(__dirname, 'collect-build-card-notes.js')], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      GITHUB_OUTPUT: output,
+      CARD_GUIDES_REPORTS_ROOT: 'tmp/card-guides-reports',
+      CARD_GUIDES_TOC_SOURCE: source,
+      CARD_REPORT_STARTED_AT: startedAt,
+      CARD_EXPECT_EN_GUIDES_REPORTS: 'true',
+      CARD_EXPECT_ZH_GUIDES_REPORTS: 'true',
+      CARD_REPORT_ARTIFACT_URL_EN: 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/100',
+      CARD_REPORT_ARTIFACT_URL_ZH_CN: 'https://github.com/zilliztech/zdoc/actions/runs/123/artifacts/101',
+    },
+  })
+  assert.equal(result.status, 0, result.stderr)
+  return { markdown: JSON.parse(result.stdout).join('\n'), diagnostics: fs.readFileSync(output, 'utf8') }
+}
+
+test('Git Guides skip both canonical audits even with an English report in the artifact', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    fs.unlinkSync('tmp/card-guides-reports/zh-CN/guides-zh-CN-canonical-link-audit.json')
+    const { markdown, diagnostics } = collectFetchReports(dir, 'git')
+    assert.doesNotMatch(markdown, /canonical link audit|reports unavailable/i)
+    assert.match(markdown, /English Guides media/)
+    assert.match(markdown, /Chinese Guides assembly/)
+    assert.doesNotMatch(diagnostics, /canonical-links/)
+    assert.match(diagnostics, /^guides_reports_missing=$/m)
+  })
+})
+
+test('Git Guides still flag missing required reports and reject stale JSON and Markdown', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN', { generatedAt: '2026-07-16T01:05:00.000Z' })
+    fs.writeFileSync('tmp/card-guides-reports/zh-CN/guides-zh-CN-incremental-fetch-plan.md', 'previous plan')
+    const { markdown, diagnostics } = collectFetchReports(dir, 'git')
+    assert.match(markdown, /Chinese Guides reports unavailable/)
+    assert.doesNotMatch(markdown, /previous plan|canonical link audit|English Guides reports unavailable/i)
+    assert.match(diagnostics, /^guides_reports_missing=.*zh-CN:incremental-plan/m)
+  })
+})
+
+test('Feishu Guides require fresh canonical audits for both sites', () => {
+  withTempCwd(dir => {
+    writeCurrentLocaleReports('en')
+    writeCurrentLocaleReports('zh-CN')
+    writeJson('tmp/card-guides-reports/en/guides-en-canonical-link-audit.json', {
+      generated_at: '2026-07-16T01:05:00.000Z',
+    })
+    const { markdown, diagnostics } = collectFetchReports(dir, 'feishu')
+    assert.match(markdown, /# Chinese Guides canonical link audit/)
+    assert.match(markdown, /# English Guides reports unavailable/)
+    assert.match(diagnostics, /^guides_reports_missing=en:canonical-links$/m)
+  })
+})
+
+for (const boundary of ['', 'invalid']) {
+  test('site-qualified Fetch reports reject an absent or invalid time boundary (' + boundary + ')', () => {
+    withTempCwd(dir => {
+      writeCurrentLocaleReports('en')
+      writeCurrentLocaleReports('zh-CN')
+      fs.writeFileSync('tmp/card-guides-reports/en/guides-en-mdx-structure-audit.md', 'previous audit')
+      const { markdown, diagnostics } = collectFetchReports(dir, 'feishu', boundary)
+      assert.doesNotMatch(markdown, /previous audit|Current-run report|Generated:/)
+      assert.match(diagnostics, /^guides_reports_found=$/m)
+      assert.match(diagnostics, /^guides_reports_missing=.*en:canonical-links.*zh-CN:canonical-links/m)
+    })
+  })
+}
+
 test('collects complete site-qualified English and Chinese Guides report sets', () => {
   withTempCwd(() => {
     process.env.CARD_REPORT_STARTED_AT = '2026-07-17T01:00:00.000Z'

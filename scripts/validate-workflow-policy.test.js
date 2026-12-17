@@ -1397,7 +1397,7 @@ test('workflow validator rejects incomplete aggregate report ingestion', () => {
     },
     {
       mutate(source) {
-        return source.replace('CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.card_started_at }}', 'APP_ID: ${{ secrets.APP_ID }}\n          CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.card_started_at }}')
+        return source.replace('CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.reports_started_at }}', 'APP_ID: ${{ secrets.APP_ID }}\n          CARD_REPORT_STARTED_AT: ${{ needs.prepare.outputs.reports_started_at }}')
       },
       expected: /report ingestion must not receive Feishu credentials/,
     },
@@ -2859,6 +2859,11 @@ test('source aggregate reports downstream handoff and downloads Guides reports b
   assert.ok(steps.indexOf(englishReports) < steps.indexOf(collector))
   assert.ok(steps.indexOf(chineseReports) < steps.indexOf(collector))
   assert.equal(collector.env.CARD_GUIDES_REPORTS_ROOT, 'tmp/card-guides-reports')
+  assert.equal(collector.env.CARD_GUIDES_TOC_SOURCE, '${{ needs.prepare.outputs.guides_toc_source }}')
+  assert.equal(collector.env.CARD_REPORT_STARTED_AT, '${{ needs.prepare.outputs.reports_started_at }}')
+  assert.equal(workflow.jobs.prepare.outputs.reports_started_at, '${{ steps.refs.outputs.reports_started_at }}')
+  const refs = workflow.jobs.prepare.steps.find(step => step.id === 'refs')
+  assert.match(refs.run, /reports_started_at=.*date -u.*GITHUB_OUTPUT/)
   assert.equal(collector.env.CARD_EXPECT_EN_GUIDES_REPORTS, "${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'guides') }}")
   assert.equal(collector.env.CARD_EXPECT_ZH_GUIDES_REPORTS, "${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'guides') }}")
   assert.equal(aggregate.env.REVISION_RECONCILIATION, "${{ needs.verify.outputs.revision_status || 'skipped' }}")
