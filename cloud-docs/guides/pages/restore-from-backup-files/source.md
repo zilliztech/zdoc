@@ -23,6 +23,12 @@ This feature is available only to **Dedicated** clusters.
 
 - **Access Control**: You must be a project admin, organization owner, or have a custom role with backup privileges.
 
+<NextChannel action="include">
+
+- **Encryption**: You cannot enable CMEK if the target cluster runs Milvus 3.0.x.
+
+</NextChannel>
+
 ## Restore a full cluster
 
 You can restore an entire cluster, including all databases and collections, to a **new** cluster. This is useful for cloning environments for testing or recovery. To restore an entire cluster, the backup file must be a cluster backup.

@@ -75,7 +75,7 @@ The following demo shows how to create a **Dedicated** cluster.
     | --- | --- |
     | **Cluster Name** | Assign a unique identifier for your cluster. |
     | **Cluster Description (optional)** | Enter the description of your cluster, up to 255 characters. |
-    | **Milvus Version** | Select a Milvus version for your Dedicated cluster. The stable (**GA**) version is selected by default and is recommended for production workloads. To try new features, select a version labeled **Public Preview**, which is suitable for evaluation and non-critical production workloads. Features may change before general availability. |
+    | **Milvus Version** | Select a Milvus version for your Dedicated cluster. The stable (**GA**) version is selected by default and is recommended for production workloads. To try new features, select a version labeled **Public Preview**, which is suitable for evaluation and non-critical production workloads. Features may change before general availability.<NextChannel action="include"> Customer-managed encryption keys (CMEK) are not supported on clusters running Milvus 3.0.x.</NextChannel> |
     | **Cluster Type** | Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right Cluster Type](./cu-types-explained). |
     | **Query CU** | Select the number of query CUs of the cluster. For organizations created with a personal email address, the maximum query CU size for a Dedicated cluster is 32, even if a payment method is configured.<br/>If you are creating a cluster in an Enterprise project, auto-scaling is enabled by default. You can configure the minimum and maximum number of Query CUs for auto-scaling by entering values in the input boxes or dragging the slider. For details about auto-scaling, see [Auto-scaling](./auto-scaling). |
     | **Backup Policy (optional)** | Decide the automatic backup policy for the cluster to create. For more details about the backup policy, see [Schedule Automatic Backups](./schedule-automatic-backups). |
@@ -254,7 +254,7 @@ This feature is available in AWS. It is not available on Google Cloud and Micros
 
 </FeatureNote>
 
-To create an encrypted cluster, you need to add at least a customer-managed encryption key (CMEK) to Zilliz Cloud. For details, refer to [Customer-managed Keys for Data Encryption](/docs/cmek).
+To create an encrypted cluster, you need to add at least a customer-managed encryption key (CMEK) to Zilliz Cloud. <NextChannel action="include">CMEK is not supported on clusters running Milvus 3.0.x. </NextChannel>For details, refer to [Customer-managed Keys for Data Encryption](/docs/cmek).
 
 ![RGUrbElsSoc61JxikfWcoTCrnHe](https://zdoc-images.s3.us-west-2.amazonaws.com/rgurbelssoc61jxikfwcotcrnhe.png "RGUrbElsSoc61JxikfWcoTCrnHe")
 
