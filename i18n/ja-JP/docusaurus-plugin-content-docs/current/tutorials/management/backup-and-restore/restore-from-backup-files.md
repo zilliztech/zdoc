@@ -26,17 +26,27 @@ Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、�
 
 このガイドでは、バックアップファイルからクラスター全体または一部を復元する方法について説明します。
 
-
 <Admonition type="info" title="Notes">
 
 この機能は、**Dedicated** クラスターでのみ使用できます。
 
 </Admonition>
 
-
 ## 制限\{#limits}
 
+<NextChannel action="exclude">
+
 - **アクセス制御**: Project Admin、Organization Owner、またはバックアップ権限を持つカスタムロールである必要があります。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **アクセス制御**: Project Admin、Organization Owner、またはバックアップ権限を持つカスタムロールである必要があります。
+
+- **暗号化**: ターゲットクラスターが Milvus 3.0.x を実行している場合、CMEK を有効にできません。
+
+</NextChannel>
 
 ## クラスター全体を復元する\{#restore-a-full-cluster}
 
@@ -54,8 +64,6 @@ Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、�
 
 
 - CMEK による保存時の暗号化を有効にするかどうかを選択します。詳細については、[顧客管理の暗号化キー](/docs/cmek) を参照してください。
-
-
 
 復元後、`db_admin` ユーザーに対して**新しいパスワード**が生成されます。このパスワードを使用して、復元されたクラスターに接続します。
 
@@ -132,10 +140,7 @@ curl --request POST \
    </tr>
 </table>
 
-
 以下は出力例です。復元ジョブが生成され、進行状況は[プロジェクトのジョブセンター](/docs/job-center) で確認できます。
-
-
 
 ```bash
 {
@@ -239,10 +244,7 @@ curl --request POST \
 }'
 ```
 
-
 以下は出力例です。復元ジョブが生成され、進行状況は[プロジェクトのジョブセンター](/docs/job-center) で確認できます。
-
-
 
 ```bash
 {
@@ -252,7 +254,6 @@ curl --request POST \
   }
 }
 ```
-
 
 ## 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
@@ -273,7 +274,6 @@ curl --request POST \
 - このオプションを有効にすると、復元後に作成されるクラスターは、以下で指定する KMS キーを使用して暗号化されます。
 
 - このオプションを無効にすると、復元後に作成されるクラスターは暗号化されません。
-
 
 ## FAQ\{#faq}
 

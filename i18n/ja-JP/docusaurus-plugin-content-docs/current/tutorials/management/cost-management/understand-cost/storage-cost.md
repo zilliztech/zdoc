@@ -24,6 +24,8 @@ Zilliz Cloud では、クラスターが稼働しているかどうかにかか�
 
 次のシナリオでは、ストレージの料金が請求されます。
 
+<NextChannel action="exclude">
+
 - Dedicated クラスター: Dedicated クラスターに保存されたデータ。
 
 - Serverless クラスター: Serverless クラスターに保存されたデータ。
@@ -38,17 +40,51 @@ Zilliz Cloud では、クラスターが稼働しているかどうかにかか�
 
 - [マネージドボリューム](./managed-volume) ストレージ: ボリュームに保存された構造化データ、または非構造化データファイルのコレクション。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- Dedicated クラスター: Dedicated クラスターに保存されたデータ。
+
+- Serverless クラスター: Serverless クラスターに保存されたデータ。
+
+- [データベース](./database): Lake-Search の Search に使用されるデータベースに保存されたデータ。
+
+    - 管理対象コレクション内のデータとインデックス。
+
+    - 外部コレクション内のインデックス。
+
+- [バックアップ](./create-backup) ストレージ: 災害復旧用に作成するバックアップファイル。Milvus 3.0.x を実行しているクラスターのバックアップには、構築済みのインデックスファイルが含まれます。Milvus 2.6.x を実行しているクラスターのバックアップには、構築済みのインデックスファイルは含まれません。
+
+- [マネージドボリューム](./managed-volume) ストレージ: ボリュームに保存された構造化データ、または非構造化データファイルのコレクション。
+
+</NextChannel>
+
 ## コストの計算\{#cost-calculation}
 
 ```plaintext
 Storage Cost = Storage Unit Price x Data Size x Duration
 ```
 
+<NextChannel action="exclude">
+
 - ストレージ単価: クラウドリージョンとクラスタータイプによって決まります。詳細な料金については、[Zilliz Cloud の料金](https://zilliz.com/pricing) を参照してください。
 
 - データサイズ: 保存されるすべてのデータのサイズ、またはバックアップファイルのサイズで、GB 単位で測定されます。
 
 - 期間: データまたはバックアップファイルが Zilliz Cloud に保存される時間の長さ。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- ストレージ単価: クラウドリージョンとクラスタータイプによって決まります。詳細な料金については、[Zilliz Cloud の料金](https://zilliz.com/pricing) を参照してください。
+
+- データサイズ: 保存されるすべてのデータのサイズ、またはバックアップファイルのサイズで、GB 単位で測定されます。Milvus 3.0.x を実行しているクラスターでは、請求対象のバックアップファイルサイズに構築済みのインデックスファイルが含まれます。バックアップストレージの単価は変わらないものの、これにより Milvus 2.6.x と比較してバックアップストレージのコストが増加する可能性があります。
+
+- 期間: データまたはバックアップファイルが Zilliz Cloud に保存される時間の長さ。
+
+</NextChannel>
 
 ## 請求ルール\{#billing-rules}
 
@@ -84,6 +120,8 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 
 クラスターの構成が次のとおりであるとします。
 
+<NextChannel action="exclude">
+
 - **クラウドプロバイダーとリージョン**: AWS us-east-1（Virginia）
 
 - **クラスタータイプ**: Performance-optimized
@@ -91,6 +129,20 @@ Storage Cost = Storage Unit Price x Data Size x Duration
 - **バックアップファイルサイズ**: 20 GB
 
 - **バックアップファイルの保持期間**: 44 日 6 時間
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **クラウドプロバイダーとリージョン**: AWS us-east-1（Virginia）
+
+- **クラスタータイプ**: Performance-optimized
+
+- **バックアップファイルサイズ**: 20 GB（Milvus 3.0.x を実行しているクラスターの構築済みインデックスファイルを含む）
+
+- **バックアップファイルの保持期間**: 44 日 6 時間
+
+</NextChannel>
 
 クラウドプロバイダーとリージョン、およびクラスタータイプの情報を使用して、[料金ページ](https://zilliz.com/pricing) でストレージ単価が **&#36;0.025/GB 月額** であることを確認できます。
 

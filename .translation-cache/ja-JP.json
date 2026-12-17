@@ -1116,9 +1116,9 @@
       "translatedAt": "2026-12-16T08:57:19.238Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "2f48a79dc0c663ebd2bf6466e3b08f2ee43aaf4a0ef5f83466581ef5b75314f3",
+      "sourceHash": "048ef56d3b2c8a4ebd890e1a6bf2f24819893e7175d2f6fbf4a6498e9388654f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-16T08:57:19.238Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "59b251b71acf2ca1bccb043f144429136031865b480ff200f63ed3980d2e23dc",
@@ -1321,9 +1321,9 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "492ae1da680f0c18d57f05fb02f300e6abb0955e34d7de03c93641f468dca375",
+      "sourceHash": "079cfe7dfc2c416a35fc2dd0b30d2eeb095a5e9aa4af5685cf0940b2173aa6d5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-16T16:59:37.408Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
       "sourceHash": "bb5ba58755650d90381968c64b5d4f0718d8d19699ca41e0a15ef74538cfb504",
@@ -2946,9 +2946,9 @@
       "translatedAt": "2026-12-16T18:44:48.987Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "c434fcebb0810b24ec2e0d1fa84b807e4596487abbba9bd66511d1a1ff14af8a",
+      "sourceHash": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-12-16T18:44:48.987Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md": {
       "sourceHash": "29b5af73081b7b9c4034d7924ba2a020c634ca2f63a4b774f844480b196ba13b",
@@ -2961,14 +2961,14 @@
       "translatedAt": "2026-12-16T18:44:48.987Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "17a867146f26402d1a7ba62f0935576d13d5fc44f895a801671529a6abafbe9b",
+      "sourceHash": "f0fbd7cded0f3dc670c3b955a9cec80692139833691e382787ea40bdaad82190",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-16T18:44:48.987Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "290a1a19c26897450327362ad98ea792bab9438d782aab8c9629f637e1c1955d",
+      "sourceHash": "2348047267b9e26d8fcc85f372d46b13d49a98be221a5c1d95ead46bf966ce95",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-12-16T18:44:48.987Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
       "sourceHash": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f",
@@ -3061,9 +3061,9 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "f4bfc6fa7578f0f830c340332ecba6997661fe69c735b9b09863184fb67067b6",
+      "sourceHash": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-12-16T20:04:54.467Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
       "sourceHash": "9a1a194e3dd3356b69e0096230f43c94af0e821f589702c35318e733df0e57bb",
@@ -3071,9 +3071,9 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "cbeeb2a02ef9d6dd8eed68159ab278625542e5a39fc5d61f3fa9e62573d6ecd9",
+      "sourceHash": "869d84fd44534be4600e6418aba635240c83f655e68acba92dfcfbf9ab8ccc34",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-16T20:04:54.467Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
       "sourceHash": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
@@ -3186,9 +3186,9 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "aa51244b01e62e6bf08e35a543b209082cd3bb65a0fbcad51fd76a71161079a9",
+      "sourceHash": "a1a1ae23947ac562b9946a6bcce098df7db41301e64836c45d2f424328732574",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-16T16:59:37.408Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/cmek/gcp-kms.md": {
       "sourceHash": "075fffb78fdb45d23f474709d371217aff4d37dc35f024cd2a1d538cbc999c25",
@@ -3231,9 +3231,9 @@
       "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md": {
-      "sourceHash": "ed653ec21b7bd5348edc56e18a34b753b7391a5a27dd895435c41d9fe209308c",
+      "sourceHash": "9f1f76dafc5e77b2e12051eb9402b9f3d06c264fa32e0ef6dc27b27aa3b4a118",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "translatedAt": "2026-12-16T20:27:26.190Z"
+      "translatedAt": "2026-12-17T16:47:37.583Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
       "sourceHash": "c480b48efaf17d5b103526b260a734b4d08e0ba78c95565c1efbbb26c300056b",

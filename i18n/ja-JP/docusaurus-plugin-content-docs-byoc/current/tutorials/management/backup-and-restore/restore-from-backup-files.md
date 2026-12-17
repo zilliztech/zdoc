@@ -26,10 +26,21 @@ Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損�
 
 このガイドでは、バックアップファイルからクラスター全体またはクラスターの一部をリストアする方法について説明します。
 
-
 ## 制限事項\{#limits}
 
+<NextChannel action="exclude">
+
 - **アクセス制御**: プロジェクト管理者、組織のオーナー、またはバックアップ権限を持つカスタムロールである必要があります。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **アクセス制御**: プロジェクト管理者、組織のオーナー、またはバックアップ権限を持つカスタムロールである必要があります。
+
+- **暗号化**: ターゲットクラスターが Milvus 3.0.x で実行されている場合、CMEK を有効にできません。
+
+</NextChannel>
 
 ## クラスター全体をリストアする\{#restore-a-full-cluster}
 
@@ -48,7 +59,6 @@ Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損�
 
 
 - CMEK で保存時の暗号化を有効にするかどうかを選択します。詳細については、[カスタマー管理の暗号化キー](/docs/byoc/cmek) を参照してください。
-
 
 リストア後、`db_admin` ユーザーに対して**新しいパスワード**が生成されます。このパスワードを使用して、リストアされたクラスターに接続します。
 
@@ -74,7 +84,7 @@ Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損�
 
 ### RESTful API を使用する\{#via-restful-api}
 
-The following example restores a full クラスター for an existing backup file to a new クラスター named `Dedicated-01-backup`. For details about the RESTful API, see [Restore Cluster Backup](/reference/restful/restore-cluster-backup-v2).
+次の例では、既存のバックアップファイルからクラスター全体を、`Dedicated-01-backup` という名前の新しいクラスターにリストアします。RESTful API の詳細については、[クラスターバックアップのリストア](/reference/restful/restore-cluster-backup-v2) を参照してください。
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -125,10 +135,7 @@ curl --request POST \
    </tr>
 </table>
 
-
-
 出力例は次のとおりです。リストアジョブが生成され、[プロジェクトのジョブセンター](/docs/byoc/job-center) で進捗を確認できます。
-
 
 ```bash
 {
@@ -232,10 +239,7 @@ curl --request POST \
 }'
 ```
 
-
-
 出力例は次のとおりです。リストアジョブが生成され、[プロジェクトのジョブセンター](/docs/byoc/job-center) で進捗を確認できます。
-
 
 ```bash
 {
@@ -245,7 +249,6 @@ curl --request POST \
   }
 }
 ```
-
 
 ## FAQ\{#faq}
 
