@@ -456,7 +456,10 @@ export function renderPageYaml(config: PageConfig): string {
     `mode: ${config.mode}`,
   ]
   if (config.en_source) {
-    lines.push('en_source:', `  manual: ${config.en_source.manual}`)
+    lines.push('en_source:')
+    if (config.en_source.manual !== 'guides') {
+      lines.push(`  manual: ${config.en_source.manual}`)
+    }
     if (config.en_source.shared_page !== undefined) {
       lines.push(`  shared_page: ${config.en_source.shared_page}`)
     }
@@ -467,7 +470,7 @@ export function renderPageYaml(config: PageConfig): string {
   if (config.bilingual_sync !== undefined) {
     lines.push(`bilingual_sync: ${config.bilingual_sync ? 'true' : 'false'}`)
   }
-  if (config.sync_policy !== undefined) {
+  if (config.sync_policy !== undefined && config.sync_policy !== 'independent') {
     lines.push(`sync_policy: ${config.sync_policy}`)
   }
   if (config.notify_on_en_change !== undefined) {

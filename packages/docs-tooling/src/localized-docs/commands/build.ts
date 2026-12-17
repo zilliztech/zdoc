@@ -11,6 +11,7 @@ import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
 import { validateBaselineConsistency } from '../core/baseline.ts'
+import { localizedPublishManuals } from '../core/publish.ts'
 import type { LocalizedDocsError } from '../core/types.ts'
 import { formatDiagnostic, localizedError, sha256Hex } from '../core/types.ts'
 
@@ -98,9 +99,7 @@ export async function runBuild(
         )
       }
 
-      const manualsToBuild = page.config.publish?.length
-        ? page.config.publish.map(target => target.manual)
-        : [page.config.en_source?.manual ?? 'guides']
+      const manualsToBuild = localizedPublishManuals(page.pageId, page.config)
 
       for (const manual of manualsToBuild) {
         const assembled = await assembleLocalizedPage({

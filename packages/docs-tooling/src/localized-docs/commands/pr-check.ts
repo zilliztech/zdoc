@@ -18,6 +18,7 @@ import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
 import { validateBaselineConsistency } from '../core/baseline.ts'
 import { validatePageId } from '../core/config.ts'
+import { localizedPublishManuals } from '../core/publish.ts'
 import { evaluateReviewTodos, projectDualChannelMdx } from '../core/review-gate.ts'
 import type { ReviewTodosResult } from '../core/review-gate.ts'
 import type { AdaptedLocalizedPage, LocalizedDocsError } from '../core/types.ts'
@@ -833,9 +834,7 @@ export async function runPrCheck(
         }
       }
 
-      const manualsToValidate = page.config.publish?.length
-        ? page.config.publish.map(target => target.manual)
-        : [page.config.en_source?.manual ?? 'guides']
+      const manualsToValidate = localizedPublishManuals(page.pageId, page.config)
       const primaryManual = manualsToValidate.includes('guides') ? 'guides' : manualsToValidate[0]
 
       let primaryAssembled: Awaited<ReturnType<typeof assembleLocalizedPage>> | undefined

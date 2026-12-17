@@ -1,5 +1,5 @@
 name: Shared Guides promote
-run-name: Shared Guides promote ${{ inputs.jenkins_build || inputs.uat_build || 'preview' }}
+run-name: Shared Guides ${{ inputs.dry_run && 'preview' || 'promote' }} · ${{ inputs.pages }}
 
 # Shared Guides promotion workflow (WP13, requirement 8-1):
 # - Explicit human workflow_dispatch on protected master only (GitHub restricts
@@ -19,18 +19,8 @@ run-name: Shared Guides promote ${{ inputs.jenkins_build || inputs.uat_build || 
 on:
   workflow_dispatch:
     inputs:
-      jenkins_build:
-        description: Exact positive Jenkins build number for English UAT (mutually exclusive with uat_build)
-        type: string
-        required: false
-        default: ''
-      uat_build:
-        description: Exact mounted English UAT build identity vdc-jenkins/english-uat/BUILD (mutually exclusive with jenkins_build)
-        type: string
-        required: false
-        default: ''
       pages:
-        description: Comma-separated Guides page IDs to promote, or all-eligible
+        description: Guides page IDs (comma-separated) or all-eligible. Leave both builds blank for current English UAT.
         type: string
         required: true
         default: 'all-eligible'
@@ -39,6 +29,16 @@ on:
         type: boolean
         required: true
         default: true
+      jenkins_build:
+        description: Optional override for operators with Jenkins access (positive build number)
+        type: string
+        required: false
+        default: ''
+      uat_build:
+        description: Optional override for runners with a trusted mount (vdc-jenkins/english-uat/BUILD)
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -65,6 +65,7 @@ jobs:
     steps:
       - name: Validate promotion dispatch inputs
         env:
+          GUIDES_UAT_BOT_ID: ${{ vars.GUIDES_UAT_BOT_ID }}
           JENKINS_BUILD: ${{ inputs.jenkins_build }}
           UAT_BUILD: ${{ inputs.uat_build }}
           PAGES: ${{ inputs.pages }}
@@ -76,8 +77,8 @@ jobs:
             echo '::error::Provide either jenkins_build or uat_build, not both.' >&2
             exit 1
           fi
-          if [[ -z "$JENKINS_BUILD" && -z "$UAT_BUILD" ]]; then
-            echo '::error::Provide exactly one of jenkins_build or uat_build.' >&2
+          if [[ -z "$JENKINS_BUILD" && -z "$UAT_BUILD" && ( ! "$GUIDES_UAT_BOT_ID" =~ ^[1-9][0-9]*$ || "$GUIDES_UAT_BOT_ID" == '41898282' ) ]]; then
+            echo '::error::Automatic English UAT lookup requires the release owner to configure GUIDES_UAT_BOT_ID and publish a deployment.' >&2
             exit 1
           fi
           if [[ -n "$JENKINS_BUILD" && ! "$JENKINS_BUILD" =~ ^[1-9][0-9]*$ ]]; then
@@ -154,6 +155,7 @@ jobs:
       - name: Preview and prepare Guides promotion
         id: prepare
         env:
+          GUIDES_UAT_BOT_ID: ${{ vars.GUIDES_UAT_BOT_ID }}
           JENKINS_BUILD: ${{ inputs.jenkins_build }}
           UAT_BUILD: ${{ inputs.uat_build }}
           PAGES: ${{ inputs.pages }}
@@ -164,8 +166,8 @@ jobs:
           PROMOTE_WORK_DIR: ${{ runner.temp }}/shared-guides-promote-prepare-${{ github.run_id }}-${{ github.run_attempt }}
           VDC_JENKINS_PREVIEW_ORIGIN: ${{ vars.VDC_JENKINS_PREVIEW_ORIGIN }}
           VDC_JENKINS_PREVIEW_JOB: ${{ vars.VDC_JENKINS_PREVIEW_JOB }}
-          VDC_JENKINS_PREVIEW_USER: ${{ secrets.VDC_JENKINS_PREVIEW_USER }}
-          VDC_JENKINS_PREVIEW_API_TOKEN: ${{ secrets.VDC_JENKINS_PREVIEW_API_TOKEN }}
+          VDC_JENKINS_PREVIEW_USER: ${{ inputs.jenkins_build && secrets.VDC_JENKINS_PREVIEW_USER || '' }}
+          VDC_JENKINS_PREVIEW_API_TOKEN: ${{ inputs.jenkins_build && secrets.VDC_JENKINS_PREVIEW_API_TOKEN || '' }}
         run: node scripts/docs-workflow/shared-guides-promote/prepare.mjs
 
       - name: Upload verified promotion handoff
@@ -221,6 +223,8 @@ jobs:
         id: open_pr
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_UAT_BOT_ID: ${{ vars.GUIDES_UAT_BOT_ID }}
+          PROMOTION_SOURCE: ${{ inputs.jenkins_build && 'jenkins-direct' || inputs.uat_build && 'uat-evidence' || 'github-deployment' }}
           HANDOFF_ARTIFACT_ID: ${{ needs.prepare_promotion.outputs.artifact_id }}
           HANDOFF_ARTIFACT_DIGEST: ${{ needs.prepare_promotion.outputs.artifact_digest }}
           HANDOFF_SHA256: ${{ needs.prepare_promotion.outputs.handoff_digest }}

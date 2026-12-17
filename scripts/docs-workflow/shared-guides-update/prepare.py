@@ -213,10 +213,18 @@ def verify_fetch(record, get, now):
     require((job["id"], job["run_id"], job["run_attempt"], job["head_sha"], job["name"], job["status"], job["conclusion"])
             == (job_id, run_id, attempt, run["head_sha"], "produce_guides_sources / fetch", "completed", "success"),
             "SOURCE_JOB_DRIFT")
-    steps = [s for s in job["steps"] if s["name"] == "Fetch shared guides sources"]
-    start = instant(record["scanStart"])
-    require(len(steps) == 1 and steps[0]["conclusion"] == "success" and instant(steps[0]["started_at"]) == start,
+    # The pre-upstream synthesis is not the final scan. The other control plane
+    # may be absent on older runs, or explicitly skipped on current runs.
+    scan_names = ("Synthesize Git TOC Guides fetch inputs", "Fetch shared guides sources")
+    steps = [s for s in job["steps"] if s["name"] in scan_names]
+    successful = [s for s in steps if s.get("conclusion") == "success"]
+    require(len(successful) == 1 and len({s["name"] for s in steps}) == len(steps)
+            and all(s.get("conclusion") in ("success", "skipped") for s in steps),
             "SCAN_TIME_DRIFT")
+    started_at = successful[0].get("started_at")
+    require(isinstance(started_at, str) and isinstance(record.get("scanStart"), str), "SCAN_TIME_DRIFT")
+    start = instant(record["scanStart"])
+    require(instant(started_at) == start, "SCAN_TIME_DRIFT")
     require(now - timedelta(hours=36) <= start <= now + timedelta(minutes=5), "FETCH_OBSERVATION_EXPIRED")
     for key, name, limit in (("sourceZip", f"guides-sources-en-{run_id}", 256 * 1024**2),
                              ("publicationZip", f"publication-results-fetch-{run_id}-{attempt}", 1024**2)):

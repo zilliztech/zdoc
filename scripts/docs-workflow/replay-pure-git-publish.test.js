@@ -1819,3 +1819,86 @@ test('[WP4a-10] P1-3 baseMasterSha precedence, P1-4 image_base_url check, and P1
   )
   assert.deepEqual(emptyCloudActive.pages, [])
 })
+
+test('[WP4a-11] Activate a minimal translation and revert a Chinese original to its default path', { timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  const pages = 'localized-docs/zh-CN/guides/pages'
+  const toc = 'toc/zh-CN/guides/get-started.yaml'
+  const section = [
+    'pages:',
+    '  - quick-start',
+    '  - group: 更多指南',
+    '    pages:',
+    '      - shared-intro',
+    '      - local-note',
+  ].join('\n')
+  async function publish(runId, files, message) {
+    const result = await publishPureGitGuides({
+      repositoryRoot: fx.masterRoot,
+      remote: 'replay',
+      targetBranch: 'dev',
+      masterSha: commitMasterChange(fx, files, message),
+      runnerTemp: fx.runnerTemp,
+      runId,
+      environment: cleanLarkEnv(),
+      dependencies: offlineDeps(),
+    })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    syncDevCheckout(fx)
+    return new Map(result.sites['zh-CN'].localizedBundle.bundle.outcomes.map(item => [item.page, item.status]))
+  }
+
+  // Both English sources publish to two manuals. Leave the cloud translation hidden until its source arrives.
+  const initial = await publish('1101', {
+    [toc]: `${section}\n      - { page: cloud-guide, status: hidden }\n`,
+    [`${pages}/cloud-guide/page.yaml`]: 'schema_version: 1\nmode: incremental\nen_source:\n  cloud_page: cloud-guide\n',
+    [`${pages}/shared-intro/page.yaml`]: 'schema_version: 1\nmode: incremental\nen_source:\n  shared_page: shared-intro\n',
+    [`${pages}/shared-intro/source.md`]: '# 共享介绍\n\n共享页面正文。\n',
+    [`${pages}/local-note/page.yaml`]: 'schema_version: 1\nmode: zh_only\npublish:\n  - { manual: guides, path: tutorials/custom/local-note }\n',
+    [`${pages}/local-note/source.md`]: '# 本地说明\n\n中文原创内容。\n',
+  }, 'register a pending translation and publish two Chinese pages')
+  assert.equal(initial.has('cloud-guide'), false)
+  assert.equal(initial.get('shared-intro'), 'success')
+  assert.equal(initial.get('local-note'), 'success')
+  const receipts = path.join(fx.devRoot, 'generated/zh-CN/manifests/localized-pages/guides')
+  assert.equal(fs.existsSync(path.join(receipts, 'cloud-guide.json')), false)
+
+  const customFile = path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/custom/local-note.md')
+  assert.equal(fs.existsSync(customFile), true)
+  const activated = await publish('1102', {
+    [toc]: `${section}\n      - cloud-guide\n`,
+    [`${pages}/local-note/page.yaml`]: 'schema_version: 1\nmode: zh_only\n',
+    [`${pages}/cloud-guide/source.md`]: '# 云服务指南\n\n翻译后的内容。\n',
+  }, 'activate the translated cloud page')
+  assert.equal(activated.get('cloud-guide'), 'success')
+  assert.equal(activated.get('shared-intro'), 'reused')
+  assert.equal(activated.get('local-note'), 'success')
+  assert.equal(fs.existsSync(customFile), false)
+
+  for (const docId of ['tutorials/get-started/shared-intro', 'tutorials/get-started/cloud-guide', 'tutorials/local-note']) {
+    const page = path.basename(docId)
+    const receipt = JSON.parse(fs.readFileSync(path.join(receipts, `${page}.json`), 'utf8'))
+    const output = `content/zh-CN/guides/${docId}.md`
+    assert.equal(receipt.page_url, page === 'local-note' ? 'tutorials/custom/local-note' : docId)
+    assert.deepEqual((receipt.outputs ?? [receipt.output]).map(item => item.path), [output])
+    assert.ok(fs.readFileSync(path.join(fx.devRoot, output), 'utf8').includes(`slug: /${page}\n`))
+    assert.equal(fs.existsSync(path.join(fx.devRoot, `content/zh-CN/byoc/${docId}.md`)), false)
+  }
+  assert.ok(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/byoc/tutorials/get-started/quick-start.md')))
+
+  // Only the English configuration changes. Recheck inherited paths without
+  // rebuilding other localized pages or changing the translation's ownership.
+  const english = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
+  const moved = await publish('1103', {
+    [english]: fs.readFileSync(path.join(fx.masterRoot, english), 'utf8')
+      .replace('tutorials/get-started/cloud-guide', 'tutorials/moved/cloud-guide'),
+  }, 'move the English SaaS path')
+  assert.equal(moved.get('cloud-guide'), 'success')
+  assert.equal(moved.get('shared-intro'), 'reused')
+  assert.equal(moved.get('local-note'), 'reused')
+  const receipt = JSON.parse(fs.readFileSync(path.join(receipts, 'cloud-guide.json'), 'utf8'))
+  assert.equal(receipt.page_url, 'tutorials/get-started/cloud-guide')
+  assert.deepEqual(receipt.outputs.map(output => output.path), ['content/zh-CN/guides/tutorials/moved/cloud-guide.md'])
+  assert.ok(fs.existsSync(path.join(fx.devRoot, receipt.outputs[0].path)))
+  assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/get-started/cloud-guide.md')), false)
+})

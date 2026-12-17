@@ -114,6 +114,26 @@ export function stepWindow(job: Row | undefined, name: string) {
   return Number.isFinite(start) && start <= end ? { start, end } : undefined
 }
 
+// Only the final scan produces the retained snapshot. The separate Git
+// pre-upstream synthesis must never be used as publication evidence.
+// Metadata-only readers recheck the unique scan against the pinned job/time.
+export function guidesScanWindow(job: Row | undefined, snapshot?: Row) {
+  const git = 'Synthesize Git TOC Guides fetch inputs'
+  const feishu = 'Fetch shared guides sources'
+  if (!Array.isArray(job?.steps)) return undefined
+  const scans = job.steps.filter((step: Row) => step.name === git || step.name === feishu)
+  if (new Set(scans.map((step: Row) => step.name)).size !== scans.length ||
+      scans.some((step: Row) => step.conclusion !== 'success' && step.conclusion !== 'skipped')) return undefined
+  const scan = exactlyOne(scans, step => step.conclusion === 'success')
+  if (!scan) return undefined
+  if (snapshot) {
+    const source = snapshot.control_plane_source
+    if (source !== undefined && source !== 'git-toc' && source !== 'feishu-snapshot') return undefined
+    if (scan.name !== (source === 'git-toc' ? git : feishu)) return undefined
+  }
+  return stepWindow(job, scan.name)
+}
+
 export function batchSelectionArtifact(run: Row, jobs: Row[], artifacts: Row[]) {
   if (!isBatchFetchRun(run)) throw Error('BATCH_FETCH_UNAVAILABLE')
   if (run.event === 'schedule') return undefined

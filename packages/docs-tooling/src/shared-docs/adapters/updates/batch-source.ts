@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { lstat, realpath } from 'node:fs/promises'
 import { isAbsolute, join, relative } from 'node:path'
 import {currentBatchLifetime} from './evidence'
+import { sharedReceiptPath } from '../../core/handoff/source-state'
 import { GitShaSchema, RepoPathSchema } from '../../core/updates/envelope'
 import { REMOTE_IO_LIMITS as IO } from '../../core/updates/remote'
 import {BatchReadError, BATCH_TREE_VISITS, batchRenderCommitSet, parseBatchGitCommit, parseBatchGitTree, stop, type Commit, type TreeEntry} from './batch-git-object'
@@ -18,7 +19,7 @@ function remainingMilliseconds(deadline: number, requestLimit: number) {
   return Math.min(ms, requestLimit, currentBatchLifetime()?.check() ?? Infinity)
 }
 function budgetUntil(deadline: () => number) {
-  return { gitBytes: 0, apiBytes: 0, calls: 0,
+  return { gitBytes: 0, receiptBytes: 0, apiBytes: 0, calls: 0,
     remaining() { return remainingMilliseconds(deadline(), IO.requestMilliseconds) } }
 }
 export function batchBudget() {
@@ -50,6 +51,11 @@ export function batchPageBudget() {
 export type BatchBudget = ReturnType<typeof batchBudget>
 const traversalLimit = BATCH_TREE_VISITS
 const gitCommandBytes = 16 * 1024 * 1024
+// Git TOC discovery authenticates a complete navigation-bearing receipt per page.
+// Keep these bodies within half the 512 MiB discovery/closure CAS allowance.
+// The tree walk, upstream history, command size and shared deadline stay bounded independently.
+const gitReadLimits = {gitBytes: IO.objectBytes, receiptBytes: 256 * 1024 ** 2}
+type GitReadAccount = keyof typeof gitReadLimits
 const fragmentRoot = 'site/en/fragments'
 const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
 export interface RawChange { path: string; before: string | null; after: string | null; beforeMode: string | null; afterMode: string | null }
@@ -157,16 +163,18 @@ export class BatchGitStore {
     store.stamp = await store.fingerprint()
     return store
   }
-  private run(args: string[], input?: string): Promise<Buffer> {
+  private run(args: string[], input?: string, account: GitReadAccount = 'gitBytes'): Promise<Buffer> {
     // Reserve against the same aggregate byte budget when historical renders overlap.
-    const next = this.readQueue.then(() => this.runBounded(args, input))
+    const next = this.readQueue.then(() => this.runBounded(args, input, account))
     this.readQueue = next.then(() => undefined, () => undefined)
     return next
   }
-  private runBounded(args: string[], input?: string): Promise<Buffer> {
+  private runBounded(args: string[], input: string | undefined, account: GitReadAccount): Promise<Buffer> {
     if (this.localCandidateGit && ++this.budget.calls > IO.calls) stop('GIT_BYTE_LIMIT')
-    const maximum = Math.min(gitCommandBytes, IO.objectBytes - this.budget.gitBytes)
-    if (maximum < 1) stop('GIT_BYTE_LIMIT')
+    const limit = gitReadLimits[account]
+    const exhausted = account === 'receiptBytes' ? 'GIT_RECEIPT_BYTE_LIMIT' : 'GIT_BYTE_LIMIT'
+    const maximum = Math.min(gitCommandBytes, limit - this.budget[account])
+    if (maximum < 1) stop(exhausted)
     const timeout = this.budget.remaining()
     return new Promise((resolve, reject) => {
       const child = execFile(this.localCandidateGit ?? 'git', ['--no-replace-objects', '-c', 'core.commitGraph=false', '-C', this.root, ...args], {
@@ -174,9 +182,9 @@ export class BatchGitStore {
           GIT_ALLOW_PROTOCOL: '', GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' },
         encoding: 'buffer', timeout, maxBuffer: maximum, signal: currentBatchLifetime()?.signal,
       }, (error, stdout) => {
-        this.budget.gitBytes += stdout.length
-        if (error || this.budget.gitBytes > IO.objectBytes) {
-          const reason = error?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' || this.budget.gitBytes >= IO.objectBytes ? 'GIT_BYTE_LIMIT' : 'GIT_OBJECT_UNAVAILABLE'
+        this.budget[account] += stdout.length
+        if (error || this.budget[account] > limit) {
+          const reason = error?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' || this.budget[account] >= limit ? exhausted : 'GIT_OBJECT_UNAVAILABLE'
           reject(new BatchReadError(reason))
         } else resolve(stdout)
       })
@@ -216,9 +224,9 @@ export class BatchGitStore {
   }
   async verify() { if (await this.fingerprint() !== this.stamp) stop('GIT_METADATA_CHANGED') }
 
-  private async objects(kind: 'commit' | 'tree' | 'blob', ids: string[]) {
+  private async objects(kind: 'commit' | 'tree' | 'blob', ids: string[], account: GitReadAccount = 'gitBytes') {
     if (ids.some(id => !GitShaSchema.safeParse(id).success)) stop('GIT_OBJECT_INVALID')
-    const bytes = await this.run(['cat-file', '--batch'], ids.join('\n') + '\n')
+    const bytes = await this.run(['cat-file', '--batch'], ids.join('\n') + '\n', account)
     let at = 0
     const values = ids.map(id => {
       const end = bytes.indexOf(10, at)
@@ -469,6 +477,21 @@ export class BatchGitStore {
       this.regularObjects.add(entry.oid)
     }
     return entry.oid
+  }
+  /** Only receipt bodies use this allowance. An absent tree entry is the sole negative result. */
+  async optionalGuidesReceipt(commit: string, pageId: string) {
+    const entry = await this.entry(commit, sharedReceiptPath('guides', pageId))
+    if (!entry) return null
+    if (!['100644', '100755'].includes(entry.mode)) stop('GIT_PATH_TYPE_INVALID')
+    // Keep the authenticated bytes in the replay proof, without a second long-lived blob copy.
+    const cached = this.proofObjects.get(entry.oid)
+    if (cached && cached.kind !== 'blob') stop('GIT_OBJECT_INVALID')
+    const bytes = cached ? Buffer.from(cached.bytes) : (await this.objects('blob', [entry.oid], 'receiptBytes'))[0]
+    return {oid: entry.oid, bytes}
+  }
+  async guidesReceipt(commit: string, pageId: string, path: string) {
+    if (path !== sharedReceiptPath('guides', pageId)) stop('GIT_RECEIPT_PATH_MISMATCH')
+    return await this.optionalGuidesReceipt(commit, pageId) ?? stop('GIT_PATH_MISSING')
   }
   async optionalFile(commit: string, path: string) {
     const entry = await this.entry(commit, path)

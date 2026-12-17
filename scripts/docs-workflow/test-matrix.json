@@ -2296,6 +2296,7 @@
     {
       "id": "localized-docs-content",
       "paths": [
+        ".agents/skills/zdoc-guides-writer/SKILL.md",
         "localized-docs/zh-CN/guides/**",
         "config/guides/zh-CN/**"
       ],
@@ -2312,6 +2313,10 @@
     {
       "id": "localized-pages-fetch-and-replay",
       "paths": [
+        "packages/docs-tooling/src/localized-docs/core/config.ts",
+        "packages/docs-tooling/src/localized-docs/core/legacy-publish.ts",
+        "packages/docs-tooling/src/localized-docs/core/publish.ts",
+        "packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts",
         "packages/docs-tooling/src/lark/localizedPageRouting*",
         "packages/docs-tooling/src/lark/localizedPageBundle*",
         "scripts/docs-workflow/guides-localized-sources*",
@@ -2509,6 +2514,10 @@
       "id": "toc-core",
       "paths": [
         "packages/docs-tooling/src/toc/**",
+        "packages/docs-tooling/src/localized-docs/core/config.ts",
+        "packages/docs-tooling/src/localized-docs/core/legacy-publish.ts",
+        "packages/docs-tooling/src/localized-docs/core/publish.ts",
+        "packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts",
         "toc/**",
         "scripts/docs-workflow/guides-toc-control-plane*",
         "scripts/docs-workflow/guides-toc-shadow-compare*",

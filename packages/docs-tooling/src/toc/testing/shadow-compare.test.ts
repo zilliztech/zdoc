@@ -935,7 +935,7 @@ describe('toc shadow-compare CLI & adapter safety', () => {
     mkdirSync(join(repoRoot, 'localized-docs/zh-CN/guides/pages/quick-start'), { recursive: true })
     writeFileSync(
       join(repoRoot, 'localized-docs/zh-CN/guides/pages/quick-start/page.yaml'),
-      'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/quick-start\n  - manual: guides-byoc\n    path: tutorials/get-started/quick-start\n',
+      'schema_version: 1\nmode: zh_only\npublish:\n  - manual: guides\n    path: tutorials/get-started/quick-start\n  - manual: guides-byoc\n    path: tutorials/get-started/quick-start\n',
     )
     writeFileSync(
       join(repoRoot, 'localized-docs/zh-CN/guides/pages/quick-start/source.md'),

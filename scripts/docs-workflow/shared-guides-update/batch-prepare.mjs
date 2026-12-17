@@ -716,10 +716,23 @@ async function collectInternal(paths, env, ctx, plan) {
   process.disconnect()
 }
 
-function workflowOutputPath(env) {
-  const path = env.GITHUB_OUTPUT, commandRoot = join(env.RUNNER_TEMP, '_runner_file_commands')
+export function formatBatchDecision(summary) {
+  // Only use the counts and reason codes validated by settleBatchPrepare.
+  switch (summary.status) {
+    case 'held': return 'Batch held. No PR was prepared. ' + [...new Set(summary.reasons)].slice(0, 10).join(', ')
+    case 'no-group': return 'No group qualified for an upstream update.'
+    case 'unchanged': return `All ${summary.pageCount} checked pages are up to date.`
+    case 'prepared': return `Prepared ${summary.changeCount} changes across ${summary.pageCount} checked pages. Check the writer job for PR status.`
+    default: throw Error('BATCH_PREPARE_RESULT')
+  }
+}
+
+function workflowOutputPath(env, summary = false) {
+  const path = summary ? env.GITHUB_STEP_SUMMARY : env.GITHUB_OUTPUT
+  const prefix = summary ? '/step_summary_' : '/set_output_'
+  const commandRoot = join(env.RUNNER_TEMP, '_runner_file_commands')
   physicalDirectory(commandRoot, 'BATCH_PREPARE_WORKFLOW_OUTPUT')
-  check(validText(path) && path.startsWith(commandRoot + '/set_output_') && !relative(commandRoot, path).includes('/') &&
+  check(validText(path) && path.startsWith(commandRoot + prefix) && !relative(commandRoot, path).includes('/') &&
     realpathSync(path) === path, 'BATCH_PREPARE_WORKFLOW_OUTPUT')
   const stat = lstatSync(path)
   check(stat.isFile() && stat.uid === process.getuid() && stat.nlink === 1 && (stat.mode & 0o022) === 0,
@@ -750,6 +763,12 @@ async function main(env) {
   if (result.status === 'prepared') values += `handoff_path=${handoffPath}\nhandoff_sha256=${handoffSha256}\n`
   check(workflowOutputPath(env) === output, 'BATCH_PREPARE_WORKFLOW_OUTPUT')
   appendFileSync(output, values, {flag: constants.O_WRONLY | constants.O_APPEND | constants.O_NOFOLLOW | constants.O_NONBLOCK})
+  const decision = formatBatchDecision(summary)
+  if (summary.status === 'held') console.warn('::warning::' + decision)
+  if (env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(workflowOutputPath(env, true), '## Shared Guides upstream update\n\n' + decision + '\n',
+      {flag: constants.O_WRONLY | constants.O_APPEND | constants.O_NOFOLLOW | constants.O_NONBLOCK})
+  }
   console.log(JSON.stringify(summary))
 }
 

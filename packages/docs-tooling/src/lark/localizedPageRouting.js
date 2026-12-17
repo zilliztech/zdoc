@@ -442,9 +442,9 @@ async function initializeLocalizedScraper(scraper, options = {}) {
           promoteExpectedEnNextSha: null,
         })
         const pinnedPageConfig = fetchBuildAdapter.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, route.page)
-        const publish = pinnedPageConfig?.publish?.length
-          ? pinnedPageConfig.publish.map(entry => ({ manual: entry.manual, path: entry.path }))
-          : null
+        const publish = pinnedPageConfig && fetchBuildAdapter.resolveLocalizedFetchTargets({
+          repositoryRoot, masterCommit, page: route.page, pageUrl,
+        }, pinnedPageConfig).publish
         localizedInputsByPageUrl.set(pageUrl, publish ? { ...cacheIdentity, publish } : cacheIdentity)
       } catch (_) {
         // Leave identity unset if pinned inputs cannot be computed; generateLocalizedSources

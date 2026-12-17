@@ -372,7 +372,7 @@ async function generateLocalizedSources(options) {
           })
           .filter(Boolean),
       )].sort()
-      if (manuals.length > 0) allowedManuals = manuals
+      allowedManuals = manuals
     }
 
     try {
@@ -387,26 +387,13 @@ async function generateLocalizedSources(options) {
         promoteExpectedEnNextSha: promote?.expectedEnNextSha ?? null,
       })
       const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
-      const filteredPublish = pinnedPageConfig?.publish?.length
-        ? (allowedManuals
-            ? pinnedPageConfig.publish.filter(entry => allowedManuals.includes(entry.manual))
-            : pinnedPageConfig.publish)
-        : null
-      if (pinnedPageConfig?.publish?.length && allowedManuals && filteredPublish.length === 0) {
-        throw Object.assign(
-          new Error(`Localized page "${page}" targets (${allowedManuals.join(', ')}) do not match any page.yaml publish manual`),
-          { code: 'OWNERSHIP_TARGET_EMPTY' },
-        )
+      if (!pinnedPageConfig) {
+        throw Object.assign(new Error(`Invalid pinned page.yaml for "${page}"`), { code: 'OWNERSHIP_CONFIG_MISSING' })
       }
-      const effectivePageConfig = filteredPublish
-        ? { ...pinnedPageConfig, publish: filteredPublish }
-        : pinnedPageConfig
-      const outcomeIdentity = filteredPublish?.length
-        ? {
-            ...cacheIdentity,
-            publish: filteredPublish.map(entry => ({ manual: entry.manual, path: entry.path })),
-          }
-        : cacheIdentity
+      const { targets, publish, emitOutputsArray } = localized.resolveLocalizedFetchTargets({
+        page, pageUrl, repositoryRoot, masterCommit, allowedManuals,
+      }, pinnedPageConfig)
+      const outcomeIdentity = publish ? { ...cacheIdentity, publish } : cacheIdentity
 
       // Check zero-drift reuse by `page_url` (immune to Feishu `record_id` changes!).
       let reused = null
@@ -418,27 +405,24 @@ async function generateLocalizedSources(options) {
             page,
             page_url: pageUrl,
           })
-          const expectedMultiOutputs = localized.resolveExpectedLocalizedOutputs(
-            effectivePageConfig,
-            pageUrl,
-            outputExtension,
-          )
-          const singleManual = allowedManuals && allowedManuals.length === 1
-            ? allowedManuals[0]
-            : (effectivePageConfig?.en_source?.manual ?? 'guides')
-          const expectedOutputPath = localized.resolveLocalizedOutputPath(singleManual, pageUrl, outputExtension)
+          // An implicit legacy dual publication also writes an outputs array.
+          // Compare the complete effective target set before reusing a receipt.
+          const expected = targets.map(target => ({
+            manual: target.manual,
+            path: localized.resolveLocalizedOutputPath(target.manual, target.path, outputExtension),
+          }))
           const commonMatch =
             prevReceipt.channel === receiptChannel &&
             prevReceipt.inputs.navigation_digest === navigationDigest &&
             prevReceipt.inputs.image_base_url === imageBaseUrl &&
             sourceFilesEqual(prevReceipt.inputs.source_files, pinnedDigests.source_files)
 
-          if (commonMatch && expectedMultiOutputs) {
+          if (commonMatch && emitOutputsArray) {
             const prevMulti = Array.isArray(prevReceipt.outputs) ? prevReceipt.outputs : []
             const multiShapeMatch =
-              prevMulti.length === expectedMultiOutputs.length &&
-              expectedMultiOutputs.every(expected =>
-                prevMulti.some(entry => entry.manual === expected.manual && entry.path === expected.path),
+              prevMulti.length === expected.length &&
+              expected.every(target =>
+                prevMulti.some(entry => entry.manual === target.manual && entry.path === target.path),
               )
             if (multiShapeMatch) {
               const receiptRel = localized.localizedReceiptPath('zh-CN', 'guides', page)
@@ -470,9 +454,9 @@ async function generateLocalizedSources(options) {
             }
           } else if (
             commonMatch &&
-            !expectedMultiOutputs &&
+            !emitOutputsArray &&
             !Array.isArray(prevReceipt.outputs) &&
-            prevReceipt.output.path === expectedOutputPath
+            prevReceipt.output.path === expected[0].path
           ) {
             const outputBytes = readRegularBytes(baselineRoot, prevReceipt.output.path)
             if (sha256(outputBytes) === prevReceipt.output.sha256) {
