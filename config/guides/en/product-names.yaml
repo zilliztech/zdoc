@@ -450,3 +450,14 @@ allow:
   - "open-source visual management tool for Milvus and Zilliz Cloud"
   - "latest version of Milvus NodeJS SDK"
   - "Can I choose the Milvus version when restoring a cluster backup?"
+
+  # Backup storage-cost statements on the backup and billing pages; the versions
+  # name the engine, not the product.
+  - "For clusters running Milvus 3.0.x, backups include built index files"
+  - "For clusters running Milvus 3.0.x, automatic backups include built index files"
+  - "Backups of clusters running Milvus 3.0.x include built index files"
+  - "Backups of clusters running Milvus 2.6.x do not"
+  - "For clusters running Milvus 3.0.x, the billable backup file size includes built index files"
+  - "compared with Milvus 2.6.x, even though the backup storage unit price remains unchanged"
+  - "including built index files for a cluster running Milvus 3.0.x"
+  - "For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files"
