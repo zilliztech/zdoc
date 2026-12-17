@@ -105,7 +105,11 @@ function run(args: readonly string[]): string {
 }
 
 describe('shared-docs cloud-discover', () => {
-  it('narrows the source scan to --source-subpath before any cap applies', () => {
+  // Builds a directory tree and runs the discovery walk twice; ~2.4 s alone but
+  // over the harness's 5000 ms default under parallel grouped load. The bounds
+  // are tree-shape assertions, so the budget is explicit, not the fixture
+  // smaller (the fetch-producer-profile precedent).
+  it('narrows the source scan to --source-subpath before any cap applies', {timeout: 120_000}, () => {
     const f = fixture()
     const reportOf = () => JSON.parse(readFileSync(join(f.out, 'cloud-discovery.json'), 'utf8')) as {
       surfaces: { scanned_files: number; candidates: { file: string }[] }
