@@ -14,7 +14,8 @@ import type TOCItemsType from '@theme/TOCItems';
 import type { WrapperProps } from '@docusaurus/types';
 import {stripDocHeadingTag} from '../../utils/docHeadingTags';
 import {trackEvent} from '../../utils/analytics';
-import {filterTOCItemsWithoutTargets} from './filterGatedHeadings';
+import {runtimeReleaseChannel} from '../../utils/releaseChannel';
+import {filterTOCItemsWithoutTargets, type TOCItemWithChildren} from './filterGatedHeadings';
 
 type Props = WrapperProps<typeof TOCItemsType>;
 
@@ -32,12 +33,6 @@ interface Rail {
   activeH: number;
   totalH: number;
 }
-
-type TOCItemWithChildren = {
-  readonly id?: string;
-  readonly value?: string;
-  readonly children?: readonly TOCItemWithChildren[];
-};
 
 function stripTagsFromTOCItems<T extends TOCItemWithChildren>(items: readonly T[] | undefined): readonly T[] | undefined {
   if (!items) return items;
@@ -161,20 +156,17 @@ export default function TOCItems(props: Props): JSX.Element {
   // the programmatic anchor scroll a click triggers fires none of those.
   const pinnedIdRef = useRef<string | null>(null);
   const uid = useId().replace(/:/g, '');
+  const channel = mounted && runtimeReleaseChannel() === 'next' ? 'next' : 'current';
   const visibleToc = useMemo(
-    () => (hiddenIds.size ? filterTOCItemsWithoutTargets(props.toc, id => !hiddenIds.has(id)) : props.toc),
-    [props.toc, hiddenIds],
+    () => filterTOCItemsWithoutTargets(props.toc, id => !hiddenIds.has(id), channel),
+    [props.toc, hiddenIds, channel],
   );
   const cleanProps = useMemo(
     () => ({ ...props, toc: stripTagsFromTOCItems(visibleToc) }),
     [props, visibleToc],
   );
 
-  // Channel-gated headings appear or disappear only after mount (hydration
-  // resolves CURRENT, then env.js switches to the deployment channel), so the
-  // set of dead TOC anchors settles asynchronously: recheck on the same
-  // delayed schedule the rail positioning uses. Prerendered HTML keeps the
-  // full fail-closed CURRENT TOC.
+  // Keep the DOM fallback for headings hidden by other dynamic components.
   useEffect(() => {
     setMounted(true);
   }, []);

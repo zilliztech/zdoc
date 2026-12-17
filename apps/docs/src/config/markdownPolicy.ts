@@ -1,5 +1,6 @@
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import type {createProcessor} from '@mdx-js/mdx';
 import {visit} from 'unist-util-visit';
 import type {DeepReadonly, MarkdownProfile} from '@zilliz/site-config';
 import {rewriteDocHref, rewriteHtmlHrefAttributes, type DocsLinkLocale} from '@zilliz/docs-ui/links';
@@ -318,6 +319,51 @@ export function remarkDedupeHeadingAnchors() {
   };
 }
 
+type MarkdownTree = ReturnType<ReturnType<typeof createProcessor>['parse']>;
+
+// Run after Docusaurus's headings and toc plugins. Carry the gate on each
+// generated entry so SSR can select CURRENT without discarding NEXT entries
+// needed by the same build on preview deployments.
+export function remarkChannelHeadings() {
+  return (tree: MarkdownTree): void => {
+    const channels = new Map<string, 'current' | 'next'>();
+    visit(tree, 'mdxJsxFlowElement', gate => {
+      if (gate.name !== 'NextChannel') return;
+      const action = gate.attributes.find(attr => attr.type === 'mdxJsxAttribute' && attr.name === 'action');
+      const channel = action?.value === 'exclude' ? 'current' : 'next';
+      visit(gate, 'heading', heading => {
+        const id = heading.data?.hProperties?.id;
+        if (typeof id === 'string') channels.set(id, channel);
+      });
+    });
+    if (!channels.size) return;
+
+    // The generated TOC is an ESTree array in an empty MDX ESM node.
+    // Leave hand-written exports and imported Markdown spreads untouched.
+    for (const node of tree.children) {
+      if (node.type !== 'mdxjsEsm' || node.value !== '') continue;
+      const statement = node.data?.estree?.body[0];
+      if (statement?.type !== 'ExportNamedDeclaration' || statement.declaration?.type !== 'VariableDeclaration') continue;
+      const toc = statement.declaration.declarations[0];
+      if (toc?.id.type !== 'Identifier' || toc.id.name !== 'toc' || toc.init?.type !== 'ArrayExpression') continue;
+      for (const entry of toc.init.elements) {
+        if (entry?.type !== 'ObjectExpression') continue;
+        const id = entry.properties.find(prop =>
+          prop.type === 'Property' && prop.key.type === 'Literal' && prop.key.value === 'id',
+        );
+        if (id?.type !== 'Property' || id.value.type !== 'Literal' || typeof id.value.value !== 'string') continue;
+        const channel = channels.get(id.value.value);
+        if (!channel) continue;
+        entry.properties.push({
+          type: 'Property', kind: 'init', method: false, shorthand: false, computed: false,
+          key: {type: 'Identifier', name: 'releaseChannel'},
+          value: {type: 'Literal', value: channel},
+        });
+      }
+    }
+  };
+}
+
 const remarkPolicies = {
   math: remarkMath,
   'math-brace-fix': remarkMathFix,
@@ -348,7 +394,7 @@ export function resolveMarkdownPolicy(markdown: DeepReadonly<MarkdownProfile>, s
       remarkDedupeHeadingAnchors,
       remarkRegisterBareAnchors,
     ],
-    remarkPlugins,
+    remarkPlugins: [...remarkPlugins, remarkChannelHeadings],
     rehypePlugins,
     stylesheets: markdown.rehypePlugins.includes('katex')
       ? [{

@@ -1,9 +1,11 @@
 import {createRequire} from 'node:module';
 import {describe, expect, it} from 'vitest';
-import {compile} from '@mdx-js/mdx';
+import {compile, evaluate} from '@mdx-js/mdx';
+import * as runtime from 'react/jsx-runtime';
 import {
   rehypeEmojiMarks,
   rehypeWrapTables,
+  remarkChannelHeadings,
   remarkDedupeHeadingAnchors,
   remarkMathFix,
   remarkRegisterBareAnchors,
@@ -20,7 +22,8 @@ describe('English Markdown renderer policy', () => {
       rehypePlugins: ['katex', 'wrap-tables', 'emoji-marks'],
     }, 'en');
 
-    expect(policy.remarkPlugins).toHaveLength(2);
+    expect(policy.remarkPlugins).toHaveLength(3);
+    expect(policy.remarkPlugins.at(-1)).toBe(remarkChannelHeadings);
     expect(policy.rehypePlugins).toHaveLength(3);
     expect(policy.stylesheets).toContainEqual(expect.objectContaining({
       href: 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
@@ -82,6 +85,46 @@ $$`;
     });
     expect(tree.children[1].children.filter((node: {type: string}) => node.type === 'element')).toHaveLength(2);
     expect(tree.children[2].children).toEqual([{type: 'text', value: '✅'}]);
+  });
+});
+
+describe('channel-gated page TOC', () => {
+  const docsRequire = createRequire(createRequire(import.meta.url).resolve('@docusaurus/plugin-content-docs'));
+  const headings = docsRequire('@docusaurus/mdx-loader/lib/remark/headings').default;
+  const toc = docsRequire('@docusaurus/mdx-loader/lib/remark/toc').default;
+
+  it.each(['en', 'zh-CN'] as const)('annotates the generated %s TOC after heading IDs are assigned', async site => {
+    const policy = resolveMarkdownPolicy({remarkPlugins: [], rehypePlugins: []}, site);
+    const mdx = await evaluate([
+      '## Overview',
+      '<NextChannel action="include">',
+      '## 故障排查\\{#troubleshooting}',
+      '### Detail',
+      '</NextChannel>',
+      '<NextChannel action="exclude">',
+      '## Detail',
+      '</NextChannel>',
+      '<NextChannel>',
+      '## Another section',
+      '</NextChannel>',
+      '## More',
+    ].join('\n\n'), {
+      ...runtime,
+      remarkPlugins: [
+        ...policy.beforeDefaultRemarkPlugins,
+        [headings, {anchorsMaintainCase: false}],
+        toc,
+        ...policy.remarkPlugins,
+      ],
+    });
+    expect(mdx.toc).toEqual([
+      {level: 2, id: 'overview', value: 'Overview'},
+      {level: 2, id: 'troubleshooting', value: '故障排查', releaseChannel: 'next'},
+      {level: 3, id: 'detail', value: 'Detail', releaseChannel: 'next'},
+      {level: 2, id: 'detail-1', value: 'Detail', releaseChannel: 'current'},
+      {level: 2, id: 'another-section', value: 'Another section', releaseChannel: 'next'},
+      {level: 2, id: 'more', value: 'More'},
+    ]);
   });
 });
 
@@ -403,13 +446,13 @@ describe('doc-links Markdown policy', () => {
       remarkPlugins: ['doc-links'],
       rehypePlugins: [],
     }, 'zh-CN');
-    expect(chinese.remarkPlugins).toHaveLength(1);
+    expect(chinese.remarkPlugins).toHaveLength(2);
 
     const english = resolveMarkdownPolicy({
       remarkPlugins: ['doc-links'],
       rehypePlugins: [],
     }, 'en');
-    expect(english.remarkPlugins).toHaveLength(1);
+    expect(english.remarkPlugins).toHaveLength(2);
 
     const source = [
       'See [计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment)',

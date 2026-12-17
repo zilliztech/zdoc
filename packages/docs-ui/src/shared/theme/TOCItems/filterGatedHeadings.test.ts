@@ -21,6 +21,18 @@ describe('filterTOCItemsWithoutTargets', () => {
     expect(filtered).toEqual([{id: 'present-section', value: 'Present section'}, {id: 'trailing-section', value: 'Trailing section'}]);
   });
 
+  it('filters the same flat TOC before hydration and on the runtime channel', () => {
+    const items = [
+      {id: 'overview'},
+      {id: 'next-only', releaseChannel: 'next'},
+      {id: 'current-only', releaseChannel: 'current'},
+      {id: 'follow-ups'},
+    ] as const;
+    expect(filterTOCItemsWithoutTargets(items, () => true, 'current')).toEqual([items[0], items[2], items[3]]);
+    expect(filterTOCItemsWithoutTargets(items, () => true, 'next')).toEqual([items[0], items[1], items[3]]);
+    expect(filterTOCItemsWithoutTargets(items, id => id !== 'follow-ups', 'next')).toEqual([items[0], items[1]]);
+  });
+
   it('keeps every item when all anchors exist', () => {
     const items: readonly Item[] = [
       {id: 'a', value: 'A', children: [{id: 'a-1', value: 'A.1'}]},
