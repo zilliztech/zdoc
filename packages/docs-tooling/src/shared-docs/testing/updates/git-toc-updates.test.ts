@@ -543,7 +543,12 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(() => BatchQualificationSchema.parse(makeQualification([baseRow('alpha'), baseRow('beta', 'feishu-snapshot')]))).toThrow()
   })
 
-  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', async () => {
+  // Drives the full shared-guides update path against a temporary Git repo.
+  // ~1 s alone but over the 5000 ms default when the grouped harness runs every
+  // phase serially on one machine (CI splits light-1/2/3 into separate jobs, so
+  // this only bites local full-scope runs). The bounds are receipt assertions,
+  // not timing ones, so the budget is explicit.
+  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', {timeout: 120_000}, async () => {
     const page = 'alpha'
     const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${page}`
     const recId = tocRecordId('en', page)
