@@ -16,6 +16,33 @@ const LOCK_REPO_PATH = 'packages/docs-tooling/src/reference/terraform/meta/upstr
 
 const commit = hex => hex.padEnd(40, '0')
 
+// These scans run against the committed lock, and that lock moves through
+// reviewed refresh PRs. The fixtures therefore track whatever is pinned
+// instead of freezing one version — otherwise the very pin bump the refresh
+// lane exists to produce would turn this suite red.
+const PINNED = loadTerraformUpstreamLock(DEFAULT_LOCK).source
+const PINNED_VERSION = PINNED.release.version
+
+// The pin shifted by `offset` patch releases (0 is the pin itself).
+function offsetVersion(offset) {
+    const [major, minor, patch] = PINNED_VERSION.split('.').map(Number)
+    return `${major}.${minor}.${patch + offset}`
+}
+
+const stableTag = offset => `v${offsetVersion(offset)}`
+const preTag = offset => `v${offsetVersion(offset)}-rc1`
+
+// A stable tag strictly older than the pin, for ordering coverage. Returns
+// null only for a 0.0.0 pin, which no provider release can be.
+function olderStableTag() {
+    const [major, minor, patch] = PINNED_VERSION.split('.').map(Number)
+    if (patch > 0) return `v${major}.${minor}.${patch - 1}`
+    if (minor > 0) return `v${major}.${minor - 1}.0`
+    return null
+}
+
+const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 // A tag page for the public repository. `versions` maps tag -> commit hex.
 function tagsFetch(versions) {
     const tags = Object.entries(versions).map(([name, sha]) => ({name, commit: {sha: commit(sha)}}))
@@ -36,35 +63,38 @@ test('the committed lock is the default scan target', () => {
 })
 
 test('a newer stable release is drift data with a new-release record', async () => {
-    const report = await runWatchdog({fetchImpl: tagsFetch({'v0.6.47': '9', 'v0.6.48': '8', 'v0.6.49-rc1': '7'})})
+    const report = await runWatchdog({fetchImpl: tagsFetch({[stableTag(0)]: '9', [stableTag(1)]: '8', [preTag(2)]: '7'})})
     validateReport(report, {lane})
     const source = report.sources[0]
     assert.equal(source.status, 'drift')
-    assert.deepEqual(source.drift, {kind: 'new-release', from: '0.6.47', to: '0.6.48'})
+    assert.deepEqual(source.drift, {kind: 'new-release', from: PINNED_VERSION, to: offsetVersion(1)})
     assert.equal(source.head, commit('8'))
-    assert.equal(source.details.latestStableRelease.tag, 'v0.6.48')
-    assert.equal(source.details.latestPreRelease.tag, 'v0.6.49-rc1')
+    assert.equal(source.details.latestStableRelease.tag, stableTag(1))
+    assert.equal(source.details.latestPreRelease.tag, preTag(2))
     assert.equal(reportStatus(report), 'fail')
 })
 
 test('the current pin is no-drift even with a newer release candidate', async () => {
-    const report = await runWatchdog({fetchImpl: tagsFetch({'v0.6.47': '9', 'v0.6.48-rc1': '7', 'v0.6.46': '6'})})
+    const older = olderStableTag()
+    const report = await runWatchdog({
+        fetchImpl: tagsFetch({[stableTag(0)]: '9', [preTag(1)]: '7', ...(older ? {[older]: '6'} : {})}),
+    })
     validateReport(report, {lane})
     const source = report.sources[0]
     assert.equal(source.status, 'no-drift')
     assert.equal(source.drift, undefined)
-    assert.equal(source.details.latestPreRelease.tag, 'v0.6.48-rc1')
+    assert.equal(source.details.latestPreRelease.tag, preTag(1))
     assert.equal(reportStatus(report), 'success')
     assert.doesNotMatch(renderWatchdogMarkdown(report), /action:/)
-    assert.match(renderWatchdogMarkdown(report), /release candidate 0\.6\.48-rc1/)
+    assert.match(renderWatchdogMarkdown(report), new RegExp(`release candidate ${escapeRegex(offsetVersion(1))}-rc1`))
 })
 
 test('drift markdown names the refresh action', async () => {
-    const report = await runWatchdog({fetchImpl: tagsFetch({'v0.6.47': '9', 'v0.6.48': '8'})})
+    const report = await runWatchdog({fetchImpl: tagsFetch({[stableTag(0)]: '9', [stableTag(1)]: '8'})})
     const markdown = renderWatchdogMarkdown(report)
     assert.match(markdown, /status: \*\*fail\*\*/)
-    assert.match(markdown, /pin: 0\.6\.47/)
-    assert.match(markdown, /stable release 0\.6\.48 is newer than the pin/)
+    assert.match(markdown, new RegExp(`pin: ${escapeRegex(PINNED_VERSION)}`))
+    assert.match(markdown, new RegExp(`stable release ${escapeRegex(offsetVersion(1))} is newer than the pin`))
 })
 
 test('a real scan failure is an error, not drift data', async () => {
@@ -73,15 +103,15 @@ test('a real scan failure is an error, not drift data', async () => {
 })
 
 test('the report carries the lane id, the pinned commit and the release head', async () => {
-    const report = await runWatchdog({fetchImpl: tagsFetch({'v0.6.47': 'abcdef'})})
+    const report = await runWatchdog({fetchImpl: tagsFetch({[stableTag(0)]: 'abcdef'})})
     assert.equal(report.lane, 'terraform')
     assert.equal(report.schemaVersion, '2.0')
     // `pin` is the committed lock's tag commit; `head` is the newest stable
     // tag's commit from the public repository listing.
-    assert.equal(report.sources[0].pin, loadTerraformUpstreamLock(DEFAULT_LOCK).source.pin.commit)
+    assert.equal(report.sources[0].pin, PINNED.pin.commit)
     assert.equal(report.sources[0].head, commit('abcdef'))
     assert.equal(report.sources[0].repository, 'zilliztech/terraform-provider-zillizcloud')
-    assert.equal(report.sources[0].trackedRef, 'v0.6.47')
+    assert.equal(report.sources[0].trackedRef, PINNED.trackedRef)
 })
 
 // Lane-local workflow wiring beyond the shared lane contract (design/14 keeps
