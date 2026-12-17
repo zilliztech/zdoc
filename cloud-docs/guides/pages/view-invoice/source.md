@@ -101,6 +101,12 @@ Additional charges include:
 
 - **Backup Costs:** Calculated as `Backup File Size x Backup Retention Period` and measured in  "GB-month", which refers to the usage of 1 GB of backup file retained for 1 month. <strong>Backup is billed at a minimum of 1 day, even for shorter retention period.</strong> This means if the backup file is created but kept for less than one day, it will still be charged at the rate for one day.
 
+    <NextChannel action="include">
+
+    For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files.
+
+    </NextChannel>
+
 - **Storage Costs:** Calculated as `Current Storage Size x Cluster Runtime` and measured in "GB-Hour", which refers to the usage of 1 GB of data stored for 1 hour. **Storage is billed at a minimum of 1 hour, even for shorter storage durations.**
 
     <Admonition type="info" title="Notes">
