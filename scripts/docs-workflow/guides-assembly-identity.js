@@ -76,7 +76,15 @@ const FINGERPRINT_FILES = Object.freeze([
   'sidebar-overrides/en/guides.json',
   'sidebar-overrides/en/guides-byoc.json',
 ])
+// Both Git TOC and Feishu Fetch resolve Chinese publication targets.
+const LOCALIZED_PUBLISH_FILES = Object.freeze([
+  'packages/docs-tooling/src/localized-docs/core/config.ts',
+  'packages/docs-tooling/src/localized-docs/core/legacy-publish.ts',
+  'packages/docs-tooling/src/localized-docs/core/publish.ts',
+  'packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts',
+])
 const GIT_TOC_COMPILER_FILES = Object.freeze([
+  'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts',
   'packages/docs-tooling/src/toc/adapters/control-plane.ts',
   'packages/docs-tooling/src/toc/adapters/dev-sidebar-reader.ts',
   'packages/docs-tooling/src/toc/adapters/fs-reader.ts',
@@ -415,7 +423,9 @@ function generatorFingerprint({
   const source = resolveAssemblyTocSource({ guidesTocSource, env: {} })
   const identity = rootIdentity || recordDirectoryIdentity(repositoryRoot, fsImpl)
   verifyDirectoryIdentity(identity, fsImpl)
-  const files = FINGERPRINT_FILES.map(relativePath => {
+  const resolvedSite = resolveAssemblySite({ site })
+  const inputs = resolvedSite === 'zh-CN' ? [...FINGERPRINT_FILES, ...LOCALIZED_PUBLISH_FILES] : FINGERPRINT_FILES
+  const files = inputs.map(relativePath => {
     const fact = readRegularFileFact(repositoryRoot, relativePath, `Generator fingerprint file ${relativePath}`, fsImpl, identity)
     if (!fact.present || !fact.valid) throw new Error(`Generator fingerprint file must be a regular non-symlink file: ${relativePath}`)
     return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }
@@ -423,7 +433,6 @@ function generatorFingerprint({
   if (source !== 'git') {
     return hashCanonical({ fingerprintSchemaVersion: 1, masterSha, files })
   }
-  const resolvedSite = resolveAssemblySite({ site })
   const tocYamlPaths = collectTocYamlPaths(repositoryRoot, resolvedSite, fsImpl, identity)
   const tocFiles = [...GIT_TOC_COMPILER_FILES, ...tocYamlPaths].map(relativePath => {
     const fact = readRegularFileFact(repositoryRoot, relativePath, `Git TOC fingerprint file ${relativePath}`, fsImpl, identity)

@@ -282,6 +282,34 @@ describe('toc CLI commands and detect-changes integration', () => {
     const out2Text = readFileSync(githubOut2, 'utf8')
     expect(out2Text).toContain('changed=true\n')
     expect(out2Text).toContain(`comparison_base=${baseSha}\n`)
+
+    const configs = [
+      'cloud-docs/guides/pages/cloud/page.yaml',
+      'localized-docs/zh-CN/guides/pages/local/page.yaml',
+      'shared-docs/guides/pages/shared/page.yaml',
+    ]
+    for (const file of configs) {
+      mkdirSync(join(repo, file, '..'), { recursive: true })
+      writeFileSync(join(repo, file), 'schema_version: 1\n')
+    }
+    const body = 'localized-docs/zh-CN/guides/pages/local/source.md'
+    writeFileSync(join(repo, body), '# 正文\n')
+    git('add', ...configs, body)
+    git('commit', '-q', '-m', 'change page configs only')
+    const changed = detectTocChanges({ SOURCE_SHA: git('rev-parse', 'HEAD'), BASE_SHA: tocSha }, repo)
+    expect(changed.changedPaths).toEqual(configs)
+
+    const configSha = git('rev-parse', 'HEAD')
+    const core = 'packages/docs-tooling/src/localized-docs/core'
+    const publishInputs = ['config.ts', 'legacy-publish.ts', 'publish.ts'].map(name => `${core}/${name}`)
+    mkdirSync(join(repo, core), { recursive: true })
+    for (const file of [...publishInputs, `${core}/draft.ts`]) {
+      writeFileSync(join(repo, file), 'export {}\n')
+    }
+    git('add', core)
+    git('commit', '-q', '-m', 'change localized tooling without editing page.yaml or toc/')
+    const tooling = detectTocChanges({ SOURCE_SHA: git('rev-parse', 'HEAD'), BASE_SHA: configSha }, repo)
+    expect(tooling.changedPaths).toEqual(publishInputs)
   })
 
   it('runs toc pr-diff directly against a Git base ref via ls-tree/show, emits annotations + summary, skips absent base sites, and rejects malformed refs', async () => {

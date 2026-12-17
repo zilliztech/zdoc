@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { runBuild } from '../commands/build.ts'
 import { runCheck } from '../commands/check.ts'
+import { runPrCheck } from '../commands/pr-check.ts'
 import { sha256Hex } from '../core/types.ts'
 import { VALID_GROUP_VARIABLES_JSON } from './fixtures/en-samples.ts'
 
@@ -18,7 +19,12 @@ function tempDir(prefix = 'localized-docs-cli-'): string {
   return realpathSync(mkdtempSync(path.join(tmpdir(), prefix)))
 }
 
-function makeBaseline(pageId: string, sourceMd: string) {
+function makeBaseline(
+  pageId: string,
+  sourceMd: string,
+  sourceKey: 'shared_page' | 'cloud_page' = 'shared_page',
+  manual: 'guides' | 'guides-byoc' = 'guides',
+) {
   const sourceSha = sha256Hex(sourceMd)
   const sha = 'a'.repeat(64)
   return JSON.stringify(
@@ -26,11 +32,11 @@ function makeBaseline(pageId: string, sourceMd: string) {
       schema_version: 1,
       page_id: pageId,
       en_baseline: {
-        manual: 'guides',
-        shared_page: pageId,
+        manual,
+        [sourceKey]: pageId,
         dev_commit: '1'.repeat(40),
-        en_path: `content/en/guides/${pageId}.md`,
-        manifest_path: `generated/en/manifests/shared-pages/guides/${pageId}.json`,
+        en_path: `content/en/${manual === 'guides' ? 'guides' : 'byoc'}/${pageId}.md`,
+        manifest_path: `generated/en/manifests/${sourceKey === 'cloud_page' ? 'cloud' : 'shared'}-pages/guides/${pageId}.json`,
         file_sha256: sha,
         channels: {
           current_sha256: sha,
@@ -162,12 +168,104 @@ describe('localized-docs CLI & commands integration', () => {
       expect(builtMdx).toContain('<UI>删除</UI>')
 
       const manifest = JSON.parse(readFileSync(path.join(out, 'manifest.json'), 'utf8'))
-      expect(manifest.built_pages).toHaveLength(1)
-      expect(manifest.built_pages[0].page_id).toBe('delete-entities')
+      // This historical translation shipped in both manuals before publish was explicit.
+      expect(manifest.built_pages).toMatchObject([
+        { page_id: 'delete-entities', output_file: 'delete-entities.mdx' },
+        { page_id: 'delete-entities', output_file: 'delete-entities.guides-byoc.mdx' },
+      ])
+      expect(readFileSync(path.join(out, 'delete-entities.guides-byoc.mdx'), 'utf8')).toContain('title: "删除 Entity | BYOC"')
       expect(manifest.skipped_pages).toEqual([
         { page_id: 'global-only', state: 'paused' },
         { page_id: 'new-shared-page', state: 'pending-initial-translation' },
       ])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('checks, previews and builds new minimal shared, cloud and zh_only pages for guides', async () => {
+    const dir = tempDir()
+    try {
+      const root = path.join(dir, 'localized-docs/zh-CN/guides')
+      const out = path.join(dir, 'out')
+      const previewOut = path.join(dir, 'preview')
+      const pages = [
+        ['new-shared', 'shared_page'],
+        ['new-cloud', 'cloud_page'],
+        ['new-original', null],
+      ] as const
+      const source = '# 新页面\n\n<include target="saas">\n云服务。\n</include>\n\n<include target="paas">\n私有部署。\n</include>\n'
+      for (const [id, sourceKey] of pages) {
+        const folder = path.join(root, 'pages', id)
+        mkdirSync(folder, { recursive: true })
+        const config = sourceKey ? `mode: incremental\nen_source:\n  ${sourceKey}: ${id}` : 'mode: zh_only'
+        writeFileSync(path.join(folder, 'page.yaml'), `schema_version: 1\n${config}\n`)
+        writeFileSync(path.join(folder, 'source.md'), source)
+        if (sourceKey) writeFileSync(path.join(folder, '.baseline.json'), makeBaseline(id, source, sourceKey))
+      }
+      writeFileSync(path.join(root, 'Variables.json'), VALID_GROUP_VARIABLES_JSON)
+      // The shared page is checked out with both targets, while the cloud page is absent in this sparse checkout.
+      const english = path.join(dir, 'shared-docs/guides/pages/new-shared')
+      mkdirSync(english, { recursive: true })
+      writeFileSync(path.join(english, 'page.yaml'), [
+        'schema_version: 1',
+        'publish:',
+        '  - { manual: guides-byoc, path: tutorials/byoc/new-shared }',
+        '  - { manual: guides, path: tutorials/intro/new-shared }',
+      ].join('\n'))
+
+      let logs = ''
+      const write = (text: string) => { logs += text }
+      expect(await runCheck({ root }, write, write), logs).toBe(0)
+      expect(logs).not.toContain('manual=guides-byoc')
+      expect(await runPrCheck({ root, previewOut, repositoryRoot: dir }, write, write), logs).toBe(0)
+      expect(await runBuild({ root, out }, write, write), logs).toBe(0)
+      const manifest = JSON.parse(readFileSync(path.join(out, 'manifest.json'), 'utf8'))
+      expect(manifest.built_pages).toHaveLength(pages.length)
+      for (const [id] of pages) {
+        for (const folder of [out, path.join(previewOut, 'current'), path.join(previewOut, 'next')]) {
+          const mdx = readFileSync(path.join(folder, `${id}.mdx`), 'utf8')
+          expect(mdx).toContain('云服务。')
+          expect(mdx).not.toContain('私有部署。')
+        }
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it.each(['shared_page', 'cloud_page'] as const)('requires explicit publish for a BYOC-only English %s', async sourceKey => {
+    const dir = tempDir()
+    try {
+      const id = 'byoc-intro'
+      const root = path.join(dir, 'localized-docs/zh-CN/guides')
+      const zh = path.join(root, 'pages', id)
+      const en = path.join(dir, sourceKey === 'shared_page' ? 'shared-docs' : 'cloud-docs', 'guides/pages', id)
+      mkdirSync(zh, { recursive: true })
+      mkdirSync(en, { recursive: true })
+      writeFileSync(path.join(root, 'Variables.json'), VALID_GROUP_VARIABLES_JSON)
+      writeFileSync(path.join(en, 'page.yaml'), 'schema_version: 1\npublish:\n  - { manual: guides-byoc, path: tutorials/byoc-intro }\n')
+      const config = `schema_version: 1\nmode: incremental\nen_source:\n  manual: guides-byoc\n  ${sourceKey}: ${id}\n`
+      const source = '# 简介\n\n私有部署。\n'
+      writeFileSync(path.join(zh, 'page.yaml'), config)
+      writeFileSync(path.join(zh, 'source.md'), source)
+      writeFileSync(path.join(zh, '.baseline.json'), makeBaseline(id, source, sourceKey, 'guides-byoc'))
+
+      const out = path.join(dir, 'out')
+      const diagnostics = vi.fn()
+      const silent = () => {}
+      expect(await runCheck({ root }, silent, diagnostics)).toBe(1)
+      expect(await runPrCheck({ root, pages: [id], repositoryRoot: dir }, silent, diagnostics)).toBe(1)
+      expect(await runBuild({ root, out }, silent, diagnostics)).toBe(1)
+      expect(diagnostics).toHaveBeenCalledTimes(3)
+      for (const [text] of diagnostics.mock.calls) {
+        expect(text).toMatch(/byoc-intro.*LOCALIZED_PUBLISH_SOURCE_MISSING/)
+      }
+
+      writeFileSync(path.join(zh, 'page.yaml'), config + 'publish:\n  - { manual: guides-byoc, path: tutorials/byoc-intro }\n')
+      expect(await runCheck({ root }, silent)).toBe(0)
+      expect(await runPrCheck({ root, repositoryRoot: dir }, silent)).toBe(0)
+      expect(await runBuild({ root, out }, silent)).toBe(0)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -266,6 +364,12 @@ describe('localized-docs CLI & commands integration', () => {
         }),
       ).toBe(1)
       expect(err5).toContain('SYMLINK_FORBIDDEN')
+
+      // 5. An English source ancestor must not redirect a page.yaml lookup outside the tree.
+      symlinkSync(realTarget, path.join(dir, 'shared-docs'))
+      let err6 = ''
+      expect(await runCheck({ root, page: 'delete-entities' }, () => {}, text => { err6 += text })).toBe(1)
+      expect(err6).toContain('SYMLINK_FORBIDDEN')
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }

@@ -26,7 +26,6 @@ import type {
   TocManual,
   TocPageInventory,
   TocPageMetadata,
-  TocPagePublishEntry,
   TocSectionDocument,
   TocSite,
   TocTreeDocument,
@@ -48,6 +47,7 @@ import {
   createTocIdFactory,
   formatDiagnosticsError,
   frameHashEntries,
+  localizedPagePublish,
   parsePageYamlMeta,
   resolveGuidesControlPlaneSource,
   resolveGuidesTocSource,
@@ -477,7 +477,7 @@ function scanGitPagesFromCommit(
   for (const [pageId, yamlText] of pageYamlById) {
     const sourceMd = sourceMdById.get(pageId)
     result.set(pageId, {
-      info: parsePageYamlMeta(yamlText),
+      info: parsePageYamlMeta(yamlText, prefix === 'localized-docs/zh-CN/guides/pages' ? pageId : undefined),
       ...(sourceMd !== undefined ? { sourceMd } : {}),
     })
   }
@@ -593,18 +593,7 @@ export async function loadTocGuidesControlPlaneFromGit(
       const title = entry.info.title ?? mdMeta.title ?? dev?.title
       const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
       const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
-      let publish: TocPagePublishEntry[] = entry.info.publish
-      if (!entry.info.hasExplicitPublish) {
-        if (dev && dev.publish.length > 0) {
-          publish = [...dev.publish]
-        } else if (entry.info.enSource?.shared_page && enShared.has(entry.info.enSource.shared_page)) {
-          publish = enShared.get(entry.info.enSource.shared_page)!.info.publish
-        } else if (entry.info.enSource?.cloud_page && enCloud.has(entry.info.enSource.cloud_page)) {
-          publish = enCloud.get(entry.info.enSource.cloud_page)!.info.publish
-        } else {
-          publish = [{ manual: entry.info.enSource?.manual ?? 'guides', path: `tutorials/${pageId}` }]
-        }
-      }
+      const publish = localizedPagePublish(pageId, entry.info, enShared, enCloud)
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()
       for (const pub of publish) {
         anchorsByManual.set(pub.manual, sourceAnchors ?? dev?.anchorsByManual?.get(pub.manual) ?? null)

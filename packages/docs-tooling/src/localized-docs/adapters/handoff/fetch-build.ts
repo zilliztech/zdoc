@@ -19,6 +19,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { assembleLocalizedPage } from '../../core/assemble.ts'
+import { parseYaml } from '../../../shared-docs/core/yaml.ts'
+import { englishGuidesPublish, localizedPublishManuals, resolveLocalizedPublish } from '../../core/publish.ts'
 import { parseBaselineJson } from '../../core/baseline.ts'
 import { parseLocalizedPageConfig, parseLocalizedVariables, validatePageId } from '../../core/config.ts'
 import {
@@ -41,6 +43,7 @@ import type {
   ManualId,
   PageConfig,
   PageId,
+  PublishTarget,
   ReleaseChannel,
   UiTagMatch,
   Variables,
@@ -52,6 +55,7 @@ import {
   assertPinnedCommitSha,
   canonicalJson,
   LOCALIZED_GUIDES_ROOT,
+  readOptionalPinnedGitBlob,
   readPinnedGitBlob,
   resolvePinnedLocalizedSharedConfigPaths,
 } from './routing.ts'
@@ -193,16 +197,43 @@ export function readPinnedLocalizedPageConfig(
   }
 }
 
-export function resolveExpectedLocalizedOutputs(
-  pageConfig: PageConfig | null | undefined,
-  pageUrl: string,
-  extension: '.md' | '.mdx' = '.md',
-): { manual: ManualId; path: string }[] | null {
-  if (!pageConfig?.publish?.length) return null
-  return pageConfig.publish.map(target => ({
-    manual: target.manual,
-    path: resolveLocalizedOutputPath(target.manual, target.path, extension),
-  }))
+type FetchTargetInput = Pick<BuildLocalizedFetchPageInput, 'page' | 'pageUrl' | 'repositoryRoot' | 'masterCommit' | 'allowedManuals'>
+
+function pinnedPublish(input: FetchTargetInput, config: PageConfig): PublishTarget[] {
+  const { page, pageUrl, repositoryRoot, masterCommit, allowedManuals } = input
+  if (config.publish || !config.en_source) return resolveLocalizedPublish(page, config)
+  const { shared_page, cloud_page } = config.en_source
+  const owner = shared_page ? 'shared-docs' : 'cloud-docs'
+  const file = `${owner}/guides/pages/${shared_page ?? cloud_page}/page.yaml`
+  const bytes = readOptionalPinnedGitBlob(repositoryRoot, masterCommit, file)
+  // Standalone Feishu snapshots predate English Git sources. They still need
+  // their original output path and the full set of legacy manuals.
+  if (bytes === null && !allowedManuals) {
+    const manuals = config.en_source.manual === 'guides-byoc'
+      ? [config.en_source.manual] : localizedPublishManuals(page, config)
+    return manuals.map(manual => ({ manual, path: pageUrl }))
+  }
+  const parsed = bytes && parseYaml(bytes.toString('utf8'), 'CONFIG_SYNTAX_INVALID', { file, page })
+  const english = parsed && 'document' in parsed ? englishGuidesPublish(parsed.document.value) : undefined
+  return resolveLocalizedPublish(page, config, english)
+}
+
+/** Compute the same physical targets for preflight, receipt reuse and compilation. */
+export function resolveLocalizedFetchTargets(input: FetchTargetInput, config: PageConfig) {
+  const { page, pageUrl, allowedManuals } = input
+  const declared = pinnedPublish(input, config)
+  const targets = allowedManuals ? declared.filter(item => allowedManuals.includes(item.manual)) : declared
+  if (!targets.length) {
+    throw Object.assign(
+      new Error(`Localized page "${page}" has no publish target matching allowed manuals (${allowedManuals?.join(', ')})`),
+      { code: 'OWNERSHIP_TARGET_EMPTY' },
+    )
+  }
+  // Feishu Base may still list both manuals for a single-target page.
+  // Only Git TOC can omit the target list when page_url is also the doc ID.
+  const publish = !allowedManuals || config.publish || targets.some(item => item.path !== pageUrl)
+    ? targets : undefined
+  return { targets, publish, emitOutputsArray: !!publish || targets.length > 1 }
 }
 
 /**
@@ -485,52 +516,19 @@ export async function buildLocalizedFetchPage(
     }
 
     const navigation = input.navigation ?? {}
-    const slugSegment = normalizedUrl.split('/').at(-1) ?? input.page
     const preprocessAdapter = createLocalizedPreprocessAdapter({
       groupRoot: extracted.groupRoot,
       hasFragmentsDir: extracted.hasFragmentsDir,
     })
 
-    const hasPublish = Boolean(extracted.pageConfig.publish?.length)
-    const defaultManual: ManualId = extracted.pageConfig.en_source?.manual ?? 'guides'
-    const defaultOutputPath = resolveLocalizedOutputPath(defaultManual, normalizedUrl, input.outputExtension ?? '.md')
-    const allowedManualSet = Array.isArray(input.allowedManuals) && input.allowedManuals.length > 0
-      ? new Set<ManualId>(input.allowedManuals)
-      : null
-    const rawTargets: { manual: ManualId; outputPath: string; slug: string }[] = hasPublish
-      ? extracted.pageConfig.publish!.map(target => ({
-          manual: target.manual,
-          outputPath: resolveLocalizedOutputPath(target.manual, target.path, input.outputExtension ?? '.md'),
-          slug: navigation.slug ?? `/${target.path.split('/').at(-1) ?? input.page}`,
-        }))
-      : allowedManualSet
-        ? [...allowedManualSet].map(manual => ({
-            manual,
-            outputPath: resolveLocalizedOutputPath(manual, normalizedUrl, input.outputExtension ?? '.md'),
-            slug: navigation.slug ?? `/${slugSegment}`,
-          }))
-        : [
-            {
-              manual: defaultManual,
-              outputPath: defaultOutputPath,
-              slug: navigation.slug ?? `/${slugSegment}`,
-            },
-          ]
-    const targets = allowedManualSet
-      ? rawTargets.filter(target => allowedManualSet.has(target.manual))
-      : rawTargets
-    if (targets.length === 0) {
-      const message = `Localized page "${input.page}" has no publish target matching allowed manuals (${[...(allowedManualSet ?? [])].join(', ')})`
-      return {
-        ok: false,
-        code: 'OWNERSHIP_TARGET_EMPTY',
-        message,
-        page: input.page,
-        pageUrl: normalizedUrl,
-        errors: [{ code: 'OWNERSHIP_TARGET_EMPTY', message, page: input.page }],
-      }
-    }
-    const emitOutputsArray = hasPublish || targets.length > 1
+    const resolved = resolveLocalizedFetchTargets({ ...input, pageUrl: normalizedUrl }, extracted.pageConfig)
+    const targets = resolved.targets
+      .map(({ manual, path }) => ({
+        manual,
+        outputPath: resolveLocalizedOutputPath(manual, path, input.outputExtension ?? '.md'),
+        slug: navigation.slug ?? `/${path.split('/').at(-1) ?? input.page}`,
+      }))
+    const { emitOutputsArray } = resolved
 
     const compiledOutputs: {
       manual: ManualId

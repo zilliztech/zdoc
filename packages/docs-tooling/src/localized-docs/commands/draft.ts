@@ -31,6 +31,7 @@ import {
   buildPrBodyInputFromDraftResult,
   renderPrBody,
 } from '../core/pr-body.ts'
+import { localizedPublishManuals } from '../core/publish.ts'
 import type {
   LocalizedDocsError,
   PageLifecycleState,
@@ -463,9 +464,7 @@ export async function runDraft(
       groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
-    const manualsToAssemble = page.config.publish?.length
-      ? page.config.publish.map(target => target.manual)
-      : [page.config.en_source?.manual ?? 'guides']
+    const manualsToAssemble = localizedPublishManuals(page.pageId, page.config)
     for (const manual of manualsToAssemble) {
       const assembled = await assembleLocalizedPage({
         pageId: page.pageId,

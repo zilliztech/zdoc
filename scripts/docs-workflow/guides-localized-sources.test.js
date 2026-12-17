@@ -454,3 +454,87 @@ BYOC 计费详情。
   })
   assert.deepEqual(stageResult2.staged, stageResult1.staged)
 })
+
+test('Git TOC reuses both implicit legacy outputs and invalidates the receipt when targets narrow', async t => {
+  const fx = makeFixture(t)
+  const page = 'trie-index-type'
+  const dir = `localized-docs/zh-CN/guides/pages/${page}`
+  writeRel(fx.master, `${dir}/page.yaml`, `schema_version: 1\nmode: incremental\nen_source:\n  shared_page: ${page}\n`)
+  writeRel(fx.master, `${dir}/source.md`, '# Trie 索引\n\n说明。\n')
+  writeRel(fx.master, `shared-docs/guides/pages/${page}/page.yaml`,
+    `schema_version: 1\npublish:\n  - { manual: guides, path: tutorials/${page} }\n  - { manual: guides-byoc, path: tutorials/${page} }\n`)
+  const masterCommit = commitAll(fx.master, 'add a legacy translation')
+  const generate = (runId, devCommit, targets, control = 'git-toc') => workflow.generateLocalizedSources({
+    records: [{ ...baseRecord('rec-trie', page, `tutorials/${page}`), publish_targets: targets }],
+    candidate: { control_plane_source: control },
+    repositoryRoot: fx.master,
+    baselineRoot: fx.baseline,
+    masterCommit,
+    devCommit,
+    out: path.join(fx.root, runId),
+    runId,
+  })
+  const both = ['zilliz.saas', 'zilliz.paas']
+  const cold = await generate('101', fx.devCommit, both)
+  assert.equal(cold.outcomes[0].status, 'success')
+  assert.equal(cold.outcomes[0].outputs.length, 2)
+  workflow.finalizeLocalizedPublication({
+    workspace: fx.baseline,
+    bundleRoot: path.join(fx.root, '101'),
+    masterSha: masterCommit,
+    devBaselineSha: fx.devCommit,
+  })
+  const devCommit = commitAll(fx.baseline, 'publish both targets')
+  const warm = await generate('102', devCommit, both)
+  assert.equal(warm.outcomes[0].status, 'reused')
+  assert.equal(warm.outcomes[0].outputs.length, 2)
+  const rollback = await generate('104', devCommit, both, 'feishu-snapshot')
+  assert.equal(rollback.outcomes[0].status, 'reused')
+  assert.deepEqual(rollback.outcomes[0].identity.publish.map(item => item.manual), ['guides', 'guides-byoc'])
+  assert.equal(rollback.outcomes[0].outputs.length, 2)
+  assert.deepEqual(rollback.superseded_outputs ?? [], [])
+  const narrowed = await generate('103', devCommit, ['zilliz.saas'])
+  assert.equal(narrowed.outcomes[0].status, 'success')
+  assert.equal(narrowed.outcomes[0].output.path, `content/zh-CN/guides/tutorials/${page}.md`)
+  assert.deepEqual(narrowed.superseded_outputs, [`content/zh-CN/byoc/tutorials/${page}.md`])
+})
+
+test('removing a custom path keeps the ownership key, replaces the file and then reuses it', async t => {
+  const fx = makeFixture(t)
+  const page = 'local-note'
+  const dir = `localized-docs/zh-CN/guides/pages/${page}`
+  const pageUrl = `tutorials/custom/${page}`
+  const config = 'schema_version: 1\nmode: zh_only\n'
+  writeRel(fx.master, `${dir}/source.md`, '# 本地说明\n\n中文原创内容。\n')
+  let devCommit = fx.devCommit
+  let masterCommit
+  async function publish(runId, yaml) {
+    if (yaml !== undefined) {
+      writeRel(fx.master, `${dir}/page.yaml`, yaml)
+      masterCommit = commitAll(fx.master, `page configuration ${runId}`)
+    }
+    const out = path.join(fx.root, runId)
+    const bundle = await workflow.generateLocalizedSources({
+      records: [{ ...baseRecord('rec-local', page, pageUrl), publish_targets: ['zilliz.saas'] }],
+      candidate: { control_plane_source: 'git-toc' },
+      repositoryRoot: fx.master, baselineRoot: fx.baseline, masterCommit, devCommit, out, runId,
+    })
+    if (bundle.outcomes[0].status === 'success') {
+      workflow.finalizeLocalizedPublication({ workspace: fx.baseline, bundleRoot: out, masterSha: masterCommit, devBaselineSha: devCommit })
+      devCommit = commitAll(fx.baseline, `publish ${runId}`)
+    }
+    return bundle
+  }
+  const initial = await publish('111', `${config}publish:\n  - { manual: guides, path: ${pageUrl} }\n`)
+  assert.equal(initial.outcomes[0].status, 'success')
+  const removed = await publish('112', config)
+  const outcome = removed.outcomes[0]
+  assert.equal(outcome.status, 'success')
+  assert.equal(outcome.page_url, pageUrl)
+  assert.equal(outcome.output.path, `content/zh-CN/guides/tutorials/${page}.md`)
+  assert.deepEqual(outcome.identity.publish, [{ manual: 'guides', path: `tutorials/${page}` }])
+  assert.deepEqual(removed.superseded_outputs, [`content/zh-CN/guides/${pageUrl}.md`])
+  const warm = await publish('113')
+  assert.equal(warm.outcomes[0].status, 'reused')
+  assert.deepEqual(warm.superseded_outputs ?? [], [])
+})
