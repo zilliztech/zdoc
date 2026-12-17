@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "e75a5a5e4230d33808dd6a29713a80a3404762d9bfc38b95ee367f8b1f29db7d",
+  "effective_sha256": "19d1cac726480c7219b92c77a82ffd483538e708c121f36de8d5ed731b3cf95a",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1785,7 +1785,7 @@
       "page": "snapshots",
       "page_url": "tutorials/development/snapshots/snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
-      "output_sha256": "ac53dea114ac33fe3f4c206ae7486cd1cfff89ee254baffda7e89dda8c8f0b9e"
+      "output_sha256": "57a88152f8fa151bd6da6061b313291910c8ae843e84c62d36de0d9a6deb6a02"
     },
     {
       "page": "standard-analyzer",
