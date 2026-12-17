@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "54a5fab02469ebdf42ae67fb96439d62e94d432db80b69d13b780e196467331a",
+    "source_sha256": "439f0b3f03fd630d9582e81a9c35e86e2ccfe32dda22ca0ffe893c721ddfa6af",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-15T11:11:01.255Z"
+    "updated_at": "2026-12-17T07:52:43.555Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -29,7 +29,7 @@
     {
       "anchor": "lake-search-compute-usage",
       "en_sha256": "27758b431918810539e3e37e4c3d393b1650f46344dd8c007d6674eb708a1d08",
-      "zh_sha256": "eaa9cd1b3a5b6f85a7d4be1fbad0988c91fcff008f8953fbbb45e79358be5239",
+      "zh_sha256": "884b64aa13f1b717a7610289078719165b5ea91f659123ffbeab9d53f2a7596d",
       "code_blocks": []
     },
     {
