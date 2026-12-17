@@ -27,6 +27,7 @@ const {
 } = require('./cloudSdkUpstreamRefresh')
 const {parseSdkTag} = require('./cloudSdkUpstreamRelease')
 const {restUniverse} = require('../cloudSdkParity')
+const {assertInventoryMatches, loadPages} = require('../cloudSdkFragments')
 
 const LANE_ROOT = path.join(__dirname, '..')
 const COMMITTED_META = path.join(LANE_ROOT, 'meta')
@@ -336,10 +337,23 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         const models = readJson(path.join(fixture.metaDir, 'services', 'models.json'))
         assert.deepEqual(models.sections.map(section => section.mount), ['models', 'models.gateway', 'models.endpoints', 'models.integrations'])
 
-        // Inventory tracks the page set.
+        // Inventory tracks the page set — and every entry must equal its
+        // fragment, orders included: the mirror renumbers the fragments (a
+        // new page is appended), so a bootstrap inventory left untouched
+        // would fail the publication contract with CLOUD_SDK_INVENTORY_MISMATCH.
         const inventory = readJson(path.join(fixture.metaDir, 'fragment-inventory.json'))
         assert.equal(inventory.pageCount, PINNED_PAGES + 2)
         assert.ok(inventory.pages.some(page => page.mount === 'widgets'))
+        const committedInventory = readJson(path.join(COMMITTED_META, 'fragment-inventory.json'))
+        for (const entry of inventory.pages) {
+            const fragment = readJson(path.join(fixture.metaDir, entry.fragment))
+            assert.equal(entry.order, fragment.order, `${entry.mount}: inventory order matches the mirrored fragment`)
+            const committed = committedInventory.pages.find(candidate => candidate.mount === entry.mount)
+            if (committed) assert.equal(entry.order, committed.order, `${entry.mount}: surviving pages keep their committed order in the inventory too`)
+        }
+        assert.equal(inventory.pages.find(page => page.mount === 'widgets').order, PINNED_PAGES + 1, 'the appended page is inventoried at its appended order')
+        // And the real publication-contract check over the installed tree.
+        assertInventoryMatches(inventory, loadPages(fixture.metaDir).pages)
 
         // Pages the release did not touch are byte-identical to the committed
         // bootstrap output: the mirror rewrites nothing it did not have to.
@@ -357,7 +371,6 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
             gate: {include: PINNED_PAGES + 1, none: 0},
-            appendedPages: ['widgets'],
             // The reviewed summaries stay over the reworded docstrings — the
             // models page kept its committed summary, the reworded
             // list_acl_groups method its committed one — and the plan names
@@ -384,7 +397,7 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         assert.match(markdown, /### Narrative layer/)
         assert.match(markdown, new RegExp(`reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${PINNED_PAGES} page\\(s\\)`))
         assert.match(markdown, /new pages: `widgets`/)
-        assert.match(markdown, /new pages are appended after the last surviving page .*: `widgets`/)
+        assert.match(markdown, /new pages are numbered after the last surviving page .*(sidebar groups pages by plane).*`order` and the matching `fragment-inventory\.json` entry/)
         assert.match(markdown, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 1 method\(s\)/)
         assert.match(markdown, /  - pages: `models`/)
         assert.match(markdown, /  - methods: `acl#list_acl_groups`/)
@@ -702,7 +715,6 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links'],
             gate: {include: 26, none: 0},
-            appendedPages: ['widgets'],
             preservedDocstringChanged: {pages: ['environments'], methods: ['models#chat', 'models#embed']},
         },
         parity: {pages: 27, services: 43, methods: 452, anchored: 144, restOps: 280},
@@ -714,7 +726,7 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
     assert.match(applied, /needs summary curation .*: 1 page\(s\), 1 method\(s\)/)
     assert.match(applied, /a pin bump never flips a channel/)
     assert.match(applied, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 2 method\(s\)/)
-    assert.match(applied, /new pages are appended after the last surviving page .*: `widgets`/)
+    assert.match(applied, /new pages are numbered after the last surviving page .*`order` and the matching `fragment-inventory\.json` entry/)
     assert.match(applied, /  - pages: `environments`/)
     assert.match(applied, /  - methods: `models#chat`, `models#embed`/)
     assert.match(applied, /### Review checklist/)

@@ -144,7 +144,10 @@ function runStagingStep(mutate, {gitignore = ''} = {}) {
         fs.writeFileSync(path.join(root, META, 'landing.json'), '{}\n')
         if (gitignore) fs.writeFileSync(path.join(root, '.gitignore'), `${gitignore}\n`)
         git('add', '-A')
-        git('commit', '-qm', 'base')
+        // -c commit.gpgsign=false: a developer machine with mandatory
+        // signing would otherwise fail every fixture commit (CI never sets
+        // commit.gpgsign).
+        git('-c', 'commit.gpgsign=false', 'commit', '-qm', 'base')
         mutate(root)
         const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
         const step = workflow.jobs.refresh.steps.find(candidate => candidate.name === 'Stage the pin bump and check whitespace')

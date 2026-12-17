@@ -64,12 +64,15 @@ jobs:
         run: |
           # The branch shape is the discriminator, matching the dispatch
           # engine's branchShapeRegex: <prefix>/<source slug>-<7-40 hex>.
-          # A dispatch input is operator text: a plain id keeps a crafted
-          # value from forging workflow commands in this job's log.
-          printf '%s' "$SOURCE" | grep -Eq '^[A-Za-z0-9._-]+$' || {
-            echo "source must be a plain id (letters, digits, dot, underscore, dash)" >&2
-            exit 1
-          }
+          # A dispatch input is operator text: the whole value must be a
+          # plain id (a `case` glob, not `grep -E`, so a multi-line value
+          # cannot smuggle a forged workflow command into this job's log or
+          # turn the branch pattern into a two-line alternation).
+          case "$SOURCE" in
+            ''|*[!A-Za-z0-9._-]*)
+              echo "source must be a plain id (letters, digits, dot, underscore, dash)" >&2
+              exit 1;;
+          esac
           slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
           matching=$(printf '%s\n' "$open_prs" | grep -E "^cloud-sdk-upstream-refresh/${slug}-[0-9a-f]{7,40}$" || true)

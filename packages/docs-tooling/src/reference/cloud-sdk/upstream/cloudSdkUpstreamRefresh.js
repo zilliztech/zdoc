@@ -31,7 +31,7 @@ const {isDeepStrictEqual} = require('node:util')
 const {pathToFileURL} = require('node:url')
 
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
-const {readCloudSdkLandingGate} = require('../cloudSdkFragments')
+const {assertInventoryMatches, loadPages, readCloudSdkLandingGate} = require('../cloudSdkFragments')
 const {generateReference} = require('../cloudSdkGen')
 const {restUniverse, verify: verifyParity} = require('../cloudSdkParity')
 const {findSdkReleaseTag, latestStableRelease, loadCloudSdkUpstreamLock, scanSdkTags} = require('./cloudSdkUpstreamRelease')
@@ -270,7 +270,6 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         preservedMethods: 0,
         seededPages: [],
         seededMethods: [],
-        appendedPages: [],
         gate: {include: 0, none: 0},
         preservedDocstringChanged: {pages: [], methods: []},
     }
@@ -283,6 +282,11 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     if (typeof previous.landing.summary === 'string') landing.summary = previous.landing.summary
     landing = setPageGate(landing, previous.landing.nextChannel)
     writeJsonAtomic(landingPath, landing)
+    // The mirrored order of every page, landing first. The fragment
+    // inventory's entries must equal their fragments, orders included, so the
+    // inventory below is rewritten from this map instead of riding the
+    // bootstrap's numbering.
+    const mirroredOrders = new Map([[landing.mount, landing.order]])
 
     const servicesRoot = path.join(to, 'services')
     const fragments = fs.readdirSync(servicesRoot)
@@ -297,8 +301,11 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         let page = staged
         const before = previous.pages.get(page.mount)
         if (before) {
-            page.title = before.title
-            page.order = before.order
+            // The schema requires both, so a committed fragment without one
+            // is a broken baseline; guarding only keeps a bad value from
+            // replacing the staged one with an undefined key.
+            if (typeof before.title === 'string') page.title = before.title
+            if (typeof before.order === 'number') page.order = before.order
             if (typeof before.summary === 'string') {
                 page.summary = before.summary
                 if (rewordedPages.has(page.mount)) narrative.preservedDocstringChanged.pages.push(page.mount)
@@ -309,8 +316,8 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
             page.order = nextOrder
             nextOrder += 1
             narrative.seededPages.push(page.mount)
-            narrative.appendedPages.push(page.mount)
         }
+        mirroredOrders.set(page.mount, page.order)
         narrative.gate[page.nextChannel === undefined ? 'none' : 'include'] += 1
         for (const section of page.sections) {
             for (const method of section.methods) {
@@ -327,9 +334,12 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         }
         writeJsonAtomic(filePath, page)
     }
+    const inventoryPath = path.join(to, 'fragment-inventory.json')
+    const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'))
+    for (const entry of inventory.pages) entry.order = mirroredOrders.get(entry.mount)
+    writeJsonAtomic(inventoryPath, inventory)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
-    narrative.appendedPages.sort()
     for (const list of Object.values(narrative.preservedDocstringChanged)) list.sort()
     return narrative
 }
@@ -390,7 +400,7 @@ function renderRefreshReportMarkdown(report) {
         list('anchors lost', anchors.lost)
     }
     if (report.narrative) {
-        const {preservedPages, preservedMethods, seededPages, seededMethods, appendedPages, gate, preservedDocstringChanged} = report.narrative
+        const {preservedPages, preservedMethods, seededPages, seededMethods, gate, preservedDocstringChanged} = report.narrative
         lines.push('')
         lines.push('### Narrative layer')
         lines.push('')
@@ -402,8 +412,8 @@ function renderRefreshReportMarkdown(report) {
         }
         list('new pages', seededPages)
         list('new methods', seededMethods)
-        if (appendedPages.length > 0) {
-            lines.push(`- new pages are appended after the last surviving page in the sidebar (surviving pages keep their committed order); move them with \`order\` in this PR if they belong elsewhere: ${appendedPages.map(mount => `\`${mount}\``).join(', ')}`)
+        if (seededPages.length > 0) {
+            lines.push(`- new pages are numbered after the last surviving page (the sidebar groups pages by plane and sorts within each group, so a new page lands last in its plane's category); move one with \`order\` and the matching \`fragment-inventory.json\` entry in this PR if it belongs elsewhere`)
         }
         lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
         list('pages', preservedDocstringChanged.pages)
@@ -555,6 +565,13 @@ async function runRefresh({
                 to: stagedMeta,
                 docstringChanged: {pages: new Set(diff.services.docstringChanged), methods: new Set(diff.methods.docstringChanged)},
             })
+            // The mirrored fragments and the mirrored inventory must agree
+            // here, on the staged tree, so an inconsistency fails the refresh
+            // itself instead of the workflow's publication-contract step.
+            assertInventoryMatches(
+                JSON.parse(fs.readFileSync(path.join(stagedMeta, 'fragment-inventory.json'), 'utf8')),
+                loadPages(stagedMeta).pages,
+            )
             parity = verifyParity({metaDir: stagedMeta, skeletonPath: path.join(stagedMeta, 'upstream', SKELETON_NAME), restMetaDir})
             const generated = generateReference({
                 outputRoot: path.join(stage, 'generated'),

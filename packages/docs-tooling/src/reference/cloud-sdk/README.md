@@ -68,9 +68,12 @@ gates), with the pinned SDK source as the capability truth.
   REST anchors gained/lost), then regenerate the meta tree in a staging
   directory — bootstrap fragments + inventory, mirror the narrative layer
   (page titles, sidebar order, page/method summaries, per-page `nextChannel`;
-  the landing's title and summary too) onto surviving nodes and append new
-  pages after the last surviving page, run parity and a page/sidebar/
-  derivation-manifest generation smoke gate — and only then install
+  the landing's title and summary too) onto surviving nodes and number new
+  pages after the last surviving page (the fragment inventory's order column
+  is rewritten with them, and the staged tree is checked against the
+  publication contract before anything is installed), run parity and a
+  page/sidebar/derivation-manifest generation smoke gate — and only then
+  install
   fragments, inventory, skeleton and (last) the lock together. The diff (and
   the mirror after it) must start from the pinned skeleton: a committed
   skeleton naming another commit fails closed as
@@ -78,8 +81,8 @@ gates), with the pinned SDK source as the capability truth.
   committed skeleton whose content is stale is the watchdog gate's
   `CLOUD_SDK_SKELETON_STALE`). A pin bump never flips a release channel and
   never rewrites reviewed prose. `refresh-plan.md` lists the
-  nodes seeded from a docstring, the appended pages and the preserved summaries whose upstream
-  docstring changed, so a reviewer knows exactly what to curate, place or re-read. A
+  nodes seeded from a docstring and the preserved summaries whose upstream
+  docstring changed, so a reviewer knows exactly what to curate or re-read. A
   current pin is a no-op; a newer release becomes one draft PR
   (`refresh-plan.md` is the
   PR body) delivered with GITHUB_TOKEN as `github-actions[bot]`, with the

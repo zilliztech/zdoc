@@ -80,8 +80,13 @@ upstream and about the curated layer:
 2. **Curate the seeded summaries.** New pages and new methods carry the first
    line of the upstream docstring; that is the only prose a refresh writes.
 3. **Place new pages.** Surviving pages keep their committed title, sidebar
-   `order` and summary; a new page is appended after the last surviving page.
-   Move it with `order` in the same PR if it belongs elsewhere.
+   `order` and summary; a new page is numbered after the last surviving page.
+   The sidebar groups pages by plane and sorts within each group, so a new
+   page lands last in its plane's category. Move it with `order` **and the
+   matching `fragment-inventory.json` entry** in the same PR if it belongs
+   elsewhere — the publication contract fails with
+   `CLOUD_SDK_INVENTORY_MISMATCH` when an inventory entry differs from its
+   fragment, order included.
 4. **Re-read the flagged summaries.** A surviving page or method whose
    upstream docstring changed keeps its reviewed wording and is listed under
    "preserved summaries whose upstream docstring changed" — decide whether the
@@ -142,9 +147,9 @@ gh workflow run cloud-sdk-upstream-refresh.yml \
 
 `release` empty means the newest stable release; `base_ref` must be `master`
 and `source` must equal the lock's source id — the workflow validates both
-before any checkout. A pre-release, an unknown version and a version older
-than the pin are each refused. The gate job refuses when an open refresh PR
-already exists.
+before the upstream commit is checked out. A pre-release, an unknown version
+and a version older than the pin are each refused. The gate job refuses when
+an open refresh PR already exists.
 
 To see the plan locally without opening a PR (read-only; exits 1 when a newer
 release is available and 2 on a failure):
@@ -196,9 +201,15 @@ skeleton, and appends `refresh-plan.md` to the step summary when one exists.
   the release's source layout. A re-pointed tag is never absorbed silently;
   re-dispatch once the tag is stable, and treat an extractor failure on a new
   layout as a tooling fix, not a refresh.
-- **After the regenerate** (parity, the generation smoke gate, or the
-  publication contract): the installed tree is on the runner only; nothing
-  was committed. The staged tree was inconsistent with the new skeleton.
+- **Before the install, on the staged tree**
+  (`CLOUD_SDK_INVENTORY_MISMATCH`): the mirrored fragments and the mirrored
+  inventory disagree — a tooling bug in the mirror, not a content fix. The
+  committed `master` tree is untouched.
+- **At parity or the generation smoke gate** (and at the workflow's
+  publication-contract step, which runs on the installed tree before the
+  commit): the staged or installed tree is inconsistent with the new skeleton
+  or the fragment contracts. Nothing was committed; fix the tooling, not the
+  skeleton.
 - **At the staging step**: the refresh wrote outside the lane's meta tree, a
   fragment is ignored by `.gitignore` and would be missing from the commit, or
   the diff has a whitespace error. Each refusal names the files; fix the
