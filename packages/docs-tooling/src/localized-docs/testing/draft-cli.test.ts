@@ -167,11 +167,11 @@ client.delete(collection_name="quick_setup")
       writeFileSync(enNewFile, newEnRaw)
       writeFileSync(
         enNewManifest,
-        `${JSON.stringify(makeSharedReceipt('delete-entities', 'content/en/guides/delete-entities.md', newEnRaw, newCommit), null, 2)}\n`,
+        `${JSON.stringify(makeSharedReceipt('delete-entities', 'content/en/guides/delete-entities.md', newEnRaw, baseCommit), null, 2)}\n`,
       )
 
       const outDir = path.join(dir, 'draft-out')
-      const res = runDraftCli([
+      const draftArgs = [
         'draft',
         '--root',
         root,
@@ -183,15 +183,20 @@ client.delete(collection_name="quick_setup")
         enNewFile,
         '--en-new-manifest',
         enNewManifest,
-        '--out',
-        outDir,
         '--provider',
         'fake',
         '--reviewed-pr',
         '99',
         '--updated-at',
         '2026-11-27T02:00:00Z',
-      ])
+      ]
+      const unpinnedOut = path.join(dir, 'unpinned')
+      const unpinned = runDraftCli([...draftArgs, '--out', unpinnedOut])
+      expect(unpinned.status).toBe(1)
+      expect(unpinned.stderr).toContain('--dev-commit')
+      expect(existsSync(path.join(unpinnedOut, '.baseline.json'))).toBe(false)
+
+      const res = runDraftCli([...draftArgs, '--dev-commit', newCommit, '--out', outDir])
 
       expect(res.status, res.stderr + res.stdout).toBe(0)
       expect(existsSync(path.join(outDir, 'source.md'))).toBe(true)
@@ -204,6 +209,7 @@ client.delete(collection_name="quick_setup")
       const report = JSON.parse(readFileSync(path.join(outDir, 'draft-report.json'), 'utf8'))
       const prBody = readFileSync(path.join(outDir, 'pr-body.md'), 'utf8')
 
+      expect(JSON.parse(candidateBaseline).en_baseline.dev_commit).toBe(newCommit)
       expect(report.status).toBe('drafted')
       expect(report.code_blocks.tier1_verbatim).toBe(1)
       expect(candidateSource).toContain('您可以按过滤条件删除 Entity。')

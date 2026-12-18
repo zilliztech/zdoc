@@ -403,8 +403,10 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  const expectedManifestRel =
-    request.manifestPath || (isCloud ? cloudReceiptPath(pageKey) : sharedReceiptPath('guides', pageKey))
+  const expectedManifestRel = isCloud ? cloudReceiptPath(pageKey) : sharedReceiptPath('guides', pageKey)
+  if (request.manifestPath !== expectedManifestRel) {
+    return { errors: [localizedError('EN_PROVENANCE_INVALID', 'Historical receipt path mismatch', location, 1)] }
+  }
   const gitShow = async (relPath: string): Promise<string> => {
     const { stdout } = await execFileAsync(
       'git',
@@ -460,12 +462,12 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  if (!output) {
+  if (!output || output.path !== request.enPath) {
     return {
       errors: [
         localizedError(
           'EN_PROVENANCE_INVALID',
-          `Historical ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} at ${request.devCommit} missing output for manual "${request.manual}"`,
+          `Historical ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} at ${request.devCommit} missing matching output for manual "${request.manual}"`,
           location,
           1,
         ),
@@ -745,12 +747,18 @@ export async function runSchedule(
       request: HistoricalEnReadRequest,
       currentEn: VerifiedEnSnapshot | null,
     ): Promise<VerifiedEnSnapshot | null> => {
+      const matchingSnapshot = (snapshot: VerifiedEnSnapshot) => {
+        const p = snapshot.provenance
+        return p.devCommit === request.devCommit && p.manual === request.manual &&
+          p.sharedPage === request.sharedPage && p.cloudPage === request.cloudPage &&
+          p.manifestPath === request.manifestPath && p.enPath === request.enPath ? snapshot : null
+      }
       if (currentEn && currentEn.provenance.devCommit === request.devCommit) {
-        return currentEn
+        return matchingSnapshot(currentEn)
       }
       if (deps.enSnapshotReader) {
         const res = await deps.enSnapshotReader(request)
-        return 'snapshot' in res ? res.snapshot : null
+        return 'snapshot' in res ? matchingSnapshot(res.snapshot) : null
       }
       const gitRes = await readGitSnapshotAtCommit(devGitDir, request)
       if ('snapshot' in gitRes) {
@@ -766,7 +774,7 @@ export async function runSchedule(
           requireReceipt: true,
         })
         if ('snapshot' in fsRes) {
-          return fsRes.snapshot
+          return matchingSnapshot(fsRes.snapshot)
         }
       }
       return null

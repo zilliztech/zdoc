@@ -504,6 +504,34 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
     }
   })
 
+  it('skips sidebar-only changes without drafting and keeps NEXT-only prose changes eligible', async () => {
+    const pageId = 'delete-entities'
+    const mdx = '---\nsidebar_position: 1\n---\n\n# Title\n\n<NextChannel action="include">\n\nFuture text.\n\n</NextChannel>\n'
+    const baseEn = makeEnSnapshot(mdx)
+    const sourceMdText = '# 标题\n\n<NextChannel action="include">\n\n下个版本。\n\n</NextChannel>\n'
+    const baseline = makeBaseline(pageId, baseEn, sourceMdText)
+    const requests: DraftLlmRequest[] = []
+    const run = (newMdx: string) => executeDraftEngine({
+      pageId, pageConfig: incrementalConfig, baseEn,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+      newEn: makeEnSnapshot(newMdx, pageId, '2'.repeat(40)),
+      llmProvider: {
+        name: 'fake',
+        async draft(request) {
+          requests.push(request)
+          return { providerName: 'fake', proposals: Object.fromEntries(request.units.map(u => [u.blockId, '新版本。'])) }
+        },
+      },
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    const moved = mdx.replace('position: 1', 'position: 2')
+    expect(await run(moved)).toMatchObject({ status: 'skipped', reason: 'unchanged' })
+    expect(requests).toHaveLength(0)
+    expect(await run(moved.replace('Future text.', 'Updated text.'))).toMatchObject({ status: 'drafted' })
+    expect(requests).toHaveLength(1)
+    expect(requests[0].units.map(u => u.maskedEnText)).toEqual(['Updated text.'])
+  })
+
   it('blocks when baseEn digest mismatches .baseline.json or EN provenance is unverified', async () => {
     const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
     const provider = new FakeDraftLlmProvider()
@@ -1297,7 +1325,7 @@ Step 1 updated in NEXT.
           schema_version: 1,
           page_id: 'cloud-byoc-page',
           master_sha: '9'.repeat(40),
-          dev_commit: devCommit,
+          dev_commit: '2'.repeat(40),
           channel: null,
           source_sha256: sha256Hex('source'),
           shared_config_sha256: sha256Hex('shared-config'),

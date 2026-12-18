@@ -605,6 +605,17 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       });
       return true;
     }
+    if (argv[1] === 'repair-baselines') {
+      const {parseRepairArgs, repairBaselines} = await import('./localized-docs/commands/repair-baselines.ts');
+      let options: ReturnType<typeof parseRepairArgs>;
+      try {
+        options = parseRepairArgs(argv.slice(2));
+      } catch (error) { process.stderr.write(String(error) + '\n'); process.exitCode = 2; return true; }
+      const report = await repairBaselines(options);
+      process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+      process.exitCode = report.unresolved.length ? 1 : 0;
+      return true;
+    }
     if (argv[1] === 'backfill-code-rules') {
       let options: import('./localized-docs/commands/backfill-code-rules.ts').BackfillCodeRulesOptions;
       try {
@@ -616,7 +627,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       process.stdout.write(options.json ? `${JSON.stringify(report, null, 2)}\n` : renderBackfillReport(report));
       return true;
     }
-    process.stderr.write('Error: localized-docs action must be check, build, draft, pr-check, bootstrap, schedule, or backfill-code-rules\n');
+    process.stderr.write('Error: localized-docs action must be check, build, draft, pr-check, bootstrap, schedule, repair-baselines, or backfill-code-rules\n');
     process.exitCode = 2;
     return true;
   }
