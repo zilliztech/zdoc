@@ -30,7 +30,6 @@ const {
   loadCategories,
   loadPages,
   loadTranslations,
-  methodSummary,
   mountPath,
   pageSummary,
   resolveNextChannel,
@@ -289,7 +288,7 @@ function renderHubBody(page, pages, locale) {
 // manual overview must stay coherent across releases, and its facts are the
 // stable install/construction/plane taxonomy. P3 narrative passes may move it
 // into fragment fields if it needs per-release facts.
-function renderLandingBody(categories, pages, locale) {
+function renderLandingBody(pages, locale) {
   const labels = SECTION_LABELS[locale]
   const parts = []
   parts.push([sectionHeading(2, labels.install, 'installation'), ['```bash', 'pip install zilliz-sdk', '```'].join('\n')].join('\n\n'))
@@ -316,7 +315,7 @@ function renderPage(page, locale, translations, categories, pages) {
   const summary = mdxSafeText(pageSummary(page, locale, translations))
   const h1 = titleFor(page, locale)
   const body = page.kind === 'landing'
-    ? renderLandingBody(categories, pages, locale)
+    ? renderLandingBody(pages, locale)
     : page.kind === 'service'
       ? renderHubBody(page, pages, locale)
       : renderMethodPage(page, locale, translations)
@@ -350,7 +349,6 @@ function renderSidebar(categories, pages, locale) {
     key: `doc:${categories.landing.documentId}`,
     ...(landingChannel ? {customProps: {channel: landingChannel}} : {}),
   }]
-  const planes = ['global', 'region', 'data']
   const clientPage = page => {
     const channel = resolveNextChannel(page)
     const stem = page.file.replace(/\.md$/u, '')
@@ -397,7 +395,6 @@ function renderSidebar(categories, pages, locale) {
     }
   }
   for (const category of categories.categories) {
-    const plane = planes[category.dir === 'global-plane' ? 0 : category.dir === 'region-plane' ? 1 : 2]
     const rootHubs = pages
       .filter(page => page.kind === 'service' && PLANE_CATEGORIES[page.plane] === category.dir && !page.mount.includes('.'))
       .sort((left, right) => left.order - right.order)

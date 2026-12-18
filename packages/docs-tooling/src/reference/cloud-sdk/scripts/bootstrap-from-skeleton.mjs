@@ -6,7 +6,7 @@
 // the rest anchors against the REST fragment universe, and writes:
 //
 //   meta/landing.json
-//   meta/services/<mount-path>.md.json                  — one hub page per
+//   meta/services/<mount-path>.json                     — one hub page per
 //     client, root or nested (the pymilvus class-page analog; <mount-path>
 //     is the dotted mount with dots turned into slashes)
 //   meta/services/<mount-path>/<method>.json            — one method page per
