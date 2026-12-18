@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "slow-log-reference",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
     "file_sha256": "fd37bbad07687666850abb0079ce657b980b956fab2d5a11afc259a61cd00501",

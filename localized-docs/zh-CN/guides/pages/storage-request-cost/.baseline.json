@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "storage-request-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/storage-request-cost.json",
     "file_sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb",

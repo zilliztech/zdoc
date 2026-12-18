@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "zilliz-plugin",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-plugin.json",
     "file_sha256": "1cd42b1e575d8ccc2549e80821d7a2c2d95322128845a77a51089d9b14f1d26e",

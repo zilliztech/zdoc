@@ -586,7 +586,7 @@ describe('localized-docs bootstrap CLI & command safety', () => {
       writeFileSync(enFile, SAMPLE_EN_MDX)
       writeFileSync(
         enManifest,
-        `${JSON.stringify(makeSharedReceipt('delete-entities', enPathRel, SAMPLE_EN_MDX, commit), null, 2)}\n`,
+        `${JSON.stringify(makeSharedReceipt('delete-entities', enPathRel, SAMPLE_EN_MDX, '1'.repeat(40)), null, 2)}\n`,
       )
       writeFileSync(zhLegacyFile, REALISTIC_DEV_ZH_MDX)
       writeFileSync(varsFile, VALID_GROUP_VARIABLES_JSON)
@@ -597,6 +597,7 @@ describe('localized-docs bootstrap CLI & command safety', () => {
         '--page', 'delete-entities',
         '--en-file', enFile,
         '--en-manifest', enManifest,
+        '--en-dev-commit', commit,
         '--zh-legacy-file', zhLegacyFile,
         '--variables-file', varsFile,
         '--fragments-dir', fragsDir,
@@ -962,7 +963,7 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
           schema_version: 1,
           page_id: 'integrate-with-https-endpoint',
           master_sha: 'b'.repeat(40),
-          dev_commit: devCommit,
+          dev_commit: '2'.repeat(40),
           channel: null,
           source_sha256: 'c'.repeat(64),
           shared_config_sha256: 'd'.repeat(64),
@@ -1020,6 +1021,7 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
         '--page', 'integrate-with-https-endpoint',
         '--cloud-page', 'integrate-with-https-endpoint',
         '--dev-root', devRoot,
+        '--en-dev-commit', devCommit,
         '--zh-legacy-file', zhLegacyFile,
         '--variables-file', varsFile,
         '--publish', 'guides:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
@@ -1094,6 +1096,7 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
           '--manual', 'guides-byoc',
           '--sync-policy', 'bilingual_sync',
           '--dev-root', devRoot,
+          '--en-dev-commit', devCommit,
           '--zh-legacy-file', zhLegacyFile,
           '--publish', 'guides-byoc:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
           '--out', byocOutDir,

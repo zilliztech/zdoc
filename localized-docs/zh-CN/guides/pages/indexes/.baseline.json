@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "indexes",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/indexes.json",
     "file_sha256": "ad8f0fa8221370f893790785be28757bf051fd5b98eb68be86c912f517cb23e7",

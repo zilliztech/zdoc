@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "configure-access-logs",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/access-logs/configure-access-logs.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
     "file_sha256": "80a2b757c17da8e7b917db548256e4f50953d7846cec5163218ce1772935c5fe",

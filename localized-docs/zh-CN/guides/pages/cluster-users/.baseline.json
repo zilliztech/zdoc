@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cluster-users",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
     "file_sha256": "c1061e69f204d9c111afe2149489e4c5357aa9ecbdfa0710eb50838f4a48a880",

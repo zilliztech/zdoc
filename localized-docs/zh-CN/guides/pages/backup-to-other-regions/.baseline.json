@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "backup-to-other-regions",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/backup-to-other-regions.json",
     "file_sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",

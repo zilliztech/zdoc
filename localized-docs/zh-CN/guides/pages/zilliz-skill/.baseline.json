@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "zilliz-skill",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-skill.json",
     "file_sha256": "93b388b845b631207aab15b90d24e6adab5dc628bd70009351b6f4b7627c2d76",

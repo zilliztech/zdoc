@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "terraform-provider",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/terraform-provider.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/terraform-provider.json",
     "file_sha256": "f85636c7932adb771333858f3592d388969198d6bbbb73b5926490fb18bcc6af",

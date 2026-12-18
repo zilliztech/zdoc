@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "serverless-cluster-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/serverless-cluster-cost.json",
     "file_sha256": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643",

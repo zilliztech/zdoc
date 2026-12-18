@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "install-sdks",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/client-libraries/install-sdks.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/install-sdks.json",
     "file_sha256": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470",

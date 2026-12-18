@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-collections-console",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-collections-console.json",
     "file_sha256": "1dd90520e1a569d8233649f96275ad746c07ee652f00bfd55676357af8329846",

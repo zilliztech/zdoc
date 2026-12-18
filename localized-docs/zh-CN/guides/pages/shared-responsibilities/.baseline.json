@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides-byoc",
     "cloud_page": "shared-responsibilities",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/byoc/tutorials/deployment/shared-responsibilities.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/shared-responsibilities.json",
     "file_sha256": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03",
