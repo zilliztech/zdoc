@@ -68,20 +68,23 @@ A **CompletableFuture** that completes with an **UploadFilesResult** once all fi
 
     The path of the uploaded files within the volume.
 
-**EXCEPTIONS:**
-
-- **Exception**
-
-    Raised when request validation, transport, or server execution fails. Inspect the exception message for the exact failure reason.
-
 ## Example
 
 ```java
-CompletableFuture<UploadFilesResult> future = manager.uploadFilesAsync(UploadFilesRequest.builder()
+CompletableFuture<UploadFilesResult> future = volumeFileManager.uploadFilesAsync(UploadFilesRequest.builder()
     .sourceFilePath("./data")
     .targetVolumePath("imports/")
     .uploadConcurrency(5)
     .maxRetries(5)
     .progressListener(progress -> System.out.println(progress.getPercent()))
     .build());
+try {
+    UploadFilesResult result = future.join();
+    System.out.println(result.getPath());
+} catch (java.util.concurrent.CompletionException error) {
+    System.err.println(error.getCause());
+    throw error;
+} finally {
+    volumeFileManager.shutdownGracefully();
+}
 ```

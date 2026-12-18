@@ -1,57 +1,37 @@
 # VolumeManager
 
-A `VolumeManager` instance maintains a connection to Zilliz Cloud's Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance.
-
-```java
-io.milvus.bulkwriter.VolumeManager
-```
+Use `VolumeManager` to create, describe, list, and delete Zilliz Cloud volumes.
 
 ## Constructor
 
-This constructor initializes a new `VolumeManager` instance designed to maintain a connection to Zilliz Cloud's Volume service.
-
 ```java
-VolumeManager(
-    VolumeManagerParam.newBuilder()
-        .withCloudEndpoint(String cloudEndpoint)
-        .withApiKey(String apiKey)
-        .build();
-)
+public VolumeManager(VolumeManagerParam parameters)
 ```
 
-**PARAMETERS:**
-
-- **cloudEndpoint** (*str*) -
-
-    **[REQUIRED]**
-
-    The Zilliz Cloud endpoint, which is `https://api.cloud.zilliz.com`.
-
-- **apiKey** (*str*) -
-
-    **[REQUIRED]**
-
-    Your Zilliz Cloud API key with sufficient permissions to manage volumes on Zilliz Cloud's Volume service. To obtain a Zilliz Cloud API key, follow the steps on [API Keys](https://docs.zilliz.com/docs/manage-api-keys).
-
-**RETURN TYPE:**
-
-*VolumeManager*
-
-**RETURNS:**
-
-A `VolumeManager` instance that holds the connection settings for Zilliz Cloud's Volume service, with the following fields:
+Build `parameters` with `VolumeManagerParam.newBuilder()`.
 
 **PARAMETERS:**
 
 - **cloudEndpoint** (*String*) -
 
-    The Zilliz Cloud endpoint used to access the Volume service.
+    **[REQUIRED]**
+
+    The Zilliz Cloud endpoint, which is `https://api.cloud.zilliz.com`.
 
 - **apiKey** (*String*) -
 
-    The Zilliz Cloud API key used to authenticate Volume lifecycle operations.
+    **[REQUIRED]**
 
-## Examples
+    Your Zilliz Cloud API key with sufficient permissions to manage volumes on Zilliz Cloud's Volume service. To obtain a Zilliz Cloud API key, follow the steps on [API Keys](https://docs.zilliz.com/docs/manage-api-keys).
+
+## Methods
+
+- [createVolume()](VolumeManager/createVolume.md)
+- [describeVolume()](VolumeManager/describeVolume.md)
+- [listVolumes()](VolumeManager/listVolumes.md)
+- [deleteVolume()](VolumeManager/deleteVolume.md)
+
+## Example
 
 ```java
 import io.milvus.bulkwriter.VolumeManager;

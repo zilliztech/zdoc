@@ -4,6 +4,7 @@ This operation synchronously uploads a file or directory to a Zilliz Cloud volum
 
 ```java
 public UploadFilesResult uploadFiles(UploadFilesRequest request)
+    throws ExecutionException, InterruptedException
 ```
 
 ## Request Syntax
@@ -70,14 +71,12 @@ An **UploadFilesResult** object that identifies the target volume and the upload
 
 **EXCEPTIONS:**
 
-- **Exception**
-
-    Raised when request validation, transport, or server execution fails. Inspect the exception message for the exact failure reason.
+Handle `ExecutionException` if the upload fails and `InterruptedException` if the waiting thread is interrupted, or declare both exceptions in the calling method.
 
 ## Example
 
 ```java
-UploadFilesResult result = manager.uploadFiles(UploadFilesRequest.builder()
+UploadFilesResult result = volumeFileManager.uploadFiles(UploadFilesRequest.builder()
     .sourceFilePath("./data")
     .targetVolumePath("imports/")
     .uploadConcurrency(5)

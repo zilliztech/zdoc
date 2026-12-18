@@ -1,6 +1,6 @@
 # createVolume()
 
-Creates a volume backed by the specified storage integration and path.
+Creates a managed volume or an external volume backed by a storage integration.
 
 ```java
 public void createVolume(CreateVolumeRequest request)
@@ -45,23 +45,17 @@ CreateVolumeRequest.builder()
 
     The storage path for an external volume. If set, the path must end with `/`; otherwise the storage integration root is used.
 
-**EXCEPTIONS:**
-
-- **MilvusClientExceptions**
-
-    Raised when any error occurs during this operation. Inspect the exception message for the exact failure reason.
-
 ## Example
 
-Creates a volume backed by the specified storage integration and path.
+Create an external volume under the `data/` directory of the storage integration.
 
 ```java
 volumeManager.createVolume(CreateVolumeRequest.builder()
     .projectId(PROJECT_ID)
     .regionId(REGION_ID)
     .volumeName("bulk-data")
-    .type("S3")
+    .type("EXTERNAL")
     .storageIntegrationId(STORAGE_INTEGRATION_ID)
-    .path("s3://bucket/prefix")
+    .path("data/")
     .build());
 ```

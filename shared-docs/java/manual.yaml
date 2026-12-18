@@ -2676,6 +2676,12 @@ metadata:
       - cloud
       - flushAll()
       - javaV230
+  Management/CompactionState.md:
+    sidebar_position: 47
+  Management/CompactionTaskState.md:
+    sidebar_position: 48
+  Management/CompactionType.md:
+    sidebar_position: 49
   Management/getCompactionPlans.md:
     beta: false
     deprecate_since: false
@@ -3811,7 +3817,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: This operation closes the client and releases the underlying gRPC channel, cancelling pending async retries and waiting up to one minute for in-flight calls to finish.
+    description: Closes the client, cancels pending retries, and releases the gRPC channel.
     notebook: false
     type: docx
     token: TX2vdOOxtomTrQxK4EbcjxPCn1g
@@ -3830,7 +3836,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.2
-    description: This operation creates a session bound to a specific cluster ID for global-cluster deployments. Use it when you need DML or DQL operations to route to a chosen cluster instead of the current primary cluster.
+    description: Creates a read-only session for a specific cluster in a global cluster.
     notebook: false
     type: docx
     token: Ay5BdddEboorRGxq3XacHXYHnwf
@@ -3845,30 +3851,11 @@ metadata:
       - cloud
       - session()
       - javaV230
-  Collections/WaitForDropCollection.md:
-    beta: false
-    deprecate_since: v2.6.x
-    added_since: v2.4.x
-    description: This operation halts the process until the collection is dropped. You can use this method to encapsulate the request for a collection drop, ensuring the drop is fully complete before proceeding with further actions.
-    notebook: false
-    type: docx
-    token: K9E6dtYlJojtOCxTG0EcGBVnnKe
-    sidebar_position: 20
-    keywords:
-      - knn algorithm
-      - HNSW
-      - What is unstructured data
-      - Vector embeddings
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - WaitForDropCollection()
-      - javaV230
   DataImport/BulkImport.md:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: A BulkImport instance provides methods for you to manipulate data import jobs.
+    description: Use the static methods of BulkImportUtils to manage bulk import jobs.
     notebook: false
     type: docx
     token: NIm8dRx2Aozt4Qxv1Q6cAm3Fn97
@@ -3881,50 +3868,12 @@ metadata:
       - zilliz
       - zilliz cloud
       - cloud
-      - BulkImport
-      - javaV230
-  Management/waitForCollectionRelease.md:
-    beta: false
-    deprecate_since: v2.6.x
-    added_since: v2.4.x
-    description: This operation halts the process until the collection is released. You can use this method to encapsulate the request for collection release, ensuring the release is fully complete before proceeding with further actions.
-    notebook: false
-    type: docx
-    token: HRicdDwU4oUDWEx6DrlcARGrn1c
-    sidebar_position: 17
-    keywords:
-      - information retrieval
-      - dimension reduction
-      - hnsw algorithm
-      - vector similarity search
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - waitForCollectionRelease()
-      - javaV230
-  Management/waitForLoadCollection.md:
-    beta: false
-    deprecate_since: v2.6.x
-    added_since: v2.4.x
-    description: This operation halts the process until the collection is loaded. You can use this method to check the load status of a collection at an interval of 0.5 seconds until the load process is complete.
-    notebook: false
-    type: docx
-    token: LMsOdAVFQopadPx1N2UcOn0unCf
-    sidebar_position: 18
-    keywords:
-      - Vector retrieval
-      - Audio similarity search
-      - Elastic vector database
-      - Pinecone vs Milvus
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - waitForLoadCollection()
+      - BulkImportUtils
       - javaV230
   Volume/VolumeFileManager.md:
     beta: false
     deprecate_since: false
-    description: A `VolumeFileManager` instance maintains a connection to a specific volume on Zilliz Cloud's Volume service. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance.
+    description: Use `VolumeFileManager` to upload files to a Zilliz Cloud volume.
     notebook: false
     type: docx
     token: DK7ZdxRCyoepyxx0odzcH66xnu3
@@ -3999,7 +3948,7 @@ metadata:
   Volume/VolumeManager.md:
     beta: false
     deprecate_since: false
-    description: A `VolumeManager` instance maintains a connection to Zilliz Cloud's Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance.
+    description: Use `VolumeManager` to create, describe, list, and delete Zilliz Cloud volumes.
     notebook: false
     type: docx
     token: QHyGdm4FyoFwCzxDgUUc9yQrnPf
@@ -4017,7 +3966,7 @@ metadata:
   Volume/VolumeManager/createVolume.md:
     beta: false
     deprecate_since: false
-    description: Creates a volume backed by the specified storage integration and path.
+    description: Creates a managed volume or an external volume backed by a storage integration.
     notebook: false
     type: docx
     token: ZQwMd6bo5otETvxWWHDcUpTMn8g
@@ -4068,13 +4017,13 @@ metadata:
       - cloud
       - listVolumes()
       - javaV230
+  Volume/VolumeManager/describeVolume.md:
+    sidebar_position: 4
+    description: Returns the configuration and status of a Zilliz Cloud volume.
 exclude:
   - CDC/
   - ResourceGroup/
   - RLS/
-  - Management/CompactionState.md
-  - Management/CompactionTaskState.md
-  - Management/CompactionType.md
   - Management/cancelRequests.md
   - Management/listCompactionTasks.md
   - Management/listRunningRequests.md
@@ -4086,14 +4035,8 @@ cloud_pages:
     file: Client-close.md
   Client/session.md:
     file: Client-session.md
-  Collections/WaitForDropCollection.md:
-    file: Collections-WaitForDropCollection.md
   DataImport/BulkImport.md:
     file: DataImport-BulkImport.md
-  Management/waitForCollectionRelease.md:
-    file: Management-waitForCollectionRelease.md
-  Management/waitForLoadCollection.md:
-    file: Management-waitForLoadCollection.md
   Volume/VolumeFileManager.md:
     file: Volume-VolumeFileManager.md
   Volume/VolumeFileManager/shutdownGracefully.md:
@@ -4106,6 +4049,8 @@ cloud_pages:
     file: Volume-VolumeManager.md
   Volume/VolumeManager/createVolume.md:
     file: VolumeManager-createVolume.md
+  Volume/VolumeManager/describeVolume.md:
+    file: VolumeManager-describeVolume.md
   Volume/VolumeManager/deleteVolume.md:
     file: VolumeManager-deleteVolume.md
   Volume/VolumeManager/listVolumes.md:

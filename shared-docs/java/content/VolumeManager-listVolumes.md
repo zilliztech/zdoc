@@ -37,13 +37,7 @@ ListVolumesRequest.builder()
 
 **RETURNS:**
 
-*ListVolumesResponse*
-
-**EXCEPTIONS:**
-
-- **MilvusClientExceptions**
-
-    Raised when any error occurs during this operation. Inspect the exception message for the exact failure reason.
+A `ListVolumesResponse` contains the result count (`getCount()`), current page (`getCurrentPage()`), page size (`getPageSize()`), and a list of [VolumeInfo](describeVolume.md) objects (`getVolumes()`).
 
 ## Example
 
@@ -53,7 +47,7 @@ Lists volumes with optional project, type, and pagination filters.
 ListVolumesResponse response = volumeManager.listVolumes(
     ListVolumesRequest.builder()
         .projectId(PROJECT_ID)
-        .type("S3")
+        .type("EXTERNAL")
         .currentPage(1)
         .pageSize(20)
         .build());

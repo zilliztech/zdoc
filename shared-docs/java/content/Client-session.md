@@ -1,48 +1,18 @@
 # session()
 
-This operation creates a session bound to a specific cluster ID for global-cluster deployments. Use it when you need DML or DQL operations to route to a chosen cluster instead of the current primary cluster.
+Creates a read-only session for a specific cluster in a global cluster.
 
 ```java
 public MilvusClientV2Session session(String clusterId)
 ```
 
-## Request Syntax
-
-```java
-MilvusClientV2Session session = client.session(String clusterId);
-```
-
 **PARAMETERS:**
 
-- `clusterId` (*String*) -
-
-    **[REQUIRED]**
-
-The ID of the cluster to bind the session to. The value cannot be null or empty. Operations invoked through the returned session route to this cluster.
-
-**RETURN TYPE:**
-
-*MilvusClientV2Session*
+- `clusterId` (*String*, required) — The ID of the cluster that should serve the reads. A null or empty ID raises `MilvusClientException`.
 
 **RETURNS:**
 
-The returned session exposes cluster-scoped variants of vector operations such as `search()`, `hybridSearch()`, `query()`, `get()`, `queryIterator()`, `searchIterator()`, and their supported async forms. Call `close()` when the session should no longer be used.
-
-A **MilvusClientV2Session** object contains the following fields:
-
-**PARAMETERS:**
-
-- **clusterId** (*String*) -
-
-    The ID of the cluster the session is bound to. Read it with `getClusterId()`. Operations invoked through the session route to this cluster.
-
-**EXCEPTIONS:**
-
-- **MilvusClientException**<br/>
-  This exception will be raised if `clusterId` is null or empty.
-
-- **MilvusClientException**<br/>
-  This exception will be raised when any session operation fails.
+A `MilvusClientV2Session` that routes queries, searches, and reads by ID to the selected cluster. Use `getClusterId()` to check the binding. Close the session when you finish reading.
 
 ## Example
 

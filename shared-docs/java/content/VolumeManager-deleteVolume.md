@@ -9,15 +9,14 @@ public void deleteVolume(DeleteVolumeRequest request)
 ## Request Syntax
 
 ```java
-deleteVolume(DeleteVolumeRequest.builder()
-    .volumeName(String volumeName)
-    .build();
-)
+volumeManager.deleteVolume(DeleteVolumeRequest.builder()
+    .volumeName(volumeName)
+    .build());
 ```
 
 **PARAMETERS**
 
-- **volumeName** (*str*) -
+- **volumeName** (*String*) -
 
     **[REQUIRED]**
 

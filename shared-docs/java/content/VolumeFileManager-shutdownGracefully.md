@@ -6,14 +6,10 @@ This operation closes the current Volume storage session and releases its resour
 public void shutdownGracefully()
 ```
 
-**EXCEPTIONS:**
-
-- **Exception**
-
-    Raised when request validation, transport, or server execution fails. Inspect the exception message for the exact failure reason.
+Wait for any asynchronous uploads to complete before releasing the session.
 
 ## Example
 
 ```java
-manager.shutdownGracefully();
+volumeFileManager.shutdownGracefully();
 ```

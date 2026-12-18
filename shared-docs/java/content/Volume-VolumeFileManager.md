@@ -1,72 +1,44 @@
 # VolumeFileManager
 
-A `VolumeFileManager` instance maintains a connection to a specific volume on Zilliz Cloud's Volume service. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance.
-
-```java
-io.milvus.bulkwriter.VolumeFileManager
-```
+Use `VolumeFileManager` to upload files to a Zilliz Cloud volume.
 
 ## Constructor
 
-This constructor initializes a new `VolumeFileManager` instance designed to maintain a connection to a specific volume on Zilliz Cloud's Volume service.
-
 ```java
-VolumeFileManager(
-    VolumeFileManager.newBuilder()
-        .withCloudEndpoint(String cloudEndpoint)
-        .withApiKey(String apiKey)
-        .withVolumeName(String volumeName)
-        .build();
-)
+public VolumeFileManager(VolumeFileManagerParam parameters)
 ```
 
-**PARAMETERS:**
-
-- **cloudEndpoint** (*str*) -
-
-    **[REQUIRED]**
-
-    The Zilliz Cloud endpoint, which is `https://api.cloud.zilliz.com`.
-
-- **apiKey** (*str*) -
-
-    **[REQUIRED]**
-
-    Your Zilliz Cloud API key with sufficient permissions to manage volumes on Zilliz Cloud's Control Plane. To obtain a Zilliz Cloud API key, follow the steps on [API Keys](https://docs.zilliz.com/docs/manage-api-keys).
-
-- **volumeName** (*str*) -
-
-    **[REQUIRED]**
-
-    The name of the target volume of this operation.
-
-**RETURN TYPE:**
-
-*VolumeFileManager*
-
-**RETURNS:**
-
-A `VolumeFileManager` instance that holds the connection settings for the target volume, with the following fields:
+Build `parameters` with `VolumeFileManagerParam.newBuilder()`.
 
 **PARAMETERS:**
 
 - **cloudEndpoint** (*String*) -
 
-    The Zilliz Cloud endpoint used to apply for the volume and refresh temporary storage credentials.
+    **[REQUIRED]**
+
+    The Zilliz Cloud endpoint, which is `https://api.cloud.zilliz.com`.
 
 - **apiKey** (*String*) -
 
-    The Zilliz Cloud API key used to authenticate volume access.
+    **[REQUIRED]**
+
+    Your Zilliz Cloud API key with sufficient permissions to manage volumes on Zilliz Cloud's Control Plane. To obtain a Zilliz Cloud API key, follow the steps on [API Keys](https://docs.zilliz.com/docs/manage-api-keys).
 
 - **volumeName** (*String*) -
 
-    The name of the target Zilliz Cloud volume.
+    **[REQUIRED]**
 
-- **connectType** (*ConnectType*) -
+    The name of the target volume of this operation.
 
-    The connection strategy used to access the volume. The value defaults to `ConnectType.AUTO`.
+- **connectType** (*ConnectType*) — The connection strategy. Defaults to `ConnectType.AUTO`.
 
-## Examples
+## Methods
+
+- [uploadFiles()](VolumeFileManager/uploadFiles.md)
+- [uploadFilesAsync()](VolumeFileManager/uploadFilesAsync.md)
+- [shutdownGracefully()](VolumeFileManager/shutdownGracefully.md)
+
+## Example
 
 ```java
 import io.milvus.bulkwriter.VolumeFileManager;

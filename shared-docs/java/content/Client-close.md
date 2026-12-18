@@ -1,20 +1,17 @@
 # close()
 
-This operation closes the client and releases the underlying gRPC channel, cancelling pending async retries and waiting up to one minute for in-flight calls to finish.
+Closes the client, cancels pending retries, and releases the gRPC channel.
 
 ```java
 public void close()
+public void close(long maxWaitSeconds) throws InterruptedException
 ```
 
-**EXCEPTIONS:**
-
-- **MilvusException**
-
-    Raised when the server rejects the request or the RPC fails. Inspect the server error message for the exact failure reason.
+The no-argument overload waits up to 60 seconds for channel termination. It logs an interruption internally. Use the second overload to specify the timeout in seconds and handle an interruption yourself.
 
 ## Example
 
-Close the client after all operations are complete.
+Close the client when you finish using it.
 
 ```java
 client.close();
