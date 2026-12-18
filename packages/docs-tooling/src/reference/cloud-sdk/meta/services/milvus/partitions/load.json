@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.partitions",
+  "name": "load",
+  "file": "services/milvus/partitions/load.md",
+  "slug": "/cloud-sdk/services/milvus/partitions/load",
+  "title": "load",
+  "order": 349,
+  "clientClass": "MilvusPartitionsClient",
+  "summary": "Load one or more partitions into memory.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusPartitionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_names",
+      "variadic": false,
+      "annotation": "Sequence[str]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

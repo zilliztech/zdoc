@@ -31,7 +31,7 @@ const {isDeepStrictEqual} = require('node:util')
 const {pathToFileURL} = require('node:url')
 
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
-const {assertInventoryMatches, loadPages, readCloudSdkLandingGate} = require('../cloudSdkFragments')
+const {assertInventoryMatches, collectServiceFragments, loadPages, mountPath, pageIdentity, readCloudSdkLandingGate} = require('../cloudSdkFragments')
 const {generateReference} = require('../cloudSdkGen')
 const {restUniverse, verify: verifyParity} = require('../cloudSdkParity')
 const {findSdkReleaseTag, latestStableRelease, loadCloudSdkUpstreamLock, scanSdkTags} = require('./cloudSdkUpstreamRelease')
@@ -56,6 +56,7 @@ function writeJsonAtomic(filePath, value) {
     const directory = path.dirname(filePath)
     const temp = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
     try {
+        fs.mkdirSync(directory, {recursive: true})
         fs.writeFileSync(temp, typeof value === 'string' || Buffer.isBuffer(value) ? value : `${JSON.stringify(value, null, 2)}\n`)
         fs.renameSync(temp, filePath)
     } catch (error) {
@@ -134,14 +135,17 @@ function diffSkeletons(previous, next) {
     }
     for (const key of Object.keys(methods)) methods[key].sort()
     for (const key of Object.keys(services)) services[key].sort()
-    // Pages follow the `root` flag, not the service list: a sub-client
-    // promoted to a root client gains a page without being a new service.
+    // Every client — root or nested — owns a hub page and its method pages,
+    // so the page set changes exactly when the client set changes: a
+    // sub-client promoted to a root client keeps its pages (only the layout
+    // flag moves), a client removed wholesale takes its hub and method pages
+    // away.
     return {
         clientChanged: !isDeepStrictEqual(previous?.client, next?.client),
         services,
         pages: {
-            added: [...after].filter(([mount, service]) => service.root && !before.get(mount)?.root).map(([mount]) => mount).sort(),
-            removed: [...before].filter(([mount, service]) => service.root && !after.get(mount)?.root).map(([mount]) => mount).sort(),
+            added: services.added,
+            removed: services.removed,
         },
         methods,
         methodCount: {before: countMethods(previous), after: countMethods(next)},
@@ -226,35 +230,35 @@ function refreshedLock(lock, {version, tag, commit, now}) {
 
 function readNarrativeLayer(metaDir) {
     const landing = JSON.parse(fs.readFileSync(path.join(metaDir, 'landing.json'), 'utf8'))
-    const pages = new Map()
-    const methods = new Map()
+    const hubs = new Map()
+    const methodPages = new Map()
     const servicesRoot = path.join(metaDir, 'services')
-    for (const name of fs.readdirSync(servicesRoot).sort()) {
-        if (!name.endsWith('.json')) continue
-        const page = JSON.parse(fs.readFileSync(path.join(servicesRoot, name), 'utf8'))
-        pages.set(page.mount, {title: page.title, order: page.order, summary: page.summary, nextChannel: page.nextChannel})
-        for (const section of page.sections) {
-            for (const method of section.methods) methods.set(methodKey(section.mount, method.name), method.summary)
-        }
+    for (const relative of collectServiceFragments(servicesRoot)) {
+        const page = JSON.parse(fs.readFileSync(path.join(servicesRoot, relative), 'utf8'))
+        const narrative = {title: page.title, order: page.order, summary: page.summary, nextChannel: page.nextChannel}
+        if (page.kind === 'method') methodPages.set(`${page.mount}#${page.name}`, narrative)
+        else hubs.set(page.mount, narrative)
     }
     return {
         landing: {title: landing.title, order: landing.order, summary: landing.summary, nextChannel: landing.nextChannel},
-        pages,
-        methods,
+        hubs,
+        methodPages,
     }
 }
 
-// The bootstrap writes `nextChannel` between `summary` and `sections`; an
-// inserted gate keeps that position so a regenerated fragment stays
-// byte-stable against the bootstrap.
+// The bootstrap writes `nextChannel` between the curated layer and the
+// mechanical layer (after `summary` on a hub page, after `docstring` on a
+// method page); an inserted gate keeps that position so a regenerated
+// fragment stays byte-stable against the bootstrap.
 function setPageGate(page, nextChannel) {
     if (nextChannel === undefined) {
         const {nextChannel: omitted, ...rest} = page
         return rest
     }
     if (Object.hasOwn(page, 'nextChannel')) return {...page, nextChannel}
+    const anchor = page.kind === 'method' ? 'docstring' : 'summary'
     const entries = Object.entries(page)
-    entries.splice(entries.findIndex(([key]) => key === 'sections'), 0, ['nextChannel', nextChannel])
+    entries.splice(entries.findIndex(([key]) => key === anchor) + 1, 0, ['nextChannel', nextChannel])
     return Object.fromEntries(entries)
 }
 
@@ -288,55 +292,76 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     // bootstrap's numbering.
     const mirroredOrders = new Map([[landing.mount, landing.order]])
 
-    const servicesRoot = path.join(to, 'services')
-    const fragments = fs.readdirSync(servicesRoot)
-        .filter(name => name.endsWith('.json'))
-        .sort()
-        .map(name => ({filePath: path.join(servicesRoot, name), page: JSON.parse(fs.readFileSync(path.join(servicesRoot, name), 'utf8'))}))
-    // Sidebar order: every surviving page keeps its committed position and a
-    // new page takes the next free one after the last surviving page, in the
-    // order the bootstrap gave the new pages.
-    let nextOrder = fragments.reduce((last, {page}) => Math.max(last, previous.pages.get(page.mount)?.order ?? -1), previous.landing.order ?? -1) + 1
-    for (const {filePath, page: staged} of fragments.sort((left, right) => left.page.order - right.page.order)) {
-        let page = staged
-        const before = previous.pages.get(page.mount)
-        if (before) {
-            // The schema requires both, so a committed fragment without one
-            // is a broken baseline; guarding only keeps a bad value from
-            // replacing the staged one with an undefined key.
-            if (typeof before.title === 'string') page.title = before.title
-            if (typeof before.order === 'number') page.order = before.order
-            if (typeof before.summary === 'string') {
-                page.summary = before.summary
-                if (rewordedPages.has(page.mount)) narrative.preservedDocstringChanged.pages.push(page.mount)
-            }
-            page = setPageGate(page, before.nextChannel)
-            narrative.preservedPages += 1
+    const stagedServicesRoot = path.join(to, 'services')
+    const staged = collectServiceFragments(stagedServicesRoot)
+        .map(relative => ({relative, page: JSON.parse(fs.readFileSync(path.join(stagedServicesRoot, relative), 'utf8'))}))
+    const survivingOrder = page => (page.kind === 'method'
+        ? previous.methodPages.get(`${page.mount}#${page.name}`)?.order
+        : previous.hubs.get(page.mount)?.order)
+    // Sidebar order: every surviving page keeps its committed position; a new
+    // page (a new client's hub and method pages, or a new method page on a
+    // surviving client) takes the next free one after the last surviving
+    // page, assigned parent-client-first, hub-before-its-methods.
+    let nextOrder = Math.max(landing.order ?? -1, ...staged.map(({page}) => survivingOrder(page) ?? -1)) + 1
+    for (const {relative, page: stagedPage} of staged
+        .filter(({page}) => survivingOrder(page) !== undefined)
+        .sort((left, right) => left.page.order - right.page.order)) {
+        const before = stagedPage.kind === 'method' ? previous.methodPages.get(`${stagedPage.mount}#${stagedPage.name}`) : previous.hubs.get(stagedPage.mount)
+        let page = stagedPage
+        // The schema requires these, so a committed fragment without one
+        // is a broken baseline; guarding only keeps a bad value from
+        // replacing the staged one with an undefined key.
+        if (typeof before.title === 'string') page.title = before.title
+        if (typeof before.order === 'number') page.order = before.order
+        if (typeof before.summary === 'string') {
+            page.summary = before.summary
+            const reworded = page.kind === 'method' ? rewordedMethods.has(`${page.mount}#${page.name}`) : rewordedPages.has(page.mount)
+            if (reworded) narrative.preservedDocstringChanged[page.kind === 'method' ? 'methods' : 'pages'].push(page.kind === 'method' ? `${page.mount}#${page.name}` : page.mount)
+        }
+        page = setPageGate(page, before.nextChannel)
+        if (page.kind === 'method') {
+            narrative.preservedMethods += 1
+            mirroredOrders.set(`${page.mount}#${page.name}`, page.order)
         } else {
-            page.order = nextOrder
-            nextOrder += 1
-            narrative.seededPages.push(page.mount)
+            narrative.preservedPages += 1
+            mirroredOrders.set(page.mount, page.order)
         }
-        mirroredOrders.set(page.mount, page.order)
         narrative.gate[page.nextChannel === undefined ? 'none' : 'include'] += 1
-        for (const section of page.sections) {
-            for (const method of section.methods) {
-                const key = methodKey(section.mount, method.name)
-                const summary = previous.methods.get(key)
-                if (typeof summary === 'string') {
-                    method.summary = summary
-                    narrative.preservedMethods += 1
-                    if (rewordedMethods.has(key)) narrative.preservedDocstringChanged.methods.push(key)
-                } else {
-                    narrative.seededMethods.push(key)
-                }
-            }
+        writeJsonAtomic(path.join(stagedServicesRoot, relative), page)
+    }
+    for (const {relative, page: stagedPage} of staged
+        .filter(({page}) => survivingOrder(page) === undefined)
+        .sort((left, right) => mountPath(left.page.mount).localeCompare(mountPath(right.page.mount), 'en')
+            || (left.page.kind === 'service' ? 0 : 1) - (right.page.kind === 'service' ? 0 : 1)
+            || (left.page.name ?? '').localeCompare(right.page.name ?? '', 'en'))) {
+        let page = stagedPage
+        page.order = nextOrder
+        nextOrder += 1
+        if (page.kind === 'method') {
+            const key = `${page.mount}#${page.name}`
+            narrative.seededMethods.push(key)
+            mirroredOrders.set(key, page.order)
+        } else {
+            narrative.seededPages.push(page.mount)
+            mirroredOrders.set(page.mount, page.order)
         }
-        writeJsonAtomic(filePath, page)
+        narrative.gate[page.nextChannel === undefined ? 'none' : 'include'] += 1
+        writeJsonAtomic(path.join(stagedServicesRoot, relative), page)
     }
     const inventoryPath = path.join(to, 'fragment-inventory.json')
     const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'))
-    for (const entry of inventory.pages) entry.order = mirroredOrders.get(entry.mount)
+    // Inventory entries carry no method name, so they are matched to their
+    // page through the fragment path (inventory fragments are meta-relative;
+    // the staged list is services-relative, and the landing is its own entry).
+    const ordersByFragment = new Map([
+        ['landing.json', landing.order],
+        ...staged.map(({relative, page}) => [`services/${relative}`, mirroredOrders.get(pageIdentity(page))]),
+    ])
+    for (const entry of inventory.pages) {
+        const order = ordersByFragment.get(entry.fragment)
+        if (order === undefined) fail('CLOUD_SDK_INVENTORY_MISMATCH', `${entry.fragment}: no mirrored page for the inventory entry`)
+        entry.order = order
+    }
     writeJsonAtomic(inventoryPath, inventory)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
@@ -353,14 +378,25 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
  * skeleton is not there. A partial install is caught before it can become a
  * PR: the workflow runs the parity and upstream suites on the result. */
 function installMetaTree({from, to, skeletonPath, lockPath, lock}) {
-    const stagedServices = fs.readdirSync(path.join(from, 'services')).filter(name => name.endsWith('.json')).sort()
+    const stagedServices = collectServiceFragments(path.join(from, 'services')).sort()
     const targetServices = path.join(to, 'services')
-    for (const name of stagedServices) {
-        writeJsonAtomic(path.join(targetServices, name), fs.readFileSync(path.join(from, 'services', name)))
+    for (const relative of stagedServices) {
+        writeJsonAtomic(path.join(targetServices, relative), fs.readFileSync(path.join(from, 'services', relative)))
     }
-    for (const name of fs.readdirSync(targetServices)) {
-        if (name.endsWith('.json') && !stagedServices.includes(name)) fs.rmSync(path.join(targetServices, name))
+    for (const relative of collectServiceFragments(targetServices).sort()) {
+        if (!stagedServices.includes(relative)) fs.rmSync(path.join(targetServices, relative))
     }
+    // A removed client leaves its method-page directories behind; prune them
+    // so the installed tree carries no empty directories.
+    const pruneEmpty = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
+            if (entry.isDirectory()) {
+                pruneEmpty(path.join(directory, entry.name))
+                if (fs.readdirSync(path.join(directory, entry.name)).length === 0) fs.rmdirSync(path.join(directory, entry.name))
+            }
+        }
+    }
+    pruneEmpty(targetServices)
     for (const relative of META_FILES) {
         writeJsonAtomic(path.join(to, relative), fs.readFileSync(path.join(from, relative)))
     }
@@ -382,7 +418,7 @@ function renderRefreshReportMarkdown(report) {
         lines.push('### Skeleton diff')
         lines.push('')
         lines.push(`- client entry changed: ${clientChanged ? 'yes' : 'no'}`)
-        lines.push(`- services: +${services.added.length} / ~${services.changed.length} / -${services.removed.length} (pages +${pages.added.length} / -${pages.removed.length})`)
+        lines.push(`- services: +${services.added.length} / ~${services.changed.length} / -${services.removed.length} (client pages +${pages.added.length} / -${pages.removed.length}; each new method below is also a new page)`)
         lines.push(`- methods: +${methods.added.length} / ~${methods.changed.length} / -${methods.removed.length} (${methodCount.before} -> ${methodCount.after}); docstring-only: ${methods.docstringOnly.length}`)
         lines.push(`- REST anchors: ${anchors.before} -> ${anchors.after} (+${anchors.gained.length} gained / -${anchors.lost.length} lost)`)
         const list = (label, items) => {
@@ -404,16 +440,16 @@ function renderRefreshReportMarkdown(report) {
         lines.push('')
         lines.push('### Narrative layer')
         lines.push('')
-        lines.push(`- reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${preservedPages} page(s), ${preservedMethods} method summaries`)
+        lines.push(`- reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${preservedPages} client page(s), ${preservedMethods} method page(s)`)
         lines.push(`- per-page release-channel gate preserved: ${gate.include} staged on NEXT, ${gate.none} without a gate (a pin bump never flips a channel)`)
-        lines.push(`- needs summary curation (seeded from the upstream docstring): ${seededPages.length} page(s), ${seededMethods.length} method(s)`)
+        lines.push(`- needs summary curation (seeded from the upstream docstring): ${seededPages.length} new client page(s), ${seededMethods.length} new method page(s)`)
         const list = (label, items) => {
             if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
         }
-        list('new pages', seededPages)
-        list('new methods', seededMethods)
+        list('new clients (hub plus their method pages)', seededPages)
+        list('new methods (each a new page)', seededMethods)
         if (seededPages.length > 0) {
-            lines.push(`- new pages are numbered after the last surviving page (the sidebar groups pages by plane and sorts within each group, so a new page lands last in its plane's category); move one with \`order\` and the matching \`fragment-inventory.json\` entry in this PR if it belongs elsewhere`)
+            lines.push(`- new pages are numbered after the last surviving page (the sidebar groups pages by plane and client and sorts within each group, so a new client lands last in its plane's category and a new method page last in its client's); move one with \`order\` and the matching \`fragment-inventory.json\` entry in this PR if it belongs elsewhere`)
         }
         lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
         list('pages', preservedDocstringChanged.pages)
@@ -429,9 +465,9 @@ function renderRefreshReportMarkdown(report) {
         lines.push('### Review checklist')
         lines.push('')
         lines.push('- [ ] Curate the seeded summaries listed above (the only prose a refresh writes is the docstring seed).')
-        lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the pages and methods listed above; the reviewed wording was kept, not re-seeded.')
+        lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
         lines.push('- [ ] Removed services / methods: confirm the retired pages and anchors are intended upstream removals.')
-        lines.push('- [ ] Changed methods: read the params / http / pagination rows of the affected pages.')
+        lines.push('- [ ] Changed methods: read the params / http / pagination sections of the affected method pages.')
         lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
     }
     if (report.status === 'refresh-available') {

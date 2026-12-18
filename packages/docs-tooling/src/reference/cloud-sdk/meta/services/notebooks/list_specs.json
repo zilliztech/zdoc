@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "list_specs",
+  "file": "services/notebooks/list_specs.md",
+  "slug": "/cloud-sdk/services/notebooks/list_specs",
+  "title": "list_specs",
+  "order": 246,
+  "clientClass": "NotebooksClient",
+  "summary": "List active compute specs available for Notebooks (or paid-only Job specs when ``job_only=True``).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "NotebooksClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "job_only",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "list[dict[str, Any]]"
+}

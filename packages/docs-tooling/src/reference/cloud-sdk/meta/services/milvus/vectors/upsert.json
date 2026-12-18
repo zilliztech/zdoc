@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.vectors",
+  "name": "upsert",
+  "file": "services/milvus/vectors/upsert.md",
+  "slug": "/cloud-sdk/services/milvus/vectors/upsert",
+  "title": "upsert",
+  "order": 382,
+  "clientClass": "MilvusVectorsClient",
+  "summary": "Upsert (insert or overwrite) entities in a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusVectorsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "data",
+      "variadic": false,
+      "annotation": "Sequence[Mapping[str, Any]] | Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "partition_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

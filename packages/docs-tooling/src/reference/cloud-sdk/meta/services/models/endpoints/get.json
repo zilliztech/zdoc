@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.endpoints",
+  "name": "get",
+  "file": "services/models/endpoints/get.md",
+  "slug": "/cloud-sdk/services/models/endpoints/get",
+  "title": "get",
+  "order": 400,
+  "clientClass": "ModelEndpointsClient",
+  "summary": "Read a model endpoint by ID (`GET /v2/models/endpoints/{endpointId}`).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelEndpointsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "endpoint_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

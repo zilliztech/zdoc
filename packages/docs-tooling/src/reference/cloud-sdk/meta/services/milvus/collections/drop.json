@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "drop",
+  "file": "services/milvus/collections/drop.md",
+  "slug": "/cloud-sdk/services/milvus/collections/drop",
+  "title": "drop",
+  "order": 320,
+  "clientClass": "MilvusCollectionsClient",
+  "summary": "Drop a collection and all of its stored data.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

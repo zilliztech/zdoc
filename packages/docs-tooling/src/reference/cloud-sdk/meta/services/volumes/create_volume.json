@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "create_volume",
+  "file": "services/volumes/create_volume.md",
+  "slug": "/cloud-sdk/services/volumes/create_volume",
+  "title": "create_volume",
+  "order": 478,
+  "clientClass": "VolumesClient",
+  "summary": "Create Volume (POST /v2/volumes/create).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedVolumesClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/volumes/create"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+    "method": "POST",
+    "path": "/v2/volumes/create"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "type",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "storage_integration_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "path",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

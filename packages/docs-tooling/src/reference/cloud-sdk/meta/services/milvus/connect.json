@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus",
+  "name": "connect",
+  "file": "services/milvus/connect.md",
+  "slug": "/cloud-sdk/services/milvus/connect",
+  "title": "connect",
+  "order": 306,
+  "clientClass": "MilvusDataClient",
+  "summary": "Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite.",
+  "docstring": "When ``token`` is omitted, installs a per-RPC gRPC ``ClientInterceptor`` that refreshes the active\nAPI key on every outbound RPC (preventing 30-minute sandbox credential expiration).",
+  "nextChannel": "include",
+  "signatureClass": "MilvusDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": ""
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "token",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "on_demand",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "MilvusClient"
+}

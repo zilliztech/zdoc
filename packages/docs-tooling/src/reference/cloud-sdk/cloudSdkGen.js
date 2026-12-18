@@ -3,18 +3,20 @@
 // Deterministic generator for the cloud-sdk reference (zilliz-sdk, design/13
 // §5.3 + design/15).
 //
-// Input: meta/landing.json, meta/services/<mount>.json fragments and
-//        meta/categories.json.
-// Output per locale: one Markdown page per service client plus the landing
-//        page, the cloud-sdk sidebar, and one derivation manifest. Section
-//        labels come from a static per-locale dictionary; pages never store
-//        them.
+// Input: meta/landing.json, meta/services/<mount-path>.json (client hub
+//        fragments), meta/services/<mount-path>/<method>.json (method-page
+//        fragments) and meta/categories.json.
+// Output per locale: one Markdown page per client hub (pymilvus class-page
+//        style) and per method (pymilvus method-page style — one method per
+//        page, one parameter per signature line, **PARAMETERS:** bullets),
+//        the cloud-sdk sidebar, and one derivation manifest. Section labels
+//        come from a static per-locale dictionary; pages never store them.
 //
 // The mechanical method truth (params, HTTP triples, pagination, iter
-// pairing) is gated against the pinned skeleton by cloudSdkParity.js; the
-// generator renders whatever the fragments carry. P0 publishes English only;
-// zh-CN is the P3 flip (overlay + registry localizedSites), ja-JP stays
-// deferred (D8).
+// pairing, returns, the docstring body) is gated against the pinned skeleton
+// by cloudSdkParity.js; the generator renders whatever the fragments carry.
+// P0 publishes English only; zh-CN is the P3 flip (overlay + registry
+// localizedSites), ja-JP stays deferred (D8).
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -29,6 +31,7 @@ const {
   loadPages,
   loadTranslations,
   methodSummary,
+  mountPath,
   pageSummary,
   resolveNextChannel,
 } = require('./cloudSdkFragments')
@@ -42,18 +45,19 @@ const SECTION_LABELS = Object.freeze({
   en: {
     client: 'Client',
     methods: 'Methods',
-    paramColumn: 'Parameter',
-    typeColumn: 'Type',
-    requiredColumn: 'Required',
-    defaultColumn: 'Default',
-    requiredMark: 'Yes',
-    transportNote: 'Every method also accepts the transport kwargs `extra_query`, `extra_body`, `extra_headers`, `return_raw` and `timeout`; they are omitted from the parameter tables.',
+    requestSyntax: 'Request syntax',
+    parameters: 'PARAMETERS',
+    returnType: 'RETURN TYPE',
+    transportParameters: 'TRANSPORT PARAMETERS',
+    transportNote: 'Every method also accepts the transport kwargs `extra_query`, `extra_body`, `extra_headers`, `return_raw` and `timeout`; they are omitted from the parameter list below.',
     restful: 'RESTful API',
     restfulSameOperation: 'Same operation in the RESTful API reference:',
     restfulOperation: 'RESTful API operation',
-    pagination: 'Pagination',
+    restfulApi: 'RESTFUL API',
+    pagination: 'PAGINATION',
     paginationIntro: 'Paged with mode',
-    iteration: 'Iteration',
+    iteration: 'ITERATION',
+    subClients: 'Sub-clients',
     install: 'Installation',
     clientConstruction: 'Client construction',
     operationPlanes: 'Operation planes',
@@ -66,18 +70,19 @@ const SECTION_LABELS = Object.freeze({
   'zh-CN': {
     client: '客户端',
     methods: '方法',
-    paramColumn: '参数',
-    typeColumn: '类型',
-    requiredColumn: '必填',
-    defaultColumn: '默认值',
-    requiredMark: '是',
-    transportNote: '所有方法还接受传输层关键字参数 `extra_query`、`extra_body`、`extra_headers`、`return_raw` 与 `timeout`；参数表中不再重复列出。',
+    requestSyntax: '请求语法',
+    parameters: '参数',
+    returnType: '返回类型',
+    transportParameters: '传输层参数',
+    transportNote: '所有方法还接受传输层关键字参数 `extra_query`、`extra_body`、`extra_headers`、`return_raw` 与 `timeout`；下方参数列表不再重复列出。',
     restful: 'RESTful API',
     restfulSameOperation: '同一操作见 RESTful API 参考：',
     restfulOperation: 'RESTful API 操作',
+    restfulApi: 'RESTFUL API',
     pagination: '分页',
     paginationIntro: '分页模式',
     iteration: '迭代',
+    subClients: '子客户端',
     install: '安装',
     clientConstruction: '客户端构造',
     operationPlanes: '操作面',
@@ -121,16 +126,17 @@ function mdxSafeText(text) {
 }
 
 function titleFor(page, locale) {
-  if (page.kind === 'landing') return locale === 'en' ? page.title : `${page.title}`
+  if (page.kind === 'method') return `${page.name}()`
   return `${page.title}`
+}
+
+function sidebarLabelFor(page) {
+  if (page.kind === 'method') return `${page.name}()`
+  return page.title
 }
 
 function sectionHeading(level, text, anchor) {
   return `${'#'.repeat(level)} ${text}\\{#${anchor}}`
-}
-
-function anchorFor(mount, name) {
-  return `${mount.replace(/\./g, '-')}-${name}`
 }
 
 // Python-literal rendering of an extracted default (signature fences and the
@@ -151,26 +157,19 @@ function pyLiteral(value) {
   return String(value.literal)
 }
 
-function tableCell(text) {
-  return String(text).replace(/\|/g, '\\|')
-}
-
-function defaultFor(defaultValue) {
-  if (defaultValue === null || defaultValue === undefined) return ''
-  return `\`${tableCell(pyLiteral(defaultValue))}\``
-}
-
-function renderParamsTable(method, locale) {
-  const labels = SECTION_LABELS[locale]
-  const visible = method.params.filter(param => !param.plumbing && !param.variadic)
-  if (visible.length === 0) return null
-  const rows = visible.map(param => {
-    const annotation = param.annotation ? `\`${tableCell(param.annotation)}\`` : ''
-    const required = param.required ? labels.requiredMark : ''
-    const fallback = defaultFor(param.default)
-    return `| \`${param.name}\` | ${annotation} | ${required} | ${fallback} |`
+// The method signature in pymilvus style: one parameter per line inside the
+// fenced block, types and defaults inline, `**kwargs` kept, `-> returns` at
+// the end.
+function renderSignature(method) {
+  const returns = method.returns ? ` -> ${method.returns}` : ''
+  const lines = method.params.map(param => {
+    if (param.variadic) return `    **${param.name},`
+    const annotation = param.annotation ?? ''
+    const suffix = param.required ? '' : ` = ${pyLiteral(param.default)}`
+    return `    ${param.name}: ${annotation}${suffix},`
   })
-  return [`| ${labels.paramColumn} | ${labels.typeColumn} | ${labels.requiredColumn} | ${labels.defaultColumn} |`, '| --- | --- | --- | --- |', ...rows].join('\n')
+  if (lines.length === 0) return `${method.name}()${returns}`
+  return [`${method.name}(`, ...lines, `)${returns}`].join('\n')
 }
 
 function renderRestLine(method, locale) {
@@ -179,9 +178,26 @@ function renderRestLine(method, locale) {
   const call = `\`${method.http.method} ${method.http.path}\``
   const restfulHref = locale === 'en' ? '/reference/restful' : '/zh-CN/reference/restful'
   if (method.restAnchor) {
-    return `${labels.restfulSameOperation} [${labels.restful}](${restfulHref}) — ${call}`
+    return `**${labels.restfulApi}:** ${labels.restfulSameOperation} [${labels.restful}](${restfulHref}) — ${call}`
   }
-  return `${labels.restfulOperation}: ${call}`
+  return `**${labels.restfulApi}:** ${labels.restfulOperation}: ${call}`
+}
+
+// pymilvus-style parameter bullets: `- **name** (*type*) -`, `**[REQUIRED]**`
+// as a standalone indented paragraph, the curated description indented four
+// spaces. Plumbing kwargs stay out (the transport note covers them); the
+// upstream docstrings carry no parameter documentation, so a bullet without a
+// curated `description` simply has none — nothing is invented.
+function renderParameterList(method, locale) {
+  const visible = method.params.filter(param => !param.plumbing)
+  if (visible.length === 0) return null
+  const bullets = visible.map(param => {
+    const lines = [`- **${param.name}**${param.annotation ? ` (*${param.annotation}*)` : ''} -`]
+    if (param.required) lines.push('', '    **[REQUIRED]**')
+    if (param.description) lines.push('', `    ${mdxSafeText(param.description)}`)
+    return lines.join('\n')
+  })
+  return [`**${SECTION_LABELS[locale].parameters}:**`, '', ...bullets].join('\n')
 }
 
 function renderPagination(method, locale) {
@@ -199,75 +215,59 @@ function renderPagination(method, locale) {
   return `**${labels.pagination}:** ${parts.join(', ')}`
 }
 
-function renderIterLine(section, method, locale) {
+// The iter variant rides on its method's own page, so there is no cross-page
+// anchor to link to any more — the pairing is stated as prose.
+function renderIterLine(method, locale) {
   const labels = SECTION_LABELS[locale]
   if (!method.iterVariant) return null
-  const target = anchorFor(section.mount, method.iterVariant)
-  return `**${labels.iteration}:** \`${method.iterVariant}(...)\` walks every page of this operation — see [\`${method.iterVariant}\`](#${target}).`
+  return `**${labels.iteration}:** \`${method.iterVariant}(...)\` walks every page of this operation.`
 }
 
-function renderMethod(section, method, locale, translations, singleSection) {
+function renderMethodPage(page, locale, translations) {
   const labels = SECTION_LABELS[locale]
-  const anchor = anchorFor(section.mount, method.name)
-  const headingLevel = singleSection ? 3 : 4
-  const parts = [sectionHeading(headingLevel, `\`${method.name}\``, anchor)]
-  const summary = mdxSafeText(methodSummary(section, method, locale, translations))
+  const parts = []
+  const summary = mdxSafeText(methodSummary(page, locale, translations))
   parts.push(summary)
-  const restLine = renderRestLine(method, locale)
+  // The docstring body after the first line is upstream prose (mechanical,
+  // parity-checked); single-line docstrings render no extra paragraphs.
+  if (page.docstring) parts.push(mdxSafeText(page.docstring))
+  parts.push(sectionHeading(2, labels.requestSyntax, 'request-syntax'))
+  parts.push(['```python', renderSignature(page), '```'].join('\n'))
+  const restLine = renderRestLine(page, locale)
   if (restLine) parts.push(restLine)
-  const signatureParams = method.params
-    .filter(param => !param.variadic)
-    .map(param => `${param.name}: ${param.annotation ?? ''}${param.required ? '' : ` = ${pyLiteral(param.default)}`}`)
-    .join(', ')
-  const signature = `${method.name}(${signatureParams})${method.returns ? ` -> ${method.returns}` : ''}`
-  parts.push(['```python', signature, '```'].join('\n'))
-  const paramsTable = renderParamsTable(method, locale)
-  if (paramsTable) parts.push(paramsTable)
-  const pagination = renderPagination(method, locale)
+  const parameters = renderParameterList(page, locale)
+  if (parameters) parts.push(parameters)
+  // The transport kwargs are accepted by every method (the base client
+  // injects them), so the note renders on every method page even when the
+  // signature carries no plumbing parameters itself.
+  parts.push(`**${labels.transportParameters}:** ${labels.transportNote}`)
+  const pagination = renderPagination(page, locale)
   if (pagination) parts.push(pagination)
-  const iterLine = renderIterLine(section, method, locale)
+  const iterLine = renderIterLine(page, locale)
   if (iterLine) parts.push(iterLine)
+  if (page.returns) parts.push([`**${labels.returnType}:**`, '', `*${mdxSafeText(page.returns)}*`].join('\n'))
   return parts.join('\n\n')
 }
 
-function renderSection(page, section, locale, translations, singleSection) {
-  const parts = []
-  if (!singleSection) {
-    parts.push(sectionHeading(3, `\`${section.mount}\` — \`${section.clientClass}\``, `section-${section.mount.replace(/\./g, '-')}`))
-  }
-  for (const method of section.methods) {
-    parts.push(renderMethod(section, method, locale, translations, singleSection))
-  }
-  return parts.join('\n\n')
-}
-
-function transportNote(page, locale) {
-  const labels = SECTION_LABELS[locale]
-  const plumbing = new Set()
-  for (const section of page.sections) {
-    for (const method of section.methods) {
-      for (const param of method.params) {
-        if (param.plumbing) plumbing.add(param.name)
-      }
-    }
-  }
-  return plumbing.size > 0 ? labels.transportNote : null
-}
-
-function renderServiceBody(page, locale, translations) {
+// Client hub page, the pymilvus class-page analog: the fully qualified class
+// fence, the client facts, and a link list of this client's methods and
+// sub-client hubs.
+function renderHubBody(page, pages, locale) {
   const labels = SECTION_LABELS[locale]
   const parts = []
-  const clientLines = [
-    `- ${labels.client}: \`${page.clientClass}\` — \`client.${page.mount}\``,
-    `- ${labels.planeLabels[page.plane] ?? page.plane}`,
+  parts.push([sectionHeading(2, labels.client, 'client'), ['```python', `${page.module}.${page.clientClass}`, '```'].join('\n'), ['- Client: \`${page.clientClass}\` — \`client.${page.mount}\`', `- ${labels.planeLabels[page.plane] ?? page.plane}`].join('\n')].join('\n\n'))
+  const childHubs = pages
+    .filter(candidate => candidate.kind === 'service' && candidate.mount.startsWith(`${page.mount}.`))
+    .sort((left, right) => left.order - right.order)
+  const methodPages = pages
+    .filter(candidate => candidate.kind === 'method' && candidate.mount === page.mount)
+    .sort((left, right) => left.order - right.order)
+  const links = [
+    ...childHubs.map(child => `- [\`${child.title}\`](./${mountPath(child.mount).split('/').pop()})`),
+    ...methodPages.map(method => `- [\`${method.name}()\`](./${method.name})`),
   ]
-  parts.push([sectionHeading(2, labels.client, 'client'), ...clientLines].join('\n'))
-  const note = transportNote(page, locale)
-  if (note) parts.push(note)
-  const singleSection = page.sections.length === 1 && page.sections[0].mount === page.mount
-  parts.push(sectionHeading(2, labels.methods, 'methods'))
-  for (const section of page.sections) {
-    parts.push(renderSection(page, section, locale, translations, singleSection))
+  if (links.length > 0) {
+    parts.push([sectionHeading(2, labels.methods, 'methods'), ...links].join('\n'))
   }
   return parts.join('\n\n')
 }
@@ -304,16 +304,23 @@ function renderPage(page, locale, translations, categories, pages) {
   const h1 = titleFor(page, locale)
   const body = page.kind === 'landing'
     ? renderLandingBody(categories, pages, locale)
-    : renderServiceBody(page, locale, translations)
+    : page.kind === 'service'
+      ? renderHubBody(page, pages, locale)
+      : renderMethodPage(page, locale, translations)
   return environment.render(PAGE_TEMPLATE, {
     title: yamlString(`${h1} | Cloud`),
     slug: page.slug,
-    sidebarLabel: yamlString(page.title),
+    sidebarLabel: yamlString(sidebarLabelFor(page)),
     beta: true,
     addedSince: false,
     nextChannel: resolveNextChannel(page),
     description: yamlString(frontMatterDescription(summary)),
     order: page.order,
+    // Landing and client hub pages render their H1 and summary from the
+    // template; method pages follow the pymilvus anatomy — the front-matter
+    // title is the page heading and the body starts with the intro prose the
+    // method page renderer emits.
+    bodyHeading: page.kind !== 'method',
     h1,
     summary,
     body,
@@ -336,26 +343,61 @@ function renderSidebar(categories, pages, locale) {
     ...(landingChannel ? {customProps: {channel: landingChannel}} : {}),
   }]
   const planes = ['global', 'region', 'data']
+  const clientPage = page => {
+    const channel = resolveNextChannel(page)
+    const stem = page.file.replace(/\.md$/u, '')
+    return {
+      type: 'doc',
+      id: `cloud-sdk/${stem}`,
+      label: page.title,
+      key: `doc:cloud-sdk/${stem}`,
+      ...(channel ? {customProps: {channel}} : {}),
+    }
+  }
+  const methodPage = page => {
+    const channel = resolveNextChannel(page)
+    const stem = page.file.replace(/\.md$/u, '')
+    return {
+      type: 'doc',
+      id: `cloud-sdk/${stem}`,
+      label: `${page.name}()`,
+      key: `doc:cloud-sdk/${stem}`,
+      ...(channel ? {customProps: {channel}} : {}),
+    }
+  }
+  // One category per client, hub doc first, then the sub-client categories
+  // and the method docs, each at its hub/method sidebar order (pymilvus
+  // nests module → class → method the same way).
+  const clientCategory = hub => {
+    const entries = [{order: hub.order, item: clientPage(hub)}]
+    for (const child of pages
+      .filter(candidate => candidate.kind === 'service' && candidate.mount.startsWith(`${hub.mount}.`) && !candidate.mount.slice(hub.mount.length + 1).includes('.'))
+      .sort((left, right) => left.order - right.order)) {
+      entries.push({order: child.order, item: clientCategory(child)})
+    }
+    for (const method of pages
+      .filter(candidate => candidate.kind === 'method' && candidate.mount === hub.mount)
+      .sort((left, right) => left.order - right.order)) {
+      entries.push({order: method.order, item: methodPage(method)})
+    }
+    entries.sort((left, right) => left.order - right.order)
+    return {
+      type: 'category',
+      label: hub.title,
+      key: `category:cloud-sdk/${hub.file.replace(/\.md$/u, '')}`,
+      items: entries.map(entry => entry.item),
+    }
+  }
   for (const category of categories.categories) {
     const plane = planes[category.dir === 'global-plane' ? 0 : category.dir === 'region-plane' ? 1 : 2]
-    const docs = pages
-      .filter(page => page.kind === 'service' && PLANE_CATEGORIES[page.plane] === category.dir)
+    const rootHubs = pages
+      .filter(page => page.kind === 'service' && PLANE_CATEGORIES[page.plane] === category.dir && !page.mount.includes('.'))
       .sort((left, right) => left.order - right.order)
-      .map(page => {
-        const channel = resolveNextChannel(page)
-        return {
-          type: 'doc',
-          id: `cloud-sdk/${page.file.replace(/\.md$/u, '')}`,
-          label: page.title,
-          key: `doc:cloud-sdk/${page.file.replace(/\.md$/u, '')}`,
-          ...(channel ? {customProps: {channel}} : {}),
-        }
-      })
     items.push({
       type: 'category',
       label: category.labels[locale] ?? category.labels.en,
       key: `category:cloud-sdk/${category.dir}`,
-      items: docs,
+      items: rootHubs.map(clientCategory),
     })
   }
   return `module.exports = ${JSON.stringify(items, null, 2)}\n`
@@ -400,12 +442,8 @@ function generateReference(options) {
       const methodSummaries = translations.methodSummaries ?? {}
       for (const page of pages) {
         if (typeof (translations.summaries ?? {})[page.slug] !== 'string') missing.push(`${page.slug} summary`)
-        for (const section of page.sections) {
-          for (const method of section.methods) {
-            if (typeof methodSummaries[`${section.mount}#${method.name}`] !== 'string') {
-              missing.push(`${section.mount}#${method.name} summary`)
-            }
-          }
+        if (page.kind === 'method' && typeof methodSummaries[`${page.mount}#${page.name}`] !== 'string') {
+          missing.push(`${page.mount}#${page.name} summary`)
         }
       }
       if (missing.length > 0) {
@@ -448,15 +486,15 @@ function generateReference(options) {
 
 module.exports = {
   SECTION_LABELS,
-  anchorFor,
-  defaultFor,
   generateReference,
   mdxSafeText,
+  renderHubBody,
   renderLandingBody,
-  renderMethod,
+  renderMethodPage,
   renderPage,
+  renderParameterList,
   renderRestLine,
-  renderServiceBody,
+  renderSignature,
   renderSidebar,
   titleFor,
 }

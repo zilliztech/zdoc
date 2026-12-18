@@ -4,20 +4,25 @@
 // (the zilliz-sdk Python lane, design/13 §5 + design/15).
 //
 // One fragment file is the source of truth for one published page:
-// meta/landing.json for the manual landing page and
-// meta/services/<mount>.json for each service client. The mechanical fields
-// (params, HTTP triples, pagination, iter pairing, returns) are copied from
-// the pinned skeleton by scripts/bootstrap-from-skeleton.mjs; the parity
-// suite compares them against meta/upstream/cloud-sdk-upstream-skeleton.json
-// and computes the rest anchors against the REST fragment universe.
+// meta/landing.json for the manual landing page,
+// meta/services/<mount-path>.json for each client hub page (one per client,
+// root or nested — the pymilvus class-page analog), and
+// meta/services/<mount-path>/<method>.json for each method page (one per
+// skeleton method, the pymilvus method-page analog; <mount-path> is the
+// dotted mount with dots turned into slashes). The mechanical fields (params,
+// HTTP triples, pagination, iter pairing, returns, the method page's
+// docstring body) are copied from the pinned skeleton by
+// scripts/bootstrap-from-skeleton.mjs; the parity suite compares them against
+// meta/upstream/cloud-sdk-upstream-skeleton.json and computes the rest
+// anchors against the REST fragment universe.
 //
 // The lane is narrower than REST/CLI on purpose (design/15 §5.1): no
-// titles.json (the mount is the slug for every locale), no dual-target or
-// release-track metadata, and P0 publishes English only (`localizedSites: []`
-// in the manual registry; zh-CN is the P3 flip). The zh-CN prose will live in
-// meta/i18n/zh-CN.json as an overlay keyed by the English summary string —
-// the loader already accepts it so the P3 flip is a data change, but a
-// missing overlay fails closed at generation time.
+// titles.json (the mount/name is the slug for every locale), no dual-target
+// or release-track metadata, and P0 publishes English only (`localizedSites:
+// []` in the manual registry; zh-CN is the P3 flip). The zh-CN prose will
+// live in meta/i18n/zh-CN.json as an overlay keyed by the English summary
+// string — the loader already accepts it so the P3 flip is a data change,
+// but a missing overlay fails closed at generation time.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -95,12 +100,35 @@ function assertInventoryShape(inventory, label = 'fragment-inventory.json') {
   if (!validateInventory(inventory)) fail('CLOUD_SDK_INVENTORY_SCHEMA_INVALID', `${label}: ${formatAjvErrors(validateInventory)}`)
 }
 
+function mountPath(mount) {
+  return mount.replace(/\./g, '/')
+}
+
+function pageIdentity(page) {
+  return page.kind === 'method' ? `${page.mount}#${page.name}` : page.mount
+}
+
 function fragmentPathFor(page) {
-  return page.kind === 'landing' ? 'landing.json' : `services/${page.mount}.json`
+  if (page.kind === 'landing') return 'landing.json'
+  if (page.kind === 'method') return `services/${mountPath(page.mount)}/${page.name}.json`
+  return `services/${mountPath(page.mount)}.json`
 }
 
 function outputPathFor(page) {
   return page.file
+}
+
+// The upstream docstring body after its first non-empty line (mechanical:
+// parity byte-compares a method page's `docstring` against this, so the
+// bootstrap and parity must agree on the exact rule). Null when the
+// docstring is single-line.
+function docstringBody(docstring) {
+  if (!docstring) return null
+  const lines = docstring.split('\n')
+  const first = lines.findIndex(line => line.trim() !== '')
+  if (first === -1) return null
+  const rest = lines.slice(first + 1).join('\n').trim()
+  return rest || null
 }
 
 function loadCategories(categoriesPath = path.join(META_DIR, 'categories.json')) {
@@ -116,6 +144,21 @@ function loadCategories(categoriesPath = path.join(META_DIR, 'categories.json'))
   return categories
 }
 
+// Recursively collects the JSON fragments under `services/` (hub pages and
+// method pages live side by side with client subdirectories) as paths
+// relative to `servicesRoot`, in POSIX form.
+function collectServiceFragments(servicesRoot) {
+  const files = []
+  const walk = (directory, prefix = '') => {
+    for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((left, right) => left.name.localeCompare(right.name, 'en'))) {
+      if (entry.isDirectory()) walk(path.join(directory, entry.name), prefix ? `${prefix}/${entry.name}` : entry.name)
+      else if (entry.name.endsWith('.json')) files.push(prefix ? `${prefix}/${entry.name}` : entry.name)
+    }
+  }
+  walk(servicesRoot)
+  return files
+}
+
 function loadPages(fragmentRoot = META_DIR) {
   if (!fs.existsSync(fragmentRoot)) fail('CLOUD_SDK_FRAGMENT_ROOT_MISSING', fragmentRoot)
   const landingPath = path.join(fragmentRoot, 'landing.json')
@@ -123,11 +166,10 @@ function loadPages(fragmentRoot = META_DIR) {
   const files = [landingPath]
   const servicesRoot = path.join(fragmentRoot, 'services')
   if (!fs.existsSync(servicesRoot)) fail('CLOUD_SDK_SERVICES_ROOT_MISSING', servicesRoot)
-  for (const name of fs.readdirSync(servicesRoot).sort()) {
-    if (name.endsWith('.json')) files.push(path.join(servicesRoot, name))
-  }
+  files.push(...collectServiceFragments(servicesRoot).map(relative => path.join(servicesRoot, relative)))
   const pages = []
-  const mounts = new Map()
+  const identities = new Map()
+  const identityPages = new Map()
   const slugs = new Map()
   const orders = new Set()
   for (const file of files) {
@@ -140,19 +182,16 @@ function loadPages(fragmentRoot = META_DIR) {
     if (page.kind === 'landing' && page.mount !== 'index') {
       fail('CLOUD_SDK_LANDING_MOUNT', `${relative}: landing mount must be index`)
     }
-    if (page.kind === 'service' && page.file !== `services/${page.mount}.md`) {
-      fail('CLOUD_SDK_FRAGMENT_FILE_NAME', `${relative}: service file must be services/${page.mount}.md`)
+    if (page.kind === 'service' && page.file !== `services/${mountPath(page.mount)}.md`) {
+      fail('CLOUD_SDK_FRAGMENT_FILE_NAME', `${relative}: service file must be services/${mountPath(page.mount)}.md`)
     }
-    if (page.kind === 'service') {
-      for (const section of page.sections) {
-        const expected = section.mount === page.mount ? page.mount : page.mount === section.mount.split('.')[0] ? section.mount : null
-        if (expected === null) {
-          fail('CLOUD_SDK_SECTION_MOUNT', `${relative}: section ${section.mount} is not nested under ${page.mount}`)
-        }
-      }
+    if (page.kind === 'method' && page.file !== `services/${mountPath(page.mount)}/${page.name}.md`) {
+      fail('CLOUD_SDK_FRAGMENT_FILE_NAME', `${relative}: method file must be services/${mountPath(page.mount)}/${page.name}.md`)
     }
-    if (mounts.has(page.mount)) fail('CLOUD_SDK_FRAGMENT_MOUNT_DUPLICATE', `${page.mount} (${mounts.get(page.mount)} and ${relative})`)
-    mounts.set(page.mount, relative)
+    const identity = pageIdentity(page)
+    if (identities.has(identity)) fail('CLOUD_SDK_FRAGMENT_IDENTITY_DUPLICATE', `${identity} (${identities.get(identity)} and ${relative})`)
+    identities.set(identity, relative)
+    identityPages.set(identity, page)
     if (slugs.has(page.slug)) fail('CLOUD_SDK_FRAGMENT_SLUG_DUPLICATE', `${page.slug} (${slugs.get(page.slug)} and ${relative})`)
     slugs.set(page.slug, relative)
     if (orders.has(page.order)) fail('CLOUD_SDK_FRAGMENT_ORDER_DUPLICATE', `${page.order} is used twice`)
@@ -162,7 +201,7 @@ function loadPages(fragmentRoot = META_DIR) {
   const landingPages = pages.filter(page => page.kind === 'landing')
   if (landingPages.length !== 1) fail('CLOUD_SDK_LANDING_FRAGMENT_COUNT', String(landingPages.length))
   pages.sort((left, right) => (left.kind === 'landing' ? 0 : 1) - (right.kind === 'landing' ? 0 : 1) || left.order - right.order)
-  return {pages, byMount: new Map(pages.map(page => [page.mount, page]))}
+  return {pages, byIdentity: identityPages}
 }
 
 // Release-channel vocabulary for the per-page gate (fragment `nextChannel`),
@@ -222,9 +261,9 @@ function pageSummary(page, locale, translations) {
   return translations.summaries[page.slug]
 }
 
-function methodSummary(section, method, locale, translations) {
-  if (locale === 'en') return method.summary
-  return translations.methodSummaries[`${section.mount}#${method.name}`]
+function methodSummary(page, locale, translations) {
+  if (locale === 'en') return page.summary
+  return translations.methodSummaries[`${page.mount}#${page.name}`]
 }
 
 function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
@@ -282,12 +321,16 @@ module.exports = {
   assertInventoryMatches,
   assertInventoryShape,
   buildInventory,
+  collectServiceFragments,
+  docstringBody,
   fragmentPathFor,
   loadCategories,
   loadPages,
   loadTranslations,
   methodSummary,
+  mountPath,
   outputPathFor,
+  pageIdentity,
   pageSummary,
   readCloudSdkLandingGate,
   resolveNextChannel,

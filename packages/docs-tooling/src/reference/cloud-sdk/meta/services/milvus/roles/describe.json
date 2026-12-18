@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.roles",
+  "name": "describe",
+  "file": "services/milvus/roles/describe.md",
+  "slug": "/cloud-sdk/services/milvus/roles/describe",
+  "title": "describe",
+  "order": 353,
+  "clientClass": "MilvusRolesClient",
+  "summary": "Describe a role and its granted privileges.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusRolesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

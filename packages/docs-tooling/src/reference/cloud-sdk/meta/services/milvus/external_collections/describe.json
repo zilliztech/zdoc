@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.external_collections",
+  "name": "describe",
+  "file": "services/milvus/external_collections/describe.md",
+  "slug": "/cloud-sdk/services/milvus/external_collections/describe",
+  "title": "describe",
+  "order": 335,
+  "clientClass": "MilvusExternalCollectionsClient",
+  "summary": "Describe the status of an external collection refresh job.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusExternalCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "job_id",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

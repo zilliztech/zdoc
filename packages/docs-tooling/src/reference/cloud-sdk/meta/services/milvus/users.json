@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.users",
+  "file": "services/milvus/users.md",
+  "slug": "/cloud-sdk/services/milvus/users",
+  "title": "users",
+  "order": 367,
+  "plane": "data",
+  "clientClass": "MilvusUsersClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus database user operations (/v2/vectordb/users/*, Dedicated only).",
+  "nextChannel": "include"
+}

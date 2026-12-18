@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.vectors",
+  "file": "services/milvus/vectors.md",
+  "slug": "/cloud-sdk/services/milvus/vectors",
+  "title": "vectors",
+  "order": 375,
+  "plane": "data",
+  "clientClass": "MilvusVectorsClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus entity/vector search, upsert, insert, query, get, and delete operations.",
+  "nextChannel": "include"
+}

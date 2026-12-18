@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "read_bytes",
+  "file": "services/volumes/read_bytes.md",
+  "slug": "/cloud-sdk/services/volumes/read_bytes",
+  "title": "read_bytes",
+  "order": 493,
+  "clientClass": "VolumesClient",
+  "summary": "Download and return the full bytes of a volume object.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "relative_path",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "expire_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "bytes"
+}

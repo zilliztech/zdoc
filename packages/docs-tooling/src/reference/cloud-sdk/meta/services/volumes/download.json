@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "download",
+  "file": "services/volumes/download.md",
+  "slug": "/cloud-sdk/services/volumes/download",
+  "title": "download",
+  "order": 483,
+  "clientClass": "VolumesClient",
+  "summary": "Download a single volume file or recursive directory prefix to local disk.",
+  "docstring": "Accepts either ``download(volume_name, remote_path, dest)`` or\n``download(\"volume://<volume_name>/<path>\", dest)``.",
+  "nextChannel": "include",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "remote_path",
+      "variadic": false,
+      "annotation": "str | os.PathLike[str]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "dest",
+      "variadic": false,
+      "annotation": "str | os.PathLike[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "recursive",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "overwrite",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "chunk_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 65536
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "expire_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Path | list[Path]"
+}

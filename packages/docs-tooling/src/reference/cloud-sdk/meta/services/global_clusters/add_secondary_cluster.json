@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "global_clusters",
+  "name": "add_secondary_cluster",
+  "file": "services/global_clusters/add_secondary_cluster.md",
+  "slug": "/cloud-sdk/services/global_clusters/add_secondary_cluster",
+  "title": "add_secondary_cluster",
+  "order": 103,
+  "clientClass": "GeneratedGlobalClustersClient",
+  "summary": "Add Secondary Clusters (POST /v2/globalClusters/{globalClusterId}/secondaryClusters).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedGlobalClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/globalClusters/{globalClusterId}/secondaryClusters"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/30-global-clusters.json",
+    "method": "POST",
+    "path": "/v2/globalClusters/{globalClusterId}/secondaryClusters"
+  },
+  "params": [
+    {
+      "name": "global_cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "secondary_clusters",
+      "variadic": false,
+      "annotation": "list[Mapping[str, Any]]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

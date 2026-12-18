@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.partitions",
+  "name": "release",
+  "file": "services/milvus/partitions/release.md",
+  "slug": "/cloud-sdk/services/milvus/partitions/release",
+  "title": "release",
+  "order": 350,
+  "clientClass": "MilvusPartitionsClient",
+  "summary": "Release one or more partitions from memory.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusPartitionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_names",
+      "variadic": false,
+      "annotation": "Sequence[str]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

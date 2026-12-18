@@ -15,14 +15,16 @@ const REST_META = path.join(HERE, '..', '..', 'rest', 'meta', 'openapi');
 
 // Counts are derived from the committed skeleton, never pinned as literals:
 // the refresh workflow runs this suite against an installed tree, so any
-// release that adds, removes or reshuffles services or methods would fail
+// release that adds, removes or reshuffles clients or methods would fail
 // here on a stale literal. The skeleton is not an independent input — the
 // reproducibility gate verifies it byte-for-byte against the pinned commit.
 const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'));
-const ROOT_PAGES = SKELETON.services.filter(service => service.root).length;
-const PAGE_COUNT = ROOT_PAGES + 1;
 const SERVICE_COUNT = SKELETON.services.length;
 const METHOD_COUNT = SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0);
+const PAGE_COUNT = 1 + SERVICE_COUNT + METHOD_COUNT;
+// A sample method page to mutate, derived from the committed skeleton.
+const SAMPLE_MOUNT = SKELETON.services.find(service => service.methods.some(method => method.http && method.params.length > 0)).mount;
+const SAMPLE_METHOD = SKELETON.services.find(service => service.mount === SAMPLE_MOUNT).methods.find(method => method.http && method.params.length > 0).name;
 
 function copyMeta(filter) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-parity-'));
@@ -43,54 +45,85 @@ test('committed fragments match the pinned skeleton with computed anchors', () =
 
 test('a mutated param fails mechanical parity', () => {
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/clusters.json');
+    const mountPath = SAMPLE_MOUNT.replace(/\./g, '/');
+    const file = path.join(target, 'services', mountPath, `${SAMPLE_METHOD}.json`);
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const method = fragment.sections[0].methods.find(method => method.name === 'create_dedicated');
-    method.params.find(param => param.name === 'cluster_name').required = false;
+    const paramName = SKELETON.services
+      .find(service => service.mount === SAMPLE_MOUNT)
+      .methods.find(method => method.name === SAMPLE_METHOD)
+      .params[0].name;
+    const param = fragment.params.find(candidate => candidate.name === paramName);
+    param.required = !param.required;
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_MISMATCH: clusters\.create_dedicated/);
+  assert.throws(() => verify({metaDir: root}), new RegExp(`CLOUD_SDK_PARITY_MISMATCH: ${SAMPLE_MOUNT}#${SAMPLE_METHOD}`));
 });
 
-test('a reordered method fails positional parity', () => {
+// Method pages are identity-keyed, so an upstream method reorder is
+// presentation-only: parity checks the per-client count and each identity's
+// mechanical layer, not the skeleton's positional order.
+test('a reordered method page set still passes parity (order is curated)', () => {
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/acl.json');
-    const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const methods = fragment.sections[0].methods;
-    [methods[0], methods[1]] = [methods[1], methods[0]];
-    fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
+    const mountPath = SAMPLE_MOUNT.replace(/\./g, '/');
+    const dir = path.join(target, 'services', mountPath);
+    const names = fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort();
+    const first = JSON.parse(fs.readFileSync(path.join(dir, names[0]), 'utf8'));
+    const second = JSON.parse(fs.readFileSync(path.join(dir, names[1]), 'utf8'));
+    const left = first.order;
+    first.order = second.order;
+    second.order = left;
+    fs.writeFileSync(path.join(dir, names[0]), JSON.stringify(first, null, 2));
+    fs.writeFileSync(path.join(dir, names[1]), JSON.stringify(second, null, 2));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_ORDER: acl:/);
+  // The loader only requires distinct orders, and parity does not pin the
+  // skeleton's positional order — a swapped pair of method pages verifies.
+  assert.doesNotThrow(() => verify({metaDir: root}));
 });
 
 test('a dropped rest anchor on a REST-covered operation fails the computed-anchor rule', () => {
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/clusters.json');
+    const file = path.join(target, 'services/clusters/list_clusters.json');
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const method = fragment.sections[0].methods.find(method => method.name === 'list_clusters');
-    method.restAnchor = null;
+    fragment.restAnchor = null;
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_ANCHOR_MISSING: clusters\.list_clusters/);
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_ANCHOR_MISSING: clusters#list_clusters/);
 });
 
 test('an invented rest anchor outside the REST universe fails closed', () => {
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/notebooks.json');
+    const file = path.join(target, 'services/clusters/list_clusters.json');
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const method = fragment.sections[0].methods.find(candidate => candidate.http && !candidate.restAnchor)
-      ?? fragment.sections[0].methods[0];
-    method.restAnchor = {fragment: 'packages/docs-tooling/src/reference/rest/meta/openapi/99-invented.json', method: 'POST', path: '/v2/invented'};
+    fragment.restAnchor = {fragment: 'packages/docs-tooling/src/reference/rest/meta/openapi/99-invented.json', method: 'POST', path: '/v2/invented'};
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_ANCHOR_(UNKNOWN|MISMATCH)/);
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_ANCHOR_(UNKNOWN|MISMATCH): clusters#list_clusters/);
 });
 
-test('a missing fragment fails coverage', () => {
+test('a drifted docstring body fails parity', () => {
+  const root = copyMeta(target => {
+    // notebooks.clone carries one of the multi-line upstream docstrings.
+    const file = path.join(target, 'services/notebooks/clone.json');
+    const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(typeof fragment.docstring, 'string', 'the committed clone fragment has a docstring body');
+    fragment.docstring = `${fragment.docstring}\nDrifted sentence.`;
+    fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
+  });
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_DOCSTRING: notebooks#clone/);
+});
+
+test('a missing hub page fails coverage', () => {
   const root = copyMeta(target => {
     fs.rmSync(path.join(target, 'services/clusters.json'));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_COVERAGE: missing fragments for \[clusters\]/);
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_COVERAGE: missing hub pages for \[clusters\]/);
+});
+
+test('a missing method page fails coverage', () => {
+  const root = copyMeta(target => {
+    fs.rmSync(path.join(target, 'services/clusters/list_clusters.json'));
+  });
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_COVERAGE: missing method pages for \[clusters#list_clusters\]/);
 });
 
 test('a missing skeleton file fails closed', () => {

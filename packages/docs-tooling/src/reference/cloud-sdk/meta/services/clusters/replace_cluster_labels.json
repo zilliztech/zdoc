@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "clusters",
+  "name": "replace_cluster_labels",
+  "file": "services/clusters/replace_cluster_labels.md",
+  "slug": "/cloud-sdk/services/clusters/replace_cluster_labels",
+  "title": "replace_cluster_labels",
+  "order": 88,
+  "clientClass": "ClustersClient",
+  "summary": "Replace Cluster Labels (PUT /v2/clusters/{CLUSTER_ID}/labels).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "PUT",
+    "path": "/v2/clusters/{CLUSTER_ID}/labels"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/22-cluster-operations-v2.json",
+    "method": "PUT",
+    "path": "/v2/clusters/{CLUSTER_ID}/labels"
+  },
+  "params": [
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "labels",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

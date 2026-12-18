@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "list_restore_jobs",
+  "file": "services/milvus/snapshots/list_restore_jobs.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/list_restore_jobs",
+  "title": "list_restore_jobs",
+  "order": 364,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "List snapshot restore jobs in a database (optionally filtered by collection_name).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

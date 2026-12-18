@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.partitions",
+  "file": "services/milvus/partitions.md",
+  "slug": "/cloud-sdk/services/milvus/partitions",
+  "title": "partitions",
+  "order": 343,
+  "plane": "data",
+  "clientClass": "MilvusPartitionsClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus collection partition operations (/v2/vectordb/partitions/*).",
+  "nextChannel": "include"
+}

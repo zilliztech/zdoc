@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.roles",
+  "name": "create",
+  "file": "services/milvus/roles/create.md",
+  "slug": "/cloud-sdk/services/milvus/roles/create",
+  "title": "create",
+  "order": 352,
+  "clientClass": "MilvusRolesClient",
+  "summary": "Create a new access-control role.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusRolesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

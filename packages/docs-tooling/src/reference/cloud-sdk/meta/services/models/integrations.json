@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "models.integrations",
+  "file": "services/models/integrations.md",
+  "slug": "/cloud-sdk/services/models/integrations",
+  "title": "integrations",
+  "order": 417,
+  "plane": "data",
+  "clientClass": "ModelIntegrationsClient",
+  "module": "zilliz_sdk.data.models",
+  "summary": "Global Model Integrations control-plane client for Milvus Collection Functions (`client.models.integrations`).",
+  "nextChannel": "include"
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "pipelines",
+  "name": "stream_run",
+  "file": "services/pipelines/stream_run.md",
+  "slug": "/cloud-sdk/services/pipelines/stream_run",
+  "title": "stream_run",
+  "order": 301,
+  "clientClass": "PipelinesClient",
+  "summary": "Stream live Pipeline run state and cell output deltas over SSE.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "PipelinesClient",
+  "generated": false,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/pipelines/{pipelineId}/runs/{runId}/stream"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "pipeline_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "run_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "after_seq",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": [
+          {
+            "literal": 10
+          },
+          {
+            "literal": 310
+          }
+        ]
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

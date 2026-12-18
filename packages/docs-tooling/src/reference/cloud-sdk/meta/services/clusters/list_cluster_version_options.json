@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "clusters",
+  "name": "list_cluster_version_options",
+  "file": "services/clusters/list_cluster_version_options.md",
+  "slug": "/cloud-sdk/services/clusters/list_cluster_version_options",
+  "title": "list_cluster_version_options",
+  "order": 79,
+  "clientClass": "ClustersClient",
+  "summary": "List Cluster Version Options (GET /v2/clusters/versions).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/clusters/versions"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/22-cluster-operations-v2.json",
+    "method": "GET",
+    "path": "/v2/clusters/versions"
+  },
+  "params": [
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "backup_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

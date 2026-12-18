@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.indexes",
+  "name": "list",
+  "file": "services/milvus/indexes/list.md",
+  "slug": "/cloud-sdk/services/milvus/indexes/list",
+  "title": "list",
+  "order": 342,
+  "clientClass": "MilvusIndexesClient",
+  "summary": "List all index names for a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusIndexesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

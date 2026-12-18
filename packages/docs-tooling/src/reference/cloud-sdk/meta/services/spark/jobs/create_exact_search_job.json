@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark.jobs",
+  "name": "create_exact_search_job",
+  "file": "services/spark/jobs/create_exact_search_job.md",
+  "slug": "/cloud-sdk/services/spark/jobs/create_exact_search_job",
+  "title": "create_exact_search_job",
+  "order": 450,
+  "clientClass": "SparkJobsClient",
+  "summary": "Create Exact Search Job (POST /v2/projects/{projectId}/jobs/exactSearch).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedSparkJobsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/projects/{projectId}/jobs/exactSearch"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/32-spark-job-v2.json",
+    "method": "POST",
+    "path": "/v2/projects/{projectId}/jobs/exactSearch"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "input",
+      "variadic": false,
+      "annotation": "Mapping[str, Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "output",
+      "variadic": false,
+      "annotation": "Mapping[str, Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "idempotency_key",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "resource_size",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

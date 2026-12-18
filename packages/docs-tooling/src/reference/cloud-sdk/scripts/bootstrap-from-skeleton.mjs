@@ -6,7 +6,11 @@
 // the rest anchors against the REST fragment universe, and writes:
 //
 //   meta/landing.json
-//   meta/services/<mount>.json          (one fragment per skeleton service)
+//   meta/services/<mount-path>.md.json                  — one hub page per
+//     client, root or nested (the pymilvus class-page analog; <mount-path>
+//     is the dotted mount with dots turned into slashes)
+//   meta/services/<mount-path>/<method>.json            — one method page per
+//     skeleton method (the pymilvus method-page analog)
 //   meta/categories.json
 //   meta/fragment-inventory.json
 //   meta/upstream/cloud-sdk-upstream-skeleton.json
@@ -18,7 +22,10 @@
 // refresh absorption must diff the summary layer the way the Terraform lane
 // reconciles descriptions (design/13 §4.3.4); the refresh lane
 // (upstream/cloudSdkUpstreamRefresh.js) mirrors the narrative layer back after
-// calling this. The bootstrap never stamps anything it does not derive:
+// calling this. Parameter descriptions are NOT seeded: the upstream
+// docstrings carry no structured parameter documentation, so the curated
+// per-param description is authored in the fragments by a reviewer and
+// parity exempts it. The bootstrap never stamps anything it does not derive:
 // nextChannel comes from the bootstrap argument (a hand re-run decides the
 // gate); the refresh lane passes the manual's landing gate and then mirrors
 // each page's committed gate back, so a pin bump never flips a channel.
@@ -44,7 +51,7 @@ const laneRoot = path.resolve(HERE, '..')
 const require = createRequire(import.meta.url)
 
 const {restUniverse, REST_META_RELATIVE} = require(path.join(laneRoot, 'cloudSdkParity.js'))
-const {assertInventoryShape} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
+const {assertInventoryShape, docstringBody, mountPath} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
 
 const PLANE_ORDER = {global: 0, region: 1, data: 2}
 const CATEGORIES = Object.freeze({
@@ -104,7 +111,7 @@ function humanize(name) {
   return name.replace(/_/g, ' ')
 }
 
-function buildMethod(skeletonMethod, universe) {
+function buildMethodPage(service, skeletonMethod, universe, order, gate) {
   let restAnchor = null
   if (skeletonMethod.http) {
     const key = `${skeletonMethod.http.method} ${skeletonMethod.http.path}`
@@ -117,16 +124,28 @@ function buildMethod(skeletonMethod, universe) {
       }
     }
   }
+  const clientPath = mountPath(service.mount)
   return {
+    schemaVersion: '1.0',
+    kind: 'method',
+    mount: service.mount,
     name: skeletonMethod.name,
+    file: `services/${clientPath}/${skeletonMethod.name}.md`,
+    slug: `/cloud-sdk/services/${clientPath}/${skeletonMethod.name}`,
+    title: skeletonMethod.name,
+    order,
+    clientClass: service.client_class,
+    summary: firstDocLine(skeletonMethod.docstring, humanize(skeletonMethod.name)),
+    docstring: docstringBody(skeletonMethod.docstring),
+    ...(gate ? {nextChannel: gate} : {}),
     signatureClass: skeletonMethod.signature_class,
     generated: skeletonMethod.generated,
-    summary: firstDocLine(skeletonMethod.docstring, humanize(skeletonMethod.name)),
     http: skeletonMethod.http,
     restAnchor,
+    // Key order mirrors the extractor byte-for-byte so parity can compare
+    // serialized JSON directly. No `description` here: per-parameter
+    // descriptions are a curated layer authored in the fragments.
     params: skeletonMethod.params.map(param => {
-      // Key order mirrors the extractor byte-for-byte so parity can compare
-      // serialized JSON directly.
       const copy = {
         name: param.name,
         variadic: param.variadic,
@@ -140,17 +159,6 @@ function buildMethod(skeletonMethod, universe) {
     pagination: skeletonMethod.pagination,
     iterVariant: skeletonMethod.iter_variant,
     returns: skeletonMethod.returns,
-  }
-}
-
-function buildSection(service, methodsByMount, universe) {
-  const methods = methodsByMount.get(service.mount)
-  return {
-    mount: service.mount,
-    clientClass: service.client_class,
-    generated: service.generated,
-    plane: service.plane,
-    methods: methods.map(method => buildMethod(method, universe)),
   }
 }
 
@@ -187,7 +195,6 @@ export function bootstrapFromSkeleton(options) {
     clientClass: 'ZillizCloudClient',
     summary: LANDING_SUMMARY,
     ...(landingChannel ? {nextChannel: landingChannel} : {}),
-    sections: [],
   }
   fs.writeFileSync(path.join(out, 'landing.json'), `${JSON.stringify(landing, null, 2)}\n`)
   pages.push({
@@ -205,43 +212,66 @@ export function bootstrapFromSkeleton(options) {
       fail(`nested mount ${service.mount} has no parent fragment ${parentMount}`)
     }
   }
-  for (const service of services) {
-    if (!service.root) continue
-    // Nested sub-clients render as sections of their parent page; only root
-    // mounts become pages. Section order follows the skeleton's `nested`
-    // extraction order, not the alphabetical page order.
-    const nestedSections = service.nested
-      .map(mount => services.find(candidate => candidate.mount === mount))
-      .filter(Boolean)
-      .map(candidate => buildSection(candidate, methodsByMount, universe))
-    const ownSection = buildSection(service, methodsByMount, universe)
-    const page = {
+
+  // Every client — root or nested — gets a hub page followed by its method
+  // pages (alphabetical), walking the client tree parent-first so a client's
+  // whole block stays contiguous in the sidebar order.
+  const servicesByMount = new Map(skeleton.services.map(service => [service.mount, service]))
+  const writeFragment = relative => {
+    const target = path.join(out, relative)
+    fs.mkdirSync(path.dirname(target), {recursive: true})
+    return target
+  }
+  const emitClient = service => {
+    const clientPath = mountPath(service.mount)
+    const hub = {
       schemaVersion: '1.0',
       kind: 'service',
       mount: service.mount,
-      file: `services/${service.mount}.md`,
-      slug: `/cloud-sdk/services/${service.mount}`,
-      title: service.mount,
+      file: `services/${clientPath}.md`,
+      slug: `/cloud-sdk/services/${clientPath}`,
+      title: service.mount.split('.').pop(),
       order,
       plane: service.plane,
       clientClass: service.client_class,
+      module: service.module,
       summary: firstDocLine(
         service.docstring,
         `${humanize(service.mount)} client (${service.client_class}) on the ${service.plane} plane.`,
       ),
       ...(landingChannel ? {nextChannel: landingChannel} : {}),
-      sections: [ownSection, ...nestedSections],
     }
-    fs.writeFileSync(path.join(out, 'services', `${service.mount}.json`), `${JSON.stringify(page, null, 2)}\n`)
+    fs.writeFileSync(writeFragment(hub.file.replace(/\.md$/, '.json')), `${JSON.stringify(hub, null, 2)}\n`)
     pages.push({
-      filePath: `services/${service.mount}.md`,
+      filePath: hub.file,
       kind: 'service',
       mount: service.mount,
-      slug: `/cloud-sdk/services/${service.mount}`,
-      fragment: `services/${service.mount}.json`,
+      slug: hub.slug,
+      fragment: hub.file.replace(/\.md$/, '.json'),
       order,
     })
     order += 1
+    for (const method of [...service.methods].sort((left, right) => left.name.localeCompare(right.name, 'en'))) {
+      const methodPage = buildMethodPage(service, method, universe, order, landingChannel)
+      fs.writeFileSync(writeFragment(methodPage.file.replace(/\.md$/, '.json')), `${JSON.stringify(methodPage, null, 2)}\n`)
+      pages.push({
+        filePath: methodPage.file,
+        kind: 'method',
+        mount: methodPage.mount,
+        slug: methodPage.slug,
+        fragment: methodPage.file.replace(/\.md$/, '.json'),
+        order,
+      })
+      order += 1
+    }
+    for (const childMount of [...service.nested].sort((left, right) => left.localeCompare(right, 'en'))) {
+      const child = servicesByMount.get(childMount)
+      if (!child) fail(`${service.mount} lists nested client ${childMount}, which the skeleton does not define`)
+      emitClient(child)
+    }
+  }
+  for (const service of services.filter(candidate => candidate.root)) {
+    emitClient(service)
   }
 
   fs.writeFileSync(path.join(out, 'categories.json'), `${JSON.stringify(CATEGORIES, null, 2)}\n`)
@@ -276,14 +306,12 @@ export function bootstrapFromSkeleton(options) {
   fs.writeFileSync(lockOut, `${JSON.stringify(lock, null, 2)}\n`)
 
   const counts = {pages: pages.length, services: skeleton.services.length}
-  for (const page of pages.filter(candidate => candidate.kind === 'service')) {
+  for (const page of pages.filter(candidate => candidate.kind === 'method')) {
     const fragment = JSON.parse(fs.readFileSync(path.join(out, page.fragment), 'utf8'))
-    counts.methods = (counts.methods ?? 0) + fragment.sections.reduce((sum, section) => sum + section.methods.length, 0)
-    counts.anchored = (counts.anchored ?? 0) + fragment.sections.reduce(
-      (sum, section) => sum + section.methods.filter(method => method.restAnchor).length,
-      0,
-    )
+    counts.methods = (counts.methods ?? 0) + 1
+    if (fragment.restAnchor) counts.anchored = (counts.anchored ?? 0) + 1
   }
+  counts.hubs = pages.filter(candidate => candidate.kind === 'service').length
   return {
     out,
     counts,

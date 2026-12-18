@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.databases",
+  "file": "services/milvus/databases.md",
+  "slug": "/cloud-sdk/services/milvus/databases",
+  "title": "databases",
+  "order": 329,
+  "plane": "data",
+  "clientClass": "MilvusDatabasesClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus logical database operations (/v2/vectordb/databases/*).",
+  "nextChannel": "include"
+}

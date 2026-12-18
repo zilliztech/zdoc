@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.users",
+  "name": "create",
+  "file": "services/milvus/users/create.md",
+  "slug": "/cloud-sdk/services/milvus/users/create",
+  "title": "create",
+  "order": 368,
+  "clientClass": "MilvusUsersClient",
+  "summary": "Create a new database user.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusUsersClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "user_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "password",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

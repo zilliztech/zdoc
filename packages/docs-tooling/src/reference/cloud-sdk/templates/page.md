@@ -19,8 +19,13 @@ sidebar_custom_props:
 displayed_sidebar: cloudSdkSidebar
 ---
 
+{%- if bodyHeading %}
 # {{h1}}
 
 {{summary}}
 
 {{body}}
+{%- else %}
+
+{{body}}
+{%- endif %}

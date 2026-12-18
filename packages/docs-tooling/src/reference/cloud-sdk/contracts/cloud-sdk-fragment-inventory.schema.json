@@ -25,11 +25,11 @@
         "additionalProperties": false,
         "required": ["filePath", "kind", "mount", "slug", "fragment", "order"],
         "properties": {
-          "filePath": { "type": "string", "pattern": "^(?:index\\.md|services/[a-z][a-z0-9_.]*\\.md)$" },
-          "kind": { "enum": ["landing", "service"] },
+          "filePath": { "type": "string", "pattern": "^(?:index\\.md|services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\\.md)$" },
+          "kind": { "enum": ["landing", "service", "method"] },
           "mount": { "type": "string", "pattern": "^(?:index|[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*)$" },
-          "slug": { "type": "string", "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_.]*)?$" },
-          "fragment": { "type": "string", "pattern": "^(?:landing\\.json|services/[a-z][a-z0-9_.]*\\.json)$" },
+          "slug": { "type": "string", "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?$" },
+          "fragment": { "type": "string", "pattern": "^(?:landing\\.json|services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\\.json)$" },
           "order": { "type": "integer", "minimum": 0 }
         }
       }

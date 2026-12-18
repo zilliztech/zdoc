@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark.jobs",
+  "name": "submit_backfill_precheck",
+  "file": "services/spark/jobs/submit_backfill_precheck.md",
+  "slug": "/cloud-sdk/services/spark/jobs/submit_backfill_precheck",
+  "title": "submit_backfill_precheck",
+  "order": 467,
+  "clientClass": "SparkJobsClient",
+  "summary": "Submit a Spark backfill precheck job.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "SparkJobsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.external_collections",
+  "file": "services/milvus/external_collections.md",
+  "slug": "/cloud-sdk/services/milvus/external_collections",
+  "title": "external_collections",
+  "order": 334,
+  "plane": "data",
+  "clientClass": "MilvusExternalCollectionsClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus external collection job operations (/v2/vectordb/jobs/external_collection/*).",
+  "nextChannel": "include"
+}

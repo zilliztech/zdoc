@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.databases",
+  "name": "drop",
+  "file": "services/milvus/databases/drop.md",
+  "slug": "/cloud-sdk/services/milvus/databases/drop",
+  "title": "drop",
+  "order": 332,
+  "clientClass": "MilvusDatabasesClient",
+  "summary": "Drop an empty database.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusDatabasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "global_clusters",
+  "name": "list_global_clusters",
+  "file": "services/global_clusters/list_global_clusters.md",
+  "slug": "/cloud-sdk/services/global_clusters/list_global_clusters",
+  "title": "list_global_clusters",
+  "order": 112,
+  "clientClass": "GeneratedGlobalClustersClient",
+  "summary": "List Global Clusters (GET /v2/globalClusters).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedGlobalClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/globalClusters"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/30-global-clusters.json",
+    "method": "GET",
+    "path": "/v2/globalClusters"
+  },
+  "params": [
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "globalClusters",
+    "count_field": "count"
+  },
+  "iterVariant": "iter_global_clusters",
+  "returns": "Any"
+}

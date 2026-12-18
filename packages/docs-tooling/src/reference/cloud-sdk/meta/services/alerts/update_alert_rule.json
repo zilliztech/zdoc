@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "alerts",
+  "name": "update_alert_rule",
+  "file": "services/alerts/update_alert_rule.md",
+  "slug": "/cloud-sdk/services/alerts/update_alert_rule",
+  "title": "update_alert_rule",
+  "order": 45,
+  "clientClass": "GeneratedAlertsClient",
+  "summary": "Update Alert Rule (PUT /v2/alertRules/{ALERT_RULE_ID}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedAlertsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "PUT",
+    "path": "/v2/alertRules/{ALERT_RULE_ID}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/25-metrics-and-alerts-v2.json",
+    "method": "PUT",
+    "path": "/v2/alertRules/{ALERT_RULE_ID}"
+  },
+  "params": [
+    {
+      "name": "alert_rule_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "enabled",
+      "variadic": false,
+      "annotation": "bool",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "send_resolved",
+      "variadic": false,
+      "annotation": "bool",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "level",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "metric_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "comparison_method",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "actions",
+      "variadic": false,
+      "annotation": "list[Mapping[str, Any]]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "rule_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "window_size",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "threshold",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "target_instance_ids",
+      "variadic": false,
+      "annotation": "list[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "repeat_interval_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

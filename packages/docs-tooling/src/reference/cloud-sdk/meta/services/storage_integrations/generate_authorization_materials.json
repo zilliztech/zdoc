@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "storage_integrations",
+  "name": "generate_authorization_materials",
+  "file": "services/storage_integrations/generate_authorization_materials.md",
+  "slug": "/cloud-sdk/services/storage_integrations/generate_authorization_materials",
+  "title": "generate_authorization_materials",
+  "order": 167,
+  "clientClass": "GeneratedStorageIntegrationsClient",
+  "summary": "Generate Storage Integration Authorization Materials (POST /v2/storageIntegrations/authorizationMaterials).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedStorageIntegrationsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/storageIntegrations/authorizationMaterials"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/31-storage-integration-v2.json",
+    "method": "POST",
+    "path": "/v2/storageIntegrations/authorizationMaterials"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "bucket_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

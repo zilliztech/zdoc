@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.snapshots",
+  "file": "services/milvus/snapshots.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots",
+  "title": "snapshots",
+  "order": 358,
+  "plane": "data",
+  "clientClass": "MilvusSnapshotsClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus collection snapshot operations (/v2/vectordb/snapshots/* and /v2/vectordb/jobs/snapshot/*).",
+  "nextChannel": "include"
+}

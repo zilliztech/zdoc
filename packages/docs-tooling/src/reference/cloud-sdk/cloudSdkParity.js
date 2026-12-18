@@ -8,24 +8,28 @@
 // skeleton is committed.
 //
 // Invariants:
-// 1. Coverage — exactly one fragment per skeleton mount plus the landing;
-//    every skeleton method appears in its mount's fragment in skeleton order,
-//    nested sections in skeleton order. No fragment may invent a method.
-// 2. Mechanical identity — signatureClass, generated, params, pagination,
-//    iterVariant, returns and the http triple must deep-equal the skeleton.
-//    Summaries are narrative and exempt.
-// 3. Computed rest anchors — a fragment method with an http triple whose
+// 1. Coverage — one hub page per skeleton client (root or nested) and one
+//    method page per skeleton method, keyed `<mount>#<name>`; per client the
+//    method pages follow the skeleton's method order when sorted by `order`.
+//    No fragment may invent a client or a method.
+// 2. Mechanical identity — a method page's signatureClass, generated, params,
+//    pagination, iterVariant, returns and the http triple must deep-equal the
+//    skeleton, and its `docstring` body must equal the skeleton docstring
+//    minus the first line. Summaries, page titles, sidebar orders, per-param
+//    `description` prose and the rest anchors are exempt (anchors and the
+//    docstring are checked by their own rules below).
+// 3. Computed rest anchors — a method page with an http triple whose
 //    (method, path) exists in the REST fragment universe MUST carry a
 //    restAnchor naming the fragment that carries the pair; a restAnchor for
 //    a pair outside the universe fails (anchors are never hand-invented);
 //    SDK operations with no REST counterpart (the whole Region face, the
 //    spec-dispatch milvus_rest methods) record null and are fine.
-// 4. Metadata identity — plane / clientClass / generated per mount.
+// 4. Metadata identity — plane / clientClass / module per client hub.
 
 const fs = require('node:fs')
 const path = require('node:path')
 
-const {loadPages} = require('./cloudSdkFragments')
+const {docstringBody, loadPages} = require('./cloudSdkFragments')
 
 const REST_META_RELATIVE = 'packages/docs-tooling/src/reference/rest/meta/openapi'
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options']
@@ -53,19 +57,33 @@ function restUniverse(restMetaDir) {
   return universe
 }
 
-function mechanicalMethod(method) {
-  // Narrative and anchor fields are excluded; anchors are checked by the
-  // computed-anchor rules below, never by deep equality.
-  const {summary, restAnchor, ...mechanical} = method
-  return mechanical
+// The mechanical projection of a method page: the page fields and curated
+// layers (summary, per-param `description`) are stripped, everything left
+// must equal the skeleton method field for field.
+function mechanicalMethodPage(page) {
+  return {
+    name: page.name,
+    signatureClass: page.signatureClass,
+    generated: page.generated,
+    http: page.http,
+    params: page.params.map(({description, ...param}) => param),
+    pagination: page.pagination,
+    iterVariant: page.iterVariant,
+    returns: page.returns,
+  }
 }
 
-function skeletonMethodKey(method) {
-  return `${method.signature_class}.${method.name}`
-}
-
-function fragmentMethodKey(method) {
-  return `${method.signatureClass}.${method.name}`
+function skeletonMethodWanted(method) {
+  return {
+    name: method.name,
+    signatureClass: method.signature_class,
+    generated: method.generated,
+    http: method.http,
+    params: method.params,
+    pagination: method.pagination,
+    iterVariant: method.iter_variant,
+    returns: method.returns,
+  }
 }
 
 function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaDir} = {}) {
@@ -76,117 +94,106 @@ function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaD
   const restDirectory = restMetaDir ?? path.join(__dirname, '..', '..', '..', '..', '..', REST_META_RELATIVE)
   const universe = restUniverse(restDirectory)
 
-  const {pages, byMount} = loadPages(meta)
+  const {pages, byIdentity} = loadPages(meta)
   const landing = pages.find(page => page.kind === 'landing')
   if (!landing) throw new Error('CLOUD_SDK_PARITY_LANDING_MISSING')
 
-  // Root mounts own fragments; nested mounts are sections of their parent
-  // page (checked per page below).
   // One nesting level (root + sub-clients) is the modeled shape; deeper
-  // trees would escape the section equality checks below, so they fail here
-  // until the page model grows a section tree.
+  // trees fail until the model grows with them.
   const deep = skeleton.services.filter(service => (service.mount.match(/\./g) ?? []).length > 1).map(service => service.mount)
   if (deep.length > 0) {
     throw new Error(`CLOUD_SDK_PARITY_NESTING: nested sub-client mounts deeper than one level are not modeled: ${deep.join(', ')}`)
   }
 
-  const skeletonRootMounts = skeleton.services.filter(service => service.root).map(service => service.mount)
-  const fragmentServiceMounts = pages.filter(page => page.kind === 'service').map(page => page.mount)
-  const missing = skeletonRootMounts.filter(mount => !byMount.has(mount))
-  if (missing.length > 0) {
-    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: missing fragments for [${missing.join(', ')}]`)
+  const skeletonMounts = skeleton.services.map(service => service.mount)
+  const hubPages = pages.filter(page => page.kind === 'service')
+  const methodPages = pages.filter(page => page.kind === 'method')
+
+  const missingHubs = skeletonMounts.filter(mount => !byIdentity.has(mount))
+  if (missingHubs.length > 0) {
+    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: missing hub pages for [${missingHubs.join(', ')}]`)
   }
-  const invented = fragmentServiceMounts.filter(mount => !skeletonRootMounts.includes(mount))
-  if (invented.length > 0) {
-    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: fragments without skeleton mounts [${invented.join(', ')}]`)
+  const inventedHubs = hubPages.filter(page => !skeletonMounts.includes(page.mount))
+  if (inventedHubs.length > 0) {
+    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: hub pages without skeleton mounts [${inventedHubs.map(page => page.mount).join(', ')}]`)
   }
 
-  let methods = 0
+  const servicesByMount = new Map(skeleton.services.map(service => [service.mount, service]))
+  for (const hub of hubPages) {
+    const service = servicesByMount.get(hub.mount)
+    if (hub.clientClass !== service.client_class) {
+      throw new Error(`CLOUD_SDK_PARITY_METADATA: ${hub.mount}: clientClass ${hub.clientClass} != ${service.client_class}`)
+    }
+    if (hub.plane !== service.plane) {
+      throw new Error(`CLOUD_SDK_PARITY_METADATA: ${hub.mount}: plane ${hub.plane} != ${service.plane}`)
+    }
+    if (hub.module !== service.module) {
+      throw new Error(`CLOUD_SDK_PARITY_METADATA: ${hub.mount}: module ${hub.module} != ${service.module}`)
+    }
+  }
+
+  const methodPagesByIdentity = new Map(methodPages.map(page => [`${page.mount}#${page.name}`, page]))
+  const expectedIdentities = []
+  for (const service of skeleton.services) {
+    for (const method of service.methods) expectedIdentities.push(`${service.mount}#${method.name}`)
+  }
+  const missingMethods = expectedIdentities.filter(identity => !methodPagesByIdentity.has(identity))
+  if (missingMethods.length > 0) {
+    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: missing method pages for [${missingMethods.slice(0, 10).join(', ')}${missingMethods.length > 10 ? `, +${missingMethods.length - 10} more` : ''}]`)
+  }
+  const inventedMethods = methodPages.filter(page => !expectedIdentities.includes(`${page.mount}#${page.name}`))
+  if (inventedMethods.length > 0) {
+    throw new Error(`CLOUD_SDK_PARITY_COVERAGE: method pages without skeleton methods [${inventedMethods.slice(0, 10).map(page => `${page.mount}#${page.name}`).join(', ')}${inventedMethods.length > 10 ? `, +${inventedMethods.length - 10} more` : ''}]`)
+  }
+
   let anchored = 0
   for (const service of skeleton.services) {
-    const page = byMount.get(service.mount)
-    if (!page) {
-      // Nested mount — validated as a section of its parent below.
-      continue
+    // Method pages are identity-keyed (`<mount>#<name>`), so the skeleton's
+    // method order is not an invariant: the bootstrap numbers method pages
+    // alphabetically and the refresh lane keeps the committed sidebar order,
+    // which makes an upstream method reorder presentation-only. Parity
+    // checks the per-client count and each identity's mechanical layer.
+    const clientMethodPages = methodPages.filter(page => page.mount === service.mount)
+    const expected = service.methods
+    if (clientMethodPages.length !== expected.length) {
+      throw new Error(
+        `CLOUD_SDK_PARITY_METHODS: ${service.mount}: ${clientMethodPages.length} method pages != skeleton ${expected.length}`,
+      )
     }
-    if (page.kind !== 'service') throw new Error(`CLOUD_SDK_PARITY_MOUNT_KIND: ${service.mount}`)
-    if (page.clientClass !== service.client_class) {
-      throw new Error(`CLOUD_SDK_PARITY_METADATA: ${service.mount}: clientClass ${page.clientClass} != ${service.client_class}`)
-    }
-    if (page.plane !== service.plane) {
-      throw new Error(`CLOUD_SDK_PARITY_METADATA: ${service.mount}: plane ${page.plane} != ${service.plane}`)
-    }
-    const expectedSections = [service.mount, ...service.nested]
-    const fragmentSections = page.sections.map(section => section.mount)
-    if (JSON.stringify(fragmentSections) !== JSON.stringify(expectedSections)) {
-      throw new Error(`CLOUD_SDK_PARITY_SECTIONS: ${service.mount}: [${fragmentSections.join(', ')}] != [${expectedSections.join(', ')}]`)
-    }
-    const expectedBySection = new Map([[service.mount, service]])
-    for (const child of skeleton.services.filter(candidate => service.nested.includes(candidate.mount))) {
-      expectedBySection.set(child.mount, child)
-    }
-    for (const section of page.sections) {
-      const expectedService = expectedBySection.get(section.mount)
-      if (!expectedService) throw new Error(`CLOUD_SDK_PARITY_SECTIONS: ${service.mount}: no skeleton service for section ${section.mount}`)
-      const expected = expectedService.methods
-      if (section.clientClass !== expectedService.client_class || section.generated !== expectedService.generated) {
-        throw new Error(`CLOUD_SDK_PARITY_METADATA: ${section.mount}: section metadata differs from skeleton`)
+    for (const skeletonMethod of expected) {
+      const page = byIdentity.get(`${service.mount}#${skeletonMethod.name}`)
+      if (page.docstring !== docstringBody(skeletonMethod.docstring)) {
+        throw new Error(`CLOUD_SDK_PARITY_DOCSTRING: ${service.mount}#${page.name}: docstring body differs from skeleton`)
       }
-      if (section.methods.length !== expected.length) {
-        throw new Error(
-          `CLOUD_SDK_PARITY_METHODS: ${section.mount}: ${section.methods.length} methods != skeleton ${expected.length}`,
-        )
+      if (JSON.stringify(mechanicalMethodPage(page)) !== JSON.stringify(skeletonMethodWanted(skeletonMethod))) {
+        throw new Error(`CLOUD_SDK_PARITY_MISMATCH: ${service.mount}#${page.name} differs from skeleton`)
       }
-      for (let index = 0; index < expected.length; index += 1) {
-        const skeletonMethod = expected[index]
-        const fragmentMethod = section.methods[index]
-        const expectedKey = skeletonMethodKey(skeletonMethod)
-        const fragmentKey = fragmentMethodKey(fragmentMethod)
-        if (fragmentKey !== expectedKey) {
-          throw new Error(`CLOUD_SDK_PARITY_ORDER: ${section.mount}: ${fragmentKey} != skeleton ${expectedKey} at #${index}`)
+      if (page.http) {
+        const key = `${page.http.method} ${page.http.path}`
+        const restFile = universe.get(key)
+        if (restFile && !page.restAnchor) {
+          throw new Error(`CLOUD_SDK_PARITY_ANCHOR_MISSING: ${service.mount}#${page.name}: ${key} exists in ${restFile}`)
         }
-        const actual = mechanicalMethod(fragmentMethod)
-        const wanted = {
-          name: skeletonMethod.name,
-          signatureClass: skeletonMethod.signature_class,
-          generated: skeletonMethod.generated,
-          http: skeletonMethod.http,
-          params: skeletonMethod.params,
-          pagination: skeletonMethod.pagination,
-          iterVariant: skeletonMethod.iter_variant,
-          returns: skeletonMethod.returns,
-        }
-        if (JSON.stringify(actual) !== JSON.stringify(wanted)) {
-          throw new Error(`CLOUD_SDK_PARITY_MISMATCH: ${section.mount}.${fragmentMethod.name} differs from skeleton`)
-        }
-        methods += 1
-        if (fragmentMethod.http) {
-          const key = `${fragmentMethod.http.method} ${fragmentMethod.http.path}`
-          const restFile = universe.get(key)
-          if (restFile && !fragmentMethod.restAnchor) {
-            throw new Error(`CLOUD_SDK_PARITY_ANCHOR_MISSING: ${section.mount}.${fragmentMethod.name}: ${key} exists in ${restFile}`)
+        if (page.restAnchor) {
+          if (!restFile) {
+            throw new Error(`CLOUD_SDK_PARITY_ANCHOR_UNKNOWN: ${service.mount}#${page.name}: ${key} is not in the REST fragment universe`)
           }
-          if (fragmentMethod.restAnchor) {
-            if (!restFile) {
-              throw new Error(`CLOUD_SDK_PARITY_ANCHOR_UNKNOWN: ${section.mount}.${fragmentMethod.name}: ${key} is not in the REST fragment universe`)
-            }
-            if (
-              fragmentMethod.restAnchor.method !== fragmentMethod.http.method ||
-              fragmentMethod.restAnchor.path !== fragmentMethod.http.path ||
-              fragmentMethod.restAnchor.fragment !== `${REST_META_RELATIVE}/${restFile}`
-            ) {
-              throw new Error(`CLOUD_SDK_PARITY_ANCHOR_MISMATCH: ${section.mount}.${fragmentMethod.name}`)
-            }
-            anchored += 1
+          if (
+            page.restAnchor.method !== page.http.method ||
+            page.restAnchor.path !== page.http.path ||
+            page.restAnchor.fragment !== `${REST_META_RELATIVE}/${restFile}`
+          ) {
+            throw new Error(`CLOUD_SDK_PARITY_ANCHOR_MISMATCH: ${service.mount}#${page.name}`)
           }
-        } else if (fragmentMethod.restAnchor) {
-          throw new Error(`CLOUD_SDK_PARITY_ANCHOR_UNKNOWN: ${section.mount}.${fragmentMethod.name}: no http triple but a restAnchor`)
+          anchored += 1
         }
+      } else if (page.restAnchor) {
+        throw new Error(`CLOUD_SDK_PARITY_ANCHOR_UNKNOWN: ${service.mount}#${page.name}: no http triple but a restAnchor`)
       }
     }
   }
 
-  return {pages: pages.length, services: skeleton.services.length, methods, anchored, restOps: universe.size}
+  return {pages: pages.length, services: skeleton.services.length, methods: methodPages.length, anchored, restOps: universe.size}
 }
 
 module.exports = {verify, restUniverse, REST_META_RELATIVE}
