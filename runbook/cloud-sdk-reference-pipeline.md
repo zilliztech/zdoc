@@ -68,7 +68,8 @@ summary.
 
 The PR moves the lane's meta tree in one commit — the lock, the skeleton,
 every fragment it touched (`meta/landing.json`, `meta/categories.json`,
-`meta/services/*.json`) and `meta/fragment-inventory.json` — and its body
+`meta/services/**.json` — client hub pages and method pages) and
+`meta/fragment-inventory.json` — and its body
 **is** `refresh-plan.md` from the run artifact. Mechanical fields (params,
 HTTP triples, pagination, iter pairing, returns, REST anchors) are copied from
 the new skeleton and gated by parity, so the review is about what changed
@@ -77,16 +78,19 @@ upstream and about the curated layer:
 1. **Read the skeleton diff** (`+added / ~changed / -removed` for services,
    methods and REST anchors). It decides everything below. A removed service
    or method must be an intended upstream removal.
-2. **Curate the seeded summaries.** New pages and new methods carry the first
-   line of the upstream docstring; that is the only prose a refresh writes.
+2. **Curate the seeded summaries.** A new client's hub page and its method
+   pages, and a new method page on a surviving client, carry the first line
+   of the upstream docstring; that is the only prose a refresh writes. Per
+   parameter, the curated `description` is authored by a reviewer — the
+   upstream docstrings carry no structured parameter documentation.
 3. **Place new pages.** Surviving pages keep their committed title, sidebar
-   `order` and summary; a new page is numbered after the last surviving page.
-   The sidebar groups pages by plane and sorts within each group, so a new
-   page lands last in its plane's category. Move it with `order` **and the
-   matching `fragment-inventory.json` entry** in the same PR if it belongs
-   elsewhere — the publication contract fails with
-   `CLOUD_SDK_INVENTORY_MISMATCH` when an inventory entry differs from its
-   fragment, order included.
+   `order` and summary; new pages are numbered after the last surviving one.
+   The sidebar groups pages by plane and client and sorts within each group,
+   so a new client lands last in its plane's category and a new method page
+   last in its client's. Move one with `order` **and the matching
+   `fragment-inventory.json` entry** in the same PR if it belongs elsewhere —
+   the publication contract fails with `CLOUD_SDK_INVENTORY_MISMATCH` when an
+   inventory entry differs from its fragment, order included.
 4. **Re-read the flagged summaries.** A surviving page or method whose
    upstream docstring changed keeps its reviewed wording and is listed under
    "preserved summaries whose upstream docstring changed" — decide whether the

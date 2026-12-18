@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "compact",
+  "file": "services/milvus/collections/compact.md",
+  "slug": "/cloud-sdk/services/milvus/collections/compact",
+  "title": "compact",
+  "order": 317,
+  "clientClass": "MilvusCollectionsClient",
+  "summary": "Trigger manual compaction on a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

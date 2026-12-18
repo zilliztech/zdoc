@@ -45,7 +45,10 @@ const NEXT_TAG = `zilliz-sdk-v${NEXT_VERSION}`
 const NEXT_COMMIT = 'b'.repeat(40)
 const NOW = new Date('2026-12-17T00:00:00.000Z')
 const PINNED_METHODS = COMMITTED_SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0)
-const PINNED_PAGES = COMMITTED_SKELETON.services.filter(service => service.root).length
+// Every client — root or nested — owns a hub page, and every method its own
+// page, so the pinned page count is landing + clients + methods.
+const PINNED_HUBS = COMMITTED_SKELETON.services.length
+const PINNED_PAGES = 1 + PINNED_HUBS + PINNED_METHODS
 // Guarded at load: these are scenario inputs, and upstream may remove them.
 const ALERTS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'alerts')
 const CREDENTIALS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'models.credentials')
@@ -54,6 +57,11 @@ if (!ALERTS_SERVICE || !CREDENTIALS_SERVICE) {
 }
 const ALERTS_METHODS = ALERTS_SERVICE.methods.length
 const CREDENTIALS_METHODS = CREDENTIALS_SERVICE.methods.length
+// The next release swaps `models.credentials` for `widgets` (the alerts
+// clone, so ALERTS_METHODS new method pages) and adds one acl method.
+const NEXT_HUBS = PINNED_HUBS
+const NEXT_METHODS = PINNED_METHODS - CREDENTIALS_METHODS + ALERTS_METHODS + 1
+const NEXT_PAGES = 1 + NEXT_HUBS + NEXT_METHODS
 
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 // The fixture scenario assumes specific mounts of the committed skeleton
@@ -140,8 +148,9 @@ function fakePython(root, skeletonFile) {
     return pythonBin
 }
 
-// The next release: one added page, one added method, one mechanically
-// changed method, one docstring-only change and one removed sub-client.
+// The next release: one added client (hub + method pages), one added method
+// (a new page), one mechanically changed method, one docstring-only change
+// and one removed sub-client (its hub and method pages go away).
 function nextSkeleton() {
     const next = structuredClone(COMMITTED_SKELETON)
     next.source = {...next.source, version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT}
@@ -158,7 +167,11 @@ function nextSkeleton() {
         required: false,
         plumbing: false,
     })
-    requireMethod(acl, 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
+    const groupsMethod = requireMethod(acl, 'list_acl_groups')
+    groupsMethod.docstring = 'List SCIM groups (reworded upstream).'
+    // The scenario also drops one curated parameter, so the refresh's
+    // orphaned-description ledger has a real case.
+    groupsMethod.params = groupsMethod.params.filter(param => param.name !== 'group_name')
     const models = requireService(next, 'models')
     next.services.splice(next.services.findIndex(service => service.mount === 'models.credentials'), 1)
     models.nested = models.nested.filter(mount => mount !== 'models.credentials')
@@ -193,15 +206,23 @@ function setupFixture() {
     const nextFile = path.join(root, 'next-skeleton.json')
     fs.writeFileSync(nextFile, `${JSON.stringify(next, null, 2)}\n`)
 
-    // Reviewed narrative on the committed side: a curated page title and
-    // summary, and a curated summary on the method whose upstream docstring
-    // moves.
+    // Reviewed narrative on the committed side: a curated hub title and
+    // summary, and a curated summary on the method page whose upstream
+    // docstring moves.
     const aclPath = path.join(metaDir, 'services', 'acl.json')
     const acl = readJson(aclPath)
     acl.title = 'CURATED acl title.'
     acl.summary = 'CURATED acl page summary.'
-    requireMethod(acl.sections[0], 'list_acl_groups').summary = 'CURATED list_acl_groups summary.'
     fs.writeFileSync(aclPath, `${JSON.stringify(acl, null, 2)}\n`)
+    const groupsPath = path.join(metaDir, 'services', 'acl', 'list_acl_groups.json')
+    const groups = readJson(groupsPath)
+    groups.summary = 'CURATED list_acl_groups summary.'
+    // Curated per-parameter descriptions: one on a parameter that survives
+    // the next release, one on a parameter the scenario removes (the orphan
+    // ledger case).
+    groups.params.find(param => param.name === 'page_size').description = 'CURATED page_size description.'
+    groups.params.find(param => param.name === 'group_name').description = 'CURATED group_name description.'
+    fs.writeFileSync(groupsPath, `${JSON.stringify(groups, null, 2)}\n`)
 
     const checkoutRoots = []
     return {
@@ -287,14 +308,18 @@ test('runRefresh: dry run reports refresh-available with the semantic diff and t
         assert.deepEqual(report.from, {version: COMMITTED_SKELETON.source.version, tag: COMMITTED_SKELETON.source.tag, commit: PIN})
         assert.equal(report.diff.clientChanged, false)
         assert.deepEqual(report.diff.services, {added: ['widgets'], removed: ['models.credentials'], changed: ['models'], docstringOnly: [], docstringChanged: ['models']})
-        assert.deepEqual(report.diff.pages, {added: ['widgets'], removed: []})
+        // Pages follow the client set: widgets is a new client, the removed
+        // models.credentials client takes its hub and method pages away.
+        assert.deepEqual(report.diff.pages, {added: ['widgets'], removed: ['models.credentials']})
         assert.deepEqual(
             report.diff.methods,
             {
                 added: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
                 removed: serviceOf(COMMITTED_SKELETON, 'models.credentials').methods.map(method => `models.credentials#${method.name}`).sort(),
-                changed: [`acl#${serviceOf(fixture.next, 'acl').methods.at(-1).name}`],
-                docstringOnly: ['acl#list_acl_groups'],
+                // list_acl_groups moved mechanically too (the scenario drops
+                // one of its parameters), so it is `changed`, not docstring-only.
+                changed: [`acl#${serviceOf(fixture.next, 'acl').methods.at(-1).name}`, 'acl#list_acl_groups'],
+                docstringOnly: [],
                 docstringChanged: ['acl#list_acl_groups'],
             },
         )
@@ -341,58 +366,64 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
             fs.readFileSync(path.join(fixture.root, 'next-skeleton.json'), 'utf8'),
         )
 
-        // Fragments: the new page exists, staged like the manual's landing
-        // gate, with its summaries seeded.
+        // Fragments: the new client's hub page exists, staged like the
+        // manual's landing gate, with its summary seeded, and its method
+        // pages came with it.
         const widgets = readJson(path.join(fixture.metaDir, 'services', 'widgets.json'))
         assert.equal(widgets.nextChannel, 'include')
         assert.equal(widgets.summary, 'Widgets client.')
-        assert.equal(widgets.sections[0].methods.length, ALERTS_METHODS)
-        // A new page lands after the last surviving page instead of taking
+        assert.ok(fs.existsSync(path.join(fixture.metaDir, 'services', 'widgets', 'list_alert_rules.json')), 'the widgets method pages came with the hub')
+        // A new client lands after the last surviving page instead of taking
         // its skeleton position, so no neighbour file changes.
         assert.equal(widgets.order, PINNED_PAGES + 1)
 
-        // Curated prose survives: the page summary and the summary of the
-        // method whose upstream docstring was reworded. The added method
-        // carries its docstring seed.
+        // Curated prose survives: the hub summary and the summary of the
+        // method page whose upstream docstring was reworded. The added method
+        // page carries its docstring seed.
         const acl = readJson(path.join(fixture.metaDir, 'services', 'acl.json'))
         assert.equal(acl.summary, 'CURATED acl page summary.')
         // The page heading is narrative too: the bootstrap re-seeds it from
         // the mount, the mirror gives the committed title back.
         assert.equal(acl.title, 'CURATED acl title.')
-        assert.equal(widgets.title, 'widgets', 'a new page keeps the mount as its title seed')
+        assert.equal(widgets.title, 'widgets', 'a new hub keeps the mount leaf as its title seed')
         assert.equal(alertsOf(fixture.metaDir).title, alertsOf(COMMITTED_META).title)
-        const aclMethods = acl.sections[0].methods
-        assert.equal(aclMethods.find(method => method.name === 'list_acl_groups').summary, 'CURATED list_acl_groups summary.')
-        const added = aclMethods.find(method => method.name === 'list_widget_links')
+        const aclGroups = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_acl_groups.json'))
+        assert.equal(aclGroups.summary, 'CURATED list_acl_groups summary.')
+        assert.equal(aclGroups.params.find(param => param.name === 'page_size').description, 'CURATED page_size description.', 'the curated per-parameter description survives')
+        assert.equal(aclGroups.params.some(param => param.name === 'group_name'), false, 'the removed parameter is gone')
+        const added = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_widget_links.json'))
         assert.equal(added.summary, 'List widget links.')
         assert.equal(added.http.path, '/v2/widget-links')
         // The gate keeps its committed value and the bootstrap's key position
-        // (between summary and sections): a pin bump never flips a channel,
-        // and a regenerated fragment stays byte-stable.
+        // (between the curated layer and the mechanical layer): a pin bump
+        // never flips a channel, and a regenerated fragment stays byte-stable.
         assert.deepEqual(Object.keys(acl), Object.keys(readJson(path.join(COMMITTED_META, 'services', 'acl.json'))))
+        assert.deepEqual(Object.keys(added), Object.keys(readJson(path.join(COMMITTED_META, 'services', 'acl', 'list_acl_groups.json'))))
         assert.equal(acl.nextChannel, 'include')
         assert.equal(alertsOf(fixture.metaDir).nextChannel, 'include')
         assert.deepEqual(Object.keys(alertsOf(fixture.metaDir)), Object.keys(alertsOf(COMMITTED_META)))
 
-        // The removed sub-client leaves its parent page.
+        // The removed sub-client takes its hub page and its method pages away.
         const models = readJson(path.join(fixture.metaDir, 'services', 'models.json'))
-        assert.deepEqual(models.sections.map(section => section.mount), ['models', 'models.gateway', 'models.endpoints', 'models.integrations'])
+        assert.equal(models.mount, 'models')
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'services', 'models', 'credentials.json')), false, 'the removed sub-client hub page is gone')
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'services', 'models', 'credentials')), false, 'its method pages are gone')
 
         // Inventory tracks the page set — and every entry must equal its
-        // fragment, orders included: the mirror renumbers the fragments (a
-        // new page is appended), so a bootstrap inventory left untouched
-        // would fail the publication contract with CLOUD_SDK_INVENTORY_MISMATCH.
+        // fragment, orders included: the mirror renumbers the fragments (new
+        // pages are appended), so a bootstrap inventory left untouched would
+        // fail the publication contract with CLOUD_SDK_INVENTORY_MISMATCH.
         const inventory = readJson(path.join(fixture.metaDir, 'fragment-inventory.json'))
-        assert.equal(inventory.pageCount, PINNED_PAGES + 2)
-        assert.ok(inventory.pages.some(page => page.mount === 'widgets'))
+        assert.equal(inventory.pageCount, NEXT_PAGES)
+        assert.ok(inventory.pages.some(page => page.mount === 'widgets' && page.kind === 'service'))
         const committedInventory = readJson(path.join(COMMITTED_META, 'fragment-inventory.json'))
         for (const entry of inventory.pages) {
             const fragment = readJson(path.join(fixture.metaDir, entry.fragment))
-            assert.equal(entry.order, fragment.order, `${entry.mount}: inventory order matches the mirrored fragment`)
-            const committed = committedInventory.pages.find(candidate => candidate.mount === entry.mount)
-            if (committed) assert.equal(entry.order, committed.order, `${entry.mount}: surviving pages keep their committed order in the inventory too`)
+            assert.equal(entry.order, fragment.order, `${entry.slug}: inventory order matches the mirrored fragment`)
+            const committed = committedInventory.pages.find(candidate => candidate.slug === entry.slug)
+            if (committed) assert.equal(entry.order, committed.order, `${entry.slug}: surviving pages keep their committed order in the inventory too`)
         }
-        assert.equal(inventory.pages.find(page => page.mount === 'widgets').order, PINNED_PAGES + 1, 'the appended page is inventoried at its appended order')
+        assert.equal(inventory.pages.find(page => page.slug === '/cloud-sdk/services/widgets').order, PINNED_PAGES + 1, 'the appended client is inventoried at its appended order')
         // And the real publication-contract check over the installed tree.
         assertInventoryMatches(inventory, loadPages(fixture.metaDir).pages)
 
@@ -400,33 +431,36 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         // bootstrap output: the mirror rewrites nothing it did not have to.
         // Every name must be a real fragment, or the comparison is vacuous.
         const after = treeDigest(fixture.metaDir)
-        const untouched = ['landing.json', 'categories.json', 'services/clusters.json', 'services/volumes.json', 'services/projects.json']
+        const untouched = ['landing.json', 'categories.json', 'services/clusters.json', 'services/clusters/list_clusters.json', 'services/volumes.json', 'services/projects.json']
         for (const file of untouched) {
             assert.ok(Object.hasOwn(committedDigest, file), `${file} exists in the committed meta tree`)
             assert.equal(after[file], committedDigest[file], `${file} is untouched`)
         }
 
         assert.deepEqual(report.narrative, {
-            preservedPages: PINNED_PAGES,
+            preservedPages: PINNED_HUBS - 1,
             preservedMethods: PINNED_METHODS - CREDENTIALS_METHODS,
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
-            gate: {include: PINNED_PAGES + 1, none: 0},
+            // The gate count covers the staged fragments (hubs and method
+            // pages); the landing is mirrored but not part of the count.
+            orphanedParamDescriptions: ['acl#list_acl_groups.group_name'],
+            gate: {include: NEXT_PAGES - 1, none: 0},
             // The reviewed summaries stay over the reworded docstrings — the
-            // models page kept its committed summary, the reworded
-            // list_acl_groups method its committed one — and the plan names
-            // them so the reviewer re-reads exactly those.
+            // models hub kept its committed summary, the reworded
+            // list_acl_groups method page its committed one — and the plan
+            // names them so the reviewer re-reads exactly those.
             preservedDocstringChanged: {pages: ['models'], methods: ['acl#list_acl_groups']},
         })
         assert.equal(readJson(path.join(fixture.metaDir, 'services', 'models.json')).summary, readJson(path.join(COMMITTED_META, 'services', 'models.json')).summary)
         assert.deepEqual(report.parity, {
-            pages: PINNED_PAGES + 2,
+            pages: NEXT_PAGES,
             services: fixture.next.services.length,
             methods: methodCount(fixture.next),
             anchored: anchoredKeys(fixture.next).size,
             restOps: UNIVERSE.size,
         })
-        assert.deepEqual(report.generation, {pages: PINNED_PAGES + 2, manifests: ['en']})
+        assert.deepEqual(report.generation, {pages: NEXT_PAGES, manifests: ['en']})
         // The generation smoke gate wrote into the scratch root, never into
         // the committed tree (pages, sidebar and manifest are dev-owned
         // publication state).
@@ -436,12 +470,15 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
         assert.match(markdown, /status: \*\*applied\*\*/)
         assert.match(markdown, /### Narrative layer/)
-        assert.match(markdown, new RegExp(`reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${PINNED_PAGES} page\\(s\\)`))
-        assert.match(markdown, /new pages: `widgets`/)
-        assert.match(markdown, /new pages are numbered after the last surviving page .*(sidebar groups pages by plane).*`order` and the matching `fragment-inventory\.json` entry/)
+        assert.match(markdown, new RegExp(`reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${PINNED_HUBS - 1} client page\\(s\\), ${PINNED_METHODS - CREDENTIALS_METHODS} method page\\(s\\)`))
+        assert.match(markdown, /new clients \(hub plus their method pages\): `widgets`/)
+        assert.match(markdown, /new methods \(each a new page\): `acl#list_widget_links`, /)
+        assert.match(markdown, /new pages are numbered after the last surviving page .*(sidebar groups pages by plane and client).*`order` and the matching `fragment-inventory\.json` entry/)
         assert.match(markdown, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 1 method\(s\)/)
         assert.match(markdown, /  - pages: `models`/)
         assert.match(markdown, /  - methods: `acl#list_acl_groups`/)
+        assert.match(markdown, /curated parameter descriptions whose parameter the release removed.*: 1/)
+        assert.match(markdown, /  - descriptions: `acl#list_acl_groups\.group_name`/)
         assert.match(markdown, /### Review checklist/)
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
@@ -482,6 +519,7 @@ test('installMetaTree installs fragments, then the shared files, then the skelet
 
         const atSkeleton = installStoppedAt(SKELETON)
         assert.ok(fs.existsSync(path.join(atSkeleton, 'services', 'widgets.json')), 'fragments are installed before the skeleton')
+        assert.ok(fs.existsSync(path.join(atSkeleton, 'services', 'widgets', 'list_alert_rules.json')), 'nested method pages install too')
         assert.equal(
             fs.readFileSync(path.join(atSkeleton, 'fragment-inventory.json'), 'utf8'),
             fs.readFileSync(path.join(staged, 'fragment-inventory.json'), 'utf8'),
@@ -524,7 +562,10 @@ test('mirrorNarrativeLayer gives every surviving node back its committed summary
         assert.deepEqual(Object.keys(alertsOf(staged)), Object.keys(promoted))
         assert.equal(readJson(path.join(staged, 'services', 'widgets.json')).nextChannel, 'include')
         assert.equal(readJson(path.join(staged, 'services', 'acl.json')).summary, 'CURATED acl page summary.')
-        assert.deepEqual(narrative.gate, {include: PINNED_PAGES, none: 1})
+        // Gate counts cover every staged hub and method page; the promoted
+        // alerts hub and the promoted landing are the two without a gate
+        // (the landing is not part of the per-page count).
+        assert.deepEqual(narrative.gate, {include: NEXT_PAGES - 2, none: 1})
         assert.deepEqual(Object.keys(readJson(path.join(staged, 'landing.json'))), Object.keys(promotedLanding))
 
         // The reverse: a page still gated while the bootstrap stamped nothing
@@ -548,10 +589,28 @@ test('mirrorNarrativeLayer gives every surviving node back its committed summary
         assert.equal(Object.hasOwn(readJson(path.join(stagedNone, 'services', 'widgets.json')), 'nextChannel'), false)
         const stagedLanding = readJson(path.join(stagedNone, 'landing.json'))
         assert.equal(stagedLanding.nextChannel, 'include')
-        // Sidebar order is mirrored with the rest of the narrative.
-        const committedOrders = fs.readdirSync(path.join(COMMITTED_META, 'services')).map(name => readJson(path.join(COMMITTED_META, 'services', name)).order)
+        // Sidebar order is mirrored with the rest of the narrative: the new
+        // client's hub lands after the last surviving page of any kind.
+        const {pages: committedPages} = loadPages(COMMITTED_META)
+        const maxCommittedOrder = Math.max(...committedPages.map(page => page.order))
         assert.equal(stagedAcl.order, readJson(path.join(COMMITTED_META, 'services', 'acl.json')).order)
-        assert.equal(readJson(path.join(stagedNone, 'services', 'widgets.json')).order, Math.max(...committedOrders) + 1, 'a new page lands after the last surviving page')
+        // Every new page (the widgets client's hub and method pages, and the
+        // added acl method page) lands after the last surviving page with a
+        // distinct order, each hub ahead of its own method pages; which new
+        // page takes which number follows the deterministic walk order.
+        const widgetsHub = readJson(path.join(stagedNone, 'services', 'widgets.json'))
+        const widgetMethodPages = fs.readdirSync(path.join(stagedNone, 'services', 'widgets'))
+            .filter(name => name.endsWith('.json'))
+            .map(name => readJson(path.join(stagedNone, 'services', 'widgets', name)))
+        const addedAclMethod = readJson(path.join(stagedNone, 'services', 'acl', 'list_widget_links.json'))
+        const newOrders = [widgetsHub, ...widgetMethodPages, addedAclMethod].map(page => page.order)
+        assert.equal(new Set(newOrders).size, newOrders.length, 'new pages get distinct orders')
+        for (const order of newOrders) {
+            assert.ok(order > maxCommittedOrder, `new page order ${order} lands after the last surviving page ${maxCommittedOrder}`)
+        }
+        for (const method of widgetMethodPages) {
+            assert.ok(method.order > widgetsHub.order, 'a client hub stays ahead of its own method pages')
+        }
         assert.equal(alertsOf(staged).order, alertsOf(fixture.metaDir).order)
         assert.deepEqual(Object.keys(stagedLanding), Object.keys(readJson(path.join(COMMITTED_META, 'landing.json'))))
     } finally {
@@ -691,15 +750,19 @@ test('diffSkeletons aligns services by mount and methods by name, reporting mech
     serviceOf(rewordedOnly, 'acl').docstring = 'acl doc (reworded)'
     assert.deepEqual(diffSkeletons(before, rewordedOnly).services, {added: [], removed: [], changed: [], docstringOnly: ['acl'], docstringChanged: ['acl']})
 
-    // Pages follow the `root` flag: a sub-client promoted to a root client
-    // gains a page without being a new service, a demotion loses it.
+    // Pages follow the client set now: every client owns a hub and its method
+    // pages whatever its root flag, so a promotion or demotion moves no page
+    // — only a client added or removed wholesale changes the page set.
     const withKids = structuredClone(after)
     withKids.services.push(service('acl.kids', [method('kid', 'k')], {root: false}))
     const promoted = structuredClone(withKids)
     serviceOf(promoted, 'acl.kids').root = true
     serviceOf(promoted, 'new').root = false
     assert.deepEqual(diffSkeletons(withKids, promoted).services, {added: [], removed: [], changed: ['acl.kids', 'new'], docstringOnly: [], docstringChanged: []})
-    assert.deepEqual(diffSkeletons(withKids, promoted).pages, {added: ['acl.kids'], removed: ['new']})
+    assert.deepEqual(diffSkeletons(withKids, promoted).pages, {added: [], removed: []})
+    const withoutNew = structuredClone(promoted)
+    withoutNew.services.splice(withoutNew.services.findIndex(service => service.mount === 'new'), 1)
+    assert.deepEqual(diffSkeletons(promoted, withoutNew).pages, {added: [], removed: ['new']})
 })
 
 test('diffAnchors previews the computed REST anchors gained and lost', () => {
@@ -725,12 +788,16 @@ test('refreshedLock moves release, pin and provenance and nothing else', () => {
 })
 
 test('setPageGate keeps the bootstrap key position when a gate is inserted', () => {
-    const gated = {schemaVersion: '1.0', summary: 's', nextChannel: 'include', sections: []}
-    const plain = {schemaVersion: '1.0', summary: 's', sections: []}
-    assert.deepEqual(setPageGate(gated, 'include'), gated)
-    assert.deepEqual(setPageGate(gated, undefined), plain)
-    assert.deepEqual(setPageGate(plain, 'include'), gated)
-    assert.deepEqual(Object.keys(setPageGate(plain, 'include')), ['schemaVersion', 'summary', 'nextChannel', 'sections'])
+    // Hub pages: after `summary`; method pages: after `docstring`.
+    const gatedHub = {schemaVersion: '1.0', summary: 's', nextChannel: 'include', clientClass: 'A'}
+    const plainHub = {schemaVersion: '1.0', summary: 's', clientClass: 'A'}
+    const gatedMethod = {schemaVersion: '1.0', kind: 'method', summary: 's', docstring: null, nextChannel: 'include', params: []}
+    const plainMethod = {schemaVersion: '1.0', kind: 'method', summary: 's', docstring: null, params: []}
+    assert.deepEqual(setPageGate(gatedHub, 'include'), gatedHub)
+    assert.deepEqual(setPageGate(gatedHub, undefined), plainHub)
+    assert.deepEqual(setPageGate(plainHub, 'include'), gatedHub)
+    assert.deepEqual(Object.keys(setPageGate(plainHub, 'include')), ['schemaVersion', 'summary', 'nextChannel', 'clientClass'])
+    assert.deepEqual(Object.keys(setPageGate(plainMethod, 'include')), ['schemaVersion', 'kind', 'summary', 'docstring', 'nextChannel', 'params'])
 })
 
 test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the review checklist', () => {
@@ -755,16 +822,16 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
             preservedMethods: 451,
             seededPages: ['widgets'],
             seededMethods: ['acl#list_widget_links'],
-            gate: {include: 26, none: 0},
+            gate: {include: 477, none: 0},
             preservedDocstringChanged: {pages: ['environments'], methods: ['models#chat', 'models#embed']},
         },
-        parity: {pages: 27, services: 43, methods: 452, anchored: 144, restOps: 280},
-        generation: {pages: 27, manifests: ['en']},
+        parity: {pages: 478, services: 43, methods: 452, anchored: 144, restOps: 280},
+        generation: {pages: 478, manifests: ['en']},
     })
     assert.match(applied, /status: \*\*applied\*\*/)
     assert.ok(applied.includes(`- to: \`${NEXT_TAG}\` (\`bbbbbbb\`)`))
     assert.match(applied, /methods: \+1 \/ ~1 \/ -0 \(451 -> 452\)/)
-    assert.match(applied, /needs summary curation .*: 1 page\(s\), 1 method\(s\)/)
+    assert.match(applied, /needs summary curation .*: 1 new client page\(s\), 1 new method page\(s\)/)
     assert.match(applied, /a pin bump never flips a channel/)
     assert.match(applied, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 2 method\(s\)/)
     assert.match(applied, /new pages are numbered after the last surviving page .*`order` and the matching `fragment-inventory\.json` entry/)

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "billing.invoices",
+  "file": "services/billing/invoices.md",
+  "slug": "/cloud-sdk/services/billing/invoices",
+  "title": "invoices",
+  "order": 58,
+  "plane": "global",
+  "clientClass": "InvoicesClient",
+  "module": "zilliz_sdk.control.invoices",
+  "summary": "Global Invoice client adding validated Base64 PDF byte decoding.",
+  "nextChannel": "include"
+}

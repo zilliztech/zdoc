@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "cluster",
+  "file": "services/ray/cluster.md",
+  "slug": "/cloud-sdk/services/ray/cluster",
+  "title": "cluster",
+  "order": 434,
+  "clientClass": "RayDataClient",
+  "summary": "Context manager that connects to Ray and calls stop() on exit.",
+  "docstring": "Use this when an entire Ray phase should terminate the remote companion cluster\nimmediately upon leaving the ``with`` block (stopping billing). For interactive\nexploration that keeps the warm remote cluster alive across cells, use ``connect()``.",
+  "nextChannel": "include",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "head_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "worker_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "worker_count",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 900
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "poll_interval",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "rpc_timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 30
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_transient_unavailable",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "on_stage",
+      "variadic": false,
+      "annotation": "Callable[[PrepareStatus], None] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "reconnect_grace_period",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "force_rebuild",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "target",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "insecure",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "channel_options",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "root_certificates",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "_metadata",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, str]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "ray_init_kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[ClientContext]"
+}

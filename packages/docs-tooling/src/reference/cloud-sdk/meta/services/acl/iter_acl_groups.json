@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "iter_acl_groups",
+  "file": "services/acl/iter_acl_groups.md",
+  "slug": "/cloud-sdk/services/acl/iter_acl_groups",
+  "title": "iter_acl_groups",
+  "order": 18,
+  "clientClass": "AclClient",
+  "summary": "Iterate all items from list_acl_groups across pages.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedAclClient",
+  "generated": true,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "group_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "max_pages",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 1000
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

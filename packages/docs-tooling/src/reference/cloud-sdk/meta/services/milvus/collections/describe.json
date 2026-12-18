@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "describe",
+  "file": "services/milvus/collections/describe.md",
+  "slug": "/cloud-sdk/services/milvus/collections/describe",
+  "title": "describe",
+  "order": 319,
+  "clientClass": "MilvusCollectionsClient",
+  "summary": "Describe a collection schema and metadata.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

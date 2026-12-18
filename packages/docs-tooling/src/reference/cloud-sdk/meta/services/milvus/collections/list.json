@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "list",
+  "file": "services/milvus/collections/list.md",
+  "slug": "/cloud-sdk/services/milvus/collections/list",
+  "title": "list",
+  "order": 325,
+  "clientClass": "MilvusCollectionsClient",
+  "summary": "List all collection names in the target database.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.vectors",
+  "name": "search",
+  "file": "services/milvus/vectors/search.md",
+  "slug": "/cloud-sdk/services/milvus/vectors/search",
+  "title": "search",
+  "order": 381,
+  "clientClass": "MilvusVectorsClient",
+  "summary": "Perform approximate nearest neighbor vector search.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusVectorsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "data",
+      "variadic": false,
+      "annotation": "Sequence[Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "anns_field",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "limit",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "filter",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "output_fields",
+      "variadic": false,
+      "annotation": "Sequence[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "search_params",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "partition_names",
+      "variadic": false,
+      "annotation": "Sequence[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

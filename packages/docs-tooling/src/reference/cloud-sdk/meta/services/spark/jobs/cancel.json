@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark.jobs",
+  "name": "cancel",
+  "file": "services/spark/jobs/cancel.md",
+  "slug": "/cloud-sdk/services/spark/jobs/cancel",
+  "title": "cancel",
+  "order": 448,
+  "clientClass": "SparkJobsClient",
+  "summary": "Cancel a running Spark batch job by ID.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "SparkJobsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "job_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

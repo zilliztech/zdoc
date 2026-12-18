@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "arrow_fs",
+  "file": "services/volumes/arrow_fs.md",
+  "slug": "/cloud-sdk/services/volumes/arrow_fs",
+  "title": "arrow_fs",
+  "order": 477,
+  "clientClass": "VolumesClient",
+  "summary": "Return a PyArrow FileSystem backed by this Volume (for Ray Data, PyArrow, and Parquet).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "prefix",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": ""
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "expire_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

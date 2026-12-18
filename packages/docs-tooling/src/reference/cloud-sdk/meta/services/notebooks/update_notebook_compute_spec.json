@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "update_notebook_compute_spec",
+  "file": "services/notebooks/update_notebook_compute_spec.md",
+  "slug": "/cloud-sdk/services/notebooks/update_notebook_compute_spec",
+  "title": "update_notebook_compute_spec",
+  "order": 265,
+  "clientClass": "NotebooksClient",
+  "summary": "Bind or switch a Notebook's compute spec (restarts an active idle session) (PATCH /v2/notebooks/{notebookId}/spec).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedNotebooksClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "PATCH",
+    "path": "/v2/notebooks/{notebookId}/spec"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "compute_spec_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "spark.jobs",
+  "file": "services/spark/jobs.md",
+  "slug": "/cloud-sdk/services/spark/jobs",
+  "title": "jobs",
+  "order": 447,
+  "plane": "data",
+  "clientClass": "SparkJobsClient",
+  "module": "zilliz_sdk.data.spark",
+  "summary": "Global Spark batch jobs client (`client.spark.jobs`).",
+  "nextChannel": "include"
+}

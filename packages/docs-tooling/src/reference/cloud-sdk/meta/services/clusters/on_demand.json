@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "clusters.on_demand",
+  "file": "services/clusters/on_demand.md",
+  "slug": "/cloud-sdk/services/clusters/on_demand",
+  "title": "on_demand",
+  "order": 91,
+  "plane": "global",
+  "clientClass": "GeneratedOnDemandComputeClient",
+  "module": "zilliz_sdk.control._generated.global_plane.on_demand_compute",
+  "summary": "Generated global control-plane operations for on_demand_compute.",
+  "nextChannel": "include"
+}

@@ -118,22 +118,48 @@ test('the refresh workflow keeps the lane-specific wiring the shared contract do
     assert.doesNotMatch(JSON.stringify(workflow.jobs.refresh), /REST_UPSTREAM_REFRESH_PAT/)
 })
 
-// A page large enough for git to pair a renamed copy as a rename (R) instead
-// of a delete plus an add.
-function servicePage(mount, summary = `Service ${mount}.`) {
-    const methods = Array.from({length: 40}, (_, index) => ({
-        name: `method_${index}`,
-        params: [{name: 'filter', type: 'str', default: null}],
-        http: {method: 'GET', path: `/v2/${mount}/${index}`},
-    }))
+// Client hub and method fragments shaped like the real ones. The staging
+// step is git plumbing — it never parses the fragments — so the shapes only
+// need to exercise the file layout, including a nested method page.
+function clientFragment(mount, summary = `Service ${mount}.`) {
     return `${JSON.stringify({
         schemaVersion: '1.0',
         kind: 'service',
         mount,
-        file: `${mount}.json`,
-        slug: mount,
+        file: `services/${mount}.md`,
+        slug: `/cloud-sdk/services/${mount}`,
+        title: mount,
+        order: 1,
+        plane: 'global',
+        clientClass: 'AclClient',
+        module: `zilliz_sdk.control.${mount}`,
         summary,
-        sections: [{mount, methods}],
+        nextChannel: 'include',
+    }, null, 2)}\n`
+}
+
+function methodFragment(mount, name) {
+    return `${JSON.stringify({
+        schemaVersion: '1.0',
+        kind: 'method',
+        mount,
+        name,
+        file: `services/${mount}/${name}.md`,
+        slug: `/cloud-sdk/services/${mount}/${name}`,
+        title: name,
+        order: 2,
+        clientClass: 'AclClient',
+        summary: `The ${name} operation.`,
+        docstring: null,
+        nextChannel: 'include',
+        signatureClass: 'AclClient',
+        generated: true,
+        http: {plane: 'global', method: 'GET', path: `/v2/${mount}/${name}`},
+        restAnchor: null,
+        params: [{name: 'filter', variadic: false, annotation: 'str | None', default: {literal: null}, required: false, plumbing: false}],
+        pagination: null,
+        iterVariant: null,
+        returns: 'Any',
     }, null, 2)}\n`
 }
 
@@ -147,7 +173,9 @@ function runStagingStep(mutate, {gitignore = ''} = {}) {
         git('config', 'user.name', 'test')
         git('config', 'user.email', 'test@example.com')
         fs.mkdirSync(path.join(root, META, 'services'), {recursive: true})
-        fs.writeFileSync(path.join(root, META, 'services', 'old.json'), servicePage('old'))
+        fs.writeFileSync(path.join(root, META, 'services', 'old.json'), clientFragment('old'))
+        fs.mkdirSync(path.join(root, META, 'services', 'old'), {recursive: true})
+        fs.writeFileSync(path.join(root, META, 'services', 'old', 'list.json'), methodFragment('old', 'list'))
         fs.writeFileSync(path.join(root, META, 'landing.json'), '{}\n')
         if (gitignore) fs.writeFileSync(path.join(root, '.gitignore'), `${gitignore}\n`)
         git('add', '-A')
@@ -169,16 +197,20 @@ function runStagingStep(mutate, {gitignore = ''} = {}) {
 
 test('the staging step accepts renamed, added, modified and deleted fragments', {skip: process.platform === 'win32'}, () => {
     const service = name => path.join(META, 'services', name)
-    // A page renamed upstream is staged as one rename once both halves are
-    // in the index; the guard must not read that as an unstaged change.
+    // A client renamed upstream is a directory move (its hub plus its method
+    // pages); the guard must not read any of it as an unstaged change.
     const renamed = runStagingStep(root => {
-        fs.writeFileSync(path.join(root, service('renamed.json')), servicePage('renamed'))
+        fs.mkdirSync(path.join(root, service('renamed')), {recursive: true})
+        fs.writeFileSync(path.join(root, service('renamed.json')), clientFragment('renamed'))
+        fs.writeFileSync(path.join(root, service('renamed'), 'list.json'), methodFragment('renamed', 'list'))
         fs.rmSync(path.join(root, service('old.json')))
+        fs.rmSync(path.join(root, service('old')), {recursive: true})
     })
     assert.equal(renamed.status, 0, renamed.stderr)
     const mixed = runStagingStep(root => {
-        fs.writeFileSync(path.join(root, service('added.json')), servicePage('added'))
-        fs.writeFileSync(path.join(root, service('old.json')), servicePage('old', 'Service old, reworded.'))
+        fs.writeFileSync(path.join(root, service('added.json')), clientFragment('added'))
+        fs.writeFileSync(path.join(root, service('old.json')), clientFragment('old', 'Service old, reworded.'))
+        fs.writeFileSync(path.join(root, service('old'), 'added.json'), methodFragment('old', 'added'))
         fs.writeFileSync(path.join(root, META, 'landing.json'), '{"title": "reworded"}\n')
     })
     assert.equal(mixed.status, 0, `${mixed.stdout}${mixed.stderr}`)
@@ -197,7 +229,7 @@ test('the staging step refuses a fragment the ignore rules kept out of the commi
     // out would be missing from the committed fragments while every other
     // gate passed; a plain `git status` never lists ignored files.
     const result = runStagingStep(
-        root => fs.writeFileSync(path.join(root, META, 'services', 'hidden.json'), servicePage('hidden')),
+        root => fs.writeFileSync(path.join(root, META, 'services', 'hidden.json'), clientFragment('hidden')),
         {gitignore: `${META}/services/hidden.json`},
     )
     assert.equal(result.status, 1)

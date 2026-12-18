@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.aliases",
+  "name": "drop",
+  "file": "services/milvus/aliases/drop.md",
+  "slug": "/cloud-sdk/services/milvus/aliases/drop",
+  "title": "drop",
+  "order": 314,
+  "clientClass": "MilvusAliasesClient",
+  "summary": "Drop an alias.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusAliasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "alias_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

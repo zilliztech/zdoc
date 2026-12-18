@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.vectors",
+  "name": "get",
+  "file": "services/milvus/vectors/get.md",
+  "slug": "/cloud-sdk/services/milvus/vectors/get",
+  "title": "get",
+  "order": 377,
+  "clientClass": "MilvusVectorsClient",
+  "summary": "Retrieve entities by primary key ID(s).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusVectorsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "id",
+      "variadic": false,
+      "annotation": "Sequence[int | str] | int | str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "output_fields",
+      "variadic": false,
+      "annotation": "Sequence[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "partition_names",
+      "variadic": false,
+      "annotation": "Sequence[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

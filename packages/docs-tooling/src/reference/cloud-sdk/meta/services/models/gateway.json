@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "models.gateway",
+  "file": "services/models/gateway.md",
+  "slug": "/cloud-sdk/services/models/gateway",
+  "title": "gateway",
+  "order": 403,
+  "plane": "region",
+  "clientClass": "GeneratedModelGatewayClient",
+  "module": "zilliz_sdk.control._generated.region_plane.model_gateway",
+  "summary": "Generated region control-plane operations for model_gateway.",
+  "nextChannel": "include"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "observability",
+  "name": "export_observability_metrics",
+  "file": "services/observability/export_observability_metrics.md",
+  "slug": "/cloud-sdk/services/observability/export_observability_metrics",
+  "title": "export_observability_metrics",
+  "order": 268,
+  "clientClass": "GeneratedObservabilityClient",
+  "summary": "Scrape low-cardinality production compute metrics in OpenMetrics 1.0 format (GET /v2/observability/metrics/export).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedObservabilityClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/observability/metrics/export"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

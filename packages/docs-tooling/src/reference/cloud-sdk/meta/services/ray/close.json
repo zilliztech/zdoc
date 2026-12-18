@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "close",
+  "file": "services/ray/close.md",
+  "slug": "/cloud-sdk/services/ray/close",
+  "title": "close",
+  "order": 433,
+  "clientClass": "RayDataClient",
+  "summary": "Shut down the local Ray Client session without stopping the remote companion Ray cluster.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "None"
+}

@@ -42,9 +42,9 @@ client = ZillizCloudClient(
 
 | Plane | Service clients |
 | --- | --- |
-| Global control plane | 16 |
-| Region control plane | 4 |
-| Data plane | 5 |
+| Global control plane | 19 |
+| Region control plane | 5 |
+| Data plane | 19 |
 
 ## Extras-gated clients\{#extras-gated-clients}
 

@@ -52,7 +52,10 @@ function walkFiles(root, relative = '') {
 
 function isDerivationInput(relative) {
   if (relative === 'landing.json') return true
-  if (/^services\/[a-z][a-z0-9_.]*\.json$/u.test(relative)) return true
+  // Client hub pages (services/acl.json) and method pages
+  // (services/acl/create_role.json) — every fragment under services/, any
+  // depth.
+  if (/^services\/[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)*\.json$/u.test(relative)) return true
   if (/^i18n\/[a-z]{2}(?:-[A-Z]{2})?\.json$/u.test(relative)) return true
   return false
 }

@@ -2,15 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zilliz.com/contracts/cloud-sdk-page-fragment.schema.json",
   "title": "Cloud SDK Page Fragment",
-  "description": "One fragment is the source of truth for one published page: meta/landing.json for the manual landing page and meta/services/<mount>.json for each service client. Mechanical fields (params, HTTP triples, pagination, iter pairing, returns) are copied from the pinned skeleton by the bootstrap script and are gated by the parity suite against meta/upstream/cloud-sdk-upstream-skeleton.json; page titles, sidebar order and summary prose are the curated layer, which the refresh lane mirrors onto surviving pages; rest anchors are computed against the REST fragment universe.",
+  "description": "One fragment is the source of truth for one published page: meta/landing.json for the manual landing page, meta/services/<mount-path>.json for each client hub page (one per client, root or nested), and meta/services/<mount-path>/<method>.json for each method page (one per skeleton method). Mechanical fields (params, HTTP triples, pagination, iter pairing, returns, the method page's docstring body) are copied from the pinned skeleton by the bootstrap script and are gated by the parity suite against meta/upstream/cloud-sdk-upstream-skeleton.json; page titles, sidebar order, summary prose and per-parameter descriptions are the curated layer, which the refresh lane mirrors onto surviving pages; rest anchors are computed against the REST fragment universe.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "kind", "mount", "file", "slug", "title", "order", "plane", "clientClass", "summary", "nextChannel"],
+  "required": ["schemaVersion", "kind", "mount", "file", "slug", "title", "order", "summary"],
   "allOf": [
-    {
-      "if": { "properties": { "kind": { "const": "service" } } },
-      "then": { "required": ["sections"], "properties": { "sections": { "minItems": 1 } } }
-    },
     {
       "if": { "properties": { "kind": { "const": "landing" } } },
       "then": {
@@ -19,129 +15,150 @@
           "file": { "const": "index.md" },
           "slug": { "const": "/cloud-sdk" },
           "plane": { "enum": ["global"] },
-          "clientClass": { "const": "ZillizCloudClient" },
-          "sections": { "maxItems": 0 }
+          "clientClass": { "const": "ZillizCloudClient" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "service" } } },
+      "then": {
+        "required": ["plane", "clientClass", "nextChannel", "module"],
+        "properties": {
+          "file": { "pattern": "^services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\\.md$" },
+          "slug": { "pattern": "^/cloud-sdk/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*$" },
+          "plane": { "enum": ["global", "region", "data"] },
+          "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+          "module": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*$" },
+          "name": false,
+          "docstring": false,
+          "signatureClass": false,
+          "generated": false,
+          "http": false,
+          "restAnchor": false,
+          "params": false,
+          "pagination": false,
+          "iterVariant": false,
+          "returns": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "method" } } },
+      "then": {
+        "required": ["name", "nextChannel", "docstring", "signatureClass", "generated", "http", "restAnchor", "params", "pagination", "iterVariant", "returns"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "file": { "pattern": "^services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*/[a-z][a-z0-9_]*\\.md$" },
+          "slug": { "pattern": "^/cloud-sdk/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*/[a-z][a-z0-9_]*$" },
+          "plane": false,
+          "module": false
         }
       }
     }
   ],
   "properties": {
     "schemaVersion": { "const": "1.0" },
-    "kind": { "enum": ["landing", "service"] },
+    "kind": { "enum": ["landing", "service", "method"] },
     "mount": {
       "description": "Dotted client mount, `index` for the landing page.",
       "type": "string",
       "pattern": "^(?:index|[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*)$"
     },
-    "file": { "type": "string", "pattern": "^(?:index\\.md|services/[a-z][a-z0-9_.]*\\.md)$" },
-    "slug": { "type": "string", "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_.]*)?$" },
+    "name": {
+      "description": "Method pages only: the method name; identifies the page together with `mount` as `<mount>#<name>`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "file": { "type": "string" },
+    "slug": { "type": "string" },
     "title": {
-      "description": "Page heading and sidebar label (curated layer: the bootstrap seeds it from the mount, the refresh lane mirrors the committed title onto surviving pages).",
+      "description": "Page heading and sidebar label (curated layer: the bootstrap seeds it from the mount leaf or the method name, the refresh lane mirrors the committed title onto surviving pages).",
       "type": "string",
       "minLength": 1
     },
     "order": {
-      "description": "Sidebar position (curated layer: the bootstrap numbers pages by skeleton position; the refresh lane mirrors the committed order onto surviving pages and appends new pages after the last one). Orders must be distinct; the loader sorts pages by it, landing first.",
+      "description": "Sidebar position (curated layer: the bootstrap numbers pages plane by plane and client by client — a client's hub page followed by its method pages in alphabetical order; the refresh lane mirrors the committed order onto surviving pages and appends new pages after the last surviving one). Orders must be distinct; the loader sorts pages by it, landing first.",
       "type": "integer",
       "minimum": 0
     },
-    "plane": { "enum": ["global", "region", "data"] },
-    "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
     "summary": {
       "description": "Page summary (curated layer: seeded from the first docstring line, mirrored by the refresh lane onto surviving pages).",
       "type": "string",
       "minLength": 1
     },
+    "module": {
+      "description": "Client hub pages only: the client's fully qualified Python module path from the skeleton (rendered on the hub page's class fence).",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+    },
+    "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "plane": { "enum": ["global", "region", "data"] },
     "nextChannel": {
-      "description": "Release-channel gate for this page (terraform P0 precedent: greenfield references stage whole-manual on NEXT; promotion is a reviewed master PR that deletes the field).",
+      "description": "Release-channel gate for this page (terraform P0 precedent: greenfield references stage whole-manual on NEXT; promotion is a reviewed master PR that deletes the field from every fragment and drops it from this schema's per-kind required lists).",
       "enum": ["include"]
     },
-    "sections": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["mount", "clientClass", "generated", "plane", "methods"],
-        "properties": {
-          "mount": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$" },
-          "clientClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
-          "generated": { "type": "boolean" },
-          "plane": { "enum": ["global", "region", "data"] },
-          "methods": { "type": "array", "items": { "$ref": "#/$defs/method" } }
+    "docstring": {
+      "description": "Method pages only: the upstream docstring body after the first line (mechanical, byte-compared against the skeleton by parity; null when the docstring is single-line).",
+      "oneOf": [{ "type": "null" }, { "type": "string", "minLength": 1 }]
+    },
+    "signatureClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "generated": { "type": "boolean" },
+    "http": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plane", "method", "path"],
+          "properties": {
+            "plane": { "enum": ["global", "region"] },
+            "method": { "type": "string", "pattern": "^[A-Z]+$" },
+            "path": { "type": "string", "pattern": "^/" }
+          }
         }
-      }
-    }
+      ]
+    },
+    "restAnchor": {
+      "description": "Cross-reference to the zdoc REST fragment carrying the same method+path (computed, design/15 §4): present if and only if the REST fragment universe contains the pair. `linkText` is rendered as a pointer to the RESTful reference.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fragment", "method", "path"],
+          "properties": {
+            "fragment": { "type": "string", "pattern": "^packages/docs-tooling/src/reference/rest/meta/openapi/[a-z0-9._-]+\\.json$" },
+            "method": { "type": "string", "pattern": "^[A-Z]+$" },
+            "path": { "type": "string", "pattern": "^/" }
+          }
+        }
+      ]
+    },
+    "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
+    "pagination": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "page_param", "size_param"],
+          "properties": {
+            "mode": { "type": "string", "minLength": 1 },
+            "page_param": { "type": "string", "minLength": 1 },
+            "size_param": { "type": "string", "minLength": 1 },
+            "items_field": { "type": "string", "minLength": 1 },
+            "next_cursor_field": { "type": "string", "minLength": 1 },
+            "count_field": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "iterVariant": {
+      "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^iter_[a-z0-9_]*$" }]
+    },
+    "returns": { "oneOf": [{ "type": "null" }, { "type": "string" }] }
   },
   "$defs": {
-    "method": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "signatureClass", "generated", "summary", "http", "restAnchor", "params", "pagination", "iterVariant", "returns"],
-      "properties": {
-        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-        "signatureClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
-        "generated": { "type": "boolean" },
-        "summary": {
-          "description": "First line of the upstream docstring (curated; bootstrap seeds it, reviewers may tighten it).",
-          "type": "string",
-          "minLength": 1
-        },
-        "http": {
-          "oneOf": [
-            { "type": "null" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["plane", "method", "path"],
-              "properties": {
-                "plane": { "enum": ["global", "region"] },
-                "method": { "type": "string", "pattern": "^[A-Z]+$" },
-                "path": { "type": "string", "pattern": "^/" }
-              }
-            }
-          ]
-        },
-        "restAnchor": {
-          "description": "Cross-reference to the zdoc REST fragment carrying the same method+path (computed, design/15 §4): present if and only if the REST fragment universe contains the pair. `linkText` is rendered as a pointer to the RESTful reference.",
-          "oneOf": [
-            { "type": "null" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["fragment", "method", "path"],
-              "properties": {
-                "fragment": { "type": "string", "pattern": "^packages/docs-tooling/src/reference/rest/meta/openapi/[a-z0-9._-]+\\.json$" },
-                "method": { "type": "string", "pattern": "^[A-Z]+$" },
-                "path": { "type": "string", "pattern": "^/" }
-              }
-            }
-          ]
-        },
-        "params": { "type": "array", "items": { "$ref": "#/$defs/param" } },
-        "pagination": {
-          "oneOf": [
-            { "type": "null" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["mode", "page_param", "size_param"],
-              "properties": {
-                "mode": { "type": "string", "minLength": 1 },
-                "page_param": { "type": "string", "minLength": 1 },
-                "size_param": { "type": "string", "minLength": 1 },
-                "items_field": { "type": "string", "minLength": 1 },
-                "next_cursor_field": { "type": "string", "minLength": 1 },
-                "count_field": { "type": "string", "minLength": 1 }
-              }
-            }
-          ]
-        },
-        "iterVariant": {
-          "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^iter_[a-z0-9_]*$" }]
-        },
-        "returns": { "oneOf": [{ "type": "null" }, { "type": "string" }] }
-      }
-    },
     "param": {
       "type": "object",
       "additionalProperties": false,
@@ -158,7 +175,12 @@
           ]
         },
         "required": { "type": "boolean" },
-        "plumbing": { "type": "boolean" }
+        "plumbing": { "type": "boolean" },
+        "description": {
+          "description": "Per-parameter description prose (curated layer: the upstream docstrings carry no structured parameter documentation, so the bootstrap leaves this out and a reviewer authors it page by page; parity exempts it).",
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

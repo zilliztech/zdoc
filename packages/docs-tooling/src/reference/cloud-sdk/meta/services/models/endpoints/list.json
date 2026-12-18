@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.endpoints",
+  "name": "list",
+  "file": "services/models/endpoints/list.md",
+  "slug": "/cloud-sdk/services/models/endpoints/list",
+  "title": "list",
+  "order": 401,
+  "clientClass": "ModelEndpointsClient",
+  "summary": "List active Zilliz Proxy models and project model endpoints (`GET /v2/models/endpoints`).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelEndpointsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "capability",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "mode",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

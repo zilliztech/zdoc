@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "regions",
+  "name": "list",
+  "file": "services/regions/list.md",
+  "slug": "/cloud-sdk/services/regions/list",
+  "title": "list",
+  "order": 144,
+  "clientClass": "GeneratedRegionsClient",
+  "summary": "List Cloud Regions (GET /v2/regions).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedRegionsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/regions"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/18-cloud-meta-v2.json",
+    "method": "GET",
+    "path": "/v2/regions"
+  },
+  "params": [
+    {
+      "name": "cloud_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

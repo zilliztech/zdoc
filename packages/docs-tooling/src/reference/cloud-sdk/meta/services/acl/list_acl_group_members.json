@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "list_acl_group_members",
+  "file": "services/acl/list_acl_group_members.md",
+  "slug": "/cloud-sdk/services/acl/list_acl_group_members",
+  "title": "list_acl_group_members",
+  "order": 25,
+  "clientClass": "AclClient",
+  "summary": "List Group Members (GET /v2/groups/{groupId}/members).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedAclClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/groups/{groupId}/members"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/34-cloud-access-control-operations-v2.json",
+    "method": "GET",
+    "path": "/v2/groups/{groupId}/members"
+  },
+  "params": [
+    {
+      "name": "group_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "members",
+    "count_field": "count"
+  },
+  "iterVariant": "iter_acl_group_members",
+  "returns": "Any"
+}

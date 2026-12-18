@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.roles",
+  "name": "drop",
+  "file": "services/milvus/roles/drop.md",
+  "slug": "/cloud-sdk/services/milvus/roles/drop",
+  "title": "drop",
+  "order": 354,
+  "clientClass": "MilvusRolesClient",
+  "summary": "Drop an access-control role.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusRolesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "projects",
+  "name": "update_project_plan",
+  "file": "services/projects/update_project_plan.md",
+  "slug": "/cloud-sdk/services/projects/update_project_plan",
+  "title": "update_project_plan",
+  "order": 142,
+  "clientClass": "GeneratedProjectsClient",
+  "summary": "Upgrade Project (PATCH /v2/projects/{projectId}/plan).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedProjectsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "PATCH",
+    "path": "/v2/projects/{projectId}/plan"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/21-project-operations-v2.json",
+    "method": "PATCH",
+    "path": "/v2/projects/{projectId}/plan"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "plan",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.indexes",
+  "name": "describe",
+  "file": "services/milvus/indexes/describe.md",
+  "slug": "/cloud-sdk/services/milvus/indexes/describe",
+  "title": "describe",
+  "order": 340,
+  "clientClass": "MilvusIndexesClient",
+  "summary": "Describe index build progress and parameters.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusIndexesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "index_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

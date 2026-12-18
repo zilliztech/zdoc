@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.external_collections",
+  "name": "list",
+  "file": "services/milvus/external_collections/list.md",
+  "slug": "/cloud-sdk/services/milvus/external_collections/list",
+  "title": "list",
+  "order": 336,
+  "clientClass": "MilvusExternalCollectionsClient",
+  "summary": "List external collection refresh jobs.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusExternalCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}
