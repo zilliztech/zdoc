@@ -1,0 +1,7 @@
+check:
+  - localhost:19530
+  - 127.0.0.1
+  - root:Milvus
+# Intentional OSS default the MilvusClientV2 token documentation describes verbatim.
+allow:
+  - 'you can set this to `root:Milvus`'

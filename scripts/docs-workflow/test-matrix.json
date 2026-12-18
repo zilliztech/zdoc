@@ -1205,21 +1205,16 @@
       "paths": [
         "content/en/byoc/tutorials/**",
         "content/en/guides/tutorials/**",
-        "content/en/reference/api/java/java/v2/**",
         "content/en/reference/api/python/python/**",
         "content/zh-CN/byoc/tutorials/**",
         "content/zh-CN/guides/tutorials/**",
         "content/zh-CN/onpremise/**",
-        "generated/en/sidebars/go.sidebar.js",
         "generated/en/sidebars/guides-byoc.sidebar.js",
         "generated/en/sidebars/guides.sidebar.js",
-        "generated/en/sidebars/java.sidebar.js",
         "generated/en/sidebars/python.sidebar.js",
         "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
         "generated/zh-CN/sidebars/guides.sidebar.js",
-        "generated/en/manifests/lark-revisions/go.json",
         "generated/en/manifests/lark-revisions/guides.json",
-        "generated/en/manifests/lark-revisions/java.json",
         "generated/en/manifests/lark-revisions/python.json",
         "generated/en/manifests/reference.json",
         "generated/zh-CN/manifests/guides-source-publication.json"
@@ -1234,7 +1229,7 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English java/python SDK Reference — node, cpp, and go left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
+      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English Python SDK Reference — node, cpp, go, and java left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
     },
     {
       "id": "evidence-rest-derivation",

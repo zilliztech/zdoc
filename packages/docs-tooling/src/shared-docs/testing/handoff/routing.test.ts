@@ -46,7 +46,7 @@ it('routes and validates the node group with its own upstream and render manuals
   expect(classifySourceRoute(nodeUrl, {availablePages: ['node/Collections-createCollection']}))
     .toMatchObject({kind: 'shared-page', group: 'node', page: 'Collections-createCollection', directory: 'shared-docs/node/pages/Collections-createCollection'})
   // Non-shared groups stay invalid even with fabricated availability evidence.
-  expect(classifySourceRoute(nodeUrl.replace('node/pages', 'java/pages'), {availablePages: ['java/Collections-createCollection']}))
+  expect(classifySourceRoute(nodeUrl.replace('node/pages', 'unsupported/pages'), {availablePages: ['unsupported/Collections-createCollection']}))
     .toMatchObject({kind: 'invalid', code: 'OWNERSHIP_CONFIG_MISSING'})
   const identity = {group: 'node', page: 'Collections-createCollection', inputs_sha256: sha, record: sharedReceiptPath('node', 'Collections-createCollection')}
   expect(validateSharedPageIdentity(identity)).toBe(identity)

@@ -32,6 +32,18 @@ it('resolves group-relative .md paths by unique basename only in path-link layou
   expect(rewriteLinksAndImages(input('[a](../Collections/X.md)', overrides)))
     .toMatchObject({ errors: [{ code: 'LINK_UNKNOWN_FORM' }] })
 })
+it('resolves repeated basenames by source-relative path in nested manual layouts', () => {
+  const sourceFile = 'site/en/Collections/StructFieldSchema/StructFieldSchema.md'
+  const sharedPages = new Map([
+    ['site/en/Collections/StructFieldSchema/addField.md', 'StructFieldSchema-addField'],
+    ['site/en/Collections/CollectionSchema/addField.md', 'CollectionSchema-addField']])
+  const targets = new Map([
+    ['site/en/Collections/StructFieldSchema/addField.md', '## Struct'],
+    ['site/en/Collections/CollectionSchema/addField.md', '## Collection']])
+  const overrides = { sourceFile, pathLinks: true, sharedPages, targets }
+  expect(rewriteLinksAndImages(input('[local](addField.md) [peer](../CollectionSchema/addField.md)', overrides)))
+    .toHaveProperty('markdown', '[local](./StructFieldSchema-addField) [peer](./CollectionSchema-addField)')
+})
 it('validates YAML shape, filename keys and destination values with source lines', () => {
   for (const yaml of ['[bad', '- boolean.md', 'plain', 'foo: page', '../a.md: page', 'a.md: /root', 'a.md: https://milvus.io.evil.test/x', 'a.md: https://example.test', 'a.md: 7']) {
     expect(parseLinkMap(yaml, context), yaml).toHaveProperty('errors')
