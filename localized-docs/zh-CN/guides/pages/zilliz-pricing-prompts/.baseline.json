@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "zilliz-pricing-prompts",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-pricing-prompts.json",
     "file_sha256": "a56e2276720cea05ff7a0dadbbd4fad9a1e132b060f9c8fe8bafe77502fba1fd",

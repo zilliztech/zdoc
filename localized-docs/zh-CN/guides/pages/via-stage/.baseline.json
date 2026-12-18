@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "via-stage",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/via-stage.json",
     "file_sha256": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82",

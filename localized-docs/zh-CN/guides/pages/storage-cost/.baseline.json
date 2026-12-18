@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "storage-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/storage-cost.json",
     "file_sha256": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2",

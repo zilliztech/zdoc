@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "zilliz-gemini-extension",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-gemini-extension.json",
     "file_sha256": "3da663b6665a4c52e4d5cdd4595b31af7217cb9747df6ad6ae97166d619a8b6b",

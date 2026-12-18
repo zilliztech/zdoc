@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "select-zilliz-cloud-service-plans",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/select-zilliz-cloud-service-plans.json",
     "file_sha256": "80595b87de05c942a2a91c298e8a216b242fb23b0830be2df87973c005dc74be",

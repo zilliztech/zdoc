@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "audit-logs",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/auditing/audit-logs.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
     "file_sha256": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4",

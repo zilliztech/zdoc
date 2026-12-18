@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "audit-log-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
     "file_sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c",

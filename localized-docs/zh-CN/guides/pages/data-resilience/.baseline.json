@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "data-resilience",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/architecture/data-resilience.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/data-resilience.json",
     "file_sha256": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",

@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "zilliz-cluster-connection-prompts",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-cluster-connection-prompts.json",
     "file_sha256": "a7a5e6160222c6177fa0ff6a8fe58e41c681abd835dd4fbfd3776833e7a4219b",

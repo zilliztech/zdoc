@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "schedule-automatic-backups",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
     "file_sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",

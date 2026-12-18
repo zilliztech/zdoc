@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "switchover-and-failover",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/switchover-and-failover.json",
     "file_sha256": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56",

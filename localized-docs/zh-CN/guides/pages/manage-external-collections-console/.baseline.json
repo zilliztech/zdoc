@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-external-collections-console",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
     "file_sha256": "c1734011482d13c28a276c25cfc9ec07ea69490e86c0b172fd5e81e88ec18fcc",

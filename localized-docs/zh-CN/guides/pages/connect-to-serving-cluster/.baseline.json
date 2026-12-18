@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "connect-to-serving-cluster",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/connect-to-serving-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/connect-to-serving-cluster.json",
     "file_sha256": "520886c760ebef8f86ea611ca8f365b9d3164d4643a774b25aec1c97fc2771cb",

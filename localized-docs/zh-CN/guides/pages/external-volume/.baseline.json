@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "external-volume",
-    "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+    "dev_commit": "800ef8f74ebc98c32620fb5d140c73e38795da6e",
     "en_path": "content/en/guides/tutorials/development/volume/external-volume.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/external-volume.json",
     "file_sha256": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b",

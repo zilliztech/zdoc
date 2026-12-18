@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cost-optimization",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
     "file_sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2",

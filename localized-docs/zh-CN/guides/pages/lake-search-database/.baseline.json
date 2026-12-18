@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "lake-search-database",
-    "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+    "dev_commit": "800ef8f74ebc98c32620fb5d140c73e38795da6e",
     "en_path": "content/en/guides/tutorials/development/database/lake-search-database.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
     "file_sha256": "7e945dceb2f75f889b27fe92f47e3e2afd16b6d9295c2fba989bc20f8e960a48",

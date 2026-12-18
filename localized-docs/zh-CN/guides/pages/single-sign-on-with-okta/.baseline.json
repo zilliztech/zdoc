@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "single-sign-on-with-okta",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/single-sign-on-with-okta.json",
     "file_sha256": "25c5ccb7ab6609a5f50053fa1a6d20d954d3ce25103e3e0701c89e1c23d52288",
