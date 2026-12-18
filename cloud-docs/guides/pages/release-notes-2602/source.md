@@ -47,7 +47,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## New Region: 🇮🇪 AWS Ireland
+        ## New Region: 🇮🇪 AWS Ireland\{#new-region-aws-ireland}
 
     </div>
 
