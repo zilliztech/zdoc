@@ -177,7 +177,7 @@ it; `metadata` backfills lifecycle display (`beta`, `added_since`,
 `deprecate_since`, `last_modified`, `notebook`, `keywords`) and migrated
 identity (`type`, `token`, `sidebar_position`) — absent fields keep the
 per-page defaults byte-for-byte. Links resolve within the manual page set by
-globally unique basename (`./<page-id>`, matching the published SDK reference
+source-relative path, falling back to a unique basename (`./<page-id>`, matching the published SDK reference
 convention); unresolved `.md` targets fail the build. Every build stages the
 manual record at `manifests/shared-manuals/<manual>.json` in the output
 directory (production maps it to

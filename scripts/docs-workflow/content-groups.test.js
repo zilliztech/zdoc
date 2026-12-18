@@ -33,7 +33,7 @@ test('defines the Python content group ownership contract', () => {
 
 test('exposes publication-registry snapshots for revision inventory generation', () => {
   // rest, cli, terraform, and cloud-sdk are spec-generated, and node, rust,
-  // cpp, and go generate from the shared-docs Git lock; none of them resolves
+  // cpp, go, and java generate from the shared-docs Git lock; none of them resolves
   // a Lark source snapshot.
   assert.equal(getContentGroup('rest').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').sourceSnapshots.length, 0);
@@ -50,7 +50,10 @@ test('exposes publication-registry snapshots for revision inventory generation',
   assert.equal(getContentGroup('go').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('go').hasLarkSources, false);
   assert.equal(getContentGroup('go').hasSharedSources, true);
-  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'cloud-sdk', 'node', 'rust', 'cpp', 'go'].includes(name))) {
+  assert.equal(getContentGroup('java').hasSharedSources, true);
+  assert.equal(getContentGroup('java').hasLarkSources, false);
+  assert.equal(getContentGroup('java').sourceSnapshots.length, 0);
+  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'cloud-sdk', 'node', 'rust', 'cpp', 'go', 'java'].includes(name))) {
     assert.ok(getContentGroup(group).sourceSnapshots.length > 0, group);
     assert.equal(Object.isFrozen(getContentGroup(group).sourceSnapshots), true, group);
     assert.equal(getContentGroup(group).hasSharedSources, false, group);

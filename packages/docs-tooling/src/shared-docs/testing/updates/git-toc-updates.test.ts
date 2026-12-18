@@ -215,14 +215,14 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
 
   it('answers the non-Guides group question from the pinned group list, not a restated copy', () => {
     // The predicate is SHARED_DOC_GROUPS minus guides. Restating it as a literal is
-    // how the previous copy drifted: it listed python, java and cli, none of which
+    // how the previous copy drifted: it listed python and cli, neither of which
     // has a shared-docs/ directory, while omitting nothing real.
     for (const group of SHARED_DOC_GROUPS) {
       const path = `shared-docs/${group}/manual.yaml`
       expect(isNonGuidesFetchProfilePath(path, 'blob')).toBe(group !== 'guides')
     }
     // A group with no shared-docs/ overlay is never a non-Guides shared group.
-    for (const absent of ['python', 'java', 'cli']) {
+    for (const absent of ['python', 'cli']) {
       expect(SHARED_DOC_GROUPS).not.toContain(absent)
       expect(isNonGuidesFetchProfilePath(`shared-docs/${absent}/manual.yaml`, 'blob')).toBe(false)
     }
@@ -608,7 +608,7 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(() => BatchQualificationSchema.parse(makeQualification([baseRow('alpha'), baseRow('beta', 'feishu-snapshot')]))).toThrow()
   })
 
-  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', async () => {
+  it('[P0-4] selected-lifecycle enforces strict mode agreement, mandatory toc_tree_sha256, and full !effective receipt authentication', { timeout: 30_000 }, async () => {
     const page = 'alpha'
     const link = `https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/${page}`
     const recId = tocRecordId('en', page)

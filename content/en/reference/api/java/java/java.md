@@ -19,7 +19,7 @@ The [Milvus Java SDK](https://github.com/milvus-io/milvus-sdk-java) is the Java 
 - **Typed v2 API** — Build requests with Java builders and consume operation-specific response types.
 - **Collection and index management** — Define schemas, create collections and indexes, and control collection loading.
 - **Data and vector operations** — Insert, upsert, delete, query, search, and run hybrid searches from Java applications.
-- **Cloud administration** — Manage databases, partitions, users, roles, and resource groups available to your cluster.
+- **Cloud administration** — Manage databases, partitions, users, and roles.
 - **Client pooling** — Use the SDK pool classes when an application needs to manage multiple client connections.
 - **Optional BulkWriter artifact** — Add `milvus-sdk-java-bulkwriter` separately when preparing files for bulk import.
 
@@ -31,21 +31,21 @@ The SDK requires Java 8 or later. Add the core artifact with Maven:
 <dependency>
     <groupId>io.milvus</groupId>
     <artifactId>milvus-sdk-java</artifactId>
-    <version>3.0.8</version>
+    <version>3.0.15</version>
 </dependency>
 ```
 
 Or use Gradle:
 
 ```groovy
-implementation 'io.milvus:milvus-sdk-java:3.0.8'
+implementation 'io.milvus:milvus-sdk-java:3.0.15'
 ```
 
 Use the same release number for `io.milvus:milvus-sdk-java-bulkwriter` when your application needs BulkWriter. Check Maven Central or the SDK repository before pinning a version in production.
 
 ## Connect to Zilliz Cloud
 
-Copy the public endpoint from the cluster **Connect** card and use an API key or cluster credential as the token.
+Copy the public endpoint from the cluster **Connect** card and use a Zilliz Cloud API key or your cluster credentials in the form `username:password` as the token. The default credentials for a local Milvus installation do not apply to Zilliz Cloud.
 
 ```java
 import io.milvus.v2.client.ConnectConfig;
@@ -72,7 +72,7 @@ try {
 
 ## Resources
 
-- [Java SDK v2 Reference](./java/java/v2-Client-ConnectConfig)
+- [Java SDK v2 Reference](./java/java/Client-ConnectConfig)
 - [Java SDK source repository](https://github.com/milvus-io/milvus-sdk-java)
 - [Java SDK examples](https://github.com/milvus-io/milvus-sdk-java/tree/master/examples)
 

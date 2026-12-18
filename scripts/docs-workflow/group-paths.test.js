@@ -41,8 +41,7 @@ test('reference groups map reference outputs into docs-reference i18n', () => {
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python',
   ]);
   assert.deepEqual(getGroupPaths('java').translationOutputs, [
-    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java/java/v2',
-    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java/java/v1',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java/java',
   ]);
   assert.deepEqual(getGroupPaths('node').translationOutputs, [
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs',

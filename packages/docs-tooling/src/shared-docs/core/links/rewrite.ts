@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { posix } from 'node:path'
 import { diagnostic, parseYaml } from '../yaml'
 import { collectHeadings, createAnchorResolver } from './anchors'
 import { linkCandidates } from './candidates'
@@ -65,10 +66,11 @@ export function rewriteLinksAndImages(input: RewriteInput) {
       continue
     }
     const hash = ref.url.indexOf('#')
-    let file = hash < 0 ? ref.url : ref.url.slice(0, hash)
-    if (kind === 'page-path') {
-      // Basenames are globally unique in this layout; resolve group-relative paths by filename.
-      file = file.slice(file.lastIndexOf('/') + 1)
+    const file = hash < 0 ? ref.url : ref.url.slice(0, hash)
+    let targetKey = file
+    if (input.pathLinks && (kind === 'page-path' || kind === 'page')) {
+      const relative = posix.join(posix.dirname(input.linkSourceFile ?? input.sourceFile), file)
+      targetKey = input.sharedPages.has(relative) ? relative : posix.basename(file)
       kind = 'page'
     }
     // Excluded pages never publish; one-sided pages are absent from this channel's tree.
@@ -77,9 +79,10 @@ export function rewriteLinksAndImages(input: RewriteInput) {
     // identity collision checks, but guarded regardless); a channel-absent basename is
     // by definition a live page's, so it strips unconditionally. Without a construct
     // span (HTML anchors) resolution fails closed below.
-    const lowercase = file.toLowerCase()
-    const configExcluded = input.excluded?.has(lowercase) && !input.sharedPages.has(file)
-    const channelAbsent = input.channelAbsent?.has(lowercase)
+    const basename = file.slice(file.lastIndexOf('/') + 1)
+    const lowercase = basename.toLowerCase()
+    const configExcluded = input.excluded?.has(lowercase) && !input.sharedPages.has(targetKey)
+    const channelAbsent = input.channelAbsent?.has(lowercase) || input.channelAbsent?.has(targetKey)
     if (kind === 'page' && (configExcluded || channelAbsent) && ref.text !== undefined && ref.full) {
       const other = context.channel === 'next' ? 'current' : 'next'
       const message = configExcluded
@@ -92,19 +95,19 @@ export function rewriteLinksAndImages(input: RewriteInput) {
       continue
     }
     const fragment = hash < 0 ? undefined : ref.url.slice(hash + 1)
-    const target = kind === 'anchor' ? input.markdown : input.targets.get(file)
+    const target = kind === 'anchor' ? input.markdown : input.targets.get(targetKey)
     let destination = ''
     // Links to this page's own output must survive the page's projection; raw
     // upstream targets still contain headings that remove/replace transforms drop.
     let projected = false
     if (kind === 'page') {
-      const shared = input.sharedPages.get(file)
+      const shared = input.sharedPages.get(targetKey)
       const mapped = input.linkMap.get(file)
       if (shared !== undefined) {
         destination = `./${shared}`
         projected = shared === input.context.page
         // Manual-local pages have no upstream commit; they are present by construction.
-        if (target == null && !input.manualCloudPages?.has(file)) {
+        if (target == null && !input.manualCloudPages?.has(targetKey)) {
           fail(ref, 'LINK_TARGET_ABSENT', `Shared target is absent in this commit: ${file}`, { target: file })
           continue
         }
@@ -127,7 +130,7 @@ export function rewriteLinksAndImages(input: RewriteInput) {
     if (fragment !== undefined) {
       let anchor = fragment
       try { anchor = decodeURIComponent(fragment) } catch { /* Invalid fragments cannot match a heading. */ }
-      const anchorSource = projected ? input.markdown : target ?? input.manualCloudPages?.get(file)
+      const anchorSource = projected ? input.markdown : target ?? input.manualCloudPages?.get(targetKey)
       const resolved = anchorSource == null ? {} : resolveAnchor(anchorSource, anchor,
         input.anchorCloudFallback)
       if (resolved.ambiguous) {

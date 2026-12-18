@@ -486,18 +486,19 @@ const definitions = [
   {
     id: 'java',
     kind: 'reference',
+    // Migrated from the Lark Drive v1/v2 manuals to a whole-manual shared-docs
+    // group: the English producer is the Git-pinned shared-docs/java projection.
+    // The old v1/v2 output directories sit inside the new outputDir, so the
+    // publication's normal deletion pass retires them; no retiredPaths entry is
+    // needed.
     sources: {
-      'english-v1-2.4': remote('onePager', 'D0cfwvTqMiyhSrkCUv4c1a2Fnjd', 'A4ivb7y2XaIND9s93QZcvwykn0d', 'java/v2.4.x/v1', undefined, 'v2.4.x', 'retired'),
-      'english-v2-2.4': remote('drive', 'Sg3EfIgVtlTkeBdtguJchE9ynne', 'WqHJb3zimaxXjssk4Kic4GEDnte', 'java/v2.4.x/v2', 'javaV2', 'v2.4.x', 'fallback'),
-      'english-v2.5': remote('drive', 'LJ6MfN5wzlHjz8dB642cjUh8nqq', 'Hsq1bRcqraeQW0sGFJbcI3YIn3d', 'java/v2.5.x/v2', 'javaV225', 'v2.5.x', 'fallback', 'english-v2-2.4'),
-      'english-v2.6': remote('drive', 'B1agfRbPglv4tpdTkjlcUMgVnRV', 'Sbtcbm660abngWsXryKct5nOn2e', 'java/v2.6.x/v2', 'javaV226', 'v2.6.x', 'fallback', 'english-v2.5'),
-      'english-v3.0': remote('drive', 'C4Ckfsx5qlKHbnd5PVrcpxvTn2d', 'AOFDbSmwma9XrNsLa8KcQgt9ngc', 'java/v3.0.x/v2', 'javaV230', 'v3.0.x', 'active', 'english-v2.6'),
-      chineseTranslation: local('content/zh-CN/reference/api/java/java/v2'),
+      java: shared('shared-docs/java'),
+      chineseTranslation: local('content/zh-CN/reference/api/java/java'),
     },
-    sourceOrder: ['english-v1-2.4', 'english-v2-2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0', 'chineseTranslation'],
+    sourceOrder: ['java', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v3.0', 'reference/api/java/java/v2', 'reference', 'java', 'zilliz', ['reference/api/java/java/v1'], undefined, ['content/en/reference/api/java/java/java.md']),
-      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/java/java/v2', 'reference', 'java', 'zilliz', ['reference/api/java/java/v1']),
+      en: publication('en', 'java', 'reference/api/java/java', 'reference', 'java', 'zilliz', undefined, ['java.md']),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/java/java', 'reference', 'java', 'zilliz'),
     },
     presentation: {
       referenceKind: 'java',
