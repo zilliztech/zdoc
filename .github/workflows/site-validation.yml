@@ -776,20 +776,22 @@ jobs:
       # the publication integrity gate exactly there, and the vitest gates
       # never execute the CLI boundary suites that could have caught it). This
       # check is BLOCKING by design: it rehearses that composition against the
-      # pull request's head - dev's tip merged with the PR head,
-      # master-authoritative paths forced, every candidate-derived group
-      # regenerated through the same publish-group lanes, the candidate
-      # verified with the sync's contract tooling and inventories. Nothing is
-      # pushed and no production state is touched. When the rehearsal fails,
-      # the attribution step recomposes with origin's master tip in a separate
-      # worktree: a PR-attributable failure (master rehearses clean) is fixed
-      # in the PR, while a dev-side failure (master fails the same way) still
-      # blocks the merge because landing it would strand the next sync - land
-      # the repair on master first (its own PR rehearses clean), let the sync
-      # carry it to dev, then rebase.
+      # pull request's merge preview - dev's tip merged with the tree master
+      # would have after merging this PR, master-authoritative paths forced,
+      # every candidate-derived group regenerated through the same
+      # publish-group lanes, the candidate verified with the sync's contract
+      # tooling and inventories. The preview (github.sha) rather than the PR
+      # head is the tooling identity, because the sync merges exact master
+      # commits: a stale PR base must not count stale master state against the
+      # candidate. Nothing is pushed and no production state is touched. When
+      # the rehearsal fails, the attribution step recomposes with origin's
+      # master tip in a separate worktree: a PR-attributable failure (master
+      # rehearses clean) is fixed in the PR, while a dev-side failure (master
+      # fails the same way) still blocks the merge because landing it would
+      # strand the next sync - land the repair on master first (its own PR
+      # rehearses clean), let the sync carry it to dev, then rebase.
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           filter: blob:none
       - uses: pnpm/action-setup@v5
@@ -797,10 +799,10 @@ jobs:
         with:
           node-version: '22'
           cache: pnpm
-      - name: Rehearse the sync candidate with this pull request's tooling
+      - name: Rehearse the sync candidate with this pull request's merge preview
         id: candidate
         env:
-          TOOLING_SHA: ${{ github.event.pull_request.head.sha }}
+          TOOLING_SHA: ${{ github.sha }}
           # The Chinese REST lane runs the zh-CN publication adapters, whose
           # Aliyun image validator needs the provider module and image-bed
           # origin even though spec-generated REST pages carry no images.
@@ -823,7 +825,7 @@ jobs:
           IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
           set -euo pipefail
-          echo "The sync candidate rehearsal failed with this PR's tooling against the dev tip."
+          echo "The sync candidate rehearsal failed with this PR's merge preview against the dev tip."
           git fetch --no-tags origin master
           master_tip=$(git rev-parse origin/master)
           dev_sha=$(git rev-parse origin/dev)

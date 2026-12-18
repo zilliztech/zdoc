@@ -52,6 +52,11 @@ function defaultRun({command, args}, {cwd, env}) {
 // not-yet-synced dev contract copy cannot skew the composition.
 function composeCandidate(cwd, {devSha, toolingSha, log}) {
   runGit(cwd, ['checkout', '--detach', '--quiet', devSha]);
+  // Fresh CI checkouts carry no committer identity; set the same repo-local
+  // bot identity the sync workflow's compose step uses. No-op locally, where
+  // an identity already exists.
+  runGit(cwd, ['config', 'user.name', 'github-actions[bot]']);
+  runGit(cwd, ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
   runGit(cwd, ['merge', '--no-ff', '--no-commit', toolingSha]);
   const contract = loadContract({cwd});
   const authoritativePaths = contract.masterAuthoritativePaths ?? [];

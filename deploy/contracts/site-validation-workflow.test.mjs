@@ -574,8 +574,15 @@ test('the sync candidate rehearsal blocks merges on the exact composition the sy
   // dispatched candidate validation checks an already-composed tree.
   assert.match(job, /name: Sync candidate rehearsal \(blocking\)/);
   assert.match(job, /if: \$\{\{ github\.event_name == 'pull_request' \}\}/);
-  assert.match(job, /ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
-  assert.match(job, /fetch-depth: 0\n          filter: blob:none/);
+  // The tooling identity is the pull request's merge preview (github.sha on
+  // pull_request events), not the PR head: the sync merges exact master
+  // commits, so a stale PR base must not count stale master state against the
+  // candidate. The checkout therefore names no ref and receives the preview.
+  const rehearsalCheckout = job.match(/- uses: actions\/checkout@v5\n        with:\n(?:          .*\n)*?          fetch-depth: 0\n          filter: blob:none/);
+  assert.ok(rehearsalCheckout, 'the rehearsal checkout must keep the full-depth blobless preview checkout');
+  assert.doesNotMatch(rehearsalCheckout[0], /ref:/);
+  assert.match(job, /TOOLING_SHA: \$\{\{ github\.sha \}\}/);
+  assert.match(job, /name: Rehearse the sync candidate with this pull request's merge preview/);
 
   // The rehearsal composes and verifies exactly what the sync workflow does.
   assert.match(job, /node scripts\/docs-workflow\/rehearse-sync-candidate\.js \\$/m);
