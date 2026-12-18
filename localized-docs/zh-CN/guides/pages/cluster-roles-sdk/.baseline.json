@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cluster-roles-sdk",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cluster-roles-sdk.json",
     "file_sha256": "dd0ba08a03de3392ed28011135d6483fe156cea1475a43425177180657eeb897",

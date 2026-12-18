@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-platform-users",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-platform-users.json",
     "file_sha256": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",

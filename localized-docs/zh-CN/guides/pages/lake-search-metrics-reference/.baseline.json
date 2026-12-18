@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "lake-search-metrics-reference",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-metrics-reference.json",
     "file_sha256": "b872de0494c44738fb059ccb539fa6d613349e390e4d91f024750910359f378f",

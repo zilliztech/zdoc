@@ -225,6 +225,17 @@ function hasBalancedAdmonitions(
   return depth === 0
 }
 
+// Section hashes include the gaps between blocks. Compare the parsed blocks in
+// order so blank lines in code, changed headings and channel moves still count.
+function sameSectionBlocks(before: SectionNode, after: SectionNode): boolean {
+  if (before.blocks.length !== after.blocks.length) return false
+  return before.blocks.every((block, index) => {
+    const next = after.blocks[index]
+    return block.kind === next.kind && block.sha256 === next.sha256 &&
+      block.channel === next.channel && block.tabValue === next.tabValue
+  })
+}
+
 function isNextOnlySection(sec: SectionNode): boolean {
   const substantive = sec.blocks.filter(
     b => b.kind !== 'channel-open' && b.kind !== 'channel-close',
@@ -2222,7 +2233,7 @@ export function computeThreeWayDiff(input: {
         const promotedFromNext = isNextOnlySection(baseSec) && hasProdVisibleBlocks(newSec)
         if (!promotedFromNext) {
           // 1) If EN did not modify this section in baseEn -> newEn, never synthesize a duplicate translation.
-          if (baseSec.sha256 === newSec.sha256) {
+          if (baseSec.sha256 === newSec.sha256 || sameSectionBlocks(baseSec, newSec)) {
             continue
           }
           // 2) If EN modified this section AND curZh has unmapped legacy ZH sections, this is likely a

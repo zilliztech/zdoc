@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "data-import-storage-options",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/data-import/data-import-storage-options.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/data-import-storage-options.json",
     "file_sha256": "b8d5b52621c9f2e560d92048842df4dba325554c3da8746f2d7244fdcfad56b4",

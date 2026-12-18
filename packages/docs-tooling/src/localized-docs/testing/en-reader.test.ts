@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -31,7 +32,12 @@ afterEach(() => {
 describe('readVerifiedEnSnapshot with cloud_page CloudPageReceipt', () => {
   it('verifies CloudPageReceipt digests and channel for guides and guides-byoc outputs', async () => {
     const devRoot = makeTempDir()
-    const devCommit = 'a'.repeat(40)
+    const git = (...args: string[]) => execFileSync('git', ['-C', devRoot, ...args], { encoding: 'utf8' }).trim()
+    git('init', '--quiet', '--initial-branch=dev')
+    git('config', 'user.name', 'Test')
+    git('config', 'user.email', 'test@example.com')
+    git('commit', '--quiet', '--allow-empty', '-m', 'input')
+    const inputCommit = git('rev-parse', 'HEAD')
     const masterSha = 'b'.repeat(64)
     const saasMdx = '---\ntitle: "Billing | Cloud"\nslug: /billing-overview\n---\n\n# Billing Overview\n\nSaaS billing.\n'
     const byocMdx = '---\ntitle: "Billing | BYOC"\nslug: /billing-overview\n---\n\n# Billing Overview\n\nBYOC billing.\n'
@@ -41,6 +47,7 @@ describe('readVerifiedEnSnapshot with cloud_page CloudPageReceipt', () => {
 
     const saasDigests = computeChannelDigests(saasStripped.body)
     const byocDigests = computeChannelDigests(byocStripped.body)
+    const receiptPath = 'generated/en/manifests/cloud-pages/guides/billing-overview.json'
     const saasPath = 'content/en/guides/tutorials/billing-overview.md'
     const byocPath = 'content/en/byoc/tutorials/billing-overview.md'
 
@@ -48,12 +55,12 @@ describe('readVerifiedEnSnapshot with cloud_page CloudPageReceipt', () => {
     writeRel(devRoot, byocPath, byocMdx)
     writeRel(
       devRoot,
-      'generated/en/manifests/cloud-pages/guides/billing-overview.json',
+      receiptPath,
       JSON.stringify({
         schema_version: 1,
         page_id: 'billing-overview',
         master_sha: 'c'.repeat(40),
-        dev_commit: devCommit,
+        dev_commit: inputCommit,
         channel: 'next',
         source_sha256: masterSha,
         shared_config_sha256: 'd'.repeat(64),
@@ -74,12 +81,21 @@ describe('readVerifiedEnSnapshot with cloud_page CloudPageReceipt', () => {
       }),
     )
 
-    const saasSnap = await readVerifiedEnSnapshot({
-      devRoot,
-      manual: 'guides',
-      cloudPage: 'billing-overview',
-      requireReceipt: true,
-    })
+    const options = { devRoot, manual: 'guides', cloudPage: 'billing-overview', requireReceipt: true } as const
+    // The input commit lacks both files. Even a committed receipt is insufficient without its MDX.
+    expect(await readVerifiedEnSnapshot(options)).toMatchObject({ errors: [{ code: 'EN_PROVENANCE_INVALID' }] })
+    git('add', receiptPath)
+    git('commit', '--quiet', '-m', 'receipt only')
+    expect(await readVerifiedEnSnapshot(options)).toMatchObject({ errors: [{ code: 'EN_PROVENANCE_INVALID' }] })
+    git('add', saasPath, byocPath)
+    git('commit', '--quiet', '-m', 'published EN')
+    const devCommit = git('rev-parse', 'HEAD')
+    for (const devCommit of [inputCommit, 'c'.repeat(40)]) {
+      expect(await readVerifiedEnSnapshot({ ...options, devCommit })).toMatchObject({
+        errors: [{ code: 'EN_PROVENANCE_INVALID' }],
+      })
+    }
+    const saasSnap = await readVerifiedEnSnapshot(options)
     expect('snapshot' in saasSnap).toBe(true)
     if ('snapshot' in saasSnap) {
       expect(saasSnap.snapshot.provenance.provenanceMode).toBe('cloud-receipt')
@@ -105,6 +121,11 @@ describe('readVerifiedEnSnapshot with cloud_page CloudPageReceipt', () => {
       expect(byocSnap.snapshot.provenance.manual).toBe('guides-byoc')
       expect(byocSnap.snapshot.provenance.enPath).toBe(byocPath)
     }
+
+    // A modified receipt still parses and matches the MDX but does not belong to HEAD.
+    const receipt = git('show', `HEAD:${receiptPath}`)
+    writeRel(devRoot, receiptPath, `${receipt}\n`)
+    expect(await readVerifiedEnSnapshot(options)).toMatchObject({ errors: [{ code: 'EN_PROVENANCE_INVALID' }] })
 
     // Mutated EN file fails with EN_DIGEST_MISMATCH
     writeRel(devRoot, byocPath, `${byocMdx}\ntampered\n`)

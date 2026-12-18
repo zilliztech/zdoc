@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "batch-jobs",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/batch-jobs.json",
     "file_sha256": "b34a24a2883e4c4ea9e2db21e20e06a9529b5c5ba345d571d4a4ff2ac1426cef",

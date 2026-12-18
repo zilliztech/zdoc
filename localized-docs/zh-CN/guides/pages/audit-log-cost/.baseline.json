@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "audit-log-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-    "file_sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c",
+    "file_sha256": "1fcfa69b558d925304123a23063cd871a8111f40505d1fb42f06c427823bbcb8",
     "channels": {
-      "current_sha256": "9418243d31393fe36d0f0993b2af26bb696f0d7d0c01c505ec5131c0a921ee51",
-      "next_sha256": "9418243d31393fe36d0f0993b2af26bb696f0d7d0c01c505ec5131c0a921ee51"
+      "current_sha256": "222790dd6743754700bf121740c1f377b29bcef36a31a0afe961d18fe5bb96b2",
+      "next_sha256": "222790dd6743754700bf121740c1f377b29bcef36a31a0afe961d18fe5bb96b2"
     }
   },
   "zh_reviewed": {
     "source_sha256": "e91b5480d0564d61634cd510f5891e073dc2755ae6640acd955f67997557eecf",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:52:54.898Z"
+    "updated_at": "2026-12-18T05:37:59.000Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -45,7 +45,7 @@
     },
     {
       "anchor": "data-transfer-cost",
-      "en_sha256": "5f688e3e54007bce9a6294ae35f6faf32ae01578c68bc32745670f8f66151c04",
+      "en_sha256": "f8406647cad55901c8da414f24b6bf3d82df55b109838b615f22a52baa453db3",
       "zh_sha256": "ddbb0a28fdcb9e0f6e1321ea0d050ae848655ef76e9f968cc5712c687c6ec92a",
       "code_blocks": []
     },

@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-projects",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/projects/manage-projects.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-projects.json",
     "file_sha256": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc",

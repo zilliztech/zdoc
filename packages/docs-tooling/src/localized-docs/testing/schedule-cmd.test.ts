@@ -66,7 +66,7 @@ async function writeVerifiedDevPage(
     inputs: {
       milvus_docs: { repository: 'milvus-io/milvus-docs', current: ZERO_LOCK, next: ZERO_LOCK, files: [] },
       zdoc: { repository: 'zilliztech/zdoc', commit: MASTER_SHA, files: [] },
-      dev: { commit: devCommit, files: [] },
+      dev: { commit: ZERO_LOCK, files: [] },
       fetch: {
         navigation: sha256Hex('nav'),
         image_base_url: 'https://images.example.com',
@@ -394,7 +394,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     // 1) First run: opens rolling PR + dispatches localized-docs-validate.yml
     const out1 = join(work, 'out1')
     const code1 = await runSchedule(
-      { root, devRoot, out: out1, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_2, out: out1, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm, enSnapshotReader },
     )
     expect(code1).toBe(0)
@@ -407,6 +407,10 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
       'cloud-docs-validate.yml',
     ])
     const sum1 = JSON.parse(await readFile(join(out1, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
+    const baseline = JSON.parse(
+      fakeGh.pushCalls[0].files['localized-docs/zh-CN/guides/pages/delete-entities/.baseline.json'],
+    ) as BaselineJson
+    expect(baseline.en_baseline.dev_commit).toBe(COMMIT_2)
     expect(sum1.prs).toHaveLength(1)
     expect(sum1.prs[0].action).toBe('opened')
     expect(sum1.should_notify).toBe(true)
@@ -416,7 +420,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     pr.labels.push('deferred')
     const out2 = join(work, 'out2')
     const code2 = await runSchedule(
-      { root, devRoot, out: out2, localeContractRoot: REPO_ROOT, now: '2026-11-27T01:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_2, out: out2, localeContractRoot: REPO_ROOT, now: '2026-11-27T01:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm, enSnapshotReader },
     )
     expect(code2).toBe(0)
@@ -431,7 +435,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     history.set(COMMIT_3, snapV3)
     const out3 = join(work, 'out3')
     const code3 = await runSchedule(
-      { root, devRoot, out: out3, localeContractRoot: REPO_ROOT, now: '2026-11-28T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_3, out: out3, localeContractRoot: REPO_ROOT, now: '2026-11-28T00:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm, enSnapshotReader },
     )
     expect(code3).toBe(0)
@@ -452,7 +456,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     // 4) Run AGAIN on V3 -> silently skips (notified once!)
     const out4 = join(work, 'out4')
     const code4 = await runSchedule(
-      { root, devRoot, out: out4, localeContractRoot: REPO_ROOT, now: '2026-11-29T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_3, out: out4, localeContractRoot: REPO_ROOT, now: '2026-11-29T00:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm, enSnapshotReader },
     )
     expect(code4).toBe(0)
@@ -570,7 +574,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     // First: --dry-run must perform ZERO writes (no push, no PR mutation, no stateFile write)
     const outDry = join(work, 'out-dry')
     const dryCode = await runSchedule(
-      { root, devRoot, out: outDry, dryRun: true, manualStateFile: stateFile, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_3, out: outDry, dryRun: true, manualStateFile: stateFile, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm, enSnapshotReader },
     )
     expect(dryCode).toBe(0)
@@ -586,6 +590,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
       {
         root,
         devRoot,
+        devCommit: COMMIT_3,
         out: outLive1,
         dryRun: false,
         manualStateFile: stateFile,
@@ -625,6 +630,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
       {
         root,
         devRoot,
+        devCommit: COMMIT_3,
         page: 'region-guide',
         out: outLive2,
         dryRun: false,
@@ -715,7 +721,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
 
     const out = join(work, 'out')
     const code = await runSchedule(
-      { root, devRoot, out, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_3, out, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
       {
         write: () => {},
         writeError: () => {},
@@ -810,7 +816,7 @@ publish:
 
     const out = join(work, 'out')
     const code = await runSchedule(
-      { root, devRoot, out, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
+      { root, devRoot, devCommit: COMMIT_3, out, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
       { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm },
     )
     expect(code).toBe(0)
@@ -824,6 +830,7 @@ publish:
     const baseline = JSON.parse(
       fakeGh.pushCalls[0].files['localized-docs/zh-CN/guides/pages/cloud-byoc-guide/.baseline.json'],
     ) as BaselineJson
+    expect(baseline.en_baseline.dev_commit).toBe(COMMIT_3)
     expect(baseline.en_baseline.cloud_page).toBe('cloud-byoc-guide')
     expect(baseline.en_baseline.manual).toBe(manual)
     expect(baseline.en_baseline.en_path).toBe(manual === 'guides' ? guidesPath : byocPath)

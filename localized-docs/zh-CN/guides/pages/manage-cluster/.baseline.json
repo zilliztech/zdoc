@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-cluster",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
     "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
-    "file_sha256": "7b5854acea9604df08fe570f683b964574deaaa51836be5fc80ec37e6af3f81e",
+    "file_sha256": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
     "channels": {
-      "current_sha256": "62f23d85c6ba40558c67a37084558038b60c05c5796c4b19bacd83f6d0710af4",
-      "next_sha256": "17069f074cfd76d60d8617585b62bd71838d25949fbf097da483332afdac3965"
+      "current_sha256": "9ff6bbb3fbb68d8d6986e6bad2dbaee29c794ea980625a78f06d9525b4773915",
+      "next_sha256": "28edafebf7718e459a3d312aed82e665bc39b5f9d4c307258e328df17f934671"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "e6153583dda3df4e0c0cec1a95db0f41b1d0de012953d3655a285f9d482fe1a1",
+    "source_sha256": "4e56382472509d51d8e5eaa4d187e8d051d0fed341ee5c249337f46fcf2dd6bf",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-15T11:10:59.367Z"
+    "updated_at": "2026-12-18T05:37:59.000Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -70,8 +70,8 @@
     },
     {
       "anchor": "upgrade-cluster-for-preview-features",
-      "en_sha256": "35aa55deb912518d2f1769c00fbed55b8d84c3d1666aa12c9273adabff60a42c",
-      "zh_sha256": "619f262ed37331be0dabd2b4e3ae37fe79ee3448364a57c44ed67352e4e7718d",
+      "en_sha256": "043ff54edaca0ca1924119e123d0dc447a6bf9b2f7c3f305d91cf7e4a3055503",
+      "zh_sha256": "86d782058140507c8cf9b12d32a44a65757d6655ff50be01e87521badae25676",
       "code_blocks": []
     },
     {

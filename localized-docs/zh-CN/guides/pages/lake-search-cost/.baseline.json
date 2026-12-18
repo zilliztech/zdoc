@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "lake-search-cost",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-cost.json",
     "file_sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae",

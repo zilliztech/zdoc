@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "prepare-data-import",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/prepare-data-import.json",
     "file_sha256": "200f72df99a02dea5158b810ca8032bd3998037f6bb31a5d76f4ccfb3a997dc2",

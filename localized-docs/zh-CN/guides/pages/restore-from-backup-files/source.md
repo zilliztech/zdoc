@@ -23,6 +23,12 @@ Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏�
 
 - 包年包月集群暂不支持恢复备份，如有需求，请[联系我们](http://support.zilliz.com.cn)。
 
+<NextChannel action="include">
+
+- **加密**：如果目标集群使用 Milvus 3.0.x，则无法启用客户管理的加密密钥（CMEK）。
+
+</NextChannel>
+
 ## 恢复整个集群\{#restore-a-full-cluster}
 
 您可以将整个集群（包括集群下所有 Database 和 Collection）恢复到一个新集群中，适用于测试环境数据克隆或生产环境数据恢复。如需恢复整个集群，所用备份文件必须为**集群级别备份**。

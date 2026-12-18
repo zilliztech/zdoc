@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "connect-for-lake-search",
-    "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+    "dev_commit": "800ef8f74ebc98c32620fb5d140c73e38795da6e",
     "en_path": "content/en/guides/tutorials/development/connect-for-lake-search.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
     "file_sha256": "d0b4176e035703a7f952d4b25a48558586db32fa5b47c40373d3787a84e53918",

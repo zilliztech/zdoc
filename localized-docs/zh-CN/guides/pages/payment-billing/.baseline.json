@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "payment-billing",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/billing-management/payment-billing.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/payment-billing.json",
     "file_sha256": "978f124529ba9d6654f68b21b02676d5ec2a1f09b0b15eb79febd64c62432dee",

@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "schedule-automatic-backups",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
     "en_path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/schedule-automatic-backups.json",
-    "file_sha256": "b61b5e7e16dad7c597f4e7318fadba5dd3370db85624d3e1e115e41995fecb20",
+    "file_sha256": "2348047267b9e26d8fcc85f372d46b13d49a98be221a5c1d95ead46bf966ce95",
     "channels": {
       "current_sha256": "b07b995fb792a40db670fb3cee250eb228500073f2e56ab97e758cb54c4797c3",
-      "next_sha256": "b07b995fb792a40db670fb3cee250eb228500073f2e56ab97e758cb54c4797c3"
+      "next_sha256": "631dafa35eed54c076536ade21bd867456a260199a7276332439aa9f00ecf064"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "563d18d981bd90ee8b6121c5897040e389b2bb4c0e590876df6bbf1c35f45397",
+    "source_sha256": "7d3b9164303d44e36091fe351e7e20fbfcfdf878bacbd44aab16a678c82a32c7",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-15T11:12:24.086Z"
+    "updated_at": "2026-12-18T05:37:59.000Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "6a43b41f3d685d8c8efbca98a0a06383c1fc7b8d59baf8ecc0691dcab2235ab8",
-      "zh_sha256": "8cae3684f0cfae03c167f31acba7a41105c718cacb8e628d6b54186ebad67471",
+      "en_sha256": "7027aa0d8af1ca9c4d86e702caf281f3983fa051d88d9a2c294907679e52bb2e",
+      "zh_sha256": "10bafb410b645e45676830abe67ea7c865c11b288cbdf9e501b4c2958beeef31",
       "code_blocks": []
     },
     {
@@ -34,19 +34,19 @@
     },
     {
       "anchor": "enable-automatic-backup",
-      "en_sha256": "3cb857dea82610942fd942afe63c36264bcabfbd6adf3f529f9240c81a301065",
+      "en_sha256": "907f2d504482fcd7cf5141696cc22fbfae3e2ddd5d8e8257e96e49523a64fed7",
       "zh_sha256": "b1e123ae2814f9799904f17e8508be26fe76e0c158f97c40f9670c59b2faf7d8",
       "code_blocks": []
     },
     {
       "anchor": "via-web-console",
-      "en_sha256": "4e40521befceecf543a1c1611d1f67f48e1c19366b2eca01c27a2cba8f701d1d",
+      "en_sha256": "546ef709836f01de7ce5580f7c458326a75da55cf9cf23e85bf78fe2f54b6fb5",
       "zh_sha256": "e651d6946f66e00b34dd949e1574e15fed330dee9248e60e8016683b643f96a5",
       "code_blocks": []
     },
     {
       "anchor": "via-restful-api",
-      "en_sha256": "920c6e1f249e9379a9a8fb0f3292b9439ca270297be8eee151a90bdf2a885031",
+      "en_sha256": "155918ff3b004be2713481dea1c1392d4dee7d132c70cc4b9e208965970c2455",
       "zh_sha256": "e3583e97e028f9f7cc4a5f8c523117c4364c5c6b09463dcc43f9a41007c48562",
       "code_blocks": [
         {
