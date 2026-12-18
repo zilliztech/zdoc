@@ -55,7 +55,7 @@ function write(root, relative, contents) {
 
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zdoc-master-tooling-sync-'));
-  git(root, 'init', '-q');
+  git(root, 'init', '-q', '-b', 'master');
   git(root, 'config', 'user.name', 'Test');
   git(root, 'config', 'user.email', 'test@example.com');
   write(root, 'scripts/tool.js', 'base\n');

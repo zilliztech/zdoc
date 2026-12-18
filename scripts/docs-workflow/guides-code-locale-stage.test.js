@@ -7,7 +7,7 @@ const fs = require('node:fs/promises')
 const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
-const yaml = require('yaml')
+const yaml = require('js-yaml')
 
 const repoRoot = path.resolve(__dirname, '..', '..')
 const workflowPath = path.join(repoRoot, '.github', 'workflows', '_assemble-guides.yml')
@@ -18,7 +18,7 @@ const globalGuides = '# page\n\n```json\n{"regionId":"aws-us-west-2"}\n```\n\n``
 const globalByoc = '# page\n\n```bash\ncurl https://in01.gcp-asia-southeast1.vectordb.zillizcloud.com\n```\n'
 
 function stepScript() {
-  const workflow = yaml.parse(fsSync.readFileSync(workflowPath, 'utf8'))
+  const workflow = yaml.load(fsSync.readFileSync(workflowPath, 'utf8'))
   const step = workflow.jobs.assemble.steps.find(candidate => candidate.name === stepName)
   assert.ok(step, `workflow must define the ${stepName} step`)
   assert.equal(step.if, undefined)

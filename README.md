@@ -222,11 +222,71 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 
 > Pipeline map: [`fetch-translation-pipeline-map.md`](.claude/specs/2026-08-29-fetch-translation-pipeline-map.md) — the phase-by-phase flow, artifact contracts, the 4 Git push points, and the known failure modes with their recovery entries.
 
-The normal production entry point is [`fetch-docs.yml`](.github/workflows/fetch-docs.yml). It publishes the selected English source units to `dev`, performs final verification, and can dispatch one downstream Translation workflow. Every `dev` writer is serialized through the `docs-production-dev` concurrency group with `queue: max`; do not bypass that queue with a second manual writer. Translation and operator recovery both use the short production lock: the paid producer run stays in a unique read-only group (`translation-readonly-*` or `translation-recovery-readonly-*`), and when it finishes it dispatches [`publish-translation.yml`](.github/workflows/publish-translation.yml), which owns `docs-production-dev` only for the publication transaction (Fetch keeps its existing whole-run queue ownership). The publisher also refuses a producer selection whose units were already superseded by a successful operator recovery, so a stale retained selection cannot be re-dispatched after its recovery published.
+The default Fetch entry point is [`fetch-docs.yml`](.github/workflows/fetch-docs.yml). It publishes the selected English source units to `dev`, performs final verification, and can dispatch one downstream Translation workflow. Every `dev` writer is serialized through the `docs-production-dev` concurrency group with `queue: max`; do not bypass that queue with a second manual writer. Translation and operator recovery both use the short production lock: the paid producer run stays in a unique read-only group (`translation-readonly-*` or `translation-recovery-readonly-*`), and when it finishes it dispatches [`publish-translation.yml`](.github/workflows/publish-translation.yml), which owns `docs-production-dev` only for the publication transaction (Fetch keeps its existing whole-run queue ownership). The publisher also refuses a producer selection whose units were already superseded by a successful operator recovery, so a stale retained selection cannot be re-dispatched after its recovery published.
 
 Incremental Translation reuses unchanged published semantic-unit translations only when it is explicitly enabled. Set the Actions repository variable `TRANSLATION_SEMANTIC_SEEDS=true` to turn it on for pipeline-triggered runs (or pass the `semantic_seeds` input on a manual dispatch); remove the variable to fall back to full per-file retranslation. Each run's translation report shows `Seeded files` and `Seeded units` so the reuse rate is observable.
 
 Japanese translation quality assets (house style guides, the translation-memory helper, the experimental agentic provider with its surgical incremental lane) and the hourly translation dispatcher (pending budgets, arming, the source build gate, dispatch backoff, guard alerts) are documented in [runbook/translation-operations.md](runbook/translation-operations.md). In short: the dispatcher dispatches only when armed with the repository variable `TRANSLATION_DISPATCHER_DISPATCH=true` (or a manual dispatch with the `dispatch` input), and a failed producer run's completed batches are usually salvageable through [`recover-translation.yml`](.github/workflows/recover-translation.yml) with `publish=false` rather than a fresh paid dispatch.
+
+### Git Guides publication and rollback
+
+`GUIDES_TOC_SOURCE=git` selects Git navigation. The independent repository variable
+`GUIDES_PUBLISH_MODE` selects the Guides writer. Default installations retain Fetch.
+
+| Mode | Scheduled and manual Fetch | Protected master push and scheduled sync |
+|---|---|---|
+| Unset or `fetch` | Existing Guides and Reference behavior | Validated tooling sync only |
+| `shadow` | Fetch continues to own Guides | Sync as usual, then build the Git candidate without publishing Guides or uploading images |
+| `git` | Publishing `all` to dev selects Reference only. Explicit Guides, mixed Guides selections and requested Guides writes to dev are rejected | Sync, validate and publish Git Guides to dev |
+
+Both automatic modes require Git TOC. An invalid mode stops the writer. Manual
+`tooling_sha` dispatch remains exact and sync-only. Shadow still allows a real
+tooling sync PR and merge. Use a local bare repository for an entirely offline
+exercise. For diagnosis with legacy Fetch, select `publish=false` and
+`media_upload_mode=skip` together.
+
+1. Before enabling either automatic mode, check the reviewed controller has reached
+   master and dev, inspect the production queue and drain older writers. Avoid
+   dispatching older revisions or rerunning historical workflows. Check the
+   tracking branch in `shared-docs/guides/source.yaml`, both image origins and the
+   existing English image upload configuration. Keep `GUIDES_TOC_SOURCE=git`.
+2. Start with `shadow`. Compare the proposed outputs with retained successful
+   Guides checkpoints. The `guides-checks-<run_id>-<run_attempt>` artifact
+   contains the shadow Git diff with paths and blob IDs for a built candidate,
+   plus informational broken-link reports for each validated site. A skipped
+   or unchanged plan has no comparison. Check both sidebars, SaaS and BYOC routes, channel gating,
+   Japanese source selection and Chinese historical routes. Before authorizing
+   `git`, verify Shared Guides accepts the new evidence and current English UAT
+   deployments independently. Coordinate with the release owner and allow all
+   previous-mode runs to finish before changing the writer.
+3. On push or schedule, [tooling sync](.github/workflows/sync-master-tooling-to-dev.yml)
+   resolves master after acquiring the shared queue. A queued run can include later
+   reviewed commits. A controller change requires a fresh run. The validated sync PR
+   still carries authoring sources and tooling. The publisher checks the merge
+   parents or an already synchronized dev tip before planning against
+   `generated/guides-publish-state.json` on dev. Missing state triggers an initial
+   two-site build. An invalid state or divergent history stops the run. Never edit
+   the watermark manually.
+4. Inspect the summary for the exact master, dev baseline, route and result. Each
+   affected site must pass candidate inventory, sidebar and site checks. English
+   includes the Japanese build and the real snapshot replay canary. English and
+   Chinese publication commits share a single forward push. Successful writes
+   retain `publication.json` inside `guides-git-publication-<run_id>-<run_attempt>`.
+   Match the workflow, run, artifact digest and dev ancestry. Require a non-null
+   `en_commit_sha` for English Shared evidence. A shadow, skipped or state-only
+   result cannot prove English delivery. Confirm Jenkins UAT separately. Production
+   rollout and the translation dispatchers remain separate operations.
+5. For a known validation failure, fix the source in a reviewed PR. The next
+   push or scheduled sync includes changes since the last successful publication,
+   even when the tooling merge already succeeded. For `REMOTE_STATE_UNKNOWN`,
+   stop and compare the summary's candidate commits against the fetched dev graph
+   before allowing further writes. If evidence upload failed after a push, verify
+   what landed and block promotion until authenticated evidence is available.
+   Never force-update dev or rerun a writer to resolve uncertainty.
+6. To roll back, drain the queue and restore `GUIDES_PUBLISH_MODE=fetch` while
+   retaining Git TOC. Verify the next normal Git-backed Guides Fetch, actual
+   published commits and both UAT sites. Reconcile changes made during fallback
+   and repeat shadow comparison before re-enabling automatic publication.
 
 ### Before publishing
 

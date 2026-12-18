@@ -13,6 +13,8 @@ const { loadTypeScript } = require('../lib/load-typescript')
 const controlPlane = require('./guides-toc-control-plane')
 const { generateGuidesSidebars } = require('./generate-guides-sidebars')
 const { generateSharedSources } = require('./guides-shared-sources')
+const { uploadSharedImages } = require('./guides-shared-images')
+const { SharedImageUploader } = require('../../packages/docs-tooling/src/lark/sharedImageUploader')
 const sharedPub = require('./guides-shared-publication')
 const cloudSources = require('./guides-cloud-sources')
 const localizedSources = require('./guides-localized-sources')
@@ -93,6 +95,11 @@ const LARK_ENV_KEYS = Object.freeze([
   'MODEL_API_KEY',
 ])
 
+const STORAGE_CREDENTIAL_KEYS = [
+  'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN',
+  'OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET',
+]
+
 const activeCleanups = new Set()
 let writeProvenancePromise = null
 
@@ -107,6 +114,7 @@ function loadWriteProvenance() {
 function stripLarkCredentials(env = process.env, extra = {}) {
   const clean = { ...env }
   for (const key of LARK_ENV_KEYS) delete clean[key]
+  for (const key of STORAGE_CREDENTIAL_KEYS) delete clean[key]
   for (const [key, value] of Object.entries(extra)) {
     if (value === undefined || value === null) delete clean[key]
     else clean[key] = String(value)
@@ -267,16 +275,26 @@ function readGitBlobUtf8(repositoryRoot, commitSha, relativePath) {
   return result.stdout
 }
 
-function readPublishStateFromCommit(repositoryRoot, commitSha) {
-  const raw = readGitBlobUtf8(repositoryRoot, commitSha, PUBLISH_STATE_PATH)
-  if (!raw) return null
+function readPublishStateFromCommit(repositoryRoot, commitSha, { strict = false } = {}) {
+  // Only a proven absence may bootstrap. A corrupt blob or failed Git read must
+  // never silently move the publication watermark to a tooling sync commit.
+  if (strict) {
+    const entry = git(repositoryRoot, ['ls-tree', commitSha, '--', PUBLISH_STATE_PATH]).stdout
+    if (!entry) return null
+    if (!entry.startsWith('100644 blob ')) throw new Error('Invalid Guides publish state file type')
+  }
+  const raw = strict
+    ? git(repositoryRoot, ['show', `${commitSha}:${PUBLISH_STATE_PATH}`]).stdout
+    : readGitBlobUtf8(repositoryRoot, commitSha, PUBLISH_STATE_PATH)
+  if (!strict && !raw) return null
   try {
     const parsed = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || parsed.schema_version !== 1) {
-      return null
+      throw new Error('Invalid Guides publish state schema')
     }
     return parsed
-  } catch {
+  } catch (error) {
+    if (strict) throw new Error('Invalid Guides publish state', { cause: error })
     return null
   }
 }
@@ -327,6 +345,43 @@ function resolveDiffBase({ repositoryRoot, masterSha, devBaselineSha, explicitBa
   }
 }
 
+function productionDiffBase(repositoryRoot, masterSha, devBaselineSha, publishState) {
+  if (!isCommitAncestor(repositoryRoot, masterSha, devBaselineSha)) {
+    throw new Error('The selected master must first be synchronized into dev')
+  }
+  if (!publishState) {
+    // Sync has already merged master into dev, so a merge-base diff would be
+    // empty even if no Guides have ever been published.
+    return { baseMasterSha: null, source: 'bootstrap', forceBootstrap: true }
+  }
+  const baseMasterSha = requireSha40(publishState.last_published_master_sha, 'last_published_master_sha')
+  const previousDev = requireSha40(publishState.dev_baseline_sha, 'dev_baseline_sha')
+  if (!isCommitAncestor(repositoryRoot, baseMasterSha, masterSha) ||
+      !isCommitAncestor(repositoryRoot, baseMasterSha, previousDev) ||
+      !isCommitAncestor(repositoryRoot, previousDev, devBaselineSha) ||
+      git(repositoryRoot, ['cat-file', '-t', baseMasterSha]).stdout.trim() !== 'commit' ||
+      git(repositoryRoot, ['cat-file', '-t', previousDev]).stdout.trim() !== 'commit') {
+    throw new Error('Guides publish state is not bound to the selected master and dev history')
+  }
+  const sites = [publishState.sites?.en, publishState.sites?.['zh-CN']]
+  if (!['guides-only', 'mixed'].includes(publishState.route) ||
+      !Number.isFinite(Date.parse(publishState.updated_at)) ||
+      !sites.some(site => site?.affected) ||
+      sites.some(site => typeof site?.affected !== 'boolean' || typeof site?.published !== 'boolean' ||
+        (site.affected ? !/^[a-f0-9]{64}$/u.test(site.toc_tree_sha256) : site.published))) {
+    throw new Error('Invalid Guides publish state metadata')
+  }
+  return { baseMasterSha, source: 'publish_state', forceBootstrap: false }
+}
+
+function assertRemoteBaseline(repositoryRoot, remote, branch, expected) {
+  const ref = `refs/heads/${branch}`
+  const actual = git(repositoryRoot, ['ls-remote', '--refs', '--exit-code', remote, ref]).stdout.trim()
+  if (actual !== `${expected}\t${ref}`) {
+    throw Object.assign(new Error(`Remote ${branch} changed after validation was planned`), { code: 'TARGET_DRIFT' })
+  }
+}
+
 function loadOwnershipContractFromCommit(repositoryRoot, masterSha) {
   const raw = readGitBlobUtf8(repositoryRoot, masterSha, MASTER_TOOLING_SYNC_CONTRACT_PATH)
   if (!raw) return null
@@ -346,22 +401,22 @@ function diffChangedPaths(repositoryRoot, baseSha, headSha) {
   return output.split('\0').filter(Boolean).sort(compareCodePoints)
 }
 
-function copyDevTreeRespectingMasterAuthoritative({ sourceRoot, targetRoot, relativeRoot, preservedPaths, mirrorDeletes = false }) {
+function mirrorDevTreeRespectingMasterAuthoritative({ sourceRoot, targetRoot, relativeRoot, preservedPaths }) {
   const excluded = new Set(preservedPaths || [])
   const srcFiles = collectRegularFiles(sourceRoot, relativeRoot, new Set())
   const resolvedTarget = fs.realpathSync(path.resolve(targetRoot))
 
-  if (mirrorDeletes) {
-    const dstFiles = collectRegularFiles(targetRoot, relativeRoot, excluded)
-    for (const relPath of dstFiles.keys()) {
-      if (srcFiles.has(relPath) || excluded.has(relPath)) continue
-      const absTarget = path.resolve(resolvedTarget, relPath)
-      if (!absTarget.startsWith(`${resolvedTarget}${path.sep}`)) {
-        throw new Error(`Deletion target escapes worktree: ${relPath}`)
-      }
-      fs.rmSync(absTarget, { force: true })
-      pruneEmptyDirsUpTo(path.dirname(absTarget), resolvedTarget)
+  // A missing baseline root is an empty inventory. Overlaying dev without
+  // deletions revives retired pages still present in the master checkout.
+  const dstFiles = collectRegularFiles(targetRoot, relativeRoot, excluded)
+  for (const relPath of dstFiles.keys()) {
+    if (srcFiles.has(relPath) || excluded.has(relPath)) continue
+    const absTarget = path.resolve(resolvedTarget, relPath)
+    if (!absTarget.startsWith(`${resolvedTarget}${path.sep}`)) {
+      throw new Error(`Deletion target escapes worktree: ${relPath}`)
     }
+    fs.rmSync(absTarget, { force: true })
+    pruneEmptyDirsUpTo(path.dirname(absTarget), resolvedTarget)
   }
 
   for (const [relPath, srcBytes] of srcFiles.entries()) {
@@ -376,14 +431,11 @@ function copyDevTreeRespectingMasterAuthoritative({ sourceRoot, targetRoot, rela
 
 function seedWorktreeFromBaseline(buildWorktree, baselineWorktree, masterAuthoritativePaths = DEFAULT_MASTER_AUTHORITATIVE_PATHS) {
   for (const dir of SEED_DEV_OWNED_DIRS) {
-    const src = path.join(baselineWorktree, dir)
-    if (!fs.existsSync(src)) continue
-    copyDevTreeRespectingMasterAuthoritative({
+    mirrorDevTreeRespectingMasterAuthoritative({
       sourceRoot: baselineWorktree,
       targetRoot: buildWorktree,
       relativeRoot: dir,
       preservedPaths: masterAuthoritativePaths,
-      mirrorDeletes: false,
     })
   }
   // Remove any pre-existing effective snapshot copied from baseline reports so
@@ -727,7 +779,7 @@ function runCallerValidationCommands({ commands, worktree, dependencyRoot, site,
   if (dependencyRoot && fs.existsSync(path.join(dependencyRoot, 'node_modules'))) {
     linkWorkspaceDependencies(dependencyRoot, worktree)
   }
-  const cleanEnv = stripLarkCredentials(environment, { ZDOC_SITE: site })
+  const cleanEnv = stripLarkCredentials(environment, { ZDOC_SITE: site, GH_TOKEN: null, GITHUB_TOKEN: null })
   for (const validationCommand of commands) {
     runCommand(worktree, 'bash', ['-o', 'errexit', '-o', 'nounset', '-o', 'pipefail', '-c', validationCommand], {
       environment: cleanEnv,
@@ -785,6 +837,7 @@ async function buildAndValidateEnglishSite({
   targetBranch,
   sitePlan,
   milvusRepo,
+  prepareMilvusRepo,
   runId,
   imageTimeout,
   enImageBaseUrl,
@@ -870,6 +923,9 @@ async function buildAndValidateEnglishSite({
       }
     }
   } else if (hasPreparationWork) {
+    if (!milvusRepo && prepareMilvusRepo) {
+      milvusRepo = realDirectory(prepareMilvusRepo(), 'prepared milvusRepo')
+    }
     if (!milvusRepo) {
       const error = new Error(
         `Upstream milvus-docs repository (--milvus-repo) is required for EN shared-docs build (reason: ${skipCheck.reason})`,
@@ -1255,9 +1311,11 @@ async function buildAndValidateChineseSite({
     throw new Error('zh-CN Guides render readiness check failed')
   }
 
-  const zhValidatorDep = dependencies.aliyunOssValidator
-    ? { aliyunOssValidator: dependencies.aliyunOssValidator }
-    : {}
+  const zhValidatorDep = {
+    aliyunOssValidator: dependencies.aliyunOssValidator ??
+      (await import('../../packages/docs-tooling/providers/aliyun-oss-validator.mjs'))
+        .createAliyunOssValidator({ environment: { IMAGE_BED_URL: zhImageBaseUrl } }),
+  }
 
   const prevCwd = process.cwd()
   process.chdir(buildWorktree)
@@ -1294,6 +1352,16 @@ async function buildAndValidateChineseSite({
       devBaselineSha,
       environment,
     })
+
+    // Match _assemble-guides.yml before validation seals the staged manifest.
+    const { backfillCodeRules } = loadTypeScript(
+      path.resolve(__dirname, '../../packages/docs-tooling/src/localized-docs/commands/backfill-code-rules.ts'),
+    )
+    for (const [group, manual] of [['guides', 'guides'], ['guides-byoc', 'byoc']]) {
+      const root = path.join(buildWorktree, 'tmp/docs-tooling/zh-CN', group, 'content/zh-CN')
+      if (!fs.statSync(path.join(root, manual)).isDirectory()) throw new Error(`Missing Chinese stage: ${manual}`)
+      await backfillCodeRules(root, [manual], true)
+    }
 
     // 4. Validate and publish assembled stage
     await executePublicationGroup(
@@ -1589,12 +1657,11 @@ async function hydrateValidationWorktree({
     const srcAbs = path.join(resolvedPublication, devPath)
     const dstAbs = path.join(resolvedValidation, devPath)
     if (!fs.existsSync(srcAbs) && !fs.existsSync(dstAbs)) continue
-    copyDevTreeRespectingMasterAuthoritative({
+    mirrorDevTreeRespectingMasterAuthoritative({
       sourceRoot: resolvedPublication,
       targetRoot: resolvedValidation,
       relativeRoot: devPath,
       preservedPaths: preservedSet,
-      mirrorDeletes: true,
     })
   }
 
@@ -1621,9 +1688,10 @@ async function hydrateValidationWorktree({
   }
   const hasStaged = git(validationWorktree, ['diff', '--cached', '--quiet'], { allowFailure: true }).status !== 0
   if (hasStaged) {
-    git(validationWorktree, ['config', 'user.name', authorName])
-    git(validationWorktree, ['config', 'user.email', authorEmail])
-    git(validationWorktree, ['commit', '-m', 'chore(validation): hydrate pure-git validation worktree'])
+    git(validationWorktree, [
+      '-c', `user.name=${authorName}`, '-c', `user.email=${authorEmail}`,
+      'commit', '-m', 'chore(validation): hydrate pure-git validation worktree',
+    ])
   }
 }
 
@@ -1695,6 +1763,33 @@ function writeAndStagePublishState(publicationWorktree, state) {
   git(publicationWorktree, ['add', '--', PUBLISH_STATE_PATH])
 }
 
+async function publishSharedImages({ buildRoot, bundle, enImageBaseUrl, dryRun, uploadEnvironment }) {
+  const bundleRoot = path.join(buildRoot, 'tmp/docs-tooling/en/shared-pages/guides')
+  const scratch = path.join(buildRoot, 'tmp/shared-scratch')
+  if (!fs.existsSync(bundleRoot)) throw new Error('Missing accepted shared Guides image bundle')
+  const hasImages = bundle.outcomes.some(outcome => outcome.status === 'success' && outcome.images.length)
+  const mode = dryRun || !hasImages ? 'skip' : 'upload'
+  // Never use the ambient SDK provider chain or share storage credentials with build commands.
+  const config = { mode, baseUrl: enImageBaseUrl }
+  if (mode === 'upload') {
+    const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION, AWS_BUCKET } = uploadEnvironment || {}
+    if (!AWS_ACCESS_KEY_ID || !AWS_SECRET_ACCESS_KEY || !AWS_REGION || !AWS_BUCKET) {
+      throw new Error('Shared Guides image upload requires explicit AWS credentials, region and bucket')
+    }
+    const { S3Client } = require('@aws-sdk/client-s3')
+    const { NodeHttpHandler } = require('@smithy/node-http-handler')
+    config.bucket = AWS_BUCKET
+    config.client = new S3Client({
+      region: AWS_REGION,
+      credentials: { accessKeyId: AWS_ACCESS_KEY_ID, secretAccessKey: AWS_SECRET_ACCESS_KEY },
+      requestHandler: new NodeHttpHandler({ connectionTimeout: 15000, socketTimeout: 60000 }),
+    })
+  }
+  const { images } = await uploadSharedImages({ bundleRoot, scratch, uploader: new SharedImageUploader(config) })
+  if (Boolean(images) !== hasImages) throw new Error('Shared Guides image bundle changed during validation')
+  return { mode, count: images }
+}
+
 function makeResult(values, now) {
   return Object.freeze({
     status: values.status,
@@ -1718,6 +1813,7 @@ function makeResult(values, now) {
 }
 
 async function publishPureGitGuides(options = {}) {
+  const production = options.production === true
   const repositoryRoot = realDirectory(options.repositoryRoot || process.cwd(), 'repositoryRoot')
   const dependencyRoot = options.dependencyRoot
     ? realDirectory(options.dependencyRoot, 'dependencyRoot')
@@ -1728,7 +1824,7 @@ async function publishPureGitGuides(options = {}) {
   }
   const targetBranch = singleLine(options.targetBranch || 'dev', 'targetBranch')
   const runnerTemp = realDirectory(options.runnerTemp || process.env.RUNNER_TEMP || os.tmpdir(), 'runnerTemp')
-  const maxAttempts = positiveInteger(options.maxAttempts ?? 3, 'maxAttempts', 10)
+  const maxAttempts = production ? 1 : positiveInteger(options.maxAttempts ?? 3, 'maxAttempts', 10)
   const maxProbeAttempts = positiveInteger(options.maxProbeAttempts ?? 3, 'maxProbeAttempts', 10)
   const authorName = singleLine(options.authorName || 'docs-publish-bot', 'authorName')
   const authorEmail = singleLine(options.authorEmail || 'docs-publish-bot@users.noreply.github.com', 'authorEmail')
@@ -1738,7 +1834,7 @@ async function publishPureGitGuides(options = {}) {
   const zhImageBaseUrl = options.zhImageBaseUrl || 'https://zdoc-images.zilliz.com.cn'
   const dryRun = Boolean(options.dryRun)
   const milvusRepo = options.milvusRepo ? realDirectory(options.milvusRepo, 'milvusRepo') : null
-  const environment = stripLarkCredentials(options.environment || process.env)
+  const environment = stripLarkCredentials(options.environment || process.env, { GUIDES_TOC_SOURCE: 'git' })
   const now = typeof options.now === 'function' ? options.now : () => new Date()
   const siteValidationCommands = options.siteValidationCommands || {}
   const deps = {
@@ -1782,7 +1878,6 @@ async function publishPureGitGuides(options = {}) {
       publicationWorktree = null
       removeTemporaryWorktree(repositoryRoot, validationWorktree)
       validationWorktree = null
-      git(repositoryRoot, ['worktree', 'prune'], { allowFailure: true })
     }
     activeCleanups.add(cleanup)
 
@@ -1799,17 +1894,30 @@ async function publishPureGitGuides(options = {}) {
       )
 
       phase = 'plan'
-      const previousState = readPublishStateFromCommit(repositoryRoot, devBaselineSha)
-      diffBaseInfo = resolveDiffBase({
-        repositoryRoot,
-        masterSha,
-        devBaselineSha,
-        explicitBaseMasterSha: options.baseMasterSha || null,
-        publishState: previousState,
-      })
+      if (production) {
+        if (targetBranch !== 'dev' || options.baseMasterSha != null || options.changedPaths != null) {
+          throw new Error('Production Guides require dev and the persisted publication watermark')
+        }
+        if (options.expectedDevSha != null && requireSha40(options.expectedDevSha, 'expectedDevSha') !== devBaselineSha) {
+          throw Object.assign(new Error('The synchronized dev baseline has moved'), { code: 'TARGET_DRIFT' })
+        }
+      }
+      const previousState = readPublishStateFromCommit(repositoryRoot, devBaselineSha, { strict: production })
+      diffBaseInfo = production
+        ? productionDiffBase(repositoryRoot, masterSha, devBaselineSha, previousState)
+        : resolveDiffBase({
+            repositoryRoot,
+            masterSha,
+            devBaselineSha,
+            explicitBaseMasterSha: options.baseMasterSha || null,
+            publishState: previousState,
+          })
 
       const effectiveForceBootstrap = Boolean(options.forceBootstrap) || diffBaseInfo.forceBootstrap
       const ownership = loadOwnershipContractFromCommit(repositoryRoot, masterSha)
+      if (production && (!ownership?.devOwnedPaths?.length || !ownership.masterAuthoritativePaths?.length)) {
+        throw new Error('Production Guides require the selected master ownership contract')
+      }
       const effectiveDevOwnedPaths = ownership?.devOwnedPaths || DEFAULT_DEV_OWNED_PATHS
       const effectiveMasterAuthoritativePaths =
         ownership?.masterAuthoritativePaths || DEFAULT_MASTER_AUTHORITATIVE_PATHS
@@ -1891,6 +1999,18 @@ async function publishPureGitGuides(options = {}) {
         )
       }
 
+      if (production) {
+        phase = 'validation'
+        for (const [site, affected] of [['en', plan.en.affected], ['zh-CN', plan.zh.affected]]) {
+          if (!affected) continue
+          const commands = siteValidationCommands[site]
+          if (!Array.isArray(commands) || !commands.length ||
+              commands.some(command => typeof command !== 'string' || !command.trim())) {
+            throw new Error(`Missing production site validation commands for ${site}`)
+          }
+        }
+      }
+
       // Create immutable baseline worktree + per-site isolated build worktrees BEFORE touching publicationWorktree
       phase = 'build_setup'
       baselineWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-baseline.', devBaselineSha)
@@ -1910,6 +2030,7 @@ async function publishPureGitGuides(options = {}) {
           targetBranch,
           sitePlan: plan.en,
           milvusRepo,
+          prepareMilvusRepo: options.prepareMilvusRepo,
           runId,
           imageTimeout,
           enImageBaseUrl,
@@ -1946,8 +2067,8 @@ async function publishPureGitGuides(options = {}) {
         : false
 
       publicationWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-publish.', devBaselineSha)
-      git(publicationWorktree, ['config', 'user.name', authorName])
-      git(publicationWorktree, ['config', 'user.email', authorEmail])
+      // Detached worktrees share configuration with the calling checkout.
+      const commit = ['-c', `user.name=${authorName}`, '-c', `user.email=${authorEmail}`, 'commit']
 
       const commitShas = []
       let enCommitSha = null
@@ -1980,7 +2101,7 @@ async function publishPureGitGuides(options = {}) {
             stateCommitted = true
           }
           git(publicationWorktree, [
-            'commit',
+            ...commit,
             '-m',
             EN_COMMIT_SUBJECT,
             '-m',
@@ -2003,7 +2124,7 @@ async function publishPureGitGuides(options = {}) {
           writeAndStagePublishState(publicationWorktree, publishState)
           stateCommitted = true
           git(publicationWorktree, [
-            'commit',
+            ...commit,
             '-m',
             ZH_COMMIT_SUBJECT,
             '-m',
@@ -2047,7 +2168,7 @@ async function publishPureGitGuides(options = {}) {
         })
         writeAndStagePublishState(publicationWorktree, finalState)
         git(publicationWorktree, [
-          'commit',
+          ...commit,
           '-m',
           STATE_ONLY_COMMIT_SUBJECT,
           '-m',
@@ -2057,21 +2178,28 @@ async function publishPureGitGuides(options = {}) {
         commitShas.push(stateCommitSha)
       }
 
+      const candidateSha = commitShas[commitShas.length - 1]
       const enValidationCommands =
         enBuildWorktree && Array.isArray(siteValidationCommands.en) ? siteValidationCommands.en : []
       const zhValidationCommands =
         zhBuildWorktree && Array.isArray(siteValidationCommands['zh-CN']) ? siteValidationCommands['zh-CN'] : []
       if (enValidationCommands.length > 0 || zhValidationCommands.length > 0) {
         phase = 'validation'
-        validationWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-validate.', masterSha)
-        await hydrateValidationWorktree({
-          validationWorktree,
-          publicationWorktree,
-          devOwnedPaths: effectiveDevOwnedPaths,
-          masterAuthoritativePaths: effectiveMasterAuthoritativePaths,
-          authorName,
-          authorEmail,
-        })
+        // In production the synced dev history already carries the tooling.
+        // Validate the exact split-commit tip (both sites), never a synthetic tree.
+        validationWorktree = createTemporaryWorktree(
+          repositoryRoot, runnerTemp, 'pure-git-validate.', production ? candidateSha : masterSha,
+        )
+        if (!production) {
+          await hydrateValidationWorktree({
+            validationWorktree,
+            publicationWorktree,
+            devOwnedPaths: effectiveDevOwnedPaths,
+            masterAuthoritativePaths: effectiveMasterAuthoritativePaths,
+            authorName,
+            authorEmail,
+          })
+        }
         if (enValidationCommands.length > 0) {
           runCallerValidationCommands({
             commands: enValidationCommands,
@@ -2092,7 +2220,19 @@ async function publishPureGitGuides(options = {}) {
         }
       }
 
-      const candidateSha = commitShas[commitShas.length - 1]
+      if (production && enSummary?.sharedBundle) {
+        phase = 'shared_images'
+        if (!dryRun) assertRemoteBaseline(repositoryRoot, remote, targetBranch, devBaselineSha)
+        // Use the same authenticated image bundle and content-addressed upload as
+        // the Fetch lane. Skip mode validates scratch bytes without an S3 client.
+        enSummary.sharedImages = await publishSharedImages({
+          buildRoot: enBuildWorktree,
+          bundle: enSummary.sharedBundle,
+          enImageBaseUrl,
+          dryRun,
+          uploadEnvironment: dryRun ? null : options.imageUploadEnvironment,
+        })
+      }
       if (dryRun) {
         return makeResult(
           {
@@ -2117,6 +2257,10 @@ async function publishPureGitGuides(options = {}) {
       }
 
       // 4. Single atomic push with REMOTE_STATE_UNKNOWN safe stop and drift retry
+      if (production) {
+        phase = 'verify_baseline'
+        assertRemoteBaseline(repositoryRoot, remote, targetBranch, devBaselineSha)
+      }
       phase = 'push'
       try {
         await deps.pushCandidate({
@@ -2178,7 +2322,10 @@ async function publishPureGitGuides(options = {}) {
               masterSha,
               baseSha: devBaselineSha,
               resultSha: null,
-              commitShas: [],
+              commitShas,
+              enCommitSha,
+              zhCommitSha,
+              stateCommitSha,
               sites: { en: enSummary, 'zh-CN': zhSummary },
               attempts: attempt,
               remoteState: 'unknown',
@@ -2250,14 +2397,16 @@ async function publishPureGitGuides(options = {}) {
         )
       }
     } catch (error) {
-      const code =
-        error?.code === 'GUIDES_FALLBACK_ABORT' || error?.code === 'MISSING_MILVUS_REPO'
-          ? error.code
-          : phase === 'validation'
-            ? 'VALIDATION_FAILED'
-            : phase === 'composition'
-              ? 'COMPOSITION_FAILED'
-              : 'GUIDES_BUILD_FAILED'
+      const phaseCodes = {
+        plan: 'GUIDES_PLAN_FAILED',
+        validation: 'VALIDATION_FAILED',
+        composition: 'COMPOSITION_FAILED',
+        shared_images: 'PUBLISH_IMAGE_UPLOAD_FAILED',
+        verify_baseline: 'BASELINE_VERIFICATION_FAILED',
+      }
+      const code = ['GUIDES_FALLBACK_ABORT', 'MISSING_MILVUS_REPO', 'TARGET_DRIFT'].includes(error?.code)
+        ? error.code
+        : phaseCodes[phase] || 'GUIDES_BUILD_FAILED'
       return makeResult(
         {
           status: 'publish_failed',
@@ -2384,6 +2533,7 @@ module.exports = {
   readPublishStateFromCommit,
   resolveDiffBase,
   loadOwnershipContractFromCommit,
+  seedWorktreeFromBaseline,
   canSkipSharedGeneration,
   siteHasOutputDelta,
   mirrorAndStageSiteOutputs,
