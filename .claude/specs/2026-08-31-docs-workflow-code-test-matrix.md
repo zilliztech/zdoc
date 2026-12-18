@@ -340,6 +340,10 @@ tests. WP9b removes exactly twelve approved Fetch pending IDs; `T06` still needs
 separate site/browser acceptance evidence, and WP14 dev-PR/old-writer cases remain
 outside these tests. Tags alone cannot replace retained-artifact evidence.
 
+### Guides writer skill
+
+`guides-writer-skill` covers `.agents/skills/zdoc-guides-writer/**`, its `.claude/skills/zdoc-guides-writer` alias, and `scripts/docs-workflow/writer-skill.test.js`. Run `node --test scripts/docs-workflow/writer-skill.test.js` to check the offline instructions, review boundaries, local commands, and Chinese defaults. The `tooling_checks` job runs this static test even when only the skill changes. It cannot enforce an agent's runtime permissions.
+
 ### Localized Chinese Guides workflows and tooling
 
 The localized publication rules in `packages/docs-tooling/src/localized-docs/core/{config,legacy-publish,publish}.ts` and the handoff adapter `packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts` affect both TOC and Fetch. Each file selects `localized-docs-core`, `localized-pages-fetch-and-replay`, and `toc-core` together. The Chinese assembly fingerprint covers these files in both Git and Feishu mode. The Git fingerprint also covers `toc/adapters/control-plane-blobs.ts` on both sites. The TOC PR detector watches the three core modules and the shared, Cloud, and Chinese Guides `page.yaml` files so a change to an inherited target triggers navigation validation.

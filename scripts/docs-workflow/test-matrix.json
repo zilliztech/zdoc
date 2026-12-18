@@ -2294,6 +2294,23 @@
       "reason": "Localized zh-CN guides PR validation workflow (including zero-image/Aliyun OSS pr-check args and fork flags), scheduled rolling-PR/digest workflow (with dev sparse-checkout for /content/en/byoc/ and /generated/en/manifests/cloud-pages/guides/), and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
     },
     {
+      "id": "guides-writer-skill",
+      "paths": [
+        ".agents/skills/zdoc-guides-writer/**",
+        ".claude/skills/zdoc-guides-writer",
+        "scripts/docs-workflow/writer-skill.test.js"
+      ],
+      "focusedTests": [
+        "node --test scripts/docs-workflow/writer-skill.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Both writer skill entry points must share the reviewed offline instructions and preserve human review and repository-only changes."
+    },
+    {
       "id": "localized-docs-content",
       "paths": [
         ".agents/skills/zdoc-guides-writer/SKILL.md",

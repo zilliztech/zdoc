@@ -323,6 +323,7 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.match(jobBlock(workflow, 'tools_coverage'), /test "\$ZH_CN_RESULT" = success/);
   assert.doesNotMatch(jobBlock(workflow, 'tools_coverage'), /actions\/checkout|pnpm install|validate-guides-|validate-generated-sidebars|pnpm (?:run )?build:zh-CN/);
   assert.match(workflow, /^  tooling_checks:$/m);
+  assert.match(jobBlock(workflow, 'tooling_checks'), /run: node --test scripts\/docs-workflow\/writer-skill\.test\.js$/m);
   for (const check of ['check:localization-input-inventory', 'check:lark-config', 'check:reference-presentation', 'check:reconciliation-policy']) {
     assert.match(jobBlock(workflow, 'tooling_checks'), new RegExp(`run: pnpm ${check}`));
   }
