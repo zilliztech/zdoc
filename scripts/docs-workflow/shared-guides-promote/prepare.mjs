@@ -1,5 +1,5 @@
 // Read-only promotion preview and preparation helper for shared-docs-promote-guides.yml.
-// Runs under `contents: read` only and never holds GitHub write tokens.
+// Never receives GitHub tokens. The separate publication job authenticates the prepared result.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -257,6 +257,7 @@ export function formatPromotionSummary(summary) {
   }
   if (summary.patchSha256) {
     lines.push(`- **Verified patch SHA-256**: \`${summary.patchSha256}\``)
+    lines.push('', 'Check `authenticate_publication` for the final decision.')
   }
   if (summary.pages?.length) {
     lines.push('', '### Promoted Pages', '', '| Page | `current` before | `current` after (`next`) | Edited files |', '| --- | --- | --- | --- |')
@@ -514,6 +515,25 @@ export function preparePromotionWorkflow({
   }
   const touchedPaths = verifyPromotionPatchScope(patchText, result.selected)
 
+  // Transfer pins, receipt digests and public UAT evidence. The CLI verified each receipt's
+  // actual deployed and dev outputs, both views and images in both phases.
+  need(isDeepStrictEqual(preview.baseline, result.baseline), 'Promotion baseline changed during preparation.')
+  const verification = {
+    resultSha256: actualResultSha,
+    master: result.baseline.master,
+    dev: result.baseline.dev,
+    deployed: (deployment.record ?? deployment).sourceSha,
+    ...(inputs.source === 'github' ? { uat: { record: deployment.record, github: deployment.github } } : {}),
+    pages: result.selected.map(page => {
+      const row = preview.pages.find(item => item.page === page)
+      const checked = result.pages.find(item => item.page === page)
+      need(row?.status === 'eligible' && SHA64_RE.test(row.inputs?.receipt) &&
+        isDeepStrictEqual(row.views, checked?.views) && isDeepStrictEqual(row.lock, checked?.lock?.from),
+        `Unbound UAT page result for ${page}`)
+      return { page, receipt: row.inputs.receipt }
+    }),
+  }
+
   if (inputs.dryRun) {
     const summaryMarkdown = formatPromotionSummary({
       status: 'preview-only',
@@ -530,6 +550,7 @@ export function preparePromotionWorkflow({
     writeFileSync(summaryFile, summaryMarkdown, { mode: 0o600 })
     return {
       status: 'preview-only',
+      verification,
       exitCode: 0,
       summaryFile,
       summaryMarkdown,
@@ -589,6 +610,7 @@ export function preparePromotionWorkflow({
 
   return {
     status: 'prepared',
+    verification,
     exitCode: 0,
     summaryFile,
     summaryMarkdown,
@@ -618,6 +640,7 @@ function main() {
   if (process.env.GITHUB_OUTPUT) {
     const out = [
       `status=${result.status}`,
+      ...(result.verification ? [`verification=${JSON.stringify(result.verification)}`] : []),
       `summary_file=${result.summaryFile}`,
       ...(result.handoffDir ? [`handoff_dir=${result.handoffDir}`] : []),
       ...(result.handoffSha256 ? [`handoff_sha256=${result.handoffSha256}`] : []),

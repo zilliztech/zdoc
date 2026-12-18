@@ -3,7 +3,8 @@ import { dirname, join } from 'node:path'
 import { parseStrictJson } from '../../core/updates/canonical'
 import { createOwnedDirectory, rawSha256, readRegularBytes, type EvidenceStore } from './evidence'
 import { boundArtifact, object, retainedMetadata, type ReadonlyGitHub } from './github'
-import { batchSelectionArtifact, batchSelectionLimit, sameBatchFetchRun, selectBatchFetchRun } from './guides-run-metadata'
+import { decodeGitPublication, gitPublicationWindow, readGitCandidate } from './git-publication-binding'
+import { latestGuidesRun, guidesScanWindow, successfulJob, latestBatchFetchRunPath, isGitRun, batchSelectionArtifact, batchSelectionLimit, sameBatchFetchRun, selectBatchFetchRun } from './guides-run-metadata'
 import { createRemoteTransport } from './remote-github'
 
 const repository = 'repos/zilliztech/zdoc'
@@ -11,7 +12,7 @@ const sourceLimit = 256 * 1024 * 1024
 const publicationLimit = 1024 * 1024
 export const metadataLimit = 16 * 1024 * 1024
 const runResource = /^\/actions\/runs\/[1-9][0-9]*(?:\/(?:attempts\/[1-9][0-9]*\/jobs|artifacts)\?per_page=100&page=(?:[1-9]|1[0-9]|20))?$/
-const workflowResource = /^\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/
+const workflowResource = /^\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/
 const devCompareResource = /^\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=100$/
 
 function deadline(milliseconds: number, signal?: AbortSignal) {
@@ -24,7 +25,7 @@ export function publicGuidesReads(archives: StageResult, signal?: AbortSignal): 
   return {
     async get(path) {
       const resource = path.slice(repository.length)
-      if (!path.startsWith(repository) || !(resource === '' || resource === '/branches/dev' ||
+      if (!path.startsWith(repository) || !(resource === '' || resource === '/branches/dev' || resource === '/branches/master' ||
         devCompareResource.test(resource) || runResource.test(resource) || workflowResource.test(resource))) throw new Error('Unsupported public lifecycle endpoint')
       const response = await fetch(`https://api.github.com/${path}`, {
         method: 'GET', credentials: 'omit', redirect: 'error', signal: deadline(30_000, signal),
@@ -56,6 +57,8 @@ export function publicGuidesReads(archives: StageResult, signal?: AbortSignal): 
       if (!archives) throw new Error('Authenticated lifecycle archive unavailable')
       if ('oversized' in archives) throw new Error(archives.oversized === 'source'
         ? 'Guides source ZIP exceeds the 256 MiB staging limit' : 'Guides publication ZIP exceeds the 1 MiB staging limit')
+      const skipped = archives.skipped?.find(file => file.id === id)
+      if (skipped) return readRegularBytes(skipped.path, Math.min(maximum, publicationLimit))
       if (archives.source.id === id) return readRegularBytes(archives.source.path, maximum)
       if (archives.publication.id === id) return readRegularBytes(archives.publication.path, Math.min(maximum, publicationLimit))
       if (archives.selection?.id === id) return readRegularBytes(archives.selection.path, Math.min(maximum, batchSelectionLimit))
@@ -65,7 +68,7 @@ export function publicGuidesReads(archives: StageResult, signal?: AbortSignal): 
 }
 
 interface StagedArchive { id: number; path: string }
-export interface StagedArchives { source: StagedArchive; publication: StagedArchive; selection?: StagedArchive }
+export interface StagedArchives { source: StagedArchive; publication: StagedArchive; skipped?: StagedArchive[]; selection?: StagedArchive }
 type StageResult = StagedArchives | { oversized: 'source' | 'publication' } | null
 
 // Only the coordinator receives the explicit read token. The fixed HTTPS transport
@@ -100,6 +103,24 @@ function coordinatorReads(token: string, signal?: AbortSignal): ReadonlyGitHub {
   }
 }
 
+function skipArchives(api: ReadonlyGitHub) {
+  const files = new Map<number, Uint8Array>()
+  async function inspect(row: Record<string, any>) {
+    const {binding, bytes, doc} = await readGitCandidate(api, row)
+    if (doc.en_commit_sha !== null) return false
+    if (files.size >= 20 || files.has(binding.artifact.id)) throw Error('GUIDES_SKIP_AMBIGUOUS')
+    files.set(binding.artifact.id, bytes)
+    return true
+  }
+  async function stageFiles(stage: (name: string, id: number, bytes: Uint8Array) => Promise<StagedArchive>) {
+    if (!files.size) return {}
+    const skipped: StagedArchive[] = []
+    for (const [id, bytes] of files) skipped.push(await stage('skip-' + id + '.zip', id, bytes))
+    return {skipped}
+  }
+  return {inspect, stageFiles}
+}
+
 type AcquisitionStage = 'METADATA' | 'SOURCE_ZIP' | 'PUBLICATION_ZIP' | 'BINDING'
 type AcquisitionFailure = `HTTP_${number}` | 'TRANSPORT_FAILED' | 'RESPONSE_LIMIT' | 'ENDPOINT_INVALID' | 'REDIRECT_REJECTED' | 'CREDENTIAL_UNAVAILABLE' | 'UNAVAILABLE'
 export type LifecycleAcquisitionCode = `LIFECYCLE_ACQUIRE_${AcquisitionStage}_${AcquisitionFailure}`
@@ -116,14 +137,29 @@ function acquisitionFailure(error: unknown): AcquisitionFailure {
 
 /** Only the coordinator can read credentials. Never serialize its API response as authority. */
 export async function stageGuidesArchives(runId: number, sourceZip: string | null, evidence: EvidenceStore,
-  token?: string, signal?: AbortSignal, diagnostic?: (code: LifecycleAcquisitionCode) => void): Promise<StageResult> {
+  token?: string, signal?: AbortSignal, diagnostic?: (code: LifecycleAcquisitionCode) => void, includeHistory = false): Promise<StageResult> {
   // Trusted ordinary-call sink only; it is never part of worker or operator JSON.
   const observe = (code: LifecycleAcquisitionCode) => { try { diagnostic?.(code) } catch { /* Diagnostics cannot change staging. */ } }
   let acquisitionStage: AcquisitionStage = 'METADATA'
   const api = token ? coordinatorReads(token, signal) : publicGuidesReads(null, signal)
+  const skips = skipArchives(api)
   async function acquire() {
-    const {run, artifacts, artifact: source} = await retainedMetadata(api, runId)
+    const facts = await retainedMetadata(api, runId)
+    const {run, artifacts, artifact: source} = facts
     acquisitionStage = 'BINDING'
+    if (includeHistory && token) {
+      const scan = isGitRun(run) ? gitPublicationWindow(facts).scan :
+        guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run))
+      if (scan && !await latestGuidesRun({get: path => api.get(path), zip: api.zip, nonEnglish: skips.inspect}, run, scan.start))
+        throw Error('LATEST_OBSERVATION_UNPROVEN')
+    }
+    if (isGitRun(run)) {
+      if (source.size_in_bytes > publicationLimit) return {oversized: 'publication'} as const
+      acquisitionStage = 'PUBLICATION_ZIP'
+      const bytes = sourceZip ? await readRegularBytes(sourceZip, source.size_in_bytes) : await api.zip(source.id, source.size_in_bytes)
+      decodeGitPublication(facts, bytes)
+      return {source, sourceBytes: bytes, publication: source, publicationBytes: bytes}
+    }
     const publication = boundArtifact(artifacts, run, `publication-results-fetch-${runId}-${run.run_attempt}`)
     if (source.id === publication.id) throw new Error('Ambiguous lifecycle archive identity')
     if (source.size_in_bytes > sourceLimit) return {oversized: 'source'} as const
@@ -171,8 +207,8 @@ export async function stageGuidesArchives(runId: number, sourceZip: string | nul
     return {id, path}
   }
   const source = await stage('source.zip', inputs.source.id, inputs.sourceBytes)
-  const publication = await stage('publication.zip', inputs.publication.id, inputs.publicationBytes)
-  return {source, publication}
+  const publication = inputs.source.id === inputs.publication.id ? source : await stage('publication.zip', inputs.publication.id, inputs.publicationBytes)
+  return {source, publication, ...await skips.stageFiles(stage)}
 }
 
 import {currentBatchLifetime, reserveBatchAllocation} from './evidence'
@@ -192,20 +228,22 @@ export async function acquireBatchRunLease(evidence: EvidenceStore, replay?: Bat
   const api: ReadonlyGitHub = fixture ? {
     get: async path => parseStrictJson(await raw!.read(path)),
     zip: async id => {
-      const item = Object.values(fixture.archives).find(a => a.id === id)
+      const item = Object.values(fixture.archives).flat().find(a => a.id === id)
       if (!item) throw Error('BATCH_REPLAY_ARCHIVE_INVALID')
       const bytes = await readRegularBytes(join(fixture.root, item.path), item.bytes)
       if (bytes.length !== item.bytes || rawSha256(bytes) !== item.sha256) throw Error('BATCH_REPLAY_ARCHIVE_INVALID')
       return bytes
     },
   } : coordinatorReads(token, lifetime?.signal)
-  const selected = await selectBatchFetchRun(api, {replay: Boolean(fixture)})
+  const skips = skipArchives(api)
+  const selected = await selectBatchFetchRun(api, {skipGit: skips.inspect, replay: fixture?.acquisition?.[0]?.path === latestBatchFetchRunPath})
   const facts = await retainedMetadata(api, selected.id)
   if (!sameBatchFetchRun(selected, facts.run)) throw Error('BATCH_RUN_BINDING_INVALID')
-  const publication = boundArtifact(facts.artifacts, facts.run, `publication-results-fetch-${selected.id}-1`)
+  const git = isGitRun(facts.run)
+  const publication = git ? facts.artifact : boundArtifact(facts.artifacts, facts.run, `publication-results-fetch-${selected.id}-1`)
   const selection = batchSelectionArtifact(facts.run, facts.jobs, facts.artifacts)
   const source = facts.artifact
-  const artifacts = [source, publication, ...(selection ? [selection] : [])]
+  const artifacts = git ? [source] : [source, publication, ...(selection ? [selection] : [])]
   if (new Set(artifacts.map(item => item.id)).size !== artifacts.length ||
       source.size_in_bytes > sourceLimit || publication.size_in_bytes > publicationLimit) throw Error('BATCH_ARCHIVE_LIMIT')
   lifetime?.check()
@@ -216,7 +254,8 @@ export async function acquireBatchRunLease(evidence: EvidenceStore, replay?: Bat
       throw Error('BATCH_ARTIFACT_BINDING_INVALID')
     return bytes
   }
-  const sourceBytes = await acquire(source), publicationBytes = await acquire(publication)
+  const sourceBytes = await acquire(source), publicationBytes = git ? sourceBytes : await acquire(publication)
+  const head = git ? decodeGitPublication(facts, sourceBytes).doc.master_sha : selected.head_sha
   const selectionBytes = selection ? await acquire(selection) : undefined
   raw?.finish()
   const owned = await createOwnedDirectory(evidence)
@@ -224,8 +263,9 @@ export async function acquireBatchRunLease(evidence: EvidenceStore, replay?: Bat
     lifetime?.check(); await reserveBatchAllocation(evidence, bytes.length); await owned.verify(); const path = join(owned.root, name); await writeFile(path, bytes, {flag: 'wx', mode: 0o600}); lifetime?.check(); await owned.verify(); return {id, path}
   }
   const archiveBinding = (item: Record<string, any>) => ({id: item.id, bytes: item.size_in_bytes, sha256: item.digest.slice(7)})
-  return {run: {id: selected.id, attempt: 1, head: selected.head_sha},
-    archives: {source: await stage('source.zip', source.id, sourceBytes), publication: await stage('publication.zip', publication.id, publicationBytes),
+  const stagedSource = await stage('source.zip', source.id, sourceBytes)
+  return {run: {id: selected.id, attempt: 1, head},
+    archives: {...await skips.stageFiles(stage), source: stagedSource, publication: git ? stagedSource : await stage('publication.zip', publication.id, publicationBytes),
       ...(selection && selectionBytes ? {selection: await stage('selection.zip', selection.id, selectionBytes)} : {})},
     source: archiveBinding(source), publication: archiveBinding(publication),
     ...(selection ? {selection: archiveBinding(selection)} : {}),

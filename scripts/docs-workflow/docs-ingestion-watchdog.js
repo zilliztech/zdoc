@@ -12,7 +12,8 @@ const REQUIRED_JOBS = Object.freeze([
 // `[shared-fallback]` warn lines (one JSON object per fallback page). They are
 // informational: fallback keeps the previous published content, so it never
 // gates watchdog health — the daily digest turns new entries into follow-ups.
-const SHARED_FALLBACK_JOB_PREFIX = 'produce_guides_sources'
+const SHARED_SOURCE_JOB = /^produce_guides_sources(?: \/ |$)/
+const SKIPPED_GUIDES = 'English Guides sources skipped'
 const SHARED_FALLBACK_MARKER = '[shared-fallback]'
 const MAX_SHARED_FALLBACK_ENTRIES = 100
 // The sweep issues many sequential GitHub API calls, so a single transient 5xx
@@ -52,7 +53,7 @@ async function fetchWithRetries(fetchImpl, url, init, options = {}) {
 
 // `[shared-reuse]` info lines are the zero-drift replay signal: pages whose
 // render identity is unchanged republish pinned baseline bytes without a build.
-// Purely informational for the digest; absence only means the round had drift.
+// Informational only. A skipped source job provides no reuse observation.
 // The bound is set well above the current onboarding scale so `reuse_count`
 // never silently under-reports a fully replayed round.
 const SHARED_REUSE_MARKER = '[shared-reuse]'
@@ -60,6 +61,25 @@ const MAX_SHARED_REUSE_ENTRIES = 1000
 
 function normalizedJobName(value) {
   return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+// Scheduled Fetch may run only Reference. Its verify/aggregate health is
+// independent of Guides publication. Source logs are diagnostics only.
+function sharedSourceJobs(runId, jobs) {
+  const sources = (Array.isArray(jobs) ? jobs : []).filter(job =>
+    job?.run_id === runId && Number.isSafeInteger(job.id) && job.id > 0 && SHARED_SOURCE_JOB.test(normalizedJobName(job.name)))
+  // A skipped reusable workflow has only its caller name. Successful
+  // source reads require the concrete fetch job, not just a sibling job.
+  const primary = sources.filter(job => /^produce_guides_sources(?: \/ fetch)?$/.test(normalizedJobName(job.name)))
+  if (primary.length !== 1) return { status: 'unknown', targets: [] }
+  if (sources.every(job => job.status === 'completed' && job.conclusion === 'skipped')) {
+    return { status: 'skipped', targets: [] }
+  }
+  if (normalizedJobName(primary[0].name) === 'produce_guides_sources / fetch' &&
+      sources.every(job => job.status === 'completed' && job.conclusion === 'success')) {
+    return { status: 'success', targets: sources }
+  }
+  return { status: 'unknown', targets: [] }
 }
 
 function completionTime(run) {
@@ -70,6 +90,8 @@ function completionTime(run) {
 }
 
 function isProductionRun(run, detail) {
+  // A scheduled tooling sync can publish Guides independently of production Fetch.
+  if (run.path !== '.github/workflows/fetch-docs.yml') return false
   if (run.event === 'schedule') return true
   if (run.event !== 'workflow_dispatch') return false
   const inputs = detail?.inputs
@@ -121,9 +143,11 @@ function evaluateDocsIngestion(runs, options = {}) {
   }
 
   const finalSha = finalShaFromReport(options.reportsByRunId?.[candidate.id])
+  const sources = sharedSourceJobs(candidate.id, jobs)
   return {
     ok: true,
-    reason: 'healthy',
+    reason: sources.status === 'skipped' ? `Fetch ingestion healthy. ${SKIPPED_GUIDES}.` : 'healthy',
+    guides: { fetch_sources: sources.status, publication: 'unverified' },
     run_url: candidate.html_url || null,
     last_successful_at: new Date(completed).toISOString(),
     final_sha: finalSha,
@@ -246,9 +270,9 @@ function createGitHubAdapter({ repository, token, fetch = globalThis.fetch, retr
 
   async function fetchSharedFallbacks(runId, jobs) {
     const detailHint = `guides-sources-en-${runId} artifact bundle.json outcomes[].detail`
-    const targets = (Array.isArray(jobs) ? jobs : [])
-      .filter(job => normalizedJobName(job?.name).startsWith(SHARED_FALLBACK_JOB_PREFIX) && Number.isSafeInteger(Number(job?.id)))
-    if (!targets.length) return { source: 'unavailable', reason: `no ${SHARED_FALLBACK_JOB_PREFIX} job found on the selected run`, detail_hint: detailHint }
+    const { targets, status } = sharedSourceJobs(runId, jobs)
+    if (status === 'skipped') return { source: 'unavailable', reason: SKIPPED_GUIDES, detail_hint: 'Check the separate Guides publication evidence.' }
+    if (!targets.length) return { source: 'unavailable', reason: 'no produce_guides_sources job could be confirmed for this Fetch', detail_hint: detailHint }
     const entries = []
     const warnings = []
     for (const job of targets) {
@@ -276,8 +300,8 @@ function createGitHubAdapter({ repository, token, fetch = globalThis.fetch, retr
     const listing = await get('/actions/workflows/fetch-docs.yml/runs?status=completed&per_page=20')
     const runs = Array.isArray(listing.workflow_runs) ? listing.workflow_runs : []
     const detailsByRunId = {}
-    // Schedule runs are production by definition; only dispatch runs need the
-    // detail call to resolve their inputs.
+    // Scheduled runs cover production Fetch health even when Guides publish
+    // separately. Dispatch runs need a detail call to resolve their inputs.
     for (const run of runs) {
       if (run.event === 'workflow_dispatch') {
         detailsByRunId[run.id] = await get(`/actions/runs/${run.id}`)
@@ -295,9 +319,9 @@ function createGitHubAdapter({ repository, token, fetch = globalThis.fetch, retr
 
   async function fetchSharedReuse(runId, jobs) {
     const detailHint = `guides-sources-en-${runId} artifact bundle.json outcomes[].status`
-    const targets = (Array.isArray(jobs) ? jobs : [])
-      .filter(job => normalizedJobName(job?.name).startsWith(SHARED_FALLBACK_JOB_PREFIX) && Number.isSafeInteger(Number(job?.id)))
-    if (!targets.length) return { source: 'unavailable', reason: `no ${SHARED_FALLBACK_JOB_PREFIX} job found on the selected run`, detail_hint: detailHint }
+    const { targets, status } = sharedSourceJobs(runId, jobs)
+    if (status === 'skipped') return { source: 'unavailable', reason: SKIPPED_GUIDES, detail_hint: 'Check the separate Guides publication evidence.' }
+    if (!targets.length) return { source: 'unavailable', reason: 'no produce_guides_sources job could be confirmed for this Fetch', detail_hint: detailHint }
     const entries = []
     const warnings = []
     for (const job of targets) {

@@ -1,101 +1,45 @@
-import { boundArtifact, object, type ReadonlyGitHub } from './github'
+import selector from './git-publisher.cjs'
+import { boundArtifact, object, pages, type ReadonlyGitHub } from './github'
 
 const apiRoot = 'repos/zilliztech/zdoc'
 export const latestBatchFetchRunPath = `${apiRoot}/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1`
 export const recentBatchFetchRunsPath = `${apiRoot}/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20`
 export const batchSelectionLimit = 1024 * 1024
 type Row = Record<string, any>
-const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
-const guidesOrPublishJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables|publish_ready)(?:\s|$)/
-
-export function isBatchFetchRun(run: Row) {
-  return Number.isSafeInteger(run.id) && run.id > 0 && run.run_attempt === 1 &&
-    typeof run.head_sha === 'string' && /^[a-f0-9]{40}$/.test(run.head_sha) &&
-    run.repository?.id === 660446555 && run.head_repository?.id === 660446555 &&
-    run.workflow_id === 83360731 && run.path === '.github/workflows/fetch-docs.yml' && run.head_branch === 'master' &&
-    run.status === 'completed' && run.conclusion === 'success' &&
-    (run.event === 'schedule' || (run.event === 'workflow_dispatch' && Number.isSafeInteger(run.actor?.id) &&
-      run.actor.id > 0 && run.triggering_actor?.id === run.actor.id))
+type InspectGit = (run: Row) => Promise<boolean>
+const publisher = selector as {
+  syncId: number; syncPath: string; syncJob: string; publishStep: string; uploadStep: string; recentSync: string
+  isFetchRun(run: Row): boolean; isGitRun(run: Row): boolean
+  isProvenNonGuidesFetchJobs(jobs: Row[], run: Row): boolean
+  syncDisposition(run: Row, jobs: Row[]): string
+  selectCandidate(get: ReadonlyGitHub['get'], skipGit?: InspectGit): Promise<Row>
 }
-
+export const {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, isGitRun, syncDisposition,
+  isFetchRun: isBatchFetchRun, isProvenNonGuidesFetchJobs} = publisher
 export function sameBatchFetchRun(first: Row, second: Row) {
-  return isBatchFetchRun(first) && isBatchFetchRun(second) && first.id === second.id &&
-    first.head_sha === second.head_sha && first.event === second.event &&
-    (first.event === 'schedule' || first.actor.id === second.actor.id)
-}
-
-/** Proves from the complete attempt-1 job inventory that a fetch-docs.yml run never
- * completed or published English Guides production (e.g. a group=rust/python/rest
- * dispatch, a failed prepare, or a cancelled run whose Guides/publish jobs never
- * completed). Fails closed on any missing/running/succeeded/failed Guides state. */
-export function isProvenNonGuidesFetchJobs(jobs: Row[], run: Row) {
-  const cancelledRun = run.status === 'completed' && run.conclusion === 'cancelled'
-  if (jobs.length === 0) return cancelledRun
-  let skippedSources = false, skippedAssemble = false
-  let cancelledClean = cancelledRun
-  for (const job of jobs) {
-    if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
-    if (cancelledClean && guidesOrPublishJobName.test(job.name)) {
-      if (job.status !== 'completed' || (job.conclusion !== 'skipped' && job.conclusion !== 'cancelled')) cancelledClean = false
-    }
-    if (!guidesJobName.test(job.name)) continue
-    if (job.status !== 'completed' || job.conclusion !== 'skipped') {
-      if (!cancelledClean) return false
-      continue
-    }
-    if (job.name === 'produce_guides_sources') skippedSources = true
-    if (job.name === 'produce_guides') skippedAssemble = true
-  }
-  return (skippedSources && skippedAssemble) || cancelledClean
+  const git = isGitRun(first)
+  return (git ? isGitRun(second) : isBatchFetchRun(first) && isBatchFetchRun(second)) &&
+    first.id === second.id && first.head_sha === second.head_sha && first.event === second.event &&
+    ((!git && first.event === 'schedule') || first.actor.id === second.actor.id)
 }
 
 export async function isProvenNonGuidesFetchRun(api: ReadonlyGitHub, run: Row) {
-  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1 ||
+  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1 || run.status !== 'completed' ||
       run.repository?.id !== 660446555 || run.workflow_id !== 83360731 ||
       run.path !== '.github/workflows/fetch-docs.yml') return false
   try {
-    let total: number | undefined
-    const ids = new Set<number>()
-    const jobs: Row[] = []
-    for (let page = 1; page <= 20; page++) {
-      const data = object(await api.get(`${apiRoot}/actions/runs/${run.id}/attempts/1/jobs?per_page=100&page=${page}`))
-      if (!Number.isSafeInteger(data.total_count) || data.total_count < 0 || data.total_count > 2000 ||
-          (total !== undefined && total !== data.total_count) || !Array.isArray(data.jobs) || data.jobs.length > 100) return false
-      total = data.total_count
-      for (const job of data.jobs) {
-        if (!Number.isSafeInteger(job?.id) || job.id < 1 || ids.has(job.id)) return false
-        ids.add(job.id)
-        jobs.push(job)
-      }
-      if (ids.size === total) return isProvenNonGuidesFetchJobs(jobs, run)
-      if (data.jobs.length < 100 || page === 20) return false
-    }
-    return false
-  } catch {
-    return false
-  }
+    return isProvenNonGuidesFetchJobs(await pages(api, `${apiRoot}/actions/runs/${run.id}/attempts/1/jobs`, 'jobs'), run)
+  } catch { return false }
 }
 
-export async function selectBatchFetchRun(api: ReadonlyGitHub, options?: {replay?: boolean}) {
-  const rows = object(await api.get(latestBatchFetchRunPath)).workflow_runs
-  if (!Array.isArray(rows) || rows.length !== 1) throw Error('BATCH_FETCH_MISSING')
-  const first = object(rows[0])
-  if (options?.replay && isBatchFetchRun(first)) return first
-  if (isBatchFetchRun(first) && first.event === 'schedule') return first
-  if (!await isProvenNonGuidesFetchRun(api, first)) {
-    if (isBatchFetchRun(first)) return first
-    throw Error('BATCH_FETCH_UNAVAILABLE')
+export async function selectBatchFetchRun(api: ReadonlyGitHub, options?: {replay?: boolean; skipGit?: InspectGit}) {
+  if (options?.replay) {
+    // Closed legacy fixture protocol. Observed runs always read both timelines.
+    const rows = object(await api.get(latestBatchFetchRunPath)).workflow_runs
+    if (!Array.isArray(rows) || rows.length !== 1 || !isBatchFetchRun(rows[0])) throw Error('BATCH_FETCH_UNAVAILABLE')
+    return object(rows[0])
   }
-  const recent = object(await api.get(recentBatchFetchRunsPath)).workflow_runs
-  if (!Array.isArray(recent) || !recent.length) throw Error('BATCH_FETCH_UNAVAILABLE')
-  for (const candidate of recent) {
-    const row = object(candidate)
-    if (row.id === first.id) continue
-    if (await isProvenNonGuidesFetchRun(api, row)) continue
-    if (isBatchFetchRun(row)) return row
-    throw Error('BATCH_FETCH_UNAVAILABLE')
-  }
-  throw Error('BATCH_FETCH_UNAVAILABLE')
+  return publisher.selectCandidate(path => api.get(path), options?.skipGit)
 }
 
 export function exactlyOne(rows: Row[], predicate: (row: Row) => boolean) {
@@ -135,6 +79,7 @@ export function guidesScanWindow(job: Row | undefined, snapshot?: Row) {
 }
 
 export function batchSelectionArtifact(run: Row, jobs: Row[], artifacts: Row[]) {
+  if (isGitRun(run)) return undefined
   if (!isBatchFetchRun(run)) throw Error('BATCH_FETCH_UNAVAILABLE')
   if (run.event === 'schedule') return undefined
   const selection = boundArtifact(artifacts, run, `publication-selection-fetch-${run.id}-1`)
@@ -149,16 +94,24 @@ export function batchSelectionArtifact(run: Row, jobs: Row[], artifacts: Row[]) 
 }
 
 // New dispatches and reruns of older runs can supersede an observation. Check
-// both Guides entry points across all branches, including incomplete attempts.
+// all Guides entry points across all branches, including incomplete attempts.
 // Duplicated/truncated/changing pagination cannot prove the absence of a newer run.
 export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, started: number) {
   // GitHub permits reruns for 30 days and a workflow can run for 35 days.
   // Cover both intervals plus five days before the collection, including older
   // initial runs whose later attempt could still have observed the Base.
-  const earliest = new Date(started - 70 * 24 * 3600_000).toISOString().slice(0, 10)
+  // Only original attempts can write via sync. The 70-day combined scan
+  // exceeds GitHub's 1000-result cap for this higher-volume workflow.
+  const sync = isGitRun(observed)
+  if (sync) {
+    const master = object(await api.get(apiRoot + '/branches/master'))
+    if (master.name !== 'master' || master.protected !== true) return false
+  }
   let matched = false
   let nonGuidesChecked = 0
-  for (const [file, workflow] of [['fetch-docs.yml', 83360731], ['fetch-guides-requested.yml', 355332213]] as const) {
+  for (const [file, workflow] of [['fetch-docs.yml', 83360731], ['fetch-guides-requested.yml', 355332213],
+    ['sync-master-tooling-to-dev.yml', syncId]] as const) {
+    const earliest = new Date(started - (workflow === syncId ? 35 : 70) * 24 * 3600_000).toISOString().slice(0, 10)
     let total: number | undefined
     const ids = new Set<number>()
     for (let page = 1; page <= 10; page++) {
@@ -173,9 +126,16 @@ export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, starte
         if (row.id === observed.id) {
           if (matched || workflow !== observed.workflow_id || row.run_attempt !== observed.run_attempt ||
             row.head_sha !== observed.head_sha || row.status !== 'completed' || row.conclusion !== 'success' ||
-            (observed.event === 'workflow_dispatch' && !sameBatchFetchRun(observed, row))) return false
+            ((sync || observed.event === 'workflow_dispatch') && !sameBatchFetchRun(observed, row))) return false
           matched = true
         } else if (row.status !== 'completed' || Date.parse(row.updated_at) >= started) {
+          if (workflow === syncId && row.path === syncPath) {
+            if (row.event === 'workflow_dispatch') continue
+            if (!isGitRun(row)) return false
+            const jobs = await pages(api, `${apiRoot}/actions/runs/${row.id}/attempts/1/jobs`, 'jobs')
+            if (syncDisposition(row, jobs) !== 'candidate') continue
+            if (api.nonEnglish && await api.nonEnglish(row)) continue
+          }
           if (workflow === 83360731 && nonGuidesChecked < 20 && ++nonGuidesChecked && await isProvenNonGuidesFetchRun(api, row)) continue
           return false
         }

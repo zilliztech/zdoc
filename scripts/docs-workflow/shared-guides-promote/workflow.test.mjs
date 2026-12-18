@@ -31,6 +31,57 @@ import {
 
 const sha256 = data => createHash('sha256').update(data).digest('hex')
 
+const gitArtifact = { id: 900, name: 'guides-git-publication-888-1', bytes: 101, sha256: '9'.repeat(64) }
+
+function publicationFor(resultBytes) {
+  return JSON.stringify({
+    kind: 'git', runId: 888, enCommitSha: 'e'.repeat(40), masterSha: 'f'.repeat(40), resultSha256: sha256(resultBytes),
+    actorId: 123, headSha: 'f'.repeat(40), event: 'push', scanStartMs: Date.now(), artifacts: [gitArtifact],
+  })
+}
+
+function publisherTimeline(path, attempt = 1, alteredArtifact = {}, newer = []) {
+  const run = {
+    id: 888, run_attempt: attempt, event: 'push', head_sha: 'f'.repeat(40), head_branch: 'master',
+    path: '.github/workflows/sync-master-tooling-to-dev.yml', workflow_id: 325883305,
+    repository: { id: 660446555 }, head_repository: { id: 660446555 },
+    status: 'completed', conclusion: 'success', updated_at: '2026-12-01T00:00:00Z',
+    actor: { id: 123 }, triggering_actor: { id: 123 },
+  }
+  const workflow_runs = [...newer.map(row => ({
+    ...run, id: row.runId, event: row.event, head_sha: row.headSha,
+    actor: { id: row.actorId }, triggering_actor: { id: row.actorId },
+    updated_at: new Date(Date.UTC(2026, 11, 1, 1, 0, row.runId - 888)).toISOString(),
+    ...row.change,
+  })), run]
+  if (path === '/actions/workflows/sync-master-tooling-to-dev.yml/runs?branch=master&per_page=20') {
+    return { data: { total_count: workflow_runs.length, workflow_runs } }
+  }
+  if (path === '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20') {
+    return { data: { total_count: 0, workflow_runs: [] } }
+  }
+  const producer = workflow_runs.find(row => path.startsWith(`/actions/runs/${row.id}/`))
+  if (path === `/actions/runs/${producer?.id}/attempts/1/jobs?per_page=100&page=1`) {
+    return { data: { total_count: 1, jobs: [{
+      id: producer.id, run_id: producer.id, run_attempt: 1, head_sha: producer.head_sha, status: 'completed', conclusion: 'success',
+      name: 'Merge exact master tooling into dev through a validated PR',
+      steps: ['Validate and publish Git Guides', 'Retain Git Guides publication evidence'].map(name => ({ name, conclusion: 'success' })),
+    }] } }
+  }
+  if (path === `/actions/runs/${producer?.id}/artifacts?per_page=100&page=1`) {
+    const proof = newer.find(item => item.runId === producer.id)?.artifact ?? gitArtifact
+    const artifact = {
+      id: proof.id, name: proof.name, size_in_bytes: proof.bytes, digest: 'sha256:' + proof.sha256,
+      expired: false, expires_at: new Date(Date.now() + 86400_000).toISOString(),
+      workflow_run: { id: producer.id, head_sha: producer.head_sha, head_branch: 'master', repository_id: 660446555, head_repository_id: 660446555 },
+      ...alteredArtifact,
+    }
+    const artifacts = alteredArtifact.duplicate ? [artifact, { ...artifact, id: 901 }] : [artifact]
+    return { data: { total_count: artifacts.length, artifacts } }
+  }
+  throw Error('Unexpected publisher query: ' + path)
+}
+
 function buildStoredZip(files, compress = false) {
   const localParts = []
   const centralParts = []
@@ -104,7 +155,15 @@ test('workflow YAML enforces workflow_dispatch-only, dry_run default true, privi
   assert.deepEqual(workflow.permissions, { contents: 'read' })
   assert.equal(workflow.concurrency.group, 'shared-docs-promote-guides')
   assert.equal(workflow.concurrency['cancel-in-progress'], false)
-  assert.deepEqual(Object.keys(workflow.jobs), ['prepare_promotion', 'open_promotion_pr'])
+  assert.deepEqual(Object.keys(workflow.jobs), ['prepare_promotion', 'authenticate_publication', 'open_promotion_pr'])
+  const verify = workflow.jobs.authenticate_publication
+  assert.deepEqual(verify.permissions, { actions: 'read', contents: 'read' })
+  assert.match(verify.if, /preview-only/)
+  assert.match(verify.if, /prepared/)
+  assert.deepEqual(workflow.jobs.open_promotion_pr.needs, ['prepare_promotion', 'authenticate_publication'])
+  assert.match(workflow.jobs.open_promotion_pr.if, /needs.authenticate_publication.result == 'success'/)
+  assert.equal(verify.steps.at(-1).env.GH_TOKEN, '${{ github.token }}')
+  assert.equal(workflow.jobs.prepare_promotion.steps.some(step => step.env?.GH_TOKEN), false)
   assert.deepEqual(workflow.jobs.prepare_promotion.permissions, { contents: 'read' })
   assert.deepEqual(workflow.jobs.open_promotion_pr.permissions, { actions: 'read', contents: 'write', 'pull-requests': 'write' })
   for (const job of Object.values(workflow.jobs)) {
@@ -434,12 +493,13 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
     GITHUB_RUN_ATTEMPT: '1',
     GITHUB_ACTOR: 'alice',
     PROMOTION_SOURCE: 'jenkins-direct',
+    PROMOTION_PUBLICATION: publicationFor(resultBytes),
     HANDOFF_ARTIFACT_ID: '555',
     HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
     HANDOFF_SHA256: sha256(handoffBytes),
   })
 
-  function makeMockApi({ permission = 'write', liveMaster = masterSha, openPulls = [], branchExists = false, zipOverride = zipBytes, runStatus = 'in_progress' } = {}) {
+  function makeMockApi({ permission = 'write', liveDev = 'd'.repeat(40), attempt = 1, alteredArtifact, newer, liveMaster = masterSha, openPulls = [], branchExists = false, zipOverride = zipBytes, runStatus = 'in_progress' } = {}) {
     const mutations = []
     return {
       mutations,
@@ -461,8 +521,10 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
           return {
             status: 200,
             data: {
-              total_count: 1,
-              jobs: [{ name: 'prepare_promotion', run_id: 999, run_attempt: 1, head_sha: masterSha, status: 'completed', conclusion: 'success' }],
+              total_count: 2,
+              jobs: ['prepare_promotion', 'authenticate_publication'].map(name => ({
+                name, run_id: 999, run_attempt: 1, head_sha: masterSha, status: 'completed', conclusion: 'success',
+              })),
             },
           }
         }
@@ -484,6 +546,8 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
         }
         if (path === '/actions/artifacts/555/zip') return { status: 200, data: zipOverride }
         if (path === '/git/ref/heads/master') return { status: 200, data: { object: { sha: liveMaster } } }
+        if (path === '/git/ref/heads/dev') return { status: 200, data: { object: { sha: liveDev } } }
+        if (path.startsWith('/actions/workflows/') || path.startsWith('/actions/runs/')) return publisherTimeline(path, attempt, alteredArtifact, newer)
         if (path.startsWith('/pulls?state=open')) return { status: 200, data: openPulls }
         if (path === `/git/ref/heads/${buildPromotionBranchName('150', sha256(patchText))}`) {
           return branchExists ? { status: 200, data: { ref: 'exists' } } : { status: 404, data: null }
@@ -537,6 +601,61 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
   await assert.rejects(() => openSinglePromotionPr({ api: tamperedApi, workspace: repoDir, ctx }), /digest mismatch/)
   assert.equal(tamperedApi.mutations.length, 0)
 
+  const altered = makeMockApi()
+  const forged = { ...ctx, publication: { ...ctx.publication, resultSha256: '1'.repeat(64) } }
+  await assert.rejects(openSinglePromotionPr({ api: altered, workspace: repoDir, ctx: forged }), /authenticated English publication/)
+  assert.equal(altered.mutations.length, 0)
+  for (const [options, reason] of [[{ liveDev: '1'.repeat(40) }, /dev baseline moved/], [{ attempt: 2 }, /BATCH_FETCH_UNAVAILABLE/]]) {
+    const stale = makeMockApi(options)
+    await assert.rejects(openSinglePromotionPr({ api: stale, workspace: repoDir, ctx }), reason)
+    assert.equal(stale.mutations.length, 0)
+  }
+
+  for (const alteredArtifact of [
+    { id: 902 }, { digest: 'sha256:' + '1'.repeat(64) }, { expired: true }, { expires_at: new Date(0).toISOString() },
+    { size_in_bytes: 200 }, { workflow_run: { id: 777 } }, { duplicate: true }, { name: 'guides-checks-888-1' },
+  ]) {
+    const stale = makeMockApi({ alteredArtifact })
+    await assert.rejects(openSinglePromotionPr({ api: stale, workspace: repoDir, ctx }), /publication artifact changed or expired/)
+    assert.equal(stale.mutations.length, 0)
+  }
+  for (const [change, reason] of [
+    [{ actorId: 2 }, /run changed/], [{ headSha: 'a'.repeat(40) }, /run changed/], [{ event: 'schedule' }, /run changed/],
+    [{ artifacts: [] }, /Incomplete publication proof/], [{ scanStartMs: Date.now() - 37 * 3600_000 }, /verification window/],
+    [{ scanStartMs: Date.now() + 6 * 60_000 }, /verification window/],
+  ]) {
+    const stale = makeMockApi()
+    const staleCtx = { ...ctx, publication: { ...ctx.publication, ...change } }
+    await assert.rejects(openSinglePromotionPr({ api: stale, workspace: repoDir, ctx: staleCtx }), reason)
+    assert.equal(stale.mutations.length, 0)
+  }
+
+  // Watermark-only and Chinese-only writes may follow the English commit.
+  const skipped = [890, 889].map(runId => ({
+    runId, headSha: 'a'.repeat(40), actorId: 321, event: 'schedule',
+    artifact: { id: runId + 20, name: `guides-git-publication-${runId}-1`, bytes: 140, sha256: '7'.repeat(64) },
+  }))
+  const withSkipped = { ...ctx, publication: { ...ctx.publication, skipped } }
+  const unchanged = makeMockApi({ newer: skipped })
+  assert.equal((await openSinglePromotionPr({ api: unchanged, workspace: repoDir, ctx: withSkipped })).status, 'created')
+  const [latest, older] = skipped
+  for (const [newer, expected, reason] of [
+    [skipped, ctx, /Skipped Git publication changed/],
+    [[], withSkipped, /Skipped Git publication missing/],
+    [[latest], withSkipped, /Skipped Git publication missing/],
+    [[older], withSkipped, /Skipped Git publication changed/],
+    ...[{ actorId: 555 }, { event: 'push' }, { headSha: 'd'.repeat(40) }].map(change =>
+      [[{ ...latest, ...change }, older], withSkipped, /Skipped Git publication changed/]),
+    ...[{ repository: { id: 1 } }, { head_repository: { id: 1 } }, { triggering_actor: { id: 4 } }].map(change =>
+      [[{ ...latest, change }, older], withSkipped, /BATCH_FETCH_UNAVAILABLE|GUIDES_SYNC_UNPROVEN/]),
+    ...[{ id: 100 }, { name: 'guides-checks-890' }, { bytes: 30 }, { sha256: '3'.repeat(64) }].map(change =>
+      [[latest, { ...older, artifact: { ...older.artifact, ...change } }], withSkipped, /publication artifact changed or expired/]),
+  ]) {
+    const stale = makeMockApi({ newer })
+    await assert.rejects(openSinglePromotionPr({ api: stale, workspace: repoDir, ctx: expected }), reason)
+    assert.equal(stale.mutations.length, 0)
+  }
+
   // 5. Happy path: opens ONE clean Promotion PR with full audit trail and notices.
   const happyApi = makeMockApi()
   const created = await openSinglePromotionPr({ api: happyApi, workspace: repoDir, ctx })
@@ -556,6 +675,7 @@ test('openSinglePromotionPr enforces write permission, authenticates handoff dig
   assert.equal(prPost.base, 'master')
   assert.equal(prPost.draft, false)
   assert.match(prPost.body, /PROMOTE_PAGE_NOT_FOUND/)
+  assert.match(prPost.body, /actions\/runs\/888/)
   assert.match(prPost.body, /Image labels: `pending`/)
 })
 
@@ -816,6 +936,7 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
       GITHUB_ACTOR: 'alice',
       PROMOTION_SOURCE: resultObservation,
       GUIDES_UAT_BOT_ID: '1234',
+      PROMOTION_PUBLICATION: publicationFor(resultBytes),
       HANDOFF_ARTIFACT_ID: '555',
       HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
       HANDOFF_SHA256: sha256(handoffBytes),
@@ -835,7 +956,9 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
         if (path === '/actions/runs/999/attempts/1/jobs?per_page=100') {
           return {
             status: 200,
-            data: { total_count: 1, jobs: [{ name: 'prepare_promotion', run_id: 999, run_attempt: 1, head_sha: masterSha, status: 'completed', conclusion: 'success' }] },
+            data: { total_count: 2, jobs: ['prepare_promotion', 'authenticate_publication'].map(name => ({
+              name, run_id: 999, run_attempt: 1, head_sha: masterSha, status: 'completed', conclusion: 'success',
+            })) },
           }
         }
         if (path === '/actions/runs/999/artifacts?per_page=100') {
@@ -889,6 +1012,7 @@ test('authenticatePromotionHandoff enforces run status, actor, observation, buil
       if (path === '/collaborators/alice/permission') return { data: { permission: 'write' } }
       if (path === '/git/ref/heads/master') return { data: { object: { sha: masterSha } } }
       if (path === '/git/ref/heads/dev') return { data: { object: { sha: devSha } } }
+      if (path.startsWith('/actions/workflows/') || path.startsWith('/actions/runs/888/')) return publisherTimeline(path)
       if (path.startsWith('/pulls?')) return { data: [] }
       if (path.startsWith('/git/ref/heads/shared-docs-promote/')) return { status: 404, data: null }
       if (path.startsWith('/git/commits/')) return { data: { tree: { sha: 'a'.repeat(40) } } }

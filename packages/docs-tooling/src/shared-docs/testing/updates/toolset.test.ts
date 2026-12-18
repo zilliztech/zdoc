@@ -1366,7 +1366,8 @@ it('rejects a settled qualifier wire when the complete replay broker sequence ha
   await writeFile(join(dataRoot, 'source.zip'), sourceBytes); await writeFile(join(dataRoot, 'publication.zip'), publicationBytes)
   const apiRoot = 'repos/zilliztech/zdoc', started = '2026-11-17T00:00:00Z', earliest = '2026-09-08'
   const paths = [apiRoot, apiRoot + '/actions/runs/123', apiRoot + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', apiRoot + '/actions/runs/123/artifacts?per_page=100&page=1',
-    ...['fetch-docs', 'fetch-guides-requested'].map(file => apiRoot + `/actions/workflows/${file}.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`), apiRoot + '/branches/dev']
+    ...['fetch-docs', 'fetch-guides-requested'].map(file => apiRoot + `/actions/workflows/${file}.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`),
+    apiRoot + '/actions/workflows/sync-master-tooling-to-dev.yml/runs?created=%3E%3D2026-10-13&per_page=100&page=1', apiRoot + '/branches/dev']
   await put(a.root, 'packages/docs-tooling/src/shared-docs/adapters/updates/guides-provider.ts', `
 import {createHash} from 'node:crypto'
 import {Socket} from 'node:net'
@@ -1396,14 +1397,14 @@ export async function qualifyBatchLifecycle(data){
   const artifact = (id: number, name: string, bytes: Buffer) => ({id, name, size_in_bytes: bytes.length, digest: 'sha256:' + rawSha256(bytes), expired: false,
     workflow_run: {id: 123, repository_id: 660446555, head_repository_id: 660446555, head_sha: a.commit, head_branch: 'master'}})
   const metadata = [{id: 660446555}, run, {total_count: 1, jobs: [job]}, {total_count: 2, artifacts: [artifact(31, 'guides-sources-en-123', sourceBytes), artifact(32, 'publication-results-fetch-123-1', publicationBytes)]},
-    {total_count: 1, workflow_runs: [run]}, {total_count: 0, workflow_runs: []}, {name: 'dev', commit: {sha: f.devCommit}}]
+    {total_count: 1, workflow_runs: [run]}, {total_count: 0, workflow_runs: []}, {total_count: 0, workflow_runs: []}, {name: 'dev', commit: {sha: f.devCommit}}]
   const raw = (path: string, value: unknown) => {const bytes = Buffer.from(JSON.stringify(value)); return {path, bytes: bytes.length, sha256: rawSha256(bytes), base64: bytes.toString('base64')}}
   const rows = paths.map((path, i) => raw(path, metadata[i]))
   const pins = [raw(apiRoot, {id: 660446555, full_name: 'zilliztech/zdoc'}), raw('repos/milvus-io/milvus-docs', {id: 267273319, full_name: 'milvus-io/milvus-docs'}),
     ...[['zilliztech/zdoc', 'master', a.commit], ['zilliztech/zdoc', 'dev', f.devCommit], ['milvus-io/milvus-docs', 'v3.0.x', target]].map(([repo, branch, sha]) => raw(`repos/${repo}/git/ref/heads/${branch}`, {ref: 'refs/heads/' + branch, object: {type: 'commit', sha}}))]
   const fixtureBytes = canonicalBytes({kind: 'guides-batch-replay-fixture-v1', root: dataRoot, pins,
     acquisition: [raw(apiRoot + '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1', {workflow_runs: [run]}), ...rows.slice(0, 4)],
-    qualification: [...rows, rows[6]], archives: {source: {id: 31, path: 'source.zip', bytes: sourceBytes.length, sha256: rawSha256(sourceBytes)}, publication: {id: 32, path: 'publication.zip', bytes: publicationBytes.length, sha256: rawSha256(publicationBytes)}}, images: []})
+    qualification: [...rows, rows[rows.length - 1]], archives: {source: {id: 31, path: 'source.zip', bytes: sourceBytes.length, sha256: rawSha256(sourceBytes)}, publication: {id: 32, path: 'publication.zip', bytes: publicationBytes.length, sha256: rawSha256(publicationBytes)}}, images: []})
   const capture = await captureTrustedToolset(a), original = toolset.batchContentLauncher
   let admitted = 0, launchFailure: {message?: string; settlement?: unknown} | undefined
   const observed = vi.spyOn(toolset, 'batchContentLauncher').mockImplementation(launcher => {

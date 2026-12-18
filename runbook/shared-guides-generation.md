@@ -257,29 +257,59 @@ The opt-in summary lists each completed page's journal, material digest and
 namespace digest. Save the summary with its producing run. A missing journal
 leaves that page's dependency coverage unknown.
 
+## Identify the last English Guides publication
+
+The update and Promote readers check both publishers on protected `master`.
+Use the original run and its retained artifacts. A successful workflow alone
+cannot establish publication. The ingestion watchdog reports Fetch health
+and source job status independently of this check.
+
+- With Fetch, inspect the English source archive and the published
+  `source/guides-en` unit in the publication results. A manual batch also
+  needs the immutable selection. A Reference-only run with both Guides jobs
+  skipped leaves the previous English publication in effect.
+- With Git, use a push or schedule of `sync-master-tooling-to-dev.yml`.
+  An explicit tooling dispatch does not publish Guides. The reader checks
+  `publication.json` in `guides-git-publication-<run_id>-<run_attempt>`
+  against the run, actor, attempt, job steps, artifact owner and SHA-256.
+  Only version 1 with `git` mode, Git TOC and `published` status qualifies.
+  The `guides-checks-*` archives are diagnostic only.
+- Check the event head, the actual master used by the publisher, the synced
+  dev baseline and the publication commits in order. A batched master can
+  include later changes. The English commit must contain the expected
+  snapshot, activation state, receipts and page outputs. A null English SHA
+  requires a verified Chinese-only or state-only commit with unchanged English
+  files before the reader can use an earlier English publication. The writer
+  rechecks the retained evidence for each skipped publication.
+- Review the newest English scan within 36 hours. Reusing the same upstream
+  pin, rerunning a job or updating only the publication state cannot extend
+  this window. An unresolved attempt, incomplete history, expired archive,
+  or changed receipt stops qualification. After rollback, wait for a verified
+  publication and deployment of the restored version.
+
 ## Qualify a production batch on demand
 
-Use [fetch lark docs](../.github/workflows/fetch-docs.yml) on protected `master`.
+With the Git publisher, wait for an authenticated English publication from
+the sync workflow. With the Fetch publisher, use
+[fetch lark docs](../.github/workflows/fetch-docs.yml) on protected `master`.
 Select `group=guides`, `target_branch=dev`, `publish=true`,
 `tooling_ref=master`, and `source_ref=dev`. Keep `run_translations=false`,
 `media_upload_mode=write`, and `force_full_fetch=false`. A matching first
 attempt records the **Qualify exact manual Guides dispatch inputs** step in
 `prepare` alongside the immutable Fetch publication selection.
 
-After Fetch completes, run [Shared Guides upstream update](../.github/workflows/shared-guides-update.yml)
+After publication, run [Shared Guides upstream update](../.github/workflows/shared-guides-update.yml)
 on protected `master` with `scope=batch` and `create_draft=false` to inspect
-the preparation decision. The qualifier checks the latest normal Fetch run on
-`master`, including scheduled runs. It verifies the reviewed producer tree,
-the retained English source and publication results, and the published page
-outputs against current `dev`. For manual Fetch it also verifies the selection
+the preparation decision. The qualifier verifies the reviewed producer tree,
+the retained evidence and the published page outputs against current `dev`.
+For manual Fetch it also verifies the selection
 against the preparation step and the terminal publication results.
 
-A newer unfinished or incompatible Fetch can hold the batch. Check the
-reported reason and the producer's retained selection, source, and publication
-artifacts before continuing. The daily schedule runs the same 5-shard batch
+A newer unfinished or incompatible publication can hold the batch. Check the
+reported reason and the producer's retained artifacts before continuing. The daily schedule runs the same 5-shard batch
 qualification after verifying earlier writer attempts and can open a Draft in
 the same run when the complete batch is eligible. The manual `scope=pilot` path
-uses scheduled Fetch evidence for its one page.
+accepts scheduled Fetch or verified Git publication evidence for its one page.
 
 The selector keeps pages linked by the same upstream change or a proven
 dependency in one group. It first looks for a complete group with at least
@@ -354,7 +384,16 @@ reviewed revision of the tooling. The shared GitHub Actions bot is rejected.
    can open a single PR against `master`. The deployment is resolved again
    for each dispatch. If it changed since review, repeat the review.
 
-Automatic preview and prepare use the public GitHub API without credentials.
+For a single-page rehearsal, enter `pages=bm25-function` and `dry_run=true`
+and leave `jenkins_build` and `uat_build` empty. Verify the release job's
+deployed SHA, the deployment and status IDs, and both Cloud and BYOC outputs.
+Compare the deployed receipt with the one at the authenticated English commit.
+A local fixture cannot establish what English UAT serves.
+
+Automatic deployment lookup uses the public GitHub API without credentials.
+A separate read-only job verifies the publication artifacts for a preview or
+prepared change. It receives Actions read permission and no Jenkins credentials.
+The deployed SHA must include the authenticated English publication.
 Missing configuration, rate limits, untrusted authors, pending or inactive
 deployments, and evidence drift stop promotion. The reader checks only the
 latest deployment and its latest status. The deployed commit must belong to

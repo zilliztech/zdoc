@@ -4,11 +4,9 @@ import {constants, openSync, fstatSync, readSync, closeSync, appendFileSync, wri
 import {dirname, join} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
-const repositoryId = 660446555
-const fetchPath = '.github/workflows/fetch-docs.yml'
-const recentFetches = 'repos/zilliztech/zdoc/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
-const guidesJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)/
-const guidesOrPublishJobName = /^(?:produce_guides_sources|produce_guides|render_guides_tables|publish_ready)(?:\s|$)/
+import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.cjs'
+
+export const {isProvenNonGuidesFetchJobs} = publisher
 const summaryLimit = 64 * 1024 + 1
 const indexLimit = 16 * 1024 * 1024
 const pageResponseLimit = 128 * 1024 * 1024
@@ -16,41 +14,13 @@ const oid = /^[a-f0-9]{40}$/
 const digest = /^[a-f0-9]{64}$/
 const pageId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
-export function isProvenNonGuidesFetchJobs(jobs, run) {
-  if (!Array.isArray(jobs) || !Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1) return false
-  const cancelledRun = run.status === 'completed' && run.conclusion === 'cancelled'
-  if (jobs.length === 0) return cancelledRun
-  let skippedSources = false, skippedAssemble = false
-  let cancelledClean = cancelledRun
-  for (const job of jobs) {
-    if (!job || typeof job !== 'object' || job.run_id !== run.id || job.run_attempt !== 1 || typeof job.name !== 'string') return false
-    if (cancelledClean && guidesOrPublishJobName.test(job.name)) {
-      if (job.status !== 'completed' || (job.conclusion !== 'skipped' && job.conclusion !== 'cancelled')) cancelledClean = false
-    }
-    if (!guidesJobName.test(job.name)) continue
-    if (job.status !== 'completed' || job.conclusion !== 'skipped') {
-      if (!cancelledClean) return false
-      continue
-    }
-    if (job.name === 'produce_guides_sources') skippedSources = true
-    if (job.name === 'produce_guides') skippedAssemble = true
+export async function previewBatchFetch(get) {
+  try {
+    const run = await publisher.selectCandidate(get)
+    return {status: 'check', runId: run.id, head: run.head_sha}
+  } catch {
+    return {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'}
   }
-  return (skippedSources && skippedAssemble) || cancelledClean
-}
-
-export function previewBatchFetch(value) {
-  const runs = value?.workflow_runs
-  const run = Array.isArray(runs) && runs.length === 1 ? runs[0] : null
-  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.repository?.id !== repositoryId ||
-      run.head_repository?.id !== repositoryId || run.workflow_id !== 83360731 || run.path !== fetchPath ||
-      run.head_branch !== 'master' || !['schedule', 'workflow_dispatch'].includes(run.event) || run.run_attempt !== 1 ||
-      (run.event === 'workflow_dispatch' && (!Number.isSafeInteger(run.actor?.id) || run.actor.id < 1 ||
-        run.triggering_actor?.id !== run.actor.id)) ||
-      typeof run.head_sha !== 'string' || !oid.test(run.head_sha)) return {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
-  if (run.status !== 'completed' || run.conclusion !== 'success') return {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'}
-  // This gate only avoids starting an expensive runner when the latest run
-  // cannot qualify. The collector independently authenticates the evidence.
-  return {status: 'check', runId: run.id, head: run.head_sha}
 }
 
 export function summarizeCollection(value, exitCode) {
@@ -172,56 +142,13 @@ export function collectionSummary(resultPath, exitCode) {
 
 function ghGetJson(path) {
   const raw = execFileSync('gh', ['api', '--hostname', 'github.com', '--method', 'GET', path],
-    {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 2 * 1024 * 1024})
+    {stdio: ['ignore', 'pipe', 'pipe'], timeout: 25000, maxBuffer: 16 * 1024 * 1024})
   return JSON.parse(raw)
 }
 
-function isNonGuidesFetchRun(run) {
-  if (!Number.isSafeInteger(run?.id) || run.id < 1 || run.run_attempt !== 1 ||
-      run.repository?.id !== repositoryId || run.workflow_id !== 83360731 || run.path !== fetchPath) return false
-  try {
-    let total
-    const ids = new Set()
-    const jobs = []
-    for (let page = 1; page <= 20; page++) {
-      const data = ghGetJson(`repos/zilliztech/zdoc/actions/runs/${run.id}/attempts/1/jobs?per_page=100&page=${page}`)
-      if (!Number.isSafeInteger(data?.total_count) || data.total_count < 0 || data.total_count > 2000 ||
-          (total !== undefined && total !== data.total_count) || !Array.isArray(data.jobs) || data.jobs.length > 100) return false
-      total = data.total_count
-      for (const job of data.jobs) {
-        if (!Number.isSafeInteger(job?.id) || job.id < 1 || ids.has(job.id)) return false
-        ids.add(job.id)
-        jobs.push(job)
-      }
-      if (ids.size === total) return isProvenNonGuidesFetchJobs(jobs, run)
-      if (data.jobs.length < 100 || page === 20) return false
-    }
-    return false
-  } catch {
-    return false
-  }
-}
-
-export function selectPreviewBatchFetch(value, isNonGuides = () => false) {
-  const runs = value?.workflow_runs
-  if (!Array.isArray(runs) || !runs.length) return {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
-  for (const candidate of runs) {
-    const first = previewBatchFetch({workflow_runs: [candidate]})
-    if (first.status === 'check' && candidate?.event === 'schedule') return first
-    if (isNonGuides(candidate)) continue
-    return first
-  }
-  return {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'}
-}
-
-function run(args) {
+async function run(args) {
   if (args.length === 1 && args[0] === 'preview') {
-    let preview
-    try {
-      preview = selectPreviewBatchFetch(ghGetJson(recentFetches), isNonGuidesFetchRun)
-    } catch {
-      preview = {status: 'held', reason: 'BATCH_FETCH_UNOBSERVED'}
-    }
+    let preview = await previewBatchFetch(ghGetJson)
     let output = 'status=' + preview.status + '\n'
     if (preview.status === 'check') {
       try {
@@ -240,7 +167,7 @@ function run(args) {
     }
     appendFileSync(process.env.GITHUB_OUTPUT, output)
     const summary = preview.status === 'check'
-      ? 'Latest normal Fetch ' + preview.runId + ' finished successfully. Batch verification is pending.'
+      ? 'Guides candidate run ' + preview.runId + ' finished successfully. Batch verification is pending.'
       : 'Batch qualification paused (' + preview.reason + ').'
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n')
   } else if (args.length === 2 && args[0] === 'collect') collect(args[1])
@@ -248,7 +175,7 @@ function run(args) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  try { run(process.argv.slice(2)) } catch {
+  try { await run(process.argv.slice(2)) } catch {
     process.stderr.write('Invalid batch qualification workflow result or inputs.\n')
     process.exitCode = 1
   }

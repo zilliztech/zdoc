@@ -4,9 +4,10 @@ import type { Readable, Writable } from 'node:stream'
 import { parseStrictJson } from '../../core/updates/canonical'
 import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
-import { latestGuidesRun, guidesScanWindow, successfulJob } from './guides-run-metadata'
+import { gitCandidate, gitPublicationWindow } from './git-publication-binding'
+import { isGitRun, latestGuidesRun, guidesScanWindow, successfulJob } from './guides-run-metadata'
 
-const maximumRequests = 100 // repo, run, jobs/artifacts, two histories, non-Guides run checks, dev
+const maximumRequests = 100 // repo, run, jobs/artifacts, three histories, non-Guides run checks, dev
 const requestBytes = 33
 const replyHeaderBytes = 5
 
@@ -101,8 +102,11 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
     },
     async zip() { throw new Error('Guides metadata channel does not serve archives') },
   }
-  const {run, jobs} = await retainedMetadata(api, runId)
-  const scan = guidesScanWindow(successfulJob(jobs, 'produce_guides_sources / fetch', run))
+  // Only supply the fixed metadata sequence. A worker still needs the staged
+  // ZIP and its own authenticated Git diff before it may skip this publication.
+  api.nonEnglish = async row => { await gitCandidate(api, row); return true }
+  const facts = await retainedMetadata(api, runId), {run, jobs} = facts
+  const scan = isGitRun(run) ? gitPublicationWindow(facts).scan : guidesScanWindow(successfulJob(jobs, 'produce_guides_sources / fetch', run))
   if (scan && await latestGuidesRun(api, run, scan.start)) {
     const tip = await api.get('repos/zilliztech/zdoc/branches/dev') as Record<string, any> | null
     const tipSha = tip && typeof tip === 'object' && !Array.isArray(tip) && tip.name === 'dev' &&

@@ -131,32 +131,194 @@ def metadata(path):
     return json.loads(raw)
 
 
-def select_fetch(get):
-    # This selects a prospective run only. B2 authenticates the complete 70-day
-    # history of both Guides entry points including reruns, jobs, steps and ZIPs.
-    rows = get("/actions/workflows/fetch-docs.yml/runs?event=schedule&branch=master&per_page=1")["workflow_runs"]
-    require(len(rows) == 1, "SCHEDULED_FETCH_MISSING")
-    row = rows[0]
-    require(type(row["id"]) is int and row["id"] > 0 and type(row["run_attempt"]) is int and row["run_attempt"] > 0
-            and row["workflow_id"] == 83360731 and row["path"] == ".github/workflows/fetch-docs.yml"
+FETCH = 83360731
+SYNC = 325883305
+SYNC_JOB = "Merge exact master tooling into dev through a validated PR"
+RESOLVE_STEP = "Resolve immutable master and dev identities"
+PUBLISH_STEP = "Validate and publish Git Guides"
+RETAIN_STEP = "Retain Git Guides publication evidence"
+WORKFLOWS = {FETCH: "fetch-docs.yml", 355332213: "fetch-guides-requested.yml", SYNC: "sync-master-tooling-to-dev.yml"}
+
+
+def positive(value):
+    return type(value) is int and value > 0
+
+
+def check_run(row, workflow):
+    require(positive(row["id"]) and positive(row["run_attempt"]) and oid(row["head_sha"])
+            and row["workflow_id"] == workflow and row["path"] == ".github/workflows/" + WORKFLOWS[workflow]
             and row["repository"]["id"] == row["head_repository"]["id"] == REPO_ID
-            and row["head_branch"] == "master" and oid(row["head_sha"])
-            and (row["event"], row["status"], row["conclusion"]) == ("schedule", "completed", "success"),
-            "SCHEDULED_FETCH_UNAVAILABLE")
-    return row
+            and row["head_branch"] == "master", "SCHEDULED_FETCH_UNAVAILABLE")
+    if workflow == SYNC and row["event"] != "workflow_dispatch":
+        require(row["event"] in ("push", "schedule") and row["run_attempt"] == 1
+                and positive(row.get("actor", {}).get("id"))
+                and row["actor"]["id"] == row.get("triggering_actor", {}).get("id"), "GIT_PUBLICATION_UNPROVEN")
 
 
-def artifact(get, run, artifact_id, name, digest, maximum):
+def attempt_jobs(get, run):
+    jobs = {}
+    total = None
+    for page in range(1, 21):
+        data = get(f"/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100&page={page}")
+        count, rows = data["total_count"], data["jobs"]
+        require(positive(count) and count <= 2000 and (total is None or total == count)
+                and type(rows) is list and len(rows) == min(100, count - len(jobs)), "FETCH_JOBS_INCOMPLETE")
+        total = count
+        for job in rows:
+            require(positive(job["id"]) and job["id"] not in jobs and job["run_id"] == run["id"]
+                    and job["run_attempt"] == run["run_attempt"] and job["head_sha"] == run["head_sha"]
+                    and type(job["name"]) is str and job["status"] == "completed", "FETCH_JOBS_INCOMPLETE")
+            jobs[job["id"]] = job
+        if len(jobs) == total:
+            return list(jobs.values())
+    raise Hold("FETCH_JOBS_INCOMPLETE")
+
+
+def sync_steps(job):
+    require(job["name"] == SYNC_JOB and job["conclusion"] == "success" and type(job["steps"]) is list,
+            "GIT_PUBLICATION_UNPROVEN")
+    steps = {}
+    for step in job["steps"]:
+        if step["name"] in (RESOLVE_STEP, PUBLISH_STEP, RETAIN_STEP):
+            require(step["name"] not in steps, "GIT_PUBLICATION_UNPROVEN")
+            steps[step["name"]] = step
+    if PUBLISH_STEP not in steps and RETAIN_STEP not in steps:
+        # Before the publisher existed, sync only resolved and merged tooling.
+        require(steps.get(RESOLVE_STEP, {}).get("conclusion") == "success", "GIT_PUBLICATION_UNPROVEN")
+        return None
+    publish, retain = steps.get(PUBLISH_STEP), steps.get(RETAIN_STEP)
+    require(publish and retain and publish["conclusion"] in ("skipped", "success"), "GIT_PUBLICATION_UNPROVEN")
+    if retain["conclusion"] == "skipped":
+        return None
+    require(publish["conclusion"] == retain["conclusion"] == "success", "GIT_PUBLICATION_UNPROVEN")
+    return publish, retain
+
+
+def publication_job(get, run):
+    # Never bypass an unknown, failed or partial attempt to reach an older green run.
+    check_run(run, run["workflow_id"])
+    if run["workflow_id"] == SYNC and run["event"] == "workflow_dispatch":
+        return None
+    require(run["status"] == "completed" and run["conclusion"] == "success", "SCHEDULED_FETCH_UNAVAILABLE")
+    jobs = attempt_jobs(get, run)
+    if run["workflow_id"] == SYNC:
+        require(len(jobs) == 1, "GIT_PUBLICATION_UNPROVEN")
+        return jobs[0] if sync_steps(jobs[0]) else None
+    guides = [job for job in jobs if re.match(r"^(produce_guides_sources|produce_guides|render_guides_tables)(?:\s|$)", job["name"])]
+    if (run["run_attempt"] == 1 and all(job["conclusion"] == "skipped" for job in guides)
+            and {"produce_guides_sources", "produce_guides"} <= {job["name"] for job in guides}):
+        return None
+    scans = [job for job in guides if job["name"] == "produce_guides_sources / fetch"]
+    require(len(scans) == 1 and scans[0]["conclusion"] == "success", "SOURCE_JOB_DRIFT")
+    return scans[0]
+
+
+def skipped_publications(rows, selected_id, selected_artifacts):
+    require(type(rows) is list and 1 <= len(rows) <= 20, "GIT_SKIP_INVALID")
+    skipped = {}
+    artifacts = set(selected_artifacts)
+    for row in rows:
+        require(type(row) is dict and set(row) == {"runId", "headSha", "event", "actorId", "artifact"},
+                "GIT_SKIP_INVALID")
+        run_id, ref = row["runId"], row["artifact"]
+        require(positive(run_id) and run_id != selected_id and run_id not in skipped
+                and oid(row["headSha"]) and row["event"] in ("push", "schedule") and positive(row["actorId"])
+                and type(ref) is dict and set(ref) == {"id", "name", "sha256", "bytes"}
+                and positive(ref["id"]) and ref["id"] not in artifacts and positive(ref["bytes"])
+                and ref["bytes"] <= 1024**2 and ref["name"] == f"guides-git-publication-{run_id}-1"
+                and type(ref["sha256"]) is str and DIGEST.fullmatch(ref["sha256"]), "GIT_SKIP_INVALID")
+        skipped[run_id] = row
+        artifacts.add(ref["id"])
+    return skipped
+
+
+def git_window(job):
+    steps = sync_steps(job)
+    require(steps, "SOURCE_JOB_DRIFT")
+    scan, upload = steps
+    require(instant(scan["started_at"]) <= instant(scan["completed_at"]) <= instant(upload["started_at"])
+            <= instant(upload["completed_at"]), "SCAN_TIME_DRIFT")
+    return scan, upload
+
+
+def recheck_skip(get, run, job, skipped):
+    # Only prepare can create this binding, after verifying the v1 archive and
+    # comparing English Git objects. The writer rechecks the immutable evidence.
+    require(job and run["workflow_id"] == SYNC and skipped["runId"] == run["id"]
+            and skipped["headSha"] == run["head_sha"] and skipped["event"] == run["event"]
+            and skipped["actorId"] == run["actor"]["id"], "GIT_SKIP_DRIFT")
+    _, upload = git_window(job)
+    ref = skipped["artifact"]
+    actual = artifact(get, run, ref["id"], ref["name"], ref["sha256"], 1024**2, upload)
+    require(actual["bytes"] == ref["bytes"], "GIT_SKIP_DRIFT")
+
+
+def inspect_publication(root, tool, node, dev, run):
+    command = [node, "scripts/docs-workflow/shared-guides-update/english-publication.mjs",
+               str((root / "dev.git").resolve()), dev, str(run["id"])]
+    result = subprocess.run(command, cwd=tool, env={**CLEAN, "GH_TOKEN": os.environ["GH_TOKEN"]},
+                            capture_output=True, timeout=180)
+    require(result.returncode == 0 and len(result.stdout) <= 4096, "GIT_PUBLICATION_UNPROVEN")
+    value = batch_parse(result.stdout, canonical=False)
+    require(type(value) is dict and set(value) == {"skip"}, "GIT_PUBLICATION_UNPROVEN")
+    if value["skip"] is not None:
+        skipped_publications([value["skip"]], None, ())
+    return value["skip"]
+
+
+def select_fetch(get, expected_job=None, *, inspect=None, skipped=None):
+    # Pilot Fetch remains schedule-only. Git publication is possible on either
+    # a push or a schedule. The full history is rechecked before every write.
+    recent = []
+    ids = set()
+    for workflow, filters in ((FETCH, "event=schedule&"), (SYNC, "")):
+        data = get(f"/actions/workflows/{WORKFLOWS[workflow]}/runs?{filters}branch=master&per_page=20")
+        rows, total = data["workflow_runs"], data["total_count"]
+        require(type(rows) is list and type(total) is int and len(rows) == min(20, total), "FETCH_INVENTORY_INCOMPLETE")
+        for run in rows:
+            require(positive(run["id"]) and run["id"] not in ids and run["workflow_id"] == workflow
+                    and run["path"] == ".github/workflows/" + WORKFLOWS[workflow], "FETCH_INVENTORY_AMBIGUOUS")
+            ids.add(run["id"])
+            if workflow == SYNC and run["event"] == "workflow_dispatch":
+                continue
+            require(workflow == SYNC or run["event"] == "schedule", "SCHEDULED_FETCH_UNAVAILABLE")
+            require(run["status"] == "completed", "FETCH_SUPERSEDED")
+            recent.append(run)
+    pending = dict(skipped or {})
+    for run in sorted(recent, key=lambda r: instant(r["updated_at"]), reverse=True):
+        job = publication_job(get, run)
+        if not job:
+            continue
+        if run["workflow_id"] == SYNC:
+            proof = inspect(run) if inspect else pending.pop(run["id"], None)
+            if proof is not None:
+                recheck_skip(get, run, job, proof)
+                continue
+        require(not pending, "GIT_SKIP_DRIFT")
+        require(expected_job is None or job["id"] == expected_job, "SOURCE_JOB_DRIFT")
+        return run
+    raise Hold("SCHEDULED_FETCH_MISSING")
+
+
+def artifact(get, run, artifact_id, name, digest, maximum, upload=None):
     require(type(artifact_id) is int and artifact_id > 0 and DIGEST.fullmatch(digest), "ARTIFACT_ID_INVALID")
-    item = get(f"/actions/artifacts/{artifact_id}")
+    if upload:
+        # Bind both the ID and the unique name, including on the writer's second look.
+        data = get(f"/actions/runs/{run['id']}/artifacts?name={name}&per_page=100")
+        require(data["total_count"] == len(data["artifacts"]) == 1, "ARTIFACT_DRIFT")
+        item = data["artifacts"][0]
+    else:
+        item = get(f"/actions/artifacts/{artifact_id}")
     owner = item["workflow_run"]
     require(item["id"] == artifact_id and item["name"] == name and item["expired"] is False
             and item["digest"] == "sha256:" + digest and type(item["size_in_bytes"]) is int
             and 0 < item["size_in_bytes"] <= maximum and owner["id"] == run["id"]
             and owner["head_sha"] == run["head_sha"] and owner["head_branch"] == "master"
             and owner["repository_id"] == owner["head_repository_id"] == REPO_ID, "ARTIFACT_DRIFT")
+    if upload:
+        require(instant(upload["started_at"]) <= instant(item["created_at"]) < instant(upload["completed_at"]) + timedelta(seconds=1),
+                "ARTIFACT_DRIFT")
     return {"id": artifact_id, "bytes": item["size_in_bytes"], "sha256": digest}
-
 
 
 def instant(value):
@@ -165,54 +327,60 @@ def instant(value):
     return result
 
 
-def check_histories(get, run, start):
-    earliest = (start - timedelta(days=70)).date().isoformat()
+def check_histories(get, run, start, skipped=None):
+    pending = dict(skipped or {})
     matched = False
-    for filename, workflow in (("fetch-docs.yml", 83360731), ("fetch-guides-requested.yml", 355332213)):
+    checked = 0
+    for workflow, filename in WORKFLOWS.items():
+        # Fetch reruns count for 70 days. Sync can only publish on attempt 1,
+        # so one full workflow lifetime covers it without GitHub's 1000-run cap.
+        earliest = (start - timedelta(days=35 if workflow == SYNC else 70)).date().isoformat()
         ids = set()
         total = None
         for page in range(1, 11):
             data = get(f"/actions/workflows/{filename}/runs?created=%3E%3D{earliest}&per_page=100&page={page}")
             count, rows = data["total_count"], data["workflow_runs"]
             require(type(count) is int and 0 <= count < 1000 and (total is None or total == count)
-                    and len(rows) == min(100, count - len(ids)), "FETCH_INVENTORY_INCOMPLETE")
+                    and type(rows) is list and len(rows) == min(100, count - len(ids)), "FETCH_INVENTORY_INCOMPLETE")
             total = count
             for row in rows:
-                require(type(row["id"]) is int and row["id"] > 0 and row["id"] not in ids
+                require(positive(row["id"]) and row["id"] not in ids
                         and row["repository"]["id"] == REPO_ID and row["workflow_id"] == workflow,
                         "FETCH_INVENTORY_AMBIGUOUS")
                 ids.add(row["id"])
                 updated = instant(row["updated_at"])
-                require(row["status"] == "completed", "FETCH_SUPERSEDED")
                 if row["id"] == run["id"]:
+                    check_run(row, workflow)
                     require(not matched and workflow == run["workflow_id"] and row["run_attempt"] == run["run_attempt"]
-                            and row["head_sha"] == run["head_sha"] and row["conclusion"] == "success", "FETCH_ATTEMPT_DRIFT")
+                            and row["head_sha"] == run["head_sha"] and row["status"] == "completed"
+                            and row["event"] == run["event"] and row["conclusion"] == "success"
+                            and (workflow != SYNC or row["actor"]["id"] == run["actor"]["id"]), "FETCH_ATTEMPT_DRIFT")
                     matched = True
-                else:
-                    require(updated < start, "FETCH_SUPERSEDED")
+                elif row["id"] in pending:
+                    require(workflow == SYNC and updated >= start, "GIT_SKIP_DRIFT")
+                    recheck_skip(get, row, publication_job(get, row), pending.pop(row["id"]))
+                elif row["status"] != "completed" or updated >= start:
+                    if workflow == FETCH:
+                        checked += 1
+                    require(workflow in (SYNC, FETCH) and checked <= 20
+                            and (workflow == SYNC or row["status"] == "completed")
+                            and publication_job(get, row) is None, "FETCH_SUPERSEDED")
             if len(ids) == count:
                 break
         require(len(ids) == total, "FETCH_INVENTORY_INCOMPLETE")
+    require(not pending, "GIT_SKIP_DRIFT")
     require(matched, "FETCH_NOT_IN_INVENTORY")
 
 
-def verify_fetch(record, get, now):
-    method = record.get("producerAuthentication")
-    require(not (isinstance(method, dict) and method.get("kind") == "fetch-producer-profile-v2")
-            and not ("producerAuthentication" in record and "producerInventorySha256" in record)
-            and record.get("kind") not in ("guides-batch-collection-index-v1", "guides-batch-qualification-v1"),
-            "BATCH_WRITER_INPUT_REJECTED")
-    run = select_fetch(get)
+def publication_zips(run):
     run_id, attempt = run["id"], run["run_attempt"]
-    require(valid_page(record.get("page")) and record["status"] == "prepared"
-            and (record["fetchRun"], record["fetchAttempt"], record["fetchProducer"]) == (run_id, attempt, run["head_sha"]),
-            "FETCH_SUPERSEDED")
-    job_id = record["sourceJob"]
-    require(type(job_id) is int and job_id > 0, "INVALID_SOURCE_JOB")
-    job = get(f"/actions/jobs/{job_id}")
-    require((job["id"], job["run_id"], job["run_attempt"], job["head_sha"], job["name"], job["status"], job["conclusion"])
-            == (job_id, run_id, attempt, run["head_sha"], "produce_guides_sources / fetch", "completed", "success"),
-            "SOURCE_JOB_DRIFT")
+    if run["workflow_id"] == SYNC:
+        return (("publicationZip", f"guides-git-publication-{run_id}-{attempt}", 1024**2),)
+    return (("sourceZip", f"guides-sources-en-{run_id}", 256 * 1024**2),
+            ("publicationZip", f"publication-results-fetch-{run_id}-{attempt}", 1024**2))
+
+
+def fetch_scan(job):
     # The pre-upstream synthesis is not the final scan. The other control plane
     # may be absent on older runs, or explicitly skipped on current runs.
     scan_names = ("Synthesize Git TOC Guides fetch inputs", "Fetch shared guides sources")
@@ -221,17 +389,60 @@ def verify_fetch(record, get, now):
     require(len(successful) == 1 and len({s["name"] for s in steps}) == len(steps)
             and all(s.get("conclusion") in ("success", "skipped") for s in steps),
             "SCAN_TIME_DRIFT")
-    started_at = successful[0].get("started_at")
+    return successful[0]
+
+
+def verify_fetch(record, get, now):
+    method = record.get("producerAuthentication")
+    require(not (isinstance(method, dict) and method.get("kind") == "fetch-producer-profile-v2")
+            and not ("producerAuthentication" in record and "producerInventorySha256" in record)
+            and record.get("kind") not in ("guides-batch-collection-index-v1", "guides-batch-qualification-v1"),
+            "BATCH_WRITER_INPUT_REJECTED")
+    skipped = {}
+    if "skipped" in record:
+        skipped = skipped_publications(record["skipped"], record["fetchRun"],
+                                       (record["sourceZip"]["id"], record["publicationZip"]["id"]))
+    run = select_fetch(get, record["sourceJob"], skipped=skipped)
+    run_id, attempt = run["id"], run["run_attempt"]
+    git_publication = run["workflow_id"] == SYNC
+    require(valid_page(record.get("page")) and record["status"] == "prepared"
+            and (record["fetchRun"], record["fetchAttempt"]) == (run_id, attempt), "FETCH_SUPERSEDED")
+    if git_publication or skipped:
+        master = get("/branches/master")
+        require(master.get("name") == "master" and master.get("protected") is True, "GIT_PUBLICATION_UNPROVEN")
+    if git_publication:
+        require(record.get("workflowHeadSha") == run["head_sha"] and oid(record["fetchProducer"])
+                and record.get("workflowEvent") == run["event"] and record.get("workflowActor") == run["actor"]["id"]
+                and record["sourceZip"] == record["publicationZip"] and oid(record.get("publicationResultSha"))
+                and isinstance(method, dict) and set(method) == {"kind", "trustedTools", "producer", "profileSha256"}
+                and method.get("kind") == "fetch-producer-profile-v1" and oid(record.get("master"))
+                and method.get("producer") == record["fetchProducer"] and method.get("trustedTools") == record["master"]
+                and isinstance(method.get("profileSha256"), str) and DIGEST.fullmatch(method["profileSha256"]),
+                "GIT_PUBLICATION_UNPROVEN")
+    else:
+        require("workflowHeadSha" not in record and record["fetchProducer"] == run["head_sha"], "FETCH_SUPERSEDED")
+    job_id = record["sourceJob"]
+    require(positive(job_id), "INVALID_SOURCE_JOB")
+    job = get(f"/actions/jobs/{job_id}")
+    name = SYNC_JOB if git_publication else "produce_guides_sources / fetch"
+    require((job["id"], job["run_id"], job["run_attempt"], job["head_sha"], job["name"], job["status"], job["conclusion"])
+            == (job_id, run_id, attempt, run["head_sha"], name, "completed", "success"), "SOURCE_JOB_DRIFT")
+    upload = None
+    if git_publication:
+        scan, upload = git_window(job)
+    else:
+        scan = fetch_scan(job)
+    started_at = scan.get("started_at")
     require(isinstance(started_at, str) and isinstance(record.get("scanStart"), str), "SCAN_TIME_DRIFT")
     start = instant(record["scanStart"])
     require(instant(started_at) == start, "SCAN_TIME_DRIFT")
     require(now - timedelta(hours=36) <= start <= now + timedelta(minutes=5), "FETCH_OBSERVATION_EXPIRED")
-    for key, name, limit in (("sourceZip", f"guides-sources-en-{run_id}", 256 * 1024**2),
-                             ("publicationZip", f"publication-results-fetch-{run_id}-{attempt}", 1024**2)):
+    for key, name, limit in publication_zips(run):
         previous = record[key]
-        require(artifact(get, run, previous["id"], name, previous["sha256"], limit) == previous,
+        require(artifact(get, run, previous["id"], name, previous["sha256"], limit, upload) == previous,
                 "ARTIFACT_DRIFT")
-    check_histories(get, run, start)
+    check_histories(get, run, start, skipped)
+
 
 def lock_bytes(current, next_sha):
     return f"schema_version: 1\ncurrent: {current}\nnext: {next_sha}\n".encode()
@@ -255,26 +466,29 @@ def discovery_pins(discovery, expected_page=None, expected_source_sha=None):
             "sourceTrackHead": discovery["sourceHead"], "current": discovery["current"], "next": discovery["next"]}
 
 
-def setup(root, tool, pins, fetch):
+def setup_dev(root, tool, pins):
     page_id = pins.get("page", PAGE)
     require(valid_page(page_id), "DISCOVERY_INPUT_INVALID")
     lock_path = page_lock(page_id)
-    subject = page_subject(page_id)
     require(pins["master"] == os.environ["GITHUB_SHA"] == rev(tool, "HEAD")
             and git(tool, "show", pins["master"] + ":" + lock_path) == lock_bytes(pins["current"], pins["next"]),
             "TOOLING_OR_LOCK_DRIFT")
-    for name, url, branch, expected in [
-        ("dev.git", "https://github.com/zilliztech/zdoc.git", "dev", pins["dev"]),
-        ("source.git", "https://github.com/milvus-io/milvus-docs.git", TRACK, pins["sourceTrackHead"]),
-    ]:
-        git(root, "clone", "-q", "--bare", "--single-branch", "--no-tags", "--branch", branch, url, name)
-        require(rev(root / name, "HEAD") == expected, "DISCOVERED_TIP_MOVED")
+    git(root, "clone", "-q", "--bare", "--single-branch", "--no-tags", "--branch", "dev",
+        "https://github.com/zilliztech/zdoc.git", "dev.git")
+    require(rev(root / "dev.git", "HEAD") == pins["dev"], "DISCOVERED_TIP_MOVED")
+
+
+def setup(root, tool, pins, fetch):
+    subject = page_subject(pins["page"])
+    git(root, "clone", "-q", "--bare", "--single-branch", "--no-tags", "--branch", TRACK,
+        "https://github.com/milvus-io/milvus-docs.git", "source.git")
+    require(rev(root / "source.git", "HEAD") == pins["sourceTrackHead"], "DISCOVERED_TIP_MOVED")
     if pins["source"] != pins["sourceTrackHead"]:
         try:
             git(root / "source.git", "merge-base", "--is-ancestor", pins["source"], pins["sourceTrackHead"])
         except RuntimeError:
             raise Hold("SOURCE_HISTORY_NOT_FORWARD")
-    # The B2 coordinator downloads and verifies both ZIPs and passes only
+    # The B2 coordinator independently verifies retained evidence and passes only
     # staged data plus its read-only metadata broker to the isolated worker.
     write(root / "request.json", {
         "kind": "shared-update-local-request", "schemaVersion": 1, "repository": str(tool),
@@ -561,9 +775,22 @@ def authority(root, unit, pins, run):
     require(observed.get("offlineReplay") is False and observed.get("master") == pins["master"]
             and observed.get("dev") == pins["dev"] and "lifecycle" in observed, "MISSING_LIFECYCLE_PINS")
     row = observed["lifecycle"]
+    git_publication = run["workflow_id"] == SYNC
     require(row["runId"] == row["latestRunId"] == run["id"] and row["attempt"] == run["run_attempt"]
-            and row["masterSha"] == run["head_sha"] and row["sampledDev"] == pins["dev"]
+            and oid(row["masterSha"]) and row["sampledDev"] == pins["dev"]
             and row["observedPage"] == page_id and row["reasons"] == [], "REVIEWED_FETCH_EVIDENCE_MISSING")
+    evidence = {"fetchRun": run["id"], "fetchAttempt": run["run_attempt"], "fetchProducer": row["masterSha"],
+                "sourceJob": row["sourceJobId"], "scanStart": row["generatedAt"]}
+    if git_publication:
+        # The workflow head may precede the reviewed master used by a batched
+        # sync. B1 binds the producer to that master and the receipt to en_commit_sha.
+        require(row.get("workflowHeadSha") == run["head_sha"] and oid(row.get("publicationResultSha"))
+                and "producerAuthentication" in row and row["artifactId"] == row["publicationArtifactId"]
+                and row["zipSha256"] == row["publicationZipSha256"], "GIT_PUBLICATION_UNPROVEN")
+        evidence.update(workflowHeadSha=run["head_sha"], publicationResultSha=row["publicationResultSha"],
+                        workflowActor=run["actor"]["id"], workflowEvent=run["event"])
+    else:
+        require("workflowHeadSha" not in row and row["masterSha"] == run["head_sha"], "REVIEWED_FETCH_EVIDENCE_MISSING")
     if "producerAuthentication" in row:
         method = row["producerAuthentication"]
         require(isinstance(method, dict) and set(method) == {"kind", "trustedTools", "producer", "profileSha256"}
@@ -571,21 +798,20 @@ def authority(root, unit, pins, run):
                 and oid(method["trustedTools"]) and oid(method["producer"])
                 and isinstance(observed.get("tools"), dict)
                 and method["trustedTools"] == pins["master"] == observed["tools"].get("zdoc") == report["pins"].get("trustedTools")
-                and method["producer"] == run["head_sha"]
+                and method["producer"] == row["masterSha"]
                 and isinstance(method["profileSha256"], str) and DIGEST.fullmatch(method["profileSha256"]),
                 "REVIEWED_FETCH_EVIDENCE_MISSING")
-        producer_evidence = {"producerAuthentication": method}
+        evidence["producerAuthentication"] = method
     else:
         inventory = row.get("producerInventorySha256")
         require(isinstance(inventory, str) and DIGEST.fullmatch(inventory), "REVIEWED_FETCH_EVIDENCE_MISSING")
-        producer_evidence = {"producerInventorySha256": inventory}
-    run_id, attempt = run["id"], run["run_attempt"]
-    return {"fetchRun": run_id, "fetchAttempt": attempt, "fetchProducer": run["head_sha"],
-            "sourceJob": row["sourceJobId"], "scanStart": row["generatedAt"],
-            **producer_evidence,
-            "sourceZip": artifact(metadata, run, row["artifactId"], f"guides-sources-en-{run_id}", row["zipSha256"], 256 * 1024**2),
-            "publicationZip": artifact(metadata, run, row["publicationArtifactId"], f"publication-results-fetch-{run_id}-{attempt}",
-                                       row["publicationZipSha256"], 1024**2)}
+        evidence["producerInventorySha256"] = inventory
+    for key, name, limit in publication_zips(run):
+        aid, digest = ("artifactId", "zipSha256") if key == "sourceZip" else ("publicationArtifactId", "publicationZipSha256")
+        evidence[key] = artifact(metadata, run, row[aid], name, row[digest], limit)
+    if git_publication:
+        evidence["sourceZip"] = evidence["publicationZip"]
+    return evidence
 
 
 def verify_candidate(root, tool, unit, pins, result):
@@ -656,7 +882,19 @@ def prepare(root, tool, record):
     require(node and subprocess.check_output([node, "-p", "process.version"], env=CLEAN, text=True).strip() == "v22.23.4",
             "UNSUPPORTED_NODE")
     profile_receipt()
-    run = select_fetch(metadata)
+    setup_dev(root, tool, pins)
+    skipped = []
+
+    def inspect(candidate):
+        proof = inspect_publication(root, tool, node, pins["dev"], candidate)
+        if proof is not None:
+            skipped.append(proof)
+        return proof
+
+    run = select_fetch(metadata, inspect=inspect)
+    if skipped:
+        skipped_publications(skipped, run["id"], ())
+        record["skipped"] = skipped
     record.update(fetchRun=run["id"], fetchAttempt=run["run_attempt"], fetchProducer=run["head_sha"])
     setup(root, tool, pins, run)
     run_b2(root, tool, node, "plan", page_id=page_id)
@@ -2337,6 +2575,40 @@ def _batch_verify_receipt_navigation(nav, row, batch_control_plane='feishu-snaps
     return owners[0]
 
 
+def _batch_publication(q, run, control_plane):
+    git_publication = 'gitPublication' in q
+    artifact_limits = {'sourceArtifact': 256 * 1024**2, 'publicationArtifact': 1024**2}
+    if 'selectionArtifact' in q:
+        artifact_limits['selectionArtifact'] = 1024**2
+    for key, limit in artifact_limits.items():
+        artifact_row = batch_exact(q[key], 'id bytes sha256')
+        require(positive(artifact_row['id']) and positive(artifact_row['bytes'])
+                and artifact_row['bytes'] <= limit and DIGEST.fullmatch(artifact_row['sha256']), 'BATCH_ARTIFACT_INVALID')
+    if 'skipped' in q:
+        skipped_publications(q['skipped'], run['id'], (q[key]['id'] for key in artifact_limits))
+    require(type(q['scanStartMs']) is int and q['scanStartMs'] >= 0, 'BATCH_ARTIFACT_INVALID')
+    if git_publication:
+        publication = batch_exact(q['gitPublication'], 'masterSha headSha')
+        require(control_plane == 'git-toc' and 'selectionArtifact' not in q
+                and oid(publication['headSha']) and publication['masterSha'] == run['head'] == q['method']['producer']
+                and q['sourceArtifact'] == q['publicationArtifact'], 'BATCH_GIT_PUBLICATION_INVALID')
+        require(len({(r['sourceJobId'], r['baseline'], r['resultSha']) for r in q['rows']}) == 1,
+                'BATCH_GIT_PUBLICATION_INVALID')
+    else:
+        require(len({q[key]['id'] for key in artifact_limits}) == len(artifact_limits), 'BATCH_ARTIFACT_INVALID')
+
+
+def _batch_receipt_inputs(receipt, row, run, git_publication):
+    require(receipt.get('schema_version') == 1 and receipt.get('page') == row['pageId'] and receipt.get('token') == 'shared-' + row['pageId']
+            and receipt.get('channel') is None and receipt['inputs']['milvus_docs']['repository'] == 'milvus-io/milvus-docs'
+            and receipt['inputs']['milvus_docs']['current'] == row['current'] and oid(receipt['inputs']['milvus_docs']['next']), 'BATCH_CURRENT_OWNER_INVALID')
+    if git_publication:
+        require(receipt['inputs']['milvus_docs']['next'] == row['oldNext'], 'BATCH_CURRENT_OWNER_INVALID')
+    if row['outcomeKind'] == 'success':
+        require(receipt['inputs']['tools']['zdoc'] == receipt['inputs']['zdoc']['commit'] == run['head']
+                and receipt['inputs']['dev']['commit'] == row['baseline'], 'BATCH_RECEIPT_INVALID')
+
+
 def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
     batch_exact(control, 'kind base run discoveryRef discoveryDigest closureRef groupSha256 materialRoot materialDigest scopeRef scopeDigest qualifierRequestSha256 qualifierRequestBytes qualifierRef qualifierDigest profileDigest receiptsRoot indexRef indexDigest rootIdentity blobsIdentity')
     require(control['kind'] == 'guides-batch-verify-control-v1', 'BATCH_CONTROL_INVALID')
@@ -2435,21 +2707,14 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         require(page['disposition'] in ('advance', 'noop') and page['reasons'] == [], 'BATCH_CLOSURE_INVALID')
     q = reader.blob(control['qualifierRef'], parse=True)
     selection_field = ' selectionArtifact' if type(q) is dict and 'selectionArtifact' in q else ''
-    batch_exact(q, 'kind base run scopeDigest method sourceArtifact publicationArtifact scanStartMs rows' + selection_field)
+    git_field = ' gitPublication' if type(q) is dict and 'gitPublication' in q else ''
+    skipped_field = ' skipped' if type(q) is dict and 'skipped' in q else ''
+    batch_exact(q, 'kind base run scopeDigest method sourceArtifact publicationArtifact scanStartMs rows'
+                + selection_field + git_field + skipped_field)
     require(q['kind'] == 'guides-batch-qualification-v1' and q['base'] == base and q['run'] == run and q['scopeDigest'] == control['scopeDigest']
             and batch_digest('qualifier', q) == control['qualifierDigest'], 'BATCH_QUALIFIER_BINDING_INVALID')
     method = validate_profile_method(q['method'], expected_kind='fetch-producer-profile-v2', master=pins['master'], producer=run['head'],
                                      observed_tool=pins['trustedTools'], expected_digest=control['profileDigest'])
-    artifact_limits = {'sourceArtifact': 256 * 1024**2, 'publicationArtifact': 1024**2}
-    if selection_field:
-        artifact_limits['selectionArtifact'] = 1024**2
-    for key, limit in artifact_limits.items():
-        artifact_row = batch_exact(q[key], 'id bytes sha256')
-        require(type(artifact_row['id']) is int and artifact_row['id'] > 0 and type(artifact_row['bytes']) is int
-                and 0 < artifact_row['bytes'] <= limit and DIGEST.fullmatch(artifact_row['sha256']), 'BATCH_ARTIFACT_INVALID')
-    require(len({q[key]['id'] for key in artifact_limits}) == len(artifact_limits)
-            and type(q['scanStartMs']) is int and q['scanStartMs'] >= 0,
-            'BATCH_ARTIFACT_INVALID')
     require([r['pageId'] for r in q['rows']] == members, 'BATCH_MEMBER_SET_INVALID')
     receipts_opt = ' controlPlaneSource' if type(control['receiptsRoot']) is dict and 'controlPlaneSource' in control['receiptsRoot'] else ''
     receipts = batch_exact(control['receiptsRoot'], 'base scopeDigest qualifierRawSha256 pages' + receipts_opt)
@@ -2457,6 +2722,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         require(receipts['controlPlaneSource'] in ('git-toc', 'feishu-snapshot'), 'BATCH_RECEIPTS_BINDING_INVALID')
     expected_control_plane_field = receipts.get('controlPlaneSource')
     batch_control_plane = expected_control_plane_field or 'feishu-snapshot'
+    _batch_publication(q, run, batch_control_plane)
     unique_ns_fields = set(namespace_sources.values())
     require(len(unique_ns_fields) == 1 and next(iter(unique_ns_fields)) == expected_control_plane_field, 'BATCH_NAMESPACE_INVALID')
     require(receipts['base'] == base and receipts['scopeDigest'] == control['scopeDigest'] and receipts['qualifierRawSha256'] == control['qualifierRef']['sha256']
@@ -2489,12 +2755,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
                 and retained['receiptRef']['sha256'] == row['receiptSha256'] and retained['receiptRef']['bytes'] == row['receiptBytes'], 'BATCH_RECEIPT_INVALID')
         receipt = reader.blob(retained['receiptRef'], parse=True, original=True)
         require(reader.seen[retained['receiptRef']['sha256']][1] == row['receiptOid'], 'BATCH_RECEIPT_INVALID')
-        require(receipt.get('schema_version') == 1 and receipt.get('page') == row['pageId'] and receipt.get('token') == 'shared-' + row['pageId']
-                and receipt.get('channel') is None and receipt['inputs']['milvus_docs']['repository'] == 'milvus-io/milvus-docs'
-                and receipt['inputs']['milvus_docs']['current'] == row['current'] and oid(receipt['inputs']['milvus_docs']['next']), 'BATCH_CURRENT_OWNER_INVALID')
-        if row['outcomeKind'] == 'success':
-            require(receipt['inputs']['tools']['zdoc'] == receipt['inputs']['zdoc']['commit'] == run['head']
-                    and receipt['inputs']['dev']['commit'] == row['baseline'], 'BATCH_RECEIPT_INVALID')
+        _batch_receipt_inputs(receipt, row, run, bool(git_field))
         nav = receipt['inputs']['fetch']['navigation']['navigationRecords']
         _batch_verify_receipt_navigation(nav, row, batch_control_plane)
         batch_sorted(row['outputTuples'], lambda o: o['manual'] + ':' + o['path'])

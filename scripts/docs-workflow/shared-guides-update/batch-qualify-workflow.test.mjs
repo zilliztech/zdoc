@@ -6,31 +6,44 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {test} from 'node:test'
 import yaml from 'js-yaml'
-import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, collectorEnv, isProvenNonGuidesFetchJobs, previewBatchFetch, selectPreviewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
+import {batchQualifyTimeoutMs, collectionCounts, collectionSummary, collectorEnv, isProvenNonGuidesFetchJobs, previewBatchFetch, summarizeCollection} from './batch-qualify-workflow.mjs'
 
 const run = {
-  id: 101, repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
+  id: 101, updated_at: '2026-12-17T00:00:00Z', repository: {id: 660446555}, head_repository: {id: 660446555}, workflow_id: 83360731,
   path: '.github/workflows/fetch-docs.yml', head_branch: 'master', event: 'schedule', run_attempt: 1,
   head_sha: 'a'.repeat(40), status: 'completed', conclusion: 'success',
 }
 
-test('preview considers the latest normal Fetch on master and holds on unsupported attempts', () => {
-  assert.deepEqual(previewBatchFetch({workflow_runs: [run]}), {status: 'check', runId: run.id, head: run.head_sha})
+function preview({workflow_runs}, skipped = [], sync = []) {
+  return previewBatchFetch(path => {
+    if (path.includes('workflows/')) {
+      const runs = path.includes('fetch-docs') ? workflow_runs : sync
+      return {workflow_runs: runs, total_count: runs?.length}
+    }
+    const id = Number(path.split('/runs/')[1].split('/')[0])
+    const jobs = (skipped.includes(id) ? ['produce_guides_sources', 'produce_guides'] : ['produce_guides_sources / fetch'])
+      .map((name, i) => ({id: i + 1, name, run_id: id, run_attempt: 1, status: 'completed', conclusion: skipped.includes(id) ? 'skipped' : 'success'}))
+    return {total_count: jobs.length, jobs}
+  })
+}
+
+test('preview considers both producers on master and holds on unsupported attempts', async () => {
+  assert.deepEqual(await preview({workflow_runs: [run]}), {status: 'check', runId: run.id, head: run.head_sha})
   const manual = {...run, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}}
-  assert.deepEqual(previewBatchFetch({workflow_runs: [manual]}), {status: 'check', runId: run.id, head: run.head_sha})
+  assert.deepEqual(await preview({workflow_runs: [manual]}), {status: 'check', runId: run.id, head: run.head_sha})
   for (const patch of [{actor: {id: 999}}, {triggering_actor: {}}, {repository: {id: 1}}, {path: '.github/workflows/fetch-guides-requested.yml'}]) {
-    assert.equal(previewBatchFetch({workflow_runs: [{...manual, ...patch}]}).status, 'held')
+    assert.equal((await preview({workflow_runs: [{...manual, ...patch}]})).status, 'held')
   }
   for (const patch of [{conclusion: 'failure'}, {status: 'in_progress'}, {event: 'workflow_dispatch'}, {event: 'push'}, {run_attempt: 2},
     {workflow_id: 123}, {head_repository: {id: 1}}, {head_branch: 'dev'}, {head_sha: null}]) {
-    assert.equal(previewBatchFetch({workflow_runs: [{...run, ...patch}]}).status, 'held')
+    assert.equal((await preview({workflow_runs: [{...run, ...patch}]})).status, 'held')
   }
   for (const workflow_runs of [undefined, [], [run, run]]) {
-    assert.equal(previewBatchFetch({workflow_runs}).status, 'held')
+    assert.equal((await preview({workflow_runs})).status, 'held')
   }
 })
 
-test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affecting runs', () => {
+test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affecting runs', async () => {
   const nonGuidesFailed = {...run, id: 102, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
   const nonGuidesSucceeded = {...run, id: 103, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'success'}
   const guidesFailed = {...run, id: 104, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}, conclusion: 'failure'}
@@ -42,6 +55,9 @@ test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affe
     job(102, 'produce_guides', 'skipped'),
     job(102, 'render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}', 'skipped'),
   ], nonGuidesFailed), true)
+  const newerReference = {...run, id: 107, updated_at: '2026-12-18T00:00:00Z'}
+  assert.equal((await preview({workflow_runs: [newerReference, run]}, [107])).runId, run.id)
+  assert.equal((await preview({workflow_runs: [newerReference]}, [107])).status, 'held')
   // Running or non-skipped Guides jobs fail closed.
   assert.equal(isProvenNonGuidesFetchJobs([
     job(104, 'produce_guides_sources / fetch', 'success'),
@@ -70,11 +86,11 @@ test('preview skips proven non-Guides Fetch runs and fails closed on Guides-affe
   ], {...nonGuidesFailed, run_attempt: 2}), false)
 
   assert.deepEqual(
-    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, nonGuidesSucceeded, run]}, candidate => candidate.id === 102 || candidate.id === 103),
+    await preview({workflow_runs: [nonGuidesFailed, nonGuidesSucceeded, run]}, [102, 103]),
     {status: 'check', runId: run.id, head: run.head_sha},
   )
   assert.deepEqual(
-    selectPreviewBatchFetch({workflow_runs: [nonGuidesFailed, guidesFailed, run]}, candidate => candidate.id === 102),
+    await preview({workflow_runs: [nonGuidesFailed, guidesFailed, run]}, [102]),
     {status: 'held', reason: 'BATCH_FETCH_UNAVAILABLE'},
   )
 })
