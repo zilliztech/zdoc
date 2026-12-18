@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "import-data-via-sdks",
-    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
+    "dev_commit": "066eff598cb52f7051a9d9ebe3a286c1f509e1ef",
     "en_path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
-    "file_sha256": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da",
+    "file_sha256": "85a8e809c93d8b4ef95b2857e62c43d21226e94ce031fdd51db93f977c74ee56",
     "channels": {
-      "current_sha256": "f089d7362e6fd6a4a59e682106d6c9bd3c8bb6928b91a7ab9dd22281ae1b1d25",
-      "next_sha256": "f089d7362e6fd6a4a59e682106d6c9bd3c8bb6928b91a7ab9dd22281ae1b1d25"
+      "current_sha256": "2cc67c860cfc35881e22d51e2ef137b982b43b02360ed5db5053206e147b3f50",
+      "next_sha256": "2cc67c860cfc35881e22d51e2ef137b982b43b02360ed5db5053206e147b3f50"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "82a0e0dcc99437d553f23e50de3d92d12078e3182fec9123ca776e28143be47c",
+    "source_sha256": "719e553a63dd8cf7377733897e54c6ba626bc2bea025fff547fa91f3df52f193",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-17T08:29:19.089Z"
+    "updated_at": "2026-12-18T16:38:12.400Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -108,6 +108,23 @@
           "lang": "java",
           "customized_for_zh": true,
           "en_sha256": "2c431c8919509e046ac41af88328ccb601cd3f10aa0c3d73413c6298e749ad6e"
+        }
+      ]
+    },
+    {
+      "anchor": "retry-an-import-request-with-an-idempotency-key",
+      "en_sha256": "242fb4455e4fadc39ededcae939031349a6e20b2e141d169344cb4e92ee7f40e",
+      "zh_sha256": "3d6659b681e4e6ce017b9d6255336d762485a75c06af4e985feb4af53cc42afa",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "4aaa3f2194ca517533c3fdf4a6f528b82cec5867ca1b16a4f2d3200ba5198aa1"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "4a882d64c791371cf3c47c9066b3770a4a8dfff278c26f25ca637fb01487a712"
         }
       ]
     },
