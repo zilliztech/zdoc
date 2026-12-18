@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cost-optimization",
-    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
+    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
     "en_path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
-    "file_sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2",
+    "file_sha256": "55518bba989b5fd9fcc211d76dd521be3a85838aaa9c988f4e557deccd955afe",
     "channels": {
-      "current_sha256": "b7e65b61f63442563e83f92cd5f0be5a9b557c3d236cdea6baaa65c27688a6fd",
-      "next_sha256": "b7e65b61f63442563e83f92cd5f0be5a9b557c3d236cdea6baaa65c27688a6fd"
+      "current_sha256": "2bc6cf858076d4eae98a8ae682f1c9e6738af85357de4e4678031d0312389b37",
+      "next_sha256": "2bc6cf858076d4eae98a8ae682f1c9e6738af85357de4e4678031d0312389b37"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "7c44d7fd63261084c93a684047853e7345c7e32569820dfe7dbf291cadf6f8cf",
+    "source_sha256": "f0686dbfdf93cd015e9964956fba7adfe9437b8fbc70b8a0fe1e22d0579842b3",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:52:50.107Z"
+    "updated_at": "2026-12-18T05:37:59.000Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -177,8 +177,8 @@
     },
     {
       "anchor": "credits",
-      "en_sha256": "9ec32e690aa80df683ad2796aac09ebb488a72f8aff200d29d278c9a5c1b029f",
-      "zh_sha256": "892f5a981258edba49015174703c802e58819ab050ea5b2549b2fbe455f40293",
+      "en_sha256": "4f3a36f07acbe23024249b7b1ae45025df44ca7e4759738e8375eebbdcf905ed",
+      "zh_sha256": "1e0b50193e87e61924e22c5859103b84e631c1f91a8e9c745e57a04a9e23b32f",
       "code_blocks": []
     },
     {
