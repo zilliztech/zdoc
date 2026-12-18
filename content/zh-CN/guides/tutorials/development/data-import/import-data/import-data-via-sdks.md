@@ -358,6 +358,86 @@ public static void main(String[] args) throws Exception {
 
 </Admonition>
 
+### 使用幂等键重试导入请求\{#retry-an-import-request-with-an-idempotency-key}
+
+如果提交导入请求后连接中断或请求超时，即使您没有收到任务 ID，服务端也可能已经创建了导入任务。请先[查看导入任务列表](#list-all-import-jobs)。如果已找到目标任务，请使用其 ID [查看批量导入进度](#check-import-progress)，无需再次提交。
+
+您可以在请求头中设置可选的 `Idempotency-Key`。在保留窗口内，使用相同的键重试同一请求时，服务端会返回首次请求创建的任务，而不会创建新任务。即使原任务已失败，命中该记录也不会重新运行任务，重试仅查询原任务的状态，不会再次执行导入。
+
+- 每次独立导入使用一个新键。重试同一次导入时，请使用原来的键，并保持目标集群、Collection、源文件和其他请求参数不变。请勿用同一个键导入另一批数据。
+- 服务端按目标集群、数据库和 Collection 区分去重记录，并默认保留 24 小时，从首次使用该键的请求起算。对不同的集群、数据库或 Collection 复用同一个键会创建新的去重记录，删除并重新创建同名 Collection 后同理。
+- 保留窗口过期后，原去重记录将被清理，此时复用原键会创建新任务。如需重新运行已失败的任务，请使用新的键提交。
+
+以下示例从外部对象存储导入数据。首次提交前，请在终端中执行一次 `export IMPORT_KEY="$(uuidgen)"`，将生成的键与本次导入的参数一起保存。建议使用不超过 256 字节的可打印 ASCII 字符。重试时，请将 `IMPORT_KEY` 设为已保存的值，不要重新生成。
+
+请设置所需的环境变量，选择以下一种方式提交请求。每次执行示例只会提交一次请求。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+Python 示例需要 PyMilvus 3.0.3 或更高版本。如果已记录首次返回的任务 ID，可将其保存到环境变量 `FIRST_JOB_ID` 中，供重试时比较。
+
+```python
+import os
+
+from pymilvus.bulk_writer import IDEMPOTENCY_KEY_HEADER, bulk_import
+
+key = os.environ["IMPORT_KEY"]
+if not key.strip():
+    raise ValueError("IMPORT_KEY must not be empty")
+
+response = bulk_import(
+    url="https://api.cloud.zilliz.com.cn",
+    api_key=os.environ["API_KEY"],
+    cluster_id=os.environ["CLUSTER_ID"],
+    collection_name="medium_articles",
+    object_url=os.environ["STORAGE_URL"],
+    access_key=os.environ["ACCESS_KEY"],
+    secret_key=os.environ["SECRET_KEY"],
+    headers={IDEMPOTENCY_KEY_HEADER: key},
+)
+job_id = str(response.json()["data"]["jobId"])
+print("Job ID:", job_id)
+
+first_job_id = os.getenv("FIRST_JOB_ID")
+if first_job_id and job_id != first_job_id:
+    raise RuntimeError("Different job IDs. Stop retrying and contact support.")
+```
+
+</TabItem>
+<TabItem value='bash'>
+
+请将请求体中的占位符替换为实际值。
+
+```bash
+curl --request POST \
+  --url "https://api.cloud.zilliz.com.cn/v2/vectordb/jobs/import/create" \
+  --header "Authorization: Bearer ${API_KEY:?Set API_KEY}" \
+  --header "Idempotency-Key: ${IMPORT_KEY:?Set IMPORT_KEY}" \
+  --header "Content-Type: application/json" \
+  --data-raw '{
+    "clusterId": "YOUR_CLUSTER_ID",
+    "collectionName": "medium_articles",
+    "objectUrl": "YOUR_OBJECT_URL",
+    "accessKey": "YOUR_ACCESS_KEY",
+    "secretKey": "YOUR_SECRET_KEY"
+  }'
+```
+
+请保存响应中的 `data.jobId`。如果已有首次请求返回的任务 ID，请比较两个 ID。
+
+</TabItem>
+</Tabs>
+
+如果您使用的 SDK 不支持设置自定义请求头，可以直接调用[创建导入任务](/reference/restful/create-import-jobs-v2)接口。
+
+在保留窗口内，使用同一个键的多次提交都应返回相同的任务 ID。如果发现不同的任务 ID，请停止重试，并向 Zilliz Cloud 技术支持团队提供以下信息：
+
+- 两次请求的发送时间和时区。
+- 两次请求分别返回的任务 ID。
+- SDK 版本。如果使用 PyMilvus，可执行 `pip show pymilvus` 查看版本。
+- 已移除 API Key、对象存储访问凭证等敏感信息的请求参数。
+
 ### 查看批量导入进度\{#check-import-progress}
 
 可通过以下代码查看批量导入进度：

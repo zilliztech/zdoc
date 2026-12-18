@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "9a656c98ef19f998b3899e1ea98e0906ddbd01a46e34eabd7ebdac91e7b55a76",
+  "effective_sha256": "c1495efe9a0ac6e90a09c0f0af3ca26d7ca62f84b18a15a131d9563cc596f3c0",
   "pages": [
     {
       "page": "access-control-overview",
@@ -819,7 +819,7 @@
       "page": "import-data-via-sdks",
       "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
-      "output_sha256": "9c5cd2d7e17459daf57e5ac39220216d878e21ef7cfeaebf7063088fe99dc619"
+      "output_sha256": "24a139cc085741d430be1bdec39624a9dfc95fc656d1a22d35a129d21952f9da"
     },
     {
       "page": "index-struct-array",

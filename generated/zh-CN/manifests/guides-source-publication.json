@@ -976,7 +976,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "2df52b72db6cae648e722967c78bff1a9b91b73acf21a625ed6e9afa7f71b7dc",
+      "sha256": "bd5f86ffdadb54a5a35ffa3f6bd1b757cb857d63ce16b7ec4d06c213cc31e127",
       "docToken": "zh-import-data-via-sdks",
       "revisionId": null
     },
@@ -2698,7 +2698,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "9c5cd2d7e17459daf57e5ac39220216d878e21ef7cfeaebf7063088fe99dc619",
+      "sha256": "24a139cc085741d430be1bdec39624a9dfc95fc656d1a22d35a129d21952f9da",
       "docToken": "zh-import-data-via-sdks",
       "revisionId": null
     },

@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-18T10:13:15.742Z",
+  "generated_at": "2026-12-18T16:56:06.753Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -4844,7 +4844,7 @@
         "group": "guides",
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
-        "inputs_sha256": "8f3d890d793375f9185a017faceb8ec55efe62b8eacd14a73bcace2aba61c0ae",
+        "inputs_sha256": "5bfe4a1f5b3a4903e60cabc49b66de7c1fa652b5a80f32e82573f7505bcdb3d3",
         "record": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
         "publish": [
           {
@@ -20205,7 +20205,7 @@
         "group": "guides",
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
-        "inputs_sha256": "8f3d890d793375f9185a017faceb8ec55efe62b8eacd14a73bcace2aba61c0ae",
+        "inputs_sha256": "5bfe4a1f5b3a4903e60cabc49b66de7c1fa652b5a80f32e82573f7505bcdb3d3",
         "record": "generated/zh-CN/manifests/localized-pages/guides/import-data-via-sdks.json",
         "publish": [
           {
