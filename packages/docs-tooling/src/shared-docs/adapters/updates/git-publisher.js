@@ -1,5 +1,3 @@
-'use strict'
-
 // Also used by the dependency-free workflow preview. Selection never grants
 // authority. The reader independently checks the attempt, ZIP and dev objects.
 const root = 'repos/zilliztech/zdoc/actions'
@@ -126,5 +124,5 @@ async function selectCandidate(get, skipGit) {
   throw Error('BATCH_FETCH_UNAVAILABLE')
 }
 
-module.exports = {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, isGitRun, isFetchRun,
+export default {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, isGitRun, isFetchRun,
   isProvenNonGuidesFetchJobs, syncDisposition, selectCandidate}

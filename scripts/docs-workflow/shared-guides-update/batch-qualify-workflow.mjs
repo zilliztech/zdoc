@@ -4,7 +4,7 @@ import {constants, openSync, fstatSync, readSync, closeSync, appendFileSync, wri
 import {dirname, join} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
-import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.cjs'
+import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.js'
 
 export const {isProvenNonGuidesFetchJobs} = publisher
 const summaryLimit = 64 * 1024 + 1

@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { deploymentSummary, inlineReason, readCurrentUat } from './deployment.mjs'
 import { inflateRawSync } from 'node:zlib'
-import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.cjs'
+import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.js'
 
 const REPO = 'zilliztech/zdoc'
 const REPO_ID = 660446555

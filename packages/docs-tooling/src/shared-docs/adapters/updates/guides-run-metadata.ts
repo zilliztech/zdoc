@@ -1,4 +1,4 @@
-import selector from './git-publisher.cjs'
+import selector from './git-publisher.js'
 import { boundArtifact, object, pages, type ReadonlyGitHub } from './github'
 
 const apiRoot = 'repos/zilliztech/zdoc'
