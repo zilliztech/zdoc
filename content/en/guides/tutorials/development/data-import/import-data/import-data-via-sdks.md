@@ -552,12 +552,15 @@ For successful data import, ensure the target collection has less than 10,000 ru
 
 ### Retry an import request with an idempotency key\{#retry-an-import-request-with-an-idempotency-key}
 
-If a submit request times out or fails before Zilliz Cloud returns a job ID, retrying the same import can accidentally create a duplicate job. The create-import-job endpoint accepts an optional `Idempotency-Key` header: as long as you retry the same request with the same key, Zilliz Cloud returns the job created by the first request instead of creating a new one.
+If a submit request times out or fails before Zilliz Cloud returns a job ID, retrying the same import can accidentally create a duplicate job. The create-import-job endpoint accepts an optional `Idempotency-Key` header: when you retry the same request with the same key within the retention window, Zilliz Cloud returns the job created by the first request instead of creating a new one.
 
 Follow these rules when you retry an import:
 
 - Generate one idempotency key per logical import, save it, and reuse the same key and the same request parameters on every retry.
 - A key can be up to 256 printable ASCII characters. An invalid key fails the request with error 1100.
+- Zilliz Cloud scopes each dedupe record to the target cluster, database, and collection, and retains it for 24 hours by default, counted from the first request that used the key. Reusing a key against a different cluster, database, or collection creates a separate record.
+- Within the retention window, a retry with the same key returns the original job ID, even when the original job has already failed, and the job is not executed again. A retry checks the status of the original job; it does not run the import again.
+- To run an import again after its job has failed, submit it with a new key. Once the retention window expires, the original record is gone and a retry with the same key also creates a new job.
 - To check the status of the returned job, see [Check import progress](#check-import-progress) below.
 
 The example in the Python tab requires pymilvus 3.0.3 or later.
@@ -638,7 +641,7 @@ Currently, the Java, Go, Rust, and C# SDK bindings do not expose the `Idempotenc
 
 </Admonition>
 
-If the two calls above return different job IDs, stop retrying and contact Zilliz Cloud support with the following information:
+The two calls above run seconds apart, so they share the same dedupe record and should return the same job ID. If retries that reuse one key return different job IDs within the retention window, stop retrying and contact Zilliz Cloud support with the following information:
 
 - The timestamps of both requests.
 - The job IDs returned by both requests.

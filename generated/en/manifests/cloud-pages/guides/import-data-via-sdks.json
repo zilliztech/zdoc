@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "import-data-via-sdks",
-  "master_sha": "0b4fb4ac5408a77a37c4ef8492e618479d77af6b",
-  "dev_commit": "0089d7b07ae6662ebabc4b9619b10e516ea6963d",
+  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
+  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
   "channel": null,
-  "source_sha256": "562c262e9d1b51bd62907c88ae8e1712645841426b20be094a78062aec21e02a",
+  "source_sha256": "103ed250ec5e91c6512709960bd310a5d42f8f77b97c02ac2b76b4449a463d58",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "7db85b08d501a96b99793fa88432506a8d97055c1f25895efbd39371f8ab716f",
+      "sha256": "85a8e809c93d8b4ef95b2857e62c43d21226e94ce031fdd51db93f977c74ee56",
       "channels": {
-        "current_sha256": "adf34b3df6d2f8ef450ac61b300e2180514da557d4539490f15def7ca6e79280",
-        "next_sha256": "adf34b3df6d2f8ef450ac61b300e2180514da557d4539490f15def7ca6e79280"
+        "current_sha256": "5e4f929b457744b09e780769897107e9d9e4bbd518e387e827c2558c0cab32a8",
+        "next_sha256": "5e4f929b457744b09e780769897107e9d9e4bbd518e387e827c2558c0cab32a8"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "9374c6a67b08413950b16537b7a07602bed44b3703ef326c2276bd4a675d1a60",
+      "sha256": "dd790c4ec5f3581daf713c6b24c96e205acca07eb516941848595137adfdf2e8",
       "channels": {
-        "current_sha256": "6263b74ef596ec52df6cb3c6f987a770e2e3ceb840f043e59d00b2a10656470c",
-        "next_sha256": "6263b74ef596ec52df6cb3c6f987a770e2e3ceb840f043e59d00b2a10656470c"
+        "current_sha256": "63316c999b499ee600c814216b925a69549148154ba0cdb29ed0300c52c95a3f",
+        "next_sha256": "63316c999b499ee600c814216b925a69549148154ba0cdb29ed0300c52c95a3f"
       }
     }
   ],

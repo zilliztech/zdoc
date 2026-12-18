@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "3df5d1443b08902475e549c54359b594438fc589",
-  "dev_baseline_commit": "9afa3658ff4130e73932470d0a771ee4c0b6d70a",
+  "master_commit": "5a997ebc8ce540e5984b18800944b17a96aad246",
+  "dev_baseline_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
   "cache_eligible": true,
   "pages": [
     {
@@ -900,15 +900,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-          "sha256": "7db85b08d501a96b99793fa88432506a8d97055c1f25895efbd39371f8ab716f"
+          "sha256": "85a8e809c93d8b4ef95b2857e62c43d21226e94ce031fdd51db93f977c74ee56"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-          "sha256": "9374c6a67b08413950b16537b7a07602bed44b3703ef326c2276bd4a675d1a60"
+          "sha256": "dd790c4ec5f3581daf713c6b24c96e205acca07eb516941848595137adfdf2e8"
         }
       ],
-      "inputs_sha256": "bdb6c77a6635a6c5ef6a22b82dd198b3129be60e625fd35647ee819c2f7e67c2"
+      "inputs_sha256": "a9041988f28a98ccff6db7e91692d61cc90fd711d535b01137cf1c8b9cd4a34b"
     },
     {
       "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",

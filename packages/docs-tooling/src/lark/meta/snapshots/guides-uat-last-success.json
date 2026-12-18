@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-18T10:14:04.992Z",
+  "generated_at": "2026-12-18T15:15:09.438Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -16984,7 +16984,7 @@
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
         "record": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
-        "inputs_sha256": "bdb6c77a6635a6c5ef6a22b82dd198b3129be60e625fd35647ee819c2f7e67c2",
+        "inputs_sha256": "a9041988f28a98ccff6db7e91692d61cc90fd711d535b01137cf1c8b9cd4a34b",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -25836,7 +25836,7 @@
         "page": "import-data-via-sdks",
         "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
         "record": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
-        "inputs_sha256": "bdb6c77a6635a6c5ef6a22b82dd198b3129be60e625fd35647ee819c2f7e67c2",
+        "inputs_sha256": "a9041988f28a98ccff6db7e91692d61cc90fd711d535b01137cf1c8b9cd4a34b",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -35088,7 +35088,7 @@
     "toctbl50f53683be512111f9": "dfc4963d08d6137ee89eab11fa19d52e135be13c642a922ea539588bd0d8a781",
     "toctbl779fffec6e9b107942": "bbb67b71cada10fa96214e286dfec28c92961c4aa05ed5dc55ce491dfb3230a4",
     "toctbl7e5a75dc5815e160a3": "eaecc0751a3ad30a8a5cf1c6adad97cdb8cfaefed00303f4af569ac7b4ad8e71",
-    "toctblb6524bed8b6d3d994e": "cfaa71db768f2387925a9b1e08107a8bdf841741dfb630f29facd4008b083303",
+    "toctblb6524bed8b6d3d994e": "c81be21d03f6b12a8e12dfc8a5f3cd52ecf3e0c257954934b18f093476254efb",
     "toctblbeafc990c780167d83": "5fa575a5a981bcb1d99c6907419913f71cdd2d778cfe6cd8c63ee61c421bb106",
     "toctblbed7849ab09bc3ebdf": "94ff1e2e99b86551d9ce70e4a433bb67c745574f44bf01d3d7939232b5856933",
     "toctbld24284967097ff5d48": "8c126b07bc066cfdd01d8b061b87f9676d4cc6b5a195c12e872a19973dcdcfb9"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "setup-a-private-link-aws",
-  "master_sha": "0b4fb4ac5408a77a37c4ef8492e618479d77af6b",
-  "dev_commit": "0089d7b07ae6662ebabc4b9619b10e516ea6963d",
+  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
+  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
   "channel": null,
   "source_sha256": "d235e9b8d476e5b7e34f7e47722b7fcda56f909788dbdb6cd09b6f9cf680bc59",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
