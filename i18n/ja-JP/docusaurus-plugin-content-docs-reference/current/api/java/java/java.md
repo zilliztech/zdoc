@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 - **型付き v2 API** — Java ビルダーでリクエストを構築し、操作ごとのレスポンス型を使用します。
 - **コレクションとインデックスの管理** — スキーマを定義し、コレクションとインデックスを作成し、コレクションのロードを制御します。
 - **データとベクトルの操作** — Java アプリケーションから挿入、アップサート、削除、クエリ、検索、およびハイブリッド検索を実行します。
-- **クラウド管理** — クラスターで利用可能なデータベース、パーティション、ユーザー、ロール、リソースグループを管理します。
+- **クラウド管理** — データベース、パーティション、ユーザー、ロールを管理します。
 - **クライアントプーリング** — アプリケーションで複数のクライアント接続を管理する必要がある場合は、SDK のプールクラスを使用します。
 - **オプションの BulkWriter アーティファクト** — 一括インポート用のファイルを準備する場合は、`milvus-sdk-java-bulkwriter` を別途追加します。
 
@@ -31,21 +31,21 @@ SDK には Java 8 以降が必要です。Maven でコアアーティファク�
 <dependency>
     <groupId>io.milvus</groupId>
     <artifactId>milvus-sdk-java</artifactId>
-    <version>3.0.8</version>
+    <version>3.0.15</version>
 </dependency>
 ```
 
 または Gradle を使用します。
 
 ```groovy
-implementation 'io.milvus:milvus-sdk-java:3.0.8'
+implementation 'io.milvus:milvus-sdk-java:3.0.15'
 ```
 
 アプリケーションで BulkWriter が必要な場合は、`io.milvus:milvus-sdk-java-bulkwriter` にも同じリリース番号を使用します。本番環境でバージョンを固定する前に、Maven Central または SDK リポジトリを確認してください。
 
 ## Zilliz Cloud への接続
 
-クラスターの **Connect** カードからパブリックエンドポイントをコピーし、API キーまたはクラスターの資格情報をトークンとして使用します。
+クラスターの **Connect** カードからパブリックエンドポイントをコピーし、トークンには、Zilliz Cloud API キーまたは `username:password` 形式のクラスター認証情報を使用します。ローカル Milvus インストールのデフォルト認証情報は、Zilliz Cloud には適用されません。
 
 ```java
 import io.milvus.v2.client.ConnectConfig;
@@ -72,7 +72,7 @@ try {
 
 ## リソース
 
-- [Java SDK v2 Reference](./java/java/v2-Client-ConnectConfig)
+- [Java SDK v2 リファレンス](./java/java/Client-ConnectConfig)
 - [Java SDK ソースリポジトリ](https://github.com/milvus-io/milvus-sdk-java)
 - [Java SDK のサンプル](https://github.com/milvus-io/milvus-sdk-java/tree/master/examples)
 
