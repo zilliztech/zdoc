@@ -11,9 +11,11 @@
 // resulting HEAD differs from the lock — a moved tag is caught immediately
 // rather than silently absorbed.
 //
-// Nothing here writes the lock, the fragments or the skeleton (read-only; P2
-// refresh moves pins). git, python and the fetch implementation are injectable
-// so the suite never touches the network, git or a Python install.
+// Nothing here writes the lock, the fragments or the committed skeleton: the
+// reproducibility gate is read-only, and the pin moves only through
+// cloudSdkUpstreamRefresh.js, which shares the extraction path below. git,
+// python and the fetch implementation are injectable so the suite never
+// touches the network, git or a Python install.
 
 const fs = require('node:fs')
 const os = require('node:os')
@@ -168,6 +170,35 @@ function runExtractor({pythonBin = 'python3', sdkRoot, source, outFile, expectMo
     return outFile
 }
 
+/** Sparse checkout of exactly the release and commit `source` carries, then
+ * the vendored extractor against it. The reproducibility gate (committed pin)
+ * and the refresh lane (target release) share this one path, so the two cannot
+ * drift apart. The checkout is a temp directory by contract and is removed
+ * either way; the extracted skeleton is returned parsed. `onCheckout` receives
+ * the checked-out commit as soon as the pin equality held, so a caller writing
+ * failure evidence can still name it when the extraction fails afterwards. */
+function extractSourceSkeleton({
+    source,
+    root,
+    outFile,
+    pythonBin = 'python3',
+    gitBin = 'git',
+    token = null,
+    env = process.env,
+    expectMounts = null,
+    onCheckout = null,
+} = {}) {
+    const materialized = materializeUpstreamSource({source, root, gitBin, token, env})
+    if (onCheckout) onCheckout(materialized.commit)
+    try {
+        fs.mkdirSync(path.dirname(outFile), {recursive: true})
+        runExtractor({pythonBin, sdkRoot: materialized.sdkRoot, source, outFile, expectMounts, env})
+    } finally {
+        removeTree(root)
+    }
+    return {commit: materialized.commit, skeleton: JSON.parse(fs.readFileSync(outFile, 'utf8'))}
+}
+
 /** First differing path between two JSON values, for actionable staleness
  * evidence (terraform's projection firstDifference precedent, kept local to
  * avoid coupling the lane to the terraform script). */
@@ -217,11 +248,18 @@ async function verifySkeleton({
     let extracted
     let commit = null
     try {
-        const materialized = materializeUpstreamSource({source, root: checkoutRoot, gitBin, token})
-        commit = materialized.commit
         fs.mkdirSync(outDir, {recursive: true})
-        runExtractor({pythonBin, sdkRoot: materialized.sdkRoot, source, outFile: extractedRoot})
-        extracted = JSON.parse(fs.readFileSync(extractedRoot, 'utf8'))
+        extracted = extractSourceSkeleton({
+            source,
+            root: checkoutRoot,
+            outFile: extractedRoot,
+            pythonBin,
+            gitBin,
+            token,
+            onCheckout: value => {
+                commit = value
+            },
+        }).skeleton
     } catch (error) {
         // A pin mismatch, a failed checkout or a failed extraction is exactly
         // what the artifact must explain: write the evidence before rethrowing,
@@ -233,8 +271,6 @@ async function verifySkeleton({
             error: String(error?.message ?? error).slice(0, 1200),
         })
         throw error
-    } finally {
-        removeTree(checkoutRoot)
     }
 
     const committedPath = path.join(path.dirname(lockPath), 'cloud-sdk-upstream-skeleton.json')
@@ -284,6 +320,7 @@ module.exports = {
     basicAuthHeader,
     checkoutUrl,
     extractorEnv,
+    extractSourceSkeleton,
     firstDifference,
     gitEnv,
     materializeUpstreamSource,

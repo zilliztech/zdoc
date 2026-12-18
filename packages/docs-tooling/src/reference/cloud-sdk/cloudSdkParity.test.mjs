@@ -13,6 +13,17 @@ const {verify} = require(path.join(HERE, 'cloudSdkParity.js'));
 const META_DIR = path.join(HERE, 'meta');
 const REST_META = path.join(HERE, '..', '..', 'rest', 'meta', 'openapi');
 
+// Counts are derived from the committed skeleton, never pinned as literals:
+// the refresh workflow runs this suite against an installed tree, so any
+// release that adds, removes or reshuffles services or methods would fail
+// here on a stale literal. The skeleton is not an independent input — the
+// reproducibility gate verifies it byte-for-byte against the pinned commit.
+const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'));
+const ROOT_PAGES = SKELETON.services.filter(service => service.root).length;
+const PAGE_COUNT = ROOT_PAGES + 1;
+const SERVICE_COUNT = SKELETON.services.length;
+const METHOD_COUNT = SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0);
+
 function copyMeta(filter) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-parity-'));
   fs.cpSync(META_DIR, root, {recursive: true});
@@ -22,9 +33,9 @@ function copyMeta(filter) {
 
 test('committed fragments match the pinned skeleton with computed anchors', () => {
   const result = verify();
-  assert.equal(result.pages, 26);
-  assert.equal(result.services, 43);
-  assert.equal(result.methods, 451);
+  assert.equal(result.pages, PAGE_COUNT);
+  assert.equal(result.services, SERVICE_COUNT);
+  assert.equal(result.methods, METHOD_COUNT);
   // Every anchored method points into the 280-operation REST fragment universe.
   assert.ok(result.anchored > 100, `anchored=${result.anchored}`);
   assert.ok(result.anchored <= result.methods);

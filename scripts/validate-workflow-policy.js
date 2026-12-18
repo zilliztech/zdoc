@@ -39,6 +39,11 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // (PR author github-actions[bot], validation dispatched explicitly), opened
   // as a master PR, never master or dev directly.
   ['terraform-upstream-refresh.yml', new Set(['refresh'])],
+  // The cloud-sdk (zilliz-sdk) upstream refresh follows the same contract: one
+  // pin-bump branch per stable release, pushed with the built-in GITHUB_TOKEN
+  // (PR author github-actions[bot], validation dispatched explicitly), opened
+  // as a master PR, never master or dev directly.
+  ['cloud-sdk-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
   // replies to that branch with the PAT so the synchronize event keeps re-running
@@ -106,6 +111,10 @@ const publishingWorkflows = new Set([
   // push + PR (author github-actions[bot]) with the validation workflows dispatched
   // explicitly, so it carries a real contents: write ceiling like the REST refresh lane.
   'cli-upstream-refresh.yml',
+  // The cloud-sdk (zilliz-sdk) upstream refresh delivers the same way: GITHUB_TOKEN
+  // push + PR (author github-actions[bot]) with the validation workflows dispatched
+  // explicitly, so it carries a real contents: write ceiling like the REST refresh lane.
+  'cloud-sdk-upstream-refresh.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the

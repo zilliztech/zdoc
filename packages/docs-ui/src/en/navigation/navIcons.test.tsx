@@ -4,8 +4,11 @@ import ICONS from './navIcons';
 import {RustIcon} from '../../shared/icons/brands';
 import {referenceTargetKinds} from '../../shared/navigation/referenceTargets.generated';
 
-/** Icons the registry names differently from the reference kind. */
-const KIND_ICON_ALIASES: Record<string, string> = {cli: 'terminal', restful: 'rest', terraform: 'code'};
+/**
+ * Icons the registry names differently from the reference kind. cloud-sdk and
+ * terraform have no brand glyph: their generated presentation uses `code`.
+ */
+const KIND_ICON_ALIASES: Record<string, string> = {cli: 'terminal', restful: 'rest', terraform: 'code', 'cloud-sdk': 'code'};
 
 describe('navIcons', () => {
   it('registers an icon for every reference target kind', () => {
