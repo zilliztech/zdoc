@@ -350,11 +350,11 @@ public static void main(String[] args) throws Exception {
 
 如果提交导入请求后连接中断或请求超时，即使您没有收到任务 ID，服务端也可能已经创建了导入任务。请先[查看导入任务列表](#list-all-import-jobs)。如果已找到目标任务，请使用其 ID [查看批量导入进度](#check-import-progress)，无需再次提交。
 
-如果目标集群支持幂等导入，您可以从首次提交起在请求头中设置 `Idempotency-Key`。重试时，如果请求通过校验且服务端仍保留对应的去重记录，服务端会返回原任务 ID。即使原任务已失败，命中该记录也不会重新运行任务。
+您可以在请求头中设置可选的 `Idempotency-Key`。在保留窗口内，使用相同的键重试同一请求时，服务端会返回首次请求创建的任务，而不会创建新任务。即使原任务已失败，命中该记录也不会重新运行任务，重试仅查询原任务的状态，不会再次执行导入。
 
 - 每次独立导入使用一个新键。重试同一次导入时，请使用原来的键，并保持目标集群、Collection、源文件和其他请求参数不变。请勿用同一个键导入另一批数据。
-- 服务端按目标 Collection 的 ID 区分导入请求。删除并重新创建同名 Collection 后，原键不能用于识别之前的导入任务。
-- 去重记录的保留时间有限。记录清理后，即使复用原键，也可能创建新任务。如果无法确认目标集群是否支持幂等导入，或无法判断之前的请求是否已生效，请先联系技术支持。
+- 服务端按目标集群、数据库和 Collection 区分去重记录，并默认保留 24 小时，从首次使用该键的请求起算。对不同的集群、数据库或 Collection 复用同一个键会创建新的去重记录，删除并重新创建同名 Collection 后同理。
+- 保留窗口过期后，原去重记录将被清理，此时复用原键会创建新任务。如需重新运行已失败的任务，请使用新的键提交。
 
 以下示例从外部对象存储导入数据。首次提交前，请在终端中执行一次 `export IMPORT_KEY="$(uuidgen)"`，将生成的键与本次导入的参数一起保存。建议使用不超过 256 字节的可打印 ASCII 字符。重试时，请将 `IMPORT_KEY` 设为已保存的值，不要重新生成。
 
@@ -363,7 +363,7 @@ public static void main(String[] args) throws Exception {
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
-以下示例可使用 PyMilvus 3.0.3、3.0.4 或 2.6.18。如果已记录首次返回的任务 ID，可将其保存到环境变量 `FIRST_JOB_ID` 中，供重试时比较。
+Python 示例需要 PyMilvus 3.0.3 或更高版本。如果已记录首次返回的任务 ID，可将其保存到环境变量 `FIRST_JOB_ID` 中，供重试时比较。
 
 ```python
 import os
@@ -419,7 +419,7 @@ curl --request POST \
 
 如果您使用的 SDK 不支持设置自定义请求头，可以直接调用[创建导入任务](/reference/restful/create-import-jobs-v2)接口。
 
-如果同一次导入返回了不同的任务 ID，请停止重试，并向 Zilliz Cloud 技术支持团队提供以下信息：
+在保留窗口内，使用同一个键的多次提交都应返回相同的任务 ID。如果发现不同的任务 ID，请停止重试，并向 Zilliz Cloud 技术支持团队提供以下信息：
 
 - 两次请求的发送时间和时区。
 - 两次请求分别返回的任务 ID。

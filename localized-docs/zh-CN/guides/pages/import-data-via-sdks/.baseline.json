@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "import-data-via-sdks",
-    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
+    "dev_commit": "066eff598cb52f7051a9d9ebe3a286c1f509e1ef",
     "en_path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
-    "file_sha256": "7db85b08d501a96b99793fa88432506a8d97055c1f25895efbd39371f8ab716f",
+    "file_sha256": "85a8e809c93d8b4ef95b2857e62c43d21226e94ce031fdd51db93f977c74ee56",
     "channels": {
-      "current_sha256": "e251ec2d3a6c456cefb7dab2549b7532653c3c10ac4c2a6681d4ccaf37b5bfb9",
-      "next_sha256": "e251ec2d3a6c456cefb7dab2549b7532653c3c10ac4c2a6681d4ccaf37b5bfb9"
+      "current_sha256": "2cc67c860cfc35881e22d51e2ef137b982b43b02360ed5db5053206e147b3f50",
+      "next_sha256": "2cc67c860cfc35881e22d51e2ef137b982b43b02360ed5db5053206e147b3f50"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2f682f99dc9f334250d55a17564d2feba289b01f3301dd54268668cce8d7e7a0",
+    "source_sha256": "719e553a63dd8cf7377733897e54c6ba626bc2bea025fff547fa91f3df52f193",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-18T07:19:43.000Z"
+    "updated_at": "2026-12-18T16:38:12.400Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -113,8 +113,8 @@
     },
     {
       "anchor": "retry-an-import-request-with-an-idempotency-key",
-      "en_sha256": "f8972b91db8ae6d5f6a2901806de515ddad6b069032909b7eda1f42f184d3201",
-      "zh_sha256": "49b064bcf7e96f90260b2ba9ba8b495898ece0ad51fb235562d54895560bdb46",
+      "en_sha256": "242fb4455e4fadc39ededcae939031349a6e20b2e141d169344cb4e92ee7f40e",
+      "zh_sha256": "3d6659b681e4e6ce017b9d6255336d762485a75c06af4e985feb4af53cc42afa",
       "code_blocks": [
         {
           "lang": "python",
