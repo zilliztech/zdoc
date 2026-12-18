@@ -130,85 +130,10 @@ const pymilvus30: Manual = {
     },
 }
 
-// sdk: java ===============================
-
-const javaV2: Manual = {
-    root: 'Sg3EfIgVtlTkeBdtguJchE9ynne',
-    base: 'WqHJb3zimaxXjssk4Kic4GEDnte',
-    sourceType: 'drive',
-    version: 'v2.4.x',
-    displayedSidebar: 'javaSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.4.x/v2',
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/java/java/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
-const javaV225: Manual = {
-    root: 'LJ6MfN5wzlHjz8dB642cjUh8nqq',
-    base: 'Hsq1bRcqraeQW0sGFJbcI3YIn3d',
-    sourceType: 'drive',
-    version: 'v2.5.x',
-    displayedSidebar: 'javaSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.5.x/v2',
-    fallbackSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.4.x/v2',
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/java/java/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
-const javaV226: Manual = {
-    root: 'B1agfRbPglv4tpdTkjlcUMgVnRV',
-    base: 'Sbtcbm660abngWsXryKct5nOn2e',
-    sourceType: 'drive',
-    version: 'v2.6.x',
-    displayedSidebar: 'javaSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.6.x/v2',
-    fallbackSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.5.x/v2',
-    sidebarPath: `generated/${site}/sidebars/java.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/java.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/java/java/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
-const javaV230: Manual = {
-    root: 'C4Ckfsx5qlKHbnd5PVrcpxvTn2d',
-    base: 'AOFDbSmwma9XrNsLa8KcQgt9ngc',
-    sourceType: 'drive',
-    version: 'v3.0.x',
-    displayedSidebar: 'javaSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v3.0.x/v2',
-    fallbackSourceDir: './packages/docs-tooling/src/lark/meta/sources/java/v2.6.x/v2',
-    sidebarPath: `generated/${site}/sidebars/java.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/java.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/java/java/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
 export default {
     guides,
     python,
     pymilvus25,
     pymilvus26,
     pymilvus30,
-    javaV2,
-    javaV225,
-    javaV226,
-    javaV230,
 }
