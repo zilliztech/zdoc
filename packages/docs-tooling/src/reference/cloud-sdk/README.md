@@ -97,9 +97,9 @@ gates), with the pinned SDK source as the capability truth.
 
 | plane | clients (hub pages) | unique HTTP ops |
 | --- | --- | --- |
-| Global control | 16 root clients (acl … volumes) | 143 |
+| Global control | 16 root clients (acl … storage_integrations) | 143 |
 | Region control | 4 root clients (environments / notebooks / observability / pipelines) | 107 |
-| Data | 5 root clients (milvus + 10 nested sub-clients, models + 3, ray, spark + jobs, volumes) | 28 via `_call`; the `milvus_rest` sub-clients dispatch through an operation-spec table, so their methods carry no `http` triple and anchor by name at the fragment level (known boundary, design/15 §4) |
+| Data | 5 root clients (milvus + 10 nested sub-clients, models + 3, ray, spark + jobs, **volumes**) | 28 via `_call`; the `milvus_rest` sub-clients dispatch through an operation-spec table, so their methods carry no `http` triple and anchor by name at the fragment level (known boundary, design/15 §4) |
 
 The 12-04 probe recorded Global 141 / Region 73 ops at 0.1.0; the 0.1.2 face
 measured above differs in both directions, which is why **the page set is
@@ -142,9 +142,11 @@ publish, so the release→commit mapping is exact):
   operations with no REST counterpart (the whole Region face) record `null`
   and are fine. REST growth does not create SDK obligations.
 - Summaries are seeded from the first docstring line (falling back to the
-  method name), titles from the mount, and `order` is numbered by skeleton
-  position (the refresh appends a new page after the last surviving one, in
-  bootstrap order); the landing body is curated in the generator.
+  method name), titles from the mount leaf or the method name, and `order` is
+  numbered plane by plane and client by client — a client's hub followed by
+  its method pages in alphabetical order (the refresh appends a new page
+  after the last surviving one); the landing body is curated in the
+  generator.
 
 Bootstrap (re-running overwrites curated titles, orders, summaries and
 per-parameter descriptions; the refresh lane mirrors the narrative layer back

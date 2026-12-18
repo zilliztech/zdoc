@@ -167,7 +167,11 @@ function nextSkeleton() {
         required: false,
         plumbing: false,
     })
-    requireMethod(acl, 'list_acl_groups').docstring = 'List SCIM groups (reworded upstream).'
+    const groupsMethod = requireMethod(acl, 'list_acl_groups')
+    groupsMethod.docstring = 'List SCIM groups (reworded upstream).'
+    // The scenario also drops one curated parameter, so the refresh's
+    // orphaned-description ledger has a real case.
+    groupsMethod.params = groupsMethod.params.filter(param => param.name !== 'group_name')
     const models = requireService(next, 'models')
     next.services.splice(next.services.findIndex(service => service.mount === 'models.credentials'), 1)
     models.nested = models.nested.filter(mount => mount !== 'models.credentials')
@@ -213,6 +217,11 @@ function setupFixture() {
     const groupsPath = path.join(metaDir, 'services', 'acl', 'list_acl_groups.json')
     const groups = readJson(groupsPath)
     groups.summary = 'CURATED list_acl_groups summary.'
+    // Curated per-parameter descriptions: one on a parameter that survives
+    // the next release, one on a parameter the scenario removes (the orphan
+    // ledger case).
+    groups.params.find(param => param.name === 'page_size').description = 'CURATED page_size description.'
+    groups.params.find(param => param.name === 'group_name').description = 'CURATED group_name description.'
     fs.writeFileSync(groupsPath, `${JSON.stringify(groups, null, 2)}\n`)
 
     const checkoutRoots = []
@@ -307,8 +316,10 @@ test('runRefresh: dry run reports refresh-available with the semantic diff and t
             {
                 added: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
                 removed: serviceOf(COMMITTED_SKELETON, 'models.credentials').methods.map(method => `models.credentials#${method.name}`).sort(),
-                changed: [`acl#${serviceOf(fixture.next, 'acl').methods.at(-1).name}`],
-                docstringOnly: ['acl#list_acl_groups'],
+                // list_acl_groups moved mechanically too (the scenario drops
+                // one of its parameters), so it is `changed`, not docstring-only.
+                changed: [`acl#${serviceOf(fixture.next, 'acl').methods.at(-1).name}`, 'acl#list_acl_groups'],
+                docstringOnly: [],
                 docstringChanged: ['acl#list_acl_groups'],
             },
         )
@@ -378,6 +389,8 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         assert.equal(alertsOf(fixture.metaDir).title, alertsOf(COMMITTED_META).title)
         const aclGroups = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_acl_groups.json'))
         assert.equal(aclGroups.summary, 'CURATED list_acl_groups summary.')
+        assert.equal(aclGroups.params.find(param => param.name === 'page_size').description, 'CURATED page_size description.', 'the curated per-parameter description survives')
+        assert.equal(aclGroups.params.some(param => param.name === 'group_name'), false, 'the removed parameter is gone')
         const added = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_widget_links.json'))
         assert.equal(added.summary, 'List widget links.')
         assert.equal(added.http.path, '/v2/widget-links')
@@ -431,6 +444,7 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
             seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
             // The gate count covers the staged fragments (hubs and method
             // pages); the landing is mirrored but not part of the count.
+            orphanedParamDescriptions: ['acl#list_acl_groups.group_name'],
             gate: {include: NEXT_PAGES - 1, none: 0},
             // The reviewed summaries stay over the reworded docstrings — the
             // models hub kept its committed summary, the reworded
@@ -463,6 +477,8 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         assert.match(markdown, /- preserved summaries whose upstream docstring changed .*: 1 page\(s\), 1 method\(s\)/)
         assert.match(markdown, /  - pages: `models`/)
         assert.match(markdown, /  - methods: `acl#list_acl_groups`/)
+        assert.match(markdown, /curated parameter descriptions whose parameter the release removed.*: 1/)
+        assert.match(markdown, /  - descriptions: `acl#list_acl_groups\.group_name`/)
         assert.match(markdown, /### Review checklist/)
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})

@@ -215,21 +215,21 @@ function renderPagination(method, locale) {
   return `**${labels.pagination}:** ${parts.join(', ')}`
 }
 
-// The iter variant rides on its method's own page, so there is no cross-page
-// anchor to link to any more — the pairing is stated as prose.
-function renderIterLine(method, locale) {
+// The iter variant has its own method page (it is a skeleton method), so the
+// pairing line links to that sibling page — both live in the client's
+// directory, so the source-relative target is the bare file name.
+function renderIterLine(page, locale) {
   const labels = SECTION_LABELS[locale]
-  if (!method.iterVariant) return null
-  return `**${labels.iteration}:** \`${method.iterVariant}(...)\` walks every page of this operation.`
+  if (!page.iterVariant) return null
+  return `**${labels.iteration}:** \`${page.iterVariant}(...)\` walks every page of this operation — see [\`${page.iterVariant}()\`](./${page.iterVariant}.md).`
 }
 
 function renderMethodPage(page, locale, translations) {
   const labels = SECTION_LABELS[locale]
   const parts = []
-  const summary = mdxSafeText(methodSummary(page, locale, translations))
-  parts.push(summary)
-  // The docstring body after the first line is upstream prose (mechanical,
-  // parity-checked); single-line docstrings render no extra paragraphs.
+  // The summary is the template's intro paragraph; the docstring body after
+  // the first line is additional upstream prose (mechanical, parity-checked);
+  // single-line docstrings render no extra paragraphs.
   if (page.docstring) parts.push(mdxSafeText(page.docstring))
   parts.push(sectionHeading(2, labels.requestSyntax, 'request-syntax'))
   parts.push(['```python', renderSignature(page), '```'].join('\n'))
@@ -250,24 +250,37 @@ function renderMethodPage(page, locale, translations) {
 }
 
 // Client hub page, the pymilvus class-page analog: the fully qualified class
-// fence, the client facts, and a link list of this client's methods and
-// sub-client hubs.
+// fence, the client facts, and link indexes of this client's methods and
+// sub-client hubs. Links are source-relative `.md` targets — the docs
+// resolver rewrites only `.md` links, and with `trailingSlash: false` a bare
+// `./<name>` from a hub permalink would land on a nonexistent route.
 function renderHubBody(page, pages, locale) {
   const labels = SECTION_LABELS[locale]
   const parts = []
-  parts.push([sectionHeading(2, labels.client, 'client'), ['```python', `${page.module}.${page.clientClass}`, '```'].join('\n'), ['- Client: \`${page.clientClass}\` — \`client.${page.mount}\`', `- ${labels.planeLabels[page.plane] ?? page.plane}`].join('\n')].join('\n\n'))
+  const clientLines = [
+    `- ${labels.client}: \`${page.clientClass}\` — \`client.${page.mount}\``,
+    `- ${labels.planeLabels[page.plane] ?? page.plane}`,
+  ]
+  parts.push([sectionHeading(2, labels.client, 'client'), ['```python', `${page.module}.${page.clientClass}`, '```'].join('\n'), clientLines.join('\n')].join('\n\n'))
+  const clientPath = mountPath(page.mount)
+  // Source-relative targets: the hub file sits at services/<clientPath>.md, so
+  // its directory is services/<dirname>; a child hub file or a method file is
+  // addressed relative to that directory.
+  const hubDir = clientPath.includes('/') ? clientPath.slice(0, clientPath.lastIndexOf('/')) : ''
+  const relativeToHub = targetPath => (hubDir && targetPath.startsWith(`${hubDir}/`) ? targetPath.slice(hubDir.length + 1) : targetPath)
   const childHubs = pages
     .filter(candidate => candidate.kind === 'service' && candidate.mount.startsWith(`${page.mount}.`))
     .sort((left, right) => left.order - right.order)
   const methodPages = pages
     .filter(candidate => candidate.kind === 'method' && candidate.mount === page.mount)
     .sort((left, right) => left.order - right.order)
-  const links = [
-    ...childHubs.map(child => `- [\`${child.title}\`](./${mountPath(child.mount).split('/').pop()})`),
-    ...methodPages.map(method => `- [\`${method.name}()\`](./${method.name})`),
-  ]
-  if (links.length > 0) {
-    parts.push([sectionHeading(2, labels.methods, 'methods'), ...links].join('\n'))
+  if (methodPages.length > 0) {
+    const methodLinks = methodPages.map(method => `- [\`${method.name}()\`](./${relativeToHub(`${clientPath}/${method.name}`)}.md)`)
+    parts.push([sectionHeading(2, labels.methods, 'methods'), ...methodLinks].join('\n'))
+  }
+  if (childHubs.length > 0) {
+    const childLinks = childHubs.map(child => `- [\`${child.title}\`](./${relativeToHub(mountPath(child.mount))}.md)`)
+    parts.push([sectionHeading(2, labels.subClients, 'sub-clients'), ...childLinks].join('\n'))
   }
   return parts.join('\n\n')
 }
@@ -316,11 +329,6 @@ function renderPage(page, locale, translations, categories, pages) {
     nextChannel: resolveNextChannel(page),
     description: yamlString(frontMatterDescription(summary)),
     order: page.order,
-    // Landing and client hub pages render their H1 and summary from the
-    // template; method pages follow the pymilvus anatomy — the front-matter
-    // title is the page heading and the body starts with the intro prose the
-    // method page renderer emits.
-    bodyHeading: page.kind !== 'method',
     h1,
     summary,
     body,

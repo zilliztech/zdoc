@@ -236,8 +236,15 @@ function readNarrativeLayer(metaDir) {
     for (const relative of collectServiceFragments(servicesRoot)) {
         const page = JSON.parse(fs.readFileSync(path.join(servicesRoot, relative), 'utf8'))
         const narrative = {title: page.title, order: page.order, summary: page.summary, nextChannel: page.nextChannel}
-        if (page.kind === 'method') methodPages.set(`${page.mount}#${page.name}`, narrative)
-        else hubs.set(page.mount, narrative)
+        if (page.kind === 'method') {
+            // Curated per-parameter descriptions are part of the narrative
+            // layer: the bootstrap never seeds them, so a refresh must carry
+            // them over or a pin bump would wipe the reviewed prose.
+            narrative.paramDescriptions = Object.fromEntries(
+                page.params.filter(param => typeof param.description === 'string').map(param => [param.name, param.description]),
+            )
+            methodPages.set(`${page.mount}#${page.name}`, narrative)
+        } else hubs.set(page.mount, narrative)
     }
     return {
         landing: {title: landing.title, order: landing.order, summary: landing.summary, nextChannel: landing.nextChannel},
@@ -274,6 +281,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         preservedMethods: 0,
         seededPages: [],
         seededMethods: [],
+        orphanedParamDescriptions: [],
         gate: {include: 0, none: 0},
         preservedDocstringChanged: {pages: [], methods: []},
     }
@@ -320,6 +328,11 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         }
         page = setPageGate(page, before.nextChannel)
         if (page.kind === 'method') {
+            for (const [paramName, description] of Object.entries(before.paramDescriptions ?? {})) {
+                const param = page.params.find(candidate => candidate.name === paramName)
+                if (param) param.description = description
+                else narrative.orphanedParamDescriptions.push(`${page.mount}#${page.name}.${paramName}`)
+            }
             narrative.preservedMethods += 1
             mirroredOrders.set(`${page.mount}#${page.name}`, page.order)
         } else {
@@ -365,6 +378,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     writeJsonAtomic(inventoryPath, inventory)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
+    narrative.orphanedParamDescriptions.sort()
     for (const list of Object.values(narrative.preservedDocstringChanged)) list.sort()
     return narrative
 }
@@ -436,7 +450,7 @@ function renderRefreshReportMarkdown(report) {
         list('anchors lost', anchors.lost)
     }
     if (report.narrative) {
-        const {preservedPages, preservedMethods, seededPages, seededMethods, gate, preservedDocstringChanged} = report.narrative
+        const {preservedPages, preservedMethods, seededPages, seededMethods, orphanedParamDescriptions = [], gate, preservedDocstringChanged} = report.narrative
         lines.push('')
         lines.push('### Narrative layer')
         lines.push('')
@@ -454,6 +468,10 @@ function renderRefreshReportMarkdown(report) {
         lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
         list('pages', preservedDocstringChanged.pages)
         list('methods', preservedDocstringChanged.methods)
+        if (orphanedParamDescriptions.length > 0) {
+            lines.push(`- curated parameter descriptions whose parameter the release removed (re-home or drop them): ${orphanedParamDescriptions.length}`)
+            list('descriptions', orphanedParamDescriptions)
+        }
     }
     if (report.parity) {
         lines.push('')

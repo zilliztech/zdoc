@@ -200,6 +200,20 @@ function loadPages(fragmentRoot = META_DIR) {
   }
   const landingPages = pages.filter(page => page.kind === 'landing')
   if (landingPages.length !== 1) fail('CLOUD_SDK_LANDING_FRAGMENT_COUNT', String(landingPages.length))
+  // Hub integrity: a method page without its client hub, or a nested hub
+  // without its parent, would generate a page the sidebar silently drops
+  // (parity catches it on master, but the refresh's generation smoke gate
+  // and the dev build never run parity) — fail closed here.
+  const hubMounts = new Set(pages.filter(page => page.kind === 'service').map(page => page.mount))
+  for (const page of pages) {
+    if (page.kind === 'method' && !hubMounts.has(page.mount)) {
+      fail('CLOUD_SDK_FRAGMENT_HUB_MISSING', `${pageIdentity(page)}: no hub fragment for ${page.mount}`)
+    }
+    if (page.kind === 'service' && page.mount.includes('.')) {
+      const parent = page.mount.split('.').slice(0, -1).join('.')
+      if (!hubMounts.has(parent)) fail('CLOUD_SDK_FRAGMENT_HUB_MISSING', `${page.mount}: no hub fragment for parent ${parent}`)
+    }
+  }
   pages.sort((left, right) => (left.kind === 'landing' ? 0 : 1) - (right.kind === 'landing' ? 0 : 1) || left.order - right.order)
   return {pages, byIdentity: identityPages}
 }

@@ -113,10 +113,12 @@ test('a drifted docstring body fails parity', () => {
 });
 
 test('a missing hub page fails coverage', () => {
+  // Removing a hub leaves its method pages orphaned: the loader's
+  // hub-integrity check fires before parity's coverage check.
   const root = copyMeta(target => {
     fs.rmSync(path.join(target, 'services/clusters.json'));
   });
-  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_COVERAGE: missing hub pages for \[clusters\]/);
+  assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_FRAGMENT_HUB_MISSING: clusters#.*: no hub fragment for clusters/);
 });
 
 test('a missing method page fails coverage', () => {
