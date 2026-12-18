@@ -1,0 +1,240 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const {execFileSync, spawnSync} = require('node:child_process')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const yaml = require('js-yaml')
+
+const {DEFAULT_LOCK, main, parseArgs} = require('./refresh')
+
+const WORKFLOW = path.join(__dirname, '..', '..', '.github', 'workflows', 'cloud-sdk-upstream-refresh.yml')
+const META = 'packages/docs-tooling/src/reference/cloud-sdk/meta'
+const PRIVATE_TOKEN_CHAIN = '${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}'
+
+test('the committed lock is the default target and the defaults match the lane toolchain', () => {
+    assert.equal(fs.existsSync(DEFAULT_LOCK), true)
+    assert.equal(DEFAULT_LOCK, path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cloud-sdk', 'meta', 'upstream', 'cloud-sdk-upstream-lock.json'))
+    const args = parseArgs([])
+    assert.deepEqual(args, {
+        lock: DEFAULT_LOCK,
+        meta: undefined,
+        skeleton: undefined,
+        'rest-meta': undefined,
+        out: null,
+        release: null,
+        'python-bin': 'python3',
+        'git-bin': 'git',
+        'token-env': 'CLOUD_SDK_UPSTREAM_GITHUB_TOKEN',
+        apply: false,
+        help: false,
+    })
+    assert.equal(parseArgs(['--apply']).apply, true, 'the lane is read-only unless --apply is passed')
+    assert.throws(() => parseArgs(['--release']), /missing value for --release/)
+    assert.throws(() => parseArgs(['--force']), /unknown argument: --force/)
+})
+
+test('parseArgs accepts the refresh workflow invocation', () => {
+    const args = parseArgs(['--apply', '--out', 'tmp/cloud-sdk-upstream-refresh', '--release', '0.1.3'])
+    assert.equal(args.apply, true)
+    assert.equal(args.out, 'tmp/cloud-sdk-upstream-refresh')
+    assert.equal(args.release, '0.1.3')
+})
+
+test('--help prints the usage and exits 0', async () => {
+    const original = process.stdout.write.bind(process.stdout)
+    let printed = ''
+    process.stdout.write = chunk => {
+        printed += chunk
+        return true
+    }
+    try {
+        assert.equal(await main(['--help']), 0)
+    } finally {
+        process.stdout.write = original
+    }
+    assert.match(printed, /^Usage: refresh\.js \[--release X\.Y\.Z\] \[--apply\]/)
+})
+
+test('a lock that cannot be read is a resolution failure, not a refresh', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-refresh-cli-'))
+    try {
+        await assert.rejects(
+            () => main(['--lock', path.join(dir, 'missing-lock.json'), '--out', path.join(dir, 'out')]),
+            /CLOUD_SDK_UPSTREAM_LOCK_INVALID/,
+        )
+        assert.equal(fs.existsSync(path.join(dir, 'out')), false, 'no plan is written for a lock that never loaded')
+    } finally {
+        fs.rmSync(dir, {recursive: true, force: true})
+    }
+})
+
+// Lane-local workflow wiring beyond the shared lane contract (the contract
+// asserts the gate/refresh job shape, the dispatch inputs reaching `run:`
+// only through env, and the bot delivery that never reads the PAT).
+test('the refresh workflow keeps the lane-specific wiring the shared contract does not cover', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+    const steps = workflow.jobs.refresh.steps
+    const byName = name => steps.find(step => step.name === name)
+
+    // The resolve step rides the same private-token fallback chain as the
+    // watchdog's scan and verify steps, with the built-in token as the public
+    // fallback, and runs the CLI exactly as the README documents it.
+    const resolve = byName('Resolve and apply the pin bump')
+    assert.equal(resolve.env.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN, PRIVATE_TOKEN_CHAIN)
+    assert.equal(resolve.env.GITHUB_TOKEN, '${{ github.token }}')
+    assert.equal(resolve.env.RELEASE_INPUT, '${{ inputs.release }}')
+    assert.doesNotMatch(resolve.run, /\$\{\{/, 'no GitHub expression is substituted inside the script')
+    assert.match(resolve.run, /node scripts\/cloud-sdk-upstream\/refresh\.js --apply --out tmp\/cloud-sdk-upstream-refresh/)
+    assert.match(resolve.run, /args\+=\(--release "\$RELEASE_INPUT"\)/)
+    // "changed" is the working-tree status of the whole meta tree (a new page
+    // lands as an untracked file), so a current pin skips everything below.
+    assert.match(resolve.run, /git status --porcelain -- "\$meta"/)
+    const onlyWhenChanged = "${{ steps.refresh.outputs.changed == 'true' }}"
+    for (const name of [
+        'Run the cloud-sdk upstream suite',
+        'Run the cloud-sdk publication contract',
+        'Stage the pin bump and check whitespace',
+        'Commit the pin bump',
+        'Open the refresh pull request',
+    ]) {
+        assert.equal(byName(name).if, onlyWhenChanged, `${name} runs only for a changed tree`)
+    }
+    assert.equal(byName('Upload refresh evidence').if, "${{ always() && hashFiles('tmp/cloud-sdk-upstream-refresh/**') != '' }}")
+
+    // The gate job only lists pull requests, so it holds read permissions
+    // only, and nothing in the refresh job ever reads the dispatch PAT. The
+    // single-flight check validates the source with a whole-string `case`
+    // glob (not `grep -E`, which matches per line and would let a multi-line
+    // value slip a forged line past).
+    assert.deepEqual(workflow.jobs.gate.permissions, {contents: 'read', 'pull-requests': 'read'})
+    const gateRun = workflow.jobs.gate.steps.find(step => step.name === 'Gate the single-flight refresh').run
+    assert.match(gateRun, /case "\$SOURCE" in/)
+    assert.match(gateRun, /\*\[!A-Za-z0-9\._-\]\*/)
+    assert.doesNotMatch(gateRun, /grep -Eq .*SOURCE/)
+    assert.doesNotMatch(JSON.stringify(workflow.jobs.refresh), /REST_UPSTREAM_REFRESH_PAT/)
+})
+
+// A page large enough for git to pair a renamed copy as a rename (R) instead
+// of a delete plus an add.
+function servicePage(mount, summary = `Service ${mount}.`) {
+    const methods = Array.from({length: 40}, (_, index) => ({
+        name: `method_${index}`,
+        params: [{name: 'filter', type: 'str', default: null}],
+        http: {method: 'GET', path: `/v2/${mount}/${index}`},
+    }))
+    return `${JSON.stringify({
+        schemaVersion: '1.0',
+        kind: 'service',
+        mount,
+        file: `${mount}.json`,
+        slug: mount,
+        summary,
+        sections: [{mount, methods}],
+    }, null, 2)}\n`
+}
+
+// Runs the workflow's staging step verbatim (`bash -e`, as Actions does)
+// inside a throwaway repository whose only history is a committed meta tree.
+function runStagingStep(mutate, {gitignore = ''} = {}) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-refresh-staging-'))
+    try {
+        const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']})
+        git('init', '-q')
+        git('config', 'user.name', 'test')
+        git('config', 'user.email', 'test@example.com')
+        fs.mkdirSync(path.join(root, META, 'services'), {recursive: true})
+        fs.writeFileSync(path.join(root, META, 'services', 'old.json'), servicePage('old'))
+        fs.writeFileSync(path.join(root, META, 'landing.json'), '{}\n')
+        if (gitignore) fs.writeFileSync(path.join(root, '.gitignore'), `${gitignore}\n`)
+        git('add', '-A')
+        // -c commit.gpgsign=false: a developer machine with mandatory
+        // signing would otherwise fail every fixture commit (CI never sets
+        // commit.gpgsign).
+        git('-c', 'commit.gpgsign=false', 'commit', '-qm', 'base')
+        mutate(root)
+        const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+        const step = workflow.jobs.refresh.steps.find(candidate => candidate.name === 'Stage the pin bump and check whitespace')
+        assert.equal(typeof step?.run, 'string', 'the staging step exists')
+        const result = spawnSync('bash', ['-e', '-c', step.run], {cwd: root, encoding: 'utf8', env: {...process.env, META}})
+        // `git diff --check` reports whitespace errors on stdout.
+        return {status: result.status, stdout: result.stdout, stderr: result.stderr}
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+}
+
+test('the staging step accepts renamed, added, modified and deleted fragments', {skip: process.platform === 'win32'}, () => {
+    const service = name => path.join(META, 'services', name)
+    // A page renamed upstream is staged as one rename once both halves are
+    // in the index; the guard must not read that as an unstaged change.
+    const renamed = runStagingStep(root => {
+        fs.writeFileSync(path.join(root, service('renamed.json')), servicePage('renamed'))
+        fs.rmSync(path.join(root, service('old.json')))
+    })
+    assert.equal(renamed.status, 0, renamed.stderr)
+    const mixed = runStagingStep(root => {
+        fs.writeFileSync(path.join(root, service('added.json')), servicePage('added'))
+        fs.writeFileSync(path.join(root, service('old.json')), servicePage('old', 'Service old, reworded.'))
+        fs.writeFileSync(path.join(root, META, 'landing.json'), '{"title": "reworded"}\n')
+    })
+    assert.equal(mixed.status, 0, `${mixed.stdout}${mixed.stderr}`)
+})
+
+test('the staging step stops the commit on a whitespace error', {skip: process.platform === 'win32'}, () => {
+    // `git diff --check` exits 2 and reports on stdout; under `bash -e` that
+    // is the step's exit status, so nothing below it (commit, PR) runs.
+    const result = runStagingStep(root => fs.writeFileSync(path.join(root, META, 'landing.json'), '{}\n\n'))
+    assert.equal(result.status, 2)
+    assert.match(result.stdout, /landing\.json:2: new blank line at EOF/)
+})
+
+test('the staging step refuses a fragment the ignore rules kept out of the commit', {skip: process.platform === 'win32'}, () => {
+    // Parity ran against the working tree, so a page an ignore rule keeps
+    // out would be missing from the committed fragments while every other
+    // gate passed; a plain `git status` never lists ignored files.
+    const result = runStagingStep(
+        root => fs.writeFileSync(path.join(root, META, 'services', 'hidden.json'), servicePage('hidden')),
+        {gitignore: `${META}/services/hidden.json`},
+    )
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /are ignored and would be missing from the commit/)
+    assert.match(result.stderr, /hidden\.json/)
+})
+
+test('the gate step rejects a non-plain-id source before any GitHub call', {skip: process.platform === 'win32'}, () => {
+    // Behavioural pin for the whole-string `case` glob: `grep -Eq` matches
+    // per line, so a multi-line value could smuggle a forged workflow
+    // command past a text-only pin. The check runs before `gh`, so a
+    // throwaway directory is enough; `gh` would fail anyway and the test
+    // asserts nothing reached it (exit 1, empty stdout).
+    const runGate = (env = {}) => {
+        const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+        const step = workflow.jobs.gate.steps.find(candidate => candidate.name === 'Gate the single-flight refresh')
+        assert.equal(typeof step?.run, 'string', 'the gate step exists')
+        const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gate-'))
+        try {
+            return spawnSync('bash', ['-e', '-c', step.run], {cwd, encoding: 'utf8', env: {...process.env, ...env}})
+        } finally {
+            fs.rmSync(cwd, {recursive: true, force: true})
+        }
+    }
+    const forged = runGate({SOURCE: 'zilliz-sdk\n::warning::forged-by-input'})
+    assert.equal(forged.status, 1, `the multi-line source is refused (${forged.stderr.trim()})`)
+    assert.match(forged.stderr, /source must be a plain id/, 'the refusal is the validation itself, not a failing gh')
+    assert.equal(forged.stdout, '', 'nothing reaches stdout, so no forged workflow command can be parsed')
+    const junk = runGate({SOURCE: 'zilliz sdk'})
+    assert.equal(junk.status, 1, 'a value with a space is refused')
+})
+
+test('the staging step refuses any write outside the lane meta tree', {skip: process.platform === 'win32'}, () => {
+    const result = runStagingStep(root => {
+        fs.mkdirSync(path.join(root, 'content', 'en', 'reference', 'cloud-sdk'), {recursive: true})
+        fs.writeFileSync(path.join(root, 'content', 'en', 'reference', 'cloud-sdk', 'index.md'), '# leak\n')
+    })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /changed paths outside/)
+})

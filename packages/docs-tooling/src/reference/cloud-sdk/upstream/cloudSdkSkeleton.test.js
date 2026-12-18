@@ -13,6 +13,7 @@ const {
     basicAuthHeader,
     checkoutUrl,
     extractorEnv,
+    extractSourceSkeleton,
     firstDifference,
     gitEnv,
     materializeUpstreamSource,
@@ -154,6 +155,43 @@ test('runExtractor fails closed when the extractor writes nothing', () => {
         () => runExtractor({pythonBin, sdkRoot: root, source: SOURCE, outFile: path.join(root, 'missing.json')}),
         /CLOUD_SDK_UPSTREAM_EXTRACT_FAILED/,
     )
+})
+
+// The reproducibility gate (committed pin) and the refresh lane (target
+// release) share one extraction path: sparse checkout of whatever release and
+// commit `source` carries, extractor, parsed skeleton, checkout removed.
+test('extractSourceSkeleton is the shared extraction path and always removes the checkout', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-extract-shared-'))
+    const {script: gitBin, calls} = fakeGit(root)
+    const pythonBin = path.join(root, 'fake-python.sh')
+    fs.writeFileSync(pythonBin, `#!/bin/sh\nout=""\nwhile [ $# -gt 0 ]; do case "$1" in --out) shift; out="$1";; esac; shift; done\nprintf '{"source":{"commit":"${SOURCE.pin.commit}"},"services":[]}' > "$out"\n`)
+    fs.chmodSync(pythonBin, 0o755)
+    const checkoutRoot = path.join(root, 'checkout')
+    const seen = []
+    const result = extractSourceSkeleton({
+        source: SOURCE,
+        root: checkoutRoot,
+        outFile: path.join(root, 'out', 'extracted-skeleton.json'),
+        pythonBin,
+        gitBin,
+        token: 'tok',
+        onCheckout: commit => seen.push(commit),
+    })
+    assert.deepEqual(seen, [SOURCE.pin.commit], 'the checked-out commit is reported before the extraction runs')
+    assert.equal(result.commit, SOURCE.pin.commit)
+    assert.deepEqual(result.skeleton, {source: {commit: SOURCE.pin.commit}, services: []})
+    assert.equal(fs.existsSync(checkoutRoot), false, 'the checkout is removed on success')
+    assert.ok(calls().includes(`fetch --quiet --depth 1 origin ${SOURCE.pin.commit}`))
+
+    // A failing extraction still removes the checkout and surfaces the error.
+    // The fake git only knows how to create the one layout directory, so the
+    // second pass reuses the same checkout path (removed by the first pass).
+    fs.writeFileSync(pythonBin, '#!/bin/sh\nexit 3\n')
+    assert.throws(
+        () => extractSourceSkeleton({source: SOURCE, root: checkoutRoot, outFile: path.join(root, 'out2', 's.json'), pythonBin, gitBin}),
+        /CLOUD_SDK_UPSTREAM_EXTRACT_FAILED/,
+    )
+    assert.equal(fs.existsSync(checkoutRoot), false, 'the checkout is removed on failure')
 })
 
 test('verifySkeleton fails closed on a stale skeleton and writes evidence first', async () => {

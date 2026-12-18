@@ -7,6 +7,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [REST reference pipeline](runbook/rest-reference-pipeline.md) — editing fragments, upstream drift watchdog and refresh, availability operations
 - [CLI reference pipeline](runbook/cli-reference-pipeline.md) — zilliz-cli upstream loop: daily watchdog, auto-dispatched refresh, Draft PR, plan reasons, kill switches
 - [Terraform reference pipeline](runbook/terraform-reference-pipeline.md) — provider release watchdog, refresh PR absorption (UAT3 checklist, zh overlay), kill switches
+- [Cloud SDK reference pipeline](runbook/cloud-sdk-reference-pipeline.md) — zilliz-sdk release watchdog, refresh PR absorption (curated summaries, sidebar order, NEXT gate), kill switches
 - [web-content RESTful mirror](runbook/web-content-restful-mirror.md) — milvus.io RESTful reference sync channel: drift check, regeneration, sanity gates, PR conventions
 - [Replay harnesses](runbook/replay-harnesses.md) — long-form replay evidence modes
 - [Translation operations](runbook/translation-operations.md) — quality assets, the scheduled dispatcher, manifest migration, fast-path precheck, reconciliation card
@@ -212,6 +213,7 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 - Editing REST spec fragments, the REST upstream drift watchdog and refresh, and the REST upstream and availability operations cadence: [runbook/rest-reference-pipeline.md](runbook/rest-reference-pipeline.md).
 - Operating the zilliz-cli reference upstream loop (release watchdog, auto-dispatched refresh, Draft PR evidence, kill switches): [runbook/cli-reference-pipeline.md](runbook/cli-reference-pipeline.md).
 - Reviewing a Terraform provider refresh PR (skeleton diff, zh overlay absorption, the UAT3 validation checklist) or operating the loop: [runbook/terraform-reference-pipeline.md](runbook/terraform-reference-pipeline.md).
+- Reviewing a zilliz-sdk (Cloud SDK) refresh PR (skeleton diff, seeded summaries, sidebar order, the NEXT release gate) or operating the loop: [runbook/cloud-sdk-reference-pipeline.md](runbook/cloud-sdk-reference-pipeline.md).
 - Syncing the milvus.io RESTful reference mirror: [runbook/web-content-restful-mirror.md](runbook/web-content-restful-mirror.md).
 - Finding an SDK's Cloud-only surfaces and reviewing the generated `cloud-source.yaml` proposal: [runbook/shared-docs-cloud-discovery.md](runbook/shared-docs-cloud-discovery.md).
 - Capturing or refreshing docs screenshots and illustrations: [runbook/screenshot-spec.md](runbook/screenshot-spec.md).
