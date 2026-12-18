@@ -129,13 +129,27 @@ export const BatchRetiredPageSchema = z.strictObject({
   recordId: text.regex(/^[A-Za-z0-9_-]{1,64}$/).optional(),
 })
 export type BatchRetiredPage = z.infer<typeof BatchRetiredPageSchema>
+export const SkippedPublications = z.array(z.strictObject({
+  runId: BatchCountSchema.positive(), headSha: GitShaSchema, event: z.enum(['push', 'schedule']), actorId: BatchCountSchema.positive(),
+  artifact: z.strictObject({id: BatchCountSchema.positive(), name: text, bytes: BatchCountSchema.positive().max(1024 * 1024), sha256: DigestSchema}),
+})).min(1).max(20).refine(rows => new Set(rows.map(r => r.runId)).size === rows.length &&
+  new Set(rows.map(r => r.artifact.id)).size === rows.length &&
+  rows.every(r => r.artifact.name === 'guides-git-publication-' + r.runId + '-1'))
+export type SkippedPublication = z.infer<typeof SkippedPublications>[number]
+export const GitPublicationBindingSchema = z.strictObject({headSha: GitShaSchema, masterSha: GitShaSchema})
 export const BatchQualificationSchema = z.strictObject({kind: z.literal('guides-batch-qualification-v1'), base: BatchBaseSchema,
+  gitPublication: GitPublicationBindingSchema.optional(), skipped: SkippedPublications.optional(),
   run: BatchRunSchema, scopeDigest: DigestSchema, method: BatchMethodSchema, sourceArtifact: BatchArtifactSchema,
   publicationArtifact: BatchArtifactSchema.refine(a => a.bytes <= 1024 * 1024), selectionArtifact: BatchSelectionArtifactSchema.optional(), scanStartMs: BatchCountSchema,
   rows: z.array(BatchQualificationRowSchema).min(1)
     .refine(v => ordered(v, r => r.pageId))
     .refine(v => new Set(v.map(r => r.controlPlaneSource ?? 'feishu-snapshot')).size === 1 && new Set(v.map(r => r.controlPlaneSource)).size === 1),
   retiredPages: z.array(BatchRetiredPageSchema).refine(v => ordered(v, r => r.pageId)).optional()})
+  .refine(q => q.gitPublication ? q.run.head === q.gitPublication.masterSha && !q.selectionArtifact &&
+    q.sourceArtifact.id === q.publicationArtifact.id && q.sourceArtifact.bytes === q.publicationArtifact.bytes &&
+    q.sourceArtifact.sha256 === q.publicationArtifact.sha256 && q.rows.every(row => row.controlPlaneSource === 'git-toc' &&
+      row.resultSha === q.rows[0].resultSha && row.baseline === q.rows[0].baseline && row.sourceJobId === q.rows[0].sourceJobId)
+    : q.sourceArtifact.id !== q.publicationArtifact.id)
 export type BatchQualification = z.infer<typeof BatchQualificationSchema>
 export const BatchReceiptsRootSchema = z.strictObject({base: BatchBaseSchema, scopeDigest: DigestSchema, qualifierRawSha256: DigestSchema,
   controlPlaneSource: BatchControlPlaneSourceSchema.optional(),
@@ -173,14 +187,14 @@ export type BatchVerifyControl = z.infer<typeof BatchVerifyControlSchema>
 const stagedArchive = z.strictObject({id: BatchCountSchema.positive(), path: localPath})
 export const BatchQualifierRequestSchema = z.strictObject({kind: z.literal('guides-batch-qualify-v1'), scope: BatchScopeSchema,
   sourceRepository: localPath, devRepository: localPath, temporaryRoot: localPath,
-  archives: z.strictObject({source: stagedArchive, publication: stagedArchive, selection: stagedArchive.optional()})})
+  archives: z.strictObject({source: stagedArchive, publication: stagedArchive, skipped: z.array(stagedArchive).max(20).optional(), selection: stagedArchive.optional()})})
 export type BatchQualifierRequest = z.infer<typeof BatchQualifierRequestSchema>
 const replayBody = z.strictObject({path: text.min(1), bytes: BatchCountSchema.positive().max(16 * 1024 * 1024), sha256: DigestSchema, base64: text})
 const replayFile = z.strictObject({path: RepoPathSchema, bytes: BatchCountSchema.positive().max(256 * 1024 * 1024), sha256: DigestSchema})
 const replayArchive = replayFile.extend({id: BatchCountSchema.positive()})
 export const BatchReplayFixtureSchema = z.strictObject({kind: z.literal('guides-batch-replay-fixture-v1'), root: localPath,
   discovery: z.array(replayBody).max(63).optional(), finalPass: z.array(replayBody).max(63).optional(), acquisition: z.array(replayBody).max(63), qualification: z.array(replayBody).max(63), pins: z.array(replayBody).max(5),
-  archives: z.strictObject({source: replayArchive, publication: replayArchive, selection: replayArchive.optional()}),
+  archives: z.strictObject({source: replayArchive, publication: replayArchive, skipped: z.array(replayArchive).max(20).optional(), selection: replayArchive.optional()}),
   images: z.array(replayFile.extend({url: text.min(1)})).refine(v => ordered(v, i => i.url))})
 export type BatchReplayFixture = z.infer<typeof BatchReplayFixtureSchema>
 

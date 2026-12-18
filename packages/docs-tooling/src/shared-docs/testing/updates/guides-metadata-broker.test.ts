@@ -27,9 +27,11 @@ const source = {id: 1, name: 'guides-sources-en-123', size_in_bytes: 5, digest: 
   workflow_run: {id: run.id, repository_id: run.repository.id, head_repository_id: run.repository.id, head_sha: run.head_sha, head_branch: 'master'}}
 const paths = [repository, repository + '/actions/runs/123', repository + '/actions/runs/123/attempts/2/jobs?per_page=100&page=1',
   repository + '/actions/runs/123/artifacts?per_page=100&page=1', ...['fetch-docs','fetch-guides-requested'].map(workflow =>
-    repository + '/actions/workflows/' + workflow + '.yml/runs?created=%3E%3D2026-07-23&per_page=100&page=1'), repository + '/branches/dev']
+    repository + '/actions/workflows/' + workflow + '.yml/runs?created=%3E%3D2026-07-23&per_page=100&page=1'),
+  repository + '/actions/workflows/sync-master-tooling-to-dev.yml/runs?created=%3E%3D2026-08-27&per_page=100&page=1', repository + '/branches/dev']
+const devIndex = paths.indexOf(repository + '/branches/dev')
 const responses = [{id: 660446555}, run, {total_count:1, jobs:[job]}, {total_count:1, artifacts:[source]},
-  {total_count:1, workflow_runs:[run]}, {total_count:0, workflow_runs:[]}, {commit:{sha:'a'.repeat(40)}}]
+  {total_count:1, workflow_runs:[run]}, {total_count:0, workflow_runs:[]}, {total_count:0, workflow_runs:[]}, {commit:{sha:'a'.repeat(40)}}]
 const calls: string[] = []
 let status: number
 let stall: (() => void) | undefined
@@ -92,7 +94,7 @@ async function collect(selectedPaths: string[]) {
 
 it('serves each expected live GET on a private pipe and samples the changed dev tip on the next launch', async () => {
   for (const sha of ['a','b']) {
-    responses[6] = {commit:{sha: sha.repeat(40)}}
+    responses[devIndex] = {commit:{sha: sha.repeat(40)}}
     const {result, failure} = await collect(paths)
     expect(failure).toBeUndefined()
     expect(result).toEqual({credential:null, values:responses})
@@ -105,8 +107,8 @@ it('serves the scoped dev compare endpoint when expectedDev differs from the liv
   const comparePath = `${repository}/compare/${expectedDev}...${movedDev}?per_page=100`
   const compareResponse = {status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
     base_commit: {sha: expectedDev}, merge_base_commit: {sha: expectedDev}, files: [{filename: 'content/zh-CN/guides/a.md'}]}
-  const savedDev = responses[6]
-  responses[6] = {name: 'dev', commit: {sha: movedDev}} as any
+  const savedDev = responses[devIndex]
+  responses[devIndex] = {name: 'dev', commit: {sha: movedDev}} as any
   paths.push(comparePath)
   responses.push(compareResponse as any)
   try {
@@ -120,7 +122,7 @@ it('serves the scoped dev compare endpoint when expectedDev differs from the liv
     expect(result).toEqual({credential: null, values: responses})
     expect(calls).toEqual(paths)
   } finally {
-    paths.pop(); responses.pop(); responses[6] = savedDev
+    paths.pop(); responses.pop(); responses[devIndex] = savedDev
   }
 })
 
@@ -140,6 +142,34 @@ it('replays exact raw bodies through the real worker FD4/5 reader and rejects ma
     const out = new PassThrough(); out.resume()
     await expect(serveReplayGuidesMetadata(Readable.from(frames), out, run.id, manifest, AbortSignal.timeout(5000))).rejects.toThrow()
   }
+})
+
+it('requires protected master before replaying a Git publisher history and reading dev', async () => {
+  const sync = {...run, run_attempt: 1, workflow_id: 325883305, path: '.github/workflows/sync-master-tooling-to-dev.yml',
+    event: 'push', head_repository: run.repository, actor: {id: 7}, triggering_actor: {id: 7}}
+  const syncJob = {...job, run_attempt: 1, name: 'Merge exact master tooling into dev through a validated PR',
+    steps: ['Validate and publish Git Guides', 'Retain Git Guides publication evidence'].map(name => ({
+      name, conclusion: 'success', started_at: started, completed_at: started,
+    }))}
+  const artifact = {...source, name: 'guides-git-publication-123-1', created_at: started}
+  const syncPaths = [paths[0], paths[1], paths[2].replace('attempts/2', 'attempts/1'), paths[3],
+    repository + '/branches/master', ...paths.slice(4)]
+  const frames = syncPaths.map((path, i) => Buffer.concat([Buffer.from([i + 1]), createHash('sha256').update(path).digest()]))
+  const replay = (protectedBranch: boolean) => {
+    const bodies = [run.repository, sync, {total_count: 1, jobs: [syncJob]}, {total_count: 1, artifacts: [artifact]},
+      {name: 'master', protected: protectedBranch}, {total_count: 0, workflow_runs: []}, {total_count: 0, workflow_runs: []},
+      {total_count: 1, workflow_runs: [sync]}, {name: 'dev', commit: {sha: 'a'.repeat(40)}}]
+    const rows = syncPaths.map((path, i) => {
+      const raw = Buffer.from(JSON.stringify(bodies[i]))
+      return {path, bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex'), base64: raw.toString('base64')}
+    })
+    const out = new PassThrough(); out.resume()
+    return serveReplayGuidesMetadata(Readable.from(frames), out, sync.id, rows, AbortSignal.timeout(5000))
+  }
+  await expect(replay(true)).resolves.toBeUndefined()
+  // Untrusted master must stop the broker before the remaining history and dev reads.
+  await expect(replay(false)).rejects.toThrow('BATCH_REPLAY_METADATA_INVALID')
+  expect(calls).toEqual([])
 })
 
 it('keeps B1 and compiler modules out of the real coordinator through an entire metadata observation', async () => {

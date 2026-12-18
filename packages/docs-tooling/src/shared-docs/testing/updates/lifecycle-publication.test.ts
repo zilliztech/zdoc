@@ -48,7 +48,7 @@ it('authenticates exact manual Fetch selection and publication for all Guides pa
   const {acquireLifecycleStage, producerReasons} = await import('../../adapters/updates/lifecycle')
   const {retainedMetadata} = await import('../../adapters/updates/github')
   const metadata = new Map(f.fixture.qualification.map(row => [row.path, JSON.parse(Buffer.from(row.base64, 'base64').toString())]))
-  const buffers = new Map(await Promise.all(Object.values(f.fixture.archives).map(async entry =>
+  const buffers = new Map(await Promise.all(Object.values(f.fixture.archives).flat().map(async entry =>
     [entry.id, await readFile(join(f.root, entry.path))] as const)))
   const api = {get: async (path: string) => structuredClone(metadata.get(path)),
     zip: async (id: number) => {const value = buffers.get(id); if (!value) throw Error('Unexpected archive'); return value}}
@@ -237,7 +237,7 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(results)})
   const api = {zip: async (id: number) => { expect(id).toBe(5); return archive }, get: async (path: string) => {
     metadataPaths.push(path)
     if (path.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: dev}}
-    if (path.includes('fetch-guides-requested.yml')) return {total_count: 0, workflow_runs: []}
+    if (path.includes('fetch-guides-requested.yml') || path.includes('sync-master-tooling-to-dev.yml')) return {total_count: 0, workflow_runs: []}
     if (path.includes('fetch-docs.yml')) return {total_count: 1, workflow_runs: [run]}
     throw new Error('Unexpected fixture read')
   }}
@@ -250,7 +250,12 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(results)})
   for (let i = 0; i < 3; i++) expect(await readReviewedObservation(api, facts,
     {devBaselineSha: baseline, files: [{path: bundlePath}]}, snapshot, root,
     {page, producerRepo: root, devRepo: root, dev}, common)).toMatchObject({recordId})
-  expect(metadataPaths).toHaveLength(3)
+  expect(metadataPaths).toEqual([
+    expect.stringContaining('/actions/workflows/fetch-docs.yml/runs?created='),
+    expect.stringContaining('/actions/workflows/fetch-guides-requested.yml/runs?created='),
+    expect.stringContaining('/actions/workflows/sync-master-tooling-to-dev.yml/runs?created='),
+    'repos/zilliztech/zdoc/branches/dev',
+  ])
   await expect(readReviewedObservation(api, {...facts}, {devBaselineSha: baseline, files: [{path: bundlePath}]}, snapshot,
     root, {page, producerRepo: root, devRepo: root, dev}, common)).rejects.toThrow('BATCH_COMMON_BINDING_INVALID')
   publication.size_in_bytes = 1024 * 1024 + 1
@@ -357,7 +362,7 @@ sys.stdout.buffer.write(b.getvalue())`], {input: JSON.stringify(value)})
   const api = {zip: async () => archive, get: async (path: string) => {
     if (path.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: tip}}
     if (path.includes('/compare/')) return devCompare
-    if (path.includes('fetch-guides-requested.yml')) return {total_count: 0, workflow_runs: []}
+    if (path.includes('fetch-guides-requested.yml') || path.includes('sync-master-tooling-to-dev.yml')) return {total_count: 0, workflow_runs: []}
     if (path.includes('fetch-docs.yml')) return {total_count: 1, workflow_runs: [latest]}
     throw new Error('Unexpected fixture read')
   }}

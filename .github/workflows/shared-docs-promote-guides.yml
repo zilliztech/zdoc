@@ -8,9 +8,12 @@ run-name: Shared Guides ${{ inputs.dry_run && 'preview' || 'promote' }} · ${{ i
 # - Strict privilege separation:
 #   1. prepare_promotion runs with contents: read only, validates inputs, runs
 #      shared-docs promote-guides preview + prepare against exact pinned baselines,
-#      and uploads the authenticated handoff artifact.
-#   2. open_promotion_pr runs only when dry_run is false and prepare_promotion
-#      produced a verified patch. It holds minimal contents: write and
+#      and uploads the handoff artifact for non-preview runs.
+#   2. authenticate_publication reads Actions and Git in a separate job.
+#      Rendering, Jenkins credentials and writer permissions stay isolated.
+#   3. open_promotion_pr runs only after both read-only jobs succeed, dry_run
+#      is false and prepare_promotion produced a verified patch.
+#      It holds minimal contents: write and
 #      pull-requests: write, authenticates the handoff artifact by ID and SHA-256
 #      digest, enforces single-PR handoff (pausing cleanly if an open promotion PR
 #      already exists), applies the verified patch in isolated scratch, and opens
@@ -58,6 +61,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      verification: ${{ steps.prepare.outputs.verification }}
       status: ${{ steps.prepare.outputs.status }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
@@ -189,10 +193,53 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  open_promotion_pr:
+  authenticate_publication:
     needs: [prepare_promotion]
     if: >-
+      needs.prepare_promotion.result == 'success' &&
+      (needs.prepare_promotion.outputs.status == 'preview-only' || needs.prepare_promotion.outputs.status == 'prepared') &&
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_id == '660446555' && github.repository == 'zilliztech/zdoc' &&
+      github.ref == 'refs/heads/master' && github.ref_protected && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      publication: ${{ steps.verify.outputs.publication }}
+    steps:
+      - name: Check out pinned master with dev history
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22.23.4'
+          package-manager-cache: false
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Authenticate the English publication against the UAT result
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROMOTION_VERIFICATION: ${{ needs.prepare_promotion.outputs.verification }}
+        run: node scripts/docs-workflow/shared-guides-promote/publication.mjs
+
+  open_promotion_pr:
+    needs: [prepare_promotion, authenticate_publication]
+    if: >-
       !cancelled() &&
+      needs.authenticate_publication.result == 'success' &&
       needs.prepare_promotion.result == 'success' &&
       needs.prepare_promotion.outputs.status == 'prepared' &&
       github.event_name == 'workflow_dispatch' &&
@@ -225,6 +272,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GUIDES_UAT_BOT_ID: ${{ vars.GUIDES_UAT_BOT_ID }}
           PROMOTION_SOURCE: ${{ inputs.jenkins_build && 'jenkins-direct' || inputs.uat_build && 'uat-evidence' || 'github-deployment' }}
+          PROMOTION_PUBLICATION: ${{ needs.authenticate_publication.outputs.publication }}
           HANDOFF_ARTIFACT_ID: ${{ needs.prepare_promotion.outputs.artifact_id }}
           HANDOFF_ARTIFACT_DIGEST: ${{ needs.prepare_promotion.outputs.artifact_digest }}
           HANDOFF_SHA256: ${{ needs.prepare_promotion.outputs.handoff_digest }}

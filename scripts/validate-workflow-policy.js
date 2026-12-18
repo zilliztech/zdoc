@@ -1600,24 +1600,41 @@ function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
       workflow.concurrency?.queue !== undefined) {
     fail('must serialize dispatches on shared-docs-promote-guides without acquiring the production queue')
   }
-  if (JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['prepare_promotion', 'open_promotion_pr'])) {
-    fail('must split into prepare_promotion (read-only) and open_promotion_pr (write-only)')
+  if (JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['prepare_promotion', 'authenticate_publication', 'open_promotion_pr'])) {
+    fail('must separate preparation, read-only publication authentication and the promotion writer')
   }
   const prepare = jobs.prepare_promotion || {}
+  const verification = jobs.authenticate_publication || {}
   const writer = jobs.open_promotion_pr || {}
-  const allSteps = [...(prepare.steps || []), ...(writer.steps || [])]
+  const allSteps = [...(prepare.steps || []), ...(verification.steps || []), ...(writer.steps || [])]
   if (JSON.stringify(prepare.permissions) !== JSON.stringify({contents: 'read'})) {
     fail('prepare_promotion must hold contents: read only')
   }
   if ((prepare.steps || []).some(step => step?.env?.GH_TOKEN || step?.env?.GITHUB_TOKEN)) {
     fail('prepare_promotion must not receive GitHub tokens')
   }
+  const verifyStep = (verification.steps || []).find(step => step.id === 'verify')
+  const verificationIf = String(verification.if || '')
+  if (JSON.stringify(verification.permissions) !== JSON.stringify({actions: 'read', contents: 'read'}) ||
+      JSON.stringify(verification.needs) !== JSON.stringify(['prepare_promotion']) ||
+      !verificationIf.includes("needs.prepare_promotion.outputs.status == 'preview-only' || needs.prepare_promotion.outputs.status == 'prepared'") ||
+      prepare.outputs?.verification !== '${{ steps.prepare.outputs.verification }}' ||
+      verification.outputs?.publication !== '${{ steps.verify.outputs.publication }}' ||
+      verification['continue-on-error'] || verification.env || verification.secrets ||
+      (verification.steps || []).some(step => step !== verifyStep && step.env) ||
+      verifyStep?.run !== 'node scripts/docs-workflow/shared-guides-promote/publication.mjs' ||
+      verifyStep.if || verifyStep['continue-on-error'] ||
+      verifyStep.env?.GH_TOKEN !== '${{ github.token }}' ||
+      verifyStep.env.PROMOTION_VERIFICATION !== '${{ needs.prepare_promotion.outputs.verification }}' ||
+      Object.keys(verifyStep.env).length !== 2) {
+    fail('must authenticate the English publication for preview and prepare in a separate read-only job')
+  }
   if (JSON.stringify(writer.permissions) !== JSON.stringify({actions: 'read', contents: 'write', 'pull-requests': 'write'})) {
     fail('open_promotion_pr must hold minimal actions: read, contents: write, and pull-requests: write')
   }
   const prepareIf = String(prepare.if || '')
   const writerIf = String(writer.if || '')
-  for (const [label, expr] of [['prepare_promotion', prepareIf], ['open_promotion_pr', writerIf]]) {
+  for (const [label, expr] of [['prepare_promotion', prepareIf], ['authenticate_publication', verificationIf], ['open_promotion_pr', writerIf]]) {
     if (!expr.includes("github.event_name == 'workflow_dispatch'") ||
         !expr.includes("github.repository_id == '660446555'") ||
         !expr.includes("github.ref == 'refs/heads/master'") ||
@@ -1630,8 +1647,9 @@ function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
       !writerIf.includes('!inputs.dry_run')) {
     fail('open_promotion_pr must run only when dry_run is false and prepare_promotion succeeded with status prepared')
   }
-  if (JSON.stringify(writer.needs) !== JSON.stringify(['prepare_promotion'])) {
-    fail('open_promotion_pr must depend on prepare_promotion')
+  if (JSON.stringify(writer.needs) !== JSON.stringify(['prepare_promotion', 'authenticate_publication']) ||
+      !writerIf.includes("needs.authenticate_publication.result == 'success'")) {
+    fail('open_promotion_pr must depend on preparation and successful publication authentication')
   }
   if (allSteps.some(step => /\$\{\{/.test(step?.run || ''))) {
     fail('must pass GitHub expressions through step env rather than inline run interpolation')
@@ -1654,6 +1672,7 @@ function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
   }
   if (openPrStep?.run?.trim() !== 'node scripts/docs-workflow/shared-guides-promote/open-pr.mjs' ||
       openPrStep?.env?.GH_TOKEN !== '${{ github.token }}' ||
+      openPrStep?.env?.PROMOTION_PUBLICATION !== '${{ needs.authenticate_publication.outputs.publication }}' ||
       openPrStep?.env?.HANDOFF_ARTIFACT_ID !== '${{ needs.prepare_promotion.outputs.artifact_id }}' ||
       openPrStep?.env?.HANDOFF_ARTIFACT_DIGEST !== '${{ needs.prepare_promotion.outputs.artifact_digest }}' ||
       openPrStep?.env?.HANDOFF_SHA256 !== '${{ needs.prepare_promotion.outputs.handoff_digest }}') {

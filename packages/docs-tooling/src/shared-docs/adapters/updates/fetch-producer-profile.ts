@@ -67,6 +67,7 @@ export const parseFetchTree = (bytes: Uint8Array) => parseTree(bytes, true)
 export const parseFetchTreeV2 = (bytes: Uint8Array, check = () => {}) => parseTree(bytes, false, check)
 
 const GUIDES_FETCH_WORKFLOWS = new Set([
+  'sync-master-tooling-to-dev.yml',
   'fetch-docs.yml',
   '_fetch-guides-sources.yml',
   '_render-guides-table.yml',

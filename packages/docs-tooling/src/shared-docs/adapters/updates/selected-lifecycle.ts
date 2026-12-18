@@ -9,15 +9,18 @@ import { GitLinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
 import { isFetchProducerContext, isMeasuredBatchContext, isMeasuredPageGrant, type MeasuredBatchContext, type PageGrant, type FetchProducerContext, type ProducerAuthentication } from './trusted-fetch-producer'
 import { gitRead, sha } from './git'
-import { batchSelectionArtifact, exactlyOne, guidesScanWindow, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
+import { isGitRun, sameBatchFetchRun, selectBatchFetchRun, batchSelectionArtifact, exactlyOne, guidesScanWindow, isBatchFetchRun, latestGuidesRun, stepWindow, successfulJob } from './guides-run-metadata'
 export { latestGuidesRun } from './guides-run-metadata'
-import { boundArtifact, object, type ReadonlyGitHub, type retainedMetadata } from './github'
+import { boundArtifact, object, type ReadonlyGitHub, retainedMetadata } from './github'
 import { assertScopedForwardCompare, isBatchDevProtectedPath } from './batch-github'
 import { LifecycleHttpError } from './guides-lifecycle-transport'
 import { parseFetchSelectionZip, parseRemoteZip } from './remote-github'
 import { parseStrictJson } from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
 import { sharedReceiptPath, validateSharedReceipt, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
+import { englishHistory } from './git-skips'
+import { verifyGitPublication } from './git-publication'
+import { parseLock } from '../../core/lock'
 import { parseYaml } from '../../core/yaml'
 import { loadTocGuidesControlPlaneFromGit } from '../../../toc/adapters/control-plane'
 import type { TocGuidesControlPlaneView } from '../../../toc/core/control-plane'
@@ -25,6 +28,7 @@ import { tocBaseAppToken, tocRecordId } from '../toc-guides'
 
 const require = createRequire(import.meta.url)
 const { validatePublicationResults, validatePublicationSelection } = require('../../../../../../scripts/docs-workflow/publication-contracts.js')
+const {validateRegenerationEvidence} = require('../../../../../../scripts/docs-workflow/guides-shared-regeneration.js')
 const sharedBundle = require('../../../lark/sharedPageBundle.js')
 const { validatePublishedReceipt } = require('../../../lark/sharedPagePublication.js')
 const renderIdentity = require('../../../lark/sharedPageRenderIdentity.js')
@@ -661,4 +665,137 @@ export async function acquireReviewedCommon(api: ReadonlyGitHub, facts: Metadata
   const common = Object.freeze(selectionArtifact ? {selectionArtifact} : {}) as ReviewedCommon
   reviewedCommons.set(common, {api, facts, snapshot, dev, source: sourceFacts, publication: {...publication, result: immutable(structuredClone(publication.result)), publication: immutable(structuredClone(publication.publication))}})
   return common
+}
+
+// Promote has no B2 worker. Authenticate the retained Fetch pair and the
+// exact English unit before the caller compares its bytes with the UAT build.
+async function authenticateFetchPublication(api: ReadonlyGitHub, facts: Metadata, repo: string, dev: string): Promise<string> {
+  const {run, jobs, artifact} = facts
+  const source = successfulJob(jobs, 'produce_guides_sources / fetch', run)
+  const assemble = successfulJob(jobs, 'produce_guides / assemble', run)
+  if (!isBatchFetchRun(run) || !assemble || !guidesScanWindow(source) ||
+      !stepWindow(source, 'Generate selected shared Guides sources') ||
+      !during(artifact.created_at, stepWindow(source, 'Run actions/upload-artifact@v6')) ||
+      artifact.size_in_bytes > 256 * 1024 * 1024) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
+  const acquired = await acquirePublication(api, facts)
+  if ('reason' in acquired) throw Error(acquired.reason)
+  const {result, publishWindow} = acquired
+  const unit = exactlyOne(result.units, row => row.unitKey === 'source/guides-en')
+  if (result.runId !== run.id || result.runAttempt !== 1 || result.workflow !== 'fetch' ||
+      result.repository !== 'zilliztech/zdoc' || result.mode !== 'publish' || result.targetBranch !== 'dev' ||
+      result.overallStatus !== 'success' || !during(result.completedAt, publishWindow) ||
+      unit?.producerJobId !== assemble.id || unit?.status !== 'published' || !unit.commitShas.includes(unit.resultSha))
+    throw Error('GUIDES_PUBLICATION_UNPROVEN')
+  if (run.event === 'workflow_dispatch') await acquireManualSelection(api, facts, acquired, {devBaselineSha: result.initialTargetSha})
+  const bytes = await api.zip(artifact.id, artifact.size_in_bytes)
+  if (bytes.length !== artifact.size_in_bytes || artifact.digest !== 'sha256:' + sha256(bytes)) throw Error('SOURCE_ARCHIVE_BINDING_INVALID')
+  const reader = new GitLinkInputReader(repo)
+  if (!await reader.isAncestor(result.initialTargetSha, unit.resultSha) || !await reader.isAncestor(unit.resultSha, dev))
+    throw Error('PUBLICATION_ANCESTRY_UNPROVEN')
+  const commit = (await gitRead(repo, ['cat-file', 'commit', unit.resultSha])).split('\n')
+  if (!['docs(guides): publish fetched content', 'group: guides', 'stage: source', 'masterSha: ' + run.head_sha,
+    'devBaselineSha: ' + result.initialTargetSha, 'GITHUB_RUN_ID: ' + run.id].every(line => commit.includes(line)))
+    throw Error('PUBLICATION_COMMIT_MISMATCH')
+  return unit.resultSha
+}
+
+// The v1 ZIP points to committed publication authority. Validate the real
+// snapshot and receipt rather than synthesizing a Fetch job, bundle or scan.
+export async function acquireGitObservation(api: ReadonlyGitHub, facts: Metadata, devRepo: string, dev: string, bytes: Uint8Array) {
+  const verified = await verifyGitPublication(facts, bytes, devRepo, dev)
+  const {scan, doc, snapshot} = verified
+  const toc = await loadTocGuidesControlPlaneFromGit({site: 'en', masterRepository: devRepo, masterCommit: doc.master_sha,
+    devRepository: devRepo, devCommit: doc.dev_baseline_sha, checkOrphans: false})
+  if (toc.tocTreeSha256 !== snapshot.toc_tree_sha256) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
+  if (!await latestGuidesRun(api, facts.run, scan.start)) throw Error('LATEST_OBSERVATION_UNPROVEN')
+  if (!await verifyDevTipFresh(api, dev)) throw Error('DEV_TIP_CHANGED')
+  return {...verified, toc: toc.view, facts, dev}
+}
+
+export async function gitPageObservation(common: Awaited<ReturnType<typeof acquireGitObservation>>, page: string,
+  batch?: {context: MeasuredBatchContext; grant: PageGrant}) {
+  const {doc, facts, job, scan, reader, active, authority, snapshot, toc} = common
+  let method
+  if (batch) {
+    if (!isMeasuredBatchContext(batch.context) || !isMeasuredPageGrant(batch.grant, batch.context, page))
+      throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
+    method = await batch.grant.authenticate(page, {id: facts.run.id, attempt: 1, head: doc.master_sha})
+  }
+  const record = exactlyOne(snapshot.records, row => row.slug === page || row.shared_page?.page === page)
+  const owner = toc.pagesById.get(page)
+  if (!record || !owner || owner.hidden || owner.owner !== 'shared-docs' || owner.channel !== 'current' ||
+      record.release_channel !== owner.channel || record.table_id !== owner.tableId || record.slug !== page ||
+      (record.record_id !== owner.recordId && record.record_id !== tocRecordId('en', page)) ||
+      record.shared_page?.record !== sharedReceiptPath('guides', page) ||
+      !active.pages.some(entry => entry.page === page && entry.record === record.record_id) ||
+      !equal([...record.publish_targets].sort(), [...owner.publishTargets].map(t => t.toLowerCase()).sort()))
+    throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+  const receiptPath = record.shared_page.record
+  const raw = await reader.readBytes(doc.en_commit_sha, receiptPath)
+  const receipt = validatePublishedReceipt(parseStrictJson(raw), record, {snapshot})
+  const lock = parseLock(await reader.readFile(doc.master_sha, 'shared-docs/guides/pages/' + page + '/lock.yaml'))
+  if ('errors' in lock || receipt.channel !== null || receipt.inputs.milvus_docs.current !== lock.lock.current ||
+      receipt.inputs.milvus_docs.next !== lock.lock.next) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+  const reused = receipt.inputs.zdoc.commit !== doc.master_sha || receipt.inputs.dev.commit !== doc.dev_baseline_sha
+  if (receipt.inputs.tools.zdoc !== receipt.inputs.zdoc.commit ||
+      (reused && !equal(raw, await reader.readBytes(doc.dev_baseline_sha, receiptPath)))) throw Error('PUBLICATION_RECEIPT_IDENTITY_MISMATCH')
+  const outputs = []
+  for (const output of receipt.outputs) {
+    const bytes = Buffer.from(await reader.readBytes(doc.en_commit_sha, output.path))
+    if (reused && !bytes.equals(await reader.readBytes(doc.dev_baseline_sha, output.path))) throw Error('PUBLISHED_OUTPUT_MISMATCH')
+    outputs.push({...output, bytes})
+  }
+  validateRegenerationEvidence(authority.regeneration?.[record.record_id], receipt, outputs)
+  const archiveDigest = facts.artifact.digest.slice(7)
+  return {record, outcome: {status: reused ? 'reused' : 'success', outputs: receipt.outputs},
+    outputPaths: record.output_paths, recordId: record.record_id, observedAt: new Date(scan.start).toISOString(),
+    identity: {observedPage: page, observedRecordId: record.record_id, observedTableId: record.table_id, sourceJobId: job.id,
+      workflowHeadSha: doc.head_sha, masterSha: doc.master_sha, devSha: doc.dev_baseline_sha,
+      runId: facts.run.id, latestRunId: facts.run.id, attempt: 1, sampledDev: common.dev,
+      artifactId: facts.artifact.id, zipSha256: archiveDigest, publicationArtifactId: facts.artifact.id,
+      publicationZipSha256: archiveDigest, publicationResultSha: doc.en_commit_sha, publicationSnapshotSha256: common.snapshotDigest,
+      publicationReceiptSha256: sha256(raw), bundleSha256: common.digest, publishedOutputsSha256: sha256(JSON.stringify(receipt.outputs)),
+      ...(method && {producerAuthentication: method})}}
+}
+
+/** Read-only Promote boundary. The caller additionally authenticates each selected
+ * page against the deployment and the independently regenerated UAT views. */
+export async function authenticateGuidesPublication(api: ReadonlyGitHub, devRepo: string, devSha: string) {
+  const history = englishHistory(api, devRepo, devSha)
+  api = history.api
+  const selected = await selectBatchFetchRun(api, {skipGit: history.inspect})
+  const facts = await retainedMetadata(api, selected.id), {run} = facts
+  if (!sameBatchFetchRun(selected, run) || !Number.isSafeInteger(run.actor?.id) || run.actor.id <= 0 ||
+      run.actor.id !== run.triggering_actor?.id || run.actor.id !== selected.actor?.id ||
+      selected.triggering_actor?.id !== run.actor.id) throw Error('BATCH_RUN_BINDING_INVALID')
+  let start: number, enCommitSha: string, masterSha: string
+  const git = isGitRun(run)
+  if (git) {
+    const verified = await verifyGitPublication(facts, await api.zip(facts.artifact.id, 1024 * 1024), devRepo, devSha)
+    start = verified.scan.start
+    masterSha = verified.doc.master_sha
+    enCommitSha = verified.doc.en_commit_sha
+  } else {
+    const source = successfulJob(facts.jobs, 'produce_guides_sources / fetch', run)
+    const scan = guidesScanWindow(source)
+    if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
+    start = scan.start
+    masterSha = run.head_sha
+    enCommitSha = await authenticateFetchPublication(api, facts, devRepo, devSha)
+  }
+  const now = Date.now()
+  if (now - start > 36 * 3600_000 || start - now > 5 * 60_000 || !await latestGuidesRun(api, run, start))
+    throw Error('LATEST_OBSERVATION_UNPROVEN')
+  const dev = object(await api.get('repos/zilliztech/zdoc/branches/dev'))
+  if (dev.name !== 'dev' || dev.commit?.sha !== devSha) throw Error('DEV_TIP_CHANGED')
+  const archives = [facts.artifact]
+  if (!git) {
+    archives.push(boundArtifact(facts.artifacts, run, 'publication-results-fetch-' + run.id + '-1'))
+    const selection = batchSelectionArtifact(run, facts.jobs, facts.artifacts)
+    if (selection) archives.push(selection)
+  }
+  const artifacts = archives.map(a => ({id: a.id, name: a.name, sha256: a.digest.slice(7), bytes: a.size_in_bytes}))
+  const verified = await history.finish(enCommitSha)
+  return {...verified, artifacts, scanStartMs: start, actorId: run.actor.id, event: run.event, headSha: run.head_sha,
+    runId: run.id as number, kind: git ? 'git' as const : 'fetch' as const, masterSha, enCommitSha}
 }

@@ -449,6 +449,7 @@ it('resolves a page-only dispatch across both CLI processes and refuses a supers
   const prepared = run(false)
   expect(prepared.status, prepared.summaryMarkdown).toBe('prepared')
   expect(prepared.summaryMarkdown).toContain(f.release.finalDeployedDigest)
+  expect(prepared.verification.uat).toMatchObject({ record: f.release, github: { deploymentId: 10, statusId: 11, botId: 1234 } })
   expect(JSON.parse(readFileSync(join(prepared.handoffDir, 'promotion-handoff.json'), 'utf8'))).toMatchObject({
     source: 'github', observation: 'github-deployment', build: f.buildId, selectedPages: ['first'],
   })
@@ -468,6 +469,7 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
   expect(workflow.on.workflow_dispatch.inputs.dry_run.default).toBe(true)
   expect(workflow.permissions).toEqual({ contents: 'read' })
   expect(workflow.jobs.prepare_promotion.permissions).toEqual({ contents: 'read' })
+  expect(workflow.jobs.authenticate_publication.permissions).toEqual({ actions: 'read', contents: 'read' })
   expect(workflow.jobs.open_promotion_pr.permissions).toEqual({ actions: 'read', contents: 'write', 'pull-requests': 'write' })
 
   const f = await promotionFixture({ secondEligible: true, channelRules: true })
@@ -500,6 +502,42 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
     'promotion-result.json': readFileSync(join(prepared.handoffDir, 'promotion-result.json')),
     'promotion.patch': readFileSync(join(prepared.handoffDir, 'promotion.patch')),
   })
+  // These independent local fixture repositories stand in for the full
+  // history available to the isolated publication job.
+  git(f.dev, 'fetch', '--quiet', '--no-tags', f.master, 'HEAD')
+  const { verifyPromotionPublication } = await import(
+    pathToFileURL(join(toolingRoot, 'scripts/docs-workflow/shared-guides-promote/publication.mjs')).href,
+  )
+  const artifacts = ['guides-sources-en-601', 'publication-results-fetch-601-1'].map((name, index) => ({
+    id: 222 + index, name, bytes: 100, sha256: 'b'.repeat(64),
+  }))
+  const verify = (kind: 'git' | 'fetch', enCommitSha: string, request = prepared.verification) =>
+    verifyPromotionPublication(request, {
+      workspace: f.dev, masterSha: f.acceptedMaster,
+      authenticate: async () => ({
+        kind, enCommitSha, masterSha: f.acceptedMaster, runId: 601, headSha: f.acceptedMaster,
+        actorId: 123, event: 'schedule', scanStartMs: Date.now(), artifacts,
+      }),
+    })
+  const publication = await verify('fetch', f.deployed)
+  expect(publication.resultSha256).toBe(sha256(readFileSync(join(prepared.handoffDir, 'promotion-result.json'))))
+  expect(await verify('git', f.deployed)).toMatchObject({ kind: 'git', enCommitSha: f.deployed })
+  const uat = { record: f.release, github: { deploymentId: 10, statusId: 11, botId: 1234 } }
+  await expect(verifyPromotionPublication({ ...prepared.verification, uat }, {
+    workspace: f.dev, masterSha: f.acceptedMaster,
+    authenticate: async () => publication,
+    readUat: async () => ({ ...uat, github: { ...uat.github, statusId: 12 } }),
+  })).rejects.toThrow(/deployment changed/)
+  await expect(verify('git', f.deployed, { ...prepared.verification, pages: [{ page: 'first', receipt: '0'.repeat(64) }] }))
+    .rejects.toThrow(/published receipt differs/)
+  put(f.dev, 'unrelated.txt', 'Same pins, newer English publication')
+  const newer = commit(f.dev, 'New publication with unchanged pins')
+  await expect(verify('git', newer, { ...prepared.verification, dev: newer })).rejects.toThrow(/latest authenticated/)
+  put(f.dev, 'content/en/byoc/tutorials/first.mdx', 'Different bytes')
+  const mismatch = commit(f.dev, 'Wrong BYOC bytes')
+  await expect(verify('git', mismatch, { ...prepared.verification, deployed: mismatch, dev: mismatch }))
+    .rejects.toThrow(/guides-byoc publication differs/)
+
   const masterTreeSha = git(f.master, 'rev-parse', 'HEAD^{tree}').trim()
   const expectedBranch = buildPromotionBranchName(f.buildId, prepared.patchSha256)
   const ctx = validateWriterContext({
@@ -519,6 +557,7 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
     GITHUB_RUN_ATTEMPT: '1',
     GITHUB_ACTOR: 'release-eng',
     PROMOTION_SOURCE: 'uat-evidence',
+    PROMOTION_PUBLICATION: JSON.stringify(publication),
     HANDOFF_ARTIFACT_ID: '8001',
     HANDOFF_ARTIFACT_DIGEST: sha256(zipBytes),
     HANDOFF_SHA256: prepared.handoffSha256,
@@ -545,7 +584,9 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
         if (apiPath === '/actions/runs/7001/attempts/1/jobs?per_page=100') {
           return {
             status: 200,
-            data: { total_count: 1, jobs: [{ name: 'prepare_promotion', run_id: 7001, run_attempt: 1, head_sha: f.acceptedMaster, status: 'completed', conclusion: 'success' }] },
+            data: { total_count: 2, jobs: ['prepare_promotion', 'authenticate_publication'].map(name => ({
+              name, run_id: 7001, run_attempt: 1, head_sha: f.acceptedMaster, status: 'completed', conclusion: 'success',
+            })) },
           }
         }
         if (apiPath === '/actions/runs/7001/artifacts?per_page=100') {
@@ -562,6 +603,23 @@ it('[8-1] enforces write-permission gating, read/write privilege split, and sing
           }
         }
         if (apiPath === '/actions/artifacts/8001/zip') return { status: 200, data: zipBytes }
+        if (apiPath.startsWith('/actions/workflows/sync-master-tooling-to-dev.yml/')) return { data: { total_count: 0, workflow_runs: [] } }
+        if (apiPath.startsWith('/actions/workflows/fetch-docs.yml/')) return { data: { total_count: 1, workflow_runs: [{
+          id: 601, workflow_id: 83360731, run_attempt: 1, actor: { id: 123 }, triggering_actor: { id: 123 }, path: '.github/workflows/fetch-docs.yml', event: 'schedule',
+          head_sha: f.acceptedMaster, head_branch: 'master', repository: { id: 660446555 }, head_repository: { id: 660446555 },
+          updated_at: '2026-12-01T00:00:00Z', status: 'completed', conclusion: 'success',
+        }] } }
+        if (apiPath === '/actions/runs/601/artifacts?per_page=100&page=1') return { data: {
+          total_count: artifacts.length, artifacts: artifacts.map(item => ({
+            id: item.id, name: item.name, size_in_bytes: item.bytes, digest: 'sha256:' + item.sha256,
+            expired: false, expires_at: new Date(Date.now() + 86400_000).toISOString(),
+            workflow_run: { id: 601, head_sha: f.acceptedMaster, head_branch: 'master', repository_id: 660446555, head_repository_id: 660446555 },
+          })),
+        } }
+        if (apiPath === '/actions/runs/601/attempts/1/jobs?per_page=100&page=1') return { data: { total_count: 1, jobs: [{
+          id: 888, run_id: 601, run_attempt: 1, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success',
+        }] } }
+        if (apiPath === '/git/ref/heads/dev') return { status: 200, data: { object: { sha: f.deployed } } }
         if (apiPath === '/git/ref/heads/master') return { status: 200, data: { object: { sha: f.acceptedMaster } } }
         if (apiPath.startsWith('/pulls?state=open')) return { status: 200, data: options.openPulls ?? [] }
         if (apiPath === `/git/ref/heads/${expectedBranch}`) return { status: 404, data: null }

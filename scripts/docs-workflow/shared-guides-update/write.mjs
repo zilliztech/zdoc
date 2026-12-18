@@ -408,7 +408,7 @@ function impactSummary({report,reportArtifact,prep,seal}) {
     '| ' + [names[axis.axis],change(axis.sourceChanged),change(axis.outputChanged),axis.contentStatus].join(' | ') + ' |')
   const base = 'https://github.com/' + repo + '/actions/runs/'
   return ['| Comparison | Source | Rendered output | Content |','|---|---|---|---|',...rows,'',
-    'The [retained Fetch run](' + base + number(prep.fetchRun) + ') established that this page is eligible for an update. ' +
+    'The [' + (prep.workflowHeadSha ? 'Git Guides publication run' : 'retained Fetch run') + '](' + base + number(prep.fetchRun) + ') established that this page is eligible for an update. ' +
     '[Download the page impact and authority evidence](' + base + seal.runId + '/artifacts/' + number(reportArtifact) + ').'].join('\n')
 }
 
