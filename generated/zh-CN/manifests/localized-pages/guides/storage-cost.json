@@ -5,8 +5,8 @@
   "page": "storage-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/storage-cost/.baseline.json",
-        "sha256": "f6299377201eb7d53b40685a2480a240bb23e90a0a5bcab7c9f09d1118d0d244"
+        "sha256": "b53ff91080c726cfc0b3acb279a7e206711d048170262f2b15d0d2044157c713"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/storage-cost/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/storage-cost/source.md",
-        "sha256": "2d8324059480b2fe62e6ae02ae0b71aa63d07f330badccb312c23f80f083e130"
+        "sha256": "1f272314c89396ad4e9b53a15889eba919704e37c87b843890d5f9ee9800c603"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,16 +32,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-    "sha256": "d02d5dec5f761acaa48bdf1ef6220a1b32f1ccb7527690604ac491951ae501db"
+    "sha256": "579685e0615429fa7c30ed6264d36bf5e53d8c2fbdb16ddb0c551fe6bd836f25"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "sha256": "d02d5dec5f761acaa48bdf1ef6220a1b32f1ccb7527690604ac491951ae501db"
+      "sha256": "579685e0615429fa7c30ed6264d36bf5e53d8c2fbdb16ddb0c551fe6bd836f25"
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc11eeeb8ee9fd986f897d59de"
 }

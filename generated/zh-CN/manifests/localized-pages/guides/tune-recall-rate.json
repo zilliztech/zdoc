@@ -5,8 +5,8 @@
   "page": "tune-recall-rate",
   "page_url": "tutorials/development/search-and-query/tune-recall-rate",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-recall-rate/.baseline.json",
-        "sha256": "87c0593d9ea9fe71c9bd8a83357cbccb725f99bff9908da6f30a4485581e3ec9"
+        "sha256": "49f27647e1702fa9116473e446109176025cc2c76335115425cb42bc2eda907f"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-recall-rate/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "tocceac8cf669843ee4d4e26b44"
 }

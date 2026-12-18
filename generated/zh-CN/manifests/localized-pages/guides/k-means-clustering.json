@@ -5,8 +5,8 @@
   "page": "k-means-clustering",
   "page_url": "tutorials/development/batch-jobs/k-means-clustering",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/k-means-clustering/.baseline.json",
-        "sha256": "11a0caace42ab516b0697869007411223f0ccd58a28b189264f149f6a47b840e"
+        "sha256": "c0541382d10d667aa6c8e1683ae60a7b3b3addb2d0abce14f0ab6ea947080e2a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/k-means-clustering/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc5aa333898e4c7eb56e0a69f1"
 }

@@ -5,8 +5,8 @@
   "page": "register-with-zilliz-cloud",
   "page_url": "tutorials/get-started/register-with-zilliz-cloud",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/.baseline.json",
-        "sha256": "4d5d2082d59500d2b1fffa4a5d91f3e1ae299ce69cfa4049492ac22dd6366c7b"
+        "sha256": "8a860b4a33f523e906680e6dff26525e0c46cd73f955f27ddd2086af89f9774b"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/register-with-zilliz-cloud/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc3f47e219df4c99b0dce39c78"
 }

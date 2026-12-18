@@ -5,8 +5,8 @@
   "page": "organization-settings",
   "page_url": "tutorials/management/organizations/organization-settings",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/organization-settings/.baseline.json",
-        "sha256": "44242326e1f1b47311bf6dfcfcd13230213c077243e5b7ea37d83c02c8399160"
+        "sha256": "8cb66d1bccf49d53ca8c3b4da23f7c6ac9f8d156f23ad489b87a4598705bab74"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/organization-settings/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
-  "reference_record_id": "recvmSEOe6XUxP"
+  "fetch_run_id": "50238825196",
+  "reference_record_id": "toc3de95a3462891fc448dbcd62"
 }

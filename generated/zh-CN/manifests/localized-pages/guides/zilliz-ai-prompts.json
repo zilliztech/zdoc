@@ -5,8 +5,8 @@
   "page": "zilliz-ai-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-ai-prompts/.baseline.json",
-        "sha256": "0a101d763441697cb15f8a8254e94bfbd5eb53b18a5276fbaa15714759d9abf7"
+        "sha256": "57c7c9cb22c60710af1992104412e1bd91db8abdab36b1f98c3dbc7adf0f9c5e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-ai-prompts/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc2c460832b7daefd51f209d62"
 }

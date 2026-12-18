@@ -5,8 +5,8 @@
   "page": "tune-index-build-level",
   "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/.baseline.json",
-        "sha256": "90140d5281383f4ec680b27f17e7992111daa797c8e18458ac4c5b4399d07bc7"
+        "sha256": "e52354cd03e5ca53507a8f9a2fcbbc39cc912fd4880fe3d4c5f54cdae9d0455a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc773fbdb298ddc97f5a93d68d"
 }

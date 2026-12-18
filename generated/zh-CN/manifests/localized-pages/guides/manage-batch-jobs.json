@@ -5,8 +5,8 @@
   "page": "manage-batch-jobs",
   "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-batch-jobs/.baseline.json",
-        "sha256": "cab13b864de1aaf7db568ba8773f5c87b6ade90290d83f71935d0f57175b8ae5"
+        "sha256": "713fa553d23430365810e2bfc932e496c1176bdea1d4d85d8e5971d15e25575d"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-batch-jobs/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc5263f1cb570b06d71e7603f1"
 }

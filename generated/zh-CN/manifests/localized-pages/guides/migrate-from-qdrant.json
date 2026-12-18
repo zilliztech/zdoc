@@ -5,8 +5,8 @@
   "page": "migrate-from-qdrant",
   "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/migrate-from-qdrant/.baseline.json",
-        "sha256": "b0749d4cd9e3f13c3e3f2711b21d39885e4caa67881363595eb8c128ef6c3168"
+        "sha256": "d812999976af9a8772e7012027dda5e716c15f708501d0e9bcf24d6ba8271c73"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/migrate-from-qdrant/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc4b5aa751c9c276e2c0a3f6fb"
 }

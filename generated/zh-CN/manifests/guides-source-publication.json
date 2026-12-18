@@ -1798,7 +1798,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "76284049486b6eacf386a9969dd840f01723d0b3bbb891bfd362905d15737a31",
+      "sha256": "0cc89c0428f48a42eaa8c55d810f7ec8de1e278fd9aa191b37c3dd1c94c3694c",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
@@ -3292,7 +3292,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-      "sha256": "57a88152f8fa151bd6da6061b313291910c8ae843e84c62d36de0d9a6deb6a02",
+      "sha256": "42faa02a385aee839c03b80d15b899a9d8d491fc9c15d21c8bbc4f6223238ee9",
       "docToken": "zh-snapshots",
       "revisionId": null
     },
@@ -3766,7 +3766,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "d5cc3469536eb09f281d1275e78fdd6ce30719076d67ef921eaca3d9237f9000",
+      "sha256": "173b5d859f0924e540d27422b9e6b18a8952cc46605ecfda2555938654a4424b",
       "docToken": "zh-create-backup",
       "revisionId": null
     },
@@ -3784,13 +3784,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "9b67c343cb5c9a9ee92e5f00867c800b0b4507820cbd0b1be6cab368d80e6b7f",
+      "sha256": "86d7c1f4bf17c90a1025c18225042fe0fc8b7fc1eaed885fe292140bf87f9a8c",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "e150af0058ebf993a99f12b0d86f29e6c7f14574ce7883136cfe96f2bd7f5deb",
+      "sha256": "3b2ef648cb9921dd2fa7e444461cebf6907517856368a565ba0e0263f3a70dd0",
       "docToken": "zh-schedule-automatic-backups",
       "revisionId": null
     },
@@ -3868,7 +3868,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "1d862217a0b5e4956f45ec28fdaff69dc17db30bd787e7a24a17619963234c9a",
+      "sha256": "fff81ae949132685cbd35a5f544f465da8ae505342c43be126d209360591c8ef",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -3886,7 +3886,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "fa492f5b62790ac95c3a47fdd0253fe830623f0032dfffdb289ede753d323f8c",
+      "sha256": "83e6cf08195441f4945372a2dbc75d0844165efbd1fa351103360ddd5ee78059",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
@@ -3898,7 +3898,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "c51133c12e5857b74cd1608b89657ef232c46e54e2c2239fd4546869c2a82ca5",
+      "sha256": "42a1ba1beb0841ad925db7e0217e22b2e4685b8bdc50f9deb2f5fce977b5a4ac",
       "docToken": "zh-manage-cluster",
       "revisionId": null
     },
@@ -4024,7 +4024,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
-      "sha256": "2264697d71314fc25530042ec7bfdad06cd80ba0a0782393f9357c7feed70fb1",
+      "sha256": "ccdf67e8264ddebb2c61f2ae5018ecfb97f3e766db911c0bbe01393ed8a77ffb",
       "docToken": "zh-cost-optimization",
       "revisionId": null
     },
@@ -4060,7 +4060,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "sha256": "d02d5dec5f761acaa48bdf1ef6220a1b32f1ccb7527690604ac491951ae501db",
+      "sha256": "579685e0615429fa7c30ed6264d36bf5e53d8c2fbdb16ddb0c551fe6bd836f25",
       "docToken": "zh-storage-cost",
       "revisionId": null
     },

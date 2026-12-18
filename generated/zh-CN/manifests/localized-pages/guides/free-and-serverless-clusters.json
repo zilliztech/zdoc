@@ -5,8 +5,8 @@
   "page": "free-and-serverless-clusters",
   "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/.baseline.json",
-        "sha256": "dc585d33176912e39a59e318bc718b0e0763bd1a25e48d0f4c81756a265b2fd3"
+        "sha256": "b9ca60a9cf2c38360f68be37b6187855bf44844c963cfdd0ba3a1999a60f2f8d"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc3e047ca668cb8295165e87b0"
 }

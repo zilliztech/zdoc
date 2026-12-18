@@ -5,8 +5,8 @@
   "page": "primary-key-dedup",
   "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/primary-key-dedup/.baseline.json",
-        "sha256": "587436c007d84c0c1fc6910591dc10d3230dd12e50a973822da087876dba87d9"
+        "sha256": "8f586136c40cc91a661234502268605f452350b97e61733c66c6d81de32c0f1d"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/primary-key-dedup/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "tocd6c60ea53c7fffb2f6fb93ce"
 }

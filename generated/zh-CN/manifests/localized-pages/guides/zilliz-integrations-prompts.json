@@ -5,8 +5,8 @@
   "page": "zilliz-integrations-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-integrations-prompts/.baseline.json",
-        "sha256": "d04cdd817ea214ff64c1343032b73380a8e5afd3230c91687dfee4c56794501e"
+        "sha256": "958072040d763ef96b0c0649c4fb8a02efc2e33ddb25001270e52fdbfc7ca8e2"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-integrations-prompts/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc8408b1cb6a63b92ce227e87f"
 }

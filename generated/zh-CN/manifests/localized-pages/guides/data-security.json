@@ -5,8 +5,8 @@
   "page": "data-security",
   "page_url": "tutorials/product-architecture/data-security",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-security/.baseline.json",
-        "sha256": "ffb280691faf40d8e135848d36baa12481882add0446f3b8513a9ad209ad02d2"
+        "sha256": "43d51fe43196d931fc0b40d37931c073895af4e37c7dc51ea7a37a2365b65596"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-security/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc239c7946a0d37668c7a34d2a"
 }

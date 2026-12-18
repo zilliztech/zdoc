@@ -5,8 +5,8 @@
   "page": "create-backup",
   "page_url": "tutorials/management/backup-and-restore/create-backup",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-backup/.baseline.json",
-        "sha256": "93b23b21e16387c46f5a5a6b937dfc918a61b6702e04f5351f2ffa0e63d4eb55"
+        "sha256": "eb0eb38b76fa7a91cce7e2ad19992e54d1a4a45225deb7dc0aadc0b21423bd03"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-backup/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-backup/source.md",
-        "sha256": "d9443efe6b1517fd99f8598d0e7348d876af237f78b64cbc367a3e8efca8d209"
+        "sha256": "c73b8d7373b9dc5c0afca847990731328017605ae7fdf189751098f10e7335cc"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,13 +32,13 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-    "sha256": "d5cc3469536eb09f281d1275e78fdd6ce30719076d67ef921eaca3d9237f9000"
+    "sha256": "173b5d859f0924e540d27422b9e6b18a8952cc46605ecfda2555938654a4424b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "d5cc3469536eb09f281d1275e78fdd6ce30719076d67ef921eaca3d9237f9000"
+      "sha256": "173b5d859f0924e540d27422b9e6b18a8952cc46605ecfda2555938654a4424b"
     },
     {
       "manual": "guides-byoc",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc5dc152d2ad23fc21f0632147"
 }

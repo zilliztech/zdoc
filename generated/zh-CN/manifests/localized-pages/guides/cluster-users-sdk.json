@@ -5,8 +5,8 @@
   "page": "cluster-users-sdk",
   "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/cluster-users-sdk/.baseline.json",
-        "sha256": "456cb34648878300681ea206e4b739b3d4b6adac49709a417977243581b14480"
+        "sha256": "7509bf626df21eb261bcd5a418b96f36b8e261d9dd7e780357ad3af672719593"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/cluster-users-sdk/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc184ec545f9fe377dddf213c6"
 }

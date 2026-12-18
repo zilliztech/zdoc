@@ -5,8 +5,8 @@
   "page": "export-backup-files",
   "page_url": "tutorials/management/backup-and-restore/export-backup-files",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/export-backup-files/.baseline.json",
-        "sha256": "7c118f6e5a5cd8a4de6106b35215d0dc3d9a085e07c62f26a81d4ccc155e13d4"
+        "sha256": "c23d8ba95eedfc5b8cd895b78d2ec474c5544806c819d27370c93f7423caab55"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/export-backup-files/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc44db5de9586f05a8b5e5db94"
 }

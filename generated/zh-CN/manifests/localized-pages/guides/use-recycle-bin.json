@@ -5,8 +5,8 @@
   "page": "use-recycle-bin",
   "page_url": "tutorials/management/organizations/use-recycle-bin",
   "inputs": {
-    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-recycle-bin/.baseline.json",
-        "sha256": "69f8beac280078598259e3b21600b7929e43296c06bb69407d1398f481f4e55a"
+        "sha256": "1f62e9a41b10102faee6b970bc067cdcafc17cd995ca104f089700c405ac104a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-recycle-bin/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49299178836",
-  "reference_record_id": "recvmSEOSy8Ltr"
+  "fetch_run_id": "50238825196",
+  "reference_record_id": "tocd0f6d83e782190ac4dc7969a"
 }

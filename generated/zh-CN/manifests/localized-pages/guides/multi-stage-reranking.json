@@ -5,8 +5,8 @@
   "page": "multi-stage-reranking",
   "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/.baseline.json",
-        "sha256": "f6df0a06c9d7e0e38aca0a21811acc81f9972cc13a0052b680266d71c4c3e0ac"
+        "sha256": "4039bbd13158151cba2f3e8bbfacdb7f247b9208c09583f408bd1b3f81ccb682"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toca1f1d7f86b1ed6a53d25dd43"
 }

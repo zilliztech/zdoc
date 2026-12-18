@@ -5,8 +5,8 @@
   "page": "data-import-zero-to-hero",
   "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/.baseline.json",
-        "sha256": "59485ef4f7c26ab089c889b73fd5cadd8488e85ffb97817213dc211151334856"
+        "sha256": "407d4ce3e04b73db9cdb80cbaf5fa3d7231a8c20debc9cdd38123e983581737a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-import-zero-to-hero/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc8fa190d92adbd9cc04eef597"
 }

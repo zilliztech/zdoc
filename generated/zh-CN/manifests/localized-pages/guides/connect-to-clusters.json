@@ -5,8 +5,8 @@
   "page": "connect-to-clusters",
   "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/connect-to-clusters/.baseline.json",
-        "sha256": "c41422a70c641b728cc51c05b7feb74b19961928f6d0f71913c0f95c8f425b4e"
+        "sha256": "021ffa00fd14653fb8d2d2e9de250435ec385759e53e54aab4d8da5278573586"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/connect-to-clusters/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "tocc36c0e8bf4466f08432e3162"
 }

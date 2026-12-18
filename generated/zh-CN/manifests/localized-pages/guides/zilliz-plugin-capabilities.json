@@ -5,8 +5,8 @@
   "page": "zilliz-plugin-capabilities",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin-capabilities/.baseline.json",
-        "sha256": "d6e577d1efded80a0160f34c36a33e8bcc2c97a52a7d38143fd2cec7af30c67e"
+        "sha256": "bb75891ab2e77b77e01415b6281f42cc9c0d7219d2f0a9d74556f8943c3dee5c"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-plugin-capabilities/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "tocfb4775514eff5d7f15d7f37f"
 }

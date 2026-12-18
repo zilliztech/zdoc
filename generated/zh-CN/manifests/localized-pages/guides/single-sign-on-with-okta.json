@@ -5,8 +5,8 @@
   "page": "single-sign-on-with-okta",
   "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/.baseline.json",
-        "sha256": "3b21f017f5adfc6717104e3eb8c82f494d8bc81cf12f6b8eeefad95fa86a984d"
+        "sha256": "676eb8c85a0bd425c760c04a8e009c5fc74ae2b217bfa671afcdd6488b8f7803"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toce10b7d51ce1963b01cb2e603"
 }

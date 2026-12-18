@@ -5,8 +5,8 @@
   "page": "data-backfill",
   "page_url": "tutorials/development/batch-jobs/data-backfill",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-backfill/.baseline.json",
-        "sha256": "77832d1647123f4bb9758ed5d639ffd0ce75348098bc0bb71f6242948a4dfb27"
+        "sha256": "927e3a64e984e78a1aed9aa22789b6428496a6aa327622469c952dc0727efcd0"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-backfill/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc78b0f864f6c31ae0ccf0db73"
 }

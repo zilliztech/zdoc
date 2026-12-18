@@ -252,6 +252,8 @@ curl --request POST \
 
 - 升级前，请检查 SDK 版本并按需更新。详情请参见[安装 SDK](./install-sdks)。
 
+- 已启用客户管理的加密密钥（CMEK）的集群暂不支持升级到 Milvus 3.0.x。自动升级时，Zilliz Cloud 会跳过这些集群。手动升级时，系统会报错。
+
 </Admonition>
 
 ![upgrade-to-preview-version-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/upgrade-to-preview-version-cn.png "upgrade-to-preview-version-cn")

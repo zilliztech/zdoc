@@ -5,8 +5,8 @@
   "page": "backup-to-other-regions",
   "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
   "inputs": {
-    "master_commit": "34a4a8711d76c3dad242ada5539e908c6fc1d692",
-    "dev_commit": "56effa1714418bcdacef16f3ed3b96ec3aa2fcc0",
+    "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
+    "dev_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/backup-to-other-regions/.baseline.json",
-        "sha256": "dcd8273af87022ac447cc8c49ac65440a563d1eaa9b4617f50e1d06b69891f40"
+        "sha256": "10f297b3675ea0ffba2d1d4942538f4ca2a1f2ab708b828b45854c5503cb80fa"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/backup-to-other-regions/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "49741344361",
+  "fetch_run_id": "50238825196",
   "reference_record_id": "toc4eada3fb40a44abde91b5297"
 }
