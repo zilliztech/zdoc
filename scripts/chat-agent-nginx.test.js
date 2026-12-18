@@ -314,3 +314,19 @@ test('rejects include directives inside protected chat locations', () => {
     /include.*\/api\/chat/,
   );
 });
+
+test('limits generation without blocking cancellation or trusting a client entry label', () => {
+  const parsed = tokenizeNginx(nginx);
+  const [chat] = findExactLocations(parsed.blocks, '/api/chat');
+  const [stop] = findExactLocations(parsed.blocks, '/api/chat/interrupt');
+  for (const directive of ['limit_conn', 'limit_req']) {
+    assert.ok(findDirectivesInBlock(chat, directive).length >= 2);
+    assert.equal(findDirectivesInBlock(stop, directive).length, 0);
+  }
+  assert.ok(chat.statements.includes('proxy_set_header X-Chat-Entry docs'));
+  assert.ok(chat.statements.includes('proxy_set_header X-Chat-Risk $chat_unknown_pool'));
+  assert.ok(chat.statements.includes('proxy_next_upstream off'));
+  assert.ok(chat.blocks.some(block => block.opening === 'if ($chat_risk = reject)' && block.statements.includes('return 403')));
+  assert.ok(chat.blocks.some(block => block.opening === 'if ($http_origin != $chat_expected_origin)'));
+  assert.match(nginx, /limit_req_zone \$chat_client zone=chat_network:1m rate=30r\/m;/);
+});
