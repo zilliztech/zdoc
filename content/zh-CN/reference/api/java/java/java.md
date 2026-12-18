@@ -19,7 +19,7 @@ import Admonition from '@theme/Admonition';
 - **类型化 v2 API** — 使用 Java 构建器构建请求，并消费特定于操作的响应类型。
 - **Collection 与索引管理** — 定义 Schema、创建 Collection 和索引，并控制 Collection 加载。
 - **数据与向量操作** — 在 Java 应用程序中执行插入、upsert、删除、查询、搜索和混合搜索。
-- **云管理** — 管理您的集群可用的 Database、Partition、用户、角色和资源组。
+- **云管理** — 管理 Database、Partition、用户和角色。
 - **客户端连接池** — 当应用程序需要管理多个客户端连接时，可使用 SDK 的连接池类。
 - **可选的 BulkWriter 构件** — 在为批量导入准备文件时，单独添加 `milvus-sdk-java-bulkwriter`。
 
@@ -31,21 +31,21 @@ import Admonition from '@theme/Admonition';
 <dependency>
     <groupId>io.milvus</groupId>
     <artifactId>milvus-sdk-java</artifactId>
-    <version>3.0.8</version>
+    <version>3.0.15</version>
 </dependency>
 ```
 
 或使用 Gradle：
 
 ```groovy
-implementation 'io.milvus:milvus-sdk-java:3.0.8'
+implementation 'io.milvus:milvus-sdk-java:3.0.15'
 ```
 
 当您的应用程序需要使用 BulkWriter 时，请为 `io.milvus:milvus-sdk-java-bulkwriter` 使用相同的版本号。在生产环境中固定版本之前，请检查 Maven Central 或 SDK 仓库。
 
 ## 连接到 Zilliz Cloud
 
-从集群的 **Connect** 卡片中复制公共 Endpoint，并使用 API key 或集群凭据作为 token。
+从集群的 **Connect** 卡片中复制公网 Endpoint，并将 Zilliz Cloud API key 或格式为 `username:password` 的集群凭据用作访问令牌。本地 Milvus 安装的默认凭据不适用于 Zilliz Cloud。
 
 ```java
 import io.milvus.v2.client.ConnectConfig;
@@ -72,7 +72,7 @@ try {
 
 ## 相关资源
 
-- [Java SDK v2 参考](./java/java/v2-Client-ConnectConfig)
+- [Java SDK v2 参考](./java/java/Client-ConnectConfig)
 - [Java SDK 源代码仓库](https://github.com/milvus-io/milvus-sdk-java)
 - [Java SDK 示例](https://github.com/milvus-io/milvus-sdk-java/tree/master/examples)
 
