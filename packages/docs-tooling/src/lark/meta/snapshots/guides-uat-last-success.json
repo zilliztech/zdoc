@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-17T15:16:26.482Z",
+  "generated_at": "2026-12-18T02:18:33.721Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -3153,7 +3153,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bm25-function",
-        "inputs_sha256": "0b4dee569080a074e56bca2599ce2ac5c104bb6101e7035f3d81d3fbe37e30cd",
+        "inputs_sha256": "be02cf28e9e7c5fc60ff3db9a737dd5b9b241cb95e065cf1d2199de675fb51fc",
         "record": "generated/en/manifests/shared-pages/guides/bm25-function.json"
       },
       "source_file": null,
@@ -24518,7 +24518,7 @@
       "shared_page": {
         "group": "guides",
         "page": "bm25-function",
-        "inputs_sha256": "0b4dee569080a074e56bca2599ce2ac5c104bb6101e7035f3d81d3fbe37e30cd",
+        "inputs_sha256": "be02cf28e9e7c5fc60ff3db9a737dd5b9b241cb95e065cf1d2199de675fb51fc",
         "record": "generated/en/manifests/shared-pages/guides/bm25-function.json"
       }
     },
@@ -35088,7 +35088,7 @@
     "toctbl50f53683be512111f9": "dfc4963d08d6137ee89eab11fa19d52e135be13c642a922ea539588bd0d8a781",
     "toctbl779fffec6e9b107942": "1163572fa752f7e2dbe8d4e51932f71a7ec973f294fe1e39b80226c404b35ae1",
     "toctbl7e5a75dc5815e160a3": "eaecc0751a3ad30a8a5cf1c6adad97cdb8cfaefed00303f4af569ac7b4ad8e71",
-    "toctblb6524bed8b6d3d994e": "20b017bdbb4812cae517a8a9c021e0ba04a0b873c04cf608da95d6eb2cc384e4",
+    "toctblb6524bed8b6d3d994e": "240b18280016f578c7487674b2a1c025be0b3a89ed46d67728187d78c1122a4c",
     "toctblbeafc990c780167d83": "5fa575a5a981bcb1d99c6907419913f71cdd2d778cfe6cd8c63ee61c421bb106",
     "toctblbed7849ab09bc3ebdf": "a32e85587a2d1a0e81183699d960807fd49e96799a838b81f9ff7ca7e7aaa043",
     "toctbld24284967097ff5d48": "7b8e6d4814961375e86c4e1248daee26db6b69194ff09df7dc0d4d4252123bfb"
