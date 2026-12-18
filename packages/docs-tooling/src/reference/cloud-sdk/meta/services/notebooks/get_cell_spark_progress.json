@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "get_cell_spark_progress",
+  "file": "services/notebooks/get_cell_spark_progress.md",
+  "slug": "/cloud-sdk/services/notebooks/get_cell_spark_progress",
+  "title": "get_cell_spark_progress",
+  "order": 191,
+  "clientClass": "NotebooksClient",
+  "summary": "Read lightweight live Spark progress and cluster prepare phase for one Notebook cell execution (GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedNotebooksClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "execution_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "cell_execution_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

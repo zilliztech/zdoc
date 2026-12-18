@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark",
+  "name": "close",
+  "file": "services/spark/close.md",
+  "slug": "/cloud-sdk/services/spark/close",
+  "title": "close",
+  "order": 442,
+  "clientClass": "SparkDataClient",
+  "summary": "Close the local SparkSession without stopping the remote companion Spark cluster.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "SparkDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "interrupt",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "None"
+}

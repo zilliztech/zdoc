@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "restore",
+  "file": "services/milvus/snapshots/restore.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/restore",
+  "title": "restore",
+  "order": 365,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "Start restoring a snapshot into a target collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "source_collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "target_collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "snapshot_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "source_db_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "target_db_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

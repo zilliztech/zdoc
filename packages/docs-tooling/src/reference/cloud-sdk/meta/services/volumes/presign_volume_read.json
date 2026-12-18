@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "presign_volume_read",
+  "file": "services/volumes/presign_volume_read.md",
+  "slug": "/cloud-sdk/services/volumes/presign_volume_read",
+  "title": "presign_volume_read",
+  "order": 492,
+  "clientClass": "VolumesClient",
+  "summary": "Presign a Volume File for Download (POST /v2/volumes/presignRead).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedVolumesClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/volumes/presignRead"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json",
+    "method": "POST",
+    "path": "/v2/volumes/presignRead"
+  },
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "relative_path",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "expire_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

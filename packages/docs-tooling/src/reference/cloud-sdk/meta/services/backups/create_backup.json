@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "backups",
+  "name": "create_backup",
+  "file": "services/backups/create_backup.md",
+  "slug": "/cloud-sdk/services/backups/create_backup",
+  "title": "create_backup",
+  "order": 47,
+  "clientClass": "GeneratedBackupsClient",
+  "summary": "Create backup (POST /v2/clusters/{CLUSTER_ID}/backups/create).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedBackupsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/clusters/{CLUSTER_ID}/backups/create"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/24-backup-and-restore-v2.json",
+    "method": "POST",
+    "path": "/v2/clusters/{CLUSTER_ID}/backups/create"
+  },
+  "params": [
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "backup_type",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "db_collections",
+      "variadic": false,
+      "annotation": "list[Mapping[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "cross_region_copies",
+      "variadic": false,
+      "annotation": "list[Mapping[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

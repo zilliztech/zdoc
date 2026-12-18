@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "list_notebook_versions",
+  "file": "services/notebooks/list_notebook_versions.md",
+  "slug": "/cloud-sdk/services/notebooks/list_notebook_versions",
+  "title": "list_notebook_versions",
+  "order": 235,
+  "clientClass": "NotebooksClient",
+  "summary": "List saved HISTORY versions of a Notebook, newest first (GET /v2/notebooks/{notebookId}/versions).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedNotebooksClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/notebooks/{notebookId}/versions"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "before_version_no",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "limit",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "before_version",
+    "page_param": "before_version_no",
+    "size_param": "limit",
+    "items_field": "records",
+    "next_cursor_field": "nextBeforeVersionNo"
+  },
+  "iterVariant": "iter_notebook_versions",
+  "returns": "Any"
+}

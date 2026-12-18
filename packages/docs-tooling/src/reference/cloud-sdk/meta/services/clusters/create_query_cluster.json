@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "clusters",
+  "name": "create_query_cluster",
+  "file": "services/clusters/create_query_cluster.md",
+  "slug": "/cloud-sdk/services/clusters/create_query_cluster",
+  "title": "create_query_cluster",
+  "order": 71,
+  "clientClass": "ClustersClient",
+  "summary": "Create On-Demand Cluster (POST /v2/clusters/createOnDemandCluster).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/clusters/createOnDemandCluster"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/33-on-demand-cluster-operations-v2.json",
+    "method": "POST",
+    "path": "/v2/clusters/createOnDemandCluster"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "cu_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "cluster_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "auto_suspend",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_query_node_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_query_node_replicas",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "keep_warm",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

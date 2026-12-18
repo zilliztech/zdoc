@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "update_role",
+  "file": "services/acl/update_role.md",
+  "slug": "/cloud-sdk/services/acl/update_role",
+  "title": "update_role",
+  "order": 38,
+  "clientClass": "AclClient",
+  "summary": "Update a custom ACL role (PUT /v2/roles/{roleId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "policies",
+      "variadic": false,
+      "annotation": "Sequence[Mapping[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

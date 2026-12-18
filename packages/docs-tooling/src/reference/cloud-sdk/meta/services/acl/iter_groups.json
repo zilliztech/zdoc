@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "iter_groups",
+  "file": "services/acl/iter_groups.md",
+  "slug": "/cloud-sdk/services/acl/iter_groups",
+  "title": "iter_groups",
+  "order": 22,
+  "clientClass": "AclClient",
+  "summary": "Iterate all SCIM groups from list_groups across pages.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

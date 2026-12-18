@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "observability",
+  "name": "get_observability_usage",
+  "file": "services/observability/get_observability_usage.md",
+  "slug": "/cloud-sdk/services/observability/get_observability_usage",
+  "title": "get_observability_usage",
+  "order": 269,
+  "clientClass": "GeneratedObservabilityClient",
+  "summary": "Read aggregated CU usage and top Pipelines for a project and region (GET /v2/observability/usage).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedObservabilityClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/observability/usage"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "window_hours",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

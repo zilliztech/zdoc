@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.integrations",
+  "name": "create",
+  "file": "services/models/integrations/create.md",
+  "slug": "/cloud-sdk/services/models/integrations/create",
+  "title": "create",
+  "order": 418,
+  "clientClass": "ModelIntegrationsClient",
+  "summary": "Create a project-scoped model provider integration.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelIntegrationsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

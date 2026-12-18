@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "get_group_roles",
+  "file": "services/acl/get_group_roles.md",
+  "slug": "/cloud-sdk/services/acl/get_group_roles",
+  "title": "get_group_roles",
+  "order": 12,
+  "clientClass": "AclClient",
+  "summary": "List Group Roles (GET /v2/groups/{groupId}/roles).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "group_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.indexes",
+  "name": "create",
+  "file": "services/milvus/indexes/create.md",
+  "slug": "/cloud-sdk/services/milvus/indexes/create",
+  "title": "create",
+  "order": 339,
+  "clientClass": "MilvusIndexesClient",
+  "summary": "Create one or more indexes on a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusIndexesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "index_params",
+      "variadic": false,
+      "annotation": "Sequence[Mapping[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

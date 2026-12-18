@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "global_clusters",
+  "name": "list_available_regions",
+  "file": "services/global_clusters/list_available_regions.md",
+  "slug": "/cloud-sdk/services/global_clusters/list_available_regions",
+  "title": "list_available_regions",
+  "order": 111,
+  "clientClass": "GeneratedGlobalClustersClient",
+  "summary": "List Available Global Cluster Regions (GET /v2/globalClusters/availableRegions).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedGlobalClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/globalClusters/availableRegions"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/30-global-clusters.json",
+    "method": "GET",
+    "path": "/v2/globalClusters/availableRegions"
+  },
+  "params": [
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

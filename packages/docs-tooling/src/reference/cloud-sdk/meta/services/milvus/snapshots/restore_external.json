@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "restore_external",
+  "file": "services/milvus/snapshots/restore_external.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/restore_external",
+  "title": "restore_external",
+  "order": 366,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "Start restoring an external snapshot (e.g. written by ray-milvus) into a new target collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "target_collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "snapshot_metadata_uri",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "external_spec",
+      "variadic": false,
+      "annotation": "str | Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "upload",
+  "file": "services/volumes/upload.md",
+  "slug": "/cloud-sdk/services/volumes/upload",
+  "title": "upload",
+  "order": 494,
+  "clientClass": "VolumesClient",
+  "summary": "Upload a local file or directory into a managed volume with multipart and retry support.",
+  "docstring": "Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:\nuploading a single file to a non-empty target without a trailing ``/`` (for example\n``\"volume://vol/dir/file.parquet\"`` or ``remote_path=\"dir/file.parquet\"``) writes directly to that\nexact object key, whereas an empty target, a trailing ``/`` (``\"dir/\"``), or a directory source\ntreats ``remote_path`` as a target directory prefix. Pass ``exact_path=True`` or ``exact_path=False``\nexplicitly to override this inference.",
+  "nextChannel": "include",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "source",
+      "variadic": false,
+      "annotation": "str | os.PathLike[str]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "remote_path",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": ""
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "exact_path",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "concurrency",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 5
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "part_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 0
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "policy",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": "skip-if-same-size"
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_retries",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 5
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "retry_interval",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 5
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "on_bytes",
+      "variadic": false,
+      "annotation": "Callable[[int], None] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": false,
+      "annotation": "UploadOptions | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "storage_endpoint_override",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

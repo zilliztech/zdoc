@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "customer_managed_encryption_key_operations",
+  "name": "validate_customer_managed_encryption_key",
+  "file": "services/customer_managed_encryption_key_operations/validate_customer_managed_encryption_key.md",
+  "slug": "/cloud-sdk/services/customer_managed_encryption_key_operations/validate_customer_managed_encryption_key",
+  "title": "validate_customer_managed_encryption_key",
+  "order": 101,
+  "clientClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
+  "summary": "Validate Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys/validate).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/customerManagedEncryptionKeys/validate"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/41-customer-managed-encryption-keys-v2.json",
+    "method": "POST",
+    "path": "/v2/customerManagedEncryptionKeys/validate"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "key_identifier",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "external_cred",
+      "variadic": false,
+      "annotation": "Mapping[str, Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

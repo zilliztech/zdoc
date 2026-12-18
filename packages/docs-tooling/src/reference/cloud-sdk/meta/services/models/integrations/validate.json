@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.integrations",
+  "name": "validate",
+  "file": "services/models/integrations/validate.md",
+  "slug": "/cloud-sdk/services/models/integrations/validate",
+  "title": "validate",
+  "order": 430,
+  "clientClass": "ModelIntegrationsClient",
+  "summary": "Validate model provider credentials without saving an integration.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelIntegrationsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

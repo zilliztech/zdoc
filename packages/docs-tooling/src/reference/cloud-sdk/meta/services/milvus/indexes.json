@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.indexes",
+  "file": "services/milvus/indexes.md",
+  "slug": "/cloud-sdk/services/milvus/indexes",
+  "title": "indexes",
+  "order": 338,
+  "plane": "data",
+  "clientClass": "MilvusIndexesClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus index management operations (/v2/vectordb/indexes/*).",
+  "nextChannel": "include"
+}

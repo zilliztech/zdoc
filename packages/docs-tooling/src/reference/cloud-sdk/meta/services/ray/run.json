@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "run",
+  "file": "services/ray/run.md",
+  "slug": "/cloud-sdk/services/ray/run",
+  "title": "run",
+  "order": 437,
+  "clientClass": "RayDataClient",
+  "summary": "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "fn",
+      "variadic": false,
+      "annotation": "Callable[..., _R]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "num_cpus",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 0
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "_R"
+}

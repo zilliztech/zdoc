@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "alerts",
+  "name": "export_cluster_metrics",
+  "file": "services/alerts/export_cluster_metrics.md",
+  "slug": "/cloud-sdk/services/alerts/export_cluster_metrics",
+  "title": "export_cluster_metrics",
+  "order": 42,
+  "clientClass": "GeneratedAlertsClient",
+  "summary": "Export Cluster Metrics (GET /v2/clusters/{CLUSTER_ID}/metrics/export).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedAlertsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/clusters/{CLUSTER_ID}/metrics/export"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/25-metrics-and-alerts-v2.json",
+    "method": "GET",
+    "path": "/v2/clusters/{CLUSTER_ID}/metrics/export"
+  },
+  "params": [
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

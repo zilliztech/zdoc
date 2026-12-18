@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "get_member",
+  "file": "services/acl/get_member.md",
+  "slug": "/cloud-sdk/services/acl/get_member",
+  "title": "get_member",
+  "order": 13,
+  "clientClass": "AclClient",
+  "summary": "Resolve an organization member by email or user_id (GET /v2/members).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/members"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/34-cloud-access-control-operations-v2.json",
+    "method": "GET",
+    "path": "/v2/members"
+  },
+  "params": [
+    {
+      "name": "email",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "user_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

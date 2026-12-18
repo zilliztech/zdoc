@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "list_role_principals",
+  "file": "services/acl/list_role_principals.md",
+  "slug": "/cloud-sdk/services/acl/list_role_principals",
+  "title": "list_role_principals",
+  "order": 31,
+  "clientClass": "AclClient",
+  "summary": "List principals bound to a role (GET /v2/roles/{roleId}/principals).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "principals",
+    "count_field": "count"
+  },
+  "iterVariant": "iter_role_principals",
+  "returns": "Any"
+}

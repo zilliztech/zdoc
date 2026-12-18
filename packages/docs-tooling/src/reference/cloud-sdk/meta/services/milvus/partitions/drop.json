@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.partitions",
+  "name": "drop",
+  "file": "services/milvus/partitions/drop.md",
+  "slug": "/cloud-sdk/services/milvus/partitions/drop",
+  "title": "drop",
+  "order": 345,
+  "clientClass": "MilvusPartitionsClient",
+  "summary": "Drop a partition from a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusPartitionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

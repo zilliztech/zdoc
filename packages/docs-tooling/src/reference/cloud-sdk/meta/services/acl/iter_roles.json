@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "iter_roles",
+  "file": "services/acl/iter_roles.md",
+  "slug": "/cloud-sdk/services/acl/iter_roles",
+  "title": "iter_roles",
+  "order": 24,
+  "clientClass": "AclClient",
+  "summary": "Iterate all roles from list_roles across pages.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "AclClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_type",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

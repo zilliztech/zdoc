@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark",
+  "name": "connect",
+  "file": "services/spark/connect.md",
+  "slug": "/cloud-sdk/services/spark/connect",
+  "title": "connect",
+  "order": 444,
+  "clientClass": "SparkDataClient",
+  "summary": "Prepare the cluster via ComputeProxy/Prepare and return a connected SparkSession.",
+  "docstring": "To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.\ndriver_cu defaults to executor_cu. Omit all three to use the service default.\nExiting a ``with client.spark.connect() as spark:`` block only closes the local Spark\nsession (preserving the warm remote cluster); use ``client.spark.cluster()`` to stop\nthe remote companion cluster automatically on exit.",
+  "nextChannel": "include",
+  "signatureClass": "SparkDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "driver_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "executor_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "executor_count",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 900
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "poll_interval",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "rpc_timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 30
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_transient_unavailable",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "on_stage",
+      "variadic": false,
+      "annotation": "Callable[[PrepareStatus], None] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "collect_row_limit",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": 100000
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "enable_row_cap",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "enable_progress",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "enable_cell_tags",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "session_tags",
+      "variadic": false,
+      "annotation": "Sequence[str]",
+      "default": {
+        "literal": []
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "max_retries",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "force_rebuild",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "target",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "insecure",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "channel_options",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "root_certificates",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "user_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "session_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "params",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "frame_output",
+      "variadic": false,
+      "annotation": "Callable[[Any], dict[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "SparkSession"
+}

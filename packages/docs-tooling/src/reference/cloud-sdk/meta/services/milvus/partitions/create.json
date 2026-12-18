@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.partitions",
+  "name": "create",
+  "file": "services/milvus/partitions/create.md",
+  "slug": "/cloud-sdk/services/milvus/partitions/create",
+  "title": "create",
+  "order": 344,
+  "clientClass": "MilvusPartitionsClient",
+  "summary": "Create a partition in a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusPartitionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

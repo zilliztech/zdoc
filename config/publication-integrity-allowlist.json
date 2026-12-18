@@ -1,5 +1,14 @@
 {
   "schemaVersion": 2,
   "context": "Narrow, hash-pinned publication integrity exceptions scoped to registered publication outputs. Entries are validated fail-closed on every publication run and emit allowlist.stale-exception once the file changes or the finding is resolved.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "sourceRepository": "zdoc",
+      "rule": "secret.filename",
+      "path": "content/en/reference/cloud-sdk/services/models/credentials.md",
+      "expectedSha256": "e60567fc9a251dd487b3d4ff3084b3ab91acba19ddd70080cd61c237126669ef",
+      "owner": "docs-tooling",
+      "reason": "Generated cloud-sdk client hub page documenting the zilliz-sdk `client.models.credentials` accessor (model credential management API reference); the credential-like filename mirrors the SDK mount, not a secret artifact. Re-pin expectedSha256 whenever this generated page's bytes change."
+    }
+  ]
 }

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.roles",
+  "file": "services/milvus/roles.md",
+  "slug": "/cloud-sdk/services/milvus/roles",
+  "title": "roles",
+  "order": 351,
+  "plane": "data",
+  "clientClass": "MilvusRolesClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus access-control role operations (/v2/vectordb/roles/*, Dedicated only).",
+  "nextChannel": "include"
+}

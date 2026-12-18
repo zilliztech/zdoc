@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.databases",
+  "name": "list",
+  "file": "services/milvus/databases/list.md",
+  "slug": "/cloud-sdk/services/milvus/databases/list",
+  "title": "list",
+  "order": 333,
+  "clientClass": "MilvusDatabasesClient",
+  "summary": "List all databases on the target endpoint.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusDatabasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

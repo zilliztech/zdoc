@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "billing.invoices",
+  "name": "download_invoice_pdf_bytes",
+  "file": "services/billing/invoices/download_invoice_pdf_bytes.md",
+  "slug": "/cloud-sdk/services/billing/invoices/download_invoice_pdf_bytes",
+  "title": "download_invoice_pdf_bytes",
+  "order": 60,
+  "clientClass": "InvoicesClient",
+  "summary": "Download an invoice PDF and decode the Base64 JSON payload into raw PDF bytes.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "InvoicesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "invoice_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "bytes"
+}

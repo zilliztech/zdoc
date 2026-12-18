@@ -12,12 +12,12 @@ gates), with the pinned SDK source as the capability truth.
 - **P0 landed:** the vendored reflection+AST extractor
   (`python/extract_sdk_skeleton.py`), the release-tag lock
   (`meta/upstream/cloud-sdk-upstream-lock.json`, pin `zilliz-sdk-v0.1.2`,
-  peeled `ec51f7a26c…`), the committed skeleton, 25 service fragments + the
+  peeled `ec51f7a26c…`), the committed skeleton, 43 client hub fragments + 451 method fragments + the
   landing fragment (451 methods, 144 computed rest anchors), the generator,
   the parity suite, and the manual registry wiring (`navOrder: 1` — first
   entry of the "API & SDK" dropdown — `localizedSites: []` en-only, whole
-  manual staged on the NEXT release channel like terraform P0). The 26
-  generated pages, the sidebar and the revision inventory seed are dev-owned
+  manual staged on the NEXT release channel like terraform P0). The 495
+  generated pages (landing + 43 client hubs + 451 method pages), the sidebar and the revision inventory seed are dev-owned
   publication state: NOT committed on master — the first
   `fetch-docs.yml --group cloud-sdk` dispatch after the master→dev tooling
   sync publishes them. Reviewers reproduce the full page set locally with the
@@ -64,12 +64,12 @@ gates), with the pinned SDK source as the capability truth.
   tag, sparse-check out its commit through the same extraction path as the
   reproducibility gate (`extractSourceSkeleton`), diff the skeleton
   semantically (services by mount, methods by `<mount>#<name>`, mechanical
-  changes apart from docstring-only ones, pages by root transition, computed
-  REST anchors gained/lost), then regenerate the meta tree in a staging
+  changes apart from docstring-only ones, page set = client set (every
+  client owns a hub and its method pages), computed REST anchors gained/lost), then regenerate the meta tree in a staging
   directory — bootstrap fragments + inventory, mirror the narrative layer
-  (page titles, sidebar order, page/method summaries, per-page `nextChannel`;
-  the landing's title and summary too) onto surviving nodes and number new
-  pages after the last surviving page (the fragment inventory's order column
+  (titles, sidebar order, summaries, per-page `nextChannel`; the landing's
+  title and summary too) onto surviving hub and method pages and number new
+  pages after the last surviving one (the fragment inventory's order column
   is rewritten with them, and the staged tree is checked by the fragment
   loader, the inventory contract, parity and the generator before anything is
   installed) — and only then install
@@ -95,17 +95,18 @@ gates), with the pinned SDK source as the capability truth.
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
-| plane | services (pages) | unique HTTP ops |
+| plane | clients (hub pages) | unique HTTP ops |
 | --- | --- | --- |
-| Global control | 16 root clients (acl … volumes) | 143 |
-| Region control | 4 root clients (environments / notebooks / observability / pipelines; `models.gateway` rides the data-plane `models` page) | 107 |
-| Data | 5 root clients (milvus + 10 nested sub-clients, models + 3, ray, spark + jobs, volumes) | 28 via `_call`; the `milvus_rest` sub-clients dispatch through an operation-spec table, so their methods carry no `http` triple and anchor by name at the fragment level (known boundary, design/15 §4) |
+| Global control | 16 root clients (acl … storage_integrations) | 143 |
+| Region control | 4 root clients (environments / notebooks / observability / pipelines) | 107 |
+| Data | 5 root clients (milvus + 10 nested sub-clients, models + 3, ray, spark + jobs, **volumes**) | 28 via `_call`; the `milvus_rest` sub-clients dispatch through an operation-spec table, so their methods carry no `http` triple and anchor by name at the fragment level (known boundary, design/15 §4) |
 
 The 12-04 probe recorded Global 141 / Region 73 ops at 0.1.0; the 0.1.2 face
 measured above differs in both directions, which is why **the page set is
 always derived from the pinned skeleton, never from the design** (the
-terraform §4.3.1 lesson). Nested sub-clients render as sections of their
-parent page; pure hubs (`billing`) publish as hub pages.
+terraform §4.3.1 lesson). Every client — root or nested — publishes its
+own hub page and every method its own page; the sidebar carries the
+plane → client → method hierarchy.
 
 ## Pin
 
@@ -121,8 +122,9 @@ publish, so the release→commit mapping is exact):
 
 ## Source of truth and parity
 
-- `meta/landing.json` and `meta/services/<mount>.json` are the reviewed source
-  of truth for published pages. Mechanical fields (params, HTTP triples,
+- `meta/landing.json`, `meta/services/<mount-path>.json` (client hubs) and
+  `meta/services/<mount-path>/<method>.json` (method pages) are the reviewed
+  source of truth for published pages. Mechanical fields (params, HTTP triples,
   pagination, iter pairing, returns) are bootstrap copies of the pinned
   skeleton and are gated by `cloudSdkParity.js`; the page `title`, the
   sidebar `order` and the `summary` prose are the curated layer (the refresh
@@ -140,14 +142,16 @@ publish, so the release→commit mapping is exact):
   operations with no REST counterpart (the whole Region face) record `null`
   and are fine. REST growth does not create SDK obligations.
 - Summaries are seeded from the first docstring line (falling back to the
-  method name), titles from the mount, and `order` is numbered by skeleton
-  position (the refresh appends a new page after the last surviving one, in
-  bootstrap order); the landing body is curated in the generator.
+  method name), titles from the mount leaf or the method name, and `order` is
+  numbered plane by plane and client by client — a client's hub followed by
+  its method pages in alphabetical order (the refresh appends a new page
+  after the last surviving one); the landing body is curated in the
+  generator.
 
-Bootstrap (re-running overwrites curated titles, orders and summaries; the
-refresh lane mirrors the narrative layer back after calling it, a hand re-run
-does not — diff the curated layer the way the terraform description
-reconciliation does):
+Bootstrap (re-running overwrites curated titles, orders, summaries and
+per-parameter descriptions; the refresh lane mirrors the narrative layer back
+after calling it, a hand re-run does not — diff the curated layer the way the
+terraform description reconciliation does):
 
 ```bash
 /tmp/zcsdk-venv/bin/python packages/docs-tooling/src/reference/cloud-sdk/python/extract_sdk_skeleton.py \
@@ -184,13 +188,15 @@ navOrder-6 tie orders CLI before C++ by registry order.
 
 ## Page format
 
-One page per root service client; nested sub-clients are sections. Front
+One page per client hub (root or nested — the pymilvus class-page analog) and one page per method (the pymilvus method-page analog): a client's hub renders the fully qualified class fence and a link index of its methods and sub-clients, and a method page carries the pymilvus anatomy — `## Request syntax` with one parameter per signature line, `**PARAMETERS:**` bullets (`- **name** (*type*) -`, `**[REQUIRED]**`, curated per-parameter description), the transport-kwargs note, pagination/iteration lines and `**RETURN TYPE:**`. Front
 matter is the CLI shape (`beta: true` — the package is 0.1.x Alpha;
-`sidebar_class_name: verbatim-label`). Body per method: summary line, REST
-cross-reference when anchored (links to the RESTful reference landing —
-deep REST slugs stay inside `refGen.js`, not duplicated here), a python
-signature fence, a parameter table (transport kwargs documented once per
-page), pagination and iteration notes.
+`sidebar_class_name: verbatim-label`). Method-page body: the summary line and
+the docstring body (upstream prose, parity-checked), the request-syntax
+signature fence, the pymilvus parameter bullets (transport kwargs documented
+by the per-page transport note), the REST cross-reference when anchored
+(links to the RESTful reference landing — deep REST slugs stay inside
+`refGen.js`, not duplicated here), and pagination/iteration notes. The
+sidebar nests plane → client → method with `()` labels on method entries.
 
 ## Localization
 

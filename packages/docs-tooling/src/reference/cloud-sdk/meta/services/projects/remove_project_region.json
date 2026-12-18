@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "projects",
+  "name": "remove_project_region",
+  "file": "services/projects/remove_project_region.md",
+  "slug": "/cloud-sdk/services/projects/remove_project_region",
+  "title": "remove_project_region",
+  "order": 141,
+  "clientClass": "GeneratedProjectsClient",
+  "summary": "Remove Project Region (DELETE /v2/projects/{projectId}/regions/{regionId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedProjectsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "DELETE",
+    "path": "/v2/projects/{projectId}/regions/{regionId}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/21-project-operations-v2.json",
+    "method": "DELETE",
+    "path": "/v2/projects/{projectId}/regions/{regionId}"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

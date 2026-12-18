@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "remove_member_acl_role",
+  "file": "services/acl/remove_member_acl_role.md",
+  "slug": "/cloud-sdk/services/acl/remove_member_acl_role",
+  "title": "remove_member_acl_role",
+  "order": 35,
+  "clientClass": "AclClient",
+  "summary": "Revoke Role from Member (DELETE /v2/members/{user_id}/roles/{roleId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedAclClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "DELETE",
+    "path": "/v2/members/{user_id}/roles/{roleId}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/34-cloud-access-control-operations-v2.json",
+    "method": "DELETE",
+    "path": "/v2/members/{user_id}/roles/{roleId}"
+  },
+  "params": [
+    {
+      "name": "user_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "role_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

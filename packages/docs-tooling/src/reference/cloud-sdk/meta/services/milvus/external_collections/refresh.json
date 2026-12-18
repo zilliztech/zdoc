@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.external_collections",
+  "name": "refresh",
+  "file": "services/milvus/external_collections/refresh.md",
+  "slug": "/cloud-sdk/services/milvus/external_collections/refresh",
+  "title": "refresh",
+  "order": 337,
+  "clientClass": "MilvusExternalCollectionsClient",
+  "summary": "Trigger a refresh job for an external collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusExternalCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "external_source",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "external_spec",
+      "variadic": false,
+      "annotation": "str | Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

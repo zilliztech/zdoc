@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "get_restore_job",
+  "file": "services/milvus/snapshots/get_restore_job.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/get_restore_job",
+  "title": "get_restore_job",
+  "order": 362,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "Describe the state of a snapshot restore job.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "job_id",
+      "variadic": false,
+      "annotation": "int | str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

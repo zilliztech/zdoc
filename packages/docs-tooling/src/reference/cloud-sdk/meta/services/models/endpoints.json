@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "models.endpoints",
+  "file": "services/models/endpoints.md",
+  "slug": "/cloud-sdk/services/models/endpoints",
+  "title": "endpoints",
+  "order": 397,
+  "plane": "data",
+  "clientClass": "ModelEndpointsClient",
+  "module": "zilliz_sdk.data.models",
+  "summary": "Regional model endpoints client (`client.models.endpoints`).",
+  "nextChannel": "include"
+}

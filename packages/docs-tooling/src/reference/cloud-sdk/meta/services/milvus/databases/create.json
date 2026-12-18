@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.databases",
+  "name": "create",
+  "file": "services/milvus/databases/create.md",
+  "slug": "/cloud-sdk/services/milvus/databases/create",
+  "title": "create",
+  "order": 330,
+  "clientClass": "MilvusDatabasesClient",
+  "summary": "Create a new database.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusDatabasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "properties",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}
