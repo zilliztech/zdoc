@@ -1179,6 +1179,28 @@
       "reason": "The versioned path-filter contract is consumed by site-validation classify, publish-sites auto site selection, and check:reference-presentation; its matcher, check allowlist, GitHub output booleans and the workflow structural pins must move together with any rule change."
     },
     {
+      "id": "git-guides-production",
+      "paths": [
+        ".github/workflows/sync-master-tooling-to-dev.yml",
+        ".github/workflows/fetch-docs.yml",
+        ".github/workflows/fetch-guides-requested.yml",
+        "scripts/docs-workflow/master-tooling-sync-guides*",
+        "scripts/docs-workflow/fetch-guides-publish-mode*",
+        "scripts/docs-workflow/pure-git-guides-publish*"
+      ],
+      "focusedTests": [
+        "node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js"
+      ],
+      "harnesses": [
+        "pnpm test:replay:pure-git-publish",
+        "pnpm test:replay:fetch"
+      ],
+      "gates": [
+        "pnpm test:workflow-policy"
+      ],
+      "reason": "The automatic Guides publisher and both legacy Fetch entry points must agree on the active dev writer, validation and publication evidence."
+    },
+    {
       "id": "master-dev-sync-and-ownership",
       "paths": [
         "deploy/contracts/master-tooling-sync.json",

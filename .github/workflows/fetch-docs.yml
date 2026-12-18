@@ -52,6 +52,7 @@ permissions:
   actions: read
 
 env:
+  GUIDES_PUBLISH_MODE: ${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}
   FEISHU_NOTIFICATIONS_DISABLED: ${{ vars.FEISHU_NOTIFICATIONS_DISABLED || '' }}
 
 concurrency:
@@ -79,7 +80,7 @@ jobs:
       force_full_fetch: ${{ steps.refs.outputs.force_full_fetch }}
       guides_toc_source: ${{ steps.refs.outputs.guides_toc_source }}
       reports_started_at: ${{ steps.refs.outputs.reports_started_at }}
-      selected_group: ${{ steps.refs.outputs.selected_group }}
+      selected_group: ${{ steps.sdk_groups.outputs.selected_group }}
       has_translation_units: ${{ steps.translation_units.outputs.has_translation_units }}
       retention_days: ${{ steps.refs.outputs.retention_days }}
       selected_sdk_groups: ${{ steps.sdk_groups.outputs.groups }}
@@ -110,6 +111,18 @@ jobs:
           GUIDES_TOC_SOURCE_VAR: ${{ vars.GUIDES_TOC_SOURCE || '' }}
         run: |
           set -euo pipefail
+          # Reject explicit Guides writes before resolving an optional tooling override.
+          case "$GUIDES_PUBLISH_MODE" in
+            fetch|shadow) ;;
+            git)
+              if [[ "$PUBLISH" == true && "$TARGET_BRANCH" == dev && "$SELECTED_GROUP" == *guides* ]]; then
+                echo '::error::The Git publisher owns Guides on dev. Select only Reference groups or use publish=false.' >&2
+                exit 2
+              fi
+              ;;
+            *) echo '::error::Invalid GUIDES_PUBLISH_MODE' >&2; exit 2 ;;
+          esac
+          [[ "$SELECTED_GROUP" != *$'\n'* && "$SELECTED_GROUP" != *$'\r'* ]] || exit 2
           # Report freshness must also work when Feishu notifications are disabled.
           echo "reports_started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           if [[ "$TARGET_BRANCH" == -* || "$TARGET_BRANCH" == *:* || "$TARGET_BRANCH" == *$'\n'* || "$TARGET_BRANCH" == *$'\r'* ]]; then
@@ -158,7 +171,7 @@ jobs:
           [[ "$RETENTION_DAYS" =~ ^[1-9][0-9]*$ ]]
           git checkout --detach "$master_sha"
           batch_qualification=false
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/master &&
+          if [[ "${GUIDES_PUBLISH_MODE:-fetch}" != git && "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/master &&
                 "$GITHUB_REPOSITORY" == zilliztech/zdoc && "$GITHUB_REPOSITORY_ID" == 660446555 &&
                 "$GITHUB_RUN_ATTEMPT" == 1 && "$REF_PROTECTED" == true && "$tooling_sha" == "$GITHUB_SHA" &&
                 ( "$SELECTED_GROUP" == guides || "$SELECTED_GROUP" == all ) && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
@@ -180,17 +193,27 @@ jobs:
         name: Compute selected SDK reference producer matrix
         env:
           SELECTED_GROUP: ${{ steps.refs.outputs.selected_group }}
+          PUBLISH: ${{ steps.refs.outputs.publish }}
+          TARGET_BRANCH: ${{ steps.refs.outputs.target_branch }}
         run: |
-          echo "groups=$(node scripts/docs-workflow/print-workflow-groups.js --selected-sdk-groups-json "$SELECTED_GROUP")" >> "$GITHUB_OUTPUT"
-          echo "count=$(node scripts/docs-workflow/print-workflow-groups.js --selected-sdk-group-count "$SELECTED_GROUP")" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          # Both scheduled and manual all must preserve every registered Reference unit.
+          if [[ "$GUIDES_PUBLISH_MODE" == git && "$PUBLISH" == true && "$TARGET_BRANCH" == dev && "$SELECTED_GROUP" == all ]]; then
+            SELECTED_GROUP=$(node scripts/docs-workflow/print-workflow-groups.js --sdk-groups | tr ' ' ',')
+            [[ -n "$SELECTED_GROUP" && "$SELECTED_GROUP" != *guides* && "$SELECTED_GROUP" != all ]] || exit 2
+            echo "Guides publish separately. Fetch will publish Reference groups: $SELECTED_GROUP"
+          fi
+          sdk_groups=$(node scripts/docs-workflow/print-workflow-groups.js --selected-sdk-groups-json "$SELECTED_GROUP")
+          sdk_count=$(node scripts/docs-workflow/print-workflow-groups.js --selected-sdk-group-count "$SELECTED_GROUP")
+          printf 'selected_group=%s\ngroups=%s\ncount=%s\n' "$SELECTED_GROUP" "$sdk_groups" "$sdk_count" >> "$GITHUB_OUTPUT"
       - name: Validate selected publication groups
         env:
-          SELECTED_GROUP: ${{ steps.refs.outputs.selected_group }}
+          SELECTED_GROUP: ${{ steps.sdk_groups.outputs.selected_group }}
         run: node scripts/docs-workflow/print-workflow-groups.js --validate-groups "$SELECTED_GROUP"
       - id: translation_units
         name: Detect whether the selected groups yield translation units
         env:
-          SELECTED_GROUP: ${{ steps.refs.outputs.selected_group }}
+          SELECTED_GROUP: ${{ steps.sdk_groups.outputs.selected_group }}
         run: echo "has_translation_units=$(node scripts/docs-workflow/print-workflow-groups.js --has-translation-units "$SELECTED_GROUP")" >> "$GITHUB_OUTPUT"
       - name: Verify translation publication readiness
         run: node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js
@@ -245,7 +268,7 @@ jobs:
           # pre-repair source baseline remains the correct watermark even when
           # source_ref == target branch.
           SOURCE_BASELINE_SHA: ${{ steps.refs.outputs.dev_baseline_sha }}
-          SELECTED_GROUP: ${{ steps.refs.outputs.selected_group }}
+          SELECTED_GROUP: ${{ steps.sdk_groups.outputs.selected_group }}
           PUBLISH: ${{ steps.refs.outputs.publish }}
           RUN_TRANSLATIONS: ${{ steps.refs.outputs.run_translations }}
         run: |
@@ -668,6 +691,7 @@ jobs:
           path: ${{ runner.temp }}/publication-selection
       - name: Validate immutable Fetch publication selection
         env:
+          PUBLISH: ${{ needs.prepare.outputs.publish }}
           EXPECTED_SELECTION_SHA256: ${{ needs.prepare.outputs.publication_selection_sha256 }}
         run: |
           set -euo pipefail
@@ -675,6 +699,19 @@ jobs:
           node scripts/docs-workflow/publication-contracts.js validate-selection "$selection"
           actual=$(node -e 'const fs=require("node:fs");process.stdout.write(JSON.parse(fs.readFileSync(process.argv[1],"utf8")).selectionSha256)' "$selection")
           [[ "$actual" == "$EXPECTED_SELECTION_SHA256" ]]
+          # Recheck the authenticated selection at the writer, including job reruns.
+          case "$GUIDES_PUBLISH_MODE" in
+            fetch|shadow) ;;
+            git)
+              if [[ "$PUBLISH" == true ]]; then
+                jq -e '.targetBranch != "dev" or all(.units[]; .group != "guides" and (.unitKey | startswith("source/guides-") | not))' "$selection" >/dev/null || {
+                  echo '::error::The Git publisher owns Guides on dev.' >&2
+                  exit 2
+                }
+              fi
+              ;;
+            *) echo '::error::Invalid GUIDES_PUBLISH_MODE' >&2; exit 2 ;;
+          esac
       - id: publish
         name: Publish ready Fetch units in producer completion FIFO order
         uses: actions/github-script@v8
@@ -850,6 +887,9 @@ jobs:
         run: |
           set -euo pipefail
           node -e 'require("./scripts/docs-workflow/resolve-docs-refs").assertSafeGitRef(process.env.WORKFLOW_REF)'
+          if [[ "$GUIDES_PUBLISH_MODE" == git ]]; then
+            SELECTED_GROUP=$(node -e 'process.stdout.write(require("./scripts/docs-workflow/fetch-reconciliation-plans").translationGroupForFetch(process.env.SELECTED_GROUP))')
+          fi
           node scripts/docs-workflow/translation-handoff.js \
             --locale all \
             --group "$SELECTED_GROUP" \

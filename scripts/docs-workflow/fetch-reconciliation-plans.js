@@ -5,18 +5,31 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {spawnSync} = require('node:child_process')
 const {buildTranslationSelection} = require('../translation/selection')
+const {loadTypeScript} = require('../lib/load-typescript')
+const {referenceGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 const {prepareReconciliationPlan} = require('../translation/prepare-reconciliation-plan')
 const {sourcePublicationsFromFetchResults} = require('./fetch-publication-results')
 const {readPublicationDocument} = require('./publication-contracts')
 
 const SHA = /^[0-9a-f]{40}$/u
 
-function translationUnitsForFetch(selection) {
-  if (!selection?.inputs?.selectedGroup) throw new Error('Fetch publication selection is required')
-  return buildTranslationSelection({locale: 'all', group: selection.inputs.selectedGroup})
+// In Git mode, a full Fetch records the canonical Reference list in its
+// immutable selection. Derive the translation subset from that recorded scope
+// even on replay after rollback. Explicit partial selections stay strict.
+function translationGroupForFetch(selectedGroup) {
+  if (selectedGroup !== referenceGroupIds().join(',')) return selectedGroup
+  const references = new Set(referenceGroupIds())
+  const eligible = buildTranslationSelection({locale: 'all', group: 'all'})
+    .map(unit => unit.sourceGroup).filter(group => references.has(group))
+  return [...new Set(eligible)].join(',')
 }
 
-function sourceCheckpointsFromFetchResults({selection, results, locale = 'all', group = selection.inputs.selectedGroup}) {
+function translationUnitsForFetch(selection) {
+  if (!selection?.inputs?.selectedGroup) throw new Error('Fetch publication selection is required')
+  return buildTranslationSelection({locale: 'all', group: translationGroupForFetch(selection.inputs.selectedGroup)})
+}
+
+function sourceCheckpointsFromFetchResults({selection, results, locale = 'all', group = translationGroupForFetch(selection.inputs.selectedGroup)}) {
   const publications = sourcePublicationsFromFetchResults({selection, results, locale, group})
   return Object.freeze(Object.fromEntries(Object.entries(publications).map(([sourceGroup, value]) => [
     sourceGroup,
@@ -186,5 +199,6 @@ module.exports = {
   prepareFetchReconciliationPlans,
   reviewArtifactName,
   sourceCheckpointsFromFetchResults,
+  translationGroupForFetch,
   translationUnitsForFetch,
 }
