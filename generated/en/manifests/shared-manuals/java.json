@@ -1,0 +1,4313 @@
+{
+  "schema_version": 1,
+  "kind": "shared-manual",
+  "group": "java",
+  "manual": "java",
+  "site": "en",
+  "inputs": {
+    "upstream": {
+      "repository": "https://github.com/milvus-io/web-content",
+      "dir": "API_Reference/milvus-sdk-java/v3.0.x/v2",
+      "current": "b806f9e7589680ab11304a1af1045af49b0d37cc",
+      "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
+    },
+    "tools": {
+      "zdoc": "3df5d1443b08902475e549c54359b594438fc589"
+    },
+    "config": {
+      "files": [
+        {
+          "path": "Variables.json",
+          "sha256": "770a7aa7537339dd84eabea83e191acc6d48c9f7d54cfb10c6b7170fcc653fe3"
+        },
+        {
+          "path": "content/Client-close.md",
+          "sha256": "09c6b1819fd14d786535e1ec3298d88915aa87418e377e3b6bb7bcc950c3aeb4"
+        },
+        {
+          "path": "content/Client-session.md",
+          "sha256": "e9622b066424339272b0fc2f0b7d34121e05e2847c381bc6c30b1c36b34df71b"
+        },
+        {
+          "path": "content/DataImport-BulkImport.md",
+          "sha256": "d9aa4505b0a3204e1be47ee96df493bf7b2bf345fe68fde5b68edf1a57cfd72b"
+        },
+        {
+          "path": "content/Volume-VolumeFileManager.md",
+          "sha256": "cf2496b7161a14850eb64157fdbccdece0fb0ddb7f5df30b19559ca27aa73944"
+        },
+        {
+          "path": "content/Volume-VolumeManager.md",
+          "sha256": "7e2086171d910e10ad8fbc867b34d903b0bb899af8cc7cc691ccd05d1068efef"
+        },
+        {
+          "path": "content/VolumeFileManager-shutdownGracefully.md",
+          "sha256": "8b1afaee0718d871c21a2532d9a043e25b5159832c6ade1da94a4958feeb0a20"
+        },
+        {
+          "path": "content/VolumeFileManager-uploadFiles.md",
+          "sha256": "15826a33114e0c2a0c7746aacd1f3a473a9b8b6ca0c74eb108cbbf687aefd752"
+        },
+        {
+          "path": "content/VolumeFileManager-uploadFilesAsync.md",
+          "sha256": "e94ad78034b70e49c557213755ef034abe5c0c280cd581bfc30d9685b659aabe"
+        },
+        {
+          "path": "content/VolumeManager-createVolume.md",
+          "sha256": "06e34121eb0798fb11ba300eceeb8a4a690f94369cfe1fb9fc2ce8ca2910b22d"
+        },
+        {
+          "path": "content/VolumeManager-deleteVolume.md",
+          "sha256": "f29557ed1b9aa7f7a953fc4f866f0202c485df887afef6f1bc5998402ee54f2d"
+        },
+        {
+          "path": "content/VolumeManager-describeVolume.md",
+          "sha256": "152c519e96ad2161494dece8431fa77f6a7be6564c17447b4d5ff8854d0a30a5"
+        },
+        {
+          "path": "content/VolumeManager-listVolumes.md",
+          "sha256": "fe1e521caabff62ddd9d0e98047644b46dcccf46aad51c22397a91cc983cbaf3"
+        },
+        {
+          "path": "manual.yaml",
+          "sha256": "2d6e2aec46389a3db744e22a04962cc1aa0899f2975c76c48e3000586008f5cb"
+        },
+        {
+          "path": "product-names.yaml",
+          "sha256": "49f8885e39ccf408d46df1628e32259033f35e3587a3a85e7774e37e3317c2b4"
+        },
+        {
+          "path": "source.yaml",
+          "sha256": "214ce50f5d5bd305b7eeb799879d15423c3c9e42b8ca3867bef81adeef019467"
+        }
+      ]
+    },
+    "images": []
+  },
+  "pages": [
+    {
+      "logical": "Authentication/addPrivilegesToGroup.md",
+      "token": "Zk2sduIEOoytTDxSFy0cUxiinpg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/addPrivilegesToGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-addPrivilegesToGroup.md",
+        "sha256": "ee55da73c25f954759e96c6b0ad3e02b936baa9c27362b8ccf0b0e9b3b86139a"
+      }
+    },
+    {
+      "logical": "Authentication/alterRole.md",
+      "token": "Ufpqdh2gaossHmxZ4CacIO0Hnyc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/alterRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-alterRole.md",
+        "sha256": "192fbcb36f0bd6bf75f0aa4d19bb34a905119216d46a3905e5f7675b8fd25bcc"
+      }
+    },
+    {
+      "logical": "Authentication/createPrivilegeGroup.md",
+      "token": "VDGtd5FmbobsfdxpGCZcQQlwnHf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/createPrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-createPrivilegeGroup.md",
+        "sha256": "8f219499c047dfdb9c06e30e4e8ddd072310336be89b0b9cf74f21925a6aae26"
+      }
+    },
+    {
+      "logical": "Authentication/createRole.md",
+      "token": "IzfldHDU4o8dDRx377ecqJmlnSf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/createRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-createRole.md",
+        "sha256": "6194b1d89dd6c17ed2f94f85315b8c5edda61ed1ec8b125116624ce5621b02dc"
+      }
+    },
+    {
+      "logical": "Authentication/createUser.md",
+      "token": "DMr4dKSItoNvtYx2XFscQA8RnWf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/createUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-createUser.md",
+        "sha256": "aef82eb4b77adf78a6d678c4e28dea2a9a2d3756e1510feaf8a65bc239f5d999"
+      }
+    },
+    {
+      "logical": "Authentication/describeRole.md",
+      "token": "ZmeDd4zoPo7EynxnyGOckvzvnsh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/describeRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-describeRole.md",
+        "sha256": "6297a6fa722b34cabc917cf20e159f18c6a3b9a0333177ee3a790f345cd9fd0e"
+      }
+    },
+    {
+      "logical": "Authentication/describeUser.md",
+      "token": "TR9OdLX5PoMZbMx4l2tcWKVmn3b",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/describeUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-describeUser.md",
+        "sha256": "5f59b3dc42655137fa0f11b27ce852d8d55b40ac8900d23daf7c1c95beb94212"
+      }
+    },
+    {
+      "logical": "Authentication/dropPrivilegeGroup.md",
+      "token": "CPCydbcK5oiXF4xm20ycwXu5nSh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/dropPrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-dropPrivilegeGroup.md",
+        "sha256": "c11570d60f1154d4863d31cdb1af08fe17fcd28d8acd4fc0329bfb731c6a21b1"
+      }
+    },
+    {
+      "logical": "Authentication/dropRole.md",
+      "token": "EzGSdmnVYoWJ0WxiglLcoxn2neb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/dropRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-dropRole.md",
+        "sha256": "eb9b64c99f235e80c24fb2fb1498d9bf0dc890bb472d6fecf2e38a6d599bb4ac"
+      }
+    },
+    {
+      "logical": "Authentication/dropUser.md",
+      "token": "KOkDdGDXQo1yA5x3lalcmtglnUe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/dropUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-dropUser.md",
+        "sha256": "edc92263afb185b18330d3f09213ee91acb421735170b47aa0d9f9d179f849d5"
+      }
+    },
+    {
+      "logical": "Authentication/grantPrivilege.md",
+      "token": "LcitdP8NuoIahexCUMQcOgg2nYg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/grantPrivilege.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-grantPrivilege.md",
+        "sha256": "1c5318d96534a2313961cd6391e6c622ef375d52d9a2cfbcd69b91b3f5857f79"
+      }
+    },
+    {
+      "logical": "Authentication/grantPrivilegeV2.md",
+      "token": "FQqadrhPqoTo3zxCjRWc6ryUnne",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/grantPrivilegeV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-grantPrivilegeV2.md",
+        "sha256": "92dbf12133953f52dfc6996686cdb2557ef26479304c7257c34f2cca484b68f1"
+      }
+    },
+    {
+      "logical": "Authentication/grantRole.md",
+      "token": "YjXDdG9vjoCXmJxnysrci2Y0nZd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/grantRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-grantRole.md",
+        "sha256": "1f55f31cabecd1a9c833095b0b9e8b9170202b362be975930479cb4f5f194bf0"
+      }
+    },
+    {
+      "logical": "Authentication/listPrivilegeGroups.md",
+      "token": "AxcldAxjAocxVVxW6WgcIu6Lnsd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/listPrivilegeGroups.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-listPrivilegeGroups.md",
+        "sha256": "209aa90be070a96e0d9daac0b9f09697bfcb78c67e114f3ba626c40f9bba78a5"
+      }
+    },
+    {
+      "logical": "Authentication/listRoles.md",
+      "token": "M4KYdO6CWofowQxFYDecYxjknEg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/listRoles.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-listRoles.md",
+        "sha256": "98e748caf0dfbdadba094f53999fa3fcfbf9159f73c0cdd7f8784197765dbe90"
+      }
+    },
+    {
+      "logical": "Authentication/listUsers.md",
+      "token": "Ewtkdz0gSo38D4xf9eecRyzynRd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/listUsers.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-listUsers.md",
+        "sha256": "ebf82890c19427b67a11d537d017f735dfd05ea886079c9c8bcc84ac0ac4d7f7"
+      }
+    },
+    {
+      "logical": "Authentication/removePrivilegesFromGroup.md",
+      "token": "PsIEd5UbFoIHIzxkXyCcgKwXnoe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/removePrivilegesFromGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-removePrivilegesFromGroup.md",
+        "sha256": "86a2adf5b08becaa4cc36da72e807e75c4daffb6cf3b0f982999a2f1c293a564"
+      }
+    },
+    {
+      "logical": "Authentication/revokePrivilege.md",
+      "token": "SOiMdD68wohoLqxFmltc6vwDnTf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/revokePrivilege.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-revokePrivilege.md",
+        "sha256": "e98623b6ca1ec41cc1fadef167c57fee83106e476068e61a0125e3669ec503ab"
+      }
+    },
+    {
+      "logical": "Authentication/revokePrivilegeV2.md",
+      "token": "Ai9jdBRUdoOaD4xOrtAcrwj2nEe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/revokePrivilegeV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-revokePrivilegeV2.md",
+        "sha256": "ea1395570ac0bade41cb457f40ba6edc267cead9e0744c0f0d779a2f96470efd"
+      }
+    },
+    {
+      "logical": "Authentication/revokeRole.md",
+      "token": "H5vPdKb4botW9IxeVC1cNyOJnSf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/revokeRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-revokeRole.md",
+        "sha256": "234b3bdb5409203464bd2a9e75e8c3ea11844d3587c0802e2f3da54be1f8d9fc"
+      }
+    },
+    {
+      "logical": "Authentication/updatePassword.md",
+      "token": "AnuCd3jgDojhA8x2kNFcddCynLh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/updatePassword.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-updatePassword.md",
+        "sha256": "e9691cebb4a0fb39a50286df06e837afa33a45207414e7acca987227239a012f"
+      }
+    },
+    {
+      "logical": "Authentication/updateUser.md",
+      "token": "AAudd8xDRoRfNLx6OpgcsfkpnVb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Authentication/updateUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Authentication/Authentication-updateUser.md",
+        "sha256": "a8b2551c73fef9273c601c25c0328f15dc15e52ba18fc73812c8d54a5f77824e"
+      }
+    },
+    {
+      "logical": "Client/CacheConfig.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/CacheConfig.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-CacheConfig.md",
+        "sha256": "c5144444578157e3f14d8e3ddc3889fbff311c977ebb76d32570c75e38b0d485"
+      }
+    },
+    {
+      "logical": "Client/ConnectConfig.md",
+      "token": "ErNidktYPodbDxxow0xcV5qHnof",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/ConnectConfig.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-ConnectConfig.md",
+        "sha256": "7b87faa3b0a4699c61ec6a9618742dcacb39c1f7dbda949e4f39985397c41ffe"
+      }
+    },
+    {
+      "logical": "Client/MilvusClientException.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/MilvusClientException.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-MilvusClientException.md",
+        "sha256": "1c2c0647ddf49b1c9ce8a74f2cc9c808a530043c6268e81f1b6bf9c032dba6c6"
+      }
+    },
+    {
+      "logical": "Client/MilvusClientV2.md",
+      "token": "IeOWd0yR2onm5Ex6XyqcrGjKnpS",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/MilvusClientV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-MilvusClientV2.md",
+        "sha256": "c916195a39d287be37597f559395c535b92718dfc792992c47f80292c0b7d046"
+      }
+    },
+    {
+      "logical": "Client/MilvusClientV2Pool.md",
+      "token": "Trm7dn8V2o4jEUxPJFmcuO15nkc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/MilvusClientV2Pool.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-MilvusClientV2Pool.md",
+        "sha256": "d6862a65baa8823a7dcf4640cfa1c4b294713428f5ff484fe0bf12495fbb0d10"
+      }
+    },
+    {
+      "logical": "Client/TelemetryConfig.md",
+      "token": "C5PrdABXTokjv0xcpb9cZQd5nSb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/TelemetryConfig.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-TelemetryConfig.md",
+        "sha256": "36dc83734fcd0f886d056272c8c7dfc8eed06270a624ef02c6f947b118609a34"
+      }
+    },
+    {
+      "logical": "Client/clientIsReady.md",
+      "token": "I1sMd0t6qoNuIWx3mjecEfjwnyc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/clientIsReady.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-clientIsReady.md",
+        "sha256": "d1dd6cebaf5f11df79c882187ab480be23337a4d3004e5e6370e3246daed006f"
+      }
+    },
+    {
+      "logical": "Client/close.md",
+      "token": "TX2vdOOxtomTrQxK4EbcjxPCn1g",
+      "source": {
+        "kind": "cloud",
+        "file": "content/Client-close.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-close.md",
+        "sha256": "60da5350877da603bba7a75c50d2ac5af1697bacc4a2ff365c74315560c97f44"
+      }
+    },
+    {
+      "logical": "Client/getServerVersionV2.md",
+      "token": "KrSgdfCaJosFp5xwHIAcV0tAnec",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/getServerVersionV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-getServerVersionV2.md",
+        "sha256": "de6d7dd74c15081656b964fb7f8c7bebf4b77197596543a4305f504ccc6bef1b"
+      }
+    },
+    {
+      "logical": "Client/getTelemetry.md",
+      "token": "OykrdeI7zobXOuxXsxBcId4pn8c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/getTelemetry.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-getTelemetry.md",
+        "sha256": "20b57f06579e7f434e7795380ccaeccee11eb7c2d9760a28959bc0c529ef81e5"
+      }
+    },
+    {
+      "logical": "Client/session.md",
+      "token": "Ay5BdddEboorRGxq3XacHXYHnwf",
+      "source": {
+        "kind": "cloud",
+        "file": "content/Client-session.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-session.md",
+        "sha256": "143f75daa1178cce0dd73b834187df0fb696d3b73a97538280ea199b5e748d3d"
+      }
+    },
+    {
+      "logical": "Client/startTelemetry.md",
+      "token": "NLr1dU4t1oyTHcxZvXUc10Aundb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Client/startTelemetry.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Client/Client-startTelemetry.md",
+        "sha256": "5121b385e339dd86141a2e476da22074d5516221ab44fbf879d4f20c02c9548f"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/BFloat16Vec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/BFloat16Vec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-BFloat16Vec.md",
+        "sha256": "0cf25bf87ff92eb57de54b93abf471ce24ba18fe89d0200248472d86efff330a"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/BaseVector.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/BaseVector.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-BaseVector.md",
+        "sha256": "51c25e350e97594af268dce270582b9139f5a74cf9f9c46b07302f1ffe6ac506"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/BinaryVec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/BinaryVec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-BinaryVec.md",
+        "sha256": "6abae470b542b19758770a4450c730da7b8878975ff4184d1f945b25b15bdb58"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/EmbeddedText.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/EmbeddedText.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-EmbeddedText.md",
+        "sha256": "638065be63006af5e0ac7b2d3c1f49dba5dbfb931f4a1034e90c6b42df79021b"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/Float16Vec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/Float16Vec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-Float16Vec.md",
+        "sha256": "4fa137d82e583f34a9f2d7d7e8503d8eeb71c576209b7a86c8952a3ce7b0cfb5"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/FloatVec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/FloatVec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-FloatVec.md",
+        "sha256": "fa806a0473f3dd4329f12b7edb90f5c33236579ee77da809664759836f4c0e24"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/Int8Vec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/Int8Vec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-Int8Vec.md",
+        "sha256": "25002af0f0011e2df03e62a5d019f8f3ef500c0b659c1b48d3b3a0285c7e7eed"
+      }
+    },
+    {
+      "logical": "Collections/BaseVector/SparseFloatVec.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/BaseVector/SparseFloatVec.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/BaseVector/BaseVector-SparseFloatVec.md",
+        "sha256": "c04664904d00a2530b02cfc0dbbf1d5d27c3a8489db9d1a896183bbd7143545d"
+      }
+    },
+    {
+      "logical": "Collections/CollectionInfo.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-CollectionInfo.md",
+        "sha256": "8f0a344de9f2cf5dfa362e9b677e2f4aa22fd40906c4fd268d92744c57b88ac2"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/CollectionSchema.md",
+      "token": "IXVHdXVncoEp64xD6vdcvUJwnlH",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/CollectionSchema.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
+        "sha256": "11851e5f1a4b4136ca664c080589b5fcf4ebc44ee747731092e8104187cdd868"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/addField.md",
+      "token": "XB9idvIRPo2fEix50dvcAsQHnCg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/addField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-addField.md",
+        "sha256": "bac5b049b596a4edbbe0e1869f9952432501503a78e5cf8d84fc3ad5bd7f7666"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/addFunction.md",
+      "token": "WI76dwejQosQWcxuhkccHOl7nXf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/addFunction.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-addFunction.md",
+        "sha256": "f5843af2ef8279ee1c20f8f810d971b690dad1dcf02d91ba95a1e556550ac9d4"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/getField.md",
+      "token": "AXWod56QkoprlXxOXkwcPXfonHg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/getField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-getField.md",
+        "sha256": "e452cc875c12b059d58315182ab51613910bc816a134da2572402f2ba1c04f15"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/getFieldSchemaList.md",
+      "token": "XssmdFjdZoXgyXxMDxWceywrnud",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/getFieldSchemaList.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-getFieldSchemaList.md",
+        "sha256": "7dd81173037588e4f9d27d52361d91166f92491a3ff49ff57366bc082d7756d1"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/getFunctionList.md",
+      "token": "UJg8dnXiUoB6FnxanBicIzcLnsb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/getFunctionList.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-getFunctionList.md",
+        "sha256": "03bf17746983b87636a70e69630e40d4c7a3293a91ea1a1ceef8fd5f3a174094"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/getStructField.md",
+      "token": "KJSvdrks9o6WOsxr0rZcPXe5ngn",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/getStructField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-getStructField.md",
+        "sha256": "181cc704dfcf02dcc5751a14034fadb96def6f95414b28454af9267c403d40b5"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/getStructFields.md",
+      "token": "S0Iudxn6NoqusZx4xjRcLWLpnGc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/getStructFields.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-getStructFields.md",
+        "sha256": "252fbdd90e42992ef3b2704b094c098e999cf20d154a656addc91f1269a18433"
+      }
+    },
+    {
+      "logical": "Collections/CollectionSchema/isEnableDynamicField.md",
+      "token": "XoUqdHpskoe2mOxPtITcHpPUnHg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CollectionSchema/isEnableDynamicField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/CollectionSchema/CollectionSchema-isEnableDynamicField.md",
+        "sha256": "1396db5c8eb1e7c2fa55b812a69b6730b8a2c05605971dadef12481b4f811841"
+      }
+    },
+    {
+      "logical": "Collections/ConsistencyLevel.md",
+      "token": "Q8IidbqKMopplgxSxaicS2o9nwc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/ConsistencyLevel.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-ConsistencyLevel.md",
+        "sha256": "71035c404e08710c7da62c1b831b342b57660219338628f535b5948830501236"
+      }
+    },
+    {
+      "logical": "Collections/CreateSchema.md",
+      "token": "DAIfdXKk5oCHeNxOUvCc1KcpnNh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/CreateSchema.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-CreateSchema.md",
+        "sha256": "00ce3ff4a564ebc94572ee6330dbdd7ba0d59f4013e326a1266a534bbae124f3"
+      }
+    },
+    {
+      "logical": "Collections/DataType.md",
+      "token": "RZ8idPxaho5yMoxJzGdc7QAcnNf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/DataType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-DataType.md",
+        "sha256": "98c41c0f71ff40aedeab4ea79f223fdfd6e5f64ef115065b7ce9748a24fb8986"
+      }
+    },
+    {
+      "logical": "Collections/EmbeddingList/EmbeddingList.md",
+      "token": "NQgpd7JHBoAgzzxU5PXcYml5nSd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/EmbeddingList/EmbeddingList.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/EmbeddingList/EmbeddingList-EmbeddingList.md",
+        "sha256": "c8d190e036795ac46ccacb0fad2fc3ef43d489819bb5a5ab84c1e3092ac3d1c7"
+      }
+    },
+    {
+      "logical": "Collections/EmbeddingList/add.md",
+      "token": "CJcWdpdqLoZiEExhfagc9A0jnag",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/EmbeddingList/add.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/EmbeddingList/EmbeddingList-add.md",
+        "sha256": "e4675c6f0bd6a24a28c78c46a77af737e57f303edee4923cc78ed3567ac4c0ab"
+      }
+    },
+    {
+      "logical": "Collections/EmbeddingList/getData.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/EmbeddingList/getData.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/EmbeddingList/EmbeddingList-getData.md",
+        "sha256": "0d70c677605556880f421209a07b71cdfb9357c441ffcd55d8837a1d4b8f28eb"
+      }
+    },
+    {
+      "logical": "Collections/EmbeddingList/getPlaceholderType.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/EmbeddingList/getPlaceholderType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/EmbeddingList/EmbeddingList-getPlaceholderType.md",
+        "sha256": "2c1fa5d8e3abeb3c0c8ce64c229083a6db227271e2b4f88293fa9f241f814e92"
+      }
+    },
+    {
+      "logical": "Collections/FieldSchema.md",
+      "token": "ZwKPdk2rzoQUU7xm4CHcPiZqnjh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/FieldSchema.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-FieldSchema.md",
+        "sha256": "f1d575d3f483b305e0ee594782fd0c65a93176fc2d5e44c6914614e9675d9c61"
+      }
+    },
+    {
+      "logical": "Collections/Function/BoostRanker.md",
+      "token": "Gl75dvp4MoxJRAxNsPYcdtunnFc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/BoostRanker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-BoostRanker.md",
+        "sha256": "8a1830602dcf6a44a389ea9ebaeb9de597f43ed1baa5ca6415466336a8089c54"
+      }
+    },
+    {
+      "logical": "Collections/Function/DecayRanker.md",
+      "token": "Knf4dT9GFopG6Hx89JKcl9CLnWN",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/DecayRanker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-DecayRanker.md",
+        "sha256": "a01602f7a8908e5e4be01ec0ee4103938df86563a9a81edc161f807aa31eb619"
+      }
+    },
+    {
+      "logical": "Collections/Function/Function.md",
+      "token": "FktXdVmoQoR9pcxSzlgcp3Iknjh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/Function.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-Function.md",
+        "sha256": "2032d4a8496a338fcd020d15b20a6a9ddea617f50a4d5096fc764973e66e7f81"
+      }
+    },
+    {
+      "logical": "Collections/Function/FunctionType.md",
+      "token": "HShjdZsU3oknh2x1ezkcRqGqn6b",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/FunctionType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-FunctionType.md",
+        "sha256": "1002877347dd4fab8a2d60d8e2faba86d0ab634295e2b74a34ed76d19dc15a5b"
+      }
+    },
+    {
+      "logical": "Collections/Function/ModelRanker.md",
+      "token": "ZKj1dLHd2otxtAxRL33cxVZznDb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/ModelRanker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-ModelRanker.md",
+        "sha256": "6dd1565266453c16b4f37de55bcd97683c239a87e71b0c6805e4244c793b62ac"
+      }
+    },
+    {
+      "logical": "Collections/Function/RRFRanker.md",
+      "token": "AVK9dgWG5oqvmgxYkxocGKLqnWb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/RRFRanker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-RRFRanker.md",
+        "sha256": "5c2f9561d32384e79db7793bd27a612ff09e8ab9721a92ee6c95530112ff8a11"
+      }
+    },
+    {
+      "logical": "Collections/Function/WeightedRanker.md",
+      "token": "WNqcdscscoj64pxr24jcITJKnLb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/Function/WeightedRanker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Function/Function-WeightedRanker.md",
+        "sha256": "6c965c9d6aa43665f682ce32513181da9c876ca672ee804b73884b02e2e74d11"
+      }
+    },
+    {
+      "logical": "Collections/RefreshExternalCollectionJobInfo.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/RefreshExternalCollectionJobInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+        "sha256": "6c8e460e89ed7c17cd186abd10c2c7bf7faafa4059ec5ff8fc69e05dda00d225"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/StructFieldSchema.md",
+      "token": "E48jdYsExowaeux0GV5cfKZTnPp",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/StructFieldSchema.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-StructFieldSchema.md",
+        "sha256": "13eeef2d851ce659c2109ffc1a35f2ae317cfb498b27b4136a7338dcb008b167"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/addField.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/addField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-addField.md",
+        "sha256": "21a78c2988e34e6c7434487ef2a81868f2653929b7baeeac4c74c4fc763406d1"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getDataType.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getDataType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getDataType.md",
+        "sha256": "2f8e4ef76f6003dd40908b4704440c41269733718448031a03eb6f84604210c4"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getDescription.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getDescription.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getDescription.md",
+        "sha256": "36503b14ee6970c096cc6fab5f10dcd433de74f5d84906ce08474a2950d9938b"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getElementType.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getElementType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getElementType.md",
+        "sha256": "00f67e1bee795510c39f1d48361bd36dc59feeb889ad64b2f10bbce0dd924c15"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getExternalField.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getExternalField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getExternalField.md",
+        "sha256": "0147624ad078a1832e7c0539c7ce0dd2b3e9ef0105f6de787d0768ed59896ce5"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getFields.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getFields.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getFields.md",
+        "sha256": "260a4cff240ded58c554e2ee59814fd7574a6018497bdccfa302eae019edbcfb"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getMaxCapacity.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getMaxCapacity.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getMaxCapacity.md",
+        "sha256": "519406fdec2acb1c126e9bfd0a7dcc4d010186d85d882c822e506a8c2cf92643"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getName.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getName.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getName.md",
+        "sha256": "5b7695fecace412867f4b56b2521334c52466040837e214191f7c48c47a6be24"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/getTypeParams.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/getTypeParams.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-getTypeParams.md",
+        "sha256": "61a5ac8e23351765bdf394dd786082d06e05cc683dada4a8af6340071d50d61c"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/setExternalField.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/setExternalField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-setExternalField.md",
+        "sha256": "5fcb082844f02ed530c9ab4919f692acd48757466e0d5b37787115d7476bf71a"
+      }
+    },
+    {
+      "logical": "Collections/StructFieldSchema/setTypeParams.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/StructFieldSchema/setTypeParams.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/StructFieldSchema/StructFieldSchema-setTypeParams.md",
+        "sha256": "08fe7c7d0550206a553671f38f3db11920677f622d7dc76a67ee0a47693fabe3"
+      }
+    },
+    {
+      "logical": "Collections/addCollectionField.md",
+      "token": "LaHmdGNGZog0JbxA8amcblpsnDR",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/addCollectionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-addCollectionField.md",
+        "sha256": "a7a8c8de9dbb646960b88508abe8f138beb7a6ccac2238a1dd85ff05f72c746d"
+      }
+    },
+    {
+      "logical": "Collections/addCollectionFunction.md",
+      "token": "Qbvcd9DG1ofMpuxVdEqcToU1nIb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/addCollectionFunction.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-addCollectionFunction.md",
+        "sha256": "31ccc83c235943955406afad05eb6efcc60d47f86b226bfc94f97934f6aadcee"
+      }
+    },
+    {
+      "logical": "Collections/addCollectionStructField.md",
+      "token": "RQT1dGVPloPOLAx8G2mcifFEnCc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/addCollectionStructField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-addCollectionStructField.md",
+        "sha256": "c6fb2931a355e32a2cbdf209da3f5ffa78b194a5fac5f3ad523ded9c703a81ac"
+      }
+    },
+    {
+      "logical": "Collections/addFunctionField.md",
+      "token": "GTZHdG3fMoBZi0x23BNctsO7nEE",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/addFunctionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-addFunctionField.md",
+        "sha256": "f8eb360cc5d451ae0aa969a26937c1013fcdbeefccb8ae60f362b035bda55e3b"
+      }
+    },
+    {
+      "logical": "Collections/alterAlias.md",
+      "token": "SkdsdSZ9lo79GYx31YEcvaSon4c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/alterAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-alterAlias.md",
+        "sha256": "0a001d95a5825c9c2dd15d3c0a987b0916d0d551b96b753cfee4f2f1041cfe76"
+      }
+    },
+    {
+      "logical": "Collections/alterCollection.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/alterCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-alterCollection.md",
+        "sha256": "f5f896ef3e7ab2d29721f6e17c37a38ebd437982b369d6077e8241272a7cbd16"
+      }
+    },
+    {
+      "logical": "Collections/alterCollectionField.md",
+      "token": "NRGzdPUvRoyltmxsdqKchWFTnTe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/alterCollectionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-alterCollectionField.md",
+        "sha256": "acf79f656c063a4786ae25f92ce5c30581085fef91d83da09b5ac4897c7f8799"
+      }
+    },
+    {
+      "logical": "Collections/alterCollectionFunction.md",
+      "token": "DfZadsub8olf6gx6HIKc3QIVnAg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/alterCollectionFunction.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-alterCollectionFunction.md",
+        "sha256": "49e41abe4877fb9ac9ced84e791858de2a95bb0bf03fad86d2d71ce66eece5d5"
+      }
+    },
+    {
+      "logical": "Collections/alterCollectionProperties.md",
+      "token": "NzCuda5k8oJHOOxVLk0cg7HInMg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/alterCollectionProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-alterCollectionProperties.md",
+        "sha256": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+      }
+    },
+    {
+      "logical": "Collections/batchDescribeCollection.md",
+      "token": "B4CpdqvN7oZy3zxB9fscTAG8n7E",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/batchDescribeCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-batchDescribeCollection.md",
+        "sha256": "f517ee28bbfaf463433e5ac6da513d4ef4b6c8f9ee1b7f8b9f8b33ef40f5f195"
+      }
+    },
+    {
+      "logical": "Collections/createAlias.md",
+      "token": "PA3Ad6PPYom1wexoyqgcGvNanyV",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/createAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-createAlias.md",
+        "sha256": "3082411dc95891feca520354992a2fff56b0b4b40f638d5b3182f9dcfd553b9a"
+      }
+    },
+    {
+      "logical": "Collections/createCollection.md",
+      "token": "LhrNdndqnoYPaZxCAMscINykno8",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/createCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-createCollection.md",
+        "sha256": "c16f8932707dd510f8c784f87239248e6ffca0a63358765c05eefe5d15048f82"
+      }
+    },
+    {
+      "logical": "Collections/describeAlias.md",
+      "token": "VStqdo03iougInxoHwMc8SJKnCe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/describeAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-describeAlias.md",
+        "sha256": "86beda437c57c430d83d13191e6490b0b7e9cffd31d8d0170a669451c37da36b"
+      }
+    },
+    {
+      "logical": "Collections/describeCollection.md",
+      "token": "WEE6ddFntowCIixVMCmc3pESnug",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/describeCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-describeCollection.md",
+        "sha256": "37d12eaa3932f3517d26341e5ad2cf6c871e289f0f63a387e20702de6f994a4f"
+      }
+    },
+    {
+      "logical": "Collections/describeReplicas.md",
+      "token": "E2hHdOb5BoCYhnxR9FWcerHrnsb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/describeReplicas.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-describeReplicas.md",
+        "sha256": "dbe2be7bddf7088c2c552dc0c0d1d5bf53915c64f8fd9362bfa58c97716f86ce"
+      }
+    },
+    {
+      "logical": "Collections/dropAlias.md",
+      "token": "OfL3da2p1oeJcRxMrxQcb1lbnd2",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropAlias.md",
+        "sha256": "3087fce1836af2cf9995c69cc812790f05b59ce795cad28da0186a6b7a37ee1b"
+      }
+    },
+    {
+      "logical": "Collections/dropCollection.md",
+      "token": "WzKzdXYFxodRQqxqBu8cNihTnPc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropCollection.md",
+        "sha256": "81b0968ea39cb9a04f3418626a31c95abfe2a60417d65197b61c2bde13610347"
+      }
+    },
+    {
+      "logical": "Collections/dropCollectionField.md",
+      "token": "PcFWdgr7VoPK74xt1mmcmH8gndf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropCollectionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropCollectionField.md",
+        "sha256": "287a8fa25bc17268191026eaabef46590a153cc959eafce1486ac26269a9d8a0"
+      }
+    },
+    {
+      "logical": "Collections/dropCollectionFieldProperties.md",
+      "token": "DU5gdncRGoDE0exDDUXcxAOsnIi",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropCollectionFieldProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropCollectionFieldProperties.md",
+        "sha256": "604550135abcccb84c83a3b01dd079894e74f552cce0ee8d69f8c751abf90f56"
+      }
+    },
+    {
+      "logical": "Collections/dropCollectionFunction.md",
+      "token": "K0wedJ57uoHCyXxOFtNc673tnuA",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropCollectionFunction.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropCollectionFunction.md",
+        "sha256": "a78d95b2ffad611549a8236b55506be78ac920d057d27c3b016fb86658f372be"
+      }
+    },
+    {
+      "logical": "Collections/dropCollectionProperties.md",
+      "token": "EM0nd4Q6toGP0zx0I40cX4OmnHh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropCollectionProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropCollectionProperties.md",
+        "sha256": "0f5f081cc666baa16befde0af07e1182ff70409b917b0327c9f14e0969b99482"
+      }
+    },
+    {
+      "logical": "Collections/dropFunctionField.md",
+      "token": "LUUvdGTqrog0AIxfea7cc9a1nCd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/dropFunctionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-dropFunctionField.md",
+        "sha256": "62c2e98d4b8945d8deb3cc5c72d16a34a40117ca3b1c05eea770dd5ad979674d"
+      }
+    },
+    {
+      "logical": "Collections/getCollectionStats.md",
+      "token": "RSNDdgCQ2oRIMWxeVafcNf8LnAc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/getCollectionStats.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-getCollectionStats.md",
+        "sha256": "d8f9e0638aedff8b71d042ee4deeb4342490db4c6fccab90bdac310e13e1e29e"
+      }
+    },
+    {
+      "logical": "Collections/getLoadStateV2.md",
+      "token": "JEgudTxxYocs2VxLjgccpB7SnOb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/getLoadStateV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-getLoadStateV2.md",
+        "sha256": "581af6d2302812abd359c089f50492c1c70d2a57dd8790a7844124f49b5bb96c"
+      }
+    },
+    {
+      "logical": "Collections/getRefreshExternalCollectionProgress.md",
+      "token": "FzEydqTwRoajhnxZOftcKxKpndg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/getRefreshExternalCollectionProgress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-getRefreshExternalCollectionProgress.md",
+        "sha256": "434c0a56375f623966fc6b99b643d36832c7e4338f396aaa8c9a3e211ec7dcbf"
+      }
+    },
+    {
+      "logical": "Collections/hasCollection.md",
+      "token": "NpcZdo5JooJWWnxh4RAcwPEOnOf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/hasCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-hasCollection.md",
+        "sha256": "0c8f088280f4901d6636476d64ed6833bbecdb1237fc9c782c0264fab7d24a55"
+      }
+    },
+    {
+      "logical": "Collections/listAliases.md",
+      "token": "DqOKdIhSZoQpDWxsUeocILbXn4g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/listAliases.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-listAliases.md",
+        "sha256": "efda1be5ac5a61e810a9fa3688f68950c69e76f80fc7ac0a303ee731abc8fdf6"
+      }
+    },
+    {
+      "logical": "Collections/listCollections.md",
+      "token": "VtCvd8vpoo1P7hxhJltcAIldnDg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/listCollections.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-listCollections.md",
+        "sha256": "e64c48a443b3e964852ab32ccbfe66b1954c78a14b63c3aac89e30a28e536cf9"
+      }
+    },
+    {
+      "logical": "Collections/listCollectionsV2.md",
+      "token": "Ot93dm25goTTYOxcXsWcbjq0nsb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/listCollectionsV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-listCollectionsV2.md",
+        "sha256": "8a748618c021a3f819dc3d87a3f43fb22883da10e442339f2f101c7d48ea08b9"
+      }
+    },
+    {
+      "logical": "Collections/listRefreshExternalCollectionJobs.md",
+      "token": "P9MFdEHMKoAfshxQhamcWrGknWg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/listRefreshExternalCollectionJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-listRefreshExternalCollectionJobs.md",
+        "sha256": "f4b0d949d803db828d83edbc84ea503453cff242ea57ae9f30188a9dd167467b"
+      }
+    },
+    {
+      "logical": "Collections/refreshExternalCollection.md",
+      "token": "G8JydoIzPoKb2MxASemcW2spnbe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/refreshExternalCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-refreshExternalCollection.md",
+        "sha256": "9047170d5881c4d2d4be5d2e83602106cd0befab42f961203f64861957bbb3fd"
+      }
+    },
+    {
+      "logical": "Collections/renameCollection.md",
+      "token": "U7Ipdm0FTo8FCVxaxbZcwMygnWd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/renameCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-renameCollection.md",
+        "sha256": "df05f05bf939b6143f0f4be7825e3a2b883c65ef9dbbbeabb5cef9a5d758152e"
+      }
+    },
+    {
+      "logical": "Collections/truncateCollection.md",
+      "token": "JiLLdfLlPoKWL6xEgOAcdCU3nol",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Collections/truncateCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Collections/Collections-truncateCollection.md",
+        "sha256": "9ac7b57dbd3ca3e84422cf755beb0822accb9a9061e3d53e57375cd18d7ed68d"
+      }
+    },
+    {
+      "logical": "DataImport/BulkFileType.md",
+      "token": "FGZadH85KoLEhRxkbLxcc1zbn4c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkFileType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/DataImport-BulkFileType.md",
+        "sha256": "54abf31c5cc9bb1e02657228533f31f2475595586b47e5660ca88eab74376577"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport.md",
+      "token": "NIm8dRx2Aozt4Qxv1Q6cAm3Fn97",
+      "source": {
+        "kind": "cloud",
+        "file": "content/DataImport-BulkImport.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/DataImport-BulkImport.md",
+        "sha256": "481bdc943129183f03c59637a89dbf4f48b0c0a461505f402e104ff8bc68537e"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport/abortImport.md",
+      "token": "RayydoBX1oNrb0xAiOtciVyen9c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkImport/abortImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/BulkImport/BulkImport-abortImport.md",
+        "sha256": "347b6c8f44f9f7297c5a1bf5b5e25c634fe8ae9a5e6826c65dfa95073a06b2b1"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport/bulkImport.md",
+      "token": "HlcKdFOnpouIUjxL5hLcUU1GnFb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkImport/bulkImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/BulkImport/BulkImport-bulkImport.md",
+        "sha256": "7d9964727e46cac1e6987ef746d3b0f4fdf38971783f5a132b07ca99222d00d0"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport/commitImport.md",
+      "token": "DFyndL57goJMr0xAcMEcVq5Lnhh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkImport/commitImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/BulkImport/BulkImport-commitImport.md",
+        "sha256": "2ae9cf5afd13406f2f8d6e636c438754f290b6c44998605d28f0fdfef9f44321"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport/getImportProgress.md",
+      "token": "OFZ3dUGwmoarOBx6FHScZwwtn8f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkImport/getImportProgress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/BulkImport/BulkImport-getImportProgress.md",
+        "sha256": "da668f5fbf436b180ddcaa59b19a874bfde61e25a12f065e8c819b4d30add4fb"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport/listImportJobs.md",
+      "token": "KZc2dLt74oh6VzxS4EYc7cEsn3d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/BulkImport/listImportJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/BulkImport/BulkImport-listImportJobs.md",
+        "sha256": "9c377919263c4e299fa62eec976952a872df7c562f6eb18c2ebd08e0a284404c"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/LocalBulkWriter.md",
+      "token": "N9dldTSNMopDzfxXCTmcKSGynvd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/LocalBulkWriter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-LocalBulkWriter.md",
+        "sha256": "662659df074d9f02131d492b9d752d7519f0157f7306aca25d3634313c7746be"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/appendRow.md",
+      "token": "LzctdSxZ9ogGTwxx1yXcTc7ynvf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/appendRow.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-appendRow.md",
+        "sha256": "9dc4736774806e4f821e4e78cf05ac6e7a154eb75caebce4dfe221f65af818be"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/close.md",
+      "token": "OEcUdoX1yoc94axfwpjcdA2jnEf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/close.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-close.md",
+        "sha256": "433058d237d93ebe17a84439908694992ab19bb7d5d19662d2bf2a7ba7278c37"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/commit.md",
+      "token": "OUhTdWnXBoHqKdxTA0HcdMY5n4b",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/commit.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-commit.md",
+        "sha256": "b80518be1cb6456ef7644e189ac29462357a947eb5f53507cc8dcd0e4d9eeed8"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/getBatchFiles.md",
+      "token": "BLFEde4BuoCjTSxjYSUcZerEnOb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/getBatchFiles.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-getBatchFiles.md",
+        "sha256": "d9597197befbe6bde74042e119b25c92b947e9aea6c3597608131c7247ac6fe4"
+      }
+    },
+    {
+      "logical": "DataImport/LocalBulkWriter/getTotalRowCount.md",
+      "token": "AUQvd5EdFomWEWx3DrwcffYHnmb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/LocalBulkWriter/getTotalRowCount.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-getTotalRowCount.md",
+        "sha256": "7174a0fc1ad3db231938d2397e33a67f9f84465d7dab7fe4fbb5651864805db6"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/RemoteBulkWriter.md",
+      "token": "JETLdPGdboaeksx2o7acgo8lnMc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/RemoteBulkWriter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-RemoteBulkWriter.md",
+        "sha256": "fced4a8944dfbe64d3df07c347c6724b96b8969876b9e62bf19b5a7336518655"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/appendRow.md",
+      "token": "ZWoqd1OFgoYwGyxWmz9ciWwsnZx",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/appendRow.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-appendRow.md",
+        "sha256": "969368135da4408396bdbec55fc4e09b2aada0afd07d22816d5d594ac2d571b0"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/close.md",
+      "token": "ByKadzyxVodrkxxhaGuc4HtFnWh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/close.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-close.md",
+        "sha256": "d0458672e04a803d3b63785cfa7297add32d12a32336e10b44080809c48a22bf"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/commit.md",
+      "token": "SJ3ndk2d7oQbAOxP5iHcGtr1nrb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/commit.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-commit.md",
+        "sha256": "39227f10f68878a98c00162489699daca7047322e361d21a118247f7b28dfdea"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/getBatchFiles.md",
+      "token": "YlpQdEUnKoFR3xxizt2cCV8UnZb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/getBatchFiles.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getBatchFiles.md",
+        "sha256": "be2fcb3677db1f26b7fbb5451ff45505b8a56499ab78ef24840415c286df00db"
+      }
+    },
+    {
+      "logical": "DataImport/RemoteBulkWriter/getTotalRowCount.md",
+      "token": "QH3hdlzwDoxHjTxPj39c6qMSnbg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/RemoteBulkWriter/getTotalRowCount.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getTotalRowCount.md",
+        "sha256": "a0d02ed41d1e07a32896137f15379215da3612962c57a8856d23a0ec06166a35"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/VolumeBulkWriter.md",
+      "token": "NtxedWgOpof2Qtx8BU2ckktunWc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/VolumeBulkWriter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-VolumeBulkWriter.md",
+        "sha256": "157a7e82bf44bf29ff81570f2506a6f8fd10f320d8587c4ca803b1bfc8d4ea81"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/appendRow.md",
+      "token": "IBAFdWOAKogmCIxHzVIc4NaDn4g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/appendRow.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-appendRow.md",
+        "sha256": "9f796e4f3e6dae1c69c2fc2674b9a6bbdae1cd5b6c0462c9d38ce1e257a96d18"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/close.md",
+      "token": "XNDudZqpgo0Fj3xnXYnckQlYn3d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/close.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-close.md",
+        "sha256": "86fc3bf2683ff0d96c6322c6a8f2e6c2bb9cac9c03ff0e266b310477c5d4905a"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/commit.md",
+      "token": "V39Ady6thoD9cCxBcopcquFKnzc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/commit.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-commit.md",
+        "sha256": "090410d4f3fff60f8f1f51e904217935e78c07daf3d4148d2bf9908d6c636712"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/getBatchFiles.md",
+      "token": "VlvQdg0fHoy8Uhxr8d6cpUnLn5y",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/getBatchFiles.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getBatchFiles.md",
+        "sha256": "f36202d776d7464f7ba8c4e136cdf9f2f2a4bb6b2b60f344856c5f6224326c5f"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/getTotalRowCount.md",
+      "token": "JgY9doHQjoNBfMxVnpfcZeHongb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/getTotalRowCount.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getTotalRowCount.md",
+        "sha256": "82eaedd0b59dde786f15e971791f5934a1674087eb71c4f78f46d092ac994e37"
+      }
+    },
+    {
+      "logical": "DataImport/VolumeBulkWriter/getVolumeUploadResult.md",
+      "token": "GoMYdKZRforUT0x23CDcyDKgnFf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/DataImport/VolumeBulkWriter/getVolumeUploadResult.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getVolumeUploadResult.md",
+        "sha256": "660dda3d0113c05d65df4db0b044bfebb6b0820ec6f23322712042fee797c3f8"
+      }
+    },
+    {
+      "logical": "Database/alterDatabase.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/alterDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-alterDatabase.md",
+        "sha256": "44ca99e12757832fec5adab3ee8b86378f07eda90097123c10ee8b30021cf645"
+      }
+    },
+    {
+      "logical": "Database/alterDatabaseProperties.md",
+      "token": "HQXgddhkMoC3onxxjFjc46W3nNf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/alterDatabaseProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-alterDatabaseProperties.md",
+        "sha256": "8d467a47dbe3792d28e87b39079e1071182f657c58a30c25a0025ef48498bacc"
+      }
+    },
+    {
+      "logical": "Database/createDatabase.md",
+      "token": "LirKdHD5lomrfSxXrZzcOAWpnMf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/createDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-createDatabase.md",
+        "sha256": "3b1aec56d39e06a4e4208a4159f0b9e121968262c00cea6fface852f11cdbd66"
+      }
+    },
+    {
+      "logical": "Database/currentUsedDatabase.md",
+      "token": "UCpTdpkNEoHDyjxxCqqcZLSXnAe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/currentUsedDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-currentUsedDatabase.md",
+        "sha256": "b15c9bc5f05bfaeda1245531fa77fe8d344d83e0c75a881368cb6a36b743437b"
+      }
+    },
+    {
+      "logical": "Database/describeDatabase.md",
+      "token": "VZ64davS5osZHKxxbPac3Ixtnlc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/describeDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-describeDatabase.md",
+        "sha256": "287ac48c3bc126de60235de2e9446c8204428fd390141011f8f31232bdb4b3ef"
+      }
+    },
+    {
+      "logical": "Database/dropDatabase.md",
+      "token": "N4TUdZOmso4MVfxTYFbcVQ3Kn1c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/dropDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-dropDatabase.md",
+        "sha256": "aa1bea95f1b1d7b12ba0bf09783b2c2ebee6ae997a178193ea799cc3ff90bcbb"
+      }
+    },
+    {
+      "logical": "Database/dropDatabaseProperties.md",
+      "token": "IeNKdLhpKovMZ4x6sYtc6ZEsnqg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/dropDatabaseProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-dropDatabaseProperties.md",
+        "sha256": "f6d0a2f2d0127391af29f28e1da382e090640e2377327cbe47a7a4ac4f5483f0"
+      }
+    },
+    {
+      "logical": "Database/listDatabases.md",
+      "token": "X2dbdeazuofnEVxVQtgcBHujnvf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/listDatabases.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-listDatabases.md",
+        "sha256": "009d8ca7417956df358c4e145253868f2553ce7b10a5947b40d8f060c900ed43"
+      }
+    },
+    {
+      "logical": "Database/useDatabase.md",
+      "token": "I0cddYcHmorxaYxChficr214nAf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Database/useDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Database/Database-useDatabase.md",
+        "sha256": "22c3e406d66c3d31532971d1b56dc238e8429629d72b7d6a15f73e5669e6c338"
+      }
+    },
+    {
+      "logical": "FileResources/addFileResource.md",
+      "token": "H0kadFay8oD1d0xserJcuL8wnhf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/FileResources/addFileResource.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/FileResources/FileResources-addFileResource.md",
+        "sha256": "17e47fdbbd6e05c723ce3078870a05eee4cdf73659c4ec504a8dc2b286dffa03"
+      }
+    },
+    {
+      "logical": "FileResources/listFileResources.md",
+      "token": "JbG0d6GAdoOpkixsVUpcE0YMnPd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/FileResources/listFileResources.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/FileResources/FileResources-listFileResources.md",
+        "sha256": "0d9ef863187537a564dd1f0ddbc6eee8449a76c6cbff647208f3ccd22e98ed0e"
+      }
+    },
+    {
+      "logical": "FileResources/removeFileResource.md",
+      "token": "I5yTdfJXNoHDICxSwWXcNjwxnoc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/FileResources/removeFileResource.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/FileResources/FileResources-removeFileResource.md",
+        "sha256": "f0262618dd8e3eee73655a37e0fc20cc3c9b3aaa5fd5f1436e60c9b179162225"
+      }
+    },
+    {
+      "logical": "Management/CompactionState.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/CompactionState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-CompactionState.md",
+        "sha256": "b31605230ea81f9e7064317ac723c9a7863fab41394376e7b09ad4ce53fc5ee5"
+      }
+    },
+    {
+      "logical": "Management/CompactionTaskState.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/CompactionTaskState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-CompactionTaskState.md",
+        "sha256": "9cd6cb51a52bd4aa59ccb752fdf8c5a133ec1e9319460a2284d747f2b9e42fae"
+      }
+    },
+    {
+      "logical": "Management/CompactionType.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/CompactionType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-CompactionType.md",
+        "sha256": "67e76a76d0542905e4202e0037c9a4909d4f60c9efafaacfe8c264157fda8d01"
+      }
+    },
+    {
+      "logical": "Management/IndexParam.md",
+      "token": "PpTcd5ptzoYJjZxRPdMcQvSjnDc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/IndexParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-IndexParam.md",
+        "sha256": "9bb685e8df82c19570f69d167bc0501f484c7f5d9359703073d8c636c9cc509a"
+      }
+    },
+    {
+      "logical": "Management/IndexType.md",
+      "token": "Zh6adGbCBoqXsPxnvGXcfrMwnhc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/IndexType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-IndexType.md",
+        "sha256": "7eecd0ca33e71a9edd994d1961e34ff3fd914b862b4b57bd029e463a8f116a9f"
+      }
+    },
+    {
+      "logical": "Management/MetricType.md",
+      "token": "GEcrdVWnboOetOx08RrcRHVhn3g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/MetricType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-MetricType.md",
+        "sha256": "66af7d19e98f7da7bf20770773eb7978078604f2e4dfd2e4dfd3a88705402ee4"
+      }
+    },
+    {
+      "logical": "Management/alterIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/alterIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-alterIndex.md",
+        "sha256": "53b8283d763e1b2223f593fae593c5e57cd695682ed92b133bfd746e15dfaf6c"
+      }
+    },
+    {
+      "logical": "Management/alterIndexProperties.md",
+      "token": "NNiQd9MxVocy3ux400jcUabhnsh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/alterIndexProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-alterIndexProperties.md",
+        "sha256": "85694667a681fe58de640e066e9ff27289a10f31a5e449551429ebed4c3abe4e"
+      }
+    },
+    {
+      "logical": "Management/checkHealth.md",
+      "token": "TSuFdRAGiopuefxPbEVczwlCnRg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/checkHealth.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-checkHealth.md",
+        "sha256": "e30cefb2c0681ba9af374f156c7579c5c158f6ee85dfe177aa68db63a912ad25"
+      }
+    },
+    {
+      "logical": "Management/compact.md",
+      "token": "LDQsdzUJQotV2GxWGaqcFkDenuq",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/compact.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-compact.md",
+        "sha256": "45fe4e48aa43c4d14cd772e12587f344e65fe18d60af1bcc75577615b31c54eb"
+      }
+    },
+    {
+      "logical": "Management/createIndex.md",
+      "token": "Mz7NdzJkfo3A17x7YAlc3m0Xnbc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/createIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-createIndex.md",
+        "sha256": "29c69762a3b57bbdddb51f21b4b4206a9cc8126165c17eee948004531a27a595"
+      }
+    },
+    {
+      "logical": "Management/describeIndex.md",
+      "token": "HH9bdZvbuoblNfxXeLycoHsSn9g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/describeIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-describeIndex.md",
+        "sha256": "9caf314af608fb6ac5c3b5f53d9c3ab623377dbd48aedf9649bdc0bd72e99c20"
+      }
+    },
+    {
+      "logical": "Management/dropIndex.md",
+      "token": "XFs1dqEocoNydExQDjicp4V2n7d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/dropIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-dropIndex.md",
+        "sha256": "31376dfebe41fe115f7ef85fbd8b7e144f6a233df4e4095cb6fae512c60147d8"
+      }
+    },
+    {
+      "logical": "Management/dropIndexProperties.md",
+      "token": "NQSXdTousodlN4xy1WZc7Nc8n2e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/dropIndexProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-dropIndexProperties.md",
+        "sha256": "b9f18266c0aa3561319967a7e15432a2f6b0b8c29fffc6ef632a4d2e9e4e387a"
+      }
+    },
+    {
+      "logical": "Management/flush.md",
+      "token": "SfTCdUemEoNBDbxvn7PcHguFnPn",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/flush.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-flush.md",
+        "sha256": "ff41e3755f9847ebbf12c5ebfad48ec7f9dae53c49172aa8b85a8e9b99ce932f"
+      }
+    },
+    {
+      "logical": "Management/flushAll.md",
+      "token": "KQqgduahOo13yOxiRMgcfXQxnxd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/flushAll.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-flushAll.md",
+        "sha256": "f6a98106b2ecf2fb81968dc7ff0c4b25ff9bbe03ac7311f4a88a9775af26352c"
+      }
+    },
+    {
+      "logical": "Management/getCompactionPlans.md",
+      "token": "BDNBdbEOioqnlKxRd3DcY7wRncg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getCompactionPlans.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getCompactionPlans.md",
+        "sha256": "676cf949e4c8066a1fd50726d666c6edb29e96ddecd08eb20374c7b54a542b79"
+      }
+    },
+    {
+      "logical": "Management/getCompactionState.md",
+      "token": "A2Vpd1kXsoF5uexKYb8ckcGMnWe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getCompactionState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getCompactionState.md",
+        "sha256": "44641fc84a3e9b2abfd9ddf011dd1d1eca6cec86d927f776e72c00f5edd3cfba"
+      }
+    },
+    {
+      "logical": "Management/getFlushAllState.md",
+      "token": "U55Vd0IR9oz8m9xS76scr4KDnNh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getFlushAllState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getFlushAllState.md",
+        "sha256": "e86c12a6b1e115446d29eb64e7779abfc85d6505ae3cbbdc2af6c6be908e4d2f"
+      }
+    },
+    {
+      "logical": "Management/getLoadState.md",
+      "token": "UN0oddDrNoaIq2xDGCLcG9XCnob",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getLoadState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getLoadState.md",
+        "sha256": "21f7323ccfbfdd9cc464fc8ad0cd43af43e73c084468ac2b438c643c2f7e3d1e"
+      }
+    },
+    {
+      "logical": "Management/getPersistentSegmentInfo.md",
+      "token": "Qg8wdRoRdoan3pxQnJLcOW5jnub",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getPersistentSegmentInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getPersistentSegmentInfo.md",
+        "sha256": "6dcc95bef2cbe7dcf779d5d29805c583d35af72f4b4c37072f853bfa83145345"
+      }
+    },
+    {
+      "logical": "Management/getQuerySegmentInfo.md",
+      "token": "QuXrdxjjro2u25xZChncXfBunlO",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getQuerySegmentInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getQuerySegmentInfo.md",
+        "sha256": "53937fc8a1357d95cb5a0f8d97196714264caff09af92bbe2b634b7646dc6884"
+      }
+    },
+    {
+      "logical": "Management/getServerVersion.md",
+      "token": "FuDHdadxHoX9qSxe4aac4wzNnRh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/getServerVersion.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-getServerVersion.md",
+        "sha256": "f574ef00003a991843d1a12dbd7dffa7c8f307824b7c0caa495facf3d7228508"
+      }
+    },
+    {
+      "logical": "Management/listIndexes.md",
+      "token": "Lq2vdHAmAo7m6axzZOpcWdkcnzd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/listIndexes.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-listIndexes.md",
+        "sha256": "8010da8c397da829585fa1dbbf40e62e5168ffd7f17006571d57be2ae514c105"
+      }
+    },
+    {
+      "logical": "Management/loadCollection.md",
+      "token": "EHnydLjdkoNJCUxSM4ocd6Cfnrb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/loadCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-loadCollection.md",
+        "sha256": "3e60902d9f3c54804e10884d5479d3616808ac006390e914154e00c8addadde8"
+      }
+    },
+    {
+      "logical": "Management/optimize.md",
+      "token": "SxrVdEzD4oLV9MxZbuzc6ltNnKe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/optimize.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-optimize.md",
+        "sha256": "e203e30f174af72cc3ebcac315ff5560cb601faa600f5adda790e7934f169046"
+      }
+    },
+    {
+      "logical": "Management/refreshLoad.md",
+      "token": "Njodd6A2romru0xEX3cckwPlnpb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/refreshLoad.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-refreshLoad.md",
+        "sha256": "34353df3ee9e84b3f449daabd837ef9715464b1c9fdaccbbc67d5c92f497af5e"
+      }
+    },
+    {
+      "logical": "Management/releaseCollection.md",
+      "token": "AjbDdUJTuoB9MqxN5PDcyYeLnRe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/releaseCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-releaseCollection.md",
+        "sha256": "8b9e6affd23740463160840cc813b4e12ee3bf76db0f9d9f91a6ed99c3bc03f5"
+      }
+    },
+    {
+      "logical": "Management/updateReplicateConfiguration.md",
+      "token": "EQ2LdAQqIo79HAxVl45cS8pknTe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Management/updateReplicateConfiguration.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Management/Management-updateReplicateConfiguration.md",
+        "sha256": "5a11e304046bdb8d743e6ad17066e87906c30b2b596442b98cbfeb8162d62af3"
+      }
+    },
+    {
+      "logical": "Partitions/createPartition.md",
+      "token": "Un23d2Ac7ovfQsxFDIsczDYzn9d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/createPartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-createPartition.md",
+        "sha256": "788e40ab010099aa50360281d883ab710fcb20327e0f26ece30717e6f2ddb310"
+      }
+    },
+    {
+      "logical": "Partitions/dropPartition.md",
+      "token": "GfGfd7P5Aong4Fx4bctc4SQPn1g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/dropPartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-dropPartition.md",
+        "sha256": "e3506cbf229fb3b9b465dbc2318ce8959e02db9b7601b96bdfa573a07cad5b3c"
+      }
+    },
+    {
+      "logical": "Partitions/getPartitionStats.md",
+      "token": "TOfvdLLzaoWJydxBTPQcKevfndd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/getPartitionStats.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-getPartitionStats.md",
+        "sha256": "75918bce933f6f10a1400149555f27a7ce60a56a01b3c0d9fe4fe152ea32e781"
+      }
+    },
+    {
+      "logical": "Partitions/hasPartition.md",
+      "token": "NF0FdJbD7o5HHtx9kxwczbq0nwf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/hasPartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-hasPartition.md",
+        "sha256": "b9cbee303f216ae6353e7564fca2fcd76585a5e2d44257956ad6c6e9f6977896"
+      }
+    },
+    {
+      "logical": "Partitions/listPartitions.md",
+      "token": "Jj60dRCiVoLLRzxVCiGcjI37nHc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/listPartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-listPartitions.md",
+        "sha256": "6afc7d40213b5a80b7be5f31b81bf0e8052e40f21eeed7301e9aa2aeab838a84"
+      }
+    },
+    {
+      "logical": "Partitions/loadPartitions.md",
+      "token": "QHhAd0ObroZgicxARuKcOqEmnfb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/loadPartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-loadPartitions.md",
+        "sha256": "62aa46f3433057eb95dc3a87c3a0e0cbeee97907af8d4545e0c27a7ac13bff34"
+      }
+    },
+    {
+      "logical": "Partitions/releasePartitions.md",
+      "token": "DykedGfgOo5JM7x6ZmncT5i9nVf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Partitions/releasePartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Partitions/Partitions-releasePartitions.md",
+        "sha256": "7f09372c51a04f494cd7fa221ae7aa856e1f2e593a0ff60357aa4cd54d4fae21"
+      }
+    },
+    {
+      "logical": "Snapshots/RestoreSnapshotJobInfo.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/RestoreSnapshotJobInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+        "sha256": "98a99e0e1c63c7a8ca608a14ac5300ab48b2a3c842315faa661699a63a658ce1"
+      }
+    },
+    {
+      "logical": "Snapshots/createSnapshot.md",
+      "token": "JhCEdppKrowJIqxFusBc2TXsnSg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/createSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-createSnapshot.md",
+        "sha256": "3279161d54552e993a0bb7dec2ccb17a8521491762ab68a9ce7a79aedc1ca71a"
+      }
+    },
+    {
+      "logical": "Snapshots/describeSnapshot.md",
+      "token": "CJEzd0riyoJkcUxdYvjcKPoWn3c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/describeSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-describeSnapshot.md",
+        "sha256": "4bf88ee33b4271b9f6533f3822a68360c0f458a7a7decc0a21d8a33d2bb34f64"
+      }
+    },
+    {
+      "logical": "Snapshots/dropSnapshot.md",
+      "token": "EeWldhw4AoT5WqxO8GgcSfjEnpb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/dropSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-dropSnapshot.md",
+        "sha256": "8bc14c45ba1b46180b9ad48fc086410e915f896b1b00d5e34b9b68df70893da0"
+      }
+    },
+    {
+      "logical": "Snapshots/getRestoreSnapshotState.md",
+      "token": "KXdUdGpt7oD3dkxHZcfcIAQBnNg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/getRestoreSnapshotState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-getRestoreSnapshotState.md",
+        "sha256": "3831cd898e7a29d3583124294c3dc007a9afc8ae1a77c811336be0c30f93e4e3"
+      }
+    },
+    {
+      "logical": "Snapshots/listRestoreSnapshotJobs.md",
+      "token": "I98vddTeco48kYxHEkOccG9ynYe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/listRestoreSnapshotJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-listRestoreSnapshotJobs.md",
+        "sha256": "a671bade8ae65e969d39d3f89957156dddec0f5ed3003c201954f12419ed2a9d"
+      }
+    },
+    {
+      "logical": "Snapshots/listSnapshots.md",
+      "token": "ZhiOdVH0uoMI0axpcYMcfhQXnkf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/listSnapshots.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-listSnapshots.md",
+        "sha256": "fc7ae842eb5bc64e53b5204b1b92137545df7a08c4cb2d8ec47d58a0d6b454c9"
+      }
+    },
+    {
+      "logical": "Snapshots/pinSnapshotData.md",
+      "token": "BBYgdwIV5onkWxxowAhcCl5rnzc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/pinSnapshotData.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-pinSnapshotData.md",
+        "sha256": "0d76774297a5a259d4000db97c53cae740cc088e1d226dad43170d798ea71e87"
+      }
+    },
+    {
+      "logical": "Snapshots/restoreSnapshot.md",
+      "token": "SF5wdcArioRIsxxVzNjcgIhJnrc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/restoreSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-restoreSnapshot.md",
+        "sha256": "d71b2e3eb97af6e9b0f61e1df29f66348f74c50614a59cfb775046459abf1175"
+      }
+    },
+    {
+      "logical": "Snapshots/unpinSnapshotData.md",
+      "token": "SachdJS5AopAZyxEfloceBnnnqg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Snapshots/unpinSnapshotData.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Snapshots/Snapshots-unpinSnapshotData.md",
+        "sha256": "cb03656bd87c0fdbf590a79d8637cbf4ee2481091f104e67cb84bbb10a8e3d84"
+      }
+    },
+    {
+      "logical": "Vector/AggregationBucket.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/AggregationBucket.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-AggregationBucket.md",
+        "sha256": "fa9b0846e49ab380438ef6cf3a906078d116273f25852896bceb58f3c128e7bc"
+      }
+    },
+    {
+      "logical": "Vector/AggregationHit.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/AggregationHit.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-AggregationHit.md",
+        "sha256": "e0828d16156256a4ae05fa9559f705a168d5a75f075eefcf3c3e281ecb66006b"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionChain.md",
+      "token": "U0mKd1nlXoWkDqxf9zRcoURVnCb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionChain.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+        "sha256": "fdcf0be7822e0fd5cc1d963dfd8988e791415298eb9f7b62c2001830c5b8bb0c"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionChainArg.md",
+      "token": "RoiCd1E9QosTydxlBr9cURj5nne",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionChainArg.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainArg.md",
+        "sha256": "74bae497703d4016ed0b87ed21a8451f6a2ecdd1ffac8ea9e2e0d1df88d96647"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionChainExpr.md",
+      "token": "RyvBdUjTKo2sF4xtwoRc2FNbn3d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionChainExpr.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+        "sha256": "94ecf01ab451b9c6fc642322aff107f17c13745b3f6ae93cfc8ec7a856b90121"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionChainOp.md",
+      "token": "A6jodK8uxonu3Gx8pS6ccsJtnte",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionChainOp.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+        "sha256": "0aeb8e16c42be043be3085b0ab54c9b2111ba412aa74fb52ad9257ea6ff7f766"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionChainStage.md",
+      "token": "E1GAdX9woo39BTxEwfocb6fVnCb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionChainStage.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+        "sha256": "4e4c730bbfac789375113f8de4c1f2e537e4e058661d9372f0399ec9b62c04a5"
+      }
+    },
+    {
+      "logical": "Vector/FunctionChain/FunctionParamValue.md",
+      "token": "HYTwdAVAEo85oqxQPI4ctxErnDh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionChain/FunctionParamValue.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionChain/FunctionChain-FunctionParamValue.md",
+        "sha256": "b85cf1454e138a948fe6a8260d4b6ce4eccd5bbb75717ebfdcb4f3c57850b31b"
+      }
+    },
+    {
+      "logical": "Vector/FunctionScore/FunctionScore.md",
+      "token": "QwsCdrceioo36Bxu2ricF15knUh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionScore/FunctionScore.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionScore/FunctionScore-FunctionScore.md",
+        "sha256": "383bc4d0cc6363be0d148972f7a46a9b5d124a7f96f52f954cb40326248bbea5"
+      }
+    },
+    {
+      "logical": "Vector/FunctionScore/addFunction.md",
+      "token": "WMdhdOQGWooN4axfpQQcIRGTnsb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionScore/addFunction.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionScore/FunctionScore-addFunction.md",
+        "sha256": "ec82ef9b299cb3fe82720901c92240050eaae12dae91f22b4485992433354560"
+      }
+    },
+    {
+      "logical": "Vector/FunctionScore/getFunctions.md",
+      "token": "RsqKdZaMnoHbaRxYr1fcqRbRnth",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionScore/getFunctions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionScore/FunctionScore-getFunctions.md",
+        "sha256": "f30dc69a0737247339e30093f2f9f76c1c06c795edf715bc73db9005465c4a3e"
+      }
+    },
+    {
+      "logical": "Vector/FunctionScore/getParams.md",
+      "token": "DUJsdflImor0joxV14ecSwpnnDb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/FunctionScore/getParams.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/FunctionScore/FunctionScore-getParams.md",
+        "sha256": "02f3a1be6c7511b9a4f152ccd442d98e58df6906b1f4ab20d421e713ca937f3f"
+      }
+    },
+    {
+      "logical": "Vector/Highlighter/Highlighter.md",
+      "token": "XzmYdQU59oMUagxiKVicyG8zn6f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/Highlighter/Highlighter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Highlighter/Highlighter-Highlighter.md",
+        "sha256": "4c0f7e2e217ada6709c63f75c2383c194cbd65c229e8e15c8bf58c41d62d88d3"
+      }
+    },
+    {
+      "logical": "Vector/Highlighter/LexicalHighlighter.md",
+      "token": "VNw2dXf4wopDtYxVSvlc21aDn2g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/Highlighter/LexicalHighlighter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+        "sha256": "03ece2c39235540276f3094beb0fbffb31955aa9358242d050435dc32c34ee7a"
+      }
+    },
+    {
+      "logical": "Vector/Highlighter/SemanticHighlighter.md",
+      "token": "Q1M5dNmqoo9wizxhCD6cSJVcn8b",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/Highlighter/SemanticHighlighter.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+        "sha256": "008a245b6f6f8addd660875c2cca22b7bcc33572f0480bc0a26d9505d0b86ea6"
+      }
+    },
+    {
+      "logical": "Vector/SearchAggregation.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/SearchAggregation.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-SearchAggregation.md",
+        "sha256": "89b2c05e58e56a7047ac34706c376639f346d986069d45b03c19110b9f982bcf"
+      }
+    },
+    {
+      "logical": "Vector/delete.md",
+      "token": "FrMNdXnZYo0oZ9xfs0xcjbVmn2c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/delete.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-delete.md",
+        "sha256": "e3f49718ef39e9978693d9206e5df30bbda8c100c2a79fbc439373726705d0f4"
+      }
+    },
+    {
+      "logical": "Vector/get.md",
+      "token": "Xl3QdxmFxo3MNCxWlrxc9jFbnFc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/get.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-get.md",
+        "sha256": "b5e942050308ed07282100dc8f64f700d5d9818f7f78cc6da43635b1ab0a42c5"
+      }
+    },
+    {
+      "logical": "Vector/getAsync.md",
+      "token": "BvuWd2mJUotj3kxXhbqczE9Zn3U",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/getAsync.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-getAsync.md",
+        "sha256": "5940bd6e6ad951b55cca6f0e156097e54392050653136c008d6fccff66439e3c"
+      }
+    },
+    {
+      "logical": "Vector/hybridSearch.md",
+      "token": "R1NDdFPnVo4wTuxvHjFcozc8nMa",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/hybridSearch.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-hybridSearch.md",
+        "sha256": "b12637fe2314ca4609ef9c6deb4cd5dd8b247328f601a6f7681b867b9c4fe7ba"
+      }
+    },
+    {
+      "logical": "Vector/hybridSearchAsync.md",
+      "token": "BqO8dsvRBoAZ5Mxgqhscqattnzh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/hybridSearchAsync.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-hybridSearchAsync.md",
+        "sha256": "7e8ac5a3e1bdafac51ccd914dd52e8889bf428d73c089f6d189a7e221c7d36fd"
+      }
+    },
+    {
+      "logical": "Vector/insert.md",
+      "token": "DKs7dzHI5oaJvlxezuAcuMVzn9c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/insert.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-insert.md",
+        "sha256": "59c84eff2cd2a5b9a3c3315af7ccf06117dd368254e16b5663b15b1c10baed67"
+      }
+    },
+    {
+      "logical": "Vector/query.md",
+      "token": "U7eQdBzB0opJOXxRUcncnRDInSf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/query.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-query.md",
+        "sha256": "830bb3a2dbbda32a503e50bf66d1a8dd15a11bdad0d408294cde1340683542f5"
+      }
+    },
+    {
+      "logical": "Vector/queryAsync.md",
+      "token": "PWzJdbh5ZoT8K7xo1j4cbvNsnWe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/queryAsync.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-queryAsync.md",
+        "sha256": "beb2e78c937394f0f24ba65f9f1e541aea8ac69985ea0a04f1efbc4a1becf642"
+      }
+    },
+    {
+      "logical": "Vector/queryIterator.md",
+      "token": "HnxQdhvGQotpwfxgo4pcviKNn4g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/queryIterator.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-queryIterator.md",
+        "sha256": "230e0905442448c88f25c36f76a8d08f56b37211bf69bd4d45007150a62fb362"
+      }
+    },
+    {
+      "logical": "Vector/runAnalyzer.md",
+      "token": "ZtsPdcamWoCjzhxZMnDc3aIZnxc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/runAnalyzer.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-runAnalyzer.md",
+        "sha256": "5b6b4f2348f095cbd4d4dc75c3f00d249f4c256b1c66dea73372485863500b26"
+      }
+    },
+    {
+      "logical": "Vector/search.md",
+      "token": "ANw4d8gGEo46B4xxde3cC0xqndf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/search.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-search.md",
+        "sha256": "3688b5c9e8ba12a25e7e399ff08f3f0888ed4b0c36044cdda6d3469da011b379"
+      }
+    },
+    {
+      "logical": "Vector/searchAsync.md",
+      "token": "DONndM4QbouPN1xdGujcWedRnXb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/searchAsync.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-searchAsync.md",
+        "sha256": "40a96d27ae208cfe0f8e867e67dbf099c7ffb5bf23aa37252fdf9f264c63d559"
+      }
+    },
+    {
+      "logical": "Vector/searchIterator.md",
+      "token": "X7Ybdk6yRoVRPZxeHklct1i2n8c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/searchIterator.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-searchIterator.md",
+        "sha256": "2b2ccc2c8467227385a559e6b43d6362857c53a59ee18d78dd1eaa87d1a96276"
+      }
+    },
+    {
+      "logical": "Vector/searchIteratorV2.md",
+      "token": "ZouQdklUsoSZEDxWkJvc90pvnmg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/searchIteratorV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-searchIteratorV2.md",
+        "sha256": "9c187fd04ca8f008a4fb70730c0ae2cf5c2d70205458b1c51ed172a111f1fcba"
+      }
+    },
+    {
+      "logical": "Vector/upsert.md",
+      "token": "I7UWdVnAJobbSSxSPdHc024unMe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-java/v3.0.x/v2/Vector/upsert.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Vector/Vector-upsert.md",
+        "sha256": "f7edbca5ce521c92af42cfddf099cad01a1fe29ea47f53dc21195f9fdd091026"
+      }
+    },
+    {
+      "logical": "Volume/VolumeFileManager.md",
+      "token": "DK7ZdxRCyoepyxx0odzcH66xnu3",
+      "source": {
+        "kind": "cloud",
+        "file": "content/Volume-VolumeFileManager.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/Volume-VolumeFileManager.md",
+        "sha256": "da8f52195eb34e41cd67abee1c4b6870c867f7f760141069e893309e07cf9cc6"
+      }
+    },
+    {
+      "logical": "Volume/VolumeFileManager/shutdownGracefully.md",
+      "token": "F1GvdNp0rosDfCxonr7cJpzcn9w",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeFileManager-shutdownGracefully.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeFileManager/VolumeFileManager-shutdownGracefully.md",
+        "sha256": "2b436b8d020080cfdc525c2e54ed113fdf3c0a33cc15e29109954bea78f139a5"
+      }
+    },
+    {
+      "logical": "Volume/VolumeFileManager/uploadFiles.md",
+      "token": "FiyGdmoSHoDbrPxhSdncsMWbnhc",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeFileManager-uploadFiles.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeFileManager/VolumeFileManager-uploadFiles.md",
+        "sha256": "2ad50cb6af1d1d0a6a18b86672e1e618371b35ccfa46b8bef5b65ad5231be6b5"
+      }
+    },
+    {
+      "logical": "Volume/VolumeFileManager/uploadFilesAsync.md",
+      "token": "Op8ydBXyZo2rlZxhgfNcaC3unRg",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeFileManager-uploadFilesAsync.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeFileManager/VolumeFileManager-uploadFilesAsync.md",
+        "sha256": "859e0df58e201193d697566ea47359fc6c4637069a4792f9ae10b71044f6a680"
+      }
+    },
+    {
+      "logical": "Volume/VolumeManager.md",
+      "token": "QHyGdm4FyoFwCzxDgUUc9yQrnPf",
+      "source": {
+        "kind": "cloud",
+        "file": "content/Volume-VolumeManager.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/Volume-VolumeManager.md",
+        "sha256": "03fd1acf0b0aebe8f51b2a51ab94207c6655814bcc3147edb94a7fe8985e4193"
+      }
+    },
+    {
+      "logical": "Volume/VolumeManager/createVolume.md",
+      "token": "ZQwMd6bo5otETvxWWHDcUpTMn8g",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeManager-createVolume.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeManager/VolumeManager-createVolume.md",
+        "sha256": "30b426645d819981090e84844b298924ce6ac426fa69b72a09a5c463d0cb1f8e"
+      }
+    },
+    {
+      "logical": "Volume/VolumeManager/deleteVolume.md",
+      "token": "OalndLUMRoUqpMxr2QscYTCenre",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeManager-deleteVolume.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeManager/VolumeManager-deleteVolume.md",
+        "sha256": "92670ff38100af14c31b744133654e773bd87b1aa5ab97811f740e4961363c1b"
+      }
+    },
+    {
+      "logical": "Volume/VolumeManager/describeVolume.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeManager-describeVolume.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeManager/VolumeManager-describeVolume.md",
+        "sha256": "caa9630862da9f36132e30f187ba5d9d55540291c6afd329cddc827434732937"
+      }
+    },
+    {
+      "logical": "Volume/VolumeManager/listVolumes.md",
+      "token": "CWVPd10ixoosYHxkJSScNe8mnoh",
+      "source": {
+        "kind": "cloud",
+        "file": "content/VolumeManager-listVolumes.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "java/Volume/VolumeManager/VolumeManager-listVolumes.md",
+        "sha256": "fb456b1f2bf1036cafd28ac210d12e0be3cfd5af3337019b76699cfcecd30bd3"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "images.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "java/Authentication/Authentication-addPrivilegesToGroup.md",
+      "sha256": "ee55da73c25f954759e96c6b0ad3e02b936baa9c27362b8ccf0b0e9b3b86139a"
+    },
+    {
+      "path": "java/Authentication/Authentication-alterRole.md",
+      "sha256": "192fbcb36f0bd6bf75f0aa4d19bb34a905119216d46a3905e5f7675b8fd25bcc"
+    },
+    {
+      "path": "java/Authentication/Authentication-createPrivilegeGroup.md",
+      "sha256": "8f219499c047dfdb9c06e30e4e8ddd072310336be89b0b9cf74f21925a6aae26"
+    },
+    {
+      "path": "java/Authentication/Authentication-createRole.md",
+      "sha256": "6194b1d89dd6c17ed2f94f85315b8c5edda61ed1ec8b125116624ce5621b02dc"
+    },
+    {
+      "path": "java/Authentication/Authentication-createUser.md",
+      "sha256": "aef82eb4b77adf78a6d678c4e28dea2a9a2d3756e1510feaf8a65bc239f5d999"
+    },
+    {
+      "path": "java/Authentication/Authentication-describeRole.md",
+      "sha256": "6297a6fa722b34cabc917cf20e159f18c6a3b9a0333177ee3a790f345cd9fd0e"
+    },
+    {
+      "path": "java/Authentication/Authentication-describeUser.md",
+      "sha256": "5f59b3dc42655137fa0f11b27ce852d8d55b40ac8900d23daf7c1c95beb94212"
+    },
+    {
+      "path": "java/Authentication/Authentication-dropPrivilegeGroup.md",
+      "sha256": "c11570d60f1154d4863d31cdb1af08fe17fcd28d8acd4fc0329bfb731c6a21b1"
+    },
+    {
+      "path": "java/Authentication/Authentication-dropRole.md",
+      "sha256": "eb9b64c99f235e80c24fb2fb1498d9bf0dc890bb472d6fecf2e38a6d599bb4ac"
+    },
+    {
+      "path": "java/Authentication/Authentication-dropUser.md",
+      "sha256": "edc92263afb185b18330d3f09213ee91acb421735170b47aa0d9f9d179f849d5"
+    },
+    {
+      "path": "java/Authentication/Authentication-grantPrivilege.md",
+      "sha256": "1c5318d96534a2313961cd6391e6c622ef375d52d9a2cfbcd69b91b3f5857f79"
+    },
+    {
+      "path": "java/Authentication/Authentication-grantPrivilegeV2.md",
+      "sha256": "92dbf12133953f52dfc6996686cdb2557ef26479304c7257c34f2cca484b68f1"
+    },
+    {
+      "path": "java/Authentication/Authentication-grantRole.md",
+      "sha256": "1f55f31cabecd1a9c833095b0b9e8b9170202b362be975930479cb4f5f194bf0"
+    },
+    {
+      "path": "java/Authentication/Authentication-listPrivilegeGroups.md",
+      "sha256": "209aa90be070a96e0d9daac0b9f09697bfcb78c67e114f3ba626c40f9bba78a5"
+    },
+    {
+      "path": "java/Authentication/Authentication-listRoles.md",
+      "sha256": "98e748caf0dfbdadba094f53999fa3fcfbf9159f73c0cdd7f8784197765dbe90"
+    },
+    {
+      "path": "java/Authentication/Authentication-listUsers.md",
+      "sha256": "ebf82890c19427b67a11d537d017f735dfd05ea886079c9c8bcc84ac0ac4d7f7"
+    },
+    {
+      "path": "java/Authentication/Authentication-removePrivilegesFromGroup.md",
+      "sha256": "86a2adf5b08becaa4cc36da72e807e75c4daffb6cf3b0f982999a2f1c293a564"
+    },
+    {
+      "path": "java/Authentication/Authentication-revokePrivilege.md",
+      "sha256": "e98623b6ca1ec41cc1fadef167c57fee83106e476068e61a0125e3669ec503ab"
+    },
+    {
+      "path": "java/Authentication/Authentication-revokePrivilegeV2.md",
+      "sha256": "ea1395570ac0bade41cb457f40ba6edc267cead9e0744c0f0d779a2f96470efd"
+    },
+    {
+      "path": "java/Authentication/Authentication-revokeRole.md",
+      "sha256": "234b3bdb5409203464bd2a9e75e8c3ea11844d3587c0802e2f3da54be1f8d9fc"
+    },
+    {
+      "path": "java/Authentication/Authentication-updatePassword.md",
+      "sha256": "e9691cebb4a0fb39a50286df06e837afa33a45207414e7acca987227239a012f"
+    },
+    {
+      "path": "java/Authentication/Authentication-updateUser.md",
+      "sha256": "a8b2551c73fef9273c601c25c0328f15dc15e52ba18fc73812c8d54a5f77824e"
+    },
+    {
+      "path": "java/Client/Client-CacheConfig.md",
+      "sha256": "c5144444578157e3f14d8e3ddc3889fbff311c977ebb76d32570c75e38b0d485"
+    },
+    {
+      "path": "java/Client/Client-ConnectConfig.md",
+      "sha256": "7b87faa3b0a4699c61ec6a9618742dcacb39c1f7dbda949e4f39985397c41ffe"
+    },
+    {
+      "path": "java/Client/Client-MilvusClientException.md",
+      "sha256": "1c2c0647ddf49b1c9ce8a74f2cc9c808a530043c6268e81f1b6bf9c032dba6c6"
+    },
+    {
+      "path": "java/Client/Client-MilvusClientV2.md",
+      "sha256": "c916195a39d287be37597f559395c535b92718dfc792992c47f80292c0b7d046"
+    },
+    {
+      "path": "java/Client/Client-MilvusClientV2Pool.md",
+      "sha256": "d6862a65baa8823a7dcf4640cfa1c4b294713428f5ff484fe0bf12495fbb0d10"
+    },
+    {
+      "path": "java/Client/Client-TelemetryConfig.md",
+      "sha256": "36dc83734fcd0f886d056272c8c7dfc8eed06270a624ef02c6f947b118609a34"
+    },
+    {
+      "path": "java/Client/Client-clientIsReady.md",
+      "sha256": "d1dd6cebaf5f11df79c882187ab480be23337a4d3004e5e6370e3246daed006f"
+    },
+    {
+      "path": "java/Client/Client-close.md",
+      "sha256": "60da5350877da603bba7a75c50d2ac5af1697bacc4a2ff365c74315560c97f44"
+    },
+    {
+      "path": "java/Client/Client-getServerVersionV2.md",
+      "sha256": "de6d7dd74c15081656b964fb7f8c7bebf4b77197596543a4305f504ccc6bef1b"
+    },
+    {
+      "path": "java/Client/Client-getTelemetry.md",
+      "sha256": "20b57f06579e7f434e7795380ccaeccee11eb7c2d9760a28959bc0c529ef81e5"
+    },
+    {
+      "path": "java/Client/Client-session.md",
+      "sha256": "143f75daa1178cce0dd73b834187df0fb696d3b73a97538280ea199b5e748d3d"
+    },
+    {
+      "path": "java/Client/Client-startTelemetry.md",
+      "sha256": "5121b385e339dd86141a2e476da22074d5516221ab44fbf879d4f20c02c9548f"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-BFloat16Vec.md",
+      "sha256": "0cf25bf87ff92eb57de54b93abf471ce24ba18fe89d0200248472d86efff330a"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-BaseVector.md",
+      "sha256": "51c25e350e97594af268dce270582b9139f5a74cf9f9c46b07302f1ffe6ac506"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-BinaryVec.md",
+      "sha256": "6abae470b542b19758770a4450c730da7b8878975ff4184d1f945b25b15bdb58"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-EmbeddedText.md",
+      "sha256": "638065be63006af5e0ac7b2d3c1f49dba5dbfb931f4a1034e90c6b42df79021b"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-Float16Vec.md",
+      "sha256": "4fa137d82e583f34a9f2d7d7e8503d8eeb71c576209b7a86c8952a3ce7b0cfb5"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-FloatVec.md",
+      "sha256": "fa806a0473f3dd4329f12b7edb90f5c33236579ee77da809664759836f4c0e24"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-Int8Vec.md",
+      "sha256": "25002af0f0011e2df03e62a5d019f8f3ef500c0b659c1b48d3b3a0285c7e7eed"
+    },
+    {
+      "path": "java/Collections/BaseVector/BaseVector-SparseFloatVec.md",
+      "sha256": "c04664904d00a2530b02cfc0dbbf1d5d27c3a8489db9d1a896183bbd7143545d"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
+      "sha256": "11851e5f1a4b4136ca664c080589b5fcf4ebc44ee747731092e8104187cdd868"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-addField.md",
+      "sha256": "bac5b049b596a4edbbe0e1869f9952432501503a78e5cf8d84fc3ad5bd7f7666"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-addFunction.md",
+      "sha256": "f5843af2ef8279ee1c20f8f810d971b690dad1dcf02d91ba95a1e556550ac9d4"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-getField.md",
+      "sha256": "e452cc875c12b059d58315182ab51613910bc816a134da2572402f2ba1c04f15"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-getFieldSchemaList.md",
+      "sha256": "7dd81173037588e4f9d27d52361d91166f92491a3ff49ff57366bc082d7756d1"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-getFunctionList.md",
+      "sha256": "03bf17746983b87636a70e69630e40d4c7a3293a91ea1a1ceef8fd5f3a174094"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-getStructField.md",
+      "sha256": "181cc704dfcf02dcc5751a14034fadb96def6f95414b28454af9267c403d40b5"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-getStructFields.md",
+      "sha256": "252fbdd90e42992ef3b2704b094c098e999cf20d154a656addc91f1269a18433"
+    },
+    {
+      "path": "java/Collections/CollectionSchema/CollectionSchema-isEnableDynamicField.md",
+      "sha256": "1396db5c8eb1e7c2fa55b812a69b6730b8a2c05605971dadef12481b4f811841"
+    },
+    {
+      "path": "java/Collections/Collections-CollectionInfo.md",
+      "sha256": "8f0a344de9f2cf5dfa362e9b677e2f4aa22fd40906c4fd268d92744c57b88ac2"
+    },
+    {
+      "path": "java/Collections/Collections-ConsistencyLevel.md",
+      "sha256": "71035c404e08710c7da62c1b831b342b57660219338628f535b5948830501236"
+    },
+    {
+      "path": "java/Collections/Collections-CreateSchema.md",
+      "sha256": "00ce3ff4a564ebc94572ee6330dbdd7ba0d59f4013e326a1266a534bbae124f3"
+    },
+    {
+      "path": "java/Collections/Collections-DataType.md",
+      "sha256": "98c41c0f71ff40aedeab4ea79f223fdfd6e5f64ef115065b7ce9748a24fb8986"
+    },
+    {
+      "path": "java/Collections/Collections-FieldSchema.md",
+      "sha256": "f1d575d3f483b305e0ee594782fd0c65a93176fc2d5e44c6914614e9675d9c61"
+    },
+    {
+      "path": "java/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sha256": "6c8e460e89ed7c17cd186abd10c2c7bf7faafa4059ec5ff8fc69e05dda00d225"
+    },
+    {
+      "path": "java/Collections/Collections-addCollectionField.md",
+      "sha256": "a7a8c8de9dbb646960b88508abe8f138beb7a6ccac2238a1dd85ff05f72c746d"
+    },
+    {
+      "path": "java/Collections/Collections-addCollectionFunction.md",
+      "sha256": "31ccc83c235943955406afad05eb6efcc60d47f86b226bfc94f97934f6aadcee"
+    },
+    {
+      "path": "java/Collections/Collections-addCollectionStructField.md",
+      "sha256": "c6fb2931a355e32a2cbdf209da3f5ffa78b194a5fac5f3ad523ded9c703a81ac"
+    },
+    {
+      "path": "java/Collections/Collections-addFunctionField.md",
+      "sha256": "f8eb360cc5d451ae0aa969a26937c1013fcdbeefccb8ae60f362b035bda55e3b"
+    },
+    {
+      "path": "java/Collections/Collections-alterAlias.md",
+      "sha256": "0a001d95a5825c9c2dd15d3c0a987b0916d0d551b96b753cfee4f2f1041cfe76"
+    },
+    {
+      "path": "java/Collections/Collections-alterCollection.md",
+      "sha256": "f5f896ef3e7ab2d29721f6e17c37a38ebd437982b369d6077e8241272a7cbd16"
+    },
+    {
+      "path": "java/Collections/Collections-alterCollectionField.md",
+      "sha256": "acf79f656c063a4786ae25f92ce5c30581085fef91d83da09b5ac4897c7f8799"
+    },
+    {
+      "path": "java/Collections/Collections-alterCollectionFunction.md",
+      "sha256": "49e41abe4877fb9ac9ced84e791858de2a95bb0bf03fad86d2d71ce66eece5d5"
+    },
+    {
+      "path": "java/Collections/Collections-alterCollectionProperties.md",
+      "sha256": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+    },
+    {
+      "path": "java/Collections/Collections-batchDescribeCollection.md",
+      "sha256": "f517ee28bbfaf463433e5ac6da513d4ef4b6c8f9ee1b7f8b9f8b33ef40f5f195"
+    },
+    {
+      "path": "java/Collections/Collections-createAlias.md",
+      "sha256": "3082411dc95891feca520354992a2fff56b0b4b40f638d5b3182f9dcfd553b9a"
+    },
+    {
+      "path": "java/Collections/Collections-createCollection.md",
+      "sha256": "c16f8932707dd510f8c784f87239248e6ffca0a63358765c05eefe5d15048f82"
+    },
+    {
+      "path": "java/Collections/Collections-describeAlias.md",
+      "sha256": "86beda437c57c430d83d13191e6490b0b7e9cffd31d8d0170a669451c37da36b"
+    },
+    {
+      "path": "java/Collections/Collections-describeCollection.md",
+      "sha256": "37d12eaa3932f3517d26341e5ad2cf6c871e289f0f63a387e20702de6f994a4f"
+    },
+    {
+      "path": "java/Collections/Collections-describeReplicas.md",
+      "sha256": "dbe2be7bddf7088c2c552dc0c0d1d5bf53915c64f8fd9362bfa58c97716f86ce"
+    },
+    {
+      "path": "java/Collections/Collections-dropAlias.md",
+      "sha256": "3087fce1836af2cf9995c69cc812790f05b59ce795cad28da0186a6b7a37ee1b"
+    },
+    {
+      "path": "java/Collections/Collections-dropCollection.md",
+      "sha256": "81b0968ea39cb9a04f3418626a31c95abfe2a60417d65197b61c2bde13610347"
+    },
+    {
+      "path": "java/Collections/Collections-dropCollectionField.md",
+      "sha256": "287a8fa25bc17268191026eaabef46590a153cc959eafce1486ac26269a9d8a0"
+    },
+    {
+      "path": "java/Collections/Collections-dropCollectionFieldProperties.md",
+      "sha256": "604550135abcccb84c83a3b01dd079894e74f552cce0ee8d69f8c751abf90f56"
+    },
+    {
+      "path": "java/Collections/Collections-dropCollectionFunction.md",
+      "sha256": "a78d95b2ffad611549a8236b55506be78ac920d057d27c3b016fb86658f372be"
+    },
+    {
+      "path": "java/Collections/Collections-dropCollectionProperties.md",
+      "sha256": "0f5f081cc666baa16befde0af07e1182ff70409b917b0327c9f14e0969b99482"
+    },
+    {
+      "path": "java/Collections/Collections-dropFunctionField.md",
+      "sha256": "62c2e98d4b8945d8deb3cc5c72d16a34a40117ca3b1c05eea770dd5ad979674d"
+    },
+    {
+      "path": "java/Collections/Collections-getCollectionStats.md",
+      "sha256": "d8f9e0638aedff8b71d042ee4deeb4342490db4c6fccab90bdac310e13e1e29e"
+    },
+    {
+      "path": "java/Collections/Collections-getLoadStateV2.md",
+      "sha256": "581af6d2302812abd359c089f50492c1c70d2a57dd8790a7844124f49b5bb96c"
+    },
+    {
+      "path": "java/Collections/Collections-getRefreshExternalCollectionProgress.md",
+      "sha256": "434c0a56375f623966fc6b99b643d36832c7e4338f396aaa8c9a3e211ec7dcbf"
+    },
+    {
+      "path": "java/Collections/Collections-hasCollection.md",
+      "sha256": "0c8f088280f4901d6636476d64ed6833bbecdb1237fc9c782c0264fab7d24a55"
+    },
+    {
+      "path": "java/Collections/Collections-listAliases.md",
+      "sha256": "efda1be5ac5a61e810a9fa3688f68950c69e76f80fc7ac0a303ee731abc8fdf6"
+    },
+    {
+      "path": "java/Collections/Collections-listCollections.md",
+      "sha256": "e64c48a443b3e964852ab32ccbfe66b1954c78a14b63c3aac89e30a28e536cf9"
+    },
+    {
+      "path": "java/Collections/Collections-listCollectionsV2.md",
+      "sha256": "8a748618c021a3f819dc3d87a3f43fb22883da10e442339f2f101c7d48ea08b9"
+    },
+    {
+      "path": "java/Collections/Collections-listRefreshExternalCollectionJobs.md",
+      "sha256": "f4b0d949d803db828d83edbc84ea503453cff242ea57ae9f30188a9dd167467b"
+    },
+    {
+      "path": "java/Collections/Collections-refreshExternalCollection.md",
+      "sha256": "9047170d5881c4d2d4be5d2e83602106cd0befab42f961203f64861957bbb3fd"
+    },
+    {
+      "path": "java/Collections/Collections-renameCollection.md",
+      "sha256": "df05f05bf939b6143f0f4be7825e3a2b883c65ef9dbbbeabb5cef9a5d758152e"
+    },
+    {
+      "path": "java/Collections/Collections-truncateCollection.md",
+      "sha256": "9ac7b57dbd3ca3e84422cf755beb0822accb9a9061e3d53e57375cd18d7ed68d"
+    },
+    {
+      "path": "java/Collections/EmbeddingList/EmbeddingList-EmbeddingList.md",
+      "sha256": "c8d190e036795ac46ccacb0fad2fc3ef43d489819bb5a5ab84c1e3092ac3d1c7"
+    },
+    {
+      "path": "java/Collections/EmbeddingList/EmbeddingList-add.md",
+      "sha256": "e4675c6f0bd6a24a28c78c46a77af737e57f303edee4923cc78ed3567ac4c0ab"
+    },
+    {
+      "path": "java/Collections/EmbeddingList/EmbeddingList-getData.md",
+      "sha256": "0d70c677605556880f421209a07b71cdfb9357c441ffcd55d8837a1d4b8f28eb"
+    },
+    {
+      "path": "java/Collections/EmbeddingList/EmbeddingList-getPlaceholderType.md",
+      "sha256": "2c1fa5d8e3abeb3c0c8ce64c229083a6db227271e2b4f88293fa9f241f814e92"
+    },
+    {
+      "path": "java/Collections/Function/Function-BoostRanker.md",
+      "sha256": "8a1830602dcf6a44a389ea9ebaeb9de597f43ed1baa5ca6415466336a8089c54"
+    },
+    {
+      "path": "java/Collections/Function/Function-DecayRanker.md",
+      "sha256": "a01602f7a8908e5e4be01ec0ee4103938df86563a9a81edc161f807aa31eb619"
+    },
+    {
+      "path": "java/Collections/Function/Function-Function.md",
+      "sha256": "2032d4a8496a338fcd020d15b20a6a9ddea617f50a4d5096fc764973e66e7f81"
+    },
+    {
+      "path": "java/Collections/Function/Function-FunctionType.md",
+      "sha256": "1002877347dd4fab8a2d60d8e2faba86d0ab634295e2b74a34ed76d19dc15a5b"
+    },
+    {
+      "path": "java/Collections/Function/Function-ModelRanker.md",
+      "sha256": "6dd1565266453c16b4f37de55bcd97683c239a87e71b0c6805e4244c793b62ac"
+    },
+    {
+      "path": "java/Collections/Function/Function-RRFRanker.md",
+      "sha256": "5c2f9561d32384e79db7793bd27a612ff09e8ab9721a92ee6c95530112ff8a11"
+    },
+    {
+      "path": "java/Collections/Function/Function-WeightedRanker.md",
+      "sha256": "6c965c9d6aa43665f682ce32513181da9c876ca672ee804b73884b02e2e74d11"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-StructFieldSchema.md",
+      "sha256": "13eeef2d851ce659c2109ffc1a35f2ae317cfb498b27b4136a7338dcb008b167"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-addField.md",
+      "sha256": "21a78c2988e34e6c7434487ef2a81868f2653929b7baeeac4c74c4fc763406d1"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getDataType.md",
+      "sha256": "2f8e4ef76f6003dd40908b4704440c41269733718448031a03eb6f84604210c4"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getDescription.md",
+      "sha256": "36503b14ee6970c096cc6fab5f10dcd433de74f5d84906ce08474a2950d9938b"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getElementType.md",
+      "sha256": "00f67e1bee795510c39f1d48361bd36dc59feeb889ad64b2f10bbce0dd924c15"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getExternalField.md",
+      "sha256": "0147624ad078a1832e7c0539c7ce0dd2b3e9ef0105f6de787d0768ed59896ce5"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getFields.md",
+      "sha256": "260a4cff240ded58c554e2ee59814fd7574a6018497bdccfa302eae019edbcfb"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getMaxCapacity.md",
+      "sha256": "519406fdec2acb1c126e9bfd0a7dcc4d010186d85d882c822e506a8c2cf92643"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getName.md",
+      "sha256": "5b7695fecace412867f4b56b2521334c52466040837e214191f7c48c47a6be24"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-getTypeParams.md",
+      "sha256": "61a5ac8e23351765bdf394dd786082d06e05cc683dada4a8af6340071d50d61c"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-setExternalField.md",
+      "sha256": "5fcb082844f02ed530c9ab4919f692acd48757466e0d5b37787115d7476bf71a"
+    },
+    {
+      "path": "java/Collections/StructFieldSchema/StructFieldSchema-setTypeParams.md",
+      "sha256": "08fe7c7d0550206a553671f38f3db11920677f622d7dc76a67ee0a47693fabe3"
+    },
+    {
+      "path": "java/DataImport/BulkImport/BulkImport-abortImport.md",
+      "sha256": "347b6c8f44f9f7297c5a1bf5b5e25c634fe8ae9a5e6826c65dfa95073a06b2b1"
+    },
+    {
+      "path": "java/DataImport/BulkImport/BulkImport-bulkImport.md",
+      "sha256": "7d9964727e46cac1e6987ef746d3b0f4fdf38971783f5a132b07ca99222d00d0"
+    },
+    {
+      "path": "java/DataImport/BulkImport/BulkImport-commitImport.md",
+      "sha256": "2ae9cf5afd13406f2f8d6e636c438754f290b6c44998605d28f0fdfef9f44321"
+    },
+    {
+      "path": "java/DataImport/BulkImport/BulkImport-getImportProgress.md",
+      "sha256": "da668f5fbf436b180ddcaa59b19a874bfde61e25a12f065e8c819b4d30add4fb"
+    },
+    {
+      "path": "java/DataImport/BulkImport/BulkImport-listImportJobs.md",
+      "sha256": "9c377919263c4e299fa62eec976952a872df7c562f6eb18c2ebd08e0a284404c"
+    },
+    {
+      "path": "java/DataImport/DataImport-BulkFileType.md",
+      "sha256": "54abf31c5cc9bb1e02657228533f31f2475595586b47e5660ca88eab74376577"
+    },
+    {
+      "path": "java/DataImport/DataImport-BulkImport.md",
+      "sha256": "481bdc943129183f03c59637a89dbf4f48b0c0a461505f402e104ff8bc68537e"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-LocalBulkWriter.md",
+      "sha256": "662659df074d9f02131d492b9d752d7519f0157f7306aca25d3634313c7746be"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-appendRow.md",
+      "sha256": "9dc4736774806e4f821e4e78cf05ac6e7a154eb75caebce4dfe221f65af818be"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-close.md",
+      "sha256": "433058d237d93ebe17a84439908694992ab19bb7d5d19662d2bf2a7ba7278c37"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-commit.md",
+      "sha256": "b80518be1cb6456ef7644e189ac29462357a947eb5f53507cc8dcd0e4d9eeed8"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-getBatchFiles.md",
+      "sha256": "d9597197befbe6bde74042e119b25c92b947e9aea6c3597608131c7247ac6fe4"
+    },
+    {
+      "path": "java/DataImport/LocalBulkWriter/LocalBulkWriter-getTotalRowCount.md",
+      "sha256": "7174a0fc1ad3db231938d2397e33a67f9f84465d7dab7fe4fbb5651864805db6"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-RemoteBulkWriter.md",
+      "sha256": "fced4a8944dfbe64d3df07c347c6724b96b8969876b9e62bf19b5a7336518655"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-appendRow.md",
+      "sha256": "969368135da4408396bdbec55fc4e09b2aada0afd07d22816d5d594ac2d571b0"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-close.md",
+      "sha256": "d0458672e04a803d3b63785cfa7297add32d12a32336e10b44080809c48a22bf"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-commit.md",
+      "sha256": "39227f10f68878a98c00162489699daca7047322e361d21a118247f7b28dfdea"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getBatchFiles.md",
+      "sha256": "be2fcb3677db1f26b7fbb5451ff45505b8a56499ab78ef24840415c286df00db"
+    },
+    {
+      "path": "java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getTotalRowCount.md",
+      "sha256": "a0d02ed41d1e07a32896137f15379215da3612962c57a8856d23a0ec06166a35"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-VolumeBulkWriter.md",
+      "sha256": "157a7e82bf44bf29ff81570f2506a6f8fd10f320d8587c4ca803b1bfc8d4ea81"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-appendRow.md",
+      "sha256": "9f796e4f3e6dae1c69c2fc2674b9a6bbdae1cd5b6c0462c9d38ce1e257a96d18"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-close.md",
+      "sha256": "86fc3bf2683ff0d96c6322c6a8f2e6c2bb9cac9c03ff0e266b310477c5d4905a"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-commit.md",
+      "sha256": "090410d4f3fff60f8f1f51e904217935e78c07daf3d4148d2bf9908d6c636712"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getBatchFiles.md",
+      "sha256": "f36202d776d7464f7ba8c4e136cdf9f2f2a4bb6b2b60f344856c5f6224326c5f"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getTotalRowCount.md",
+      "sha256": "82eaedd0b59dde786f15e971791f5934a1674087eb71c4f78f46d092ac994e37"
+    },
+    {
+      "path": "java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getVolumeUploadResult.md",
+      "sha256": "660dda3d0113c05d65df4db0b044bfebb6b0820ec6f23322712042fee797c3f8"
+    },
+    {
+      "path": "java/Database/Database-alterDatabase.md",
+      "sha256": "44ca99e12757832fec5adab3ee8b86378f07eda90097123c10ee8b30021cf645"
+    },
+    {
+      "path": "java/Database/Database-alterDatabaseProperties.md",
+      "sha256": "8d467a47dbe3792d28e87b39079e1071182f657c58a30c25a0025ef48498bacc"
+    },
+    {
+      "path": "java/Database/Database-createDatabase.md",
+      "sha256": "3b1aec56d39e06a4e4208a4159f0b9e121968262c00cea6fface852f11cdbd66"
+    },
+    {
+      "path": "java/Database/Database-currentUsedDatabase.md",
+      "sha256": "b15c9bc5f05bfaeda1245531fa77fe8d344d83e0c75a881368cb6a36b743437b"
+    },
+    {
+      "path": "java/Database/Database-describeDatabase.md",
+      "sha256": "287ac48c3bc126de60235de2e9446c8204428fd390141011f8f31232bdb4b3ef"
+    },
+    {
+      "path": "java/Database/Database-dropDatabase.md",
+      "sha256": "aa1bea95f1b1d7b12ba0bf09783b2c2ebee6ae997a178193ea799cc3ff90bcbb"
+    },
+    {
+      "path": "java/Database/Database-dropDatabaseProperties.md",
+      "sha256": "f6d0a2f2d0127391af29f28e1da382e090640e2377327cbe47a7a4ac4f5483f0"
+    },
+    {
+      "path": "java/Database/Database-listDatabases.md",
+      "sha256": "009d8ca7417956df358c4e145253868f2553ce7b10a5947b40d8f060c900ed43"
+    },
+    {
+      "path": "java/Database/Database-useDatabase.md",
+      "sha256": "22c3e406d66c3d31532971d1b56dc238e8429629d72b7d6a15f73e5669e6c338"
+    },
+    {
+      "path": "java/FileResources/FileResources-addFileResource.md",
+      "sha256": "17e47fdbbd6e05c723ce3078870a05eee4cdf73659c4ec504a8dc2b286dffa03"
+    },
+    {
+      "path": "java/FileResources/FileResources-listFileResources.md",
+      "sha256": "0d9ef863187537a564dd1f0ddbc6eee8449a76c6cbff647208f3ccd22e98ed0e"
+    },
+    {
+      "path": "java/FileResources/FileResources-removeFileResource.md",
+      "sha256": "f0262618dd8e3eee73655a37e0fc20cc3c9b3aaa5fd5f1436e60c9b179162225"
+    },
+    {
+      "path": "java/Management/Management-CompactionState.md",
+      "sha256": "b31605230ea81f9e7064317ac723c9a7863fab41394376e7b09ad4ce53fc5ee5"
+    },
+    {
+      "path": "java/Management/Management-CompactionTaskState.md",
+      "sha256": "9cd6cb51a52bd4aa59ccb752fdf8c5a133ec1e9319460a2284d747f2b9e42fae"
+    },
+    {
+      "path": "java/Management/Management-CompactionType.md",
+      "sha256": "67e76a76d0542905e4202e0037c9a4909d4f60c9efafaacfe8c264157fda8d01"
+    },
+    {
+      "path": "java/Management/Management-IndexParam.md",
+      "sha256": "9bb685e8df82c19570f69d167bc0501f484c7f5d9359703073d8c636c9cc509a"
+    },
+    {
+      "path": "java/Management/Management-IndexType.md",
+      "sha256": "7eecd0ca33e71a9edd994d1961e34ff3fd914b862b4b57bd029e463a8f116a9f"
+    },
+    {
+      "path": "java/Management/Management-MetricType.md",
+      "sha256": "66af7d19e98f7da7bf20770773eb7978078604f2e4dfd2e4dfd3a88705402ee4"
+    },
+    {
+      "path": "java/Management/Management-alterIndex.md",
+      "sha256": "53b8283d763e1b2223f593fae593c5e57cd695682ed92b133bfd746e15dfaf6c"
+    },
+    {
+      "path": "java/Management/Management-alterIndexProperties.md",
+      "sha256": "85694667a681fe58de640e066e9ff27289a10f31a5e449551429ebed4c3abe4e"
+    },
+    {
+      "path": "java/Management/Management-checkHealth.md",
+      "sha256": "e30cefb2c0681ba9af374f156c7579c5c158f6ee85dfe177aa68db63a912ad25"
+    },
+    {
+      "path": "java/Management/Management-compact.md",
+      "sha256": "45fe4e48aa43c4d14cd772e12587f344e65fe18d60af1bcc75577615b31c54eb"
+    },
+    {
+      "path": "java/Management/Management-createIndex.md",
+      "sha256": "29c69762a3b57bbdddb51f21b4b4206a9cc8126165c17eee948004531a27a595"
+    },
+    {
+      "path": "java/Management/Management-describeIndex.md",
+      "sha256": "9caf314af608fb6ac5c3b5f53d9c3ab623377dbd48aedf9649bdc0bd72e99c20"
+    },
+    {
+      "path": "java/Management/Management-dropIndex.md",
+      "sha256": "31376dfebe41fe115f7ef85fbd8b7e144f6a233df4e4095cb6fae512c60147d8"
+    },
+    {
+      "path": "java/Management/Management-dropIndexProperties.md",
+      "sha256": "b9f18266c0aa3561319967a7e15432a2f6b0b8c29fffc6ef632a4d2e9e4e387a"
+    },
+    {
+      "path": "java/Management/Management-flush.md",
+      "sha256": "ff41e3755f9847ebbf12c5ebfad48ec7f9dae53c49172aa8b85a8e9b99ce932f"
+    },
+    {
+      "path": "java/Management/Management-flushAll.md",
+      "sha256": "f6a98106b2ecf2fb81968dc7ff0c4b25ff9bbe03ac7311f4a88a9775af26352c"
+    },
+    {
+      "path": "java/Management/Management-getCompactionPlans.md",
+      "sha256": "676cf949e4c8066a1fd50726d666c6edb29e96ddecd08eb20374c7b54a542b79"
+    },
+    {
+      "path": "java/Management/Management-getCompactionState.md",
+      "sha256": "44641fc84a3e9b2abfd9ddf011dd1d1eca6cec86d927f776e72c00f5edd3cfba"
+    },
+    {
+      "path": "java/Management/Management-getFlushAllState.md",
+      "sha256": "e86c12a6b1e115446d29eb64e7779abfc85d6505ae3cbbdc2af6c6be908e4d2f"
+    },
+    {
+      "path": "java/Management/Management-getLoadState.md",
+      "sha256": "21f7323ccfbfdd9cc464fc8ad0cd43af43e73c084468ac2b438c643c2f7e3d1e"
+    },
+    {
+      "path": "java/Management/Management-getPersistentSegmentInfo.md",
+      "sha256": "6dcc95bef2cbe7dcf779d5d29805c583d35af72f4b4c37072f853bfa83145345"
+    },
+    {
+      "path": "java/Management/Management-getQuerySegmentInfo.md",
+      "sha256": "53937fc8a1357d95cb5a0f8d97196714264caff09af92bbe2b634b7646dc6884"
+    },
+    {
+      "path": "java/Management/Management-getServerVersion.md",
+      "sha256": "f574ef00003a991843d1a12dbd7dffa7c8f307824b7c0caa495facf3d7228508"
+    },
+    {
+      "path": "java/Management/Management-listIndexes.md",
+      "sha256": "8010da8c397da829585fa1dbbf40e62e5168ffd7f17006571d57be2ae514c105"
+    },
+    {
+      "path": "java/Management/Management-loadCollection.md",
+      "sha256": "3e60902d9f3c54804e10884d5479d3616808ac006390e914154e00c8addadde8"
+    },
+    {
+      "path": "java/Management/Management-optimize.md",
+      "sha256": "e203e30f174af72cc3ebcac315ff5560cb601faa600f5adda790e7934f169046"
+    },
+    {
+      "path": "java/Management/Management-refreshLoad.md",
+      "sha256": "34353df3ee9e84b3f449daabd837ef9715464b1c9fdaccbbc67d5c92f497af5e"
+    },
+    {
+      "path": "java/Management/Management-releaseCollection.md",
+      "sha256": "8b9e6affd23740463160840cc813b4e12ee3bf76db0f9d9f91a6ed99c3bc03f5"
+    },
+    {
+      "path": "java/Management/Management-updateReplicateConfiguration.md",
+      "sha256": "5a11e304046bdb8d743e6ad17066e87906c30b2b596442b98cbfeb8162d62af3"
+    },
+    {
+      "path": "java/Partitions/Partitions-createPartition.md",
+      "sha256": "788e40ab010099aa50360281d883ab710fcb20327e0f26ece30717e6f2ddb310"
+    },
+    {
+      "path": "java/Partitions/Partitions-dropPartition.md",
+      "sha256": "e3506cbf229fb3b9b465dbc2318ce8959e02db9b7601b96bdfa573a07cad5b3c"
+    },
+    {
+      "path": "java/Partitions/Partitions-getPartitionStats.md",
+      "sha256": "75918bce933f6f10a1400149555f27a7ce60a56a01b3c0d9fe4fe152ea32e781"
+    },
+    {
+      "path": "java/Partitions/Partitions-hasPartition.md",
+      "sha256": "b9cbee303f216ae6353e7564fca2fcd76585a5e2d44257956ad6c6e9f6977896"
+    },
+    {
+      "path": "java/Partitions/Partitions-listPartitions.md",
+      "sha256": "6afc7d40213b5a80b7be5f31b81bf0e8052e40f21eeed7301e9aa2aeab838a84"
+    },
+    {
+      "path": "java/Partitions/Partitions-loadPartitions.md",
+      "sha256": "62aa46f3433057eb95dc3a87c3a0e0cbeee97907af8d4545e0c27a7ac13bff34"
+    },
+    {
+      "path": "java/Partitions/Partitions-releasePartitions.md",
+      "sha256": "7f09372c51a04f494cd7fa221ae7aa856e1f2e593a0ff60357aa4cd54d4fae21"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+      "sha256": "98a99e0e1c63c7a8ca608a14ac5300ab48b2a3c842315faa661699a63a658ce1"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-createSnapshot.md",
+      "sha256": "3279161d54552e993a0bb7dec2ccb17a8521491762ab68a9ce7a79aedc1ca71a"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-describeSnapshot.md",
+      "sha256": "4bf88ee33b4271b9f6533f3822a68360c0f458a7a7decc0a21d8a33d2bb34f64"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-dropSnapshot.md",
+      "sha256": "8bc14c45ba1b46180b9ad48fc086410e915f896b1b00d5e34b9b68df70893da0"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-getRestoreSnapshotState.md",
+      "sha256": "3831cd898e7a29d3583124294c3dc007a9afc8ae1a77c811336be0c30f93e4e3"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-listRestoreSnapshotJobs.md",
+      "sha256": "a671bade8ae65e969d39d3f89957156dddec0f5ed3003c201954f12419ed2a9d"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-listSnapshots.md",
+      "sha256": "fc7ae842eb5bc64e53b5204b1b92137545df7a08c4cb2d8ec47d58a0d6b454c9"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-pinSnapshotData.md",
+      "sha256": "0d76774297a5a259d4000db97c53cae740cc088e1d226dad43170d798ea71e87"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-restoreSnapshot.md",
+      "sha256": "d71b2e3eb97af6e9b0f61e1df29f66348f74c50614a59cfb775046459abf1175"
+    },
+    {
+      "path": "java/Snapshots/Snapshots-unpinSnapshotData.md",
+      "sha256": "cb03656bd87c0fdbf590a79d8637cbf4ee2481091f104e67cb84bbb10a8e3d84"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+      "sha256": "fdcf0be7822e0fd5cc1d963dfd8988e791415298eb9f7b62c2001830c5b8bb0c"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainArg.md",
+      "sha256": "74bae497703d4016ed0b87ed21a8451f6a2ecdd1ffac8ea9e2e0d1df88d96647"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+      "sha256": "94ecf01ab451b9c6fc642322aff107f17c13745b3f6ae93cfc8ec7a856b90121"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+      "sha256": "0aeb8e16c42be043be3085b0ab54c9b2111ba412aa74fb52ad9257ea6ff7f766"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+      "sha256": "4e4c730bbfac789375113f8de4c1f2e537e4e058661d9372f0399ec9b62c04a5"
+    },
+    {
+      "path": "java/Vector/FunctionChain/FunctionChain-FunctionParamValue.md",
+      "sha256": "b85cf1454e138a948fe6a8260d4b6ce4eccd5bbb75717ebfdcb4f3c57850b31b"
+    },
+    {
+      "path": "java/Vector/FunctionScore/FunctionScore-FunctionScore.md",
+      "sha256": "383bc4d0cc6363be0d148972f7a46a9b5d124a7f96f52f954cb40326248bbea5"
+    },
+    {
+      "path": "java/Vector/FunctionScore/FunctionScore-addFunction.md",
+      "sha256": "ec82ef9b299cb3fe82720901c92240050eaae12dae91f22b4485992433354560"
+    },
+    {
+      "path": "java/Vector/FunctionScore/FunctionScore-getFunctions.md",
+      "sha256": "f30dc69a0737247339e30093f2f9f76c1c06c795edf715bc73db9005465c4a3e"
+    },
+    {
+      "path": "java/Vector/FunctionScore/FunctionScore-getParams.md",
+      "sha256": "02f3a1be6c7511b9a4f152ccd442d98e58df6906b1f4ab20d421e713ca937f3f"
+    },
+    {
+      "path": "java/Vector/Highlighter/Highlighter-Highlighter.md",
+      "sha256": "4c0f7e2e217ada6709c63f75c2383c194cbd65c229e8e15c8bf58c41d62d88d3"
+    },
+    {
+      "path": "java/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "sha256": "03ece2c39235540276f3094beb0fbffb31955aa9358242d050435dc32c34ee7a"
+    },
+    {
+      "path": "java/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "sha256": "008a245b6f6f8addd660875c2cca22b7bcc33572f0480bc0a26d9505d0b86ea6"
+    },
+    {
+      "path": "java/Vector/Vector-AggregationBucket.md",
+      "sha256": "fa9b0846e49ab380438ef6cf3a906078d116273f25852896bceb58f3c128e7bc"
+    },
+    {
+      "path": "java/Vector/Vector-AggregationHit.md",
+      "sha256": "e0828d16156256a4ae05fa9559f705a168d5a75f075eefcf3c3e281ecb66006b"
+    },
+    {
+      "path": "java/Vector/Vector-SearchAggregation.md",
+      "sha256": "89b2c05e58e56a7047ac34706c376639f346d986069d45b03c19110b9f982bcf"
+    },
+    {
+      "path": "java/Vector/Vector-delete.md",
+      "sha256": "e3f49718ef39e9978693d9206e5df30bbda8c100c2a79fbc439373726705d0f4"
+    },
+    {
+      "path": "java/Vector/Vector-get.md",
+      "sha256": "b5e942050308ed07282100dc8f64f700d5d9818f7f78cc6da43635b1ab0a42c5"
+    },
+    {
+      "path": "java/Vector/Vector-getAsync.md",
+      "sha256": "5940bd6e6ad951b55cca6f0e156097e54392050653136c008d6fccff66439e3c"
+    },
+    {
+      "path": "java/Vector/Vector-hybridSearch.md",
+      "sha256": "b12637fe2314ca4609ef9c6deb4cd5dd8b247328f601a6f7681b867b9c4fe7ba"
+    },
+    {
+      "path": "java/Vector/Vector-hybridSearchAsync.md",
+      "sha256": "7e8ac5a3e1bdafac51ccd914dd52e8889bf428d73c089f6d189a7e221c7d36fd"
+    },
+    {
+      "path": "java/Vector/Vector-insert.md",
+      "sha256": "59c84eff2cd2a5b9a3c3315af7ccf06117dd368254e16b5663b15b1c10baed67"
+    },
+    {
+      "path": "java/Vector/Vector-query.md",
+      "sha256": "830bb3a2dbbda32a503e50bf66d1a8dd15a11bdad0d408294cde1340683542f5"
+    },
+    {
+      "path": "java/Vector/Vector-queryAsync.md",
+      "sha256": "beb2e78c937394f0f24ba65f9f1e541aea8ac69985ea0a04f1efbc4a1becf642"
+    },
+    {
+      "path": "java/Vector/Vector-queryIterator.md",
+      "sha256": "230e0905442448c88f25c36f76a8d08f56b37211bf69bd4d45007150a62fb362"
+    },
+    {
+      "path": "java/Vector/Vector-runAnalyzer.md",
+      "sha256": "5b6b4f2348f095cbd4d4dc75c3f00d249f4c256b1c66dea73372485863500b26"
+    },
+    {
+      "path": "java/Vector/Vector-search.md",
+      "sha256": "3688b5c9e8ba12a25e7e399ff08f3f0888ed4b0c36044cdda6d3469da011b379"
+    },
+    {
+      "path": "java/Vector/Vector-searchAsync.md",
+      "sha256": "40a96d27ae208cfe0f8e867e67dbf099c7ffb5bf23aa37252fdf9f264c63d559"
+    },
+    {
+      "path": "java/Vector/Vector-searchIterator.md",
+      "sha256": "2b2ccc2c8467227385a559e6b43d6362857c53a59ee18d78dd1eaa87d1a96276"
+    },
+    {
+      "path": "java/Vector/Vector-searchIteratorV2.md",
+      "sha256": "9c187fd04ca8f008a4fb70730c0ae2cf5c2d70205458b1c51ed172a111f1fcba"
+    },
+    {
+      "path": "java/Vector/Vector-upsert.md",
+      "sha256": "f7edbca5ce521c92af42cfddf099cad01a1fe29ea47f53dc21195f9fdd091026"
+    },
+    {
+      "path": "java/Volume/Volume-VolumeFileManager.md",
+      "sha256": "da8f52195eb34e41cd67abee1c4b6870c867f7f760141069e893309e07cf9cc6"
+    },
+    {
+      "path": "java/Volume/Volume-VolumeManager.md",
+      "sha256": "03fd1acf0b0aebe8f51b2a51ab94207c6655814bcc3147edb94a7fe8985e4193"
+    },
+    {
+      "path": "java/Volume/VolumeFileManager/VolumeFileManager-shutdownGracefully.md",
+      "sha256": "2b436b8d020080cfdc525c2e54ed113fdf3c0a33cc15e29109954bea78f139a5"
+    },
+    {
+      "path": "java/Volume/VolumeFileManager/VolumeFileManager-uploadFiles.md",
+      "sha256": "2ad50cb6af1d1d0a6a18b86672e1e618371b35ccfa46b8bef5b65ad5231be6b5"
+    },
+    {
+      "path": "java/Volume/VolumeFileManager/VolumeFileManager-uploadFilesAsync.md",
+      "sha256": "859e0df58e201193d697566ea47359fc6c4637069a4792f9ae10b71044f6a680"
+    },
+    {
+      "path": "java/Volume/VolumeManager/VolumeManager-createVolume.md",
+      "sha256": "30b426645d819981090e84844b298924ce6ac426fa69b72a09a5c463d0cb1f8e"
+    },
+    {
+      "path": "java/Volume/VolumeManager/VolumeManager-deleteVolume.md",
+      "sha256": "92670ff38100af14c31b744133654e773bd87b1aa5ab97811f740e4961363c1b"
+    },
+    {
+      "path": "java/Volume/VolumeManager/VolumeManager-describeVolume.md",
+      "sha256": "caa9630862da9f36132e30f187ba5d9d55540291c6afd329cddc827434732937"
+    },
+    {
+      "path": "java/Volume/VolumeManager/VolumeManager-listVolumes.md",
+      "sha256": "fb456b1f2bf1036cafd28ac210d12e0be3cfd5af3337019b76699cfcecd30bd3"
+    }
+  ]
+}

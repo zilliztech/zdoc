@@ -1,0 +1,153 @@
+---
+title: "loadCollection() | Java"
+slug: /java/java/Management-loadCollection
+sidebar_label: "loadCollection()"
+beta: false
+added_since: v2.3.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "This operation loads the data of a specific collection into memory. | Java"
+type: docx
+token: EHnydLjdkoNJCUxSM4ocd6Cfnrb
+sidebar_position: 13
+keywords: 
+  - milvus vector database
+  - milvus db
+  - milvus vector db
+  - Zilliz Cloud
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - loadCollection()
+  - javaV230
+displayed_sidebar: javaSidebar
+
+---
+
+# loadCollection()
+
+This operation loads the data of a specific collection into memory.
+
+```java
+public void loadCollection(LoadCollectionReq request)
+```
+
+## Request Syntax\{#request-syntax}
+
+```java
+loadCollection(LoadCollectionReq.builder()
+    .databaseName(String databaseName)
+    .collectionName(String collectionName)
+    .numReplicas(Integer numReplicas)
+    .async(Boolean async)
+    .sync(Boolean sync)
+    .timeout(Long timeout)
+    .refresh(Boolean refresh)
+    .loadFields(List<String> loadFields)
+    .skipLoadDynamicField(Boolean skipLoadDynamicField)
+    .resourceGroups(List<String> resourceGroups)
+    .build()
+);
+```
+
+**BUILDER METHODS:**
+
+- `databaseName(String databaseName)`
+
+    The name of the database. Defaults to the current database if not specified.
+
+- `collectionName(String collectionName)`
+
+    The name of the target collection.
+
+- `numReplicas(Integer numReplicas)`
+
+    The number of replicas to load. Defaults to `1`.
+
+- `async(Boolean async)`
+
+    **Deprecated.** Whether to run the operation asynchronously. Defaults to `Boolean.FALSE`.
+
+- `sync(Boolean sync)`
+
+    Whether to wait synchronously until the operation completes. Defaults to `Boolean.TRUE`.
+
+- `timeout(Long timeout)`
+
+    The timeout duration in milliseconds. Defaults to `60000L`.
+
+- `refresh(Boolean refresh)`
+
+    Whether to refresh load to include new fields. Defaults to `Boolean.FALSE`.
+
+- `loadFields(List<String> loadFields)`
+
+    A list of specific field names to load. Defaults to `new ArrayList<>()`.
+
+- `skipLoadDynamicField(Boolean skipLoadDynamicField)`
+
+    Whether to skip loading the dynamic field. Defaults to `Boolean.FALSE`.
+
+- `resourceGroups(List<String> resourceGroups)`
+
+    A list of resource group names for load balancing. Defaults to `new ArrayList<>()`.
+
+**RETURNS:**
+
+*void*
+
+**EXCEPTIONS:**
+
+- **[MilvusClientException](./Client-MilvusClientException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Example\{#example}
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.collection.request.LoadCollectionReq;
+import io.milvus.v2.service.index.request.CreateIndexReq;
+import java.util.Collections;
+
+// 1. Set up a client
+ConnectConfig connectConfig = ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
+        .build();
+
+MilvusClientV2 client = new MilvusClientV2(connectConfig);
+
+// 2. Create a collection with an "id" field and a "vector" field
+CreateCollectionReq.CollectionSchema collectionSchema = MilvusClientV2.CreateSchema();
+collectionSchema.addField(AddFieldReq.builder().fieldName("id").dataType(DataType.Int64).isPrimaryKey(Boolean.TRUE).autoID(Boolean.FALSE).build());
+collectionSchema.addField(AddFieldReq.builder().fieldName("vector").dataType(DataType.FloatVector).dimension(2).build());
+client.createCollection(CreateCollectionReq.builder()
+        .collectionName("test")
+        .collectionSchema(collectionSchema)
+        .build());
+
+
+// 3. Create an index for the field "vector" (required before loading)
+IndexParam indexParam = IndexParam.builder()
+        .metricType(IndexParam.MetricType.COSINE)
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .fieldName("vector")
+        .build();
+client.createIndex(CreateIndexReq.builder()
+        .collectionName("test")
+        .indexParams(Collections.singletonList(indexParam))
+        .build());
+
+// 4. Load collection "test"
+LoadCollectionReq loadCollectionReq = LoadCollectionReq.builder()
+        .collectionName("test")
+        .build();
+client.loadCollection(loadCollectionReq);
+```

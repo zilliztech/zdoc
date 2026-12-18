@@ -1,0 +1,56 @@
+---
+title: "addField() | Java"
+slug: /java/java/StructFieldSchema-addField
+sidebar_label: "addField()"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "This operation adds a sub-field to a struct field schema. Use this to define the inner fields of a struct-type column. | Java"
+type: origin
+token: shared-StructFieldSchema-addField
+displayed_sidebar: javaSidebar
+
+---
+
+# addField()
+
+This operation adds a sub-field to a struct field schema. Use this to define the inner fields of a struct-type column.
+
+```java
+public StructFieldSchema addField(AddFieldReq addFieldReq)
+```
+
+**PARAMETERS:**
+
+- **addFieldReq** (*AddFieldReq*)
+
+    An AddFieldReq object defining the sub-field properties. For the full list of `AddFieldReq` builder methods, refer to [addField()](./CollectionSchema-addField).
+
+**RETURN TYPE:**
+
+*StructFieldSchema*
+
+**RETURNS:**
+
+The updated **StructFieldSchema** object. See [StructFieldSchema](./StructFieldSchema-StructFieldSchema).
+
+**EXCEPTIONS:**
+
+- **[MilvusClientException](./Client-MilvusClientException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Example\{#example}
+
+```java
+CreateCollectionReq.StructFieldSchema structField = CreateCollectionReq.StructFieldSchema.builder()
+    .name("metadata")
+    .build();
+structField.addField(AddFieldReq.builder()
+    .fieldName("key")
+    .dataType(DataType.VarChar)
+    .maxLength(128)
+    .build());
+```
