@@ -422,6 +422,9 @@ export async function inspectBatchWriterHistory({ token, read = githubReader(tok
 
 const batchMasterProtectedExact = new Set([
   '.github/workflows/shared-guides-update.yml',
+  '.github/workflows/sync-master-tooling-to-dev.yml',
+  'scripts/docs-workflow/master-tooling-sync-guides.js',
+  'scripts/docs-workflow/pure-git-guides-publish.js',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
 ])
@@ -451,11 +454,13 @@ const batchMasterExcludedPrefixes = [
   'packages/docs-tooling/src/shared-docs/adapters/cloud-',
 ]
 const batchDevProtectedExact = new Set([
+  'generated/guides-publish-state.json',
   'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
 ])
 const batchDevProtectedPrefixes = [
   'generated/en/manifests/shared-pages/guides/',
   'content/en/guides/',
+  'content/en/byoc/',
   'generated/en/sidebars/guides',
 ]
 const isBatchMasterProtectedPath = path => {

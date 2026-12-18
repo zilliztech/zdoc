@@ -1705,7 +1705,7 @@ async function executeQualification(operation: QualificationOperation, publish: 
       const replay = scope.base.origin.kind === 'replay' ? parseBatchCanonical(sealed.replayFixtureBytes!, BatchReplayFixtureSchema) : undefined
       if (replay && !replay.finalPass) throw Error('BATCH_FINAL_REPLAY_MISSING')
       const {verifyBatchFinalFreshness} = await import('./batch-github')
-      await verifyBatchFinalFreshness({scanStartMs: q.scanStartMs, sourceJobId: q.rows[0].sourceJobId, run: scope.run,
+      await verifyBatchFinalFreshness({skipped: q.skipped, gitPublication: q.gitPublication, scanStartMs: q.scanStartMs, sourceJobId: q.rows[0].sourceJobId, run: scope.run,
         sourceArtifact: q.sourceArtifact, publicationArtifact: q.publicationArtifact, selectionArtifact: q.selectionArtifact, pins: scope.base.pins}, collectionClock(scope.base.origin), replay?.finalPass, signal)
       await operation.verifyOwned()
       if (await resolveCommit(capture.root) !== scope.base.pins.master) throw Error('BATCH_PIN_CHANGED')

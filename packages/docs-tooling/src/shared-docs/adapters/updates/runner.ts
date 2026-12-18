@@ -120,6 +120,12 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
       const page = configuration.sharedDocs.pages.get(item.pageId)
       if (!page) continue
       item.lifecycle = classifyLifecycle(evidence, item.pageId, page.config.publish, dependencies.clock?.now ?? Date.now(), pins.policy)
+      if (item.lifecycle.state === 'active' && evidence.identity.workflowHeadSha) {
+        const producer = String(evidence.identity.masterSha)
+        const path = 'shared-docs/guides/pages/' + item.pageId + '/lock.yaml'
+        if (await gitRead(repositoryRoot, ['rev-parse', producer + ':' + path]) !== await gitRead(repositoryRoot, ['rev-parse', master + ':' + path]))
+          item.lifecycle = {state: 'unknown', reasons: ['PUBLISHED_CURRENT_OWNER_MISMATCH']}
+      }
       if (!item.selected) { item.status = 'not-selected'; continue }
       if (item.lifecycle.state === 'retire') {
         item.status = 'retired'
@@ -178,7 +184,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
   } finally { await rm(temporary, { recursive: true, force: true }) }
   for (const item of inventory) item.lifecycle ??= { state: 'unknown', reasons: ['ANALYSIS_INFRASTRUCTURE_FAILURE'] }
   const requestedPage = options.lifecyclePage ?? (options.pages && !options.pages.includes(',') ? options.pages : undefined)
-  const classifiedPilot = inventory.find(item => item.selected && item.pageId === requestedPage && item.pageId === 'json-field-overview')
+  const classifiedPilot = inventory.find(item => item.selected && item.pageId === requestedPage && (item.pageId === 'json-field-overview' || evidence.identity.workflowHeadSha))
   if (producerAuthentication && !evidence.reasons.length && classifiedPilot &&
     ['active', 'retire'].includes(classifiedPilot.lifecycle.state) && !classifiedPilot.lifecycle.reasons.length) {
     pins.lifecycle.producerAuthentication = producerAuthentication

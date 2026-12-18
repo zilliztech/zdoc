@@ -287,13 +287,19 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
 }
 
 import {retainedMetadata, boundArtifact, object, type ReadonlyGitHub} from './github'
-import {batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, guidesScanWindow, successfulJob} from './guides-run-metadata'
+import {isDeepStrictEqual} from 'node:util'
+import type {SkippedPublication} from './batch-collection-contract'
+import {gitCandidate, gitPublicationWindow} from './git-publication-binding'
+import {latestBatchFetchRunPath, isGitRun, batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, guidesScanWindow, successfulJob} from './guides-run-metadata'
 import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
 import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
 
 const batchPinSha = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
 const batchMasterProtectedExact = new Set([
   '.github/workflows/shared-guides-update.yml',
+  '.github/workflows/sync-master-tooling-to-dev.yml',
+  'scripts/docs-workflow/master-tooling-sync-guides.js',
+  'scripts/docs-workflow/pure-git-guides-publish.js',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
 ])
@@ -326,11 +332,13 @@ const batchMasterExcludedPrefixes = [
   'packages/docs-tooling/src/shared-docs/adapters/cloud-',
 ]
 const batchDevProtectedExact = new Set([
+  'generated/guides-publish-state.json',
   'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
 ])
 const batchDevProtectedPrefixes = [
   'generated/en/manifests/shared-pages/guides/',
   'content/en/guides/',
+  'content/en/byoc/',
   'generated/en/sidebars/guides',
 ]
 
@@ -441,7 +449,7 @@ export async function verifyBatchPinsFreshness(
  * channels, archive grant or caller-supplied positive classification is reused. */
 export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; sourceJobId: number; run: {id: number; attempt: 1; head: string};
   sourceArtifact: {id: number; bytes: number; sha256: string}; publicationArtifact: {id: number; bytes: number; sha256: string};
-  selectionArtifact?: {id: number; bytes: number; sha256: string};
+  skipped?: SkippedPublication[]; gitPublication?: {masterSha: string; headSha: string}; selectionArtifact?: {id: number; bytes: number; sha256: string};
   pins: {master: string; dev: string; source: string}}, now: number, replay?: readonly ReplayMetadataRow[], signal?: AbortSignal) {
   const raw = replay === undefined ? undefined : replayMetadataReader(replay)
   const read = coordinatorBodyReader(process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '', signal, {includeMilvusPins: true})
@@ -454,8 +462,22 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
     if (total > 64 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
     signal?.throwIfAborted(); return parseStrictJson(bytes)
   }, async zip() {throw Error('BATCH_FINAL_ARCHIVE_REQUEST_INVALID')}}
-  const selected = await selectBatchFetchRun(api, {replay: replay !== undefined})
-  if (selected.id !== expected.run.id || selected.head_sha !== expected.run.head) throw Error('BATCH_FINAL_RUN_CHANGED')
+  const pending = new Map((expected.skipped ?? []).map(item => [item.runId, item]))
+  const seen = new Set<number>()
+  async function recheck(row: Record<string, any>) {
+    const original = pending.get(row.id)
+    if (!original) return false
+    const {binding} = await gitCandidate(api, row)
+    if (!isDeepStrictEqual(binding, original)) throw Error('BATCH_FINAL_ARTIFACT_CHANGED')
+    seen.add(row.id)
+    return true
+  }
+  const selected = await selectBatchFetchRun(api, {skipGit: recheck, replay: replay?.[0]?.path === latestBatchFetchRunPath})
+  if (seen.size !== pending.size || seen.size !== (expected.skipped?.length ?? 0)) throw Error('BATCH_FINAL_HISTORY_CHANGED')
+  seen.clear()
+  api.nonEnglish = recheck
+  if (selected.id !== expected.run.id || selected.head_sha !== (expected.gitPublication?.headSha ?? expected.run.head) ||
+    isGitRun(selected) !== Boolean(expected.gitPublication) || (expected.gitPublication && expected.gitPublication.masterSha !== expected.run.head)) throw Error('BATCH_FINAL_RUN_CHANGED')
   const facts = await retainedMetadata(api, expected.run.id), {run} = facts
   if (!sameBatchFetchRun(selected, run)) throw Error('BATCH_FINAL_RUN_CHANGED')
   const selection = batchSelectionArtifact(run, facts.jobs, facts.artifacts)
@@ -465,13 +487,14 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
       throw Error('BATCH_FINAL_ARTIFACT_CHANGED')
   }
   checkArtifact(facts.artifact, expected.sourceArtifact)
-  checkArtifact(boundArtifact(facts.artifacts, run, `publication-results-fetch-${run.id}-1`), expected.publicationArtifact)
+  checkArtifact(expected.gitPublication ? facts.artifact : boundArtifact(facts.artifacts, run, `publication-results-fetch-${run.id}-1`), expected.publicationArtifact)
   if (selection && expected.selectionArtifact) checkArtifact(selection, expected.selectionArtifact)
-  const sourceJob = successfulJob(facts.jobs, 'produce_guides_sources / fetch', run)
-  const scan = guidesScanWindow(sourceJob)
+  const git = expected.gitPublication && gitPublicationWindow(facts)
+  const sourceJob = git?.job ?? successfulJob(facts.jobs, 'produce_guides_sources / fetch', run)
+  const scan = git?.scan ?? guidesScanWindow(sourceJob)
   if (!scan || scan.start !== expected.scanStartMs || sourceJob?.id !== expected.sourceJobId) throw Error('BATCH_FINAL_SCAN_CHANGED')
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
-  if (!await latestGuidesRun(api, run, scan.start)) throw Error('BATCH_FINAL_HISTORY_CHANGED')
+  if (!await latestGuidesRun(api, run, scan.start) || seen.size !== pending.size) throw Error('BATCH_FINAL_HISTORY_CHANGED')
   await checkBatchPinsForwardFreshness(api, expected.pins, replay)
   raw?.finish(); signal?.throwIfAborted()
 }

@@ -6,8 +6,10 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import type { LifecycleEvidence } from '../../core/updates/lifecycle'
 import type { FetchProducerContext } from './trusted-fetch-producer'
-import { guidesScanWindow, isBatchFetchRun } from './guides-run-metadata'
-import { selectedObservation, type SelectedPage } from './selected-lifecycle'
+import {englishHistory} from './git-skips'
+import {isFetchProducerContext} from './trusted-fetch-producer'
+import { isGitRun, guidesScanWindow, isBatchFetchRun } from './guides-run-metadata'
+import { acquireGitObservation, gitPageObservation, selectedObservation, type SelectedPage } from './selected-lifecycle'
 import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { tocBaseAppToken } from '../toc-guides'
 const require = createRequire(import.meta.url)
@@ -83,8 +85,11 @@ export async function acquireLifecycleStage(api: ReadonlyGitHub, facts: Awaited<
   return {manifest, snapshot, payload: join(stage, 'payload'), archiveEntries}
 }
 export async function readLifecycle(api: ReadonlyGitHub, runId: number, directory: string, localZip?: string, expectedBase?: string, selected?: SelectedPage, fetchProducerContext?: FetchProducerContext): Promise<LifecycleEvidence> {
+  const history = selected && englishHistory(api, selected.devRepo, selected.dev)
+  if (history) api = history.api
   const facts = await retainedMetadata(api, runId)
   const { run, jobs, artifact } = facts
+  if (isGitRun(run) && artifact.size_in_bytes > 1024 * 1024) throw Error('PUBLICATION_ARCHIVE_OVERSIZED')
   if (artifact.size_in_bytes > 256 * 1024 * 1024) throw new Error('Source ZIP exceeds 256 MiB')
   if (localZip) {
     const stat = await lstat(localZip)
@@ -92,6 +97,25 @@ export async function readLifecycle(api: ReadonlyGitHub, runId: number, director
   }
   const bytes = localZip ? await readFile(localZip) : await api.zip(artifact.id, artifact.size_in_bytes)
   if (`sha256:${hash(bytes)}` !== artifact.digest || bytes.length !== artifact.size_in_bytes) throw new Error('Source ZIP digest/size mismatch')
+  if (isGitRun(run)) {
+    if (!selected || expectedBase !== tocBaseAppToken('en')) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
+    const common = await acquireGitObservation(api, facts, selected.devRepo, selected.dev, bytes)
+    const proof = await gitPageObservation(common, selected.page)
+    const evidence: LifecycleEvidence = {reasons: [], generatedAt: proof.observedAt, observedPage: selected.page,
+      records: common.snapshot.records, identity: {...proof.identity} as LifecycleEvidence['identity']}
+    await history!.finish(common.doc.en_commit_sha)
+    if (selected.page === 'json-field-overview' || fetchProducerContext) {
+      if (!isFetchProducerContext(fetchProducerContext)) evidence.reasons.push('FETCH_PROFILE_CONTEXT_UNAVAILABLE')
+      else {
+        const method = await fetchProducerContext.authenticate(common.doc.master_sha)
+        if ('reason' in method) evidence.reasons.push(method.reason)
+        else if (selected.page !== 'json-field-overview' && method.trustedTools !== common.doc.master_sha)
+          evidence.reasons.push('FETCH_PROFILE_MISMATCH')
+        else Object.assign(evidence.identity, {producerAuthentication: method})
+      }
+    }
+    return evidence
+  }
   const archiveEntries = await extractSourceZip(bytes, directory)
   const stage = join(directory, 'guides-source')
   const manifest = await validateGuidesStageArtifact(stage, { site: 'en', stage: 'source', masterSha: run.head_sha })
@@ -110,6 +134,7 @@ export async function readLifecycle(api: ReadonlyGitHub, runId: number, director
   if (selected && !reasons.length) {
     const proof = await selectedObservation(api, facts, manifest, snapshot, join(stage, 'payload'), selected, fetchProducerContext)
     if ('identity' in proof) {
+      if (history?.skipped.length) await history.finish(proof.identity.publicationResultSha)
       evidence.observedPage = selected.page
       evidence.generatedAt = proof.observedAt
       if ('retiredDeletion' in proof && proof.retiredDeletion) {

@@ -245,8 +245,11 @@ sys.stdout.buffer.write(output.getvalue())`], {input: JSON.stringify(selection)}
   const metadata = [raw(rootApi, {id: 660446555}), raw(rootApi + '/actions/runs/123', run), raw(rootApi + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', {total_count: jobs.length, jobs}),
     raw(rootApi + '/actions/runs/123/artifacts?per_page=100&page=1', {total_count: artifacts.length, artifacts})]
   const earliest = new Date(Date.parse(scanAt) - 1000 - 70 * 24 * 3600_000).toISOString().slice(0, 10)
+  const earliestSync = new Date(Date.parse(scanAt) - 1000 - 35 * 24 * 3600_000).toISOString().slice(0, 10)
   const qualification = [...metadata, raw(rootApi + `/actions/workflows/fetch-docs.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`, {total_count: 1, workflow_runs: [run]}),
-    raw(rootApi + `/actions/workflows/fetch-guides-requested.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`, {total_count: 0, workflow_runs: []}), raw(rootApi + '/branches/dev', {name: 'dev', commit: {sha: sampledDev}})]
+    raw(rootApi + `/actions/workflows/fetch-guides-requested.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`, {total_count: 0, workflow_runs: []}),
+    raw(rootApi + `/actions/workflows/sync-master-tooling-to-dev.yml/runs?created=%3E%3D${earliestSync}&per_page=100&page=1`, {total_count: 0, workflow_runs: []}),
+    raw(rootApi + '/branches/dev', {name: 'dev', commit: {sha: sampledDev}})]
   const pins = [raw(rootApi, {id: 660446555, full_name: 'zilliztech/zdoc'}), raw('repos/milvus-io/milvus-docs', {id: 267273319, full_name: 'milvus-io/milvus-docs'}),
     ...[['zilliztech/zdoc', 'master', measuredMaster], ['zilliztech/zdoc', 'dev', sampledDev], ['milvus-io/milvus-docs', 'v3.0.x', target]].map(([repo, branch, sha]) => raw(`repos/${repo}/git/ref/heads/${branch}`, {ref: 'refs/heads/' + branch, object: {type: 'commit', sha}}))]
   const merged = {id: 999, number: 999, state: 'closed', merged_at: publishAt,

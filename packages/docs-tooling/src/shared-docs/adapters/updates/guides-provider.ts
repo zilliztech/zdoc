@@ -48,7 +48,7 @@ export const GuidesCollectionRequestSchema = z.strictObject({ kind: z.literal('g
 const stagedArchive = z.strictObject({id: z.number().int().positive().max(Number.MAX_SAFE_INTEGER), path: localPath})
 // Private parent/worker transport. The operator request never accepts an archive identity or authority assertion.
 export const selectedWorkerInput = z.strictObject({request: GuidesCollectionRequestSchema,
-  archives: z.union([z.strictObject({source: stagedArchive, publication: stagedArchive}),
+  archives: z.union([z.strictObject({source: stagedArchive, publication: stagedArchive, skipped: z.array(stagedArchive).max(20).optional()}),
     z.strictObject({oversized: z.enum(['source', 'publication'])})]).nullable(),
 }).refine(({request}) => request.pages.length === 1 && request.evidenceRun !== null && request.evidenceZip === null)
 export type GuidesCollectionRequest = z.infer<typeof GuidesCollectionRequestSchema>
@@ -140,7 +140,7 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
     ...(request.evidenceRun === null ? {} : { evidenceRun: request.evidenceRun }),
     ...(request.evidenceZip === null ? {} : { evidenceZip: request.evidenceZip }) }
   // Bind executing fixed tools before any B1 work, and never reissue after capture.
-  const measuredPilot = !!issueFetchContext && request.pages.length === 1 && request.pages[0] === 'json-field-overview' && request.evidenceRun !== null
+  const measuredPilot = !!issueFetchContext && request.pages.length === 1 && request.evidenceRun !== null
   const verifyMeasuredPin = async () => {
     try { if (await resolveCommit(toolingRoot) !== request.trustedTools) throw new Error() }
     catch { throw new Error('FETCH_PROFILE_CONTEXT_UNAVAILABLE') }
@@ -1195,13 +1195,13 @@ import {isMeasuredBatchContext, type MeasuredBatchContext} from './trusted-fetch
 import {retainedMetadata} from './github'
 import {classifyLifecycle} from '../../core/updates/lifecycle'
 import {BatchGitStore, batchBudget} from './batch-source'
-import {isBatchFetchRun, successfulJob, guidesScanWindow} from './guides-run-metadata'
+import {isGitRun, isBatchFetchRun, successfulJob, guidesScanWindow} from './guides-run-metadata'
 
 /** Fixed group worker. Input contains identity and material digests only. The
  * issuer is an ordinary bootstrap call, never a request property or ready fact. */
 export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: () => Promise<MeasuredBatchContext>): Promise<BatchQualification> {
   const {acquireLifecycleStage} = await import('./lifecycle')
-  const {acquireReviewedCommon, selectedObservation, observedRecord} = await import('./selected-lifecycle')
+  const {acquireGitObservation, gitPageObservation, acquireReviewedCommon, selectedObservation, observedRecord} = await import('./selected-lifecycle')
   const {validateActiveState} = await import('../../core/handoff/source-state')
   const request = BatchQualifierRequestSchema.parse(data), {scope} = request, {pins} = scope.base
   if (pins.master !== pins.trustedTools || await resolveCommit(toolingRoot) !== pins.master) throw Error('BATCH_LAUNCH_BINDING_INVALID')
@@ -1209,18 +1209,25 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
   if (source.head !== pins.source || source.target !== pins.source) throw Error('BATCH_SOURCE_HEAD_CHANGED')
   const context = await issue()
   if (!isMeasuredBatchContext(context)) throw Error('BATCH_LAUNCH_BINDING_INVALID')
-  const channel = openWorkerMetadataReader(), api = {get: channel.get, zip: publicGuidesReads(request.archives).zip}
+  const {englishHistory} = await import('./git-skips')
+  const channel = openWorkerMetadataReader()
+  const history = englishHistory({get: channel.get, zip: publicGuidesReads(request.archives).zip}, request.devRepository, pins.dev)
+  const {api} = history
   const directory = await mkdtemp(join(request.temporaryRoot, 'qualifier-stage-'))
   try {
     const facts = await retainedMetadata(api, scope.run.id), {run} = facts
-    if (!isBatchFetchRun(run) || run.id !== scope.run.id || run.head_sha !== scope.run.head) throw Error('BATCH_RUN_BINDING_INVALID')
-    const stage = immutable(await acquireLifecycleStage(api, facts, directory, ['Ac7xbs2k1ad7bjsCXr0ccHe9nMh', tocBaseAppToken('en')]))
-    const hasGitTocSource = stage.snapshot.control_plane_source === 'git-toc'
-    const hasGitTocToken = stage.snapshot.base_app_token === tocBaseAppToken('en')
+    const git = isGitRun(run) ? await acquireGitObservation(api, facts, request.devRepository, pins.dev,
+      await api.zip(facts.artifact.id, 1024 * 1024)) : undefined
+    if (run.id !== scope.run.id || (git ? git.doc.master_sha !== scope.run.head :
+      !isBatchFetchRun(run) || run.head_sha !== scope.run.head)) throw Error('BATCH_RUN_BINDING_INVALID')
+    const stage = git ? undefined : immutable(await acquireLifecycleStage(api, facts, directory, ['Ac7xbs2k1ad7bjsCXr0ccHe9nMh', tocBaseAppToken('en')]))
+    const snapshot = git?.snapshot ?? stage!.snapshot
+    const hasGitTocSource = snapshot.control_plane_source === 'git-toc'
+    const hasGitTocToken = snapshot.base_app_token === tocBaseAppToken('en')
     if (hasGitTocSource !== hasGitTocToken) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
     const isGitTocStage = hasGitTocSource
-    const common = await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
-    const scan = guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), stage.snapshot)
+    const common = stage && await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
+    const scan = git?.scan ?? guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), snapshot)
     if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
     const devStore = await BatchGitStore.open(request.devRepository, batchBudget())
     let active: ReturnType<typeof validateActiveState> | null = null
@@ -1253,7 +1260,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       active = validateActiveState(JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'generated/en/manifests/shared-pages/guides/active.json')).bytes)))
       served = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')).bytes))
     }
-    const bundle = JSON.parse(await (await import('node:fs/promises')).readFile(join(stage.payload, 'tmp/docs-tooling/en/shared-pages/guides/bundle.json'), 'utf8'))
+    const bundle = stage && JSON.parse(await (await import('node:fs/promises')).readFile(join(stage.payload, 'tmp/docs-tooling/en/shared-pages/guides/bundle.json'), 'utf8'))
     const rows: BatchQualificationRow[] = []
     const retiredPages: { pageId: string; retireReason: 'retire-in-next' | 'record-deleted'; recordId?: string }[] = []
     const clockMs = scope.base.origin.kind === 'replay' ? scope.base.origin.replayClockMs : Date.now()
@@ -1261,10 +1268,11 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       const config = trusted.registry.find(p => p.pageId === page.pageId), lock = trusted.masterLocks.find(p => p.pageId === page.pageId)
       if (!config || !lock) throw Error('MASTER_REGISTRY_INVALID')
       const grant = context.forPage(page.pageId, page.materialSha256)
-      const observed = await selectedObservation(api, facts, stage.manifest, stage.snapshot, stage.payload,
-        {page: page.pageId, producerRepo: toolingRoot, devRepo: request.devRepository, dev: pins.dev}, undefined, {context, grant, common})
+      const published = git && await gitPageObservation(git, page.pageId, {context, grant})
+      const observed = published ?? await selectedObservation(api, facts, stage!.manifest, snapshot, stage!.payload,
+        {page: page.pageId, producerRepo: toolingRoot, devRepo: request.devRepository, dev: pins.dev}, undefined, {context, grant, common: common!})
       if (!('identity' in observed)) throw Error(observed.reason)
-      const record = observedRecord(bundle, stage.snapshot, page.pageId, tocControlPlane ? { tocView: tocControlPlane.view } : undefined)
+      const record = published ?? observedRecord(bundle, snapshot, page.pageId, tocControlPlane ? { tocView: tocControlPlane.view } : undefined)
       const isRetiredDeletion = 'retiredDeletion' in observed && observed.retiredDeletion === true
       const isRetiredInNext = record?.record.release_channel === 'retire-in-next'
       if (isRetiredDeletion || isRetiredInNext) {
@@ -1327,7 +1335,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       const receipt = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(receiptBlob.bytes))
       // v2-specific current ownership: M lock facts come from the one profiled raw
       // transaction, not the caller's material.current or F's normalized lock.
-      if (receipt.inputs.milvus_docs.current !== lock.current || receipt.page !== page.pageId || (receipt.channel ?? 'current') !== 'current') throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+      if (receipt.inputs.milvus_docs.current !== lock.current || (git && receipt.inputs.milvus_docs.next !== lock.oldNext) || receipt.page !== page.pageId || (receipt.channel ?? 'current') !== 'current') throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
       const outputTuples = []
       for (const output of batchSorted(record.outcome.outputs as {manual: 'guides' | 'guides-byoc'; path: string; sha256: string}[], o => `${o.manual}:${o.path}`)) {
         if (isGitTocStage) {
@@ -1349,7 +1357,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       rows.push({pageId: page.pageId, materialDigest: page.materialSha256, configuredTargets: batchSorted(config.publish, t => t.manual) as BatchQualificationRow['configuredTargets'],
         current: lock.current, oldNext: lock.oldNext, target: pins.source, observedTrackHead: source.head, runId: scope.run.id, attempt: 1,
         method: BatchMethodSchema.parse((identity as Record<string, unknown>).producerAuthentication), recordId: observed.recordId, tableId: identity.observedTableId, sourceJobId: identity.sourceJobId,
-        baseline: stage.manifest.devBaselineSha, resultSha: identity.publicationResultSha, sampledDev: pins.dev, outcomeKind: record.outcome.status,
+        baseline: git?.doc.dev_baseline_sha ?? stage!.manifest.devBaselineSha, resultSha: identity.publicationResultSha, sampledDev: pins.dev, outcomeKind: record.outcome.status,
         receiptPath, receiptOid: receiptBlob.oid, receiptBytes: receiptBlob.bytes.length, receiptSha256: rawSha256(receiptBlob.bytes), outputTuples,
         bundleSha256: identity.bundleSha256, publicationSnapshotSha256: identity.publicationSnapshotSha256,
         publishedOutputsSha256: identity.publishedOutputsSha256, classification: {state: 'active', channel: 'current', reasons: []},
@@ -1362,10 +1370,12 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     const artifact = (a: Record<string, any>) => ({id: a.id, bytes: a.size_in_bytes, sha256: a.digest.slice(7)})
     const publication = facts.artifacts.find(a => a.id === request.archives.publication.id)
     if (!publication || facts.artifact.id !== request.archives.source.id ||
-      common.selectionArtifact?.id !== request.archives.selection?.id) throw Error('BATCH_ARTIFACT_BINDING_INVALID')
+      common?.selectionArtifact?.id !== request.archives.selection?.id) throw Error('BATCH_ARTIFACT_BINDING_INVALID')
     if (!rows.length && retiredPages.length) throw Error('AUTHORITY_RETIRED')
     return BatchQualificationSchema.parse({kind: 'guides-batch-qualification-v1', base: scope.base, run: scope.run,
-      scopeDigest: batchDigest('scope', scope), method: rows[0]?.method, sourceArtifact: artifact(facts.artifact), publicationArtifact: artifact(publication), ...(common.selectionArtifact ? {selectionArtifact: common.selectionArtifact} : {}),
+      scopeDigest: batchDigest('scope', scope), method: rows[0]?.method, sourceArtifact: artifact(facts.artifact), publicationArtifact: artifact(publication), ...(common?.selectionArtifact ? {selectionArtifact: common.selectionArtifact} : {}),
+      ...await history.finish(rows[0].resultSha),
+      ...(git ? {gitPublication: {masterSha: git.doc.master_sha, headSha: git.doc.head_sha}} : {}),
       scanStartMs: scan.start, rows, ...(retiredPages.length ? {retiredPages} : {})})
   } finally {context.close(); channel.close()}
 }

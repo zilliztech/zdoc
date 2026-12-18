@@ -225,21 +225,24 @@ it('limits the independently enumerated historical census to its own producer, r
   ]) expect(await observation).toEqual({reason: 'BASE_SCAN_CENSUS_UNPROVEN'})
 })
 
-it('checks both workflow histories and holds on newer activity, other attempts and incomplete pagination', async () => {
+it('checks all three workflow histories and holds on newer activity, other attempts and incomplete pagination', async () => {
   const {latestGuidesRun} = await import('../../adapters/updates/selected-lifecycle')
   const row = {id: 1, repository: {id: 660446555}, workflow_id: 83360731, updated_at: new Date(now + 60000).toISOString(),
     status: 'completed', conclusion: 'success', run_attempt: 2, head_sha: 'a'.repeat(40)}
   const old = {...row, id: 2, updated_at: new Date(now - 60000).toISOString()}
   const response = (rows: typeof row[], count = rows.length) => ({workflow_runs: rows, total_count: count})
-  const check = (fetchPages: ReturnType<typeof response>[], requested = response([])) =>
+  const check = (fetchPages: ReturnType<typeof response>[], requested = response([]), sync = response([])) =>
     latestGuidesRun({zip: async () => new Uint8Array(), get: async path => {
       expect(path).toMatch(/created=%3E%3D\d{4}-\d{2}-\d{2}&per_page=100&page=\d+$/)
+      if (path.includes('sync-master-tooling-to-dev.yml/runs')) return sync
       return path.includes('requested') ? requested : fetchPages[Number(path.split('page=').at(-1)) - 1]
     }}, row, now)
   const prior = Array.from({length: 100}, (_, i) => ({...old, id: 10 + i}))
   expect(await check([response(prior, 101), response([row], 101)])).toBe(true)
   expect(await check([response([row, {...old, updated_at: row.updated_at}])])).toBe(false)
   expect(await check([response([row])], response([{...old, workflow_id: 355332213, status: 'in_progress'}]))).toBe(false)
+  expect(await check([response([row])], response([]), response([{...old, workflow_id: 325883305, status: 'in_progress'}]))).toBe(false)
+  expect(await check([response([row])], response([]), response([], 1))).toBe(false)
   expect(await check([response([{...row, run_attempt: 3}])])).toBe(false)
   expect(await check([response([row], 2)])).toBe(false)
   expect(await check([response(prior, 101), response([prior[0]], 101)])).toBe(false)
@@ -261,6 +264,7 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   const cancelledAfterGuidesFetch = {...baseRun, id: 16, event: 'schedule', status: 'completed', conclusion: 'cancelled', updated_at: new Date(now + 230_000).toISOString()}
   const guidesFailed = {...baseRun, id: 13, event: 'workflow_dispatch', actor: {id: 7}, triggering_actor: {id: 7}, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 240_000).toISOString()}
   const jobsByRun = new Map<number, any[]>([
+    [10, [{id: 18, run_id: 10, run_attempt: 1, head_sha: guidesRun.head_sha, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success'}]],
     [11, [
       {id: 1, run_id: 11, run_attempt: 1, name: 'prepare', status: 'completed', conclusion: 'success'},
       {id: 2, run_id: 11, run_attempt: 1, name: 'produce_rust / produce', status: 'completed', conclusion: 'failure'},
@@ -292,8 +296,8 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   const mkApi = (runs: any[]) => ({
     zip: async () => new Uint8Array(),
     get: async (path: string) => {
-      if (path.endsWith('fetch-docs.yml/runs?branch=master&per_page=1')) return {workflow_runs: runs.slice(0, 1)}
-      if (path.endsWith('fetch-docs.yml/runs?branch=master&per_page=20')) return {workflow_runs: runs}
+      if (path.endsWith('fetch-docs.yml/runs?branch=master&per_page=20')) return {total_count: runs.length, workflow_runs: runs}
+      if (path.includes('sync-master-tooling-to-dev.yml/runs')) return {total_count: 0, workflow_runs: []}
       if (path.includes('fetch-guides-requested.yml/runs')) return {total_count: 0, workflow_runs: []}
       if (path.includes('fetch-docs.yml/runs?created=')) return {total_count: runs.length, workflow_runs: runs}
       const match = path.match(/actions\/runs\/(\d+)\/attempts\/1\/jobs/)
@@ -307,6 +311,10 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   // Both failed/succeeded non-Guides runs and cancelled-before-Guides-completion runs are skipped to select the latest Guides Fetch.
   expect((await selectBatchFetchRun(mkApi([cancelledMidGuidesFetch, cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]))).id).toBe(10)
   expect((await selectBatchFetchRun(mkApi([rustSucceeded, guidesRun]))).id).toBe(10)
+  const referenceOnlySchedule = {...rustSucceeded, event: 'schedule'}
+  expect((await selectBatchFetchRun(mkApi([referenceOnlySchedule, guidesRun]))).id).toBe(10)
+  expect(await latestGuidesRun(mkApi([referenceOnlySchedule, guidesRun]), guidesRun, now)).toBe(true)
+  await expect(selectBatchFetchRun(mkApi([referenceOnlySchedule]))).rejects.toThrow('BATCH_FETCH_UNAVAILABLE')
   expect(await latestGuidesRun(mkApi([cancelledMidGuidesFetch, cancelledBeforeJobs, rustFailed, rustSucceeded, guidesRun]), guidesRun, now)).toBe(true)
   // A cancelled run after produce_guides_sources / fetch already succeeded still fails closed.
   expect(await latestGuidesRun(mkApi([cancelledAfterGuidesFetch, guidesRun]), guidesRun, now)).toBe(false)
@@ -315,4 +323,90 @@ it('skips proven non-Guides Fetch runs in selectBatchFetchRun and latestGuidesRu
   // A newer Guides-affecting failure still fails closed.
   await expect(selectBatchFetchRun(mkApi([rustFailed, guidesFailed, guidesRun]))).rejects.toThrow('BATCH_FETCH_UNAVAILABLE')
   expect(await latestGuidesRun(mkApi([rustFailed, guidesFailed, guidesRun]), guidesRun, now)).toBe(false)
+})
+
+it('selects the last English Guides candidate across repeated pins, no-write syncs and rollback to Fetch', async () => {
+  const {latestGuidesRun, selectBatchFetchRun} = await import('../../adapters/updates/guides-run-metadata')
+  const common = {
+    repository: {id: 660446555}, head_repository: {id: 660446555}, head_branch: 'master', head_sha: 'a'.repeat(40),
+    actor: {id: 7}, triggering_actor: {id: 7}, run_attempt: 1, status: 'completed', conclusion: 'success',
+  }
+  const fetch = {...common, workflow_id: 83360731, path: '.github/workflows/fetch-docs.yml', event: 'schedule'}
+  const sync = {...common, workflow_id: 325883305, path: '.github/workflows/sync-master-tooling-to-dev.yml', event: 'push'}
+  const at = (minute: number) => new Date(now + minute * 60_000).toISOString()
+  const legacy = {...fetch, id: 40, updated_at: at(1)}
+  const first = {...sync, id: 41, updated_at: at(3)}
+  const repeated = {...sync, event: 'schedule', id: 42, updated_at: at(5)}
+  const noWrite = {...sync, id: 43, updated_at: at(6)}
+  const manual = {...sync, id: 44, updated_at: at(7), event: 'workflow_dispatch'}
+  const reference = {...fetch, id: 45, updated_at: at(8)}
+  const rollback = {...fetch, id: 46, updated_at: at(10)}
+  const tooling = {...sync, id: 47, updated_at: at(2)}
+  const job = (run_id: number, name: string, conclusion = 'success') => ({
+    id: run_id * 100 + name.length, name, run_id, run_attempt: 1, head_sha: common.head_sha, status: 'completed', conclusion,
+  })
+  const source = 'produce_guides_sources / fetch'
+  const syncJob = (id: number, upload: string) => ({
+    ...job(id, 'Merge exact master tooling into dev through a validated PR'),
+    steps: [{name: 'Validate and publish Git Guides', conclusion: 'success'},
+      {name: 'Retain Git Guides publication evidence', conclusion: upload}],
+  })
+  const toolingJob = {...syncJob(47, 'skipped'),
+    steps: [{name: 'Resolve immutable master and dev identities', conclusion: 'success'}]}
+  const jobs = new Map<number, ReturnType<typeof job>[]>([
+    [40, [job(40, source)]], [41, [syncJob(41, 'success')]], [42, [syncJob(42, 'success')]],
+    [43, [syncJob(43, 'skipped')]],
+    [45, [job(45, 'produce_guides_sources', 'skipped'), job(45, 'produce_guides', 'skipped')]],
+    [46, [job(46, source)]], [47, [toolingJob]],
+  ])
+  const listing = (workflow_runs: typeof legacy[]) => ({total_count: workflow_runs.length, workflow_runs})
+  const timeline = (fetches: typeof legacy[], syncs: typeof first[], protectedMaster = true) => ({
+    async zip(): Promise<Uint8Array> {throw Error('Selection cannot read archives')},
+    async get(path: string) {
+      if (path.endsWith('/branches/master')) return {name: 'master', protected: protectedMaster}
+      if (path.includes('/workflows/fetch-docs.yml/runs?')) return listing(fetches)
+      if (path.includes('/workflows/fetch-guides-requested.yml/runs?')) return listing([])
+      if (path.includes('/workflows/sync-master-tooling-to-dev.yml/runs?')) return listing(syncs)
+      const match = path.match(/\/runs\/(\d+)\/attempts\/1\/jobs\?per_page=100&page=1$/)
+      const rows = match && jobs.get(Number(match[1]))
+      if (!rows) throw Error('Unexpected endpoint ' + path)
+      return {total_count: rows.length, jobs: rows}
+    },
+  })
+
+  // A green sync without a write and a manual tooling sync cannot replace a prior Fetch.
+  const before = timeline([reference, legacy], [manual, noWrite, tooling])
+  expect(await selectBatchFetchRun(before)).toEqual(legacy)
+  expect(await latestGuidesRun(before, legacy, now)).toBe(true)
+  const git = timeline([reference, legacy], [manual, noWrite, repeated, first])
+  expect(await selectBatchFetchRun(git)).toEqual(repeated)
+  expect(await latestGuidesRun(git, repeated, Date.parse(at(4)))).toBe(true)
+  expect(await latestGuidesRun(git, first, Date.parse(at(2)))).toBe(false)
+  expect(await latestGuidesRun(git, legacy, now)).toBe(false)
+  expect(await latestGuidesRun(timeline([legacy], [repeated], false), repeated, Date.parse(at(4)))).toBe(false)
+
+  const restored = timeline([rollback, reference, legacy], [manual, noWrite, repeated, first])
+  expect(await selectBatchFetchRun(restored)).toEqual(rollback)
+  expect(await latestGuidesRun(restored, rollback, Date.parse(at(9)))).toBe(true)
+  expect(await latestGuidesRun(restored, repeated, Date.parse(at(4)))).toBe(false)
+
+  // An overlapping English write by the other workflow blocks both observations, even for identical pins.
+  const concurrent = {...rollback, updated_at: repeated.updated_at}
+  const overlap = timeline([concurrent], [repeated])
+  expect(await latestGuidesRun(overlap, repeated, Date.parse(at(4)))).toBe(false)
+  expect(await latestGuidesRun(overlap, concurrent, Date.parse(at(4)))).toBe(false)
+
+  // A later unknown or failed write cannot silently revive earlier eligible evidence.
+  for (const change of [{status: 'in_progress'}, {run_attempt: 2}, {conclusion: 'failure'}, {triggering_actor: {id: 8}}]) {
+    const blocked = timeline([legacy], [{...repeated, ...change}])
+    await expect(selectBatchFetchRun(blocked)).rejects.toThrow()
+    expect(await latestGuidesRun(blocked, legacy, now)).toBe(false)
+  }
+  const missingUpload = syncJob(42, 'success')
+  missingUpload.steps.pop()
+  jobs.set(42, [missingUpload])
+  await expect(selectBatchFetchRun(git)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
+  await expect(latestGuidesRun(git, legacy, now)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
+  jobs.set(42, [syncJob(42, 'failure')])
+  await expect(selectBatchFetchRun(git)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
 })

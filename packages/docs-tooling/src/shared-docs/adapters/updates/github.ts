@@ -1,12 +1,12 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 const exec = promisify(execFile)
-export interface ReadonlyGitHub { get(path: string): Promise<unknown>; zip(artifact: number, maximum?: number): Promise<Uint8Array> }
+export interface ReadonlyGitHub { nonEnglish?(run: Record<string, any>): Promise<boolean>; get(path: string): Promise<unknown>; zip(artifact: number, maximum?: number): Promise<Uint8Array> }
 const root = 'repos/zilliztech/zdoc'
 export class GitHubReads implements ReadonlyGitHub {
   async get(path: string): Promise<unknown> {
-    const history = /^repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested)\.yml\/runs\?created=%3E%3D\d{4}-\d{2}-\d{2}&per_page=100&page=(?:[1-9]|10)$/.test(path)
-    if ((!history && path !== `${root}/branches/dev` && !/^repos\/zilliztech\/zdoc(?:\/(?:actions|contents)[\w./?=&-]*)?$/.test(path)) || path.includes('..')) throw new Error('Unsupported read endpoint')
+    const history = /^repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D\d{4}-\d{2}-\d{2}&per_page=100&page=(?:[1-9]|10)$/.test(path)
+    if ((!history && path !== `${root}/branches/dev` && path !== `${root}/branches/master` && !/^repos\/zilliztech\/zdoc(?:\/(?:actions|contents)[\w./?=&-]*)?$/.test(path)) || path.includes('..')) throw new Error('Unsupported read endpoint')
     let stdout: string
     try {
       const result = await exec('gh', ['api', '--hostname', 'github.com', '--method', 'GET', path], { timeout: 30_000, maxBuffer: 16 * 1024 * 1024 })
@@ -60,7 +60,8 @@ export async function retainedMetadata(api: ReadonlyGitHub, runId: number) {
     !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) throw new Error('Run/repository identity mismatch')
   const jobs = await pages(api, `${root}/actions/runs/${runId}/attempts/${run.run_attempt}/jobs`, 'jobs')
   const artifacts = await pages(api, `${root}/actions/runs/${runId}/artifacts`, 'artifacts')
-  const artifact = boundArtifact(artifacts, run, `guides-sources-en-${runId}`)
+  const artifact = boundArtifact(artifacts, run, run.workflow_id === 325883305
+    ? `guides-git-publication-${runId}-${run.run_attempt}` : `guides-sources-en-${runId}`)
   return { run, jobs, artifacts, artifact }
 }
 

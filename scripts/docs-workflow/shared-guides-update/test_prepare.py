@@ -43,22 +43,342 @@ class Fetch:
             self.artifacts[aid] = {"id": aid, "name": name, "expired": False, "digest": "sha256:" + digest,
                                    "size_in_bytes": 10, "workflow_run": {"id": UID, "head_sha": MASTER,
                                     "head_branch": "master", "repository_id": p.REPO_ID, "head_repository_id": p.REPO_ID}}
-        self.history = [[self.run], []]
+        self.history = [[self.run], [], []]
+        self.recent = [[self.run], []]
+        self.jobs = {UID: [self.job]}
+        self.protected = True
 
     def get(self, path):
-        if "?event=schedule&branch=master" in path:
-            return {"workflow_runs": [self.run]}
+        if path == "/branches/master":
+            return {"name": "master", "protected": self.protected}
+        if "branch=master&per_page=20" in path:
+            rows = self.recent[int("sync-master" in path)]
+            return {"workflow_runs": rows, "total_count": len(rows)}
+        if "/artifacts?name=" in path:
+            name = path.split("name=")[1].split("&")[0]
+            items = [item for item in self.artifacts.values() if item["name"] == name]
+            return {"total_count": len(items), "artifacts": items}
+        if path.startswith("/actions/runs/"):
+            jobs = self.jobs[int(path.split("/")[3])]
+            return {"jobs": jobs, "total_count": len(jobs)}
         if path.startswith("/actions/jobs/"):
             return self.job
         if path.startswith("/actions/artifacts/"):
             return self.artifacts[int(path.split("/")[-1])]
         if "?created=" in path:
-            rows = self.history[int("requested" in path)]
+            rows = self.history[2 if "sync-master" in path else int("requested" in path)]
             return {"workflow_runs": rows, "total_count": len(rows)}
         raise AssertionError(path)
 
     def verify(self):
         p.verify_fetch(self.record, self.get, NOW)
+
+
+class GitPublication(Fetch):
+    def __init__(self):
+        super().__init__()
+        self.run.update(workflow_id=325883305, path=".github/workflows/sync-master-tooling-to-dev.yml",
+                        run_attempt=1, head_sha=CURRENT, event="push", actor={"id": 123}, triggering_actor={"id": 123})
+        self.job.update(name="Merge exact master tooling into dev through a validated PR", run_attempt=1,
+                        head_sha=CURRENT, steps=[
+                            {"name": "Resolve immutable master and dev identities", "conclusion": "success"},
+                            {"name": "Validate and publish Git Guides", "conclusion": "success",
+                             "started_at": START.isoformat(), "completed_at": NOW.isoformat()},
+                            {"name": "Retain Git Guides publication evidence", "conclusion": "success",
+                             "started_at": NOW.isoformat(), "completed_at": NOW.isoformat()}])
+        self.recent = [[], [self.run]]
+        self.history = [[], [], [self.run]]
+        self.artifacts[202]["name"] = "guides-git-publication-100-1"
+        self.artifacts[202]["created_at"] = NOW.isoformat()
+        self.artifacts[202]["workflow_run"]["head_sha"] = CURRENT
+        self.record.update(master=MASTER, fetchAttempt=1, workflowHeadSha=CURRENT, workflowActor=123,
+                           workflowEvent="push", publicationResultSha=DEV, sourceZip=deepcopy(self.record["publicationZip"]),
+                           producerAuthentication={"kind": "fetch-producer-profile-v1", "trustedTools": MASTER,
+                                                   "producer": MASTER, "profileSha256": "e" * 64})
+
+
+class PublicationTest(unittest.TestCase):
+    def test_git_publication_binds_head_and_later_master_on_push_and_schedule(self):
+        for event in ("push", "schedule"):
+            git = GitPublication()
+            git.run["event"] = git.record["workflowEvent"] = event
+            requests = Mock(wraps=git.get)
+            p.verify_fetch(git.record, requests, NOW)
+            paths = [call.args[0] for call in requests.call_args_list]
+            self.assertIn("/actions/runs/100/artifacts?name=guides-git-publication-100-1&per_page=100", paths)
+            self.assertNotIn("/actions/artifacts/201", paths)
+            for workflow, days in (("sync-master", 35), ("fetch-docs", 70), ("fetch-guides", 70)):
+                date = (START - timedelta(days=days)).date().isoformat()
+                self.assertTrue(any(workflow in path and "created=%3E%3D" + date in path for path in paths))
+
+    def test_git_writer_rechecks_attempt_actor_steps_artifact_and_profile(self):
+        for change in ("head", "attempt", "branch", "actor", "event", "protection", "repository", "owner",
+                       "failed", "job", "time", "upload", "wrong_job", "diagnostic", "expired", "digest", "split",
+                       "producer", "missing", "history"):
+            with self.subTest(change=change), self.assertRaises(p.Hold):
+                git = GitPublication()
+                if change == "head":
+                    git.record["workflowHeadSha"] = MASTER
+                elif change == "attempt":
+                    git.run["run_attempt"] = 2
+                elif change == "branch":
+                    git.run["head_branch"] = "dev"
+                elif change == "actor":
+                    git.run["triggering_actor"]["id"] += 1
+                elif change == "event":
+                    git.run["event"] = "pull_request"
+                elif change == "protection":
+                    git.protected = False
+                elif change == "repository":
+                    git.run["head_repository"]["id"] += 1
+                elif change == "owner":
+                    git.artifacts[202]["workflow_run"]["id"] += 1
+                elif change == "failed":
+                    git.run["conclusion"] = "failure"
+                elif change == "job":
+                    git.job["name"] += " extra"
+                elif change == "time":
+                    git.job["steps"][1]["started_at"] = NOW.isoformat()
+                elif change == "upload":
+                    git.artifacts[202]["created_at"] = START.isoformat()
+                elif change == "wrong_job":
+                    git.jobs[UID] = [dict(git.job, id=999)]
+                elif change == "diagnostic":
+                    git.artifacts[202]["name"] = "guides-checks-100-1"
+                elif change == "expired":
+                    git.artifacts[202]["expired"] = True
+                elif change == "digest":
+                    git.artifacts[202]["digest"] = "sha256:" + "0" * 64
+                elif change == "split":
+                    git.record["sourceZip"]["id"] = 201
+                elif change == "producer":
+                    git.record["producerAuthentication"]["producer"] = CURRENT
+                elif change == "missing":
+                    del git.record["publicationResultSha"]
+                elif change == "history":
+                    git.history[2] = [dict(git.run, actor={"id": 3}, triggering_actor={"id": 3})]
+                git.verify()
+
+    def add_run(self, target, other, updated=NOW):
+        sync = other.run["workflow_id"] == p.SYNC
+        extra = dict(other.run, id=101, updated_at=updated.isoformat())
+        target.recent[int(sync)].append(extra)
+        target.history[2 if sync else 0].append(extra)
+        target.jobs[101] = [dict(other.job, id=301, run_id=101)]
+        return extra, target.jobs[101][0]
+
+    def add_non_english(self, target):
+        sync = GitPublication()
+        run, _ = self.add_run(target, sync, NOW + timedelta(minutes=1))
+        ref = dict(sync.record["publicationZip"], id=303, name="guides-git-publication-101-1")
+        item = dict(sync.artifacts[202], id=303, name=ref["name"])
+        item["workflow_run"]["id"] = run["id"]
+        target.artifacts[303] = item
+        proof = {"runId": run["id"], "headSha": run["head_sha"], "event": run["event"],
+                 "actorId": run["actor"]["id"], "artifact": ref}
+        target.record["skipped"] = [proof]
+        return proof
+
+    def test_skip_non_english_after_content_check_and_repeat_metadata_checks(self):
+        for target in (Fetch(), GitPublication()):
+            proof = self.add_non_english(target)
+            inspect = Mock(side_effect=lambda row: proof if row["id"] == 101 else None)
+            self.assertEqual(p.select_fetch(target.get, inspect=inspect)["id"], UID)
+            self.assertEqual(inspect.call_args_list[0].args[0]["id"], 101)
+            get = Mock(wraps=target.get)
+            p.verify_fetch(target.record, get, NOW)
+            self.assertEqual(sum("/runs/101/artifacts?" in call.args[0] for call in get.call_args_list), 2)
+            del target.record["skipped"]
+            with self.assertRaises(p.Hold):
+                target.verify()
+
+    def test_prepare_pins_dev_before_inspection_and_retains_only_the_non_english_binding(self):
+        target = GitPublication()
+        proof = self.add_non_english(target)
+        record = {"runAttempt": 1}
+        env = {"GITHUB_REPOSITORY": p.REPO, "GITHUB_REPOSITORY_ID": str(p.REPO_ID),
+               "GITHUB_REF": "refs/heads/master", "DISCOVERY_JSON": "{}"}
+        order = []
+
+        def inspect(root, tool, node, dev, candidate):
+            self.assertEqual(dev, DEV)
+            order.append(candidate["id"])
+            return proof if candidate["id"] == 101 else None
+
+        with (patch.dict(os.environ, env), patch.object(p, "metadata", target.get),
+              patch.object(p, "discovery_pins", return_value={"page": p.PAGE, "dev": DEV}),
+              patch.object(p.shutil, "which", return_value="/node"),
+              patch.object(p.subprocess, "check_output", return_value="v22.23.4"),
+              patch.object(p, "profile_receipt"), patch.object(p, "inspect_publication", inspect),
+              patch.object(p, "setup_dev", side_effect=lambda *_: order.append("dev")),
+              patch.object(p, "setup", side_effect=p.Hold("inspection complete"))):
+            with self.assertRaisesRegex(p.Hold, "inspection complete"):
+                p.prepare(HERE, HERE, record)
+        self.assertEqual(order, ["dev", 101, UID])
+        self.assertEqual(record["skipped"], [proof])
+        self.assertEqual(record["fetchRun"], UID)
+
+    def test_missing_or_changed_non_english_evidence_holds(self):
+        for change in ("absent", "missing-history", "failed", "head", "actor", "event", "name", "bytes",
+                       "expired", "digest", "wrong-id", "replaced", "duplicate", "unprotected", "attempt"):
+            with self.subTest(change=change), self.assertRaises(p.Hold):
+                target = Fetch()
+                proof = self.add_non_english(target)
+                if change == "absent":
+                    target.recent[1] = []
+                elif change == "missing-history":
+                    target.history[2] = []
+                elif change == "failed":
+                    target.jobs[101][0]["steps"][2]["conclusion"] = "failure"
+                elif change == "head":
+                    proof["headSha"] = MASTER
+                elif change == "actor":
+                    target.history[2] = [dict(target.history[2][0], actor={"id": 3}, triggering_actor={"id": 3})]
+                elif change == "event":
+                    proof["event"] = "schedule"
+                elif change == "name":
+                    proof["artifact"]["name"] = "guides-checks-101-1"
+                elif change == "bytes":
+                    proof["artifact"]["bytes"] += 1
+                elif change == "expired":
+                    target.artifacts[303]["expired"] = True
+                elif change == "digest":
+                    target.artifacts[303]["digest"] = "sha256:" + "0" * 64
+                elif change == "wrong-id":
+                    target.artifacts[303]["id"] += 1
+                elif change == "replaced":
+                    target.artifacts[304] = dict(target.artifacts[303], id=304)
+                elif change == "duplicate":
+                    target.record["skipped"].append(proof)
+                elif change == "unprotected":
+                    target.protected = False
+                elif change == "attempt":
+                    target.history[2][0]["run_attempt"] = 2
+                target.verify()
+
+    def test_skip_helper_requires_a_successful_strict_response_for_pinned_dev(self):
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, {"GH_TOKEN": "fixture", "OTHER": "private"}):
+            root = Path(temp)
+            target = Fetch()
+            proof = self.add_non_english(target)
+            run = target.recent[1][0]
+            def inspect():
+                return p.inspect_publication(root, HERE, "/node", DEV, run)
+            for skip in (proof, None):
+                reply = subprocess.CompletedProcess([], 0, json.dumps({"skip": skip}).encode())
+                with patch.object(p.subprocess, "run", return_value=reply) as call:
+                    self.assertEqual(inspect(), skip)
+                self.assertEqual(call.call_args.args[0][-3:], [str((root / "dev.git").resolve()), DEV, "101"])
+                self.assertEqual(call.call_args.kwargs["cwd"], HERE)
+                self.assertEqual(call.call_args.kwargs["env"], {**p.CLEAN, "GH_TOKEN": "fixture"})
+            for code, raw in ((2, b'{"skip":null}'), (0, b'{}'), (0, b'{"skip":null,"skip":null}'),
+                              (0, b'{"skip":true}'), (0, b'{"skip":{},"more":true}')):
+                with patch.object(p.subprocess, "run", return_value=subprocess.CompletedProcess([], code, raw)):
+                    with self.assertRaises(p.Hold):
+                        inspect()
+
+    def test_batch_skip_bindings_are_unique_bounded_and_disjoint(self):
+        proof = self.add_non_english(Fetch())
+        artifact = {"id": 201, "bytes": 10, "sha256": "1" * 64}
+        q = {"sourceArtifact": artifact, "publicationArtifact": dict(artifact, id=202), "scanStartMs": 123}
+        p._batch_publication({**q, "skipped": [proof]}, {"id": UID}, "git-toc")
+        for skipped in (None, [], [proof, proof], [dict(proof, runId=UID)], [dict(proof, actorId=True)],
+                        [dict(proof, artifact=dict(proof["artifact"], id=201))],
+                        [dict(proof, artifact=dict(proof["artifact"], bytes=1024**2 + 1))],
+                        [dict(proof, artifact=dict(proof["artifact"], token="not-allowed"))]):
+            with self.subTest(skipped=skipped), self.assertRaisesRegex(p.Hold, "GIT_SKIP_INVALID"):
+                p._batch_publication({**q, "skipped": skipped}, {"id": UID}, "git-toc")
+
+    def test_skip_only_proven_non_publishing_sync_before_fetch_and_on_recheck(self):
+        for mode in ("manual", "legacy", "shadow", "skipped", "partial", "duplicate", "failed", "unknown", "published"):
+            with self.subTest(mode=mode):
+                fetch = Fetch()
+                run, job = self.add_run(fetch, GitPublication(), NOW + timedelta(minutes=1))
+                if mode == "manual":
+                    run["event"] = "workflow_dispatch"
+                elif mode == "legacy":
+                    job["steps"] = job["steps"][:1]
+                elif mode in ("shadow", "skipped"):
+                    job["steps"][2]["conclusion"] = "skipped"
+                    if mode == "skipped":
+                        job["steps"][1]["conclusion"] = "skipped"
+                elif mode == "partial":
+                    job["steps"].pop()
+                elif mode == "duplicate":
+                    job["steps"].append(job["steps"][2])
+                elif mode == "failed":
+                    job["steps"][2]["conclusion"] = "failure"
+                elif mode == "unknown":
+                    job["steps"] = []
+                if mode in ("manual", "legacy", "shadow", "skipped"):
+                    fetch.verify()
+                else:
+                    with self.assertRaises(p.Hold):
+                        fetch.verify()
+
+    def test_new_reference_only_fetch_does_not_displace_git_but_rollback_does(self):
+        git = GitPublication()
+        run, job = self.add_run(git, Fetch(), NOW + timedelta(minutes=1))
+        run["run_attempt"] = job["run_attempt"] = 1
+        skipped = [dict(job, id=i, name=n, conclusion="skipped")
+                   for i, n in enumerate(("produce_guides_sources", "produce_guides"), 302)]
+        git.jobs[101] = skipped
+        git.verify()
+        git.jobs[101] = skipped[:1]
+        with self.assertRaises(p.Hold):
+            git.verify()
+        git.jobs[101] = [job]
+        self.assertEqual(p.select_fetch(git.get)["id"], 101)
+        with self.assertRaises(p.Hold):
+            git.verify()
+        run.update(status="in_progress", updated_at=(START - timedelta(minutes=1)).isoformat())
+        with self.assertRaisesRegex(p.Hold, "SUPERSEDED"):
+            git.verify()
+
+    def test_partial_duplicate_or_drifting_inventory_is_never_a_skip(self):
+        git = GitPublication()
+        for response in ({"total_count": 2, "jobs": [git.job]}, {"total_count": 2, "jobs": [git.job, git.job]},
+                         {"total_count": 1, "jobs": [dict(git.job, run_id=111)]}, {"total_count": 0, "jobs": []}):
+            with self.subTest(response=response), self.assertRaisesRegex(p.Hold, "JOBS_INCOMPLETE"):
+                p.attempt_jobs(lambda _: response, git.run)
+        git.history[2].append(dict(git.run, id=77, updated_at=START.isoformat()))
+        git.jobs[77] = [dict(git.job, run_id=77)]
+        with self.assertRaisesRegex(p.Hold, "SUPERSEDED"):
+            git.verify()
+
+    def test_batch_binding_rejects_git_metadata_on_fetch_and_cross_page_drift(self):
+        artifact = {"id": 1, "bytes": 10, "sha256": "1" * 64}
+        run = {"head": MASTER}
+        row = {"sourceJobId": 17, "baseline": SOURCE, "resultSha": DEV}
+        q = {"method": {"producer": MASTER}, "scanStartMs": 12345, "rows": [row, dict(row)],
+             "sourceArtifact": artifact, "publicationArtifact": dict(artifact),
+             "gitPublication": {"masterSha": MASTER, "headSha": CURRENT}}
+        p._batch_publication(q, run, "git-toc")
+        for changes in ({"sourceArtifact": dict(artifact, id=2)}, {"selectionArtifact": dict(artifact, id=3)},
+                        {"method": {"producer": CURRENT}}, {"rows": [row, dict(row, resultSha=SOURCE)]},
+                        {"gitPublication": {"masterSha": SOURCE, "headSha": CURRENT}},
+                        {"gitPublication": {"masterSha": MASTER, "headSha": "0" * 40}}):
+            with self.subTest(changes=changes), self.assertRaises(p.Hold):
+                p._batch_publication({**q, **changes}, run, "git-toc")
+        with self.assertRaises(p.Hold):
+            p._batch_publication(q, run, "feishu-snapshot")
+        del q["gitPublication"]
+        with self.assertRaises(p.Hold):
+            p._batch_publication(q, run, "git-toc")
+        q["sourceArtifact"] = dict(artifact, id=2)
+        p._batch_publication(q, run, "git-toc")
+
+    def test_batch_git_requires_both_receipt_pins_even_when_reused(self):
+        for outcome in ("success", "reused"):
+            row = {"pageId": p.PAGE, "current": CURRENT, "oldNext": SOURCE, "baseline": DEV, "outcomeKind": outcome}
+            inputs = {"milvus_docs": {"repository": "milvus-io/milvus-docs", "current": CURRENT, "next": SOURCE},
+                      "zdoc": {"commit": MASTER}, "tools": {"zdoc": MASTER}, "dev": {"commit": DEV}}
+            receipt = {"schema_version": 1, "page": p.PAGE, "token": "shared-" + p.PAGE, "channel": None, "inputs": inputs}
+            p._batch_receipt_inputs(receipt, row, {"head": MASTER}, True)
+            inputs["milvus_docs"]["next"] = CURRENT
+            p._batch_receipt_inputs(receipt, row, {"head": MASTER}, False)
+            with self.assertRaisesRegex(p.Hold, "CURRENT_OWNER_INVALID"):
+                p._batch_receipt_inputs(receipt, row, {"head": MASTER}, True)
 
 
 class PreparationTest(unittest.TestCase):
@@ -966,8 +1286,8 @@ class PreparationTest(unittest.TestCase):
 
 class AuthorityMethodTest(unittest.TestCase):
     """Real content-addressed B1/B2 references; GitHub metadata is a local fixture."""
-    def fixture(self, root, method=True):
-        fetch = Fetch()
+    def fixture(self, root, method=True, fetch=None):
+        fetch = fetch or Fetch()
         directory = root / "plan"
         (directory / "blobs").mkdir(parents=True)
         def retain(value):
@@ -999,6 +1319,22 @@ class AuthorityMethodTest(unittest.TestCase):
             with patch.object(p, "metadata", fetch.get):
                 return p.authority(root, unit, pins, fetch.run)
         return row, observed, report, pins, consume
+
+    def test_git_authority_binds_single_artifact_to_event_head_and_publication_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            git = GitPublication()
+            row, _, _, _, consume = self.fixture(Path(tmp), fetch=git)
+            row.update(attempt=1, workflowHeadSha=CURRENT, publicationResultSha=DEV,
+                       artifactId=202, zipSha256=row["publicationZipSha256"])
+            proof = consume()
+            self.assertEqual(proof["fetchProducer"], MASTER)
+            self.assertEqual(proof["workflowHeadSha"], CURRENT)
+            self.assertEqual(proof["sourceZip"], proof["publicationZip"])
+            p.verify_fetch({**proof, "page": p.PAGE, "master": MASTER, "status": "prepared"}, git.get, NOW)
+            for change in ({"workflowHeadSha": MASTER}, {"publicationResultSha": None}, {"artifactId": 201},
+                           {"masterSha": CURRENT}, {"zipSha256": "0" * 64}, {"producerAuthentication": None}):
+                with self.subTest(change=change), patch.dict(row, change), self.assertRaises(p.Hold):
+                    consume()
 
     def test_tagged_method_and_legacy_are_retained_by_real_authority(self):
         for method in (True, False):
