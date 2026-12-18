@@ -62,7 +62,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## New Region: 🇮🇪 AWS Ireland
+        ## New Region: 🇮🇪 AWS Ireland\{#new-region-aws-ireland}
 
     </div>
 

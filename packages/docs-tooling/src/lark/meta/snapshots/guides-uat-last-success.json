@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-18T06:22:00.456Z",
+  "generated_at": "2026-12-18T10:14:04.992Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -5922,7 +5922,7 @@
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
         "record": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
-        "inputs_sha256": "2b62b236bd611d0cd2d2777d89853e2eec375887abd72ddc5d7f77580396ce47",
+        "inputs_sha256": "271227942a6f0b9c6077c00bde2df2d7e60e9fb835bc3e49899653cbee60ff4c",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -16938,7 +16938,7 @@
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
         "record": "generated/en/manifests/cloud-pages/guides/release-notes-2610.json",
-        "inputs_sha256": "52473f8399a7f6a4fe35993f8b5a9ef0fb06e59d3fdfa96dc11c2cb7ef3bbfee",
+        "inputs_sha256": "84f0471215d741e808d478330f33670a72ff8d762fbeeefcd10aa1a3bde04b73",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -20561,7 +20561,7 @@
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
         "record": "generated/en/manifests/cloud-pages/guides/release-notes-2610.json",
-        "inputs_sha256": "52473f8399a7f6a4fe35993f8b5a9ef0fb06e59d3fdfa96dc11c2cb7ef3bbfee",
+        "inputs_sha256": "84f0471215d741e808d478330f33670a72ff8d762fbeeefcd10aa1a3bde04b73",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -20789,7 +20789,7 @@
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
         "record": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
-        "inputs_sha256": "2b62b236bd611d0cd2d2777d89853e2eec375887abd72ddc5d7f77580396ce47",
+        "inputs_sha256": "271227942a6f0b9c6077c00bde2df2d7e60e9fb835bc3e49899653cbee60ff4c",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -35086,7 +35086,7 @@
     "toctbl1eac4d6d04da4f5d8e": "396a9af648ed1947c07bfd493a76a283f275dd88b321fa2c68f1dc8df17d461f",
     "toctbl284754cffc5f044634": "c4d40d9706b4cd17ae64e5a5606381efaddc1a0ef4473ec3315ecff1dbceb76f",
     "toctbl50f53683be512111f9": "dfc4963d08d6137ee89eab11fa19d52e135be13c642a922ea539588bd0d8a781",
-    "toctbl779fffec6e9b107942": "1163572fa752f7e2dbe8d4e51932f71a7ec973f294fe1e39b80226c404b35ae1",
+    "toctbl779fffec6e9b107942": "bbb67b71cada10fa96214e286dfec28c92961c4aa05ed5dc55ce491dfb3230a4",
     "toctbl7e5a75dc5815e160a3": "eaecc0751a3ad30a8a5cf1c6adad97cdb8cfaefed00303f4af569ac7b4ad8e71",
     "toctblb6524bed8b6d3d994e": "cfaa71db768f2387925a9b1e08107a8bdf841741dfb630f29facd4008b083303",
     "toctblbeafc990c780167d83": "5fa575a5a981bcb1d99c6907419913f71cdd2d778cfe6cd8c63ee61c421bb106",

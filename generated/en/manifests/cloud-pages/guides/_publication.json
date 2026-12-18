@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
-  "dev_baseline_commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
+  "master_commit": "3df5d1443b08902475e549c54359b594438fc589",
+  "dev_baseline_commit": "9afa3658ff4130e73932470d0a771ee4c0b6d70a",
   "cache_eligible": true,
   "pages": [
     {
@@ -2017,10 +2017,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md",
-          "sha256": "a862e617236eca32fdb220821851b127aae4128a94196a8c8fc1fe1a3f2010b1"
+          "sha256": "d36f3fa48bbd1651c66505b36ae2ac33f1976ac8882c508ce8dd8f2b250bfe7f"
         }
       ],
-      "inputs_sha256": "2b62b236bd611d0cd2d2777d89853e2eec375887abd72ddc5d7f77580396ce47"
+      "inputs_sha256": "271227942a6f0b9c6077c00bde2df2d7e60e9fb835bc3e49899653cbee60ff4c"
     },
     {
       "page_url": "tutorials/get-started/release-notes/release-notes-2604",
@@ -2101,10 +2101,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md",
-          "sha256": "8f417ef9f48d12fb514faea3d4c9d98a941b6be6c2ca9f41e967f3cc14f59106"
+          "sha256": "311e8c2586e39cfcf7e66ff42f5b720626df4d148bdd21feff35ba1c762e3fd8"
         }
       ],
-      "inputs_sha256": "52473f8399a7f6a4fe35993f8b5a9ef0fb06e59d3fdfa96dc11c2cb7ef3bbfee"
+      "inputs_sha256": "84f0471215d741e808d478330f33670a72ff8d762fbeeefcd10aa1a3bde04b73"
     },
     {
       "page_url": "tutorials/get-started/release-notes/release-notes-2611",
