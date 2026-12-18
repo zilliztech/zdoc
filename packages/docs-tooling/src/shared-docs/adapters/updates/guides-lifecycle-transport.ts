@@ -137,7 +137,7 @@ function acquisitionFailure(error: unknown): AcquisitionFailure {
 
 /** Only the coordinator can read credentials. Never serialize its API response as authority. */
 export async function stageGuidesArchives(runId: number, sourceZip: string | null, evidence: EvidenceStore,
-  token?: string, signal?: AbortSignal, diagnostic?: (code: LifecycleAcquisitionCode) => void, includeHistory = false): Promise<StageResult> {
+  token?: string, signal?: AbortSignal, diagnostic?: (code: LifecycleAcquisitionCode) => void): Promise<StageResult> {
   // Trusted ordinary-call sink only; it is never part of worker or operator JSON.
   const observe = (code: LifecycleAcquisitionCode) => { try { diagnostic?.(code) } catch { /* Diagnostics cannot change staging. */ } }
   let acquisitionStage: AcquisitionStage = 'METADATA'
@@ -147,7 +147,7 @@ export async function stageGuidesArchives(runId: number, sourceZip: string | nul
     const facts = await retainedMetadata(api, runId)
     const {run, artifacts, artifact: source} = facts
     acquisitionStage = 'BINDING'
-    if (includeHistory && token) {
+    if (token) {
       const scan = isGitRun(run) ? gitPublicationWindow(facts).scan :
         guidesScanWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run))
       if (scan && !await latestGuidesRun({get: path => api.get(path), zip: api.zip, nonEnglish: skips.inspect}, run, scan.start))

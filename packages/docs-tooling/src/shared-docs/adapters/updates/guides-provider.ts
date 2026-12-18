@@ -377,7 +377,7 @@ export async function createGuidesProvider(options: GuidesProviderOptions): Prom
     const coordinatorDiagnostics: LifecycleAcquisitionCode[] = []
     const selected = request.pages.length === 1 && request.evidenceRun !== null
     const input = selected ? {request: {...request, evidenceZip: null}, archives: await stageGuidesArchives(
-      Number(request.evidenceRun), request.evidenceZip, options.evidence, options.secrets?.GH_TOKEN, options.signal, code => coordinatorDiagnostics.push(code), true)} : request
+      Number(request.evidenceRun), request.evidenceZip, options.evidence, options.secrets?.GH_TOKEN, options.signal, code => coordinatorDiagnostics.push(code))} : request
     checkpoint()
     const child = await launcher.runGuidesCollector(input, options.secrets, options.signal)
     // Preserve observed worker facts before cancellation or postprocessing can reject.
