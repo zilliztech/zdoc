@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "has",
+  "file": "services/milvus/collections/has.md",
+  "slug": "/cloud-sdk/services/milvus/collections/has",
+  "title": "has",
+  "order": 324,
+  "clientClass": "MilvusCollectionsClient",
+  "summary": "Check whether a collection exists.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusCollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

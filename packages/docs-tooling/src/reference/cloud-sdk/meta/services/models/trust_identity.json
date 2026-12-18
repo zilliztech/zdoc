@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models",
+  "name": "trust_identity",
+  "file": "services/models/trust_identity.md",
+  "slug": "/cloud-sdk/services/models/trust_identity",
+  "title": "trust_identity",
+  "order": 390,
+  "clientClass": "ModelsClient",
+  "summary": "Read cross-cloud IAM/OIDC trust identity and outbound NAT EIPs (`GET /v2/models/trust-identity`).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.gateway",
+  "name": "delete_model_endpoint",
+  "file": "services/models/gateway/delete_model_endpoint.md",
+  "slug": "/cloud-sdk/services/models/gateway/delete_model_endpoint",
+  "title": "delete_model_endpoint",
+  "order": 407,
+  "clientClass": "GeneratedModelGatewayClient",
+  "summary": "Delete a project-scoped model endpoint in a region (DELETE /v2/models/endpoints/{endpointId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedModelGatewayClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "DELETE",
+    "path": "/v2/models/endpoints/{endpointId}"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "endpoint_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

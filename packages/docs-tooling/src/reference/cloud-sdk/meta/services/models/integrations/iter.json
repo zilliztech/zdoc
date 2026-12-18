@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.integrations",
+  "name": "iter",
+  "file": "services/models/integrations/iter.md",
+  "slug": "/cloud-sdk/services/models/integrations/iter",
+  "title": "iter",
+  "order": 424,
+  "clientClass": "ModelIntegrationsClient",
+  "summary": "Iterate all model provider integrations in a project across pages.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelIntegrationsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 1
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 50
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

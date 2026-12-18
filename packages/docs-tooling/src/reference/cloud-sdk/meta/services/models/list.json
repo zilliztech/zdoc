@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models",
+  "name": "list",
+  "file": "services/models/list.md",
+  "slug": "/cloud-sdk/services/models/list",
+  "title": "list",
+  "order": 387,
+  "clientClass": "ModelsClient",
+  "summary": "List callable models on the project data plane (`GET /v2/model/models`).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "get_draft_dependencies",
+  "file": "services/notebooks/get_draft_dependencies.md",
+  "slug": "/cloud-sdk/services/notebooks/get_draft_dependencies",
+  "title": "get_draft_dependencies",
+  "order": 192,
+  "clientClass": "NotebooksClient",
+  "summary": "Return the Notebook's declared Python dependencies and their locked versions.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "NotebooksClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

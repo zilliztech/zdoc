@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark.jobs",
+  "name": "submit_jar",
+  "file": "services/spark/jobs/submit_jar.md",
+  "slug": "/cloud-sdk/services/spark/jobs/submit_jar",
+  "title": "submit_jar",
+  "order": 471,
+  "clientClass": "SparkJobsClient",
+  "summary": "Submit a Spark JAR batch job from a ``volume://<volume>/<path>.jar`` URI or artifact mapping.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "SparkJobsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "artifact",
+      "variadic": false,
+      "annotation": "str | Mapping[str, Any]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "main_class",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "describe",
+  "file": "services/milvus/snapshots/describe.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/describe",
+  "title": "describe",
+  "order": 360,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "Describe a collection snapshot.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "snapshot_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -23,6 +23,10 @@ test('fragment hashes cover landing, services and i18n overlays only', () => {
   const files = Object.keys(hashes)
   assert.ok(files.includes('landing.json'))
   assert.ok(files.includes('services/clusters.json'))
+  assert.ok(
+    files.includes('services/clusters/list_clusters.json'),
+    'method-page fragments are hashed at their nested path',
+  )
   for (const file of files) {
     assert.ok(
       file === 'landing.json' ||

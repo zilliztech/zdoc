@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "customer_managed_encryption_key_operations",
+  "name": "describe_customer_managed_encryption_key",
+  "file": "services/customer_managed_encryption_key_operations/describe_customer_managed_encryption_key.md",
+  "slug": "/cloud-sdk/services/customer_managed_encryption_key_operations/describe_customer_managed_encryption_key",
+  "title": "describe_customer_managed_encryption_key",
+  "order": 97,
+  "clientClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
+  "summary": "Describe Customer Managed Encryption Key (GET /v2/customerManagedEncryptionKeys/{integrationId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/customerManagedEncryptionKeys/{integrationId}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/41-customer-managed-encryption-keys-v2.json",
+    "method": "GET",
+    "path": "/v2/customerManagedEncryptionKeys/{integrationId}"
+  },
+  "params": [
+    {
+      "name": "integration_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

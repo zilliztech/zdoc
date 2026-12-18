@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "pipelines",
+  "name": "get_pipeline_run_cell_artifact",
+  "file": "services/pipelines/get_pipeline_run_cell_artifact.md",
+  "slug": "/cloud-sdk/services/pipelines/get_pipeline_run_cell_artifact",
+  "title": "get_pipeline_run_cell_artifact",
+  "order": 281,
+  "clientClass": "PipelinesClient",
+  "summary": "Stream a binary artifact emitted by a Pipeline run cell (GET /v2/pipelines/{pipelineId}/runs/{runId}/cells/{cellId}/artifacts/{artifactId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedPipelinesClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/pipelines/{pipelineId}/runs/{runId}/cells/{cellId}/artifacts/{artifactId}"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "pipeline_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "run_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "cell_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "artifact_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "byte_start",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "byte_end",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "if_none_match",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models",
+  "name": "rerank",
+  "file": "services/models/rerank.md",
+  "slug": "/cloud-sdk/services/models/rerank",
+  "title": "rerank",
+  "order": 389,
+  "clientClass": "ModelsClient",
+  "summary": "Rerank candidate documents via the Unified Model Gateway (`POST /v2/model/rerank`).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "ModelsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "query",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "documents",
+      "variadic": false,
+      "annotation": "Sequence[str | Mapping[str, Any]]",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "model",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "top_n",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "return_documents",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

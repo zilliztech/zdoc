@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "clusters",
+  "name": "modify_replica",
+  "file": "services/clusters/modify_replica.md",
+  "slug": "/cloud-sdk/services/clusters/modify_replica",
+  "title": "modify_replica",
+  "order": 85,
+  "clientClass": "ClustersClient",
+  "summary": "Modify Cluster Replica (POST /v2/clusters/{CLUSTER_ID}/modifyReplica).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/clusters/{CLUSTER_ID}/modifyReplica"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/22-cluster-operations-v2.json",
+    "method": "POST",
+    "path": "/v2/clusters/{CLUSTER_ID}/modifyReplica"
+  },
+  "params": [
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "replica",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "autoscaling",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

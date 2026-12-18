@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "billing.usage",
+  "file": "services/billing/usage.md",
+  "slug": "/cloud-sdk/services/billing/usage",
+  "title": "usage",
+  "order": 64,
+  "plane": "global",
+  "clientClass": "GeneratedUsageClient",
+  "module": "zilliz_sdk.control._generated.global_plane.usage",
+  "summary": "Generated global control-plane operations for usage.",
+  "nextChannel": "include"
+}

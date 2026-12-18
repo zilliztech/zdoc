@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.users",
+  "name": "grant_role",
+  "file": "services/milvus/users/grant_role.md",
+  "slug": "/cloud-sdk/services/milvus/users/grant_role",
+  "title": "grant_role",
+  "order": 371,
+  "clientClass": "MilvusUsersClient",
+  "summary": "Grant a role to a database user.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusUsersClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "user_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "pipelines",
+  "name": "download_pipeline_run_logs",
+  "file": "services/pipelines/download_pipeline_run_logs.md",
+  "slug": "/cloud-sdk/services/pipelines/download_pipeline_run_logs",
+  "title": "download_pipeline_run_logs",
+  "order": 277,
+  "clientClass": "PipelinesClient",
+  "summary": "Download captured plain-text logs for a Pipeline run (GET /v2/pipelines/{pipelineId}/runs/{runId}/logs/download).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedPipelinesClient",
+  "generated": true,
+  "http": {
+    "plane": "region",
+    "method": "GET",
+    "path": "/v2/pipelines/{pipelineId}/runs/{runId}/logs/download"
+  },
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "pipeline_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "run_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

@@ -11,6 +11,7 @@ const {
   LOCALE_ROOTS,
   assertInventoryMatches,
   buildInventory,
+  docstringBody,
   fragmentPathFor,
   loadCategories,
   loadPages,
@@ -31,29 +32,37 @@ function copyMeta(filter) {
 // Derived from the committed skeleton, not pinned: the refresh workflow runs
 // this suite against an installed tree (see cloudSdkParity.test.mjs).
 const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
-const SERVICE_COUNT = SKELETON.services.filter(service => service.root).length
-const PAGE_COUNT = SERVICE_COUNT + 1
+const SERVICE_COUNT = SKELETON.services.length
+const METHOD_COUNT = SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0)
+const PAGE_COUNT = 1 + SERVICE_COUNT + METHOD_COUNT
 
-test('committed fragments load: one landing plus one page per root service', () => {
-  const {pages, byMount} = loadPages()
+test('committed fragments load: one landing, one hub per client, one page per method', () => {
+  const {pages, byIdentity} = loadPages()
   assert.equal(pages[0].kind, 'landing')
   assert.equal(pages[0].mount, 'index')
-  const services = pages.filter(page => page.kind === 'service')
-  assert.equal(services.length, SERVICE_COUNT)
-  for (const page of services) {
-    assert.equal(page.file, `services/${page.mount}.md`)
-    assert.equal(page.slug, `/cloud-sdk/services/${page.mount}`)
+  const hubs = pages.filter(page => page.kind === 'service')
+  const methods = pages.filter(page => page.kind === 'method')
+  assert.equal(hubs.length, SERVICE_COUNT)
+  assert.equal(methods.length, METHOD_COUNT)
+  assert.equal(hubs.length + methods.length + 1, PAGE_COUNT)
+  for (const page of hubs) {
+    const mountPath = page.mount.replace(/\./g, '/')
+    assert.equal(page.file, `services/${mountPath}.md`)
+    assert.equal(page.slug, `/cloud-sdk/services/${mountPath}`)
     assert.ok(page.summary.length > 0, `${page.mount} summary`)
-    assert.ok(page.sections.length >= 1, `${page.mount} sections`)
-    for (const section of page.sections) {
-      for (const method of section.methods) {
-        assert.equal(method.summary.length > 0, true, `${section.mount}#${method.name} summary`)
-      }
-    }
+    assert.match(page.module, /^zilliz_sdk\./, `${page.mount} module`)
   }
-  assert.equal(byMount.get('clusters').plane, 'global')
-  assert.equal(byMount.get('notebooks').plane, 'region')
-  assert.equal(byMount.get('milvus').plane, 'data')
+  for (const page of methods) {
+    const mountPath = page.mount.replace(/\./g, '/')
+    assert.equal(page.file, `services/${mountPath}/${page.name}.md`)
+    assert.equal(page.slug, `/cloud-sdk/services/${mountPath}/${page.name}`)
+    assert.ok(page.summary.length > 0, `${page.mount}#${page.name} summary`)
+    assert.equal(page.title, page.name)
+  }
+  assert.equal(byIdentity.get('clusters').plane, 'global')
+  assert.equal(byIdentity.get('notebooks').plane, 'region')
+  assert.equal(byIdentity.get('milvus').plane, 'data')
+  assert.equal(byIdentity.get('milvus.collections#list').name, 'list')
 })
 
 test('orders are unique and the sequence is landing-first then ascending', () => {
@@ -75,15 +84,20 @@ test('a duplicated slug fails closed', () => {
   assert.throws(() => loadPages(root), /CLOUD_SDK_FRAGMENT_SLUG_DUPLICATE/)
 })
 
-test('a section mount outside the page fails closed', () => {
+test('a fragment in the wrong place fails closed', () => {
   const root = copyMeta(target => {
     const file = path.join(target, 'services/acl.json')
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'))
-    fragment.sections[0].mount = 'unrelated'
+    fragment.mount = 'acl.renamed'
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2))
   })
-  assert.throws(() => loadPages(root), /CLOUD_SDK_SECTION_MOUNT/)
+  assert.throws(() => loadPages(root), /CLOUD_SDK_FRAGMENT_FILE_NAME/)
 })
+
+// The fragment path is derived from the page identity (hub `services/<path>.json`,
+// method `services/<path>/<name>.json`), so a well-placed duplicate identity
+// cannot exist — CLOUD_SDK_FRAGMENT_IDENTITY_DUPLICATE is a defensive check
+// behind the file-name check, not a reachable state.
 
 test('an unknown nextChannel value fails closed', () => {
   assert.throws(() => resolveNextChannel({nextChannel: 'retire-in-next'}), /CLOUD_SDK_NEXT_CHANNEL_INVALID/)
@@ -106,9 +120,21 @@ test('a drifted inventory fails closed', () => {
   assert.throws(() => assertInventoryMatches(inventory, pages), /CLOUD_SDK_INVENTORY_PAGE_COUNT/)
 })
 
-test('fragment paths follow the landing/services layout', () => {
+test('fragment paths follow the landing/hub/method layout', () => {
   assert.equal(fragmentPathFor({kind: 'landing', mount: 'index'}), 'landing.json')
-  assert.equal(fragmentPathFor({kind: 'service', mount: 'billing.invoices'}), 'services/billing.invoices.json')
+  assert.equal(fragmentPathFor({kind: 'service', mount: 'acl'}), 'services/acl.json')
+  assert.equal(fragmentPathFor({kind: 'service', mount: 'billing.invoices'}), 'services/billing/invoices.json')
+  assert.equal(fragmentPathFor({kind: 'method', mount: 'acl', name: 'create_role'}), 'services/acl/create_role.json')
+  assert.equal(fragmentPathFor({kind: 'method', mount: 'billing.invoices', name: 'list'}), 'services/billing/invoices/list.json')
+})
+
+test('the docstring body splits after the first non-empty line', () => {
+  assert.equal(docstringBody(null), null)
+  assert.equal(docstringBody(''), null)
+  assert.equal(docstringBody('Only one line.'), null)
+  assert.equal(docstringBody('Only one line.\n'), null)
+  assert.equal(docstringBody('First.\n\nBody paragraph.'), 'Body paragraph.')
+  assert.equal(docstringBody('\n\nFirst.\n\nBody line one.\nBody line two.\n'), 'Body line one.\nBody line two.')
 })
 
 test('the landing gate resolves from the committed fragment', () => {

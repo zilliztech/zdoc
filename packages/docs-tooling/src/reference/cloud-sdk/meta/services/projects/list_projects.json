@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "projects",
+  "name": "list_projects",
+  "file": "services/projects/list_projects.md",
+  "slug": "/cloud-sdk/services/projects/list_projects",
+  "title": "list_projects",
+  "order": 139,
+  "clientClass": "GeneratedProjectsClient",
+  "summary": "List Projects (GET /v2/projects).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedProjectsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/projects"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/21-project-operations-v2.json",
+    "method": "GET",
+    "path": "/v2/projects"
+  },
+  "params": [
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

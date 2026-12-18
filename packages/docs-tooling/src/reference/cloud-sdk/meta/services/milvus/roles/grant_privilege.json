@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.roles",
+  "name": "grant_privilege",
+  "file": "services/milvus/roles/grant_privilege.md",
+  "slug": "/cloud-sdk/services/milvus/roles/grant_privilege",
+  "title": "grant_privilege",
+  "order": 355,
+  "clientClass": "MilvusRolesClient",
+  "summary": "Grant a privilege or privilege group to a role.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusRolesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "privilege",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

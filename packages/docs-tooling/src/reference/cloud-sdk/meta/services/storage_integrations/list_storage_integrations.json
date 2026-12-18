@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "storage_integrations",
+  "name": "list_storage_integrations",
+  "file": "services/storage_integrations/list_storage_integrations.md",
+  "slug": "/cloud-sdk/services/storage_integrations/list_storage_integrations",
+  "title": "list_storage_integrations",
+  "order": 169,
+  "clientClass": "GeneratedStorageIntegrationsClient",
+  "summary": "List Storage Integrations (GET /v2/storageIntegrations).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedStorageIntegrationsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/storageIntegrations"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/31-storage-integration-v2.json",
+    "method": "GET",
+    "path": "/v2/storageIntegrations"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "storageIntegrations",
+    "count_field": "count"
+  },
+  "iterVariant": "iter_storage_integrations",
+  "returns": "Any"
+}

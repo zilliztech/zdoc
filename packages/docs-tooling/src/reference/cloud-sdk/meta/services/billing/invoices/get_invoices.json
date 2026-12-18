@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "billing.invoices",
+  "name": "get_invoices",
+  "file": "services/billing/invoices/get_invoices.md",
+  "slug": "/cloud-sdk/services/billing/invoices/get_invoices",
+  "title": "get_invoices",
+  "order": 61,
+  "clientClass": "InvoicesClient",
+  "summary": "Describe Invoice (GET /v2/invoices/{INVOICE_ID}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedInvoicesClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/invoices/{INVOICE_ID}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/27-invoices-v2.json",
+    "method": "GET",
+    "path": "/v2/invoices/{INVOICE_ID}"
+  },
+  "params": [
+    {
+      "name": "invoice_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": "iter_invoices",
+  "returns": "Any"
+}

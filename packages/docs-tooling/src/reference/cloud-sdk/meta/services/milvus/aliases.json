@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.aliases",
+  "file": "services/milvus/aliases.md",
+  "slug": "/cloud-sdk/services/milvus/aliases",
+  "title": "aliases",
+  "order": 310,
+  "plane": "data",
+  "clientClass": "MilvusAliasesClient",
+  "module": "zilliz_sdk.data.milvus_rest",
+  "summary": "Milvus collection alias operations (/v2/vectordb/aliases/*).",
+  "nextChannel": "include"
+}

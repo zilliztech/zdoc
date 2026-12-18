@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.snapshots",
+  "name": "create",
+  "file": "services/milvus/snapshots/create.md",
+  "slug": "/cloud-sdk/services/milvus/snapshots/create",
+  "title": "create",
+  "order": 359,
+  "clientClass": "MilvusSnapshotsClient",
+  "summary": "Create a point-in-time snapshot of a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusSnapshotsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "snapshot_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "compaction_protection_seconds",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

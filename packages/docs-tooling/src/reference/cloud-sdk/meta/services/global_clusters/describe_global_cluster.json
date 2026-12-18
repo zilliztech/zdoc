@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "global_clusters",
+  "name": "describe_global_cluster",
+  "file": "services/global_clusters/describe_global_cluster.md",
+  "slug": "/cloud-sdk/services/global_clusters/describe_global_cluster",
+  "title": "describe_global_cluster",
+  "order": 107,
+  "clientClass": "GeneratedGlobalClustersClient",
+  "summary": "Describe Global Cluster (GET /v2/globalClusters/{globalClusterId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedGlobalClustersClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/globalClusters/{globalClusterId}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/30-global-clusters.json",
+    "method": "GET",
+    "path": "/v2/globalClusters/{globalClusterId}"
+  },
+  "params": [
+    {
+      "name": "global_cluster_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

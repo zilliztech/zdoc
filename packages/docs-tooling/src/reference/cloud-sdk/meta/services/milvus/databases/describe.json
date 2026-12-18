@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.databases",
+  "name": "describe",
+  "file": "services/milvus/databases/describe.md",
+  "slug": "/cloud-sdk/services/milvus/databases/describe",
+  "title": "describe",
+  "order": 331,
+  "clientClass": "MilvusDatabasesClient",
+  "summary": "Describe database properties and configuration.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusDatabasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

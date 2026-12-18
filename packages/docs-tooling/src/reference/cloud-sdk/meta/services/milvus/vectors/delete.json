@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.vectors",
+  "name": "delete",
+  "file": "services/milvus/vectors/delete.md",
+  "slug": "/cloud-sdk/services/milvus/vectors/delete",
+  "title": "delete",
+  "order": 376,
+  "clientClass": "MilvusVectorsClient",
+  "summary": "Delete entities matching a filter expression.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusVectorsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "filter",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

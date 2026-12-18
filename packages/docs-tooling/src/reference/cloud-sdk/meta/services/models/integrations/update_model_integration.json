@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "models.integrations",
+  "name": "update_model_integration",
+  "file": "services/models/integrations/update_model_integration.md",
+  "slug": "/cloud-sdk/services/models/integrations/update_model_integration",
+  "title": "update_model_integration",
+  "order": 429,
+  "clientClass": "ModelIntegrationsClient",
+  "summary": "Update Model Integration (PUT /v2/model-integrations/{integrationId}).",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedModelIntegrationsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "PUT",
+    "path": "/v2/model-integrations/{integrationId}"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/40-model-integration-operations-v2.json",
+    "method": "PUT",
+    "path": "/v2/model-integrations/{integrationId}"
+  },
+  "params": [
+    {
+      "name": "integration_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "config",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_body",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

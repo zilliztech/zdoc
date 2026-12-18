@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "pipelines",
+  "name": "create",
+  "file": "services/pipelines/create.md",
+  "slug": "/cloud-sdk/services/pipelines/create",
+  "title": "create",
+  "order": 272,
+  "clientClass": "PipelinesClient",
+  "summary": "Create a Pipeline pinned to a live Notebook and a saved immutable HISTORY version.",
+  "docstring": "Each run uses the timeout in effect when submitted (1 to 1440 minutes, default 60).\nQueue time is excluded.",
+  "nextChannel": "include",
+  "signatureClass": "PipelinesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "notebook_version_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "run_timeout_minutes",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "kwargs",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

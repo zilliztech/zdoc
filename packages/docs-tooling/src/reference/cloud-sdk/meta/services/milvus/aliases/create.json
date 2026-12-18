@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.aliases",
+  "name": "create",
+  "file": "services/milvus/aliases/create.md",
+  "slug": "/cloud-sdk/services/milvus/aliases/create",
+  "title": "create",
+  "order": 312,
+  "clientClass": "MilvusAliasesClient",
+  "summary": "Create an alias pointing to a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusAliasesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "alias_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

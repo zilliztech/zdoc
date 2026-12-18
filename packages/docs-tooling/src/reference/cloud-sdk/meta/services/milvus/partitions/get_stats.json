@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.partitions",
+  "name": "get_stats",
+  "file": "services/milvus/partitions/get_stats.md",
+  "slug": "/cloud-sdk/services/milvus/partitions/get_stats",
+  "title": "get_stats",
+  "order": 346,
+  "clientClass": "MilvusPartitionsClient",
+  "summary": "Return statistics for a partition.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "MilvusPartitionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "partition_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false
+    },
+    {
+      "name": "options",
+      "variadic": true,
+      "annotation": null,
+      "default": null,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

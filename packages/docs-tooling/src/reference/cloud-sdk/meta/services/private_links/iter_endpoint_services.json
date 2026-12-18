@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "private_links",
+  "name": "iter_endpoint_services",
+  "file": "services/private_links/iter_endpoint_services.md",
+  "slug": "/cloud-sdk/services/private_links/iter_endpoint_services",
+  "title": "iter_endpoint_services",
+  "order": 130,
+  "clientClass": "GeneratedPrivateLinksClient",
+  "summary": "Iterate all items from list_endpoint_services across pages.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "GeneratedPrivateLinksClient",
+  "generated": true,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "max_pages",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 1000
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Iterator[dict[str, Any]]"
+}

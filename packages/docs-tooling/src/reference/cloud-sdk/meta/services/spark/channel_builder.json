@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "spark",
+  "name": "channel_builder",
+  "file": "services/spark/channel_builder.md",
+  "slug": "/cloud-sdk/services/spark/channel_builder",
+  "title": "channel_builder",
+  "order": 441,
+  "clientClass": "SparkDataClient",
+  "summary": "Build a Spark Connect ChannelBuilder wired to CoreClient dynamic credentials.",
+  "docstring": null,
+  "nextChannel": "include",
+  "signatureClass": "SparkDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "target",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "insecure",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "channel_options",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "root_certificates",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "user_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "session_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    },
+    {
+      "name": "params",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "_ChannelBuilderBase"
+}
