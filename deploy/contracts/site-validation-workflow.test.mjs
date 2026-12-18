@@ -566,6 +566,44 @@ test('final verification uses immutable master tooling for complete final consis
   assert.doesNotMatch(workflow, /git worktree add --detach|ref: \$\{\{ inputs\.final_dev_sha \}\}/);
 });
 
+test('the sync candidate rehearsal blocks merges on the exact composition the sync performs', async () => {
+  const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
+  const job = jobBlock(workflow, 'sync_candidate_rehearsal');
+
+  // Pull-request-only: master pushes are rehearsed by the sync itself and
+  // dispatched candidate validation checks an already-composed tree.
+  assert.match(job, /name: Sync candidate rehearsal \(blocking\)/);
+  assert.match(job, /if: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+  assert.match(job, /ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+  assert.match(job, /fetch-depth: 0\n          filter: blob:none/);
+
+  // The rehearsal composes and verifies exactly what the sync workflow does.
+  assert.match(job, /node scripts\/docs-workflow\/rehearse-sync-candidate\.js \\$/m);
+  assert.match(job, /^            --dev-sha "\$dev_sha" \\$/m);
+  assert.match(job, /^            --tooling-sha "\$TOOLING_SHA"$/m);
+  assert.match(job, /git fetch --no-tags origin dev\n          dev_sha=\$\(git rev-parse origin\/dev\)/);
+  assert.match(job, /DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages\/docs-tooling\/providers\/aliyun-oss-validator\.mjs/);
+  assert.match(job, /IMAGE_BED_URL: \$\{\{ vars\.ZH_CN_IMAGE_BED_URL \}\}/);
+
+  // Attribution reruns the same script with origin's master tip in a separate
+  // worktree and reports PR-attributable versus dev-side drift; either way the
+  // merge stays blocked.
+  assert.match(job, /Attribute a candidate failure and block the merge/);
+  assert.match(job, /git worktree add --detach "\$worktree" "\$dev_sha"/);
+  assert.match(job, /^            --cwd "\$worktree" \\$/m);
+  assert.match(job, /^            --dev-sha "\$dev_sha" \\$/m);
+  assert.match(job, /^            --tooling-sha "\$master_tip"; then$/m);
+  assert.match(job, /::error::PR-attributable sync-candidate break/);
+  assert.match(job, /::error::Dev-side drift/);
+  assert.match(job, /^          exit 1$/m);
+
+  // The aggregate gate blocks on the rehearsal; pull-request-less events skip.
+  const aggregate = jobBlock(workflow, 'site_validation');
+  assert.match(aggregate, /^      - sync_candidate_rehearsal$/m);
+  assert.match(aggregate, /SYNC_CANDIDATE_REHEARSAL_RESULT: \$\{\{ needs\.sync_candidate_rehearsal\.result \}\}/);
+  assert.match(aggregate, /test "\$SYNC_CANDIDATE_REHEARSAL_RESULT" = success \|\| test "\$SYNC_CANDIDATE_REHEARSAL_RESULT" = skipped/);
+});
+
 test('a retirement command in a later job cannot satisfy the aggregate contract', () => {
   const workflow = [
     'jobs:',
