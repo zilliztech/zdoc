@@ -2812,7 +2812,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "59690867197f26c69b63b4f6f6cb383dee9dfe61",
+      "commit": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
       "files": [
         {
           "path": "config/guides/en/Variables.json",
@@ -4869,7 +4869,7 @@
       ]
     },
     "dev": {
-      "commit": "90f34b0554e4eb0bb2681cfca510ca936335d277",
+      "commit": "900bd0dc94ae2e435d252d58fdf14ae060ca2691",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -7801,7 +7801,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "bc947545f420d113b0eeac388310116b6fd7a4744f4934271654b6b2f17ddf3a"
+          "sha256": "1efb28a5e178704be7ee2effdcfea0140df1469fafb717f69e21781f101eec7a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7853,7 +7853,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bm25-function.json",
-          "sha256": "0a367b02b5aeb95e69067ef84f2cb40e471ac5aa6b49c9d4618ce77edfd1deac"
+          "sha256": "1b7ca82a377eaa0a7001cdca50b6ac47b5942fd2ef80a86863d185d8f11b5d72"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
@@ -8345,7 +8345,7 @@
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "f0c9ade22201a4c24e4c67266bd1948fdae10d5689e2c80c9235ca2bd95032f5"
+          "sha256": "6b5d7624067f891cbbc99c898b2307cca8204bc31af51a6b69a3ba6b7d80477f"
         }
       ]
     },
@@ -23927,9 +23927,9 @@
       }
     },
     "tools": {
-      "zdoc": "59690867197f26c69b63b4f6f6cb383dee9dfe61",
+      "zdoc": "ad875bc8a44be4b8c19b476c213823a3508dbfe0",
       "md2md": "1.3.0",
-      "engine_sha256": "06b24f5c9b1d304a78d32142c0a66b591c0bc5d37fe8770b0fa58e154de817b4"
+      "engine_sha256": "1a5bf4e138f15f5b1b628d32515243f66950131ea39dc26f73f2e9e44c49f298"
     },
     "images": []
   },
