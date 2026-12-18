@@ -906,7 +906,8 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
           if (route.includes('/actions/workflows/fetch-docs.yml/runs')) {
             return { total_count: 1, workflow_runs: [{ ...facts.run, updated_at: '2026-12-15T10:06:00Z' }] }
           }
-          if (route.includes('/actions/workflows/fetch-guides-requested.yml/runs')) {
+          if (route.includes('/actions/workflows/fetch-guides-requested.yml/runs') ||
+              route.includes('/actions/workflows/sync-master-tooling-to-dev.yml/runs')) {
             return { total_count: 0, workflow_runs: [] }
           }
           if (route.includes('/git/ref/heads/dev')) return { ref: 'refs/heads/dev', object: { type: 'commit', sha: resultSha } }

@@ -21,6 +21,7 @@ const SHA = '0123456789abcdef0123456789abcdef01234567'
 function run(overrides = {}) {
   return {
     id: 42,
+    path: '.github/workflows/fetch-docs.yml',
     event: 'schedule',
     status: 'completed',
     conclusion: 'success',
@@ -38,6 +39,10 @@ function jobs(overrides = {}) {
   ].map(job => overrides[job.name] ? { ...job, ...overrides[job.name] } : job)
 }
 
+function sourceJob(overrides = {}) {
+  return { id: 101, run_id: 42, name: 'produce_guides_sources / fetch', status: 'completed', conclusion: 'success', ...overrides }
+}
+
 function evaluate(runs, options = {}) {
   return evaluateDocsIngestion(runs, {
     now: NOW,
@@ -51,12 +56,75 @@ test('recent complete scheduled production run passes', () => {
   assert.deepEqual(evaluate([run()]), {
     ok: true,
     reason: 'healthy',
+    guides: { fetch_sources: 'unknown', publication: 'unverified' },
     run_url: 'https://github.example/runs/42',
     last_successful_at: '2026-07-29T03:00:00.000Z',
     final_sha: null,
     final_sha_reason: 'docs-card report artifact unavailable',
     run_id: 42,
   })
+})
+
+test('Reference-only schedule keeps Fetch healthy without reporting Guides activity', async () => {
+  const skipped = [
+    ...jobs(),
+    sourceJob({ name: 'produce_guides_sources', conclusion: 'skipped' }),
+    sourceJob({ id: 102, name: 'produce_guides', conclusion: 'skipped' }),
+  ]
+  const result = evaluate([run()], { jobsByRunId: { 42: skipped } })
+  assert.equal(result.ok, true)
+  assert.match(result.reason, /Fetch ingestion healthy.*Guides sources skipped/)
+  assert.deepEqual(result.guides, { fetch_sources: 'skipped', publication: 'unverified' })
+  const calls = []
+  const adapter = createGitHubAdapter({ repository: 'acme/docs', token: 'secret', fetch: async url => calls.push(url) })
+  for (const inspect of [adapter.fetchSharedFallbacks, adapter.fetchSharedReuse]) {
+    const summary = await inspect(42, skipped)
+    assert.equal(summary.source, 'unavailable')
+    assert.match(summary.reason, /Guides sources skipped/)
+    assert.equal(summary.count, undefined)
+  }
+  assert.deepEqual(calls, [])
+})
+
+test('successful Git sync cannot replace Fetch health or attest to a Guides publication', () => {
+  const sync = run({ id: 43, path: '.github/workflows/sync-master-tooling-to-dev.yml', completed_at: '2026-07-29T04:00:00Z' })
+  const jobsByRunId = { 43: jobs(), 42: [...jobs(), sourceJob()] }
+  assert.equal(evaluate([sync], { jobsByRunId }).ok, false)
+  const result = evaluate([sync, run()], { jobsByRunId })
+  assert.equal(result.ok, true)
+  assert.equal(result.run_id, 42)
+  assert.deepEqual(result.guides, { fetch_sources: 'success', publication: 'unverified' })
+})
+
+test('missing or conflicting English Fetch evidence remains unknown even with healthy Reference jobs', () => {
+  for (const sources of [
+    [sourceJob({ name: 'produce_guides_sources / assemble' })],
+    [sourceJob({ name: 'produce_guides_sources / assemble', conclusion: 'skipped' })],
+    [sourceJob({ name: 'produce_guides_sources' })],
+    [sourceJob({ run_id: 41 })],
+    [sourceJob({ conclusion: 'failure' })],
+    [sourceJob(), sourceJob({ id: 102, conclusion: 'skipped' })],
+  ]) {
+    const result = evaluate([run()], { jobsByRunId: { 42: [...jobs(), ...sources] } })
+    assert.equal(result.ok, true)
+    assert.deepEqual(result.guides, { fetch_sources: 'unknown', publication: 'unverified' })
+  }
+})
+
+test('only successful English source jobs on the observed Fetch supply diagnostics', async () => {
+  const calls = []
+  const adapter = createGitHubAdapter({ repository: 'acme/docs', token: 'secret', fetch: async url => calls.push(url) })
+  const invalid = [
+    sourceJob({ run_id: 41 }),
+    sourceJob({ name: 'produce_guides_sources_other / fetch' }),
+    sourceJob({ status: 'in_progress' }),
+    sourceJob({ conclusion: 'failure' }),
+    sourceJob({ conclusion: undefined }),
+    sourceJob({ id: 0 }),
+  ]
+  assert.equal((await adapter.fetchSharedFallbacks(42, invalid)).source, 'unavailable')
+  assert.equal((await adapter.fetchSharedReuse(42, invalid)).source, 'unavailable')
+  assert.deepEqual(calls, [])
 })
 
 test('stale production run fails', () => {
@@ -301,8 +369,8 @@ test('GitHub adapter reads reuse lines from the same en guides sources jobs', as
   }
   const adapter = createGitHubAdapter({ repository: 'acme/docs', token: 'secret', fetch })
   const summary = await adapter.fetchSharedReuse(42, [
-    { id: 101, name: 'produce_guides_sources / fetch' },
-    { id: 103, name: 'produce_zh_guides_sources / fetch' },
+    sourceJob(),
+    sourceJob({ id: 103, name: 'produce_zh_guides_sources / fetch' }),
   ])
   assert.deepEqual(calls, ['/actions/jobs/101/logs'])
   assert.equal(summary.source, 'produce_guides_sources job logs')
@@ -326,9 +394,9 @@ test('GitHub adapter reads fallback lines only from the en guides sources jobs',
   }
   const adapter = createGitHubAdapter({ repository: 'acme/docs', token: 'secret', fetch })
   const summary = await adapter.fetchSharedFallbacks(42, [
-    { id: 101, name: 'produce_guides_sources / fetch' },
-    { id: 102, name: 'produce_guides_sources / assemble' },
-    { id: 103, name: 'produce_zh_guides_sources / fetch' },
+    sourceJob(),
+    sourceJob({ id: 102, name: 'produce_guides_sources / assemble' }),
+    sourceJob({ id: 103, name: 'produce_zh_guides_sources / fetch' }),
   ])
   assert.deepEqual(calls, ['/actions/jobs/101/logs', '/actions/jobs/102/logs'])
   assert.equal(summary.source, 'produce_guides_sources job logs')
@@ -346,7 +414,7 @@ test('shared fallback attribution degrades to unavailable without candidates or 
   assert.equal(missing.source, 'unavailable')
   assert.match(missing.reason, /no produce_guides_sources job/)
   assert.equal(missing.detail_hint, 'guides-sources-en-42 artifact bundle.json outcomes[].detail')
-  const failed = await adapter.fetchSharedFallbacks(42, [{ id: 101, name: 'produce_guides_sources / fetch' }])
+  const failed = await adapter.fetchSharedFallbacks(42, [sourceJob()])
   assert.equal(failed.source, 'unavailable')
   assert.match(failed.reason, /404/)
 })

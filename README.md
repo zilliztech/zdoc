@@ -548,13 +548,14 @@ Shared Guides final publication evidence and shared Fetch requirement accounting
 the Milvus `v3.0.x` tracking branch on Beijing workdays at **22:37 UTC Sun–Thu
 (06:37 Beijing time Mon–Fri)**, after the 18:00 UTC scheduled Fetch and before
 the 02:00 UTC Fetch. It qualifies the complete Guides batch
-against the latest normal Fetch on protected `master` and the outputs on `dev`.
+against the [latest authenticated English Guides publication](runbook/shared-guides-generation.md#identify-the-last-english-guides-publication)
+and the outputs on `dev`. A successful Reference-only Fetch cannot refresh this evidence.
 When the batch has verified changes, the writer opens one Draft PR against
 `master` that advances only the affected pages’ `next` entries in `lock.yaml`.
 Before merging, review the lock diff, `shared-guides-batch-decision-<run>-1`,
 `shared-guides-batch-handoff-<run>-1`, the signed
 `shared-guides-batch-producer-v2` receipt, and the writer journal. The existing
-Fetch schedule picks up a merged change.
+Guides publisher picks up a merged change.
 
 Dispatch the workflow on protected `master` with `scope=batch` and
 `create_draft=false` to inspect qualification on demand across the 5 read-only
@@ -576,18 +577,20 @@ on protected `master`. Once the release team has enabled
 [English UAT deployment records](runbook/shared-guides-generation.md#publish-english-uat-evidence),
 leave both build fields empty. Enter page IDs separated by commas or keep
 `all-eligible`. Run with `dry_run=true` first. Verify the deployed SHA, image
-digest, page changes and blocked pages in the summary. A second dispatch
+digest, page changes and blocked pages in the summary. Check that the separate
+publication verification job authenticated the English commit deployed to UAT. A second dispatch
 with `dry_run=false` reads the current deployment again and can open one PR.
-Review the actual PR against the preview before merging. Fetch, deployment
-and production approval remain separate steps.
+Review the actual PR against the preview before merging. Guides publication,
+deployment and production approval remain separate steps.
 
 ### Manual updates for json-field-overview
 
 To use the single-page pilot, dispatch the workflow on `master` with
 `scope=pilot` (the default) and `create_draft=false` (the default). Set
 `create_draft=true` to open a Draft PR that updates the pilot page’s `next`
-entry when the inputs qualify. A moved input, unverified Fetch producer, or
-incomplete publication evidence requires fresh evidence. Review a superseded Fetch against the next successful scheduled Fetch from a
+entry when the inputs qualify. A moved input, unverified producer, or
+incomplete publication evidence requires fresh evidence. With the Fetch publisher,
+review a superseded Fetch against the next successful scheduled Fetch from a
 registered producer tree. The producer fingerprint covers the full repository
 tree, so an unrelated change can require a new reviewed fingerprint. From a
 checkout of the proposed merge, run

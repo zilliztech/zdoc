@@ -6,7 +6,7 @@ import {CandidateSnapshotProofSchema, ContentMembersSchema, DigestSchema, GitSha
 import {METADATA_LIMITS} from '../../core/updates/metadata'
 import {captureUnitMaterial} from '../../core/updates/unit-plan'
 import {immutable} from '../../core/updates/types'
-import {BatchArtifactSchema, BatchSelectionArtifactSchema, BatchBaseSchema, BatchBlobRefSchema, BatchClosureSchema, BatchCollectionIndexSchema, BatchCollectionPointerSchema, BatchCommitHistorySchema,
+import {GitPublicationBindingSchema, SkippedPublications, BatchArtifactSchema, BatchSelectionArtifactSchema, BatchBaseSchema, BatchBlobRefSchema, BatchClosureSchema, BatchCollectionIndexSchema, BatchCollectionPointerSchema, BatchCommitHistorySchema,
   BatchCountSchema, BatchMethodSchema, BatchPageIdSchema, BatchPinsSchema, BatchQualificationSchema, BatchRunSchema,
   batchDigest, batchRef, decodeBatchBlob, parseBatchCanonical, type BatchBlobRef} from './batch-collection-contract'
 import {inspectNewGuidesBatchCandidate} from './remote-transaction'
@@ -66,7 +66,7 @@ export const BatchCandidateBindingSchema = z.strictObject({
     qualifiedPinsRef: BatchBlobRefSchema, detailRef: BatchBlobRefSchema})).min(1).max(METADATA_LIMITS.subjects),
 })
 const toolset = z.strictObject({sha256: DigestSchema, executableClosure: BatchBlobRefSchema})
-const fetch = z.strictObject({run: BatchRunSchema, sourceJobId: BatchCountSchema.positive(), scanStartMs: BatchCountSchema,
+const fetch = z.strictObject({skipped: SkippedPublications.optional(), gitPublication: GitPublicationBindingSchema.optional(), run: BatchRunSchema, sourceJobId: BatchCountSchema.positive(), scanStartMs: BatchCountSchema,
   sourceArtifact: BatchArtifactSchema, publicationArtifact: BatchArtifactSchema, selectionArtifact: BatchSelectionArtifactSchema.optional()})
 const manifestSchema = z.strictObject({
   kind: z.literal('guides-batch-compact-handoff-v2'), base: BatchBaseSchema, collection: BatchCollectionPointerSchema,
@@ -138,6 +138,8 @@ async function inspectCompactHandoff<T extends 'observed' | 'replay'>({bytes, ba
     manifest.method.producer === binding.run.head &&
     same(manifest.fetch, {run: binding.run, sourceJobId: qualified.rows[0].sourceJobId, scanStartMs: qualified.scanStartMs,
       sourceArtifact: qualified.sourceArtifact, publicationArtifact: qualified.publicationArtifact,
+      ...(qualified.skipped ? {skipped: qualified.skipped} : {}),
+      ...(qualified.gitPublication ? {gitPublication: qualified.gitPublication} : {}),
       ...(qualified.selectionArtifact ? {selectionArtifact: qualified.selectionArtifact} : {})}), 'BATCH_HANDOFF_QUALIFICATION')
   check(same([index.discoveryRef, index.discoveryDigest, index.materialRoot, index.materialDigest, index.closureRef],
     [binding.discovery.ref, binding.discovery.digest, binding.materials.ref, binding.materials.digest, binding.closure.ref]) &&

@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { deploymentSummary, inlineReason, readCurrentUat } from './deployment.mjs'
 import { inflateRawSync } from 'node:zlib'
+import publisher from '../../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.js'
 
 const REPO = 'zilliztech/zdoc'
 const REPO_ID = 660446555
@@ -132,6 +133,12 @@ export function validateWriterContext(env) {
   need(env.GITHUB_JOB === 'open_promotion_pr' && env.GITHUB_RUN_ATTEMPT === '1', 'Untrusted job or attempt')
   need(typeof env.GITHUB_ACTOR === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(env.GITHUB_ACTOR), 'Invalid GITHUB_ACTOR')
   need(ALLOWED_OBSERVATIONS.has(env.PROMOTION_SOURCE), 'Missing or invalid promotion evidence source')
+  const publication = JSON.parse(env.PROMOTION_PUBLICATION || 'null')
+  need(['git', 'fetch'].includes(publication?.kind) && Number.isSafeInteger(publication.runId) && publication.runId > 0 &&
+    isOid(publication.headSha) && isOid(publication.enCommitSha) && isOid(publication.masterSha) &&
+    Number.isSafeInteger(publication.actorId) && publication.actorId > 0 && Number.isSafeInteger(publication.scanStartMs) &&
+    Array.isArray(publication.artifacts) && SHA64_RE.test(publication.resultSha256),
+    'Missing or invalid English publication proof')
   const artifactDigest = String(env.HANDOFF_ARTIFACT_DIGEST ?? '')
   const handoffSha256 = String(env.HANDOFF_SHA256 ?? '')
   need(SHA64_RE.test(artifactDigest), 'Invalid HANDOFF_ARTIFACT_DIGEST')
@@ -139,6 +146,7 @@ export function validateWriterContext(env) {
   return {
     master: env.GITHUB_SHA,
     expectedObservation: env.PROMOTION_SOURCE,
+    publication,
     uatBotId: env.GUIDES_UAT_BOT_ID,
     run: positiveInt(env.GITHUB_RUN_ID, 'GITHUB_RUN_ID'),
     attempt: 1,
@@ -352,12 +360,12 @@ export async function authenticatePromotionHandoff(api, ctx) {
     'Promotion workflow run identity mismatch',
   )
   need(jobs.total_count === jobs.jobs.length && jobs.total_count <= 100, 'Incomplete job inventory')
-  const prepareJobs = jobs.jobs.filter(job => job.name === 'prepare_promotion')
-  need(
-    prepareJobs.length === 1 && prepareJobs[0].run_id === ctx.run && prepareJobs[0].run_attempt === 1 &&
-    prepareJobs[0].head_sha === ctx.master && prepareJobs[0].status === 'completed' && prepareJobs[0].conclusion === 'success',
-    'prepare_promotion job is not authenticated as succeeded',
-  )
+  for (const name of ['prepare_promotion', 'authenticate_publication']) {
+    const matches = jobs.jobs.filter(job => job.name === name)
+    need(matches.length === 1 && matches[0].run_id === ctx.run && matches[0].run_attempt === 1 &&
+      matches[0].head_sha === ctx.master && matches[0].status === 'completed' && matches[0].conclusion === 'success',
+      `${name} job is not authenticated as succeeded`)
+  }
   need(artifacts.total_count === artifacts.artifacts.length && artifacts.total_count <= 100, 'Incomplete artifact inventory')
   const expectedName = `shared-guides-promotion-handoff-${ctx.run}-1`
   const matches = artifacts.artifacts.filter(item => item.name === expectedName)
@@ -403,13 +411,15 @@ export async function authenticatePromotionHandoff(api, ctx) {
     `Promotion result deployment is not authenticated (${result.deployment?.status ?? 'missing'})`)
   need(sha256(previewBytes) === handoff.previewSha256 && handoff.previewSha256 === result.previewSha256, 'Preview digest mismatch')
   need(sha256(resultBytes) === handoff.resultSha256, 'Result digest mismatch')
+  need(ctx.publication.resultSha256 === handoff.resultSha256 && isOid(handoff.devSha) &&
+    handoff.devSha === result.baseline.dev && handoff.upstreamSha === result.baseline.upstream,
+    'Promotion result or baseline differs from the authenticated English publication')
   need(sha256(patchBytes) === handoff.patchSha256 && handoff.patchSha256 === result.patchSha256, 'Patch digest mismatch')
   if (result.observation === 'github-deployment') {
     const preview = JSON.parse(previewBytes.toString('utf8'))
     need(handoff.source === 'github' && result.build === result.deployment.record?.jenkinsBuildIdentity &&
       preview.status === 'preview' && preview.observation === result.observation && preview.build === result.build &&
-      isDeepStrictEqual(preview.deployment, result.deployment) && isDeepStrictEqual(preview.baseline, result.baseline) &&
-      handoff.devSha === result.baseline.dev && handoff.upstreamSha === result.baseline.upstream,
+      isDeepStrictEqual(preview.deployment, result.deployment) && isDeepStrictEqual(preview.baseline, result.baseline),
       'Inconsistent GitHub deployment handoff')
   }
   need(Array.isArray(result.selected) && result.selected.length > 0, 'No selected pages in promotion result')
@@ -545,6 +555,7 @@ export function formatPromotionPrBody({ ctx, handoff, result }) {
     '',
     '### Audit Trail',
     ...deploymentSummary(result.deployment),
+    `- **English publication** [${ctx.publication.kind} run ${ctx.publication.runId}](https://github.com/${REPO}/actions/runs/${ctx.publication.runId}) at \`${ctx.publication.enCommitSha}\``,
     `- **UAT Build**: \`${handoff.build}\` (\`${handoff.observation}\`)`,
     `- **Pinned \`master\` SHA**: \`${handoff.masterSha}\``,
     `- **Pinned \`dev\` baseline SHA**: \`${handoff.devSha}\``,
@@ -571,9 +582,75 @@ export function formatPromotionPrBody({ ctx, handoff, result }) {
     `- Operator acceptance: \`${handoff.honesty?.operatorAcceptance?.status ?? 'pending'}\``,
     `- Open upstream-update PRs: \`${handoff.honesty?.openUpdatePrs?.status ?? 'unobserved'}\``,
     '',
-    'Review and merge this PR normally. Promoted pages enter the site on the next Fetch publication run.',
+    'Review and merge this PR normally. Promoted pages enter the site on the next Guides publication.',
   )
   return lines.join('\n')
+}
+
+function samePublisher(run, proof) {
+  return run.id === proof?.runId && run.run_attempt === 1 && run.head_sha === proof.headSha &&
+    run.repository?.id === REPO_ID && run.head_repository?.id === REPO_ID && run.event === proof.event &&
+    run.actor?.id === proof.actorId && run.triggering_actor?.id === proof.actorId
+}
+
+// The verifier authenticated the ZIP bytes. Re-read the publisher's full
+// artifact inventory so expiry or replacement cannot reuse that proof.
+async function recheckArtifacts(api, producer, expectedArtifacts) {
+  const names = publisher.isGitRun(producer) ? [`guides-git-publication-${producer.id}-1`] :
+    [`guides-sources-en-${producer.id}`, `publication-results-fetch-${producer.id}-1`]
+  if (producer.event === 'workflow_dispatch') names.push(`publication-selection-fetch-${producer.id}-1`)
+  need(expectedArtifacts.length === names.length, 'Incomplete publication proof')
+  const inventory = new Map()
+  let total
+  for (let page = 1; page <= 20; page++) {
+    const { data } = await api.request(`/actions/runs/${producer.id}/artifacts?per_page=100&page=${page}`)
+    need(Number.isSafeInteger(data.total_count) && data.total_count > 0 && data.total_count <= 2000 &&
+      (total === undefined || total === data.total_count) && Array.isArray(data.artifacts) &&
+      data.artifacts.length === Math.min(100, data.total_count - inventory.size), 'Incomplete publication artifact inventory')
+    total = data.total_count
+    for (const row of data.artifacts) {
+      need(Number.isSafeInteger(row.id) && row.id > 0 && !inventory.has(row.id), 'Ambiguous publication artifact ID')
+      inventory.set(row.id, row)
+    }
+    if (inventory.size === total) break
+  }
+  const now = Date.now()
+  for (const name of names) {
+    const expected = expectedArtifacts.find(item => item?.name === name)
+    const matches = [...inventory.values()].filter(item => item.name === name)
+    const artifact = matches[0]
+    need(expected && matches.length === 1 && artifact.id === expected.id && artifact.expired === false &&
+      Date.parse(artifact.expires_at) > now && SHA64_RE.test(expected.sha256) && artifact.digest === 'sha256:' + expected.sha256 &&
+      Number.isSafeInteger(expected.bytes) && expected.bytes > 0 && artifact.size_in_bytes === expected.bytes &&
+      artifact.workflow_run?.id === producer.id && artifact.workflow_run.head_sha === producer.head_sha &&
+      artifact.workflow_run.head_branch === 'master' && artifact.workflow_run.repository_id === REPO_ID &&
+      artifact.workflow_run.head_repository_id === REPO_ID, 'Guides publication artifact changed or expired')
+  }
+}
+
+async function recheckPublication(api, proof) {
+  const { skipped = [] } = proof
+  need(Array.isArray(skipped), 'Invalid skipped publication inventory')
+  let index = 0
+  const producer = await publisher.selectCandidate(async path => {
+    need(path.startsWith(`repos/${REPO}/actions/`), 'Unexpected publication query')
+    return (await api.request(path.slice(`repos/${REPO}`.length))).data
+  }, async run => {
+    if (run.id === proof.runId) return false
+    // Only the exact ordered non-English publications authenticated by the
+    // read-only job may be passed over. Never infer this from an artifact name.
+    const previous = skipped[index++]
+    need(publisher.isGitRun(run) && samePublisher(run, previous), 'Skipped Git publication changed')
+    await recheckArtifacts(api, run, [previous.artifact])
+    return true
+  })
+  need(index === skipped.length, 'Skipped Git publication missing')
+  need(samePublisher(producer, proof) && (publisher.isGitRun(producer) ? 'git' : 'fetch') === proof.kind,
+    'The English publication run changed. Run a fresh preview.')
+  await recheckArtifacts(api, producer, proof.artifacts)
+  const now = Date.now()
+  need(now - proof.scanStartMs <= 36 * 3600_000 && proof.scanStartMs - now <= 5 * 60_000,
+    'English publication is outside the verification window')
 }
 
 export async function openSinglePromotionPr({ api, workspace, ctx, journal = () => {}, readUat = readCurrentUat }) {
@@ -607,9 +684,10 @@ export async function openSinglePromotionPr({ api, workspace, ctx, journal = () 
       return { status: 'paused', mutationRequested: false, reason: recheck.reason }
     }
 
+    await recheckPublication(api, ctx.publication)
+    const { data: dev } = await api.request('/git/ref/heads/dev')
+    need(dev?.object?.sha === handoff.devSha, 'The dev baseline moved. Run a fresh preview.')
     if (result.observation === 'github-deployment') {
-      const { data: dev } = await api.request('/git/ref/heads/dev')
-      need(dev?.object?.sha === handoff.devSha, 'The dev baseline moved. Run a fresh preview.')
       const { record: release, github } = result.deployment
       need(isDeepStrictEqual(await readUat(ctx.uatBotId), { record: release, github }),
         'English UAT deployment changed. Run a fresh preview.')

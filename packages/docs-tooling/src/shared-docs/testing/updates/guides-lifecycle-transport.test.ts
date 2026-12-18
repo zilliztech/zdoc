@@ -15,16 +15,20 @@ import { createRemoteTransport } from '../../adapters/updates/remote-github'
 afterEach(() => {vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs()})
 const repository = 'repos/zilliztech/zdoc'
 
-it('reads only the exact latest normal Fetch selection over the stock transport and holds an unsuccessful run', async () => {
+it('reads both fixed Guides timelines over the stock transport and holds an unsuccessful Fetch', async () => {
   const {evidence} = await stagingFixture()
-  const path = '/' + repository + '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1'
+  const path = '/' + repository + '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
+  const syncPath = '/' + repository + '/actions/workflows/sync-master-tooling-to-dev.yml/runs?branch=master&per_page=20'
+  const jobsPath = '/' + repository + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1'
   const token = 'synthetic-batch-token'
   const calls: unknown[] = []
-  const server = createServer((_req, res) => {
-    res.end(JSON.stringify({workflow_runs: [{
+  const server = createServer((req, res) => {
+    if (req.url === syncPath) return res.end(JSON.stringify({total_count: 0, workflow_runs: []}))
+    if (req.url === jobsPath) return res.end(JSON.stringify({total_count: 0, jobs: []}))
+    res.end(JSON.stringify({total_count: 1, workflow_runs: [{
       id: 123, run_attempt: 1, head_sha: '1'.repeat(40), repository: {id: 660446555}, head_repository: {id: 660446555},
       workflow_id: 83360731, path: '.github/workflows/fetch-docs.yml', head_branch: 'master', event: 'schedule',
-      status: 'completed', conclusion: 'failure',
+      status: 'completed', conclusion: 'failure', updated_at: '2026-11-01T12:00:00Z',
     }]}))
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
@@ -45,7 +49,9 @@ it('reads only the exact latest normal Fetch selection over the stock transport 
     {...request, path: path.replace('fetch-docs.yml', '83360731')},
     {...request, path: path.replace('branch=master', 'branch=dev')},
     {...request, path: path.replace('?branch=', '?event=workflow_dispatch&branch=')},
-    {...request, path: path.replace('per_page=1', 'per_page=2')},
+    {...request, path: path.replace('per_page=20', 'per_page=2')},
+    {...request, path: syncPath.replace('per_page=20', 'per_page=1')},
+    {...request, path: syncPath.replace('branch=master', 'branch=dev')},
     {...request, path: path.replace('?branch=', '?event=schedule&branch=')},
     {...request, path: path + '&page=1'},
     {...request, path: path.replace('master', '%6daster')},
@@ -56,7 +62,8 @@ it('reads only the exact latest normal Fetch selection over the stock transport 
   await expect(wrongRepository({...request, path: path.replace('zilliztech', 'example')})).rejects.toThrow('ENDPOINT_INVALID')
   expect(calls).toEqual([
     {origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token},
-    {origin: 'https://api.github.com', method: 'GET', resource: '/' + repository + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', auth: 'Bearer ' + token},
+    {origin: 'https://api.github.com', method: 'GET', resource: syncPath, auth: 'Bearer ' + token},
+    {origin: 'https://api.github.com', method: 'GET', resource: jobsPath, auth: 'Bearer ' + token},
   ])
 })
 
@@ -78,7 +85,8 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
     sourceArtifact: bindings[0], publicationArtifact: bindings[1], pins}
   const history = '?created=%3E%3D2026-08-23&per_page=100&page=1'
   const responses = new Map<string, unknown>([
-    [zdoc + '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=1', {workflow_runs: [run]}],
+    [zdoc + '/actions/workflows/fetch-docs.yml/runs?branch=master&per_page=20', {total_count: 1, workflow_runs: [run]}],
+    [zdoc + '/actions/workflows/sync-master-tooling-to-dev.yml/runs?branch=master&per_page=20', {total_count: 0, workflow_runs: []}],
     [zdoc, {id: 660446555, full_name: 'zilliztech/zdoc'}],
     [zdoc + '/actions/runs/123', run],
     [zdoc + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1', {total_count: 1, jobs: [{
@@ -88,6 +96,7 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
     [zdoc + '/actions/runs/123/artifacts?per_page=100&page=1', {total_count: artifacts.length, artifacts}],
     [zdoc + '/actions/workflows/fetch-docs.yml/runs' + history, {total_count: 1, workflow_runs: [run]}],
     [zdoc + '/actions/workflows/fetch-guides-requested.yml/runs' + history, {total_count: 0, workflow_runs: []}],
+    [zdoc + '/actions/workflows/sync-master-tooling-to-dev.yml/runs?created=%3E%3D2026-09-27&per_page=100&page=1', {total_count: 0, workflow_runs: []}],
     [source, {id: 267273319, full_name: 'milvus-io/milvus-docs'}],
     [zdoc + '/git/ref/heads/master', ref('master', pins.master)],
     [zdoc + '/git/ref/heads/dev', ref('dev', pins.dev)],
@@ -112,7 +121,10 @@ it('rechecks both repositories over the stock transport and holds an unknown or 
   vi.stubEnv('GH_TOKEN', token)
 
   await expect(verifyBatchFinalFreshness(expected, now)).resolves.toBeUndefined()
-  const paths = [...responses.keys()]; paths.splice(paths.indexOf(source), 0, zdoc)
+  const paths = [...responses.keys()]
+  // Selection checks the jobs before the independent run-level acquisition.
+  paths.splice(paths.indexOf(zdoc), 0, zdoc + '/actions/runs/123/attempts/1/jobs?per_page=100&page=1')
+  paths.splice(paths.indexOf(source), 0, zdoc)
   expect(calls).toEqual(paths)
 
   // Scoped forward advances on milvus-docs v3.0.x, zdoc master (unrelated files), and zdoc dev (translations/sync) succeed.
@@ -187,16 +199,19 @@ it('observes only fixed lifecycle endpoints directly over public TLS without cre
   const reader = publicGuidesReads(null)
   const path = repository + '/actions/workflows/fetch-docs.yml/runs?created=%3E%3D2026-09-02&per_page=100&page=2'
   await expect(reader.get(path)).resolves.toEqual({ok: true})
+  const sync = path.replace('fetch-docs', 'sync-master-tooling-to-dev')
+  await expect(reader.get(sync)).resolves.toEqual({ok: true})
+  await expect(reader.get(repository + '/branches/master')).resolves.toEqual({ok: true})
   expect(get).toHaveBeenCalledWith('https://api.github.com/' + path, expect.objectContaining({
     credentials: 'omit', redirect: 'error', method: 'GET', signal: expect.any(AbortSignal),
     headers: {Accept: 'application/vnd.github+json', 'User-Agent': 'zdoc-guides-lifecycle', 'X-GitHub-Api-Version': '2022-11-28'},
   }))
   const comparePath = `${repository}/compare/${'a'.repeat(40)}...${'b'.repeat(40)}?per_page=100`
   await expect(reader.get(comparePath)).resolves.toEqual({ok: true})
-  for (const other of [repository + '/branches/dev?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11'),
+  for (const other of [repository + '/branches/dev?token=x', repository + '/branches/master?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11'), sync + '&token=x',
     comparePath.replace('per_page=100', 'per_page=1')])
     await expect(reader.get(other)).rejects.toThrow('Unsupported')
-  expect(get).toHaveBeenCalledTimes(2)
+  expect(get).toHaveBeenCalledTimes(4)
   await expect(reader.zip(123)).rejects.toThrow('unavailable')
 })
 
