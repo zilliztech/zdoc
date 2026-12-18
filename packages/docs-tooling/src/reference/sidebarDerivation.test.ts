@@ -221,10 +221,14 @@ describe('Chinese Reference sidebar derivation', () => {
 
     const entries = deriveReferenceSidebarPublicationEntries(repositoryRoot);
 
-    const published = zhReferenceSidebarNames().filter(sidebar => sidebar !== unpublished);
+    // Every manual with a canonical English sidebar publishes it; only a
+    // manual with a zh-CN publication (cloud-sdk is en-only until its P3
+    // flip) publishes a derived zh sidebar.
+    const publishedEn = referenceSidebarNames().filter(sidebar => sidebar !== unpublished);
+    const publishedZh = zhReferenceSidebarNames().filter(sidebar => sidebar !== unpublished);
     expect(entries.map(([relativePath]) => relativePath)).toEqual([
-      ...published.map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
-      ...published.map(sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`),
+      ...publishedEn.map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
+      ...publishedZh.map(sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`),
     ]);
     expect(entries.find(([relativePath]) => relativePath === `generated/en/sidebars/${unpublished}.sidebar.js`))
       .toBeUndefined();

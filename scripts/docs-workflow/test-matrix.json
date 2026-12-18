@@ -2496,12 +2496,14 @@
         "scripts/cloud-sdk-upstream/**",
         "packages/docs-tooling/src/reference/cloud-sdk/upstream/**",
         ".github/workflows/cloud-sdk-upstream-drift-watchdog.yml",
+        ".github/workflows/cloud-sdk-upstream-refresh.yml",
         "packages/docs-tooling/src/reference/cloud-sdk/python/**"
       ],
       "focusedTests": [
-        "pnpm test:cloud-sdk-upstream"
+        "pnpm test:cloud-sdk-upstream",
+        "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js"
       ],
-      "reason": "cloud-sdk P1 read-only watchdog (design/13 section 5.4 + design/15 section 6): the release scan consumes the shared upstream runner/report, the skeleton reproducibility gate sparse-checks out the pinned private-monorepo commit and re-runs the vendored reflection+AST extractor, and the lane is deliberately absent from common/upstream/lanes.js until P2 registers it with its refresh workflow. The suites are fully stubbed (fetch/git/python injected) so they never touch the network, the private repository or a Python install; the workflow shape test pins the disjoint cron slot, the contents:read permission, the private-token fallback chain, the pinned shadow dispatch and the always() reproducibility gate, and it retires when lane-contract takes over at P2.",
+      "reason": "cloud-sdk upstream lane on the shared upstream loop (design/13 section 5.4 + design/15 section 6, P1 + P2): the daily release watchdog dispatches cloud-sdk-upstream-refresh through the shared engine on a new stable release (single-flight, 24h backoff, TOCTOU re-read of the master lock, the CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED kill switch), the skeleton reproducibility gate sparse-checks out the pinned private-monorepo commit and re-runs the vendored reflection+AST extractor, and the reviewed draft-PR refresh workflow moves the lock, skeleton, fragments and inventory together through the same extraction path (semantic skeleton diff by mount/method/http and page roots that starts from the identity-checked pinned skeleton, the narrative layer — titles, sidebar order, summaries, per-page gates — mirrored onto surviving nodes with new pages numbered after the last surviving page and the fragment inventory order column rewritten with them, the staged tree checked by the fragment loader, the inventory contract, parity and the generator before anything is installed, the seeded nodes and the preserved summaries whose upstream docstring changed listed for review, parity and a page/derivation-manifest generation smoke gate verified in a staging directory, and a staging step that refuses writes outside the meta tree, ignored fragments and whitespace errors, run verbatim by the refresh CLI test). Registered in common/upstream/lanes.js and enforced by lane-contract.test.js; the lane-local tests keep only the wiring the shared contract does not cover (extractor environment, private-token fallback chain, always() reproducibility gate, independent evidence fragments). The suites stub fetch/git/python (the staging-step behaviour tests run real `git` and `bash` against throwaway repositories) so they never touch the network, the private repository or a Python install.",
       "harnesses": [],
       "gates": [
         "pnpm test:cloud-sdk-publication-contract",

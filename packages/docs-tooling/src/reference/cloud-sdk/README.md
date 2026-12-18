@@ -39,19 +39,59 @@ gates), with the pinned SDK source as the capability truth.
   extraction) still writes `skeleton-verify.json`/`.md` with `status: error`,
   and the step summary appends each evidence fragment independently.
   Drift exits 0 and rides the report artifact + step summary (design 14
-  §3.3). The dispatch step is a **pinned shadow**: the plan is always computed
-  with the kill switch forced on and nothing dispatches, because the refresh
-  workflow does not exist until P2. The lane is deliberately **not registered**
-  in `common/upstream/lanes.js` yet — registration obliges a refresh workflow
-  by lane-contract (design 14 §5), so P1 uses a local lane descriptor and its
-  own workflow shape test (`cloudSdkWatchdog.workflow.test.js`), which retires
-  when P2 registers the lane (the Terraform P1 precedent). First real-run
+  §3.3). At P1 the dispatch step was a **pinned shadow**: the plan was always
+  computed with the kill switch forced on and nothing dispatched, because the
+  refresh workflow did not exist until P2. The lane was deliberately **not
+  registered** in `common/upstream/lanes.js` at P1 — registration obliges a
+  refresh workflow by lane-contract (design 14 §5), so P1 used a local lane
+  descriptor and its own workflow shape test, both retired at P2 when the
+  shared contract took over (the Terraform P1 precedent). First real-run
   evidence (2026-12-17): scan `no-drift` (pin 0.1.2 = newest stable) and the
   full gate verified the committed skeleton against the pinned
   `ec51f7a` checkout.
-- **Not yet built (design/15 P2–P3):** the refresh lane and the
-  `common/upstream/lanes.js` registration + live dispatch (P2), and the zh-CN
-  overlay flip (P3).
+- **P2 landed (2026-12-17): the refresh lane and the shared-loop
+  registration.** `cloud-sdk` is registered in `common/upstream/lanes.js`
+  (kill switch `CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED`, dispatch PAT
+  `REST_UPSTREAM_REFRESH_PAT`, the CLI lane's private-token fallback chain),
+  so the shared `lane-contract.test.js` asserts both workflows and the P1
+  shadow dispatch is live: the watchdog's dispatch step turns the report into
+  a validated plan v2 (single-flight, 24h failure backoff, TOCTOU re-read of
+  the master lock) and dispatches `cloud-sdk-upstream-refresh.yml` unless the
+  kill-switch repo variable is set or the PAT is missing.
+  `.github/workflows/cloud-sdk-upstream-refresh.yml` (dispatch-only:
+  `source` / `release` / `base_ref` / `draft_pr`) runs
+  `scripts/cloud-sdk-upstream/refresh.js --apply`: resolve the target stable
+  tag, sparse-check out its commit through the same extraction path as the
+  reproducibility gate (`extractSourceSkeleton`), diff the skeleton
+  semantically (services by mount, methods by `<mount>#<name>`, mechanical
+  changes apart from docstring-only ones, pages by root transition, computed
+  REST anchors gained/lost), then regenerate the meta tree in a staging
+  directory — bootstrap fragments + inventory, mirror the narrative layer
+  (page titles, sidebar order, page/method summaries, per-page `nextChannel`;
+  the landing's title and summary too) onto surviving nodes and number new
+  pages after the last surviving page (the fragment inventory's order column
+  is rewritten with them, and the staged tree is checked by the fragment
+  loader, the inventory contract, parity and the generator before anything is
+  installed) — and only then install
+  fragments, inventory, skeleton and (last) the lock together. The diff (and
+  the mirror after it) must start from the pinned skeleton: a committed
+  skeleton naming another commit fails closed as
+  `CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT` (an identity check only — a
+  committed skeleton whose content is stale is the watchdog gate's
+  `CLOUD_SDK_SKELETON_STALE`). A pin bump never flips a release channel and
+  never rewrites reviewed prose. `refresh-plan.md` lists the
+  nodes seeded from a docstring and the preserved summaries whose upstream
+  docstring changed, so a reviewer knows exactly what to curate or re-read. A
+  current pin is a no-op; a newer release becomes one draft PR
+  (`refresh-plan.md` is the
+  PR body) delivered with GITHUB_TOKEN as `github-actions[bot]`, with the
+  validation workflows dispatched explicitly. The workflow's staging step is
+  the last gate before the commit: it refuses any write outside the lane's
+  meta tree, a fragment the ignore rules kept out of the commit, and a
+  whitespace error. The published pages, sidebar
+  and derivation manifest are dev-owned publication state: the refresh only
+  proves they generate, the master→dev sync regenerates them.
+- **Not yet built (design/15 P3):** the zh-CN overlay flip.
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
@@ -84,8 +124,10 @@ publish, so the release→commit mapping is exact):
 - `meta/landing.json` and `meta/services/<mount>.json` are the reviewed source
   of truth for published pages. Mechanical fields (params, HTTP triples,
   pagination, iter pairing, returns) are bootstrap copies of the pinned
-  skeleton and are gated by `cloudSdkParity.js`; `summary` prose is the
-  curated layer.
+  skeleton and are gated by `cloudSdkParity.js`; the page `title`, the
+  sidebar `order` and the `summary` prose are the curated layer (the refresh
+  lane mirrors all three onto surviving pages, so a pin bump never resets
+  them).
 - `meta/upstream/cloud-sdk-upstream-skeleton.json` is the extractor output
   (reflection for signatures/docstrings/defaults/pagination, AST for the
   `_call(plane, METHOD, PATH)` / `_call_region_raw(METHOD, PATH)` constants).
@@ -98,10 +140,14 @@ publish, so the release→commit mapping is exact):
   operations with no REST counterpart (the whole Region face) record `null`
   and are fine. REST growth does not create SDK obligations.
 - Summaries are seeded from the first docstring line (falling back to the
-  method name); the landing body is curated in the generator.
+  method name), titles from the mount, and `order` is numbered by skeleton
+  position (the refresh appends a new page after the last surviving one, in
+  bootstrap order); the landing body is curated in the generator.
 
-Bootstrap (re-running overwrites curated summaries, so a refresh absorption
-diffs the summary layer like the terraform description reconciliation):
+Bootstrap (re-running overwrites curated titles, orders and summaries; the
+refresh lane mirrors the narrative layer back after calling it, a hand re-run
+does not — diff the curated layer the way the terraform description
+reconciliation does):
 
 ```bash
 /tmp/zcsdk-venv/bin/python packages/docs-tooling/src/reference/cloud-sdk/python/extract_sdk_skeleton.py \
@@ -123,7 +169,10 @@ plus sidebar `customProps`, and
 `manuals/derive/referencePresentation.ts` reads the landing gate
 (`readCloudSdkLandingGate`) into the docs-ui `landingChannel` flag so the
 nav entry hides on CURRENT deployments. Promotion deletes the fragment
-fields and reruns `scripts/generate-reference-presentation.js`.
+fields — and drops `nextChannel` from the `required` list of
+`contracts/cloud-sdk-page-fragment.schema.json` in the same change (the gate
+resolver accepts a gate-less page, but the schema lists the field as
+required) — and reruns `scripts/generate-reference-presentation.js`.
 
 ## Navigation
 
@@ -168,7 +217,7 @@ node -e "console.log(require('./packages/docs-tooling/src/reference/cloud-sdk/cl
 # P0 contract suite
 pnpm test:cloud-sdk-publication-contract
 
-# P1 upstream suite (fully stubbed: fetch/git/python injected)
+# P1 + P2 upstream suite (fully stubbed: fetch/git/python injected) + shared lane contract
 pnpm test:cloud-sdk-upstream
 
 # Live read-only loop (needs a contents:read token on the private monorepo)
@@ -176,6 +225,13 @@ node scripts/cloud-sdk-upstream/drift-watchdog.js --out tmp/cloud-sdk-upstream-w
 node packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkSkeleton.js \
   --lock packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json \
   --out tmp/cloud-sdk-upstream-watchdog [--python-bin /path/to/venv/bin/python3]
+
+# Refresh: report the newest stable release without writing (exit 1 when one is available)
+node scripts/cloud-sdk-upstream/refresh.js --out tmp/cloud-sdk-upstream-refresh
+# Refresh: move lock + skeleton + fragments + inventory to the newest stable release
+node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh
+# Refresh: replay an exact dispatch input (an exact stable x.y.z; pre-releases fail closed)
+node scripts/cloud-sdk-upstream/refresh.js --release 0.1.3 --apply
 ```
 
 The fetch/publish pipeline calls the same generator through
