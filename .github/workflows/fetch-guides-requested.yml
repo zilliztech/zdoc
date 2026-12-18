@@ -51,6 +51,9 @@ permissions:
   contents: read
   actions: read
 
+env:
+  GUIDES_PUBLISH_MODE: ${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}
+
 concurrency:
   group: docs-production-dev
   queue: max
@@ -89,6 +92,16 @@ jobs:
           RETENTION_DAYS: ${{ github.event.inputs.artifact_retention_days || '3' }}
         run: |
           set -euo pipefail
+          case "$GUIDES_PUBLISH_MODE" in
+            fetch|shadow) ;;
+            git)
+              if [[ "$PUBLISH" == true ]]; then
+                echo '::error::The Git publisher owns Guides on dev. Requested Fetch requires publish=false.' >&2
+                exit 2
+              fi
+              ;;
+            *) echo '::error::Invalid GUIDES_PUBLISH_MODE' >&2; exit 2 ;;
+          esac
           [[ -n "$PAGES" ]] || { echo 'pages input is required' >&2; exit 2; }
           case "$SITE" in both|en|zh-CN) ;; *) echo "unsupported site: $SITE" >&2; exit 2 ;; esac
           case "$EXECUTION_MODE" in plan|artifact) ;; *) echo "unsupported execution_mode: $EXECUTION_MODE" >&2; exit 2 ;; esac
@@ -348,6 +361,7 @@ jobs:
           path: ${{ runner.temp }}/publication-selection
       - name: Validate immutable requested publication selection
         env:
+          PUBLISH: ${{ needs.prepare.outputs.publish }}
           EXPECTED_SELECTION_SHA256: ${{ needs.prepare.outputs.publication_selection_sha256 }}
         run: |
           set -euo pipefail
@@ -355,6 +369,19 @@ jobs:
           node scripts/docs-workflow/publication-contracts.js validate-selection "$selection"
           actual=$(node -e 'const fs=require("node:fs");process.stdout.write(JSON.parse(fs.readFileSync(process.argv[1],"utf8")).selectionSha256)' "$selection")
           [[ "$actual" == "$EXPECTED_SELECTION_SHA256" ]]
+          # Recheck the authenticated selection at the writer, including job reruns.
+          case "$GUIDES_PUBLISH_MODE" in
+            fetch|shadow) ;;
+            git)
+              if [[ "$PUBLISH" == true ]]; then
+                jq -e '.targetBranch != "dev" or all(.units[]; .group != "guides" and (.unitKey | startswith("source/guides-") | not))' "$selection" >/dev/null || {
+                  echo '::error::The Git publisher owns Guides on dev.' >&2
+                  exit 2
+                }
+              fi
+              ;;
+            *) echo '::error::Invalid GUIDES_PUBLISH_MODE' >&2; exit 2 ;;
+          esac
       - id: publish
         name: Publish or record terminal requested publication evidence
         uses: actions/github-script@v8

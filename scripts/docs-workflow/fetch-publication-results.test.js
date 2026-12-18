@@ -121,6 +121,30 @@ test('validates exact selection identity, required unit coverage, and canonical 
   }), /selectedGroup|eight|required units/i)
 })
 
+test('Reference-only Fetch verifies every source unit but hands off only translatable Reference groups', () => {
+  const {listContentGroups} = require('./content-groups')
+  const {sourceCheckpointsFromFetchResults, translationGroupForFetch, translationUnitsForFetch} = require('./fetch-reconciliation-plans')
+  const {buildTranslationHandoffFromFetchResults} = require('./translation-handoff')
+  const references = listContentGroups().filter(group => group !== 'guides')
+  const selected = selection(references.join(','))
+  const input = {selection: selected, results: results(selected)}
+  assert.deepEqual(aggregateSourceGroupsFromFetchResults(input).requestedGroups, references)
+  assert.throws(() => requireSuccessfulFetchPublication({
+    selection: selected, results: results(selected, {statuses: {'source/rest-zh-CN': 'publish_failed'}}),
+  }), /rest-zh-CN/)
+  const expected = translationUnitsForFetch(selection()).filter(unit => unit.group !== 'guides')
+  const groups = [...new Set(expected.map(unit => unit.group))]
+  const group = translationGroupForFetch(selected.inputs.selectedGroup)
+  assert.equal(group, groups.join(','))
+  assert.deepEqual(Object.keys(sourceCheckpointsFromFetchResults(input)), groups)
+  const handoff = buildTranslationHandoffFromFetchResults({...input, locale: 'all', group})
+  const target = unit => [unit.target, unit.group]
+  assert.deepEqual(handoff.units.map(target), expected.map(target))
+  assert.deepEqual(translationUnitsForFetch(selected).map(target), expected.map(target))
+  assert.equal(translationGroupForFetch('all'), 'all')
+  assert.throws(() => translationUnitsForFetch(selection('java,rest')), /Unsupported translation selection/)
+})
+
 test('requires every selected Fetch unit to succeed before barrier or handoff projection', () => {
   const guides = selection('guides')
   assert.equal(requireSuccessfulFetchPublication({selection: guides, results: results(guides)}).results.overallStatus, 'success')
