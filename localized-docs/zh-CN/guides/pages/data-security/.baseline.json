@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "data-security",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/architecture/data-security.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/data-security.json",
     "file_sha256": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",

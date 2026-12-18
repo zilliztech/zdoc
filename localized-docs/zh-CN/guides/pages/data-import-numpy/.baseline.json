@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "data-import-numpy",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/data-import-numpy.json",
     "file_sha256": "58ef975de5ab73c58b994c5873cbe65bece288f381de65397597423c207b4420",

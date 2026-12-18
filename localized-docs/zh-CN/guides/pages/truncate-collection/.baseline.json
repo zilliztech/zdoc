@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "truncate-collection",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/truncate-collection.json",
     "file_sha256": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba",

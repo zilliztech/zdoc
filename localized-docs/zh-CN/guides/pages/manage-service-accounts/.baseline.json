@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-service-accounts",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/access-control/manage-service-accounts.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
     "file_sha256": "73953fa70726d475fdc0fc0030fd63c7572daa751e1b96d7674518bed00f9801",

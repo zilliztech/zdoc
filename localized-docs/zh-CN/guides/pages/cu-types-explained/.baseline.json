@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cu-types-explained",
-    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
     "en_path": "content/en/guides/tutorials/get-started/cu-types-explained.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cu-types-explained.json",
     "file_sha256": "efbe06ca297efdc22d760cda836757fc29b9f4e5b1f2da729e1b38066b838897",

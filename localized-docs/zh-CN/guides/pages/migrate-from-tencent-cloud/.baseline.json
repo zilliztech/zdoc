@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "migrate-from-tencent-cloud",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-tencent-cloud.json",
     "file_sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d",

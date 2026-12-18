@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { lstat, readFile, realpath } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { cloudReceiptPath, validateCloudPageReceipt } from '../../cloud-docs/core/receipt.ts'
@@ -9,6 +10,7 @@ import { stripEnShell } from '../core/strip-en.ts'
 import type { LocalizedDocsError, ManualId } from '../core/types.ts'
 import { localizedError, sha256Hex } from '../core/types.ts'
 import { withinPath } from './fs-reader.ts'
+import { readPinnedGitBlob } from './handoff/routing.ts'
 
 export interface ReadEnSnapshotOptions {
   filePath?: string
@@ -55,6 +57,30 @@ async function readRegularFileSafe(
     throw new Error(`${label} resolves outside boundary ${realBoundary}: ${resolved}`)
   }
   return readFile(realTarget, 'utf8')
+}
+
+// Receipt commits identify build inputs. Only a snapshot containing both outputs
+// can be used to retrieve the baseline for a later three-way diff.
+function matchingDevHead(
+  devRoot: string,
+  manifestPath: string,
+  receiptRaw: string,
+  enPath: string,
+  rawMdx: string,
+): string | undefined {
+  try {
+    const [root, head] = execFileSync('git', ['-C', devRoot, 'rev-parse', '--show-toplevel', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).split('\n')
+    if (root !== devRoot || !isCommit(head)) return undefined
+    if (readPinnedGitBlob(devRoot, head, manifestPath).toString('utf8') !== receiptRaw) return undefined
+    if (readPinnedGitBlob(devRoot, head, enPath).toString('utf8') !== rawMdx) return undefined
+    return head
+  } catch {
+    // Exported snapshots and incomplete checkouts cannot establish a publication commit.
+    return undefined
+  }
 }
 
 export async function readVerifiedEnSnapshot(
@@ -172,23 +198,23 @@ export async function readVerifiedEnSnapshot(
     }
 
     let output: { manual: string; path: string; sha256: string } | undefined
+    let inputCommits: (string | null)[]
     let receiptChannel: null | 'next' | 'retire-in-next' = null
-    let receiptDevCommit: string | null = null
 
     try {
       if (isCloud) {
         const receipt = validateCloudPageReceipt(parsedJson, pageKey)
+        inputCommits = [receipt.dev_commit, receipt.master_sha]
         output = receipt.outputs.find(o => o.manual === options.manual)
         receiptChannel = receipt.channel
-        receiptDevCommit = receipt.dev_commit ?? receipt.master_sha
       } else {
         const receipt = validateSharedReceipt(parsedJson, {
           group: 'guides',
           page: pageKey,
         })
+        inputCommits = [receipt.inputs.dev.commit, receipt.inputs.zdoc.commit]
         output = receipt.outputs.find(o => o.manual === options.manual)
         receiptChannel = receipt.channel
-        receiptDevCommit = receipt.inputs.dev.commit
       }
     } catch (error) {
       return {
@@ -287,13 +313,15 @@ export async function readVerifiedEnSnapshot(
       return { errors: stripped.errors }
     }
 
-    const devCommit = options.devCommit ?? receiptDevCommit
-    if (!devCommit || !isCommit(devCommit)) {
+    const devCommit = options.devCommit ?? (realDevRoot
+      ? matchingDevHead(realDevRoot, expectedManifestRel, receiptRaw, output.path, rawMdx)
+      : undefined)
+    if (!isCommit(devCommit) || inputCommits.includes(devCommit)) {
       return {
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            `Invalid dev_commit SHA: ${String(devCommit)}`,
+            'The EN receipt and MDX require a publication commit. Pass --dev-commit (--en-dev-commit for bootstrap) or a matching Git checkout via --dev-root.',
             { file: manifestAbs, page: pageKey },
             1,
           ),

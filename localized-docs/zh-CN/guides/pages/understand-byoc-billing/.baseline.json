@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides-byoc",
     "cloud_page": "understand-byoc-billing",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/understand-byoc-billing.json",
     "file_sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b",

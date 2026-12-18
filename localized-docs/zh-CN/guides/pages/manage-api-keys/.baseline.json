@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-api-keys",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/authentication/manage-api-keys.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
     "file_sha256": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6",

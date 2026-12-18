@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-platform-roles",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
     "en_path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-platform-roles.json",
     "file_sha256": "309cd193afd50ae79d07000cc0930d5c919c93f53207f121b7462def733b4153",

@@ -4,7 +4,7 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "monitor-lake-search-clusters",
-    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
     "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/monitor-lake-search-clusters.json",
     "file_sha256": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",

@@ -818,6 +818,38 @@ zilliz collection query --collection-name demo
     expect(codeBlocks.find(b => (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'shell')?.status).toBe('modified')
   })
 
+  it('ignores blank lines between unchanged blocks of an unmapped EN section', () => {
+    const baseEn = '# Cluster\n\n## Prerequisites\\{#prerequisites}\n\nEnsure:\n\n\n- Register.\n\n- Get access.\n\n'
+    const curZh = '# 集群\n\n## 注意事项\\{#considerations}\n\n保留中文人工补充。\n'
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(baseEn.replace('Ensure:\n\n\n', 'Ensure:\n\n').trimEnd() + '\n'),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    expect(diff.todos).toEqual([])
+    expect(diff.sections.map(s => s.anchor)).toEqual(['__h1__', 'considerations'])
+    expect(diff.sections[1].lockedRawSpan?.raw).toContain('保留中文人工补充。')
+  })
+
+  it.each([
+    ['NEXT text', '<NextChannel action="include">\n\nOld limit.\n\n</NextChannel>', 'Old', 'New'],
+    ['code whitespace', '```text\nfirst\nsecond\n```', 'first\n', 'first\n\n'],
+  ])('still flags %s changes in an unmapped EN section', (_, body, before, after) => {
+    const baseEn = '# Cluster\n\n## Setup\\{#setup}\n\n' + body + '\n'
+    const curZh = '# 集群\n\n## 使用说明\\{#instructions}\n\n中文手工维护。\n'
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(baseEn.replace(before, after)),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    expect(diff.todos.map(t => t.id)).toEqual(['legacy-anchor-mismatch:setup'])
+    expect(diff.sections.some(s => s.anchor === 'setup')).toBe(false)
+  })
+
   it('does not duplicate sections when legacy ZH uses a different anchor for an existing EN section', () => {
     const baseEn = `# Create Collection
 
