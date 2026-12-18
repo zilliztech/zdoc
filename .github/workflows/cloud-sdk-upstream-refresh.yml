@@ -1,0 +1,303 @@
+name: cloud-sdk upstream refresh
+
+# Reviewed pin bumps for the cloud-sdk (zilliz-sdk) reference (design/15 §6
+# P2, design/14 §3.4). The daily watchdog dispatches this workflow when a newer
+# stable release appears; a manual dispatch is the fallback. Either way it
+# turns the signal into one draft PR that moves the lock, the skeleton, the
+# fragments and the inventory together, it opens no PR on its own beyond that
+# dispatch, and the PR never targets dev. The watchdog dispatch step rides the
+# REST PAT; this workflow delivers its PR with the built-in GITHUB_TOKEN so the
+# PR author is github-actions[bot], and dispatches the validation workflows
+# explicitly (a GITHUB_TOKEN-created PR never triggers pull_request workflows).
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Lock source id to refresh (must be zilliz-sdk)'
+        required: true
+        default: 'zilliz-sdk'
+        type: string
+      release:
+        description: 'Stable release version to pin (x.y.z; empty = newest stable release)'
+        required: false
+        default: ''
+        type: string
+      base_ref:
+        description: 'Branch the refresh PR targets (only master is supported)'
+        required: true
+        default: 'master'
+        type: string
+      draft_pr:
+        description: 'Open the refresh PR as a draft for human review'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+# One refresh at a time for the single zilliz-sdk source.
+concurrency:
+  group: cloud-sdk-upstream-refresh-zilliz-sdk
+  cancel-in-progress: false
+
+jobs:
+  # The gate only lists pull requests, so it drops the workflow's write
+  # permissions to the two reads the listing needs.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      proceed: ${{ steps.single_flight.outputs.proceed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source }}
+    steps:
+      - name: Gate the single-flight refresh
+        id: single_flight
+        run: |
+          # The branch shape is the discriminator, matching the dispatch
+          # engine's branchShapeRegex: <prefix>/<source slug>-<7-40 hex>.
+          # A dispatch input is operator text: the whole value must be a
+          # plain id (a `case` glob, not `grep -E`, so a multi-line value
+          # cannot smuggle a forged workflow command into this job's log or
+          # turn the branch pattern into a two-line alternation).
+          case "$SOURCE" in
+            ''|*[!A-Za-z0-9._-]*)
+              echo "source must be a plain id (letters, digits, dot, underscore, dash)" >&2
+              exit 1;;
+          esac
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
+          matching=$(printf '%s\n' "$open_prs" | grep -E "^cloud-sdk-upstream-refresh/${slug}-[0-9a-f]{7,40}$" || true)
+          if [ -n "$matching" ]; then
+            echo "::notice::An open cloud-sdk-upstream-refresh PR already exists for ${SOURCE}; the next bump opens after it merges."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  refresh:
+    needs: gate
+    if: ${{ needs.gate.outputs.proceed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the refresh base
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      # The same extractor environment as the watchdog: the vendored
+      # reflection+AST extractor imports the pinned zilliz-sdk, and requests is
+      # its only base dependency (extras stay lazy upstream).
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt
+
+      - name: Install extractor dependencies
+        run: pip install -r packages/docs-tooling/src/reference/cloud-sdk/python/requirements.txt
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate dispatch inputs
+        env:
+          BASE_REF: ${{ inputs.base_ref }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          test "$BASE_REF" = 'master' || {
+            echo "base_ref must be 'master' (got '$BASE_REF')" >&2
+            exit 1
+          }
+          expected=$(node -p "require('./packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json').source.id")
+          test "$SOURCE" = "$expected" || {
+            echo "source must be '$expected' (got '$SOURCE')" >&2
+            exit 1
+          }
+
+      # Sparse-checks out the target tag commit from the private monorepo,
+      # re-runs the vendored extractor, diffs the skeleton semantically, and
+      # only then regenerates the fragments and the inventory in a staging
+      # directory (narrative layer mirrored back, parity and generation
+      # verified) before lock, skeleton, fragments and inventory are installed
+      # together. A current pin is a no-op.
+      - name: Resolve and apply the pin bump
+        id: refresh
+        env:
+          CLOUD_SDK_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ inputs.release }}
+        run: |
+          args=()
+          if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
+          node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh "${args[@]}"
+          meta=packages/docs-tooling/src/reference/cloud-sdk/meta
+          changed=false
+          pin=''
+          version=''
+          # A new service page lands as an untracked fragment, so the check is
+          # the working-tree status of the whole meta tree, not a tracked-only
+          # diff.
+          if [ -n "$(git status --porcelain -- "$meta")" ]; then
+            changed=true
+            pin=$(node -p "require('./tmp/cloud-sdk-upstream-refresh/refresh-plan.json').to.commit")
+            version=$(node -p "require('./tmp/cloud-sdk-upstream-refresh/refresh-plan.json').to.version")
+          fi
+          {
+            echo "changed=$changed"
+            if [ "$changed" = 'true' ]; then
+              echo "pin=$pin"
+              echo "version=$version"
+            fi
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run the cloud-sdk upstream suite
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: pnpm test:cloud-sdk-upstream
+
+      # Parity (fragments vs the new skeleton, computed REST anchors) and the
+      # four contracts run against the installed tree before anything is
+      # committed, so a partial or inconsistent install never becomes a PR.
+      - name: Run the cloud-sdk publication contract
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: pnpm test:cloud-sdk-publication-contract
+
+      # Unlike the Terraform lane there is no verified-no-op receipt step: the
+      # skeleton's `source` block names the release and commit, so it moves
+      # with every bump and the lock must move with it — a newer release is
+      # always a PR.
+      - name: Stage the pin bump and check whitespace
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          META: packages/docs-tooling/src/reference/cloud-sdk/meta
+        run: |
+          # The refresh owns exactly the lane's meta tree: a write anywhere
+          # else (content/, generated/) is a bug that must not ride the commit.
+          # Rename detection stays off so a page replaced upstream is two
+          # plain entries, a delete and an add, on both sides of `git add`.
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cloud-sdk/meta/'; then
+            echo "the refresh changed paths outside $META:" >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          git add "$META"
+          # Everything the refresh derived must be staged. Parity and the
+          # suites ran against the working tree, so a fragment left out of
+          # the commit — an ignored file never appears in a plain status, an
+          # untracked or partly staged one appears with a second-column
+          # status — would publish a page set that differs from what passed.
+          if git -c status.renames=false status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
+            echo "files under $META remain unstaged or untracked after git add:" >&2
+            git status --porcelain -- "$META" >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META")" ]; then
+            echo "files under $META are ignored and would be missing from the commit:" >&2
+            git ls-files --others --ignored --exclude-standard -- "$META" >&2
+            exit 1
+          fi
+          git diff --cached --check
+
+      - name: Commit the pin bump
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+        run: |
+          test -n "$PIN" && test -n "$VERSION"
+          git config user.name 'zdoc cloud-sdk-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git commit -m "chore(cloud-sdk-upstream): pin zilliz-sdk ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
+
+      # Gate 10 (REST-lane pattern): create the branch and PR with the
+      # built-in GITHUB_TOKEN so the PR author is github-actions[bot]. A
+      # GITHUB_TOKEN-created PR never triggers pull_request workflows (the
+      # bot-PR phantom CI lesson), so the validation workflows are dispatched
+      # explicitly once the PR exists. The PAT is never read here.
+      - name: Open the refresh pull request
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+          DRAFT: ${{ inputs.draft_pr }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          pin_short=$(echo "$PIN" | cut -c1-7)
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
+          branch="cloud-sdk-upstream-refresh/${slug}-${pin_short}"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create cloud-sdk-upstream-refresh --color D4C5F9 --description 'Automated cloud-sdk (zilliz-sdk) upstream pin bump' 2>/dev/null || true
+          draft_args=()
+          test "$DRAFT" = 'true' && draft_args+=(--draft)
+          gh pr create \
+            --base master \
+            --head "$branch" \
+            --title "chore(cloud-sdk-upstream): pin zilliz-sdk ${VERSION} @ ${pin_short}" \
+            --body-file tmp/cloud-sdk-upstream-refresh/refresh-plan.md \
+            --label 'cloud-sdk-upstream-refresh' \
+            "${draft_args[@]}"
+
+          # A bot-authored PR gets no native pull_request runs: dispatch the
+          # substantive validation plus both required master checks.
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the refresh PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/cloud-sdk-upstream-dispatch.json \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
+
+      # Whatever the resolve step managed to write rides along, so a failed
+      # staged gate still leaves the extracted target skeleton as evidence;
+      # a run that failed before extracting anything uploads nothing.
+      - name: Upload refresh evidence
+        if: ${{ always() && hashFiles('tmp/cloud-sdk-upstream-refresh/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-sdk-upstream-refresh-${{ github.run_id }}
+          path: tmp/cloud-sdk-upstream-refresh
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append the plan to the step summary
+        if: ${{ always() }}
+        run: |
+          test -f tmp/cloud-sdk-upstream-refresh/refresh-plan.md || {
+            echo '::notice::No refresh plan was produced; see the resolve step for the failure.'
+            exit 0
+          }
+          cat tmp/cloud-sdk-upstream-refresh/refresh-plan.md >> "$GITHUB_STEP_SUMMARY"

@@ -28,12 +28,18 @@ function copyMeta(filter) {
   return root
 }
 
+// Derived from the committed skeleton, not pinned: the refresh workflow runs
+// this suite against an installed tree (see cloudSdkParity.test.mjs).
+const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
+const SERVICE_COUNT = SKELETON.services.filter(service => service.root).length
+const PAGE_COUNT = SERVICE_COUNT + 1
+
 test('committed fragments load: one landing plus one page per root service', () => {
   const {pages, byMount} = loadPages()
   assert.equal(pages[0].kind, 'landing')
   assert.equal(pages[0].mount, 'index')
   const services = pages.filter(page => page.kind === 'service')
-  assert.equal(services.length, 25)
+  assert.equal(services.length, SERVICE_COUNT)
   for (const page of services) {
     assert.equal(page.file, `services/${page.mount}.md`)
     assert.equal(page.slug, `/cloud-sdk/services/${page.mount}`)
@@ -90,7 +96,7 @@ test('the committed inventory matches the fragments', () => {
   const {pages} = loadPages()
   const inventory = JSON.parse(fs.readFileSync(path.join(META_DIR, 'fragment-inventory.json'), 'utf8'))
   const expected = assertInventoryMatches(inventory, pages)
-  assert.equal(expected.pageCount, 26)
+  assert.equal(expected.pageCount, PAGE_COUNT)
 })
 
 test('a drifted inventory fails closed', () => {

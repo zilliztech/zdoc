@@ -1,19 +1,21 @@
 #!/usr/bin/env node
 'use strict'
 
-// cloud-sdk read-only release watchdog (design/13 §5.4, design/15 §6 P1).
+// cloud-sdk read-only release watchdog (design/13 §5.4, design/15 §6).
 //
 // The pin is a released zilliz-sdk version whose annotated tag lives in the
 // private monorepo, so the scan needs a private-repo token (the CLI lane's
 // class, not Terraform's public one). Drift is a newer *stable* release; a
 // pre-release is report info only.
 //
-// Nothing here writes the lock: pins move only through reviewed refresh work
-// (P2 brings the refresh lane and this watchdog's dispatch step). The lane is
-// deliberately NOT registered in common/upstream/lanes.js at P1 — registration
-// obliges a refresh workflow by contract (design/14 §5), and the refresh lane
-// is P2. A local descriptor consumes the shared runner/report instead, and the
-// lane's own shape test pins the workflow until lane-contract takes over.
+// Nothing here writes the lock: pins move only through reviewed refresh work.
+// The lane is registered in common/upstream/lanes.js, so the workflow's
+// dispatch step turns this report into a validated plan and dispatches the
+// cloud-sdk refresh workflow through the shared engine (design/14 §3.2). The
+// scan produces report v2 through the shared runner; the same report feeds the
+// workflow's reproducibility gate, which re-extracts the pinned source in its
+// own always() step. Drift is data, not a job failure (design/14 §3.3): the
+// entry point exits 0 on both statuses and non-zero only on a real error.
 
 const path = require('node:path')
 
@@ -26,17 +28,13 @@ const {
     releaseState,
     scanSdkTags,
 } = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cloud-sdk', 'upstream', 'cloudSdkUpstreamRelease'))
+const {laneById} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lanes'))
 const {parseVersion} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'semver'))
 const {reportStatus} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'report'))
 const {runWatchdogLoop} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'watchdog'))
 
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'cloud-sdk', 'meta', 'upstream', 'cloud-sdk-upstream-lock.json')
-
-// Local lane descriptor (P1 only): laneById('cloud-sdk') throws until P2
-// registers the lane with its refresh workflow. The fields the runner and the
-// report validator read are identical to a registry entry, so P2 is a
-// deletion of this object plus the lanes.js entry.
-const lane = Object.freeze({id: 'cloud-sdk', displayName: 'cloud-sdk'})
+const lane = laneById('cloud-sdk')
 
 async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetch, token = null, outDir, now = new Date()} = {}) {
     const {source} = loadCloudSdkUpstreamLock(lockPath)
@@ -106,7 +104,7 @@ function renderWatchdogMarkdown(report) {
         lines.push('- warning: tag listing reached its page limit and may be truncated')
     }
     if (source.status === 'drift') {
-        lines.push(`- action: stable release ${source.drift.to} is newer than the pin — dispatch the cloud-sdk refresh workflow (P2) to open a reviewed draft PR`)
+        lines.push(`- action: stable release ${source.drift.to} is newer than the pin — dispatch the cloud-sdk refresh workflow to open a reviewed draft PR`)
     }
     return `${lines.join('\n')}\n`
 }

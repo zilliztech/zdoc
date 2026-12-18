@@ -9,6 +9,11 @@ const test = require('node:test')
 const {generateReference, mdxSafeText, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
 
 const META_DIR = path.join(__dirname, 'meta')
+// Derived from the committed skeleton, not pinned: the refresh workflow runs
+// this suite against an installed tree, so a release that adds or removes a
+// page would fail a stale literal (see cloudSdkParity.test.mjs).
+const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
+const PAGE_COUNT = SKELETON.services.filter(service => service.root).length + 1
 const TOOLING_SHA = '0'.repeat(40)
 const GENERATED_AT = '2026-12-16T00:00:00.000Z'
 
@@ -20,7 +25,7 @@ function generateInto() {
 
 test('generates the landing plus every service page for en', () => {
   const {root, result} = generateInto()
-  assert.equal(result.files.length, 26)
+  assert.equal(result.files.length, PAGE_COUNT)
   const contentRoot = path.join(root, 'content/en/reference/cloud-sdk')
   assert.ok(fs.existsSync(path.join(contentRoot, 'index.md')))
   assert.ok(fs.existsSync(path.join(contentRoot, 'services/clusters.md')))
@@ -77,9 +82,15 @@ test('parameter tables escape pipes inside annotations', () => {
 
 test('a nested sub-client renders as a section of its parent page', () => {
   const {root} = generateInto()
+  // Follow the committed tree: the section headings come from whatever
+  // nested sub-clients the committed billing fragment actually has, so a
+  // release that removes one does not fail this file.
+  const billing = JSON.parse(fs.readFileSync(path.join(META_DIR, 'services/billing.json'), 'utf8'))
   const page = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/services/billing.md'), 'utf8')
-  assert.match(page, /### `billing.invoices` — `InvoicesClient`/)
-  assert.match(page, /### `billing.usage` — `GeneratedUsageClient`/)
+  assert.ok(billing.sections.length > 1, 'the committed billing fragment has nested sub-clients to render')
+  for (const section of billing.sections) {
+    assert.match(page, new RegExp(`### \`${section.mount}\` — \`${section.clientClass}\``))
+  }
 })
 
 test('the landing page renders install, construction and the extras note', () => {
