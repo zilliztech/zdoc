@@ -235,6 +235,7 @@ jobs:
           node-version: '22'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/docs-workflow/writer-skill.test.js
       - run: pnpm check:localization-input-inventory
       - run: pnpm check:lark-config
       - run: pnpm check:reference-presentation
