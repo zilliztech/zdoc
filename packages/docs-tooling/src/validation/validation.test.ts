@@ -233,14 +233,19 @@ describe('docs-tooling CLI boundary', () => {
   it('preserves an exact Java root landing outside the versioned output through publication', async () => {
     const repositoryRoot = temporaryRoot();
     const landing = 'content/en/reference/api/java/java/java.md';
-    const outputDir = 'content/en/reference/api/java/java/v2';
+    // Since the #2434 shared-docs migration the Java publication owns the whole
+    // manual directory and declares java.md as its preserved landing; the old
+    // v1/v2 subdirectories sit inside the owned outputDir and are retired by the
+    // publication's deletion pass instead of an explicit retiredPaths entry.
+    const outputDir = 'content/en/reference/api/java/java';
+    const legacyVersionedOutput = 'content/en/reference/api/java/java/v2';
     const sidebar = 'generated/en/sidebars/java.sidebar.js';
     const stage = 'tmp/docs-tooling/en/java';
     const liveLanding = path.join(repositoryRoot, landing);
     mkdirSync(path.dirname(liveLanding), {recursive: true});
     writeFileSync(liveLanding, '# Hand-authored Java landing\n');
-    mkdirSync(path.join(repositoryRoot, outputDir), {recursive: true});
-    writeFileSync(path.join(repositoryRoot, outputDir, 'old.md'), '# Old generated page\n');
+    mkdirSync(path.join(repositoryRoot, legacyVersionedOutput), {recursive: true});
+    writeFileSync(path.join(repositoryRoot, legacyVersionedOutput, 'old.md'), '# Old generated page\n');
     mkdirSync(path.dirname(path.join(repositoryRoot, sidebar)), {recursive: true});
     writeFileSync(path.join(repositoryRoot, sidebar), 'module.exports = ["old"]\n');
     const fetch = (context: Parameters<NonNullable<Parameters<typeof executeDocsToolingCommand>[1]>['fetch']>[0]) => {
@@ -251,6 +256,22 @@ describe('docs-tooling CLI boundary', () => {
       writeFileSync(path.join(paths.outputPath, 'new.md'), '# New generated page\n');
       mkdirSync(path.dirname(paths.sidebarPath), {recursive: true});
       writeFileSync(paths.sidebarPath, 'module.exports = ["new"]\n');
+      // Java is a shared-source group, so publication carries the staged manual
+      // record out of the stage like a derivation manifest. The real record is
+      // produced and validated by the manual build; publication only stages the
+      // bytes, so the fixture needs the checkpoint file to exist.
+      const recordPath = path.join(context.stagePath, 'generated/en/manifests/shared-manuals/java.json');
+      mkdirSync(path.dirname(recordPath), {recursive: true});
+      writeFileSync(recordPath, `${JSON.stringify({
+        schema_version: 1,
+        kind: 'shared-manual',
+        group: 'java',
+        manual: 'java',
+        site: 'en',
+        inputs: {upstream: {}, tools: {}, config: {files: []}, images: []},
+        pages: [],
+        outputs: [],
+      }, null, 2)}\n`);
     };
     const args = ['--manual', 'java', '--group', 'java', '--site', 'en', '--stage', stage];
 
@@ -260,7 +281,7 @@ describe('docs-tooling CLI boundary', () => {
 
     expect(readFileSync(liveLanding, 'utf8')).toBe('# Hand-authored Java landing\n');
     expect(readFileSync(path.join(repositoryRoot, outputDir, 'new.md'), 'utf8')).toBe('# New generated page\n');
-    expect(existsSync(path.join(repositoryRoot, outputDir, 'old.md'))).toBe(false);
+    expect(existsSync(path.join(repositoryRoot, legacyVersionedOutput, 'old.md'))).toBe(false);
   });
 
   it('uses the selected Chinese adapters for staged Markdown and validates Aliyun through injection', async () => {
