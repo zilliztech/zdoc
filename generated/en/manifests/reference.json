@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "8cba714014434553f442e941a3409cee9e10a908",
+  "sourceCommit": "a090ed1c9a09ac8f3eccfceabcc084f340f43dbe",
   "records": [
     {
       "manual": "cli",
@@ -5029,1028 +5029,1193 @@
     },
     {
       "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-addPrivilegesToGroup.md",
+      "sourceHash": "ee55da73c25f954759e96c6b0ad3e02b936baa9c27362b8ccf0b0e9b3b86139a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-alterRole.md",
+      "sourceHash": "192fbcb36f0bd6bf75f0aa4d19bb34a905119216d46a3905e5f7675b8fd25bcc"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-createPrivilegeGroup.md",
+      "sourceHash": "8f219499c047dfdb9c06e30e4e8ddd072310336be89b0b9cf74f21925a6aae26"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-createRole.md",
+      "sourceHash": "6194b1d89dd6c17ed2f94f85315b8c5edda61ed1ec8b125116624ce5621b02dc"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-createUser.md",
+      "sourceHash": "aef82eb4b77adf78a6d678c4e28dea2a9a2d3756e1510feaf8a65bc239f5d999"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-describeRole.md",
+      "sourceHash": "6297a6fa722b34cabc917cf20e159f18c6a3b9a0333177ee3a790f345cd9fd0e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-describeUser.md",
+      "sourceHash": "5f59b3dc42655137fa0f11b27ce852d8d55b40ac8900d23daf7c1c95beb94212"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-dropPrivilegeGroup.md",
+      "sourceHash": "c11570d60f1154d4863d31cdb1af08fe17fcd28d8acd4fc0329bfb731c6a21b1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-dropRole.md",
+      "sourceHash": "eb9b64c99f235e80c24fb2fb1498d9bf0dc890bb472d6fecf2e38a6d599bb4ac"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-dropUser.md",
+      "sourceHash": "edc92263afb185b18330d3f09213ee91acb421735170b47aa0d9f9d179f849d5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-grantPrivilege.md",
+      "sourceHash": "1c5318d96534a2313961cd6391e6c622ef375d52d9a2cfbcd69b91b3f5857f79"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-grantPrivilegeV2.md",
+      "sourceHash": "92dbf12133953f52dfc6996686cdb2557ef26479304c7257c34f2cca484b68f1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-grantRole.md",
+      "sourceHash": "1f55f31cabecd1a9c833095b0b9e8b9170202b362be975930479cb4f5f194bf0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-listPrivilegeGroups.md",
+      "sourceHash": "209aa90be070a96e0d9daac0b9f09697bfcb78c67e114f3ba626c40f9bba78a5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-listRoles.md",
+      "sourceHash": "98e748caf0dfbdadba094f53999fa3fcfbf9159f73c0cdd7f8784197765dbe90"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-listUsers.md",
+      "sourceHash": "ebf82890c19427b67a11d537d017f735dfd05ea886079c9c8bcc84ac0ac4d7f7"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-removePrivilegesFromGroup.md",
+      "sourceHash": "86a2adf5b08becaa4cc36da72e807e75c4daffb6cf3b0f982999a2f1c293a564"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-revokePrivilege.md",
+      "sourceHash": "e98623b6ca1ec41cc1fadef167c57fee83106e476068e61a0125e3669ec503ab"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-revokePrivilegeV2.md",
+      "sourceHash": "ea1395570ac0bade41cb457f40ba6edc267cead9e0744c0f0d779a2f96470efd"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-revokeRole.md",
+      "sourceHash": "234b3bdb5409203464bd2a9e75e8c3ea11844d3587c0802e2f3da54be1f8d9fc"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-updatePassword.md",
+      "sourceHash": "e9691cebb4a0fb39a50286df06e837afa33a45207414e7acca987227239a012f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Authentication/Authentication-updateUser.md",
+      "sourceHash": "a8b2551c73fef9273c601c25c0328f15dc15e52ba18fc73812c8d54a5f77824e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-CacheConfig.md",
+      "sourceHash": "c5144444578157e3f14d8e3ddc3889fbff311c977ebb76d32570c75e38b0d485"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-ConnectConfig.md",
+      "sourceHash": "7b87faa3b0a4699c61ec6a9618742dcacb39c1f7dbda949e4f39985397c41ffe"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-MilvusClientException.md",
+      "sourceHash": "1c2c0647ddf49b1c9ce8a74f2cc9c808a530043c6268e81f1b6bf9c032dba6c6"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-MilvusClientV2.md",
+      "sourceHash": "c916195a39d287be37597f559395c535b92718dfc792992c47f80292c0b7d046"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-MilvusClientV2Pool.md",
+      "sourceHash": "d6862a65baa8823a7dcf4640cfa1c4b294713428f5ff484fe0bf12495fbb0d10"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-TelemetryConfig.md",
+      "sourceHash": "36dc83734fcd0f886d056272c8c7dfc8eed06270a624ef02c6f947b118609a34"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-clientIsReady.md",
+      "sourceHash": "d1dd6cebaf5f11df79c882187ab480be23337a4d3004e5e6370e3246daed006f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-close.md",
+      "sourceHash": "60da5350877da603bba7a75c50d2ac5af1697bacc4a2ff365c74315560c97f44"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-getServerVersionV2.md",
+      "sourceHash": "de6d7dd74c15081656b964fb7f8c7bebf4b77197596543a4305f504ccc6bef1b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-getTelemetry.md",
+      "sourceHash": "20b57f06579e7f434e7795380ccaeccee11eb7c2d9760a28959bc0c529ef81e5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-session.md",
+      "sourceHash": "143f75daa1178cce0dd73b834187df0fb696d3b73a97538280ea199b5e748d3d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Client/Client-startTelemetry.md",
+      "sourceHash": "5121b385e339dd86141a2e476da22074d5516221ab44fbf879d4f20c02c9548f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-BFloat16Vec.md",
+      "sourceHash": "0cf25bf87ff92eb57de54b93abf471ce24ba18fe89d0200248472d86efff330a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-BaseVector.md",
+      "sourceHash": "51c25e350e97594af268dce270582b9139f5a74cf9f9c46b07302f1ffe6ac506"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-BinaryVec.md",
+      "sourceHash": "6abae470b542b19758770a4450c730da7b8878975ff4184d1f945b25b15bdb58"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-EmbeddedText.md",
+      "sourceHash": "638065be63006af5e0ac7b2d3c1f49dba5dbfb931f4a1034e90c6b42df79021b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-Float16Vec.md",
+      "sourceHash": "4fa137d82e583f34a9f2d7d7e8503d8eeb71c576209b7a86c8952a3ce7b0cfb5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-FloatVec.md",
+      "sourceHash": "fa806a0473f3dd4329f12b7edb90f5c33236579ee77da809664759836f4c0e24"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-Int8Vec.md",
+      "sourceHash": "25002af0f0011e2df03e62a5d019f8f3ef500c0b659c1b48d3b3a0285c7e7eed"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/BaseVector/BaseVector-SparseFloatVec.md",
+      "sourceHash": "c04664904d00a2530b02cfc0dbbf1d5d27c3a8489db9d1a896183bbd7143545d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
+      "sourceHash": "11851e5f1a4b4136ca664c080589b5fcf4ebc44ee747731092e8104187cdd868"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-addField.md",
+      "sourceHash": "bac5b049b596a4edbbe0e1869f9952432501503a78e5cf8d84fc3ad5bd7f7666"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-addFunction.md",
+      "sourceHash": "f5843af2ef8279ee1c20f8f810d971b690dad1dcf02d91ba95a1e556550ac9d4"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-getField.md",
+      "sourceHash": "e452cc875c12b059d58315182ab51613910bc816a134da2572402f2ba1c04f15"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-getFieldSchemaList.md",
+      "sourceHash": "7dd81173037588e4f9d27d52361d91166f92491a3ff49ff57366bc082d7756d1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-getFunctionList.md",
+      "sourceHash": "03bf17746983b87636a70e69630e40d4c7a3293a91ea1a1ceef8fd5f3a174094"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-getStructField.md",
+      "sourceHash": "181cc704dfcf02dcc5751a14034fadb96def6f95414b28454af9267c403d40b5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-getStructFields.md",
+      "sourceHash": "252fbdd90e42992ef3b2704b094c098e999cf20d154a656addc91f1269a18433"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/CollectionSchema/CollectionSchema-isEnableDynamicField.md",
+      "sourceHash": "1396db5c8eb1e7c2fa55b812a69b6730b8a2c05605971dadef12481b4f811841"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-CollectionInfo.md",
+      "sourceHash": "8f0a344de9f2cf5dfa362e9b677e2f4aa22fd40906c4fd268d92744c57b88ac2"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-ConsistencyLevel.md",
+      "sourceHash": "71035c404e08710c7da62c1b831b342b57660219338628f535b5948830501236"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-CreateSchema.md",
+      "sourceHash": "00ce3ff4a564ebc94572ee6330dbdd7ba0d59f4013e326a1266a534bbae124f3"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-DataType.md",
+      "sourceHash": "98c41c0f71ff40aedeab4ea79f223fdfd6e5f64ef115065b7ce9748a24fb8986"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-FieldSchema.md",
+      "sourceHash": "f1d575d3f483b305e0ee594782fd0c65a93176fc2d5e44c6914614e9675d9c61"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sourceHash": "6c8e460e89ed7c17cd186abd10c2c7bf7faafa4059ec5ff8fc69e05dda00d225"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-addCollectionField.md",
+      "sourceHash": "a7a8c8de9dbb646960b88508abe8f138beb7a6ccac2238a1dd85ff05f72c746d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-addCollectionFunction.md",
+      "sourceHash": "31ccc83c235943955406afad05eb6efcc60d47f86b226bfc94f97934f6aadcee"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-addCollectionStructField.md",
+      "sourceHash": "c6fb2931a355e32a2cbdf209da3f5ffa78b194a5fac5f3ad523ded9c703a81ac"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-addFunctionField.md",
+      "sourceHash": "f8eb360cc5d451ae0aa969a26937c1013fcdbeefccb8ae60f362b035bda55e3b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterAlias.md",
+      "sourceHash": "0a001d95a5825c9c2dd15d3c0a987b0916d0d551b96b753cfee4f2f1041cfe76"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterCollection.md",
+      "sourceHash": "f5f896ef3e7ab2d29721f6e17c37a38ebd437982b369d6077e8241272a7cbd16"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterCollectionField.md",
+      "sourceHash": "acf79f656c063a4786ae25f92ce5c30581085fef91d83da09b5ac4897c7f8799"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterCollectionFunction.md",
+      "sourceHash": "49e41abe4877fb9ac9ced84e791858de2a95bb0bf03fad86d2d71ce66eece5d5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterCollectionProperties.md",
+      "sourceHash": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-batchDescribeCollection.md",
+      "sourceHash": "f517ee28bbfaf463433e5ac6da513d4ef4b6c8f9ee1b7f8b9f8b33ef40f5f195"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-createAlias.md",
+      "sourceHash": "3082411dc95891feca520354992a2fff56b0b4b40f638d5b3182f9dcfd553b9a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-createCollection.md",
+      "sourceHash": "c16f8932707dd510f8c784f87239248e6ffca0a63358765c05eefe5d15048f82"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-describeAlias.md",
+      "sourceHash": "86beda437c57c430d83d13191e6490b0b7e9cffd31d8d0170a669451c37da36b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-describeCollection.md",
+      "sourceHash": "37d12eaa3932f3517d26341e5ad2cf6c871e289f0f63a387e20702de6f994a4f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-describeReplicas.md",
+      "sourceHash": "dbe2be7bddf7088c2c552dc0c0d1d5bf53915c64f8fd9362bfa58c97716f86ce"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropAlias.md",
+      "sourceHash": "3087fce1836af2cf9995c69cc812790f05b59ce795cad28da0186a6b7a37ee1b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropCollection.md",
+      "sourceHash": "81b0968ea39cb9a04f3418626a31c95abfe2a60417d65197b61c2bde13610347"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropCollectionField.md",
+      "sourceHash": "287a8fa25bc17268191026eaabef46590a153cc959eafce1486ac26269a9d8a0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropCollectionFieldProperties.md",
+      "sourceHash": "604550135abcccb84c83a3b01dd079894e74f552cce0ee8d69f8c751abf90f56"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropCollectionFunction.md",
+      "sourceHash": "a78d95b2ffad611549a8236b55506be78ac920d057d27c3b016fb86658f372be"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropCollectionProperties.md",
+      "sourceHash": "0f5f081cc666baa16befde0af07e1182ff70409b917b0327c9f14e0969b99482"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-dropFunctionField.md",
+      "sourceHash": "62c2e98d4b8945d8deb3cc5c72d16a34a40117ca3b1c05eea770dd5ad979674d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-getCollectionStats.md",
+      "sourceHash": "d8f9e0638aedff8b71d042ee4deeb4342490db4c6fccab90bdac310e13e1e29e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-getLoadStateV2.md",
+      "sourceHash": "581af6d2302812abd359c089f50492c1c70d2a57dd8790a7844124f49b5bb96c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-getRefreshExternalCollectionProgress.md",
+      "sourceHash": "434c0a56375f623966fc6b99b643d36832c7e4338f396aaa8c9a3e211ec7dcbf"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-hasCollection.md",
+      "sourceHash": "0c8f088280f4901d6636476d64ed6833bbecdb1237fc9c782c0264fab7d24a55"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-listAliases.md",
+      "sourceHash": "efda1be5ac5a61e810a9fa3688f68950c69e76f80fc7ac0a303ee731abc8fdf6"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-listCollections.md",
+      "sourceHash": "e64c48a443b3e964852ab32ccbfe66b1954c78a14b63c3aac89e30a28e536cf9"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-listCollectionsV2.md",
+      "sourceHash": "8a748618c021a3f819dc3d87a3f43fb22883da10e442339f2f101c7d48ea08b9"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-listRefreshExternalCollectionJobs.md",
+      "sourceHash": "f4b0d949d803db828d83edbc84ea503453cff242ea57ae9f30188a9dd167467b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-refreshExternalCollection.md",
+      "sourceHash": "9047170d5881c4d2d4be5d2e83602106cd0befab42f961203f64861957bbb3fd"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-renameCollection.md",
+      "sourceHash": "df05f05bf939b6143f0f4be7825e3a2b883c65ef9dbbbeabb5cef9a5d758152e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Collections-truncateCollection.md",
+      "sourceHash": "9ac7b57dbd3ca3e84422cf755beb0822accb9a9061e3d53e57375cd18d7ed68d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/EmbeddingList/EmbeddingList-EmbeddingList.md",
+      "sourceHash": "c8d190e036795ac46ccacb0fad2fc3ef43d489819bb5a5ab84c1e3092ac3d1c7"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/EmbeddingList/EmbeddingList-add.md",
+      "sourceHash": "e4675c6f0bd6a24a28c78c46a77af737e57f303edee4923cc78ed3567ac4c0ab"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/EmbeddingList/EmbeddingList-getData.md",
+      "sourceHash": "0d70c677605556880f421209a07b71cdfb9357c441ffcd55d8837a1d4b8f28eb"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/EmbeddingList/EmbeddingList-getPlaceholderType.md",
+      "sourceHash": "2c1fa5d8e3abeb3c0c8ce64c229083a6db227271e2b4f88293fa9f241f814e92"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-BoostRanker.md",
+      "sourceHash": "8a1830602dcf6a44a389ea9ebaeb9de597f43ed1baa5ca6415466336a8089c54"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-DecayRanker.md",
+      "sourceHash": "a01602f7a8908e5e4be01ec0ee4103938df86563a9a81edc161f807aa31eb619"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-Function.md",
+      "sourceHash": "2032d4a8496a338fcd020d15b20a6a9ddea617f50a4d5096fc764973e66e7f81"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-FunctionType.md",
+      "sourceHash": "1002877347dd4fab8a2d60d8e2faba86d0ab634295e2b74a34ed76d19dc15a5b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-ModelRanker.md",
+      "sourceHash": "6dd1565266453c16b4f37de55bcd97683c239a87e71b0c6805e4244c793b62ac"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-RRFRanker.md",
+      "sourceHash": "5c2f9561d32384e79db7793bd27a612ff09e8ab9721a92ee6c95530112ff8a11"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/Function/Function-WeightedRanker.md",
+      "sourceHash": "6c965c9d6aa43665f682ce32513181da9c876ca672ee804b73884b02e2e74d11"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-StructFieldSchema.md",
+      "sourceHash": "13eeef2d851ce659c2109ffc1a35f2ae317cfb498b27b4136a7338dcb008b167"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-addField.md",
+      "sourceHash": "21a78c2988e34e6c7434487ef2a81868f2653929b7baeeac4c74c4fc763406d1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getDataType.md",
+      "sourceHash": "2f8e4ef76f6003dd40908b4704440c41269733718448031a03eb6f84604210c4"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getDescription.md",
+      "sourceHash": "36503b14ee6970c096cc6fab5f10dcd433de74f5d84906ce08474a2950d9938b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getElementType.md",
+      "sourceHash": "00f67e1bee795510c39f1d48361bd36dc59feeb889ad64b2f10bbce0dd924c15"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getExternalField.md",
+      "sourceHash": "0147624ad078a1832e7c0539c7ce0dd2b3e9ef0105f6de787d0768ed59896ce5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getFields.md",
+      "sourceHash": "260a4cff240ded58c554e2ee59814fd7574a6018497bdccfa302eae019edbcfb"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getMaxCapacity.md",
+      "sourceHash": "519406fdec2acb1c126e9bfd0a7dcc4d010186d85d882c822e506a8c2cf92643"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getName.md",
+      "sourceHash": "5b7695fecace412867f4b56b2521334c52466040837e214191f7c48c47a6be24"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-getTypeParams.md",
+      "sourceHash": "61a5ac8e23351765bdf394dd786082d06e05cc683dada4a8af6340071d50d61c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-setExternalField.md",
+      "sourceHash": "5fcb082844f02ed530c9ab4919f692acd48757466e0d5b37787115d7476bf71a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Collections/StructFieldSchema/StructFieldSchema-setTypeParams.md",
+      "sourceHash": "08fe7c7d0550206a553671f38f3db11920677f622d7dc76a67ee0a47693fabe3"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/BulkImport/BulkImport-abortImport.md",
+      "sourceHash": "347b6c8f44f9f7297c5a1bf5b5e25c634fe8ae9a5e6826c65dfa95073a06b2b1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/BulkImport/BulkImport-bulkImport.md",
+      "sourceHash": "7d9964727e46cac1e6987ef746d3b0f4fdf38971783f5a132b07ca99222d00d0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/BulkImport/BulkImport-commitImport.md",
+      "sourceHash": "2ae9cf5afd13406f2f8d6e636c438754f290b6c44998605d28f0fdfef9f44321"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/BulkImport/BulkImport-getImportProgress.md",
+      "sourceHash": "da668f5fbf436b180ddcaa59b19a874bfde61e25a12f065e8c819b4d30add4fb"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/BulkImport/BulkImport-listImportJobs.md",
+      "sourceHash": "9c377919263c4e299fa62eec976952a872df7c562f6eb18c2ebd08e0a284404c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/DataImport-BulkFileType.md",
+      "sourceHash": "54abf31c5cc9bb1e02657228533f31f2475595586b47e5660ca88eab74376577"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/DataImport-BulkImport.md",
+      "sourceHash": "481bdc943129183f03c59637a89dbf4f48b0c0a461505f402e104ff8bc68537e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-LocalBulkWriter.md",
+      "sourceHash": "662659df074d9f02131d492b9d752d7519f0157f7306aca25d3634313c7746be"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-appendRow.md",
+      "sourceHash": "9dc4736774806e4f821e4e78cf05ac6e7a154eb75caebce4dfe221f65af818be"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-close.md",
+      "sourceHash": "433058d237d93ebe17a84439908694992ab19bb7d5d19662d2bf2a7ba7278c37"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-commit.md",
+      "sourceHash": "b80518be1cb6456ef7644e189ac29462357a947eb5f53507cc8dcd0e4d9eeed8"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-getBatchFiles.md",
+      "sourceHash": "d9597197befbe6bde74042e119b25c92b947e9aea6c3597608131c7247ac6fe4"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/LocalBulkWriter/LocalBulkWriter-getTotalRowCount.md",
+      "sourceHash": "7174a0fc1ad3db231938d2397e33a67f9f84465d7dab7fe4fbb5651864805db6"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-RemoteBulkWriter.md",
+      "sourceHash": "fced4a8944dfbe64d3df07c347c6724b96b8969876b9e62bf19b5a7336518655"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-appendRow.md",
+      "sourceHash": "969368135da4408396bdbec55fc4e09b2aada0afd07d22816d5d594ac2d571b0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-close.md",
+      "sourceHash": "d0458672e04a803d3b63785cfa7297add32d12a32336e10b44080809c48a22bf"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-commit.md",
+      "sourceHash": "39227f10f68878a98c00162489699daca7047322e361d21a118247f7b28dfdea"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getBatchFiles.md",
+      "sourceHash": "be2fcb3677db1f26b7fbb5451ff45505b8a56499ab78ef24840415c286df00db"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/RemoteBulkWriter/RemoteBulkWriter-getTotalRowCount.md",
+      "sourceHash": "a0d02ed41d1e07a32896137f15379215da3612962c57a8856d23a0ec06166a35"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-VolumeBulkWriter.md",
+      "sourceHash": "157a7e82bf44bf29ff81570f2506a6f8fd10f320d8587c4ca803b1bfc8d4ea81"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-appendRow.md",
+      "sourceHash": "9f796e4f3e6dae1c69c2fc2674b9a6bbdae1cd5b6c0462c9d38ce1e257a96d18"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-close.md",
+      "sourceHash": "86fc3bf2683ff0d96c6322c6a8f2e6c2bb9cac9c03ff0e266b310477c5d4905a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-commit.md",
+      "sourceHash": "090410d4f3fff60f8f1f51e904217935e78c07daf3d4148d2bf9908d6c636712"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getBatchFiles.md",
+      "sourceHash": "f36202d776d7464f7ba8c4e136cdf9f2f2a4bb6b2b60f344856c5f6224326c5f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getTotalRowCount.md",
+      "sourceHash": "82eaedd0b59dde786f15e971791f5934a1674087eb71c4f78f46d092ac994e37"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/DataImport/VolumeBulkWriter/VolumeBulkWriter-getVolumeUploadResult.md",
+      "sourceHash": "660dda3d0113c05d65df4db0b044bfebb6b0820ec6f23322712042fee797c3f8"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-alterDatabase.md",
+      "sourceHash": "44ca99e12757832fec5adab3ee8b86378f07eda90097123c10ee8b30021cf645"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-alterDatabaseProperties.md",
+      "sourceHash": "8d467a47dbe3792d28e87b39079e1071182f657c58a30c25a0025ef48498bacc"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-createDatabase.md",
+      "sourceHash": "3b1aec56d39e06a4e4208a4159f0b9e121968262c00cea6fface852f11cdbd66"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-currentUsedDatabase.md",
+      "sourceHash": "b15c9bc5f05bfaeda1245531fa77fe8d344d83e0c75a881368cb6a36b743437b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-describeDatabase.md",
+      "sourceHash": "287ac48c3bc126de60235de2e9446c8204428fd390141011f8f31232bdb4b3ef"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-dropDatabase.md",
+      "sourceHash": "aa1bea95f1b1d7b12ba0bf09783b2c2ebee6ae997a178193ea799cc3ff90bcbb"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-dropDatabaseProperties.md",
+      "sourceHash": "f6d0a2f2d0127391af29f28e1da382e090640e2377327cbe47a7a4ac4f5483f0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-listDatabases.md",
+      "sourceHash": "009d8ca7417956df358c4e145253868f2553ce7b10a5947b40d8f060c900ed43"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Database/Database-useDatabase.md",
+      "sourceHash": "22c3e406d66c3d31532971d1b56dc238e8429629d72b7d6a15f73e5669e6c338"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/FileResources/FileResources-addFileResource.md",
+      "sourceHash": "17e47fdbbd6e05c723ce3078870a05eee4cdf73659c4ec504a8dc2b286dffa03"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/FileResources/FileResources-listFileResources.md",
+      "sourceHash": "0d9ef863187537a564dd1f0ddbc6eee8449a76c6cbff647208f3ccd22e98ed0e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/FileResources/FileResources-removeFileResource.md",
+      "sourceHash": "f0262618dd8e3eee73655a37e0fc20cc3c9b3aaa5fd5f1436e60c9b179162225"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-CompactionState.md",
+      "sourceHash": "b31605230ea81f9e7064317ac723c9a7863fab41394376e7b09ad4ce53fc5ee5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-CompactionTaskState.md",
+      "sourceHash": "9cd6cb51a52bd4aa59ccb752fdf8c5a133ec1e9319460a2284d747f2b9e42fae"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-CompactionType.md",
+      "sourceHash": "67e76a76d0542905e4202e0037c9a4909d4f60c9efafaacfe8c264157fda8d01"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-IndexParam.md",
+      "sourceHash": "9bb685e8df82c19570f69d167bc0501f484c7f5d9359703073d8c636c9cc509a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-IndexType.md",
+      "sourceHash": "7eecd0ca33e71a9edd994d1961e34ff3fd914b862b4b57bd029e463a8f116a9f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-MetricType.md",
+      "sourceHash": "66af7d19e98f7da7bf20770773eb7978078604f2e4dfd2e4dfd3a88705402ee4"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-alterIndex.md",
+      "sourceHash": "53b8283d763e1b2223f593fae593c5e57cd695682ed92b133bfd746e15dfaf6c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-alterIndexProperties.md",
+      "sourceHash": "85694667a681fe58de640e066e9ff27289a10f31a5e449551429ebed4c3abe4e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-checkHealth.md",
+      "sourceHash": "e30cefb2c0681ba9af374f156c7579c5c158f6ee85dfe177aa68db63a912ad25"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-compact.md",
+      "sourceHash": "45fe4e48aa43c4d14cd772e12587f344e65fe18d60af1bcc75577615b31c54eb"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-createIndex.md",
+      "sourceHash": "29c69762a3b57bbdddb51f21b4b4206a9cc8126165c17eee948004531a27a595"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-describeIndex.md",
+      "sourceHash": "9caf314af608fb6ac5c3b5f53d9c3ab623377dbd48aedf9649bdc0bd72e99c20"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-dropIndex.md",
+      "sourceHash": "31376dfebe41fe115f7ef85fbd8b7e144f6a233df4e4095cb6fae512c60147d8"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-dropIndexProperties.md",
+      "sourceHash": "b9f18266c0aa3561319967a7e15432a2f6b0b8c29fffc6ef632a4d2e9e4e387a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-flush.md",
+      "sourceHash": "ff41e3755f9847ebbf12c5ebfad48ec7f9dae53c49172aa8b85a8e9b99ce932f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-flushAll.md",
+      "sourceHash": "f6a98106b2ecf2fb81968dc7ff0c4b25ff9bbe03ac7311f4a88a9775af26352c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getCompactionPlans.md",
+      "sourceHash": "676cf949e4c8066a1fd50726d666c6edb29e96ddecd08eb20374c7b54a542b79"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getCompactionState.md",
+      "sourceHash": "44641fc84a3e9b2abfd9ddf011dd1d1eca6cec86d927f776e72c00f5edd3cfba"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getFlushAllState.md",
+      "sourceHash": "e86c12a6b1e115446d29eb64e7779abfc85d6505ae3cbbdc2af6c6be908e4d2f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getLoadState.md",
+      "sourceHash": "21f7323ccfbfdd9cc464fc8ad0cd43af43e73c084468ac2b438c643c2f7e3d1e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getPersistentSegmentInfo.md",
+      "sourceHash": "6dcc95bef2cbe7dcf779d5d29805c583d35af72f4b4c37072f853bfa83145345"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getQuerySegmentInfo.md",
+      "sourceHash": "53937fc8a1357d95cb5a0f8d97196714264caff09af92bbe2b634b7646dc6884"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-getServerVersion.md",
+      "sourceHash": "f574ef00003a991843d1a12dbd7dffa7c8f307824b7c0caa495facf3d7228508"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-listIndexes.md",
+      "sourceHash": "8010da8c397da829585fa1dbbf40e62e5168ffd7f17006571d57be2ae514c105"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-loadCollection.md",
+      "sourceHash": "3e60902d9f3c54804e10884d5479d3616808ac006390e914154e00c8addadde8"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-optimize.md",
+      "sourceHash": "e203e30f174af72cc3ebcac315ff5560cb601faa600f5adda790e7934f169046"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-refreshLoad.md",
+      "sourceHash": "34353df3ee9e84b3f449daabd837ef9715464b1c9fdaccbbc67d5c92f497af5e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-releaseCollection.md",
+      "sourceHash": "8b9e6affd23740463160840cc813b4e12ee3bf76db0f9d9f91a6ed99c3bc03f5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Management/Management-updateReplicateConfiguration.md",
+      "sourceHash": "5a11e304046bdb8d743e6ad17066e87906c30b2b596442b98cbfeb8162d62af3"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-createPartition.md",
+      "sourceHash": "788e40ab010099aa50360281d883ab710fcb20327e0f26ece30717e6f2ddb310"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-dropPartition.md",
+      "sourceHash": "e3506cbf229fb3b9b465dbc2318ce8959e02db9b7601b96bdfa573a07cad5b3c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-getPartitionStats.md",
+      "sourceHash": "75918bce933f6f10a1400149555f27a7ce60a56a01b3c0d9fe4fe152ea32e781"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-hasPartition.md",
+      "sourceHash": "b9cbee303f216ae6353e7564fca2fcd76585a5e2d44257956ad6c6e9f6977896"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-listPartitions.md",
+      "sourceHash": "6afc7d40213b5a80b7be5f31b81bf0e8052e40f21eeed7301e9aa2aeab838a84"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-loadPartitions.md",
+      "sourceHash": "62aa46f3433057eb95dc3a87c3a0e0cbeee97907af8d4545e0c27a7ac13bff34"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Partitions/Partitions-releasePartitions.md",
+      "sourceHash": "7f09372c51a04f494cd7fa221ae7aa856e1f2e593a0ff60357aa4cd54d4fae21"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+      "sourceHash": "98a99e0e1c63c7a8ca608a14ac5300ab48b2a3c842315faa661699a63a658ce1"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-createSnapshot.md",
+      "sourceHash": "3279161d54552e993a0bb7dec2ccb17a8521491762ab68a9ce7a79aedc1ca71a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-describeSnapshot.md",
+      "sourceHash": "4bf88ee33b4271b9f6533f3822a68360c0f458a7a7decc0a21d8a33d2bb34f64"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-dropSnapshot.md",
+      "sourceHash": "8bc14c45ba1b46180b9ad48fc086410e915f896b1b00d5e34b9b68df70893da0"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-getRestoreSnapshotState.md",
+      "sourceHash": "3831cd898e7a29d3583124294c3dc007a9afc8ae1a77c811336be0c30f93e4e3"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-listRestoreSnapshotJobs.md",
+      "sourceHash": "a671bade8ae65e969d39d3f89957156dddec0f5ed3003c201954f12419ed2a9d"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-listSnapshots.md",
+      "sourceHash": "fc7ae842eb5bc64e53b5204b1b92137545df7a08c4cb2d8ec47d58a0d6b454c9"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-pinSnapshotData.md",
+      "sourceHash": "0d76774297a5a259d4000db97c53cae740cc088e1d226dad43170d798ea71e87"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-restoreSnapshot.md",
+      "sourceHash": "d71b2e3eb97af6e9b0f61e1df29f66348f74c50614a59cfb775046459abf1175"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Snapshots/Snapshots-unpinSnapshotData.md",
+      "sourceHash": "cb03656bd87c0fdbf590a79d8637cbf4ee2481091f104e67cb84bbb10a8e3d84"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+      "sourceHash": "fdcf0be7822e0fd5cc1d963dfd8988e791415298eb9f7b62c2001830c5b8bb0c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionChainArg.md",
+      "sourceHash": "74bae497703d4016ed0b87ed21a8451f6a2ecdd1ffac8ea9e2e0d1df88d96647"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+      "sourceHash": "94ecf01ab451b9c6fc642322aff107f17c13745b3f6ae93cfc8ec7a856b90121"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+      "sourceHash": "0aeb8e16c42be043be3085b0ab54c9b2111ba412aa74fb52ad9257ea6ff7f766"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+      "sourceHash": "4e4c730bbfac789375113f8de4c1f2e537e4e058661d9372f0399ec9b62c04a5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionChain/FunctionChain-FunctionParamValue.md",
+      "sourceHash": "b85cf1454e138a948fe6a8260d4b6ce4eccd5bbb75717ebfdcb4f3c57850b31b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionScore/FunctionScore-FunctionScore.md",
+      "sourceHash": "383bc4d0cc6363be0d148972f7a46a9b5d124a7f96f52f954cb40326248bbea5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionScore/FunctionScore-addFunction.md",
+      "sourceHash": "ec82ef9b299cb3fe82720901c92240050eaae12dae91f22b4485992433354560"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionScore/FunctionScore-getFunctions.md",
+      "sourceHash": "f30dc69a0737247339e30093f2f9f76c1c06c795edf715bc73db9005465c4a3e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/FunctionScore/FunctionScore-getParams.md",
+      "sourceHash": "02f3a1be6c7511b9a4f152ccd442d98e58df6906b1f4ab20d421e713ca937f3f"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Highlighter/Highlighter-Highlighter.md",
+      "sourceHash": "4c0f7e2e217ada6709c63f75c2383c194cbd65c229e8e15c8bf58c41d62d88d3"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "sourceHash": "03ece2c39235540276f3094beb0fbffb31955aa9358242d050435dc32c34ee7a"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "sourceHash": "008a245b6f6f8addd660875c2cca22b7bcc33572f0480bc0a26d9505d0b86ea6"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-AggregationBucket.md",
+      "sourceHash": "fa9b0846e49ab380438ef6cf3a906078d116273f25852896bceb58f3c128e7bc"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-AggregationHit.md",
+      "sourceHash": "e0828d16156256a4ae05fa9559f705a168d5a75f075eefcf3c3e281ecb66006b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-SearchAggregation.md",
+      "sourceHash": "89b2c05e58e56a7047ac34706c376639f346d986069d45b03c19110b9f982bcf"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-delete.md",
+      "sourceHash": "e3f49718ef39e9978693d9206e5df30bbda8c100c2a79fbc439373726705d0f4"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-get.md",
+      "sourceHash": "b5e942050308ed07282100dc8f64f700d5d9818f7f78cc6da43635b1ab0a42c5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-getAsync.md",
+      "sourceHash": "5940bd6e6ad951b55cca6f0e156097e54392050653136c008d6fccff66439e3c"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-hybridSearch.md",
+      "sourceHash": "b12637fe2314ca4609ef9c6deb4cd5dd8b247328f601a6f7681b867b9c4fe7ba"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-hybridSearchAsync.md",
+      "sourceHash": "7e8ac5a3e1bdafac51ccd914dd52e8889bf428d73c089f6d189a7e221c7d36fd"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-insert.md",
+      "sourceHash": "59c84eff2cd2a5b9a3c3315af7ccf06117dd368254e16b5663b15b1c10baed67"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-query.md",
+      "sourceHash": "830bb3a2dbbda32a503e50bf66d1a8dd15a11bdad0d408294cde1340683542f5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-queryAsync.md",
+      "sourceHash": "beb2e78c937394f0f24ba65f9f1e541aea8ac69985ea0a04f1efbc4a1becf642"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-queryIterator.md",
+      "sourceHash": "230e0905442448c88f25c36f76a8d08f56b37211bf69bd4d45007150a62fb362"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-runAnalyzer.md",
+      "sourceHash": "5b6b4f2348f095cbd4d4dc75c3f00d249f4c256b1c66dea73372485863500b26"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-search.md",
+      "sourceHash": "3688b5c9e8ba12a25e7e399ff08f3f0888ed4b0c36044cdda6d3469da011b379"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-searchAsync.md",
+      "sourceHash": "40a96d27ae208cfe0f8e867e67dbf099c7ffb5bf23aa37252fdf9f264c63d559"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-searchIterator.md",
+      "sourceHash": "2b2ccc2c8467227385a559e6b43d6362857c53a59ee18d78dd1eaa87d1a96276"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-searchIteratorV2.md",
+      "sourceHash": "9c187fd04ca8f008a4fb70730c0ae2cf5c2d70205458b1c51ed172a111f1fcba"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Vector/Vector-upsert.md",
+      "sourceHash": "f7edbca5ce521c92af42cfddf099cad01a1fe29ea47f53dc21195f9fdd091026"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/Volume-VolumeFileManager.md",
+      "sourceHash": "da8f52195eb34e41cd67abee1c4b6870c867f7f760141069e893309e07cf9cc6"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/Volume-VolumeManager.md",
+      "sourceHash": "03fd1acf0b0aebe8f51b2a51ab94207c6655814bcc3147edb94a7fe8985e4193"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeFileManager/VolumeFileManager-shutdownGracefully.md",
+      "sourceHash": "2b436b8d020080cfdc525c2e54ed113fdf3c0a33cc15e29109954bea78f139a5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeFileManager/VolumeFileManager-uploadFiles.md",
+      "sourceHash": "2ad50cb6af1d1d0a6a18b86672e1e618371b35ccfa46b8bef5b65ad5231be6b5"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeFileManager/VolumeFileManager-uploadFilesAsync.md",
+      "sourceHash": "859e0df58e201193d697566ea47359fc6c4637069a4792f9ae10b71044f6a680"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeManager/VolumeManager-createVolume.md",
+      "sourceHash": "30b426645d819981090e84844b298924ce6ac426fa69b72a09a5c463d0cb1f8e"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeManager/VolumeManager-deleteVolume.md",
+      "sourceHash": "92670ff38100af14c31b744133654e773bd87b1aa5ab97811f740e4961363c1b"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeManager/VolumeManager-describeVolume.md",
+      "sourceHash": "caa9630862da9f36132e30f187ba5d9d55540291c6afd329cddc827434732937"
+    },
+    {
+      "manual": "java",
+      "sourcePath": "content/en/reference/api/java/java/Volume/VolumeManager/VolumeManager-listVolumes.md",
+      "sourceHash": "fb456b1f2bf1036cafd28ac210d12e0be3cfd5af3337019b76699cfcecd30bd3"
+    },
+    {
+      "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/java.md",
       "sourceHash": "1f8a84c9c3f486116c167bee3b76407bfe406c4cf1040421f9e20bf7c5f1be65"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-addPrivilegesToGroup.md",
-      "sourceHash": "d6468565f430e774bffbf456bcdd0e4cc2e70141b0f6b867f1b8c8c1f6f4f352"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-alterRole.md",
-      "sourceHash": "9bfcd3321f76dcbb9c416b7d88a1acb16a624658296675ff057bcd994d25a588"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-createPrivilegeGroup.md",
-      "sourceHash": "cf45754c127dff3eb2673494f5e9e106715de6d86f8e8a7364363685d64893fa"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-createRole.md",
-      "sourceHash": "09c439299514a4d0714d0b88d4e218ea1eabb6248b1bf038bdbfa88ad3838eef"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-createUser.md",
-      "sourceHash": "0fe07f39adb25d20f1fc04686374efe0cbdbef345d8d9ab78bf156b335f3fb0b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-describeRole.md",
-      "sourceHash": "2d59fe69ce71cd7e93e58ecca87fb9a14c386e72c05a4769952c060274d19716"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-describeUser.md",
-      "sourceHash": "082884d72ebd663e6deeaa999af1f5b61a3cd18ac8b8cf4f0f076d033e91eeb8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-dropPrivilegeGroup.md",
-      "sourceHash": "c0aae641d385b2369f13834692922542f1f2dcbc3741f3dad37ce91e7341ce01"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-dropRole.md",
-      "sourceHash": "4fc4a77ba25d2477f5baebcd043f54ae1826f20382f6a13e5b2903d767db378c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-dropUser.md",
-      "sourceHash": "157771a947b29bc2d9ef378226dfac97369fe7b168b1c586dc5ecbaf6871e51f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-grantPrivilege.md",
-      "sourceHash": "7f4ded712bdd7d7a85cca8894d7ce72606e47523c82582f100038c194d8cb010"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-grantPrivilegeV2.md",
-      "sourceHash": "90cff7c6a9bd3ef5461b4a8520261b40f041a7aed3e4f2a0eb9c6d6bc837e57e"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-grantRole.md",
-      "sourceHash": "18004663e5461890929a97f44d95e75cd3bc3de7a23a213cc8cde95ddd4d7f6e"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-listPrivilegeGroups.md",
-      "sourceHash": "0cdd3f92149903afff87a1fac9366ac3e221d9630ac23e23959c5c7f11143413"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-listRoles.md",
-      "sourceHash": "7379d94ac63fd3defeebdb571369f9efbb37e87f708f7176601772ce3636693c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-listUsers.md",
-      "sourceHash": "482dc598b99cc9d5343b42a773241eaef39cc91c251844260d0fa2b9750bfee3"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-removePrivilegesFromGroup.md",
-      "sourceHash": "06c489c227dbd4bf310355c91a2f18204bf86cd549c294115c35cb2ea0429c6d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-revokePrivilege.md",
-      "sourceHash": "3fa8c519a67736e820a51d1d96a99d3f85e85c4d14efa4d627c20679ba65a2e8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-revokePrivilegeV2.md",
-      "sourceHash": "c0279030548603401c79a31c21aa8b6f83063c51afc3cf50bd7d23e24fa4db82"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-revokeRole.md",
-      "sourceHash": "d0b10523154f17e42dcc68aa6ddb6ee57785ccb729481c4af1e623a7e4edf1a8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-updatePassword.md",
-      "sourceHash": "2603083551690c2e84388e78a5efd8e2f05f73943c9d6836fa8302f7da14f1de"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Authentication/v2-Authentication-updateUser.md",
-      "sourceHash": "a63cb0f6543ea7599ce5772fd98d2043649eb03c4b1b1365e2493ad7e288f42b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-ConnectConfig.md",
-      "sourceHash": "114b4b74c7ce5e13c9e23eff5a9b91aa257093e765bb87cb561966ec727da002"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-MilvusClientV2.md",
-      "sourceHash": "ab3aa31e8e4979c8570b2b080ff3e8a9f5875bd9454d9893f1ae7534520510f6"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-MilvusClientV2Pool.md",
-      "sourceHash": "42de2a3a53e2b41ba54bd3543af1e0c82d3afac242522618a9049baec08ce0ff"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-TelemetryConfig.md",
-      "sourceHash": "9fddeb7d765338a755388e669a37857855149b6287149bd14b9ad034f741f521"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-clientIsReady.md",
-      "sourceHash": "f257f619470ab2da967fe955a8d56d47de12e3466b7fc3cbc7a5cd8d13887948"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-close.md",
-      "sourceHash": "2bb37d9729858ec0542bf5fa05b6d5f33c84150f1ac48862b2e1a001a4acbf5c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-getServerVersionV2.md",
-      "sourceHash": "8f2390204db2e4d853cb6778a32c18b426fae4e909c43d8299af23700eb7a3ab"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-getTelemetry.md",
-      "sourceHash": "683600c2808db443a9472e40bc67e74ed05c943092988c421e658d3f6edfbfbb"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-session.md",
-      "sourceHash": "87381d207bc368c81d415955eb81a285ecea6f5b507371ccf5496ad9cadbec04"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Client/v2-Client-startTelemetry.md",
-      "sourceHash": "3a4dfc45da95c56dbf408d1848a303e3d8b1a9145ee5f670c85cfa3071193104"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-addField.md",
-      "sourceHash": "82e3b28bd5804354ad9afd277f1a6b35e7eae49e8cc9c567c03715e9303fe78f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-addFunction.md",
-      "sourceHash": "69f9dbf9cd34b01339118c740dd2ea58bdd542f6195570ba554bb628f178aaf6"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-getField.md",
-      "sourceHash": "53ce90582b787568c7538e3c4695504f3f43bdec6d9eee8cc580098be5b93be9"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-getFieldSchemaList.md",
-      "sourceHash": "cb160c5e83d1b788e89cf377eeedb265cb94f20f144cb870a3e183598fc75b8b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-getFunctionList.md",
-      "sourceHash": "cae76d73a1e4b55ecf5997a0cb0a24fe6702f65e6ba03c2469a166b311ef6089"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-getStructField.md",
-      "sourceHash": "88fa096c8b401be2447a57e3fa0dffce05aba8d2807f2cb3ddd8b88ff152970b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-getStructFields.md",
-      "sourceHash": "5f8d4e1be65bdf8b3db7c8b943fe6c5328677d394a34b8bbb921136d1d8cd54b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-CollectionSchema-isEnableDynamicField.md",
-      "sourceHash": "174436e466cb0fd22c1c828393264f1016f0d3d9b3d07cb9871cb03d7b8d1115"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CollectionSchema/v2-Collections-CollectionSchema.md",
-      "sourceHash": "f003c391a58790a006b037b2e1207beb94759dea793bcb2a883491079cc68f8f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-ConsistencyLevel.md",
-      "sourceHash": "286ad30af23585f376d335064ad9fbd92cc09c6ffb17507c168a625582b1ef91"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-CreateSchema.md",
-      "sourceHash": "ee9d28d9416c4f9bd2be6c33d0aefb247305b55666327fea002ffd8169f57110"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-DataType.md",
-      "sourceHash": "38fa8b03a3f3dda735499e3c646746f6788bbb05401d558142555f6a6e43fa5b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList.md",
-      "sourceHash": "e6d7fd905dd9527c0f5b1a8036fd5970c9df67a0884a7dcc3c6062251c727710"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-FieldSchema.md",
-      "sourceHash": "9f0df015fd67be5c5e4cafcb5abd32263b6776000dbd6270a1bccc98ae5770b5"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-Function/v2-Collections-Function.md",
-      "sourceHash": "28450a82962322dac330740ce77e49dcb17bdf1ebc1ce9c5477598121ba57503"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-Function/v2-Function-FunctionType.md",
-      "sourceHash": "d6362fcf88a092e2efcf5cac25689d9f6cbfc42e5b21628edb1c22191be3693d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-ListCollectionsV2.md",
-      "sourceHash": "fe35f028a37b078fb6e19efde69c1a04ca8e75ad05fe48c3bf668b89dd7570a7"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-StructFieldSchema.md",
-      "sourceHash": "3289dc017d507f2513df76c7277ded20e006ad767baae66b5fd70972f7517b19"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-WaitForDropCollection.md",
-      "sourceHash": "bbff16effd2d733529916ad702a72176a14d9ba241c70c8ce65f3c5d0176dcab"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-addCollectionField.md",
-      "sourceHash": "12e08c2cf5cd22cc15102b1b045aa2c637b2c13b8744cded8a85f2c3fdd8b4fb"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-addCollectionFunction.md",
-      "sourceHash": "501abb77fcf9ee46900940e5f59b578cfcfc4514701a4c20679adecefac0dd5b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-addCollectionStructField.md",
-      "sourceHash": "3cf051bcdf9f4cfabcd8ca6c8f803009a37886de1eac620457ac23c905381896"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-addFunctionField.md",
-      "sourceHash": "293b99b42c4dc3a0d14f6fe4e96093dc8e472953d25e1f03e299332084f2eed2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-alterAlias.md",
-      "sourceHash": "1bb4ed55b51807041df172bf95fc95978c78946e54e65741a17e274e0ddc080e"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-alterCollectionField.md",
-      "sourceHash": "21fd41badac8151266b77c988d29d0d3f98d4f8391f0b7460f4753aab4c25193"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-alterCollectionFunction.md",
-      "sourceHash": "cc94761a45db72a47a69243088afdc928681b442fec2c0a6de8fd7bf5a4168cd"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-alterCollectionProperties.md",
-      "sourceHash": "5e080fd99c73e3fa0dcbe5f593f8ac7ee533e0542bc6d263e1e64576bc89fe31"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-batchDescribeCollection.md",
-      "sourceHash": "961228e0dd95c6b1b92a3a764e6421c7f759af0a98657403be8207a47c84798f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-createAlias.md",
-      "sourceHash": "e0c175b03a910875f3c6700b942b41a7d0c87f5fdc5af44aa7ac3f10b42d9397"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-createCollection.md",
-      "sourceHash": "0dd2d83d730910b43c6a4f52ddb7542b7a6fda6186db1158ffecf97214827ff9"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-describeAlias.md",
-      "sourceHash": "ace65268725784832e8ba9e72b466eeee1d39bbfa6a1034a39d2872bac3a13c8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-describeCollection.md",
-      "sourceHash": "d24325921273c5806d50d90016484dd4c12fba23f5e19d3bf774158fddc74b09"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-describeReplicas.md",
-      "sourceHash": "ba4bb82c6f44f02c2728d04b0585055a72f11818317cfaa1cfc5d092da993174"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropAlias.md",
-      "sourceHash": "c4f9bd2a5a3e94140db3f8acb6d3ea442ec5920ef0b4579d42fc1e37118037c2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropCollection.md",
-      "sourceHash": "41a626a3154d691e2a204cac60d65f8cfaef306ac8cb493537c0bb81de474d7a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropCollectionField.md",
-      "sourceHash": "0aca8c833ab87f47c356067c5fb5165705c2c78b1b4e3ccc9de956d4d7e6703d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropCollectionFieldProperties.md",
-      "sourceHash": "fd47df2841c935f97aa6339e825c76cb8315557728d178d0a987bd99c8f1fc2e"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropCollectionFunction.md",
-      "sourceHash": "76627966b11556567d0bc7ce8a6f6ba58d65941f37376a3bdc25b7d85c375d7b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropCollectionProperties.md",
-      "sourceHash": "0b8d44933b0851d619d5ec98afb19842dcdc61338b470992184569ed9f05e21e"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-dropFunctionField.md",
-      "sourceHash": "af81fa6d9619d951c65ee326737b0aa86015168f7f44849c1024994978fb6b0a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-getCollectionStats.md",
-      "sourceHash": "919f4f767064b2b0f19bc6d849d677ee0a3c0c251b181d1ab9d8f48a931fcdb1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-getLoadStateV2.md",
-      "sourceHash": "85abfb86efc461fc8bfd6b8a7d7cffdebaa4fda9e2091acf4c4a12a2ee712dea"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-hasCollection.md",
-      "sourceHash": "a1a762f010a99333fba8691d8719f8ec0b674ce3ea46b0013e6fa1dd9f45e380"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-listAliases.md",
-      "sourceHash": "147edcc6135893a30a004d81ec1c67fb1a029ab5f4d0509ed0caca750864e8ea"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-listCollections.md",
-      "sourceHash": "552ee703508a9022357faadf9919d2202a7fef2f46fe1957e06725e8a1058b04"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-renameCollection.md",
-      "sourceHash": "118dbea48ff5486a4690d55fe04ada4690c82ef8588d3c657c6cbd588e790c56"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-truncateCollection.md",
-      "sourceHash": "48c53968852b4b71b4553f9e87989da54335f10d01fab0f30d4ae3aaa8a236ae"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-EmbeddingList-add.md",
-      "sourceHash": "02337567b75c2a210802fa49cd2f8e20896758e15464b3114113c609d94d2588"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Function-BoostRanker.md",
-      "sourceHash": "de206c7ead4178ffc436f26e542435f61f58ec25d50330c0e2b5a96e3eaa9bcb"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Function-DecayRanker.md",
-      "sourceHash": "b20fd0ef89733db3e4bff4ddec6b35fecf422b46c9220a00a3dfbd6bc53ab136"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Function-ModelRanker.md",
-      "sourceHash": "8cddacb8d28ce7782271eeb8e562b31763dffa9dc3550c25dfbe1fd3e0e45a76"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Function-RRFRanker.md",
-      "sourceHash": "cee87a49507cbadee9b118e9b7d8d682eba98ed9353042ee4ab7898b693f644c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Function-WeightedRanker.md",
-      "sourceHash": "aeaa5733db33f64527d2271faff96360b6e952f3cd5d92d4eb1596a22705e1ac"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkFileType.md",
-      "sourceHash": "6498c793c9badc7b037cdf461dc625c6cf31119768b2ac43cc61dbaad971a3f9"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-abortImport.md",
-      "sourceHash": "39828eff455e7012ab27d4c70423b6d1820ebc2da5ed6cc6216972e6b19c0259"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-bulkImport.md",
-      "sourceHash": "cf9dc4948c833b378173e11370fde8890268b4d5183d6284912f2748402a9e44"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-commitImport.md",
-      "sourceHash": "c755b5c34d9a2ed494bbf8170c82badd4d3be549761bf263e67ed7a22a3601d1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-getImportProgress.md",
-      "sourceHash": "8f3e2f9e5aeff3bd1306f12575732336a64f53583edeed19d4c216402932a6a3"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-listImportJobs.md",
-      "sourceHash": "c54d90349d94a6733b564aa1297a9f44b2beb5f3a363558d1977d5ba65972a3d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-DataImport-BulkImport.md",
-      "sourceHash": "cdcfde6fc49d9cb75d5ee2142e486231efa331e232873ca3a008ac86fb5c7258"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-DataImport-LocalBulkWriter.md",
-      "sourceHash": "73d989d9a279832f6b80049b517c480456015edd073ef0524f5e4561e4014af3"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-LocalBulkWriter-appendRow.md",
-      "sourceHash": "24120a14bd4c4602189d9bbaf9d792a49da368f0d9f3569ff460d2f4f7c872bf"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-LocalBulkWriter-close.md",
-      "sourceHash": "eca550ed39a87972de8cb65ba52b45dfb7f7cf399df0a46fe655711b78bd3d13"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-LocalBulkWriter-commit.md",
-      "sourceHash": "4f5af9ec53b1b5384111b91bd0a340e7c9013e324c62644e841b35afa1f74d80"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-LocalBulkWriter-getBatchFiles.md",
-      "sourceHash": "eb338128890830adc0feed9297ebb76c06d991dddcbd256aef6c53c06135917f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-LocalBulkWriter/v2-LocalBulkWriter-getTotalRowCount.md",
-      "sourceHash": "205775f2093354e620c302d7377d5627c47f6b6f8a5a997422c03dba18e32864"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-DataImport-RemoteBulkWriter.md",
-      "sourceHash": "106d231de07bc9e86a0feeaae351f03e981d60aa0dc297dce1515cf0b9540b00"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-RemoteBulkWriter-appendRow.md",
-      "sourceHash": "bc4b902f2cdb2b3fd37798149a0e61ecd5485f8879f39298a62baf9e9ef26269"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-RemoteBulkWriter-close.md",
-      "sourceHash": "e7d39840c1b97fd8241c2190a045ca6ce225418a36db6585109ed1ca200c747a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-RemoteBulkWriter-commit.md",
-      "sourceHash": "34de086715bf254ed181e06b0e27150138d5ef4497b5896e68eab24e9093af01"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-RemoteBulkWriter-getBatchFiles.md",
-      "sourceHash": "e10988c1b71c0ae4a9a605d17f6735a4f37df0955d9e511b0d664cdc52298a7f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-RemoteBulkWriter/v2-RemoteBulkWriter-getTotalRowCount.md",
-      "sourceHash": "0b651a65fb6f761264b6039ea2ac9221b96eac44bcaa8ee6b29ea2205baf655f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-DataImport-VolumeBulkWriter.md",
-      "sourceHash": "713326c0a5d2458a31891771c71d074de147d9cedbd6756987b77526cc2d9c31"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-appendRow.md",
-      "sourceHash": "9439a78c4aa2232b992da61fa501124311241fc6f5715ba1755a18ff079b2246"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-close.md",
-      "sourceHash": "7e23b63d3beab595b43b377596d1db246879c7ef5ea4bf16ce31aac9f4584efd"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-commit.md",
-      "sourceHash": "98ea640626e0436f5e96365368d4ee31c53a6090ab3c2f0838e2b4abdfd9eae7"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-getBatchFiles.md",
-      "sourceHash": "e500ac5c9657b134325a71f5e6bc443c5e6ca7b10529d362572c3ab9d0536a12"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-getTotalRowCount.md",
-      "sourceHash": "19f2888563b178bdf24d4d8b4d6e33618ca42fdb6a664697f7bd607fd4b0d06a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-VolumeBulkWriter-getVolumeUploadResult.md",
-      "sourceHash": "9082c295dd51f7a1995ab9c3ac2836194f51d88c0fc2ab176ac1de4a5ae43029"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-alterDatabaseProperties.md",
-      "sourceHash": "4a7229f074a3c48d6f6b53ce6c8afb0f27861d36064f1e8188392bff6f898e67"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-createDatabase.md",
-      "sourceHash": "a14641590dadecc9c1fa57f6840eba431ed008b102199b028a844d4be3a47b71"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-currentUsedDatabase.md",
-      "sourceHash": "de3b1880a62ffbe6df2deaf70d2acafe36c4149a5f96aa134b2c42a6adcc4137"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-describeDatabase.md",
-      "sourceHash": "0303e2a37b2d18a856f6947f2046a0c82caa104ef4e475ddf0efeb0969a4757f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-dropDatabase.md",
-      "sourceHash": "003d859bb6a14ba4a8fe07faf69dd13aa9be72d282894b7c1deccf3578cb02c8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-dropDatabaseProperties.md",
-      "sourceHash": "df2801bacd54ce1451da3d05b7efa992cebe58cc60841e84a37cd71818bc4e2c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-listDatabases.md",
-      "sourceHash": "636be028bc45753a379d6b188c71fbd8e5384ad64834f50317a42eff234b0cca"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Database/v2-Database-useDatabase.md",
-      "sourceHash": "01dc03405b3f71d5b4571c3c8ec6b698292618fe89ea02381d3b4e2d9dd1b5d2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-FileResources/v2-FileResources-addFileResource.md",
-      "sourceHash": "cb907ad4ad0d5ee3846bd382fe5a9f193b214763851859fd3f26114a5eba61fe"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-FileResources/v2-FileResources-listFileResources.md",
-      "sourceHash": "f05f45325aaecbb5b74089b1ab9e6eaa55bb5458fc2a2e453c3524a6484a735d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-FileResources/v2-FileResources-removeFileResource.md",
-      "sourceHash": "78389bd0c670f7ead7194b8bf7fd106fa29e630a6329867c0d93bd849a6dc4be"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-IndexParam.md",
-      "sourceHash": "47b0a3851c78847d97beb939f2e586f550f8f438c539399a299d9be77de60e17"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-IndexType.md",
-      "sourceHash": "e9072e1bf552cbbaa3714b163218533c38ac9f31a1d56b8701a09f113092f23f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-MetricType.md",
-      "sourceHash": "d8f31884df9345783c47479febbe6b5920a8df174931713031dc02ce43331ac5"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-alterIndexProperties.md",
-      "sourceHash": "b59e7af170edf93c0890bd7f976adfac89b94ba8ce4044319203a8280f6ccddd"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-checkHealth.md",
-      "sourceHash": "b1b0b557ad9d7ea649276afcf48116e15c230d1b2e2e69a1d0d0483e2a616ca2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-compact.md",
-      "sourceHash": "9dcf48ec9a341f84844c755e378b7c55a3f57bafffb527ac2a72af46b8aff432"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-createIndex.md",
-      "sourceHash": "c6630a98ba8fb1e4121095aecd66f10b64279c29e3ba362df6e1d71d49816389"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-describeIndex.md",
-      "sourceHash": "6af8a2d70449f5a9785f6b9627b80f654de26310fa961d23b2df1554169526f5"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-dropIndex.md",
-      "sourceHash": "5607a7bb683f48824810df227898136b2570d655ba1bb240d531fb9854571601"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-dropIndexProperties.md",
-      "sourceHash": "fd5021316202ed72c71feb622067ffc0748455d37d77e901ace2f65b0876f9cf"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-flush.md",
-      "sourceHash": "e53ddb7aba3dd3c273c5d1ff70243c9e876555ee8679b30ddcc4d0a9f91a0133"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-flushAll.md",
-      "sourceHash": "7e29a8a6a0cf5f1dbfaac87715820c3dce493657e8093e6eac565ea40e7e6074"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getCompactionPlans.md",
-      "sourceHash": "31cc97873b0ed7fb9d1fb5cb62025a195d1473f764b3cdbab75fa8c4d3365fe6"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getCompactionState.md",
-      "sourceHash": "e9d1b23d704b979b2ab12450d99ea2956b11dc103facc183dc5e31fb6b3c6997"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getFlushAllState.md",
-      "sourceHash": "d9848d5f9e9e7be9e1d752b360d895f98bf78518b55a6800daae0db5089d26f8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getLoadState.md",
-      "sourceHash": "73ed41d50eed0886f9aeb3af6d652eef8daada596c7f7485f9bb0360f96429d3"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getPersistentSegmentInfo.md",
-      "sourceHash": "cfcb1c113afdb71ddcf51cf984951f3c355aff7c1a93e8b21707e37004945da1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getQuerySegmentInfo.md",
-      "sourceHash": "41fef8bc01ed9e56227f5cef05c29f8492184e501dac288066a768a8ea2b908a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getRefreshExternalCollectionProgress.md",
-      "sourceHash": "57f206bbc746279d89be087ee47baadc94a20cb2f17493ef04344c836aa75655"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-getServerVersion.md",
-      "sourceHash": "e0ac1b8b7c8de0c0a13f21fa49132961623d852ecd102a0815d5d0792700ab3f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-listIndexes.md",
-      "sourceHash": "2c99e9a8f0906adde881d008356a20f90bbf2726af854de660ef0e838841f50b"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-listRefreshExternalCollectionJobs.md",
-      "sourceHash": "c81e6773487ebbbe72b55a3700e646bce6dfb9c7c12f7d59af3aa00c5ca57dcb"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-loadCollection.md",
-      "sourceHash": "ab33af2cdbee8b33b70a6a5ff8803fe73535172fb338e8d2a89a65badb7db259"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-optimize.md",
-      "sourceHash": "3dd5fef41be4037590dec54d2e47add9d0cd0edc403d4ce9987910a20661d5a4"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-refreshExternalCollection.md",
-      "sourceHash": "299f0b297756b53a1e3516f0bbb2780e6f4e95308f51c1ee16b377f39b241378"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-refreshLoad.md",
-      "sourceHash": "c91557c1bd9a36ebed892b470631a069f2c7020aa07358593cf8377655998755"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-releaseCollection.md",
-      "sourceHash": "d9553dfbf5cbd279f2096e69a6f43daa04ea11ff1edb162294470909bcc8f5c8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-updateReplicateConfiguration.md",
-      "sourceHash": "a5ae8aeb430c22c2b81291c1237d8bbd62dd67cee53108d3624cfb96fdd4ec95"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-waitForCollectionRelease.md",
-      "sourceHash": "ce45351e569931d150834948b8cc57262ed354806bad8bf27a8798a45dad8838"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Management/v2-Management-waitForLoadCollection.md",
-      "sourceHash": "b12eccd6a57d7b36c4cc58b0c3d03d69c1eab8bbf76e6579df0faa58829674d0"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-createPartition.md",
-      "sourceHash": "1b9ece07b0f900dc6488615e9013767c2a9d1ad9ce180e88b5f7c0cc9bcdd37a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-dropPartition.md",
-      "sourceHash": "92482b2943cf149b7e0fb5766016631a5012a8ec6a5c0a36cd84e42a255479cb"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-getPartitionStats.md",
-      "sourceHash": "bbcafba251425a1e537136fee29f5b31c79b584d84c1a49bb01af3350f99868c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-hasPartition.md",
-      "sourceHash": "b90fac89ee6957d772522ccaaffba74e2bbd2ce5a7876899f5140925b5f83290"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-listPartitions.md",
-      "sourceHash": "65c9d01481481caa58aa355bcee94b0785e2474b800da507584eb9f957769f38"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-loadPartitions.md",
-      "sourceHash": "82a1d97ce6c735dc4784ea1513fa94b2af2d4226edee4ddc071de509de0edd9d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Partitions/v2-Partitions-releasePartitions.md",
-      "sourceHash": "0b91974100b8beff5f80968eb408113c7f4670264f07d7cc12163b32c3e638bc"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-createSnapshot.md",
-      "sourceHash": "72742e8f5bb2d63d0096e7ce40cd3cf2d602770d1f7eb14cf16caeafd560b5c8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-describeSnapshot.md",
-      "sourceHash": "afb46f8a2f8dbca8cb572d23871f15f7d90499aa6a2084fe07971369e3f6604c"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-dropSnapshot.md",
-      "sourceHash": "39a110e15801aeec203043b745b5d8f288225c0b028ff003d34fa8d37d2c751f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-getRestoreSnapshotState.md",
-      "sourceHash": "965086dead3f4a931f2b113d1716e0f98d0af5c35a0c795ebc275ef56ad31aa1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-listRestoreSnapshotJobs.md",
-      "sourceHash": "08f4ebfc77d5e5c37f1ace1b444aca0dca0ee730f301cff0a82140927bce183a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-listSnapshots.md",
-      "sourceHash": "728613ce5d3413c8e1c4af6d09076e549c47e5930c8cb5de727e9d8675dd95b7"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-pinSnapshotData.md",
-      "sourceHash": "cf129a890b9f2866703f3dab0befe930472ad7d05f92c50cd85f3ced06fbbd3f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-restoreSnapshot.md",
-      "sourceHash": "8086414a43df5ef062a6e4183d861c1bb0c632a5b32fbef16f773552ae182814"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Snapshots/v2-Snapshots-unpinSnapshotData.md",
-      "sourceHash": "d9d57fef7d28f047c3ab780145590c831ae4bde3f1bdaf961a4aaf045151eec3"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-FunctionChain-FunctionChainArg.md",
-      "sourceHash": "f6a7118aeed9f15833db9a2ffec17b90d0e686895039d6ba7660f6ffd717e78a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-FunctionChain-FunctionChainExpr.md",
-      "sourceHash": "c09beac2b85ad3b4a0ea2f79654dc5de806eafd88a3bcfd843f52cc4f1f8b78f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-FunctionChain-FunctionChainOp.md",
-      "sourceHash": "4c25ab8a9928588c727473a81a748d9ece6539fc427ff52563f1f9efdc01ae40"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-FunctionChain-FunctionChainStage.md",
-      "sourceHash": "f971af9ea829a5aeb5551d192df0af500f56598b34f8b4d6bbfc6f83479ad8f2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-FunctionChain-FunctionParamValue.md",
-      "sourceHash": "ce41e7a01e1af15b070304f72330f37b0848a60dee4332ba1ab6278ade5972ec"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionChain/v2-Vector-FunctionChain.md",
-      "sourceHash": "1e48886d604cc97193a845719abea023e787161470a33c67fadfbb0b7a329780"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionScore/v2-FunctionScore-addFunction.md",
-      "sourceHash": "abfc50e492ab31715f02d6f54f84fecc54433359998915f4fc9ff09219a700b5"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionScore/v2-FunctionScore-getFunctions.md",
-      "sourceHash": "88a6002a31522fb21521f914afed1df11a0e8a2870eb6fca07354605fa55b996"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionScore/v2-FunctionScore-getParams.md",
-      "sourceHash": "11bee096105a5cad6b73e1416e0840e0f2d8e6a9f0f169ae9bb18bea8ab1dbb4"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-FunctionScore/v2-Vector-FunctionScore.md",
-      "sourceHash": "50a74bcb4c77386eabb51c5b0493ecedd60eb93b11806a8656107da14c82287a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-Highlighter/v2-Highlighter-LexicalHighlighter.md",
-      "sourceHash": "2ed66f3709d9aa9fafca60ddd5b08e03b53e269eb75cae0b8b521a6c08b81889"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-Highlighter/v2-Highlighter-SemanticHighlighter.md",
-      "sourceHash": "604d8d2d69f9cb27cff26842febe2bd0a901b30e71460d52d4c92029089a9009"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-Highlighter/v2-Vector-Highlighter.md",
-      "sourceHash": "9b8bb80191ff8453d519008a328cc5b141d17051a4d3785f8b0b74981ed5805d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-SearchIteratorV2.md",
-      "sourceHash": "ed2f2995cb487401c53903cca563b9874abeac09af3e785289fb035fb1c07da1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-delete.md",
-      "sourceHash": "4e4ba04a61c9e698f27d5b6dc694e2afbf00fb1c4fa8c8174e387ad35a0a879f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-get.md",
-      "sourceHash": "ab158e1ee503b651b09115f13264f50518bf2826516a70121c5a7e2e5180a3a8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-getAsync.md",
-      "sourceHash": "1d12acb1dc86c5599b23fa8779a222f171937c4d97aa439001ba27bb1d4e9744"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-hybridSearch.md",
-      "sourceHash": "8b2e1abe4dece5b03ef6d2d5768e17d5ade9febdf6d297ba8abc9f5688e494a1"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-hybridSearchAsync.md",
-      "sourceHash": "71a5181ef320925c160acff7fdfc904cdce8b9fd4561cbe5c04c5b23930ad766"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-insert.md",
-      "sourceHash": "a1164b8dd306cba8339dca1ed85ee35a5a7eb68a4a7a2b4e62658a3ba7100002"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-query.md",
-      "sourceHash": "a0c257baa5f92b29a224923513189f6dca39b5e2a965d9eda0d684789d90b7fc"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-queryAsync.md",
-      "sourceHash": "e2b0852b424968139abfa81365e1cf9e637b4fbbec163f4baea146249adb25bd"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-queryIterator.md",
-      "sourceHash": "80cb63d8accc3bbf23e6b9d3c7bb90528ce7b003fe2a09b2f9b5671b4a8198ee"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-runAnalyzer.md",
-      "sourceHash": "42557362a94e8800a32d91e881bfdc5bdd9c2e2fa86dafc34d0bf892a656e31f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-search.md",
-      "sourceHash": "d436281b8859fa23d0164761a23539832c4fe79a4b0887e5332ea9a142fb7cd8"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-searchAsync.md",
-      "sourceHash": "9564ae156a4af604a429f487ba56ff9d4479b26a7575941d12d131bdbdb40c82"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-searchIterator.md",
-      "sourceHash": "3bcaec1ac7e520da615a53a2ba95f4317634e41899be51eb750e18f02f0a316a"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Vector/v2-Vector-upsert.md",
-      "sourceHash": "8813e49deb3d517cef3a8bdc9f3fa1352376915d72dcad626e78139ee3f9f804"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeFileManager/v2-Volume-VolumeFileManager.md",
-      "sourceHash": "0ac90422a6bc6b059a85351a0dab3b61baabd0cc88ff2b2bfd0b1d2b74502ecd"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeFileManager/v2-VolumeFileManager-shutdownGracefully.md",
-      "sourceHash": "038db9c4786edf4d14fe76e9ac1583cc72214dae3fd612c0dda0dad5afcab43f"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeFileManager/v2-VolumeFileManager-uploadFiles.md",
-      "sourceHash": "dac740d0d5f3f4f5460fd97063ef2aae89f188a3eb9874c5896dd13251553bf2"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeFileManager/v2-VolumeFileManager-uploadFilesAsync.md",
-      "sourceHash": "e1611b7558f99729399ea4a995058692fb154f2221c4c1d9ff7bce7a8e6d516d"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-Volume-VolumeManager.md",
-      "sourceHash": "1dc0edc9d288f8763d76c1501b38d04339e9c33f8e873e5143fa18b407028f20"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-VolumeManager-createVolume.md",
-      "sourceHash": "5cb02a07d77988b022b64f87a7fcb06b1b86fbf90aab9f092f758353dd409144"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-VolumeManager-deleteVolume.md",
-      "sourceHash": "2d33606dbb6d4561cb1e82720c8d16264b243a628b946e43a8287e135a63cb66"
-    },
-    {
-      "manual": "java",
-      "sourcePath": "content/en/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-VolumeManager-listVolumes.md",
-      "sourceHash": "735904b44bfe9c9b0616095ff94cd0b3bfbfb3a833f59c1d578c2031eb9101b1"
     },
     {
       "manual": "node",
