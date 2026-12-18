@@ -17,6 +17,7 @@ const {
   ZH_COMMIT_SUBJECT,
   canSkipSharedGeneration,
   publishPureGitGuides,
+  seedWorktreeFromBaseline,
   stripLarkCredentials,
 } = require('./pure-git-guides-publish')
 const cloudSources = require('./guides-cloud-sources')
@@ -108,7 +109,7 @@ function copyRealConfigAssets(targetRoot) {
   }
 }
 
-function createIsolatedPureGitFixture(t) {
+function createIsolatedPureGitFixture(t, { sharedImage = false } = {}) {
   const root = makeTempDir(t, 'replay-pure-git-publish-')
   const remoteGit = path.join(root, 'remote.git')
   const masterRoot = path.join(root, 'master')
@@ -128,7 +129,9 @@ function createIsolatedPureGitFixture(t) {
       '',
       'Vector database introduction for shared pages.',
       '',
+      ...(sharedImage ? ['![Diagram](assets/diagram.png)', ''] : []),
     ].join('\n'),
+    ...(sharedImage ? { 'site/en/userGuide/assets/diagram.png': Buffer.from([137, 80, 78, 71, 1, 2, 3]) } : {}),
   })
 
   fs.mkdirSync(remoteGit, { recursive: true })
@@ -453,6 +456,192 @@ function offlineDeps(extra = {}) {
   }
 }
 
+function syncFixtureMaster(fx) {
+  git(fx.devRoot, 'fetch', '--no-tags', 'replay', 'master')
+  git(fx.devRoot, 'merge', '--allow-unrelated-histories', '--no-ff', '-m', 'sync master', 'FETCH_HEAD')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+  return git(fx.devRoot, 'rev-parse', 'HEAD')
+}
+
+function productionOptions(fx) {
+  const validate = [
+    'test "$GUIDES_TOC_SOURCE" = git',
+    'test -z "${AWS_SECRET_ACCESS_KEY:-}${GH_TOKEN:-}${GITHUB_TOKEN:-}"',
+    `git ls-files --error-unmatch ${PUBLISH_STATE_PATH}`,
+    'git rev-parse HEAD > "$FIXTURE_ROOT/validated-$ZDOC_SITE"',
+  ]
+  return {
+    production: true,
+    repositoryRoot: fx.masterRoot,
+    remote: 'replay',
+    masterSha: fx.initialMasterSha,
+    runnerTemp: fx.runnerTemp,
+    prepareMilvusRepo: () => fx.upstream.workDir,
+    siteValidationCommands: { en: validate, 'zh-CN': validate },
+    environment: cleanLarkEnv({
+      FIXTURE_ROOT: fx.root,
+      AWS_SECRET_ACCESS_KEY: 'never-sent-to-validation',
+      GH_TOKEN: 'never-sent-to-validation',
+      GITHUB_TOKEN: 'never-sent-to-validation',
+    }),
+    dependencies: { assertToolIdentity: () => {} },
+  }
+}
+
+test('[WP4b-5] Seed mirrors dev retirements and missing roots while retaining exact master exceptions', t => {
+  const root = makeTempDir(t, 'pure-git-baseline-')
+  const build = path.join(root, 'build')
+  const baseline = path.join(root, 'dev')
+  const home = 'content/en/guides/tutorials/home.md'
+  const current = 'content/zh-CN/guides/tutorials/current.md'
+  const schema = 'packages/docs-tooling/src/lark/meta/schema/meta.json'
+  const retired = [
+    'content/zh-CN/guides/tutorials/retired.md',
+    'content/zh-CN/byoc/tutorials/retired.md',
+    'generated/zh-CN/sidebars/retired.js',
+    'packages/docs-tooling/src/lark/meta/reports/retired.json',
+  ]
+  for (const file of retired) writeRel(build, file, 'stale')
+  writeRel(build, current, 'stale')
+  writeRel(build, home, 'master home')
+  writeRel(build, schema, 'master schema')
+  writeRel(baseline, home, 'stale dev home')
+  writeRel(baseline, current, 'published')
+  seedWorktreeFromBaseline(build, baseline, [home])
+  for (const file of [...retired, 'generated', 'content/zh-CN/byoc', 'packages/docs-tooling/src/lark/meta/reports']) {
+    assert.equal(fs.existsSync(path.join(build, file)), false, file)
+  }
+  assert.equal(fs.readFileSync(path.join(build, home), 'utf8'), 'master home')
+  assert.equal(fs.readFileSync(path.join(build, schema), 'utf8'), 'master schema')
+  assert.equal(fs.readFileSync(path.join(build, current), 'utf8'), 'published')
+  assert.equal(fs.readFileSync(path.join(baseline, home), 'utf8'), 'stale dev home')
+})
+
+test('[WP4b-1] Production requires synced master, a trustworthy dev watermark and validation of all affected sites', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const options = productionOptions(fx)
+  options.prepareMilvusRepo = () => assert.fail('must reject before preparing upstream')
+  const unsynced = await publishPureGitGuides(options)
+  assert.equal(unsynced.failure.code, 'GUIDES_PLAN_FAILED')
+  assert.match(unsynced.failure.message, /synchronized into dev/)
+  const baseline = syncFixtureMaster(fx)
+  const drift = await publishPureGitGuides({ ...options, expectedDevSha: fx.initialDevSha })
+  assert.equal(drift.failure.code, 'TARGET_DRIFT')
+  const bypass = await publishPureGitGuides({ ...options, changedPaths: [] })
+  assert.equal(bypass.failure.code, 'GUIDES_PLAN_FAILED')
+  const missing = await publishPureGitGuides({ ...options, siteValidationCommands: { en: ['true'] } })
+  assert.equal(missing.failure.code, 'VALIDATION_FAILED')
+  assert.match(missing.failure.message, /zh-CN/)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), baseline)
+
+  const badState = { schema_version: 1, dev_baseline_sha: baseline, last_published_master_sha: fx.initialDevSha }
+  const truncatedState = { ...badState, last_published_master_sha: fx.initialMasterSha }
+  for (const payload of ['{', '{}', JSON.stringify(badState), JSON.stringify(truncatedState)]) {
+    writeRel(fx.devRoot, PUBLISH_STATE_PATH, payload)
+    const tip = commitAll(fx.devRoot, 'seed invalid publication watermark')
+    git(fx.devRoot, 'push', 'replay', 'dev')
+    const rejected = await publishPureGitGuides(options)
+    assert.equal(rejected.failure.code, 'GUIDES_PLAN_FAILED')
+    assert.match(rejected.failure.message, /Guides publish state/)
+    assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), tip)
+  }
+})
+
+test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-run performs no writes and replay is idempotent', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const baseline = syncFixtureMaster(fx)
+  const options = { ...productionOptions(fx), expectedDevSha: baseline }
+  let preparations = 0
+  options.prepareMilvusRepo = () => {
+    preparations++
+    return fx.upstream.workDir
+  }
+  const dry = await publishPureGitGuides({
+    ...options,
+    dryRun: true,
+    dependencies: offlineDeps({ pushCandidate: () => assert.fail('dry-run attempted a push') }),
+  })
+  assert.equal(dry.status, 'dry_run', JSON.stringify(dry.failure))
+  assert.equal(dry.diffBaseSource, 'bootstrap')
+  assert.equal(dry.commitShas.length, 2)
+  assert.equal(dry.resultSha, dry.zhCommitSha)
+  assert.equal(dry.sites.en.sharedImages.mode, 'skip')
+  for (const site of ['en', 'zh-CN']) {
+    assert.equal(fs.readFileSync(path.join(fx.root, 'validated-' + site), 'utf8').trim(), dry.resultSha)
+  }
+  assert.equal(preparations, 1)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), baseline)
+
+  const published = await publishPureGitGuides(options)
+  assert.equal(published.status, 'published', JSON.stringify(published.failure))
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), published.resultSha)
+  const replay = await publishPureGitGuides({ ...options, expectedDevSha: published.resultSha })
+  assert.equal(replay.status, 'no_changes', JSON.stringify(replay.failure))
+  assert.equal(replay.diffBaseSource, 'publish_state')
+  git(fx.devRoot, 'pull', '--ff-only', 'replay', 'dev')
+  const toolingSha = commitMasterChange(fx, { 'README.md': 'tooling only' }, 'tooling change')
+  const skipped = await publishPureGitGuides({ ...options, expectedDevSha: syncFixtureMaster(fx), masterSha: toolingSha })
+  assert.equal(skipped.status, 'skipped', JSON.stringify(skipped.failure))
+  assert.equal(preparations, 2)
+})
+
+test('[WP4b-3] Shared images are authenticated offline for dry-run, and missing upload credentials block publication', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t, { sharedImage: true })
+  const baseline = syncFixtureMaster(fx)
+  const options = productionOptions(fx)
+  const dry = await publishPureGitGuides({
+    ...options,
+    dryRun: true,
+    get imageUploadEnvironment() { assert.fail('dry-run consulted image credentials') },
+  })
+  assert.equal(dry.status, 'dry_run', JSON.stringify(dry.failure))
+  assert.deepEqual(dry.sites.en.sharedImages, { mode: 'skip', count: 1 })
+  const failure = await publishPureGitGuides(options)
+  assert.equal(failure.failure.code, 'PUBLISH_IMAGE_UPLOAD_FAILED')
+  assert.match(failure.failure.message, /explicit AWS credentials/)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), baseline)
+})
+
+test('[WP4b-4] Production stops on drift before writing, never retries a rejected push and retains unknown candidate identity', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  syncFixtureMaster(fx)
+  let pushes = 0
+  const options = {
+    ...productionOptions(fx),
+    maxAttempts: 3,
+    maxProbeAttempts: 1,
+    dependencies: offlineDeps({
+      pushCandidate() {
+        pushes++
+        throw new Error('simulated push failure')
+      },
+      probeRemoteCandidate: () => ({ remoteSha: fx.initialDevSha, containsCandidate: false }),
+    }),
+  }
+  const drift = await publishPureGitGuides({
+    ...options,
+    prepareMilvusRepo() {
+      writeRel(fx.devRoot, 'simulated-writer.txt', 'drift')
+      commitAll(fx.devRoot, 'concurrent dev writer')
+      git(fx.devRoot, 'push', 'replay', 'dev')
+      return fx.upstream.workDir
+    },
+  })
+  assert.equal(drift.failure.code, 'TARGET_DRIFT', JSON.stringify(drift.failure))
+  assert.equal(pushes, 0)
+  const rejected = await publishPureGitGuides(options)
+  assert.equal(rejected.failure.code, 'TARGET_DRIFT_EXHAUSTED')
+  assert.equal(pushes, 1)
+  options.dependencies.probeRemoteCandidate = () => { throw new Error('unreachable') }
+  const unknown = await publishPureGitGuides(options)
+  assert.equal(unknown.failure.code, 'REMOTE_STATE_UNKNOWN')
+  assert.equal(unknown.remoteState, 'unknown')
+  assert.equal(unknown.resultSha, null)
+  assert.equal(unknown.commitShas.length, 2)
+  assert.equal(unknown.commitShas.at(-1), unknown.zhCommitSha)
+  assert.equal(pushes, 2)
+})
+
 async function bootstrapBaseline(fx, runId = '100') {
   // Round 1: initial activation of shared-intro, cloud pages, and localized pages.
   const first = await publishPureGitGuides({
@@ -603,6 +792,7 @@ test('[WP4a-1] Single-page EN cloud-docs edit performs incremental compile with 
     targetBranch: 'dev',
     masterSha: masterSha1,
     milvusRepo: null,
+    prepareMilvusRepo: () => assert.fail('a cloud-only change must reuse authenticated shared pages'),
     runnerTemp: fx.runnerTemp,
     runId: '102',
     environment: cleanLarkEnv(),
@@ -1521,6 +1711,7 @@ test('[WP4a-8] P0-3: Retiring the last shared-docs page rebinds retained _public
 
 test('[WP4a-9] P0-4: Preserves master-owned lark/meta/schema/meta.json & home.md and runs siteValidationCommands on a hydrated validation worktree BEFORE push', { timeout }, async t => {
   const { fx } = await cloneConvergedFixture(t)
+  git(fx.masterRoot, 'config', 'user.name', 'Fixture owner')
 
   // Seed stale dev copies of lark/meta/schema/meta.json, home.md, AND dev-only ja-JP localization inputs
   writeRel(fx.devRoot, 'packages/docs-tooling/src/lark/meta/schema/meta.json', '{"owner":"stale-dev-schema"}\n')
@@ -1608,6 +1799,7 @@ test('[WP4a-9] P0-4: Preserves master-owned lark/meta/schema/meta.json & home.md
     dependencies: offlineDeps(),
   })
   assert.equal(okRes.status, 'published', `Hydrated validation publish failed: ${JSON.stringify(okRes.failure)}`)
+  assert.equal(git(fx.masterRoot, 'config', '--local', 'user.name'), 'Fixture owner')
   const devAfterOk = syncDevCheckout(fx)
   assert.equal(devAfterOk, okRes.resultSha)
 

@@ -27,9 +27,11 @@ jobs:
     name: Merge exact master tooling into dev through a validated PR
     if: github.repository == 'zilliztech/zdoc'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       GH_TOKEN: ${{ github.token }}
+      GUIDES_PUBLISH_MODE: ${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}
+      GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE }}
     steps:
       - name: Check out workflow tooling
         uses: actions/checkout@v5
@@ -45,17 +47,39 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin master dev
+          # An explicit tooling dispatch never changes its requested SHA or publishes Guides.
+          guides=false
+          case "$GUIDES_PUBLISH_MODE" in
+            fetch) ;;
+            git|shadow)
+              if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+                [[ "$GUIDES_TOC_SOURCE" == git && "$GITHUB_REF" == refs/heads/master && "$GITHUB_REF_PROTECTED" == true ]] || {
+                  echo '::error::Automatic Guides require Git TOC and protected master' >&2
+                  exit 2
+                }
+                [[ "$GITHUB_RUN_ATTEMPT" == 1 ]] || { echo 'Use a fresh run after verifying the remote state.' >&2; exit 1; }
+                guides=true
+              fi ;;
+            *) echo '::error::Invalid GUIDES_PUBLISH_MODE' >&2; exit 2 ;;
+          esac
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             tooling_sha="$REQUESTED_TOOLING_SHA"
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          elif [[ "$GITHUB_EVENT_NAME" == push && "$guides" == false ]]; then
             tooling_sha="$GITHUB_SHA"
           else
             tooling_sha=$(git rev-parse origin/master)
           fi
-          [[ "$tooling_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$tooling_sha" =~ ^[0-9a-f]{40}$ ]] || exit 2
           git fetch --no-tags origin "$tooling_sha"
           git cat-file -e "$tooling_sha^{commit}"
           git merge-base --is-ancestor "$tooling_sha" origin/master
+          if [[ "$guides" == true ]]; then
+            git merge-base --is-ancestor "$GITHUB_SHA" "$tooling_sha"
+            # Let the newer workflow run handle changes to the controller itself.
+            git diff --quiet "$GITHUB_SHA" "$tooling_sha" -- .github/workflows/sync-master-tooling-to-dev.yml
+            git switch --detach "$tooling_sha"
+          fi
+          printf 'guides=%s\n' "$guides" >> "$GITHUB_OUTPUT"
           dev_sha=$(git rev-parse origin/dev)
           printf 'tooling_sha=%s\ndev_sha=%s\n' "$tooling_sha" "$dev_sha" >> "$GITHUB_OUTPUT"
 
@@ -116,11 +140,11 @@ jobs:
           printf 'sync_branch=%s\n' "$sync_branch" >> "$GITHUB_OUTPUT"
 
       - name: Install candidate tooling
-        if: steps.inspect.outputs.needs_sync == 'true'
+        if: steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')
         uses: pnpm/action-setup@v5
 
       - name: Set up Node.js
-        if: steps.inspect.outputs.needs_sync == 'true'
+        if: steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')
         uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -236,7 +260,7 @@ jobs:
           # instead: transient read failures are retried, and only a completed
           # run decides this step.
           # 90 minutes matches the child lane's own slowest job budget, and still
-          # leaves 30 minutes of this job's 120-minute limit for the merge step.
+          # leaves time for merge and any post-sync Guides validation.
           wait_deadline=$((SECONDS + 5400))
           poll_error=$(mktemp)
           while :; do
@@ -255,7 +279,7 @@ jobs:
               # bad token) is distinguishable from a 5xx that is worth retrying.
               echo "Retrying the site validation status read after a transient GitHub API failure: $(tail -n 1 "$poll_error")"
             fi
-            # The job has 120 minutes; stop waiting in time to leave room for the
+            # Stop waiting in time to leave room for the
             # merge step instead of being killed mid-wait.
             if (( SECONDS >= wait_deadline )); then
               echo "::error::site validation run $validation_run_id did not finish inside the wait budget"
@@ -287,3 +311,52 @@ jobs:
       - name: Report already synchronized tooling
         if: steps.bootstrap.outputs.bootstrapped == 'true' && steps.inspect.outputs.needs_sync != 'true'
         run: echo 'The exact master tooling SHA is already contained in dev; no PR was created.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pin post-sync Guides tooling and dev
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'
+        env:
+          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin dev
+          git switch --detach "$TOOLING_SHA"
+          test "$(git rev-parse HEAD)" = "$TOOLING_SHA"
+          pnpm install --frozen-lockfile
+          test -e apps/docs/node_modules/jiti
+          node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js
+          if [[ "$GUIDES_PUBLISH_MODE" == shadow ]]; then
+            # This checkout is disposable. Keep read access for the partial clone.
+            git remote set-url --push origin disabled://guides-shadow
+          fi
+
+      - name: Validate and publish Git Guides
+        id: guides
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'
+        env:
+          GH_TOKEN: ''
+          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
+          CANDIDATE_SHA: ${{ steps.candidate.outputs.candidate_sha }}
+          IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
+          AWS_BUCKET: ${{ vars.AWS_BUCKET }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          AWS_ACCESS_KEY_ID: ${{ env.GUIDES_PUBLISH_MODE == 'git' && secrets.AWS_ACCESS_KEY_ID || '' }}
+          AWS_SECRET_ACCESS_KEY: ${{ env.GUIDES_PUBLISH_MODE == 'git' && secrets.AWS_SECRET_ACCESS_KEY || '' }}
+        run: node scripts/docs-workflow/master-tooling-sync-guides.js
+
+      - name: Retain Git Guides publication evidence
+        if: steps.guides.outputs.published == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: guides-git-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publication.json
+          if-no-files-found: error
+
+      - name: Retain candidate link checks and shadow comparison
+        if: always() && steps.guides.outcome != 'skipped' && steps.refs.outputs.guides == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: guides-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/guides-checks/
+          if-no-files-found: ignore

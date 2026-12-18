@@ -18,7 +18,10 @@ function requiredUnitKeys(selectedGroup) {
     return ALL_FETCH_UNIT_KEYS
   }
   const groups = parseSelectedGroups(selectedGroup)
-  return Object.freeze(groups.flatMap(group => FETCH_GROUP_UNIT_KEYS[group] || []))
+  // The registry orders localized Reference units after every English unit,
+  // even when the selector lists a localized group before another English one.
+  const required = new Set(groups.flatMap(group => FETCH_GROUP_UNIT_KEYS[group] || []))
+  return Object.freeze(ALL_FETCH_UNIT_KEYS.filter(key => required.has(key)))
 }
 
 function validateFetchPublicationDocuments(input) {
