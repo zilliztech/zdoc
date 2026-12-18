@@ -418,13 +418,24 @@ describe('docs-tooling executable composition root', () => {
 
   it('refuses to infer deletion from an incomplete snapshot candidate', () => {
     const repositoryRoot = temporaryRoot();
-    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/java.json', revisionInventory('java', [revisionRecord('missing')]));
-    writeJson(repositoryRoot, 'tmp/snapshots/java.json', {records: [sourceRecord('failed', '1', 'rate limited')]});
+    // Python remains a Lark-fetched group after the #2434 Java shared-docs
+    // migration, so snapshot-based deletion inference still applies to it.
+    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/python.json', revisionInventory('python', [revisionRecord('missing')]));
+    writeJson(repositoryRoot, 'tmp/snapshots/python.json', {records: [sourceRecord('failed', '1', 'rate limited')]});
+
+    const result = runCli(repositoryRoot, revisionBuildArgs('python', ['--snapshot', 'tmp/snapshots/python.json']));
+
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/incomplete.*deletion/i);
+  });
+
+  it('rejects snapshots for a group whose sources migrated to shared-docs', () => {
+    const repositoryRoot = temporaryRoot();
 
     const result = runCli(repositoryRoot, revisionBuildArgs('java', ['--snapshot', 'tmp/snapshots/java.json']));
 
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toMatch(/incomplete.*deletion/i);
+    expect(result.stderr).toMatch(/java.*no Lark sources|no Lark sources.*java/i);
   });
 
   it.each([
