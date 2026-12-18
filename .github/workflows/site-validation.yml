@@ -758,11 +758,99 @@ jobs:
           fi
           exit 1
 
+  sync_candidate_rehearsal:
+    name: Sync candidate rehearsal (blocking)
+    needs: classify
+    # push-to-master runs are rehearsed by the sync itself and dispatched
+    # candidate validation checks an already-composed tree, so only pull
+    # requests rehearse here.
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # dev_compat routes dev's real cloud-pages snapshot through this PR's
+      # harness, but the master-to-dev sync composes dev's full tree with the
+      # tooling SHA and regenerates every candidate-derived group before any
+      # other gate sees the combination - the first place a cross-boundary
+      # break surfaces (2026-12-18: #2439's generated cloud-sdk pages tripped
+      # the publication integrity gate exactly there, and the vitest gates
+      # never execute the CLI boundary suites that could have caught it). This
+      # check is BLOCKING by design: it rehearses that composition against the
+      # pull request's merge preview - dev's tip merged with the tree master
+      # would have after merging this PR, master-authoritative paths forced,
+      # every candidate-derived group regenerated through the same
+      # publish-group lanes, the candidate verified with the sync's contract
+      # tooling and inventories. The preview (github.sha) rather than the PR
+      # head is the tooling identity, because the sync merges exact master
+      # commits: a stale PR base must not count stale master state against the
+      # candidate. Nothing is pushed and no production state is touched. When
+      # the rehearsal fails, the attribution step recomposes with origin's
+      # master tip in a separate worktree: a PR-attributable failure (master
+      # rehearses clean) is fixed in the PR, while a dev-side failure (master
+      # fails the same way) still blocks the merge because landing it would
+      # strand the next sync - land the repair on master first (its own PR
+      # rehearses clean), let the sync carry it to dev, then rebase.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Rehearse the sync candidate with this pull request's merge preview
+        id: candidate
+        env:
+          TOOLING_SHA: ${{ github.sha }}
+          # The Chinese REST lane runs the zh-CN publication adapters, whose
+          # Aliyun image validator needs the provider module and image-bed
+          # origin even though spec-generated REST pages carry no images.
+          DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages/docs-tooling/providers/aliyun-oss-validator.mjs
+          IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin dev
+          dev_sha=$(git rev-parse origin/dev)
+          node scripts/docs-workflow/rehearse-sync-candidate.js \
+            --dev-sha "$dev_sha" \
+            --tooling-sha "$TOOLING_SHA"
+      - name: Attribute a candidate failure and block the merge
+        if: failure()
+        env:
+          # The Chinese REST lane runs the zh-CN publication adapters, whose
+          # Aliyun image validator needs the provider module and image-bed
+          # origin even though spec-generated REST pages carry no images.
+          DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages/docs-tooling/providers/aliyun-oss-validator.mjs
+          IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
+        run: |
+          set -euo pipefail
+          echo "The sync candidate rehearsal failed with this PR's merge preview against the dev tip."
+          git fetch --no-tags origin master
+          master_tip=$(git rev-parse origin/master)
+          dev_sha=$(git rev-parse origin/dev)
+          worktree="$RUNNER_TEMP/sync-candidate-rehearsal-attribution"
+          git worktree add --detach "$worktree" "$dev_sha"
+          # Run the rehearsal script from this checkout (it carries the
+          # harness) but compose and regenerate inside the fresh attribution
+          # worktree, so the failed primary attempt's uncommitted state is
+          # left untouched.
+          if node scripts/docs-workflow/rehearse-sync-candidate.js \
+            --cwd "$worktree" \
+            --dev-sha "$dev_sha" \
+            --tooling-sha "$master_tip"; then
+            echo "::error::PR-attributable sync-candidate break: master's tooling composes with the dev tip and regenerates cleanly, but this PR's does not. Merging this PR would fail the master-to-dev sync. Fix this PR."
+          else
+            echo "::error::Dev-side drift: master's tooling fails the rehearsal exactly like this PR's does, so this PR is not the cause - but the check is blocking by design: merging any tooling that cannot compose with dev's current state would fail the sync. Land the repair on master first (its own PR passes this check), let the sync carry it to dev, then rebase this PR."
+          fi
+          exit 1
+
   site_validation:
     name: Site validation gate
     needs:
       - classify
       - dev_compat
+      - sync_candidate_rehearsal
       - tooling_checks
       - workflow_lint
       - ownership_gate
@@ -789,6 +877,7 @@ jobs:
     env:
       CLASSIFY_RESULT: ${{ needs.classify.result }}
       DEV_COMPAT_RESULT: ${{ needs.dev_compat.result }}
+      SYNC_CANDIDATE_REHEARSAL_RESULT: ${{ needs.sync_candidate_rehearsal.result }}
       TOOLING_RESULT: ${{ needs.tooling_checks.result }}
       WORKFLOW_LINT_RESULT: ${{ needs.workflow_lint.result }}
       OWNERSHIP_RESULT: ${{ needs.ownership_gate.result }}
@@ -814,6 +903,7 @@ jobs:
         run: |
           test "$CLASSIFY_RESULT" = success
           test "$DEV_COMPAT_RESULT" = success
+          test "$SYNC_CANDIDATE_REHEARSAL_RESULT" = success || test "$SYNC_CANDIDATE_REHEARSAL_RESULT" = skipped
           test "$TOOLING_RESULT" = success
           test "$WORKFLOW_LINT_RESULT" = success
           test "$RETIREMENT_RESULT" = success
