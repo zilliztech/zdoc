@@ -2297,7 +2297,7 @@
       "id": "guides-writer-skill",
       "paths": [
         ".agents/skills/zdoc-guides-writer/**",
-        ".claude/skills/zdoc-guides-writer",
+        ".claude/skills/zdoc-guides-writer/**",
         "scripts/docs-workflow/writer-skill.test.js"
       ],
       "focusedTests": [
