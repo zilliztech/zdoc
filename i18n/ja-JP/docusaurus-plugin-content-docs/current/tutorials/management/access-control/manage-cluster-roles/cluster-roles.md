@@ -96,7 +96,7 @@ Zilliz Cloud では、ベクトルデータベースシステムで一般的に�
 
 1. 対象クラスターの **Roles** タブに移動します。**+ クラスター Role** をクリックします。
 
-    ![add-クラスター-role](https://zdoc-images.s3.us-west-2.amazonaws.com/add-cluster-role.png "add-クラスター-role")
+    ![Roles タブには、組み込みクラスターロールとカスタムロールが、それぞれ付与されたユーザー数とともに一覧表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/5c2c5cdbf39f761740b5108208a43993c8a3ec9fceff5f6028164cf8670ce75e.png "Roles タブには、組み込みクラスターロールとカスタムロールが、それぞれ付与されたユーザー数とともに一覧表示されます。")
 
 1. ロール名と説明（任意）を入力します。
 
@@ -118,7 +118,7 @@ Zilliz Cloud では、ベクトルデータベースシステムで一般的に�
 
     各組み込み権限グループの具体的な権限については、[Privileges & Privilege Groups](./cluster-privileges#built-in-privilege-groups) を参照してください。
 
-    ![CWALbSrKOo56DPxID45c7Jjgn9c](https://zdoc-images.s3.us-west-2.amazonaws.com/cwalbsrkoo56dpxid45c7jjgn9c.png "CWALbSrKOo56DPxID45c7Jjgn9c")
+    ![Create クラスター Role ダイアログでは、組み込み権限グループとコレクションなどの対象リソースを組み合わせます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/caf71af7b630cba1f43ee3dba649f9957ebed85bc66d9d84e59b93a47dcb4b26.png "Create クラスター Role ダイアログでは、組み込み権限グループとコレクションなどの対象リソースを組み合わせます。")
 
 1. **Create** をクリックします。各クラスターには最大 500 個のカスタムクラスターロールを作成できます。
 
@@ -128,19 +128,21 @@ Zilliz Cloud では、ベクトルデータベースシステムで一般的に�
 
 クラスターロールを作成したら、ユーザーに付与できます。**Users** タブに移動し、[新しいクラスターユーザーの作成](./cluster-users#create-a-cluster-user) 時または [既存のクラスターユーザーのロールの編集](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user) 時にロールを付与します。
 
-![grant-role-to-user](https://zdoc-images.s3.us-west-2.amazonaws.com/grant-role-to-user.png "grant-role-to-user")
+![Create クラスター User ダイアログの User Role フィールドでは、組み込みロールとカスタムクラスターロールを選択できます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/50a050ef4b38e1cead8f3de5fc765054728d018077e5f2ef91ee1159ac381869.png "Create クラスター User ダイアログの User Role フィールドでは、組み込みロールとカスタムクラスターロールを選択できます。")
+
+![既存のクラスターユーザーを編集する場合も、同じ User Role フィールドが表示されます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/791a0a2470cfbc3e706c069b0433c145f91a07232fda7332ab160d0f387a4e61.png "既存のクラスターユーザーを編集する場合も、同じ User Role フィールドが表示されます。")
 
 ## ユーザーからロールを取り消す\{#revoke-a-role-from-a-user}
 
 クラスターロールがユーザーに適さなくなった場合は、そのロールを取り消すことができます。**Users** タブに移動して対象ユーザーを探し、[ロールの編集](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user) をクリックします。ダイアログボックスで別のロールを選択します。
 
-![revoke-role-from-user](https://zdoc-images.s3.us-west-2.amazonaws.com/revoke-role-from-user.png "revoke-role-from-user")
+![Edit User Role ダイアログで別のロールを選択すると、そのクラスターユーザーが実行できる操作が変わります。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/791a0a2470cfbc3e706c069b0433c145f91a07232fda7332ab160d0f387a4e61.png "Edit User Role ダイアログで別のロールを選択すると、そのクラスターユーザーが実行できる操作が変わります。")
 
 ## カスタムクラスターロールを編集する\{#edit-a-custom-cluster-role}
 
 カスタムクラスターロールの権限を調整できます。調整内容は、このロールが付与されているすべてのユーザーに適用されます。
 
-![edit-custom-role](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-custom-role.png "edit-custom-role")
+![カスタムロールの行メニューでは Edit を選択できますが、そのロールが付与されている間は Delete が無効のままです。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/f654f10646980b343efa7f914b30fe466e61fea4a2cbb6ce6e64cde00cc4b5e4.png "A custom role's row menu offers Edit; Delete stays disabled while the role is still granted.")
 
 <Procedures>
 
@@ -162,7 +164,9 @@ Zilliz Cloud では、ベクトルデータベースシステムで一般的に�
 
 ユーザーに付与されているロールは削除できません。まず対象ロールが付与されているユーザーを特定し、別のロールを割り当てる必要があります。
 
-![delete-クラスター-role](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-cluster-role.png "delete-クラスター-role")
+![カスタムロールの行メニューの Delete アクションは、そのロールが付与されているユーザーがいない場合にのみ使用できます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/cc462dff6562f38e4ac97c61cd2c6874a77de1e022cc21d7a70b26675baddc0f.png "The Delete action in a custom role's row menu is available only when no user holds the role.")
+
+![Delete クラスター Role ダイアログでは、確認する前にロール名を入力するよう求められます。](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/70b73b790f0d2a20c9d3d6a0834e46df6462fa6f3ed6ce349261b8a06d9b8ec7.png "Delete クラスター Role ダイアログでは、確認する前にロール名を入力するよう求められます。")
 
 <Procedures>
 
