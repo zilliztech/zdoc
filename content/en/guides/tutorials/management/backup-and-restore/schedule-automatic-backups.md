@@ -24,21 +24,21 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz Cloud allows you to enable **automatic backups** for your clusters, helping ensure data recovery in case of unexpected issues. Automatic backups apply to the **entire cluster**—backing up individual collections automatically is not supported.
 
-Backup creation incurs additional [charges](/docs/storage-cost), with pricing based on the cloud region where the backup is stored. All backup files are stored in the same cloud region as the source cluster. For example, a cluster in `AWS us-west-2` will have its backups stored in `AWS us-west-2`.
 
-<NextChannel action="include">
+Backup creation incurs additional [charges](/docs/storage-cost), with pricing based on the cloud region where the backup is stored. All backup files are stored in the same cloud region as the source cluster. For example, a cluster in `AWS us-west-2` will have its backups stored in `AWS us-west-2`.
 
 For clusters running Milvus 3.0.x, automatic backups include built index files. You cannot exclude these files. Retaining multiple backups may therefore increase your backup storage costs.
 
-</NextChannel>
 
 This guide walks you through how to schedule automatic backups on Zilliz Cloud. To create on-demand backups, see [Create Backup](./create-backup).
+
 
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
+
 
 ## Limits\{#limits}
 
@@ -66,13 +66,16 @@ This feature is available only to **Dedicated** clusters.
 
 Automatic backup settings are cluster-specific and **disabled by default**. Because backups incur storage costs, you can control when and how Zilliz Cloud creates them. Once automatic backup is enabled, Zilliz Cloud generates an initial backup immediately, followed by recurring backups based on your specified schedule.
 
+
 If you need to copy your backup file to other cloud regions for disaster recover, you can configure the copy policies while enabling automatic bakcup. For details, refer to [Copy To Other Regions](./backup-to-other-regions).
+
 
 ### Via web console\{#via-web-console}
 
 The following demo shows how to enable and configure automatic backups:
 
 <Supademo id="cmcsqvpfk0gns9st8bd3faaje" title=""  />
+
 
 <Procedures>
 
@@ -98,6 +101,8 @@ The following demo shows how to enable and configure automatic backups:
 
 </Procedures>
 
+
+
 ### Via RESTful API\{#via-restful-api}
 
 The following example enables automatic backup for a cluster. For details about the RESTful API, see [Set Backup Policy](/reference/restful/set-backup-policy-v2).
@@ -118,6 +123,7 @@ curl --request POST \
     "enabled": true
 }'
 ```
+
 
 To also create cross-region copies for any backups created using the above policy, do as follows:
 
@@ -145,6 +151,7 @@ curl --request POST \
     ]
 }'
 ```
+
 
 The following is an example output. A backup job is immediately generated once automatic backup is enabled. You can check the progress in the [project job center](/docs/job-center).
 

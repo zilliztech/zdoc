@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "page_id": "cmek",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "8c1a6a4f09043d5feb7d3a9526f0cf039ae74420bccb85217d7fade7763968a3",
+  "source_sha256": "80e8eb404c27e12d4d824fd9ffc47bd964b389265fb07ea89d2188eef90ed97f",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/cmek.md",
-      "sha256": "a1a1ae23947ac562b9946a6bcce098df7db41301e64836c45d2f424328732574",
+      "sha256": "f93b626a29e3b347d52bc854508cfeef8a43a3707287d6ef42aff2f6a9eedcc0",
       "channels": {
-        "current_sha256": "e13f06bc28aba66681988f3432bca2d5adfada73ad8f10477802d4115010b2ad",
+        "current_sha256": "18402e1664c681017ac9a75b654c7bcffc71e9d9857ffd2cc97fa05e1d30bafa",
         "next_sha256": "18402e1664c681017ac9a75b654c7bcffc71e9d9857ffd2cc97fa05e1d30bafa"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/cmek.md",
-      "sha256": "079cfe7dfc2c416a35fc2dd0b30d2eeb095a5e9aa4af5685cf0940b2173aa6d5",
+      "sha256": "41a81e28439d593b824039fb5d4684ec805a6c9ceb84b89c91c4996449bd00cb",
       "channels": {
-        "current_sha256": "2fae3e2c538397015130aee3ebcc95c4550b37a2bfe9b2b1b0ea8213da72b516",
+        "current_sha256": "e3db92fd041162b50b60262a511040615d4bcacfcc59c4be6a8adc41be26a6a4",
         "next_sha256": "e3db92fd041162b50b60262a511040615d4bcacfcc59c4be6a8adc41be26a6a4"
       }
     }

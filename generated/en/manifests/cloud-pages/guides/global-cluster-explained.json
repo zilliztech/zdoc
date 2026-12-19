@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "global-cluster-explained",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "bb7fb014ba429dcc7ff957f7a568bd610309f5ae9a141bd70ccf4992eea16150",
+  "source_sha256": "7bf334627ad040dc3795914ca6e6ec54eac0954f22c5d58517bfe5afa2181fc9",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "0f80157f0cd1667251f95e1fd68874ad320413dcd264f516591b62855d821969",
+      "sha256": "c43a605cc00decc3e16c5337937694e24be9f2b495feae1c4f5efdf581670272",
       "channels": {
-        "current_sha256": "dc42334455ddfbdf1c7740c07d9f4a9d82f068c2236b3ed9bcf66f24c43520c4",
-        "next_sha256": "dc42334455ddfbdf1c7740c07d9f4a9d82f068c2236b3ed9bcf66f24c43520c4"
+        "current_sha256": "809a5ed4ae59f6d24230840cbba64644143dd15e9320f9922feab156b5f49d02",
+        "next_sha256": "809a5ed4ae59f6d24230840cbba64644143dd15e9320f9922feab156b5f49d02"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "e93db168c9c096e082c833fa278809ccdc221adf0124ad19bf737c7e90b73e60",
+      "sha256": "945b478d700b9f536ade72f25f011e367a2bdb6ceb959a79a264640023131647",
       "channels": {
-        "current_sha256": "089b14b1f43617ef04dcecbe1ac7fd5e9fee6fcbe587cab4d021a9a2b5db30bc",
-        "next_sha256": "089b14b1f43617ef04dcecbe1ac7fd5e9fee6fcbe587cab4d021a9a2b5db30bc"
+        "current_sha256": "583926f87e210ba87f6487e26e16ed70d2ace52245e58fa68d358f13a8cbb31e",
+        "next_sha256": "583926f87e210ba87f6487e26e16ed70d2ace52245e58fa68d358f13a8cbb31e"
       }
     }
   ],

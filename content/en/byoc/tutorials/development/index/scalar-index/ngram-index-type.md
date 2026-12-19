@@ -64,17 +64,7 @@ Without suitable literals, Zilliz Cloud scans the data. `NGRAM` provides pattern
 
 ### Usage notes\{#usage-notes}
 
-<NextChannel action="exclude">
-
-N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider [mmap](./use-mmap) for large posting lists when memory is tight.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider [mmap](./use-mmap) for large posting lists when memory is tight. For `VARCHAR`-only workloads (Milvus 3.0.7 or later) where exact anchored `LIKE` matching without candidate rechecking matters, compare [FMINDEX](./fmindex-index-type).
-
-</NextChannel>
 
 <Admonition type="info" icon="📘" title="Notes">
 

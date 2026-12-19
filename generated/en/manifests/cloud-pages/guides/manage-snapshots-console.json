@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "page_id": "manage-snapshots-console",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "fbd1f5fcdde742cb09ab5fdad3148911869725c17134635ad3fa9721b0d7944b",
+  "source_sha256": "ea993c9b362b810846530862ad7898c40068a99b39265a4c66f9048be4417459",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-      "sha256": "aeed25ad15bbe8d185ffcbd5f3e8e164f2ee4f58bcfa1d0a06a28d2884fb522b",
+      "sha256": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313",
       "channels": {
-        "current_sha256": "50f6cc8c93f64595fe33ee91224eae134ba1babe8251f4e2a406e2dbc221af5b",
+        "current_sha256": "c8d35f6c1383e2e9f848e01c15391d2604a8d32e3158fee1d1decdaf03077a7f",
         "next_sha256": "c8d35f6c1383e2e9f848e01c15391d2604a8d32e3158fee1d1decdaf03077a7f"
       }
     }

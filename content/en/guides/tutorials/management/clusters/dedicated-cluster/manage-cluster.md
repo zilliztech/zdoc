@@ -62,11 +62,14 @@ You can perform the following operations on a Dedicated cluster.
 
 ## Suspend\{#suspend}
 
+
 For a running Dedicated cluster, you are billed for both CU and storage. To reduce costs, consider suspending the cluster. Only storage charges apply when a Dedicated cluster is suspended.
 
 Please note that during suspension, you cannot perform other actions on the cluster.
 
+
 You can suspend a cluster via the web console or programmatically.
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -126,13 +129,18 @@ For details, refer to [Suspend Cluster](/reference/restful/suspend-cluster-v2).
 
 Once the suspend operation is successful, a job record will be generated. You can check the progress on the [Jobs](/docs/job-center) page.
 
+
+
 ## Resume\{#resume}
 
+
 **Suspended Dedicated clusters** can be resumed manually when needed.
+
 
 Please note that during resuming, you cannot perform other actions on the cluster.
 
 You can resume a cluster via the web console or programmatically.
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -222,21 +230,11 @@ If you are creating a new Dedicated cluster, you can select a public preview Mil
 
 </Procedures>
 
+
+
 ## Convert to a global cluster\{#convert-to-a-global-cluster}
 
 If you need to convert an existing cluster to a [global cluster](./global-cluster-explained), follow the steps below.
-
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-- Global clusters are compatible with Milvus 3.0.x.
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
 
 <Admonition type="info" title="Note">
 
@@ -245,8 +243,6 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 
 </Admonition>
-
-</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
@@ -267,6 +263,7 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 ## Drop\{#drop}
 
 When a cluster is no longer needed, you can drop it. You can drop a cluster via the web console or programatically.
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -321,3 +318,5 @@ For details, refer to [Drop Cluster](/reference/restful/drop-cluster-v2).
 </TabItem>
 
 </Tabs>
+
+

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "ed97514a3697a8bed1ca9d7f98ce60f155b893f7",
-  "dev_baseline_commit": "0685a7160125e208027f4f72e4ff9e000d271ca0",
+  "master_commit": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_baseline_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "cache_eligible": true,
   "pages": [
     {
@@ -1109,10 +1109,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-          "sha256": "aeed25ad15bbe8d185ffcbd5f3e8e164f2ee4f58bcfa1d0a06a28d2884fb522b"
+          "sha256": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313"
         }
       ],
-      "inputs_sha256": "b0942cb2a57354732a6303e4aaffdb281e84912d49aeb21501bd39f0526abee7"
+      "inputs_sha256": "2ea13202d38a1caca1d60971a9381a8cb1bb91ea7b4b53d776723903a6352313"
     },
     {
       "page_url": "tutorials/development/volume/external-volume",
@@ -2536,7 +2536,7 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
-          "sha256": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22"
+          "sha256": "da28deffa93bf491cea1a5570b371688134edcc4d547f07735e399b67f6335ca"
         },
         {
           "manual": "guides-byoc",
@@ -2544,7 +2544,7 @@
           "sha256": "8261912611791c394f2d882c8eb72ea06ce1ee477d9d97647c0c501d1ea8970b"
         }
       ],
-      "inputs_sha256": "34964b8f8762ccdb1738192931f70f4238f313b86b585641c94e3967caa12545"
+      "inputs_sha256": "565ed9dded526167ffa06f13b82b3a1a2ce896413cf7d61f6552731348ccff0e"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/export-backup-files",
@@ -2588,15 +2588,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "f0fbd7cded0f3dc670c3b955a9cec80692139833691e382787ea40bdaad82190"
+          "sha256": "3e2aaa2907220b856cacbcc7fd16bb18274a61edee22f1b3eb55cc424a9a7046"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "048ef56d3b2c8a4ebd890e1a6bf2f24819893e7175d2f6fbf4a6498e9388654f"
+          "sha256": "fa61c94e44f37abbbfb903726807ef1f35163c3d07681e7f7b65419b5aece0ab"
         }
       ],
-      "inputs_sha256": "f21114664755fa9f5591835367edbce3c22f73421c64a4bb16c08e1ebaa9bd51"
+      "inputs_sha256": "8ecf45a54a9a918a40b9e95f3e78b0e038d6d2ebeb7fa4f9e47f8438adc81099"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
@@ -2607,7 +2607,7 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-          "sha256": "2348047267b9e26d8fcc85f372d46b13d49a98be221a5c1d95ead46bf966ce95"
+          "sha256": "767d72a1708719741851be802dbe22e47e3138d7f174453117989e5698ebcbe0"
         },
         {
           "manual": "guides-byoc",
@@ -2615,7 +2615,7 @@
           "sha256": "59b251b71acf2ca1bccb043f144429136031865b480ff200f63ed3980d2e23dc"
         }
       ],
-      "inputs_sha256": "b10ea8805a074c49c750d574fd8f30692c1982d2cc6aa7523ecfa99f219feaf9"
+      "inputs_sha256": "d0c6b2f1b01ad56856b021d8b7c29fe7cba1521072084abd2056943c707a752c"
     },
     {
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
@@ -2957,7 +2957,7 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
-          "sha256": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da"
+          "sha256": "3aa8b21672a1e9fcd12586c273edd97f3b3eb4109d871de9f7038e0e411ae174"
         },
         {
           "manual": "guides-byoc",
@@ -2965,7 +2965,7 @@
           "sha256": "fa9e4701c8ebb441d527b2209930cedb9653dd6c4356f391f3c3e778e87d734a"
         }
       ],
-      "inputs_sha256": "90b6015d6ffb241a812552921fdc50b1f42b1b96d852acbfd6ad6b25f6e66ee9"
+      "inputs_sha256": "c027b3f27362f95d1f52bb339478b22656d0a34b4f38d710b2ab53f6bdc7c035"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
@@ -2995,7 +2995,7 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-          "sha256": "869d84fd44534be4600e6418aba635240c83f655e68acba92dfcfbf9ab8ccc34"
+          "sha256": "700076956d6a1920355b8ebbcbb1470a639598c74a16a86fe4bc17b724e889f5"
         },
         {
           "manual": "guides-byoc",
@@ -3003,7 +3003,7 @@
           "sha256": "b7a168ba55f1aecdd07e3ff66835c61075e495c43802c97153b87992636c1589"
         }
       ],
-      "inputs_sha256": "5ae73789b49bf667a6e73864facb06ee6f8a972a408de935b6d150babb7331f3"
+      "inputs_sha256": "84e41054be00e82fd4153531b54bcc3a6c18c9418ecd31c60951b982bf9f2137"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
@@ -3014,15 +3014,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f"
+          "sha256": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "c012ab91a02fe430167fda325742127d201967c900315118cdd68480f34dbea7"
+          "sha256": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679"
         }
       ],
-      "inputs_sha256": "9843186e0e478fec2ed7ef75f4660eda9812f81148e5c64f28728dc752dab437"
+      "inputs_sha256": "6c95b196d7708646d9e3ad8f798f847b8d5f12a6ece113159e81455102a129f4"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
@@ -3204,15 +3204,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "0f80157f0cd1667251f95e1fd68874ad320413dcd264f516591b62855d821969"
+          "sha256": "c43a605cc00decc3e16c5337937694e24be9f2b495feae1c4f5efdf581670272"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "e93db168c9c096e082c833fa278809ccdc221adf0124ad19bf737c7e90b73e60"
+          "sha256": "945b478d700b9f536ade72f25f011e367a2bdb6ceb959a79a264640023131647"
         }
       ],
-      "inputs_sha256": "6d5813dd37201398f5e6a62b2da251f7ef1bbf98ec652719ed7c5a6d9cb519b2"
+      "inputs_sha256": "02ff54fcd059f9de5f98eb48cb8497e9f7458199ffbadc7edcb7ab8458122f3c"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
@@ -3432,15 +3432,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/cmek.md",
-          "sha256": "a1a1ae23947ac562b9946a6bcce098df7db41301e64836c45d2f424328732574"
+          "sha256": "f93b626a29e3b347d52bc854508cfeef8a43a3707287d6ef42aff2f6a9eedcc0"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cmek/cmek.md",
-          "sha256": "079cfe7dfc2c416a35fc2dd0b30d2eeb095a5e9aa4af5685cf0940b2173aa6d5"
+          "sha256": "41a81e28439d593b824039fb5d4684ec805a6c9ceb84b89c91c4996449bd00cb"
         }
       ],
-      "inputs_sha256": "b64e723765aa97760476e6e99e8f8d95af89ee903ec2c4864d180e7ec8db0c28"
+      "inputs_sha256": "2775e1ea966bd4dd52a4a6cc517c9e5c2f5d395ebaf3e27d8a72433a0c52a117"
     },
     {
       "page_url": "tutorials/management/cmek/gcp-kms",
@@ -3573,10 +3573,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-          "sha256": "9f1f76dafc5e77b2e12051eb9402b9f3d06c264fa32e0ef6dc27b27aa3b4a118"
+          "sha256": "2618289d86c0a0e5486b9829f31e0ba6f42004fa793bdf2ac28b7f8d70669e6e"
         }
       ],
-      "inputs_sha256": "7bd3da339440d5e6f98c27319ed3fcb4ab55a16449610dc09548780679838e27"
+      "inputs_sha256": "d51b59f1f6ed172025774fa17631bbeefad1c10c0b049f5aff94ea3a65845a11"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",

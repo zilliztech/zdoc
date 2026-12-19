@@ -24,18 +24,6 @@ import Procedures from '@site/src/components/Procedures';
 
 Instead of managing snapshots programmatically using SDKs, you can also manage them in the Zilliz Cloud console. In this guide, you will learn how to create a snapshot, restore it to a new collection, drop it, and configure snapshot policies for Zilliz Cloud to create snapshots on a schedule.
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-This feature is available only for Dedicated clusters.
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="Note">
 
 This feature is available only for Dedicated clusters.
@@ -43,8 +31,6 @@ This feature is available only for Dedicated clusters.
 Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 
 </Admonition>
-
-</NextChannel>
 
 ## Create a snapshot\{#create-a-snapshot}
 

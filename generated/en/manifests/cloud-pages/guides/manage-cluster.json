@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "page_id": "manage-cluster",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "9c3c1b49058960674f7931f05956ee39e4adc7359e80e2356cdd9f922ff59c06",
+  "source_sha256": "d09374859897d0c11ff68eff6ca4c359d2dc55db46a2004db496af4c0f026087",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
+      "sha256": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b",
       "channels": {
-        "current_sha256": "f780e8c74497df3d967a8604b023f252f1fcec88dcc20c49abf07493f8255c6a",
+        "current_sha256": "88668c57ae1fb7149b8aba7e2c1961b340fd071406af5181788c0b2cb61a7eb0",
         "next_sha256": "88668c57ae1fb7149b8aba7e2c1961b340fd071406af5181788c0b2cb61a7eb0"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "c012ab91a02fe430167fda325742127d201967c900315118cdd68480f34dbea7",
+      "sha256": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679",
       "channels": {
-        "current_sha256": "0bcd45dae53c1f5f639765f4145c083ce261ad1fccd01349ab50e91b40ea057b",
+        "current_sha256": "5b9405a9dc1a7cf0eb96ba0eb8f81b493818caed1c69012f50c17a4d95435881",
         "next_sha256": "5b9405a9dc1a7cf0eb96ba0eb8f81b493818caed1c69012f50c17a4d95435881"
       }
     }

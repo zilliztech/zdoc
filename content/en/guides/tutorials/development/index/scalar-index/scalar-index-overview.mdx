@@ -38,21 +38,6 @@ Consider indexing fields used in frequent or slow filters. For each field you in
 
 Open an index guide for its supported filters, parameters, and creation steps:
 
-<NextChannel action="exclude">
-
-| Index type | Use for |
-| --- | --- |
-| [INVERTED](./inverted-index-type) | Equality, membership, and range filters. |
-| [BITMAP](./bitmap-index-type) | Fields with few distinct values, such as status codes. |
-| [STL_SORT](./slt-sort-index-type) | Value lookups and range filters. |
-| [TRIE](./trie-index-type) | Exact string lookups and prefix matching on `VARCHAR` fields. |
-| [NGRAM](./ngram-index-type) | LIKE and eligible regex filters. |
-| [RTREE](./rtree-index-type) | Spatial filters on `GEOMETRY` fields. |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 | Index type | Use for |
 | --- | --- |
 | [INVERTED](./inverted-index-type) | Equality, membership, and range filters. |
@@ -63,12 +48,9 @@ Open an index guide for its supported filters, parameters, and creation steps:
 | [FMINDEX](./fmindex-index-type) | Exact anchored LIKE matching and eligible regex filters on `VARCHAR` fields (Milvus 3.0.7 or later). |
 | [RTREE](./rtree-index-type) | Spatial filters on `GEOMETRY` fields. |
 
-</NextChannel>
-
 Check the field compatibility table below and the selected index's filter support before creating an index.
 
 <a id="filter-execution"></a>
-
 <details id="Filter-execution">
 <summary><strong>How filters use indexes</strong></summary>
 
@@ -97,28 +79,6 @@ An index serves only eligible expressions; other filters can scan the data. Arit
 
 Find your field's data type to see its supported explicit indexes. In array rows, `ARRAY<T>` means `ARRAY` with `element_type=T`:
 
-<NextChannel action="exclude">
-
-| Field type | Explicit index types | Conditions |
-| --- | --- | --- |
-| `BOOL` | `INVERTED`, `BITMAP` | Scalar Boolean fields do not support `STL_SORT`. |
-| `INT8`, `INT16`, `INT32`, `INT64` | `INVERTED`, `BITMAP`, `STL_SORT` | `BITMAP` is unavailable on primary-key fields. |
-| `FLOAT`, `DOUBLE` | `INVERTED`, `STL_SORT` | Explicit `BITMAP` is unavailable. |
-| `VARCHAR` | `INVERTED`, `BITMAP`, `STL_SORT`, `TRIE`, `NGRAM` | `BITMAP` is unavailable on primary-key fields. See [index selection by filter](#String-pattern-indexes). |
-| `TIMESTAMPTZ` | `STL_SORT` | See [TIMESTAMPTZ Field](./use-timestamptz-field). |
-| `GEOMETRY` | `RTREE` | See [RTREE](./rtree-index-type). |
-| `ARRAY<BOOL>` | `INVERTED`, `BITMAP` | See [Array index support](./use-array-fields#Array-index-support). |
-| `ARRAY<INT8>`, `ARRAY<INT16>`, `ARRAY<INT32>`, `ARRAY<INT64>` | `INVERTED`, `BITMAP` | See [Array index support](./use-array-fields#Array-index-support). |
-| `ARRAY<FLOAT>`, `ARRAY<DOUBLE>` | `INVERTED` | See [Array index support](./use-array-fields#Array-index-support). |
-| `ARRAY<VARCHAR>` | `INVERTED`, `BITMAP` | See [Array index support](./use-array-fields#Array-index-support). |
-| `JSON` | Depends on the indexed path and cast type. | Check [JSON path compatibility and requirements](./json-indexing#understand-cast-types). |
-| StructArray non-vector subfields | Depends on the subfield's data type. | Index subfields separately; `BOOL` subfields cannot use explicit `STL_SORT`. See [subfield rules](./index-struct-array#create-scalar-indexes). |
-| `TEXT` | None | User-created scalar indexes, including `AUTOINDEX`, are unavailable. |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 | Field type | Explicit index types | Conditions |
 | --- | --- | --- |
 | `BOOL` | `INVERTED`, `BITMAP` | Scalar Boolean fields do not support `STL_SORT`. |
@@ -135,38 +95,14 @@ Find your field's data type to see its supported explicit indexes. In array rows
 | StructArray non-vector subfields | Depends on the subfield's data type. | Index subfields separately; `BOOL` subfields cannot use explicit `STL_SORT`. See [subfield rules](./index-struct-array#create-scalar-indexes). |
 | `TEXT` | None | User-created scalar indexes, including `AUTOINDEX`, are unavailable. |
 
-</NextChannel>
-
 <Admonition type="info" icon="📘" title="Notes">
 
 > Scalar indexes, including `AUTOINDEX`, do not support recursive ARRAY fields or arrays with nullable elements. See [Array index support](./use-array-fields#Array-index-support) for ordinary-array filters and [Index StructArray Fields](./index-struct-array#create-scalar-indexes) for subfield rules.
 
 </Admonition>
 
+
 <a id="string-pattern-indexes"></a>
-
-<NextChannel action="exclude">
-
-<details id="String-pattern-indexes">
-<summary><strong>Choose an index for VARCHAR filters</strong></summary>
-
-For a `VARCHAR` field, compare compatible indexes based on your filters:
-
-| Filtering need | Index guides and conditions |
-| --- | --- |
-| Exact string lookups and prefixes | [TRIE](./trie-index-type#Queries-accelerated-by-TRIE), [STL_SORT](./slt-sort-index-type#Queries-accelerated-by-STLSORT), or [INVERTED](./inverted-index-type#Queries-accelerated-by-INVERTED). |
-| Few distinct string values | [BITMAP](./bitmap-index-type#Queries-accelerated-by-BITMAP); patterns are evaluated against indexed values. |
-| LIKE or regex with suitable fixed literals | [NGRAM](./ngram-index-type#Queries-accelerated-by-NGRAM) on `VARCHAR` fields or JSON string paths, subject to gram-length and recheck conditions. |
-| Regex without usable fixed literals | The query can scan data or evaluate many indexed values; check the selected index's conditions. |
-
-Ranges on `VARCHAR` use string ordering, even when strings contain numbers. Index use depends on query planning, extractable literals, cardinality, and data distribution. See [Pattern Matching](./pattern-match#accelerate-pattern-matching-with-indexes) for planning rules. For JSON string paths, check the path and cast requirements in [JSON Indexing](./json-indexing).
-
-</details>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <details id="String-pattern-indexes">
 <summary><strong>Choose an index for VARCHAR filters</strong></summary>
 
@@ -182,8 +118,6 @@ For a `VARCHAR` field, compare compatible indexes based on your filters:
 Ranges on `VARCHAR` use string ordering, even when strings contain numbers. Index use depends on query planning, extractable literals, cardinality, and data distribution. See [Pattern Matching](./pattern-match#accelerate-pattern-matching-with-indexes) for planning rules. For JSON string paths, check the path and cast requirements in [JSON Indexing](./json-indexing).
 
 </details>
-
-</NextChannel>
 
 <a id="how-autoindex-selects"></a>
 <a id="How-AUTOINDEX-selects"></a>

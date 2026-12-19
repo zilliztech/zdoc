@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "page_id": "storage-cost",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "13b84fca2634cb9f546fc551f87192c3edf547224edf2922d40c7359e5d84424",
+  "source_sha256": "bdd198197dda60e5c48c1af794321a86b7308f361fcf6c20a7ab0d6c6c11d4e5",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "sha256": "9f1f76dafc5e77b2e12051eb9402b9f3d06c264fa32e0ef6dc27b27aa3b4a118",
+      "sha256": "2618289d86c0a0e5486b9829f31e0ba6f42004fa793bdf2ac28b7f8d70669e6e",
       "channels": {
-        "current_sha256": "3e3f1f19fa2575c7bb9272a948b9c75da9d598de58070afae5fe2ab5f2cb825c",
+        "current_sha256": "1b7e02a856ce45c7019dea8f4c0d11a0984fc9659e9774bab164ea9724914391",
         "next_sha256": "1b7e02a856ce45c7019dea8f4c0d11a0984fc9659e9774bab164ea9724914391"
       }
     }

@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "page_id": "create-backup",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
+  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
   "channel": null,
-  "source_sha256": "63fc315c212f2acbc126c8cd4182d312bd8f9d6a7a9419a9aa15dc5966e69ead",
+  "source_sha256": "1b49444d6a4606c7a6953616b9bbe0d4bec7a3137f47e1e6e718cbd0ad8a908c",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22",
+      "sha256": "da28deffa93bf491cea1a5570b371688134edcc4d547f07735e399b67f6335ca",
       "channels": {
-        "current_sha256": "0587e86e0563c799e788ccdff85bc71e246d80465d3c52092bf1692af121946e",
+        "current_sha256": "fdda5d3332ff16314f9dcf13cd07828a4fe5133a3f4e77cf593bf7f71e6888b6",
         "next_sha256": "fdda5d3332ff16314f9dcf13cd07828a4fe5133a3f4e77cf593bf7f71e6888b6"
       }
     },

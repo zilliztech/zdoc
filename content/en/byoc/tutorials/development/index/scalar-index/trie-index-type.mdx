@@ -49,17 +49,7 @@ A `TRIE` index can help evaluate the following conditions on a `VARCHAR` field. 
 
 For expression syntax, see [Basic Operators](./basic-filtering-operators) and [Pattern Matching](./pattern-match).
 
-<NextChannel action="exclude">
-
-Range evaluation may visit multiple indexed strings. Suffix, substring, general `LIKE`, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare [NGRAM](./ngram-index-type) using its pattern eligibility rules.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 Range evaluation may visit multiple indexed strings. Suffix, substring, general `LIKE`, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare [FMINDEX](./fmindex-index-type) and [NGRAM](./ngram-index-type) using their pattern eligibility rules.
-
-</NextChannel>
 
 <a id="best-practices"></a>
 <a id="Best-practices"></a>
@@ -74,6 +64,7 @@ Compare query latency with representative string lengths, prefixes, and result c
 > These are index capabilities, not limits on valid filter expressions. See [Scalar Index](./scalar-index-overview#Filter-execution) for shared lookup constraints. For `AND`, `OR`, `NOT`, and NULL tests (`IS NULL`, `IS NOT NULL`), see [Basic Operators](./basic-filtering-operators).
 
 </Admonition>
+
 
 <a id="how-it-works"></a>
 <a id="How-it-works"></a>
@@ -289,6 +280,7 @@ Use the `drop_index()` method to remove an existing index from a collection.
 > For release requirements when dropping a scalar index, see [Scalar Index](./scalar-index-overview#Drop-index-compatibility).
 
 </Admonition>
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
