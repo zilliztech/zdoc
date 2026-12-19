@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-18T15:15:09.438Z",
+  "generated_at": "2026-12-19T10:59:52.134Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -4667,7 +4667,7 @@
         "page": "cluster-roles",
         "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
         "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
-        "inputs_sha256": "ba972972a347b7e60ca51fc855eb65d9de938aadb52e03767f9fb399ef32d42a",
+        "inputs_sha256": "b22f35d69ed9f98d94ce52f0f14d4fbf7427a78e5b4be5d7b102cc4645d2f660",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -29454,7 +29454,7 @@
         "page": "cluster-roles",
         "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
         "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
-        "inputs_sha256": "ba972972a347b7e60ca51fc855eb65d9de938aadb52e03767f9fb399ef32d42a",
+        "inputs_sha256": "b22f35d69ed9f98d94ce52f0f14d4fbf7427a78e5b4be5d7b102cc4645d2f660",
         "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
         "channel": "current",
         "publish": [
@@ -35090,7 +35090,7 @@
     "toctbl7e5a75dc5815e160a3": "eaecc0751a3ad30a8a5cf1c6adad97cdb8cfaefed00303f4af569ac7b4ad8e71",
     "toctblb6524bed8b6d3d994e": "c81be21d03f6b12a8e12dfc8a5f3cd52ecf3e0c257954934b18f093476254efb",
     "toctblbeafc990c780167d83": "5fa575a5a981bcb1d99c6907419913f71cdd2d778cfe6cd8c63ee61c421bb106",
-    "toctblbed7849ab09bc3ebdf": "94ff1e2e99b86551d9ce70e4a433bb67c745574f44bf01d3d7939232b5856933",
+    "toctblbed7849ab09bc3ebdf": "5f1d82650a23628a39c50899e9aa7b6772a32679942f10da1be6694ca9bc9d1c",
     "toctbld24284967097ff5d48": "8c126b07bc066cfdd01d8b061b87f9676d4cc6b5a195c12e872a19973dcdcfb9"
   },
   "control_plane_source": "git-toc",

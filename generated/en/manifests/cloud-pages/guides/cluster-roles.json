@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "cluster-roles",
-  "master_sha": "5a997ebc8ce540e5984b18800944b17a96aad246",
-  "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+  "master_sha": "ed97514a3697a8bed1ca9d7f98ce60f155b893f7",
+  "dev_commit": "0685a7160125e208027f4f72e4ff9e000d271ca0",
   "channel": null,
-  "source_sha256": "84cf27f43603ea6e86404ca331c349aa1e5f2fec995326fdad16fbe9b2a107ca",
+  "source_sha256": "0c89f34709fe9d4411c06208144e52cb79f754497bd0326156534dbda5498157",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "d2825827682a8b6ae930f3e8fd4c6d9fbb92cec335814bad2552872e2f6ca5f9",
+      "sha256": "0d2f07b480fde30bcc5510060fa1f36a6f04e4a566535dbe1eae83c06906410a",
       "channels": {
-        "current_sha256": "2ca74cc14a581a65bf5bcc0cc0fa8c97d5cf1c674721cae21558d83e69071bfe",
-        "next_sha256": "2ca74cc14a581a65bf5bcc0cc0fa8c97d5cf1c674721cae21558d83e69071bfe"
+        "current_sha256": "71ff8493763775fb1fd63f2622951e42ea0b392bb1fb58b7e94367800d1ecd09",
+        "next_sha256": "71ff8493763775fb1fd63f2622951e42ea0b392bb1fb58b7e94367800d1ecd09"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "22840faa433da0c12f9f73b19d36c01cbb22e42e189046a825eca2dde351003f",
+      "sha256": "2963b4d3523ae9093f2b7179935685fd2cccedb329f2c646c0600a687aa3bb10",
       "channels": {
-        "current_sha256": "bf1828a128aa3c00122978fb59dbae573de8963f77c8e9e2df130d5179fd0364",
-        "next_sha256": "bf1828a128aa3c00122978fb59dbae573de8963f77c8e9e2df130d5179fd0364"
+        "current_sha256": "bee706296c4ce9f7f3df4f45fa153b148132241aa7ba3979aedd3c0b6b1f3cd9",
+        "next_sha256": "bee706296c4ce9f7f3df4f45fa153b148132241aa7ba3979aedd3c0b6b1f3cd9"
       }
     }
   ],
