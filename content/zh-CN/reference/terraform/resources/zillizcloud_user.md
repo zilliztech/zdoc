@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud 集群中用户的 Zilliz Cloud Terraform Provider 资源。 该资源支持通过集群的连接地址为特定集群创建、更新和删除用户。 典型用例：管理用于访问控制和租户隔离的数据库用户。 | Cloud"
-sidebar_position: 21
+sidebar_position: 23
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

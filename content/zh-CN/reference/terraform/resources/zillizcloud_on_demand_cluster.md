@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 On-demand Query Cluster 的 Zilliz Cloud Terraform Provider 资源。由于公开 API 不提供更新端点，可配置字段仅支持通过替换进行更改。 | Cloud"
-sidebar_position: 14
+sidebar_position: 16
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

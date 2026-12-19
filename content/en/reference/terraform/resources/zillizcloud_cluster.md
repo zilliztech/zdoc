@@ -134,12 +134,49 @@ resource "zillizcloud_cluster" "private_only_cluster" {
   project_id             = data.zillizcloud_project.default.id
   public_address_enabled = false
 }
+
+# Use an AVAILABLE Azure CMEK integration registered in the target project and region.
+# Its key_identifier must be a versionless URL: https://<vault>.vault.azure.net/keys/<key>.
+variable "azure_cmek_integration_id" {
+  type        = string
+  description = "ID of an existing Azure CMEK integration."
+}
+
+variable "azure_cmek_cluster_version" {
+  type = object({
+    milvus_version = string
+    channel        = string
+  })
+  description = "A Milvus version and channel supporting CMEK in the integration's region."
+}
+
+data "zillizcloud_customer_managed_encryption_key" "azure" {
+  id = var.azure_cmek_integration_id
+
+  lifecycle {
+    postcondition {
+      condition     = self.status == "AVAILABLE"
+      error_message = "The Azure CMEK integration must be AVAILABLE before creating the cluster."
+    }
+  }
+}
+
+resource "zillizcloud_cluster" "azure_cmek_cluster" {
+  cluster_name   = "Azure-CMEK-cluster"
+  project_id     = data.zillizcloud_customer_managed_encryption_key.azure.project_id
+  region_id      = data.zillizcloud_customer_managed_encryption_key.azure.region_id
+  key_identifier = data.zillizcloud_customer_managed_encryption_key.azure.key_identifier
+  plan           = "Enterprise"
+  cu_size        = 1
+  cu_type        = "Performance-optimized"
+  version        = var.azure_cmek_cluster_version
+}
 ```
 
 ## Schema\{#schema}
 
 - `aws_cse_key_arn` (String)\
-    The ARN of the AWS KMS key used for client-side encryption (CSE). Only used for BYOC clusters. Immutable after creation.
+    Legacy alias for key_identifier. Existing configurations and state remain supported for all clouds. Prefer key_identifier for new configurations. If both fields are configured they must match; switching field names for the same key does not change the cluster. The effective key is immutable after creation.
 - `bucket_info` (Attributes)\
     Bucket information for the cluster. Only used for BYOC clusters.
     - `bucket_name` (String) **Required**\
@@ -178,6 +215,8 @@ resource "zillizcloud_cluster" "private_only_cluster" {
     The desired status of the cluster. Possible values are RUNNING and SUSPENDED. Defaults to RUNNING.
 - `id` (String) **Read-only**\
     Cluster identifier
+- `key_identifier` (String)\
+    Encryption key identifier for a Dedicated cluster: an AWS KMS key ARN, GCP CryptoKey resource name, or versionless Azure AES Key Vault key URL. The key must be registered as an AVAILABLE CMEK integration in the same project and region. Supported for SaaS and BYOC subject to backend eligibility. Immutable after creation; omit both key fields on an existing cluster to preserve its key during in-place updates. When replacing an encrypted cluster (for example on version or project changes), explicitly set key_identifier (or "" to create an unencrypted replacement). The legacy aws_cse_key_arn alias is retained in state with the same value. When importing, the key can only be recovered if the cluster API returns it.
 - `labels` (Map of String)\
     A map of labels to assign to the cluster. Labels are key-value pairs that can be used to organize and categorize clusters.
 - `load_balancer_security_groups` (Set of String)\

@@ -5,7 +5,7 @@
   "title": "zillizcloud_byoc_i_project_settings (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_byoc_i_project_settings",
   "file": "data-sources/zillizcloud_byoc_i_project_settings.md",
-  "order": 25,
+  "order": 27,
   "summary": "BYOC-I Project Settings resource for managing project configurations.",
   "lifecycle": {
     "beta": false,

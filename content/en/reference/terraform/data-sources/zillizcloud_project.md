@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "Returns a Zilliz Cloud project by ID or name. Use it to reference the default project or a specific project when creating clusters and other resources. | Cloud"
-sidebar_position: 39
+sidebar_position: 44
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

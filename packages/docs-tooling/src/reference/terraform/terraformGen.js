@@ -81,11 +81,15 @@ function yamlString(value) {
 
 // Upstream MarkdownDescription prose is plain markdown, but the pages are MDX:
 // a bare `{`/`}` starts a JSX expression and fails the build with an acorn
-// error, and upstream sometimes writes multi-line "inline" code spans that MDX
-// cannot parse either. The sanitizer is deterministic and content-preserving:
-// multi-line code spans become fenced blocks (braces inside fences are safe),
-// single-line code spans are preserved verbatim, and every remaining brace is
-// backslash-escaped so it renders literally.
+// error, a bare `<name>` is parsed as a JSX element and fails with "Expected a
+// closing tag" (2026-12-19 sync candidate: the CMEK descriptions carry
+// `https://<vault-name>.vault.azure.net/keys/<key-name>`), and upstream
+// sometimes writes multi-line "inline" code spans that MDX cannot parse
+// either. The sanitizer is deterministic and content-preserving: multi-line
+// code spans become fenced blocks (braces inside fences are safe), single-line
+// code spans are preserved verbatim, and every remaining brace and every
+// remaining `<` that could open a JSX tag is backslash-escaped so it renders
+// literally.
 function mdxSafeText(text) {
   const protectedBlocks = []
   const protect = content => {
@@ -102,6 +106,9 @@ function mdxSafeText(text) {
     .replace(/`[^`\n]*`/g, protect)
     .replace(/(?<!\\)\{/g, '\\{')
     .replace(/(?<!\\)\}/g, '\\}')
+    // Only a `<` followed by a letter or `/` can open a JSX tag (matching the
+    // MDX parser's own heuristic); `<3`, `< ` and `<<` stay untouched.
+    .replace(/(?<!\\)<(?=[A-Za-z/])/g, '\\<')
     .replace(/\u0000(\d+)\u0000/g, (match, index) => protectedBlocks[Number(index)])
 }
 
@@ -373,6 +380,7 @@ module.exports = {
   convertCalloutBlockquotes,
   formatAttributeType,
   generateReference,
+  mdxSafeText,
   renderAttributeRows,
   renderBody,
   renderPage,

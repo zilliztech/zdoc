@@ -112,6 +112,13 @@ test('composes the exact dev-plus-tooling candidate, pins authoritative paths, a
   assert.ok(commands.some(command => command.startsWith('pnpm docs-tooling publish-group --site en --group rest --stage fetch')));
   assert.ok(commands.includes('pnpm docs-tooling validate-revision-inventory --site en'));
   assert.ok(commands.indexOf('pnpm install --frozen-lockfile') < commands.indexOf('pnpm docs-tooling validate-revision-inventory --site en'));
+  // The MDX compile sweep runs in the candidate after regeneration and before
+  // the revision-inventory gate: it is the pipeline's first real MDX compile.
+  const sweepIndex = commands.findIndex(command => command.includes('rehearse-sync-candidate-mdx-sweep.js'));
+  assert.notEqual(sweepIndex, -1, 'the rehearsal must run the MDX compile sweep');
+  assert.equal(fake.calls[sweepIndex].command, process.execPath, 'the sweep runs in-process of a child node so it uses the candidate node_modules');
+  assert.ok(sweepIndex > commands.indexOf('pnpm install --frozen-lockfile'));
+  assert.ok(sweepIndex < commands.indexOf('pnpm docs-tooling validate-revision-inventory --site en'));
 });
 
 test('the regenerated candidate keeps the working tree clean and the candidate SHA at HEAD', () => {

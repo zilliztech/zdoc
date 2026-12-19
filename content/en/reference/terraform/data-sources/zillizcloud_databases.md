@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "List databases of a given cluster by connect_address | Cloud"
-sidebar_position: 32
+sidebar_position: 37
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

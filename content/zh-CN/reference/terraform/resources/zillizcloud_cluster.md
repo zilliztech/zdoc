@@ -134,12 +134,49 @@ resource "zillizcloud_cluster" "private_only_cluster" {
   project_id             = data.zillizcloud_project.default.id
   public_address_enabled = false
 }
+
+# Use an AVAILABLE Azure CMEK integration registered in the target project and region.
+# Its key_identifier must be a versionless URL: https://<vault>.vault.azure.net/keys/<key>.
+variable "azure_cmek_integration_id" {
+  type        = string
+  description = "ID of an existing Azure CMEK integration."
+}
+
+variable "azure_cmek_cluster_version" {
+  type = object({
+    milvus_version = string
+    channel        = string
+  })
+  description = "A Milvus version and channel supporting CMEK in the integration's region."
+}
+
+data "zillizcloud_customer_managed_encryption_key" "azure" {
+  id = var.azure_cmek_integration_id
+
+  lifecycle {
+    postcondition {
+      condition     = self.status == "AVAILABLE"
+      error_message = "The Azure CMEK integration must be AVAILABLE before creating the cluster."
+    }
+  }
+}
+
+resource "zillizcloud_cluster" "azure_cmek_cluster" {
+  cluster_name   = "Azure-CMEK-cluster"
+  project_id     = data.zillizcloud_customer_managed_encryption_key.azure.project_id
+  region_id      = data.zillizcloud_customer_managed_encryption_key.azure.region_id
+  key_identifier = data.zillizcloud_customer_managed_encryption_key.azure.key_identifier
+  plan           = "Enterprise"
+  cu_size        = 1
+  cu_type        = "Performance-optimized"
+  version        = var.azure_cmek_cluster_version
+}
 ```
 
 ## Schema\{#schema}
 
 - `aws_cse_key_arn` (字符串)\
-    用于客户端加密（CSE）的 AWS KMS 密钥 ARN。仅用于 BYOC 集群。创建后不可修改。
+    key_identifier 的旧版别名。所有云均继续支持现有配置和 state。新配置请优先使用 key_identifier。如果同时配置这两个字段，则它们的值必须一致；对同一个密钥切换字段名称不会更改集群。生效的密钥在创建后不可更改。
 - `bucket_info` (属性)\
     集群的存储桶信息。仅用于 BYOC 集群。
     - `bucket_name` (字符串) **必填**\
@@ -178,6 +215,8 @@ resource "zillizcloud_cluster" "private_only_cluster" {
     集群的期望状态。可选值为 RUNNING 和 SUSPENDED。默认为 RUNNING。
 - `id` (字符串) **只读**\
     集群标识符
+- `key_identifier` (字符串)\
+    Dedicated 集群的加密密钥标识符：AWS KMS 密钥 ARN、GCP CryptoKey 资源名称，或无版本的 Azure AES Key Vault 密钥 URL。该密钥必须已在同一项目和地域中注册为 AVAILABLE 状态的 CMEK 集成。在满足后端资格条件的前提下，支持 SaaS 和 BYOC。创建后不可更改；在已有集群上省略两个密钥字段，可在就地更新期间保留其密钥。替换已加密的集群时（例如版本或项目发生变更），请显式设置 key_identifier（或设置 "" 以创建不加密的替换集群）。旧版别名 aws_cse_key_arn 会以相同的值保留在 state 中。导入时，只有当集群 API 返回该密钥时才能将其恢复。
 - `labels` (映射 of 字符串)\
     要分配给集群的标签映射。标签是可用于组织和分类集群的键值对。
 - `load_balancer_security_groups` (集合 of 字符串)\

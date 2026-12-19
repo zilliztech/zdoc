@@ -5,7 +5,7 @@
   "title": "zillizcloud_global_cluster (Resource)",
   "slug": "/terraform/resources/zillizcloud_global_cluster",
   "file": "resources/zillizcloud_global_cluster.md",
-  "order": 12,
+  "order": 14,
   "summary": "Manages a Zilliz Cloud Global Cluster. The first cluster entry is created as the primary cluster, and every subsequent entry is created as a secondary cluster.",
   "lifecycle": {
     "beta": false,

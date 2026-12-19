@@ -5,7 +5,7 @@
   "title": "zillizcloud_user_role (Resource)",
   "slug": "/terraform/resources/zillizcloud_user_role",
   "file": "resources/zillizcloud_user_role.md",
-  "order": 22,
+  "order": 24,
   "summary": "Manages the roles assigned to a user in a Zilliz Cloud cluster.\nThis resource allows you to grant or revoke one or more roles for a specific user within a cluster using its connect address.\nTypical use case: manage user permissions and access control for database security and multi-tenant environments.",
   "lifecycle": {
     "beta": false,

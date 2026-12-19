@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理组织或项目本地服务账号的 Zilliz Cloud Terraform Provider 资源，包括其所有角色和项目分配。创建组织账号时必须在 org_role_id 和 project_assignments 中恰好指定其一。在已有账号上同时省略两者，以保留其访问权限。项目本地账号使用 project_scope 和可选的 project_role_ids。删除账号前，请先删除其所有关联的 API 密钥。已禁用的账号必须先启用才能编辑元数据或权限；请先通过单独的 apply 将其启用，再创建或更新密钥。 | Cloud"
-sidebar_position: 19
+sidebar_position: 21
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

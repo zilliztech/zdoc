@@ -10,7 +10,6 @@
   },
   "productionQueueWorkflows": [
     "fetch-docs.yml",
-    "fetch-guides-requested.yml",
     "publish-translation.yml",
     "repair-fetch-dev.yml",
     "sync-master-tooling-to-dev.yml"

@@ -23,10 +23,10 @@ function committedPages() {
 
 test('committed fragment set covers the pinned provider release', () => {
   const {pages, byName} = committedPages()
-  assert.equal(pages.length, 47)
+  assert.equal(pages.length, 52)
   assert.equal(pages.filter(page => page.kind === 'provider').length, 1)
-  assert.equal(pages.filter(page => page.kind === 'resource').length, 23)
-  assert.equal(pages.filter(page => page.kind === 'data-source').length, 23)
+  assert.equal(pages.filter(page => page.kind === 'resource').length, 25)
+  assert.equal(pages.filter(page => page.kind === 'data-source').length, 26)
   const provider = pages[0]
   assert.equal(provider.name, 'zillizcloud')
   assert.equal(provider.file, 'index.md')
@@ -56,6 +56,7 @@ test('only resources with an upstream import example publish an Import section',
   const importing = pages.filter(page => page.import).map(page => page.name).sort()
   assert.deepEqual(importing, [
     'zillizcloud_cluster_restore',
+    'zillizcloud_customer_managed_encryption_key',
     'zillizcloud_service_account',
     'zillizcloud_service_account_api_key',
   ])

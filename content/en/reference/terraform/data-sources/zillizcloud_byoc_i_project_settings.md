@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "BYOC-I Project Settings resource for managing project configurations. | Cloud"
-sidebar_position: 25
+sidebar_position: 27
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

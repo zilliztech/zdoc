@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "List indexes of a given collection by connect_address, db_name, and collection_name | Cloud"
-sidebar_position: 35
+sidebar_position: 40
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

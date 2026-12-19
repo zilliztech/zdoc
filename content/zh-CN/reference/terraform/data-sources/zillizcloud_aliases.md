@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询数据库别名的 Zilliz Cloud Terraform Provider 数据源。如果指定了 collection_name，则仅返回该 Collection 的别名。如果省略 collection_name，则返回数据库中的所有别名。 | Cloud"
-sidebar_position: 24
+sidebar_position: 26
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar
