@@ -22,9 +22,4 @@ transforms:
     content: {file: cloud-further-readings.md}
   - operation: replace
     target: {block: snapshots-milvus-table}
-    channel: current
-    content: {file: cloud-milvus-table.md}
-  - operation: replace
-    target: {block: snapshots-milvus-table}
-    channel: next
     content: {file: cloud-milvus-table-next.md}
