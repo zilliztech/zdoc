@@ -8,7 +8,6 @@ const workflowDirectory = path.join(process.cwd(), '.github', 'workflows')
 const PRODUCTION_DEV_QUEUE = 'docs-production-dev'
 const PRODUCTION_QUEUE_OWNERS = Object.freeze(new Map([
   ['fetch-docs.yml', {conditional: false}],
-  ['fetch-guides-requested.yml', {conditional: false}],
   // Recovery never owns the production queue: its whole run stays on a unique
   // read-only group and publication is delegated to publish-translation.yml.
   ['recover-translation.yml', {conditional: true, expectedGroup: "${{ format('translation-recovery-readonly-{0}', github.run_id) }}"}],
@@ -18,7 +17,6 @@ const PRODUCTION_QUEUE_OWNERS = Object.freeze(new Map([
 ]))
 const TOP_LEVEL_WRITER_INVENTORY = Object.freeze(new Map([
   ['fetch-docs.yml', ['prepare', 'publish_ready', 'reconcile_reference_state']],
-  ['fetch-guides-requested.yml', ['publish_ready']],
   ['translate-codex.yml', ['publish_ready']],
   ['publish-translation.yml', ['publish_ready']],
   ['sync-master-tooling-to-dev.yml', ['sync']],
@@ -86,7 +84,6 @@ const publishingWorkflows = new Set([
   'shared-docs-lock.yml',
   'fetch-docs.yml',
   'publish-translation.yml',
-  'fetch-guides-requested.yml',
   'recover-translation.yml',
   'translate-codex.yml',
   'sync-master-tooling-to-dev.yml',
@@ -1853,7 +1850,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     }
 
     if (publishingWorkflows.has(file)) {
-      if (file === 'fetch-docs.yml' || file === 'fetch-guides-requested.yml' || file === 'translate-codex.yml' || file === 'publish-translation.yml') {
+      if (file === 'fetch-docs.yml' || file === 'translate-codex.yml' || file === 'publish-translation.yml') {
         const writableJobs = Object.entries(workflow.jobs || {}).filter(([, job]) => job?.permissions?.contents === 'write')
         const expected = TOP_LEVEL_WRITER_INVENTORY.get(file)
         if (workflow.permissions?.contents !== 'read' || workflow.permissions?.actions !== 'read' ||
@@ -3591,23 +3588,6 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push('_fetch-guides-sources.yml: table_matrix baseline recovery expansion must skip when GUIDES_TOC_SOURCE == git')
     }
   }
-  const requestedGuidesSource = readWorkflow('_fetch-guides-requested-sources.yml')
-  if (requestedGuidesSource) {
-    let requestedWorkflow = {}
-    try { requestedWorkflow = yaml.load(requestedGuidesSource) } catch {}
-    const requestedSteps = requestedWorkflow.jobs?.fetch?.steps || []
-    const requestedConfigIndex = requestedSteps.findIndex(step => step.name === 'Resolve site-owned Guides source')
-    const requestedDecisionIndex = requestedSteps.findIndex(step => step.name === 'Evaluate Guides assembly reuse')
-    if (requestedConfigIndex < 0 || requestedConfigIndex >= requestedDecisionIndex ||
-        requestedSteps[requestedConfigIndex]?.run !== 'pnpm docs-tooling guides-source-config --site "${{ inputs.site }}" --github-output "$GITHUB_ENV"') {
-      errors.push('_fetch-guides-requested-sources.yml: site-owned Guides source config must be resolved before assembly decision')
-    }
-    if (/packages\/docs-tooling\/src\/lark\/meta\/assembly\/guides(?:-zh-CN)?\.json/.test(requestedGuidesSource) ||
-        !/--baseline-descriptor "\$assembly_descriptor_path"/.test(requestedGuidesSource)) {
-      errors.push('_fetch-guides-requested-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
-    }
-  }
-
   for (const file of ['_assemble-guides.yml', '_translate-content-group.yml', '_verify-docs.yml']) {
     if (/APP_ID|APP_SECRET/.test(readWorkflow(file))) errors.push(`${file}: non-source job must not receive Feishu app credentials`)
   }

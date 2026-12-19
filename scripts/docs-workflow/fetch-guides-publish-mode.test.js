@@ -12,7 +12,6 @@ const {buildFetchPublicationSelection, FETCH_UNIT_KEYS} = require('./fetch-publi
 const root = path.resolve(__dirname, '../..')
 const load = name => yaml.load(fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8'))
 const ordinary = load('fetch-docs.yml')
-const requested = load('fetch-guides-requested.yml')
 const byId = (workflow, id) => workflow.jobs.prepare.steps.find(step => step.id === id)
 const bash = (script, env) => spawnSync('/bin/bash', ['--noprofile', '--norc', '-euo', 'pipefail', '-c', script],
   {cwd: root, encoding: 'utf8', env: {PATH: process.env.PATH, ...env}})
@@ -43,21 +42,19 @@ function selection(selectedGroup, publish = true, targetBranch = 'dev') {
   })
 }
 
-test('both legacy Fetch entry points default to fetch and reject invalid owner names before resolving refs', () => {
-  for (const workflow of [ordinary, requested]) {
-    assert.equal(workflow.env.GUIDES_PUBLISH_MODE, "${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}")
-    assert.equal(workflow.on.workflow_dispatch.inputs.guides_publish_mode, undefined)
-    for (const mode of ['fetch', 'shadow']) assert.equal(preflight(workflow, {GUIDES_PUBLISH_MODE: mode}).status, 0)
-    for (const mode of ['GIT', 'git ', 'unknown']) {
-      const result = preflight(workflow, {GUIDES_PUBLISH_MODE: mode, PUBLISH: 'false'})
-      assert.equal(result.status, 2)
-      assert.match(result.stderr, /Invalid GUIDES_PUBLISH_MODE/)
-    }
-    assert.equal(preflight(workflow, {PUBLISH: 'false', MEDIA_UPLOAD_MODE: 'skip'}).status, 0)
+test('the Fetch entry point defaults to fetch and rejects invalid owner names before resolving refs', () => {
+  assert.equal(ordinary.env.GUIDES_PUBLISH_MODE, "${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}")
+  assert.equal(ordinary.on.workflow_dispatch.inputs.guides_publish_mode, undefined)
+  for (const mode of ['fetch', 'shadow']) assert.equal(preflight(ordinary, {GUIDES_PUBLISH_MODE: mode}).status, 0)
+  for (const mode of ['GIT', 'git ', 'unknown']) {
+    const result = preflight(ordinary, {GUIDES_PUBLISH_MODE: mode, PUBLISH: 'false'})
+    assert.equal(result.status, 2)
+    assert.match(result.stderr, /Invalid GUIDES_PUBLISH_MODE/)
   }
+  assert.equal(preflight(ordinary, {PUBLISH: 'false', MEDIA_UPLOAD_MODE: 'skip'}).status, 0)
 })
 
-test('Git ownership blocks ordinary, mixed and requested Guides writes regardless of TOC or tooling override', () => {
+test('Git ownership blocks ordinary and mixed Guides writes regardless of TOC or tooling override', () => {
   for (const group of ['guides', 'guides,java', 'rust, guides ,rest', ',guides,,', 'guides,guides']) {
     const result = preflight(ordinary, {SELECTED_GROUP: group, GUIDES_TOC_SOURCE_INPUT: 'feishu',
       FORCE_FULL_FETCH: 'true', TOOLING_REF: 'a'.repeat(40)})
@@ -67,8 +64,6 @@ test('Git ownership blocks ordinary, mixed and requested Guides writes regardles
   assert.equal(preflight(ordinary, {SELECTED_GROUP: 'python,\nselected_group=all'}).status, 2)
   assert.equal(preflight(ordinary, {TARGET_BRANCH: 'isolated'}).status, 0)
   assert.equal(preflight(ordinary, {SELECTED_GROUP: 'java,python'}).status, 0)
-  assert.equal(preflight(requested).status, 2)
-  assert.equal(preflight(requested, {PUBLISH: 'false', MEDIA_UPLOAD_MODE: 'skip', EXECUTION_MODE: 'plan'}).status, 0)
 })
 
 test('Git all keeps every Reference publication unit in the matrix and immutable selection', t => {
@@ -102,25 +97,21 @@ test('a Git-mode writer rejects a retained Guides selection before it can call t
   const runner = temporaryDirectory(t)
   const folder = path.join(runner, 'publication-selection')
   fs.mkdirSync(folder)
-  for (const workflow of [ordinary, requested]) {
-    const steps = workflow.jobs.publish_ready.steps
-    const validate = steps[steps.findIndex(step => step.id === 'publish') - 1]
-    assert.equal(validate.env.PUBLISH, '${{ needs.prepare.outputs.publish }}')
-    const check = (value, mode = 'git') => {
-      fs.writeFileSync(path.join(folder, 'publication-selection.json'), JSON.stringify(value))
-      return bash(validate.run, {RUNNER_TEMP: runner, GUIDES_PUBLISH_MODE: mode,
-        PUBLISH: String(value.inputs.publish), EXPECTED_SELECTION_SHA256: value.selectionSha256})
-    }
-    if (workflow === ordinary) {
-      assert.equal(check(selection('all')).status, 2)
-      assert.equal(check(selection('java,guides')).status, 2)
-      assert.equal(check(selection('rest,terraform,python')).status, 0)
-    }
-    const blocked = check(selection('guides'))
-    assert.equal(blocked.status, 2, blocked.stderr)
-    assert.match(blocked.stderr, /Git publisher owns Guides/)
-    assert.equal(check(selection('guides', false)).status, 0)
-    assert.equal(check(selection('guides'), 'shadow').status, 0)
-    assert.equal(check(selection('guides'), 'unknown').status, 2)
+  const steps = ordinary.jobs.publish_ready.steps
+  const validate = steps[steps.findIndex(step => step.id === 'publish') - 1]
+  assert.equal(validate.env.PUBLISH, '${{ needs.prepare.outputs.publish }}')
+  const check = (value, mode = 'git') => {
+    fs.writeFileSync(path.join(folder, 'publication-selection.json'), JSON.stringify(value))
+    return bash(validate.run, {RUNNER_TEMP: runner, GUIDES_PUBLISH_MODE: mode,
+      PUBLISH: String(value.inputs.publish), EXPECTED_SELECTION_SHA256: value.selectionSha256})
   }
+  assert.equal(check(selection('all')).status, 2)
+  assert.equal(check(selection('java,guides')).status, 2)
+  assert.equal(check(selection('rest,terraform,python')).status, 0)
+  const blocked = check(selection('guides'))
+  assert.equal(blocked.status, 2, blocked.stderr)
+  assert.match(blocked.stderr, /Git publisher owns Guides/)
+  assert.equal(check(selection('guides', false)).status, 0)
+  assert.equal(check(selection('guides'), 'shadow').status, 0)
+  assert.equal(check(selection('guides'), 'unknown').status, 2)
 })
