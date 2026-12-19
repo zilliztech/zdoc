@@ -5,7 +5,7 @@
   "title": "zillizcloud_private_endpoint_whitelist (Resource)",
   "slug": "/terraform/resources/zillizcloud_private_endpoint_whitelist",
   "file": "resources/zillizcloud_private_endpoint_whitelist.md",
-  "order": 17,
+  "order": 19,
   "summary": "Adds an external cloud account to the private link endpoint whitelist.\nLimitations:\nThe upstream API only supports adding whitelist entries; there is no list or delete API.Read is a no-op — drift cannot be detected.Destroy is a no-op — the whitelist entry is not removed from Zilliz Cloud; only from Terraform state.Because the resource ID is set to project_id, at most one whitelist resource may be declared per project.",
   "lifecycle": {
     "beta": false,

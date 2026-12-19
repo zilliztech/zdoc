@@ -17,7 +17,7 @@ function tempRoot() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-gen-'))
 }
 
-test('generates 47 pages and the English sidebar', () => {
+test('generates 52 pages and the English sidebar', () => {
   const root = tempRoot()
   const result = generateReference({
     outputRoot: root,
@@ -27,7 +27,7 @@ test('generates 47 pages and the English sidebar', () => {
     generatedAt: GENERATED_AT,
     writeManifests: false,
   })
-  assert.equal(result.files.length, 47)
+  assert.equal(result.files.length, 52)
   assert.deepEqual(Object.keys(result.sidebars), ['en'])
   assert.deepEqual(Object.keys(result.manifests), [])
   assert.ok(fs.existsSync(path.join(root, 'content/en/reference/terraform/index.md')))
@@ -129,9 +129,9 @@ test('sidebar nests resources and data sources under localized categories', () =
   assert.equal(parsed[0].id, 'terraform/index')
   assert.equal(parsed.length, 3)
   assert.equal(parsed[1].label, 'Resources')
-  assert.equal(parsed[1].items.length, 23)
+  assert.equal(parsed[1].items.length, 25)
   assert.equal(parsed[2].label, 'Data Sources')
-  assert.equal(parsed[2].items.length, 23)
+  assert.equal(parsed[2].items.length, 26)
   assert.equal(parsed[1].items[0].id, 'terraform/resources/zillizcloud_alias')
   assert.equal(parsed[1].items[0].key, 'doc:terraform/resources/zillizcloud_alias')
   assert.equal(parsed[1].key, 'category:terraform/resources')
@@ -251,6 +251,25 @@ test('convertCalloutBlockquotes maps note blockquotes to admonitions', () => {
     '> Quoted prose without a callout label.',
   )
   assert.equal(convertCalloutBlockquotes('No blockquotes at all.'), 'No blockquotes at all.')
+})
+
+test('mdxSafeText escapes JSX-tag-opening angle brackets but keeps prose otherwise verbatim', () => {
+  const {mdxSafeText} = require('./terraformGen')
+  // A `<` followed by a letter or `/` would parse as a JSX element and fail
+  // the build ("Expected a closing tag for `<key-name>`", sync candidate
+  // 2026-12-19); it is backslash-escaped like the braces.
+  assert.equal(
+    mdxSafeText('key URL (https://<vault-name>.vault.azure.net/keys/<key-name>).'),
+    'key URL (https://\\<vault-name>.vault.azure.net/keys/\\<key-name>).',
+  )
+  assert.equal(mdxSafeText('sets `</close>` tags'), 'sets `</close>` tags')
+  // `<` that cannot open a tag stays untouched, as does an already-escaped one.
+  assert.equal(mdxSafeText('cu_size < 8'), 'cu_size < 8')
+  assert.equal(mdxSafeText('loves it <3'), 'loves it <3')
+  assert.equal(mdxSafeText('already \\<escaped'), 'already \\<escaped')
+  // Braces keep their existing escaping; code-span contents stay verbatim.
+  assert.equal(mdxSafeText('a {b} c'), 'a \\{b\\} c')
+  assert.equal(mdxSafeText('keep `{a} <b>` literal'), 'keep `{a} <b>` literal')
 })
 
 test('callout blockquotes render as admonitions inside the schema tree', () => {

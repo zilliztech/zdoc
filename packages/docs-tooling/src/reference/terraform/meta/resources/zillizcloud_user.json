@@ -5,7 +5,7 @@
   "title": "zillizcloud_user (Resource)",
   "slug": "/terraform/resources/zillizcloud_user",
   "file": "resources/zillizcloud_user.md",
-  "order": 21,
+  "order": 23,
   "summary": "Manages a user in a Zilliz Cloud cluster.\nThis resource allows you to create, update, and delete users for a specific cluster using its connect address.\nTypical use case: managing database users for access control and tenant isolation.",
   "lifecycle": {
     "beta": false,

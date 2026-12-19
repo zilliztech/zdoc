@@ -5,7 +5,7 @@
   "title": "zillizcloud_project (Resource)",
   "slug": "/terraform/resources/zillizcloud_project",
   "file": "resources/zillizcloud_project.md",
-  "order": 18,
+  "order": 20,
   "summary": "Manages a project in Zilliz Cloud.\nThis resource allows you to create and manage projects.\nTypical use case: creating projects with specific plan types and region bindings.\nProject region bindings are append-only. The project API can add regions to a project but cannot remove them, so removing values from region_ids returns a Terraform error instead of silently ignoring the change.",
   "lifecycle": {
     "beta": false,

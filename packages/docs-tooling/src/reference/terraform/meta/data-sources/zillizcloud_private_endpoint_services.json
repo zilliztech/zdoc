@@ -5,7 +5,7 @@
   "title": "zillizcloud_private_endpoint_services (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_private_endpoint_services",
   "file": "data-sources/zillizcloud_private_endpoint_services.md",
-  "order": 37,
+  "order": 42,
   "summary": "List available private link endpoint services for a region.",
   "lifecycle": {
     "beta": false,

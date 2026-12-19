@@ -5,7 +5,7 @@
   "title": "zillizcloud_databases (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_databases",
   "file": "data-sources/zillizcloud_databases.md",
-  "order": 32,
+  "order": 37,
   "summary": "List databases of a given cluster by connect_address",
   "lifecycle": {
     "beta": false,

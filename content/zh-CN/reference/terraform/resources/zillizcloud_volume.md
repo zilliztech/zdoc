@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud 项目中存储卷的 Zilliz Cloud Terraform Provider 资源。 | Cloud"
-sidebar_position: 23
+sidebar_position: 25
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

@@ -5,7 +5,7 @@
   "title": "zillizcloud_project (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_project",
   "file": "data-sources/zillizcloud_project.md",
-  "order": 39,
+  "order": 44,
   "summary": "Returns a Zilliz Cloud project by ID or name. Use it to reference the default project or a specific project when creating clusters and other resources.",
   "lifecycle": {
     "beta": false,

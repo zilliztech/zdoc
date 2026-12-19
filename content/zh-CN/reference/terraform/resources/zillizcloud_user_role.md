@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud 集群中用户所分配角色的 Zilliz Cloud Terraform Provider 资源。 该资源支持通过集群的连接地址为集群内的特定用户授予或撤销一个或多个角色。 典型用例：为数据库安全和多租户环境管理用户权限和访问控制。 | Cloud"
-sidebar_position: 22
+sidebar_position: 24
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

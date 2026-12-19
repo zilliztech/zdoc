@@ -20,9 +20,9 @@ function copyMeta() {
 test('committed fragments match the pinned skeleton', () => {
   const result = verify();
   assert.equal(result.provider, 'zillizcloud');
-  assert.equal(result.resources, 23);
-  assert.equal(result.dataSources, 23);
-  assert.equal(result.pages, 47);
+  assert.equal(result.resources, 25);
+  assert.equal(result.dataSources, 26);
+  assert.equal(result.pages, 52);
   assert.equal(result.schemaVerified, false);
 });
 

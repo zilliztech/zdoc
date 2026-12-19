@@ -5,7 +5,7 @@
   "title": "zillizcloud_private_endpoints (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_private_endpoints",
   "file": "data-sources/zillizcloud_private_endpoints.md",
-  "order": 38,
+  "order": 43,
   "summary": "List private link endpoints under a project.",
   "lifecycle": {
     "beta": false,

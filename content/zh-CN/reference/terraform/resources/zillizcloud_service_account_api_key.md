@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理服务账号 API 密钥的 Zilliz Cloud Terraform Provider 资源。该密钥继承所属账号的所有权限。Secret 仅在创建时返回，并存储在 Terraform 状态中；请保护好您的状态后端。导入无法恢复 Secret。创建或编辑密钥时，所属账号必须处于活跃状态。更改 expire_days 会替换该密钥；轮换凭证时请使用 create_before_destroy。 | Cloud"
-sidebar_position: 20
+sidebar_position: 22
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

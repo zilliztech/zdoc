@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询当前 Zilliz Cloud 组织外部 ID 的 Zilliz Cloud Terraform Provider 数据源。 | Cloud"
-sidebar_position: 33
+sidebar_position: 38
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

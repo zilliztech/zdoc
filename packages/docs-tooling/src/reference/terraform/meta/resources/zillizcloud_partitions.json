@@ -5,7 +5,7 @@
   "title": "zillizcloud_partitions (Resource)",
   "slug": "/terraform/resources/zillizcloud_partitions",
   "file": "resources/zillizcloud_partitions.md",
-  "order": 15,
+  "order": 17,
   "summary": "Manages a collection partition in a Zilliz Cloud database.\nChanging db_name, connect_address, or collection_name will force resource replacement. Only partition_name can be updated in-place.",
   "lifecycle": {
     "beta": false,

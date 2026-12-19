@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "Returns the GCP service account associated with the current Zilliz Cloud organization. | Cloud"
-sidebar_position: 34
+sidebar_position: 39
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

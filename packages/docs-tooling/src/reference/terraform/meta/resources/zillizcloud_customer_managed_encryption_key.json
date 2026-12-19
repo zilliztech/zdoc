@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_customer_managed_encryption_key",
+  "title": "zillizcloud_customer_managed_encryption_key (Resource)",
+  "slug": "/terraform/resources/zillizcloud_customer_managed_encryption_key",
+  "file": "resources/zillizcloud_customer_managed_encryption_key.md",
+  "order": 11,
+  "summary": "Registers a customer-managed encryption key using the customerManagedEncryptionKeys REST API. Changes to the project, region, key or identity replace the registration. This resource does not create or delete the cloud KMS key, IAM role or application. Remove cluster associations before destroying a registration. Import uses the integration ID.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "nextChannel": "include",
+  "attributes": [
+    {
+      "name": "create_time",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Creation time in UTC ISO 8601 format, when returned by the API."
+    },
+    {
+      "name": "external_cred",
+      "type": "object",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud identity. AWS uses role_arn and optional external_id; GCP uses gcp_project_id and service_account_email; Azure uses client_id and tenant_id. Configure fields for one cloud only.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure application client ID."
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS role trust External ID. When omitted on registration, the API uses the project's External ID. Removing a previously configured value preserves the existing state value unless the resource is replaced."
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP project containing the prepared service account."
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS IAM role ARN."
+        },
+        {
+          "name": "service_account_email",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Prepared GCP service account email returned by authorization materials."
+        },
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure tenant ID."
+        }
+      ]
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "CMEK integration ID."
+    },
+    {
+      "name": "key_identifier",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS KMS key ARN, GCP CryptoKey resource name or versionless Azure Key Vault key URL (https://<vault-name>.vault.azure.net/keys/<key-name>)."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Availability explanation; empty when available."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Owning Zilliz Cloud project ID."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud region ID: aws-..., gcp-... or az-.... The same API supports SaaS and BYOC projects subject to server-side availability and permissions."
+    },
+    {
+      "name": "related_clusters",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Clusters associated with the registration.",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "cluster_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cluster ID."
+        },
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cluster name."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Key availability: AVAILABLE, UNAVAILABLE or UNKNOWN. An unavailable key remains managed."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_customer_managed_encryption_key.tf"
+  },
+  "import": {
+    "language": "shell",
+    "code": "terraform import zillizcloud_customer_managed_encryption_key.example kms-example"
+  }
+}

@@ -18,10 +18,10 @@
       "type": "string",
       "required": false,
       "optional": true,
-      "computed": false,
+      "computed": true,
       "sensitive": false,
       "deprecated": false,
-      "description": "The ARN of the AWS KMS key used for client-side encryption (CSE). Only used for BYOC clusters. Immutable after creation."
+      "description": "Legacy alias for key_identifier. Existing configurations and state remain supported for all clouds. Prefer key_identifier for new configurations. If both fields are configured they must match; switching field names for the same key does not change the cluster. The effective key is immutable after creation."
     },
     {
       "name": "bucket_info",
@@ -224,6 +224,16 @@
       "sensitive": false,
       "deprecated": false,
       "description": "Cluster identifier"
+    },
+    {
+      "name": "key_identifier",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Encryption key identifier for a Dedicated cluster: an AWS KMS key ARN, GCP CryptoKey resource name, or versionless Azure AES Key Vault key URL. The key must be registered as an AVAILABLE CMEK integration in the same project and region. Supported for SaaS and BYOC subject to backend eligibility. Immutable after creation; omit both key fields on an existing cluster to preserve its key during in-place updates. When replacing an encrypted cluster (for example on version or project changes), explicitly set key_identifier (or \"\" to create an unencrypted replacement). The legacy aws_cse_key_arn alias is retained in state with the same value. When importing, the key can only be recovered if the cluster API returns it."
     },
     {
       "name": "labels",

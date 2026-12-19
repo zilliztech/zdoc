@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_customer_managed_encryption_key_validation",
+  "title": "zillizcloud_customer_managed_encryption_key_validation (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation",
+  "file": "data-sources/zillizcloud_customer_managed_encryption_key_validation.md",
+  "order": 35,
+  "summary": "Validates an existing cloud key and identity without registering them. A completed negative validation returns success=false and a message. API request failures produce Terraform diagnostics. Use a lifecycle postcondition to require a successful result.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "nextChannel": "include",
+  "attributes": [
+    {
+      "name": "external_cred",
+      "type": "object",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud identity. AWS uses role_arn and optional external_id; GCP uses gcp_project_id and service_account_email; Azure uses client_id and tenant_id.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure application client ID."
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS role trust External ID; optional for validation."
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP project containing the prepared service account."
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS IAM role ARN."
+        },
+        {
+          "name": "service_account_email",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Prepared GCP service account email."
+        },
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure tenant ID."
+        }
+      ]
+    },
+    {
+      "name": "key_identifier",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS KMS key ARN, GCP CryptoKey resource name or versionless Azure Key Vault key URL (https://<vault-name>.vault.azure.net/keys/<key-name>)."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Validation explanation; empty on success."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud project ID."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud region ID: aws-..., gcp-... or az-...."
+    },
+    {
+      "name": "success",
+      "type": "bool",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Whether validation succeeded."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_customer_managed_encryption_key_validation.tf"
+  }
+}

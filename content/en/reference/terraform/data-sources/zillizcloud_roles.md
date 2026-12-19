@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "List roles of a given cluster by connect_address | Cloud"
-sidebar_position: 41
+sidebar_position: 46
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

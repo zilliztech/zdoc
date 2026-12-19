@@ -780,7 +780,10 @@ jobs:
       # would have after merging this PR, master-authoritative paths forced,
       # every candidate-derived group regenerated through the same
       # publish-group lanes, the candidate verified with the sync's contract
-      # tooling and inventories. The preview (github.sha) rather than the PR
+      # tooling and inventories, and every regenerated Markdown page MDX
+      # compiled (the first real compile in the pipeline - the 2026-12-19
+      # #2460 sync failed exactly there on prose the structure gates never
+      # execute). The preview (github.sha) rather than the PR
       # head is the tooling identity, because the sync merges exact master
       # commits: a stale PR base must not count stale master state against the
       # candidate. Nothing is pushed and no production state is touched. When
