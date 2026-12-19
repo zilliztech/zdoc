@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c2f269fe3539b3801c1b2cddf6edb5d2cabb95c7",
+  "sourceCommit": "b7ce5f67ccd9d61fcb999cdd55657db5567484ae",
   "records": [
     {
       "manual": "cli",
@@ -9259,13 +9259,18 @@
     },
     {
       "manual": "rest",
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-current-identity-v2.mdx",
+      "sourceHash": "23ab48d50b5f465b8990d8114c9d6e739803fc24a3c12dc5b25f1a9a57d502bb"
+    },
+    {
+      "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-group-v2.mdx",
       "sourceHash": "9761d07e89f0b1cb13c798162cc0144cdc259d6bdb4f23fae094e3c0f218b30c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-member-v2.mdx",
-      "sourceHash": "72aedf42970e3061659a2566a11e9f18cf7cdeefe8bf15f0fb64599c3fb64f79"
+      "sourceHash": "0ac8c7c6ec5e901712c40bc69db40d88c4e0819d340174ce51c7dd04791eaf31"
     },
     {
       "manual": "rest",
@@ -9285,7 +9290,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2.mdx",
-      "sourceHash": "645cba1fc3b90affb5aa3c8fb2694c8ca744d3c1ec33eaedad9ef7edd2533a42"
+      "sourceHash": "3ea3d5e37e4c30e2d12b737987d2e1f8c23bd3c22bd8820576f9ac8e83da0174"
     },
     {
       "manual": "rest",
@@ -9295,7 +9300,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2.mdx",
-      "sourceHash": "88882cd7579b6bd8b321de39ffc95f0d10468406e911f05c0bb05be4bfc50d0c"
+      "sourceHash": "0d2332b5354d7399092e4851e21544522e13b72c03ef4f158d49288ea637f5fd"
     },
     {
       "manual": "rest",
@@ -9310,7 +9315,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-member-v2.mdx",
-      "sourceHash": "fd519ede94329dd7fd7eea312b7822e2fb6b9f6a86b15fcd572351dd1c4d726d"
+      "sourceHash": "5155888a96dcc69465224311108ca274107be2f4a8952323943783901cd6b1c6"
     },
     {
       "manual": "rest",
@@ -9495,7 +9500,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2.mdx",
-      "sourceHash": "857404af80a69905950f6945ba0bc883d6cc8b6abde409d73965a9fde60103ec"
+      "sourceHash": "eb53530a604c7387003ce010b2435898e31bfec3e8d6b8c75cca14c2c3eb07c3"
     },
     {
       "manual": "rest",
@@ -9890,7 +9895,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/usage-v2/query-daily-usage-v2.mdx",
-      "sourceHash": "0a0e66686d886564c65f2593dd352b42db5f609e1c501e965126916390d48422"
+      "sourceHash": "f1a0d3bd85406deeeb483690073073fd6f06a83be47b522e2d5d7e5d9a54faad"
     },
     {
       "manual": "rest",
