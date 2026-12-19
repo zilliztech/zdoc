@@ -1857,7 +1857,6 @@
         ".github/workflows/shared-docs-cloud-discovery.yml",
         ".github/workflows/shared-docs-lock.yml",
         ".github/workflows/shared-docs-validate.yml",
-        ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
         "scripts/docs-workflow/discover-manual-groups.js",
@@ -2009,7 +2008,6 @@
         ".github/workflows/shared-docs-lock.yml",
         "packages/docs-tooling/src/shared-docs/testing/adopt-variant.test.ts",
         "packages/docs-tooling/src/shared-docs/commands/adopt-variant.ts",
-        ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-validate.yml",
         ".github/workflows/shared-docs-manual-update.yml",
         "packages/docs-tooling/src/shared-docs/testing/workflows.test.ts",
@@ -2026,7 +2024,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Shared docs PR checks must preserve the read-only whole-group candidate boundary, NUL-safe affected-group detection and unsupported-layout rejection, same-repository grouped lock-only writer, immutable SHA-bound child validation, fork notice and isolated infrastructure reporting. Actual workflow shell blocks run offline against local Git and GitHub stubs; run actionlint on both workflows. The adoption dispatch workflow stays dispatch-only, read-only on the checkout, delivered with the built-in GITHUB_TOKEN, and single-flight per page and pull request."
+      "reason": "Shared docs PR checks must preserve the read-only whole-group candidate boundary, NUL-safe affected-group detection and unsupported-layout rejection, same-repository grouped lock-only writer, immutable SHA-bound child validation, fork notice and isolated infrastructure reporting. Actual workflow shell blocks run offline against local Git and GitHub stubs; run actionlint on both workflows."
     },
     {
       "id": "generated-sidebars-validation",

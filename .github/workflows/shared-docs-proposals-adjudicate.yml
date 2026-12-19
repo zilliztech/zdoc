@@ -151,4 +151,4 @@ jobs:
     # The only write credential in the pipeline. It is passed to exactly one reusable workflow
     # and used in exactly one step there.
     secrets:
-      write_pat: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+      write_pat: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}

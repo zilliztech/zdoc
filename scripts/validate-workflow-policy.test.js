@@ -3695,16 +3695,6 @@ test('built-in-token Git writer jobs must hold the contents write ceiling', () =
       validateWorkflowPolicies(directory).includes('shared-docs-cloud-pages-refresh.yml: Git writer job lane pushes with the built-in GITHUB_TOKEN but does not hold contents: write'),
       'a lane pinned contents: read must fail the built-in-token writer check',
     )
-    // An unpinned writer inherits the workflow ceiling, so dropping the ceiling there fails
-    // the check for the pushing job that relies on it.
-    const adopt = fs.readFileSync('.github/workflows/shared-docs-adopt-variant.yml', 'utf8')
-    const ceilingRead = adopt.replace('  contents: write\n  pull-requests: write\n  actions: write', '  contents: read\n  pull-requests: read')
-    assert.notStrictEqual(ceilingRead, adopt, 'the adoption workflow ceiling must be present to mutate')
-    fs.writeFileSync(path.join(directory, 'shared-docs-adopt-variant.yml'), ceilingRead)
-    assert.ok(
-      validateWorkflowPolicies(directory).includes('shared-docs-adopt-variant.yml: Git writer job adopt pushes with the built-in GITHUB_TOKEN but does not hold contents: write'),
-      'an unpinned writer under a read-only workflow ceiling must fail the check',
-    )
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }
