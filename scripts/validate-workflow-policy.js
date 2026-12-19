@@ -56,9 +56,6 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // pushes master or dev.
   ['product-doc-links-remediation.yml', new Set(['remediation', 'apply_reply'])],
   ['shared-docs-lock.yml', new Set(['lock'])],
-  // The adoption workflow pushes one adoption branch per dispatch with the
-  // built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
-  ['shared-docs-adopt-variant.yml', new Set(['adopt'])],
   // The manual update/promote lane pushes one candidate branch per dispatch with
   // the built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
   ['shared-docs-manual-update.yml', new Set(['lane'])],
@@ -121,7 +118,6 @@ const publishingWorkflows = new Set([
   // PAT only for reply-apply pushes to the already-open PR branch, where the native
   // synchronize event must re-run the pull_request checks.
   'shared-docs-manual-update.yml',
-  'shared-docs-adopt-variant.yml',
   'shared-docs-cloud-pages-refresh.yml',
   'ga4-404-remediation.yml',
   'product-doc-links-remediation.yml',
