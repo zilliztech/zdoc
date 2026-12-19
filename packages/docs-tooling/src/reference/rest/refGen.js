@@ -106,6 +106,45 @@ function resolveAvailabilityTier(node) {
  * (zilliz v2, no page-level preview badge) the effective tier is
  * materialized onto the annotated surface: parameters[], requestBody, and
  * responses['200'] — the same surface the admonition overlay walks. */
+function includesLang(entity, lang) {
+  const includeLangs = entity?.['x-include-langs']
+  if (!includeLangs) return true
+  const langs = Array.isArray(includeLangs) ? includeLangs : [includeLangs]
+  return langs.includes(lang)
+}
+
+/** Drop parameters, schema properties, and combinator branches whose
+ * `x-include-langs` excludes the page language. Operation/tag filtering still
+ * decides whether the page is generated; this walk keeps language-scoped
+ * fields out of the MDX payload RestSpecs renders. */
+function filterSpecByLang(value, lang) {
+  if (Array.isArray(value)) {
+    return value
+      .filter(child => includesLang(child, lang))
+      .map(child => filterSpecByLang(child, lang))
+  }
+  if (!value || typeof value !== 'object') return value
+
+  const result = {}
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'properties' && child && typeof child === 'object' && !Array.isArray(child)) {
+      result.properties = {}
+      for (const [propertyName, propertySchema] of Object.entries(child)) {
+        if (!includesLang(propertySchema, lang)) continue
+        result.properties[propertyName] = filterSpecByLang(propertySchema, lang)
+      }
+      continue
+    }
+    result[key] = filterSpecByLang(child, lang)
+  }
+
+  if (Array.isArray(result.required) && result.properties && typeof result.properties === 'object' && !Array.isArray(result.properties)) {
+    const retained = new Set(Object.keys(result.properties))
+    result.required = result.required.filter(name => retained.has(name))
+  }
+  return result
+}
+
 function materializePageSpec(specification, applyTier) {
   const walk = (value, annotateSurface) => {
     if (Array.isArray(value)) return value.map((child) => walk(child, annotateSurface))
@@ -384,13 +423,7 @@ class refGen {
   }
 
   shouldIncludeByLang(entity) {
-    const includeLangs = entity?.['x-include-langs']
-    if (!includeLangs) {
-      return true
-    }
-
-    const langs = Array.isArray(includeLangs) ? includeLangs : [includeLangs]
-    return langs.includes(this.options.lang)
+    return includesLang(entity, this.options.lang)
   }
 
   lookupDescription(slug, specDescription) {
@@ -430,7 +463,10 @@ class refGen {
         // mutation below — v1 deprecation, the admonition overlay, the
         // availability materialization — must run on a page-private clone or
         // it leaks into sibling pages sharing the same component schema.
-        const specification = JSON.parse(JSON.stringify(resolveRefs(specifications.paths[page_url][method], specifications)))
+        const specification = filterSpecByLang(
+          JSON.parse(JSON.stringify(resolveRefs(specifications.paths[page_url][method], specifications))),
+          lang,
+        )
 
         if (specification?.["x-include-target"] && !specification["x-include-target"].includes(target)) {
           continue

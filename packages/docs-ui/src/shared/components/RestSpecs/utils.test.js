@@ -42,6 +42,23 @@ function testFilterSchemaOptionsByLanguageKeepsOriginalOptionValues() {
     )
 }
 
+function testFilterSchemaOptionsHonorsIncludeLangs() {
+    const { filterSchemaOptions } = loadUtils()
+    const options = [
+        { label: 'direct roles' },
+        { label: 'group roles', 'x-include-langs': ['en-US', 'ja-JP'] },
+    ]
+
+    assert.deepEqual(
+        filterSchemaOptions(options, 'zh-CN').map(({ item }) => item.label),
+        ['direct roles'],
+    )
+    assert.deepEqual(
+        filterSchemaOptions(options, 'en-US').map(({ item }) => item.label),
+        ['direct roles', 'group roles'],
+    )
+}
+
 function testFilterSchemaOptionsLeavesUntargetedOptionsForAllLanguages() {
     const { filterSchemaOptions } = loadUtils()
     const options = [
@@ -95,6 +112,7 @@ function testTextFilterPreservesTrailingTextAfterBlockHtml() {
 }
 
 testFilterSchemaOptionsByLanguageKeepsOriginalOptionValues()
+testFilterSchemaOptionsHonorsIncludeLangs()
 testFilterSchemaOptionsLeavesUntargetedOptionsForAllLanguages()
 testGetExampleLabelFallsBackToTabLabelAndOption()
 testTextFilterDoesNotWrapBlockHtmlInParagraphs()

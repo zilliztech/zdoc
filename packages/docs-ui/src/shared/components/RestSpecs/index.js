@@ -3,7 +3,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import RestHeader from '../RestHeader/index.js';
 import Admonition from '@theme/Admonition'
 import CodeBlock from '@theme/CodeBlock'
-import { textFilter, getBaseUrl, getRandomString, chooseParamExample, filterSchemaOptions, mergeAllOf, formatSchemaDefault, getExampleLabel, getResponseEntries, getDefaultResponseStatus, getLocalizedDescription, splitAfterEndpoint, isControlPlane, getTokenPlaceholder, isRenderableExample, isVisibleInChannel } from './utils.js'
+import { textFilter, getBaseUrl, getRandomString, chooseParamExample, filterSchemaOptions, mergeAllOf, formatSchemaDefault, getExampleLabel, getResponseEntries, getDefaultResponseStatus, getLocalizedDescription, splitAfterEndpoint, isControlPlane, getTokenPlaceholder, isRenderableExample, isVisibleInChannel, includesLang } from './utils.js'
 import { useRuntimeReleaseChannel } from '../../utils/releaseChannel.ts';
 import { i18n } from './i18n.js'
 import styles from'./index.module.css';
@@ -169,6 +169,7 @@ const Properties = ({ name, description, properties, requiredFields, required, l
                     if (Object.keys(properties[key]).includes('x-include-target')) {
                         if (!properties[key]['x-include-target'].includes(target)) return false
                     }
+                    if (!includesLang(properties[key], lang)) return false
 
                     return isVisibleInChannel(properties[key], runtimeChannel)
                 }).map((propName, index) => {
@@ -857,6 +858,7 @@ export default function RestSpecs(props) {
     const runtimeChannel = useRuntimeReleaseChannel()
     const validParams = parameters ? parameters.filter(param => {
         if (param?.['x-include-target'] && !param['x-include-target'].includes(target)) return false
+        if (!includesLang(param, lang)) return false
         if (param?.['x-base-url-target']) {
             const currentKey = selectedBaseUrl?.key
             if (!currentKey || !param['x-base-url-target'].includes(currentKey)) return false

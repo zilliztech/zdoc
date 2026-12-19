@@ -308,6 +308,32 @@ test('latest publication keeps operations whose primary tag excludes the target'
   assert.ok(latest.spec.paths['/v2/projects']);
 });
 
+test('zh-CN integrated spec omits properties marked x-include-langs for other languages', () => {
+  const spec = fixture('canonical.json');
+  spec.components.schemas.Project.properties.orgRolesFromGroups = {
+    type: 'array',
+    items: {type: 'string'},
+    'x-include-langs': ['en-US', 'ja-JP'],
+  };
+
+  const english = buildIntegratedSpec(spec, {
+    publicationPolicy: 'latest',
+    target: 'zilliz',
+    language: 'en-US',
+    apiSurface: 'control-plane',
+  });
+  const chinese = buildIntegratedSpec(spec, {
+    publicationPolicy: 'latest',
+    target: 'zilliz',
+    language: 'zh-CN',
+    apiSurface: 'control-plane',
+  });
+
+  assert.ok(english.spec.components.schemas.Project.properties.orgRolesFromGroups);
+  assert.equal(chinese.spec.components.schemas.Project.properties.orgRolesFromGroups, undefined);
+  assert.ok(chinese.spec.components.schemas.Project.properties.name);
+});
+
 test('control-plane accepts only zilliz latest without track or protocol version', () => {
   const built = buildIntegratedSpec(fixture('canonical.json'), {
     publicationPolicy: 'latest', target: 'zilliz', language: 'en-US', apiSurface: 'control-plane',

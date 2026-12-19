@@ -751,6 +751,59 @@ describe('RestSpecs control-plane curl shape', () => {
     expect(html).not.toContain('db_admin');
   });
 
+  it('hides parameters and response fields whose x-include-langs excludes the page language', () => {
+    const specs = {
+      summary: 'List Member Roles',
+      description: 'List ACL roles directly assigned to an organization member.',
+      parameters: [
+        {name: 'user_id', in: 'path', required: true, schema: {type: 'string'}, description: 'Member ID.'},
+        {
+          name: 'includeInherited',
+          in: 'query',
+          schema: {type: 'boolean'},
+          description: 'Include group-inherited roles.',
+          'x-include-langs': ['en-US', 'ja-JP'],
+        },
+      ],
+      responses: {
+        '200': {
+          description: 'OK',
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  data: {
+                    type: 'object',
+                    properties: {
+                      orgRoles: {type: 'array', description: 'Direct org roles.', items: {type: 'string'}},
+                      orgRolesFromGroups: {
+                        type: 'array',
+                        description: 'Org roles inherited through groups.',
+                        items: {type: 'string'},
+                        'x-include-langs': ['en-US', 'ja-JP'],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    };
+
+    const english = render(<RestSpecs specs={specs} endpoint="/v2/members/{user_id}/roles" method="get" target="zilliz" lang="en-US" />).container.innerHTML;
+    const chinese = render(<RestSpecs specs={specs} endpoint="/v2/members/{user_id}/roles" method="get" target="zilliz" lang="zh-CN" />).container.innerHTML;
+
+    expect(english).toContain(paramName('includeInherited'));
+    expect(english).toContain(paramName('orgRolesFromGroups'));
+    expect(chinese).toContain(paramName('user_id'));
+    expect(chinese).toContain(paramName('orgRoles'));
+    expect(chinese).not.toContain(paramName('includeInherited'));
+    expect(chinese).not.toContain(paramName('orgRolesFromGroups'));
+  });
+
   it('keeps the cluster endpoint, db_admin token, and Request-Timeout on a data-plane GET', () => {
     const html = render(<RestSpecs specs={cmekSpecs} endpoint="/v2/vectordb/entities/search" method="post" target="zilliz" lang="en-US" />).container.innerHTML;
     expect(html).toContain('export CLUSTER_ENDPOINT=""');
