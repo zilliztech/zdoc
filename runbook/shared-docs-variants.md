@@ -17,10 +17,9 @@ Receipts record the adoption (`inputs.variants` with the file digest and PR prov
 ## Lifecycle
 
 1. **Adopt** (needs an unmerged upstream PR touching an existing shared page's `source.file`):
-   - Dry run first: `pnpm docs-tooling shared-docs adopt-variant --shared-docs shared-docs/guides --page <page> --pull <N> --dry-run`.
-   - Or dispatch [`shared-docs-adopt-variant.yml`](../.github/workflows/shared-docs-adopt-variant.yml) (`page`, `pull`, optional `promote`, `dry_run`). The workflow opens a master PR; `shared-docs-validate` runs full generation on it — that run is the adoption evidence. Requires `SHARED_DOCS_ADOPT_PAT` (contents:write + pull_requests:write); without it the run fails closed after committing locally.
+   - Dry run first: `pnpm docs-tooling shared-docs adopt-variant --shared-docs shared-docs/guides --page <page> --pull <N> --dry-run`. Run it without `--dry-run` to open the master PR; `shared-docs-validate` runs full generation on it — that run is the adoption evidence.
    - `--ref <sha>` pins the expected PR head and fails closed if the PR moved since.
-2. **Zilliz releases first** (upstream PR still open): dispatch the workflow again with `promote=true`, or run the command with `--promote`. Both channels then render the adopted bytes (no gating), and the next production build ships them.
+2. **Zilliz releases first** (upstream PR still open): run the command with `--promote`. Both channels then render the adopted bytes (no gating), and the next production build ships them.
 3. **Upstream merges first**: reconcile — delete the page's `variant-*` files and re-pin `current`+`next` onto the merge commit (the #1151-style PR). Watchdog reconciliation notes preview the variant-vs-upstream diff; keep any Zilliz-only delta as a transform or contribute it upstream first.
 4. **Upstream PR updated after adoption**: re-run the adoption (identical content reports `Unchanged`; new content reports `Updated` and re-adopts at the new head).
 
