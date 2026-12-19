@@ -2583,40 +2583,12 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         'TRANSLATION_AGENT_API_KEY', 'REVIEW_AGENT_API_KEY',
       ]
       for (const value of forbidden) if (source.includes(value)) errors.push(`${file}: source workflow must not embed translation implementation: ${value}`)
+      for (const retired of ['reconciliation_preflight', 'source_publication_barrier', 'prepare_translation_handoff', 'dispatch_translations']) {
+        if (workflow.jobs?.[retired] !== undefined) errors.push(`${file}: retired translation handoff job must not return: ${retired}`)
+      }
+      if (workflow.on?.workflow_dispatch?.inputs?.run_translations !== undefined) errors.push(`${file}: run_translations input is retired; the translation dispatcher owns producer dispatches`)
       const dispatches = source.match(/gh workflow run translate-codex\.yml/g) || []
-      if (dispatches.length !== 1) errors.push(`${file}: source workflow must dispatch translate-codex.yml exactly once`)
-      const handoff = workflow.jobs?.prepare_translation_handoff
-      const handoffNeeds = Array.isArray(handoff?.needs) ? handoff.needs : []
-      const handoffStep = (handoff?.steps || []).find(step => step?.name === 'Validate exact downstream translation handoff')
-      if (handoffNeeds.join(',') !== 'prepare,source_publication_barrier,publish_ready,reconcile_reference_state' ||
-          handoffStep?.env?.TARGET_BASELINE_SHA !== '${{ needs.reconcile_reference_state.outputs.final_target_sha }}' ||
-          !/--target-baseline-sha "\$TARGET_BASELINE_SHA"/.test(handoffStep?.run || '')) {
-        errors.push(`${file}: translation handoff must directly depend on reconciliation and consume its exact final target SHA`)
-      }
-      if (!/translation-handoff\.js[\s\S]*--locale all[\s\S]*--fetch-selection[\s\S]*--fetch-results/.test(source) ||
-          !/name: Upload validated schema-v3 translation handoff[\s\S]*name: translation-handoff-v3-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/.test(source) ||
-          !/handoff_json=\$HANDOFF_JSON|handoff_json=%s/.test(source) ||
-          !/WORKFLOW_REF: \$\{\{ github\.ref_name \}\}/.test(source)) {
-        errors.push(`${file}: translation handoff must consume publication results, preserve schema v3 evidence, and use the trusted workflow ref`)
-      }
-      const dispatch = workflow.jobs?.dispatch_translations
-      const dispatchNeeds = Array.isArray(dispatch?.needs) ? dispatch.needs : []
-      const dispatchStep = (dispatch?.steps || []).find(step => step?.name === 'Dispatch the single translation workflow')
-      const dispatchRun = dispatchStep?.run || ''
-      if (dispatchNeeds.join(',') !== 'prepare,prepare_translation_handoff' ||
-          dispatch?.permissions?.actions !== 'write' || dispatch?.permissions?.contents !== 'read' ||
-          !String(dispatch?.if || '').includes("needs.prepare_translation_handoff.result == 'success'") ||
-          !/request_id="\$REQUEST_ID"[\s\S]*displayTitle[\s\S]*expected_title[\s\S]*run_url/.test(source) ||
-          !/run_url[\s\S]*https:\/\/github\\\.com\/[\s\S]*actions\/runs\//.test(source) || !source.includes('[1-9][0-9]*')) {
-        errors.push(`${file}: downstream dispatch must wait for a validated handoff and authenticate its run URL`)
-      }
-      if (!/--json displayTitle,url,headBranch/.test(dispatchRun) ||
-          !/--arg title "\$expected_title" --arg ref "\$WORKFLOW_REF"/.test(dispatchRun) ||
-          !/\.displayTitle == \$title and \.headBranch == \$ref/.test(dispatchRun) ||
-          !/\$\{#run_urls\[@\]\} > 1[\s\S]*exit 1[\s\S]*\$\{#run_urls\[@\]\} == 1/.test(dispatchRun) ||
-          /\.headSha == \$sha|TOOLING_SHA/.test(dispatchRun)) {
-        errors.push(`${file}: downstream dispatch must identify one child by exact request title and workflow branch`)
-      }
+      if (dispatches.length !== 0) errors.push(`${file}: source workflow must not dispatch translate-codex.yml; the translation dispatcher owns producer dispatches`)
       const aggregate = (workflow.jobs?.aggregate?.steps || []).find(step => step?.id === 'aggregate')
       const temporaryCanaryMarkers = [
         'canary_suppress_translation_dispatch',
@@ -2625,8 +2597,8 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       ]
       if (temporaryCanaryMarkers.some(marker => source.includes(marker)) ||
           /production\s+shadow/iu.test(source) ||
-          aggregate?.env?.TRANSLATION_HANDOFF_REQUESTED !== '${{ needs.prepare.outputs.run_translations }}') {
-        errors.push(`${file}: PR-ready source workflow must not contain temporary canary or shadow configuration`)
+          aggregate?.env?.TRANSLATION_HANDOFF_REQUESTED !== undefined) {
+        errors.push(`${file}: PR-ready source workflow must not contain temporary canary, shadow, or handoff configuration`)
       }
       const requiredSourcePatterns = [
         [/render_guides_tables:[\s\S]*max-parallel: 4[\s\S]*fromJSON\(needs\.produce_guides_sources\.outputs\.table_matrix\)/, 'must render Guides target/table matrix with max-parallel 4'],
@@ -3173,14 +3145,14 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     const monitor = caller?.jobs?.monitor_docs_progress
     const prepareSteps = caller?.jobs?.prepare?.steps || []
     const installIndex = prepareSteps.findIndex(step => step?.run === 'pnpm install --frozen-lockfile')
-    const readinessIndex = prepareSteps.findIndex(step => step?.name === 'Verify translation publication readiness')
+    const readinessIndex = prepareSteps.findIndex(step => step?.name === 'Verify publication readiness')
     const inventoryIndex = prepareSteps.findIndex(step => step?.name === 'Verify immutable target localization inventory')
     const cardIndex = prepareSteps.findIndex(step => step?.name === 'Create progress card')
     const cardStep = cardIndex >= 0 ? prepareSteps[cardIndex] : null
     const readinessCommand = readinessIndex >= 0 ? String(prepareSteps[readinessIndex]?.run || '') : ''
     if (installIndex < 0 || readinessIndex <= installIndex || cardIndex <= readinessIndex ||
-        readinessCommand !== 'node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js') {
-      errors.push('fetch-docs.yml: prepare must prove translation publication readiness before paid work starts')
+        readinessCommand !== 'node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js') {
+      errors.push('fetch-docs.yml: prepare must prove publication readiness before paid work starts')
     }
     const inventoryStep = inventoryIndex >= 0 ? prepareSteps[inventoryIndex] : null
     const inventoryCommands = executableCommandLines(inventoryStep?.run)
@@ -3211,8 +3183,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push('fetch-docs.yml: prepare must self-heal a stale inventory via repair-fetch-dev and re-validate the repaired target tip')
     }
     if (cardStep?.['continue-on-error'] !== true || cardStep?.env?.CARD_TITLE !== 'Zilliz Cloud Docs Build' ||
-        !/card_parts=\("Produce"\)[\s\S]*"Publish" "Verify"[\s\S]*"Handoff"/.test(callerSource)) {
-      errors.push('fetch-docs.yml: Build card must use the approved title, stages, and best-effort creation')
+        !/card_parts=\("Produce"\)[\s\S]*"Publish" "Verify"/.test(callerSource) ||
+        /"Handoff"/.test(callerSource)) {
+      errors.push('fetch-docs.yml: Build card must use the approved title, stages, and best-effort creation without a translation handoff stage')
     }
     if (/Translate manuals|Publish translations|Dispatch downstream translation/.test(callerSource)) {
       errors.push('fetch-docs.yml: Build card must not include downstream translation phases')
@@ -3222,7 +3195,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     const coordinatorSteps = coordinator?.steps || []
     const coordinatorPublish = coordinatorSteps.find(step => step?.id === 'publish')
     const coordinatorScript = String(coordinatorPublish?.with?.script || '')
-    if (coordinatorNeeds.join(',') !== 'prepare,reconciliation_preflight' || coordinator?.permissions?.contents !== 'write' || coordinator?.permissions?.actions !== 'read' ||
+    if (coordinatorNeeds.join(',') !== 'prepare' || coordinator?.permissions?.contents !== 'write' || coordinator?.permissions?.actions !== 'read' ||
         coordinatorPublish?.uses !== 'actions/github-script@v8' || coordinatorPublish?.run !== undefined ||
         !/process\.env\.PUBLISH === 'true' \? 'publish' : 'artifact_only'[\s\S]*exec\.exec\('node', \[[\s\S]*publication-coordinator\.js[\s\S]*'--selection'[\s\S]*'--mode', mode/.test(coordinatorScript)) {
       errors.push('fetch-docs.yml: publish_ready must be the single Git writer and poll ready units from prepare only')
@@ -3257,26 +3230,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     const recordPendingCondition = String(recordPending?.if || '')
     if (!recordPendingCondition.includes('always()') ||
         !recordPendingCondition.includes("needs.prepare.outputs.publish == 'true'") ||
-        !recordPendingCondition.includes("needs.prepare.outputs.run_translations == 'false'") ||
         !recordPendingCondition.includes("needs.prepare.outputs.has_translation_units == 'true'") ||
         !recordPendingCondition.includes("needs.publish_ready.result == 'success'") ||
         !recordPendingCondition.includes("needs.reconcile_reference_state.result == 'success'")) {
-      errors.push('fetch-docs.yml: pending reconciliation evidence must be recorded only for run_translations=false groups that actually yield translation units')
-    }
-    const sourceBarrier = caller?.jobs?.source_publication_barrier
-    const sourceBarrierNeeds = Array.isArray(sourceBarrier?.needs) ? sourceBarrier.needs : []
-    const sourceBarrierSteps = sourceBarrier?.steps || []
-    const sourceBarrierPnpmIndex = sourceBarrierSteps.findIndex(step => step?.uses === 'pnpm/action-setup@v5')
-    const sourceBarrierNodeIndex = sourceBarrierSteps.findIndex(step => step?.uses === 'actions/setup-node@v5')
-    const sourceBarrierInstallIndex = sourceBarrierSteps.findIndex(step => step?.run === 'pnpm install --frozen-lockfile')
-    const sourceBarrierIndex = sourceBarrierSteps.findIndex(step => step?.name === 'Block paid translation until selected sources are published')
-    const sourceBarrierRun = String(sourceBarrierSteps[sourceBarrierIndex]?.run || '')
-    if (sourceBarrierNeeds.join(',') !== 'prepare,publish_ready,reconcile_reference_state' ||
-        !String(sourceBarrier?.if || '').includes("needs.prepare.outputs.publish == 'true'") ||
-        !String(sourceBarrier?.if || '').includes("needs.reconcile_reference_state.result == 'success'") ||
-        !(sourceBarrierPnpmIndex >= 0 && sourceBarrierPnpmIndex < sourceBarrierNodeIndex && sourceBarrierNodeIndex < sourceBarrierInstallIndex && sourceBarrierInstallIndex < sourceBarrierIndex) ||
-        !/source-publication-barrier\.js[\s\S]*--selection[\s\S]*--results/.test(sourceBarrierRun)) {
-      errors.push('fetch-docs.yml: source publication barrier must install its runtime and consume canonical publication selection and results before paid translation')
+      errors.push('fetch-docs.yml: pending reconciliation evidence must be recorded only for published groups that actually yield translation units')
     }
     const zhSource = caller?.jobs?.produce_zh_guides_sources
     const zhRender = caller?.jobs?.render_zh_guides_tables
@@ -3292,42 +3249,11 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (guidesAssemblyPermissions.some(permissions => permissions?.actions !== 'write' || permissions?.contents !== 'read' || Object.keys(permissions || {}).length !== 2)) {
       errors.push('fetch-docs.yml: Guides assembly callers must grant actions: write and contents: read')
     }
-    const handoffJob = caller?.jobs?.prepare_translation_handoff
-    const dispatchJob = caller?.jobs?.dispatch_translations
-    const handoffNeeds = Array.isArray(handoffJob?.needs) ? handoffJob.needs : []
-    const dispatchNeeds = Array.isArray(dispatchJob?.needs) ? dispatchJob.needs : []
-    const handoffSteps = handoffJob?.steps || []
-    const handoffPnpmIndex = handoffSteps.findIndex(step => step?.uses === 'pnpm/action-setup@v5')
-    const handoffNodeIndex = handoffSteps.findIndex(step => step?.uses === 'actions/setup-node@v5')
-    const handoffInstallIndex = handoffSteps.findIndex(step => step?.run === 'pnpm install --frozen-lockfile')
-    const handoffValidationIndex = handoffSteps.findIndex(step => step?.name === 'Validate exact downstream translation handoff')
-    const handoffValidation = handoffSteps[handoffValidationIndex]
-    const handoffPlanIndex = handoffSteps.findIndex(step => step?.name === 'Prepare authenticated reconciliation plans')
-    const handoffPlanStep = handoffSteps[handoffPlanIndex]
-    if (handoffNeeds.join(',') !== 'prepare,source_publication_barrier,publish_ready,reconcile_reference_state' ||
-        handoffValidation?.env?.TARGET_BASELINE_SHA !== '${{ needs.reconcile_reference_state.outputs.final_target_sha }}' ||
-        !/--target-baseline-sha "\$TARGET_BASELINE_SHA"/.test(handoffValidation?.run || '') ||
-        !/fetch-reconciliation-plans\.js generate[\s\S]*--selection[\s\S]*--results[\s\S]*--repository "\$GITHUB_WORKSPACE"[\s\S]*--target-baseline-sha "\$TARGET_BASELINE_SHA"[\s\S]*--output "\$RUNNER_TEMP\/reconciliation-plans"/.test(handoffPlanStep?.run || '') ||
-        !/--reconciliation-plans-dir "\$RUNNER_TEMP\/reconciliation-plans"/.test(handoffValidation?.run || '') ||
-        !(handoffPnpmIndex >= 0 && handoffPnpmIndex < handoffNodeIndex && handoffNodeIndex < handoffInstallIndex && handoffInstallIndex < handoffValidationIndex) ||
-        dispatchNeeds.join(',') !== 'prepare,prepare_translation_handoff' ||
-        !String(dispatchJob?.if || '').includes("needs.prepare_translation_handoff.result == 'success'")) {
-      errors.push('fetch-docs.yml: downstream translation handoff must install its runtime before validated schema-v3 dispatch')
-    }
-    const dispatchSteps = dispatchJob?.steps || []
-    const handoffMetadata = dispatchSteps.find(step => step?.name === 'Create translation handoff monitor metadata')
-    const handoffUpload = dispatchSteps.find(step => step?.name === 'Upload translation handoff monitor metadata')
-    if (!/schemaVersion:1[\s\S]*parentRunId[\s\S]*childRunId[\s\S]*childRunUrl/.test(handoffMetadata?.run || '') ||
-        handoffUpload?.['continue-on-error'] !== true ||
-        handoffUpload?.with?.name !== 'docs-translation-handoff-${{ github.run_id }}' ||
-        handoffUpload?.with?.path !== '${{ runner.temp }}/docs-translation-handoff/handoff-metadata.json') {
-      errors.push('fetch-docs.yml: downstream dispatch must upload fixed-schema handoff monitor metadata')
-    }
     const monitorNeeds = Array.isArray(monitor?.needs) ? monitor.needs : monitor?.needs ? [monitor.needs] : []
     if (monitorNeeds.length !== 1 || monitorNeeds[0] !== 'prepare') errors.push('fetch-docs.yml: central monitor must start after prepare only')
     if (monitor?.uses !== './.github/workflows/_monitor-docs-progress.yml') errors.push('fetch-docs.yml: central monitor must use _monitor-docs-progress.yml')
-    if (monitor?.with?.run_translations !== "${{ needs.prepare.outputs.run_translations == 'true' }}" || !String(monitor?.if || '').includes("card_id != ''")) {
-      errors.push('fetch-docs.yml: Build monitor must receive translation handoff intent and require a created card')
+    if (monitor?.with?.run_translations !== undefined || !String(monitor?.if || '').includes("card_id != ''")) {
+      errors.push('fetch-docs.yml: Build monitor must not receive translation intent and must require a created card')
     }
     const aggregateNeeds = Array.isArray(caller?.jobs?.aggregate?.needs) ? caller.jobs.aggregate.needs : []
     if (aggregateNeeds.includes('monitor_docs_progress')) errors.push('fetch-docs.yml: aggregate must not depend on the central monitor')

@@ -376,13 +376,10 @@ test('workflow policy rejects action majors that still target the deprecated Nod
 test('English production defaults to no translation or site build work', () => {
   const source = fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8')
   const workflow = yaml.load(source)
-  assert.equal(workflow.on.workflow_dispatch.inputs.run_translations.type, 'boolean')
-  assert.equal(workflow.on.workflow_dispatch.inputs.run_translations.default, false)
-  assert.equal(workflow.jobs.prepare.outputs.run_translations, '${{ steps.refs.outputs.run_translations }}')
+  assert.equal(workflow.on.workflow_dispatch.inputs.run_translations, undefined)
+  assert.equal(workflow.jobs.prepare.outputs.run_translations, undefined)
   const paidJobs = Object.entries(workflow.jobs).filter(([, job]) => job?.secrets?.TRANSLATION_AGENT_API_KEY)
-  for (const [name, job] of paidJobs) {
-    assert.match(String(job.if || ''), /needs\.prepare\.outputs\.run_translations == 'true'/, `${name} must be explicitly requested`)
-  }
+  assert.deepEqual(paidJobs.map(([name]) => name), [])
   assert.doesNotMatch(source, /needs\.prepare\.outputs\.run_translations != 'true'[\s\S]{0,200}(?:build:en|build:zh-CN)/)
 })
 
@@ -902,7 +899,7 @@ test('Fetch producers stay parallel while publication and derived-state writers 
   }
 
   const coordinator = workflow.jobs.publish_ready
-  assert.deepEqual(coordinator.needs, ['prepare', 'reconciliation_preflight'])
+  assert.deepEqual(coordinator.needs, ['prepare'])
   assert.deepEqual(coordinator.permissions, {actions: 'read', contents: 'write'})
   const coordinatorPublish = coordinator.steps.find(step => step.id === 'publish')
   assert.equal(coordinatorPublish.uses, 'actions/github-script@v8')
@@ -913,16 +910,17 @@ test('Fetch producers stay parallel while publication and derived-state writers 
   for (const legacy of ['publish_java', 'publish_node', 'publish_go', 'publish_cli', 'publish_rest', 'publish_python', 'publish_guides', 'publish_zh_guides', 'resolve_final']) {
     assert.equal(workflow.jobs[legacy], undefined)
   }
-  assert.deepEqual(workflow.jobs.source_publication_barrier.needs, ['prepare', 'publish_ready', 'reconcile_reference_state'])
-  assert.deepEqual(workflow.jobs.prepare_translation_handoff.needs, ['prepare', 'source_publication_barrier', 'publish_ready', 'reconcile_reference_state'])
+  assert.equal(workflow.jobs.source_publication_barrier, undefined)
+  assert.equal(workflow.jobs.prepare_translation_handoff, undefined)
+  assert.equal(workflow.jobs.dispatch_translations, undefined)
   assert.deepEqual(workflow.jobs.verify.needs, ['prepare', 'publish_ready', 'reconcile_reference_state'])
-  assert.deepEqual(workflow.jobs.aggregate.needs, ['prepare', 'publish_ready', 'reconcile_reference_state', 'prepare_translation_handoff', 'dispatch_translations', 'verify'])
+  assert.deepEqual(workflow.jobs.aggregate.needs, ['prepare', 'publish_ready', 'reconcile_reference_state', 'verify'])
   assert.equal(workflow.jobs.monitor_docs_progress.with.publication_run_attempt, '${{ fromJSON(github.run_attempt) }}')
   assert.equal(workflow.jobs.monitor_docs_progress.with.publication_selection_sha256, '${{ needs.prepare.outputs.publication_selection_sha256 }}')
-  assert.deepEqual(workflow.jobs.dispatch_translations.permissions, {actions: 'write', contents: 'read'})
+  assert.equal(workflow.jobs.monitor_docs_progress.with.run_translations, undefined)
 })
 
-test('Fetch independently reconciles Reference derived state before handoff and final verification', () => {
+test('Fetch independently reconciles Reference derived state before final verification', () => {
   const workflowPath = path.join(process.cwd(), '.github/workflows/fetch-docs.yml')
   const workflow = yaml.load(fs.readFileSync(workflowPath, 'utf8'))
   const reconciliation = workflow.jobs.reconcile_reference_state
@@ -937,28 +935,17 @@ test('Fetch independently reconciles Reference derived state before handoff and 
   assert.match(step.run, /--runner-temp "\$RUNNER_TEMP"/)
   assert.match(step.run, /--remote origin/)
   assert.doesNotMatch(step.run, /git\s+(?:-C\s+\S+\s+)?push|reference-manifest|restore-generated-state|validate-reference|publicationPaths|mapfile -t paths/)
-  assert.deepEqual(workflow.jobs.source_publication_barrier.needs, ['prepare', 'publish_ready', 'reconcile_reference_state'])
   assert.deepEqual(workflow.jobs.verify.needs, ['prepare', 'publish_ready', 'reconcile_reference_state'])
-  assert.deepEqual(workflow.jobs.aggregate.needs, ['prepare', 'publish_ready', 'reconcile_reference_state', 'prepare_translation_handoff', 'dispatch_translations', 'verify'])
+  assert.deepEqual(workflow.jobs.aggregate.needs, ['prepare', 'publish_ready', 'reconcile_reference_state', 'verify'])
 })
 
-test('Fetch partial Reference reconciliation stays independent from all-success handoff gates', () => {
+test('Fetch partial Reference reconciliation stays independent from all-success gates', () => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8'))
   const reconciliation = workflow.jobs.reconcile_reference_state
-  const sourceBarrier = workflow.jobs.source_publication_barrier
-  const handoff = workflow.jobs.prepare_translation_handoff
-  const dispatch = workflow.jobs.dispatch_translations
 
   assert.match(String(reconciliation.if), /always\(\)/)
   assert.match(String(reconciliation.if), /needs\.publish_ready\.outputs\.results_artifact_name != ''/)
   assert.doesNotMatch(String(reconciliation.if), /overall_status|needs\.publish_ready\.result == 'success'/)
-  assert.deepEqual(sourceBarrier.needs, ['prepare', 'publish_ready', 'reconcile_reference_state'])
-  assert.match(String(sourceBarrier.if), /needs\.reconcile_reference_state\.result == 'success'/)
-  assert.match(sourceBarrier.steps.find(step => step.name === 'Block paid translation until selected sources are published').run,
-    /source-publication-barrier\.js[\s\S]*--selection[\s\S]*--results/)
-  assert.deepEqual(handoff.needs, ['prepare', 'source_publication_barrier', 'publish_ready', 'reconcile_reference_state'])
-  assert.match(String(handoff.if), /needs\.source_publication_barrier\.result == 'success'/)
-  assert.match(String(dispatch.if), /needs\.prepare_translation_handoff\.result == 'success'/)
 })
 
 test('workflow policy rejects Fetch without independent Reference reconciliation', () => {
@@ -1028,44 +1015,6 @@ test('workflow policy rejects weakening Fetch reconciliation transaction, exact 
   }
 })
 
-test('Fetch source publication barrier installs its runtime before validating results', () => {
-  const workflowPath = path.join(process.cwd(), '.github/workflows/fetch-docs.yml')
-  const workflow = yaml.load(fs.readFileSync(workflowPath, 'utf8'))
-  const steps = workflow.jobs.source_publication_barrier.steps
-  const pnpmSetupIndex = steps.findIndex(step => step.uses === 'pnpm/action-setup@v5')
-  const nodeSetupIndex = steps.findIndex(step => step.uses === 'actions/setup-node@v5')
-  const installIndex = steps.findIndex(step => step.run === 'pnpm install --frozen-lockfile')
-  const barrierIndex = steps.findIndex(step => step.name === 'Block paid translation until selected sources are published')
-  assert.ok(pnpmSetupIndex >= 0)
-  assert.ok(pnpmSetupIndex < nodeSetupIndex && nodeSetupIndex < installIndex && installIndex < barrierIndex)
-})
-
-test('Fetch translation handoff installs its runtime before building schema v3', () => {
-  const workflowPath = path.join(process.cwd(), '.github/workflows/fetch-docs.yml')
-  const workflow = yaml.load(fs.readFileSync(workflowPath, 'utf8'))
-  const steps = workflow.jobs.prepare_translation_handoff.steps
-  const pnpmSetupIndex = steps.findIndex(step => step.uses === 'pnpm/action-setup@v5')
-  const nodeSetupIndex = steps.findIndex(step => step.uses === 'actions/setup-node@v5')
-  const installIndex = steps.findIndex(step => step.run === 'pnpm install --frozen-lockfile')
-  const handoffIndex = steps.findIndex(step => step.name === 'Validate exact downstream translation handoff')
-  assert.ok(pnpmSetupIndex >= 0)
-  assert.ok(pnpmSetupIndex < nodeSetupIndex && nodeSetupIndex < installIndex && installIndex < handoffIndex)
-})
-
-test('Fetch translation handoff consumes the reconciled target while preserving immutable source evidence', () => {
-  const workflowPath = path.join(process.cwd(), '.github/workflows/fetch-docs.yml')
-  const source = fs.readFileSync(workflowPath, 'utf8')
-  const workflow = yaml.load(source)
-  const handoff = workflow.jobs.prepare_translation_handoff
-  const step = handoff.steps.find(candidate => candidate.name === 'Validate exact downstream translation handoff')
-  assert.deepEqual(handoff.needs, ['prepare', 'source_publication_barrier', 'publish_ready', 'reconcile_reference_state'])
-  assert.equal(step.env.TARGET_BASELINE_SHA, '${{ needs.reconcile_reference_state.outputs.final_target_sha }}')
-  assert.match(step.run, /--fetch-selection "\$RUNNER_TEMP\/publication-selection\/publication-selection\.json"/)
-  assert.match(step.run, /--fetch-results "\$RUNNER_TEMP\/publication-results\/publication-results\.json"/)
-  assert.match(step.run, /--target-baseline-sha "\$TARGET_BASELINE_SHA"/)
-  assert.match(step.run, /--reconciliation-plans-dir "\$RUNNER_TEMP\/reconciliation-plans"/)
-})
-
 test('job-level env must not reference the runner context', () => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'workflow-policy-'))
   try {
@@ -1103,13 +1052,13 @@ test('workflow validator enforces the separate Build and Translation card contra
     },
     {
       file: 'fetch-docs.yml',
-      mutate: source => source.replace("      run_translations: ${{ needs.prepare.outputs.run_translations == 'true' }}\n", ''),
-      expected: /Build monitor must receive translation handoff intent/,
+      mutate: source => source.replace("      publish_enabled: ${{ needs.prepare.outputs.publish == 'true' }}\n      publication_run_attempt:", "      publish_enabled: ${{ needs.prepare.outputs.publish == 'true' }}\n      run_translations: false\n      publication_run_attempt:"),
+      expected: /Build monitor must not receive translation intent/,
     },
     {
       file: 'fetch-docs.yml',
-      mutate: source => source.replace('name: docs-translation-handoff-${{ github.run_id }}', 'name: docs-translation-handoff'),
-      expected: /fixed-schema handoff monitor metadata/,
+      mutate: source => source.replace('card_parts+=("Publish" "Verify")', 'card_parts+=("Publish" "Verify" "Handoff")'),
+      expected: /without a translation handoff stage/,
     },
     {
       file: 'fetch-docs.yml',
@@ -1996,7 +1945,7 @@ test('artifact-only Guides validation has a fail-closed no-write media mode', ()
 
   const refs = caller.jobs.prepare.steps.find(step => step.id === 'refs')
   assert.equal(refs.env.MEDIA_UPLOAD_MODE, "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.media_upload_mode || 'write' }}")
-  assert.match(refs.run, /MEDIA_UPLOAD_MODE.*skip[\s\S]*PUBLISH.*false[\s\S]*RUN_TRANSLATIONS.*false[\s\S]*SELECTED_GROUP.*guides/)
+  assert.match(refs.run, /MEDIA_UPLOAD_MODE.*skip[\s\S]*PUBLISH.*false[\s\S]*SELECTED_GROUP.*guides/)
   assert.equal(caller.jobs.produce_guides_sources.with.media_upload_mode, '${{ needs.prepare.outputs.media_upload_mode }}')
   assert.equal(caller.jobs.produce_zh_guides_sources.with.media_upload_mode, '${{ needs.prepare.outputs.media_upload_mode }}')
 
@@ -2547,7 +2496,7 @@ test('durable translation batch preparation uses the same source delta as batch 
   assert.match(workflow, /manifest\.js[\s\S]*--source-changes tmp\/source-changes\.json/)
 })
 
-test('fetch preparation blocks paid translation until publication readiness regressions pass', () => {
+test('fetch preparation proves publication readiness before paid work starts', () => {
   const workflow = yaml.load(fs.readFileSync(path.join(process.cwd(), '.github/workflows/fetch-docs.yml'), 'utf8'))
   const steps = workflow.jobs.prepare.steps
   const checkout = steps[0]
@@ -2555,12 +2504,12 @@ test('fetch preparation blocks paid translation until publication readiness regr
   assert.equal(checkout.with.ref, '${{ github.sha }}')
   assert.equal(checkout.with['fetch-depth'], 1)
   const installIndex = steps.findIndex(step => step.run === 'pnpm install --frozen-lockfile')
-  const readinessIndex = steps.findIndex(step => step.name === 'Verify translation publication readiness')
+  const readinessIndex = steps.findIndex(step => step.name === 'Verify publication readiness')
   const inventoryIndex = steps.findIndex(step => step.name === 'Verify immutable target localization inventory')
   const cardIndex = steps.findIndex(step => step.name === 'Create progress card')
   assert.ok(installIndex >= 0 && readinessIndex > installIndex && inventoryIndex > readinessIndex && inventoryIndex < cardIndex)
   const command = steps[readinessIndex].run
-  assert.equal(command, 'node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js')
+  assert.equal(command, 'node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js')
   const inventory = steps[inventoryIndex]
   assert.equal(inventory.if, "${{ steps.refs.outputs.publish == 'true' }}")
   assert.equal(inventory.env.INITIAL_TARGET_SHA, '${{ steps.refs.outputs.initial_target_sha }}')
@@ -2576,7 +2525,7 @@ test('fetch preparation blocks paid translation until publication readiness regr
   assert.equal(workflow.jobs.prepare.permissions.contents, 'write')
 })
 
-test('record_pending_reconciliation runs only for publish runs without translation units when the selected groups yield translation units', () => {
+test('record_pending_reconciliation runs for published runs when the selected groups yield translation units', () => {
   const workflow = yaml.load(fs.readFileSync(path.join(process.cwd(), '.github/workflows/fetch-docs.yml'), 'utf8'))
   assert.equal(
     workflow.jobs.prepare.outputs.has_translation_units,
@@ -2585,7 +2534,6 @@ test('record_pending_reconciliation runs only for publish runs without translati
   const condition = String(workflow.jobs.record_pending_reconciliation.if)
   assert.match(condition, /always\(\)/)
   assert.match(condition, /needs\.prepare\.outputs\.publish == 'true'/)
-  assert.match(condition, /needs\.prepare\.outputs\.run_translations == 'false'/)
   assert.match(condition, /needs\.prepare\.outputs\.has_translation_units == 'true'/)
   assert.match(condition, /needs\.publish_ready\.result == 'success'/)
   assert.match(condition, /needs\.reconcile_reference_state\.result == 'success'/)
@@ -2614,7 +2562,7 @@ test('workflow policy rejects pending reconciliation evidence for groups without
     assert.notEqual(mutated, original)
     fs.writeFileSync(file, mutated)
     assert.ok(validateWorkflowPolicies(directory).includes(
-      'fetch-docs.yml: pending reconciliation evidence must be recorded only for run_translations=false groups that actually yield translation units',
+      'fetch-docs.yml: pending reconciliation evidence must be recorded only for published groups that actually yield translation units',
     ))
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
@@ -2680,7 +2628,23 @@ test('workflow policy rejects fetch preparation self-heal that invokes repair-fe
   }
 })
 
-test('fetch workflow owns only source production and dispatches translation once after fail-early handoff', () => {
+test('workflow policy rejects reintroduced retired translation handoff jobs or the run_translations input', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'retired-handoff-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    const file = path.join(directory, 'fetch-docs.yml')
+    const original = fs.readFileSync(file, 'utf8')
+    fs.writeFileSync(file, original.replace('  verify:', '  reconciliation_preflight:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo stale\n\n  verify:'))
+    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('retired translation handoff job must not return: reconciliation_preflight')))
+    const withInput = original.replace('      artifact_retention_days:', '      run_translations:\n        description: retired\n        type: boolean\n        default: false\n      artifact_retention_days:')
+    fs.writeFileSync(file, withInput)
+    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('run_translations input is retired')))
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('fetch workflow owns only source production and never dispatches translation', () => {
   const file = path.join(process.cwd(), '.github/workflows/fetch-docs.yml')
   const source = fs.readFileSync(file, 'utf8')
   const workflow = yaml.load(source)
@@ -2688,25 +2652,13 @@ test('fetch workflow owns only source production and dispatches translation once
     '_translate-content-group.yml', '_prepare-translation-batches.yml', '_publish-translation-batches.yml',
     'translate-content.yml', 'TRANSLATION_AGENT_API_KEY', 'REVIEW_AGENT_API_KEY',
   ]) assert.doesNotMatch(source, new RegExp(forbidden.replaceAll('.', '\\.'), 'u'))
-  assert.equal((source.match(/gh workflow run translate-codex\.yml/g) || []).length, 1)
-  assert.ok(workflow.jobs.prepare_translation_handoff.needs.includes('source_publication_barrier'))
-  assert.deepEqual(workflow.jobs.dispatch_translations.needs, ['prepare', 'prepare_translation_handoff'])
-  assert.match(workflow.jobs.dispatch_translations.if, /needs\.prepare_translation_handoff\.result == 'success'/)
-  assert.match(source, /translation-handoff\.js[\s\S]*--locale all[\s\S]*--fetch-selection[\s\S]*--fetch-results/)
-  assert.match(source, /name: translation-handoff-v3-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/)
-  assert.match(source, /-f handoff_json="\$HANDOFF_JSON"/)
-  assert.match(source, /WORKFLOW_REF: \$\{\{ github\.ref_name \}\}/)
-  assert.match(source, /run_url[\s\S]*github\\\.com[\s\S]*actions\/runs\//)
-  assert.match(source, /\[1-9\]\[0-9\]\*/)
-  assert.match(source, /request_id="\$REQUEST_ID"[\s\S]*displayTitle[\s\S]*expected_title/)
-  assert.match(source, /gh run list[^\n]*--json displayTitle,url,headBranch/)
-  assert.match(source, /\.displayTitle == \$title and \.headBranch == \$ref/)
-  const dispatchStep = workflow.jobs.dispatch_translations.steps.find(step => step.name === 'Dispatch the single translation workflow')
-  assert.equal(dispatchStep.env.TOOLING_SHA, undefined)
-  assert.doesNotMatch(dispatchStep.run, /\.headSha == \$sha|TOOLING_SHA/)
-  assert.match(source, /\$\{#run_urls\[@\]\} == 1/)
+  assert.equal((source.match(/gh workflow run translate-codex\.yml/g) || []).length, 0)
+  assert.equal(workflow.jobs.prepare_translation_handoff, undefined)
+  assert.equal(workflow.jobs.dispatch_translations, undefined)
+  assert.equal(workflow.jobs.source_publication_barrier, undefined)
+  assert.doesNotMatch(source, /translation-handoff\.js|handoff_json|docs-translation-handoff/)
   assert.doesNotMatch(source, /Translate manuals|Publish translations|Publish [a-z]+ translation/)
-  assert.match(source, /card_parts\+=\("Handoff"\)/)
+  assert.doesNotMatch(source, /"Handoff"/)
   assert.match(source, /Zilliz Cloud Docs Build/)
   assert.doesNotMatch(source, /Translate manuals|Publish translations|Dispatch downstream translation/)
 })
@@ -2721,66 +2673,8 @@ test('PR-ready Fetch workflow contains no canary-only configuration', () => {
   assert.equal(refs.env.TARGET_BRANCH, "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_branch || 'dev' }}")
   assert.equal(refs.env.CANARY_SUPPRESS_TRANSLATION_DISPATCH, undefined)
   assert.equal(workflow.jobs.prepare.outputs.canary_suppress_translation_dispatch, undefined)
-  assert.doesNotMatch(workflow.jobs.dispatch_translations.if, /canary|suppress/iu)
-  assert.equal(aggregate.env.TRANSLATION_HANDOFF_REQUESTED, '${{ needs.prepare.outputs.run_translations }}')
+  assert.equal(aggregate.env.TRANSLATION_HANDOFF_REQUESTED, undefined)
   assert.doesNotMatch(source, /canary_suppress_translation_dispatch|fetch-publication-fifo-p0-canary-dev|production\s+shadow|publish_ready_shadow/iu)
-  assert.deepEqual(workflow.jobs.prepare_translation_handoff.needs, ['prepare', 'source_publication_barrier', 'publish_ready', 'reconcile_reference_state'])
-})
-
-test('workflow policy rejects reconciled handoff and branch child lookup regressions', () => {
-  const fixtures = [
-    {
-      mutate: source => source.replace(
-        'needs: [prepare, source_publication_barrier, publish_ready, reconcile_reference_state]',
-        'needs: [prepare, source_publication_barrier, publish_ready]',
-      ),
-      expected: 'fetch-docs.yml: translation handoff must directly depend on reconciliation and consume its exact final target SHA',
-    },
-    {
-      mutate: source => source.replaceAll(
-        'TARGET_BASELINE_SHA: ${{ needs.reconcile_reference_state.outputs.final_target_sha }}',
-        'TARGET_BASELINE_SHA: ${{ needs.publish_ready.outputs.final_target_sha }}',
-      ),
-      expected: 'fetch-docs.yml: translation handoff must directly depend on reconciliation and consume its exact final target SHA',
-    },
-    {
-      mutate: source => {
-        const needle = '--target-baseline-sha "$TARGET_BASELINE_SHA"'
-        const index = source.lastIndexOf(needle)
-        const replacement = '--target-baseline-sha "$PUBLISHED_TARGET_SHA"'
-        return `${source.slice(0, index)}${replacement}${source.slice(index + needle.length)}`
-      },
-      expected: 'fetch-docs.yml: translation handoff must directly depend on reconciliation and consume its exact final target SHA',
-    },
-    {
-      mutate: source => source.replace(
-        '--json displayTitle,url,headBranch',
-        '--json displayTitle,url,headSha',
-      ),
-      expected: 'fetch-docs.yml: downstream dispatch must identify one child by exact request title and workflow branch',
-    },
-    {
-      mutate: source => source.replace(
-        '.displayTitle == $title and .headBranch == $ref',
-        '.displayTitle == $title and .headSha == $sha',
-      ),
-      expected: 'fetch-docs.yml: downstream dispatch must identify one child by exact request title and workflow branch',
-    },
-  ]
-  for (const fixture of fixtures) {
-    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'fetch-reconciled-handoff-policy-'))
-    try {
-      fs.cpSync('.github/workflows', directory, {recursive: true})
-      const file = path.join(directory, 'fetch-docs.yml')
-      const original = fs.readFileSync(file, 'utf8')
-      const mutated = fixture.mutate(original)
-      assert.notEqual(mutated, original)
-      fs.writeFileSync(file, mutated)
-      assert.ok(validateWorkflowPolicies(directory).includes(fixture.expected), fixture.expected)
-    } finally {
-      fs.rmSync(directory, {recursive: true, force: true})
-    }
-  }
 })
 
 test('workflow policy rejects reintroduced canary-only configuration', () => {
@@ -2790,7 +2684,7 @@ test('workflow policy rejects reintroduced canary-only configuration', () => {
     const file = path.join(directory, 'fetch-docs.yml')
     const original = fs.readFileSync(file, 'utf8')
     fs.writeFileSync(file, original.replace('name: fetch lark docs', 'name: fetch lark docs\n# publish_ready_shadow'))
-    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('must not contain temporary canary or shadow configuration')))
+    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('must not contain temporary canary, shadow, or handoff configuration')))
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }
@@ -2804,8 +2698,8 @@ test('workflow policy rejects embedded translation and an unvalidated downstream
     const original = fs.readFileSync(file, 'utf8')
     fs.writeFileSync(file, original.replace('  verify:', '  embedded_translation:\n    uses: ./.github/workflows/_translate-content-group.yml\n\n  verify:'))
     assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('must not embed translation implementation')))
-    fs.writeFileSync(file, original.replace("needs.prepare_translation_handoff.result == 'success'", "needs.prepare.result == 'success'"))
-    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('downstream dispatch must wait for a validated handoff')))
+    fs.writeFileSync(file, original.replace('  verify:', '  rogue_dispatch:\n    run: gh workflow run translate-codex.yml --repo "$GITHUB_REPOSITORY"\n\n  verify:'))
+    assert.ok(validateWorkflowPolicies(directory).some(error => error.includes('must not dispatch translate-codex.yml')))
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})
   }
@@ -2843,15 +2737,15 @@ test('workflow policy rejects a Guides assembly caller that cannot satisfy reusa
   }
 })
 
-test('source aggregate reports downstream handoff and downloads Guides reports before card collection', () => {
+test('source aggregate downloads Guides reports before card collection', () => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8'))
   const steps = workflow.jobs.aggregate.steps
   const aggregate = steps.find(step => step.id === 'aggregate')
   const englishReports = steps.find(step => step.name === 'Download current English Guides reports')
   const chineseReports = steps.find(step => step.name === 'Download current Chinese Guides reports')
   const collector = steps.find(step => step.name === 'Collect card report summaries')
-  assert.equal(aggregate.env.TRANSLATION_HANDOFF_RESULT, '${{ needs.dispatch_translations.result }}')
-  assert.equal(aggregate.env.TRANSLATION_HANDOFF_RUN_URL, '${{ needs.dispatch_translations.outputs.run_url }}')
+  assert.equal(aggregate.env.TRANSLATION_HANDOFF_RESULT, undefined)
+  assert.equal(aggregate.env.TRANSLATION_HANDOFF_RUN_URL, undefined)
   assert.equal(englishReports.with.name, 'docs-checkpoint-guides-en-${{ github.run_id }}-reports')
   assert.equal(englishReports.with.path, 'tmp/card-guides-reports/en')
   assert.equal(chineseReports.with.name, 'docs-checkpoint-guides-zh-CN-${{ github.run_id }}-reports')

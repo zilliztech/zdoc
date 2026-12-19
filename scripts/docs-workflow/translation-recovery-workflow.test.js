@@ -108,11 +108,11 @@ test('recovery bundle authentication is fail-closed before agent invocation', ()
   assert.match(steps[agents].run, /--recovery-analysis/)
 })
 
-test('ordinary Fetch dispatch and internal translate-codex dispatch inputs remain available', () => {
+test('ordinary Fetch never dispatches translate-codex and internal dispatch inputs remain available', () => {
   const fetch = fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8')
   const translation = yaml.load(fs.readFileSync('.github/workflows/translate-codex.yml', 'utf8'))
-  assert.equal((fetch.match(/gh workflow run translate-codex\.yml/g) || []).length, 1)
-  assert.match(fetch, /-f handoff_json="\$HANDOFF_JSON" -f mode=auto -f publish=true -f request_id="\$REQUEST_ID"/)
+  assert.equal((fetch.match(/gh workflow run translate-codex\.yml/g) || []).length, 0)
+  assert.doesNotMatch(fetch, /handoff_json/)
   assert.equal(translation.on.workflow_dispatch.inputs.handoff_json.required, true)
   assert.equal(translation.on.workflow_dispatch.inputs.recovery_bundle_artifact_name, undefined)
   assert.equal(translation.on.workflow_dispatch.inputs.production_queue_owned, undefined)

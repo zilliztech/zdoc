@@ -6,7 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 const yaml = require('js-yaml')
-const { createDocsProgressMonitor, createDocsToolingCardPatcher, createGitHubActionsClient, readConfiguration, selectAggregateJob, validateArchiveEntries, validateHandoffMetadata, validateProgressMetadata, withRetry } = require('./monitor-docs-progress')
+const { createDocsProgressMonitor, createDocsToolingCardPatcher, createGitHubActionsClient, readConfiguration, selectAggregateJob, validateArchiveEntries, validateProgressMetadata, withRetry } = require('./monitor-docs-progress')
 
 const SELECTION_SHA256 = 'a'.repeat(64)
 
@@ -277,26 +277,6 @@ test('validates exact live progress metadata and rejects mismatched runs', () =>
   assert.throws(() => validateProgressMetadata({ schemaVersion: 2, runId: 42, locale: 'en', tableTotal: 14, extra: true }, { expectedRunId: 42, expectedLocale: 'en' }), /unknown keys/)
 })
 
-test('validates exact source-to-translation handoff metadata', () => {
-  const value = { schemaVersion: 1, parentRunId: 42, childRunId: 99, childRunUrl: 'https://github.com/zilliztech/zdoc/actions/runs/99' }
-  assert.deepEqual(validateHandoffMetadata(value, { expectedParentRunId: 42, repository: 'zilliztech/zdoc' }), value)
-  assert.throws(() => validateHandoffMetadata({...value, childRunUrl: 'https://example.com/99'}, { expectedParentRunId: 42, repository: 'zilliztech/zdoc' }), /childRunUrl/)
-  assert.throws(() => validateHandoffMetadata({...value, extra: true}, { expectedParentRunId: 42, repository: 'zilliztech/zdoc' }), /unknown keys/)
-})
-
-test('adds a validated child workflow link after handoff metadata becomes available', async () => {
-  const patches = []
-  const snapshots = [RUNNING, TERMINAL]
-  const monitor = createMonitor({
-    runTranslations: true,
-    listJobs: async () => snapshots.shift(),
-    downloadHandoffMetadata: async () => ({ schemaVersion: 1, parentRunId: 42, childRunId: 99, childRunUrl: 'https://github.com/zilliztech/zdoc/actions/runs/99' }),
-    patchCard: async state => patches.push(state),
-  })
-  await monitor.run()
-  assert.equal(patches[0].handoff.url, 'https://github.com/zilliztech/zdoc/actions/runs/99')
-})
-
 test('retries transient Jobs API failures with bounded exponential delays', async () => {
   let attempts = 0
   const sleeps = []
@@ -397,7 +377,6 @@ test('helpers validate aggregate selection, retry behavior, and CLI configuratio
     CARD_TARGET_BRANCH: 'dev',
     SELECTED_GROUP: 'java',
     PUBLISH_ENABLED: 'true',
-    RUN_TRANSLATIONS: 'false',
     PUBLICATION_RUN_ATTEMPT: '3',
     PUBLICATION_SELECTION_SHA256: SELECTION_SHA256,
     APP_ID: 'a',
@@ -405,13 +384,14 @@ test('helpers validate aggregate selection, retry behavior, and CLI configuratio
     FEISHU_HOST: 'https://open.feishu.cn',
   }, [])
   assert.equal(configured.runAttempt, 3)
+  assert.equal(configured.publishEnabled, true)
   assert.equal(configured.publicationRunAttempt, 3)
   assert.equal(configured.publicationSelectionSha256, SELECTION_SHA256)
   assert.throws(() => readConfiguration({
     GITHUB_RUN_ID: '42', GITHUB_REPOSITORY: 'zilliztech/zdoc', GITHUB_TOKEN: 't', CARD_ID: 'c',
     GITHUB_RUN_ATTEMPT: '3',
     CARD_STARTED_AT: '2026-08-04T01:00:00.000Z', CARD_TARGET_BRANCH: 'dev', SELECTED_GROUP: 'java',
-    PUBLISH_ENABLED: 'true', RUN_TRANSLATIONS: 'false', PUBLICATION_RUN_ATTEMPT: '3', PUBLICATION_SELECTION_SHA256: 'bad',
+    PUBLISH_ENABLED: 'true', PUBLICATION_RUN_ATTEMPT: '3', PUBLICATION_SELECTION_SHA256: 'bad',
     APP_ID: 'a', APP_SECRET: 's', FEISHU_HOST: 'https://open.feishu.cn',
   }, []), /PUBLICATION_SELECTION_SHA256/)
 })
@@ -458,13 +438,12 @@ test('GitHub client paginates jobs and validates an artifact before extraction',
     if (url.includes('/jobs?') && parsed.searchParams.get('page') === '2') return { ok: true, json: async () => ({ jobs: [{ id: 101, name: 'aggregate', run_attempt: 3 }] }) }
     if (url.includes('name=docs-progress-metadata-en-42')) return { ok: true, json: async () => ({ artifacts: [{ id: 2, expired: false, archive_download_url: 'https://api.github.com/metadata-en.zip' }] }) }
     if (url.includes('name=docs-progress-metadata-zh-CN-42')) return { ok: true, json: async () => ({ artifacts: [{ id: 3, expired: false, archive_download_url: 'https://api.github.com/metadata-zh-CN.zip' }] }) }
-    if (url.includes('name=docs-translation-handoff-42')) return { ok: true, json: async () => ({ artifacts: [{ id: 4, expired: false, archive_download_url: 'https://api.github.com/handoff.zip' }] }) }
     if (url.includes('/artifacts?')) return { ok: true, json: async () => ({ artifacts: [
       { id: 7, name: 'publication-progress-fetch-42-3-3', expired: false, archive_download_url: 'https://api.github.com/progress-3.zip' },
       { id: 6, name: 'publication-progress-fetch-42-3-2', expired: false, archive_download_url: 'https://api.github.com/progress-2.zip' },
       { id: 1, name: 'docs-card-report-42', expired: false, archive_download_url: 'https://api.github.com/artifact.zip' },
     ] }) }
-    if (url.includes('/metadata-') || url.endsWith('/handoff.zip')) return { ok: true, arrayBuffer: async () => new Uint8Array([4, 5, 6]).buffer }
+    if (url.includes('/metadata-')) return { ok: true, arrayBuffer: async () => new Uint8Array([4, 5, 6]).buffer }
     if (url.endsWith('/artifact.zip') || url.includes('/progress-')) return { ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer }
     throw new Error(`unexpected URL: ${url}`)
   }
@@ -474,7 +453,6 @@ test('GitHub client paginates jobs and validates an artifact before extraction',
     listArchive: async archive => {
       listed += 1
       if (archive.includes('docs-progress-metadata')) return ['progress-metadata.json']
-      if (archive.includes('docs-translation-handoff')) return ['handoff-metadata.json']
       if (archive.includes('publication-progress')) return [`publication-progress-${archive.includes('progress-3') ? 3 : 2}.json`]
       return ['card-report.json']
     },
@@ -483,8 +461,6 @@ test('GitHub client paginates jobs and validates an artifact before extraction',
       if (archive.includes('docs-progress-metadata')) {
         const locale = archive.includes('zh-CN') ? 'zh-CN' : 'en'
         fs.writeFileSync(path.join(destination, 'progress-metadata.json'), JSON.stringify({ schemaVersion: 2, runId: 42, locale, tableTotal: locale === 'en' ? 14 : 11 }))
-      } else if (archive.includes('docs-translation-handoff')) {
-        fs.writeFileSync(path.join(destination, 'handoff-metadata.json'), JSON.stringify({ schemaVersion: 1, parentRunId: 42, childRunId: 99, childRunUrl: 'https://github.com/zilliztech/zdoc/actions/runs/99' }))
       } else if (archive.includes('publication-progress')) {
         const revision = archive.includes('progress-3') ? 3 : 2
         fs.writeFileSync(path.join(destination, `publication-progress-${revision}.json`), revision === 3 ? '{bad json' : JSON.stringify(publicationProgress(2)))
@@ -497,13 +473,12 @@ test('GitHub client paginates jobs and validates an artifact before extraction',
   assert.equal((await client.listJobs()).length, 101)
   assert.deepEqual(await client.downloadProgressMetadata('en'), { schemaVersion: 2, runId: 42, locale: 'en', tableTotal: 14 })
   assert.deepEqual(await client.downloadProgressMetadata('zh-CN'), { schemaVersion: 2, runId: 42, locale: 'zh-CN', tableTotal: 11 })
-  assert.deepEqual(await client.downloadHandoffMetadata(), { schemaVersion: 1, parentRunId: 42, childRunId: 99, childRunUrl: 'https://github.com/zilliztech/zdoc/actions/runs/99' })
   assert.deepEqual(await client.downloadPublicationProgress({ runAttempt: 3, selectionSha256: SELECTION_SHA256 }), {
     snapshot: publicationProgress(2),
     stale: true,
   })
   assert.deepEqual(await client.downloadFinalReport(), finalReport())
-  assert.equal(listed, 6)
-  assert.equal(extracted, 6)
+  assert.equal(listed, 5)
+  assert.equal(extracted, 5)
   assert.deepEqual(fs.readdirSync(runnerTemp), [])
 })

@@ -101,7 +101,7 @@ test('Semantic seed reuse stays operator opt-in end to end', () => {
     assert.equal(input.type, 'boolean', `${trigger} semantic_seeds must be a boolean input`)
     assert.equal(input.default, false, `${trigger} semantic_seeds must default to off`)
   }
-  // The production entry point (fetch-docs dispatch_translations) never sets the
+  // The production entry point (translate-codex producer runs) never sets the
   // input, so the repo variable is the only runtime switch for pipeline runs.
   for (const producer of ['translate_guides_batches', 'translate_sdk']) {
     assert.equal(

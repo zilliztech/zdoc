@@ -23,10 +23,6 @@ on:
         type: choice
         options: [write, skip]
         default: write
-      run_translations:
-        description: Dispatch the downstream translation workflow
-        type: boolean
-        default: false
       tooling_ref:
         description: Tooling ref override; exact SHA allowed for controlled dev publication
         type: string
@@ -75,7 +71,6 @@ jobs:
       effective_target_sha: ${{ steps.verify_target_inventory.outputs.effective_target_sha || steps.refs.outputs.initial_target_sha }}
       target_branch: ${{ steps.refs.outputs.target_branch }}
       publish: ${{ steps.refs.outputs.publish }}
-      run_translations: ${{ steps.refs.outputs.run_translations }}
       media_upload_mode: ${{ steps.refs.outputs.media_upload_mode }}
       force_full_fetch: ${{ steps.refs.outputs.force_full_fetch }}
       guides_toc_source: ${{ steps.refs.outputs.guides_toc_source }}
@@ -101,7 +96,6 @@ jobs:
           RETENTION_DAYS: ${{ github.event.inputs.artifact_retention_days || '3' }}
           TARGET_BRANCH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_branch || 'dev' }}
           PUBLISH: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.publish == 'true' }}
-          RUN_TRANSLATIONS: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.run_translations == 'true' }}
           MEDIA_UPLOAD_MODE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.media_upload_mode || 'write' }}
           REF_PROTECTED: ${{ github.ref_protected }}
           TOOLING_REF: ${{ github.event.inputs.tooling_ref || 'master' }}
@@ -163,7 +157,7 @@ jobs:
           guides_toc_source="${GUIDES_TOC_SOURCE_INPUT:-${GUIDES_TOC_SOURCE_VAR:-feishu}}"
           case "$guides_toc_source" in feishu|git) ;; *) echo "Invalid guides_toc_source: $guides_toc_source" >&2; exit 2 ;; esac
           if [[ "$MEDIA_UPLOAD_MODE" == skip ]]; then
-            [[ "$PUBLISH" == false && "$RUN_TRANSLATIONS" == false && "$SELECTED_GROUP" == guides ]] || {
+            [[ "$PUBLISH" == false && "$SELECTED_GROUP" == guides ]] || {
               echo 'media_upload_mode=skip is restricted to artifact-only Guides validation' >&2
               exit 2
             }
@@ -175,16 +169,15 @@ jobs:
                 "$GITHUB_REPOSITORY" == zilliztech/zdoc && "$GITHUB_REPOSITORY_ID" == 660446555 &&
                 "$GITHUB_RUN_ATTEMPT" == 1 && "$REF_PROTECTED" == true && "$tooling_sha" == "$GITHUB_SHA" &&
                 ( "$SELECTED_GROUP" == guides || "$SELECTED_GROUP" == all ) && "$TARGET_BRANCH" == dev && "$TOOLING_REF" == master &&
-                "$SOURCE_REF" == dev && "$PUBLISH" == true && "$RUN_TRANSLATIONS" == false &&
+                "$SOURCE_REF" == dev && "$PUBLISH" == true &&
                 "$MEDIA_UPLOAD_MODE" == write && "$FORCE_FULL_FETCH" == false ]]; then
             batch_qualification=true
           fi
           printf 'batch_qualification=%s\n' "$batch_qualification" >> "$GITHUB_OUTPUT"
           card_parts=("Produce")
           if [[ "$PUBLISH" == true ]]; then card_parts+=("Publish" "Verify"); fi
-          [[ "$RUN_TRANSLATIONS" == true ]] && card_parts+=("Handoff")
           card_stages=$(IFS=,; echo "${card_parts[*]}")
-          printf 'tooling_sha=%s\nsource_sha=%s\nmaster_sha=%s\ndev_baseline_sha=%s\ninitial_target_sha=%s\ntarget_branch=%s\npublish=%s\nrun_translations=%s\nmedia_upload_mode=%s\nselected_group=%s\nretention_days=%s\ncard_stages=%s\nforce_full_fetch=%s\nguides_toc_source=%s\n' "$tooling_sha" "$source_sha" "$master_sha" "$dev_baseline_sha" "$initial_target_sha" "$TARGET_BRANCH" "$PUBLISH" "$RUN_TRANSLATIONS" "$MEDIA_UPLOAD_MODE" "$SELECTED_GROUP" "$RETENTION_DAYS" "$card_stages" "$FORCE_FULL_FETCH" "$guides_toc_source" >> "$GITHUB_OUTPUT"
+          printf 'tooling_sha=%s\nsource_sha=%s\nmaster_sha=%s\ndev_baseline_sha=%s\ninitial_target_sha=%s\ntarget_branch=%s\npublish=%s\nrun_translations=false\nmedia_upload_mode=%s\nselected_group=%s\nretention_days=%s\ncard_stages=%s\nforce_full_fetch=%s\nguides_toc_source=%s\n' "$tooling_sha" "$source_sha" "$master_sha" "$dev_baseline_sha" "$initial_target_sha" "$TARGET_BRANCH" "$PUBLISH" "$MEDIA_UPLOAD_MODE" "$SELECTED_GROUP" "$RETENTION_DAYS" "$card_stages" "$FORCE_FULL_FETCH" "$guides_toc_source" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
@@ -215,8 +208,8 @@ jobs:
         env:
           SELECTED_GROUP: ${{ steps.sdk_groups.outputs.selected_group }}
         run: echo "has_translation_units=$(node scripts/docs-workflow/print-workflow-groups.js --has-translation-units "$SELECTED_GROUP")" >> "$GITHUB_OUTPUT"
-      - name: Verify translation publication readiness
-        run: node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js
+      - name: Verify publication readiness
+        run: node --test scripts/build/write-provenance.test.mjs scripts/doc-publish-bot/manualConfig.test.js scripts/docs-workflow/content-groups.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/guides-cache-generation-lifecycle.test.js scripts/docs-workflow/guides-render-readiness.test.js scripts/docs-workflow/prepare-content-group-workspace.test.js scripts/restore-generated-state.test.js scripts/validate-workflow-policy.test.js
       - id: verify_target_inventory
         name: Verify immutable target localization inventory
         if: ${{ steps.refs.outputs.publish == 'true' }}
@@ -315,7 +308,6 @@ jobs:
       target_branch: ${{ needs.prepare.outputs.target_branch }}
       selected_group: ${{ needs.prepare.outputs.selected_group }}
       publish_enabled: ${{ needs.prepare.outputs.publish == 'true' }}
-      run_translations: ${{ needs.prepare.outputs.run_translations == 'true' }}
       publication_run_attempt: ${{ fromJSON(github.run_attempt) }}
       publication_selection_sha256: ${{ needs.prepare.outputs.publication_selection_sha256 }}
     secrets:
@@ -558,114 +550,9 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
-  reconciliation_preflight:
-    needs: [prepare, produce_guides, produce_zh_guides, produce_sdk_reference, publish_rest_zh-CN, publish_cli_zh-CN, publish_terraform_zh-CN]
-    if: ${{ always() && needs.prepare.outputs.publish == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      actions: read
-      contents: read
-    outputs:
-      plans_artifact_name: ${{ steps.upload_plans.outputs.artifact_name }}
-      status: ${{ steps.status.outputs.status }}
-    env:
-      RUN_TRANSLATIONS: ${{ needs.prepare.outputs.run_translations }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { ref: '${{ needs.prepare.outputs.master_sha }}', fetch-depth: 0 }
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - name: Download immutable Fetch publication selection
-        uses: actions/download-artifact@v7
-        with:
-          name: ${{ needs.prepare.outputs.publication_selection_artifact_name }}
-          path: ${{ runner.temp }}/publication-selection
-      - id: validate_producers
-        name: Validate selected reconciliation producers
-        if: ${{ needs.prepare.outputs.run_translations == 'true' }}
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/docs-workflow/validate-reconciliation-producers.js "$RUNNER_TEMP/publication-selection/publication-selection.json"
-      - name: Download required source checkpoint artifacts
-        if: ${{ needs.prepare.outputs.run_translations == 'true' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          selection="$RUNNER_TEMP/publication-selection/publication-selection.json"
-          mkdir -p "$RUNNER_TEMP/reconciliation-checkpoints"
-          node - "$selection" "$(node scripts/docs-workflow/print-workflow-groups.js --groups-json)" <<'NODE' > "$RUNNER_TEMP/reconciliation-artifacts.txt"
-          const fs = require('node:fs')
-          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
-          const needed = new Set(JSON.parse(process.argv[3]))
-          for (const unit of selection.units) {
-            if (unit.site !== 'en' || !needed.has(unit.translationSourceGroup)) continue
-            const token = unit.unitKey.replaceAll('/', '-')
-            process.stdout.write(`${token} ${unit.artifacts.checkpoint}\n`)
-          }
-          NODE
-          while IFS=' ' read -r unit_token artifact_name; do
-            [[ "$unit_token" =~ ^source-[A-Za-z0-9_-]+$ ]]
-            gh run download -n "$artifact_name" -D "$RUNNER_TEMP/reconciliation-checkpoints/$unit_token"
-          done < "$RUNNER_TEMP/reconciliation-artifacts.txt"
-      - id: preflight
-        name: Validate reconciliation plans before source publication
-        if: ${{ needs.prepare.outputs.run_translations == 'true' }}
-        env:
-          TARGET_BASELINE_SHA: ${{ needs.prepare.outputs.effective_target_sha }}
-        run: |
-          set -euo pipefail
-          selection="$RUNNER_TEMP/publication-selection/publication-selection.json"
-          node scripts/docs-workflow/fetch-reconciliation-preflight.js preflight \
-            --selection "$selection" \
-            --checkpoint-root "$RUNNER_TEMP/reconciliation-checkpoints" \
-            --repository "$GITHUB_WORKSPACE" \
-            --runner-temp "$RUNNER_TEMP" \
-            --target-baseline-sha "$TARGET_BASELINE_SHA" \
-            --output "$RUNNER_TEMP/reconciliation-plans"
-      - id: status
-        name: Finalize reconciliation preflight status
-        if: ${{ always() }}
-        env:
-          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
-          PRODUCERS_OUTCOME: ${{ steps.validate_producers.outcome }}
-        run: |
-          set -euo pipefail
-          if [[ "$RUN_TRANSLATIONS" == false ]]; then
-            echo 'status=approved' >> "$GITHUB_OUTPUT"
-          elif [[ "$PRODUCERS_OUTCOME" == success && "$PREFLIGHT_OUTCOME" == success ]]; then
-            echo 'status=approved' >> "$GITHUB_OUTPUT"
-          else
-            echo 'status=failed' >> "$GITHUB_OUTPUT"
-            exit 1
-          fi
-      - id: upload_plans
-        name: Upload reconciliation preflight evidence
-        if: ${{ always() && steps.preflight.outcome == 'success' }}
-        run: echo "artifact_name=fetch-reconciliation-plans-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
-      - name: Upload reconciliation plan evidence
-        if: ${{ always() && steps.preflight.outcome == 'success' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: fetch-reconciliation-plans-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/reconciliation-plans
-          if-no-files-found: error
-          retention-days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
-      - name: Upload reconciliation plan and review evidence
-        if: ${{ always() && steps.preflight.outcome == 'failure' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: fetch-reconciliation-review-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/reconciliation-plans
-          if-no-files-found: ignore
-          retention-days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
-
   publish_ready:
-    needs: [prepare, reconciliation_preflight]
-    if: ${{ always() && needs.prepare.result == 'success' && (needs.prepare.outputs.publish == 'false' || needs.reconciliation_preflight.result == 'success') }}
+    needs: [prepare]
+    if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     permissions:
@@ -771,7 +658,7 @@ jobs:
 
   record_pending_reconciliation:
     needs: [prepare, publish_ready, reconcile_reference_state]
-    if: ${{ always() && needs.prepare.outputs.publish == 'true' && needs.prepare.outputs.run_translations == 'false' && needs.prepare.outputs.has_translation_units == 'true' && needs.publish_ready.result == 'success' && needs.reconcile_reference_state.result == 'success' }}
+    if: ${{ always() && needs.prepare.outputs.publish == 'true' && needs.prepare.outputs.has_translation_units == 'true' && needs.publish_ready.result == 'success' && needs.reconcile_reference_state.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -814,161 +701,6 @@ jobs:
           if-no-files-found: error
           retention-days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
 
-  source_publication_barrier:
-    needs: [prepare, publish_ready, reconcile_reference_state]
-    if: ${{ always() && needs.prepare.outputs.run_translations == 'true' && needs.prepare.outputs.publish == 'true' && needs.reconcile_reference_state.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v5
-        with: { ref: '${{ needs.prepare.outputs.master_sha }}', fetch-depth: 1 }
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - name: Download immutable Fetch publication selection
-        uses: actions/download-artifact@v7
-        with:
-          name: ${{ needs.prepare.outputs.publication_selection_artifact_name }}
-          path: ${{ runner.temp }}/publication-selection
-      - name: Download immutable Fetch publication results
-        uses: actions/download-artifact@v7
-        with:
-          name: ${{ needs.publish_ready.outputs.results_artifact_name }}
-          path: ${{ runner.temp }}/publication-results
-      - name: Block paid translation until selected sources are published
-        run: |
-          node scripts/docs-workflow/source-publication-barrier.js \
-            --selection "$RUNNER_TEMP/publication-selection/publication-selection.json" \
-            --results "$RUNNER_TEMP/publication-results/publication-results.json"
-
-  prepare_translation_handoff:
-    needs: [prepare, source_publication_barrier, publish_ready, reconcile_reference_state]
-    if: ${{ always() && needs.prepare.outputs.run_translations == 'true' && needs.prepare.outputs.publish == 'true' && needs.source_publication_barrier.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      handoff_json: ${{ steps.handoff.outputs.handoff_json }}
-      workflow_ref: ${{ steps.handoff.outputs.workflow_ref }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { ref: '${{ needs.prepare.outputs.master_sha }}', fetch-depth: 0 }
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - name: Download immutable Fetch publication selection
-        uses: actions/download-artifact@v7
-        with:
-          name: ${{ needs.prepare.outputs.publication_selection_artifact_name }}
-          path: ${{ runner.temp }}/publication-selection
-      - name: Download immutable Fetch publication results
-        uses: actions/download-artifact@v7
-        with:
-          name: ${{ needs.publish_ready.outputs.results_artifact_name }}
-          path: ${{ runner.temp }}/publication-results
-      - name: Prepare authenticated reconciliation plans
-        env:
-          TARGET_BASELINE_SHA: ${{ needs.reconcile_reference_state.outputs.final_target_sha }}
-        run: |
-          set -euo pipefail
-          node scripts/docs-workflow/fetch-reconciliation-plans.js generate \
-            --selection "$RUNNER_TEMP/publication-selection/publication-selection.json" \
-            --results "$RUNNER_TEMP/publication-results/publication-results.json" \
-            --repository "$GITHUB_WORKSPACE" \
-            --target-baseline-sha "$TARGET_BASELINE_SHA" \
-            --output "$RUNNER_TEMP/reconciliation-plans"
-      - id: handoff
-        name: Validate exact downstream translation handoff
-        env:
-          SELECTED_GROUP: ${{ needs.prepare.outputs.selected_group }}
-          TARGET_BASELINE_SHA: ${{ needs.reconcile_reference_state.outputs.final_target_sha }}
-          WORKFLOW_REF: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          node -e 'require("./scripts/docs-workflow/resolve-docs-refs").assertSafeGitRef(process.env.WORKFLOW_REF)'
-          if [[ "$GUIDES_PUBLISH_MODE" == git ]]; then
-            SELECTED_GROUP=$(node -e 'process.stdout.write(require("./scripts/docs-workflow/fetch-reconciliation-plans").translationGroupForFetch(process.env.SELECTED_GROUP))')
-          fi
-          node scripts/docs-workflow/translation-handoff.js \
-            --locale all \
-            --group "$SELECTED_GROUP" \
-            --fetch-selection "$RUNNER_TEMP/publication-selection/publication-selection.json" \
-            --fetch-results "$RUNNER_TEMP/publication-results/publication-results.json" \
-            --target-baseline-sha "$TARGET_BASELINE_SHA" \
-            --reconciliation-plans-dir "$RUNNER_TEMP/reconciliation-plans" \
-            > "$RUNNER_TEMP/validated-translation-handoff.json"
-          handoff_json=$(cat "$RUNNER_TEMP/validated-translation-handoff.json")
-          node scripts/docs-workflow/translation-handoff.js --handoff-json "$handoff_json" > /dev/null
-          printf 'handoff_json=%s\nworkflow_ref=%s\n' "$handoff_json" "$WORKFLOW_REF" >> "$GITHUB_OUTPUT"
-      - name: Upload validated schema-v3 translation handoff
-        uses: actions/upload-artifact@v6
-        with:
-          name: translation-handoff-v3-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/validated-translation-handoff.json
-          if-no-files-found: error
-          retention-days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
-
-  dispatch_translations:
-    needs: [prepare, prepare_translation_handoff]
-    if: ${{ always() && needs.prepare.outputs.run_translations == 'true' && needs.prepare.outputs.publish == 'true' && needs.prepare_translation_handoff.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      actions: write
-      contents: read
-    outputs:
-      run_url: ${{ steps.dispatch.outputs.run_url }}
-      run_id: ${{ steps.dispatch.outputs.run_id }}
-    steps:
-      - id: dispatch
-        name: Dispatch the single translation workflow
-        env:
-          GH_TOKEN: ${{ github.token }}
-          WORKFLOW_REF: ${{ needs.prepare_translation_handoff.outputs.workflow_ref }}
-          HANDOFF_JSON: ${{ needs.prepare_translation_handoff.outputs.handoff_json }}
-          REQUEST_ID: ${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          set -euo pipefail
-          [[ "$REQUEST_ID" =~ ^[1-9][0-9]*-[1-9][0-9]*$ ]]
-          expected_title="translate docs ($REQUEST_ID)"
-          gh workflow run translate-codex.yml --repo "$GITHUB_REPOSITORY" --ref "$WORKFLOW_REF" -f handoff_json="$HANDOFF_JSON" -f mode=auto -f publish=true -f request_id="$REQUEST_ID"
-          run_url=
-          for _ in {1..12}; do
-            runs_json=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow translate-codex.yml --event workflow_dispatch --limit 50 --json displayTitle,url,headBranch)
-            run_matches=$(jq -r --arg title "$expected_title" --arg ref "$WORKFLOW_REF" '.[] | select(.displayTitle == $title and .headBranch == $ref) | .url' <<< "$runs_json")
-            run_urls=()
-            [[ -z "$run_matches" ]] || mapfile -t run_urls <<< "$run_matches"
-            if (( ${#run_urls[@]} > 1 )); then
-              echo "ambiguous downstream translation runs for $expected_title on $WORKFLOW_REF" >&2
-              exit 1
-            fi
-            if (( ${#run_urls[@]} == 1 )); then
-              run_url=${run_urls[0]}
-              break
-            fi
-            sleep 5
-          done
-          [[ "$run_url" =~ ^https://github\.com/$GITHUB_REPOSITORY/actions/runs/[1-9][0-9]*$ ]]
-          run_id=${run_url##*/}
-          printf 'run_url=%s\nrun_id=%s\n' "$run_url" "$run_id" >> "$GITHUB_OUTPUT"
-          printf 'Downstream translation run: %s\n' "$run_url" >> "$GITHUB_STEP_SUMMARY"
-      - name: Create translation handoff monitor metadata
-        env:
-          PARENT_RUN_ID: ${{ github.run_id }}
-          CHILD_RUN_ID: ${{ steps.dispatch.outputs.run_id }}
-          CHILD_RUN_URL: ${{ steps.dispatch.outputs.run_url }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/docs-translation-handoff"
-          node -e 'const fs=require("node:fs");const value={schemaVersion:1,parentRunId:Number(process.env.PARENT_RUN_ID),childRunId:Number(process.env.CHILD_RUN_ID),childRunUrl:process.env.CHILD_RUN_URL};if(!Number.isSafeInteger(value.parentRunId)||!Number.isSafeInteger(value.childRunId))throw new Error("invalid handoff run id");fs.writeFileSync(process.argv[1],JSON.stringify(value)+"\n")' "$RUNNER_TEMP/docs-translation-handoff/handoff-metadata.json"
-      - name: Upload translation handoff monitor metadata
-        continue-on-error: true
-        uses: actions/upload-artifact@v6
-        with:
-          name: docs-translation-handoff-${{ github.run_id }}
-          path: ${{ runner.temp }}/docs-translation-handoff/handoff-metadata.json
-          retention-days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
-
   verify:
     needs: [prepare, publish_ready, reconcile_reference_state]
     if: ${{ always() && needs.prepare.outputs.publish == 'true' && needs.reconcile_reference_state.result == 'success' && needs.reconcile_reference_state.outputs.final_target_sha != '' }}
@@ -980,7 +712,7 @@ jobs:
       master_sha: ${{ needs.prepare.outputs.master_sha }}
       target_branch: ${{ needs.prepare.outputs.target_branch }}
   aggregate:
-    needs: [prepare, publish_ready, reconcile_reference_state, prepare_translation_handoff, dispatch_translations, verify]
+    needs: [prepare, publish_ready, reconcile_reference_state, verify]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -1002,17 +734,13 @@ jobs:
           name: ${{ needs.publish_ready.outputs.results_artifact_name }}
           path: ${{ runner.temp }}/publication-results
       - id: aggregate
-        name: Aggregate terminal source and handoff results
+        name: Aggregate terminal source results
         env:
           MODE: ${{ needs.prepare.outputs.publish == 'true' && 'publish' || 'artifact_only' }}
           RUN_TRANSLATIONS: 'false'
           SELECTED_GROUP: ${{ needs.prepare.outputs.selected_group }}
           FINAL_VERIFICATION: ${{ needs.verify.outputs.status || 'skipped' }}
           REVISION_RECONCILIATION: ${{ needs.verify.outputs.revision_status || 'skipped' }}
-          TRANSLATION_HANDOFF_REQUESTED: ${{ needs.prepare.outputs.run_translations }}
-          TRANSLATION_HANDOFF_RESULT: ${{ needs.dispatch_translations.result }}
-          TRANSLATION_HANDOFF_RUN_ID: ${{ needs.dispatch_translations.outputs.run_id }}
-          TRANSLATION_HANDOFF_RUN_URL: ${{ needs.dispatch_translations.outputs.run_url }}
           VERIFY_JOB_RESULT: ${{ needs.verify.result }}
         run: |
           node scripts/docs-workflow/build-aggregate-input.js \
@@ -1117,7 +845,6 @@ jobs:
           CARD_TARGET_BRANCH: ${{ needs.prepare.outputs.target_branch }}
           SELECTED_GROUP: ${{ needs.prepare.outputs.selected_group }}
           PUBLISH_ENABLED: ${{ needs.prepare.outputs.publish }}
-          RUN_TRANSLATIONS: ${{ needs.prepare.outputs.run_translations }}
           PUBLICATION_RUN_ATTEMPT: ${{ github.run_attempt }}
           PUBLICATION_SELECTION_SHA256: ${{ needs.prepare.outputs.publication_selection_sha256 }}
           APP_ID: ${{ secrets.APP_ID }}
