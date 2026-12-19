@@ -5,7 +5,7 @@
   "title": "zillizcloud_regions (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_regions",
   "file": "data-sources/zillizcloud_regions.md",
-  "order": 40,
+  "order": 45,
   "summary": "Cloud Regions data source",
   "lifecycle": {
     "beta": false,

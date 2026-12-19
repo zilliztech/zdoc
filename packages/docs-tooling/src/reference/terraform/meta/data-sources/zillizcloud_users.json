@@ -5,7 +5,7 @@
   "title": "zillizcloud_users (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_users",
   "file": "data-sources/zillizcloud_users.md",
-  "order": 46,
+  "order": 51,
   "summary": "List users of a given cluster by connect_address",
   "lifecycle": {
     "beta": false,
