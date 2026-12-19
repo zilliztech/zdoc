@@ -177,7 +177,7 @@ test('batch writer verifies provenance of the handoff upload and rereads metadat
     assert.ok(fixture.calls.indexOf('/actions/artifacts/31/zip') < fixture.calls.indexOf('/actions/artifacts/31'))
   }
   for (const [change,error] of [
-    [f => { f.run.path = '.github/workflows/shared-guides-batch-qualify.yml' }, /run identity/],
+    [f => { f.run.path = '.github/workflows/shared-guides-finalize.yml' }, /run identity/],
     [f => { f.run.event = 'schedule' }, /run identity/],
     [f => { f.run.run_attempt = 2 }, /run identity/],
     [f => { f.run.head_branch = 'dev' }, /run identity/],
