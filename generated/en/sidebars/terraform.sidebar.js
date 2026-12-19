@@ -105,6 +105,24 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "terraform/resources/zillizcloud_customer_managed_encryption_key",
+        "label": "zillizcloud_customer_managed_encryption_key",
+        "key": "doc:terraform/resources/zillizcloud_customer_managed_encryption_key",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials",
+        "label": "zillizcloud_customer_managed_encryption_key_authorization_materials",
+        "key": "doc:terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
         "id": "terraform/resources/zillizcloud_database",
         "label": "zillizcloud_database",
         "key": "doc:terraform/resources/zillizcloud_database",
@@ -295,6 +313,33 @@ module.exports = [
         "id": "terraform/data-sources/zillizcloud_collections",
         "label": "zillizcloud_collections",
         "key": "doc:terraform/data-sources/zillizcloud_collections",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "terraform/data-sources/zillizcloud_customer_managed_encryption_key",
+        "label": "zillizcloud_customer_managed_encryption_key",
+        "key": "doc:terraform/data-sources/zillizcloud_customer_managed_encryption_key",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation",
+        "label": "zillizcloud_customer_managed_encryption_key_validation",
+        "key": "doc:terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "terraform/data-sources/zillizcloud_customer_managed_encryption_keys",
+        "label": "zillizcloud_customer_managed_encryption_keys",
+        "key": "doc:terraform/data-sources/zillizcloud_customer_managed_encryption_keys",
         "customProps": {
           "channel": "next"
         }

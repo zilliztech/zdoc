@@ -5,21 +5,21 @@
     "repository": "zilliztech/terraform-provider-zillizcloud",
     "provider": "zillizcloud",
     "release": {
-      "version": "0.6.47",
-      "tag": "v0.6.47",
+      "version": "0.6.48",
+      "tag": "v0.6.48",
       "asset": {
-        "name": "terraform-provider-zillizcloud_0.6.47_SHA256SUMS",
-        "sha256": "ac90bdf611273a634c2045359f3519e20fb5d85197ca10fd618f6ce3f669dc65"
+        "name": "terraform-provider-zillizcloud_0.6.48_SHA256SUMS",
+        "sha256": "528914fd7d364196b5301799fbdf4afa2cb9d8b3a81766732705fd781db63ea3"
       }
     },
     "pin": {
-      "commit": "9f67b4c80443b497c0604e6cdef4590930895bc2"
+      "commit": "ffd260ec1905004bd5fa1f5ba75af8e097286f2d"
     },
-    "trackedRef": "v0.6.47",
-    "lastVerifiedAt": "2026-12-10T10:02:00Z",
+    "trackedRef": "v0.6.48",
+    "lastVerifiedAt": "2026-12-19T05:34:05.078Z",
     "provenance": {
       "kind": "release-tag",
-      "ref": "zilliztech/terraform-provider-zillizcloud/releases/tag/v0.6.47"
+      "ref": "zilliztech/terraform-provider-zillizcloud/releases/tag/v0.6.48"
     }
   }
 }

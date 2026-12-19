@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "Returns the external ID of the current Zilliz Cloud organization. | Cloud"
-sidebar_position: 33
+sidebar_position: 38
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

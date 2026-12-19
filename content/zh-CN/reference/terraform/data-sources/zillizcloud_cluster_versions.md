@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询 Dedicated 集群创建或备份恢复时可用的 Milvus 版本系列和通道的 Zilliz Cloud Terraform Provider 数据源。 | Cloud"
-sidebar_position: 29
+sidebar_position: 31
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

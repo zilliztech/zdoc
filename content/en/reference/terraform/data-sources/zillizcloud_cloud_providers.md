@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "Cloud Providers data source | Cloud"
-sidebar_position: 27
+sidebar_position: 29
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

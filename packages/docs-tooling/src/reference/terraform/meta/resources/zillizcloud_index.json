@@ -5,7 +5,7 @@
   "title": "zillizcloud_index (Resource)",
   "slug": "/terraform/resources/zillizcloud_index",
   "file": "resources/zillizcloud_index.md",
-  "order": 13,
+  "order": 15,
   "summary": "Defines an index for a collection field.\nThis resource can be attached to or detached from a collection independently.\nYou can update or delete the index without affecting the collection resource itself.",
   "lifecycle": {
     "beta": false,

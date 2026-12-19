@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询将 BYOC 数据平面连接到 Zilliz 控制平面所用的私有端点服务的 Zilliz Cloud Terraform Provider 数据源。 | Cloud"
-sidebar_position: 26
+sidebar_position: 28
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

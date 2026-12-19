@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询某个地域可用的私有端点服务的 Zilliz Cloud Terraform Provider 数据源。 | Cloud"
-sidebar_position: 37
+sidebar_position: 42
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

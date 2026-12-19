@@ -5,7 +5,7 @@
   "title": "zillizcloud_collections (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_collections",
   "file": "data-sources/zillizcloud_collections.md",
-  "order": 31,
+  "order": 33,
   "summary": "List collections of a given database by connect_address and db_name",
   "lifecycle": {
     "beta": false,

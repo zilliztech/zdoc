@@ -5,7 +5,7 @@
   "title": "zillizcloud_on_demand_cluster (Resource)",
   "slug": "/terraform/resources/zillizcloud_on_demand_cluster",
   "file": "resources/zillizcloud_on_demand_cluster.md",
-  "order": 14,
+  "order": 16,
   "summary": "On-demand Query Cluster resource. Configurable fields are replacement-only because the public API does not expose an update endpoint.",
   "lifecycle": {
     "beta": false,

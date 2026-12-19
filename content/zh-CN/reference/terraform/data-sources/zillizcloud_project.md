@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于按 ID 或名称查询 Zilliz Cloud 项目的 Zilliz Cloud Terraform Provider 数据源。创建集群和其他资源时，可使用它来引用默认项目或特定项目。 | Cloud"
-sidebar_position: 39
+sidebar_position: 44
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

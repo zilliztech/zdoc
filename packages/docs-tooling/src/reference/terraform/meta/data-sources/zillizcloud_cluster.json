@@ -5,7 +5,7 @@
   "title": "zillizcloud_cluster (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_cluster",
   "file": "data-sources/zillizcloud_cluster.md",
-  "order": 28,
+  "order": 30,
   "summary": "Cluster data source",
   "lifecycle": {
     "beta": false,

@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于为 Collection 字段定义索引的 Zilliz Cloud Terraform Provider 资源。 该资源可以独立地附加到 Collection 或从 Collection 分离。 您可以更新或删除索引，而不影响 Collection 资源本身。 | Cloud"
-sidebar_position: 13
+sidebar_position: 15
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

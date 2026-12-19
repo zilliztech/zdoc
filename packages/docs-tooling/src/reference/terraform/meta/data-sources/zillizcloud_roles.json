@@ -5,7 +5,7 @@
   "title": "zillizcloud_roles (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_roles",
   "file": "data-sources/zillizcloud_roles.md",
-  "order": 41,
+  "order": 46,
   "summary": "List roles of a given cluster by connect_address",
   "lifecycle": {
     "beta": false,

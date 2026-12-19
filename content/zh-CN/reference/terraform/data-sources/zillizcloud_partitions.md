@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于通过 connect_address、db_name 和 collection_name 查询指定 Collection 中分区的 Zilliz Cloud Terraform Provider 数据源。 | Cloud"
-sidebar_position: 36
+sidebar_position: 41
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar
