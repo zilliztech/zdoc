@@ -247,11 +247,58 @@ test('a record above the byte cap is excluded from batches and reported', () => 
     }
 })
 
+test('buildAgentCandidates resolves nested-client fragment paths through mountPath', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-agent-nested-'))
+    try {
+        const stagedMeta = path.join(root, 'staged')
+        const committedMeta = path.join(root, 'committed')
+        for (const dir of [stagedMeta, committedMeta]) {
+            fs.mkdirSync(path.join(dir, 'services', 'models', 'credentials'), {recursive: true})
+        }
+        // `models.credentials` is a nested client: its hub and method pages
+        // live under services/models/credentials/, not services/models.credentials/.
+        fs.writeFileSync(path.join(stagedMeta, 'services', 'models', 'credentials.json'), `${JSON.stringify({
+            schemaVersion: '1.0', mount: 'models.credentials', title: 'credentials', order: 7, clientClass: 'CredentialsClient',
+            summary: 'Credentials client.', docstring: 'Credentials client.', nextChannel: 'include',
+        }, null, 2)}\n`)
+        fs.writeFileSync(path.join(stagedMeta, 'services', 'models', 'credentials', 'create.json'), `${JSON.stringify(methodPage({
+            mount: 'models.credentials', name: 'create', order: 8,
+            summary: 'Create a credential.',
+            docstring: 'Create a credential.',
+            params: [fragmentParam('provider', {required: true, description: 'The `provider` argument.'})],
+            example: seedExample('models.credentials', 'create', ['provider']),
+        }), null, 2)}\n`)
+        const skeletonService = {
+            mount: 'models.credentials', root: false, plane: 'global', client_class: 'CredentialsClient',
+            module: 'zilliz_sdk.control.models.credentials', nested: [], docstring: 'Credentials client.',
+            methods: [skeletonMethod('create', 'Create a credential.', [skeletonParam('provider', {required: true})], {httpMethod: 'POST', requestPath: '/v2/credentials'})],
+        }
+        const skeleton = {client: {class: 'ZillizCloudClient'}, services: [skeletonService]}
+        const narrative = {
+            seededPages: ['models.credentials'],
+            seededMethods: ['models.credentials#create'],
+            preservedDocstringChanged: {pages: [], methods: []},
+        }
+        const candidates = buildAgentCandidates({
+            previous: skeleton, next: skeleton, narrative, stagedMeta, committedMeta,
+            restMetaDir: REST_META, repositoryRoot: REPO_ROOT,
+        })
+        assert.deepEqual(candidates.records.map(record => record.id), ['hub:models.credentials', 'method:models.credentials#create'], 'both nested pages become candidates')
+        assert.deepEqual(candidates.overCap, [])
+        assert.equal(candidates.batches.length, 1)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
 test('assertCandidateIsolation fails closed on paths, traversal and credential shapes', () => {
     const record = {id: 'hub:x', kind: 'hub', docstring: 'safe'}
     assertCandidateIsolation([record], REPO_ROOT)
+    // Real upstream prose trips nothing: ellipses, dots in versions, /v2 paths.
+    assertCandidateIsolation([{...record, docstring: 'retry... and see version 1.2 /v2/things'}], REPO_ROOT)
     assert.throws(() => assertCandidateIsolation([{...record, docstring: `read ${REPO_ROOT}/meta`}], REPO_ROOT), /CLOUD_SDK_AGENT_CANDIDATE_UNSAFE.*repository root/)
     assert.throws(() => assertCandidateIsolation([{...record, docstring: 'see ../secrets'}], REPO_ROOT), /parent-directory/)
+    assert.throws(() => assertCandidateIsolation([{...record, docstring: 'the path "a/.." is a traversal'}], REPO_ROOT), /parent-directory/)
     assert.throws(() => assertCandidateIsolation([{...record, docstring: 'key sk-abcdefghijklmnop'}], REPO_ROOT), /credential-shaped/)
     assert.throws(() => assertCandidateIsolation([{...record, docstring: '/home/anthony/notes'}], REPO_ROOT), /absolute path/)
 })
@@ -672,6 +719,50 @@ test('runAgentStage: a rejected example degrades the method with the checker out
         const degraded = report.degraded.find(entry => entry.id === 'method:widgets#create_widget')
         assert.match(degraded.reason, /^example: /)
         assert.equal(report.adopted.some(entry => entry.id === 'method:widgets#create_widget'), false)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runAgentStage: the decisions replay re-validates a recording at zero cost', async () => {
+    const fixture = setupFixture()
+    try {
+        // A recording that answers the hub validly, carries one garbage line,
+        // and omits the rest: the replay re-runs acceptance and validation
+        // exactly like a live response, without a single gateway call.
+        const recording = [
+            JSON.stringify({
+                id: 'hub:widgets', verdict: 'document', reason: 'grounded', confidence: 0.9,
+                summary: 'Curated hub summary for widgets.',
+                evidence: [{source: 'docstring', ref: 'docstring'}],
+            }),
+            'this line is not json',
+            JSON.stringify({id: 'method:widgets#never-seeded', verdict: 'skip', reason: 'invented id'}),
+        ].join('\n')
+        const report = await runAgentStage({
+            candidates: candidatesOf(fixture), stagedMeta: fixture.stagedMeta,
+            client: scriptedClient('fake', () => { throw new Error('must not be called') }),
+            mode: 'apply', replayContent: recording,
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        })
+        assert.equal(report.status, 'apply')
+        assert.equal(report.calls, 0, 'a replay makes zero gateway calls')
+        assert.deepEqual(report.adopted.map(entry => entry.id), ['hub:widgets'])
+        assert.equal(report.parseErrors.length, 1, 'the garbage line is reported')
+        // Omitted candidates count as needs-human, invented ids are dropped.
+        const omitted = report.needsHuman.map(entry => entry.id).sort()
+        assert.deepEqual(omitted, [
+            'method:widgets#create_widget',
+            'param:acl#list_acl_groups.q_filter',
+            'summary-proposal:method:acl#list_acl_groups',
+        ])
+        const hub = readStaged(fixture.stagedMeta, 'services/widgets.json')
+        assert.equal(hub.summary, 'Curated hub summary for widgets.')
+        // Mode off with a recording is a wiring error, never a silent no-op.
+        await assert.rejects(
+            () => runAgentStage({candidates: candidatesOf(fixture), stagedMeta: fixture.stagedMeta, client: null, mode: 'off', replayContent: recording}),
+            /CLOUD_SDK_AGENT_WIRING/,
+        )
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }

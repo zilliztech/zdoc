@@ -173,6 +173,60 @@ through the environment only, never on the command line. `--apply` rewrites
 the meta tree in place on the current branch — use it in a scratch worktree,
 then review the result exactly as you would a refresh PR.
 
+### The agent describe + triage stage
+
+The refresh carries an optional, advisory agent stage (plan
+`.claude/plans/2026-12-19-cloud-sdk-upstream-refresh-agent-integration.md`).
+It runs between the narrative mirror and the staged gates and only ever
+touches nodes the refresh itself produced: new client hubs, new methods, new
+visible parameters — plus report-only proposals for preserved summaries whose
+upstream docstring changed. Existing audited prose, shared fragments
+(`meta/fragments/`, including the transport parameters) and plumbing
+parameters are never touched; only `summary`, `example` and per-parameter
+`description` on new pages can be written, and every model line must pass the
+closed decision contract, the prose grounding rules and the strict Python AST
+example gate before the deterministic applier writes it. Any failure degrades
+that item to the seeder default; the refresh itself never fails on the agent
+stage — only a mechanical drift of the staged tree
+(`CLOUD_SDK_AGENT_MECHANICAL_DRIFT`) or a wiring error does.
+
+Modes (dispatch input `agent_mode`; `default` follows the repo variable
+`CLOUD_SDK_UPSTREAM_AGENT_MODE`; unset or `off` disables the stage and keeps
+every byte identical to a run without it):
+
+- `proposals` — the model drafts and triages, nothing is written; the plan's
+  "Agent stage" section lists adopted-as-proposal / needs-human / degraded
+  per item. This is the pilot mode.
+- `apply` — validated `document` verdicts are written onto the new nodes; the
+  PR body gains a checklist line telling the reviewer to re-read the Adopted
+  list.
+
+The gateway rides the exact provisioned chain of the REST refresh
+(`AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY` secret,
+`REST_UPSTREAM_AGENT_MODEL` and `REST_UPSTREAM_AGENT_BASE_URL` variables);
+`agent_model` overrides the model for one dispatch only. A missing key or
+variable is a `::warning::` and a fully degraded stage — the pin bump still
+opens its PR. Re-dispatch cheaply by replaying a recorded run:
+`--agent-decisions tmp/cloud-sdk-upstream-refresh/agent-decisions.jsonl`
+re-validates the recorded decisions at zero cost. The per-run item cap (60,
+`CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS`-style `--agent-max-items`) skips the
+whole stage with `over-item-cap` above the limit.
+
+To rehearse locally without touching `meta/` (free without gateway wiring; a
+PAID model run when wired — report the intent first):
+
+```bash
+node scripts/cloud-sdk-upstream/describe-triage.js --rehearse \
+  --out tmp/cloud-sdk-agent-rehearsal --max-items 60
+```
+
+Reviewing an agent PR: read the "Agent stage" section of the plan — Adopted
+entries are model-drafted, validated prose that a human still reviews before
+merge; Proposals are rewording suggestions for preserved summaries (never
+applied); Needs human and Degraded items keep their seeder defaults and are
+the reviewer's curation queue. A green run with everything degraded is a
+configuration signal, not a content failure.
+
 ## When the watchdog fails
 
 1. Read `gh run view <run_id> --log-failed` for the failing step.
