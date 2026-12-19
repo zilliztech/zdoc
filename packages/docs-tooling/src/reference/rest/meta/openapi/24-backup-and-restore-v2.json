@@ -3175,7 +3175,6 @@
                         "description": "このバックアップのオプションで指定された明示的なバージョンと、ソースクラスターのリージョン。restoreVersionPolicy とは排他的です。省略すると既存のバージョンポリシーの動作を使用します。"
                       }
                     },
-                    "x-next-channel": "include",
                     "x-include-target": [
                       "zilliz"
                     ]
