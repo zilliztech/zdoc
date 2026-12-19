@@ -100,7 +100,6 @@ function createDocsProgressMonitor({
   repository,
   requestedGroups,
   publishEnabled,
-  runTranslations = false,
   startedAt,
   targetBranch,
   title,
@@ -108,7 +107,6 @@ function createDocsProgressMonitor({
   listJobs,
   downloadProgressMetadata = async () => null,
   downloadPublicationProgress = async () => ({snapshot: null, stale: false}),
-  downloadHandoffMetadata = async () => null,
   downloadFinalReport,
   patchCard,
   sleep = delay,
@@ -124,7 +122,6 @@ function createDocsProgressMonitor({
   const progressMetadata = new Map()
   let publicationProgress = null
   let publicationProgressStale = false
-  let handoffMetadata = null
 
   function metadata() {
     return { title, startedAt, targetBranch }
@@ -153,11 +150,9 @@ function createDocsProgressMonitor({
       requestedGroups,
       jobs,
       publishEnabled,
-      runTranslations,
       reports: options.reports || [],
       terminalStatus: options.terminalStatus || null,
       guideTableTotals: Object.fromEntries([...progressMetadata.entries()].map(([locale, value]) => [locale, value.tableTotal])),
-      handoff: handoffMetadata ? { status: 'completed', childRunId: handoffMetadata.childRunId, childRunUrl: handoffMetadata.childRunUrl } : null,
       publicationProgress,
       publicationProgressStale,
     }), metadata())
@@ -195,16 +190,6 @@ function createDocsProgressMonitor({
     }
   }
 
-  async function loadHandoffMetadata() {
-    if (!runTranslations || handoffMetadata) return
-    try {
-      const candidate = await downloadHandoffMetadata()
-      if (candidate) handoffMetadata = validateHandoffMetadata(candidate, { expectedParentRunId: runId, repository })
-    } catch (_) {
-      boundedLog('translation handoff metadata unavailable; using visible jobs until the next heartbeat')
-    }
-  }
-
   async function terminalState(jobs, aggregate) {
     try {
       const report = validateCardReport(await downloadFinalReport(), { expectedRunId: runId })
@@ -233,7 +218,6 @@ function createDocsProgressMonitor({
     latestJobs = jobs
     await loadProgressMetadata()
     await loadPublicationProgress()
-    await loadHandoffMetadata()
     const aggregate = selectAggregateJob(jobs)
     if (aggregate?.status === 'completed') {
       latestState = await terminalState(jobs, aggregate)
@@ -297,20 +281,6 @@ function validateProgressMetadata(value, { expectedRunId, expectedLocale } = {})
   if (expectedLocale !== undefined && value.locale !== expectedLocale) throw new Error('Progress metadata locale does not match the requested locale')
   if (!Number.isSafeInteger(value.tableTotal) || value.tableTotal < 0) throw new Error('Progress metadata tableTotal must be a non-negative integer')
   return { schemaVersion: 2, runId: value.runId, locale: value.locale, tableTotal: value.tableTotal }
-}
-
-function validateHandoffMetadata(value, { expectedParentRunId, repository } = {}) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Handoff metadata must be an object')
-  const allowed = ['schemaVersion', 'parentRunId', 'childRunId', 'childRunUrl']
-  const unknown = Object.keys(value).filter(key => !allowed.includes(key))
-  if (unknown.length) throw new Error(`Handoff metadata contains unknown keys: ${unknown.join(', ')}`)
-  if (value.schemaVersion !== 1) throw new Error('Handoff metadata schemaVersion must be 1')
-  for (const key of ['parentRunId', 'childRunId']) if (!Number.isSafeInteger(value[key]) || value[key] <= 0) throw new Error(`Handoff metadata ${key} must be a positive integer`)
-  if (expectedParentRunId !== undefined && value.parentRunId !== expectedParentRunId) throw new Error('Handoff metadata parentRunId does not match the workflow run')
-  if (typeof repository !== 'string' || !/^[^/\s]+\/[^/\s]+$/.test(repository)) throw new Error('Handoff metadata repository is invalid')
-  const expectedUrl = `https://github.com/${repository}/actions/runs/${value.childRunId}`
-  if (value.childRunUrl !== expectedUrl) throw new Error('Handoff metadata childRunUrl is invalid')
-  return { schemaVersion: 1, parentRunId: value.parentRunId, childRunId: value.childRunId, childRunUrl: value.childRunUrl }
 }
 
 function expectedPublicationUnitKeys(requestedGroups) {
@@ -411,13 +381,6 @@ function createGitHubActionsClient({
     })
   }
 
-  function downloadHandoffMetadata() {
-    return downloadArtifactJson({
-      artifactName: `docs-translation-handoff-${runId}`,
-      fileName: 'handoff-metadata.json',
-      validate: value => validateHandoffMetadata(value, { expectedParentRunId: runId, repository }),
-    })
-  }
 
   async function downloadPublicationProgress({runAttempt, selectionSha256, minimumRevision = 0, expectedUnitKeys} = {}) {
     if (!Number.isSafeInteger(runAttempt) || runAttempt <= 0) throw new Error('Publication progress runAttempt must be a positive integer')
@@ -470,7 +433,7 @@ function createGitHubActionsClient({
     }
   }
 
-  return { downloadFinalReport, downloadHandoffMetadata, downloadProgressMetadata, downloadPublicationProgress, listJobs }
+  return { downloadFinalReport, downloadProgressMetadata, downloadPublicationProgress, listJobs }
 }
 
 function required(env, key) {
@@ -510,8 +473,6 @@ function readConfiguration(env = process.env, args = process.argv.slice(2)) {
   if (requestedGroups.some(group => !ALL_GROUPS.includes(group))) throw new Error('SELECTED_GROUP is invalid')
   const publishText = required(env, 'PUBLISH_ENABLED')
   if (!['true', 'false'].includes(publishText)) throw new Error('PUBLISH_ENABLED must be true or false')
-  const translationsText = required(env, 'RUN_TRANSLATIONS')
-  if (!['true', 'false'].includes(translationsText)) throw new Error('RUN_TRANSLATIONS must be true or false')
   const publicationAttemptText = String(env.PUBLICATION_RUN_ATTEMPT || '').trim()
   const publicationSelectionSha256Text = String(env.PUBLICATION_SELECTION_SHA256 || '').trim()
   const publicationIdentityPresent = publicationAttemptText !== '' && publicationAttemptText !== '0' || publicationSelectionSha256Text !== ''
@@ -534,7 +495,6 @@ function readConfiguration(env = process.env, args = process.argv.slice(2)) {
     targetBranch: required(env, 'CARD_TARGET_BRANCH'),
     requestedGroups,
     publishEnabled: publishText === 'true',
-    runTranslations: translationsText === 'true',
     publicationRunAttempt,
     publicationSelectionSha256,
     appId: required(env, 'APP_ID'),
@@ -566,7 +526,6 @@ async function main() {
     listJobs: github.listJobs,
     downloadProgressMetadata: github.downloadProgressMetadata,
     downloadPublicationProgress: github.downloadPublicationProgress,
-    downloadHandoffMetadata: github.downloadHandoffMetadata,
     downloadFinalReport: reportFromFile,
     patchCard,
   })
@@ -593,7 +552,6 @@ module.exports = {
   readConfiguration,
   selectAggregateJob,
   validateArchiveEntries,
-  validateHandoffMetadata,
   validateProgressMetadata,
   withRetry,
 }

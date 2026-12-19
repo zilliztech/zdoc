@@ -191,9 +191,9 @@ test('Guides preparation and workers derive the same pending set from the target
   assert.equal(summaries[0].pendingSetSha256, summaries[1].pendingSetSha256)
 })
 
-test('source aggregate records the authenticated downstream translation handoff', () => {
+test('source aggregate records no downstream translation handoff', () => {
   const workflow = fs.readFileSync('.github/workflows/fetch-docs.yml', 'utf8')
-  assert.match(workflow, /^          TRANSLATION_HANDOFF_REQUESTED: \$\{\{ needs\.prepare\.outputs\.run_translations \}\}$/m)
-  assert.match(workflow, /^          TRANSLATION_HANDOFF_RUN_URL: \$\{\{ needs\.dispatch_translations\.outputs\.run_url \}\}$/m)
+  assert.doesNotMatch(workflow, /TRANSLATION_HANDOFF_(REQUESTED|RESULT|RUN_ID|RUN_URL)/)
+  assert.doesNotMatch(workflow, /needs\.dispatch_translations/)
   assert.doesNotMatch(workflow, /prepare_guides_translation_batches|GUIDES_TRANSLATION_CANDIDATES/)
 })

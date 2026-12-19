@@ -626,7 +626,8 @@
         ".github/workflows/repair-fetch-dev.yml"
       ],
       "focusedTests": [
-        "node --test scripts/docs-workflow/fetch-publication-selection.test.js scripts/docs-workflow/fetch-publication-results.test.js scripts/docs-workflow/fetch-reconciliation-plans.test.js scripts/docs-workflow/fetch-reconciliation-preflight.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/docs-workflow/repair-fetch-dev.test.js"
+        "node --test scripts/docs-workflow/fetch-publication-selection.test.js scripts/docs-workflow/fetch-publication-results.test.js scripts/docs-workflow/fetch-reconciliation-plans.test.js scripts/docs-workflow/fetch-reconciliation-preflight.test.js scripts/docs-workflow/fetch-reference-reconciliation.test.js scripts/docs-workflow/source-publication-barrier.test.js scripts/docs-workflow/repair-fetch-dev.test.js",
+        "node --test scripts/docs-workflow/translation-recovery-workflow.test.js scripts/translation/workflowReporting.test.js scripts/docs-workflow/monitor-docs-progress.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:fetch"

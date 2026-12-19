@@ -64,7 +64,7 @@ test('Fetch checkpoint and selection artifact names match the publication contra
   assert.match(fetchSource, /name: publication-selection-fetch-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
 });
 
-test('Fetch dependency graph is acyclic and gates publication on reconciliation preflight', async () => {
+test('fetch publication flows from prepare through publish_ready without a preflight gate', async () => {
   const source = await workflowSource('fetch-docs.yml');
   const workflow = yaml.load(source);
   const jobNames = new Set(Object.keys(workflow.jobs));
@@ -73,7 +73,7 @@ test('Fetch dependency graph is acyclic and gates publication on reconciliation 
       assert.ok(jobNames.has(need), `${name} needs missing job ${need}`);
     }
   }
-  assert.deepEqual(workflow.jobs.publish_ready.needs, ['prepare', 'reconciliation_preflight']);
+  assert.deepEqual(workflow.jobs.publish_ready.needs, ['prepare']);
   assert.deepEqual(workflow.jobs.reconcile_reference_state.needs, ['prepare', 'publish_ready']);
   assert.match(String(workflow.jobs.reconcile_reference_state.if), /always\(\)/);
   assert.deepEqual(workflow.jobs.publish_ready.permissions, {actions: 'read', contents: 'write'});
