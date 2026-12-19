@@ -48,11 +48,11 @@ The sequence matters: tooling on `master` → sync carries tooling to `dev` → 
 
    Everything else about a reference manual derives from `registry.ts`: content-group contracts, publish order, sidebar names and validation targets (`validate-generated-sidebars.js`), zh target roots, translation selection and reconciliation groups (`scripts/translation/schema.ts`, `reconciliation-policy.js`, `migrate-ja-publication-manifest.js`), and reference ownership (`manuals/derive/referenceOwnership.ts` resolves the reference path → manual mapping for the CLI, translation candidates, reconciliation, and the translation bootstrap state, on both the en and zh-CN sites). There are no per-consumer manual lists to edit.
 5. **Sync** `master` tooling to `dev` (via `sync-master-tooling-to-dev.yml`, or let the `master` push trigger it) so the registry, `reference.ts`, and contracts land on `dev`. No manual `dev` seeding is required.
-6. **Fetch** (`fetch-docs.yml` with `group=<manual>` and `run_translations=false`) so `dev` gains the manual's generated content, sidebar, and manifest. Translations run independently through the translation pipeline.
+6. **Fetch** (`fetch-docs.yml` with `group=<manual>`) so `dev` gains the manual's generated content, sidebar, and manifest. Translations run independently through the translation pipeline.
 
 ### Ordering: sync before first fetch (no manual `dev` seed)
 
-Unpublished greenfield manuals are tolerated on `dev` until their first fetch: `sync-master-tooling-to-dev.yml`, `validate-revision-inventory`, and sidebar derivation skip manuals whose first fetch has not yet landed on `dev`. Merge the tooling PR to `master`, let the tooling sync land on `dev`, and then run the first `fetch-docs.yml` dispatch (`run_translations=false`) to atomically publish the manual's content, generated sidebar, and manifests onto `dev`. Do not manually seed `content/` or `generated/` on `dev`.
+Unpublished greenfield manuals are tolerated on `dev` until their first fetch: `sync-master-tooling-to-dev.yml`, `validate-revision-inventory`, and sidebar derivation skip manuals whose first fetch has not yet landed on `dev`. Merge the tooling PR to `master`, let the tooling sync land on `dev`, and then run the first `fetch-docs.yml` dispatch to atomically publish the manual's content, generated sidebar, and manifests onto `dev`. Do not manually seed `content/` or `generated/` on `dev`.
 
 ## Pitfalls — each maps to a failure we hit
 

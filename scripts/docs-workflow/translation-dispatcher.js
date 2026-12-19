@@ -212,7 +212,7 @@ function emitGuardEvents({guard, emit, groups}) {
       title: 'Broken translated file has no automated repair',
       body: [
         `${filePath} fails the dev build but is not in the current dispatch set, so no scheduled translation will regenerate it.`,
-        'Translated files are pipeline-owned: bring it back with a manual full-mode retranslation of its group, or a source change that reopens the pending set.',
+        'Translated files are pipeline-owned: bring it back with a manual full-mode retranslation of its group (build the handoff with scripts/docs-workflow/build-manual-translation-handoff.js and dispatch translate-codex.yml with mode=full), or a source change that reopens the pending set.',
       ].join('\n'),
     })
   }

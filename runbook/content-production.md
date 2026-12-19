@@ -14,7 +14,7 @@ This runbook covers the complete end-to-end onboarding sequence for both **whole
 
 1. **Merging the `master` PR does not publish pages to production**: the `master` PR lands tooling wiring, static contracts, and the master-authoritative landing page only. Never commit generated API pages under `content/` (other than declared `preservedFiles` / `preservedPaths` landing pages), anything under `generated/**`, or `sidebar-overrides/en/<sidebar>.json` to `master`. Generated pages land on `dev` through `fetch-docs.yml` after tooling sync.
 2. **Standard rollout order is `master PR -> tooling sync to dev -> fetch (publish=false) -> fetch (publish=true)` — no manual `dev` seeding**: unpublished greenfield manuals are tolerated by `sync-master-tooling-to-dev.yml`, `validate-revision-inventory`, full sidebar derivation (#1593), and candidate `write-provenance.mjs` (#1608). Do not hand-seed `content/` or `generated/` on `dev`.
-3. **Always pass `run_translations=false` to `fetch-docs.yml`**: inline Fetch-triggered translation is retired; translations run independently through the scheduled `translation-dispatcher` / translation agent pipeline.
+3. **`fetch-docs.yml` never triggers translation**: the retired inline Fetch translation handoff no longer exists; translations run independently through the scheduled `translation-dispatcher` / translation agent pipeline.
 4. **Keep the window between `master` merge and first `publish=true` short**: once a new manual lands on `master`, the hourly `translation-dispatcher` (which runs from `master`) fails deterministically until the first `publish=true` Fetch writes the manual's publish commit (`docs(<manual>): publish SDK reference`, or `docs(cli): publish CLI reference` for CLI) and reconciles `dev`. Complete the rollout right after merge rather than leaving the manual unseeded across cycles.
 5. **Inspect code and contracts against fresh `origin/master`**: never rely on a stale local feature branch or `dev` generated artifacts when auditing tooling behavior.
 
@@ -96,7 +96,6 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
   - `scripts/docs-workflow/fetch-publication-results.test.js`
   - `scripts/docs-workflow/fetch-publication-selection.test.js`
   - `scripts/docs-workflow/replay-fetch-publication-fifo.test.js`
-  - `scripts/docs-workflow/source-publication-barrier.test.js`
   - `scripts/docs-workflow/evidence-groups-contract.test.js` (Lark Drive manuals)
 - **Registry, navigation, sync, and sidebar contracts**:
   - `deploy/contracts/master-tooling-sync-workflow.test.mjs`
@@ -213,12 +212,20 @@ Run these steps strictly in order:
 2. Wait for the sync PR to pass full site-validation (site=all: en/ja + zh-CN builds and gates) and merge to dev
    -> record the merged master commit SHA as $TOOLING_SHA
 3. Dispatch fetch-docs.yml artifact-only verification:
-   group=<manual>, publish=false, run_translations=false, tooling_ref=$TOOLING_SHA
+   group=<manual>, publish=false, tooling_ref=$TOOLING_SHA
 4. Once green, dispatch first live publish to dev:
-   group=<manual>, publish=true, run_translations=false, tooling_ref=$TOOLING_SHA
+   group=<manual>, publish=true, tooling_ref=$TOOLING_SHA
 5. Verify dev state and confirm the hourly translation-dispatcher picks up ja-JP and zh-CN-reference
 6. Ship via the standard site release pipeline
 ```
+
+**Publication timing**: `publish_ready` starts immediately after `prepare` and
+publishes each unit in producer-completion FIFO order (`publication-coordinator.js`
+polls ready units from the immutable selection), so publication interleaves with
+still-running producers and `dev` advances earlier than the all-producers-first
+behavior before the 2026-12-19 translation-handoff retirement. The `publish_ready`
+360-minute timeout therefore includes producer wait time. Ordering is safe: each
+unit publishes only after its own checkpoint artifact exists and validates.
 
 Dispatch commands:
 
@@ -227,15 +234,13 @@ Dispatch commands:
 gh workflow run fetch-docs.yml --repo zilliztech/zdoc --ref dev \
   -f group=<manual> \
   -f publish=false \
-  -f run_translations=false \
   -f tooling_ref=<MASTER_MERGE_SHA> \
   -f artifact_retention_days=7
 
-# Step 4: first live publish to dev (always run_translations=false)
+# Step 4: first live publish to dev
 gh workflow run fetch-docs.yml --repo zilliztech/zdoc --ref dev \
   -f group=<manual> \
   -f publish=true \
-  -f run_translations=false \
   -f tooling_ref=<MASTER_MERGE_SHA>
 ```
 
@@ -254,7 +259,7 @@ Run `git fetch origin master dev` and verify on `origin/dev`:
    - `generated/zh-CN/manifests/reference-translations.json` (`pendingRecords` contains all `<manual>` records)
    - `generated/zh-CN/sidebars/<sidebar>.sidebar.js` (`module.exports = []` prior to first Chinese translation)
    - `deploy/contracts/localization-inputs.inventory.json` (lists `generated/en/sidebars/<sidebar>.sidebar.js`)
-4. **Translation handoff smoke check**: from a checkout/worktree at the merged `origin/master` commit (the script reads both `refs/remotes/origin/master` and `refs/remotes/origin/dev`, plus local `workflowUnits.ts`), run:
+4. **Translation handoff smoke check** (dispatcher path; Fetch no longer hands off): from a checkout/worktree at the merged `origin/master` commit (the script reads both `refs/remotes/origin/master` and `refs/remotes/origin/dev`, plus local `workflowUnits.ts`), run:
 
    ```bash
    node scripts/docs-workflow/build-manual-translation-handoff.js \
