@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "c1495efe9a0ac6e90a09c0f0af3ca26d7ca62f84b18a15a131d9563cc596f3c0",
+  "effective_sha256": "e3661301b078cd421627bd6076776b43046e06f35f8eeb4b547c252f2282768a",
   "pages": [
     {
       "page": "access-control-overview",
@@ -357,13 +357,13 @@
       "page": "create-backup",
       "page_url": "tutorials/management/backup-and-restore/create-backup",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-backup.json",
-      "output_sha256": "173b5d859f0924e540d27422b9e6b18a8952cc46605ecfda2555938654a4424b"
+      "output_sha256": "d58805cc5c765c93d3bb539f955d40ff0c1455c6dc6a2b15f6b2b5bd82384c4c"
     },
     {
       "page": "create-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
-      "output_sha256": "83e6cf08195441f4945372a2dbc75d0844165efbd1fa351103360ddd5ee78059"
+      "output_sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd"
     },
     {
       "page": "create-external-collection",
@@ -753,7 +753,7 @@
       "page": "global-cluster-explained",
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
-      "output_sha256": "e879308095ab5f2f3869496f8f8fe2768d70b3c45189aa30d19d6e0166d33b19"
+      "output_sha256": "2767ee85a3e8b1ecea495d8989d436d05f50acca3de534005554ca40130669ab"
     },
     {
       "page": "google-antigravity-plugin",
@@ -1011,7 +1011,7 @@
       "page": "manage-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
-      "output_sha256": "42a1ba1beb0841ad925db7e0217e22b2e4685b8bdc50f9deb2f5fce977b5a4ac"
+      "output_sha256": "fa294b53091dceef1a12663ca2ddca18d3c26bc1ce10813e54c069403d32ddd1"
     },
     {
       "page": "manage-collections",
@@ -1119,7 +1119,7 @@
       "page": "manage-snapshots-console",
       "page_url": "tutorials/development/snapshots/manage-snapshots-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
-      "output_sha256": "2247675ab2a614cef84ccc1adf93c7dee0c10b76e42c9bd9a83e2087e1224261"
+      "output_sha256": "ca17469b4e5391a225ee7e09815ec9fbd048fdc5716010c4e6e7a0c8ebfde535"
     },
     {
       "page": "managed-volume",
@@ -1257,7 +1257,7 @@
       "page": "ngram-index-type",
       "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json",
-      "output_sha256": "1866defae7f71cba0c3b1416370bb655a413ffef5fa2f37ddf8fee588838b2d3"
+      "output_sha256": "080bbe2c5e11efcf90b6c9be6a8227221bcfe47a912750661d835478792d8192"
     },
     {
       "page": "notice-on-config-changes",
@@ -1623,7 +1623,7 @@
       "page": "restore-from-backup-files",
       "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
-      "output_sha256": "86d7c1f4bf17c90a1025c18225042fe0fc8b7fc1eaed885fe292140bf87f9a8c"
+      "output_sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4"
     },
     {
       "page": "rtree-index-type",
@@ -1635,7 +1635,7 @@
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "f685d17b341807da1525e6e795591c32674d9e8b2db720389668bd9192de0301"
+      "output_sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904"
     },
     {
       "page": "scale-global-cluster",
@@ -1647,7 +1647,7 @@
       "page": "schedule-automatic-backups",
       "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
-      "output_sha256": "3b2ef648cb9921dd2fa7e444461cebf6907517856368a565ba0e0263f3a70dd0"
+      "output_sha256": "5d682b84934021d6b90421e9833ddfaecc5fd2c18a5d84cd5d59bc8bf1bb9e2e"
     },
     {
       "page": "scheduled-scaling",
@@ -1785,7 +1785,7 @@
       "page": "snapshots",
       "page_url": "tutorials/development/snapshots/snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
-      "output_sha256": "42faa02a385aee839c03b80d15b899a9d8d491fc9c15d21c8bbc4f6223238ee9"
+      "output_sha256": "4abcbdad4ef37918acaa57147969b960c0ba359e7792c28e32d2b0876258ad4c"
     },
     {
       "page": "standard-analyzer",
@@ -1815,7 +1815,7 @@
       "page": "storage-cost",
       "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
-      "output_sha256": "579685e0615429fa7c30ed6264d36bf5e53d8c2fbdb16ddb0c551fe6bd836f25"
+      "output_sha256": "d0ad00b216fb52e292b01e3a37d69f04a6734348cf7f46816f06c5d83c03453e"
     },
     {
       "page": "storage-request-cost",
@@ -1881,7 +1881,7 @@
       "page": "trie-index-type",
       "page_url": "tutorials/development/index/scalar-index/trie-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
-      "output_sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
+      "output_sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641"
     },
     {
       "page": "truncate-collection",
@@ -2079,7 +2079,7 @@
       "page": "view-invoice",
       "page_url": "tutorials/management/billing-management/view-invoice",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
-      "output_sha256": "fff81ae949132685cbd35a5f544f465da8ae505342c43be126d209360591c8ef"
+      "output_sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b"
     },
     {
       "page": "whitespace-tokenizer",

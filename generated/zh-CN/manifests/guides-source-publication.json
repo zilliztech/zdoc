@@ -1102,7 +1102,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "7d09a8ac8c00b8cc6cda9dea692b8b8734eaa67b5dce7b9db5a08342c98ee99a",
+      "sha256": "951be25fca531e8f07e87bf5f1fa682221f45945f8f3f1627fe4dde59285a100",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
@@ -1114,7 +1114,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "2a58ae7942a4b8e173a7fd3e551d68be659d471aec53ec94c2346a0b483f57cf",
+      "sha256": "a2cf6d246208e2ef01d460d353bd7a3f757d19d4e7b8fa6654afa762d64f5162",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -1126,7 +1126,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "5d49d98ad64c6869672ecd92e496f41e657ac92b51eee87c6fd6aa8b5c8a5d28",
+      "sha256": "8e56ce36df4ae1c7dd42c62ade35d9d3ab5e3cf599f79133391be0f9562fd9b6",
       "docToken": "zh-trie-index-type",
       "revisionId": null
     },
@@ -1798,7 +1798,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "0cc89c0428f48a42eaa8c55d810f7ec8de1e278fd9aa191b37c3dd1c94c3694c",
+      "sha256": "7504b050a467078710c6340ded5009ff4e17491d763aec526f1976a9f3b46361",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "0046d2886babd5836358ef1fbb53d0072bc135caa8c1d0520325cf89c55d0750",
+      "sha256": "865c4ccbbd18403499997ef41c96c91698d03f242dbd66c1ff404e6f78830c85",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -2836,7 +2836,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "1866defae7f71cba0c3b1416370bb655a413ffef5fa2f37ddf8fee588838b2d3",
+      "sha256": "080bbe2c5e11efcf90b6c9be6a8227221bcfe47a912750661d835478792d8192",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
@@ -2848,7 +2848,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "f685d17b341807da1525e6e795591c32674d9e8b2db720389668bd9192de0301",
+      "sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -2860,7 +2860,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce",
+      "sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641",
       "docToken": "zh-trie-index-type",
       "revisionId": null
     },
@@ -3280,7 +3280,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-      "sha256": "2247675ab2a614cef84ccc1adf93c7dee0c10b76e42c9bd9a83e2087e1224261",
+      "sha256": "ca17469b4e5391a225ee7e09815ec9fbd048fdc5716010c4e6e7a0c8ebfde535",
       "docToken": "zh-manage-snapshots-console",
       "revisionId": null
     },
@@ -3292,7 +3292,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-      "sha256": "42faa02a385aee839c03b80d15b899a9d8d491fc9c15d21c8bbc4f6223238ee9",
+      "sha256": "4abcbdad4ef37918acaa57147969b960c0ba359e7792c28e32d2b0876258ad4c",
       "docToken": "zh-snapshots",
       "revisionId": null
     },
@@ -3766,7 +3766,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "173b5d859f0924e540d27422b9e6b18a8952cc46605ecfda2555938654a4424b",
+      "sha256": "d58805cc5c765c93d3bb539f955d40ff0c1455c6dc6a2b15f6b2b5bd82384c4c",
       "docToken": "zh-create-backup",
       "revisionId": null
     },
@@ -3784,13 +3784,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "86d7c1f4bf17c90a1025c18225042fe0fc8b7fc1eaed885fe292140bf87f9a8c",
+      "sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "3b2ef648cb9921dd2fa7e444461cebf6907517856368a565ba0e0263f3a70dd0",
+      "sha256": "5d682b84934021d6b90421e9833ddfaecc5fd2c18a5d84cd5d59bc8bf1bb9e2e",
       "docToken": "zh-schedule-automatic-backups",
       "revisionId": null
     },
@@ -3868,7 +3868,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "fff81ae949132685cbd35a5f544f465da8ae505342c43be126d209360591c8ef",
+      "sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -3886,7 +3886,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "83e6cf08195441f4945372a2dbc75d0844165efbd1fa351103360ddd5ee78059",
+      "sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
@@ -3898,7 +3898,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "42a1ba1beb0841ad925db7e0217e22b2e4685b8bdc50f9deb2f5fce977b5a4ac",
+      "sha256": "fa294b53091dceef1a12663ca2ddca18d3c26bc1ce10813e54c069403d32ddd1",
       "docToken": "zh-manage-cluster",
       "revisionId": null
     },
@@ -3958,7 +3958,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "e879308095ab5f2f3869496f8f8fe2768d70b3c45189aa30d19d6e0166d33b19",
+      "sha256": "2767ee85a3e8b1ecea495d8989d436d05f50acca3de534005554ca40130669ab",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -4060,7 +4060,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "sha256": "579685e0615429fa7c30ed6264d36bf5e53d8c2fbdb16ddb0c551fe6bd836f25",
+      "sha256": "d0ad00b216fb52e292b01e3a37d69f04a6734348cf7f46816f06c5d83c03453e",
       "docToken": "zh-storage-cost",
       "revisionId": null
     },

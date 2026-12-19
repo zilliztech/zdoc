@@ -79,27 +79,12 @@ snapshots/{collection_id}/
 
 ## 限制与约束 \{#limits-and-restrictions}
 
-<NextChannel action="exclude">
-
-- Snapshot 创建后不可变。
-- Snapshot 只能恢复到与原始 Collection 位于同一 Cluster 内的新 Collection。
-- 恢复后的 Collection 会保留相同的 Schema、Shard 数量和 Partition 数量。
-- 恢复出来的历史数据可能与 TTL 策略冲突。建议在创建 Snapshot 前禁用 TTL 或调整 TTL 设置。
-- 在 Zilliz Cloud 上将 Snapshot 用作 `milvus-table` 外部数据源时，请将 `external_source` 指向采用 `milvus://` 形式的源 Collection（`milvus://<instance_id>/<db_name>/<collection_name>`），详见 [创建 External Collection](./create-external-collection)。External Collection 的 Snapshot 不能用作数据源。
-- Snapshot 尚不适用于兼容 Milvus v3.0.x 的 Global 集群（计划于 1 月提供）。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - Snapshot 创建后不可变。
 - Snapshot 只能恢复到与原始 Collection 位于同一 Cluster 内的新 Collection。
 - 恢复后的 Collection 会保留相同的 Schema、Shard 数量和 Partition 数量。
 - 恢复出来的历史数据可能与 TTL 策略冲突。建议您在创建 Snapshot 前禁用 TTL 或调整 TTL 设置。
 - 如需在 Zilliz Cloud 上将 Snapshot 用作 `milvus-table` 外部数据源，请将 `external_source` 指向采用 `milvus://` 形式的源 Collection（`milvus://<instance_id>/<db_name>/<collection_name>`）——请参阅 [创建 External Collection](./create-external-collection)。External Collection 的 Snapshot 不能用作数据源。
 - Snapshot 在 Global Cluster 上不可用。如果您将 Dedicated 集群转换为 Global Cluster，则转换前创建的任何 Snapshot 都将不可用。
-
-</NextChannel>
 
 ## 相关阅读 \{#further-readings}
 

@@ -5,8 +5,8 @@
   "page": "create-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
   "inputs": {
-    "master_commit": "5a997ebc8ce540e5984b18800944b17a96aad246",
-    "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+    "master_commit": "e4aecfb2d5447d207fb1a827a830d31a8a47d49c",
+    "dev_commit": "c8066f4905efa6c7a9be08589162886804d9eda4",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-cluster/.baseline.json",
-        "sha256": "da01a42965d2755984b0822736c9ee9a8a75db6dfd666585718eaf8e480b9a0e"
+        "sha256": "5d2c8931c2dfbc27fc49c8949d030f37066d4ac75052166a5d37ade2e9138b93"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-cluster/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-cluster/source.md",
-        "sha256": "e850791db531532de410819e3c84534a22035234c89ca5279bf36d796c979173"
+        "sha256": "35ebc5cc3aac5a69a4434f58803c072b2b443af4b66a2511d66b4efdf323e106"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,13 +32,13 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-    "sha256": "83e6cf08195441f4945372a2dbc75d0844165efbd1fa351103360ddd5ee78059"
+    "sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "83e6cf08195441f4945372a2dbc75d0844165efbd1fa351103360ddd5ee78059"
+      "sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd"
     },
     {
       "manual": "guides-byoc",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50322601119",
+  "fetch_run_id": "50501290093",
   "reference_record_id": "toc31a7d580c631433542891351"
 }

@@ -38,11 +38,7 @@ import Admonition from '@theme/Admonition';
 
 - **备份存储**：为数据容灾创建的备份文件。
 
-    <NextChannel action="include">
-
     Milvus 3.0.x 集群的备份包含已构建的索引文件，Milvus 2.6.x 集群的备份不包含这些文件。
-
-    </NextChannel>
 
 - **Managed Volume 存储**：在 [Managed Volume](./managed-volume) 中存储的结构化数据表或非结构化数据文件，用于后续导入或迁移操作。
 
@@ -56,11 +52,7 @@ import Admonition from '@theme/Admonition';
 
 - 数据量：存储的所有数据或备份文件的大小，以 GB 为单位。
 
-    <NextChannel action="include">
-
     对于使用 Milvus 3.0.x 的集群，系统会将已构建的索引文件计入备份文件大小。因此，即使备份存储单价不变，备份费用也可能高于使用 Milvus 2.6.x 时的费用。
-
-    </NextChannel>
 
 - 存储时长：数据或备份文件在 Zilliz Cloud 中存储的时间长度。
 
@@ -122,11 +114,7 @@ import Admonition from '@theme/Admonition';
 
 - **备份文件大小**：20 GB
 
-    <NextChannel action="include">
-
     如果集群使用 Milvus 3.0.x，这 20 GB 中包含已构建的索引文件所占的空间。
-
-    </NextChannel>
 
 - **备份文件保留时长**：44 天 6 小时
 

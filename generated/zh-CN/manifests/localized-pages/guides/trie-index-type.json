@@ -5,8 +5,8 @@
   "page": "trie-index-type",
   "page_url": "tutorials/development/index/scalar-index/trie-index-type",
   "inputs": {
-    "master_commit": "5a997ebc8ce540e5984b18800944b17a96aad246",
-    "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+    "master_commit": "e4aecfb2d5447d207fb1a827a830d31a8a47d49c",
+    "dev_commit": "c8066f4905efa6c7a9be08589162886804d9eda4",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/trie-index-type/.baseline.json",
-        "sha256": "22e8ddbea3e430c825d5e25830cb73ebe59f70348d9d2018ad6a77e681cc0312"
+        "sha256": "0bd0a84367647a8719ffccdda61c975164559b86d681aa33eda3fcc5fd6e7be9"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/trie-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/trie-index-type/source.md",
-        "sha256": "8ce08e643533f3ef00eb856236a062e7485da8ce058664c4480b0784aaf8528b"
+        "sha256": "b0732b3d00d6ba9f512beb22fd37a0d2d59d77ada161472ed27f6aa00eea721f"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-    "sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
+    "sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "88257dc87af381d1484ba79ceae27b7f622f5b6a155585b65fc8ec3b9ba643ce"
+      "sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "5d49d98ad64c6869672ecd92e496f41e657ac92b51eee87c6fd6aa8b5c8a5d28"
+      "sha256": "8e56ce36df4ae1c7dd42c62ade35d9d3ab5e3cf599f79133391be0f9562fd9b6"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50322601119",
+  "fetch_run_id": "50501290093",
   "reference_record_id": "toc19fb14b351d0557ff6f46607"
 }

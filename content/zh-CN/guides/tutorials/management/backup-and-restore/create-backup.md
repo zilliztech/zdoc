@@ -26,11 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 创建备份会产生额外[费用](./storage-cost)，按备份存储所在的云地域计费。所有备份文件均存储在与源集群相同的云地域。例如，部署在`阿里云华东1（杭州）`的集群，其备份也将保存在`阿里云华东1（杭州）`。
 
-<NextChannel action="include">
-
 对于使用 Milvus 3.0.x 的集群，备份会包含已构建的索引文件。创建备份时无法排除这些文件。计算备份存储费用时，系统会计入这些文件的大小。
-
-</NextChannel>
 
 本文将介绍如何**手动创建备份**。如需自动创建备份，请参见[创建自动备份](./schedule-automatic-backups)。
 
