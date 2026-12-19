@@ -5,8 +5,8 @@
   "page": "restore-from-backup-files",
   "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
   "inputs": {
-    "master_commit": "e4aecfb2d5447d207fb1a827a830d31a8a47d49c",
-    "dev_commit": "c8066f4905efa6c7a9be08589162886804d9eda4",
+    "master_commit": "e249c972fbf87de5b9213cbd8844a564e318f929",
+    "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50501290093",
+  "fetch_run_id": "50517311690",
   "reference_record_id": "tocca7d5c942b46446aeb3df165"
 }

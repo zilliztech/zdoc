@@ -5,8 +5,8 @@
   "page": "manage-backup-files",
   "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
   "inputs": {
-    "master_commit": "5a997ebc8ce540e5984b18800944b17a96aad246",
-    "dev_commit": "6a4c7b163a7fcc07a2c213e133e64e94ec819a66",
+    "master_commit": "e249c972fbf87de5b9213cbd8844a564e318f929",
+    "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50322601119",
+  "fetch_run_id": "50517311690",
   "reference_record_id": "toc314a3a70548e42e3b3839c84"
 }

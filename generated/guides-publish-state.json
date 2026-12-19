@@ -1,44 +1,37 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "e4aecfb2d5447d207fb1a827a830d31a8a47d49c",
-  "dev_baseline_sha": "c8066f4905efa6c7a9be08589162886804d9eda4",
-  "route": "guides-only",
+  "last_published_master_sha": "e249c972fbf87de5b9213cbd8844a564e318f929",
+  "dev_baseline_sha": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
+  "route": "mixed",
   "sites": {
     "en": {
-      "affected": false,
-      "published": false,
-      "rebuild_all": false,
+      "affected": true,
+      "published": true,
+      "rebuild_all": true,
       "toc_changed": false,
-      "needs_upstream_milvus_repo": false,
+      "needs_upstream_milvus_repo": true,
       "shared_pages": [],
-      "cloud_pages": []
+      "cloud_pages": [],
+      "toc_tree_sha256": "2030682f4a091db230f4487bb434328c266dc3a0e5905b700c363365fe6d788a",
+      "shared_skipped": false,
+      "shared_outcomes": {
+        "success": 134
+      },
+      "cloud_outcomes": {
+        "success": 294
+      }
     },
     "zh-CN": {
       "affected": true,
       "published": true,
-      "rebuild_all": false,
+      "rebuild_all": true,
       "toc_changed": false,
-      "localized_pages": [
-        "create-backup",
-        "create-cluster",
-        "global-cluster-explained",
-        "manage-cluster",
-        "manage-snapshots-console",
-        "ngram-index-type",
-        "restore-from-backup-files",
-        "scalar-index-overview",
-        "schedule-automatic-backups",
-        "snapshots",
-        "storage-cost",
-        "trie-index-type",
-        "view-invoice"
-      ],
+      "localized_pages": [],
       "toc_tree_sha256": "55fce53169b8efbb1a5cb8032a6697f2bed74ec33778bbc17ee379d0035d2042",
       "localized_outcomes": {
-        "reused": 354,
-        "success": 13
+        "success": 367
       }
     }
   },
-  "updated_at": "2026-12-19T15:06:22.447Z"
+  "updated_at": "2026-12-19T18:04:55.042Z"
 }

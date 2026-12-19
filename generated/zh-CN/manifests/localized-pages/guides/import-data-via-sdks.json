@@ -5,8 +5,8 @@
   "page": "import-data-via-sdks",
   "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
   "inputs": {
-    "master_commit": "e4403e430f0c8cf0d6b451d15358649da9e8cea3",
-    "dev_commit": "3fadb43b7b8aa6dad38d6f59ca85edcced05dee0",
+    "master_commit": "e249c972fbf87de5b9213cbd8844a564e318f929",
+    "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50341684974",
+  "fetch_run_id": "50517311690",
   "reference_record_id": "toc482dd3d3d4b8e0929d2c24a7"
 }
