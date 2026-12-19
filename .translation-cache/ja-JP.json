@@ -1031,9 +1031,9 @@
       "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md": {
-      "sourceHash": "22840faa433da0c12f9f73b19d36c01cbb22e42e189046a825eca2dde351003f",
+      "sourceHash": "2963b4d3523ae9093f2b7179935685fd2cccedb329f2c646c0600a687aa3bb10",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "translatedAt": "2026-12-16T08:55:47.443Z"
+      "translatedAt": "2026-12-19T11:49:49.989Z"
     },
     "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md": {
       "sourceHash": "0dd086ce8075efe0e94711461429090edf6edcaf03c55842dd8330ac7452178c",
@@ -2866,9 +2866,9 @@
       "translatedAt": "2026-12-16T18:34:21.789Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md": {
-      "sourceHash": "d2825827682a8b6ae930f3e8fd4c6d9fbb92cec335814bad2552872e2f6ca5f9",
+      "sourceHash": "0d2f07b480fde30bcc5510060fa1f36a6f04e4a566535dbe1eae83c06906410a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "translatedAt": "2026-12-16T18:34:21.789Z"
+      "translatedAt": "2026-12-19T11:49:49.989Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
       "sourceHash": "a387ccb4e7f401034537df6e6002539c79ab695c9d794840653994dd75346f53",
