@@ -264,7 +264,7 @@ The media prefetch needs APP_ID/APP_SECRET/FEISHU_HOST/SPACE_ID (and FIGMA_API_K
 For guides structure changes on a version branch, fetch-docs.yml is safer than hand-run assembly because it handles assembly/manifest/inventory:
 
 ```text
-fetch-docs.yml group=guides publish=true target_branch=vX.X.X run_translations=false
+fetch-docs.yml group=guides publish=true target_branch=vX.X.X
 ```
 
 target_branch accepts any existing branch; source_ref defaults to dev.

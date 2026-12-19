@@ -362,7 +362,6 @@ For a normal full release, dispatch `fetch lark docs` with:
 - `target_branch=dev`
 - `publish=true`
 - `media_upload_mode=write`
-- `run_translations=true` when the downstream Translation handoff is required
 - the intended `tooling_ref` and `source_ref` (normally `master` and `dev`)
 - `force_full_fetch=true` only for a manual full Guides re-fetch; it bypasses incremental planning for the en and zh-CN Guides source stages (scheduled runs always stay incremental)
 
@@ -373,12 +372,9 @@ Monitor the parent run through these boundaries, in order:
 1. producer jobs create and validate the immutable checkpoint artifacts;
 2. `publish_ready` consumes the immutable selection and publishes in producer-completion FIFO order;
 3. `reconcile_reference_state` performs the allowed generated-state reconciliation;
-4. `source_publication_barrier` proves every required source group succeeded before paid Translation is dispatched;
-5. `prepare_translation_handoff` writes the schema-v3 handoff bound to the exact source commits and reconciled target SHA;
-6. `dispatch_translations` starts the single child Translation run;
-7. `verify`, `aggregate`, and card finalization reach terminal state.
+4. `verify`, `aggregate`, and card finalization reach terminal state.
 
-Do not treat a successful parent run as proof that Translation finished. When Translation is requested, open the child run from the parent handoff metadata and wait for its own terminal `aggregate`/`publish_ready` evidence. The final production identity is the reconciled `dev` SHA, not merely the last producer result.
+Do not treat a successful parent run as proof that Translation finished. Translation runs independently through the scheduled dispatcher and its own producer/publisher runs; authenticate their selection/results, reconciliation result, FIFO order, ancestry, and terminal state separately. The final production identity is the reconciled `dev` SHA, not merely the last producer result.
 
 ### MDX structure audit for Guides output
 
@@ -437,7 +433,7 @@ Record the run URLs and retain these facts before handing off to Jenkins:
 
 - Fetch selection and terminal results, including the runtime FIFO and final `dev` SHA;
 - every successful result SHA is an ancestor of the final target;
-- source publication barrier and final verification passed;
+- final verification passed;
 - localization input inventory and English revision inventory passed;
 - when Guides are selected, confirm that both `en` and `zh-CN` have current media, cache persistence, incremental plan and assembly reports, with no missing-report warning. Feishu TOC also requires a canonical link audit per site. Git TOC skips this audit. Check the report names and artifact links. For each incremental plan, open the JSON file named on the card in the corresponding site artifact. Optional MDX and shared publication notes can change the count. Fetch uses its preparation timestamp to reject older reports even when Feishu notifications are disabled.
 - if Translation ran, its own selection/results, reconciliation result, FIFO order, ancestry, and absence of unknown remote state — for a split run, the selection/results live in the producer run while the publication progress/results artifacts are uploaded by the publisher run (linked from the producer's `dispatch_publication` job and the `docs-translation-publication-handoff-*` metadata artifact);

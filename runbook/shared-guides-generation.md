@@ -197,9 +197,9 @@ WP14 dev-PR and old-writer ownership cases, retirement, `T07`, `T08`, `T09` and
 
 Before WP9b-2 merges, the maintainer must supply artifact-only Fetch evidence for
 Guides and one SDK group, since link resolution is shared by every group. Run the
-SDK Fetch with `group=<one SDK group>`, `publish=false`, `run_translations=false`
+SDK Fetch with `group=<one SDK group>`, `publish=false`
 and the default `media_upload_mode=write`. For Guides, use `group=guides`,
-`publish=false`, `run_translations=false` and `media_upload_mode=skip`. The SDK
+`publish=false` and `media_upload_mode=skip`. The SDK
 skip incompatibility is not an implementation blocker, and no workflow change is
 needed. The maintainer must check link conversion through `larkDocWriter.js`,
 confirm there are no new errors, and verify outputs are unchanged except for
@@ -293,8 +293,8 @@ With the Git publisher, wait for an authenticated English publication from
 the sync workflow. With the Fetch publisher, use
 [fetch lark docs](../.github/workflows/fetch-docs.yml) on protected `master`.
 Select `group=guides`, `target_branch=dev`, `publish=true`,
-`tooling_ref=master`, and `source_ref=dev`. Keep `run_translations=false`,
-`media_upload_mode=write`, and `force_full_fetch=false`. A matching first
+`tooling_ref=master`, and `source_ref=dev`. Keep `media_upload_mode=write`,
+and `force_full_fetch=false`. A matching first
 attempt records the **Qualify exact manual Guides dispatch inputs** step in
 `prepare` alongside the immutable Fetch publication selection.
 

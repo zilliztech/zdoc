@@ -74,26 +74,7 @@ test('[PUBLISH_IMAGE_UPLOAD_FAILED] upload/readback failures stop before source 
     assert.equal(fs.existsSync(path.join(options.root, `run-${options.sequence}`, 'checkpoint')), false)
     assert.equal(await git(options.bareRemote, 'rev-parse', 'refs/heads/dev'), options.devCommit)
   }
-  // Execute the existing workflow status shell, not an invented replacement gate.
-  const workflow = yaml.load(fs.readFileSync(path.join(replay.TOOLING, '.github/workflows/fetch-docs.yml'), 'utf8'))
-  const status = workflow.jobs.reconciliation_preflight.steps.find(step => step.id === 'status').run
-  const {buildFetchPublicationSelection} = require('./fetch-publication-selection')
-  const {writePublicationDocument} = require('./publication-contracts')
-  const selection = buildFetchPublicationSelection({repository: 'zilliztech/zdoc', runId: 123, runAttempt: 1, toolingSha: options.masterCommit,
-    targetBranch: 'dev', initialTargetSha: options.devCommit, sourceBaselineSha: options.devCommit, selectedGroup: 'all', publish: true, runTranslations: true})
-  const selectionFile = path.join(options.root, 'selection.json')
-  writePublicationDocument(selectionFile, selection)
-  await assert.rejects(require('./validate-reconciliation-producers').validateReconciliationProducers(selectionFile, {async listJobs() {
-    return selection.units.map(unit => ({name: unit.producerJob, conclusion: unit.unitKey === 'source/guides-en' ? 'failure' : 'success'}))
-  }}), /source\/guides-en/)
-  for (const runTranslations of ['false', 'true']) {
-    const output = path.join(options.root, `status-${runTranslations}`)
-    const result = spawnSync('bash', ['-c', status], {env: {...process.env, RUN_TRANSLATIONS: runTranslations,
-      PRODUCERS_OUTCOME: 'failure', PREFLIGHT_OUTCOME: 'skipped', GITHUB_OUTPUT: output}, encoding: 'utf8'})
-    assert.equal(result.status, runTranslations === 'false' ? 0 : 1)
-    assert.equal(fs.readFileSync(output, 'utf8').trim(), `status=${runTranslations === 'false' ? 'approved' : 'failed'}`)
-  }
-  // With the existing gate approved for run_translations=false, a separate ready
+  // With the retired inline gate gone, a separate ready
   // Python checkpoint still uses the unchanged production transaction.
   const workspace = path.join(options.root, 'unrelated-ready'), checkpoint = path.join(options.root, 'unrelated-checkpoint')
   const page = 'content/en/reference/api/python/python/python.md'
@@ -108,9 +89,10 @@ test('[PUBLISH_IMAGE_UPLOAD_FAILED] upload/readback failures stop before source 
       sourceBaselineSha: options.devCommit, targetBranch: 'dev', commitMessage: 'docs(python): unrelated local ready group', validationCommands: [command], environment: {SITE: 'en'}}})
   assert.equal(published.status, 'published', JSON.stringify(published))
   assert.match(await git(options.baselineRoot, 'show', `${published.resultSha}:${page}`), /Ready unrelated group/)
+  const workflow = yaml.load(fs.readFileSync(path.join(replay.TOOLING, '.github/workflows/fetch-docs.yml'), 'utf8'))
   assert.equal(await git(options.baselineRoot, 'show', `${published.resultSha}:content/en/guides/tutorials/manage-data/sample.md`),
     await git(options.baselineRoot, 'show', `${options.devCommit}:content/en/guides/tutorials/manage-data/sample.md`))
-  assert.match(workflow.jobs.publish_ready.if, /reconciliation_preflight.result == 'success'/)
+  assert.deepEqual(workflow.jobs.publish_ready.needs, ['prepare'])
   assert.ok(workflow.jobs.render_guides_tables.needs.includes('produce_guides_sources'))
   assert.ok(workflow.jobs.produce_guides.needs.includes('produce_guides_sources'))
   assert.match(workflow.jobs.produce_guides.if, /produce_guides_sources.outputs.status == 'artifact_ready'/)

@@ -1069,7 +1069,7 @@ test('real source artifact creation and restoration authenticate the portable sh
   image.size--; image.size = FILE_LIMIT + 1; fs.writeFileSync(manifestFile, JSON.stringify(manifest))
   await assert.rejects(validateGuidesStageArtifact(artifact), /limit exceeded/)
 })
-test('actual shared-upload workflow shell fails before source artifacts and preserves existing reconciliation gates', {timeout: 120000}, async t => {
+test('actual shared-upload workflow shell fails before source artifacts', {timeout: 120000}, async t => {
   const options = await fixture(t, {imageSource: true})
   const bundle = await generateSharedSources(options, {fetchOld: async () => ({blocks: {items: []}})})
   const repoRoot = path.resolve(__dirname, '../..')
@@ -1087,18 +1087,6 @@ test('actual shared-upload workflow shell fails before source artifacts and pres
   const root = yaml.load(fs.readFileSync(path.join(repoRoot, '.github/workflows/fetch-docs.yml'), 'utf8'))
   assert.match(root.jobs.render_guides_tables.if, /produce_guides_sources.outputs.status == 'artifact_ready'/)
   assert.match(root.jobs.produce_guides.if, /produce_guides_sources.outputs.status == 'artifact_ready'/)
-  const gate = Object.values(root.jobs).flatMap(job => job.steps || []).find(step => step.id === 'validate_producers')
-  assert.match(gate.if, /run_translations == 'true'/)
-  // Run the existing producer validator only under the same true branch as the workflow.
-  const {buildFetchPublicationSelection} = require('./fetch-publication-selection')
-  const {validateReconciliationProducers} = require('./validate-reconciliation-producers')
-  const selection = buildFetchPublicationSelection({repository: 'zilliztech/zdoc', runId: 123, runAttempt: 1, toolingSha: options.masterCommit,
-    targetBranch: 'dev', initialTargetSha: options.devCommit, sourceBaselineSha: options.devCommit, selectedGroup: 'guides', publish: true, runTranslations: true})
-  const selectionFile = path.join(options.root, 'selection.json'); fs.writeFileSync(selectionFile, JSON.stringify(selection))
-  let reads = 0
-  const validate = async translations => {if (translations) await validateReconciliationProducers(selectionFile, {listJobs: async () => {reads++; return []}})}
-  await assert.rejects(validate(true), /Reconciliation producers are not ready/)
-  await validate(false); assert.equal(reads, 1)
 })
 
 test('final publication binds actual output bytes and permanent navigation; drafts never authorize a cache', {timeout: 120000}, async t => {
