@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b7ce5f67ccd9d61fcb999cdd55657db5567484ae",
+  "sourceCommit": "4e1dc30eea4d081c3c4e8e33405f25834a799d70",
   "records": [
     {
       "manual": "cli",
@@ -9160,7 +9160,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/backup-and-restore-v2/restore-cluster-backup-v2.mdx",
-      "sourceHash": "52ceb8f1f51fc09010c7491c4411ecbdb15dc0631d47666f7f11761ff8271c46"
+      "sourceHash": "f4b6641532140112c8ed3160764523d288128059d0d272ad8740ed71e63c67e1"
     },
     {
       "manual": "rest",
