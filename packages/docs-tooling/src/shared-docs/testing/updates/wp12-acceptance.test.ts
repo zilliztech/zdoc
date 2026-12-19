@@ -1584,7 +1584,6 @@ describe('WP12 upstream update acceptance suite', () => {
       '.github/workflows/shared-guides-update.yml',
       '.github/workflows/shared-guides-validate.yml',
       '.github/workflows/shared-guides-finalize.yml',
-      '.github/workflows/shared-guides-batch-qualify.yml',
       '.github/workflows/shared-docs-validate.yml',
     ]) {
       const raw = readFileSync(join(toolingRoot, file), 'utf8')
