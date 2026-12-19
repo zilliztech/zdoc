@@ -11,6 +11,7 @@
   "summary": "Create a project-scoped plaintext Variable (POST /v2/notebooks/variables).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.create_notebook_variable()",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "name",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the variable."
     },
     {
       "name": "value",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Secret or variable value."
     },
     {
       "name": "description",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "extra_query",

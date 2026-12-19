@@ -11,6 +11,7 @@
   "summary": "Retrieve entities by primary key ID(s).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.vectors.get(\n        collection_name=\"my_collection\",\n        id=[1, 2, 3],\n    )",
   "signatureClass": "MilvusVectorsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "id",
@@ -30,7 +32,8 @@
       "annotation": "Sequence[int | str] | int | str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Primary key value or list of primary key values."
     },
     {
       "name": "output_fields",
@@ -40,7 +43,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Fields to include in returned entities."
     },
     {
       "name": "partition_names",
@@ -50,14 +54,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Partition names."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

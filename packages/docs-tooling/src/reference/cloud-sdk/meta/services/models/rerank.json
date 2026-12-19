@@ -11,6 +11,7 @@
   "summary": "Rerank candidate documents via the Unified Model Gateway (`POST /v2/model/rerank`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.rerank(\n        query=\"How do I reset my password?\",\n        documents=[\n            \"Reset your password from Account Settings.\",\n            \"Download your latest invoice.\",\n        ],\n        model=\"voyage/rerank-2.5\",\n        top_n=1,\n    )",
   "signatureClass": "ModelsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Query text to score against the documents."
     },
     {
       "name": "documents",
@@ -30,7 +32,8 @@
       "annotation": "Sequence[str | Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Candidate documents to rerank."
     },
     {
       "name": "model",
@@ -38,7 +41,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Rerank model identifier (for example, `voyage/rerank-2.5`)."
     },
     {
       "name": "top_n",
@@ -48,7 +52,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of top rerank results to return."
     },
     {
       "name": "return_documents",
@@ -58,7 +63,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether to return documents with rerank results."
     },
     {
       "name": "extra_body",
@@ -88,7 +94,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional HTTP headers for the Model Gateway request."
     }
   ],
   "pagination": null,

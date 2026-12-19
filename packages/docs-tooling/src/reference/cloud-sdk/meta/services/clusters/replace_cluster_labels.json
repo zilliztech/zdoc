@@ -11,6 +11,7 @@
   "summary": "Replace Cluster Labels (PUT /v2/clusters/{CLUSTER_ID}/labels).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.clusters.replace_cluster_labels(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        labels={\"env\": \"production\", \"team\": \"search\"},\n    )",
   "signatureClass": "GeneratedClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "labels",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cluster labels."
     },
     {
       "name": "extra_query",

@@ -11,6 +11,7 @@
   "summary": "Create Dedicated Cluster (POST /v2/clusters/createDedicated).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.clusters.create_dedicated(\n        cluster_name=\"my-cluster\",\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        cu_type=\"Performance-optimized\",\n        region_id=\"aws-us-west-2\",\n        plan=\"Standard\",\n        cu_size=8,\n        replica=1,\n    )",
   "signatureClass": "GeneratedClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the cluster."
     },
     {
       "name": "project_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "cu_type",
@@ -46,7 +49,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Compute unit (CU) type."
     },
     {
       "name": "region_id",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "description",
@@ -66,7 +71,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "plan",
@@ -76,7 +82,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Project subscription plan."
     },
     {
       "name": "cu_size",
@@ -86,7 +93,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Compute unit (CU) size."
     },
     {
       "name": "replica",
@@ -96,7 +104,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of replicas."
     },
     {
       "name": "autoscaling",
@@ -106,7 +115,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Autoscaling configuration for the cluster."
     },
     {
       "name": "labels",
@@ -116,7 +126,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cluster labels."
     },
     {
       "name": "bucket_info",
@@ -126,7 +137,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Custom bucket configuration."
     },
     {
       "name": "key_identifier",
@@ -136,7 +148,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cloud KMS key identifier."
     },
     {
       "name": "version",
@@ -146,7 +159,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Version selection or version metadata."
     },
     {
       "name": "extra_query",

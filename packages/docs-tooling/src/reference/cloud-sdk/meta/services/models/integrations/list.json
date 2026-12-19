@@ -11,6 +11,7 @@
   "summary": "List model provider integrations in a project.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.integrations.list(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        current_page=1,\n        page_size=10,\n    )",
   "signatureClass": "ModelIntegrationsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "current_page",
@@ -34,7 +36,8 @@
         "literal": 1
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "page_size",
@@ -44,14 +47,16 @@
         "literal": 10
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

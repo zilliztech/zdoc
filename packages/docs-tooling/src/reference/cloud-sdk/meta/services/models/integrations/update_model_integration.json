@@ -11,6 +11,7 @@
   "summary": "Update Model Integration (PUT /v2/model-integrations/{integrationId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.integrations.update_model_integration(\n        integration_id=\"integration-xxxxxxxx\",\n        name=\"my-openai-integration\",\n        config={\"api_key\": \"YOUR_PROVIDER_API_KEY\"},\n    )",
   "signatureClass": "GeneratedModelIntegrationsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the integration."
     },
     {
       "name": "name",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "New model integration display name."
     },
     {
       "name": "description",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "config",
@@ -60,7 +64,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider-specific credentials and settings."
     },
     {
       "name": "extra_query",

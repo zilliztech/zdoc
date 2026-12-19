@@ -11,6 +11,7 @@
   "summary": "List Global Clusters (GET /v2/globalClusters).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.list_global_clusters(page_size=10)",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "current_page",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "extra_query",

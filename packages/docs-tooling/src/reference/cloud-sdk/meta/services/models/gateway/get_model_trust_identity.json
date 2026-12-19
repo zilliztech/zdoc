@@ -11,6 +11,7 @@
   "summary": "Read cross-cloud IAM/OIDC trust identity and outbound NAT EIPs for a project in a region (GET /v2/models/trust-identity).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.gateway.get_model_trust_identity()",
   "signatureClass": "GeneratedModelGatewayClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "extra_query",

@@ -11,6 +11,7 @@
   "summary": "Read aggregated model gateway token and request usage for a project in a region (GET /v2/models/usage).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.gateway.get_model_usage(range=\"7d\")",
   "signatureClass": "GeneratedModelGatewayClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "range",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Relative usage time range (`24h`, `7d`, or `30d`)."
     },
     {
       "name": "start_time",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Start timestamp in ISO 8601 UTC format."
     },
     {
       "name": "end_time",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "End timestamp in ISO 8601 UTC format."
     },
     {
       "name": "extra_query",

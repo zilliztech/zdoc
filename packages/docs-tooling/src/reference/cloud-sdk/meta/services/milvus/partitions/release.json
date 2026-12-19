@@ -11,6 +11,7 @@
   "summary": "Release one or more partitions from memory.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.partitions.release(\n        collection_name=\"my_collection\",\n        partition_names=[\"my_partition\"],\n    )",
   "signatureClass": "MilvusPartitionsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "partition_names",
@@ -30,14 +32,16 @@
       "annotation": "Sequence[str]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Partition names."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

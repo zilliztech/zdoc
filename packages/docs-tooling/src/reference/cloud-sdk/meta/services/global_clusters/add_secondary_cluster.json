@@ -11,6 +11,7 @@
   "summary": "Add Secondary Clusters (POST /v2/globalClusters/{globalClusterId}/secondaryClusters).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.add_secondary_cluster(\n        global_cluster_id=\"gc-xxxxxxxxxxxxxxxxxxxx\",\n        secondary_clusters=[{\"clusterName\": \"secondary\", \"regionId\": \"aws-eu-central-1\", \"replica\": 1}],\n    )",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster ID."
     },
     {
       "name": "secondary_clusters",
@@ -38,7 +40,8 @@
       "annotation": "list[Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Secondary cluster configurations for the Global Cluster."
     },
     {
       "name": "extra_query",

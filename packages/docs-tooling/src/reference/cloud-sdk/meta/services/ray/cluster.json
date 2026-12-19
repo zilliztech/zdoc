@@ -11,6 +11,7 @@
   "summary": "Context manager that connects to Ray and calls stop() on exit.",
   "docstring": "Use this when an entire Ray phase should terminate the remote companion cluster\nimmediately upon leaving the ``with`` block (stopping billing). For interactive\nexploration that keeps the warm remote cluster alive across cells, use ``connect()``.",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    with client.ray.cluster(worker_cu=2, worker_count=2):\n        result = client.ray.run(lambda: \"hello from Ray\", num_cpus=0)",
   "signatureClass": "RayDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Ray head compute units."
     },
     {
       "name": "worker_cu",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Ray worker compute units."
     },
     {
       "name": "worker_count",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of Ray workers."
     },
     {
       "name": "timeout",
@@ -74,7 +78,8 @@
         "literal": 30
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
     },
     {
       "name": "max_transient_unavailable",
@@ -84,7 +89,8 @@
         "literal": 3
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster."
     },
     {
       "name": "on_stage",
@@ -94,7 +100,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional callback invoked with each `PrepareStatus` update."
     },
     {
       "name": "reconnect_grace_period",
@@ -104,7 +111,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Ray Client reconnect grace period in seconds."
     },
     {
       "name": "force_rebuild",
@@ -114,7 +122,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Force the compute cluster to rebuild."
     },
     {
       "name": "target",
@@ -124,7 +133,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
     },
     {
       "name": "insecure",
@@ -134,7 +144,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
     },
     {
       "name": "channel_options",
@@ -144,7 +155,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
     },
     {
       "name": "root_certificates",
@@ -154,7 +166,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
     },
     {
       "name": "_metadata",
@@ -164,14 +177,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional gRPC metadata key/value pairs sent with Ray Client requests."
     },
     {
       "name": "ray_init_kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments passed to `ray.init()`."
     }
   ],
   "pagination": null,

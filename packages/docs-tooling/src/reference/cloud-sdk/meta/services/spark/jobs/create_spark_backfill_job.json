@@ -11,6 +11,7 @@
   "summary": "Create Spark Backfill Job (POST /v2/projects/{projectId}/jobs/backfill).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.create_spark_backfill_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        body={\n            \"clusterId\": \"in01-xxxxxxxxxxxxxxxxxxxx\",\n            \"dbName\": \"default\",\n            \"collectionName\": \"my_collection\",\n            \"fields\": [\"vector\"],\n            \"mode\": \"OVERWRITE\",\n        },\n    )",
   "signatureClass": "GeneratedSparkJobsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "idempotency_key",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Idempotency key for the request."
     },
     {
       "name": "body",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Raw Spark backfill job request body."
     },
     {
       "name": "extra_query",

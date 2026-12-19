@@ -11,6 +11,7 @@
   "summary": "Probe connectivity and capability for an upstream model credential or endpoint (`POST /v2/models/probe`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.probe(\n        capability=\"EMBEDDING\",\n        provider=\"openai\",\n        upstream_model=\"text-embedding-3-small\",\n    )",
   "signatureClass": "ModelsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model capability: `EMBEDDING`, `RERANK`, or `LLM`."
     },
     {
       "name": "provider",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model provider identifier."
     },
     {
       "name": "upstream_model",
@@ -38,7 +41,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream model identifier."
     },
     {
       "name": "mode",
@@ -48,7 +52,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`."
     },
     {
       "name": "credential_id",
@@ -58,7 +63,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model credential ID."
     },
     {
       "name": "auth_type",
@@ -68,7 +74,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Authentication type for the provider credential."
     },
     {
       "name": "auth_config",
@@ -78,7 +85,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider-specific authentication configuration."
     },
     {
       "name": "api_key",
@@ -88,7 +96,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider API key used for authentication."
     },
     {
       "name": "endpoint_url",
@@ -98,7 +107,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream provider endpoint URL."
     },
     {
       "name": "vendor_region",
@@ -108,7 +118,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider region (for example, `us-east-1`)."
     },
     {
       "name": "dimension",
@@ -118,7 +129,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector dimension."
     },
     {
       "name": "project_id",
@@ -128,7 +140,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -138,14 +151,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

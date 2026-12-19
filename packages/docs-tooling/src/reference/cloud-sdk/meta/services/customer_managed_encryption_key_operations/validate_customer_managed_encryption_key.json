@@ -11,6 +11,7 @@
   "summary": "Validate Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys/validate).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.customer_managed_encryption_key_operations.validate_customer_managed_encryption_key(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        key_identifier=\"arn:aws:kms:us-west-2:123456789012:key/00000000-0000-0000-0000-000000000000\",\n        external_cred={\"roleArn\": \"arn:aws:iam::123456789012:role/zilliz-cmek\"},\n    )",
   "signatureClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "key_identifier",
@@ -46,7 +49,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cloud KMS key identifier."
     },
     {
       "name": "external_cred",
@@ -54,7 +58,8 @@
       "annotation": "Mapping[str, Any]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cloud-specific credentials for the customer-managed key."
     },
     {
       "name": "extra_query",

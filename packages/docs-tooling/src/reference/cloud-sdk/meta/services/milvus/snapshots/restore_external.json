@@ -11,6 +11,7 @@
   "summary": "Start restoring an external snapshot (e.g. written by ray-milvus) into a new target collection.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.snapshots.restore_external(\n        target_collection_name=\"restored_collection\",\n        snapshot_metadata_uri=\"s3://my-bucket/snapshots/metadata.json\",\n    )",
   "signatureClass": "MilvusSnapshotsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target collection name."
     },
     {
       "name": "snapshot_metadata_uri",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "URI of the external snapshot metadata."
     },
     {
       "name": "external_spec",
@@ -40,14 +43,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "External source specification."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

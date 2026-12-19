@@ -11,6 +11,7 @@
   "summary": "Create Exact Search Job (POST /v2/projects/{projectId}/jobs/exactSearch).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.create_exact_search_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        input={\"type\": \"volume\", \"volumeName\": \"incoming\", \"paths\": [\"datasets/base/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\"},\n        output={\"type\": \"volume\", \"volumeName\": \"incoming\", \"path\": \"results/v1/\", \"format\": \"parquet\", \"writeMode\": \"ERROR_IF_EXISTS\"},\n        query={\"volumeName\": \"incoming\", \"paths\": [\"queries/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\", \"metric\": \"COSINE\", \"topK\": 10},\n    )",
   "signatureClass": "GeneratedSparkJobsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "input",
@@ -46,7 +49,8 @@
       "annotation": "Mapping[str, Any]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Input data resource reference for the job."
     },
     {
       "name": "output",
@@ -54,7 +58,8 @@
       "annotation": "Mapping[str, Any]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Output data resource reference for the job."
     },
     {
       "name": "query",
@@ -62,7 +67,8 @@
       "annotation": "Mapping[str, Any]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Volume query dataset and exact-search parameters."
     },
     {
       "name": "idempotency_key",
@@ -72,7 +78,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Idempotency key for the request."
     },
     {
       "name": "description",
@@ -82,7 +89,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "resource_size",
@@ -92,7 +100,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Resource size for the job."
     },
     {
       "name": "timeout_seconds",
@@ -102,7 +111,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Job timeout in seconds."
     },
     {
       "name": "extra_query",

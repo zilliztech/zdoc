@@ -11,6 +11,7 @@
   "summary": "Create backup (POST /v2/clusters/{CLUSTER_ID}/backups/create).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.backups.create_backup(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        backup_type=\"CLUSTER\",\n    )",
   "signatureClass": "GeneratedBackupsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "backup_type",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Backup type: `CLUSTER` or `COLLECTION`."
     },
     {
       "name": "db_collections",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Databases and collections to back up or restore."
     },
     {
       "name": "cross_region_copies",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cross-region backup copies or policies."
     },
     {
       "name": "extra_query",

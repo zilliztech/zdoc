@@ -11,6 +11,7 @@
   "summary": "Convert Cluster to Global Cluster (POST /v2/globalClusters/convert).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.convert_global_cluster(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        global_cluster_name=\"my-global-cluster\",\n        secondary_clusters=[{\"clusterName\": \"secondary\", \"regionId\": \"aws-eu-central-1\", \"replica\": 1}],\n    )",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "global_cluster_name",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster name."
     },
     {
       "name": "secondary_clusters",
@@ -46,7 +49,8 @@
       "annotation": "list[Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Secondary cluster configurations for the Global Cluster."
     },
     {
       "name": "extra_query",

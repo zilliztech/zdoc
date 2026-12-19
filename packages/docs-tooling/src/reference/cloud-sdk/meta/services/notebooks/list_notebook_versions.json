@@ -11,6 +11,7 @@
   "summary": "List saved HISTORY versions of a Notebook, newest first (GET /v2/notebooks/{notebookId}/versions).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.list_notebook_versions(\n        notebook_id=\"nb-xxxxxxxx\",\n        limit=10,\n    )",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": {
@@ -26,7 +27,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
     },
     {
       "name": "project_id",
@@ -36,7 +38,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -46,7 +49,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "before_version_no",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Only return Notebook versions older than this version number."
     },
     {
       "name": "limit",
@@ -66,7 +71,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "extra_query",

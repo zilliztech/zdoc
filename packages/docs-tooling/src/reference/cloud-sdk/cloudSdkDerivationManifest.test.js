@@ -18,7 +18,7 @@ const META_DIR = path.join(__dirname, 'meta')
 const TOOLING_SHA = 'a'.repeat(40)
 const GENERATED_AT = '2026-12-16T00:00:00.000Z'
 
-test('fragment hashes cover landing, services and i18n overlays only', () => {
+test('fragment hashes cover landing, services, shared markdown fragments and i18n overlays only', () => {
   const hashes = fragmentHashes(META_DIR)
   const files = Object.keys(hashes)
   assert.ok(files.includes('landing.json'))
@@ -27,10 +27,12 @@ test('fragment hashes cover landing, services and i18n overlays only', () => {
     files.includes('services/clusters/list_clusters.json'),
     'method-page fragments are hashed at their nested path',
   )
+  assert.ok(files.includes('fragments/transport-parameters.md'), 'shared markdown fragments are derivation inputs')
   for (const file of files) {
     assert.ok(
       file === 'landing.json' ||
       /^services\//.test(file) ||
+      /^fragments\//.test(file) ||
       /^i18n\//.test(file),
       `unexpected derivation input: ${file}`,
     )
@@ -71,6 +73,20 @@ test('validate fails closed on fragment drift', () => {
   fs.cpSync(META_DIR, drifted, {recursive: true})
   const fragmentPath = path.join(drifted, 'services/acl.json')
   fs.writeFileSync(fragmentPath, `${fs.readFileSync(fragmentPath, 'utf8').replace('"order": 1,', '"order": 1, "drift": true,')}`)
+  assert.throws(
+    () => validateCloudSdkDerivationManifest({fragmentRoot: drifted, manifestPath: target, locale: 'en'}),
+    /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,
+  )
+})
+
+test('validate fails closed on shared markdown fragment drift', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-fragment-'))
+  const target = path.join(root, 'cloud-sdk-derivation.json')
+  writeCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, outputPath: target})
+  const drifted = path.join(root, 'meta-copy')
+  fs.cpSync(META_DIR, drifted, {recursive: true})
+  const fragmentPath = path.join(drifted, 'fragments', 'transport-parameters.md')
+  fs.writeFileSync(fragmentPath, `${fs.readFileSync(fragmentPath, 'utf8')}\nDrifted sentence.\n`)
   assert.throws(
     () => validateCloudSdkDerivationManifest({fragmentRoot: drifted, manifestPath: target, locale: 'en'}),
     /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,

@@ -11,6 +11,7 @@
   "summary": "Download Invoice PDF (GET /v2/invoices/{INVOICE_ID}/downloadPdf).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.billing.invoices.download_invoice_pdf(invoice_id=\"invoice-xxxxxxxx\")",
   "signatureClass": "GeneratedInvoicesClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the invoice."
     },
     {
       "name": "extra_query",

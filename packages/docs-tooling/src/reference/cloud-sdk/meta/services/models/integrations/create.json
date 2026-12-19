@@ -11,6 +11,7 @@
   "summary": "Create a project-scoped model provider integration.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.integrations.create(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        name=\"my-openai-integration\",\n        provider=\"openai\",\n        config={\"api_key\": \"YOUR_PROVIDER_API_KEY\"},\n    )",
   "signatureClass": "ModelIntegrationsClient",
   "generated": false,
   "http": null,
@@ -24,14 +25,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

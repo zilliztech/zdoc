@@ -11,6 +11,7 @@
   "summary": "Create a project-scoped OWN_KEY or OWN_MODEL endpoint (`POST /v2/models/endpoints`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.endpoints.create(\n        model_name=\"my-embedding-endpoint\",\n        mode=\"OWN_KEY\",\n        capability=\"EMBEDDING\",\n        provider=\"openai\",\n        upstream_model=\"text-embedding-3-small\",\n        credential_id=\"cred-xxxxxxxx\",\n    )",
   "signatureClass": "ModelEndpointsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model endpoint name."
     },
     {
       "name": "mode",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`."
     },
     {
       "name": "capability",
@@ -38,7 +41,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model capability: `EMBEDDING`, `RERANK`, or `LLM`."
     },
     {
       "name": "provider",
@@ -46,7 +50,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model provider identifier."
     },
     {
       "name": "upstream_model",
@@ -54,7 +59,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream model identifier."
     },
     {
       "name": "credential_id",
@@ -64,7 +70,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model credential ID."
     },
     {
       "name": "endpoint_url",
@@ -74,7 +81,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream provider endpoint URL."
     },
     {
       "name": "vendor_region",
@@ -84,7 +92,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider region (for example, `us-east-1`)."
     },
     {
       "name": "exposure",
@@ -94,7 +103,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Endpoint exposure mode."
     },
     {
       "name": "rpm_limit",
@@ -104,7 +114,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Requests-per-minute limit for the model endpoint."
     },
     {
       "name": "tpm_limit",
@@ -114,7 +125,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Tokens-per-minute limit for the model endpoint."
     },
     {
       "name": "project_id",
@@ -124,7 +136,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -134,14 +147,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

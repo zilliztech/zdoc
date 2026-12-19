@@ -11,6 +11,7 @@
   "summary": "Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite.",
   "docstring": "When ``token`` is omitted, installs a per-RPC gRPC ``ClientInterceptor`` that refreshes the active\nAPI key on every outbound RPC (preventing 30-minute sandbox credential expiration).",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    # Requires the [milvus] extra: pip install \"zilliz-sdk[milvus]\"\n    mc = client.milvus.connect(\n        \"in01-xxxxxxxxxxxxxxxxxxxx\",\n        db_name=\"default\",\n    )\n    print(mc.list_collections())",
   "signatureClass": "MilvusDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "db_name",
@@ -34,7 +36,8 @@
         "literal": ""
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the database."
     },
     {
       "name": "timeout",
@@ -54,7 +57,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key."
     },
     {
       "name": "on_demand",
@@ -64,14 +68,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

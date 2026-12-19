@@ -11,6 +11,7 @@
   "summary": "Return a zero-pymilvus Milvus v2 REST client bound to a cluster, endpoint, or project Kite.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    rest = client.milvus.rest(\n        \"in01-xxxxxxxxxxxxxxxxxxxx\",\n        db_name=\"analytics\",\n    )\n    hits = rest.vectors.search(\n        collection_name=\"documents\",\n        data=[[0.1, 0.2, 0.3, 0.4]],\n        limit=5,\n        output_fields=[\"text\"],\n    )\n    print(hits)",
   "signatureClass": "MilvusDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "endpoint",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Milvus endpoint URL."
     },
     {
       "name": "db_name",
@@ -44,7 +47,8 @@
         "literal": ""
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the database."
     },
     {
       "name": "token",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key."
     },
     {
       "name": "timeout",
@@ -74,7 +79,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs."
     },
     {
       "name": "allow_custom_endpoint",
@@ -84,7 +90,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Allow an explicit endpoint outside the standard Zilliz Cloud domains."
     }
   ],
   "pagination": null,

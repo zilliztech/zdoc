@@ -39,6 +39,7 @@ const {writeCloudSdkDerivationManifest} = require('./cloudSdkDerivationManifest'
 const META_DIR = path.join(__dirname, 'meta')
 const TEMPLATES_DIR = path.join(__dirname, 'templates')
 const PAGE_TEMPLATE = 'page.md'
+const TRANSPORT_FRAGMENT = 'fragments/transport-parameters.md'
 
 const SECTION_LABELS = Object.freeze({
   en: {
@@ -48,7 +49,6 @@ const SECTION_LABELS = Object.freeze({
     parameters: 'PARAMETERS',
     returnType: 'RETURN TYPE',
     transportParameters: 'TRANSPORT PARAMETERS',
-    transportNote: 'Every method also accepts the transport kwargs `extra_query`, `extra_body`, `extra_headers`, `return_raw` and `timeout`; they are omitted from the parameter list below.',
     restful: 'RESTful API',
     restfulSameOperation: 'Same operation in the RESTful API reference:',
     restfulOperation: 'RESTful API operation',
@@ -56,6 +56,7 @@ const SECTION_LABELS = Object.freeze({
     pagination: 'PAGINATION',
     paginationIntro: 'Paged with mode',
     iteration: 'ITERATION',
+    example: 'Example',
     subClients: 'Sub-clients',
     install: 'Installation',
     clientConstruction: 'Client construction',
@@ -63,7 +64,9 @@ const SECTION_LABELS = Object.freeze({
     planeCountColumn: 'Service clients',
     planeColumn: 'Plane',
     extras: 'Extras-gated clients',
-    extrasNote: 'The `client.milvus`, `client.spark` and `client.ray` factories wrap external tools (pymilvus, Apache Spark, Ray). Install the matching extra and follow the wrapped tool\'s documentation for capability details; this reference only covers how the SDK hands off to them.',
+    extrasIntro: 'The `client.milvus`, `client.spark` and `client.ray` factories wrap external tools (pymilvus, Apache Spark, Ray). Install the matching optional extra before calling them:',
+    extrasInstall: 'pip install "zilliz-sdk[milvus]"   # pymilvus\npip install "zilliz-sdk[spark]"    # Apache Spark\npip install "zilliz-sdk[ray]"      # Ray\n\n# Combine extras when needed:\npip install "zilliz-sdk[milvus,spark,ray]"',
+    extrasNote: 'The base `pip install zilliz-sdk` includes only the HTTP client (`requests`). Inside Zilliz Cloud Notebook runtime images the package is pre-installed with the `[milvus]` extra. Follow the wrapped tool\'s documentation for capability details; this reference only covers how the SDK hands off to them.',
     planeLabels: {global: 'Global control plane', region: 'Region control plane', data: 'Data plane'},
   },
   'zh-CN': {
@@ -73,7 +76,6 @@ const SECTION_LABELS = Object.freeze({
     parameters: '参数',
     returnType: '返回类型',
     transportParameters: '传输层参数',
-    transportNote: '所有方法还接受传输层关键字参数 `extra_query`、`extra_body`、`extra_headers`、`return_raw` 与 `timeout`；下方参数列表不再重复列出。',
     restful: 'RESTful API',
     restfulSameOperation: '同一操作见 RESTful API 参考：',
     restfulOperation: 'RESTful API 操作',
@@ -81,6 +83,7 @@ const SECTION_LABELS = Object.freeze({
     pagination: '分页',
     paginationIntro: '分页模式',
     iteration: '迭代',
+    example: '示例',
     subClients: '子客户端',
     install: '安装',
     clientConstruction: '客户端构造',
@@ -88,7 +91,9 @@ const SECTION_LABELS = Object.freeze({
     planeCountColumn: '服务客户端数',
     planeColumn: '操作面',
     extras: 'Extras 门控客户端',
-    extrasNote: '`client.milvus`、`client.spark` 与 `client.ray` 是外部工具（pymilvus、Apache Spark、Ray）的包装入口。安装对应 extra 后请以外被包装工具的官方文档为准；本参考只覆盖 SDK 如何移交调用。',
+    extrasIntro: '`client.milvus`、`client.spark` 与 `client.ray` 是外部工具（pymilvus、Apache Spark、Ray）的包装入口。调用前请先安装对应的可选 extra：',
+    extrasInstall: 'pip install "zilliz-sdk[milvus]"   # pymilvus\npip install "zilliz-sdk[spark]"    # Apache Spark\npip install "zilliz-sdk[ray]"      # Ray\n\n# 需要多个 extra 时可合并安装：\npip install "zilliz-sdk[milvus,spark,ray]"',
+    extrasNote: '基础安装 `pip install zilliz-sdk` 只包含 HTTP 客户端（`requests`）。Zilliz Cloud Notebook 运行镜像已预装该包及 `[milvus]` extra。请以外被包装工具的官方文档为准；本参考只覆盖 SDK 如何移交调用。',
     planeLabels: {global: '全局控制面', region: '区域控制面', data: '数据面'},
   },
 })
@@ -223,7 +228,27 @@ function renderIterLine(page, locale) {
   return `**${labels.iteration}:** \`${page.iterVariant}(...)\` walks every page of this operation — see [\`${page.iterVariant}()\`](./${page.iterVariant}.md).`
 }
 
-function renderMethodPage(page, locale, translations) {
+// The transport section is shared prose, not a per-page string: one markdown
+// fragment under meta/fragments/ is included on every method page, so adding a
+// transport kwarg is a one-file change followed by regeneration.
+function loadTransportParametersFragment(fragmentRoot = META_DIR) {
+  const file = path.join(fragmentRoot, TRANSPORT_FRAGMENT)
+  if (!fs.existsSync(file)) throw new Error(`CLOUD_SDK_GEN_FRAGMENT_MISSING: ${TRANSPORT_FRAGMENT}`)
+  const content = fs.readFileSync(file, 'utf8').trim()
+  if (!content) throw new Error(`CLOUD_SDK_GEN_FRAGMENT_EMPTY: ${TRANSPORT_FRAGMENT}`)
+  return content
+}
+
+function renderExample(page, locale) {
+  const labels = SECTION_LABELS[locale]
+  if (!page.example) return null
+  return [
+    sectionHeading(2, labels.example, 'example'),
+    ['```python', page.example.trim(), '```'].join('\n'),
+  ].join('\n\n')
+}
+
+function renderMethodPage(page, locale, translations, fragments) {
   const labels = SECTION_LABELS[locale]
   const parts = []
   // The summary is the template's intro paragraph; the docstring body after
@@ -236,15 +261,18 @@ function renderMethodPage(page, locale, translations) {
   if (restLine) parts.push(restLine)
   const parameters = renderParameterList(page, locale)
   if (parameters) parts.push(parameters)
-  // The transport kwargs are accepted by every method (the base client
-  // injects them), so the note renders on every method page even when the
-  // signature carries no plumbing parameters itself.
-  parts.push(`**${labels.transportParameters}:** ${labels.transportNote}`)
+  // The transport kwargs are documented once in a shared markdown fragment
+  // (meta/fragments/transport-parameters.md) included on every method page;
+  // the signature shows which ones the method accepts.
+  const transportFragment = fragments?.transportParameters ?? loadTransportParametersFragment()
+  parts.push([`**${labels.transportParameters}:**`, mdxSafeText(transportFragment)].join('\n\n'))
   const pagination = renderPagination(page, locale)
   if (pagination) parts.push(pagination)
   const iterLine = renderIterLine(page, locale)
   if (iterLine) parts.push(iterLine)
   if (page.returns) parts.push([`**${labels.returnType}:**`, '', `*${mdxSafeText(page.returns)}*`].join('\n'))
+  const example = renderExample(page, locale)
+  if (example) parts.push(example)
   return parts.join('\n\n')
 }
 
@@ -301,7 +329,12 @@ function renderLandingBody(pages, locale) {
     sectionHeading(2, labels.operationPlanes, 'operation-planes'),
     [`| ${labels.planeColumn} | ${labels.planeCountColumn} |`, '| --- | --- |', ...planeRows].join('\n'),
   ].join('\n\n'))
-  parts.push(`${sectionHeading(2, labels.extras, 'extras-gated-clients')}\n\n${labels.extrasNote}`)
+  parts.push([
+    sectionHeading(2, labels.extras, 'extras-gated-clients'),
+    labels.extrasIntro,
+    ['```bash', labels.extrasInstall, '```'].join('\n'),
+    labels.extrasNote,
+  ].join('\n\n'))
   return parts.join('\n\n')
 }
 
@@ -310,7 +343,7 @@ function frontMatterDescription(summary) {
   return `${first} | Cloud`
 }
 
-function renderPage(page, locale, translations, categories, pages) {
+function renderPage(page, locale, translations, categories, pages, fragments) {
   if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_INVALID: ${locale}`)
   const summary = mdxSafeText(pageSummary(page, locale, translations))
   const h1 = titleFor(page, locale)
@@ -318,7 +351,7 @@ function renderPage(page, locale, translations, categories, pages) {
     ? renderLandingBody(pages, locale)
     : page.kind === 'service'
       ? renderHubBody(page, pages, locale)
-      : renderMethodPage(page, locale, translations)
+      : renderMethodPage(page, locale, translations, fragments)
   return environment.render(PAGE_TEMPLATE, {
     title: yamlString(`${h1} | Cloud`),
     slug: page.slug,
@@ -423,6 +456,7 @@ function generateReference(options) {
   if (!outputRoot) throw new Error('CLOUD_SDK_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
   const {pages} = loadPages(fragmentRoot)
   const categories = loadCategories(categoriesPath)
+  const fragments = {transportParameters: loadTransportParametersFragment(fragmentRoot)}
   for (const category of categories.categories) {
     const plane = category.dir === 'global-plane' ? 'global' : category.dir === 'region-plane' ? 'region' : 'data'
     if (!pages.some(page => page.kind === 'service' && page.plane === plane)) {
@@ -464,7 +498,7 @@ function generateReference(options) {
     for (const page of pages) {
       const target = path.join(root, page.file)
       fs.mkdirSync(path.dirname(target), {recursive: true})
-      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages))
+      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments))
       files.push(target)
     }
   }
@@ -496,6 +530,7 @@ module.exports = {
   renderHubBody,
   renderLandingBody,
   renderMethodPage,
+  loadTransportParametersFragment,
   renderPage,
   renderParameterList,
   renderRestLine,

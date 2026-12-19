@@ -11,6 +11,7 @@
   "summary": "List Jobs (GET /v2/jobs).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.jobs.list_jobs(\n        region_id=\"aws-us-west-2\",\n        page_size=10,\n    )",
   "signatureClass": "GeneratedJobsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "type",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Job type filter (for example, `SPARK`)."
     },
     {
       "name": "page_token",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor returned by the previous page."
     },
     {
       "name": "page_size",
@@ -60,7 +64,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "status",
@@ -70,7 +75,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter jobs by status."
     },
     {
       "name": "created_after",
@@ -80,7 +86,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional ISO 8601 UTC lower bound on job creation time."
     },
     {
       "name": "created_before",
@@ -90,7 +97,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional ISO 8601 UTC upper bound on job creation time."
     },
     {
       "name": "extra_query",
