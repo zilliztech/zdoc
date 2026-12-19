@@ -1209,7 +1209,7 @@
         ".claude/specs/2026-08-03-master-tooling-dev-sync.md"
       ],
       "focusedTests": [
-        "node --test scripts/docs-workflow/master-tooling-sync.test.js scripts/docs-workflow/regenerate-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate.test.js deploy/contracts/master-tooling-sync-workflow.test.mjs"
+        "node --test scripts/docs-workflow/master-tooling-sync.test.js scripts/docs-workflow/regenerate-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate-mdx-sweep.test.js deploy/contracts/master-tooling-sync-workflow.test.mjs"
       ],
       "harnesses": [
         "pnpm test:replay:all"

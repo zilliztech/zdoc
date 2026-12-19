@@ -2,6 +2,7 @@
 'use strict';
 
 const {spawnSync} = require('node:child_process');
+const path = require('node:path');
 
 const {loadContract, verifySyncCandidate} = require('./master-tooling-sync');
 const {regenerateSyncCandidate, worktreeChanges} = require('./regenerate-sync-candidate');
@@ -11,13 +12,15 @@ const COMMIT_SHA = /^[0-9a-f]{40}$/;
 // The master-to-dev sync composes dev's exact tip with master's tooling,
 // regenerates every candidate-derived group through the publication lanes, and
 // verifies the composed candidate before it opens its PR. This rehearsal runs
-// the same compose → regenerate → verify sequence in a read-only local
-// checkout — nothing is pushed — so site validation's sync-candidate rehearsal
-// job can surface a cross-boundary break (a tooling change the dev tip cannot
-// absorb, or dev-owned drift master's harness cannot route) on the pull
-// request instead of in the production sync. Attribution is the caller's
-// business: rerun this script with origin/master's tip in a separate worktree
-// and compare, exactly like the workflow's attribution step does.
+// the same compose → regenerate → verify sequence plus an MDX compile sweep
+// over the regenerated content (the sweep module's header explains the
+// 2026-12-19 #2460 failure class it closes) in a read-only local checkout —
+// nothing is pushed — so site validation's sync-candidate rehearsal job can
+// surface a cross-boundary break (a tooling change the dev tip cannot absorb,
+// or dev-owned drift master's harness cannot route) on the pull request
+// instead of in the production sync. Attribution is the caller's business:
+// rerun this script with origin/master's tip in a separate worktree and
+// compare, exactly like the workflow's attribution step does.
 
 function runGit(cwd, args, {allowFailure = false} = {}) {
   const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
@@ -106,6 +109,11 @@ function rehearseSyncCandidate({
 
   const regenerated = regenerateSyncCandidate({cwd, devSha, toolingSha, contract: composedContract, environment, run, log});
   verifySyncCandidate({cwd, devSha, toolingSha, candidateSha: regenerated.candidateSha, contract: composedContract});
+  // Compile the regenerated Markdown while the verified candidate is checked
+  // out: the sync's site validation would otherwise be the pipeline's first
+  // real MDX compile. Scoped to the candidate-derived content groups; runs in
+  // the candidate so @mdx-js/mdx resolves from the candidate's own apps/docs.
+  run({command: process.execPath, args: [path.join(__dirname, 'rehearse-sync-candidate-mdx-sweep.js')]}, {cwd, env: environment});
   run({command: 'pnpm', args: ['docs-tooling', 'validate-revision-inventory', '--site', 'en']}, {cwd, env: environment});
 
   const headSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
