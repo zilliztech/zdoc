@@ -24,18 +24,6 @@ import Procedures from '@site/src/components/Procedures';
 
 SDK を使用してプログラムからスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの構成方法について説明します。
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-この機能は Dedicated クラスターでのみ使用できます。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="Note">
 
 この機能は Dedicated クラスターでのみ使用できます。
@@ -43,8 +31,6 @@ SDK を使用してプログラムからスナップショットを管理する�
 スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成したスナップショットは使用できなくなります。
 
 </Admonition>
-
-</NextChannel>
 
 ## スナップショットを作成する\{#create-a-snapshot}
 

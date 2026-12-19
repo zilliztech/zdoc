@@ -531,9 +531,9 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "a20378ab54cf5dba1314c78bd2ef1adebb31244ad6a50f0be374f17d0e7bfdd7",
+      "sourceHash": "63e4a6898646f03331fa38af3200f10f04995cdf06d91a24b9b725eda25f1f82",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/rtree-index-type.md": {
       "sourceHash": "0e95a2f29078fb72b4c724948e07ea7db25fcbced7e813bdcb46005b494d9c1d",
@@ -541,9 +541,9 @@
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "d6c2276f4972dbd45790e90698c1bc3daf181a054e8538f096596eee54c5205e",
+      "sourceHash": "247c76ee75f14d74c92838a37422169b193982f20c1519cb2d10304a1b7606de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
       "sourceHash": "470ce72c113a47cbdd281aea6f69072d7f4c310d5d38cd8500ccbaf975cb36c6",
@@ -551,9 +551,9 @@
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "40afcfe039c864bb9cf009a672733d3046923e5cf17941d21988c20744754b76",
+      "sourceHash": "70c9b9cee1228647d02a3e6a7a7fd2379209b44c79cb2b8039059ae2a4f7cd82",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "1cc026a28d3f65fa28e62e3d79208f8a04e0969d6f589252b4c8076183eb7e48",
@@ -1116,9 +1116,9 @@
       "translatedAt": "2026-12-16T08:57:19.238Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "048ef56d3b2c8a4ebd890e1a6bf2f24819893e7175d2f6fbf4a6498e9388654f",
+      "sourceHash": "fa61c94e44f37abbbfb903726807ef1f35163c3d07681e7f7b65419b5aece0ab",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "59b251b71acf2ca1bccb043f144429136031865b480ff200f63ed3980d2e23dc",
@@ -1211,9 +1211,9 @@
       "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "c012ab91a02fe430167fda325742127d201967c900315118cdd68480f34dbea7",
+      "sourceHash": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-16T08:58:46.542Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "64b4c06a8592baf5a59f1413b323474b4056d8fcca8aa19e0687387747e18a2f",
@@ -1261,9 +1261,9 @@
       "translatedAt": "2026-12-16T09:00:04.379Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "e93db168c9c096e082c833fa278809ccdc221adf0124ad19bf737c7e90b73e60",
+      "sourceHash": "945b478d700b9f536ade72f25f011e367a2bdb6ceb959a79a264640023131647",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-16T09:00:04.379Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "56a836848e36b05212642722ec7f6560c43d2bd89d1a90ba7d3b5f92462faa25",
@@ -1321,9 +1321,9 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "079cfe7dfc2c416a35fc2dd0b30d2eeb095a5e9aa4af5685cf0940b2173aa6d5",
+      "sourceHash": "41a81e28439d593b824039fb5d4684ec805a6c9ceb84b89c91c4996449bd00cb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
       "sourceHash": "bb5ba58755650d90381968c64b5d4f0718d8d19699ca41e0a15ef74538cfb504",
@@ -2111,9 +2111,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "b69c0bac1076c35d66a62a6fef4c1bc12512959c5b2c9602f4f16fa536a73689",
+      "sourceHash": "f6651bb818fb3b6c144faffc22d8a8c9b4d6ef73dd6697b2bf563d6a03eadbd1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md": {
       "sourceHash": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
@@ -2121,9 +2121,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "4bd3cb0337c6aabd6b7392ca5ce292d89d3aa78e10d1a55a093f24de0ff11404",
+      "sourceHash": "24defb51d0a7649f23d2dea9a09c82e4997cbd52ea1c146a32bc8b68adc7b586",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
       "sourceHash": "bc70be04c31dd7e086b687ace0dd5a0a687b72f8a42764cfc03823fa4cf9b412",
@@ -2131,9 +2131,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "d0174de11ba32ae34425be6d2b90f14c115db0d8372df1b24e14cd9ff7e3fa5b",
+      "sourceHash": "9f3044ccac4cb724b4ed8bf11f3eb644d03a412e847fa495f065534942f1034a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-13T19:45:41.682Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "fdc54e5552ac4bfd17b675624292d12e3515c3acc5bdf8eabf62f72981dd1e8c",
@@ -2486,9 +2486,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
-      "sourceHash": "aeed25ad15bbe8d185ffcbd5f3e8e164f2ee4f58bcfa1d0a06a28d2884fb522b",
+      "sourceHash": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots-console.md",
-      "translatedAt": "2026-12-16T18:16:59.032Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots.md": {
       "sourceHash": "5b06de052b97ea8aac52f1d764b0561ef607ff7cd61c945d87aa602325b6c4ce",
@@ -2496,9 +2496,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/snapshots/snapshots.md": {
-      "sourceHash": "5ead2741209e5f9fcdb08a3fb1d5b44055a4a1482bd93b586f062ff639ecd0d7",
+      "sourceHash": "1a9a001572a52c60d7d1fb138af6bd23c4b25c82765eb1a85e2c1748a7e2d7a4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/snapshots.md",
-      "translatedAt": "2026-12-17T11:45:43.773Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
       "sourceHash": "fac62eb92e67a362ecdf604de0692a9c1bb50ae8db560e93969063e7a92c9375",
@@ -2946,9 +2946,9 @@
       "translatedAt": "2026-12-16T18:44:48.987Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22",
+      "sourceHash": "da28deffa93bf491cea1a5570b371688134edcc4d547f07735e399b67f6335ca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md": {
       "sourceHash": "29b5af73081b7b9c4034d7924ba2a020c634ca2f63a4b774f844480b196ba13b",
@@ -2961,14 +2961,14 @@
       "translatedAt": "2026-12-16T18:44:48.987Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "f0fbd7cded0f3dc670c3b955a9cec80692139833691e382787ea40bdaad82190",
+      "sourceHash": "3e2aaa2907220b856cacbcc7fd16bb18274a61edee22f1b3eb55cc424a9a7046",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "2348047267b9e26d8fcc85f372d46b13d49a98be221a5c1d95ead46bf966ce95",
+      "sourceHash": "767d72a1708719741851be802dbe22e47e3138d7f174453117989e5698ebcbe0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
       "sourceHash": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f",

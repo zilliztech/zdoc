@@ -38,21 +38,6 @@ import Admonition from '@theme/Admonition';
 
 サポートされているフィルター、パラメーター、作成手順については、各インデックスのガイドを開いてください。
 
-<NextChannel action="exclude">
-
-| インデックスタイプ | 用途 |
-| --- | --- |
-| [INVERTED](./inverted-index-type) | 等価、メンバーシップ、範囲フィルター。 |
-| [BITMAP](./bitmap-index-type) | ステータスコードなど、異なる値が少ないフィールド。 |
-| [STL_SORT](./slt-sort-index-type) | 値のルックアップと範囲フィルター。 |
-| [TRIE](./trie-index-type) | `VARCHAR` フィールドでの完全一致文字列ルックアップとプレフィックスマッチング。 |
-| [NGRAM](./ngram-index-type) | LIKE および対象となる正規表現フィルター。 |
-| [RTREE](./rtree-index-type) | `GEOMETRY` フィールドでの空間フィルター。 |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 | インデックスタイプ | 用途 |
 | --- | --- |
 | [INVERTED](./inverted-index-type) | 等価、メンバーシップ、範囲フィルター。 |
@@ -63,12 +48,9 @@ import Admonition from '@theme/Admonition';
 | [FMINDEX](./fmindex-index-type) | `VARCHAR` フィールドに対する正確なアンカー付き LIKE 一致および対象となる正規表現フィルター（Milvus 3.0.7 以降）。 |
 | [RTREE](./rtree-index-type) | `GEOMETRY` フィールドでの空間フィルター。 |
 
-</NextChannel>
-
 インデックスを作成する前に、以下のフィールド互換性テーブルと、選択したインデックスがサポートするフィルターを確認してください。
 
 <a id="filter-execution"></a>
-
 <details id="Filter-execution">
 <summary><strong>フィルターがインデックスを使用する仕組み</strong></summary>
 
@@ -97,28 +79,6 @@ import Admonition from '@theme/Admonition';
 
 フィールドのデータ型を特定し、サポートされている明示的インデックスタイプを確認してください。配列の行では、`ARRAY<T>` は `element_type=T` の `ARRAY` を意味します。
 
-<NextChannel action="exclude">
-
-| フィールド型 | 明示的インデックスタイプ | 条件 |
-| --- | --- | --- |
-| `BOOL` | `INVERTED`, `BITMAP` | スカラーの Boolean フィールドでは `STL_SORT` はサポートされていません。 |
-| `INT8`, `INT16`, `INT32`, `INT64` | `INVERTED`, `BITMAP`, `STL_SORT` | `BITMAP` は主キーフィールドでは使用できません。 |
-| `FLOAT`, `DOUBLE` | `INVERTED`, `STL_SORT` | 明示的な `BITMAP` は使用できません。 |
-| `VARCHAR` | `INVERTED`, `BITMAP`, `STL_SORT`, `TRIE`, `NGRAM` | `BITMAP` は主キーフィールドでは使用できません。フィルターによるインデックス選択については、[こちら](#String-pattern-indexes) を参照してください。 |
-| `TIMESTAMPTZ` | `STL_SORT` | [TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。 |
-| `GEOMETRY` | `RTREE` | [RTREE](./rtree-index-type) を参照してください。 |
-| `ARRAY<BOOL>` | `INVERTED`, `BITMAP` | [配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
-| `ARRAY<INT8>`, `ARRAY<INT16>`, `ARRAY<INT32>`, `ARRAY<INT64>` | `INVERTED`, `BITMAP` | [配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
-| `ARRAY<FLOAT>`, `ARRAY<DOUBLE>` | `INVERTED` | [配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
-| `ARRAY<VARCHAR>` | `INVERTED`, `BITMAP` | [配列インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。 |
-| `JSON` | インデックス対象のパスとキャスト型によって異なります。 | [JSON パス互換性と要件](./json-indexing#understand-cast-types) を確認してください。 |
-| StructArray の非ベクトルサブフィールド | サブフィールドのデータ型によって異なります。 | サブフィールドは個別にインデックスを作成します。`BOOL` サブフィールドでは明示的な `STL_SORT` を使用できません。詳細は、[サブフィールドのルール](./index-struct-array#create-scalar-indexes) を参照してください。 |
-| `TEXT` | なし | `AUTOINDEX` を含むユーザー作成のスカラーインデックスは使用できません。 |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 | フィールド型 | 明示的インデックスタイプ | 条件 |
 | --- | --- | --- |
 | `BOOL` | `INVERTED`, `BITMAP` | スカラーの Boolean フィールドでは `STL_SORT` はサポートされていません。 |
@@ -135,38 +95,14 @@ import Admonition from '@theme/Admonition';
 | StructArray の非ベクトルサブフィールド | サブフィールドのデータ型によって異なります。 | サブフィールドは個別にインデックスを作成します。`BOOL` サブフィールドでは明示的な `STL_SORT` を使用できません。詳細は、[サブフィールドのルール](./index-struct-array#create-scalar-indexes) を参照してください。 |
 | `TEXT` | なし | `AUTOINDEX` を含むユーザー作成のスカラーインデックスは使用できません。 |
 
-</NextChannel>
-
 <Admonition type="info" icon="📘" title="Notes">
 
 > `AUTOINDEX` を含むスカラーインデックスでは、再帰的な ARRAY フィールドや、null 許容要素を含む配列はサポートされていません。通常の配列のフィルターについては [配列インデックスのサポート](./use-array-fields#Array-index-support)、サブフィールドのルールについては [StructArray フィールドのインデックス作成](./index-struct-array#create-scalar-indexes) を参照してください。
 
 </Admonition>
 
+
 <a id="string-pattern-indexes"></a>
-
-<NextChannel action="exclude">
-
-<details id="String-pattern-indexes">
-<summary><strong>VARCHAR フィルター用のインデックスを選択する</strong></summary>
-
-`VARCHAR` フィールドでは、フィルターに基づいて互換性のあるインデックスを比較します。
-
-| フィルタリングのニーズ | インデックスガイドと条件 |
-| --- | --- |
-| 完全一致文字列のルックアップとプレフィックス | [TRIE](./trie-index-type#Queries-accelerated-by-TRIE)、[STL_SORT](./slt-sort-index-type#Queries-accelerated-by-STLSORT)、または [INVERTED](./inverted-index-type#Queries-accelerated-by-INVERTED)。 |
-| 異なる文字列値が少ない場合 | [BITMAP](./bitmap-index-type#Queries-accelerated-by-BITMAP)。パターンはインデックス付けされた値に対して評価されます。 |
-| 適切な固定リテラルを含む LIKE または正規表現 | `VARCHAR` フィールドまたは JSON 文字列パスに対する [NGRAM](./ngram-index-type#Queries-accelerated-by-NGRAM)。グラム長と再チェックの条件に従います。 |
-| 使用可能な固定リテラルがない正規表現 | クエリはデータをスキャンするか、多数のインデックス付けされた値を評価する場合があります。選択したインデックスの条件を確認してください。 |
-
-`VARCHAR` の範囲は、文字列に数値が含まれている場合でも文字列の順序を使用します。インデックスの使用は、クエリプランニング、抽出可能なリテラル、カーディナリティ、データ分布によって異なります。プランニングルールについては、[パターンマッチング](./pattern-match#accelerate-pattern-matching-with-indexes) を参照してください。JSON 文字列パスについては、[JSON インデックス](./json-indexing) でパスとキャストの要件を確認してください。
-
-</details>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <details id="String-pattern-indexes">
 <summary><strong>VARCHAR フィルター用のインデックスを選択する</strong></summary>
 
@@ -182,8 +118,6 @@ import Admonition from '@theme/Admonition';
 `VARCHAR` の範囲は、文字列に数値が含まれている場合でも文字列の順序を使用します。インデックスの使用は、クエリプランニング、抽出可能なリテラル、カーディナリティ、データ分布によって異なります。プランニングルールについては、[パターンマッチング](./pattern-match#accelerate-pattern-matching-with-indexes) を参照してください。JSON 文字列パスについては、[JSON インデックス](./json-indexing) でパスとキャストの要件を確認してください。
 
 </details>
-
-</NextChannel>
 
 <a id="how-autoindex-selects"></a>
 <a id="How-AUTOINDEX-selects"></a>

@@ -62,7 +62,10 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 ## 一時停止\{#suspend}
 
+
 クラスターは、Web コンソールまたはプログラムから一時停止できます。
+
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -122,11 +125,15 @@ curl --request POST \
 
 一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/byoc/job-center) ページで確認できます。
 
+
 ## 再開\{#resume}
+
 
 再開中は、クラスターに対して他の操作を実行できないことに注意してください。
 
 クラスターは、Web コンソールまたはプログラムから再開できます。
+
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -196,21 +203,10 @@ curl --request POST \
 
 再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/byoc/job-center) ページで確認できます。
 
+
 ## グローバルクラスターへの変換\{#convert-to-a-global-cluster}
 
 既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、次の手順に従ってください。
-
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-- グローバルクラスターは Milvus 3.0.x と互換性があります。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
 
 <Admonition type="info" title="Note">
 
@@ -219,8 +215,6 @@ curl --request POST \
 - グローバルクラスターではスナップショットを使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
 
 </Admonition>
-
-</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
@@ -241,6 +235,8 @@ curl --request POST \
 ## 削除\{#drop}
 
 クラスターが不要になった場合は、削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
+
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -295,3 +291,4 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
