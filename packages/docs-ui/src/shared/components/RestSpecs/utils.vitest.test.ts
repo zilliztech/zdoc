@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {AFTER_ENDPOINT_MARKER, chooseParamExample, formatSchemaDefault, getBaseUrl, getDefaultResponseStatus, getLocalizedDescription, getResponseEntries, getTokenPlaceholder, textFilter, isRenderableExample, mergeAllOf, splitAfterEndpoint} from './utils.js';
+import {AFTER_ENDPOINT_MARKER, chooseParamExample, filterSchemaOptions, formatSchemaDefault, getBaseUrl, getDefaultResponseStatus, getLocalizedDescription, getResponseEntries, getTokenPlaceholder, textFilter, isRenderableExample, mergeAllOf, splitAfterEndpoint} from './utils.js';
 import {i18n} from './i18n.js';
 
 const planeConfig = {
@@ -286,6 +286,19 @@ describe('RestSpecs i18n key parity', () => {
       const missing = Object.keys(i18n['en-US']).filter(key => !(key in i18n[locale]));
       expect(missing).toEqual([]);
     }
+  });
+});
+
+describe('RestSpecs schema option language filtering', () => {
+  it('drops combinator options whose x-include-langs excludes the page language', () => {
+    const options = [
+      {label: 'direct roles'},
+      {label: 'group roles', 'x-include-langs': ['en-US', 'ja-JP']},
+    ];
+
+    expect(filterSchemaOptions(options, 'zh-CN', 'zilliz').map(({item}) => item.label)).toEqual(['direct roles']);
+    expect(filterSchemaOptions(options, 'en-US', 'zilliz').map(({item}) => item.label)).toEqual(['direct roles', 'group roles']);
+    expect(filterSchemaOptions(options, 'ja-JP', 'zilliz').map(({item}) => item.label)).toEqual(['direct roles', 'group roles']);
   });
 });
 

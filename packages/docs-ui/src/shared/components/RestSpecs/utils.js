@@ -168,13 +168,19 @@ export const chooseParamExample = (param, lang, target) => {
     return param
 }
 
+export const includesLang = (node, lang) => {
+    const langs = node?.['x-include-langs']
+    if (!langs) return true
+    return (Array.isArray(langs) ? langs : [langs]).includes(lang)
+}
+
 export const filterSchemaOptions = (arr, lang, target) => {
     return arr
         .map((item, originalIndex) => ({ item, originalIndex }))
         .filter(({ item }) => {
             const langMatch = !item?.["x-target-lang"] || item["x-target-lang"] === lang
             const targetMatch = !item?.["x-include-target"] || item["x-include-target"].includes(target)
-            return langMatch && targetMatch
+            return langMatch && targetMatch && includesLang(item, lang)
         })
 }
 

@@ -2749,10 +2749,176 @@
         }
       }
     },
+    "/v2/whoami": {
+      "get": {
+        "summary": "Describe Current Identity",
+        "description": "Return the caller identity, API key type, and organization metadata for the authenticated API key.",
+        "tags": [
+          "Cloud Access Control Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string"
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API Key。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a successful result or an error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功レスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 0,
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "data": {
+                          "$ref": "#/components/schemas/WhoamiResponse"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ]
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗レスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ],
+                  "description": "Response body returned when describing the current identity.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "查询当前身份信息时返回的响应体。"
+                    },
+                    "ja-JP": {
+                      "description": "現在の呼び出し元 ID を照会したときに返されるレスポンスボディ。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "keyType": "PERSONAL",
+                        "orgId": "org-xxx",
+                        "orgName": "Acme Corp",
+                        "userId": "user-xxx",
+                        "email": "alice@acme.com",
+                        "name": "Alice",
+                        "serviceAccountId": null,
+                        "serviceAccountName": null
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查询当前身份信息",
+            "description": "返回当前已认证 API Key 对应的调用者身份、Key 类型及所属组织信息。"
+          },
+          "ja-JP": {
+            "summary": "現在の呼び出し元 ID の照会",
+            "description": "認証済み API キーの呼び出し元 ID、キー種別、および組織メタデータを返します。"
+          }
+        }
+      }
+    },
     "/v2/members/{user_id}/roles": {
       "get": {
         "summary": "List Member Roles",
-        "description": "List ACL roles directly assigned to an organization member.",
+        "description": "List direct and group-inherited roles for a member.",
         "tags": [
           "Cloud Access Control Operations (V2)"
         ],
@@ -2841,7 +3007,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "The roles directly assigned to a member (group-inherited roles are not included).",
+                          "description": "The roles assigned to a member. Direct assignments are listed in `orgRoles` and `projectRoles`; roles inherited through group memberships are listed in `orgRolesFromGroups` and `projectRolesFromGroups`.",
                           "properties": {
                             "orgRoles": {
                               "type": "array",
@@ -3038,6 +3204,10 @@
                             },
                             "orgRolesFromGroups": {
                               "type": "array",
+                              "x-include-langs": [
+                                "en-US",
+                                "ja-JP"
+                              ],
                               "description": "Organization roles inherited through group memberships.",
                               "items": {
                                 "type": "object",
@@ -3115,6 +3285,10 @@
                             },
                             "projectRolesFromGroups": {
                               "type": "array",
+                              "x-include-langs": [
+                                "en-US",
+                                "ja-JP"
+                              ],
                               "description": "Project roles inherited through group memberships, grouped by project.",
                               "items": {
                                 "type": "object",
@@ -3235,7 +3409,7 @@
                               "description": "直接分配给成员的角色（不包括通过用户组继承的角色）。"
                             },
                             "ja-JP": {
-                              "description": "メンバーに直接割り当てられたロール（グループ継承のロールは含まれません）。"
+                              "description": "メンバーに割り当てられたロール。直接割り当ては `orgRoles` と `projectRoles`、グループメンバーシップを通じて継承されたロールは `orgRolesFromGroups` と `projectRolesFromGroups` に含まれます。"
                             }
                           }
                         }
@@ -3318,7 +3492,7 @@
           },
           "ja-JP": {
             "summary": "メンバーロールの一覧表示",
-            "description": "組織メンバーに直接割り当てられた ACL ロールを一覧表示します。"
+            "description": "メンバーに直接割り当てられたロールと、グループ経由で継承されたロールを一覧表示します。"
           }
         }
       }
@@ -5000,13 +5174,13 @@
           "orgRoles",
           "projectRoles"
         ],
-        "description": "Roles grouped by scope, with `orgRoles` for organization roles and `projectRoles` for project roles.",
+        "description": "Roles directly assigned to a group.",
         "x-i18n": {
           "zh-CN": {
-            "description": "按作用域分组的角色，其中 `orgRoles` 表示组织角色，`projectRoles` 表示项目角色。"
+            "description": "直接分配给群组的角色。"
           },
           "ja-JP": {
-            "description": "スコープ別にグループ化されたロールで、`orgRoles` は組織ロール、`projectRoles` はプロジェクトロールを表します。"
+            "description": "グループに直接割り当てられたロール。"
           }
         }
       },
@@ -5573,6 +5747,136 @@
               },
               "ja-JP": {
                 "description": "メンバーのメールアドレス。"
+              }
+            }
+          }
+        }
+      },
+      "WhoamiResponse": {
+        "type": "object",
+        "description": "Resolved caller identity and organization context for the authenticated API key.",
+        "x-i18n": {
+          "zh-CN": {
+            "description": "当前已认证 API Key 的调用者身份与组织上下文。"
+          },
+          "ja-JP": {
+            "description": "認証済み API キーの呼び出し元 ID と組織コンテキスト。"
+          }
+        },
+        "properties": {
+          "keyType": {
+            "type": "string",
+            "description": "API key type.",
+            "enum": [
+              "PERSONAL",
+              "SERVICE_ACCOUNT",
+              "SHARED",
+              "DELEGATED"
+            ],
+            "example": "PERSONAL",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "API Key 类型。"
+              },
+              "ja-JP": {
+                "description": "API キーの種別。"
+              }
+            }
+          },
+          "orgId": {
+            "type": "string",
+            "description": "Organization ID bound to the API key.",
+            "example": "org-xxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "API Key 所属组织 ID。"
+              },
+              "ja-JP": {
+                "description": "API キーに紐づく組織 ID。"
+              }
+            }
+          },
+          "orgName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Organization display name, or null when unavailable.",
+            "example": "Acme Corp",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "组织名称；不可用时为 null。"
+              },
+              "ja-JP": {
+                "description": "組織の表示名。利用できない場合は null。"
+              }
+            }
+          },
+          "userId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Authenticated human user ID for PERSONAL and DELEGATED keys, or null for SERVICE_ACCOUNT and SHARED keys.",
+            "example": "user-xxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "PERSONAL 或 DELEGATED Key 对应的用户 ID；SERVICE_ACCOUNT 和 SHARED Key 为 null。"
+              },
+              "ja-JP": {
+                "description": "PERSONAL または DELEGATED キーのユーザー ID。SERVICE_ACCOUNT および SHARED キーでは null。"
+              }
+            }
+          },
+          "email": {
+            "type": "string",
+            "nullable": true,
+            "description": "Authenticated human user email for PERSONAL and DELEGATED keys, or null for SERVICE_ACCOUNT and SHARED keys.",
+            "example": "alice@acme.com",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "PERSONAL 或 DELEGATED Key 对应的用户邮箱；SERVICE_ACCOUNT 和 SHARED Key 为 null。"
+              },
+              "ja-JP": {
+                "description": "PERSONAL または DELEGATED キーのユーザーメールアドレス。SERVICE_ACCOUNT および SHARED キーでは null。"
+              }
+            }
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Authenticated human user display name for PERSONAL and DELEGATED keys, or null for SERVICE_ACCOUNT and SHARED keys.",
+            "example": "Alice",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "PERSONAL 或 DELEGATED Key 对应的用户名称；SERVICE_ACCOUNT 和 SHARED Key 为 null。"
+              },
+              "ja-JP": {
+                "description": "PERSONAL または DELEGATED キーのユーザー表示名。SERVICE_ACCOUNT および SHARED キーでは null。"
+              }
+            }
+          },
+          "serviceAccountId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Service account ID when authenticating as a SERVICE_ACCOUNT key, otherwise null.",
+            "example": "sa-xxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "SERVICE_ACCOUNT Key 对应的 Service Account ID；其余类型为 null。"
+              },
+              "ja-JP": {
+                "description": "SERVICE_ACCOUNT キーで認証している場合の Service Account ID。それ以外は null。"
+              }
+            }
+          },
+          "serviceAccountName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Service account name when visible to the caller, otherwise null.",
+            "example": "ingestion-service",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "当调用方具备查看权限时返回 Service Account 名称；否则为 null。"
+              },
+              "ja-JP": {
+                "description": "呼び出し元に表示可能な場合の Service Account 名。それ以外は null。"
               }
             }
           }

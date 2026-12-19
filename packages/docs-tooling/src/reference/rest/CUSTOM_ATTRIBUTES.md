@@ -12,7 +12,7 @@ These attributes live inside the OpenAPI JSON files (`meta/openapi/*.json`) and 
 |-----------|-------|-------|---------|-------------|
 | `x-i18n` | tags, operations, parameters, schemas, properties, examples | Yes | Yes | Provides localized translations for `summary`, `description`, and `example`. |
 | `x-include-target` | tags, operations, parameters, schema properties, examples | Yes | Yes | Filters content by publication target (`zilliz` or `milvus`). |
-| `x-include-langs` | tags, operations | Yes | — | Filters generated pages by language (`en-US`, `zh-CN`). |
+| `x-include-langs` | tags, operations, parameters, schema properties | Yes | Yes | Filters generated pages and fields by language (`en-US`, `zh-CN`, `ja-JP`). |
 | `x-beta` | operations, tags | Yes | — | Controls the beta/visibility badge (`DEPRECATED`, `FALSE`, `PRIVATE`). |
 | `x-admonition` | operations, parameters, schema properties | Yes | Yes | Injects admonition (callout) blocks into generated docs and UI. |
 | `x-tab-label` | `anyOf` / `oneOf` schema items | — | Yes | Overrides the default tab label when multiple request/response options are shown. |
@@ -115,7 +115,7 @@ one API:
 
 ### 1.2.1 `x-include-langs`
 
-Conditionally includes tags or operations by documentation language at build time. If this attribute is present and the current language is not in the list, the page is not generated.
+Conditionally includes content by documentation language. If this attribute is present and the current language is not in the list, the marked node is omitted.
 
 ```json
 {
@@ -127,6 +127,7 @@ Conditionally includes tags or operations by documentation language at build tim
 Usage locations:
 - **Tags**: Hide entire API groups for selected languages.
 - **Operations**: Hide individual endpoints for selected languages.
+- **Parameters / schema properties**: Hide fields on a page that is otherwise published for that language. `refGen.js` strips the omitted nodes from the generated MDX payload, `RestSpecs` repeats the same check at runtime, and the integrated OpenAPI download applies the same recursive filter.
 
 ### 1.3 `x-beta`
 

@@ -928,10 +928,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "ff45ff117679d341862c39be38d70a0c634f6bf6",
       "firstSeenAt": "2026-12-19",
-      "classification": "deferred",
-      "reason": "New upstream operation get /v2/whoami absent from fragments; needs placement and documentation by content stage, not auto-adopted",
-      "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-19"
+      "classification": "adopted",
+      "reason": "Adopted 2026-12-19: placed GET /v2/whoami in 34-cloud-access-control-operations-v2.json with zh-CN and ja-JP documentation.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-19",
+      "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}",

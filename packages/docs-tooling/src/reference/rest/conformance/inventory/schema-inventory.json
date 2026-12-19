@@ -35,7 +35,7 @@
   "31-storage-integration-v2.json": "3b2069acf409",
   "32-spark-job-v2.json": "a37fc408807e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
-  "34-cloud-access-control-operations-v2.json": "304b379704c5",
+  "34-cloud-access-control-operations-v2.json": "385e70e40d29",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "d784ea094593",
@@ -44,7 +44,7 @@
   "40-model-integration-operations-v2.json": "3db60d0ae709",
   "41-customer-managed-encryption-keys-v2.json": "e56161340a33"
  },
- "operationCount": 280,
+ "operationCount": 281,
  "operations": [
   {
    "fragment": "01-import-operations.json",
@@ -48936,6 +48936,157 @@
         "userId": "usr-xxxxxxxxxxxxxx",
         "name": "Alice Wang",
         "email": "alice@example.com"
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "34-cloud-access-control-operations-v2.json",
+   "path": "/v2/whoami",
+   "method": "get",
+   "summary": "Describe Current Identity",
+   "tags": [
+    "Cloud Access Control Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "keyType",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PERSONAL",
+            "SERVICE_ACCOUNT",
+            "SHARED",
+            "DELEGATED"
+           ]
+          },
+          {
+           "name": "orgId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "userId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "email",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "code",
+        "data"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "keyType": "PERSONAL",
+        "orgId": "org-xxx",
+        "orgName": "Acme Corp",
+        "userId": "user-xxx",
+        "email": "alice@acme.com",
+        "name": "Alice",
+        "serviceAccountId": null,
+        "serviceAccountName": null
        }
       }
      },
