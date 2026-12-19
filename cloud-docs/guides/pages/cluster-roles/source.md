@@ -80,7 +80,7 @@ Currently, Zilliz Cloud only supports creating custom roles with built-in privil
 
 1. Navigate to the **Roles** tab of the target cluster. Click **+ Cluster Role**.
 
-    ![add-cluster-role](https://zdoc-images.s3.us-west-2.amazonaws.com/add-cluster-role.png "add-cluster-role")
+    ![The Roles tab lists built-in cluster roles and custom roles with the number of users granted to each.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/5c2c5cdbf39f761740b5108208a43993c8a3ec9fceff5f6028164cf8670ce75e.png "The Roles tab lists built-in cluster roles and custom roles with the number of users granted to each.")
 
 1. Enter the role name and description (optional).
 
@@ -102,7 +102,7 @@ Currently, Zilliz Cloud only supports creating custom roles with built-in privil
 
     For details about the specific privileges in each built-in privilege group, refer to [Privileges & Privilege Groups](./cluster-privileges#built-in-privilege-groups).
 
-    ![CWALbSrKOo56DPxID45c7Jjgn9c](https://zdoc-images.s3.us-west-2.amazonaws.com/cwalbsrkoo56dpxid45c7jjgn9c.png "CWALbSrKOo56DPxID45c7Jjgn9c")
+    ![The Create Cluster Role dialog pairs a built-in privilege group with a target resource such as a collection.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/caf71af7b630cba1f43ee3dba649f9957ebed85bc66d9d84e59b93a47dcb4b26.png "The Create Cluster Role dialog pairs a built-in privilege group with a target resource such as a collection.")
 
 1. Click **Create**. Each cluster can have up to 500 custom cluster roles.
 
@@ -112,19 +112,21 @@ Currently, Zilliz Cloud only supports creating custom roles with built-in privil
 
 Once a cluster role is created, you can grant it to users. Navigate to the **Users** tab, grant the role either when you [create a new cluster user](./cluster-users#create-a-cluster-user) or when you [edit the role of an existing cluster user](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user).
 
-![grant-role-to-user](https://zdoc-images.s3.us-west-2.amazonaws.com/grant-role-to-user.png "grant-role-to-user")
+![The User Role field in the Create Cluster User dialog offers built-in roles and custom cluster roles.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/50a050ef4b38e1cead8f3de5fc765054728d018077e5f2ef91ee1159ac381869.png "The User Role field in the Create Cluster User dialog offers built-in roles and custom cluster roles.")
+
+![The same User Role field appears when you edit an existing cluster user.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/791a0a2470cfbc3e706c069b0433c145f91a07232fda7332ab160d0f387a4e61.png "The same User Role field appears when you edit an existing cluster user.")
 
 ## Revoke a role from a user
 
 When a cluster role is no longer fit for a user, you can revoke the role. Navigate to the **Users** tab, find the target user, and click [edit role](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user). Select a different role in the dialog box.
 
-![revoke-role-from-user](https://zdoc-images.s3.us-west-2.amazonaws.com/revoke-role-from-user.png "revoke-role-from-user")
+![Choosing a different role in the Edit User Role dialog changes what the cluster user can do.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/791a0a2470cfbc3e706c069b0433c145f91a07232fda7332ab160d0f387a4e61.png "Choosing a different role in the Edit User Role dialog changes what the cluster user can do.")
 
 ## Edit a custom cluster role
 
 You can adjust the privileges of a custom cluster role. The adjustment will be applied to all users who are granted this role.
 
-![edit-custom-role](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-custom-role.png "edit-custom-role")
+![A custom role's row menu offers Edit; Delete stays disabled while the role is still granted.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/f654f10646980b343efa7f914b30fe466e61fea4a2cbb6ce6e64cde00cc4b5e4.png "A custom role's row menu offers Edit; Delete stays disabled while the role is still granted.")
 
 <Procedures>
 
@@ -146,7 +148,9 @@ When a role is no longer necessary, you can delete a custom cluster role.
 
 Roles that have been granted to users cannot be delete. You need to first identify the users who are granted the target role, and then assign them a different role.
 
-![delete-cluster-role](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-cluster-role.png "delete-cluster-role")
+![The Delete action in a custom role's row menu is available only when no user holds the role.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/cc462dff6562f38e4ac97c61cd2c6874a77de1e022cc21d7a70b26675baddc0f.png "The Delete action in a custom role's row menu is available only when no user holds the role.")
+
+![The Delete Cluster Role dialog asks you to type the role name before confirming.](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/70b73b790f0d2a20c9d3d6a0834e46df6462fa6f3ed6ce349261b8a06d9b8ec7.png "The Delete Cluster Role dialog asks you to type the role name before confirming.")
 
 <Procedures>
 
