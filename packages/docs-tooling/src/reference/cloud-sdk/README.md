@@ -73,7 +73,26 @@ gates), with the pinned SDK source as the capability truth.
   is rewritten with them, and the staged tree is checked by the fragment
   loader, the inventory contract, parity and the generator before anything is
   installed) — and only then install
-  fragments, inventory, skeleton and (last) the lock together. The diff (and
+  fragments, inventory, skeleton and (last) the lock together. Between the
+  narrative mirror and those gates sits the optional agent describe + triage
+  stage (`upstream/cloudSdkNarrativeAgent.js`, plan
+  `.claude/plans/2026-12-19-cloud-sdk-upstream-refresh-agent-integration.md`,
+  default off and network-free until a gateway client is injected):
+  a deterministic candidate table covers only the nodes this refresh
+  produced (seeded hubs, seeded methods, new visible params, and
+  report-only proposals for preserved summaries whose upstream docstring
+  changed); the model answers in closed JSON against
+  `contracts/cloud-sdk-agent-decisions.schema.json`, keyed by candidate ids
+  only, with upstream docstrings delimited as data; deterministic prose
+  rules and the strict AST example gate (the `strict` addendum over the
+  shared `cloudSdkExamples.checkExamples`) run before anything is written;
+  the applier writes only `summary`, `example` and
+  `params[i].description` on new nodes; every failure degrades per item to
+  the seeder defaults and lands in the `Agent stage` section of
+  `refresh-plan.md`, while a mechanical drift of the staged tree
+  (`CLOUD_SDK_AGENT_MECHANICAL_DRIFT`) or a wiring error fails the run.
+  With the stage off, `refresh-plan.md` and the installed tree are
+  byte-identical to a run without it. The diff (and
   the mirror after it) must start from the pinned skeleton: a committed
   skeleton naming another commit fails closed as
   `CLOUD_SDK_UPSTREAM_BASELINE_INCONSISTENT` (an identity check only — a

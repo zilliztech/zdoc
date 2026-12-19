@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-agent-decisions.schema.json",
+  "title": "Cloud SDK Upstream Refresh Agent Decision (one JSONL line)",
+  "description": "One closed decision per candidate id of the cloud-sdk refresh agent describe + triage stage. Every id must exist in the run's candidate table; the applier never accepts an invented id. Behavioural verdict-specific requirements are completed in code (decisionError), mirroring the REST decisions contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "verdict", "reason"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(hub:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*|method:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*|param:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*|summary-proposal:(hub:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*|method:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*))$"
+    },
+    "verdict": { "enum": ["document", "needs-human", "skip"] },
+    "reason": { "type": "string", "minLength": 3, "maxLength": 240 },
+    "triageTag": {
+      "enum": [
+        "thin-evidence",
+        "ambiguous-semantics",
+        "destructive-or-irreversible",
+        "billing-impact",
+        "internal-or-experimental",
+        "version-or-plan-gated",
+        "naming-mismatch",
+        "other"
+      ]
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "summary": { "type": "string", "minLength": 12, "maxLength": 200 },
+    "example": { "type": "string", "minLength": 10, "maxLength": 1500 },
+    "params": {
+      "type": "object",
+      "maxProperties": 40,
+      "additionalProperties": { "type": "string", "minLength": 8, "maxLength": 320 }
+    },
+    "description": { "type": "string", "minLength": 8, "maxLength": 320 },
+    "proposal": { "type": "string", "minLength": 12, "maxLength": 200 },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "ref"],
+        "properties": {
+          "source": {
+            "enum": [
+              "rest-operation",
+              "rest-param",
+              "sibling-description",
+              "dictionary-description",
+              "docstring",
+              "annotation"
+            ]
+          },
+          "ref": { "type": "string", "maxLength": 160 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "const": "document" } }, "required": ["verdict"] },
+      "then": { "required": ["confidence", "evidence"], "properties": { "triageTag": false } }
+    },
+    {
+      "if": { "properties": { "verdict": { "const": "needs-human" } }, "required": ["verdict"] },
+      "then": {
+        "required": ["triageTag"],
+        "properties": { "summary": false, "example": false, "params": false, "description": false }
+      }
+    },
+    {
+      "if": { "properties": { "verdict": { "const": "skip" } }, "required": ["verdict"] },
+      "then": {
+        "properties": {
+          "summary": false,
+          "example": false,
+          "params": false,
+          "description": false,
+          "proposal": false,
+          "evidence": false,
+          "confidence": false
+        }
+      }
+    }
+  ]
+}
