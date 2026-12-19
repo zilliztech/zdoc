@@ -5,7 +5,7 @@
   "title": "zillizcloud_aliases (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_aliases",
   "file": "data-sources/zillizcloud_aliases.md",
-  "order": 24,
+  "order": 26,
   "summary": "List aliases of a database. If collection_name is specified, only aliases for that collection are returned. If collection_name is omitted, all aliases in the database are returned.",
   "lifecycle": {
     "beta": false,

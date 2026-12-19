@@ -5,7 +5,7 @@
   "title": "zillizcloud_byoc_vpc_endpoint_service (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service",
   "file": "data-sources/zillizcloud_byoc_vpc_endpoint_service.md",
-  "order": 26,
+  "order": 28,
   "summary": "Get the private endpoint service used to connect a BYOC dataplane to the Zilliz control plane.",
   "lifecycle": {
     "beta": false,

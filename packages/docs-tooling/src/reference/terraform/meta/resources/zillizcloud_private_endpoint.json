@@ -5,7 +5,7 @@
   "title": "zillizcloud_private_endpoint (Resource)",
   "slug": "/terraform/resources/zillizcloud_private_endpoint",
   "file": "resources/zillizcloud_private_endpoint.md",
-  "order": 16,
+  "order": 18,
   "summary": "Manages a private link endpoint for a Zilliz Cloud project.",
   "lifecycle": {
     "beta": false,
