@@ -151,8 +151,4 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
 </include>
 
-    <NextChannel action="include">
-
     - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
-
-    </NextChannel>
