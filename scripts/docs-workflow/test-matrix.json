@@ -656,7 +656,6 @@
         "scripts/docs-workflow/validate-guides-translation-staging*",
         ".github/workflows/translate-codex.yml",
         ".github/workflows/publish-translation.yml",
-        ".github/workflows/translate-manual.yml",
         ".github/workflows/_translate-content-group.yml",
         ".github/workflows/_prepare-translation-batches.yml",
         ".claude/specs/2026-09-09-online-translation-efficiency.md",
@@ -1562,7 +1561,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The manual translation entry builds the schema-v3 handoff that dispatches the paid Codex translation producer; fetch-source groups anchor to their latest fetch publish commit while reference-landings anchors to the content branch tip."
+      "reason": "The shared manual-handoff builder builds the schema-v3 handoff that dispatches the paid Codex translation producer (used by the dispatcher and direct operator dispatches); fetch-source groups anchor to their latest fetch publish commit while reference-landings anchors to the content branch tip."
     },
     {
       "id": "translation-dispatcher",
