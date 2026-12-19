@@ -811,10 +811,7 @@
         "scripts/validate-guides-source-contract*",
         ".github/workflows/_assemble-guides.yml",
         ".github/workflows/_fetch-guides-sources.yml",
-        ".github/workflows/_fetch-guides-requested-sources.yml",
-        ".github/workflows/_plan-guides-requested.yml",
         ".github/workflows/_render-guides-table.yml",
-        ".github/workflows/fetch-guides-requested.yml",
         "packages/docs-tooling/src/lark/guidesBasePreflight*",
         "packages/docs-tooling/src/lark/sourceSnapshot*",
         "packages/docs-tooling/src/lark/canonicalLinkAuditor*",
@@ -1183,7 +1180,6 @@
       "paths": [
         ".github/workflows/sync-master-tooling-to-dev.yml",
         ".github/workflows/fetch-docs.yml",
-        ".github/workflows/fetch-guides-requested.yml",
         "scripts/docs-workflow/master-tooling-sync-guides*",
         "scripts/docs-workflow/fetch-guides-publish-mode*",
         "scripts/docs-workflow/pure-git-guides-publish*"

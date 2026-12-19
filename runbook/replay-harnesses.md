@@ -69,15 +69,9 @@ node scripts/docs-workflow/replay-recovery-plan.js \
 
 The snapshot and output roots must be distinct absolute paths below the platform's system temporary directory (or the safe root explicitly set with `ZDOC_RECOVERY_REPLAY_SAFE_ROOT`), and the output root must be empty. The harness authenticates the original retained identity, never pushes Git state, never invokes paid Translation, and writes fault injection to a separate overlay. Use `--simulate-failure` only for synthetic regression scenarios, for example `translation/ja-JP/guides,translation/zh-CN-reference/python`. Preserve the generated `recovery-plan.json`, selection SHA, target baseline, recovery units, rejected units, retained-file count, and source-candidate count as merge evidence.
 
-## Replay the requested Guides workflow against real retained artifacts
+## Requested Guides replay harness (lane retired)
 
-`pnpm test:replay:requested` runs hermetically against a committed real-data slice. Before enabling or changing `publish=true` behavior in `fetch-guides-requested.yml`, additionally replay the complete retained artifacts of a recent successful Fetch run:
-
-1. Pick a successful `fetch lark docs` run on `dev`, note its run ID, attempt, `masterSha`, and `devBaselineSha` from the checkpoint manifest.
-2. Download the retained `guides-sources-en-<run>` artifact, the `docs-checkpoint-guides-en-<run>` artifact, and the Guides table artifacts for the run's affected tables into an isolated evidence root (never the real `origin`), recording each artifact ID and `sha256` in a `manifest.txt` line format `<id> <name> <sha256>`.
-3. Extract `guides-source.tar` and the checkpoint/table archives below `artifacts/` in that root and write a `real-context.json` describing the run identity, the baseline snapshot path (from `git show <devBaselineSha>:packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json`), the candidate snapshot path, the source directory, the site root token, and the table artifact manifest directories.
-4. Run `REPLAY_REQUESTED_GUIDES_ROOT=<evidence-root> pnpm test:replay:requested`. The harness verifies every recorded digest, preflights the checkpoint archive, replays the stable-table, outline-change, cross-table-move, and closure-external-conflict scenarios, and proves the ordinary automatic planner still detects the external change after a blocked requested run.
-5. Preserve the generated `replay-report.json` (run identity, artifact digests, checkpoint file count, per-scenario plan/receipt hashes, isolation results) as the merge and rollout evidence.
+The requested Guides fetch lane has been retired: the `fetch-guides-requested.yml`, `_plan-guides-requested.yml`, and `_fetch-guides-requested-sources.yml` workflows no longer exist, and their API registrations are retained only so shared-docs lifecycle readers can still authenticate historical runs. `pnpm test:replay:requested` stays as a hermetic regression harness for the retained requested-planner tooling (`guides-requested-*`, `requestedGuidesFetchPlanner`) and runs in the PR-level replay gate. There is no dispatch surface left to enable or change, so the former real retained-artifact replay procedure for this lane is obsolete; if the lane is ever reintroduced, restore the lane contract, its workflows, and that procedure together.
 
 ## Localized Chinese Guides isolated bare-remote replay
 
