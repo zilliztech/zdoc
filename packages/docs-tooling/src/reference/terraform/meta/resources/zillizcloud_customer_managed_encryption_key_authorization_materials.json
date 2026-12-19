@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_customer_managed_encryption_key_authorization_materials",
+  "title": "zillizcloud_customer_managed_encryption_key_authorization_materials (Resource)",
+  "slug": "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials",
+  "file": "resources/zillizcloud_customer_managed_encryption_key_authorization_materials.md",
+  "order": 12,
+  "summary": "Prepares CMEK authorization materials at apply time. GCP may create or reuse a shared service account. Plan and refresh preserve the saved materials without calling the preparation API. Configure the returned trust policies, GCP recommended roles or Azure federation in your cloud before registering the key. Destroy only removes Terraform state and does not revoke cloud permissions or delete the shared service account. To regenerate materials after platform identity changes, use terraform apply -replace. Import is unavailable because the API has no materials lookup endpoint.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "nextChannel": "include",
+  "attributes": [
+    {
+      "name": "credential",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Azure workload identity federation settings.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "cluster_issuer_url",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "OIDC issuer URL."
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Kubernetes namespace."
+        },
+        {
+          "name": "service_account_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Kubernetes service account name."
+        }
+      ]
+    },
+    {
+      "name": "external_cred",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud identity. AWS uses role_arn and optional external_id; GCP uses gcp_project_id and service_account_email; Azure uses client_id and tenant_id. Configure fields for one cloud only.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure application client ID."
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Optional AWS role trust External ID to embed in the generated trust policy."
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP project containing the prepared service account."
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS IAM role ARN."
+        },
+        {
+          "name": "service_account_email",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Prepared GCP service account email returned by authorization materials."
+        },
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure tenant ID."
+        }
+      ]
+    },
+    {
+      "name": "external_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS role trust External ID."
+    },
+    {
+      "name": "gcp_project_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "GCP project containing the prepared service account."
+    },
+    {
+      "name": "google_cloud_service_account",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Prepared GCP service account email."
+    },
+    {
+      "name": "iam_policy",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS IAM policy JSON, returned when key_identifier is supplied."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Local material scope: project ID / region ID."
+    },
+    {
+      "name": "key_identifier",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Optional cloud key identifier (versionless URL for Azure). Supply it on AWS to receive a key-scoped IAM policy."
+    },
+    {
+      "name": "permission",
+      "type": "list",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": true,
+      "description": "Deprecated GCP permission snapshot retained for compatibility. Null for newly prepared materials. Use recommended_roles instead.",
+      "elementType": "string"
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud project ID."
+    },
+    {
+      "name": "recommended_roles",
+      "type": "list",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Recommended GCP IAM roles returned by the API. Grant them to google_cloud_service_account on the target CryptoKey. Null for AWS/Azure and older saved materials; replace the materials resource to retrieve current guidance.",
+      "elementType": "string"
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud region ID: aws-..., gcp-... or az-...."
+    },
+    {
+      "name": "trust_policy",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS role trust policy JSON."
+    },
+    {
+      "name": "zilliz_account",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS Zilliz account ID or IAM principal ARN."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_customer_managed_encryption_key_authorization_materials.tf"
+  }
+}

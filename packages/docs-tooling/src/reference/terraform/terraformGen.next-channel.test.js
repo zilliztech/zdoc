@@ -129,7 +129,7 @@ test('ungated pages emit no channel markers at all', () => {
   assert.doesNotMatch(sidebar, /customProps/)
 })
 
-test('every committed fragment is gated: 47 pages and the whole sidebar stage as NEXT', () => {
+test('every committed fragment is gated: 52 pages and the whole sidebar stage as NEXT', () => {
   const root = tempRoot()
   const result = generateReference({
     outputRoot: root,
@@ -139,7 +139,7 @@ test('every committed fragment is gated: 47 pages and the whole sidebar stage as
     generatedAt: GENERATED_AT,
     writeManifests: false,
   })
-  assert.equal(result.files.length, 47)
+  assert.equal(result.files.length, 52)
   for (const file of result.files) {
     const page = fs.readFileSync(file, 'utf8')
     const frontMatter = page.split('---')[1]
@@ -149,7 +149,7 @@ test('every committed fragment is gated: 47 pages and the whole sidebar stage as
   const sandbox = {exports: {}}
   new Function('module', fs.readFileSync(result.sidebars.en, 'utf8'))(sandbox)
   const items = [sandbox.exports[0], ...sandbox.exports[1].items, ...sandbox.exports[2].items]
-  assert.equal(items.length, 47)
+  assert.equal(items.length, 52)
   for (const item of items) {
     assert.deepEqual(item.customProps, {channel: 'next'}, item.key)
   }

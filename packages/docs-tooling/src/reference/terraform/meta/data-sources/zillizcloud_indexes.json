@@ -5,7 +5,7 @@
   "title": "zillizcloud_indexes (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_indexes",
   "file": "data-sources/zillizcloud_indexes.md",
-  "order": 35,
+  "order": 40,
   "summary": "List indexes of a given collection by connect_address, db_name, and collection_name",
   "lifecycle": {
     "beta": false,

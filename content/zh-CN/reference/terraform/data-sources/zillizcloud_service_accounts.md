@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询所有匹配的服务账号（包括角色和项目分配）的 Zilliz Cloud Terraform Provider 数据源。自动读取所有分页。 | Cloud"
-sidebar_position: 45
+sidebar_position: 50
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

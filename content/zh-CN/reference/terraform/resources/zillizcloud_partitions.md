@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud 数据库中 Collection 分区的 Zilliz Cloud Terraform Provider 资源。 更改 db_name、connect_address 或 collection_name 会强制替换资源。仅 partition_name 可以就地更新。 | Cloud"
-sidebar_position: 15
+sidebar_position: 17
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

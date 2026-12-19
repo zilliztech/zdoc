@@ -2210,7 +2210,7 @@
           "type": "string",
           "required": false,
           "optional": true,
-          "computed": false,
+          "computed": true,
           "sensitive": false,
           "deprecated": false
         },
@@ -2393,6 +2393,15 @@
           "type": "string",
           "required": false,
           "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "key_identifier",
+          "type": "string",
+          "required": false,
+          "optional": true,
           "computed": true,
           "sensitive": false,
           "deprecated": false
@@ -3078,6 +3087,388 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "zillizcloud_customer_managed_encryption_key": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "external_cred",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "client_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "external_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "gcp_project_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_email",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tenant_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "key_identifier",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "related_clusters",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cluster_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "cluster_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_customer_managed_encryption_key_authorization_materials": {
+      "attributes": [
+        {
+          "name": "credential",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cluster_issuer_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "namespace",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "external_cred",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "client_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "external_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "gcp_project_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_email",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tenant_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "google_cloud_service_account",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "iam_policy",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "key_identifier",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "permission",
+          "type": "list",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": true,
+          "elementType": "string"
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "recommended_roles",
+          "type": "list",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "trust_policy",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "zilliz_account",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
         }
       ]
     },
@@ -5057,6 +5448,447 @@
               "deprecated": false
             }
           ]
+        }
+      ]
+    },
+    "zillizcloud_customer_managed_encryption_key": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "external_cred",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "client_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "external_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "gcp_project_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_email",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tenant_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "key_identifier",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "related_clusters",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cluster_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "cluster_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_customer_managed_encryption_key_validation": {
+      "attributes": [
+        {
+          "name": "external_cred",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "client_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "external_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "gcp_project_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_email",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tenant_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "key_identifier",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "success",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_customer_managed_encryption_keys": {
+      "attributes": [
+        {
+          "name": "customer_managed_encryption_keys",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "create_time",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "external_cred",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "client_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "external_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "gcp_project_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "role_arn",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "service_account_email",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "tenant_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "integration_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "key_identifier",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
         }
       ]
     },

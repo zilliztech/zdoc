@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud Global Cluster 的 Zilliz Cloud Terraform Provider 资源。第一个集群条目会创建为主集群，后续每个条目都会创建为从集群。 | Cloud"
-sidebar_position: 12
+sidebar_position: 14
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

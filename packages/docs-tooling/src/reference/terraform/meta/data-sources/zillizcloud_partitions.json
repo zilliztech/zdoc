@@ -5,7 +5,7 @@
   "title": "zillizcloud_partitions (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_partitions",
   "file": "data-sources/zillizcloud_partitions.md",
-  "order": 36,
+  "order": 41,
   "summary": "List partitions of a given collection by connect_address, db_name, and collection_name",
   "lifecycle": {
     "beta": false,

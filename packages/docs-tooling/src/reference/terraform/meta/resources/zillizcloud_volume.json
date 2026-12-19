@@ -5,7 +5,7 @@
   "title": "zillizcloud_volume (Resource)",
   "slug": "/terraform/resources/zillizcloud_volume",
   "file": "resources/zillizcloud_volume.md",
-  "order": 23,
+  "order": 25,
   "summary": "Manages a volume in a Zilliz Cloud project.",
   "lifecycle": {
     "beta": false,

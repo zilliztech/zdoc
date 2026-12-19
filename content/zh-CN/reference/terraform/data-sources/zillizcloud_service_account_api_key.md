@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于查询单个服务账号 API 密钥元数据的 Zilliz Cloud Terraform Provider 数据源。永不返回 Secret。 | Cloud"
-sidebar_position: 43
+sidebar_position: 48
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

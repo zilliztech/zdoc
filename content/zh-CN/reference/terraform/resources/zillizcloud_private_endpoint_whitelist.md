@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于将外部云账号添加到私有端点白名单的 Zilliz Cloud Terraform Provider 资源。 限制： 上游 API 仅支持添加白名单条目，没有列出或删除 API。Read 是空操作 — 无法检测到漂移。Destroy 是空操作 — 白名单条目不会从 Zilliz Cloud 中移除，只会从 Terraform 状态中移除。由于资源 ID 被设置为 project_id，每个项目最多只能声明一个白名单资源。 | Cloud"
-sidebar_position: 17
+sidebar_position: 19
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

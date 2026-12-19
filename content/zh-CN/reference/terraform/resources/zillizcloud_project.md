@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理 Zilliz Cloud 项目的 Zilliz Cloud Terraform Provider 资源。 该资源支持创建和管理项目。 典型用例：创建具有特定套餐类型和地域绑定的项目。 项目地域绑定只能追加。项目 API 可以为项目添加地域但无法移除，因此从 region_ids 中移除值会返回 Terraform 错误，而不是静默忽略该更改。 | Cloud"
-sidebar_position: 18
+sidebar_position: 20
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

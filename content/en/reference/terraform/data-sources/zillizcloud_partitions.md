@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "List partitions of a given collection by connect_address, db_name, and collection_name | Cloud"
-sidebar_position: 36
+sidebar_position: 41
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

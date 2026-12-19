@@ -5,7 +5,7 @@
   "title": "zillizcloud_database (Resource)",
   "slug": "/terraform/resources/zillizcloud_database",
   "file": "resources/zillizcloud_database.md",
-  "order": 11,
+  "order": 13,
   "summary": "Manages a database in a Zilliz Cloud cluster.\nThis resource allows you to create, read, and delete databases for a specific cluster using its connect address.\nTypical use case: managing logical databases for multi-tenancy, isolation, and organization of data.",
   "lifecycle": {
     "beta": false,

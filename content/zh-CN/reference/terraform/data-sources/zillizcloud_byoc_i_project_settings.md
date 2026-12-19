@@ -9,7 +9,7 @@ last_modified: false
 deprecate_since: false
 channel: next
 description: "用于管理项目配置的 BYOC-I Project Settings 资源。 | Cloud"
-sidebar_position: 25
+sidebar_position: 27
 sidebar_custom_props:
   channel: next
 displayed_sidebar: terraformSidebar

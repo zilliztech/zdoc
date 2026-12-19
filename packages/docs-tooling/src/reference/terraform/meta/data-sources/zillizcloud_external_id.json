@@ -5,7 +5,7 @@
   "title": "zillizcloud_external_id (Data Source)",
   "slug": "/terraform/data-sources/zillizcloud_external_id",
   "file": "data-sources/zillizcloud_external_id.md",
-  "order": 33,
+  "order": 38,
   "summary": "Returns the external ID of the current Zilliz Cloud organization.",
   "lifecycle": {
     "beta": false,
