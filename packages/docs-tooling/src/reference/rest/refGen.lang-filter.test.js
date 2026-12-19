@@ -317,6 +317,37 @@ function testChineseSidebarInventoryExceptionsAreExplicit() {
     }
   }
 
+  const languageRestrictedFields = []
+  const collectLanguageRestrictedFields = (value, trail) => {
+    if (Array.isArray(value)) {
+      value.forEach((child, index) => collectLanguageRestrictedFields(child, `${trail}[${index}]`))
+      return
+    }
+    if (!value || typeof value !== 'object') return
+    if (Array.isArray(value['x-include-langs']) && trail.includes('.properties.')) {
+      languageRestrictedFields.push({
+        trail,
+        includeLangs: value['x-include-langs'],
+      })
+    }
+    for (const [key, child] of Object.entries(value)) {
+      collectLanguageRestrictedFields(child, `${trail}.${key}`)
+    }
+  }
+  for (const fileName of fs.readdirSync(OPENAPI_DIR).filter(name => name.endsWith('.json')).sort()) {
+    collectLanguageRestrictedFields(readJson(path.join(OPENAPI_DIR, fileName)), fileName)
+  }
+  assert.deepEqual(languageRestrictedFields, [
+    {
+      trail: '34-cloud-access-control-operations-v2.json.paths./v2/members/{user_id}/roles.get.responses.200.content.application/json.schema.oneOf[0].properties.data.properties.orgRolesFromGroups',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+    {
+      trail: '34-cloud-access-control-operations-v2.json.paths./v2/members/{user_id}/roles.get.responses.200.content.application/json.schema.oneOf[0].properties.data.properties.projectRolesFromGroups',
+      includeLangs: ['en-US', 'ja-JP'],
+    },
+  ])
+
   assert.deepEqual(languageRestrictedOperations, [
     {
       fileName: '21-project-operations-v2.json',
@@ -403,6 +434,121 @@ function testChineseSidebarInventoryExceptionsAreExplicit() {
       includeLangs: ['en-US', 'ja-JP'],
     },
   ])
+}
+
+async function testLanguageScopedFieldsAreOmittedFromChinesePages() {
+  const spec = {
+    openapi: '3.0.1',
+    info: { title: 'test', version: '1.0.0' },
+    tags: [{ name: 'Cloud Access Control Operations (V2)' }],
+    paths: {
+      '/v2/members/{user_id}/roles': {
+        get: {
+          summary: 'List Member Roles',
+          description: 'List ACL roles directly assigned to an organization member.',
+          tags: ['Cloud Access Control Operations (V2)'],
+          'x-i18n': {
+            'zh-CN': {
+              summary: '查看成员角色',
+              description: '列出直接分配给指定组织成员的 ACL 角色。',
+            },
+            'ja-JP': {
+              summary: 'メンバーロールの一覧表示',
+              description: '組織メンバーに直接割り当てられた ACL ロールを一覧表示します。',
+            },
+          },
+          parameters: [
+            {
+              name: 'user_id',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+            {
+              name: 'includeInherited',
+              in: 'query',
+              schema: { type: 'boolean' },
+              'x-include-langs': ['en-US', 'ja-JP'],
+            },
+          ],
+          responses: {
+            200: {
+              description: 'ok',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      data: {
+                        type: 'object',
+                        properties: {
+                          orgRoles: { type: 'array', items: { type: 'object' } },
+                          orgRolesFromGroups: {
+                            type: 'array',
+                            items: { type: 'object' },
+                            'x-include-langs': ['en-US', 'ja-JP'],
+                          },
+                          projectRolesFromGroups: {
+                            type: 'array',
+                            items: { type: 'object' },
+                            'x-include-langs': ['en-US', 'ja-JP'],
+                          },
+                        },
+                        required: ['orgRoles', 'orgRolesFromGroups'],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    components: {},
+    servers: [],
+  }
+
+  const pages = {
+    'en-US': 'list-member-roles-v2.mdx',
+    'ja-JP': 'list-member-roles-v2.mdx',
+    'zh-CN': 'list-member-roles-v2.mdx',
+  }
+
+  for (const [lang, fileName] of Object.entries(pages)) {
+    await withTempDir(async targetPath => {
+      const refGen = new RefGen({
+        specifications: spec,
+        lang,
+        target: 'zilliz',
+        target_path: targetPath,
+      })
+      refGen.make_groups()
+      await refGen.write_refs()
+
+      const filePath = path.join(
+        targetPath,
+        'v2',
+        'control-plane',
+        'cloud-access-control-operations-v2',
+        fileName,
+      )
+      assert.equal(fs.existsSync(filePath), true, `${lang}: List Member Roles page`)
+      const specs = JSON.parse(fs.readFileSync(filePath, 'utf8').match(/^export const specs = (.+)$/m)[1])
+      const data = specs.responses['200'].content['application/json'].schema.properties.data
+      const paramNames = specs.parameters.map(param => param.name)
+
+      assert.deepEqual(paramNames.includes('includeInherited'), lang !== 'zh-CN', `${lang}: includeInherited visibility`)
+      assert.equal('orgRolesFromGroups' in data.properties, lang !== 'zh-CN', `${lang}: orgRolesFromGroups visibility`)
+      assert.equal('projectRolesFromGroups' in data.properties, lang !== 'zh-CN', `${lang}: projectRolesFromGroups visibility`)
+      assert.equal('orgRoles' in data.properties, true, `${lang}: orgRoles remains`)
+      if (lang === 'zh-CN') {
+        assert.deepEqual(data.required, ['orgRoles'])
+      } else {
+        assert.deepEqual(data.required, ['orgRoles', 'orgRolesFromGroups'])
+      }
+    })
+  }
 }
 
 async function testCmekGroupProducesNoChineseOutput() {
@@ -534,6 +680,7 @@ async function run() {
   await testSidebarCustomPropsUsesBlockYaml()
   testGroupDescriptionUsesLocalizedMetadata()
   testChineseSidebarInventoryExceptionsAreExplicit()
+  await testLanguageScopedFieldsAreOmittedFromChinesePages()
   await testCmekGroupProducesNoChineseOutput()
   testMalformedI18nIsRejectedWithJsonPath()
   testAllRestSegmentsUseCanonicalI18nShape()
