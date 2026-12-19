@@ -262,15 +262,11 @@
                                             "lakebase_storage_request",
                                             "spark_batch_cu",
                                             "overage_vcpu",
-                                            "model_input_tokens",
-                                            "model_output_tokens",
-                                            "model_cache_read_tokens",
-                                            "model_cache_write_tokens",
                                             "notebook_cu",
                                             "spark_cu",
                                             "ray_cu",
-                                            "model_public_downstream_traffic",
-                                            "model_public_upstream_traffic"
+                                            "model_tokens",
+                                            "model_traffic"
                                           ],
                                           "x-i18n": {
                                             "zh-CN": {

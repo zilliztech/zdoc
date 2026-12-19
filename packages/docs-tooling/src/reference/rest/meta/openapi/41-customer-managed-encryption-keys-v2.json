@@ -1129,6 +1129,7 @@
                         },
                         "data": {
                           "type": "object",
+                          "description": "The registered customer-managed encryption key configuration.",
                           "properties": {
                             "integrationId": {
                               "type": "string",
@@ -1203,6 +1204,18 @@
                                     },
                                     "ja-JP": {
                                       "description": "ロールを引き受けるときに使用する外部 ID。"
+                                    }
+                                  }
+                                },
+                                "accountName": {
+                                  "type": "string",
+                                  "description": "Name of the cloud account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "云账号的名称。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラウドアカウントの名前。"
                                     }
                                   }
                                 },
@@ -1335,6 +1348,15 @@
                                       }
                                     }
                                   }
+                                },
+                                "description": "A cluster that uses this configuration and is visible to the current caller. Because the list reflects caller visibility, an empty list does not guarantee that the configuration is safe to delete.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "使用此配置且当前调用方可见的 Cluster。由于列表反映调用方可见性，空列表并不保证删除该配置是安全的。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "この構成を使用し、現在の呼び出し元に表示される Cluster。リストは呼び出し元の可視性を反映するため、リストが空であっても、この構成を削除しても安全であるとは限りません。"
+                                  }
                                 }
                               },
                               "description": "Clusters using the configuration that are visible to the current caller. The list reflects visibility, so an empty array does not guarantee that the configuration is safe to delete.",
@@ -1348,7 +1370,6 @@
                               }
                             }
                           },
-                          "description": "The registered customer-managed encryption key configuration.",
                           "x-i18n": {
                             "zh-CN": {
                               "description": "已注册的客户托管加密密钥配置。"

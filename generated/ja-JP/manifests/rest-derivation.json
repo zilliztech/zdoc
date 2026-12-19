@@ -27,23 +27,23 @@
     "25-metrics-and-alerts-v2.json": "23b8ed766a4670efa5235beeb1f6708335100490b3497fe603d67472d4198d7c",
     "26-cloud-job-v2.json": "e5ca831ed91a5b0780adee153f2dbecbbde60519e85ecdb1de6dcf951ecbbf34",
     "27-invoices-v2.json": "467d3c1da70992297ff3e87f8ac1e697df2ad685a47adddc245f891519654165",
-    "28-usage-v2.json": "bf70cdb5ef83a86202343f22ff5393db5359dfd422319d48a43ee08c2a31ea4c",
+    "28-usage-v2.json": "19f341d906fbfc11c2394a97fed2340a8029decf806013813115df220044dd7f",
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
     "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
     "32-spark-job-v2.json": "a37fc408807e29900a699c6f9a53349edd4eb72e00f2227c1a2e699f273d5509",
     "33-on-demand-cluster-operations-v2.json": "0aea09ec89af073853c789ec835f161ba1302aa6c1500e869b865f7536b48720",
-    "34-cloud-access-control-operations-v2.json": "fa00f50ce9e46cf582612abbb349ac711973a09de93e48bb9d444a0ca2edb683",
+    "34-cloud-access-control-operations-v2.json": "385e70e40d29dc8f935e2abf037bfbe8bb2239f3d9410365efa3d6bd57522035",
     "35-cloud-api-key-operations-v2.json": "924f5feaeffb92481d5f33798b7a7c9149d9625b5f6beae21379adb44115274b",
     "36-private-endpoint-operations-v2.json": "049729f6e45d676c5338060171f95a3eb4d9f04fcd8c20b1207a347ca27fede6",
     "37-file-resource-operations-v2.json": "d784ea0945933cd0034dfacaef6f26fca12a2bc708bf8f6ca171498453d4bfd5",
     "38-snapshot-operations-v2.json": "a0ef4f538ad075d309eda7f40d351ab8683c7c0f638b0225d95a2732bd84874c",
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
-    "41-customer-managed-encryption-keys-v2.json": "a6b4f570e1de85c6ce07959b2713c30357c2564743d80945f7a4d09f2a04cd25"
+    "41-customer-managed-encryption-keys-v2.json": "e56161340a334c4a863299e039a66e30b5dac7945afa436c2c6c2ea564f9074f"
   },
-  "generatedAt": "2026-12-19T10:50:58.509Z",
+  "generatedAt": "2026-12-19T11:39:38.261Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "ed97514a3697a8bed1ca9d7f98ce60f155b893f7"
+  "toolingSha": "9f1d126fa043894c951a09106f6fc373533bef8b"
 }

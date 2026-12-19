@@ -714,6 +714,12 @@ module.exports = [
               },
               {
                 "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-current-identity-v2",
+                "label": "查询当前身份信息 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-current-identity-v2"
+              },
+              {
+                "type": "doc",
                 "id": "api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2",
                 "label": "查看成员角色 (V2)",
                 "key": "doc:api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-member-roles-v2"

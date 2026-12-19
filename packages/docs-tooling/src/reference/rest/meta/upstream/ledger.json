@@ -924,6 +924,17 @@
       "fragment": "20-volume-operations-v2.json"
     },
     {
+      "opKey": "get /v2/whoami",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "ff45ff117679d341862c39be38d70a0c634f6bf6",
+      "firstSeenAt": "2026-12-19",
+      "classification": "adopted",
+      "reason": "Adopted 2026-12-19: placed GET /v2/whoami in 34-cloud-access-control-operations-v2.json with zh-CN and ja-JP documentation.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-19",
+      "fragment": "34-cloud-access-control-operations-v2.json"
+    },
+    {
       "opKey": "patch /v2/serviceAccounts/{serviceAccountId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "c6e3d6f3e22b681e0eaec48e4eb7b51a36131cae",

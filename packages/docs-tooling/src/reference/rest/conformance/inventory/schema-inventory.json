@@ -29,22 +29,22 @@
   "25-metrics-and-alerts-v2.json": "23b8ed766a46",
   "26-cloud-job-v2.json": "e5ca831ed91a",
   "27-invoices-v2.json": "467d3c1da709",
-  "28-usage-v2.json": "bf70cdb5ef83",
+  "28-usage-v2.json": "19f341d906fb",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
   "31-storage-integration-v2.json": "3b2069acf409",
   "32-spark-job-v2.json": "a37fc408807e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
-  "34-cloud-access-control-operations-v2.json": "fa00f50ce9e4",
+  "34-cloud-access-control-operations-v2.json": "385e70e40d29",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "d784ea094593",
   "38-snapshot-operations-v2.json": "a0ef4f538ad0",
   "39-service-account-operations-v2.json": "f86fd7421414",
   "40-model-integration-operations-v2.json": "3db60d0ae709",
-  "41-customer-managed-encryption-keys-v2.json": "a6b4f570e1de"
+  "41-customer-managed-encryption-keys-v2.json": "e56161340a33"
  },
- "operationCount": 280,
+ "operationCount": 281,
  "operations": [
   {
    "fragment": "01-import-operations.json",
@@ -38794,15 +38794,11 @@
                   "lakebase_storage_request",
                   "spark_batch_cu",
                   "overage_vcpu",
-                  "model_input_tokens",
-                  "model_output_tokens",
-                  "model_cache_read_tokens",
-                  "model_cache_write_tokens",
                   "notebook_cu",
                   "spark_cu",
                   "ray_cu",
-                  "model_public_downstream_traffic",
-                  "model_public_upstream_traffic"
+                  "model_tokens",
+                  "model_traffic"
                  ]
                 },
                 {
@@ -48957,6 +48953,157 @@
   },
   {
    "fragment": "34-cloud-access-control-operations-v2.json",
+   "path": "/v2/whoami",
+   "method": "get",
+   "summary": "Describe Current Identity",
+   "tags": [
+    "Cloud Access Control Operations (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "keyType",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PERSONAL",
+            "SERVICE_ACCOUNT",
+            "SHARED",
+            "DELEGATED"
+           ]
+          },
+          {
+           "name": "orgId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "orgName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "userId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "email",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "code",
+        "data"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": [
+     {
+      "key": "1",
+      "summary": "success",
+      "value": {
+       "code": 0,
+       "data": {
+        "keyType": "PERSONAL",
+        "orgId": "org-xxx",
+        "orgName": "Acme Corp",
+        "userId": "user-xxx",
+        "email": "alice@acme.com",
+        "name": "Alice",
+        "serviceAccountId": null,
+        "serviceAccountName": null
+       }
+      }
+     },
+     {
+      "key": "2",
+      "summary": "failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "34-cloud-access-control-operations-v2.json",
    "path": "/v2/members/{user_id}/roles",
    "method": "get",
    "summary": "List Member Roles",
@@ -49036,6 +49183,96 @@
           },
           {
            "name": "projectRoles",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "projectId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roles",
+              "in": "body",
+              "type": "array",
+              "required": false,
+              "items": {
+               "type": "object",
+               "fields": [
+                {
+                 "name": "roleId",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleName",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "roleKind",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                },
+                {
+                 "name": "assignedBy",
+                 "in": "body",
+                 "type": "string",
+                 "required": false
+                }
+               ],
+               "required": []
+              }
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "orgRolesFromGroups",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "roleId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "roleKind",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "assignedBy",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "projectRolesFromGroups",
            "in": "body",
            "type": "array",
            "required": false,
@@ -56628,6 +56865,12 @@
             },
             {
              "name": "externalId",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "accountName",
              "in": "body",
              "type": "string",
              "required": false
