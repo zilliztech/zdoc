@@ -2637,7 +2637,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "5132d0b773e76f492c358bf140559f40a5803075",
+      "commit": "e249c972fbf87de5b9213cbd8844a564e318f929",
       "files": [
         {
           "path": "config/guides/en/Variables.json",
@@ -4690,7 +4690,7 @@
       ]
     },
     "dev": {
-      "commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
+      "commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -5126,7 +5126,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md",
-          "sha256": "a20378ab54cf5dba1314c78bd2ef1adebb31244ad6a50f0be374f17d0e7bfdd7"
+          "sha256": "63e4a6898646f03331fa38af3200f10f04995cdf06d91a24b9b725eda25f1f82"
         },
         {
           "path": "content/en/byoc/tutorials/development/index/scalar-index/rtree-index-type.md",
@@ -5134,7 +5134,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-          "sha256": "d6c2276f4972dbd45790e90698c1bc3daf181a054e8538f096596eee54c5205e"
+          "sha256": "247c76ee75f14d74c92838a37422169b193982f20c1519cb2d10304a1b7606de"
         },
         {
           "path": "content/en/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md",
@@ -5142,7 +5142,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/index/scalar-index/trie-index-type.mdx",
-          "sha256": "40afcfe039c864bb9cf009a672733d3046923e5cf17941d21988c20744754b76"
+          "sha256": "70c9b9cee1228647d02a3e6a7a7fd2379209b44c79cb2b8039059ae2a4f7cd82"
         },
         {
           "path": "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md",
@@ -5594,7 +5594,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "048ef56d3b2c8a4ebd890e1a6bf2f24819893e7175d2f6fbf4a6498e9388654f"
+          "sha256": "fa61c94e44f37abbbfb903726807ef1f35163c3d07681e7f7b65419b5aece0ab"
         },
         {
           "path": "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
@@ -5670,7 +5670,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "c012ab91a02fe430167fda325742127d201967c900315118cdd68480f34dbea7"
+          "sha256": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -5710,7 +5710,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "e93db168c9c096e082c833fa278809ccdc221adf0124ad19bf737c7e90b73e60"
+          "sha256": "945b478d700b9f536ade72f25f011e367a2bdb6ceb959a79a264640023131647"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -5758,7 +5758,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/cmek/cmek.md",
-          "sha256": "079cfe7dfc2c416a35fc2dd0b30d2eeb095a5e9aa4af5685cf0940b2173aa6d5"
+          "sha256": "41a81e28439d593b824039fb5d4684ec805a6c9ceb84b89c91c4996449bd00cb"
         },
         {
           "path": "content/en/byoc/tutorials/management/cmek/gcp-kms.md",
@@ -6398,7 +6398,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-          "sha256": "b69c0bac1076c35d66a62a6fef4c1bc12512959c5b2c9602f4f16fa536a73689"
+          "sha256": "f6651bb818fb3b6c144faffc22d8a8c9b4d6ef73dd6697b2bf563d6a03eadbd1"
         },
         {
           "path": "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
@@ -6406,7 +6406,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-          "sha256": "4bd3cb0337c6aabd6b7392ca5ce292d89d3aa78e10d1a55a093f24de0ff11404"
+          "sha256": "24defb51d0a7649f23d2dea9a09c82e4997cbd52ea1c146a32bc8b68adc7b586"
         },
         {
           "path": "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
@@ -6414,7 +6414,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx",
-          "sha256": "d0174de11ba32ae34425be6d2b90f14c115db0d8372df1b24e14cd9ff7e3fa5b"
+          "sha256": "9f3044ccac4cb724b4ed8bf11f3eb644d03a412e847fa495f065534942f1034a"
         },
         {
           "path": "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md",
@@ -6698,7 +6698,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-          "sha256": "aeed25ad15bbe8d185ffcbd5f3e8e164f2ee4f58bcfa1d0a06a28d2884fb522b"
+          "sha256": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313"
         },
         {
           "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots.md",
@@ -6706,7 +6706,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/snapshots/snapshots.md",
-          "sha256": "5ead2741209e5f9fcdb08a3fb1d5b44055a4a1482bd93b586f062ff639ecd0d7"
+          "sha256": "1a9a001572a52c60d7d1fb138af6bd23c4b25c82765eb1a85e2c1748a7e2d7a4"
         },
         {
           "path": "content/en/guides/tutorials/development/volume/external-volume.md",
@@ -7066,7 +7066,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
-          "sha256": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22"
+          "sha256": "da28deffa93bf491cea1a5570b371688134edcc4d547f07735e399b67f6335ca"
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md",
@@ -7078,11 +7078,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "f0fbd7cded0f3dc670c3b955a9cec80692139833691e382787ea40bdaad82190"
+          "sha256": "3e2aaa2907220b856cacbcc7fd16bb18274a61edee22f1b3eb55cc424a9a7046"
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-          "sha256": "2348047267b9e26d8fcc85f372d46b13d49a98be221a5c1d95ead46bf966ce95"
+          "sha256": "767d72a1708719741851be802dbe22e47e3138d7f174453117989e5698ebcbe0"
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
@@ -7158,7 +7158,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
-          "sha256": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da"
+          "sha256": "3aa8b21672a1e9fcd12586c273edd97f3b3eb4109d871de9f7038e0e411ae174"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
@@ -7166,11 +7166,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-          "sha256": "869d84fd44534be4600e6418aba635240c83f655e68acba92dfcfbf9ab8ccc34"
+          "sha256": "700076956d6a1920355b8ebbcbb1470a639598c74a16a86fe4bc17b724e889f5"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f"
+          "sha256": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -7210,7 +7210,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "0f80157f0cd1667251f95e1fd68874ad320413dcd264f516591b62855d821969"
+          "sha256": "c43a605cc00decc3e16c5337937694e24be9f2b495feae1c4f5efdf581670272"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -7258,7 +7258,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/cmek/cmek.md",
-          "sha256": "a1a1ae23947ac562b9946a6bcce098df7db41301e64836c45d2f424328732574"
+          "sha256": "f93b626a29e3b347d52bc854508cfeef8a43a3707287d6ef42aff2f6a9eedcc0"
         },
         {
           "path": "content/en/guides/tutorials/management/cmek/gcp-kms.md",
@@ -7294,7 +7294,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-          "sha256": "9f1f76dafc5e77b2e12051eb9402b9f3d06c264fa32e0ef6dc27b27aa3b4a118"
+          "sha256": "2618289d86c0a0e5486b9829f31e0ba6f42004fa793bdf2ac28b7f8d70669e6e"
         },
         {
           "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
@@ -7622,7 +7622,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "4efae98520c8aff592523714e43d0c5e8488dfc5ea2e344c4d1aed223c49d798"
+          "sha256": "307c2f68f0ad253d99c970996fd4b5171b56fb51106fc9a3d2d6b7e82c585537"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7930,7 +7930,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-          "sha256": "0a865190c81698bc8faa00bfb91b4cf5e9f2e9d9461163acee4124a567962b44"
+          "sha256": "624fd5a0a3d458339ac816023a8f4e37ea67a977116cf8e1283d00519d4d1102"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
@@ -7994,7 +7994,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-          "sha256": "0e548d1979bde88a38435c50906939f77293dc822004f787b9e62ff92ce31c33"
+          "sha256": "d1255e394c33859259a2c2def64d974e73ead62f0b10da2026742503ca3c9ee7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/schema-design-hands-on.json",
@@ -8034,7 +8034,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "08a98ee841114702393571ccdbb50232eb383cb9e4c287720747b699bf6c125e"
+          "sha256": "0ed2f6808822f5eb2e43e4540383d27193ed7a5bc897a51a6a4c9dc6be8bb212"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
@@ -8078,7 +8078,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-          "sha256": "a737ddb4763ebfa41c9daad56a613110600db76dc9e9cd486f278a0ad79d69fe"
+          "sha256": "4ec0509bac81b923d016d6e11e010632e2c5f153788b8920ab0a84cb55c9560f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
@@ -8166,7 +8166,7 @@
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "d349ab51fdc239d80665db2ef020a175ae0392b3ddba00b7f9ac2d98e52f3cc2"
+          "sha256": "dd6056c38e6249d7168c94965192f64bf0f450847ba1ab008d9c36c69ea174c1"
         }
       ]
     },
@@ -23738,9 +23738,9 @@
       }
     },
     "tools": {
-      "zdoc": "5132d0b773e76f492c358bf140559f40a5803075",
+      "zdoc": "e249c972fbf87de5b9213cbd8844a564e318f929",
       "md2md": "1.3.0",
-      "engine_sha256": "1a5bf4e138f15f5b1b628d32515243f66950131ea39dc26f73f2e9e44c49f298"
+      "engine_sha256": "839eb51024b87c66c31f0451c227ea6fb1d23c81afad1c1a9b5fb1d9e85b4b05"
     },
     "images": []
   },

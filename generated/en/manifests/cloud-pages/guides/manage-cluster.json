@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-cluster",
-  "master_sha": "5132d0b773e76f492c358bf140559f40a5803075",
-  "dev_commit": "09f1068f269acb9f6b35f3396714ee21c029acaf",
+  "master_sha": "e249c972fbf87de5b9213cbd8844a564e318f929",
+  "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
   "channel": null,
   "source_sha256": "d09374859897d0c11ff68eff6ca4c359d2dc55db46a2004db496af4c0f026087",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
