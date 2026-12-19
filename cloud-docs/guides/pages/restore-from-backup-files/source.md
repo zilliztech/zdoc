@@ -23,11 +23,7 @@ This feature is available only to **Dedicated** clusters.
 
 - **Access Control**: You must be a project admin, organization owner, or have a custom role with backup privileges.
 
-<NextChannel action="include">
-
 - **Encryption**: You cannot enable CMEK if the target cluster runs Milvus 3.0.x.
-
-</NextChannel>
 
 ## Restore a full cluster
 
