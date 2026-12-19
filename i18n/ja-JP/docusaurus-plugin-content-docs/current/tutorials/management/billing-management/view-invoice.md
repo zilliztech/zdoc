@@ -38,7 +38,9 @@ Marketplace でサブスクリプションを利用している場合は、Zilli
 
 請求書の上部に表示される請求サイクルには、料金が計算される期間と支払期日が示されます。
 
+
 ![Vp6Rwz3Eph1IuXbQgKScVcSEnZg](https://zdoc-images.s3.us-west-2.amazonaws.com/Vp6Rwz3Eph1IuXbQgKScVcSEnZg.png)
+
 
 - **請求サイクル:** 通常、前月の 1 日 00:00:00（UTC）からその月の末日 23:59:59（UTC）までの 1 か月間です。たとえば、Zilliz Cloud は 2024 年 9 月 1 日に 8 月分の請求書を発行し、請求期間は 2024 年 8 月 1 日 00:00:00（UTC）から 2024 年 8 月 31 日 23:59:59（UTC）までとなります。この期間中の使用量に対して料金が累積され、請求書のステータスは「**unbilled**」のままになります。
 
@@ -50,6 +52,8 @@ Marketplace でサブスクリプションを利用している場合は、Zilli
 - **Grace Period:** 支払いを引き続き行える 14 日間の期間です。この期間中は毎日メールでリマインダーが送信され、支払いが成功するまで請求書のステータスは「**unpaid**」のままです。
 
 - **Overdue Date:** 支払いが未払いのままである場合、請求書のステータスは「**overdue**」になります。組織が翌日に凍結される可能性があるため、速やかに支払うことをお勧めします。凍結後 1 日以内に支払いがない場合、すべてのクラスター（Serverless および Dedicated）は自動的に[ごみ箱](./use-recycle-bin)に移動され、そこに 30 日間保持されます。
+
+
 
 ## 請求書のステータス\{#invoice-status}
 
@@ -81,6 +85,7 @@ Zilliz Cloud では、請求書のステータスは支払いプロセスの各�
 
 - **Amount Due/Amount Paid:** 最終的に支払う必要がある金額または支払済みの金額です。
 
+
 ## クラスタープラン別の概要\{#summary-by-cluster-plan}
 
 Zilliz Cloud では、Free、Serverless、Dedicated の 3つのクラスタータイプを提供しています。料金が発生するのは Serverless および Dedicated クラスターのみです。
@@ -97,22 +102,6 @@ Zilliz Cloud では、Free、Serverless、Dedicated の 3つのクラスター�
 
 追加料金には次のものがあります。
 
-<NextChannel action="exclude">
-
-- **バックアップコスト:** `Backup File Size x Backup Retention Period` として計算され、「GB-month」で測定されます。これは、1 GB のバックアップファイルを 1 か月間保持した場合の使用量を指します。<strong>バックアップは、保持期間が短い場合でも最低 1 日分が請求されます。</strong>つまり、バックアップファイルを作成しても 1 日未満しか保持しなかった場合は、1 日分の料金が請求されます。
-
-- **ストレージコスト:** `Current Storage Size x Cluster Runtime` として計算され、「GB-Hour」で測定されます。これは、1 GB のデータを 1 時間保存した場合の使用量を指します。**ストレージは、保存期間が短い場合でも最低 1 時間分が請求されます。**
-
-    <Admonition type="info" title="Notes">
-
-    ストレージコストでは、ランタイムはクラスターのステータスが「**Running**」「**Modifying**」「**Frozen**」などである期間として定義されます。次のステータスにあるクラスターには料金が発生しません。「**Creating**」です。
-
-    </Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **バックアップコスト:** `Backup File Size x Backup Retention Period` として計算され、「GB-month」で測定されます。これは、1 GB のバックアップファイルを 1 か月間保持した場合の使用量を指します。<strong>バックアップは、保持期間が短い場合でも最低 1 日分が請求されます。</strong>つまり、バックアップファイルを作成しても 1 日未満しか保持しなかった場合は、1 日分の料金が請求されます。
 
     Milvus 3.0.x を実行しているクラスターでは、バックアップファイルサイズに構築済みのインデックスファイルのサイズが含まれます。
@@ -125,7 +114,6 @@ Zilliz Cloud では、Free、Serverless、Dedicated の 3つのクラスター�
 
     </Admonition>
 
-</NextChannel>
 
 ## 請求書の詳細\{#invoice-details}
 
@@ -219,3 +207,4 @@ Zilliz Cloud では、Free、Serverless、Dedicated の 3つのクラスター�
     - 削除されたクラスターはごみ箱に 30 日間保持されます。クラスターが引き続き必要な場合は、クラスターの削除から 30 日以内に期限超過分の支払いを行ってください。
 
     - 支払いまたはクラスターの復元で問題が発生した場合は、[サポートチケットを送信](http://support.zilliz.com) してください。
+

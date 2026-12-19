@@ -3061,9 +3061,9 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da",
+      "sourceHash": "3aa8b21672a1e9fcd12586c273edd97f3b3eb4109d871de9f7038e0e411ae174",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
       "sourceHash": "9a1a194e3dd3356b69e0096230f43c94af0e821f589702c35318e733df0e57bb",
@@ -3071,14 +3071,14 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "869d84fd44534be4600e6418aba635240c83f655e68acba92dfcfbf9ab8ccc34",
+      "sourceHash": "700076956d6a1920355b8ebbcbb1470a639598c74a16a86fe4bc17b724e889f5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "d5450c80c013ad559702c8ae5ec55b527742efbd7f75bd5c64b7bb46872a9d4f",
+      "sourceHash": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-16T16:59:37.408Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "7c919bf792eff7893687b8c6ae492d571878b6eb9b0bd44d4acef57d8a6aaecc",
@@ -3126,9 +3126,9 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "0f80157f0cd1667251f95e1fd68874ad320413dcd264f516591b62855d821969",
+      "sourceHash": "c43a605cc00decc3e16c5337937694e24be9f2b495feae1c4f5efdf581670272",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-16T20:17:05.918Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "69c23760a050330fe249602baf39d40541ca8215bb9b56367dba02d2b97a1c15",
@@ -3186,9 +3186,9 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/guides/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "a1a1ae23947ac562b9946a6bcce098df7db41301e64836c45d2f424328732574",
+      "sourceHash": "f93b626a29e3b347d52bc854508cfeef8a43a3707287d6ef42aff2f6a9eedcc0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/cmek/gcp-kms.md": {
       "sourceHash": "075fffb78fdb45d23f474709d371217aff4d37dc35f024cd2a1d538cbc999c25",
@@ -3231,9 +3231,9 @@
       "translatedAt": "2026-12-16T20:27:26.190Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md": {
-      "sourceHash": "9f1f76dafc5e77b2e12051eb9402b9f3d06c264fa32e0ef6dc27b27aa3b4a118",
+      "sourceHash": "2618289d86c0a0e5486b9829f31e0ba6f42004fa793bdf2ac28b7f8d70669e6e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "translatedAt": "2026-12-17T16:47:37.583Z"
+      "translatedAt": "2026-12-19T13:47:21.412Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md": {
       "sourceHash": "c480b48efaf17d5b103526b260a734b4d08e0ba78c95565c1efbbb26c300056b",

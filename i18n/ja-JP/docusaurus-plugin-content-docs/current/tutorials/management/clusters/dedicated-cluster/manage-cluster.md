@@ -62,11 +62,14 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 ## 一時停止\{#suspend}
 
+
 実行中の Dedicated クラスターでは、CU とストレージの両方に対して料金が発生します。コストを削減するには、クラスターの一時停止を検討してください。Dedicated クラスターを一時停止すると、ストレージ料金のみが発生します。
 
 一時停止中は、クラスターに対して他の操作を実行できない点に注意してください。
 
+
 クラスターは、Web コンソールまたはプログラムから一時停止できます。
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -126,13 +129,18 @@ curl --request POST \
 
 一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/job-center) ページで確認できます。
 
+
+
 ## 再開\{#resume}
 
+
 **一時停止中の Dedicated クラスター**は、必要に応じて手動で再開できます。
+
 
 再開中は、クラスターに対して他の操作を実行できない点に注意してください。
 
 クラスターは、Web コンソールまたはプログラムから再開できます。
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -222,21 +230,11 @@ curl --request POST \
 
 </Procedures>
 
+
+
 ## グローバルクラスターへの変換\{#convert-to-a-global-cluster}
 
 既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、以下の手順に従ってください。
-
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-- グローバルクラスターは Milvus 3.0.x と互換性があります。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
 
 <Admonition type="info" title="Note">
 
@@ -245,8 +243,6 @@ curl --request POST \
 - グローバルクラスターではスナップショットを利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成したスナップショットは利用できなくなります。
 
 </Admonition>
-
-</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
@@ -267,6 +263,7 @@ curl --request POST \
 ## 削除\{#drop}
 
 クラスターが不要になったら、削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
+
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -321,3 +318,5 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
+
