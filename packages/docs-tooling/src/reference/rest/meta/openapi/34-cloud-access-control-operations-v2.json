@@ -2841,6 +2841,7 @@
                         },
                         "data": {
                           "type": "object",
+                          "description": "The roles directly assigned to a member (group-inherited roles are not included).",
                           "properties": {
                             "orgRoles": {
                               "type": "array",
@@ -3034,9 +3035,201 @@
                                   "description": "プロジェクトごとにグループ化された、メンバーに割り当てられたプロジェクトスコープのロール。"
                                 }
                               }
+                            },
+                            "orgRolesFromGroups": {
+                              "type": "array",
+                              "description": "Organization roles inherited through group memberships.",
+                              "items": {
+                                "type": "object",
+                                "description": "A role directly assigned to a member or group.",
+                                "properties": {
+                                  "roleId": {
+                                    "type": "string",
+                                    "description": "The role ID.",
+                                    "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロール ID。"
+                                      }
+                                    }
+                                  },
+                                  "roleName": {
+                                    "type": "string",
+                                    "description": "The role display name.",
+                                    "example": "Data Operator",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールの表示名。"
+                                      }
+                                    }
+                                  },
+                                  "roleKind": {
+                                    "type": "string",
+                                    "description": "Whether the role is predefined or custom.",
+                                    "example": "pre-defined",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色是预定义角色还是自定义角色。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールが事前定義かカスタムかを示します。"
+                                      }
+                                    }
+                                  },
+                                  "assignedBy": {
+                                    "type": "string",
+                                    "description": "The display name of the user who assigned the role, or the raw non-user assigner value.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "授予角色的用户显示名称；非用户授予者则返回原始值。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールを割り当てたユーザーの表示名、またはユーザー以外の割り当て元の元の値。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "直接授予成员或群组的角色。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "メンバーまたはグループに直接割り当てられたロール。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "成员通过用户组继承的组织级角色。"
+                                },
+                                "ja-JP": {
+                                  "description": "グループメンバーシップを通じて継承される組織ロール。"
+                                }
+                              }
+                            },
+                            "projectRolesFromGroups": {
+                              "type": "array",
+                              "description": "Project roles inherited through group memberships, grouped by project.",
+                              "items": {
+                                "type": "object",
+                                "description": "Roles assigned to a member within one project.",
+                                "properties": {
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "Project ID.",
+                                    "example": "proj-xxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクト ID。"
+                                      }
+                                    }
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "description": "Roles assigned to the member in this project.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A role directly assigned to a member or group.",
+                                      "properties": {
+                                        "roleId": {
+                                          "type": "string",
+                                          "description": "The role ID.",
+                                          "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロール ID。"
+                                            }
+                                          }
+                                        },
+                                        "roleName": {
+                                          "type": "string",
+                                          "description": "The role display name.",
+                                          "example": "Data Operator",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールの表示名。"
+                                            }
+                                          }
+                                        },
+                                        "roleKind": {
+                                          "type": "string",
+                                          "description": "Whether the role is predefined or custom.",
+                                          "example": "pre-defined",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色是预定义角色还是自定义角色。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールが事前定義かカスタムかを示します。"
+                                            }
+                                          }
+                                        },
+                                        "assignedBy": {
+                                          "type": "string",
+                                          "description": "The display name of the user who assigned the role, or the raw non-user assigner value.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "授予角色的用户显示名称；非用户授予者则返回原始值。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールを割り当てたユーザーの表示名、またはユーザー以外の割り当て元の元の値。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "直接授予成员或群组的角色。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "メンバーまたはグループに直接割り当てられたロール。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "成员在此项目中被分配的角色。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このプロジェクトでメンバーに割り当てられたロール。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "成员在单个项目内被分配的角色。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "1 つのプロジェクト内でメンバーに割り当てられたロール。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "成员通过用户组继承的项目级角色，按项目分组。"
+                                },
+                                "ja-JP": {
+                                  "description": "グループメンバーシップを通じて継承されるプロジェクトロール（プロジェクト別にグループ化）。"
+                                }
+                              }
                             }
                           },
-                          "description": "The roles directly assigned to a member (group-inherited roles are not included).",
                           "x-i18n": {
                             "zh-CN": {
                               "description": "直接分配给成员的角色（不包括通过用户组继承的角色）。"
