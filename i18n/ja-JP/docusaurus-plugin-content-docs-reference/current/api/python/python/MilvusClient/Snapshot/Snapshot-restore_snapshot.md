@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、スナップショットを新しいターゲットコレクションに復元します。必要に応じて、データベースをまたいで復元することもできます。復元は非同期で実行されます。進捗状況を監視するには、`getrestoresnapshotstate()` を使用します。 | Python"
+description: "この操作は、スナップショットを新しいターゲットコレクションに復元します。必要に応じて、データベースをまたいで復元することもできます。復元は非同期で実行されます。進捗状況を監視するには、`getrestoresnapshotstate()` を使用します。 | Python"
 type: docx
 token: I2OZdk40IomugOx9MTqcooVcnEf
 sidebar_position: 8

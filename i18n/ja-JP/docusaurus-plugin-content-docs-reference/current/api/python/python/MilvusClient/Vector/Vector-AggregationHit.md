@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"Hit インスタンスはアグリゲーションバケット内の 1つのドキュメントであり、プライマリキー、類似度スコア、出力フィールドを保持します。 | Python"
+description: "Hit インスタンスは、集約バケット内の 1つのドキュメントであり、プライマリキー、類似度スコア、および出力フィールドを保持します。 | Python"
 type: docx
 token: SSsbdMWqsoapZ8xQSRtcOXdInAh
 sidebar_position: 12

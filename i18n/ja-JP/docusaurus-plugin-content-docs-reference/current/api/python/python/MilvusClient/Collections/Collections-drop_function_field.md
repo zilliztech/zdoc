@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作では、既存のコレクションから関数フィールドを削除します。これにより、バインドされた関数、フィールド、およびその基盤となるインデックスが削除されます。 | Python"
+description: "この操作は、既存のコレクションから関数フィールドを削除します。バインドされた関数、そのフィールド、およびその基盤となるインデックスが削除されます。 | Python"
 type: docx
 token: UxyedGPErolaikxcssgc2IF1nAh
 sidebar_position: 7

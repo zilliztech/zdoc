@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"フィールドレベルの部分更新操作向けのファクトリクラス。 | Python"
+description: "フィールドレベルの部分更新操作向けのファクトリクラスです。 | Python"
 type: docx
 token: LKTzdLal1oEAJYxzEWJcfgkgnhb
 sidebar_position: 3

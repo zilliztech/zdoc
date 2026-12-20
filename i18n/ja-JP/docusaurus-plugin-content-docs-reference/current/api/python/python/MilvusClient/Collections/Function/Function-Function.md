@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"ユーザーが提供する生データからベクトル埋め込みを生成する、または Milvus の検索結果に再ランキング戦略を適用するための `Function` インスタンス。 | Python"
+description: "ユーザーが提供する生データからベクトル埋め込みを生成する、または Milvus の検索結果に再ランキング戦略を適用するための `Function` インスタンスです。 | Python"
 type: docx
 token: GaCYdVohYoHFhrx897zcmcNfn6e
 sidebar_position: 3

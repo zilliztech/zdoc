@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ライターにレコードを追加します。 | Python\" | Python"
+description: "この操作は、ライターにレコードを追加します。 | Python"
 type: docx
 token: F1MFdP8VvoMu17x4Vg9cH6ztnqb
 sidebar_position: 1
@@ -95,4 +95,3 @@ writer.append_row(
 - [AzureConnectParam](./RemoteBulkWriter-AzureConnectParam)
 
 - [S3ConnectParam](./RemoteBulkWriter-S3ConnectParam)
-

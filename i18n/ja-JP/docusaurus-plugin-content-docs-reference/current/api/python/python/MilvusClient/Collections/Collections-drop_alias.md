@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したコレクションのエイリアスを削除します。 | Python"
+description: "この操作は、指定したコレクションのエイリアスを削除します。 | Python"
 type: docx
 token: FpWXdmIuforYz9xUCsqclyCXnLe
 sidebar_position: 10
@@ -102,4 +102,3 @@ client.drop_alias(alias="test")
 - [describe_alias()](./Collections-describe_alias)
 
 - [list_aliases()](./Collections-list_aliases)
-

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションが存在するかどうかを確認します。 | Python"
+description: "この操作は、特定のコレクションが存在するかどうかを確認します。 | Python"
 type: docx
 token: SSQ6dFGdxouy7hxRwCOcatnEn0e
 sidebar_position: 14

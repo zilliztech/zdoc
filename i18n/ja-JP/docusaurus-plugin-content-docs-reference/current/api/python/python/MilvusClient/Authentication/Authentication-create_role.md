@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ロールベースアクセス制御用のロールを作成します。 | Python"
+description: "この操作は、ロールベースアクセス制御用のロールを作成します。 | Python"
 type: docx
 token: HRqudGOOnokInhxczclcADBDn8g
 sidebar_position: 3

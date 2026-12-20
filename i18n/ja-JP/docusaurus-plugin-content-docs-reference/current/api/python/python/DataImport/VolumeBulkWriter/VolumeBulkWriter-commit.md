@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、バッファリングされたデータをローカルファイルに永続化し、VolumeBulkWriter インスタンスで構成されたリモートボリュームにアップロードします。 | Python\" | Python"
+description: "この操作は、バッファリングされたデータをローカルファイルに永続化し、VolumeBulkWriter インスタンスで構成されたリモートボリュームにアップロードします。 | Python"
 type: docx
 token: FfGddUVeSolWXUxHWLoc8c6JnBd
 sidebar_position: 2

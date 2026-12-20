@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"フィールドレベルの部分更新操作タイプの列挙型エイリアスです。 | Python"
+description: "フィールドレベルの部分更新操作タイプの列挙型エイリアスです。 | Python"
 type: docx
 token: I8zBdZOdaorBS1xAxl4cC4E5njf
 sidebar_position: 4

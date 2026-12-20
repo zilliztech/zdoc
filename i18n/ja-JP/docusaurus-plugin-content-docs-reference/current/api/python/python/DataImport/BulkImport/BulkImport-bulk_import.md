@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この関数は、オープンソースの Milvus または Zilliz Cloud 向けに一括インポートジョブを送信します。 | Python\" | Python"
+description: "この関数は、オープンソースの Milvus または Zilliz Cloud に対して一括インポートジョブを送信します。 | Python"
 type: docx
 token: HVwRdVSbAo2jUexpxmdczdqPnzh
 sidebar_position: 1

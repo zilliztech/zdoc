@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ドキュメントを受け取り、それらをベクトル埋め込みにエンコードします。 | Python\" | Python"
+description: "この操作は、ドキュメントを受け取り、それらをベクトル埋め込みにエンコードします。 | Python"
 type: docx
 token: WJY1dMUO5owB1gxkOlLcaB2Rn7g
 sidebar_position: 1

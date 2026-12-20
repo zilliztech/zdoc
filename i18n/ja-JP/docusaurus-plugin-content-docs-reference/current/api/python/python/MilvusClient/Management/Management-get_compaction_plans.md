@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定の Compaction ジョブの Compaction プランを返します。これには、どのセグメントが結合されるかを示すマージプランが含まれます。 | Python"
+description: "この操作は、特定の Compaction ジョブの Compaction プランを返します。これには、どのセグメントが結合されるかを示すマージプランが含まれます。 | Python"
 type: docx
 token: XnCrdUF2MoACxExami4c5B5Hnph
 sidebar_position: 18

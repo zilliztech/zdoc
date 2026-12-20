@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"これは、以下の定数を提供する列挙型です。 | Python"
+description: "これは、以下の定数を提供する列挙型です。 | Python"
 type: docx
 token: MKrAdumLvohQfDxgpMwcEB8dnqb
 sidebar_position: 7

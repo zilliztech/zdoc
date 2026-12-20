@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、すべてのスナップショット復元ジョブを一覧表示します。特定のコレクションを対象とする復元ジョブを表示するには、必要に応じてコレクション名でフィルタリングできます。 | Python"
+description: "この操作は、すべてのスナップショット復元ジョブを一覧表示します。必要に応じてコレクション名でフィルタリングし、特定のコレクションを対象とする復元ジョブを表示できます。 | Python"
 type: docx
 token: PtHQdGNfaoI4Mux05rbcRWTVnMp
 sidebar_position: 5

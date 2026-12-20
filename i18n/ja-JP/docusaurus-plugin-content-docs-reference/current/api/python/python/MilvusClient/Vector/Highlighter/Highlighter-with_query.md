@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"`LexicalHighlighter` 設定にクエリ用語の定義を追加し、フィルタリング式（例：TEXTMATCH）に一致したテキストをハイライトします。これにより、`highlightquery` に、ハイライトするフィールドと用語、およびそれらを生成したフィルタータイプを記述するエントリーが 1 件追加されます。ハイライトは後処理として実行され、取得、フィルタリング、ランキング、スコアリングには影響しません。 | Python"
+description: "フィルタリング式（例：TEXTMATCH）に一致したテキストをハイライトするために、`LexicalHighlighter` 設定にクエリ用語の定義を追加します。これにより、`highlightquery` に、ハイライトするフィールドと用語、およびそれらを生成したフィルタータイプを記述するエントリーが 1 件追加されます。ハイライトは後処理として実行され、取得、フィルタリング、ランキング、スコアリングには影響しません。 | Python"
 type: docx
 token: SzT2dS1cko3x0RxjkAEcMJLwnlf
 sidebar_position: 3

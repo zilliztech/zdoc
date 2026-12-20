@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"AsyncMilvusClient インスタンスは、特定の Zilliz Cloud クラスターに接続する非同期 Python クライアントを表します。MilvusClient と同じパラメーターセットと動作を提供し、唯一の違いは呼び出し方にあります。 | Python"
+description: "AsyncMilvusClient インスタンスは、特定の Zilliz Cloud クラスターに接続する非同期 Python クライアントを表します。MilvusClient と同じパラメーターセットと動作を提供し、唯一の違いは呼び出し方にあります。 | Python"
 type: docx
 token: MIKkdpGuuoEaGWx1m7Fcw52inKg
 sidebar_position: 3

@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作では、辞書表現から `Function` オブジェクトを構築します。 | Python"
+description: "この操作では、辞書表現から `Function` オブジェクトを構築します。 | Python"
 type: docx
 token: I0EbdzommoeSo7xQSeXcRXeanfg
 sidebar_position: 2

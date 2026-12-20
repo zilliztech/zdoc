@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、既存のすべてのデータベースを一覧表示します。 | Python"
+description: "この操作は、既存のすべてのデータベースを一覧表示します。 | Python"
 type: docx
 token: FZuddXocNopEufxRFGdcbvkRnnb
 sidebar_position: 6

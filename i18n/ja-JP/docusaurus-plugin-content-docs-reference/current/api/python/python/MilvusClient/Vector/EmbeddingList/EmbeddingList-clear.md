@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在の EmbeddingList インスタンスからベクトル埋め込みをクリアします。 | Python"
+description: "この操作は、現在の EmbeddingList インスタンスからベクトル埋め込みをクリアします。 | Python"
 type: docx
 token: DCf4dDSyMoclYrxrZoCcyqrrnhg
 sidebar_position: 3

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ユーザーにロールを付与します。 | Python"
+description: "この操作は、ユーザーにロールを付与します。 | Python"
 type: docx
 token: DsnpdZuDGo77TYxFuYvcDpOgnIf
 sidebar_position: 12

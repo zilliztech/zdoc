@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ライターにレコードを追加します。 | Python\" | Python"
+description: "この操作は、ライターにレコードを追加します。 | Python"
 type: docx
 token: WCxIdVwCpoIaMUxbabWcSRCkn2g
 sidebar_position: 1
@@ -80,4 +80,3 @@ writer.append_row(
 ## 関連メソッド\{#related-methods}
 
 - [commit()](./LocalBulkWriter-commit)
-

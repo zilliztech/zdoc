@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションのインデックスを作成します。 | Python"
+description: "この操作は、特定のコレクションのインデックスを作成します。 | Python"
 type: docx
 token: B3n3db0idoia02xXxJfcONK8nRh
 sidebar_position: 3
@@ -187,4 +187,3 @@ client.list_indexes(collection_name="customized_setup")
 - [list_indexes()](./Management-list_indexes)
 
 - [prepare_index_params()](./Management-prepare_index_params)
-

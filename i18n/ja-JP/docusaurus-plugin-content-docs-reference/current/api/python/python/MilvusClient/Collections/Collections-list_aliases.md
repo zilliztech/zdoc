@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションの既存のエイリアスをすべて一覧表示します。 | Python"
+description: "この操作は、特定のコレクションの既存のエイリアスをすべて一覧表示します。 | Python"
 type: docx
 token: Cpynd2OFJoIXhLx3dQNct7Wgn6f
 sidebar_position: 16
@@ -126,4 +126,3 @@ client.list_aliases(collection_name="test_collection")
 - [describe_alias()](./Collections-describe_alias)
 
 - [drop_alias()](./Collections-drop_alias)
-

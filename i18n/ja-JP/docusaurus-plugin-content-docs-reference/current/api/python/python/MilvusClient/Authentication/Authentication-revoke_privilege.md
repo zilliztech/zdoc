@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作では、特定のオブジェクトに対して以前にロールへ付与された権限を取り消します。このメソッドを使用すると、特定のリソースに対するロールのアクセスを制限できます。 | Python"
+description: "この操作では、特定のオブジェクトに対して以前にロールへ付与された権限を取り消します。このメソッドを使用すると、特定のリソースに対するロールのアクセスを制限できます。 | Python"
 type: docx
 token: QWmhdTWWao6UH4xnS0sc4WJfnzg
 sidebar_position: 22

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、`pinsnapshotdata()` で作成されたスナップショットのピンを解放し、通常のスナップショットデータのガベージコレクションを再開できるようにします。 | Python"
+description: "この操作は、`pinsnapshotdata()` で作成されたスナップショットのピンを解放し、通常のスナップショットデータのガベージコレクションを再開できるようにします。 | Python"
 type: docx
 token: RSOkdriHRoRd8ixyVZOch1l9nDd
 sidebar_position: 9

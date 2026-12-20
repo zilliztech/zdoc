@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ファイルのエクスポートまたはバックアップ中にガベージコレクションによって削除されないよう、スナップショットデータを一定期間ピン留めします。 | Python"
+description: "この操作は、ファイルのエクスポートまたはバックアップ中にガベージコレクションによって削除されないよう、スナップショットデータを一定期間ピン留めします。 | Python"
 type: docx
 token: NqWDdRxKYoi6uTxHaYEcafx9nGc
 sidebar_position: 7

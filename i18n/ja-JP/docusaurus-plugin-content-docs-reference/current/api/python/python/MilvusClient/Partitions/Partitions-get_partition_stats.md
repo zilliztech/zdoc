@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のパーティションで収集された統計情報を表示します。 | Python"
+description: "この操作は、特定のパーティションで収集された統計情報を表示します。 | Python"
 type: docx
 token: Jjbsd2I8doQ9pBxBp57ckRdZnZd
 sidebar_position: 3

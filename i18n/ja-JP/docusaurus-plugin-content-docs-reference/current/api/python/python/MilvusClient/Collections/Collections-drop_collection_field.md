@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、フィールド名またはフィールド ID を指定して、既存のコレクションスキーマからフィールドを削除します。 | Python"
+description: "この操作は、フィールド名またはフィールド ID を指定して、既存のコレクションスキーマからフィールドを削除します。 | Python"
 type: docx
 token: SpmqdHRBjoRKQuxTibQcx0zMnnb
 sidebar_position: 27

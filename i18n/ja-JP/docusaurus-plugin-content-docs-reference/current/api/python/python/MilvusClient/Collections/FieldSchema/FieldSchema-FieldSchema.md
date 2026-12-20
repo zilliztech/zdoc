@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"フィールドの名前、データ型、説明、および追加のスキーマオプションを定義します。 | Python"
+description: "フィールドの名前、データ型、説明、および追加のスキーマオプションを定義します。 | Python"
 type: docx
 token: OD8mdC5aXo0XHbxSthRczioXnaf
 sidebar_position: 1

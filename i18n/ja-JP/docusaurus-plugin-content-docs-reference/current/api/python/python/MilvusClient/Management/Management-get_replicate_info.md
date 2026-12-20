@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ソースクラスターとソース pchannel のレプリケーションチェックポイント状態を取得します。 | Python"
+description: "この操作は、ソースクラスターとソースの物理チャネル（pchannel）のレプリケーションチェックポイント状態を取得します。 | Python"
 type: docx
 token: C5UqdwH46o2mt1xleeRcx51knJA
 sidebar_position: 22

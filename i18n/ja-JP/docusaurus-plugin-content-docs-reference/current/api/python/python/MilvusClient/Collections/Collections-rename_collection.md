@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は既存のコレクションの名前を変更します。 | Python"
+description: "この操作は既存のコレクションの名前を変更します。 | Python"
 type: docx
 token: WR4qdjFUXog2JHxuJpMcWcVlnEf
 sidebar_position: 18

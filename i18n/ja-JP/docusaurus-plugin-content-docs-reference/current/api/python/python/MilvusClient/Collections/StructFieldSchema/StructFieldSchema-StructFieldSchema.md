@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"コンストラクターの動作が変更されました。既存のクラスページに新しい null 許容プロパティが記載されています。 | Python"
+description: "コンストラクターの動作が変更されました。既存のクラスページに新しい nullable プロパティが記載されています。 | Python"
 type: docx
 token: R4vxd8dReoaZ85xZ23qctjfLnDh
 sidebar_position: 3

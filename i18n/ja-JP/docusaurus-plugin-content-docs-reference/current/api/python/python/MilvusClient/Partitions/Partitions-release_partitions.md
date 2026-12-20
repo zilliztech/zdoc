@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したコレクション内のパーティションをメモリから解放します。 | Python"
+description: "この操作は、指定したコレクション内のパーティションをメモリから解放します。 | Python"
 type: docx
 token: VblKdUEU4o4t31xcFiicIGtjn9g
 sidebar_position: 7

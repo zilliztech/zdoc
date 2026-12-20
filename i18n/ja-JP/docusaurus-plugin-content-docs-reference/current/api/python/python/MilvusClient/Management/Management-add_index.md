@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクション内の特定のフィールドにインデックスパラメーターを追加します。 | Python"
+description: "この操作は、コレクション内の特定のフィールドにインデックスパラメーターを追加します。 | Python"
 type: docx
 token: SM7ld0ZsEoYLqaxVMZxcSH82n9f
 sidebar_position: 1

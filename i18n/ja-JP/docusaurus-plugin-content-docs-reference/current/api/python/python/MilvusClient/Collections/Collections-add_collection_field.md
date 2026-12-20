@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作では、既存のコレクションを再作成せずに、新しいスカラーフィールドを追加します。内部スキーマの同期により、このフィールドはほぼ即座に、最小限の遅延で利用可能になります。 | Python"
+description: "この操作では、既存のコレクションを再作成せずに、新しいスカラーフィールドを追加します。内部スキーマの同期により、このフィールドはほぼ即座に、最小限の遅延で利用可能になります。 | Python"
 type: docx
 token: MJmwdWRwgoLKtExkF6bcKBPTnQh
 sidebar_position: 20

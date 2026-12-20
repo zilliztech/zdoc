@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"Bucket インスタンスは SearchAggregation の結果の 1つの集約バケットであり、グループ化キー、メトリクスごとの値、カウント、ヒット、ネストされたサブグループを保持します。 | Python"
+description: "Bucket インスタンスは SearchAggregation 結果の 1 つの集約バケットであり、グループ化キー、メトリクスごとの値、カウント、ヒット、およびネストされたサブグループを保持します。 | Python"
 type: docx
 token: PK8NdNMMnonB66xrVDbcTYdZnah
 sidebar_position: 11

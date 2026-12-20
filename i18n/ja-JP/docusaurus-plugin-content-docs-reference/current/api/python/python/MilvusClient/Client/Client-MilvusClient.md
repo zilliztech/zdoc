@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"MilvusClient インスタンスは、特定の Zilliz Cloud クラスターに接続する Python クライアントを表します。 | Python"
+description: "MilvusClient インスタンスは、特定の Zilliz Cloud クラスターに接続する Python クライアントを表します。 | Python"
 type: docx
 token: SojTdgw1joOuA8xMzb5cMUFYnce
 sidebar_position: 2

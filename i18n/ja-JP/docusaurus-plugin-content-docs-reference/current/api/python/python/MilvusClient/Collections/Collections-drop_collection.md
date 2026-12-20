@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクションを削除します。 | Python"
+description: "この操作は、コレクションを削除します。 | Python"
 type: docx
 token: HZByd7LqQoiorTxCgyrcu3VUnof
 sidebar_position: 11

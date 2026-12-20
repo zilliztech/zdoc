@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作では、クイックセットアップまたはカスタムセットアップの 2つの異なる方法でコレクションを作成できます。 | Python"
+description: "この操作では、クイックセットアップまたはカスタムセットアップの 2つの異なる方法でコレクションを作成できます。 | Python"
 type: docx
 token: NbYidGUPcokra9xJ6IAcUNLEn9f
 sidebar_position: 5

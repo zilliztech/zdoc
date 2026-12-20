@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Milvus クラスター用に構成されたオブジェクトストアにすでにアップロードされているファイルを、名前付きファイルリソースとして登録します。登録後、このリソースは、外部辞書を受け付けるアナライザーのパラメーター（`jieba` トークナイザーの `extradictfile`、`stop` フィルターの `stopwordsfile`、`decompounder` フィルターの `wordlistfile`、`synonym` フィルターの `synonymsfile` など）から、`{\\\"type\\\" \\\"remote\\\", \\\"resourcename\\\": \\\"\\\", \\\"filename\\\": \\\"\\\"}` を使用して参照できます。対象のファイルは、この呼び出しの時点でオブジェクトストアに存在している必要があります。サーバーは `path` を同期的に検証し、解決できない場合はリクエストを失敗させます。 | Python\" | Python"
+description: "Milvus クラスター用に構成されたオブジェクトストアにすでにアップロードされているファイルを、名前付きファイルリソースとして登録します。登録後、このリソースは、外部辞書を受け付けるアナライザーのパラメーター（`jieba` トークナイザーの `extradictfile`、`stop` フィルターの `stopwordsfile`、`decompounder` フィルターの `wordlistfile`、`synonym` フィルターの `synonymsfile` など）から、`{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}` を使用して参照できます。対象のファイルは、この呼び出しの時点でオブジェクトストアに存在している必要があります。サーバーは `path` を同期的に検証し、解決できない場合はリクエストを失敗させます。 | Python"
 type: docx
 token: F9CHd2o4po3VC2xX3zHczWVan2c
 sidebar_position: 1

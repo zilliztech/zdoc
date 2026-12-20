@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、クライアントが使用するデータベースを別のデータベースに切り替えます。以降の操作では、指定したデータベースが使用されます。このメソッドは、切り替える前にデータベースが存在することを検証します。 | Python"
+description: "この操作は、クライアントが使用するデータベースを別のデータベースに切り替えます。以降の操作では、指定したデータベースが使用されます。このメソッドは、切り替える前にデータベースが存在することを検証します。 | Python"
 type: docx
 token: Y78mdDHzuoSOXoxMkUTcxF0nnWh
 sidebar_position: 8

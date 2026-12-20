@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションのインデックスを構築するためのインデックスパラメーターを準備します。 | Python"
+description: "この操作は、特定のコレクションのインデックスを構築するためのインデックスパラメーターを準備します。 | Python"
 type: docx
 token: CAzpdAw3wo4ZqrxhjTLcEGBBn1S
 sidebar_position: 11

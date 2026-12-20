@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在の EmbeddingList インスタンスを、すべてのベクトル埋め込みを連結したフラットな NumPy 配列に変換します。 | Python"
+description: "この操作は、現在の EmbeddingList インスタンスを、すべてのベクトル埋め込みを連結したフラットな NumPy 配列に変換します。 | Python"
 type: docx
 token: EH8ndWH5FoGTlExix0tcZjUEnKd
 sidebar_position: 5

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作では、エイリアスの詳細を表示します。 | Python"
+description: "この操作では、エイリアスの詳細を表示します。 | Python"
 type: docx
 token: HN7nddgueo3scIxmPXAcpjkFnDf
 sidebar_position: 8

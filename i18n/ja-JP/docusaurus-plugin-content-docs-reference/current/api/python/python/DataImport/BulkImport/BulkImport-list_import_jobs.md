@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この関数は、オプションのコレクションおよびページネーションフィルターを使用して、一括インポートジョブを一覧表示します。 | Python\" | Python"
+description: "この関数は、オプションのコレクションおよびページネーションフィルターを使用して、一括インポートジョブを一覧表示します。 | Python"
 type: docx
 token: N13hd7jVjoA6B1xlgwic2GKRn5f
 sidebar_position: 3

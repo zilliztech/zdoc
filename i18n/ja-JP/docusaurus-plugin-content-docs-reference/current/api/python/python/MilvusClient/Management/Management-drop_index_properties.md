@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したインデックスのプロパティを削除します。 | Python"
+description: "この操作は、指定したインデックスのプロパティを削除します。 | Python"
 type: docx
 token: M2kXd5zWSoMIOnxXWamcgCkznih
 sidebar_position: 15

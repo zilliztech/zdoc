@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作では、指定したデータベースに関する詳細情報を一覧表示します。 | Python"
+description: "この操作では、指定したデータベースに関する詳細情報を一覧表示します。 | Python"
 type: docx
 token: LEaYdk179oZn0vxqa0lcn4mnnrg
 sidebar_position: 3

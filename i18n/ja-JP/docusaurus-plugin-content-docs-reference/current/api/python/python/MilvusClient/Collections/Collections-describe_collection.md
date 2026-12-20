@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションに関する詳細情報を一覧表示します。 | Python"
+description: "この操作は、特定のコレクションに関する詳細情報を一覧表示します。 | Python"
 type: docx
 token: OdEsdo0lHom3YlxHHVMcerhdnWe
 sidebar_position: 9

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.5.x
 deprecate_since: false
 notebook: false
-description: "\"RemoteBulkWriter インスタンスは、Zilliz Cloud が認識できる形式で生データを AWS S3 互換バケットに書き込みます。 | Python\" | Python"
+description: "RemoteBulkWriter インスタンスは、Zilliz Cloud が認識できる形式で生データを AWS S3 互換バケットに書き込みます。 | Python"
 type: docx
 token: BDP4dew9to9tQoxNEMPcBR5xnZb
 sidebar_position: 4

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、あるコレクションのエイリアスを別のコレクションに再割り当てします。 | Python"
+description: "この操作は、あるコレクションのエイリアスを別のコレクションに再割り当てします。 | Python"
 type: docx
 token: CBc3d1mrdoYqmDxe4Kcc9zxAnzh
 sidebar_position: 1
@@ -128,4 +128,3 @@ client.alter_alias(collection_name="test_collection_2", alias="test")
 - [drop_alias()](./Collections-drop_alias)
 
 - [list_aliases()](./Collections-list_aliases)
-

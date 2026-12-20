@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"アップサート中に既存のフィールド値から一致する配列要素を削除する操作を作成します。 | Python"
+description: "アップサート中に既存のフィールド値から一致する配列要素を削除する操作を作成します。 | Python"
 type: docx
 token: Ki33dZaE6oZq0fxDSHcc9cKzn5d
 sidebar_position: 2

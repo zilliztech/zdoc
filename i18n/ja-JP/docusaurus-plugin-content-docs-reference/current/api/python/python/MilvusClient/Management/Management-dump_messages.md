@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定されたメッセージ ID とタイムティックの間にある物理チャネルのメッセージをダンプします。 | Python"
+description: "この操作は、指定されたメッセージ ID とタイムティックの間で、物理チャネルのメッセージをダンプします。 | Python"
 type: docx
 token: W2HMdGNjrokVNvxQqYEcFR5Yn4g
 sidebar_position: 16

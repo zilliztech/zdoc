@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したコレクション内の特定のパーティションセットをメモリにロードします。 | Python"
+description: "この操作は、指定したコレクション内の特定のパーティションセットをメモリにロードします。 | Python"
 type: docx
 token: TMq5d6wFmoT8u3xwuruc8k6wnTg
 sidebar_position: 6
@@ -153,4 +153,3 @@ client.get_load_state(
 - [list_partitions()](./Partitions-list_partitions)
 
 - [release_partitions()](./Partitions-release_partitions)
-

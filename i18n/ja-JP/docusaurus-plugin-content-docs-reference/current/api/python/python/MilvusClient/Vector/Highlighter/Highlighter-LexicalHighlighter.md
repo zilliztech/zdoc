@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"LexicalHighlighter は、検索結果のテキストフィールドに対する後処理の用語ハイライトを設定します。ハイライトは、カスタマイズ可能なタグを使用して一致した範囲に注釈を付け、読みやすさと UI レンダリングを向上させるためのフラグメントベースのスニペットを返すことができます。取得、フィルタリング、ランキング、スコアリングには影響しません。 | Python"
+description: "LexicalHighlighter は、検索結果のテキストフィールドに対する後処理の用語ハイライトを設定します。ハイライトは、カスタマイズ可能なタグを使用して一致した範囲に注釈を付け、読みやすさと UI レンダリングを向上させるためのフラグメントベースのスニペットを返すことができます。取得、フィルタリング、ランキング、スコアリングには影響しません。 | Python"
 type: docx
 token: WytXd3BYFo2bY2xDrRIcCcoXnb0
 sidebar_position: 1

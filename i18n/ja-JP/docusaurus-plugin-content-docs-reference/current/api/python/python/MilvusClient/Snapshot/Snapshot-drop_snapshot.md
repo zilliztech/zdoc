@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作では、スナップショットを完全に削除します。一度削除すると、スナップショットのデータは復元できません。 | Python"
+description: "この操作では、スナップショットを完全に削除します。一度削除すると、スナップショットのデータは復元できません。 | Python"
 type: docx
 token: UknCdYmtRoVIZ9xWcLnc02b0ndZ
 sidebar_position: 3

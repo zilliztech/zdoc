@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、flush-all 操作が完了したかどうかを返します。flush 状態を確認するには、`flushall()` を呼び出した後にこれを使用してください。 | Python"
+description: "この操作は、flush-all 操作が完了したかどうかを返します。`flushall()` を呼び出した後にこれを使用して、flush 状態を確認してください。 | Python"
 type: docx
 token: Y1ZHdwi2wotA3wxwZGsc0Nsnnvc
 sidebar_position: 20

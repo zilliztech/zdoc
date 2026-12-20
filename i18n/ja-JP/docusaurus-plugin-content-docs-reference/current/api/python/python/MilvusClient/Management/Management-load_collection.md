@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションのデータをメモリにロードします。 | Python"
+description: "この操作は、特定のコレクションのデータをメモリにロードします。 | Python"
 type: docx
 token: YtiQdxTYzoCaYDxEMZcc8TEenQb
 sidebar_position: 10

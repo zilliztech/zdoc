@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定した権限をグループから削除します。 | Python"
+description: "この操作は、指定した権限をグループから削除します。 | Python"
 type: docx
 token: Vm7vddGfYo6dYsxJi1Ycjuycnad
 sidebar_position: 16

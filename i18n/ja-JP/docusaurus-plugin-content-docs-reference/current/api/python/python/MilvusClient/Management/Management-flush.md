@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ストリーミングデータをフラッシュし、セグメントをシールします。小さなセグメントが作成されて検索パフォーマンスが低下する可能性があるため、コレクションにすべてのデータを挿入した後は、この操作を呼び出さないことをお勧めします。 | Python"
+description: "この操作は、ストリーミングデータをフラッシュし、セグメントをシールします。小さなセグメントが作成されて検索パフォーマンスが低下する可能性があるため、コレクションにすべてのデータを挿入した後は、この操作を呼び出さないことをお勧めします。 | Python"
 type: docx
 token: JnPrdOiPyo2e5gxzzFycbnvwnSd
 sidebar_position: 6

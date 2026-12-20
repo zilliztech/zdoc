@@ -7,7 +7,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"`VolumeManager` インスタンスは、Zilliz Cloud のボリュームサービスへの接続を維持します。ボリュームを作成、一覧表示、または削除する前に、`VolumeManager` インスタンスを初期化する必要があります。 | Python\" | Python"
+description: "`VolumeManager` インスタンスは、Zilliz Cloud のボリュームサービスへの接続を維持します。ボリュームを作成、一覧表示、または削除する前に、`VolumeManager` インスタンスを初期化する必要があります。 | Python"
 type: docx
 token: G5c6dxWkno5FRAxeDMycR6AVntf
 sidebar_position: 5

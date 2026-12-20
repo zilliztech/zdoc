@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ユーザーに割り当てられたロールを取り消します。 | Python"
+description: "この操作は、ユーザーに割り当てられたロールを取り消します。 | Python"
 type: docx
 token: JJOId59ePoMLefxz1ChcBZ6inOh
 sidebar_position: 19

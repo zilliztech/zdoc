@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"`addfileresource()` を介して以前に登録されたファイルリソースを Milvus クラスターから削除します。この呼び出しは冪等です。現在登録されていない名前を削除しても、例外は発生せず正常に完了します。 | Python\" | Python"
+description: "`addfileresource()` を介して以前に登録されたファイルリソースを Milvus クラスターから削除します。この呼び出しは冪等です。現在登録されていない名前を削除しても、例外は発生せず正常に完了します。 | Python"
 type: docx
 token: DLsXdlRA3odugzx4sIccnBVKn0d
 sidebar_position: 3

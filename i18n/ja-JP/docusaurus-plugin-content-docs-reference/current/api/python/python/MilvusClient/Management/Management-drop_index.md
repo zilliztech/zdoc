@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションからインデックスを削除します。 | Python"
+description: "この操作は、特定のコレクションからインデックスを削除します。 | Python"
 type: docx
 token: NPnQdZCJ7oF002xTntecdI2ini8
 sidebar_position: 5

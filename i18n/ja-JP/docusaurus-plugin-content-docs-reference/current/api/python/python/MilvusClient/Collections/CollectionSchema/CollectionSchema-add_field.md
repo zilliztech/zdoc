@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクションのスキーマにフィールドを追加します。 | Python"
+description: "この操作は、コレクションのスキーマにフィールドを追加します。 | Python"
 type: docx
 token: N3Fbd0ZZVoFo8DxJ9r8cNgcCnOd
 sidebar_position: 1

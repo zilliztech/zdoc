@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"VolumeBulkWriter インスタンスは、一括インポート用にローカルデータをファイルとして Zilliz Cloud ボリュームに書き込みます。 | Python\" | Python"
+description: "VolumeBulkWriter インスタンスは、一括インポート用にローカルデータをファイルとして Zilliz Cloud ボリュームに書き込みます。 | Python"
 type: docx
 token: KOiCdsfhvoyfgdxbzbFcZOHmnXf
 sidebar_position: 3

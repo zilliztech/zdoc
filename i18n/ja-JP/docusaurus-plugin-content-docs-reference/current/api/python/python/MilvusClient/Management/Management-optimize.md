@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"- isl0 (bool) - | Python"
+description: "- isl0 (bool) - | Python"
 type: docx
 token: MhRidjHwYorxaexS8WXcaxWQnjd
 sidebar_position: 26
@@ -15,7 +15,7 @@ keywords:
   - オープンソースのベクトルデータベース
   - ベクトルインデックス
   - オープンソースのベクトルデータベース
-  - オープンソースベクトルデータベース
+  - オープンソースのベクトルデータベース
   - zilliz
   - zilliz cloud
   - クラウド
@@ -66,7 +66,7 @@ client.optimize(
 
 - **target_size** (*Optional[str]*)
 
-    ターゲットセグメントサイズ。形式：`"1000MB"`、`"1GB"`、`"1.2gb"`。指定しない場合は、システムのデフォルト値が使用されます。
+    ターゲットセグメントサイズです。形式：`"1000MB"`、`"1GB"`、`"1.2gb"`。指定しない場合は、システムのデフォルト値が使用されます。
 
 - **wait** (*bool*)
 
@@ -77,7 +77,6 @@ client.optimize(
     最適化を待機する最大時間（秒）です。`wait=True` の場合にのみ適用されます。
 
 **戻り値の型：**
-
 *OptimizeResult | OptimizeTask*
 
 `wait=True` の場合は `OptimizeResult` を返し、`wait=False` の場合は `OptimizeTask` を返します。

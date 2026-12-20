@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、既存のすべてのユーザーの名前を一覧表示します。 | Python"
+description: "この操作は、既存のすべてのユーザーの名前を一覧表示します。 | Python"
 type: docx
 token: EZ2YdBHoDoRTlxx91tscffm1nSb
 sidebar_position: 15
@@ -92,4 +92,3 @@ client.list_users()
 - [drop_user()](./Authentication-drop_user)
 
 - [update_password()](./Authentication-update_password)
-

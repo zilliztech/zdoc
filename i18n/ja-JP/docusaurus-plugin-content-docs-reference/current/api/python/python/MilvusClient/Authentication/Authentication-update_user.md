@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"既存ユーザーの説明を更新します。 | Python"
+description: "この操作は、既存ユーザーの説明を更新します。 | Python"
 type: docx
 token: ScbQdPbi5obs0ex85uucaO2Mnzd
 sidebar_position: 23

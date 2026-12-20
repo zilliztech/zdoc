@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、既存のロールの説明を変更します。 | Python"
+description: "この操作は、既存のロールの説明を変更します。 | Python"
 type: docx
 token: Nz26dTDqnoSqmhxRRK5cUNVunQd
 sidebar_position: 21

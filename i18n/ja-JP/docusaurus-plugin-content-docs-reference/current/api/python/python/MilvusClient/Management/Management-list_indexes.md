@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のコレクションのすべてのインデックスを一覧表示します。 | Python"
+description: "この操作は、特定のコレクションのすべてのインデックスを一覧表示します。 | Python"
 type: docx
 token: ZqmudJWyFonUKGxAxXncYrLZn2e
 sidebar_position: 9
@@ -169,4 +169,3 @@ client.list_indexes(collection_name="customized_setup")
 - [drop_index()](./Management-drop_index)
 
 - [prepare_index_params()](./Management-prepare_index_params)
-

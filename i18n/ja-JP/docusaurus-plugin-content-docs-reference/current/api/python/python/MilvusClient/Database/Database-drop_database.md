@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したデータベースを削除します。 | Python"
+description: "この操作は、指定したデータベースを削除します。 | Python"
 type: docx
 token: Vjd7dE5OyoGvYaxd7OCcubBWnLd
 sidebar_position: 4

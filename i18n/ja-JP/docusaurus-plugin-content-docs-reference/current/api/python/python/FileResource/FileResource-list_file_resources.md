@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Milvus クラスターに現在登録されているすべてのファイルリソースを返します。各エントリは、`addfileresource()` を介してリソースが登録された際の `name` と、そのリソースが指す `path`（構成されたオブジェクトストア内のオブジェクトキー）を公開する `FileResourceInfo` オブジェクトです。単一のリソース専用の \\\"get\\\" API はありません。登録済みリソースを確認するための正規の方法は `listfileresources()` です。 | Python\" | Python"
+description: "Milvus クラスターに現在登録されているすべてのファイルリソースを返します。各エントリは `FileResourceInfo` オブジェクトで、`addfileresource()` でリソースが登録された際の `name` と、そのリソースが指す `path`（設定済みオブジェクトストア内のオブジェクトキー）を公開します。単一リソースを取得する専用の「get」API はなく、登録済みリソースを確認する標準的な方法は `listfileresources()` です。 | Python"
 type: docx
 token: VWCwdHpnbofX9pxw4D1chAghnJg
 sidebar_position: 2

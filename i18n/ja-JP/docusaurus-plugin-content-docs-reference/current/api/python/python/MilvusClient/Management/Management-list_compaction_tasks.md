@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクションにまだ保持されているすべての Compaction タスクを一覧表示します。 | Python"
+description: "この操作は、コレクションにまだ保持されているすべての Compaction タスクを一覧表示します。 | Python"
 type: docx
 token: G3gAdImCAoH7wCxiur7co8JTnz8
 sidebar_position: 27

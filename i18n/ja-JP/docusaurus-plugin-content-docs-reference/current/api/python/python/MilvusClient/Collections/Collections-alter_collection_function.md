@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクション内の既存の関数を新しい関数スキーマに置き換えることで、その関数を変更します。 | Python"
+description: "この操作は、コレクション内の既存の関数を新しい関数スキーマに置き換えることで、その関数を変更します。 | Python"
 type: docx
 token: TBe0dMVZlogHEdxUs97cHDownUd
 sidebar_position: 22

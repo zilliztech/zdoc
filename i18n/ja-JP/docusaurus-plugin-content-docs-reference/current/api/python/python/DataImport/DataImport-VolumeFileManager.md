@@ -7,7 +7,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"`VolumeFileManager` インスタンスは、特定の Zilliz Cloud マネージドボリュームへの接続を維持します。データファイルをボリュームにアップロードする前に、`VolumeFileManager` インスタンスを初期化する必要があります。 | Python\" | Python"
+description: "`VolumeFileManager` インスタンスは、特定の Zilliz Cloud マネージドボリュームへの接続を維持します。ボリュームにデータファイルをアップロードする前に、`VolumeFileManager` インスタンスを初期化する必要があります。 | Python"
 type: docx
 token: IbWgdAwWOoTa1exF2LicP9henJJ
 sidebar_position: 2

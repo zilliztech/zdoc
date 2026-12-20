@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"AzureConnectParam インスタンスは、RemoteBulkWriter インスタンスの接続パラメーターを設定します。 | Python\" | Python"
+description: "AzureConnectParam インスタンスは、RemoteBulkWriter インスタンスの接続パラメーターを設定します。 | Python"
 type: docx
 token: C2YSddNqZoDNmNxWqqEcuzhKn4f
 sidebar_position: 2

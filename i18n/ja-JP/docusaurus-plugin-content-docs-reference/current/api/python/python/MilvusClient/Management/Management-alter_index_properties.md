@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定されたインデックスのプロパティを変更します。 | Python"
+description: "この操作は、指定されたインデックスのプロパティを変更します。 | Python"
 type: docx
 token: GzNUdJIhVoWjgLxEimrctGvUnJg
 sidebar_position: 14

@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在のデータベース内のすべてのコレクションをフラッシュします。これにより、挿入されたすべてのデータが永続ストレージに書き込まれます。 | Python"
+description: "この操作は、現在のデータベース内のすべてのコレクションをフラッシュします。これにより、挿入されたすべてのデータが永続ストレージに書き込まれます。 | Python"
 type: docx
 token: YaXGd43eqog2RExt8btcwxQOn0f
 sidebar_position: 17

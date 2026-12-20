@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"CollectionSchema インスタンスは、コレクションのスキーマを表します。スキーマは、コレクションの構造の概要を示します。 | Python"
+description: "CollectionSchema インスタンスは、コレクションのスキーマを表します。スキーマは、コレクションの構造の概要を示します。 | Python"
 type: docx
 token: SSiodq10FoH26hx2HlccfcAgnje
 sidebar_position: 2

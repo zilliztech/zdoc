@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"アップサート中に、受信した配列要素を既存のフィールド値に追加する操作を作成します。 | Python"
+description: "アップサート中に、受信した配列要素を既存のフィールド値に追加する操作を作成します。 | Python"
 type: docx
 token: S7Otdiukfo0a4GxNUWpcQca3nSb
 sidebar_position: 1

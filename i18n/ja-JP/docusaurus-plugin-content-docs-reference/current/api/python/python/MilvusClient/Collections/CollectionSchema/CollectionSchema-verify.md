@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、CollectionSchema に対して最終検証チェックを実行し、明らかな問題を検出します。 | Python"
+description: "この操作は、CollectionSchema に対して最終検証チェックを実行し、明らかな問題を検出します。 | Python"
 type: docx
 token: TfV3dOYPyoKVSMxShrTc9SZ2nqh
 sidebar_position: 5

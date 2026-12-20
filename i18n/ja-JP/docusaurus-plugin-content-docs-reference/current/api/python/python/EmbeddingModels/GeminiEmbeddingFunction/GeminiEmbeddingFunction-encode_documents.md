@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作はドキュメントを受け取り、ベクトル埋め込みにエンコードします。 | Python\" | Python"
+description: "この操作はドキュメントを受け取り、ベクトル埋め込みにエンコードします。 | Python"
 type: docx
 token: Tjq5dE0wdodKcgxH0yZcmNdrnSg
 sidebar_position: 1
@@ -92,4 +92,4 @@ print("Dim:", gemini_ef.dim, docs_embeddings[0].shape)
 #        -0.02374139, -0.00701721], shape=(3072,))]
 # Dim: 3072 (3072,)
 ```
- 
+

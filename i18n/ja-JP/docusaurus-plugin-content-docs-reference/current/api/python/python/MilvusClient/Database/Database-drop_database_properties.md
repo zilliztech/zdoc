@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"指定したプロパティの設定を削除します。 | Python"
+description: "この操作は、指定したプロパティの設定を削除します。 | Python"
 type: docx
 token: AdSXdtNDsoTMnJx1QoGcSsnZnWd
 sidebar_position: 5

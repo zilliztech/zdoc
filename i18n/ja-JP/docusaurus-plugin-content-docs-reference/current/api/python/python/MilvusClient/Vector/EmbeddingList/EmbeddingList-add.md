@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在の EmbeddingList インスタンスに 1 つのベクトル埋め込みを追加します。 | Python"
+description: "この操作は、現在の EmbeddingList インスタンスに 1 つのベクトル埋め込みを追加します。 | Python"
 type: docx
 token: NP6adseqQoQS2zxaxYhc1kn6n9c
 sidebar_position: 1

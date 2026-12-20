@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"S3ConnectParam インスタンスは、RemoteBulkWriter インスタンスの接続パラメーターを設定します。 | Python\" | Python"
+description: "S3ConnectParam インスタンスは、RemoteBulkWriter インスタンスの接続パラメーターを設定します。 | Python"
 type: docx
 token: CSpOd0XgWoVAhzx5xbVcpCVfnPg
 sidebar_position: 5

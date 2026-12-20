@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"この関数は、一括インポートジョブの現在の状態を返します。 | Python\" | Python"
+description: "この関数は、一括インポートジョブの現在の状態を返します。 | Python"
 type: docx
 token: CNQIdgQvXoux0KxpXHxca8EMnjg
 sidebar_position: 2

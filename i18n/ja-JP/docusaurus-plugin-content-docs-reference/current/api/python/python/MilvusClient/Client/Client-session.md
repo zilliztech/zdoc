@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、特定のオンデマンドクラスターに紐付けられた軽量な DQL セッションを作成します。セッションを通じて実行されるすべての操作には、ターゲットの `clusterid` が自動的に含まれ、マルチクラスターデプロイメントでリクエストが正しいクラスターにルーティングされます。 | Python"
+description: "この操作は、特定のオンデマンドクラスターに紐付けられた軽量な DQL セッションを作成します。セッションを通じて実行されるすべての操作には、ターゲットの `clusterid` が自動的に含まれ、リクエストがマルチクラスターデプロイメントの正しいクラスターにルーティングされることが保証されます。 | Python"
 type: docx
 token: UASmdlcqvojCe4xNY94cz9Wznyh
 sidebar_position: 4

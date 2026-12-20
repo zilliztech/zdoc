@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、コレクションのすべての永続（フラッシュ済み）セグメントを、行数、ソート状態、およびストレージレベルに関する情報とともに一覧表示します。 | Python"
+description: "この操作は、コレクションのすべての永続（フラッシュ済み）セグメントを、行数、ソート状態、およびストレージレベルに関する情報とともに一覧表示します。 | Python"
 type: docx
 token: EvBwdrnRHoExdlxVKcLcZyeQnHg
 sidebar_position: 25

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、ロード済みコレクションの未ロードデータをメモリにロードします。 | Python"
+description: "この操作は、ロード済みコレクションの未ロードデータをメモリにロードします。 | Python"
 type: docx
 token: X3NXdtC2koiAxyxhcUBcv38Wnsh
 sidebar_position: 12

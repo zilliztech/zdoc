@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、すべてのスナップショット名を一覧表示します。オプションでコレクション名によるフィルターを適用し、特定のコレクションに属するスナップショットを一覧表示できます。 | Python"
+description: "この操作は、すべてのスナップショット名を一覧表示します。オプションでコレクション名によるフィルターを適用し、特定のコレクションに属するスナップショットを一覧表示できます。 | Python"
 type: docx
 token: WgmLdM6nUogd7LxGtmfc5dBKnku
 sidebar_position: 6

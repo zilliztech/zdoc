@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在の Milvus クライアントを閉じます。 | Python"
+description: "この操作は、現在の Milvus クライアントを閉じます。 | Python"
 type: docx
 token: CWZGd48FJoFHXYx40NMcTd2FnKc
 sidebar_position: 1

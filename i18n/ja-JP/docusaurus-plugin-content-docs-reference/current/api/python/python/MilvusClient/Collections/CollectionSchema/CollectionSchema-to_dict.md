@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、CollectionSchema オブジェクトを辞書表現に変換します。 | Python"
+description: "この操作は、CollectionSchema オブジェクトを辞書表現に変換します。 | Python"
 type: docx
 token: NnIxd6VYso9IBPx6bJDcJJmUnNd
 sidebar_position: 4

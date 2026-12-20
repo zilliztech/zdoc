@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、非同期のスナップショット復元ジョブの状態と進捗を照会します。 | Python"
+description: "この操作は、非同期のスナップショット復元ジョブの状態と進捗を照会します。 | Python"
 type: docx
 token: Ky0pdpA6WorUvbxwN3ucwUjgnec
 sidebar_position: 4

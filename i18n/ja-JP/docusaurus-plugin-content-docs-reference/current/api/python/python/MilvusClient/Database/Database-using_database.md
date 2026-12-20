@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、現在使用中のデータベースを変更します。 | Python"
+description: "この操作は、現在使用中のデータベースを変更します。 | Python"
 type: docx
 token: OCfid8DdPo1ga1x24JZcV92xnwd
 sidebar_position: 7

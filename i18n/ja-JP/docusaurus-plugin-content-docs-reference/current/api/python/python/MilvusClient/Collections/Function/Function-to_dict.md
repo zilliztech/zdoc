@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"この操作は、`Function` オブジェクトの辞書表現を返します。 | Python"
+description: "この操作は、`Function` オブジェクトの辞書表現を返します。 | Python"
 type: docx
 token: HacudytI2olONTxEtofcuXLin1f
 sidebar_position: 4

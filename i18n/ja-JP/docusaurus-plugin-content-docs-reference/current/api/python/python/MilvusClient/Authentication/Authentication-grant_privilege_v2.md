@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"この操作は、指定したロールに指定した権限または権限グループを付与します。 | Python"
+description: "この操作は、指定したロールに指定した権限または権限グループを付与します。 | Python"
 type: docx
 token: EiTMdIbTgoc9vVxDHUQc1zPpnch
 sidebar_position: 11
@@ -42,6 +42,8 @@ grant_privilege_v2(
     **kwargs,
 )
 ```
+
+
 
 **パラメーター：**
 

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"アップサート中にフィールドの明示的な置換操作を作成します。 | Python"
+description: "アップサート中にフィールドの明示的な置換操作を作成します。 | Python"
 type: docx
 token: ES6KdwdwUoN700xriVUcS3EBnVc
 sidebar_position: 5
