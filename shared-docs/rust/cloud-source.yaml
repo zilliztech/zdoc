@@ -1,0 +1,20 @@
+schema_version: 1
+# One watched source. The Rust SDK's registered cloud-only page is the cluster-scoped DQL
+# session; `client.rs` carries `ClientV2::session` and is part of the source scope so its
+# semantic anchor can attribute session hunks, while the watcher narrows T2 to session.rs.
+sources:
+  - id: sdk
+    repository: milvus-io/milvus-sdk-rust
+    track: main
+    paths:
+      - src/v2/client/session.rs
+      - src/v2/client.rs
+watchers:
+  - name: client-session
+    source: sdk
+    paths:
+      - src/v2/client/session.rs
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/MilvusClientV2Session.md
