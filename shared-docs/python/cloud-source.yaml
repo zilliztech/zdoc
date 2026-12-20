@@ -30,7 +30,7 @@ watchers:
     symbols: [semantic:session]
     discovery: false
     cloud_pages:
-      - Client/session.md
+      - MilvusClient/Client/session.md
 
   - name: volume-create
     source: sdk
