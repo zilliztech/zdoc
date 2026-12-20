@@ -8,7 +8,7 @@ watchers:
     commit: 20c8b2277ed9145610a2c6c91afeb866b9863cd7
   volume-describe:
     commit: 20c8b2277ed9145610a2c6c91afeb866b9863cd7
-  volume-list:
-    commit: 20c8b2277ed9145610a2c6c91afeb866b9863cd7
   volume-file-upload:
+    commit: 20c8b2277ed9145610a2c6c91afeb866b9863cd7
+  volume-list:
     commit: 20c8b2277ed9145610a2c6c91afeb866b9863cd7

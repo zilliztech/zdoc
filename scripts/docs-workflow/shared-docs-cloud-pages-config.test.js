@@ -17,12 +17,13 @@
 const test = require('node:test')
 const assert = require('node:assert')
 const { spawnSync } = require('node:child_process')
-const { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } = require('node:fs')
+const { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const WORKFLOW = path.join(REPOSITORY_ROOT, '.github', 'workflows', 'shared-docs-cloud-pages-refresh.yml')
+const { loadTypeScript } = require('../lib/load-typescript')
 
 /** The exact script the workflow runs: the body of its `node <<'NODE'` heredoc. */
 function configStepScript() {
@@ -154,5 +155,72 @@ test('fails closed when a group resolves to more than one SDK repository', () =>
         assert.match(stderr, /resolves 2 SDK repositories \(a->milvus-io\/milvus-sdk-node, b->milvus-io\/other-sdk\)/)
     } finally {
         rmSync(root, { recursive: true, force: true })
+    }
+})
+/** Real groups must keep their authored cloud-source config, lock and manual bindings in sync.
+ * The checker is intentionally D4-safe: a watcher may declare a novel unregistered page, but
+ * an identity collision with a registered cloud page is un-buildable and fails here; any
+ * intentional unregistered binding must be listed explicitly in KNOWN_UNREGISTERED. */
+const KNOWN_UNREGISTERED = {}
+
+test('real shared-docs groups parse cleanly and have canonical, collision-free cloud bindings', () => {
+    const root = REPOSITORY_ROOT
+    const { parseSourceConfig } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/config.ts'))
+    const { parseManualConfig } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/manual-config.ts'))
+    const { parseVariables } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/variables.ts'))
+    const {
+        parseCloudSourceConfig,
+        parseCloudSourceLock,
+        resolveCloudSourceWatches,
+        serializeCloudSourceLock,
+        validateCloudSourceBindings,
+        validateCloudSourceLockShape,
+    } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/cloud-source.ts'))
+
+    const manuals = ['cli', 'cloud-sdk', 'cpp', 'go', 'guides', 'guides-byoc', 'java', 'node', 'onpremise', 'python', 'rest', 'rust', 'terraform']
+    const betaValues = ['PUBLIC', 'PRIVATE', 'CONTACT SALES', 'ON REQUEST', 'NEAR DEPRECATE', 'DEPRECATED']
+    const groups = readdirSync(path.join(root, 'shared-docs'), { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => entry.name)
+        .filter(group => existsSync(path.join(root, 'shared-docs', group, 'manual.yaml'))
+            && existsSync(path.join(root, 'shared-docs', group, 'cloud-source.yaml')))
+        .sort()
+
+    assert.ok(groups.includes('node'), `expected the real node group in ${JSON.stringify(groups)}`)
+    for (const group of groups) {
+        const directory = path.join(root, 'shared-docs', group)
+        const read = name => readFileSync(path.join(directory, name), 'utf8')
+        const file = name => `shared-docs/${group}/${name}`
+
+        const source = parseSourceConfig(read('source.yaml'), { file: file('source.yaml') })
+        assert.ok(!('errors' in source), `${group}/source.yaml: ${JSON.stringify(source.errors ?? [])}`)
+
+        const variables = parseVariables(read('Variables.json'), { file: file('Variables.json') })
+        assert.ok(!('errors' in variables), `${group}/Variables.json: ${JSON.stringify(variables.errors ?? [])}`)
+        const manual = parseManualConfig(read('manual.yaml'), {
+            file: file('manual.yaml'), manuals, betaValues, variables: variables.variables,
+        })
+        assert.ok(!('errors' in manual), `${group}/manual.yaml: ${JSON.stringify(manual.errors ?? [])}`)
+
+        const config = parseCloudSourceConfig(read('cloud-source.yaml'), { file: file('cloud-source.yaml') })
+        assert.ok(!('errors' in config), `${group}/cloud-source.yaml: ${JSON.stringify(config.errors ?? [])}`)
+        const lockText = read('cloud-source.lock.yaml')
+        const lock = parseCloudSourceLock(lockText, { file: file('cloud-source.lock.yaml') })
+        assert.ok(!('errors' in lock), `${group}/cloud-source.lock.yaml: ${JSON.stringify(lock.errors ?? [])}`)
+        assert.deepEqual(validateCloudSourceLockShape(config.config, lock.lock, { file: file('cloud-source.lock.yaml') }), [],
+            `${group}: lock must pin exactly the declared watchers`)
+        assert.equal(serializeCloudSourceLock(lock.lock), lockText,
+            `${group}: cloud-source.lock.yaml must be in canonical watcher order`)
+        assert.ok(resolveCloudSourceWatches(config.config).length > 0, `${group}: config resolves no watches`)
+
+        const collisions = validateCloudSourceBindings({ manual: manual.config, config: config.config }, { file: file('cloud-source.yaml') })
+        assert.deepEqual(collisions, [], `${group}: watcher pages collide with registered cloud pages: ${JSON.stringify(collisions)}`)
+
+        const unregistered = [...new Set(config.config.watchers.flatMap(watcher => watcher.cloud_pages))]
+            .filter(page => manual.config.cloud_pages?.[page] === undefined)
+            .sort()
+        const allowed = [...(KNOWN_UNREGISTERED[group] ?? [])].sort()
+        assert.deepEqual(unregistered, allowed,
+            `${group}: unregistered watcher pages changed; register them in manual.yaml or add an explicit KNOWN_UNREGISTERED exception`)
     }
 })
