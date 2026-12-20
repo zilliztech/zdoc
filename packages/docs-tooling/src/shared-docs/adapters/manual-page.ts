@@ -4,6 +4,7 @@ import type { BuildPageInputFiles, BuildPageResult, BuildReader, BuildRuntime, B
 import type { ContentFile } from '../core/transforms'
 import type { ImageContent } from '../core/links'
 import type { Channel, LockHistory, ManualConfig, ManualMetadata, PageConfigContext, PageLock, SharedDocsError, SourceConfig, Variables } from '../core/types'
+import { manualPageIdentity } from '../core/manual-page-identity'
 import { validateLockHistory } from '../core/lock'
 import { diagnostic } from '../core/yaml'
 import type { ProductNameRules, ProductNameSource } from '../core/product-names'
@@ -185,19 +186,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
   const consumedMetadata = new Set<string>()
   const consumedTransforms = new Set<string>()
   const prefix = `${manual.source.dir}/`
-  const identity = (logical: string) => {
-    const segments = logical.split('/')
-    const stem = segments[segments.length - 1].slice(0, -3)
-    const dirSegments = segments.slice(0, -1)
-    // The page ID names the defining module (the immediate parent, mirroring the node
-    // `<Module>-<Page>` precedent), and the publish directory preserves the upstream
-    // directory hierarchy: `Collections/Function/BoostRerank.md` publishes as
-    // `Collections/Function/Function-BoostRerank`.
-    const idModule = dirSegments.at(-1)
-    const pageId = idModule ? `${idModule}-${stem}` : stem
-    return { pageId, publishPath: dirSegments.length ? `${dirSegments.join('/')}/${pageId}` : pageId,
-      basename: logical.slice(logical.lastIndexOf('/') + 1).toLowerCase() }
-  }
+  const identity = manualPageIdentity
   // Excluded pages emit nothing but keep reserving their identity against cloud pages: a
   // cloud page may not take over the address of an upstream page, excluded ones included.
   // A published upstream page, however, wins its identity over an excluded duplicate the
