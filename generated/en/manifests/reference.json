@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b323f7b6356a2843ab4c714d5b971371c275e0ac",
+  "sourceCommit": "ce572b77e25b70a58bcd3fd15b12d9c525234a7c",
   "records": [
     {
       "manual": "cli",
@@ -8935,7 +8935,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-current-identity-v2.mdx",
-      "sourceHash": "23ab48d50b5f465b8990d8114c9d6e739803fc24a3c12dc5b25f1a9a57d502bb"
+      "sourceHash": "cbdadea20b7c6f1f5ff5552c53225a81194e0db1eed0af1093c00bd375842ea5"
     },
     {
       "manual": "rest",
