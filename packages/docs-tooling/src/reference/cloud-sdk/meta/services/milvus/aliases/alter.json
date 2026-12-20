@@ -11,6 +11,7 @@
   "summary": "Reassign an existing alias to another collection.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.aliases.alter(\n        collection_name=\"my_collection\",\n        alias_name=\"my_alias\",\n    )",
   "signatureClass": "MilvusAliasesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "alias_name",
@@ -30,14 +32,16 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the alias."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

@@ -11,6 +11,7 @@
   "summary": "Update a published Pipeline (PATCH /v2/pipelines/{pipelineId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.pipelines.update_pipeline(\n        pipeline_id=\"pl-xxxxxxxx\",\n        name=\"my-pipeline\",\n        notebook_version_id=\"nbv-xxxxxxxx\",\n        run_timeout_minutes=60,\n    )",
   "signatureClass": "GeneratedPipelinesClient",
   "generated": true,
   "http": {
@@ -26,7 +27,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Pipeline."
     },
     {
       "name": "project_id",
@@ -36,7 +38,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -46,7 +49,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "name",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "New Pipeline name."
     },
     {
       "name": "description",
@@ -66,7 +71,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "notebook_version_id",
@@ -76,7 +82,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Immutable HISTORY Notebook version ID."
     },
     {
       "name": "run_as_principal_id",
@@ -86,7 +93,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Principal ID that Pipeline runs execute as."
     },
     {
       "name": "general_spec_id",
@@ -96,7 +104,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "General compute spec ID for the Pipeline."
     },
     {
       "name": "clear_general_spec",
@@ -106,7 +115,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Clear the Pipeline's general compute spec when true."
     },
     {
       "name": "default_params",
@@ -116,7 +126,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Default runtime parameters for Pipeline runs."
     },
     {
       "name": "max_concurrent_runs",
@@ -126,7 +137,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of concurrent Pipeline runs."
     },
     {
       "name": "queue_enabled",
@@ -136,7 +148,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether Pipeline runs queue when the concurrency limit is reached."
     },
     {
       "name": "max_queue_size",
@@ -146,7 +159,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of queued Pipeline runs."
     },
     {
       "name": "run_timeout_minutes",
@@ -156,7 +170,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Execution time limit in minutes for Pipeline runs (1 to 1440)."
     },
     {
       "name": "extra_query",

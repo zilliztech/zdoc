@@ -11,6 +11,7 @@
   "summary": "Close the local Ray Client session and stop the remote companion Ray cluster immediately.",
   "docstring": "Idempotent: returns ``StopStatus(state=\"STOP_STATE_NOT_FOUND\", stopped=False, ...)``\nwhen no active Ray companion cluster is running. Calling ``connect()`` afterwards\nstarts a fresh cluster (allowing a new CU size if desired).",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.stop()",
   "signatureClass": "RayDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": 30
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
     },
     {
       "name": "target",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
     },
     {
       "name": "insecure",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
     },
     {
       "name": "channel_options",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
     },
     {
       "name": "root_certificates",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
     }
   ],
   "pagination": null,

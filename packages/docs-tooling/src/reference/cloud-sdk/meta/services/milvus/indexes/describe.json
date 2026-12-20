@@ -11,6 +11,7 @@
   "summary": "Describe index build progress and parameters.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.indexes.describe(\n        collection_name=\"my_collection\",\n        index_name=\"my_index\",\n    )",
   "signatureClass": "MilvusIndexesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "index_name",
@@ -30,14 +32,16 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the index."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

@@ -22,10 +22,11 @@
 // refresh absorption must diff the summary layer the way the Terraform lane
 // reconciles descriptions (design/13 §4.3.4); the refresh lane
 // (upstream/cloudSdkUpstreamRefresh.js) mirrors the narrative layer back after
-// calling this. Parameter descriptions are NOT seeded: the upstream
-// docstrings carry no structured parameter documentation, so the curated
-// per-param description is authored in the fragments by a reviewer and
-// parity exempts it. The bootstrap never stamps anything it does not derive:
+// calling this. Parameter descriptions are seeded from
+// cloudSdkParamDescriptions.js (the upstream docstrings carry no structured
+// parameter documentation); reviewers then curate the wording in the
+// fragments, and parity exempts `description`. The bootstrap never stamps
+// anything it does not derive:
 // nextChannel comes from the bootstrap argument (a hand re-run decides the
 // gate); the refresh lane passes the manual's landing gate and then mirrors
 // each page's committed gate back, so a pin bump never flips a channel.
@@ -52,6 +53,8 @@ const require = createRequire(import.meta.url)
 
 const {restUniverse, REST_META_RELATIVE} = require(path.join(laneRoot, 'cloudSdkParity.js'))
 const {assertInventoryShape, docstringBody, mountPath} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
+const {defaultMethodExample} = require(path.join(laneRoot, 'cloudSdkExamples.js'))
+const {defaultParamDescription} = require(path.join(laneRoot, 'cloudSdkParamDescriptions.js'))
 
 const PLANE_ORDER = {global: 0, region: 1, data: 2}
 const CATEGORIES = Object.freeze({
@@ -138,13 +141,20 @@ function buildMethodPage(service, skeletonMethod, universe, order, gate) {
     summary: firstDocLine(skeletonMethod.docstring, humanize(skeletonMethod.name)),
     docstring: docstringBody(skeletonMethod.docstring),
     ...(gate ? {nextChannel: gate} : {}),
+    example: defaultMethodExample({
+      mount: service.mount,
+      name: skeletonMethod.name,
+      params: skeletonMethod.params,
+      returns: skeletonMethod.returns,
+      iterVariant: skeletonMethod.iter_variant,
+    }),
     signatureClass: skeletonMethod.signature_class,
     generated: skeletonMethod.generated,
     http: skeletonMethod.http,
     restAnchor,
     // Key order mirrors the extractor byte-for-byte so parity can compare
-    // serialized JSON directly. No `description` here: per-parameter
-    // descriptions are a curated layer authored in the fragments.
+    // serialized JSON directly. Visible parameters also carry a seeded
+    // `description`; parity strips that curated field before comparing.
     params: skeletonMethod.params.map(param => {
       const copy = {
         name: param.name,
@@ -154,6 +164,12 @@ function buildMethodPage(service, skeletonMethod, universe, order, gate) {
       }
       if (!copy.variadic) copy.required = param.required
       copy.plumbing = param.plumbing
+      const description = defaultParamDescription({
+        mount: service.mount,
+        name: skeletonMethod.name,
+        param: copy,
+      })
+      if (description) copy.description = description
       return copy
     }),
     pagination: skeletonMethod.pagination,
@@ -284,6 +300,15 @@ export function bootstrapFromSkeleton(options) {
   }
   assertInventoryShape(inventory)
   fs.writeFileSync(path.join(out, 'fragment-inventory.json'), `${JSON.stringify(inventory, null, 2)}\n`)
+
+  // Shared markdown fragments are curated inputs, not derived from the
+  // skeleton. A staging directory starts empty, so copy the committed
+  // fragments unless this run is rewriting the committed meta tree itself.
+  const committedFragments = path.join(laneRoot, 'meta', 'fragments')
+  const outFragments = path.join(out, 'fragments')
+  if (fs.existsSync(committedFragments) && path.resolve(out) !== path.resolve(path.join(laneRoot, 'meta'))) {
+    fs.cpSync(committedFragments, outFragments, {recursive: true})
+  }
 
   const skeletonOut = path.join(out, 'upstream', 'cloud-sdk-upstream-skeleton.json')
   fs.copyFileSync(args.skeleton, skeletonOut)

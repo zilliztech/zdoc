@@ -11,6 +11,7 @@
   "summary": "List Member Roles (GET /v2/members/{user_id}/roles).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.get_member_roles(user_id=\"user-xxxxxxxx\")",
   "signatureClass": "AclClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Organization member user ID."
     },
     {
       "name": "extra_query",

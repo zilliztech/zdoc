@@ -11,6 +11,7 @@
   "summary": "Return the Notebook's declared Python dependencies and their locked versions.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.get_draft_dependencies(notebook_id=\"nb-xxxxxxxx\")",
   "signatureClass": "NotebooksClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
     }
   ],
   "pagination": null,

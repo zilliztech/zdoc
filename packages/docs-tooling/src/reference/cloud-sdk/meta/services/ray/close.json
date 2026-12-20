@@ -11,6 +11,7 @@
   "summary": "Shut down the local Ray Client session without stopping the remote companion Ray cluster.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    client.ray.close()",
   "signatureClass": "RayDataClient",
   "generated": false,
   "http": null,

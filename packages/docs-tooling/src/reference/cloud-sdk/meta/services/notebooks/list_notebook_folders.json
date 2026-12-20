@@ -11,6 +11,7 @@
   "summary": "List shared Notebook folders in a project and region (all folders by default, or filtered by parentFolderId) (GET /v2/notebooks/folders).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.list_notebook_folders(limit=10)",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "parent_folder_id",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Parent Notebook folder ID."
     },
     {
       "name": "after_id",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`."
     },
     {
       "name": "limit",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "extra_query",

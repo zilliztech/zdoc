@@ -68,7 +68,8 @@ summary.
 
 The PR moves the lane's meta tree in one commit — the lock, the skeleton,
 every fragment it touched (`meta/landing.json`, `meta/categories.json`,
-`meta/services/**.json` — client hub pages and method pages) and
+`meta/fragments/` shared markdown, `meta/services/**.json` — client hub
+pages and method pages) and
 `meta/fragment-inventory.json` — and its body
 **is** `refresh-plan.md` from the run artifact. Mechanical fields (params,
 HTTP triples, pagination, iter pairing, returns, REST anchors) are copied from
@@ -78,11 +79,13 @@ upstream and about the curated layer:
 1. **Read the skeleton diff** (`+added / ~changed / -removed` for services,
    methods and REST anchors). It decides everything below. A removed service
    or method must be an intended upstream removal.
-2. **Curate the seeded summaries.** A new client's hub page and its method
-   pages, and a new method page on a surviving client, carry the first line
-   of the upstream docstring; that is the only prose a refresh writes. Per
-   parameter, the curated `description` is authored by a reviewer — the
-   upstream docstrings carry no structured parameter documentation.
+2. **Curate the seeded summaries, descriptions and examples.** A new client's
+   hub page and its method pages, and a new method page on a surviving
+   client, carry the first line of the upstream docstring; the bootstrap also
+   seeds a mechanical example and default per-parameter descriptions. Review
+   that seeded prose — the upstream docstrings carry no structured parameter
+   documentation. Shared transport kwargs stay in
+   `meta/fragments/transport-parameters.md`.
 3. **Place new pages.** Surviving pages keep their committed title, sidebar
    `order` and summary; new pages are numbered after the last surviving one.
    The sidebar groups pages by plane and client and sorts within each group,

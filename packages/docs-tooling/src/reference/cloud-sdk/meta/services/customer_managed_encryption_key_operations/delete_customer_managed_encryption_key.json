@@ -11,6 +11,7 @@
   "summary": "Delete Customer Managed Encryption Key Configuration (DELETE /v2/customerManagedEncryptionKeys/{integrationId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.customer_managed_encryption_key_operations.delete_customer_managed_encryption_key(\n        integration_id=\"integration-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedCustomerManagedEncryptionKeyOperationsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the integration."
     },
     {
       "name": "extra_query",

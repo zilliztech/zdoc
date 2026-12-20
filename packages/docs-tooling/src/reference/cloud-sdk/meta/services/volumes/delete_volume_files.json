@@ -11,6 +11,7 @@
   "summary": "Delete Volume Files (DELETE /v2/volumes/{VOLUME_NAME}/files).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.delete_volume_files(\n        volume_name=\"incoming\",\n        prefix=\"samples/\",\n        dir=True,\n    )",
   "signatureClass": "GeneratedVolumesClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "prefix",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Relative file path or directory prefix."
     },
     {
       "name": "dir",
@@ -46,7 +49,8 @@
       "annotation": "bool",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "When true, delete a directory prefix recursively; false deletes a single file."
     },
     {
       "name": "extra_query",

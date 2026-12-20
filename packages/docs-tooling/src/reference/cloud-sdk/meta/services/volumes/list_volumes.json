@@ -11,6 +11,7 @@
   "summary": "List Volumes (GET /v2/volumes).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.list_volumes(page_size=10)",
   "signatureClass": "GeneratedVolumesClient",
   "generated": true,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "page_size",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "current_page",
@@ -52,7 +55,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "type",
@@ -62,7 +66,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Volume category: `MANAGED` or `EXTERNAL`."
     },
     {
       "name": "extra_query",

@@ -11,6 +11,7 @@
   "summary": "Create a collection using quick mode (dimension/metric_type) or a full schema body.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.collections.create(\n        collection_name=\"my_collection\",\n        dimension=4,\n        metric_type=\"COSINE\",\n        index_params=[\n            {\"field_name\": \"vector\", \"index_type\": \"AUTOINDEX\", \"metric_type\": \"COSINE\"}\n        ],\n    )",
   "signatureClass": "MilvusCollectionsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "dimension",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector dimension."
     },
     {
       "name": "metric_type",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Distance metric for the collection (for example, `COSINE`, `L2`, or `IP`)."
     },
     {
       "name": "id_type",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Primary key type for the collection."
     },
     {
       "name": "auto_id",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether the collection auto-generates primary keys."
     },
     {
       "name": "primary_field_name",
@@ -74,7 +80,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Primary key field name."
     },
     {
       "name": "vector_field_name",
@@ -84,7 +91,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector field name."
     },
     {
       "name": "schema",
@@ -94,7 +102,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Full collection schema for collection creation."
     },
     {
       "name": "index_params",
@@ -104,7 +113,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Index definitions for the collection or index creation request."
     },
     {
       "name": "params",
@@ -114,14 +124,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional collection parameters passed to the Milvus create request."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

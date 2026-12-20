@@ -11,6 +11,7 @@
   "summary": "Describe Storage Integration (GET /v2/storageIntegrations/{integrationId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.storage_integrations.describe_storage_integration(\n        integration_id=\"integration-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedStorageIntegrationsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the integration."
     },
     {
       "name": "extra_query",

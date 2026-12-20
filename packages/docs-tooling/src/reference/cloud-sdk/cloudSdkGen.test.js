@@ -1,14 +1,16 @@
 'use strict'
 
 const assert = require('node:assert/strict')
+const {spawnSync} = require('node:child_process')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
-const {generateReference, mdxSafeText, renderSignature, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
+const {generateReference, loadTransportParametersFragment, mdxSafeText, renderSignature, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
 
 const META_DIR = path.join(__dirname, 'meta')
+const TRANSPORT_FRAGMENT = path.join(META_DIR, 'fragments', 'transport-parameters.md')
 // Derived from the committed skeleton, not pinned: the refresh workflow runs
 // this suite against an installed tree, so a release that adds or removes a
 // client, a method or a page would fail a stale literal (see
@@ -118,9 +120,6 @@ test('required parameters carry the [REQUIRED] marker', t => {
 })
 
 test('a curated per-parameter description renders inside its bullet', () => {
-  // The committed tree carries no descriptions (the upstream docstrings have
-  // none to seed), so the rendering case is built on a copy.
-  const source = requireFragment('services/clusters/list_clusters.json')
   const fragmentRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-desc-'))
   try {
     fs.cpSync(META_DIR, fragmentRoot, {recursive: true})
@@ -181,12 +180,147 @@ test('sub-client hubs render as their own pages and the parent links them', () =
   assert.ok(billingHub.includes('## Sub-clients\\{#sub-clients}'), 'sub-client section')
 })
 
-test('the landing page renders install, construction and the extras note', () => {
+test('the landing page renders install, construction and the extras install commands', () => {
   const {root} = generateInto()
   const page = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/index.md'), 'utf8')
   assert.match(page, /pip install zilliz-sdk/)
   assert.match(page, /from zilliz_sdk import ZillizCloudClient/)
   assert.match(page, /## Extras-gated clients/)
+  assert.match(page, /```bash\npip install "zilliz-sdk\[milvus\]"/)
+  assert.ok(page.includes('pip install "zilliz-sdk[milvus]"'), 'milvus extra install command')
+  assert.ok(page.includes('pip install "zilliz-sdk[spark]"'), 'spark extra install command')
+  assert.ok(page.includes('pip install "zilliz-sdk[ray]"'), 'ray extra install command')
+  assert.ok(page.includes('pip install "zilliz-sdk[milvus,spark,ray]"'), 'combined extras install command')
+})
+
+test('the transport section is a shared markdown fragment included on every method page', () => {
+  const fragment = fs.readFileSync(TRANSPORT_FRAGMENT, 'utf8').trim()
+  assert.ok(fragment.length > 0)
+  assert.equal(loadTransportParametersFragment(), fragment)
+  const {root, result} = generateInto()
+  const methodPages = result.pages.filter(page => page.kind === 'method')
+  assert.ok(methodPages.length > 0)
+  for (const page of methodPages) {
+    const content = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk', page.file), 'utf8')
+    assert.ok(content.includes('**TRANSPORT PARAMETERS:**'), `${page.file} transport label`)
+    assert.ok(content.includes(fragment), `${page.file} includes the shared transport fragment`)
+    assert.match(content, /- \*\*extra_query\*\* \(\*Mapping\[str, Any\] \| None\*\) -\n\n    Additional query-string parameters/)
+  }
+  // Editing the single fragment updates every page without touching the
+  // generator or the page fragments.
+  const fragmentRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-fragment-'))
+  try {
+    fs.cpSync(META_DIR, fragmentRoot, {recursive: true})
+    fs.writeFileSync(path.join(fragmentRoot, 'fragments', 'transport-parameters.md'), 'SHARED TRANSPORT FRAGMENT MARKER.\n')
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
+    generateReference({outputRoot: out, fragmentRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+    for (const page of methodPages) {
+      const content = fs.readFileSync(path.join(out, 'content/en/reference/cloud-sdk', page.file), 'utf8')
+      assert.ok(content.includes('SHARED TRANSPORT FRAGMENT MARKER.'), `${page.file} uses the updated fragment`)
+    }
+  } finally {
+    fs.rmSync(fragmentRoot, {recursive: true, force: true})
+  }
+})
+
+test('a missing or empty transport fragment fails closed', () => {
+  const missingRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-fragment-missing-'))
+  const emptyRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-fragment-empty-'))
+  try {
+    fs.cpSync(META_DIR, missingRoot, {recursive: true})
+    fs.rmSync(path.join(missingRoot, 'fragments', 'transport-parameters.md'))
+    assert.throws(
+      () => generateReference({outputRoot: path.join(missingRoot, 'out'), fragmentRoot: missingRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
+      /CLOUD_SDK_GEN_FRAGMENT_MISSING: fragments\/transport-parameters\.md/,
+    )
+    fs.cpSync(META_DIR, emptyRoot, {recursive: true})
+    fs.writeFileSync(path.join(emptyRoot, 'fragments', 'transport-parameters.md'), '   \n')
+    assert.throws(
+      () => generateReference({outputRoot: path.join(emptyRoot, 'out'), fragmentRoot: emptyRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
+      /CLOUD_SDK_GEN_FRAGMENT_EMPTY: fragments\/transport-parameters\.md/,
+    )
+  } finally {
+    fs.rmSync(missingRoot, {recursive: true, force: true})
+    fs.rmSync(emptyRoot, {recursive: true, force: true})
+  }
+})
+
+test('every committed method page carries a curated example and descriptions for every visible parameter', () => {
+  const {pages} = require('./cloudSdkFragments').loadPages(META_DIR)
+  const methodPages = pages.filter(page => page.kind === 'method')
+  assert.ok(methodPages.length > 0)
+  for (const page of methodPages) {
+    assert.equal(typeof page.example, 'string', `${page.mount}#${page.name} example`)
+    assert.ok(page.example.trim().length > 0, `${page.mount}#${page.name} example is not empty`)
+    for (const param of page.params.filter(candidate => !candidate.plumbing)) {
+      assert.equal(typeof param.description, 'string', `${page.mount}#${page.name}.${param.name} description`)
+      assert.ok(param.description.trim().length > 0, `${page.mount}#${page.name}.${param.name} description is not empty`)
+    }
+  }
+  const {root} = generateInto()
+  const sample = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/services/clusters/list_clusters.md'), 'utf8')
+  assert.ok(sample.includes('## Example\\{#example}'), 'example heading')
+  assert.ok(sample.includes('```python\nfrom zilliz_sdk import ZillizCloudClient'), 'example code fence')
+  assert.match(sample, /- \*\*page_size\*\* \(\*int \| None\*\) -\n\n\s+Number of items to return per page\./)
+})
+
+test('every committed method example is valid Python and only passes declared parameters', () => {
+  const skeleton = SKELETON
+  const methods = new Map()
+  for (const service of skeleton.services) {
+    for (const method of service.methods) methods.set(`${service.mount}#${method.name}`, method)
+  }
+  const {pages} = require('./cloudSdkFragments').loadPages(META_DIR)
+  const payload = []
+  for (const page of pages.filter(candidate => candidate.kind === 'method')) {
+    const method = methods.get(`${page.mount}#${page.name}`)
+    payload.push({
+      key: `${page.mount}#${page.name}`,
+      example: page.example,
+      allowed: method.params.map(param => param.name),
+      hasKwargs: method.params.some(param => param.variadic),
+    })
+  }
+  const checker = `
+import ast, json, sys
+cases = json.load(sys.stdin)
+bad = []
+for case in cases:
+    try:
+        tree = ast.parse(case["example"])
+    except SyntaxError as error:
+        bad.append(f"{case['key']}: syntax {error.msg} at line {error.lineno}")
+        continue
+    allowed = set(case["allowed"])
+    mount, name = case["key"].split("#", 1)
+    expected = mount.split(".") + [name]
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        parts = []
+        current = node.func
+        while isinstance(current, ast.Attribute):
+            parts.append(current.attr)
+            current = current.value
+        if not (isinstance(current, ast.Name) and current.id == "client"):
+            continue
+        parts = list(reversed(parts))
+        if parts != expected:
+            continue
+        for keyword in node.keywords:
+            if keyword.arg is None:
+                continue
+            if keyword.arg not in allowed and not case["hasKwargs"]:
+                bad.append(f"{case['key']}: unexpected keyword {keyword.arg}")
+if bad:
+    print("\\n".join(bad))
+    sys.exit(1)
+`
+  const result = spawnSync('python3', ['-c', checker], {
+    encoding: 'utf8',
+    input: JSON.stringify(payload),
+  })
+  assert.equal(result.status, 0, result.stdout || result.stderr || 'python3 example check failed')
 })
 
 test('the sidebar nests plane → client → method with explicit keys and parens labels', () => {
@@ -249,7 +383,7 @@ test('mdxSafeText escapes bare braces and preserves code spans', () => {
 
 test('section labels exist for both locales even though P0 generates en only', () => {
   for (const locale of ['en', 'zh-CN']) {
-    for (const key of ['client', 'methods', 'requestSyntax', 'parameters', 'returnType', 'install', 'extras', 'planeLabels']) {
+    for (const key of ['client', 'methods', 'requestSyntax', 'parameters', 'returnType', 'example', 'install', 'extras', 'extrasIntro', 'extrasInstall', 'extrasNote', 'planeLabels']) {
       assert.ok(SECTION_LABELS[locale][key], `${locale}.${key}`)
     }
   }

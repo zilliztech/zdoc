@@ -11,6 +11,7 @@
   "summary": "Validate Storage Integration (POST /v2/storageIntegrations/validate).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.storage_integrations.validate_storage_integration(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        bucket_name=\"my-bucket\",\n    )",
   "signatureClass": "GeneratedStorageIntegrationsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "bucket_name",
@@ -46,7 +49,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Bucket, container, or storage name."
     },
     {
       "name": "external_cred",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cloud-specific credentials for the customer-managed key."
     },
     {
       "name": "extra_query",

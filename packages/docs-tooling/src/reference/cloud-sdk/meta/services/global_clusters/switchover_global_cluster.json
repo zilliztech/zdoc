@@ -11,6 +11,7 @@
   "summary": "Switchover Global Cluster (POST /v2/globalClusters/{globalClusterId}/switchover).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.switchover_global_cluster(\n        global_cluster_id=\"gc-xxxxxxxxxxxxxxxxxxxx\",\n        new_primary_cluster_id=\"in01-yyyyyyyyyyyyyyyyyyyy\",\n    )",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster ID."
     },
     {
       "name": "new_primary_cluster_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Secondary cluster ID to promote as the new primary cluster."
     },
     {
       "name": "extra_query",

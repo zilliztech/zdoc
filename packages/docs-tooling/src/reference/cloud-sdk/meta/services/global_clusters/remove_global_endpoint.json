@@ -11,6 +11,7 @@
   "summary": "Remove Global Endpoint (POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.remove_global_endpoint(\n        global_cluster_id=\"gc-xxxxxxxxxxxxxxxxxxxx\",\n    )",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster ID."
     },
     {
       "name": "extra_query",

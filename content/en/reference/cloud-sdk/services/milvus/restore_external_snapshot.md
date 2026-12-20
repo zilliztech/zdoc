@@ -47,21 +47,86 @@ restore_external_snapshot(
 - **target_collection_name** (*str*) -
 
     **[REQUIRED]**
+
+    Target collection name.
 - **snapshot_metadata_uri** (*str*) -
 
     **[REQUIRED]**
+
+    URI of the external snapshot metadata.
 - **cluster_id** (*str | None*) -
+
+    Identifier of the cluster.
 - **endpoint** (*str | None*) -
+
+    Milvus endpoint URL.
 - **db_name** (*str*) -
+
+    Name of the database.
 - **external_spec** (*str | Mapping[str, Any] | None*) -
+
+    External source specification.
 - **wait** (*bool*) -
+
+    Wait for the operation to reach a terminal state.
 - **token** (*str | None*) -
+
+    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
 - **on_demand** (*bool | None*) -
+
+    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
 - **allow_custom_endpoint** (*bool*) -
+
+    Allow an explicit endpoint outside the standard Zilliz Cloud domains.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-**TRANSPORT PARAMETERS:** Every method also accepts the transport kwargs `extra_query`, `extra_body`, `extra_headers`, `return_raw` and `timeout`; they are omitted from the parameter list below.
+    Per-request HTTP timeout in seconds; `None` uses the client default.
+
+**TRANSPORT PARAMETERS:**
+
+Transport keyword arguments are omitted from the parameter list above; the method signature shows which ones the method accepts.
+
+- **extra_query** (*Mapping[str, Any] | None*) -
+
+    Additional query-string parameters merged into the request query. For region-plane operations, values that conflict with the client's `project_id` or `region_id` raise `ContextMismatchError`.
+- **extra_body** (*Mapping[str, Any] | None*) -
+
+    Additional JSON body fields merged into the request body on operations that send a body.
+- **extra_headers** (*Mapping[str, str] | None*) -
+
+    Additional HTTP headers merged into the request headers.
+- **return_raw** (*bool*) -
+
+    Return the full response envelope (`code` and `data`) instead of the unwrapped `data` payload. Not accepted by `iter_*` helpers.
+- **timeout** (*float | tuple[float, float] | None*) -
+
+    Request timeout in seconds (`(connect, read)` tuple or a single value); on connect helpers it is passed to the underlying client. `None` uses the client default (`(10.0, 60.0)` for HTTP; SSE requests default to `(10.0, 310.0)`). On polling helpers that also accept `poll_interval`, `timeout` bounds the overall wait and `request_timeout` bounds each HTTP request.
+- **max_pages** (*int*) -
+
+    Maximum number of pages walked by `iter_*` helpers.
+- **poll_interval** (*float*) -
+
+    Delay in seconds between status polls on helpers that wait for a terminal state.
+- **stream** (*bool*) -
+
+    Request a streaming response on streaming methods.
+
+HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s`, `1.0s`) on timeouts, connection errors, and HTTP `500`/`502`/`503`/`504`; other methods are not retried automatically.
 
 **RETURN TYPE:**
 
 *dict[str, Any]*
+
+## Example\{#example}
+
+```python
+from zilliz_sdk import ZillizCloudClient
+
+with ZillizCloudClient() as client:
+    result = client.milvus.restore_external_snapshot(
+        target_collection_name="restored_collection",
+        snapshot_metadata_uri="s3://my-bucket/snapshots/metadata.json",
+        cluster_id="in01-xxxxxxxxxxxxxxxxxxxx",
+        wait=True,
+    )
+```

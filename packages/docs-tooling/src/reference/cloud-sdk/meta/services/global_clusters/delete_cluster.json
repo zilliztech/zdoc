@@ -11,6 +11,7 @@
   "summary": "Delete Global Member Cluster (DELETE /v2/globalClusters/{globalClusterId}/clusters/{clusterId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.delete_cluster(\n        global_cluster_id=\"gc-xxxxxxxxxxxxxxxxxxxx\",\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n    )",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster ID."
     },
     {
       "name": "cluster_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "extra_query",

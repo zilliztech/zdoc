@@ -11,6 +11,7 @@
   "summary": "Create Spark JAR Job (POST /v2/projects/{projectId}/jobs/jar).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.create_spark_jar_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        input={\"type\": \"volume\", \"volumeName\": \"incoming\", \"paths\": [\"datasets/base/\"], \"format\": \"parquet\"},\n        output={\"type\": \"volume\", \"volumeName\": \"incoming\", \"path\": \"results/jar/\", \"format\": \"parquet\", \"writeMode\": \"ERROR_IF_EXISTS\"},\n        artifact={\"volumeName\": \"incoming\", \"path\": \"jobs/example.jar\"},\n        main_class=\"com.example.MySparkJob\",\n        arguments=[\"--date\", \"2026-01-01\"],\n    )",
   "signatureClass": "GeneratedSparkJobsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "idempotency_key",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Idempotency key for the request."
     },
     {
       "name": "description",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "region_id",
@@ -60,7 +64,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "input",
@@ -70,7 +75,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Input data resource reference for the job."
     },
     {
       "name": "output",
@@ -80,7 +86,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Output data resource reference for the job."
     },
     {
       "name": "resource_size",
@@ -90,7 +97,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Resource size for the job."
     },
     {
       "name": "timeout_seconds",
@@ -100,7 +108,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Job timeout in seconds."
     },
     {
       "name": "artifact",
@@ -110,7 +119,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Spark job artifact: a `volume://` URI or mapping with the artifact location."
     },
     {
       "name": "main_class",
@@ -120,7 +130,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Main class of the Spark JAR."
     },
     {
       "name": "arguments",
@@ -130,7 +141,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Command-line arguments passed to the job or script."
     },
     {
       "name": "job_parameters",
@@ -140,7 +152,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Template parameters for placeholder substitution in job arguments."
     },
     {
       "name": "spark_conf",
@@ -150,7 +163,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Allowed Spark configuration overrides."
     },
     {
       "name": "extra_query",
