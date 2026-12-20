@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.5.x
 deprecate_since: false
 notebook: false
-description: "This is an enumeration that provides the following constants. | Python"
+description: "\"This is an enumeration that provides the following constants. | Python\" | Python"
 type: docx
 token: NV3Ud1M9iojhaSxZY4ec8RjgnlP
 sidebar_position: 1
@@ -25,35 +25,69 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # BulkFileType
 
 This is an enumeration that provides the following constants.
 
-## Constants\{#constants}
+```python
+class BulkFileType(IntEnum):
+    NUMPY = 1
+    NPY = 1
+    JSON = 2
+    JSON_RB = 2
+    PARQUET = 3
+    CSV = 4
+    JSONL = 5
+```
 
-- **NPY** = 1
+**Constants:**
+
+- **NUMPY** (1)
 
     Sets the file type to **NumPy** (*.npy*).
 
-- **JSON** = 2
+- **NPY** (1)
 
-    Sets the file type to **JSON** (*.json*). 
+    **Deprecated.** Use **NUMPY** instead.
 
-- **PARQUET** = 3
+    Sets the file type to **NumPy** (*.npy*).
+
+- **JSON** (2)
+
+    Sets the file type to **JSON** (*.json*).
+
+- **JSON_RB** (2)
+
+    **Deprecated.** Use **JSON** instead.
+
+    Sets the file type to row-based **JSON** (*.json*).
+
+- **PARQUET** (3)
 
     Sets the file type to [Parquet](https://parquet.apache.org/) (*.parquet*).
 
-- **CSV** = 4
+- **CSV** (4)
 
     Sets the file type to **CSV** (*.csv*).
 
-## Examples\{#examples}
+- **JSONL** (5)
+
+    Sets the file type to JSON Lines (*.jsonl*).
+
+## Example\{#example}
 
 ```python
-from pymilvus import LocalBulkWriter, BulkFileType
+from pathlib import Path
+from pymilvus import CollectionSchema, FieldSchema, DataType
+from pymilvus.bulk_writer import LocalBulkWriter, BulkFileType
+
+OUTPUT_PATH = "/tmp/output"
+
+# Set up a schema
+schema = CollectionSchema(fields=[
+    FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
+    FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=5),
+])
 
 local_writer = LocalBulkWriter(
     schema=schema,

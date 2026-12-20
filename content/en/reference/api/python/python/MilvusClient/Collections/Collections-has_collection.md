@@ -1,0 +1,93 @@
+---
+title: "has_collection() | Python"
+slug: /python/python/Collections-has_collection
+sidebar_label: "has_collection()"
+beta: false
+added_since: v2.3.x
+last_modified: false
+deprecate_since: false
+notebook: false
+description: "\"This operation checks whether a specific collection exists. | Python"
+type: docx
+token: SSQ6dFGdxouy7hxRwCOcatnEn0e
+sidebar_position: 14
+keywords: 
+  - Pinecone vector database
+  - Audio search
+  - what is semantic search
+  - Embedding model
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - has_collection()
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# has_collection()
+
+This operation checks whether a specific collection exists.
+
+## Request Syntax\{#request-syntax}
+
+```python
+has_collection(
+    collection_name: str,
+    timeout: Optional[float] = None
+) -> Bool
+```
+
+**PARAMETERS:**
+
+- **collection_name** (*str*)
+
+    **[REQUIRED]**
+
+    The name of a collection.
+
+- **timeout** (*float* | *None*)
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
+
+**RETURN TYPE:**
+
+*bool*
+
+**RETURNS:**
+
+A boolean value indicating whether the specified collection exists.
+
+**EXCEPTIONS:**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Example\{#example}
+
+```python
+from pymilvus import MilvusClient
+
+# 1. Set up a milvus client
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN"
+)
+
+# 2. Create a collection
+client.create_collection(collection_name="test_collection", dimension=5)
+
+# 3. Check whether a collection named \`test_collection\` exists
+client.has_collection(collection_name="test_collection") 
+
+# True
+
+# 4. Check whether a collection named \`test_collection_2\` exists
+client.has_collection(collection_name="test_collection_2") 
+
+# False
+```
+

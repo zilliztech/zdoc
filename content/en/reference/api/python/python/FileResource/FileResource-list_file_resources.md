@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \"get\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python"
+description: "\"Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \\\"get\\\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python\" | Python"
 type: docx
 token: VWCwdHpnbofX9pxw4D1chAghnJg
 sidebar_position: 2
@@ -25,14 +25,17 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # list_file_resources()
 
 Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `add_file_resource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated "get" API for a single resource — `list_file_resources()` is the canonical way to inspect registered resources.
 
-## Request syntax\{#request-syntax}
+**EXCEPTIONS:**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Request Syntax\{#request-syntax}
 
 ```python
 list_file_resources(
@@ -41,24 +44,28 @@ list_file_resources(
 )
 ```
 
-**PARAMETERS**:
+**PARAMETERS:**
 
-- **timeout** (*float* | *None*) -<br/>
-   The timeout duration (in seconds) for this operation. A value of `None` indicates that no timeout is applied.
+- **timeout** (*float* | *None*)
+ The timeout duration (in seconds) for this operation. A value of `None` indicates that no timeout is applied.
 
-**RETURNS**:
+**RETURN TYPE:**
+
+*list[FileResourceInfo]*
+
+**RETURNS:**
 
 *list[FileResourceInfo]*
 
 Each element of the returned list exposes the following attributes:
 
-- **name** (*str*) -<br/>
-   The name under which the resource was registered.
+- **name** (*str*)
+ The name under which the resource was registered.
 
-- **path** (*str*) -<br/>
-   The object-store key of the registered file, including the `rootPath` prefix.
+- **path** (*str*)
+ The object-store key of the registered file, including the `rootPath` prefix.
 
-## Examples\{#examples}
+## Example\{#example}
 
 ```python
 from pymilvus import MilvusClient

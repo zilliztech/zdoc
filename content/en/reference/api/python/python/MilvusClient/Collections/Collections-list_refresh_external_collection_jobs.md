@@ -1,0 +1,149 @@
+---
+title: "list_refresh_external_collection_jobs() | Python"
+slug: /python/python/Collections-list_refresh_external_collection_jobs
+sidebar_label: "list_refresh_external_collection_jobs()"
+beta: PUBLIC
+added_since: v3.0.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "\"This operation lists the external collection refresh jobs of all or specified collections. | Python"
+type: docx
+token: VkBFdLHwao9hVMxzRurcBYIynFh
+sidebar_position: 29
+keywords: 
+  - Large language model
+  - Vectorization
+  - k nearest neighbor algorithm
+  - ANNS
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - list_refresh_external_collection_jobs()
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# list_refresh_external_collection_jobs()
+
+This operation lists the external collection refresh jobs of all or specified collections.
+
+## Request Syntax\{#request-syntax}
+
+```python
+def list_refresh_external_collection_jobs(
+    collection_name: str = "",
+    timeout: Optional[float] = None,
+    **kwargs,
+) -> List
+```
+
+**PARAMETERS:**
+
+- **collection_name** (*string*)
+
+    The name of the target collection. If this parameter is left unspecified, the refresh jobs of all external collections are turned.
+
+- **timeout** (*float*)
+
+    The timeout duration for this operation. 
+
+    Setting this to **None** indicates that this operation times out when any response arrives or any error occurs.
+
+**RETURN TYPE:**
+
+*List*
+
+**RETURNS:**
+
+A list of **RefreshExternalCollectionJobInfo** objects, each recording the details of the an external collection refresh job.
+
+```python
+{
+    'job_id': 4325693842392,
+    'collection_name': 'test_collection',
+    'state': 'RefreshInProgress',
+    'progress': 67,
+    'reason': ''
+    'external_source': 's3://s3.<region-id>.amazonaws.com/<bucket>/' 
+    'start_time': 1776470400000
+    'end_time': 1776470434567    
+}
+```
+
+**PARAMETERS:**
+
+- **job_id** (*int*)
+
+    The job ID specified in the current request.
+
+- **collection_name** (*string*)
+
+    The name of the external collection specified in `refresh_external_collection()`.
+
+- **state** (*string*)
+
+    The current state of the specified job. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`. Possible values are:
+
+    - RefreshPending
+
+    - RefreshInProgress
+
+    - RefreshFailed
+
+    - RefreshCompleted
+
+- **progress** (*int*)
+
+    The current progress of the specified job. The value is an integer ranging from 0 to 100.
+
+- **external_source** (*str*)
+
+    The external source URI specified in `refresh_external_collection()`.
+
+- **external_specs** (*str*)
+
+    The external specs specified in `refresh_external_collection()`.
+
+- **reason** (*str*)
+
+    The error prompt if the refresh operation failed. It is an empty string in normal cases.
+
+- **start_time** (*int*)
+
+    The timestamp in milliseconds at which the specified job starts.
+
+- **end_time** (*int*)
+
+    The timestamp in milliseconds at which the specified job ends.
+
+**EXCEPTIONS:**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Example\{#example}
+
+```python
+from pymilvus import MilvusClient
+
+# 1. Set up a milvus client
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN"
+)
+
+# 2. List the refresh jobs of all external collections
+jobs = client.list_refresh_external_collection_jobs()
+print(jobs)
+
+# 3. List the refresh jobs of a specific external collection
+jobs = client.list_refresh_external_collection_jobs(
+    collection_name="test_collection"
+)
+for job in jobs:
+    print(job)
+```
+

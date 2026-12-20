@@ -1,0 +1,162 @@
+---
+title: "list_import_jobs() | Python"
+slug: /python/python/BulkImport-list_import_jobs
+sidebar_label: "list_import_jobs()"
+beta: false
+added_since: Inherit
+last_modified: v2.6.x
+deprecate_since: false
+notebook: false
+description: "\"This function lists bulk import jobs with optional collection and pagination filters. | Python\" | Python"
+type: docx
+token: N13hd7jVjoA6B1xlgwic2GKRn5f
+sidebar_position: 3
+keywords: 
+  - Question answering system
+  - llm-as-a-judge
+  - hybrid vector search
+  - Video deduplication
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - list_import_jobs()
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# list_import_jobs()
+
+Adds project_id and region_id filtering.
+
+## Request Syntax\{#request-syntax}
+
+```python
+# include-start milvus
+list_import_jobs(
+    url: str,
+    collection_name: str = "",
+    db_name: str = "",
+    api_key: str = "",
+    page_size: int = 10,
+    current_page: int = 1,
+    verify: Optional[Union[bool, str]] = True,
+    cert: Optional[Union[str, tuple]] = None,
+    headers: Optional[Dict[str, str]] = None,
+    **kwargs,
+) -> requests.Response
+# include-end
+# include-start zilliz
+list_import_jobs(
+    url: str,
+    collection_name: str = "",
+    db_name: str = "",
+    cluster_id: str = "",
+    project_id: str = "",
+    region_id: str = "",
+    api_key: str = "",
+    page_size: int = 10,
+    current_page: int = 1,
+    verify: Optional[Union[bool, str]] = True,
+    cert: Optional[Union[str, tuple]] = None,
+    headers: Optional[Dict[str, str]] = None,
+    **kwargs,
+) -> requests.Response
+# include-end
+```
+
+**PARAMETERS:**
+
+- **url** (*str*)
+**[REQUIRED]**
+
+    The Milvus server endpoint, such as `http://localhost:19530`.
+
+- **collection_name** (*str*)
+Default: `""`
+The name of the collection whose import jobs are listed.
+
+- **db_name** (*str*)
+Default: `""`
+The name of the database whose import jobs are listed.
+
+- **cluster_id** (*str*)
+Default: `""`
+The ID of a Milvus instance on Zilliz Cloud.
+
+- **project_id** (*str*)
+Default: `""`
+The ID of the project on Zilliz Cloud, for project databases.
+
+- **region_id** (*str*)
+Default: `""`
+The ID of the region on Zilliz Cloud, for project databases.
+
+- **api_key** (*str*)
+Default: `""`
+
+    The Milvus authentication token, such as `root:Milvus`.
+
+- **page_size** (*int*)
+Default: `10`
+The maximum number of import jobs to return per page.
+
+- **current_page** (*int*)
+Default: `1`
+The one-based page number to return.
+
+- **verify** (*Optional[Union[bool, str]]*)
+Default: `True`
+The TLS verification setting. Use `True` to verify with the default trust store or provide a CA certificate path.
+
+- **cert** (*Optional[Union[str, tuple]]*)
+Default: `None`
+The client certificate path, or a certificate and private-key pair for mutual TLS.
+
+- **headers** (*Optional[Dict[str, str]]*)
+Default: `None`
+Extra HTTP headers merged into the request; a caller's value overrides the SDK default for the same name.
+
+- **kwargs** (*Any*)
+The additional options forwarded to the HTTP request.
+
+**RETURN TYPE:**
+
+*requests.Response*
+
+**RETURNS:**
+
+HTTP response containing the matching import jobs and pagination information.
+
+**EXCEPTIONS:**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+Raised when the server rejects the request or the RPC fails. Inspect the server error message for exact failure details.
+
+## Example\{#example}
+
+The example lists import jobs from a Milvus server.
+
+```python
+# include-start milvus
+from pymilvus.bulk_writer import list_import_jobs
+
+response = list_import_jobs(
+    url="YOUR_CLUSTER_ENDPOINT",
+    api_key="YOUR_CLUSTER_TOKEN",
+    collection_name="book_chunks",
+)
+print(response.json())
+# include-end
+# include-start zilliz
+from pymilvus.bulk_writer import list_import_jobs
+
+response = list_import_jobs(
+    url="https://api.cloud.zilliz.com",
+    api_key="YOUR_API_KEY",
+    project_id="proj-xxxx",
+    region_id="aws-us-west-2",
+)
+print(response.json())
+# include-end
+```

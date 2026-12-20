@@ -1,0 +1,76 @@
+---
+title: "FunctionType | Python"
+slug: /python/python/Collections-FunctionType
+sidebar_label: "FunctionType"
+beta: false
+added_since: v2.5.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "\"This is an enumeration that provides the following constants. | Python"
+type: docx
+token: IU0idURLBoJNlZxgkiUcQaOYnIf
+sidebar_position: 19
+keywords: 
+  - llm eval
+  - Sparse vs Dense
+  - Dense vector
+  - Hierarchical Navigable Small Worlds
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - FunctionType
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# FunctionType
+
+This is an enumeration that provides the following constants.
+
+```python
+class FunctionType(IntEnum):
+    UNKNOWN = 0
+    BM25 = 1
+    TEXTEMBEDDING = 2
+    RERANK = 3
+    MINHASH = 4
+```
+
+**Constants:**
+
+- **BM25** (1)
+
+    Sets the function type to BM25. This indicates that Milvus will utilize the BM25 algorithm to generate sparse embeddings for a designated VARCHAR or TEXT field.
+
+- **TEXTEMBEDDING** (2)
+
+    Sets the function type to TEXTEMBEDDING. This indicates that Milvus will transform raw text data from a VARCHAR or TEXT field into vector embeddings by automatically calling external model providers.
+
+- **RERANK** (3)
+
+    Sets the function type to **RERANK**. This indicates that Milvus will use a ranker to rerank candidates for improved search performance.
+
+- **MINHASH** (4)
+
+    Sets the function type to **MINHASH**. This indicates that Milvus will use the MinHash algorithm to generate a binary vector embedding for a designated VARCHAR or TEXT field.
+
+## Example\{#example}
+
+```python
+from pymilvus import MilvusClient, Function, FunctionType
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN"
+)
+
+# Create a BM25 function that generates sparse embeddings from a text field
+bm25_function = Function(
+    name="bm25",
+    function_type=FunctionType.BM25,
+    input_field_names=["text"],
+    output_field_names=["sparse_vector"],
+)
+```

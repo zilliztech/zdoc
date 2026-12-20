@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve. | Python"
+description: "\"Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\\\"type\\\" \\\"remote\\\", \\\"resourcename\\\": \\\"\\\", \\\"filename\\\": \\\"\\\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve. | Python\" | Python"
 type: docx
 token: F9CHd2o4po3VC2xX3zHczWVan2c
 sidebar_position: 1
@@ -25,14 +25,17 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # add_file_resource()
 
 Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extra_dict_file` on the `jieba` tokenizer, `stop_words_file` on the `stop` filter, `word_list_file` on the `decompounder` filter, and `synonyms_file` on the `synonym` filter — using `{"type": "remote", "resource_name": "<name>", "file_name": "<file_name>"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve.
 
-## Request syntax\{#request-syntax}
+**EXCEPTIONS:**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+
+    This exception will be raised when any error occurs during this operation.
+
+## Request Syntax\{#request-syntax}
 
 ```python
 add_file_resource(
@@ -43,22 +46,26 @@ add_file_resource(
 )
 ```
 
-**PARAMETERS**:
+**PARAMETERS:**
 
-- **name** (*str*) -<br/>
-   The unique name to register the resource under. This value is what you later pass as `resource_name` in analyzer configurations that reference this resource.
+- **name** (*str*)
+ The unique name to register the resource under. This value is what you later pass as `resource_name` in analyzer configurations that reference this resource.
 
-- **path** (*str*) -<br/>
-   The object key of the file in the object store configured for the Milvus cluster, **including the `rootPath` prefix**. For example, if the cluster's `rootPath` is `file` and you uploaded the file to `s3://<bucket>/file/dict.txt`, set `path` to `"file/dict.txt"`. A path that does not resolve to an existing object causes the call to fail with `MilvusException` (`code=65535`, `message="file resource path not exist"`).
+- **path** (*str*)
+ The object key of the file in the object store configured for the Milvus cluster, **including the rootPath prefix**. For example, if the cluster's `rootPath` is `file` and you uploaded the file to `s3://<bucket>/file/dict.txt`, set `path` to `"file/dict.txt"`. A path that does not resolve to an existing object causes the call to fail with `MilvusException` (`code=65535`, `message="file resource path not exist"`).
 
-- **timeout** (*float* | *None*) -<br/>
-   The timeout duration (in seconds) for this operation. A value of `None` indicates that no timeout is applied.
+- **timeout** (*float* | *None*)
+ The timeout duration (in seconds) for this operation. A value of `None` indicates that no timeout is applied.
 
-**RETURNS**:
+**RETURN TYPE:**
 
 *None*
 
-## Examples\{#examples}
+**RETURNS:**
+
+*None*
+
+## Example\{#example}
 
 ```python
 from pymilvus import MilvusClient
