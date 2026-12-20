@@ -136,6 +136,12 @@ export function parseManualConfig(text: string, context: DiagnosticContext & {
           for (const field of ['added_since', 'description', 'last_modified', 'type', 'token'] as const) {
             if (field in record) check.string(record[field], ['metadata', key, field])
           }
+          // The publisher quotes the description and appends the language suffix. Metadata that
+          // already carries published front-matter quotes is emitted twice and shows up as
+          // description: "\"...\" | Python" on the site.
+          if (typeof record.description === 'string' && (record.description.startsWith('"') || record.description.endsWith('"'))) {
+            check.error(['metadata', key, 'description'], 'description must be plain prose without wrapping quotes', 'CONFIG_DESCRIPTION_INVALID')
+          }
           if ('deprecate_since' in record && record.deprecate_since !== false) check.string(record.deprecate_since, ['metadata', key, 'deprecate_since'])
           if ('notebook' in record && typeof record.notebook !== 'boolean') check.error(['metadata', key, 'notebook'], 'notebook must be a boolean')
           if ('sidebar_position' in record && (typeof record.sidebar_position !== 'number' || !Number.isInteger(record.sidebar_position))) {

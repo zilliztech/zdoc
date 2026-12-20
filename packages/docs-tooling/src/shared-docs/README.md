@@ -360,7 +360,9 @@ reach page front matter.
 
 Manual-layout byte fidelity against the SDK reference this migration replaces:
 `metadata` entries carry the per-page truth the old pipeline published
-(`description` overrides the derived first paragraph, `beta: false` keeps the
+(`description` overrides the derived first paragraph and must be plain prose:
+the publisher quotes it and appends the language suffix, so wrapping quotes or
+a copied language suffix would be emitted twice; `beta: false` keeps the
 lowercase spelling those pages already publish, `keywords` renders with the
 writer's trailing space); heading fragments resolve in either anchor scheme
 and are rewritten to the projected heading id; a published page wins its
