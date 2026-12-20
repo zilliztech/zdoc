@@ -11,6 +11,7 @@
   "summary": "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.run(lambda: \"hello from Ray\", num_cpus=0)",
   "signatureClass": "RayDataClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "Callable[..., _R]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Function to execute as a cluster-side Ray driver task."
     },
     {
       "name": "num_cpus",
@@ -32,14 +34,16 @@
         "literal": 0
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of CPUs reserved for the Ray driver task (defaults to 0, the Ray head)."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

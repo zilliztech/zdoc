@@ -11,6 +11,7 @@
   "summary": "List all databases on the target endpoint.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.databases.list()",
   "signatureClass": "MilvusDatabasesClient",
   "generated": false,
   "http": null,
@@ -21,7 +22,8 @@
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

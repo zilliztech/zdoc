@@ -11,6 +11,7 @@
   "summary": "Query Daily Usage (POST /v2/usage/query).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.billing.usage.query_usage(\n        start=\"2026-01-01T00:00:00Z\",\n        end=\"2026-01-07T00:00:00Z\",\n    )",
   "signatureClass": "GeneratedUsageClient",
   "generated": true,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Start of the usage period in RFC 3339 UTC format (must be midnight UTC)."
     },
     {
       "name": "end",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "End of the usage period in RFC 3339 UTC format (must be midnight UTC)."
     },
     {
       "name": "extra_query",

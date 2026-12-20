@@ -11,6 +11,7 @@
   "summary": "Synchronously delete a file or directory prefix inside a managed volume.",
   "docstring": "Accepts explicit args or a ``volume://<volume_name>/<path>`` URI. For very large directories\nwhere the server hits its per-request time budget and returns ``truncated=True``, repeats the\nsynchronous batch delete call until all objects under the prefix are removed.",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.delete_files(\n        volume_name=\"incoming\",\n        prefix=\"samples/\",\n        dir=True,\n    )",
   "signatureClass": "VolumesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "prefix",
@@ -32,7 +34,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Relative file path or directory prefix."
     },
     {
       "name": "dir",
@@ -42,7 +45,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "When true, delete a directory prefix recursively; false deletes a single file."
     },
     {
       "name": "extra_query",

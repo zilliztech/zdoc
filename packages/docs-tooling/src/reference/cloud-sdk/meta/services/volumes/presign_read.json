@@ -11,6 +11,7 @@
   "summary": "Request a presigned read URL for a Volume file or ``volume://`` URI and return a PresignedReadObject.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    obj = client.volumes.presign_read(\n        \"incoming\",\n        \"samples/records.parquet\",\n        expire_seconds=600,\n    )\n    data = obj.read_bytes()",
   "signatureClass": "VolumesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "relative_path",
@@ -32,7 +34,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Object path relative to the volume root."
     },
     {
       "name": "expire_seconds",
@@ -42,7 +45,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Presigned URL lifetime in seconds (1 to 43200)."
     },
     {
       "name": "extra_query",

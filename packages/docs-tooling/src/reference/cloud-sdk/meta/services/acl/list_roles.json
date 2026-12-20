@@ -11,6 +11,7 @@
   "summary": "List ACL roles for a scope (GET /v2/roles).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.list_roles(\n        role_type=\"project\",\n        page_size=10,\n    )",
   "signatureClass": "AclClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Role scope: `org` or `project`."
     },
     {
       "name": "project_id",
@@ -32,7 +34,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "current_page",
@@ -42,7 +45,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "page_size",
@@ -52,14 +56,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": {

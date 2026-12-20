@@ -11,6 +11,7 @@
   "summary": "Prepare the cluster via ComputeProxy/Prepare and return a connected SparkSession.",
   "docstring": "To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.\ndriver_cu defaults to executor_cu. Omit all three to use the service default.\nExiting a ``with client.spark.connect() as spark:`` block only closes the local Spark\nsession (preserving the warm remote cluster); use ``client.spark.cluster()`` to stop\nthe remote companion cluster automatically on exit.",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    # Requires the [spark] extra: pip install \"zilliz-sdk[spark]\"\n    spark = client.spark.connect(\n        executor_cu=2,\n        executor_count=2,\n    )\n    spark.read.parquet(\"volume://incoming/docs.parquet\").show()",
   "signatureClass": "SparkDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Driver compute units."
     },
     {
       "name": "executor_cu",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Executor compute units."
     },
     {
       "name": "executor_count",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of Spark executors."
     },
     {
       "name": "timeout",
@@ -74,7 +78,8 @@
         "literal": 30
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
     },
     {
       "name": "max_transient_unavailable",
@@ -84,7 +89,8 @@
         "literal": 3
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster."
     },
     {
       "name": "on_stage",
@@ -94,7 +100,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional callback invoked with each `PrepareStatus` update."
     },
     {
       "name": "collect_row_limit",
@@ -104,7 +111,8 @@
         "literal": 100000
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of rows a Spark DataFrame action may collect."
     },
     {
       "name": "enable_row_cap",
@@ -114,7 +122,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Enforce the client-side collect row limit."
     },
     {
       "name": "enable_progress",
@@ -124,7 +133,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Show Spark progress output."
     },
     {
       "name": "enable_cell_tags",
@@ -134,7 +144,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Attach cell-correlation tags to Spark requests."
     },
     {
       "name": "session_tags",
@@ -144,7 +155,8 @@
         "literal": []
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional Spark session tags."
     },
     {
       "name": "max_retries",
@@ -154,7 +166,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of retries."
     },
     {
       "name": "force_rebuild",
@@ -164,7 +177,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Force the compute cluster to rebuild."
     },
     {
       "name": "target",
@@ -174,7 +188,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
     },
     {
       "name": "insecure",
@@ -184,7 +199,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
     },
     {
       "name": "channel_options",
@@ -194,7 +210,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
     },
     {
       "name": "root_certificates",
@@ -204,7 +221,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
     },
     {
       "name": "user_id",
@@ -214,7 +232,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Organization member user ID."
     },
     {
       "name": "session_id",
@@ -224,7 +243,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Spark Connect session ID."
     },
     {
       "name": "params",
@@ -234,7 +254,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional Spark Connect channel parameters."
     },
     {
       "name": "frame_output",
@@ -244,7 +265,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional callback converting a Spark DataFrame result to a dict."
     }
   ],
   "pagination": null,

@@ -11,6 +11,7 @@
   "summary": "Iterate all items from list_project_pipeline_runs across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.pipelines.iter_project_pipeline_runs(limit=10):\n        print(item)",
   "signatureClass": "GeneratedPipelinesClient",
   "generated": true,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "pipeline_id",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Pipeline."
     },
     {
       "name": "notebook_id",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
     },
     {
       "name": "trigger_type",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter by Pipeline run trigger type."
     },
     {
       "name": "states",
@@ -74,7 +80,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Pipeline runs by execution state."
     },
     {
       "name": "search",
@@ -84,7 +91,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Case-insensitive keyword search filter."
     },
     {
       "name": "include_interactive",
@@ -94,7 +102,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Include interactive Notebook executions alongside Pipeline runs."
     },
     {
       "name": "execution_mode",
@@ -104,7 +113,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter by execution mode: `BATCH` for Pipeline runs or `INTERACTIVE` for Notebook executions."
     },
     {
       "name": "after_id",
@@ -114,7 +124,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`."
     },
     {
       "name": "page",
@@ -124,7 +135,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number (1 to 10000)."
     },
     {
       "name": "limit",
@@ -134,7 +146,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "extra_query",

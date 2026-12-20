@@ -11,6 +11,7 @@
   "summary": "Delete On-Demand Cluster (DELETE /v2/clusters/onDemandClusters/{CLUSTER_ID}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.clusters.drop_query_cluster(cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\")",
   "signatureClass": "GeneratedClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "extra_query",

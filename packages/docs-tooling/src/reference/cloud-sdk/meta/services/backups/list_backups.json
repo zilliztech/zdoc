@@ -11,6 +11,7 @@
   "summary": "List Backups (GET /v2/backups).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.backups.list_backups(page_size=10)",
   "signatureClass": "GeneratedBackupsClient",
   "generated": true,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "cluster_id",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "creation_method",
@@ -52,7 +55,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter by backup creation method."
     },
     {
       "name": "backup_type",
@@ -62,7 +66,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Backup type: `CLUSTER` or `COLLECTION`."
     },
     {
       "name": "start",
@@ -72,7 +77,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Start of the backup time range in ISO 8601 UTC format."
     },
     {
       "name": "end",
@@ -82,7 +88,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "End of the backup time range in ISO 8601 UTC format."
     },
     {
       "name": "page_size",
@@ -92,7 +99,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "current_page",
@@ -102,7 +110,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "extra_query",

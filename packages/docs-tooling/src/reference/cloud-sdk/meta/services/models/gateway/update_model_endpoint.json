@@ -11,6 +11,7 @@
   "summary": "Update a project-scoped model endpoint in a region (PATCH /v2/models/endpoints/{endpointId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.gateway.update_model_endpoint(\n        endpoint_id=\"ep-xxxxxxxx\",\n        exposure=\"PRIVATE\",\n        status=\"ACTIVE\",\n    )",
   "signatureClass": "GeneratedModelGatewayClient",
   "generated": true,
   "http": {
@@ -26,7 +27,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the model endpoint."
     },
     {
       "name": "project_id",
@@ -36,7 +38,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -46,7 +49,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "upstream_model",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream model identifier."
     },
     {
       "name": "credential_id",
@@ -66,7 +71,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model credential ID."
     },
     {
       "name": "endpoint_url",
@@ -76,7 +82,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream provider endpoint URL."
     },
     {
       "name": "vendor_region",
@@ -86,7 +93,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider region (for example, `us-east-1`)."
     },
     {
       "name": "exposure",
@@ -96,7 +104,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Endpoint exposure mode."
     },
     {
       "name": "status",
@@ -106,7 +115,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model endpoint status."
     },
     {
       "name": "rpm_limit",
@@ -116,7 +126,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Requests-per-minute limit for the model endpoint."
     },
     {
       "name": "tpm_limit",
@@ -126,7 +137,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Tokens-per-minute limit for the model endpoint."
     },
     {
       "name": "tags",
@@ -136,7 +148,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Endpoint tags."
     },
     {
       "name": "extra_query",

@@ -11,6 +11,7 @@
   "summary": "List Cloud Providers (GET /v2/clouds).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.clouds.list()",
   "signatureClass": "GeneratedCloudsClient",
   "generated": true,
   "http": {

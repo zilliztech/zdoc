@@ -11,6 +11,7 @@
   "summary": "Set Backup Policy (POST /v2/clusters/{CLUSTER_ID}/backups/policy).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.backups.set_backup_policy(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        enabled=True,\n    )",
   "signatureClass": "GeneratedBackupsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "enabled",
@@ -38,7 +40,8 @@
       "annotation": "bool",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether the resource or rule is enabled."
     },
     {
       "name": "frequency",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Week days for the backup policy as comma-separated numbers from 1 (Monday) to 7 (Sunday)."
     },
     {
       "name": "start_time",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Start timestamp in ISO 8601 UTC format."
     },
     {
       "name": "retention_days",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of days to retain backups."
     },
     {
       "name": "cross_region_copies",
@@ -78,7 +84,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cross-region backup copies or policies."
     },
     {
       "name": "extra_query",

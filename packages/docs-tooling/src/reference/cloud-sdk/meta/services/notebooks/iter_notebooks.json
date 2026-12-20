@@ -11,6 +11,7 @@
   "summary": "Iterate all items from list_notebooks across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.notebooks.iter_notebooks(limit=10):\n        print(item)",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "after_id",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`."
     },
     {
       "name": "page",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number (1 to 10000)."
     },
     {
       "name": "limit",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "folder_id",
@@ -74,7 +80,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Notebook folder ID; an empty string selects the project root where supported."
     },
     {
       "name": "include_subfolders",
@@ -84,7 +91,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Include Notebooks in subfolders."
     },
     {
       "name": "search",
@@ -94,7 +102,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Case-insensitive keyword search filter."
     },
     {
       "name": "created_by",
@@ -104,7 +113,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter by creator principal ID."
     },
     {
       "name": "extra_query",

@@ -11,6 +11,7 @@
   "summary": "Close the local SparkSession without stopping the remote companion Spark cluster.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    client.spark.close()",
   "signatureClass": "SparkDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Interrupt running Spark statements when stopping or closing the session."
     }
   ],
   "pagination": null,

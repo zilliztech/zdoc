@@ -11,6 +11,7 @@
   "summary": "Generate text embeddings via the Unified Model Gateway (`POST /v2/model/embeddings`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.embed(\n        [\"Zilliz Cloud manages scalable vector search.\"],\n        model=\"openai/text-embedding-3-small\",\n        dimensions=1536,\n    )",
   "signatureClass": "ModelsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str | Sequence[str]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Text or list of texts to embed."
     },
     {
       "name": "model",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Embedding model identifier (for example, `openai/text-embedding-3-small`)."
     },
     {
       "name": "encoding_format",
@@ -40,7 +43,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Embedding encoding format (for example, `float`)."
     },
     {
       "name": "dimensions",
@@ -50,7 +54,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Output embedding dimensions."
     },
     {
       "name": "input_type",
@@ -60,7 +65,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Embedding input type hint (for example, `search_query` or `search_document`)."
     },
     {
       "name": "extra_body",
@@ -90,7 +96,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional HTTP headers for the Model Gateway request."
     }
   ],
   "pagination": null,

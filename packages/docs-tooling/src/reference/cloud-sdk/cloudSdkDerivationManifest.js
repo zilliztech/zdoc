@@ -56,6 +56,7 @@ function isDerivationInput(relative) {
   // (services/acl/create_role.json) — every fragment under services/, any
   // depth.
   if (/^services\/[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)*\.json$/u.test(relative)) return true
+  if (/^fragments\/[a-z0-9][a-z0-9._-]*\.md$/u.test(relative)) return true
   if (/^i18n\/[a-z]{2}(?:-[A-Z]{2})?\.json$/u.test(relative)) return true
   return false
 }

@@ -237,12 +237,14 @@ function readNarrativeLayer(metaDir) {
         const page = JSON.parse(fs.readFileSync(path.join(servicesRoot, relative), 'utf8'))
         const narrative = {title: page.title, order: page.order, summary: page.summary, nextChannel: page.nextChannel}
         if (page.kind === 'method') {
-            // Curated per-parameter descriptions are part of the narrative
-            // layer: the bootstrap never seeds them, so a refresh must carry
-            // them over or a pin bump would wipe the reviewed prose.
+            // Curated per-parameter descriptions and the reviewed example are
+            // part of the narrative layer: the bootstrap seeds defaults, so a
+            // refresh must carry reviewed wording over or a pin bump would
+            // reset it.
             narrative.paramDescriptions = Object.fromEntries(
                 page.params.filter(param => typeof param.description === 'string').map(param => [param.name, param.description]),
             )
+            if (typeof page.example === 'string') narrative.example = page.example
             methodPages.set(`${page.mount}#${page.name}`, narrative)
         } else hubs.set(page.mount, narrative)
     }
@@ -328,6 +330,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         }
         page = setPageGate(page, before.nextChannel)
         if (page.kind === 'method') {
+            if (typeof before.example === 'string') page.example = before.example
             for (const [paramName, description] of Object.entries(before.paramDescriptions ?? {})) {
                 const param = page.params.find(candidate => candidate.name === paramName)
                 if (param) param.description = description
@@ -376,11 +379,29 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
         entry.order = order
     }
     writeJsonAtomic(inventoryPath, inventory)
+    // Shared markdown fragments (for example the transport-parameters
+    // section included on every method page) are curated meta inputs, not
+    // per-page narrative: carry them into the staged tree so the generator
+    // smoke gate and the installed tree see the reviewed prose.
+    copyMetaFragments(from, to)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
     narrative.orphanedParamDescriptions.sort()
     for (const list of Object.values(narrative.preservedDocstringChanged)) list.sort()
     return narrative
+}
+
+// Copies the curated meta/fragments/ directory from `from` to `to` when it
+// exists. Used by the refresh mirror (committed -> staged) and by the
+// install step (staged -> committed); a baseline predating the directory is
+// left without one rather than failing a refresh.
+function copyMetaFragments(from, to) {
+    const source = path.join(from, 'fragments')
+    if (!fs.existsSync(source)) return false
+    const target = path.join(to, 'fragments')
+    fs.rmSync(target, {recursive: true, force: true})
+    fs.cpSync(source, target, {recursive: true})
+    return true
 }
 
 // ---------------------------------------------------------------------------
@@ -414,6 +435,7 @@ function installMetaTree({from, to, skeletonPath, lockPath, lock}) {
     for (const relative of META_FILES) {
         writeJsonAtomic(path.join(to, relative), fs.readFileSync(path.join(from, relative)))
     }
+    copyMetaFragments(from, to)
     writeJsonAtomic(skeletonPath, fs.readFileSync(path.join(from, 'upstream', SKELETON_NAME)))
     writeJsonAtomic(lockPath, lock)
 }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zilliz.com/contracts/cloud-sdk-page-fragment.schema.json",
   "title": "Cloud SDK Page Fragment",
-  "description": "One fragment is the source of truth for one published page: meta/landing.json for the manual landing page, meta/services/<mount-path>.json for each client hub page (one per client, root or nested), and meta/services/<mount-path>/<method>.json for each method page (one per skeleton method). Mechanical fields (params, HTTP triples, pagination, iter pairing, returns, the method page's docstring body) are copied from the pinned skeleton by the bootstrap script and are gated by the parity suite against meta/upstream/cloud-sdk-upstream-skeleton.json; page titles, sidebar order, summary prose and per-parameter descriptions are the curated layer, which the refresh lane mirrors onto surviving pages; rest anchors are computed against the REST fragment universe.",
+  "description": "One fragment is the source of truth for one published page: meta/landing.json for the manual landing page, meta/services/<mount-path>.json for each client hub page (one per client, root or nested), and meta/services/<mount-path>/<method>.json for each method page (one per skeleton method). Mechanical fields (params, HTTP triples, pagination, iter pairing, returns, the method page's docstring body) are copied from the pinned skeleton by the bootstrap script and are gated by the parity suite against meta/upstream/cloud-sdk-upstream-skeleton.json; page titles, sidebar order, summary prose, per-parameter descriptions and method examples are the curated layer, which the refresh lane mirrors onto surviving pages; rest anchors are computed against the REST fragment universe. Shared markdown fragments under meta/fragments/ (for example transport-parameters.md) are included by the generator on every page that needs them and are bound into the derivation manifest.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "kind", "mount", "file", "slug", "title", "order", "summary"],
@@ -15,7 +15,8 @@
           "file": { "const": "index.md" },
           "slug": { "const": "/cloud-sdk" },
           "plane": { "enum": ["global"] },
-          "clientClass": { "const": "ZillizCloudClient" }
+          "clientClass": { "const": "ZillizCloudClient" },
+          "example": false
         }
       }
     },
@@ -38,14 +39,15 @@
           "params": false,
           "pagination": false,
           "iterVariant": false,
-          "returns": false
+          "returns": false,
+          "example": false
         }
       }
     },
     {
       "if": { "properties": { "kind": { "const": "method" } } },
       "then": {
-        "required": ["name", "nextChannel", "docstring", "signatureClass", "generated", "http", "restAnchor", "params", "pagination", "iterVariant", "returns"],
+        "required": ["name", "nextChannel", "docstring", "example", "signatureClass", "generated", "http", "restAnchor", "params", "pagination", "iterVariant", "returns"],
         "properties": {
           "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
           "file": { "pattern": "^services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*/[a-z][a-z0-9_]*\\.md$" },
@@ -100,6 +102,11 @@
     "docstring": {
       "description": "Method pages only: the upstream docstring body after the first line (mechanical, byte-compared against the skeleton by parity; null when the docstring is single-line).",
       "oneOf": [{ "type": "null" }, { "type": "string", "minLength": 1 }]
+    },
+    "example": {
+      "description": "Method pages only: a curated Python example (source without code fences). The bootstrap seeds a mechanical example for new upstream methods; the refresh lane mirrors reviewed examples onto surviving pages and lists new methods for curation.",
+      "type": "string",
+      "minLength": 1
     },
     "signatureClass": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
     "generated": { "type": "boolean" },
@@ -177,7 +184,7 @@
         "required": { "type": "boolean" },
         "plumbing": { "type": "boolean" },
         "description": {
-          "description": "Per-parameter description prose (curated layer: the upstream docstrings carry no structured parameter documentation, so the bootstrap leaves this out and a reviewer authors it page by page; parity exempts it).",
+          "description": "Per-parameter description prose (curated layer: the upstream docstrings carry no structured parameter documentation, so the bootstrap leaves this out and a reviewer authors it page by page; parity exempts it). Every visible parameter on the committed tree carries one; the publication contract enforces that completeness.",
           "type": "string",
           "minLength": 1
         }

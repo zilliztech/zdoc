@@ -11,6 +11,7 @@
   "summary": "Get Global Cluster Replication Lag (GET /v2/globalClusters/{globalClusterId}/replicationLag).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.get_replication_lag(global_cluster_id=\"gc-xxxxxxxxxxxxxxxxxxxx\")",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Global Cluster ID."
     },
     {
       "name": "extra_query",

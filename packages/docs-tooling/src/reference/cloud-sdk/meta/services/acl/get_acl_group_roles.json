@@ -11,6 +11,7 @@
   "summary": "List Group Roles (GET /v2/groups/{groupId}/roles).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.get_acl_group_roles(group_id=\"group-xxxxxxxx\")",
   "signatureClass": "GeneratedAclClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "SCIM group ID."
     },
     {
       "name": "extra_query",

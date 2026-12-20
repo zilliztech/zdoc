@@ -11,6 +11,7 @@
   "summary": "List Available Global Cluster Regions (GET /v2/globalClusters/availableRegions).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.global_clusters.list_available_regions()",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": {

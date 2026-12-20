@@ -11,6 +11,7 @@
   "summary": "Export Backup Files (POST /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.backups.export_backup(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        backup_id=\"backup-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedBackupsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "backup_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the backup."
     },
     {
       "name": "integration_id",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the integration."
     },
     {
       "name": "directory",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Directory in the external storage where backup files are exported."
     },
     {
       "name": "extra_query",

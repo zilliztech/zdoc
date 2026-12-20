@@ -11,6 +11,7 @@
   "summary": "Iterate all items from list_ray_cluster_tasks across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.notebooks.iter_ray_cluster_tasks(\n        ray_job_id=\"rayjob-xxxxxxxx\",\n        limit=10,\n    ):\n        print(item)",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Ray job."
     },
     {
       "name": "project_id",
@@ -32,7 +34,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -42,7 +45,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "job_id",
@@ -52,7 +56,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the job."
     },
     {
       "name": "func_name",
@@ -62,7 +67,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Ray tasks by function name."
     },
     {
       "name": "state",
@@ -72,7 +78,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Ray history records by lifecycle state."
     },
     {
       "name": "parent_task_id",
@@ -82,7 +89,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Ray tasks by parent task ID."
     },
     {
       "name": "actor_id",
@@ -92,7 +100,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Ray logs by actor ID."
     },
     {
       "name": "node_id",
@@ -102,7 +111,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Ray node ID filter."
     },
     {
       "name": "worker_id",
@@ -112,7 +122,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Ray worker ID filter."
     },
     {
       "name": "cell_execution_id",
@@ -122,7 +133,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cell execution ID."
     },
     {
       "name": "after_id",
@@ -132,7 +144,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`."
     },
     {
       "name": "limit",
@@ -142,7 +155,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "extra_query",

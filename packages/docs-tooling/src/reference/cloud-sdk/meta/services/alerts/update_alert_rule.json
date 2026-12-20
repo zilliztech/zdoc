@@ -11,6 +11,7 @@
   "summary": "Update Alert Rule (PUT /v2/alertRules/{ALERT_RULE_ID}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.alerts.update_alert_rule(\n        alert_rule_id=\"rule-xxxxxxxx\",\n        rule_name=\"high-cpu\",\n        level=\"CRITICAL\",\n        metric_name=\"cpu_usage\",\n        comparison_method=\"GREATER_THAN\",\n        threshold=\"90\",\n        window_size=\"5\",\n        enabled=True,\n        send_resolved=True,\n        actions=[{\"type\": \"EMAIL\", \"config\": {\"recipients\": [\"ops@example.com\"]}}],\n    )",
   "signatureClass": "GeneratedAlertsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Alert rule ID."
     },
     {
       "name": "enabled",
@@ -38,7 +40,8 @@
       "annotation": "bool",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether the resource or rule is enabled."
     },
     {
       "name": "send_resolved",
@@ -46,7 +49,8 @@
       "annotation": "bool",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether to send notifications when the alert rule resolves."
     },
     {
       "name": "level",
@@ -54,7 +58,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Alert rule level: `WARNING` or `CRITICAL`."
     },
     {
       "name": "metric_name",
@@ -62,7 +67,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the metric that the alert rule monitors."
     },
     {
       "name": "comparison_method",
@@ -70,7 +76,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Comparison operator for the alert rule."
     },
     {
       "name": "actions",
@@ -78,7 +85,8 @@
       "annotation": "list[Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Actions to take when the alert rule is triggered."
     },
     {
       "name": "rule_name",
@@ -88,7 +96,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Alert rule name."
     },
     {
       "name": "window_size",
@@ -98,7 +107,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Alert rule time window in minutes."
     },
     {
       "name": "threshold",
@@ -108,7 +118,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Alert rule threshold value."
     },
     {
       "name": "target_instance_ids",
@@ -118,7 +129,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cluster IDs to which the alert rule applies."
     },
     {
       "name": "repeat_interval_seconds",
@@ -128,7 +140,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Minimum interval in seconds between repeated alert notifications."
     },
     {
       "name": "extra_query",

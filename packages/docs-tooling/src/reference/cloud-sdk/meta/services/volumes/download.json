@@ -11,6 +11,7 @@
   "summary": "Download a single volume file or recursive directory prefix to local disk.",
   "docstring": "Accepts either ``download(volume_name, remote_path, dest)`` or\n``download(\"volume://<volume_name>/<path>\", dest)``.",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.download(\n        \"incoming\",\n        \"samples/records.parquet\",\n        \"./records.parquet\",\n        overwrite=True,\n    )",
   "signatureClass": "VolumesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "remote_path",
@@ -30,7 +32,8 @@
       "annotation": "str | os.PathLike[str]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Remote volume path."
     },
     {
       "name": "dest",
@@ -40,7 +43,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Local destination path."
     },
     {
       "name": "recursive",
@@ -50,7 +54,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Recurse into subdirectories."
     },
     {
       "name": "overwrite",
@@ -60,7 +65,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Overwrite existing local files when downloading."
     },
     {
       "name": "chunk_size",
@@ -70,7 +76,8 @@
         "literal": 65536
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Download chunk size in bytes."
     },
     {
       "name": "expire_seconds",
@@ -80,7 +87,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Presigned URL lifetime in seconds (1 to 43200)."
     },
     {
       "name": "timeout",

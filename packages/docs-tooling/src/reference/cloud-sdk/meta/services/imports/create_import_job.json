@@ -11,6 +11,7 @@
   "summary": "Create Import Jobs (POST /v2/vectordb/jobs/import/create).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.imports.create_import_job()",
   "signatureClass": "GeneratedImportsClient",
   "generated": true,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Idempotency key for the request."
     },
     {
       "name": "cluster_id",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "project_id",
@@ -52,7 +55,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -62,7 +66,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "db_name",
@@ -72,7 +77,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the database."
     },
     {
       "name": "collection_name",
@@ -82,7 +88,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "partition_name",
@@ -92,7 +99,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the partition."
     },
     {
       "name": "object_url",
@@ -102,7 +110,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "URL of the object to import."
     },
     {
       "name": "object_urls",
@@ -112,7 +121,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "List of object URL groups to import."
     },
     {
       "name": "access_key",
@@ -122,7 +132,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Access key used to access the source objects."
     },
     {
       "name": "secret_key",
@@ -132,7 +143,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Secret key used to access the source objects."
     },
     {
       "name": "token",
@@ -142,7 +154,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Session token used to access the source objects."
     },
     {
       "name": "inner_call",
@@ -152,7 +165,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether the request is an internal service call."
     },
     {
       "name": "options",
@@ -162,7 +176,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional import options."
     },
     {
       "name": "stage_name",
@@ -172,7 +187,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the import stage."
     },
     {
       "name": "volume_name",
@@ -182,7 +198,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "data_paths",
@@ -192,7 +209,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Paths of data files to import from the stage or Volume."
     },
     {
       "name": "extra_query",

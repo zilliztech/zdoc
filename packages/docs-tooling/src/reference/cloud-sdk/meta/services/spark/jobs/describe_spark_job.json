@@ -11,6 +11,7 @@
   "summary": "Describe Spark Job (GET /v2/projects/{projectId}/jobs/{jobId}).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.describe_spark_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        job_id=\"job-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedSparkJobsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "job_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the job."
     },
     {
       "name": "extra_query",

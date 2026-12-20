@@ -11,6 +11,7 @@
   "summary": "Create a Notebook (POST /v2/notebooks).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.create_notebook(\n        name=\"my-notebook\",\n        cells=[{\"cellType\": \"CODE\", \"source\": \"print('hello')\"}],\n    )",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "request_id",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Idempotency request ID for the Notebook mutation."
     },
     {
       "name": "name",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the Notebook."
     },
     {
       "name": "cells",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Initial Notebook cells."
     },
     {
       "name": "folder_id",
@@ -78,7 +84,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Notebook folder ID; an empty string selects the project root where supported."
     },
     {
       "name": "compute_spec_id",
@@ -88,7 +95,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Compute spec ID; `None` resets to the free default tier."
     },
     {
       "name": "extra_query",

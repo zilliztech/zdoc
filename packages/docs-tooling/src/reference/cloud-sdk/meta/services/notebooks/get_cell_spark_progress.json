@@ -11,6 +11,7 @@
   "summary": "Read lightweight live Spark progress and cluster prepare phase for one Notebook cell execution (GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.get_cell_spark_progress(\n        notebook_id=\"nb-xxxxxxxx\",\n        execution_id=\"nbe-xxxxxxxx\",\n        cell_execution_id=\"ce-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": {
@@ -26,7 +27,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
     },
     {
       "name": "execution_id",
@@ -34,7 +36,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Notebook or Pipeline execution ID."
     },
     {
       "name": "cell_execution_id",
@@ -42,7 +45,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cell execution ID."
     },
     {
       "name": "project_id",
@@ -52,7 +56,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -62,7 +67,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "extra_query",

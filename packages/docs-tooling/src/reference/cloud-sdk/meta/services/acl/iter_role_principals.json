@@ -11,6 +11,7 @@
   "summary": "Iterate all principals from list_role_principals across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.acl.iter_role_principals(role_id=\"role-xxxxxxxx\"):\n        print(item)",
   "signatureClass": "AclClient",
   "generated": false,
   "http": null,
@@ -22,14 +23,16 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the role."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

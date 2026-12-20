@@ -11,6 +11,7 @@
   "summary": "Upgrade Project (PATCH /v2/projects/{projectId}/plan).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.projects.update_project_plan(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        plan=\"Standard\",\n    )",
   "signatureClass": "GeneratedProjectsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "plan",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Project subscription plan."
     },
     {
       "name": "extra_query",

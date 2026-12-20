@@ -11,6 +11,7 @@
   "summary": "Read a Pipeline run and optionally poll until it reaches a terminal state.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.pipelines.get_run(\n        pipeline_id=\"pl-xxxxxxxx\",\n        run_id=\"run-xxxxxxxx\",\n        wait=True,\n        poll_interval=2.0,\n        timeout=600.0,\n    )",
   "signatureClass": "PipelinesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Pipeline."
     },
     {
       "name": "run_id",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Pipeline run."
     },
     {
       "name": "wait",
@@ -40,7 +43,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Wait for the operation to reach a terminal state."
     },
     {
       "name": "poll_interval",
@@ -70,7 +74,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -80,7 +85,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "extra_query",
@@ -120,7 +126,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Per-request HTTP timeout in seconds; `None` uses the client default."
     }
   ],
   "pagination": null,

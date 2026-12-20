@@ -16,8 +16,8 @@
 //    pagination, iterVariant, returns and the http triple must deep-equal the
 //    skeleton, and its `docstring` body must equal the skeleton docstring
 //    minus the first line. Summaries, page titles, sidebar orders, per-param
-//    `description` prose and the rest anchors are exempt (anchors and the
-//    docstring are checked by their own rules below).
+//    `description` prose, method `example` source and the rest anchors are
+//    exempt (anchors and the docstring are checked by their own rules below).
 // 3. Computed rest anchors — a method page with an http triple whose
 //    (method, path) exists in the REST fragment universe MUST carry a
 //    restAnchor naming the fragment that carries the pair; a restAnchor for
