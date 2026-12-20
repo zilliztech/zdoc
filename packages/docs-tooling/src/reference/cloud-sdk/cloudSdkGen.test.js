@@ -281,45 +281,9 @@ test('every committed method example is valid Python and only passes declared pa
       hasKwargs: method.params.some(param => param.variadic),
     })
   }
-  const checker = `
-import ast, json, sys
-cases = json.load(sys.stdin)
-bad = []
-for case in cases:
-    try:
-        tree = ast.parse(case["example"])
-    except SyntaxError as error:
-        bad.append(f"{case['key']}: syntax {error.msg} at line {error.lineno}")
-        continue
-    allowed = set(case["allowed"])
-    mount, name = case["key"].split("#", 1)
-    expected = mount.split(".") + [name]
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        parts = []
-        current = node.func
-        while isinstance(current, ast.Attribute):
-            parts.append(current.attr)
-            current = current.value
-        if not (isinstance(current, ast.Name) and current.id == "client"):
-            continue
-        parts = list(reversed(parts))
-        if parts != expected:
-            continue
-        for keyword in node.keywords:
-            if keyword.arg is None:
-                continue
-            if keyword.arg not in allowed and not case["hasKwargs"]:
-                bad.append(f"{case['key']}: unexpected keyword {keyword.arg}")
-if bad:
-    print("\\n".join(bad))
-    sys.exit(1)
-`
-  const result = spawnSync('python3', ['-c', checker], {
-    encoding: 'utf8',
-    input: JSON.stringify(payload),
-  })
+  // The checker lives in cloudSdkExamples so the agent describe+triage stage
+  // reuses the exact same source (its strict addendum is a separate script).
+  const result = require('./cloudSdkExamples').checkExamples({cases: payload, pythonBin: 'python3'})
   assert.equal(result.status, 0, result.stdout || result.stderr || 'python3 example check failed')
 })
 
