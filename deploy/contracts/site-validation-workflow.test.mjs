@@ -574,6 +574,7 @@ test('the sync candidate rehearsal blocks merges on the exact composition the sy
   // dispatched candidate validation checks an already-composed tree.
   assert.match(job, /name: Sync candidate rehearsal \(blocking\)/);
   assert.match(job, /if: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+  assert.match(job, /timeout-minutes: 40/);
   // The tooling identity is the pull request's merge preview (github.sha on
   // pull_request events), not the PR head: the sync merges exact master
   // commits, so a stale PR base must not count stale master state against the

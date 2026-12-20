@@ -119,6 +119,11 @@ test('composes the exact dev-plus-tooling candidate, pins authoritative paths, a
   assert.equal(fake.calls[sweepIndex].command, process.execPath, 'the sweep runs in-process of a child node so it uses the candidate node_modules');
   assert.ok(sweepIndex > commands.indexOf('pnpm install --frozen-lockfile'));
   assert.ok(sweepIndex < commands.indexOf('pnpm docs-tooling validate-revision-inventory --site en'));
+  // Translation tests read the candidate tree. Master PR CI otherwise runs them
+  // against master's leftover generated pages, so a path that Fetch already
+  // retired on dev only fails after the sync candidate is validated.
+  assert.ok(commands.includes('pnpm test:translation'), 'the rehearsal must run translation tests against the composed candidate');
+  assert.ok(commands.indexOf('pnpm docs-tooling validate-revision-inventory --site en') < commands.indexOf('pnpm test:translation'));
 });
 
 test('the regenerated candidate keeps the working tree clean and the candidate SHA at HEAD', () => {

@@ -3702,9 +3702,32 @@ async function testRejectsProtectedMarkerMovementAcrossSemanticUnits() {
 
 async function testCrossEncoderFrontmatterContextCannotLeakProtectedMarkers() {
   await withTempDir(async siteDir => {
-    const sourcePath = 'content/en/reference/api/python/python/Rerankers/Rerankers-CrossEncoderRerankFunction/Rerankers-CrossEncoderRerankFunction.md'
-    const targetPath = 'content/zh-CN/reference/api/python/python/Rerankers/Rerankers-CrossEncoderRerankFunction/Rerankers-CrossEncoderRerankFunction.md'
-    const source = fs.readFileSync(path.join(process.cwd(), sourcePath), 'utf8')
+    // Keep this fixture independent of generated Python slugs. Fetch can retire
+    // a published path on dev while master still carries the previous page.
+    const sourcePath = 'content/en/reference/api/python/python/Rerankers/CrossEncoderRerankFunction.md'
+    const targetPath = 'content/zh-CN/reference/api/python/python/Rerankers/CrossEncoderRerankFunction.md'
+    const source = [
+      '---',
+      'title: "CrossEncoderRerankFunction | Python"',
+      'description: "CrossEncoderRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cross-Encoder reranking model. | Python"',
+      '---',
+      '',
+      '# CrossEncoderRerankFunction',
+      '',
+      '**CrossEncoderRerankFunction** is a class in [milvus_model](https://github.com/milvus-io/milvus-model) that takes a query and document as input and directly returns a similarity score instead of embeddings.',
+      '',
+      '## Constructor\\{#constructor}',
+      '',
+      '```python',
+      'CrossEncoderRerankFunction(',
+      '    model_name: str = "",',
+      '    device: str = "",',
+      ')',
+      '```',
+      '',
+      'You can specify `cross-encoder/ms-marco-TinyBERT-L-2-v2` or `cross-encoder/ms-marco-MiniLM-L-2-v2`.',
+      '',
+    ].join('\n')
     write(path.join(siteDir, sourcePath), source)
     const result = await processManifestItem({
       siteDir,
