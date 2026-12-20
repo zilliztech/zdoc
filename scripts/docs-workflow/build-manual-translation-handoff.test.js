@@ -24,7 +24,7 @@ const COMMIT_MESSAGES = Object.freeze({
 });
 
 function git(repository, ...args) {
-  const result = spawnSync('git', ['-C', repository, ...args], {encoding: 'utf8'});
+  const result = spawnSync('git', ['-C', repository, ...args], {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
   if (result.status !== 0) throw new Error(result.stderr.trim() || `git ${args[0]} exited ${result.status}`);
   return result.stdout.trim();
 }
@@ -304,4 +304,42 @@ test('comma group selection yields the subset in canonical order with renumbered
     () => buildManualTranslationHandoff({repository: setup.repository, sourceBranch: 'dev', group: 'guides,rest', locale: 'all'}),
     /Unknown or non-translatable source group/,
   );
+});
+
+test('reads content-branch history whose git log output exceeds the default spawn buffer', t => {
+  const setup = fixture(t);
+  const messageFile = path.join(setup.root, 'huge-subject.txt');
+  fs.writeFileSync(messageFile, `${'x'.repeat(1_200_000)}\n`);
+  const tree = git(setup.repository, 'rev-parse', 'HEAD^{tree}');
+  const parent = git(setup.repository, 'rev-parse', 'HEAD');
+  const padded = spawnSync(
+    'git',
+    ['-C', setup.repository, 'commit-tree', tree, '-p', parent, '-F', messageFile],
+    {encoding: 'utf8'},
+  );
+  if (padded.status !== 0) throw new Error(padded.stderr.trim() || 'commit-tree failed');
+  const paddedSha = padded.stdout.trim();
+  git(setup.repository, 'reset', '--hard', paddedSha);
+  git(setup.repository, 'push', 'origin', 'dev');
+
+  const history = spawnSync(
+    'git',
+    ['-C', setup.repository, 'log', '--format=%H%x00%s', paddedSha],
+    {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024},
+  );
+  assert.equal(history.status, 0);
+  assert.ok(Buffer.byteLength(history.stdout) > 1024 * 1024, 'fixture history must exceed the default 1 MiB spawn buffer');
+
+  const resolved = resolvePublishedSourceUnit(setup.repository, 'python', paddedSha);
+  assert.equal(resolved.sourceCheckpointSha, setup.publishes.python.checkpoint);
+  assert.equal(resolved.sourceBaselineSha, setup.publishes.python.baseline);
+
+  const handoff = buildManualTranslationHandoff({
+    repository: setup.repository, sourceBranch: 'dev', group: 'python', locale: 'all',
+  });
+  assert.equal(handoff.targetBaselineSha, paddedSha);
+  assert.deepEqual(handoff.units.map(unit => unit.sourceCheckpointSha), [
+    setup.publishes.python.checkpoint,
+    setup.publishes.python.checkpoint,
+  ]);
 });

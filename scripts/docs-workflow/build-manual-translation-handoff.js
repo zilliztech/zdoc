@@ -25,10 +25,21 @@ const ENGLISH_SOURCE_PATHS = Object.freeze(DOCS_REF_PATHS.source);
 // REST from both ja-JP and zh-CN-reference translation orders).
 const TRANSLATABLE_SOURCE_GROUPS = Object.freeze(sourcePublicationGroups().filter(group => group !== 'rest'));
 
+// `git log --format=%H%x00%s` walks the entire content-branch history. That
+// output crossed Node's default 1 MiB spawnSync buffer during the 2026-12-20
+// python tooling sync, which made the hourly dispatcher fail closed with an
+// empty stderr. Keep the same 32 MiB ceiling used by the other workflow git
+// helpers, and surface spawn errors such as ENOBUFS.
+const GIT_MAX_BUFFER = 32 * 1024 * 1024;
+
 function git(repository, args, {allowFailure = false} = {}) {
-  const result = spawnSync('git', ['-C', repository, ...args], {encoding: 'utf8'});
-  if (!allowFailure && result.status !== 0) {
-    throw new Error(`Git command failed: git ${args.join(' ')}\n${result.stderr.trim()}`);
+  const result = spawnSync('git', ['-C', repository, ...args], {
+    encoding: 'utf8',
+    maxBuffer: GIT_MAX_BUFFER,
+  });
+  if (!allowFailure && (result.error || result.status !== 0)) {
+    const detail = (result.error && result.error.message) || result.stderr.trim() || `exit ${result.status}`;
+    throw new Error(`Git command failed: git ${args.join(' ')}\n${detail}`);
   }
   return result;
 }

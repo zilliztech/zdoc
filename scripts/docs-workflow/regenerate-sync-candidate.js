@@ -132,8 +132,13 @@ function defaultRun({command, args}, {cwd, env}) {
   if (result.status !== 0) throw new Error(`${command} ${args.join(' ')} exited ${result.status ?? `signal ${result.signal}`}`);
 }
 
+// Candidate regeneration diffs and status listings grow with the published
+// content tree. Keep the same 32 MiB ceiling as the other workflow git helpers
+// so a post-python-publish `dev` tip cannot trip Node's default 1 MiB buffer.
+const GIT_MAX_BUFFER = 32 * 1024 * 1024;
+
 function runGit(cwd, args, {allowFailure = false} = {}) {
-  const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
+  const result = spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error(result.stderr.trim() || result.stdout.trim() || `git ${args[0]} exited ${result.status}`);

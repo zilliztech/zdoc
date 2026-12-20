@@ -127,8 +127,14 @@ function loadContract({cwd = process.cwd(), contractPath = DEFAULT_CONTRACT} = {
   return validateContract(JSON.parse(fs.readFileSync(path.resolve(cwd, contractPath), 'utf8')));
 }
 
+// `git diff --name-only -z` between master tooling and a composed dev candidate
+// lists every published content path. That listing crossed Node's default 1 MiB
+// spawnSync buffer after the 2026-12-20 python shared-docs publish. Keep the
+// same 32 MiB ceiling used by the other workflow git helpers.
+const GIT_MAX_BUFFER = 32 * 1024 * 1024;
+
 function runGit(cwd, args, {allowFailure = false} = {}) {
-  const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
+  const result = spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error(result.stderr.trim() || result.stdout.trim() || `git ${args[0]} exited ${result.status}`);
