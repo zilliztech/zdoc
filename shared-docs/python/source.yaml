@@ -1,0 +1,8 @@
+schema_version: 1
+repository: https://github.com/milvus-io/web-content
+track: master
+presentation:
+  python:
+    title_suffix: Python
+    slug_prefix: /python/python
+    displayed_sidebar: pythonSidebar

@@ -198,8 +198,11 @@ export function expandManualPages(files: readonly string[] | { current: readonly
     return { pageId, publishPath: dirSegments.length ? `${dirSegments.join('/')}/${pageId}` : pageId,
       basename: logical.slice(logical.lastIndexOf('/') + 1).toLowerCase() }
   }
-  // Excluded pages emit nothing but keep reserving their identity: a cloud page may not
-  // take over the address of an upstream page, excluded ones included.
+  // Excluded pages emit nothing but keep reserving their identity against cloud pages: a
+  // cloud page may not take over the address of an upstream page, excluded ones included.
+  // A published upstream page, however, wins its identity over an excluded duplicate the
+  // same way it wins the basename tie below — a whole-module retirement (python ORM/)
+  // must not block the live upstream tree that reuses a retired page's derived ID.
   const reserved = { id: new Map<string, string>(), publishPath: new Map<string, string>() }
   const excludedBasenames = new Set<string>()
   const excludedLogicals = new Set<string>()
@@ -225,15 +228,15 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       consumedMetadata.add(logical)
     }
   }
-  const collisions = (identity: { pageId: string; publishPath: string; basename: string }, logical: string): string | undefined => {
+  const collisions = (identity: { pageId: string; publishPath: string; basename: string }, logical: string, isCloud: boolean): string | undefined => {
     if (byId.has(identity.pageId.toLowerCase())) return `derives the page ID ${identity.pageId} already claimed by ${byId.get(identity.pageId.toLowerCase())}`
     if (byPublishPath.has(identity.publishPath.toLowerCase())) return `publishes to ${identity.publishPath}, already claimed by ${byPublishPath.get(identity.publishPath.toLowerCase())}`
-    if (reserved.id.has(identity.pageId.toLowerCase())) return `derives the page ID ${identity.pageId} of the excluded upstream page ${reserved.id.get(identity.pageId.toLowerCase())}`
-    if (reserved.publishPath.has(identity.publishPath.toLowerCase())) return `publishes to ${identity.publishPath}, the address of the excluded upstream page ${reserved.publishPath.get(identity.publishPath.toLowerCase())}`
+    if (isCloud && reserved.id.has(identity.pageId.toLowerCase())) return `derives the page ID ${identity.pageId} of the excluded upstream page ${reserved.id.get(identity.pageId.toLowerCase())}`
+    if (isCloud && reserved.publishPath.has(identity.publishPath.toLowerCase())) return `publishes to ${identity.publishPath}, the address of the excluded upstream page ${reserved.publishPath.get(identity.publishPath.toLowerCase())}`
     return undefined
   }
-  const claim = (logical: string, derived: ReturnType<typeof identity>): boolean => {
-    const collision = collisions(derived, logical)
+  const claim = (logical: string, derived: ReturnType<typeof identity>, isCloud: boolean): boolean => {
+    const collision = collisions(derived, logical, isCloud)
     if (collision) {
       errors.push({ file: 'manual.yaml', page: logical, channel: 'both' as const, code: 'CONFIG_SLUG_DUPLICATE',
         message: `Page ${logical} ${collision}` })
@@ -257,7 +260,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       errors.push({ file: 'manual.yaml', page: derived.pageId, channel: 'both' as const, code: 'CONFIG_PAGE_ID_INVALID', message: `Upstream page ${logical} does not derive a valid page ID: ${derived.pageId}` })
       continue
     }
-    if (!claim(logical, derived)) continue
+    if (!claim(logical, derived, false)) continue
     const metadata = mergedMetadata(manual, logical, consumedMetadata)
     const transforms = manual.transforms?.[logical]
     const channel = currentSet.has(file) ? nextSet.has(file) ? undefined : 'retire-in-next' as const : 'next' as const
@@ -272,7 +275,7 @@ export function expandManualPages(files: readonly string[] | { current: readonly
       errors.push({ file: 'manual.yaml', page: derived.pageId, channel: 'both' as const, code: 'CONFIG_PAGE_ID_INVALID', message: `Cloud page ${logical} does not derive a valid page ID: ${derived.pageId}` })
       continue
     }
-    if (!claim(logical, derived)) continue
+    if (!claim(logical, derived, true)) continue
     const metadata = mergedMetadata(manual, logical, consumedMetadata)
     // The source file names the group content/ input; it is never an upstream path.
     const config = { schema_version: 1 as const, source: { file: content.file }, publish: [{ manual: manual.publish.manual, path: derived.publishPath }],

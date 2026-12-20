@@ -1,0 +1,83 @@
+schema_version: 1
+# OpenAPI fragments documenting the same Cloud capability as the watched code.
+rest_openapi_refs:
+  - packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json
+  - packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json
+
+# One watched source. pymilvus ships no `Zilliz Cloud only` doc-marker convention (that is
+# rust-specific), so layer-0 discovery contributes page candidates and lexicon gaps but no
+# code surfaces; the six cloud pages are hand-authored and every watcher pins `discovery:
+# false` so the lanes never widen the bindings without a reviewed edit.
+sources:
+  - id: sdk
+    repository: milvus-io/pymilvus
+    track: master
+    paths:
+      - pymilvus/bulk_writer/volume_manager.py
+      - pymilvus/bulk_writer/volume_file_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+      - pymilvus/bulk_writer/bulk_import.py
+      - pymilvus/milvus_client/milvus_client.py
+
+# One watcher per cloud page (node precedent). The Volume family talks to the Zilliz Cloud
+# control plane through volume_restful.py; the DQL session injects cluster routing into the
+# open-source client.
+watchers:
+  - name: client-session
+    source: sdk
+    paths:
+      - pymilvus/milvus_client/milvus_client.py
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/session.md
+
+  - name: volume-create
+    source: sdk
+    paths:
+      - pymilvus/bulk_writer/volume_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+    symbols: [semantic:volume, semantic:project, semantic:region]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/create_volume.md
+
+  - name: volume-delete
+    source: sdk
+    paths:
+      - pymilvus/bulk_writer/volume_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+    symbols: [semantic:volume, semantic:project, semantic:region]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/delete_volume.md
+
+  - name: volume-describe
+    source: sdk
+    paths:
+      - pymilvus/bulk_writer/volume_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+    symbols: [semantic:volume, semantic:project, semantic:region]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/describe_volume.md
+
+  - name: volume-list
+    source: sdk
+    paths:
+      - pymilvus/bulk_writer/volume_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/list_volumes.md
+
+  - name: volume-file-upload
+    source: sdk
+    paths:
+      - pymilvus/bulk_writer/volume_file_manager.py
+      - pymilvus/bulk_writer/volume_restful.py
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeFileManager/upload_file_to_volume.md

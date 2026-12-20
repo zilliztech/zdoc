@@ -96,7 +96,9 @@ describe('manual registry contract', () => {
 
   it('resolves active publication fallback chains in deterministic earliest-to-active order', () => {
     const expectations = {
-      python: ['english-v2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0'],
+      // Python joined the shared-docs producer family (2026-12-20), so its chain is the
+      // single shared source; java never had a fallback and cli resolves its fragment.
+      python: ['python'],
       java: ['java'],
       cli: ['canonical'],
     } as const;
@@ -116,26 +118,18 @@ describe('manual registry contract', () => {
     expect(resolved.publication.preservedFiles).toEqual(['nodejs.md']);
   });
 
-  it('retains legacy generator and snapshot identities for every active SDK and CLI source', () => {
-    const expected = {
-      python: ['pymilvus30', 'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json'],
-    } as const;
-
-    for (const [manualId, [generatorManual, snapshotPath]] of Object.entries(expected)) {
-      const {source} = resolveManualPublication(manualId, 'en');
-      expect(source.generatorManual).toBe(generatorManual);
-      expect(source.snapshotPath).toBe(snapshotPath);
-    }
+  it('retains no Lark snapshot identity for any active SDK or CLI source', () => {
     // Node left the Lark snapshot family with its shared-docs cutover and CLI
-    // left it with the fragment cutover; cpp, go and java left it with the shared-docs
-    // migration: the SDK snapshot updater derives its groups from this same
-    // registry, so none of them keeps a Lark snapshot identity.
+    // left it with the fragment cutover; cpp, go, java and python left it with the
+    // shared-docs migrations (python 2026-12-20): the SDK snapshot updater derives
+    // its groups from this same registry, so none of them keeps a snapshot identity.
     const snapshotManuals = sdkSnapshotGroupIds();
     expect(snapshotManuals).not.toContain('node');
     expect(snapshotManuals).not.toContain('cli');
     expect(snapshotManuals).not.toContain('cpp');
     expect(snapshotManuals).not.toContain('go');
-    expect(snapshotManuals).toEqual(['python']);
+    expect(snapshotManuals).not.toContain('python');
+    expect(snapshotManuals).toEqual([]);
   });
 
   it('keeps filesystem destinations separate from generator publication targets', () => {

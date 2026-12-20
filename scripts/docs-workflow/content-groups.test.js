@@ -16,25 +16,28 @@ test('lists content groups in publication order', () => {
 
 test('defines the Python content group ownership contract', () => {
   const python = getContentGroup('python');
-  assert.deepEqual(python.manuals, ['python', 'pymilvus25', 'pymilvus26', 'pymilvus30']);
-  assert.equal(python.snapshotManual, 'pymilvus30');
-  assert.deepEqual(python.sourceSnapshots, [
-    'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json',
-  ]);
+  // Python joined the shared-docs whole-manual producer family (2026-12-20): no Lark
+  // snapshots; shared pages and the manual record ride the checkpoint like node/go/java.
+  assert.deepEqual(python.manuals, []);
+  assert.equal(python.snapshotManual, null);
+  assert.deepEqual(python.sourceSnapshots, []);
+  assert.equal(python.hasLarkSources, false);
+  assert.equal(python.hasSharedSources, true);
   assert.deepEqual(python.ownedPaths, [
     'content/en/reference/api/python/python',
     'generated/en/sidebars/python.sidebar.js',
     'content/en/reference/api/python/python/python.md',
-    'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json',
     'content/en/reference/content-manifest.json',
     'generated/en/manifests/lark-revisions/python.json',
+    'generated/en/manifests/shared-pages/python',
+    'generated/en/manifests/shared-manuals/python.json',
   ]);
 });
 
 test('exposes publication-registry snapshots for revision inventory generation', () => {
   // rest, cli, terraform, and cloud-sdk are spec-generated, and node, rust,
-  // cpp, go, and java generate from the shared-docs Git lock; none of them resolves
-  // a Lark source snapshot.
+  // cpp, go, java, and python generate from the shared-docs Git lock; none of them
+  // resolves a Lark source snapshot.
   assert.equal(getContentGroup('rest').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').hasLarkSources, false);
@@ -53,7 +56,7 @@ test('exposes publication-registry snapshots for revision inventory generation',
   assert.equal(getContentGroup('java').hasSharedSources, true);
   assert.equal(getContentGroup('java').hasLarkSources, false);
   assert.equal(getContentGroup('java').sourceSnapshots.length, 0);
-  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'cloud-sdk', 'node', 'rust', 'cpp', 'go', 'java'].includes(name))) {
+  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'cloud-sdk', 'node', 'rust', 'cpp', 'go', 'java', 'python'].includes(name))) {
     assert.ok(getContentGroup(group).sourceSnapshots.length > 0, group);
     assert.equal(Object.isFrozen(getContentGroup(group).sourceSnapshots), true, group);
     assert.equal(getContentGroup(group).hasSharedSources, false, group);
@@ -170,7 +173,7 @@ test('definitions and returned arrays cannot be mutated by callers', () => {
   assert.equal(Object.isFrozen(python.ownedPaths), true);
   assert.throws(() => python.manuals.push('ruby'), TypeError);
   assert.throws(() => { python.snapshotManual = 'python'; }, TypeError);
-  assert.equal(getContentGroup('python').snapshotManual, 'pymilvus30');
+  assert.equal(getContentGroup('python').snapshotManual, null);
 });
 
 test('rejects exact and directory-prefix ownership overlaps', () => {

@@ -369,21 +369,21 @@ describe('docs-tooling executable composition root', () => {
 
   it('builds an updated revision inventory and deterministic JSON and Markdown reports', () => {
     const repositoryRoot = temporaryRoot();
-    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/python.json', revisionInventory('python', [revisionRecord('a')]));
-    writeJson(repositoryRoot, 'tmp/snapshots/python.json', {records: [sourceRecord('a', '2'), sourceRecord('b')]});
+    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/guides.json', revisionInventory('guides', [revisionRecord('a')]));
+    writeJson(repositoryRoot, 'tmp/snapshots/guides.json', {records: [sourceRecord('a', '2'), sourceRecord('b')]});
 
-    const result = runCli(repositoryRoot, revisionBuildArgs('python', ['--snapshot', 'tmp/snapshots/python.json']));
+    const result = runCli(repositoryRoot, revisionBuildArgs('guides', ['--snapshot', 'tmp/snapshots/guides.json']));
 
     expect(result.status, result.stderr || result.stdout).toBe(0);
-    expect(JSON.parse(readFileSync(path.join(repositoryRoot, 'generated/en/manifests/lark-revisions/python.json'), 'utf8'))).toMatchObject({
-      group: 'python', complete: true, generatedAt: '2026-07-29T12:00:00.000Z', sourceRunId: 'candidate-run',
+    expect(JSON.parse(readFileSync(path.join(repositoryRoot, 'generated/en/manifests/lark-revisions/guides.json'), 'utf8'))).toMatchObject({
+      group: 'guides', complete: true, generatedAt: '2026-07-29T12:00:00.000Z', sourceRunId: 'candidate-run',
     });
-    expect(JSON.parse(readFileSync(path.join(repositoryRoot, 'tmp/revision-reports/python.json'), 'utf8'))).toMatchObject({
-      group: 'python',
+    expect(JSON.parse(readFileSync(path.join(repositoryRoot, 'tmp/revision-reports/guides.json'), 'utf8'))).toMatchObject({
+      group: 'guides',
       changes: [{type: 'updated', canonicalToken: 'a'}, {type: 'created', canonicalToken: 'b'}],
       editedToday: [{canonicalToken: 'a'}, {canonicalToken: 'b'}],
     });
-    expect(readFileSync(path.join(repositoryRoot, 'tmp/revision-reports/python.md'), 'utf8')).toContain('| updated | Title a | 1 | 2 |');
+    expect(readFileSync(path.join(repositoryRoot, 'tmp/revision-reports/guides.md'), 'utf8')).toContain('| updated | Title a | 1 | 2 |');
   });
 
   it('builds an initial inventory when the safe baseline path is absent', () => {
@@ -418,24 +418,24 @@ describe('docs-tooling executable composition root', () => {
 
   it('refuses to infer deletion from an incomplete snapshot candidate', () => {
     const repositoryRoot = temporaryRoot();
-    // Python remains a Lark-fetched group after the #2434 Java shared-docs
-    // migration, so snapshot-based deletion inference still applies to it.
-    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/python.json', revisionInventory('python', [revisionRecord('missing')]));
-    writeJson(repositoryRoot, 'tmp/snapshots/python.json', {records: [sourceRecord('failed', '1', 'rate limited')]});
+    // Guides remains the Lark-fetched publication group after the python
+    // shared-docs migration, so snapshot-based deletion inference still applies.
+    writeJson(repositoryRoot, 'generated/en/manifests/lark-revisions/guides.json', revisionInventory('guides', [revisionRecord('missing')]));
+    writeJson(repositoryRoot, 'tmp/snapshots/guides.json', {records: [sourceRecord('failed', '1', 'rate limited')]});
 
-    const result = runCli(repositoryRoot, revisionBuildArgs('python', ['--snapshot', 'tmp/snapshots/python.json']));
+    const result = runCli(repositoryRoot, revisionBuildArgs('guides', ['--snapshot', 'tmp/snapshots/guides.json']));
 
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/incomplete.*deletion/i);
   });
 
-  it('rejects snapshots for a group whose sources migrated to shared-docs', () => {
+  it.each(['java', 'python'])('rejects snapshots for a group whose sources migrated to shared-docs: %s', group => {
     const repositoryRoot = temporaryRoot();
 
-    const result = runCli(repositoryRoot, revisionBuildArgs('java', ['--snapshot', 'tmp/snapshots/java.json']));
+    const result = runCli(repositoryRoot, revisionBuildArgs(group, ['--snapshot', `tmp/snapshots/${group}.json`]));
 
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toMatch(/java.*no Lark sources|no Lark sources.*java/i);
+    expect(result.stderr).toMatch(new RegExp(`${group}.*no Lark sources|no Lark sources.*${group}`, 'i'));
   });
 
   it.each([
@@ -444,7 +444,7 @@ describe('docs-tooling executable composition root', () => {
   ])('rejects an unsafe %s path', (_label, extra) => {
     const repositoryRoot = temporaryRoot();
     writeJson(repositoryRoot, 'tmp/snapshot.json', {records: []});
-    const args = revisionBuildArgs('python', extra);
+    const args = revisionBuildArgs('guides', extra);
     const result = runCli(repositoryRoot, args);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/unsafe|repository-relative/i);
@@ -456,7 +456,7 @@ describe('docs-tooling executable composition root', () => {
     mkdirSync(path.join(repositoryRoot, 'tmp'), {recursive: true});
     symlinkSync(path.join(repositoryRoot, 'outside.json'), path.join(repositoryRoot, 'tmp/snapshot.json'));
 
-    const result = runCli(repositoryRoot, revisionBuildArgs('python', ['--snapshot', 'tmp/snapshot.json']));
+    const result = runCli(repositoryRoot, revisionBuildArgs('guides', ['--snapshot', 'tmp/snapshot.json']));
 
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/symlink/i);
@@ -909,12 +909,12 @@ describe('shared-docs promotion dispatch', () => {
 });
 
 describe('revision inventory snapshot gating', () => {
-  it('builds shared-source groups without a snapshot (node is Git-pinned)', () => {
+  it.each(['node', 'python'])('builds shared-source groups without a snapshot (%s is Git-pinned)', group => {
     // The guard passes for shared-docs groups, so the command fails on the next
     // missing required option instead of demanding --snapshot. A throwaway root is
     // fine because the guard fires during option parsing, before any filesystem access.
     const root = temporaryRoot();
-    const result = runCli(root, ['revision-inventory', 'build', '--group', 'node']);
+    const result = runCli(root, ['revision-inventory', 'build', '--group', group]);
     expect(result.status, result.stderr || result.stdout).not.toBe(0);
     expect(result.stderr).toMatch(/--baseline is required/);
   });
@@ -928,7 +928,7 @@ describe('revision inventory snapshot gating', () => {
 
   it('still requires snapshots for Lark-fetched groups', () => {
     const root = temporaryRoot();
-    const result = runCli(root, ['revision-inventory', 'build', '--group', 'python']);
+    const result = runCli(root, ['revision-inventory', 'build', '--group', 'guides']);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/--snapshot is required/);
   });

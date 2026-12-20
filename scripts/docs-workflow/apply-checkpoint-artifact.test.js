@@ -27,7 +27,7 @@ async function fixture({ files = {}, deletions = [], cache, baselineCache, targe
     await mkdir(path.dirname(full), { recursive: true }); await writeFile(full, bytes);
     entries.push({ path: rel, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), size: bytes.length });
   }
-  const manifest = { schemaVersion: 1, stage: cache === undefined ? 'source' : 'translation', group, masterSha: 'a'.repeat(40), devBaselineSha: 'b'.repeat(40), createdAt: '2026-01-02T03:04:05.000Z', ownershipVersion: 1, files: entries, deletions: [...deletions].sort(), snapshotManual: group === 'guides' ? 'guides' : 'pymilvus30', validation: { commands: [], passed: true } };
+  const manifest = { schemaVersion: 1, stage: cache === undefined ? 'source' : 'translation', group, masterSha: 'a'.repeat(40), devBaselineSha: 'b'.repeat(40), createdAt: '2026-01-02T03:04:05.000Z', ownershipVersion: 1, files: entries, deletions: [...deletions].sort(), snapshotManual: group === 'guides' ? 'guides' : null, validation: { commands: [], passed: true } };
   if (cache !== undefined) Object.assign(manifest, { translationTarget, sourceSite: 'en', targetSite: translationTarget === 'ja-JP' ? 'en' : 'zh-CN', sourceCheckpointSha: 'b'.repeat(40), toolingSha: 'a'.repeat(40) });
   await writeFile(path.join(artifactDir, 'manifest.json'), JSON.stringify(manifest));
   for (const [dir, value] of [[baselineDir, baselineCache], [targetDir, targetCache]]) if (value !== undefined) { await mkdir(path.join(dir, '.translation-cache'), { recursive: true }); await writeFile(path.join(dir, CACHE), typeof value === 'string' ? value : JSON.stringify(value)); }

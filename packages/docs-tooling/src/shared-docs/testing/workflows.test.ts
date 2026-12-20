@@ -178,7 +178,7 @@ describe('read-only validation shell contracts', () => {
     for (const [workflow, job, name] of [[validate, 'validate', 'Detect shared input changes'], [lock, 'lock', 'Detect shared input changes']] as const) {
       const result = execute(workflow, job, name, setup, { SOURCE_SHA: head })
       expect(result.status).toBe(1); expect(result.outputs.failure_class).toBe('content')
-      expect(result.stderr).toContain('Supported shared-docs groups: guides, node, rust, cpp, go, java')
+      expect(result.stderr).toContain('Supported shared-docs groups: guides, node, rust, cpp, go, java, python')
       const names = workflow.jobs[job].steps.map(step => step.name)
       expect(names.indexOf(name)).toBeLessThan(names.indexOf('Clone complete tracking history'))
     }
@@ -586,7 +586,9 @@ describe('pin drift watchdog contracts', () => {
 
   it('rejects an unsupported configured group before any upstream access', () => {
     const setup = watchdogFixture('guides')
-    put(setup.repo, 'shared-docs/python/source.yaml', 'schema_version: 1\nrepository: https://github.com/milvus-io/python-docs.git\ntrack: master\n')
+    // C# is planned but not yet a registered manual group (the python slot registered
+    // with its 2026-12-20 whole-manual migration), so it must fail closed here.
+    put(setup.repo, 'shared-docs/csharp/source.yaml', 'schema_version: 1\nrepository: https://github.com/milvus-io/python-docs.git\ntrack: master\n')
     commit(setup.repo)
     const result = execute(watchdogWorkflow, 'watchdog', 'Read public source configuration', setup)
     expect(result.status).toBe(1)

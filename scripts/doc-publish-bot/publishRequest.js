@@ -1,10 +1,10 @@
 const DEFAULT_JENKINS_BASE_URL = 'https://jenkins-3.zilliz.cc/job/zilliz-docs'
 
 // The bot republishes Lark-source SDK manuals; nodejs30 left this set with the
-// Node.js shared-docs cutover and cliv14 left it with the CLI fragment cutover
-// (neither manual exists in the generated config anymore).
+// Node.js shared-docs cutover, cliv14 with the CLI fragment cutover, and pymilvus30
+// with the 2026-12-20 python whole-manual migration (none of these manuals exists in
+// the generated config anymore).
 const CURRENT_SDK_MANUALS = new Set([
-  'pymilvus30',
   'javaV230',
   'gov230',
 ])
