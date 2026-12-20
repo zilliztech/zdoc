@@ -6,7 +6,7 @@
 //   # report whether a newer published release needs a pin bump (read-only)
 //   node scripts/cli-upstream/refresh.js --out tmp/cli-upstream-refresh
 //
-//   # write the lock + skeleton baseline for the newest release (refresh PR)
+//   # reconcile fragments and write inventory + skeleton, lock last (refresh PR)
 //   node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
 //
 //   # pin an exact published release (e.g. replaying a dispatch input)

@@ -144,9 +144,10 @@ ruling). **Promotion** is a reviewed master PR that deletes the `nextChannel`
 fields (all of them, or per page — the gate is per-page by design), reruns
 `generate-reference-presentation.js` so `landingChannel` clears, and lets the
 master→dev sync / Fetch regenerate the pages without `channel:`; the route
-then leaves the NEXT listing on the next build. **P2 refresh note:** the
-bootstrap script does not stamp gates — after a refresh regenerates fragments
-from a newer provider schema, re-apply `nextChannel` before publishing.
+then leaves the NEXT listing on the next build. **P2 refresh note:** a pin-bump refresh preserves `nextChannel` on surviving
+pages and stamps `include` on newly seeded pages when the landing is still
+NEXT-gated. Promotion remains a reviewed master PR that deletes the fragment
+field.
 
 ## Source of truth and parity
 
@@ -307,9 +308,9 @@ node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkele
   --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
   --out tmp/terraform-upstream-watchdog
 
-# Refresh (P2): dry-run report, or --apply to rewrite the lock + skeleton
-# together. The refresh workflow runs this on a dispatched drift signal and
-# opens one draft PR.
+# Refresh (P2): dry-run report, or --apply to reconcile fragments and write
+# inventory + skeleton, lock last. The refresh workflow runs this on a
+# dispatched drift signal and opens one draft PR.
 node scripts/terraform-upstream/refresh.js --out tmp/terraform-upstream-refresh
 node scripts/terraform-upstream/refresh.js --apply --out tmp/terraform-upstream-refresh
 

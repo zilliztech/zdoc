@@ -19,8 +19,8 @@
 // refresh workflow owns git delivery, and the lock is the last file installed,
 // so it never moves without the skeleton and fragments it was derived from.
 //
-// Unlike the Terraform refresh (lock + skeleton only), this lane regenerates
-// the fragments too: the page set is derived from the pinned skeleton
+// Like the CLI and Terraform refresh lanes, this lane regenerates the
+// fragments too: the page set is derived from the pinned skeleton
 // (design/15 §11.5), so a pin bump that left the fragments behind would fail
 // parity on the very commit it produced.
 

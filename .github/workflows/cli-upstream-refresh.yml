@@ -3,8 +3,9 @@ name: cli upstream refresh
 # Reviewed pin bumps for the CLI reference (design/13 §6 P3, design/14 §3.4).
 # The daily watchdog dispatches this workflow when a newer published release
 # appears; a manual dispatch is the fallback. Either way it turns the signal
-# into one draft PR that moves the lock and the skeleton baseline together, it
-# opens no PR on its own beyond that dispatch, and the PR never targets dev.
+# into one draft PR that moves the fragments, inventory, skeleton and lock
+# together, it opens no PR on its own beyond that dispatch, and the PR never
+# targets dev.
 # The PR is delivered with the built-in GITHUB_TOKEN so the PR author is
 # github-actions[bot], and the validation workflows are dispatched explicitly
 # (a GITHUB_TOKEN-created PR never triggers pull_request workflows). The
@@ -131,8 +132,10 @@ jobs:
           }
 
       # Resolves the release tag to its monorepo version-bump commit, checks out
-      # exactly that commit, re-extracts the Click skeleton, and only then
-      # rewrites the lock and the skeleton baseline. A current pin is a no-op.
+      # exactly that commit, re-extracts the Click skeleton, diffs it against
+      # the committed fragments, and only then reconciles the meta tree in a
+      # staging directory before fragments, inventory, skeleton and lock are
+      # installed together (lock last). A current pin is a no-op.
       - name: Resolve and apply the pin bump
         id: refresh
         env:
@@ -143,12 +146,13 @@ jobs:
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
           node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh "${args[@]}"
-          lock=packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json
-          skeleton=packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-skeleton.json
+          meta=packages/docs-tooling/src/reference/cli/meta
           changed=false
           pin=''
           version=''
-          if ! git diff --quiet -- "$lock" "$skeleton"; then
+          # A new command lands as a fragment edit or a new inventory page, so
+          # the check is the working-tree status of the whole meta tree.
+          if [ -n "$(git status --porcelain -- "$meta")" ]; then
             changed=true
             pin=$(node -p "require('./tmp/cli-upstream-refresh/refresh-plan.json').to.commit")
             version=$(node -p "require('./tmp/cli-upstream-refresh/refresh-plan.json').to.version")
@@ -163,14 +167,37 @@ jobs:
 
       # The refreshed tree must satisfy the lane's own contract before the PR is
       # opened: the committed skeleton parses, the lock pins exactly one source,
-      # and the skeleton is consistent with that lock.
+      # and the fragments stay inventory-complete.
       - name: Run the CLI upstream suite
         if: ${{ steps.refresh.outputs.changed == 'true' }}
         run: pnpm test:cli-upstream
 
-      - name: Check whitespace
+      - name: Run the CLI publication contract
         if: ${{ steps.refresh.outputs.changed == 'true' }}
-        run: git diff --check
+        run: pnpm test:cli-publication-contract
+
+      - name: Stage the pin bump and check whitespace
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          META: packages/docs-tooling/src/reference/cli/meta
+        run: |
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cli/meta/'; then
+            echo "the refresh changed paths outside $META:" >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          git add "$META"
+          if git -c status.renames=false status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
+            echo "files under $META remain unstaged or untracked after git add:" >&2
+            git status --porcelain -- "$META" >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META")" ]; then
+            echo "files under $META are ignored and would be missing from the commit:" >&2
+            git ls-files --others --ignored --exclude-standard -- "$META" >&2
+            exit 1
+          fi
+          git diff --cached --check
 
       - name: Commit the pin bump
         if: ${{ steps.refresh.outputs.changed == 'true' }}
@@ -181,8 +208,6 @@ jobs:
           test -n "$PIN" && test -n "$VERSION"
           git config user.name 'zdoc cli-upstream bot'
           git config user.email 'bot@zilliz.com'
-          git add packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json \
-            packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-skeleton.json
           git commit -m "chore(cli-upstream): pin zilliz-cli ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
 
       - name: Check for a verified no-op

@@ -284,6 +284,72 @@ test('apply writes the lock and skeleton together and the written pair re-valida
     assert.equal(skeleton.source.release, '2.0.6')
 })
 
+test('apply with a real meta tree reconciles fragments and writes the lock last', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-meta-'))
+    const metaRoot = path.join(root, 'meta')
+    const lockPath = path.join(metaRoot, 'upstream', 'cli-upstream-lock.json')
+    const skeletonPath = path.join(metaRoot, 'upstream', 'cli-upstream-skeleton.json')
+    const fragmentsRoot = path.join(metaRoot, 'commands')
+    fs.mkdirSync(path.join(metaRoot, 'upstream'), {recursive: true})
+    fs.mkdirSync(fragmentsRoot, {recursive: true})
+    fs.writeFileSync(lockPath, `${JSON.stringify({schemaVersion: '1.0', sources: [BASE_SOURCE]}, null, 2)}\n`)
+    fs.writeFileSync(path.join(metaRoot, 'categories.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        landing: {documentId: 'cli/cli/Overview', labels: {en: 'Overview', 'zh-CN': '概述'}},
+        categories: [{label: 'Cloud Management', dir: 'CloudManagement', groups: [{label: 'Cluster', dir: 'CloudManagement-Cluster'}]}],
+    }, null, 2)}\n`)
+    fs.writeFileSync(path.join(fragmentsRoot, 'CloudManagement-Cluster.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        category: 'CloudManagement',
+        group: 'Cluster',
+        commands: [{
+            command: 'zilliz cluster list',
+            h1: 'list',
+            dir: 'CloudManagement/CloudManagement-Cluster',
+            baseName: 'Cluster-list',
+            slug: '/cli/cli/Cluster-list',
+            sidebarLabel: 'list',
+            title: 'list | Cloud',
+            order: 1,
+            lifecycle: {addedSince: 'v2.0.x', lastModified: false, deprecatedSince: false, beta: false},
+            summary: 'Lists clusters.',
+            synopsis: 'zilliz cluster list',
+            examples: 'zilliz cluster list',
+            'x-i18n': {
+                'zh-CN': {summary: '列出集群。'},
+                'ja-JP': {summary: 'クラスターを一覧します。'},
+            },
+        }],
+    }, null, 2)}\n`)
+    const report = await runRefresh({
+        lockPath,
+        skeletonPath,
+        fragmentsRoot,
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonFor(source, [{
+            name: 'cluster',
+            path: ['zilliz', 'cluster'],
+            hidden: false,
+            help: null,
+            params: [],
+            subcommands: [commandNode('list', ['zilliz', 'cluster'])],
+        }]),
+        apply: true,
+        now: () => '2026-12-05T01:02:03Z',
+        outDir: path.join(root, 'out'),
+    })
+    assert.equal(report.status, 'applied')
+    assert.equal(report.applied.fragments, true)
+    assert.equal(report.narrative.preservedCommands, 1)
+    const group = JSON.parse(fs.readFileSync(path.join(fragmentsRoot, 'CloudManagement-Cluster.json'), 'utf8'))
+    assert.equal(group.commands[0].summary, 'Lists clusters.')
+    const lockStat = fs.statSync(lockPath)
+    const fragmentStat = fs.statSync(path.join(fragmentsRoot, 'CloudManagement-Cluster.json'))
+    assert.ok(lockStat.mtimeMs >= fragmentStat.mtimeMs)
+    fs.rmSync(root, {recursive: true, force: true})
+})
+
 test('the default timestamp is whole-second ISO so the lock contract accepts it', async () => {
     const {lockPath, skeletonPath} = makeLockDir()
     await runRefresh({

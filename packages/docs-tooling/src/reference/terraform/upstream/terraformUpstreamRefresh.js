@@ -8,14 +8,21 @@
 //   stable release tag -> download SHA256SUMS + platform zip -> verify digest
 //     -> offline `terraform providers schema -json` (dev_overrides)
 //     -> project skeleton & diff against committed baseline
-//     -> (with --apply) atomically rewrite lock + skeleton together
+//     -> (with --apply) stage the meta tree, reconcile fragments, mirror
+//          reviewed narrative onto surviving pages, run parity and an English
+//          generation smoke gate, then install fragments + inventory +
+//          skeleton and write the lock last
 //
 // Read-only by default. Nothing here commits, pushes, or opens a PR — the
 // refresh workflow owns git delivery, and the lock never moves without the
-// skeleton it was extracted from moving in the same change.
+// skeleton and fragments it was extracted from moving in the same change.
+// When the caller has no real meta tree (unit tests that only pin
+// lock/skeleton), apply still writes the skeleton and lock together.
 
 const fs = require('node:fs')
+const os = require('node:os')
 const path = require('node:path')
+const {spawnSync} = require('node:child_process')
 const {isDeepStrictEqual} = require('node:util')
 
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
@@ -26,6 +33,7 @@ const {
     scanProviderTags,
 } = require('./terraformUpstreamRelease')
 const {defaultPlatform, extractReleaseSkeleton} = require('./verifyTerraformSkeleton')
+const {installTerraformMetaTree, reconcileTerraformFragments} = require('./terraformFragmentReconcile')
 
 function fail(code, message) {
     throw new Error(`${code}: ${message}`)
@@ -146,7 +154,34 @@ function renderRefreshReportMarkdown(report) {
         // flags as TERRAFORM_SKELETON_STALE, and the refresh workflow commits
         // both files only when `git diff --quiet` covers both paths, so a
         // partial move never becomes a PR.
-        lines.push('Lock and skeleton baseline updated together. Review schema diff and update any affected fragments before merging.')
+        lines.push('Fragments, inventory, skeleton and lock were updated together. The lock is the last file installed.')
+    }
+    if (report.narrative) {
+        const {preservedPages, seededPages, removedPages, pendingTranslations, translationsComplete, generation} = report.narrative
+        lines.push('')
+        lines.push('### Narrative layer')
+        lines.push('')
+        lines.push(`- reviewed titles, order, summaries, examples, import snippets and nextChannel mirrored onto surviving pages: ${preservedPages}`)
+        lines.push(`- new pages seeded from the schema: ${seededPages.length}`)
+        lines.push(`- pages removed upstream: ${removedPages.length}`)
+        const list = (label, items) => {
+            if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+        }
+        list('seeded pages', seededPages)
+        list('removed pages', removedPages)
+        lines.push(`- pending zh overlay keys (fail-closed; no translation was invented): ${pendingTranslations.length}`)
+        list('pending translations', pendingTranslations)
+        lines.push(`- translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        if (report.parity) {
+            lines.push(`- parity: ${report.parity.pages} pages against the new skeleton`)
+        }
+        if (generation) lines.push(`- generation smoke gate: ${generation.pages} English pages`)
+        lines.push('')
+        lines.push('### Review checklist')
+        lines.push('')
+        lines.push('- [ ] seeded pages above are curated; surviving examples and NEXT gates were preserved')
+        lines.push('- [ ] pending zh overlay keys listed above are filled by review; do not merge with a missing overlay')
+        lines.push('- [ ] `pnpm test:terraform-upstream`, `pnpm test:terraform-publication-contract` and the change-scoped union are green')
     }
     if (report.tagsTruncated) {
         lines.push('')
@@ -184,9 +219,30 @@ function resolveTargetTag(tags, targetVersion) {
     return match
 }
 
+async function materializeProviderSource({repository, tag, token, fetchImpl, dest}) {
+    const headers = {
+        Accept: 'application/vnd.github+json',
+        ...(token ? {Authorization: `Bearer ${token}`} : {}),
+    }
+    const response = await fetchImpl(`https://api.github.com/repos/${repository}/tarball/refs/tags/${encodeURIComponent(tag)}`, {headers})
+    if (!response.ok) fail('TERRAFORM_UPSTREAM_PROVIDER_SOURCE_FETCH_FAILED', `${repository}@${tag} -> ${response.status}`)
+    const archive = Buffer.from(await response.arrayBuffer())
+    fs.mkdirSync(dest, {recursive: true})
+    const tarPath = path.join(dest, 'provider.tar.gz')
+    fs.writeFileSync(tarPath, archive)
+    const extracted = spawnSync('tar', ['-xzf', tarPath, '-C', dest], {encoding: 'utf8'})
+    if (extracted.status !== 0) {
+        fail('TERRAFORM_UPSTREAM_PROVIDER_SOURCE_EXTRACT_FAILED', extracted.stderr || 'tar failed')
+    }
+    const roots = fs.readdirSync(dest).filter(name => name !== 'provider.tar.gz')
+    if (roots.length !== 1) fail('TERRAFORM_UPSTREAM_PROVIDER_SOURCE_EXTRACT_FAILED', `expected one extracted root, found ${roots.join(', ') || 'none'}`)
+    return path.join(dest, roots[0])
+}
+
 async function runRefresh({
     lockPath,
     skeletonPath,
+    metaDir = null,
     targetVersion = null,
     apply = false,
     outDir = null,
@@ -196,6 +252,8 @@ async function runRefresh({
     exec,
     token = null,
     now = new Date(),
+    providerRepo = null,
+    fetchProviderSource = null,
 } = {}) {
     if (!lockPath) fail('TERRAFORM_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     if (!skeletonPath) fail('TERRAFORM_UPSTREAM_SKELETON_PATH_REQUIRED', 'pass skeletonPath')
@@ -241,6 +299,8 @@ async function runRefresh({
     const committedSkeleton = JSON.parse(fs.readFileSync(skeletonPath, 'utf8'))
     const diff = diffSkeletons(committedSkeleton, extracted.skeleton)
 
+    let narrative = null
+    let parity = null
     if (apply) {
         const nextLock = refreshedLock(lock, {
             version: target.version,
@@ -250,8 +310,37 @@ async function runRefresh({
             sumsSha256: extracted.sumsSha256,
             now: generatedAt,
         })
-        writeJsonAtomic(lockPath, nextLock)
-        writeJsonAtomic(skeletonPath, extracted.skeleton)
+        const committedMeta = metaDir ?? path.resolve(path.dirname(lockPath), '..')
+        const canReconcile = fs.existsSync(path.join(committedMeta, 'provider.json'))
+        if (canReconcile) {
+            const scratch = outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-refresh-'))
+            const stage = path.join(scratch, 'stage')
+            const stagedMeta = path.join(stage, 'meta')
+            try {
+                narrative = await reconcileTerraformFragments({
+                    metaRoot: committedMeta,
+                    schema: extracted.schema,
+                    skeleton: extracted.skeleton,
+                    generatedAt,
+                    stageRoot: stagedMeta,
+                    providerRepo,
+                    fetchProviderSource: fetchProviderSource ?? (() => materializeProviderSource({
+                        repository: source.repository,
+                        tag: target.tag,
+                        token,
+                        fetchImpl,
+                        dest: path.join(scratch, 'provider-source'),
+                    })),
+                })
+                parity = narrative.parity
+                installTerraformMetaTree({from: stagedMeta, to: committedMeta, lockPath, lock: nextLock})
+            } finally {
+                if (!outDir) fs.rmSync(scratch, {recursive: true, force: true})
+            }
+        } else {
+            writeJsonAtomic(skeletonPath, extracted.skeleton)
+            writeJsonAtomic(lockPath, nextLock)
+        }
     }
 
     const report = {
@@ -267,6 +356,7 @@ async function runRefresh({
             asset: {name: extracted.sumsName, sha256: extracted.sumsSha256},
         },
         diff,
+        ...(narrative ? {narrative, parity, generation: narrative.generation} : {}),
         ...(tagsTruncated ? {tagsTruncated: true} : {}),
     }
     return writeRefreshReport(report, outDir, extracted.schema)
@@ -274,6 +364,7 @@ async function runRefresh({
 
 module.exports = {
     diffSkeletons,
+    materializeProviderSource,
     refreshedLock,
     renderRefreshReportMarkdown,
     resolveTargetTag,

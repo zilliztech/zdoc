@@ -416,6 +416,7 @@
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliFragmentReconcile.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
         "node --test scripts/cli-upstream/drift-watchdog.test.js",
         "node --test scripts/cli-upstream/dispatch-refresh.test.js",
@@ -2509,6 +2510,7 @@
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRelease.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformFragmentReconcile.test.js",
         "node --test scripts/terraform-upstream/drift-watchdog.test.js",
         "node --test scripts/terraform-upstream/dispatch-refresh.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js"

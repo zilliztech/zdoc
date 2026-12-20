@@ -3,9 +3,9 @@ name: terraform upstream refresh
 # Reviewed pin bumps for the Terraform provider reference (design/13 §6 P2,
 # design/14 §3.4). The daily watchdog dispatches this workflow when a newer
 # stable release appears; a manual dispatch is the fallback. Either way it
-# turns the signal into one draft PR that moves the lock and the skeleton
-# baseline together, it opens no PR on its own beyond that dispatch, and the PR
-# never targets dev. The watchdog dispatch step rides the REST PAT; this
+# turns the signal into one draft PR that moves the fragments, inventory,
+# skeleton and lock together, it opens no PR on its own beyond that dispatch,
+# and the PR never targets dev. The watchdog dispatch step rides the REST PAT; this
 # workflow delivers its PR with the built-in GITHUB_TOKEN so the PR author is
 # github-actions[bot], and dispatches the validation workflows explicitly
 # (a GITHUB_TOKEN-created PR never triggers pull_request workflows).
@@ -118,8 +118,9 @@ jobs:
 
       # Downloads the target stable release, verifies its SHA256SUMS + platform
       # zip checksums, re-extracts the provider schema offline via
-      # dev_overrides, and only then rewrites the lock and skeleton baseline.
-      # A current pin is a no-op.
+      # dev_overrides, diffs the skeleton, and only then reconciles the meta
+      # tree in a staging directory before fragments, inventory, skeleton and
+      # lock are installed together (lock last). A current pin is a no-op.
       - name: Resolve and apply the pin bump
         id: refresh
         env:
@@ -130,12 +131,13 @@ jobs:
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
           node scripts/terraform-upstream/refresh.js --apply --platform linux_amd64 --out tmp/terraform-upstream-refresh "${args[@]}"
-          lock=packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json
-          skeleton=packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-skeleton.json
+          meta=packages/docs-tooling/src/reference/terraform/meta
           changed=false
           pin=''
           version=''
-          if ! git diff --quiet -- "$lock" "$skeleton"; then
+          # A new resource lands as an untracked fragment, so the check is the
+          # working-tree status of the whole meta tree, not a tracked-only diff.
+          if [ -n "$(git status --porcelain -- "$meta")" ]; then
             changed=true
             pin=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').to.commit")
             version=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').to.version")
@@ -152,9 +154,40 @@ jobs:
         if: ${{ steps.refresh.outputs.changed == 'true' }}
         run: pnpm test:terraform-upstream
 
-      - name: Check whitespace
+      - name: Run the terraform publication contract
         if: ${{ steps.refresh.outputs.changed == 'true' }}
-        run: git diff --check
+        run: |
+          pending=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').narrative?.translationsComplete === false")
+          if [ "$pending" = 'true' ]; then
+            echo "pending zh overlay keys are listed in the refresh plan; publication stays fail-closed until review fills them"
+            node scripts/verify-terraform-schema-parity.mjs
+            node --test packages/docs-tooling/src/reference/terraform/terraformParity.test.mjs
+          else
+            pnpm test:terraform-publication-contract
+          fi
+
+      - name: Stage the pin bump and check whitespace
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          META: packages/docs-tooling/src/reference/terraform/meta
+        run: |
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/terraform/meta/'; then
+            echo "the refresh changed paths outside $META:" >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          git add "$META"
+          if git -c status.renames=false status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
+            echo "files under $META remain unstaged or untracked after git add:" >&2
+            git status --porcelain -- "$META" >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META")" ]; then
+            echo "files under $META are ignored and would be missing from the commit:" >&2
+            git ls-files --others --ignored --exclude-standard -- "$META" >&2
+            exit 1
+          fi
+          git diff --cached --check
 
       - name: Commit the pin bump
         if: ${{ steps.refresh.outputs.changed == 'true' }}
@@ -165,8 +198,6 @@ jobs:
           test -n "$PIN" && test -n "$VERSION"
           git config user.name 'zdoc terraform-upstream bot'
           git config user.email 'bot@zilliz.com'
-          git add packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
-            packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-skeleton.json
           git commit -m "chore(terraform-upstream): pin zillizcloud provider ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
 
       - name: Check for a verified no-op
