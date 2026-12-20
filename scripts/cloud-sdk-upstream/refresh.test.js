@@ -9,7 +9,7 @@ const test = require('node:test')
 
 const yaml = require('js-yaml')
 
-const {DEFAULT_LOCK, main, parseArgs} = require('./refresh')
+const {DEFAULT_LOCK, main, parseArgs, resolveAgentMode, resolveAgentStage} = require('./refresh')
 
 const WORKFLOW = path.join(__dirname, '..', '..', '.github', 'workflows', 'cloud-sdk-upstream-refresh.yml')
 const META = 'packages/docs-tooling/src/reference/cloud-sdk/meta'
@@ -30,6 +30,16 @@ test('the committed lock is the default target and the defaults match the lane t
         'git-bin': 'git',
         'token-env': 'CLOUD_SDK_UPSTREAM_GITHUB_TOKEN',
         apply: false,
+        'agent-mode': undefined,
+        'agent-model': undefined,
+        'agent-base-url': undefined,
+        'api-key-env': 'AGENTIC_PROVIDER_API_KEY',
+        'agent-decisions': undefined,
+        'agent-max-items': undefined,
+        'agent-timeout-ms': undefined,
+        'agent-retries': undefined,
+        'agent-deadline-ms': undefined,
+        'agent-min-confidence': undefined,
         help: false,
     })
     assert.equal(parseArgs(['--apply']).apply, true, 'the lane is read-only unless --apply is passed')
@@ -42,6 +52,96 @@ test('parseArgs accepts the refresh workflow invocation', () => {
     assert.equal(args.apply, true)
     assert.equal(args.out, 'tmp/cloud-sdk-upstream-refresh')
     assert.equal(args.release, '0.1.3')
+    const agentArgs = parseArgs([
+        '--apply', '--agent-mode', 'apply', '--agent-model', 'm', '--agent-base-url', 'https://gateway.invalid/v1',
+        '--agent-max-items', '30', '--agent-deadline-ms', '300000', '--agent-min-confidence', '0.7',
+    ])
+    assert.equal(agentArgs['agent-mode'], 'apply')
+    assert.equal(agentArgs['agent-max-items'], '30')
+    assert.throws(() => parseArgs(['--agent-mode']), /missing value for --agent-mode/)
+    assert.throws(() => parseArgs(['--agent-decisions-nope']), /unknown argument/)
+})
+
+// Agent stage wiring (plan 2026-12-19 §7.3): the mode is whitelisted, an
+// unconfigured gateway degrades to the seeder floor, a bad value is a wiring
+// error, and the decisions replay needs no gateway at all.
+test('resolveAgentMode whitelists the mode and prefers the flag over the repo var', () => {
+    const original = process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE
+    try {
+        delete process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE
+        assert.equal(resolveAgentMode(undefined), 'off', 'the rollout default is off')
+        process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE = 'proposals'
+        assert.equal(resolveAgentMode(undefined), 'proposals')
+        assert.equal(resolveAgentMode('apply'), 'apply', 'the flag wins over the var')
+        assert.throws(() => resolveAgentMode('always-on'), /CLOUD_SDK_AGENT_MODE_INVALID/)
+        process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE = 'watch-the-world-burn\n'
+        assert.throws(() => resolveAgentMode(undefined), /CLOUD_SDK_AGENT_MODE_INVALID/, 'a multi-line var can never select a mode')
+    } finally {
+        if (original === undefined) delete process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE
+        else process.env.CLOUD_SDK_UPSTREAM_AGENT_MODE = original
+    }
+})
+
+test('resolveAgentStage: off never builds a client; a missing gateway degrades; replay needs no gateway', () => {
+    const original = {...process.env}
+    try {
+        for (const name of ['AGENTIC_PROVIDER_API_KEY', 'DEEPSEEK_API_KEY', 'CLOUD_SDK_AGENT_MODEL', 'REST_UPSTREAM_AGENT_MODEL', 'AGENTIC_TRANSLATION_MODEL', 'CLOUD_SDK_AGENT_BASE_URL', 'REST_UPSTREAM_AGENT_BASE_URL', 'AGENTIC_BASE_URL', 'DEEPSEEK_BASE_URL']) delete process.env[name]
+        assert.deepEqual(resolveAgentStage(parseArgs(['--apply']), 'off'), {agentClient: null, replayContent: null, limits: {}})
+        assert.throws(() => resolveAgentStage(parseArgs([]), 'proposals'), /CLOUD_SDK_AGENT_WIRING.*needs --apply/, 'the stage runs on the staged tree only, so it needs --apply')
+        const unwired = resolveAgentStage(parseArgs(['--apply']), 'proposals')
+        assert.equal(unwired.agentClient, null, 'an unconfigured gateway is a degrade, not an error')
+        assert.equal(unwired.replayContent, null)
+        process.env.AGENTIC_PROVIDER_API_KEY = 'test-key'
+        const wired = resolveAgentStage(
+            parseArgs(['--apply', '--agent-mode', 'apply', '--agent-model', 'gateway-model', '--agent-base-url', 'https://gateway.invalid/v1']),
+            'apply',
+        )
+        assert.equal(wired.agentClient.model, 'gateway-model', 'the flag-supplied wiring builds a real client')
+        assert.throws(
+            () => resolveAgentStage(parseArgs(['--apply', '--agent-decisions', path.join(os.tmpdir(), 'cloud-sdk-nope', 'decisions.jsonl')]), 'apply'),
+            /CLOUD_SDK_AGENT_WIRING.*not readable/,
+        )
+        const decisionsPath = path.join(os.tmpdir(), `cloud-sdk-decisions-${Date.now()}.jsonl`)
+        fs.writeFileSync(decisionsPath, '{"id":"hub:x","verdict":"skip","reason":"seed is adequate"}\n')
+        const replay = resolveAgentStage(parseArgs(['--apply', '--agent-decisions', decisionsPath]), 'apply')
+        assert.match(replay.replayContent, /hub:x/)
+        assert.equal(replay.agentClient, null, 'a replay makes no gateway call')
+        const badLimit = parseArgs(['--apply', '--agent-max-items', 'lots'])
+        assert.throws(() => resolveAgentStage(badLimit, 'apply'), /CLOUD_SDK_AGENT_WIRING.*non-negative number/)
+    } finally {
+        for (const [name, value] of Object.entries(original)) process.env[name] = value
+    }
+})
+
+test('the refresh workflow resolves the agent mode through the whitelisting step and the exact REST chain', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+    const steps = workflow.jobs.refresh.steps
+    const byName = name => steps.find(step => step.name === name)
+    const inputs = workflow.on.workflow_dispatch.inputs
+    assert.deepEqual(inputs.agent_mode.options, ['default', 'off', 'proposals', 'apply'])
+    assert.equal(inputs.agent_mode.default, 'default')
+    assert.equal(inputs.agent_model.type, 'string')
+    assert.equal(inputs.agent_model.default, '')
+    assert.equal(workflow.jobs.refresh['timeout-minutes'], 45, 'the agent stage deadline rides beside the deterministic steps')
+    const agent = byName('Resolve the agent stage mode')
+    assert.equal(agent.id, 'agent')
+    assert.equal(agent.env.AGENT_MODE_INPUT, "${{ inputs.agent_mode || 'default' }}")
+    assert.equal(agent.env.AGENT_MODE_VAR, "${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODE || '' }}")
+    assert.match(agent.run, /case "\$mode" in/)
+    assert.match(agent.run, /''\|off\|proposals\|apply\)/, 'the whole-value case glob whitelists the mode before anything echoes it')
+    const resolve = byName('Resolve and apply the pin bump')
+    assert.equal(resolve.env.CLOUD_SDK_UPSTREAM_AGENT_MODE, '${{ steps.agent.outputs.mode }}')
+    assert.equal(resolve.env.CLOUD_SDK_AGENT_MODEL, '${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}')
+    assert.equal(resolve.env.CLOUD_SDK_AGENT_BASE_URL, '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}')
+    assert.equal(
+        resolve.env.AGENTIC_PROVIDER_API_KEY,
+        "${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}",
+        'the gateway key enters the environment only when the stage will run',
+    )
+    assert.match(resolve.run, /--agent-mode "\$\{CLOUD_SDK_UPSTREAM_AGENT_MODE:-off\}"/)
+    assert.match(resolve.run, /--api-key-env AGENTIC_PROVIDER_API_KEY/)
+    assert.match(resolve.run, /--agent-model "\$CLOUD_SDK_AGENT_MODEL"/)
+    assert.match(resolve.run, /--agent-base-url "\$CLOUD_SDK_AGENT_BASE_URL"/)
 })
 
 test('--help prints the usage and exits 0', async () => {
