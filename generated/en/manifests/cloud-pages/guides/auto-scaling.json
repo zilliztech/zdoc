@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "auto-scaling",
-  "master_sha": "e249c972fbf87de5b9213cbd8844a564e318f929",
-  "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
+  "master_sha": "82d4f3aead0965af229e41a6efadced9981c149c",
+  "dev_commit": "1d5973d17247a3948f2a6f46975be25702a4f399",
   "channel": null,
   "source_sha256": "79ea0545f29109fae288e140900f77111dafa964640464a679427fbe88cc3dd8",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
