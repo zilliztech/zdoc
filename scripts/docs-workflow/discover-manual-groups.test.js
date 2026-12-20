@@ -56,7 +56,7 @@ async function writeManualGroup(sharedDocsRoot, group, content = manualYaml(grou
 
 test('discovers every registered manual-layout group in the live repository and skips page-layout guides', () => {
   const groups = discoverManualGroups()
-  assert.deepEqual(groups, ['cpp', 'go', 'java', 'node', 'rust'])
+  assert.deepEqual(groups, ['cpp', 'go', 'java', 'node', 'python', 'rust'])
 })
 
 test('CLI discovers live repository groups to stdout and supports --out file output', async () => {
@@ -67,7 +67,7 @@ test('CLI discovers live repository groups to stdout and supports --out file out
       encoding: 'utf8',
     })
     assert.equal(stdoutRun.status, 0, stdoutRun.stderr)
-    assert.equal(stdoutRun.stdout, '["cpp","go","java","node","rust"]\n')
+    assert.equal(stdoutRun.stdout, '["cpp","go","java","node","python","rust"]\n')
 
     const outFile = path.join(root, 'nested', 'groups.json')
     const outRun = spawnSync(process.execPath, [SCRIPT_PATH, '--out', outFile], {
@@ -76,7 +76,7 @@ test('CLI discovers live repository groups to stdout and supports --out file out
     })
     assert.equal(outRun.status, 0, outRun.stderr)
     assert.equal(outRun.stdout, '')
-    assert.equal(await readFile(outFile, 'utf8'), '["cpp","go","java","node","rust"]\n')
+    assert.equal(await readFile(outFile, 'utf8'), '["cpp","go","java","node","python","rust"]\n')
   } finally {
     await cleanup()
   }
@@ -114,9 +114,10 @@ test('rejects a group whose publish.manual is unregistered or registered as non-
       /not registered as an active shared-source manual/i,
     )
 
-    // `python` exists in packages/docs-tooling/src/manuals/registry.ts as a `drive` source, not `shared`.
+    // `csharp` is planned but not yet registered as an active shared-source manual
+    // (python registered as shared with its 2026-12-20 whole-manual migration).
     const nonSharedRoot = path.join(root, 'non-shared')
-    await writeManualGroup(nonSharedRoot, 'python')
+    await writeManualGroup(nonSharedRoot, 'csharp')
     assert.throws(
       () => discoverManualGroups({ sharedDocsRoot: nonSharedRoot }),
       /not registered as an active shared-source manual/i,
@@ -222,9 +223,9 @@ test('--group passthrough validates and emits a single-element array and rejects
 
     // Unregistered manual in --group passthrough is rejected even if manual.yaml exists.
     const sharedDocsRoot = path.join(root, 'shared-docs')
-    await writeManualGroup(sharedDocsRoot, 'python')
+    await writeManualGroup(sharedDocsRoot, 'csharp')
     assert.throws(
-      () => discoverManualGroups({ sharedDocsRoot, group: 'python' }),
+      () => discoverManualGroups({ sharedDocsRoot, group: 'csharp' }),
       /not registered as an active shared-source manual/i,
     )
   } finally {

@@ -139,7 +139,7 @@ describe('site-owned publication groups', () => {
     // Only shared manuals checkpoint a manual record.
     for (const group of listPublicationGroups('en')) {
       const workflow = resolvePublicationGroupWorkflow('en', group);
-      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(['node', 'cpp', 'rust', 'go', 'java'].includes(group));
+      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(['node', 'cpp', 'rust', 'go', 'java', 'python'].includes(group));
     }
   });
 

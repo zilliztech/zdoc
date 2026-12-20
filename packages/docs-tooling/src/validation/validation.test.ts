@@ -18,6 +18,7 @@ import {manualRegistry, resolveManualPublication} from '../manuals/registry';
 import {atomicReplace as realAtomicReplace, ownedTreeCommit} from '../publication/atomicReplace';
 import {
   createPublicationDiagnostics,
+  publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
   writePublicationAnchor,
   writePublicationDiagnostics,
@@ -33,6 +34,23 @@ function seedEnglishPythonLanding(repositoryRoot: string): void {
   const landing = path.join(repositoryRoot, 'content/en/reference/api/python/python/python.md');
   mkdirSync(path.dirname(landing), {recursive: true});
   writeFileSync(landing, '# Python landing\n');
+}
+
+function seedEnglishPythonSharedManualRecord(repositoryRoot: string, stage: string): void {
+  // English python now publishes through the shared-docs whole-manual producer, so a
+  // staged publication must carry the collection record the atomic replace copies out.
+  const recordPath = path.join(repositoryRoot, stage, 'generated/en/manifests/shared-manuals/python.json');
+  mkdirSync(path.dirname(recordPath), {recursive: true});
+  writeFileSync(recordPath, `${JSON.stringify({
+    schema_version: 1,
+    kind: 'shared-manual',
+    group: 'python',
+    manual: 'python',
+    site: 'en',
+    inputs: {upstream: {}, tools: {}, config: {files: []}, images: []},
+    pages: [],
+    outputs: [],
+  }, null, 2)}\n`);
 }
 
 function seedEnglishRestPreservedFiles(repositoryRoot: string): void {
@@ -91,7 +109,8 @@ function writeDiagnosticsFixture(
     publication: resolved.publication,
     sourceChain: resolved.sourceChain,
   };
-  const diagnostics = createPublicationDiagnostics(identity, baselineCommit ?? ownedTreeCommit(repositoryRoot, publicationOwnedTargets(site, resolved.publication)));
+  if (manual === 'python' && site === 'en') seedEnglishPythonSharedManualRecord(repositoryRoot, stage);
+  const diagnostics = createPublicationDiagnostics(identity, baselineCommit ?? ownedTreeCommit(repositoryRoot, publicationDiagnosticsOwnedTargets(identity)));
   writePublicationDiagnostics(repositoryRoot, path.join(repositoryRoot, stage), diagnostics);
   writePublicationAnchor(repositoryRoot, identity, diagnostics);
 }
@@ -704,7 +723,9 @@ describe('docs-tooling CLI boundary', () => {
 
   it('dispatches remote Lark sources to the moved generator with explicit identity and stage', async () => {
     const repositoryRoot = temporaryRoot();
-    seedEnglishPythonLanding(repositoryRoot);
+    const guidesOutput = path.join(repositoryRoot, 'content/en/guides/tutorials');
+    mkdirSync(guidesOutput, {recursive: true});
+    writeFileSync(path.join(guidesOutput, 'home.md'), '# Home\n');
     const spawnSync = vi.fn((command: string, args: readonly string[], options: {cwd: string}) => {
       expect(command).toBe(process.execPath);
       expect(args[0]).toBe(path.join(repositoryRoot, 'packages/docs-tooling/src/lark/cli.js'));
@@ -714,83 +735,44 @@ describe('docs-tooling CLI boundary', () => {
       writeFileSync(path.join(repositoryRoot, sourceDir, 'source.json'), '{}\n');
       if (args.includes('--source-only')) return {status: 0};
       expect(args).toEqual(expect.arrayContaining([
-        '--manual', 'python',
+        '--manual', 'guides',
         '--site', 'en',
-        '--source', 'english-v3.0',
-        '--generator-manual', 'pymilvus30',
-        '--snapshot-path', 'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json',
-        '--generator-target', 'zilliz',
-        '--source-type', 'drive',
-        '--root', 'UxyTfjS3wl0TF8dn9tZcRT39nUe',
-        '--base', 'Hk05b5eI6aXXSSsd6j9cqwwMn5a',
-        '--source-dir', 'packages/docs-tooling/src/lark/meta/sources/python/v3.0.x',
-        '--stage', 'tmp/docs-tooling/en/python',
-        '--output-dir', 'content/en/reference/api/python/python',
-        '--content-root', 'content/en/reference',
-        '--sidebar-path', 'generated/en/sidebars/python.sidebar.js',
-        '--override-path', 'sidebar-overrides/en/python.json',
+        '--source', 'english',
+        '--generator-manual', 'guides',
+        '--snapshot-path', 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+        '--generator-target', 'zilliz.saas',
+        '--source-type', 'wiki',
+        '--root', 'Tg6mwbRGDitPQ3kLUQzc44I7nth',
+        '--base', 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh:*',
+        '--source-dir', 'packages/docs-tooling/src/lark/meta/sources/guides',
+        '--stage', 'tmp/docs-tooling/en/guides',
+        '--output-dir', 'content/en/guides/tutorials',
       ]));
-      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python'), {recursive: true});
-      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python/page.md'), '# generated\n');
-      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
-      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
+      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials'), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/page.md'), '# generated\n');
+      mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/guides/generated/en/sidebars'), {recursive: true});
+      writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/guides/generated/en/sidebars/guides.sidebar.js'), 'module.exports = []\n');
       return {status: 0};
     });
 
     await executeDocsToolingCommand(
-      ['fetch', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      ['fetch', '--manual', 'guides', '--group', 'guides', '--site', 'en', '--stage', 'tmp/docs-tooling/en/guides'],
       {repositoryRoot, spawnSync},
     );
 
-    expect(spawnSync).toHaveBeenCalledTimes(4);
+    expect(spawnSync).toHaveBeenCalledTimes(2);
   });
 
-  it('fetches the full ordered fallback source chain before rendering the active SDK publication', async () => {
+  it('fetches the English Python publication through the shared-docs producer without a Lark fallback chain', async () => {
     const repositoryRoot = temporaryRoot();
     seedEnglishPythonLanding(repositoryRoot);
-    const calls: readonly string[][] = [];
-    const spawnSync = vi.fn((_command: string, args: readonly string[]) => {
-      (calls as string[][]).push([...args]);
-      const sourceDir = args[args.indexOf('--source-dir') + 1];
-      mkdirSync(path.join(repositoryRoot, sourceDir), {recursive: true});
-      writeFileSync(path.join(repositoryRoot, sourceDir, 'source.json'), '{}\n');
-      if (!args.includes('--source-only')) {
-        mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python'), {recursive: true});
-        writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python/page.md'), '# generated\n');
-        mkdirSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars'), {recursive: true});
-        writeFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/generated/en/sidebars/python.sidebar.js'), 'module.exports = []\n');
-      }
-      return {status: 0};
-    });
+    const spawnSync = vi.fn(() => ({status: 0}));
 
-    await executeDocsToolingCommand(
+    await expect(executeDocsToolingCommand(
       ['fetch', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
       {repositoryRoot, spawnSync},
-    );
-
-    expect(calls.map(args => args[args.indexOf('--source') + 1])).toEqual([
-      'english-v2.4',
-      'english-v2.5',
-      'english-v2.6',
-      'english-v3.0',
-    ]);
-    expect(calls.map(args => args[args.indexOf('--generator-manual') + 1])).toEqual(['python', 'pymilvus25', 'pymilvus26', 'pymilvus30']);
-    expect(calls.map(args => args[args.indexOf('--snapshot-path') + 1])).toEqual([
-      'packages/docs-tooling/src/lark/meta/snapshots/python-uat-last-success.json',
-      'packages/docs-tooling/src/lark/meta/snapshots/pymilvus25-uat-last-success.json',
-      'packages/docs-tooling/src/lark/meta/snapshots/pymilvus26-uat-last-success.json',
-      'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json',
-    ]);
-    expect(calls.slice(0, -1).every(args => args.includes('--source-only'))).toBe(true);
-    expect(calls.at(-1)).not.toContain('--source-only');
-    expect(calls.map(args => args.includes('--fallback-source-dir')
-      ? args[args.indexOf('--fallback-source-dir') + 1]
-      : null)).toEqual([
-      null,
-      'packages/docs-tooling/src/lark/meta/sources/python/v2.4.x',
-      'packages/docs-tooling/src/lark/meta/sources/python/v2.5.x',
-      'packages/docs-tooling/src/lark/meta/sources/python/v2.6.x',
-    ]);
+    )).rejects.toThrow(/DOCS_TOOLING_SHARED_UPSTREAM|shared-docs/i);
+    expect(spawnSync).not.toHaveBeenCalled();
   });
 
   it('preserves the Guides source-only snapshot stage without requiring a preexisting cache', async () => {
@@ -967,13 +949,15 @@ describe('docs-tooling CLI boundary', () => {
 
   it('propagates remote generator failures without falling back to a cache copy', async () => {
     const repositoryRoot = temporaryRoot();
-    seedEnglishPythonLanding(repositoryRoot);
+    const guidesOutput = path.join(repositoryRoot, 'content/en/guides/tutorials');
+    mkdirSync(guidesOutput, {recursive: true});
+    writeFileSync(path.join(guidesOutput, 'home.md'), '# Home\n');
     const spawnSync = vi.fn(() => ({status: 7}));
 
     await expect(executeDocsToolingCommand(
-      ['fetch', '--manual', 'python', '--group', 'python', '--site', 'en', '--stage', 'tmp/docs-tooling/en/python'],
+      ['fetch', '--manual', 'guides', '--group', 'guides', '--site', 'en', '--stage', 'tmp/docs-tooling/en/guides'],
       {repositoryRoot, spawnSync},
-    )).rejects.toThrow(/python.*generator.*status 7/i);
+    )).rejects.toThrow(/guides.*generator.*status 7/i);
     expect(spawnSync).toHaveBeenCalledOnce();
   });
 
@@ -1196,6 +1180,7 @@ describe('docs-tooling CLI boundary', () => {
     writeFileSync(path.join(repositoryRoot, 'generated/en/sidebars/python.sidebar.js'), 'module.exports = ["old"]\n');
     const expectedBaseline = ownedTreeCommit(repositoryRoot, [
       'content/en/reference/api/python/python',
+      'generated/en/manifests/shared-manuals/python.json',
       'generated/en/sidebars/python.sidebar.js',
     ]);
     writeDiagnosticsFixture(repositoryRoot, 'python', 'en', 'tmp/docs-tooling/en/python', expectedBaseline);
