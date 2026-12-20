@@ -106,6 +106,19 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     }
   })
 
+  test(`lane ${laneId}: the refresh workflow stages the whole meta tree`, () => {
+    const source = fs.readFileSync(path.join(ROOT, `.github/workflows/${lane.refreshWorkflow}`), 'utf8')
+    const metaRoot = lane.lockPath.replace(/\/upstream\/[^/]+$/, '')
+    if (laneId === 'rest') {
+      assert.match(source, new RegExp(`git add ${escapeRegExp(metaRoot)}`))
+      assert.match(source, new RegExp(`git status --porcelain -- ${escapeRegExp(metaRoot)}`))
+      return
+    }
+    assert.match(source, /git status --porcelain -- "\$meta"/)
+    assert.match(source, new RegExp(`meta=${escapeRegExp(metaRoot)}`))
+    assert.match(source, /git add "\$META"/)
+  })
+
   // Untrusted dispatch inputs must reach the shell through env. A run block
   // that substitutes ${{ inputs.* }} directly lets a quote break out and run
   // before the commit/delivery steps, which hold the PAT.

@@ -32,6 +32,21 @@ on:
         required: true
         default: true
         type: boolean
+      agent_mode:
+        description: 'Agent describe+triage stage: default follows vars.CLOUD_SDK_UPSTREAM_AGENT_MODE (unset = off); off disables it; proposals reports only; apply writes new nodes only'
+        required: false
+        default: 'default'
+        type: choice
+        options:
+          - default
+          - off
+          - proposals
+          - apply
+      agent_model:
+        description: 'Gateway model id override for this run only (empty = REST_UPSTREAM_AGENT_MODEL chain)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -87,7 +102,7 @@ jobs:
     needs: gate
     if: ${{ needs.gate.outputs.proceed == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out the refresh base
         uses: actions/checkout@v5
@@ -135,6 +150,26 @@ jobs:
             exit 1
           }
 
+      # The agent describe + triage stage (plan 2026-12-19): default follows
+      # the repo var, unset means off, and the value is whitelisted before it
+      # is ever echoed — a multi-line var must not forge a workflow command.
+      # The gateway key reaches the environment only when the stage will run.
+      - name: Resolve the agent stage mode
+        id: agent
+        env:
+          AGENT_MODE_INPUT: ${{ inputs.agent_mode || 'default' }}
+          AGENT_MODE_VAR: ${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODE || '' }}
+        run: |
+          mode="$AGENT_MODE_INPUT"
+          if [ "$mode" = 'default' ]; then mode="$AGENT_MODE_VAR"; fi
+          case "$mode" in
+            ''|off|proposals|apply) ;;
+            *)
+              echo '::warning::CLOUD_SDK_UPSTREAM_AGENT_MODE is not proposals or apply; the agent stage runs disabled' >&2
+              mode='';;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
       # Sparse-checks out the target tag commit from the private monorepo,
       # re-runs the vendored extractor, diffs the skeleton semantically, and
       # only then regenerates the fragments and the inventory in a staging
@@ -147,10 +182,19 @@ jobs:
           CLOUD_SDK_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLOUD_SDK_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           RELEASE_INPUT: ${{ inputs.release }}
+          CLOUD_SDK_UPSTREAM_AGENT_MODE: ${{ steps.agent.outputs.mode }}
+          CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          CLOUD_SDK_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          # The exact provisioned gateway chain of the REST refresh; the key
+          # enters the environment only when the resolved mode is non-empty.
+          AGENTIC_PROVIDER_API_KEY: ${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}
         run: |
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
-          node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh "${args[@]}"
+          agent_args=(--agent-mode "${CLOUD_SDK_UPSTREAM_AGENT_MODE:-off}" --api-key-env AGENTIC_PROVIDER_API_KEY)
+          if [ -n "$CLOUD_SDK_AGENT_MODEL" ]; then agent_args+=(--agent-model "$CLOUD_SDK_AGENT_MODEL"); fi
+          if [ -n "$CLOUD_SDK_AGENT_BASE_URL" ]; then agent_args+=(--agent-base-url "$CLOUD_SDK_AGENT_BASE_URL"); fi
+          node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh "${args[@]}" "${agent_args[@]}"
           meta=packages/docs-tooling/src/reference/cloud-sdk/meta
           changed=false
           pin=''

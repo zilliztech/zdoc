@@ -117,6 +117,23 @@ test('the refresh workflow dispatches the checks a bot PR never triggers', () =>
   assert.equal(deliver.env.GH_TOKEN, '${{ github.token }}')
 })
 
+test('the refresh land step writes fragments, inventories, and ledger drafts before the lock', () => {
+  const land = stepNamed(refresh.jobs.refresh, 'Land applied fragments, titles, inventories, and the lock pin bump on the refresh branch')
+  assert.ok(land, 'the land step must exist')
+  const run = land.run
+  const fragments = run.indexOf('fs.copyFileSync(path.join(process.env.RUNNER_TEMP, process.env.APPLIED, file)')
+  const inventory = run.indexOf('generate-inventory.mjs')
+  const titles = run.indexOf("applied.titleLog.length > 0")
+  const lifecycle = run.indexOf('refreshLifecycleEvidenceInventory')
+  const ledger = run.indexOf('applied.ledgerDrafts.length > 0')
+  const lock = run.indexOf('fs.writeFileSync(lockPath')
+  assert.ok(fragments >= 0 && inventory > fragments, 'schema inventory regenerates after fragments land')
+  assert.ok(titles > inventory, 'titles land after the fragment inventory')
+  assert.ok(lifecycle > titles, 'lifecycle evidence refreshes after titles')
+  assert.ok(ledger > lifecycle, 'ledger drafts land after lifecycle evidence')
+  assert.ok(lock > ledger, 'the lock pin is the last file written')
+})
+
 test('the refresh workflow grants exactly the delivery permissions it uses', () => {
   assert.deepEqual(refresh.permissions, {
     contents: 'write',

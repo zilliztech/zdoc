@@ -157,7 +157,7 @@ turns the signal into one reviewed draft PR:
 # report whether a newer release needs a bump (read-only; exit 1 if so)
 node scripts/cli-upstream/refresh.js --out tmp/cli-upstream-refresh
 
-# write the lock + skeleton baseline for the newest release (what CI runs)
+# reconcile fragments and write inventory + skeleton, lock last (what CI runs)
 node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
 
 # pin one exact published release instead of the newest
@@ -190,11 +190,12 @@ touches pyproject for packaging reasons carries the same version but is not the
 bump, so it is skipped. Provenance comes from the commit's associated PR, with
 the squash subject's `(#NNNNN)` as fallback.
 
-`--apply` re-extracts the Click tree at that commit and validates the skeleton
-against the new lock *before* writing either file, so a failed checkout,
-reflection, or contract check leaves the committed lock and skeleton untouched.
-The skeleton is written before the lock it was verified against, which makes a
-partial write fail `--verify-skeleton` loudly instead of advertising content
+`--apply` re-extracts the Click tree at that commit, reconciles fragments in a
+staging directory, and installs fragments, inventory, skeleton and lock only
+after the staged tree passes the fragment loader and an English generation
+smoke gate (lock last), so a failed checkout, reflection, or contract check
+leaves the committed tree untouched.
+A partial write fails `--verify-skeleton` loudly instead of advertising content
 that was never extracted. Exit codes: `0` current or applied, `1` a refresh is
 available but was not applied, `2` resolution/extraction failure.
 

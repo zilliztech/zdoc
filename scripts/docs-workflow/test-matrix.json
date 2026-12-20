@@ -416,6 +416,7 @@
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliFragmentReconcile.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
         "node --test scripts/cli-upstream/drift-watchdog.test.js",
         "node --test scripts/cli-upstream/dispatch-refresh.test.js",
@@ -2509,6 +2510,7 @@
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRelease.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformFragmentReconcile.test.js",
         "node --test scripts/terraform-upstream/drift-watchdog.test.js",
         "node --test scripts/terraform-upstream/dispatch-refresh.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js"
@@ -2534,6 +2536,7 @@
       "focusedTests": [
         "pnpm test:cloud-sdk-upstream",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkNarrativeAgent.test.js",
+        "node --test scripts/cloud-sdk-upstream/agent-gateway.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js"
       ],
       "reason": "cloud-sdk upstream lane on the shared upstream loop (design/13 section 5.4 + design/15 section 6, P1 + P2): the daily release watchdog dispatches cloud-sdk-upstream-refresh through the shared engine on a new stable release (single-flight, 24h backoff, TOCTOU re-read of the master lock, the CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED kill switch), the skeleton reproducibility gate sparse-checks out the pinned private-monorepo commit and re-runs the vendored reflection+AST extractor, and the reviewed draft-PR refresh workflow moves the lock, skeleton, fragments and inventory together through the same extraction path (semantic skeleton diff by client mount and method identity that starts from the identity-checked pinned skeleton — the page set is one hub per client plus one page per method, so it changes exactly when the client set changes — the narrative layer (titles, sidebar order, summaries, per-page gates) mirrored onto surviving hub and method pages with new pages numbered after the last surviving one and the fragment inventory order column rewritten with them, the staged tree checked by the fragment loader, the inventory contract, parity and the generator before anything is installed, the seeded clients and method pages and the preserved summaries whose upstream docstring changed listed for review, parity and a page/derivation-manifest generation smoke gate verified in a staging directory, and a staging step that refuses writes outside the meta tree, ignored fragments and whitespace errors, run verbatim by the refresh CLI test). The optional agent describe + triage stage (plan 2026-12-19, decisions-first like the REST upstream lane) sits between the narrative mirror and those gates: a deterministic candidate table over the nodes only this refresh produced, closed-JSON model decisions against contracts/cloud-sdk-agent-decisions.schema.json, deterministic prose and strict-AST example validation, an applier that writes only summary / example / params[i].description on new nodes, per-item degrade to the seeder defaults that never fails the refresh, and hard-fail mechanical-drift and fragments-hash assertions — exercised by cloudSdkNarrativeAgent.test.js with injected fake clients, never a real model call. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js; the lane-local tests keep only the wiring the shared contract does not cover (extractor environment, private-token fallback chain, always() reproducibility gate, independent evidence fragments). The suites stub fetch/git/python (the staging-step behaviour tests run real `git` and `bash` against throwaway repositories) so they never touch the network, the private repository or a Python install.",

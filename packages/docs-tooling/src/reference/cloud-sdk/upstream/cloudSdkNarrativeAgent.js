@@ -20,6 +20,8 @@ const path = require('node:path')
 const crypto = require('node:crypto')
 const Ajv2020 = require('ajv/dist/2020')
 
+const {collectServiceFragments, mountPath} = require('../cloudSdkFragments')
+
 const SCHEMA_PATH = path.join(__dirname, '..', 'contracts', 'cloud-sdk-agent-decisions.schema.json')
 
 // PR-body budget for refresh-plan.md (plan §5.4): GitHub rejects bodies above
@@ -170,23 +172,26 @@ function readJsonSafe(file) {
 }
 
 function stagedPagePath(stagedMeta, page) {
+    // Nested clients (`milvus.vectors`) live in nested directories, exactly
+    // as the fragment loader lays them out; a flat join would silently miss
+    // every sub-client hub and method page.
+    const directory = mountPath(page.mount)
     return page.kind === 'method'
-        ? path.join(stagedMeta, 'services', page.mount, `${page.name}.json`)
-        : path.join(stagedMeta, 'services', `${page.mount}.json`)
+        ? path.join(stagedMeta, 'services', directory, `${page.name}.json`)
+        : path.join(stagedMeta, 'services', `${directory}.json`)
 }
 
 function committedSiblingSummaries({committedMeta, mount, exclude, limit = 3}) {
     const summaries = []
     const servicesRoot = path.join(committedMeta, 'services')
-    let entries = []
+    let fragments = []
     try {
-        entries = fs.readdirSync(servicesRoot, {withFileTypes: true})
+        fragments = collectServiceFragments(servicesRoot)
     } catch {
         return summaries
     }
-    for (const entry of entries) {
-        if (!entry.isFile() || !entry.name.endsWith('.json')) continue
-        const candidate = readJsonSafe(path.join(servicesRoot, entry.name))
+    for (const relative of fragments) {
+        const candidate = readJsonSafe(path.join(servicesRoot, relative))
         if (candidate?.kind !== 'method') continue
         if (candidate.mount !== mount || `${candidate.mount}#${candidate.name}` === exclude) continue
         if (typeof candidate.summary === 'string') summaries.push({id: methodKey(candidate.mount, candidate.name), summary: candidate.summary})
@@ -198,16 +203,15 @@ function committedSiblingSummaries({committedMeta, mount, exclude, limit = 3}) {
 function committedHubSummaries({committedMeta, excludeMount, limit = 3}) {
     const summaries = []
     const servicesRoot = path.join(committedMeta, 'services')
-    let entries = []
+    let fragments = []
     try {
-        entries = fs.readdirSync(servicesRoot, {withFileTypes: true}).sort((left, right) => left.name.localeCompare(right.name, 'en'))
+        fragments = collectServiceFragments(servicesRoot)
     } catch {
         return summaries
     }
-    for (const entry of entries) {
-        if (!entry.isFile() || !entry.name.endsWith('.json') || entry.name === `${excludeMount}.json`) continue
-        const hub = readJsonSafe(path.join(servicesRoot, entry.name))
-        if (hub?.kind === 'method' || typeof hub?.summary !== 'string') continue
+    for (const relative of fragments) {
+        const hub = readJsonSafe(path.join(servicesRoot, relative))
+        if (hub?.kind === 'method' || typeof hub?.summary !== 'string' || hub.mount === excludeMount) continue
         summaries.push({id: hub.mount, summary: hub.summary})
         if (summaries.length >= limit) break
     }
@@ -243,7 +247,7 @@ function buildRecord({kind, id, evidence, ...fields}) {
 }
 
 function hubRecord({stagedMeta, committedMeta, mount, methodNames}) {
-    const page = readJsonSafe(path.join(stagedMeta, 'services', `${mount}.json`))
+    const page = readJsonSafe(stagedPagePath(stagedMeta, {kind: 'hub', mount}))
     if (!page || page.kind === 'method') return null
     const evidence = {
         'docstring': cap(page.docstring, RECORD_CAPS.docstring) ?? '',
@@ -472,7 +476,10 @@ function assertCandidateIsolation(records, repositoryRoot) {
     const patterns = [
         [serialized => serialized.includes(repositoryRoot), 'repository root'],
         [serialized => /\/(Users|home|private\/var|var\/folders|tmp)\//u.test(serialized), 'absolute path'],
-        [serialized => serialized.includes('..'), 'parent-directory segment'],
+        // A parent-directory segment, not an ellipsis: '..' followed by a
+        // slash ('../x') or closing a path value ('a/..'). Prose like '...'
+        // must never trip the guard.
+        [serialized => /\.\.\//u.test(serialized) || /\/\.\.\\?"/u.test(serialized), 'parent-directory segment'],
         [serialized => /sk-[A-Za-z0-9]{8,}/u.test(serialized), 'credential-shaped string'],
         [serialized => /AKIA[A-Z0-9]{12}/u.test(serialized), 'credential-shaped string'],
         [serialized => serialized.includes('-----BEGIN'), 'credential-shaped string'],
@@ -834,7 +841,13 @@ async function runAgentStage({
     mode = 'proposals',
     limits = {},
     exampleValidator,
+    replayContent = null,
 }) {
+    // Wiring errors fail the run (plan §5.3): mode off with a client or a
+    // replay recording is a caller bug, never a silent no-op.
+    if (mode === 'off' && (replayContent !== null || client !== null && client !== undefined)) {
+        fail('CLOUD_SDK_AGENT_WIRING', 'mode off takes neither a gateway client nor a replay recording')
+    }
     const caps = {...DEFAULT_LIMITS, ...limits}
     const counts = {
         candidates: candidates.records.length,
@@ -869,6 +882,7 @@ async function runAgentStage({
     const skipped = []
     const needsHuman = []
     const parseErrors = []
+    const transcript = []
     // seenIds is the duplicate-line ledger (an id with a first valid decision
     // is never re-judged); degradation tracking is separate, because an
     // accepted line can still fail grounding, prose or example validation.
@@ -887,8 +901,50 @@ async function runAgentStage({
             const {checkExamples} = require('../cloudSdkExamples')
             return ({cases}) => checkExamples({cases, pythonBin: process.env.CLOUD_SDK_AGENT_PYTHON ?? 'python3', strict: true})
         })()
+    // Per-item semantics shared by the live batch loop and the offline
+    // `--agent-decisions` replay: skip / needs-human / low confidence /
+    // grounding rule / example gate, in that order.
+    const handleDecision = (decision, candidate) => {
+        if (decision.verdict === 'skip') {
+            skipped.push({id: candidate.id, reason: decision.reason})
+            return
+        }
+        if (decision.verdict === 'needs-human') {
+            needsHuman.push({id: candidate.id, triageTag: decision.triageTag, reason: decision.reason})
+            return
+        }
+        if (candidate.kind !== 'summary-proposal' && typeof decision.confidence === 'number' && decision.confidence < caps.minConfidence) {
+            needsHuman.push({id: candidate.id, triageTag: 'other', reason: 'low-confidence'})
+            return
+        }
+        const prose = validateDecisionProse(decision, candidate)
+        if (prose) {
+            degradeOnce(candidate.id, `${prose.rule}: ${prose.field}`)
+            return
+        }
+        if (candidate.kind === 'method' && typeof decision.example === 'string') {
+            const result = validator({cases: [exampleCase({candidate, example: decision.example})]})
+            if (result.status !== 0) {
+                degradeOnce(candidate.id, `example: ${(result.stdout || result.stderr || 'rejected').trim().slice(0, 160)}`)
+                return
+            }
+        }
+        validated.push({decision, candidate})
+    }
 
-    for (const [batchIndex, batch] of candidates.batches.entries()) {
+    if (replayContent !== null && replayContent !== undefined) {
+        // Offline replay of a recorded agent-decisions.jsonl (plan §7.3):
+        // every line is re-accepted and re-validated exactly as a live
+        // response would be, at zero cost — the acceptance floor does not
+        // apply to a recording that is already batched output.
+        const {lines, errors} = parseDecisionLines(replayContent)
+        parseErrors.push(...errors)
+        transcript.push({batchIndex: -1, content: String(replayContent)})
+        for (const line of lines) {
+            const accepted = acceptLine(line, candidates.candidatesById, {seenIds})
+            if (accepted.ok) handleDecision(accepted.decision, accepted.candidate)
+        }
+    } else for (const [batchIndex, batch] of candidates.batches.entries()) {
         if (Date.now() > deadline) {
             for (const record of batch) degradeOnce(record.id, 'deadline')
             for (const rest of candidates.batches.slice(batchIndex + 1)) {
@@ -908,6 +964,7 @@ async function runAgentStage({
             calls += 1
             try {
                 content = await client.decide({system, user, batchIndex})
+                transcript.push({batchIndex, content})
             } catch (error) {
                 transportError = error
                 content = null
@@ -931,31 +988,7 @@ async function runAgentStage({
             continue
         }
         for (const {decision, candidate} of acceptedLines) {
-            if (decision.verdict === 'skip') {
-                skipped.push({id: candidate.id, reason: decision.reason})
-                continue
-            }
-            if (decision.verdict === 'needs-human') {
-                needsHuman.push({id: candidate.id, triageTag: decision.triageTag, reason: decision.reason})
-                continue
-            }
-            if (candidate.kind !== 'summary-proposal' && typeof decision.confidence === 'number' && decision.confidence < caps.minConfidence) {
-                needsHuman.push({id: candidate.id, triageTag: 'other', reason: 'low-confidence'})
-                continue
-            }
-            const prose = validateDecisionProse(decision, candidate)
-            if (prose) {
-                degradeOnce(candidate.id, `${prose.rule}: ${prose.field}`)
-                continue
-            }
-            if (candidate.kind === 'method' && typeof decision.example === 'string') {
-                const result = validator({cases: [exampleCase({candidate, example: decision.example})]})
-                if (result.status !== 0) {
-                    degradeOnce(candidate.id, `example: ${(result.stdout || result.stderr || 'rejected').trim().slice(0, 160)}`)
-                    continue
-                }
-            }
-            validated.push({decision, candidate})
+            handleDecision(decision, candidate)
         }
     }
     // Omitted ids count as needs-human (prompt rule 6).
@@ -983,6 +1016,7 @@ async function runAgentStage({
         degraded,
         skipped,
         parseErrors,
+        transcript,
     }
 }
 

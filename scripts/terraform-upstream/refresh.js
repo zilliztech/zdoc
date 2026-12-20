@@ -6,7 +6,7 @@
 //   # report whether a newer stable release needs a pin bump (read-only)
 //   node scripts/terraform-upstream/refresh.js --out tmp/terraform-upstream-refresh
 //
-//   # write the lock + skeleton baseline for the newest stable release
+//   # reconcile fragments and write inventory + skeleton, lock last
 //   node scripts/terraform-upstream/refresh.js --apply --out tmp/terraform-upstream-refresh
 //
 //   # pin an exact stable release (e.g. replaying a dispatch input)
@@ -20,6 +20,7 @@ const path = require('node:path')
 const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'terraform')
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'terraform-upstream-lock.json')
 const DEFAULT_SKELETON = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'terraform-upstream-skeleton.json')
+const DEFAULT_META = path.join(DEFAULT_ROOT, 'meta')
 
 const {
     renderRefreshReportMarkdown,
@@ -30,6 +31,7 @@ function parseArgs(argv) {
     const args = {
         lock: DEFAULT_LOCK,
         skeleton: DEFAULT_SKELETON,
+        meta: DEFAULT_META,
         out: null,
         release: null,
         platform: undefined,
@@ -48,6 +50,7 @@ function parseArgs(argv) {
         switch (arg) {
             case '--lock': args.lock = next(); break
             case '--skeleton': args.skeleton = next(); break
+            case '--meta': args.meta = next(); break
             case '--out': args.out = next(); break
             case '--release': args.release = next(); break
             case '--platform': args.platform = next(); break
@@ -64,13 +67,14 @@ function parseArgs(argv) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--meta DIR] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME]\n')
         return 0
     }
     const token = process.env[args.tokenEnv] || process.env.GITHUB_TOKEN || null
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
+        metaDir: args.meta,
         targetVersion: args.release,
         apply: args.apply,
         outDir: args.out,
@@ -95,4 +99,4 @@ if (require.main === module) {
         })
 }
 
-module.exports = {DEFAULT_LOCK, DEFAULT_SKELETON, main, parseArgs}
+module.exports = {DEFAULT_LOCK, DEFAULT_META, DEFAULT_SKELETON, main, parseArgs}

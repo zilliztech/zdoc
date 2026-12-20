@@ -1804,6 +1804,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'cloud-docs-image-offload.yml') validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors)
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
+    if (file === 'cloud-sdk-upstream-refresh.yml') validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
     const primaryJobs = Object.values(workflow.jobs || {}).filter(job => job?.['runs-on'])
     if (primaryJobs.some(job => !Number.isFinite(job?.['timeout-minutes']))) {
@@ -3733,6 +3734,79 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   }
 
   return errors
+}
+
+// The cloud-sdk refresh's agent describe + triage stage (plan 2026-12-19 §7)
+// must ride the exact provisioned gateway chain the REST refresh and the
+// shared-docs advisory lane already use, resolve its mode through the
+// dedicated whitelisting step, and admit the gateway key only when the stage
+// will actually run. These pins keep a second lane from growing its own
+// secret names or an always-on key environment.
+function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: ${message}`)
+  const inputs = workflow.on?.workflow_dispatch?.inputs ?? {}
+  const agentMode = inputs.agent_mode
+  if (!agentMode || agentMode.type !== 'choice' || agentMode.default !== 'default' ||
+      JSON.stringify(agentMode.options) !== JSON.stringify(['default', 'off', 'proposals', 'apply'])) {
+    fail('agent_mode must be a choice input with options [default, off, proposals, apply] defaulting to default')
+  }
+  if (!inputs.agent_model || inputs.agent_model.type !== 'string' || inputs.agent_model.default !== '') {
+    fail('agent_model must be an optional string input defaulting to the empty (chain-resolved) override')
+  }
+  const refresh = workflow.jobs?.refresh
+  if (refresh?.['timeout-minutes'] !== 45) {
+    fail('the refresh job keeps the 45-minute ceiling so the agent stage deadline fits beside the deterministic steps')
+  }
+  const steps = refresh?.steps ?? []
+  const byName = name => steps.find(step => step.name === name)
+  const modeStep = byName('Resolve the agent stage mode')
+  if (!modeStep || modeStep.id !== 'agent') {
+    fail('the agent stage mode must be resolved by the dedicated "Resolve the agent stage mode" step with id agent')
+  } else {
+    if ((modeStep.env ?? {}).AGENT_MODE_INPUT !== "${{ inputs.agent_mode || 'default' }}") {
+      fail('the agent_mode dispatch input must reach the resolver through env, never a direct substitution')
+    }
+    if ((modeStep.env ?? {}).AGENT_MODE_VAR !== "${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODE || '' }}") {
+      fail('the repo mode var must reach the resolver through env')
+    }
+    const modeRun = modeStep.run || ''
+    if (!modeRun.includes("''|off|proposals|apply)")) {
+      fail('the agent mode value must be whitelisted by a whole-value case glob before anything echoes it')
+    }
+  }
+  const resolve = byName('Resolve and apply the pin bump')
+  if (!resolve) {
+    fail('the refresh job keeps the "Resolve and apply the pin bump" step')
+    return
+  }
+  const env = resolve.env ?? {}
+  if (env.CLOUD_SDK_UPSTREAM_AGENT_MODE !== '${{ steps.agent.outputs.mode }}') {
+    fail('the CLI agent mode must come from the resolved step output')
+  }
+  if (env.CLOUD_SDK_AGENT_MODEL !== "${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}") {
+    fail('the agent model must ride the exact provisioned chain with the dispatch override first')
+  }
+  if (env.CLOUD_SDK_AGENT_BASE_URL !== "${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}") {
+    fail('the agent base URL must ride the exact provisioned chain')
+  }
+  if (env.AGENTIC_PROVIDER_API_KEY !== "${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}") {
+    fail('the gateway key enters the environment only when the resolved mode is non-empty, via the exact provisioned chain')
+  }
+  const runSource = resolve.run || ''
+  if (runSource.includes('${{')) fail('no GitHub expression is substituted inside the resolve script')
+  if (!runSource.includes('--agent-mode "${CLOUD_SDK_UPSTREAM_AGENT_MODE:-off}"')) {
+    fail('the CLI must receive the resolved agent mode with the off default')
+  }
+  if (!runSource.includes('--api-key-env AGENTIC_PROVIDER_API_KEY')) {
+    fail('the CLI must read the gateway key by the AGENTIC_PROVIDER_API_KEY name; the value is never an argument')
+  }
+  if (!runSource.includes('--agent-model "$CLOUD_SDK_AGENT_MODEL"')) {
+    fail('the CLI must pass the resolved model id through env')
+  }
+  if (!runSource.includes('--agent-base-url "$CLOUD_SDK_AGENT_BASE_URL"')) {
+    fail('the CLI must pass the resolved base URL through env')
+  }
+  if (source.includes('REST_UPSTREAM_REFRESH_PAT')) fail('the refresh job never reads the dispatch PAT')
 }
 
 function main() {
