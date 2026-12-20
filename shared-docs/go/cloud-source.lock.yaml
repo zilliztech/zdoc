@@ -1,0 +1,6 @@
+schema_version: 1
+watchers:
+  client-session:
+    commit: f592488440b7373b2566df919b3cce0557bfc85d
+  cloud-bulk-import:
+    commit: 66dc8ba9cedc348045cf8e8cd25e466274ef0ecd

@@ -1900,6 +1900,8 @@
         "shared-docs/node/cloud-source.lock.yaml",
         "shared-docs/cpp/cloud-source.yaml",
         "shared-docs/cpp/cloud-source.lock.yaml",
+        "shared-docs/go/cloud-source.yaml",
+        "shared-docs/go/cloud-source.lock.yaml",
         "shared-docs/java/cloud-source.yaml",
         "shared-docs/java/cloud-source.lock.yaml",
         "shared-docs/python/cloud-source.yaml",
