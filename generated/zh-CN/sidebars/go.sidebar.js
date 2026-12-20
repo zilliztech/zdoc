@@ -219,6 +219,12 @@ module.exports = [
         "id": "api/go/go/Client/Client-GetTelemetry",
         "label": "GetTelemetry()",
         "key": "doc:api/go/go/Client/client-gettelemetry"
+      },
+      {
+        "type": "doc",
+        "id": "api/go/go/Client/Client-session",
+        "label": "session()",
+        "key": "doc:api/go/go/Client/client-session"
       }
     ]
   },
@@ -516,6 +522,12 @@ module.exports = [
         "id": "api/go/go/DataImport/DataImport-CommitImport",
         "label": "CommitImport()",
         "key": "doc:api/go/go/DataImport/dataimport-commitimport"
+      },
+      {
+        "type": "doc",
+        "id": "api/go/go/DataImport/DataImport-CloudBulkImport",
+        "label": "BulkImport()（适用于 Zilliz Cloud）",
+        "key": "doc:api/go/go/DataImport/dataimport-cloudbulkimport"
       }
     ]
   },

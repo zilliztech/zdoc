@@ -119,22 +119,7 @@
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx"
     }
   ],
-  "pendingRecords": [
-    {
-      "manual": "go",
-      "sourceCommit": "cee915e0196a844c9d28fb4930adb50b297b2500",
-      "sourceHash": "b8f632244b72af34151ee12f720cef853ce1620b97ba9c091d7e50854e2d60a8",
-      "sourcePath": "content/en/reference/api/go/go/Client/Client-session.md",
-      "targetPath": "content/zh-CN/reference/api/go/go/Client/Client-session.md"
-    },
-    {
-      "manual": "go",
-      "sourceCommit": "cee915e0196a844c9d28fb4930adb50b297b2500",
-      "sourceHash": "dd00aaccfe2953bc7f496b3f5c34a6f1f6674611f08410eeb0c734d4d6e6c7ba",
-      "sourcePath": "content/en/reference/api/go/go/DataImport/DataImport-CloudBulkImport.md",
-      "targetPath": "content/zh-CN/reference/api/go/go/DataImport/DataImport-CloudBulkImport.md"
-    }
-  ],
+  "pendingRecords": [],
   "records": [
     {
       "manual": "cpp",
@@ -1983,6 +1968,15 @@
     },
     {
       "manual": "go",
+      "sourceCommit": "cee915e0196a844c9d28fb4930adb50b297b2500",
+      "sourceHash": "b8f632244b72af34151ee12f720cef853ce1620b97ba9c091d7e50854e2d60a8",
+      "sourcePath": "content/en/reference/api/go/go/Client/Client-session.md",
+      "status": "translated",
+      "targetHash": "9582ea90f9ddf4084fcf5ace8a342cbf89ccbcff98cbcabf55bc01078e6e26a6",
+      "targetPath": "content/zh-CN/reference/api/go/go/Client/Client-session.md"
+    },
+    {
+      "manual": "go",
       "sourceCommit": "279f46bffce44ce07021095800f4261ca0ec7786",
       "sourceHash": "6f85c16a50a50b92364cb9c724e89853f03bf2575acda0d8dc28ad970226af4a",
       "sourcePath": "content/en/reference/api/go/go/Collection/Collection-AddCollectionField.md",
@@ -2304,6 +2298,15 @@
       "status": "translated",
       "targetHash": "bdd42e8a6f940b826c3520a82206411bec2f11254249869cefbf5be192626746",
       "targetPath": "content/zh-CN/reference/api/go/go/DataImport/DataImport-BulkImport.md"
+    },
+    {
+      "manual": "go",
+      "sourceCommit": "cee915e0196a844c9d28fb4930adb50b297b2500",
+      "sourceHash": "dd00aaccfe2953bc7f496b3f5c34a6f1f6674611f08410eeb0c734d4d6e6c7ba",
+      "sourcePath": "content/en/reference/api/go/go/DataImport/DataImport-CloudBulkImport.md",
+      "status": "translated",
+      "targetHash": "254f26214a5c92654d0fd63d3d28f0c280d3b65f15791194535566722b728a62",
+      "targetPath": "content/zh-CN/reference/api/go/go/DataImport/DataImport-CloudBulkImport.md"
     },
     {
       "manual": "go",
