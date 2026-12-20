@@ -1,0 +1,142 @@
+schema_version: 1
+# OpenAPI fragments documenting the same Cloud capability as the watched Java code.
+rest_openapi_refs:
+  - packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json
+  - packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json
+
+# One watched source. The Java SDK carries Zilliz Cloud volume management, cloud import
+# requests and the DQL cluster-scoped session in two modules; the diff is taken over the
+# cloud-only bulk writer package and the two client classes that own session/close.
+sources:
+  - id: sdk
+    repository: milvus-io/milvus-sdk-java
+    track: master
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/**
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2.java
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Session.java
+
+# One watcher per registered cloud page: the binding is the page, not a group of pages.
+# The Java SDK tags cloud-only APIs with `@zillizCloudOnly`, so layer-0 discovery is
+# already marker-driven; these watchers pin `discovery: false` so the refresh lane only
+# proposes changes for the reviewed page bindings.
+watchers:
+  - name: client-close
+    source: sdk
+    paths:
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2.java
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Session.java
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/close.md
+
+  - name: client-session
+    source: sdk
+    paths:
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2.java
+      - sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Session.java
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/session.md
+
+  - name: data-import-bulk-import
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/restful/BulkImportUtils.java
+    symbols: [semantic:import_job]
+    discovery: false
+    cloud_pages:
+      - DataImport/BulkImport.md
+
+  - name: volume-manager
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeManager.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager.md
+
+  - name: volume-manager-create
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/CreateVolumeRequest.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/BaseVolumeRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/createVolume.md
+
+  - name: volume-manager-delete
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/DeleteVolumeRequest.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/BaseVolumeRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/deleteVolume.md
+
+  - name: volume-manager-describe
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/DescribeVolumeRequest.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/BaseVolumeRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/describeVolume.md
+
+  - name: volume-manager-list
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/ListVolumesRequest.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/BaseVolumeRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeManager/listVolumes.md
+
+  - name: volume-file-manager
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeFileManager.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeFileManager.md
+
+  - name: volume-file-manager-shutdown
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeFileManager.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeFileManager/shutdownGracefully.md
+
+  - name: volume-file-manager-upload
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeFileManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/UploadFilesRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeFileManager/uploadFiles.md
+
+  - name: volume-file-manager-upload-async
+    source: sdk
+    paths:
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/VolumeFileManager.java
+      - sdk-bulkwriter/src/main/java/io/milvus/bulkwriter/request/volume/UploadFilesRequest.java
+    symbols: [semantic:volume]
+    discovery: false
+    cloud_pages:
+      - Volume/VolumeFileManager/uploadFilesAsync.md
