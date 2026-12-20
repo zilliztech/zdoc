@@ -1,4 +1,5 @@
-import type { ConfigResult, DiagnosticContext, SharedDocsError } from './types'
+import type { ConfigResult, DiagnosticContext, ManualConfig, SharedDocsError } from './types'
+import { manualPageIdentity } from './manual-page-identity'
 import { CLOUD_PARAM_LEXICON_FILE, isSemanticAnchor, semanticAnchorKey, type SemanticAnchor } from './cloud-param-lexicon'
 import { anyGlobMatches, literalGlobPrefix } from './path-glob'
 import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath, parseYaml } from './yaml'
@@ -658,6 +659,50 @@ export function validateCloudSourceLockShape(config: CloudSourceConfig, lock: Cl
   }
   for (const name of [...pins].sort()) {
     if (!declared.has(name)) errors.push(fail('CLOUD_SOURCE_LOCK_UNKNOWN', `Watchers.${name} is pinned but no watcher declares it`, location))
+  }
+  return errors
+}
+
+export interface CloudSourceBindingsInput {
+  /** The manual's registered `cloud_pages` keys are the only registered cloud-page identities;
+   * watcher entries are not registration. */
+  manual: Pick<ManualConfig, 'cloud_pages'>
+  config: CloudSourceConfig
+}
+
+/**
+ * A watcher may declare a page the manual has not registered yet: layer 2 intentionally drafts
+ * unregistered new pages (D4). What it can never do is point at an unregistered page whose
+ * derived page ID or publish path already belongs to a registered cloud page — that draft can
+ * only end in CONFIG_SLUG_DUPLICATE and quarantine the run. Fail closed on that collision while
+ * leaving novel unregistered pages alone.
+ */
+export function validateCloudSourceBindings(input: CloudSourceBindingsInput,
+  context: DiagnosticContext = {}): SharedDocsError[] {
+  const location = { file: CLOUD_SOURCE_CONFIG_FILE, channel: 'both' as const, ...context }
+  const registeredById = new Map<string, string>()
+  const registeredByPath = new Map<string, string>()
+  for (const logical of Object.keys(input.manual.cloud_pages ?? {}).sort()) {
+    const derived = manualPageIdentity(logical)
+    registeredById.set(derived.pageId.toLowerCase(), logical)
+    registeredByPath.set(derived.publishPath.toLowerCase(), logical)
+  }
+  const errors: SharedDocsError[] = []
+  for (const watcher of input.config.watchers) {
+    for (const logical of watcher.cloud_pages) {
+      if (input.manual.cloud_pages?.[logical] !== undefined) continue
+      const derived = manualPageIdentity(logical)
+      const byId = registeredById.get(derived.pageId.toLowerCase())
+      const byPath = registeredByPath.get(derived.publishPath.toLowerCase())
+      if (byId === undefined && byPath === undefined) continue
+      const detail = [
+        byId !== undefined ? `page ID ${derived.pageId} already claimed by ${byId}` : '',
+        byPath !== undefined ? `publish path ${derived.publishPath} already claimed by ${byPath}` : '',
+      ].filter(Boolean).join('; ')
+      errors.push(fail('CLOUD_SOURCE_PAGE_IDENTITY_COLLISION',
+        `Watcher ${watcher.name} declares unregistered cloud page ${logical}, but its identity collides with a registered cloud page: ${detail}`,
+        { ...location, page: logical }))
+    }
   }
   return errors
 }

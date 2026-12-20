@@ -14,6 +14,7 @@ import {
   planCloudSourceLock,
   serializeCloudSourceLock,
   validateCloudSourceAncestry,
+  validateCloudSourceBindings,
   validateCloudSourceLockShape,
   type CloudSourceConfig,
   type CloudSourceLock,
@@ -1068,4 +1069,64 @@ it('is unaffected by ambient GIT_* overrides in the environment', async () => {
     for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key]
     Object.assign(process.env, saved)
   }
+})
+
+// ---------------------------------------------------------------------------
+// Watcher-to-manual binding identity
+// ---------------------------------------------------------------------------
+
+const bindingConfig = (pages: string[], watcher = 'client-session') => {
+  const text = `schema_version: 1
+sources:
+  - id: sdk
+    repository: milvus-io/pymilvus
+    track: master
+    paths:
+      - pymilvus/milvus_client/milvus_client.py
+watchers:
+  - name: ${watcher}
+    source: sdk
+    discovery: false
+    cloud_pages:
+${pages.map(page => `      - ${page}`).join('\n')}
+`
+  const parsed = parseCloudSourceConfig(text, { file: `shared-docs/python/${CLOUD_SOURCE_CONFIG_FILE}` })
+  if ('errors' in parsed) throw new Error(JSON.stringify(parsed.errors))
+  return parsed.config
+}
+
+it('rejects a watcher page whose derived identity collides with a registered cloud page', () => {
+  const errors = validateCloudSourceBindings({
+    manual: { cloud_pages: { 'MilvusClient/Client/session.md': { file: 'Client-session.md' } } },
+    config: bindingConfig(['Client/session.md']),
+  })
+  expect(errors.map(error => error.code)).toEqual(['CLOUD_SOURCE_PAGE_IDENTITY_COLLISION'])
+  expect(errors[0].page).toBe('Client/session.md')
+  expect(errors[0].message).toContain('Client/session.md')
+  expect(errors[0].message).toContain('MilvusClient/Client/session.md')
+  expect(errors[0].message).toContain('Client-session')
+})
+
+it('accepts a watcher page registered under the exact same key', () => {
+  expect(validateCloudSourceBindings({
+    manual: { cloud_pages: { 'MilvusClient/Client/session.md': { file: 'Client-session.md' } } },
+    config: bindingConfig(['MilvusClient/Client/session.md']),
+  })).toEqual([])
+})
+
+it('accepts a novel unregistered watcher page (D4)', () => {
+  expect(validateCloudSourceBindings({
+    manual: { cloud_pages: { 'MilvusClient/Client/session.md': { file: 'Client-session.md' } } },
+    config: bindingConfig(['Client/novel-page.md']),
+  })).toEqual([])
+})
+
+it('rejects a watcher page colliding with a registered page in another directory by page ID', () => {
+  const errors = validateCloudSourceBindings({
+    manual: { cloud_pages: { 'Other/Client/session.md': { file: 'session.md' } } },
+    config: bindingConfig(['Client/session.md']),
+  })
+  expect(errors.map(error => error.code)).toEqual(['CLOUD_SOURCE_PAGE_IDENTITY_COLLISION'])
+  expect(errors[0].message).toContain('Other/Client/session.md')
+  expect(errors[0].message).toContain('page ID Client-session')
 })
