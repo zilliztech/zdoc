@@ -766,7 +766,7 @@ jobs:
     # requests rehearse here.
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       # dev_compat routes dev's real cloud-pages snapshot through this PR's
       # harness, but the master-to-dev sync composes dev's full tree with the
@@ -780,10 +780,13 @@ jobs:
       # would have after merging this PR, master-authoritative paths forced,
       # every candidate-derived group regenerated through the same
       # publish-group lanes, the candidate verified with the sync's contract
-      # tooling and inventories, and every regenerated Markdown page MDX
+      # tooling and inventories, every regenerated Markdown page MDX
       # compiled (the first real compile in the pipeline - the 2026-12-19
       # #2460 sync failed exactly there on prose the structure gates never
-      # execute). The preview (github.sha) rather than the PR
+      # execute), and `pnpm test:translation` run against the composed tree
+      # (the 2026-12-20 #2486 sync failed after merge because PR tooling
+      # checks still saw master's leftover generated Python pages). The
+      # preview (github.sha) rather than the PR
       # head is the tooling identity, because the sync merges exact master
       # commits: a stale PR base must not count stale master state against the
       # candidate. Nothing is pushed and no production state is touched. When
