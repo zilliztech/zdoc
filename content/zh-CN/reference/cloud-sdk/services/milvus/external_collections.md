@@ -1,0 +1,34 @@
+---
+title: "external_collections | Cloud"
+slug: /cloud-sdk/services/milvus/external_collections
+sidebar_label: "external_collections"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "Milvus 外部集合任务操作（/v2/vectordb/jobs/external_collection/*）。 | Cloud"
+sidebar_position: 334
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# external_collections
+
+Milvus 外部集合任务操作（/v2/vectordb/jobs/external_collection/*）。
+
+## 客户端\{#client}
+
+```python
+zilliz_sdk.data.milvus_rest.MilvusExternalCollectionsClient
+```
+
+- 客户端: `MilvusExternalCollectionsClient` — `client.milvus.external_collections`
+- 数据面
+
+## 方法\{#methods}
+- [`describe()`](./external_collections/describe.md)
+- [`list()`](./external_collections/list.md)
+- [`refresh()`](./external_collections/refresh.md)

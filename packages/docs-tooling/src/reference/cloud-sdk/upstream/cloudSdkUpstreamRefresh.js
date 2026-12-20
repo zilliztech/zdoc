@@ -392,6 +392,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     // per-page narrative: carry them into the staged tree so the generator
     // smoke gate and the installed tree see the reviewed prose.
     copyMetaFragments(from, to)
+    copyMetaI18n(from, to)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
     narrative.orphanedParamDescriptions.sort()
@@ -403,13 +404,21 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
 // exists. Used by the refresh mirror (committed -> staged) and by the
 // install step (staged -> committed); a baseline predating the directory is
 // left without one rather than failing a refresh.
-function copyMetaFragments(from, to) {
-    const source = path.join(from, 'fragments')
+function copyMetaDir(from, to, name) {
+    const source = path.join(from, name)
     if (!fs.existsSync(source)) return false
-    const target = path.join(to, 'fragments')
+    const target = path.join(to, name)
     fs.rmSync(target, {recursive: true, force: true})
     fs.cpSync(source, target, {recursive: true})
     return true
+}
+
+function copyMetaFragments(from, to) {
+    return copyMetaDir(from, to, 'fragments')
+}
+
+function copyMetaI18n(from, to) {
+    return copyMetaDir(from, to, 'i18n')
 }
 
 // ---------------------------------------------------------------------------
@@ -444,6 +453,7 @@ function installMetaTree({from, to, skeletonPath, lockPath, lock}) {
         writeJsonAtomic(path.join(to, relative), fs.readFileSync(path.join(from, relative)))
     }
     copyMetaFragments(from, to)
+    copyMetaI18n(from, to)
     writeJsonAtomic(skeletonPath, fs.readFileSync(path.join(from, 'upstream', SKELETON_NAME)))
     writeJsonAtomic(lockPath, lock)
 }
@@ -729,6 +739,9 @@ async function runRefresh({
                 outputRoot: path.join(stage, 'generated'),
                 fragmentRoot: stagedMeta,
                 categoriesPath: path.join(stagedMeta, 'categories.json'),
+                // The staging smoke gate stays English-only: a refresh that adds
+                // a page has no zh overlay for it yet, and publication validation
+                // fails closed on the missing zh summary until the PR adds one.
                 locales: ['en'],
                 toolingSha: '0'.repeat(40),
                 generatedAt,

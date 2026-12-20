@@ -1,0 +1,33 @@
+---
+title: "on_demand | Cloud"
+slug: /cloud-sdk/services/clusters/on_demand
+sidebar_label: "on_demand"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "为 on_demand_compute 生成的全局控制面操作。 | Cloud"
+sidebar_position: 91
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# on_demand
+
+为 on_demand_compute 生成的全局控制面操作。
+
+## 客户端\{#client}
+
+```python
+zilliz_sdk.control._generated.global_plane.on_demand_compute.GeneratedOnDemandComputeClient
+```
+
+- 客户端: `GeneratedOnDemandComputeClient` — `client.clusters.on_demand`
+- 全局控制面
+
+## 方法\{#methods}
+- [`describe()`](./on_demand/describe.md)
+- [`enable()`](./on_demand/enable.md)

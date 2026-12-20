@@ -9,6 +9,7 @@ import {loadPublishedSidebar} from './referenceLoader';
 // Order follows the derived zh sidebar registration order (registry navOrder;
 // the navOrder shift lands CLI before C++ on the shared navOrder-6 tie).
 const names = [
+  'cloudSdkSidebar',
   'pythonSidebar',
   'javaSidebar',
   'nodeSidebar',
@@ -26,10 +27,10 @@ const names = [
 // rust is excluded for now: its zh-CN tree is machine-translated from the first
 // production fetch, so it starts empty like cpp and the exclusion flips when the
 // translation lands.
-// terraform is excluded: its generated sidebar is candidate-derived (the sync's
-// generated phase produces it), so a master checkout legitimately resolves an
-// empty sidebar until the first sync publishes it onto dev.
-const translatedNames = names.filter(name => name !== 'cppSidebar' && name !== 'rustSidebar' && name !== 'terraformSidebar');
+// terraform and cloud-sdk are excluded: their generated sidebars are candidate-derived
+// (the sync's generated phase produces them), so a master checkout legitimately resolves
+// an empty sidebar until the first sync publishes them onto dev.
+const translatedNames = names.filter(name => name !== 'cppSidebar' && name !== 'rustSidebar' && name !== 'terraformSidebar' && name !== 'cloudSdkSidebar');
 
 type SidebarNode = Readonly<{
   label?: string;
@@ -45,7 +46,7 @@ function collectCategoryLabels(items: readonly SidebarNode[]): string[] {
 }
 
 describe('zh-CN reference sidebars', () => {
-  it('loads nine isolated published sidebars', () => {
+  it('loads ten isolated published sidebars', () => {
     expect(Object.keys(sidebars)).toEqual(names);
     for (const name of names) {
       expect(Array.isArray(sidebars[name])).toBe(true);

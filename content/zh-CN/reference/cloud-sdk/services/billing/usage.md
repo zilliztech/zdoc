@@ -1,0 +1,32 @@
+---
+title: "usage | Cloud"
+slug: /cloud-sdk/services/billing/usage
+sidebar_label: "usage"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "为 usage 生成的全局控制面操作。 | Cloud"
+sidebar_position: 64
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# usage
+
+为 usage 生成的全局控制面操作。
+
+## 客户端\{#client}
+
+```python
+zilliz_sdk.control._generated.global_plane.usage.GeneratedUsageClient
+```
+
+- 客户端: `GeneratedUsageClient` — `client.billing.usage`
+- 全局控制面
+
+## 方法\{#methods}
+- [`query_usage()`](./usage/query_usage.md)

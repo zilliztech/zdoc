@@ -1,0 +1,120 @@
+---
+title: "list_notebooks() | Cloud"
+slug: /cloud-sdk/services/notebooks/list_notebooks
+sidebar_label: "list_notebooks()"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "列出项目和区域中的 Notebook（GET /v2/notebooks）。 | Cloud"
+sidebar_position: 236
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# list_notebooks()
+
+列出项目和区域中的 Notebook（GET /v2/notebooks）。
+
+## 请求语法\{#request-syntax}
+
+```python
+list_notebooks(
+    project_id: str | None = None,
+    region_id: str | None = None,
+    after_id: str | None = None,
+    page: int | None = None,
+    limit: int | None = None,
+    folder_id: str | None = None,
+    include_subfolders: bool | None = None,
+    search: str | None = None,
+    created_by: str | None = None,
+    extra_query: Mapping[str, Any] | None = None,
+    extra_headers: Mapping[str, str] | None = None,
+    return_raw: bool = False,
+    timeout: float | tuple[float, float] | None = None,
+) -> Any
+```
+
+**RESTFUL API:** RESTful API 操作: `GET /v2/notebooks`
+
+**参数:**
+
+- **project_id** (*str | None*) -
+
+    Identifier of the Zilliz Cloud project.
+- **region_id** (*str | None*) -
+
+    Identifier of the cloud region (for example, `aws-us-west-2`).
+- **after_id** (*str | None*) -
+
+    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+- **page** (*int | None*) -
+
+    1-based page number (1 to 10000).
+- **limit** (*int | None*) -
+
+    Maximum number of items to return.
+- **folder_id** (*str | None*) -
+
+    Notebook folder ID; an empty string selects the project root where supported.
+- **include_subfolders** (*bool | None*) -
+
+    Include Notebooks in subfolders.
+- **search** (*str | None*) -
+
+    Case-insensitive keyword search filter.
+- **created_by** (*str | None*) -
+
+    Filter by creator principal ID.
+
+**传输层参数:**
+
+Transport keyword arguments are omitted from the parameter list above; the method signature shows which ones the method accepts.
+
+- **extra_query** (*Mapping[str, Any] | None*) -
+
+    Additional query-string parameters merged into the request query. For region-plane operations, values that conflict with the client's `project_id` or `region_id` raise `ContextMismatchError`.
+- **extra_body** (*Mapping[str, Any] | None*) -
+
+    Additional JSON body fields merged into the request body on operations that send a body.
+- **extra_headers** (*Mapping[str, str] | None*) -
+
+    Additional HTTP headers merged into the request headers.
+- **return_raw** (*bool*) -
+
+    Return the full response envelope (`code` and `data`) instead of the unwrapped `data` payload. Not accepted by `iter_*` helpers.
+- **timeout** (*float | tuple[float, float] | None*) -
+
+    Request timeout in seconds (`(connect, read)` tuple or a single value); on connect helpers it is passed to the underlying client. `None` uses the client default (`(10.0, 60.0)` for HTTP; SSE requests default to `(10.0, 310.0)`). On polling helpers that also accept `poll_interval`, `timeout` bounds the overall wait and `request_timeout` bounds each HTTP request.
+- **max_pages** (*int*) -
+
+    Maximum number of pages walked by `iter_*` helpers.
+- **poll_interval** (*float*) -
+
+    Delay in seconds between status polls on helpers that wait for a terminal state.
+- **stream** (*bool*) -
+
+    Request a streaming response on streaming methods.
+
+HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s`, `1.0s`) on timeouts, connection errors, and HTTP `500`/`502`/`503`/`504`; other methods are not retried automatically.
+
+**分页:** 分页模式 `after_id`, page=`after_id`, size=`limit`, items=`records`, cursor=`nextAfterId`
+
+**迭代:** `iter_notebooks(...)` walks every page of this operation — see [`iter_notebooks()`](./iter_notebooks.md).
+
+**返回类型:**
+
+*Any*
+
+## 示例\{#example}
+
+```python
+from zilliz_sdk import ZillizCloudClient
+
+with ZillizCloudClient() as client:
+    result = client.notebooks.list_notebooks(limit=10)
+```

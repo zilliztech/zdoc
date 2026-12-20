@@ -1,0 +1,43 @@
+---
+title: "collections | Cloud"
+slug: /cloud-sdk/services/milvus/collections
+sidebar_label: "collections"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "Milvus 集合管理操作（/v2/vectordb/collections/*）。 | Cloud"
+sidebar_position: 316
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# collections
+
+Milvus 集合管理操作（/v2/vectordb/collections/*）。
+
+## 客户端\{#client}
+
+```python
+zilliz_sdk.data.milvus_rest.MilvusCollectionsClient
+```
+
+- 客户端: `MilvusCollectionsClient` — `client.milvus.collections`
+- 数据面
+
+## 方法\{#methods}
+- [`compact()`](./collections/compact.md)
+- [`create()`](./collections/create.md)
+- [`describe()`](./collections/describe.md)
+- [`drop()`](./collections/drop.md)
+- [`flush()`](./collections/flush.md)
+- [`get_load_state()`](./collections/get_load_state.md)
+- [`get_stats()`](./collections/get_stats.md)
+- [`has()`](./collections/has.md)
+- [`list()`](./collections/list.md)
+- [`load()`](./collections/load.md)
+- [`release()`](./collections/release.md)
+- [`rename()`](./collections/rename.md)

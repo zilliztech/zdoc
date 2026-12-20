@@ -20,6 +20,7 @@ export const referenceNavigation = {
   },
   "zh-CN": {
     dropdown: [
+      {label: "Zilliz SDK (Python)", href: "/reference/cloud-sdk", prefix: "/reference/cloud-sdk", icon: "code"},
       {label: "Python SDK", href: "/reference/python", prefix: "/reference/python", icon: "python"},
       {label: "Java SDK", href: "/reference/java", prefix: "/reference/java", icon: "java"},
       {label: "Node.js SDK", href: "/reference/nodejs", prefix: "/reference/nodejs", icon: "nodejs"},
