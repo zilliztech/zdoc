@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation queries the status and progress of an asynchronous restore snapshot job. | Python"
+description: "This operation queries the status and progress of an asynchronous restore snapshot job. | Python"
 type: docx
 token: Ky0pdpA6WorUvbxwN3ucwUjgnec
 sidebar_position: 4

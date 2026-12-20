@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation changes the specified collection field parameters. | Python"
+description: "This operation changes the specified collection field parameters. | Python"
 type: docx
 token: JdR3dVpCaoq6s2xSFmsc0e13nnh
 sidebar_position: 2

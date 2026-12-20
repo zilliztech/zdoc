@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation switches the client to use a different database. Future operations will use the specified database. The method validates that the database exists before switching. | Python"
+description: "This operation switches the client to use a different database. Future operations will use the specified database. The method validates that the database exists before switching. | Python"
 type: docx
 token: Y78mdDHzuoSOXoxMkUTcxF0nnWh
 sidebar_position: 8

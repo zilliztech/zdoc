@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation starts a compaction job that merges small segments in a collection to improve storage layout and query efficiency. | Python"
+description: "This operation starts a compaction job that merges small segments in a collection to improve storage layout and query efficiency. | Python"
 type: docx
 token: CQawdFCJcodv5lx91kBck7rLnwh
 sidebar_position: 2

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection. | Python"
+description: "This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection. | Python"
 type: docx
 token: PtHQdGNfaoI4Mux05rbcRWTVnMp
 sidebar_position: 5

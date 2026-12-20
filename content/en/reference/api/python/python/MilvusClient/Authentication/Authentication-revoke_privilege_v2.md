@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation revokes the specified privilege or privilege group from the specified role. | Python"
+description: "This operation revokes the specified privilege or privilege group from the specified role. | Python"
 type: docx
 token: WazKdTlcOoYoBWxIJEEc7gFMnfC
 sidebar_position: 18

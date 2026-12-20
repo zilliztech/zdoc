@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment. | Python"
+description: "This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment. | Python"
 type: docx
 token: UASmdlcqvojCe4xNY94cz9Wznyh
 sidebar_position: 4

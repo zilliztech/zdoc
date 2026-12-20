@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation in NomicEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python\" | Python"
+description: "This operation in NomicEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"
 type: docx
 token: Dsl1dDLBeoGixjxt2lpcFP5ynSA
 sidebar_position: 4

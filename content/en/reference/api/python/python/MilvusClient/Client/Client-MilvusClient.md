@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A MilvusClient instance represents a Python client that connects to a specific Zilliz Cloud cluster. | Python"
+description: "A MilvusClient instance represents a Python client that connects to a specific Zilliz Cloud cluster. | Python"
 type: docx
 token: SojTdgw1joOuA8xMzb5cMUFYnce
 sidebar_position: 2

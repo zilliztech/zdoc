@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation adds a field to the schema of a struct element in an array of structs field. | Python"
+description: "This operation adds a field to the schema of a struct element in an array of structs field. | Python"
 type: docx
 token: ACHhd1AsKoJaHIxqnNfcV8ljnpd
 sidebar_position: 1

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation lists a collection's segments still retained in the requested lifecycle states. | Python"
+description: "This operation lists a collection's segments still retained in the requested lifecycle states. | Python"
 type: docx
 token: XQaYdrunfo03uZxNvv9csRTGnYc
 sidebar_position: 28

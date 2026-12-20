@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation dumps the messages of a physical channel between the given message IDs and timeticks. | Python"
+description: "This operation dumps the messages of a physical channel between the given message IDs and timeticks. | Python"
 type: docx
 token: W2HMdGNjrokVNvxQqYEcFR5Yn4g
 sidebar_position: 16

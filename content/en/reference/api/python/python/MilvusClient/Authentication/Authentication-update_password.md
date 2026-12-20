@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation updates the password of a specific user. | Python"
+description: "This operation updates the password of a specific user. | Python"
 type: docx
 token: ZbGcdPeOZoyFpPxfKwnclTv5ncf
 sidebar_position: 20

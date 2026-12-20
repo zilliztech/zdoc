@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation loads the unloaded data of a loaded collection into memory. | Python"
+description: "This operation loads the unloaded data of a loaded collection into memory. | Python"
 type: docx
 token: X3NXdtC2koiAxyxhcUBcv38Wnsh
 sidebar_position: 12

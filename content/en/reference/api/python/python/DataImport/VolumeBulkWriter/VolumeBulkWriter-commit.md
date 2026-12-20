@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation persists the buffered data to local files and uploads them to the remote volume configured in the VolumeBulkWriter instance. | Python\" | Python"
+description: "This operation persists the buffered data to local files and uploads them to the remote volume configured in the VolumeBulkWriter instance. | Python"
 type: docx
 token: FfGddUVeSolWXUxHWLoc8c6JnBd
 sidebar_position: 2

@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation alters an existing function in the collection by replacing it with a new function schema. | Python"
+description: "This operation alters an existing function in the collection by replacing it with a new function schema. | Python"
 type: docx
 token: TBe0dMVZlogHEdxUs97cHDownUd
 sidebar_position: 22

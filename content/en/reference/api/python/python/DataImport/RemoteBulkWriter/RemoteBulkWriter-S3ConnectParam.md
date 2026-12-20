@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"An S3ConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python\" | Python"
+description: "An S3ConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python"
 type: docx
 token: CSpOd0XgWoVAhzx5xbVcpCVfnPg
 sidebar_position: 5

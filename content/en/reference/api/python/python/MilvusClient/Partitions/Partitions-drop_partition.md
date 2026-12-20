@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation drops a specified partition from the current collection. | Python"
+description: "This operation drops a specified partition from the current collection. | Python"
 type: docx
 token: HkOFdhgbOoz1wlxJIgWcU7EonWc
 sidebar_position: 2

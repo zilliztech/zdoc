@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation supports creating a collection in two distinct ways quick setup or custom setup. | Python"
+description: "This operation supports creating a collection in two distinct ways quick setup or custom setup. | Python"
 type: docx
 token: NbYidGUPcokra9xJ6IAcUNLEn9f
 sidebar_position: 5

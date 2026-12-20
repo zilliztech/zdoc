@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation returns a dictionary representation of the `Function` object. | Python"
+description: "This operation returns a dictionary representation of the `Function` object. | Python"
 type: docx
 token: HacudytI2olONTxEtofcuXLin1f
 sidebar_position: 4

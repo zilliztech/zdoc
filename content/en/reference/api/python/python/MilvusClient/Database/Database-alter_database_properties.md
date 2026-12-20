@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation modifies the properties of the specified database. | Python"
+description: "This operation modifies the properties of the specified database. | Python"
 type: docx
 token: HCWBdorQdoONw2xaawacJWQkn1e
 sidebar_position: 1

@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation constructs a StructFieldSchema object from a dictionary representation. | Python"
+description: "This operation constructs a StructFieldSchema object from a dictionary representation. | Python"
 type: docx
 token: WYu2duq4QoTr0YxGWnIcAmornge
 sidebar_position: 2

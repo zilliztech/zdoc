@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This function lists bulk import jobs with optional collection and pagination filters. | Python\" | Python"
+description: "This function lists bulk import jobs with optional collection and pagination filters. | Python"
 type: docx
 token: N13hd7jVjoA6B1xlgwic2GKRn5f
 sidebar_position: 3

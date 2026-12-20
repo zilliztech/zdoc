@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation adds a function to convert raw data into vector representations. | Python"
+description: "This operation adds a function to convert raw data into vector representations. | Python"
 type: docx
 token: Mzq0dJGdSo4PBBxO3QLcjtjPnxf
 sidebar_position: 1

@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation conducts a hybrid vector search across multiple vector fields, combining and reranking the results of several ANN searches. | Python"
+description: "This operation conducts a hybrid vector search across multiple vector fields, combining and reranking the results of several ANN searches. | Python"
 type: docx
 token: Iv1PdIVxYoDOMax47xDcLnbEnXb
 sidebar_position: 9

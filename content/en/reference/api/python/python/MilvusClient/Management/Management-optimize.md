@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"- isl0 (bool) - | Python"
+description: "- isl0 (bool) - | Python"
 type: docx
 token: MhRidjHwYorxaexS8WXcaxWQnjd
 sidebar_position: 26

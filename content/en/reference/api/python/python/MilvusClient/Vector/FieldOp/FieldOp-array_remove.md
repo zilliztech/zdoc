@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Creates an operation that removes matching array elements from the existing field value during an upsert. | Python"
+description: "Creates an operation that removes matching array elements from the existing field value during an upsert. | Python"
 type: docx
 token: Ki33dZaE6oZq0fxDSHcc9cKzn5d
 sidebar_position: 2

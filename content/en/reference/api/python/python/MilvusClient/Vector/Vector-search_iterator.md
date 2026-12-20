@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation conducts a vector similarity search with an optional scalar filtering expression in an iterative manner. | Python"
+description: "This operation conducts a vector similarity search with an optional scalar filtering expression in an iterative manner. | Python"
 type: docx
 token: Z8WId53zDonHYuxckCDccOEcnjb
 sidebar_position: 7

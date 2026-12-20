@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \\\"get\\\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python\" | Python"
+description: "Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \"get\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python"
 type: docx
 token: VWCwdHpnbofX9pxw4D1chAghnJg
 sidebar_position: 2

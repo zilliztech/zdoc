@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation converts a CollectionSchema object to a dictionary representation. | Python"
+description: "This operation converts a CollectionSchema object to a dictionary representation. | Python"
 type: docx
 token: NnIxd6VYso9IBPx6bJDcJJmUnNd
 sidebar_position: 4

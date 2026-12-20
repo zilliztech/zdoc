@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress. | Python"
+description: "This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress. | Python"
 type: docx
 token: I2OZdk40IomugOx9MTqcooVcnEf
 sidebar_position: 8

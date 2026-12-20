@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation converts a StructFieldSchema object to a dictionary representation. | Python"
+description: "This operation converts a StructFieldSchema object to a dictionary representation. | Python"
 type: docx
 token: Q2ArdGwoDoZcAxxsVTRcqrudnvg
 sidebar_position: 4

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception. | Python\" | Python"
+description: "Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception. | Python"
 type: docx
 token: DLsXdlRA3odugzx4sIccnBVKn0d
 sidebar_position: 3

@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation changes the database currently in use. | Python"
+description: "This operation changes the database currently in use. | Python"
 type: docx
 token: OCfid8DdPo1ga1x24JZcV92xnwd
 sidebar_position: 7

@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation lists all currently loaded segments for a collection, including information about row count, sort status, storage level, and memory size. | Python"
+description: "This operation lists all currently loaded segments for a collection, including information about row count, sort status, storage level, and memory size. | Python"
 type: docx
 token: QWlfd7SO1ojpdHxM968coTYQnYg
 sidebar_position: 24

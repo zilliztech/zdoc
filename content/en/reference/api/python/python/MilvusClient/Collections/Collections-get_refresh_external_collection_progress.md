@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation returns the progress of a specified external collection refresh job. | Python"
+description: "This operation returns the progress of a specified external collection refresh job. | Python"
 type: docx
 token: HITBdKb0HotcK0xCKsycEeuqnXe
 sidebar_position: 28

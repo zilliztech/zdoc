@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"Constructor behavior changed. New nullable property documented on the existing class page. | Python"
+description: "Constructor behavior changed. New nullable property documented on the existing class page. | Python"
 type: docx
 token: R4vxd8dReoaZ85xZ23qctjfLnDh
 sidebar_position: 3

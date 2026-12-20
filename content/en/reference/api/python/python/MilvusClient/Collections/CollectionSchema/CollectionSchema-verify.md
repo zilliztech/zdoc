@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation performs final validation checks on the CollectionSchema to detect any obvious problems. | Python"
+description: "This operation performs final validation checks on the CollectionSchema to detect any obvious problems. | Python"
 type: docx
 token: TfV3dOYPyoKVSMxShrTc9SZ2nqh
 sidebar_position: 5

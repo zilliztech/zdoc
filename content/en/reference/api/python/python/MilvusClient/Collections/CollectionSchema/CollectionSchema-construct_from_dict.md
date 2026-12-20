@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation constructs a CollectionSchema object from a dictionary representation. | Python"
+description: "This operation constructs a CollectionSchema object from a dictionary representation. | Python"
 type: docx
 token: Ld10d5YWJofvgGxtwYscGlWunDg
 sidebar_position: 3

@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation converts the current EmbeddingList instance into a flattened NumPy array containing all vector embeddings concatenated. | Python"
+description: "This operation converts the current EmbeddingList instance into a flattened NumPy array containing all vector embeddings concatenated. | Python"
 type: docx
 token: EH8ndWH5FoGTlExix0tcZjUEnKd
 sidebar_position: 5

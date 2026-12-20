@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation processes the input data and generates tokenized output. | Python"
+description: "This operation processes the input data and generates tokenized output. | Python"
 type: docx
 token: X7tsd4oAxoqVEvxXRkNc1Exqnif
 sidebar_position: 6

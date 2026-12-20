@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation lists the external collection refresh jobs of all or specified collections. | Python"
+description: "This operation lists the external collection refresh jobs of all or specified collections. | Python"
 type: docx
 token: VkBFdLHwao9hVMxzRurcBYIynFh
 sidebar_position: 29

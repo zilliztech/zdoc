@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined. | Python"
+description: "This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined. | Python"
 type: docx
 token: XnCrdUF2MoACxExami4c5B5Hnph
 sidebar_position: 18

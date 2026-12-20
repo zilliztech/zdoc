@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation describes a specific user. | Python"
+description: "This operation describes a specific user. | Python"
 type: docx
 token: M1KhdfoEDokSUIxwB8fcKBeMn2b
 sidebar_position: 6

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation lists detailed information about a specific collection. | Python"
+description: "This operation lists detailed information about a specific collection. | Python"
 type: docx
 token: OdEsdo0lHom3YlxHHVMcerhdnWe
 sidebar_position: 9

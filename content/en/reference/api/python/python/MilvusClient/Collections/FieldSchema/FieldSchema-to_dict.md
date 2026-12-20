@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation converts a FieldSchema object to a dictionary representation. | Python"
+description: "This operation converts a FieldSchema object to a dictionary representation. | Python"
 type: docx
 token: DkqSdCSOJo5DI1xZ7z3cTZuUnAc
 sidebar_position: 3

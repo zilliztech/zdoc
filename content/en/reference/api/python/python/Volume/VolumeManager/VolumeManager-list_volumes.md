@@ -7,7 +7,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation lists volumes under a project with pagination. | Python\" | Python"
+description: "This operation lists volumes under a project with pagination. | Python"
 type: docx
 token: SyiHdehPHoO4l4x11tqcjzpOnLd
 sidebar_position: 4

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation lists the statistics collected on a specific collection. | Python"
+description: "This operation lists the statistics collected on a specific collection. | Python"
 type: docx
 token: VfaldXzLUocBrJxffw6cJHPinlh
 sidebar_position: 13

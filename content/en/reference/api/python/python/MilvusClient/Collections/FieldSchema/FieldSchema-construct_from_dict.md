@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation constructs a FieldSchema object from a dictionary representation. | Python"
+description: "This operation constructs a FieldSchema object from a dictionary representation. | Python"
 type: docx
 token: ASRmddh2eo3Q4axtV3RcLfvmnYU
 sidebar_position: 2

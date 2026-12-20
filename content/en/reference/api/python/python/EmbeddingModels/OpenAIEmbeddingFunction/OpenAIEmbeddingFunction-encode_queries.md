@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python\" | Python"
+description: "This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"
 type: docx
 token: Sf9UdzL3rolQNAxDm8Ecga3snhg
 sidebar_position: 2

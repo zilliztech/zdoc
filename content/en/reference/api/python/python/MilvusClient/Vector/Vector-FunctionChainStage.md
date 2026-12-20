@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"A FunctionChainStage instance is one execution stage where a function chain can run. | Python"
+description: "A FunctionChainStage instance is one execution stage where a function chain can run. | Python"
 type: docx
 token: IUVldU03IosKJqxo8W9cU0g5nWh
 sidebar_position: 2

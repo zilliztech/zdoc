@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A VolumeBulkWriter instance writes local data as files to a Zilliz Cloud volume for bulk import. | Python\" | Python"
+description: "A VolumeBulkWriter instance writes local data as files to a Zilliz Cloud volume for bulk import. | Python"
 type: docx
 token: KOiCdsfhvoyfgdxbzbFcZOHmnXf
 sidebar_position: 3

@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields. | Python"
+description: "A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields. | Python"
 type: docx
 token: SSsbdMWqsoapZ8xQSRtcOXdInAh
 sidebar_position: 12

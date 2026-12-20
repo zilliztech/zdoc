@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A SearchAggregation instance defines one level of bucket aggregation for a vector search. | Python"
+description: "A SearchAggregation instance defines one level of bucket aggregation for a vector search. | Python"
 type: docx
 token: Ccr8dU36Lo7Wz9xhDozcrtGenAd
 sidebar_position: 16

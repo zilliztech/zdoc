@@ -7,7 +7,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation creates a volume in the specified project and region. | Python\" | Python"
+description: "This operation creates a volume in the specified project and region. | Python"
 type: docx
 token: GtNKdyeDCoPxQXxvohIcYQ47nee
 sidebar_position: 1

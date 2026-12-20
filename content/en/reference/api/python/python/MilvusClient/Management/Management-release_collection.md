@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation releases the data of a specific collection from memory. | Python"
+description: "This operation releases the data of a specific collection from memory. | Python"
 type: docx
 token: QT0QdN7aQoqWBZxbkAic3EPDnLK
 sidebar_position: 13

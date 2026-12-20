@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation deletes entities by their IDs or with a boolean expression. | Python"
+description: "This operation deletes entities by their IDs or with a boolean expression. | Python"
 type: docx
 token: DWLXdSCYnoPT4ExktRKceEqLnAd
 sidebar_position: 1

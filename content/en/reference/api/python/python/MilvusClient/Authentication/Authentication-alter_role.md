@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation changes the description of an existing role. | Python"
+description: "This operation changes the description of an existing role. | Python"
 type: docx
 token: Nz26dTDqnoSqmhxRRK5cUNVunQd
 sidebar_position: 21

@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation drops the setting of the specified properties. | Python"
+description: "This operation drops the setting of the specified properties. | Python"
 type: docx
 token: AdSXdtNDsoTMnJx1QoGcSsnZnWd
 sidebar_position: 5

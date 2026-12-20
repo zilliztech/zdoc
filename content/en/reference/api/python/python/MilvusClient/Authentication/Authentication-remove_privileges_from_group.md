@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation removes the specified privileges from a group. | Python"
+description: "This operation removes the specified privileges from a group. | Python"
 type: docx
 token: Vm7vddGfYo6dYsxJi1Ycjuycnad
 sidebar_position: 16

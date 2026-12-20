@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups. | Python"
+description: "A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups. | Python"
 type: docx
 token: PK8NdNMMnonB66xrVDbcTYdZnah
 sidebar_position: 11

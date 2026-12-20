@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation returns the current state of a compaction job. Use this after calling `compact()` to verify that compaction has completed. | Python"
+description: "This operation returns the current state of a compaction job. Use this after calling `compact()` to verify that compaction has completed. | Python"
 type: docx
 token: MSDVdu103obklexX8GvcW5cWnCf
 sidebar_position: 19

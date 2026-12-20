@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Enum alias for field-level partial-update operation types. | Python"
+description: "Enum alias for field-level partial-update operation types. | Python"
 type: docx
 token: I8zBdZOdaorBS1xAxl4cC4E5njf
 sidebar_position: 4

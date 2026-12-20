@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"Defines a field's name, data type, description, and additional schema options. | Python"
+description: "Defines a field's name, data type, description, and additional schema options. | Python"
 type: docx
 token: OD8mdC5aXo0XHbxSthRczioXnaf
 sidebar_position: 1

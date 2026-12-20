@@ -7,7 +7,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation returns detailed information about a specific volume. | Python\" | Python"
+description: "This operation returns detailed information about a specific volume. | Python"
 type: docx
 token: MwfQdhukeoxOh0xPLySc0wJjn5f
 sidebar_position: 3

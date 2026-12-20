@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation lists all persistent (flushed) segments for a collection, including information about row count, sort status, and storage level. | Python"
+description: "This operation lists all persistent (flushed) segments for a collection, including information about row count, sort status, and storage level. | Python"
 type: docx
 token: EvBwdrnRHoExdlxVKcLcZyeQnHg
 sidebar_position: 25

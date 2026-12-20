@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation takes in documents and encodes them into vector embeddings. | Python\" | Python"
+description: "This operation takes in documents and encodes them into vector embeddings. | Python"
 type: docx
 token: SeFLdfKVjoGX8Xx11e3cmkY4n7g
 sidebar_position: 1

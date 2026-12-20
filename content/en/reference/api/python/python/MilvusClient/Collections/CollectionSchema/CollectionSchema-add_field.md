@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation adds a field to the schema of a collection. | Python"
+description: "This operation adds a field to the schema of a collection. | Python"
 type: docx
 token: N3Fbd0ZZVoFo8DxJ9r8cNgcCnOd
 sidebar_position: 1

@@ -7,7 +7,7 @@ added_since: Inherit
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This function submits a bulk import job for open-source Milvus or Zilliz Cloud. | Python\" | Python"
+description: "This function submits a bulk import job for open-source Milvus or Zilliz Cloud. | Python"
 type: docx
 token: HVwRdVSbAo2jUexpxmdczdqPnzh
 sidebar_position: 1

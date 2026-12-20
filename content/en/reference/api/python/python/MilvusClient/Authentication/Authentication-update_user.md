@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation updates the description of an existing user. | Python"
+description: "This operation updates the description of an existing user. | Python"
 type: docx
 token: ScbQdPbi5obs0ex85uucaO2Mnzd
 sidebar_position: 23

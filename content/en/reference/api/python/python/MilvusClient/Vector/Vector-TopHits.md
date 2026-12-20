@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"A TopHits instance configures the representative entities returned from each SearchAggregation bucket. | Python"
+description: "A TopHits instance configures the representative entities returned from each SearchAggregation bucket. | Python"
 type: docx
 token: PszSdqvtRo4t96xrW0ycWlVAnfc
 sidebar_position: 17

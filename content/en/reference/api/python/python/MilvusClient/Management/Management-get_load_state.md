@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation displays whether a specified collection or partition is loaded or not. | Python"
+description: "This operation displays whether a specified collection or partition is loaded or not. | Python"
 type: docx
 token: KEPYdKup1o3nHdxKbjvcQUzwnnd
 sidebar_position: 8

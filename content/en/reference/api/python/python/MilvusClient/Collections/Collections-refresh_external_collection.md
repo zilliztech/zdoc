@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files. | Python"
+description: "This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files. | Python"
 type: docx
 token: ZVs4dDpvmoXI0OxOnKhc9numnJd
 sidebar_position: 30

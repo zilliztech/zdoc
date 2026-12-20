@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation lists all existing databases. | Python"
+description: "This operation lists all existing databases. | Python"
 type: docx
 token: FZuddXocNopEufxRFGdcbvkRnnb
 sidebar_position: 6

@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation conducts a scalar filtering with a specified boolean expression in an iterative manner. | Python"
+description: "This operation conducts a scalar filtering with a specified boolean expression in an iterative manner. | Python"
 type: docx
 token: L6i8dmvsBogcmIxtORsc1Mu0nhg
 sidebar_position: 5

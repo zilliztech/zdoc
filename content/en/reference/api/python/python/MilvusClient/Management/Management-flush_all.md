@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation flushes all collections in the current database. This ensures all inserted data is written to persistent storage. | Python"
+description: "This operation flushes all collections in the current database. This ensures all inserted data is written to persistent storage. | Python"
 type: docx
 token: YaXGd43eqog2RExt8btcwxQOn0f
 sidebar_position: 17

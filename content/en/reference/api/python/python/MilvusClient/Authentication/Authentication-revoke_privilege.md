@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation revokes a privilege previously granted to a role on a specific object. Use this method to restrict a role's access to a particular resource. | Python"
+description: "This operation revokes a privilege previously granted to a role on a specific object. Use this method to restrict a role's access to a particular resource. | Python"
 type: docx
 token: QWmhdTWWao6UH4xnS0sc4WJfnzg
 sidebar_position: 22

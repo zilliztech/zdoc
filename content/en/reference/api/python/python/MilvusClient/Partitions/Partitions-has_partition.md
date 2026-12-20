@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation checks whether the specified partition exists in the specified collection. | Python"
+description: "This operation checks whether the specified partition exists in the specified collection. | Python"
 type: docx
 token: MxTAd0haboKnRrxQvoOckGghn1T
 sidebar_position: 4

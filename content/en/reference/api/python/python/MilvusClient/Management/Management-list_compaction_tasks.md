@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation lists all compaction tasks still retained for a collection. | Python"
+description: "This operation lists all compaction tasks still retained for a collection. | Python"
 type: docx
 token: G3gAdImCAoH7wCxiur7co8JTnz8
 sidebar_position: 27

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation describes a specific role. | Python"
+description: "This operation describes a specific role. | Python"
 type: docx
 token: KoC3dcgn8oiJkNx8uZNcHvE4nxe
 sidebar_position: 5

@@ -7,7 +7,7 @@ added_since: v2.4.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation grants the specified privilege or privilege group to the specified role. | Python"
+description: "This operation grants the specified privilege or privilege group to the specified role. | Python"
 type: docx
 token: EiTMdIbTgoc9vVxDHUQc1zPpnch
 sidebar_position: 11

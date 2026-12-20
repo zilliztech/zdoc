@@ -7,7 +7,7 @@ added_since: false
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation uploads the local file at the specified source path to the target file path within the specified managed volume. | Python\" | Python"
+description: "This operation uploads the local file at the specified source path to the target file path within the specified managed volume. | Python"
 type: docx
 token: MDzcdn1cIoX5Xtx3vo9cjSeLnT4
 sidebar_position: 1

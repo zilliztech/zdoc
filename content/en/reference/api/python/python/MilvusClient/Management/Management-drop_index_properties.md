@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation drops the specified index properties. | Python"
+description: "This operation drops the specified index properties. | Python"
 type: docx
 token: M2kXd5zWSoMIOnxXWamcgCkznih
 sidebar_position: 15

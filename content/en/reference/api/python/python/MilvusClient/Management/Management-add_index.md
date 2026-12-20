@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation adds index parameters for a specific field in a collection. | Python"
+description: "This operation adds index parameters for a specific field in a collection. | Python"
 type: docx
 token: SM7ld0ZsEoYLqaxVMZxcSH82n9f
 sidebar_position: 1

@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation releases the partitions in a specified collection from memory. | Python"
+description: "This operation releases the partitions in a specified collection from memory. | Python"
 type: docx
 token: VblKdUEU4o4t31xcFiicIGtjn9g
 sidebar_position: 7

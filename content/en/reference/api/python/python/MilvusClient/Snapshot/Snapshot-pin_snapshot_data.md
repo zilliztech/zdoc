@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files. | Python"
+description: "This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files. | Python"
 type: docx
 token: NqWDdRxKYoi6uTxHaYEcafx9nGc
 sidebar_position: 7

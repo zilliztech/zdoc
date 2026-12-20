@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"This operation removes a function field from an existing collection it drops the bound function, the field, and its backing index. | Python"
+description: "This operation removes a function field from an existing collection it drops the bound function, the field, and its backing index. | Python"
 type: docx
 token: UxyedGPErolaikxcssgc2IF1nAh
 sidebar_position: 7

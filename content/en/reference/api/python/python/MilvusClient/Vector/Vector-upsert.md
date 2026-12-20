@@ -7,7 +7,7 @@ added_since: v2.3.x
 last_modified: v2.6.x
 deprecate_since: false
 notebook: false
-description: "\"This operation inserts new data or updates existing data in a specific collection, with optional partial updates for array fields. | Python"
+description: "This operation inserts new data or updates existing data in a specific collection, with optional partial updates for array fields. | Python"
 type: docx
 token: UjjpdBwaooRDdlxFHScc6dKwnTg
 sidebar_position: 8

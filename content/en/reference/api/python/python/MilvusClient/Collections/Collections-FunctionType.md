@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This is an enumeration that provides the following constants. | Python"
+description: "This is an enumeration that provides the following constants. | Python"
 type: docx
 token: IU0idURLBoJNlZxgkiUcQaOYnIf
 sidebar_position: 19

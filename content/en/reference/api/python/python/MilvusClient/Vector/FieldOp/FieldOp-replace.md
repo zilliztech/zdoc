@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Creates an explicit replacement operation for a field during an upsert. | Python"
+description: "Creates an explicit replacement operation for a field during an upsert. | Python"
 type: docx
 token: ES6KdwdwUoN700xriVUcS3EBnVc
 sidebar_position: 5

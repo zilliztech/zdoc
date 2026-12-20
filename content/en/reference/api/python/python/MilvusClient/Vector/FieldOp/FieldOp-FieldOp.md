@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "\"Factory class for field-level partial-update operations. | Python"
+description: "Factory class for field-level partial-update operations. | Python"
 type: docx
 token: LKTzdLal1oEAJYxzEWJcfgkgnhb
 sidebar_position: 3

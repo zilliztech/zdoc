@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered. | Python"
+description: "This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered. | Python"
 type: docx
 token: UknCdYmtRoVIZ9xWcLnc02b0ndZ
 sidebar_position: 3

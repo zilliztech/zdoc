@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation validates the input and output fields of a function defined in the CollectionSchema. | Python"
+description: "This operation validates the input and output fields of a function defined in the CollectionSchema. | Python"
 type: docx
 token: HR2Sd7RpWoy3Jrxt7zCcrUFjnmf
 sidebar_position: 5

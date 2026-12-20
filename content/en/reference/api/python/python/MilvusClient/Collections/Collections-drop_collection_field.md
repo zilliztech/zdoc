@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation removes a field from an existing collection schema by field name or field ID. | Python"
+description: "This operation removes a field from an existing collection schema by field name or field ID. | Python"
 type: docx
 token: SpmqdHRBjoRKQuxTibQcx0zMnnb
 sidebar_position: 27

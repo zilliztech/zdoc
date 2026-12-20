@@ -7,7 +7,7 @@ added_since: v2.5.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "\"This operation changes the specified index properties. | Python"
+description: "This operation changes the specified index properties. | Python"
 type: docx
 token: GzNUdJIhVoWjgLxEimrctGvUnJg
 sidebar_position: 14
