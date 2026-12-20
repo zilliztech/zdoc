@@ -209,7 +209,7 @@ variable is a `::warning::` and a fully degraded stage — the pin bump still
 opens its PR. Re-dispatch cheaply by replaying a recorded run:
 `--agent-decisions tmp/cloud-sdk-upstream-refresh/agent-decisions.jsonl`
 re-validates the recorded decisions at zero cost. The per-run item cap (60,
-`CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS`-style `--agent-max-items`) skips the
+`--agent-max-items`) skips the
 whole stage with `over-item-cap` above the limit.
 
 To rehearse locally without touching `meta/` (free without gateway wiring; a
@@ -226,6 +226,19 @@ merge; Proposals are rewording suggestions for preserved summaries (never
 applied); Needs human and Degraded items keep their seeder defaults and are
 the reviewer's curation queue. A green run with everything degraded is a
 configuration signal, not a content failure.
+
+## Chinese publication (P3)
+
+The reference publishes zh-CN from the same fragments; `meta/i18n/zh-CN.json`
+is the prose overlay (`summaries` keyed by slug and `methodSummaries` keyed by
+`<mount>#<method>`). `cloudSdkGen` fails closed with
+`CLOUD_SDK_TRANSLATION_MISSING` when the overlay file is absent and
+`CLOUD_SDK_TRANSLATION_INCOMPLETE` when any page/method summary is missing.
+`fetch-docs.yml` runs `publish_cloud-sdk_zh-CN` (`source/cloud-sdk-zh-CN`), and
+the master→dev sync regenerates the zh pages, sidebar and derivation manifest
+alongside the English ones. A refresh that adds a page or method needs its
+zh summary in `meta/i18n/zh-CN.json` in the same PR; the refresh staging smoke
+gate itself stays English-only.
 
 ## When the watchdog fails
 
