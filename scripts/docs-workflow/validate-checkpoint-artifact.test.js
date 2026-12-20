@@ -87,7 +87,7 @@ async function artifact(overrides = {}) {
     schemaVersion: 1, stage: 'source', group: 'python', masterSha: A, devBaselineSha: B,
     createdAt: '2026-01-02T03:04:05.000Z', ownershipVersion: 1,
     files: [{ path: rel, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), size: bytes.length }],
-    deletions: [], snapshotManual: 'pymilvus30', validation: { commands: ['node --test'], passed: true },
+    deletions: [], snapshotManual: null, validation: { commands: ['node --test'], passed: true },
     ...overrides,
   };
   if (manifest.stage === 'translation') Object.assign(manifest, {
@@ -128,7 +128,7 @@ test('rejects a source artifact missing its declared preserved landing', async (
   );
 });
 
-test('maps the landing group to Guides home, six Reference targets, and translation state', () => {
+test('maps the landing group to Guides home, Reference targets, and translation state', () => {
   assert.deepEqual(translationOwnedPaths('zh-CN-reference', require('./content-groups').getContentGroup('reference-landings')), [
     'content/zh-CN/guides/tutorials/home.md',
     'content/zh-CN/reference/api/python/python/python.md',
@@ -137,6 +137,8 @@ test('maps the landing group to Guides home, six Reference targets, and translat
     'content/zh-CN/reference/api/go/go/go.md',
     'content/zh-CN/reference/cli/cli/Overview.md',
     'content/zh-CN/reference/api/cpp/cpp/cpp.md',
+    'content/zh-CN/reference/api/rust/rust/rust.md',
+    'content/zh-CN/reference/terraform/index.md',
     'generated/zh-CN/manifests/reference-translations.json',
     'generated/zh-CN/sidebars/python.sidebar.js',
     'generated/zh-CN/sidebars/java.sidebar.js',
@@ -144,6 +146,8 @@ test('maps the landing group to Guides home, six Reference targets, and translat
     'generated/zh-CN/sidebars/go.sidebar.js',
     'generated/zh-CN/sidebars/cli.sidebar.js',
     'generated/zh-CN/sidebars/cpp.sidebar.js',
+    'generated/zh-CN/sidebars/rust.sidebar.js',
+    'generated/zh-CN/sidebars/terraform.sidebar.js',
   ]);
 });
 

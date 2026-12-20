@@ -1,0 +1,11 @@
+check:
+  - localhost:19530
+  - 127.0.0.1
+  - root:Milvus
+# Fenced examples are rewritten to Cloud variables through milvus_values; the prose
+# documents the SDK's own OSS defaults verbatim (rust/java precedent: allow the full
+# phrase, keep the connection-value guard hard).
+allow:
+  - 'such as `http://localhost:19530`'
+  - 'such as `root:Milvus`'
+  - 'you can set this to `root:Milvus`'

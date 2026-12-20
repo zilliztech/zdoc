@@ -565,16 +565,19 @@ const definitions = [
   {
     id: 'python',
     kind: 'reference',
+    // The English producer is the whole-manual shared-docs pipeline (shared-docs/python,
+    // Git-pinned through its lock.yaml at API_Reference/pymilvus/v3.0.x). The retired Lark
+    // drive chain (english-v2.4 → v2.5 → v2.6 → v3.0) is dropped outright — unlike node,
+    // the four snapshot trees are token-disjoint and the P0 audit showed 72% of published
+    // pages were served from the fallback trees, so this retires a fragmented chain the
+    // web-content v3.0.x tree now fully replaces (plans/2026-12-19 P0 baseline §10).
     sources: {
-      'english-v2.4': remote('drive', 'PTJzfzI0ulKGjwdUsxQcFxfJn6b', 'D1VabelmAansLwsNTvLc2Wxxn1g', 'python/v2.4.x', 'python', 'v2.4.x', 'fallback'),
-      'english-v2.5': remote('drive', 'Z1SFf89zYlGHXvdo6dxcR6gXntc', 'B8X9bJjJta2q4NskclYcxT7lngG', 'python/v2.5.x', 'pymilvus25', 'v2.5.x', 'fallback', 'english-v2.4'),
-      'english-v2.6': remote('drive', 'IaWgf4osAlpdwqdVIclct97wnCg', 'J3Qzbv7AWazzivsv7vqcqlGCnFc', 'python/v2.6.x', 'pymilvus26', 'v2.6.x', 'fallback', 'english-v2.5'),
-      'english-v3.0': remote('drive', 'UxyTfjS3wl0TF8dn9tZcRT39nUe', 'Hk05b5eI6aXXSSsd6j9cqwwMn5a', 'python/v3.0.x', 'pymilvus30', 'v3.0.x', 'active', 'english-v2.6'),
+      python: shared('shared-docs/python'),
       chineseTranslation: local('content/zh-CN/reference/api/python/python'),
     },
-    sourceOrder: ['english-v2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0', 'chineseTranslation'],
+    sourceOrder: ['python', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v3.0', 'reference/api/python/python', 'reference', 'python', 'zilliz', undefined, ['python.md']),
+      en: publication('en', 'python', 'reference/api/python/python', 'reference', 'python', 'zilliz', undefined, ['python.md']),
       'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/python/python', 'reference', 'python'),
     },
     presentation: {
