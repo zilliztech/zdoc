@@ -16,6 +16,7 @@ const {
   isMasterAuthoritative,
   loadContract,
   pathMatches,
+  changedPaths,
   validateContract,
   verifySyncCandidate,
 } = require('./master-tooling-sync');
@@ -44,7 +45,7 @@ const derivedContract = Object.freeze({
 });
 
 function git(cwd, ...args) {
-  return execFileSync('git', args, {cwd, encoding: 'utf8'}).trim();
+  return execFileSync('git', args, {cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024}).trim();
 }
 
 function write(root, relative, contents) {
@@ -282,6 +283,23 @@ test('rejects merge resolutions that change dev-owned content or retain dev tool
     () => verifySyncCandidate({cwd: second.root, devSha: secondDev, toolingSha: secondTooling, candidateSha: git(second.root, 'rev-parse', 'HEAD'), contract}),
     /does not match master outside dev-owned paths: scripts\/tool\.js/,
   );
+});
+
+test('reads a master-to-dev name-only diff larger than the default spawn buffer', () => {
+  const {root, base} = fixture();
+  git(root, 'switch', '-q', 'dev');
+  for (let index = 0; index < 11000; index += 1) {
+    const relative = `content/en/pad/${'p'.repeat(80)}-${String(index).padStart(5, '0')}.md`;
+    write(root, relative, 'pad\n');
+  }
+  git(root, 'add', 'content/en/pad');
+  git(root, 'commit', '-qm', 'publish a large content tree');
+  const candidate = git(root, 'rev-parse', 'HEAD');
+  const listing = git(root, 'diff', '--name-only', '-z', '--no-renames', `${base}..${candidate}`);
+  assert.ok(Buffer.byteLength(listing) > 1024 * 1024, 'fixture diff must exceed the default 1 MiB spawn buffer');
+  const paths = changedPaths(root, base, candidate);
+  assert.equal(paths.length, 11000);
+  assert.equal(paths[0].startsWith('content/en/pad/'), true);
 });
 
 test('treats the retirement registry as master-authoritative and requires bootstrap on dev', () => {

@@ -22,8 +22,13 @@ const COMMIT_SHA = /^[0-9a-f]{40}$/;
 // rerun this script with origin/master's tip in a separate worktree and
 // compare, exactly like the workflow's attribution step does.
 
+// The rehearsal checks out the full `dev` tip, whose tracked-path listings
+// already exceed Node's default 1 MiB spawnSync buffer. Keep the same 32 MiB
+// ceiling as the other workflow git helpers.
+const GIT_MAX_BUFFER = 32 * 1024 * 1024;
+
 function runGit(cwd, args, {allowFailure = false} = {}) {
-  const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
+  const result = spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error(result.stderr.trim() || result.stdout.trim() || `git ${args[0]} exited ${result.status}`);
@@ -84,7 +89,7 @@ function composeCandidate(cwd, {devSha, toolingSha, log}) {
 }
 
 function requireNoTrackedChanges(cwd, moment) {
-  const output = spawnSync('git', ['status', '--porcelain=v1', '--untracked-files=no', '-z'], {cwd, encoding: 'utf8'});
+  const output = spawnSync('git', ['status', '--porcelain=v1', '--untracked-files=no', '-z'], {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (output.error) throw output.error;
   if (output.stdout.trim()) throw new Error(`Working tree has uncommitted tracked changes ${moment}`);
 }
