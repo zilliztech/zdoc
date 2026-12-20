@@ -1,0 +1,26 @@
+schema_version: 1
+watchers:
+  client-close:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  client-session:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  data-import-bulk-import:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-file-manager:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-file-manager-shutdown:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-file-manager-upload:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-file-manager-upload-async:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-manager:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-manager-create:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-manager-delete:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-manager-describe:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+  volume-manager-list:
+    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
