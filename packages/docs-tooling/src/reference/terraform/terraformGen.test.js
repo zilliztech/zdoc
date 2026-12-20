@@ -17,7 +17,7 @@ function tempRoot() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-gen-'))
 }
 
-test('generates 52 pages and the English sidebar', () => {
+test('generates one page per committed fragment and the English sidebar', () => {
   const root = tempRoot()
   const result = generateReference({
     outputRoot: root,
@@ -27,7 +27,7 @@ test('generates 52 pages and the English sidebar', () => {
     generatedAt: GENERATED_AT,
     writeManifests: false,
   })
-  assert.equal(result.files.length, 52)
+  assert.equal(result.files.length, loadPages(META_DIR).pages.length)
   assert.deepEqual(Object.keys(result.sidebars), ['en'])
   assert.deepEqual(Object.keys(result.manifests), [])
   assert.ok(fs.existsSync(path.join(root, 'content/en/reference/terraform/index.md')))
@@ -129,9 +129,9 @@ test('sidebar nests resources and data sources under localized categories', () =
   assert.equal(parsed[0].id, 'terraform/index')
   assert.equal(parsed.length, 3)
   assert.equal(parsed[1].label, 'Resources')
-  assert.equal(parsed[1].items.length, 25)
+  assert.equal(parsed[1].items.length, pages.filter(page => page.kind === 'resource').length)
   assert.equal(parsed[2].label, 'Data Sources')
-  assert.equal(parsed[2].items.length, 26)
+  assert.equal(parsed[2].items.length, pages.filter(page => page.kind === 'data-source').length)
   assert.equal(parsed[1].items[0].id, 'terraform/resources/zillizcloud_alias')
   assert.equal(parsed[1].items[0].key, 'doc:terraform/resources/zillizcloud_alias')
   assert.equal(parsed[1].key, 'category:terraform/resources')

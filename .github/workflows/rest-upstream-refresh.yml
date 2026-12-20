@@ -507,17 +507,6 @@ jobs:
               }
             }
           }
-          const lockPath = path.join(restMeta, 'upstream', 'rest-upstream-lock.json')
-          const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
-          const source = lock.sources.find(entry => entry.id === process.env.SOURCE)
-          if (!source) throw new Error(`lock has no source ${process.env.SOURCE}`)
-          // spec-file sources pin the content digest for the watchdog fast path;
-          // source-tree sources pin the commit only (lock contract §3.1).
-          source.pin = process.env.SPEC_SHA256
-            ? {commit: process.env.UPSTREAM_COMMIT, contentSha256: process.env.SPEC_SHA256}
-            : {commit: process.env.UPSTREAM_COMMIT}
-          source.lastVerifiedAt = new Date().toISOString()
-          fs.writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`)
           // The lifecycle-evidence bootstrap pins an inventory hash over the
           // fragment bytes; a refresh legitimately changes those bytes while
           // every lifecycle value stays frozen (the applier refuses x-*
@@ -572,6 +561,19 @@ jobs:
             fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`)
             console.log(`ledger: landed ${added} draft entr(ies) as deferred (${applied.ledgerDrafts.length} proposed)`)
           }
+          const lockPath = path.join(restMeta, 'upstream', 'rest-upstream-lock.json')
+          const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+          const source = lock.sources.find(entry => entry.id === process.env.SOURCE)
+          if (!source) throw new Error(`lock has no source ${process.env.SOURCE}`)
+          // spec-file sources pin the content digest for the watchdog fast path;
+          // source-tree sources pin the commit only (lock contract §3.1).
+          // Write the lock last so an interrupted land never leaves a pin whose
+          // fragments, titles, inventories, or ledger drafts are not there.
+          source.pin = process.env.SPEC_SHA256
+            ? {commit: process.env.UPSTREAM_COMMIT, contentSha256: process.env.SPEC_SHA256}
+            : {commit: process.env.UPSTREAM_COMMIT}
+          source.lastVerifiedAt = new Date().toISOString()
+          fs.writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`)
           console.log(`landed ${applied.changedFiles.length} fragment(s); ${applied.titleLog.length} title entr(ies); ${applied.overrides.length} override(s); ${applied.ledgerDrafts.length} ledger draft(s); ${(applied.inheritedLifecycle ?? []).length} inherited lifecycle triple(s); pin -> ${process.env.UPSTREAM_COMMIT}`)
           NODE
           git add packages/docs-tooling/src/reference/rest/meta \
