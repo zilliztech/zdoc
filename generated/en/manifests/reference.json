@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "3e6f5efed7bdda53a3aa6980e8d28b15c0e6aa5a",
+  "sourceCommit": "c52790262d48f5ade482e9e2f698bfa061d0df2e",
   "records": [
     {
       "manual": "cli",
@@ -7144,1773 +7144,1448 @@
     },
     {
       "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/DataImport/BulkImport/BulkImport-abort_import.md",
+      "sourceHash": "24d6e7a59007890ab40150761092c8d9c4fa9b070d8fd1c80ea36cba5f6ab30d"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/DataImport/BulkImport/BulkImport-bulk_import.md",
+      "sourceHash": "0528807e9bd17af88eedff4dcd135a4ecf0a086ea9ed600c6b27f743ffb01e3f"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/DataImport/BulkImport/BulkImport-commit_import.md",
+      "sourceHash": "712e0ce787d199aa50ebe6153dad9d764ecbaa2c8ec734cb828743c879b1e067"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/DataImport/BulkImport/BulkImport-get_import_progress.md",
+      "sourceHash": "a418b3bde8b715e7842f4401b2346a91eb49e4ac23d9c5466fdc61cb755bd6c1"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/DataImport/BulkImport/BulkImport-list_import_jobs.md",
+      "sourceHash": "99aad0727c1231c9a15eb8cf3c3a3caeec06192072ce40c1df9df345ccc96875"
+    },
+    {
+      "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkFileType.md",
-      "sourceHash": "50758b12274756019e30dfc704705036e4847f6b4546eead07e9ce45386792ea"
+      "sourceHash": "bc49503335bb0778ce01ca439fc56d8a98a3cb270b32ae6a36693d1fcf25f2dc"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-bulk_import.md",
-      "sourceHash": "d7bde23316c76d58144ce78425898b47517488bb3d35118a2c1f05d3acc0143f"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-UploadPolicy.md",
+      "sourceHash": "62ad09ba31bc0970186a00606e2a424a6052ab98f25b533bf1ebe407233e6676"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-get_import_progress.md",
-      "sourceHash": "2d85d9fd8ecf452fb9d07f9d86b91037e4853f15a4b25f7294b2f18e08f5ddf8"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-UploadProgress.md",
+      "sourceHash": "0c85b0c2e1a3ca431b339466daff68bdfd62ceffb9223623283aead83b81ee99"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-list_import_jobs.md",
-      "sourceHash": "2186d159a2fcb4f2bf14729ffa60364855807d04b62149760fb286e75efa88fb"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-VolumeFileManager.md",
+      "sourceHash": "f7b95e9a3f9378384961b11e5c93549e467cde5ecf23d387047b590aabcf2624"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-LocalBulkWriter/DataImport-LocalBulkWriter.md",
-      "sourceHash": "686a9e1583f49b904eee4d3c479bef6adc680aae02cf88df778e0ac53007ff8c"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-VolumeManager.md",
+      "sourceHash": "bae0ab01a60172e6317428d95922cb9376d66182de60ca1776bd5349b6b6fe1c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-LocalBulkWriter/LocalBulkWriter-append_row.md",
-      "sourceHash": "e4f874baf6167324a72daf11844a4652d90d27f735d7220fecb879dbe51e2b45"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/LocalBulkWriter/LocalBulkWriter-LocalBulkWriter.md",
+      "sourceHash": "f036f4eddc43168fff4499db043df124380037e87a537bc2aac0928408b9fc89"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-LocalBulkWriter/LocalBulkWriter-commit.md",
-      "sourceHash": "eaeb254450cd5daceb201ade34f8abe78abae39ea1c4849c76ca9788e4d3fc0d"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/LocalBulkWriter/LocalBulkWriter-append_row.md",
+      "sourceHash": "f0f024c6f5921b2b6d1116d37ba84219bcdc99e703674d3531fa42ef87787fc4"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-RemoteBulkWriter/DataImport-RemoteBulkWriter.md",
-      "sourceHash": "d6ed23658c8f4322cb5cdc76cfa5b94766f07f17ae1a0236375f16ccfe05bc03"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/LocalBulkWriter/LocalBulkWriter-commit.md",
+      "sourceHash": "16ba75337616edf4f1e0cfe7e876fc3fa9b386aba8e4fc9ace02f8f7129eccb5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-RemoteBulkWriter/RemoteBulkWriter-AzureConnectParam.md",
-      "sourceHash": "58317b32e45de538bd9001ad9e59ebf2c6d1b7ecebe740de5a465e920dc00f52"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/RemoteBulkWriter/RemoteBulkWriter-AzureConnectParam.md",
+      "sourceHash": "af532c2afdbcee06659ed34baf3dc16b43563fc3a0e329e059c56a49d2374597"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-RemoteBulkWriter/RemoteBulkWriter-S3ConnectParam.md",
-      "sourceHash": "78d8a58e3a17a91565e358336bb25c470eb9792d9cf537bdb150f909966637dd"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/RemoteBulkWriter/RemoteBulkWriter-RemoteBulkWriter.md",
+      "sourceHash": "2a634121f39bd9e6f5185605d4ffee3aad890531fdadf09d259dfe1c647540fc"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-RemoteBulkWriter/RemoteBulkWriter-append_row.md",
-      "sourceHash": "d2446ca2c7c4999af4f1764c157e38ba29417f185bb25b2e3f7920e7bd906c03"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/RemoteBulkWriter/RemoteBulkWriter-S3ConnectParam.md",
+      "sourceHash": "2fe375c6b7e4c2870cf2dff837256bdbff9d3ad4424c3181ca3fba7da6d97d18"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-RemoteBulkWriter/RemoteBulkWriter-commit.md",
-      "sourceHash": "7eaf0ec81c550933f310380e6e3db62b3d5c31de1f9edd364be5aa39159ddc61"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/RemoteBulkWriter/RemoteBulkWriter-append_row.md",
+      "sourceHash": "1367e2c63670b14cb3250d83e765ee5fa3512bf47d33a57c9492d083ef9c510e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-VolumeBulkWriter/DataImport-VolumeBulkWriter.md",
-      "sourceHash": "29aa50b675e20b68c0de3ef6530bac3219f3e0548f1d614226507d811cda11ef"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/RemoteBulkWriter/RemoteBulkWriter-commit.md",
+      "sourceHash": "aab2525059e9a8dc47c1fe6d782a9934194f97df612c145f914f215156aa8c72"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-VolumeBulkWriter/VolumeBulkWriter-append_row.md",
-      "sourceHash": "49be41f5edfbfe3a3170a8a58a0bb4ca32e7a8cd95126dab41eb220f5d76b2c1"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/VolumeBulkWriter/VolumeBulkWriter-VolumeBulkWriter.md",
+      "sourceHash": "a30dc1a30682510f27f50ea5849e0000c199ef59c3c89b9c522db0ee6bcdd3a1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-VolumeBulkWriter/VolumeBulkWriter-commit.md",
-      "sourceHash": "2533c34d3ca33b38ff8adbdbf844db27cf1ceeffaa2655b17a8ad81ac3289634"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/VolumeBulkWriter/VolumeBulkWriter-append_row.md",
+      "sourceHash": "74288001c348361116cf03ea30d6a9c4768ee1d61fd9c09cb9077fd34b4e576f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-__call__.md",
-      "sourceHash": "b87f77de9307b5b42dd020ca17ea083c99ca39f45722f4d7aad4fe065bda475e"
+      "sourcePath": "content/en/reference/api/python/python/DataImport/VolumeBulkWriter/VolumeBulkWriter-commit.md",
+      "sourceHash": "8bfe7dfc359a7a10586902616db99dc5daaf022f89df9c563c9da79d9297ddb5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-encode_documents.md",
-      "sourceHash": "0540322d3fa5d42983e394f8c37b3dd90c7f07b24608cd082cb08cb4fa6aff6b"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-BGEM3EmbeddingFunction.md",
+      "sourceHash": "4ca1e1dfa6a9057aac912de62b1b2c0d4ac91bdfcfc06f3261381544060da571"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-encode_queries.md",
-      "sourceHash": "a91904b169655ff60b4607ac536f9d097b4f194d8479f2192681f42dc1b774e4"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-__call__.md",
+      "sourceHash": "941e826df4276a5cdd9d2288ee0401aa9bfcfd1a013e062b7226745421e7eee3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-BGEM3EmbeddingFunction/EmbeddingModels-BGEM3EmbeddingFunction.md",
-      "sourceHash": "cb10843a47f1580cb0260dc563b5e9728c6295b6517dd90dd6813522111af981"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-encode_documents.md",
+      "sourceHash": "495370d09cc3b9d603a86a57275dfdef7a081d9f78392804810631c73a68f18f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-CohereEmbeddingFunction/CohereEmbeddingFunction-__call__.md",
-      "sourceHash": "48b4878e2ac240c84be39ce0045eec7d15487a407851da0b76397a9bb6092384"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BGEM3EmbeddingFunction/BGEM3EmbeddingFunction-encode_queries.md",
+      "sourceHash": "8cbac40a8f9a249117a0d8d9a2d9e691a1083e1a9355756ed098435bf0b56319"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-CohereEmbeddingFunction/CohereEmbeddingFunction-encode_documents.md",
-      "sourceHash": "7ab3b8873f9227888c2396a5979429c1d16f0b99f950648d253dcbb05bede36b"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-BM25EmbeddingFunction.md",
+      "sourceHash": "f919e69f702febe8616e9c79d622e6005d9fc34ae3346bec324639c682986b72"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-CohereEmbeddingFunction/CohereEmbeddingFunction-encode_queries.md",
-      "sourceHash": "614e10e5ab03b0e409310c5185969c03c72417c926282276499496939f2be58e"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-encode_documents.md",
+      "sourceHash": "3f9cf86dfc3403edabec8e6dd5da7c36dbb45123dcffee24f06c7af817f16066"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-CohereEmbeddingFunction/EmbeddingModels-CohereEmbeddingFunction.md",
-      "sourceHash": "70e37ed6759b00a3be0c256f34fa031c039751168d1775cfbbdf976d8c32648a"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-encode_queries.md",
+      "sourceHash": "412d2edcbf1ddfacc3d433eed5c09dbbb1c09d779067f234c969e0acb62dc014"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-GeminiEmbeddingFunction/EmbeddingModels-GeminiEmbeddingFunction.md",
-      "sourceHash": "6113dd389f2c279effd46904393b8087d8e9ca6aee7d173e5ee67f5f9f977ebb"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-fit.md",
+      "sourceHash": "591c6c8e945b411a36a8147f83d9ffd4b0cda735286543147538d5f3909c4ed7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-GeminiEmbeddingFunction/GeminiEmbeddingFunction-__call__.md",
-      "sourceHash": "5809b54920d61b23da6c6ba428f1657bbe4144befcd8dee07e4dac3cb15210a4"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-load.md",
+      "sourceHash": "fe917a4a62995f58cb16c8195c975111702325cb23afd072b5799b303fd587af"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-GeminiEmbeddingFunction/GeminiEmbeddingFunction-encode_documents.md",
-      "sourceHash": "ea66a240c21ee0f48a1f11da9f09a70b0e1ffb33d57b430d3c4395dd96c03bee"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/BM25EmbeddingFunction/BM25EmbeddingFunction-save.md",
+      "sourceHash": "bb21f8df66bd830791b74f7a21fb4b00536974b47b091a1b571c2995c99ddcf8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-GeminiEmbeddingFunction/GeminiEmbeddingFunction-encode_queries.md",
-      "sourceHash": "e3a49a43ab6174878c55f3b666ee9e7b7302eb325bc3e245d4e0229246307813"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/CohereEmbeddingFunction/CohereEmbeddingFunction-CohereEmbeddingFunction.md",
+      "sourceHash": "07c7613c0f371572bcc7f131e81f5b5a3126b79fc99f782d30e256d6c03a5913"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-InstructorEmbeddingFunction/EmbeddingModels-InstructorEmbeddingFunction.md",
-      "sourceHash": "036eb53f114b703acac88a90a2d2d49eef23c7fc24d90a0912e61f4a94e3efd8"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/CohereEmbeddingFunction/CohereEmbeddingFunction-__call__.md",
+      "sourceHash": "6c218d4cd74f160ca7c23504b04d7812ac5125f982bf20df5229b105dc0bd263"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-InstructorEmbeddingFunction/InstructorEmbeddingFunction-__call__.md",
-      "sourceHash": "948c8a7097276d46446159b33b41d8b90ffbdeeb7f2efa2ea3d694de5bce09c5"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/CohereEmbeddingFunction/CohereEmbeddingFunction-encode_documents.md",
+      "sourceHash": "aedad0473df0ad802ecad79ceb7e8511ef9ada842776676882b5edc0f0cba2a5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-InstructorEmbeddingFunction/InstructorEmbeddingFunction-encode_documents.md",
-      "sourceHash": "6ae42aa6f414176bc9cd2af04adadb5404e05f4f2a5739572b532df3d933ad13"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/CohereEmbeddingFunction/CohereEmbeddingFunction-encode_queries.md",
+      "sourceHash": "ef11e46cdc86f33d2a5cc36aeed1993215e689ce9018da578d52fd907b5616c9"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-InstructorEmbeddingFunction/InstructorEmbeddingFunction-encode_queries.md",
-      "sourceHash": "07f6505d438d0a610ed8ffb7c154f577360aceac645b3173aed97393b854e280"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/GeminiEmbeddingFunction/GeminiEmbeddingFunction-GeminiEmbeddingFunction.md",
+      "sourceHash": "549b78a55b31a2aa13f12a35375c31144462c39be9ff806ae2ea312be3b22a6f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-JinaEmbeddingFunction/EmbeddingModels-JinaEmbeddingFunction.md",
-      "sourceHash": "6b62ad7673ef53ee7dcebe96a7df06cbc48453e0fdb56a365c59539f966764b5"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/GeminiEmbeddingFunction/GeminiEmbeddingFunction-__call__.md",
+      "sourceHash": "bbc455326daecc2bfc4ad329fa17aea8b4e9907586278d5dcb76387e7b861a8d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-JinaEmbeddingFunction/JinaEmbeddingFunction-__call__.md",
-      "sourceHash": "8aa07a4470e075d92370e0093f8d56f7b4d7fab6f2d1b1f84ee897c7bfad3093"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/GeminiEmbeddingFunction/GeminiEmbeddingFunction-encode_documents.md",
+      "sourceHash": "f3b16d0274dc4f6f4fcb58645f7e0b43bb89a7bc63b1a4611ba2816d6d600fb8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-JinaEmbeddingFunction/JinaEmbeddingFunction-encode_documents.md",
-      "sourceHash": "a5897fea429ca4cb1ffd337c51cd75dc940c931ae3685174eea100de8da2f436"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/GeminiEmbeddingFunction/GeminiEmbeddingFunction-encode_queries.md",
+      "sourceHash": "6c7e0f6a8d385bcdd0dbffeff914cdab530e5347e5513819e1cd7bccfe5c2809"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-JinaEmbeddingFunction/JinaEmbeddingFunction-encode_queries.md",
-      "sourceHash": "6ffd318924467a798dc5daef359565008bec1fb13d8b45cde053b244b20c4bf6"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/InstructorEmbeddingFunction/InstructorEmbeddingFunction-InstructorEmbeddingFunction.md",
+      "sourceHash": "0f204c2a472ca05918881936609e166884d8577fba556249eee379198e31504a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MGTEEmbeddingFunction/EmbeddingModels-MGTEEmbeddingFunction.md",
-      "sourceHash": "00a50d0f2397eb565c390721b338b431c1b0ed968003b5e36b69e4cd06fdb2e3"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/InstructorEmbeddingFunction/InstructorEmbeddingFunction-__call__.md",
+      "sourceHash": "ad6fe908b6e55525832cb4422e5bfa108102367d838665cbeff7800797258f48"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MGTEEmbeddingFunction/MGTEEmbeddingFunction-__call__.md",
-      "sourceHash": "21df0766192ca1d1f24ec9e80e80acf5fcb69bc67a6f25812b5e1eca9630daaf"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/InstructorEmbeddingFunction/InstructorEmbeddingFunction-encode_documents.md",
+      "sourceHash": "db096aed472a7528aa3a2808f4544f6dbe9995705a8e98f53d44437eee870635"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MGTEEmbeddingFunction/MGTEEmbeddingFunction-encode_documents.md",
-      "sourceHash": "8ee45c286d4e531c9996594dcb90fbaf3c0e4037ce08d40b6a663b9fc915e1a7"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/InstructorEmbeddingFunction/InstructorEmbeddingFunction-encode_queries.md",
+      "sourceHash": "517e1e1f2fc77ed38131ca7f2dc43fc04ce2733f568f9991499994fbc105e6f6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MGTEEmbeddingFunction/MGTEEmbeddingFunction-encode_queries.md",
-      "sourceHash": "59f6367aebd90b1312748ee864217a068b1cc52020791b4415a62b4b64e4cae9"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/JinaEmbeddingFunction/JinaEmbeddingFunction-JinaEmbeddingFunction.md",
+      "sourceHash": "e0783b45e419a5b8477c4be3e221f9996e2b0ac754614051f25be146747288ee"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MistralAIEmbeddingFunction/EmbeddingModels-MistralAIEmbeddingFunction.md",
-      "sourceHash": "fc9101f8d3d2ac8b9d6a82e5afecc849c5aec560ae0982ad2d3c3dc5afb9ad84"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/JinaEmbeddingFunction/JinaEmbeddingFunction-__call__.md",
+      "sourceHash": "435eca0bcfe0502c16c25cce0e72a6213a4a3a56cb87e0bb6bd2f8e03b36d583"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-__call__.md",
-      "sourceHash": "f81fa093913ec10799674c053290ce0d0f653b2da24e0c7fd4a30780bb5ea1c9"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/JinaEmbeddingFunction/JinaEmbeddingFunction-encode_documents.md",
+      "sourceHash": "ec309a53a9a920ab474d130f94cbc669dc48ba790034aa01c70828f2a5d5895e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-encode_documents.md",
-      "sourceHash": "77d17574b1222f64b0bf1cac156b978df22cd30fd58be4d2f935b9d5b0690691"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/JinaEmbeddingFunction/JinaEmbeddingFunction-encode_queries.md",
+      "sourceHash": "ee81eec723353c724aa8b048c908d4a2f46cd3049f122f9e4eec0d7d6d6dd4d0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-encode_queries.md",
-      "sourceHash": "f2091ec091f77d828ad16b2fe75aff16f123493c6aff828a779bce60b28999ef"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MGTEEmbeddingFunction/MGTEEmbeddingFunction-MGTEEmbeddingFunction.md",
+      "sourceHash": "49c76c1c0c0bf2adddb823f3d8cdda89d5f4388cf47c9d3e2db6296913d2e7d5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-Model2VecEmbeddingFunction/EmbeddingModels-Model2VecEmbeddingFunction.md",
-      "sourceHash": "6dfa90ca42ba58fe4891f37f94ca7b72e6b6cf4d7300398b61a7dd6c992848a1"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MGTEEmbeddingFunction/MGTEEmbeddingFunction-__call__.md",
+      "sourceHash": "a9ee698da07891de2abea1a9570fd19215e492b02b784ed189c6bb4694741346"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-__call__.md",
-      "sourceHash": "4b04818c4574602246cc5075c4aacea711dd4310aac91fe2a2295a6915137b11"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MGTEEmbeddingFunction/MGTEEmbeddingFunction-encode_documents.md",
+      "sourceHash": "e4d0ddd44bb5ae681b954334b7117cc671dc0be17a318c466968dcf2d801403d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-encode_documents.md",
-      "sourceHash": "6e3813543399ccb63a78a66c9a16b747e4db8e43816cdc9054cbb1e4e47fd05b"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MGTEEmbeddingFunction/MGTEEmbeddingFunction-encode_queries.md",
+      "sourceHash": "b989b9a9d2a096bcc776963a5ed781789190d410faa52785247fc7086488672e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-encode_queries.md",
-      "sourceHash": "de9a3b0b223a20c2d1916367cda6e003ef4b7b61a74e3544cc486dfc173be401"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-MistralAIEmbeddingFunction.md",
+      "sourceHash": "e4011be48dc9fa16973e0338de40d3d70d54d7c8efae13eb1f29cda7ebc4a4b2"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-NomicEmbeddingFunction/EmbeddingModels-NomicEmbeddingFunction.md",
-      "sourceHash": "a286d7b1bb5a3fc3e08f1e107aa5fb44f42f45cdc03cf14e8fba4312c7a6fada"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-__call__.md",
+      "sourceHash": "be5d015e6e8bb92847375f1faa40e575b311e8c839282bd20bcdf639f83318f1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-NomicEmbeddingFunction/NomicEmbeddingFunction-__call__.md",
-      "sourceHash": "8c8c8a5914000001851a6ec4970a85f589348ab67738877c5d488b9c0cf06c25"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-encode_documents.md",
+      "sourceHash": "4b2a2bae7e6c6fe57ad24c316a519134bf6cf7dd0152df99c1f9b3ab6a797fd0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-NomicEmbeddingFunction/NomicEmbeddingFunction-encode_documents.md",
-      "sourceHash": "968f889ce770f1e3e68d2326e8ec21c23dd1ac67dbeabd8f333ded7885761f1f"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/MistralAIEmbeddingFunction/MistralAIEmbeddingFunction-encode_queries.md",
+      "sourceHash": "012ece16dadaff22f82b4a28ffa4b48cd82d07efa8c9137e65e4f8562aa6f8b8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-NomicEmbeddingFunction/NomicEmbeddingFunction-encode_queries.md",
-      "sourceHash": "3cc2d91ec6d2103358ee83517a800b83c8ede2bae8d9c83cb3cc2416872cfe25"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-Model2VecEmbeddingFunction.md",
+      "sourceHash": "0a4ec6fb27f810854e02b124352c0694b8ae0c5227940148445f9b929652fdcf"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OnnxEmbeddingFunction/EmbeddingModels-OnnxEmbeddingFunction.md",
-      "sourceHash": "955ed865c46d338a03d4cca56f2361ed24ac3ce0511f24a1b2bf8f3e48b8a6f4"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-__call__.md",
+      "sourceHash": "751f012eadcc4d5b1c5b33006db770f935a69b9ae6ff0da81e3b2943394e1cf3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OnnxEmbeddingFunction/OnnxEmbeddingFunction-__call__.md",
-      "sourceHash": "6f19c240a3b5cbd3db6a23887eaa7b3469a984a1066e5800ea545573fc840a8e"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-encode_documents.md",
+      "sourceHash": "26d92601f9245ea6e85433202b41be5fed65650160f83ea56e6f706a46f87707"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OnnxEmbeddingFunction/OnnxEmbeddingFunction-encode_documents.md",
-      "sourceHash": "32a4456fbd52f3afa66f78e64cf8b7d061f14e884d87518d278de781d6ce673f"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/Model2VecEmbeddingFunction/Model2VecEmbeddingFunction-encode_queries.md",
+      "sourceHash": "aec484feaeb22d6df03c437dd3cde18093212e3d92465dfa8b9262fddb7e398d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OnnxEmbeddingFunction/OnnxEmbeddingFunction-encode_queries.md",
-      "sourceHash": "a70e11c238481ce68ed6e4db90f4342e40d8bc5f58b61ce15a907f9c94bd83d1"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/NomicEmbeddingFunction/NomicEmbeddingFunction-NomicEmbeddingFunction.md",
+      "sourceHash": "a674625b8821b98f2edbd135de6a97b9e35c37e10a42d3c31993b9c6dbdb9b46"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OpenAIEmbeddingFunction/EmbeddingModels-OpenAIEmbeddingFunction.md",
-      "sourceHash": "03814f8b5d71967fed09f922024c19d51f5bc979baa3046a3cc10b34f1effdcf"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/NomicEmbeddingFunction/NomicEmbeddingFunction-__call__.md",
+      "sourceHash": "6c91d34aa5b2002c891f77296da3706ceb123de08e504d3244190aed38402c29"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-__call__.md",
-      "sourceHash": "79f761e2646519426acfc29d6259f78be0cf70806669449c68200e9feea5d653"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/NomicEmbeddingFunction/NomicEmbeddingFunction-encode_documents.md",
+      "sourceHash": "165bec5eef5a95a83194f34cd1bdde8efa6a5901c53f386d3a56b3dd64cb4ec3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-encode_documents.md",
-      "sourceHash": "5edfd3f1f53d9ad9eacd95dc16af413bb947d2a3a3416d5709fb654b34c11342"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/NomicEmbeddingFunction/NomicEmbeddingFunction-encode_queries.md",
+      "sourceHash": "c769c6b42f934f5bf845bd607e8c15324572640a3e104c751bfad5fa6881a326"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-encode_queries.md",
-      "sourceHash": "dc32eb01edd7f112a88019e6b64677dc7e785c49b8bf4781d294b7e8e2f5e458"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OnnxEmbeddingFunction/OnnxEmbeddingFunction-OnnxEmbeddingFunction.md",
+      "sourceHash": "e2e8deb67ea5eeb8852eaa8aff6cea09a1f2416187ff5e725ff5efb648204d57"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SentenceTransformerEmbeddingFunction/EmbeddingModels-SentenceTransformerEmbeddingFunction.md",
-      "sourceHash": "afbecafefd325c8b97ba4902abdb2fed0bf543ba68009076f4027a8b8b893700"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OnnxEmbeddingFunction/OnnxEmbeddingFunction-__call__.md",
+      "sourceHash": "f48ff1698aa7e44605630cf0af4d6f8837d489a0b4d2915a8e31b0f93a22ea92"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-__call__.md",
-      "sourceHash": "867b25490871e78aa1609f29453733660ed2e8d1ff4ff917159989b1a9294200"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OnnxEmbeddingFunction/OnnxEmbeddingFunction-encode_documents.md",
+      "sourceHash": "726cdb9cbfd32195b0676a5354d014bbfdf2baff77122ed223029f39e85a54cf"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-encode_documents.md",
-      "sourceHash": "bf16d2f0e6753015547a8fc7e5ba3936a52c0e741219c3420159863eeca52c7f"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OnnxEmbeddingFunction/OnnxEmbeddingFunction-encode_queries.md",
+      "sourceHash": "5d9842591cb89ce06605a0677a7abce2f241f88f4bdc438e0676eb86d81074be"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-encode_queries.md",
-      "sourceHash": "eca873db183a30b82b8bd276d823e0143113fca5eb98b4a13060d42ee504b898"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-OpenAIEmbeddingFunction.md",
+      "sourceHash": "e7aa77e423217e25853792d0fbfc2eb028b6f1843f10471e0c1e9b61770075b7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SpladeEmbeddingFunction/EmbeddingModels-SpladeEmbeddingFunction.md",
-      "sourceHash": "699fe7a97e4a75a92debf8d9d98fdc96a0505e410158d5f501aba986a4b19731"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-__call__.md",
+      "sourceHash": "a509827487d06eaa5b2db4e43044b5a16c9f9c4ce26c063fdf6b7b834112551a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SpladeEmbeddingFunction/SpladeEmbeddingFunction-__call__.md",
-      "sourceHash": "3d6a83624dcc0940a1a90a161ccbc6316972d9da1a479fd8f71b88816049a029"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-encode_documents.md",
+      "sourceHash": "dacd7b8523798f8db5099f207e824a5f235a6bd5a938162df5bb2bd97d001bbe"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SpladeEmbeddingFunction/SpladeEmbeddingFunction-encode_documents.md",
-      "sourceHash": "b35f74591d7b5dcf473ea210079c1183ea026b82336bcb45825e091228ce7632"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/OpenAIEmbeddingFunction/OpenAIEmbeddingFunction-encode_queries.md",
+      "sourceHash": "63600f5de11aa6b5d01fb1b384c653bf6bb9cfe53a400c537ad0a873d353fae0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-SpladeEmbeddingFunction/SpladeEmbeddingFunction-encode_queries.md",
-      "sourceHash": "8be92e93650a42dbc4c15b87438ada590bdadc4a38d3519a7446e30ae0893261"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-SentenceTransformerEmbeddingFunction.md",
+      "sourceHash": "de3d3cf25a4fa6a08df73b216d20055afc5ef5248cdd236731c3808a25c9a9ae"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-VoyageEmbeddingFunction/EmbeddingModels-VoyageEmbeddingFunction.md",
-      "sourceHash": "065d17574818fc25fc7063a6dde87fc2803b45c14b8fdcbfe810fb5b88ae16e3"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-__call__.md",
+      "sourceHash": "51ce3a4b42f1e3d8a28757a886b71c94519cbc195108d88471bedf690824af51"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-VoyageEmbeddingFunction/VoyageEmbeddingFunction-__call__.md",
-      "sourceHash": "adb1a305760b19f152864b29202c7838a3048080fe45462f0de3fb7974a077a1"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-encode_documents.md",
+      "sourceHash": "8ae539bcf4ccfdc4cb15012c26b2b3524a7c409ef3848e3eec2fc4ce9b9a1858"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-VoyageEmbeddingFunction/VoyageEmbeddingFunction-encode_documents.md",
-      "sourceHash": "062db20a055e9caf67049da28d9418d137afcecca16ba65b6e3671f235eb59b6"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction-encode_queries.md",
+      "sourceHash": "638e07e8edda959433d6d2cf871e69705fefd98a3561edf6a6b9fa623d7fc8ab"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels-VoyageEmbeddingFunction/VoyageEmbeddingFunction-encode_queries.md",
-      "sourceHash": "2326419aa45730f5042fd8f23bb16e2097f1851f9d636f48e32bd18b49df78f3"
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SpladeEmbeddingFunction/SpladeEmbeddingFunction-SpladeEmbeddingFunction.md",
+      "sourceHash": "179640dad4d7396cdd25d21e56270c342cfd9aff5bb60d23e3840adf4c0ad410"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SpladeEmbeddingFunction/SpladeEmbeddingFunction-__call__.md",
+      "sourceHash": "17fed5fda558d6eba7418b8f56a08953536419d107a7c15095209c01c22498ba"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SpladeEmbeddingFunction/SpladeEmbeddingFunction-encode_documents.md",
+      "sourceHash": "5c475aabd0398d990ec1ee218014dd9491d40a3e47f4723b15e41407c9b5c858"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/SpladeEmbeddingFunction/SpladeEmbeddingFunction-encode_queries.md",
+      "sourceHash": "5196b4cc6e3b54d018f4532083f4d2f0defa0ec02b8413325d3546dec7e69e6b"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/TEIEmbeddingFunction/TEIEmbeddingFunction-TEIEmbeddingFunction.md",
+      "sourceHash": "5ce61a7f853a3c56f471d259ba792410debd3d7e825829e8209833deed636131"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/TEIEmbeddingFunction/TEIEmbeddingFunction-__call__.md",
+      "sourceHash": "44fcb566617c72058ee5ea89031d8b7678325e0812d465b720e3edc0d6887fcd"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/TEIEmbeddingFunction/TEIEmbeddingFunction-encode_documents.md",
+      "sourceHash": "da4447e6319a23a84caf46bd775566c51d54b82b750e28255309fb67806e8f90"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/TEIEmbeddingFunction/TEIEmbeddingFunction-encode_queries.md",
+      "sourceHash": "0d1f80a3ede6efe113f5fc1039dec3e69127c0b64730eaf2fcbbd511325d900e"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/VoyageEmbeddingFunction/VoyageEmbeddingFunction-VoyageEmbeddingFunction.md",
+      "sourceHash": "918ce90891f6817c2cfe14f4be9764b8b38032b51cd601e9f2aa790041f6ba54"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/VoyageEmbeddingFunction/VoyageEmbeddingFunction-__call__.md",
+      "sourceHash": "35f494dcb1ab4a821dc046ed4c5cb5dfe12fc58de910ff11c4dd8927f655fbb8"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/VoyageEmbeddingFunction/VoyageEmbeddingFunction-encode_documents.md",
+      "sourceHash": "1fadda0f84bb10172f028a4515b1145403e6bdf14aacc3feb13d1435f3dad212"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/VoyageEmbeddingFunction/VoyageEmbeddingFunction-encode_queries.md",
+      "sourceHash": "4a82b97237e443c98026e72764e197f7d38d379bfe1b790386d7f1a807fec9ac"
+    },
+    {
+      "manual": "python",
+      "sourcePath": "content/en/reference/api/python/python/Exceptions/Exceptions-MilvusException.md",
+      "sourceHash": "7e97807f55f317e98aa7da75c03f21f427434c306176d680bacfdb5cebf19bd0"
     },
     {
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/FileResource/FileResource-add_file_resource.md",
-      "sourceHash": "6757ad0d326126357b9c86657ba7bdff76217dc33353e26b28c68af9e30b9cbf"
+      "sourceHash": "a5c7befe68a9f9ec3c715d55d9bb4b6eab46badbe357da8767daecf7708f31e2"
     },
     {
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/FileResource/FileResource-list_file_resources.md",
-      "sourceHash": "5949a8e313e05711248b60f79613cae759c4aa4726235742b527275db23af420"
+      "sourceHash": "27a1d10a5bf889f900907a57be53555a0f110c2d0a0531022fb232f5284371a9"
     },
     {
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/FileResource/FileResource-remove_file_resource.md",
-      "sourceHash": "fb25ebd75e56c93bee58ba43c41c48d2d7c449b2c3383547af2dde0bc1bf212f"
+      "sourceHash": "b659ffc175f32dbce05bfc615bc21d4a60012061b6da2ee35ac93e8a61b83093"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-alter_role.md",
-      "sourceHash": "be2a8423452fc4054427535db14c6a196a3fc08892d23c6d2bd253f2c4262da0"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-add_privileges_to_group.md",
+      "sourceHash": "eb89b268c49583aeb701e92d38d7d70bc075a7394ae99bf4d92a72464744f28c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-create_role.md",
-      "sourceHash": "8091701af90f5d0e7e9056c90dcf8549dfd5c97a76cdd16102475d766983a62d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-alter_role.md",
+      "sourceHash": "0375ce321faed3213461213a1298633aa35a65cca73d4718dae5d83535d4d45b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-create_user.md",
-      "sourceHash": "055da80a8f597d1515aca83c3772fdf523df77ef0cabfd927c35b0b5b1fae6a3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-create_privilege_group.md",
+      "sourceHash": "6ecdfab3f9724da5bc039617175b62d1c09522811fafa5018441a7c1aa7fe220"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-describe_role.md",
-      "sourceHash": "910b2605d5dcd7ffd979f9a0eac9d4ee42cb0dd5b7d33c44f538ef220db4d1b9"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-create_role.md",
+      "sourceHash": "674861326244b9cb5b80c1e82a8b6d638c255f17ef212707fc3cd5de7f1f2c56"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-describe_user.md",
-      "sourceHash": "e86e0a77e0bb01881698894444116097b1b2507320cbcc9fb02dcee8add1267b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-create_row_policy.md",
+      "sourceHash": "ec876d4132525982bc6b8bb99970bb3752c77c6307cfbdd036a626f08c8ce562"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-drop_role.md",
-      "sourceHash": "ec1e68d07194b57dbc5f90a7329d93ee47067a5415e380d979e18a3ba0196069"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-create_user.md",
+      "sourceHash": "71a2e6f217a49aab7747bc266576639dc50fc6cd31ba93ab95981946046cd74f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-drop_user.md",
-      "sourceHash": "8927a8519ac4f34f9dc270f4263d98964ecadf7488e2c9282acbe45bfa836601"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-delete_rls_principal_tags.md",
+      "sourceHash": "aed534dd8873dd4798e2646dbfef4910986f46c5e9243c0848fd061613f03ad0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-grant_privilege_v2.md",
-      "sourceHash": "37b83d551d7547e9b520fb506d3ee25e8766cda7faa0682898fddd74f5789bee"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-describe_role.md",
+      "sourceHash": "63ab67b739fee4426b7c94d6cfa4427d25c5f7f19b3584504dbe1b9388453565"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-grant_role.md",
-      "sourceHash": "58c8767653d4f10b7832a2dc3769e8118c00ce18f4a7bbc457a5482a43ac8de8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-describe_user.md",
+      "sourceHash": "4e35100a6f6f2469033a4ca903e29d9b23f34738aa85a3a145e5714323a47702"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_privilege_groups.md",
-      "sourceHash": "c28b7e59b14d963378d19937c4cdfec3b3c131be7a6b21bc26ee45ede32825c2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-drop_privilege_group.md",
+      "sourceHash": "f911eb788108282b47f8f999b0a353f6bcf6591bf8555d6a7130cf77a5a0ff7c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_roles.md",
-      "sourceHash": "145d1925c9919a998facd59f23e982a160bb42efed36a43064d05827528e16b2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-drop_role.md",
+      "sourceHash": "08c0f036769188d886b0ad890912c235b69487c0e1debc20c39cf7d710722641"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_users.md",
-      "sourceHash": "7ad45c13fa5a879e3bea77b9cc9d9dcd42993d4bc8f309f78073b5e3158e8720"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-drop_row_policy.md",
+      "sourceHash": "1fb7d4cb0aedaeacbbc7359fff8e25f2d178ce7f5a73778f0c45df955d0962d6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-remove_privileges_from_group.md",
-      "sourceHash": "e128f73efc9d3000286185bbaad1c642c3e67c305f20dae69e2f351e27337038"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-drop_user.md",
+      "sourceHash": "02a8a37dc86ac1902caaa2a013cef8d699c32a5c632a61f2d76e42a4929c627e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-revoke_privilege.md",
-      "sourceHash": "3e905c40a81cc7fec9158a947e920c948c05d5ab86ccfa953e2dd07763b8eb34"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-get_rls_principal_tags.md",
+      "sourceHash": "a790598020ca29ae0afe43aa43b7114803ccea344652c17f46395ebaa82d17a9"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-revoke_privilege_v2.md",
-      "sourceHash": "f8c09d1a40185f7a98be514adb070d1112c43fbf457fed63db4d437410e53bb9"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-grant_privilege.md",
+      "sourceHash": "81b520594be3ecb7d72fdfd03590035f7528f6a9730a386aee2b2ea22518f8f0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-revoke_role.md",
-      "sourceHash": "bdd4c922973aba2d4f5eab837d63a9e52d2efe8f2474e8108e62a94187da6106"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-grant_privilege_v2.md",
+      "sourceHash": "55c815dd8df520010d521fe790513dbb1b11fbc54374a37bd81598429d88d5ab"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-update_password.md",
-      "sourceHash": "745347e2b740562064772f592bb7e66cd06676556603c3775e02e1c005f10863"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-grant_role.md",
+      "sourceHash": "42d1bba9c3f6a4415f35fdb7bca1ea02617c3ef246dae84833d2dde476f12141"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-update_user.md",
-      "sourceHash": "575c87555c1b59413a8df8ce1aad64056672b36d76c9dcd31d9eab088f5e3c64"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-list_privilege_groups.md",
+      "sourceHash": "2342eeba60b806c73433da65cdd0a5446626c786b0dc40df8e66699a782eecc0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-AsyncMilvusClient.md",
-      "sourceHash": "5a9a75e09ce0dcaa66168de701a2da9f76e965431e2818ee0ccaecf33a03c7dc"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-list_rls_principals.md",
+      "sourceHash": "2be227bfde3e9dba53a20f86cb092dc292e02d03655e24aa63fc29d11de70f87"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-MilvusClient.md",
-      "sourceHash": "4c1fad16a01c9700a057f910371b345b5791900e9a7e374442ef700cd1944ca4"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-list_roles.md",
+      "sourceHash": "8e6ab38253e58eae9f8ad362f5c3746f0f6558a75ebf4482c820ed0b4a6b503c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-close.md",
-      "sourceHash": "700568b7c4a67bbf751b8bcaa9f614bc214b3ebdc1736b531c3dd374a0cfa70c"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-list_row_policies.md",
+      "sourceHash": "7431e8b01d26b50e129df00452773fc741944f7c18de1bac7f1a126fae0061a5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-session.md",
-      "sourceHash": "33c937ad9ba6ade42ce58adc55434d60d79d0ff11e5c1ee6c623e284e66343a3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-list_users.md",
+      "sourceHash": "326f924a8db8408606e943bad67972b3a9d9d56c75c41de8b9957f84b2f396cb"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-add_field.md",
-      "sourceHash": "5b35d693ea209c4342cbb89c3e278584776cdaad1ba792d92eef44d629c43f80"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-remove_privileges_from_group.md",
+      "sourceHash": "cbcfb11fd52098adfd8549c9698ad9b13a58d2f5324a125cb38734ce70185390"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-construct_from_dict.md",
-      "sourceHash": "3b10fd746f8dd7bff8fde114eb7a019d8b8758e7c392ff55fec6de90d155f87d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-revoke_privilege.md",
+      "sourceHash": "c82ebffc7c853113069ef91b2dac5482fc9d2548064edcd6def48b4ce254c0b8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-run_analyzer.md",
-      "sourceHash": "800aa5db0f49d6f225cccea36c69ca62c7e45acc18559e758915fa0a2d153e77"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-revoke_privilege_v2.md",
+      "sourceHash": "3b671380200c4520e4e02ece2e6f32a8902e310fb90c2d90d7e761ef49d6fe8f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-to_dict.md",
-      "sourceHash": "d82f78a58596a74cbf070c723c16dcb266d4d7ec1041756f5fc214f88b1ec0e4"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-revoke_role.md",
+      "sourceHash": "22aec04c12ef429c512d40642dbdf891bc659b5e72916dca476746d2ce1bb592"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-verify.md",
-      "sourceHash": "6d6cf1341298dae4f03a5199c5270795a9211ced5c4732719b90325560586630"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-set_rls_principal_tags.md",
+      "sourceHash": "7a0537a418c1b1ddfd46579fe7a2be36546bf231336615af961b38900bec01c7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/MilvusClient-CollectionSchema.md",
-      "sourceHash": "6d43ee610b609d53e72dbac8fa9b67c8ddcecd4cd8222e453000aeca71bafae7"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-update_password.md",
+      "sourceHash": "bce462470d95fdbb7895d8fbf4a02a9fe92654bf5738649e93641c812e3ba0f2"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-DataType.md",
-      "sourceHash": "75668a9183c7d6739864a369ed1f13a562fe300246b5c4f2177e9793c18032bd"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-update_row_policy.md",
+      "sourceHash": "d6d4d9b362f81bdff6b636accfd7721c274f65c853620af1060424590944013f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-FunctionType.md",
-      "sourceHash": "bca32f4eaa69f9be6b5350d6bc628a3fe130ee975b33dbda60e9c857ef23beb2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-update_user.md",
+      "sourceHash": "efa0a7f4751abd0d0d599a2ebffcc7ec97f87104a87633e84f592077e24fbda2"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-IndexType.md",
-      "sourceHash": "5bdeec9865d30063a9f0b93abe7ed90ec96f281374d5de017de5d8918c8136b8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Client/Client-AsyncMilvusClient.md",
+      "sourceHash": "e79acf03e1c2045c916702b1685f8e30ea3e484a561313f6f636aa5e9650e22b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-add_collection_field.md",
-      "sourceHash": "33c2affc01b0058a183663c2a63fa5add1590e0210f26f530359c686394aec3d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Client/Client-MilvusClient.md",
+      "sourceHash": "4b0e237356c3d6b0e28c84d3854736965b6762c2e546440053e83d987ff9f54e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-add_collection_function.md",
-      "sourceHash": "422027baedb12fd3f3e1a4cb1a0c75868c0440548392fcbe5fba7c228a36cdfa"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Client/Client-close.md",
+      "sourceHash": "880222787e3c6f49a07c88ee6f3a470f9b441519b2e09a9a606d5382d04d5edd"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-add_collection_struct_field.md",
-      "sourceHash": "2602194012de78a76f596a42988c3b02f4f501b49acfb994dd6f42c884193875"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Client/Client-session.md",
+      "sourceHash": "65d7c2ea5968393522546736403b8d507f84d47e01032d62685e6d7c63cdca2c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_alias.md",
-      "sourceHash": "a1def9cec8e8ef4edc60161dfe8e5ff9067768123e578be4a8615b90505cf6f9"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
+      "sourceHash": "67bdb9f9c685dde7dce7b26f01c5eba09b18e5b820bb0aa74497c4a0a5566dec"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_collection_field.md",
-      "sourceHash": "4532133721c40296305dd5c34a87083b0864bb4a36eedbf210ce1c56f772a080"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-add_field.md",
+      "sourceHash": "265b0354ad77a7118376bbc2f22fdcc1e97720cafe38839e72fdb9bcaf86cd30"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_collection_function.md",
-      "sourceHash": "0dcd2ae9a2a2e9ccac83f7fb16f1b4e46763424890b3e04c1c9b68b9a61103b8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-construct_from_dict.md",
+      "sourceHash": "59023fd74860661ad6ce8d4b9745e0912f7c912810633d7c6393072e745e73c6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_collection_properties.md",
-      "sourceHash": "f9687547e4ab0329b15d1ab9e32eaa5e98ce51ba97944fe3707f4e79b15fc927"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-to_dict.md",
+      "sourceHash": "1476814115d2a6af1ec5aa6e4b2683471c18e4c55feafe1d39e8004b58ab23ae"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-create_alias.md",
-      "sourceHash": "3dbb11644e2ee9e8df10912023cd89e254bc90081c031d50cd95a5c44d9b25d2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-verify.md",
+      "sourceHash": "aac5250d7f6eecd770aea68b09d3da206f63b25304f8231666864431d591354c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-create_collection.md",
-      "sourceHash": "7e27cf12b0afcbdef12da2373c735f11ed1f49f61bcfce240d04d907321bad31"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-CompactionTaskState.md",
+      "sourceHash": "24698ef3a5ae7062fc0f97a404ccb410cbe65a37b99d84c801bcb89682bcdae3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-create_schema.md",
-      "sourceHash": "190be7b10c8d6fdd700b3f1252b5571d9a98927130d33be4722df6ee77b0308e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-CompactionType.md",
+      "sourceHash": "d3345acd987d6a7e6a8d904554d9ac2c2b4dfc43b04c8b344d53e719d09e6cfc"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-describe_alias.md",
-      "sourceHash": "4dd1d1fd9a27fb4b7ef46c49c320c82983ad5c728c01b8d791533c6eedba5b4c"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-DataType.md",
+      "sourceHash": "56356c0a7a214f0ff5744c8501618ab3b6a1f183e8c56f28228eaa99ecc8cdbc"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-describe_collection.md",
-      "sourceHash": "9383adef81f11ddf3d636943d29b827f3a5290e95cfbb65c571830875eb0134f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-FunctionType.md",
+      "sourceHash": "493b94734af228a4e8096f13ef3ad829d295b5bfbe1e595557686fd05b389067"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_alias.md",
-      "sourceHash": "49634049d16a420480853c2b2d9e135cc65cee68fefb718212aaed71c3c4c489"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-IndexType.md",
+      "sourceHash": "a1943d46dd727fa4bc3917438efdc8fe781bd2d24649fb9f426a7d01a78deee0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection.md",
-      "sourceHash": "0aa22a73b0628143cc84f1be2c85ecdb68be9464b3d97779fdbeb0bcba7dd9af"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-SegmentState.md",
+      "sourceHash": "02673c8b495697f93c0ccd22cc0ddeb0163ef3602c7a39908e7049c866a8ba9b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection_field.md",
-      "sourceHash": "3dabaa8702fe9b164d480785e70f2d62f0ee5076fc0de1598ebb7cef3175ed81"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-add_collection_field.md",
+      "sourceHash": "52f5a045c0feb4f78c469845e1229d3d257d8c51120411535cb10aace5311afa"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection_function.md",
-      "sourceHash": "dcfb52de3d3f18a5a2cf6ae93fc8f870139324315540c339b290c85d8feafa7f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-add_collection_function.md",
+      "sourceHash": "9ce3ccc95b755c0d04935afc5008101efeaaf8e96e658222c9bfdbf42a932f88"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection_properties.md",
-      "sourceHash": "dc65df3cb59bb9c3f63e6bd2ca347f4324ddd6e49914dc06d6cc56efb836fdd6"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-add_collection_struct_field.md",
+      "sourceHash": "2e3fb2bcde7cb3edeb83a18439631f3384a5fbc7d3e633152c0e98283b354588"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-get_collection_stats.md",
-      "sourceHash": "209de528dea1f9c9fdc55b9331f9ab400d3f906b48a6570f698c35f15c0257dd"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-add_function_field.md",
+      "sourceHash": "dc1727fb25d72ee9edc98d8358340885dbba7679359a00339618a47c29c99604"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-get_refresh_external_collection_progress.md",
-      "sourceHash": "9e3c9d720eedf1ad95654f0b0f931dd8bd3f03ed65030336d2332b87180c6980"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_alias.md",
+      "sourceHash": "69817b02da40006997e38aa692ef17d6bc7fa0c047bcacb605b5797bdd148694"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-has_collection.md",
-      "sourceHash": "786767a97ab348dffd2a203b20c7a3c8f85f8bb1913902931b7c4922098c0395"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_field.md",
+      "sourceHash": "2a74c9b8f2f13659d43627320042e49ce1e36cabd63cb0109e270f67427b3336"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_aliases.md",
-      "sourceHash": "6d10b11fac5c5b0b00d1f4162d8151e37080aa7b31ae94baba2caece32a53ab7"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_function.md",
+      "sourceHash": "586f3a72309707fae43079d612dcd7dca1fe0f6dd8ebe2ee722568e4d2deac93"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_collections.md",
-      "sourceHash": "be1cbac9f68429bc0ac1c9b337a17b898019ff6c26c29142955aeae8b3ef9dec"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md",
+      "sourceHash": "8e55eff162c4fd0e12e355358182f2df6bdc712f835d00b129027b78cd3b427c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_refresh_external_collection_jobs.md",
-      "sourceHash": "bd59544504b3a1b23b06d3c140e72ec326975b09b276dada836fa19443a9e86d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_alias.md",
+      "sourceHash": "61d259457cba569e3f057293abd66044d82aa9ebd2c57fd929efe80efaebdc45"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-refresh_external_collection.md",
-      "sourceHash": "4244420e3364b422af30f2dd104d9d1e2a4f10715e2ae9264bb132e7ac6e3339"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_collection.md",
+      "sourceHash": "f187c7131d743b8fbc5d8b3afc757c2656b739ae8fdf1254c2a6fe86c45af1ad"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-rename_collection.md",
-      "sourceHash": "a7c3b3c949ca044560221c49ff2d9e7df3f23ac7d2c0bd464ad8d9a1fc220a1a"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_field_schema.md",
+      "sourceHash": "21c4a24656e00219ae4951768996b732fe416fbbb40d0ce3e7fef0a860e4018e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-truncate_collection.md",
-      "sourceHash": "1edcb6a46bea5dcae585c2f2552a1e9045b3d41a041d5eedeb0f8b3920f75566"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_schema.md",
+      "sourceHash": "564669bfc47e2ca1b0b1c21de8cd97e0813d097b859393d67cc8642926ed5238"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-alter_database_properties.md",
-      "sourceHash": "3b543f95919993fe189343cda2d071e3651d501f9306370e2d84850995754d6d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_struct_field_schema.md",
+      "sourceHash": "29e92b7b54f6a2918fe4080ba68a5dd3489fc8ce11cd925f5760f497a0f79fa1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-create_database.md",
-      "sourceHash": "3df709c392d0ef8b5c05733fb083a7f71ed0d57098186782fedec3f554d00144"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-describe_alias.md",
+      "sourceHash": "f3439d8b1661d44c9360b3a825544e3cc458d99d09717c891b1478a65454da6c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-describe_database.md",
-      "sourceHash": "e5c543f0bd01af2d97056afba93c3ff9ba7609ffabafcc15e9ef3305dadd94e4"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-describe_collection.md",
+      "sourceHash": "3b3fa8efa8eefc918b58a0f1a244073e4ed5ed4d4cf6a0901d870383bbd45630"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-drop_database.md",
-      "sourceHash": "c5d8c2c5e69b6cc64e96b18ecc208088afd2f413b2477cfbc8303795605edc10"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_alias.md",
+      "sourceHash": "dfa5f3920d95263f8b9acbbfff8cd1b5416f38dea4ef2923b47a88f8c8b503a0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-drop_database_properties.md",
-      "sourceHash": "934d5fbc102be9e3d17c7736d368ffb5448401dbb7f50e5c817b71571542d977"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_collection.md",
+      "sourceHash": "92213058e9cfe4d5a022c017cac084090721996f172830621cc4d152a6a6c806"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-list_databases.md",
-      "sourceHash": "5101240da043ccbf68fb4c5d3b89bda8277afdb7483f49112706ffd0879841fe"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_collection_field.md",
+      "sourceHash": "a2e8eae9517e2582619d70cd2bf927abc171ea7292ff3c1af7ba8042894a317a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-use_database.md",
-      "sourceHash": "4d0bdb04897f23095ce5493d6bea3f1f11076aa24f4680d5fbea48520938d0b2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_collection_function.md",
+      "sourceHash": "b0d8873ec79a84d2165bc88a1da89686bd0697f30d21b27f644bf762c821d549"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-using_database.md",
-      "sourceHash": "7de96a21bafd2b0c9399e70e7356d2629a819a3901e6a77e4003002fab6046ba"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_collection_properties.md",
+      "sourceHash": "3b1c83748eed551c420cfe9a8f34fa27d6ed1878c6f43c448dc2e1879f1a77d6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FieldSchema/FieldSchema-construct_from_dict.md",
-      "sourceHash": "63f9eb36aad84dfa0618ad3eabc87424fee8db0850dc4ba025f5520600ff517e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-drop_function_field.md",
+      "sourceHash": "1ec94c4e4536378471237b1206f2a1970dc7f9f6a8fe5223d944548c6e3ed6a1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FieldSchema/FieldSchema-to_dict.md",
-      "sourceHash": "05159b8b55af6485136cb149f5a230892601f6c9bc00f4ed6dba2c0a0561fa8b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-get_collection_stats.md",
+      "sourceHash": "eb02ad620194952063cbae8e5153b7d46264a7fe5f210c6db39ef6e873b0bd0c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FieldSchema/MilvusClient-FieldSchema.md",
-      "sourceHash": "7aecb768d1abb9cecc22ee53a0a1c92e7352e1fd851fbed168615fa23c173bf1"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-get_refresh_external_collection_progress.md",
+      "sourceHash": "ac8d0a8a871fec248cce0e57a5720cba1b530ec66a8768576b62afc91b7b847b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-add_function.md",
-      "sourceHash": "5b51324dd5eb4dd2ed95c6b33920482d70597f8c645542b08ac3ec97a108fdce"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-has_collection.md",
+      "sourceHash": "3bf4eb0cd83cbb891625bfb2431c3f6bd6e7d6160ab119c75728caa795b87474"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-add_function_field.md",
-      "sourceHash": "ebefaad7a5971a8a09f3411668f1ca9ed8fccaf9726d15904b1939bbbf5675f9"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-list_aliases.md",
+      "sourceHash": "7a8c8ad6b873041c58128a2e328778accb502d7fc2a4a3a1aa4ec531659a85be"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-construct_from_dict.md",
-      "sourceHash": "a3f52b41746460b1889414ed469dc090668e98b8275ca9d2a1ae9daffaa61b0b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-list_collections.md",
+      "sourceHash": "7b580dc618ae0e1e8dc6974de04456c0d4dd3ca0aaebe3270912aeefdacbb4e8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-drop_function_field.md",
-      "sourceHash": "f4d822f76cd85cd8e140fe2347156c51d6db8908100b91652e1011e19003d282"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-list_refresh_external_collection_jobs.md",
+      "sourceHash": "ea18284a2ed09d28906c7660f49b692b0a07d71cd3524c4fba7a28a6f7dea7d7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-to_dict.md",
-      "sourceHash": "5781f67475d34025dad42ddf49d94172ce3089809abd47fec442424702472aad"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-refresh_external_collection.md",
+      "sourceHash": "11ae6a385e00337d55427979eb6855403e731cd610eabcc17a4e1adbd1b03a35"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/Function-verify.md",
-      "sourceHash": "33162ee0933520e601a06dcaec35685acf25b769328ec254a207e8726bf92d77"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-rename_collection.md",
+      "sourceHash": "0c8eba025dfdd9093b1d958fb08ff16f48ccb641702509ba503eb22577d904a3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Function/MilvusClient-Function.md",
-      "sourceHash": "8dfd63bb1347a8ce303fe48bab73081a0982e251da4b3ca8d04b88b1d8955141"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-run_analyzer.md",
+      "sourceHash": "c261a2779ac9c68f3e29cd14d77fbbe12dbba37d629c0145963c4b5e341e878c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionChain/FunctionChain-FunctionChainStage.md",
-      "sourceHash": "6a92ad00e505c50f33cb768eec70b89789de877c2df84eef6d5721a463826340"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-truncate_collection.md",
+      "sourceHash": "c493b1acb9cbefee86d9ff598893a99aec02a7e27158b8495e874923e70ddfc9"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionChain/FunctionChain-limit.md",
-      "sourceHash": "005780050876a80f9d7153c9ebd24ecf206a9fc61fd0ced2a8b13b5910e827f5"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/FieldSchema/FieldSchema-FieldSchema.md",
+      "sourceHash": "926a5ec492464c614987405d91cf5e466dc058e946bb0aa3b712f6c0a757f28a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionChain/FunctionChain-map.md",
-      "sourceHash": "3ac3cb87c00fee9edd75edec5cefba92209f67ee610eabc91e43ba49ed2e0384"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/FieldSchema/FieldSchema-construct_from_dict.md",
+      "sourceHash": "2d27b062c6fdab97638f678f4fab28a35e3e87a1154b6324e0d89842c1b1dc9e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionChain/FunctionChain-sort.md",
-      "sourceHash": "08435701d6d78293e60180830f2687d18985d91302d82903359d43110e27c296"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/FieldSchema/FieldSchema-to_dict.md",
+      "sourceHash": "d84753ee5a9a1166fef150a862825248d6abb252eb52fef03f94b4886fd085ec"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionChain/MilvusClient-FunctionChain.md",
-      "sourceHash": "f12385f595b067335a6420a6050f021b0e13d1ed52fefc9d8fe68d1c09d6277c"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Function/Function-Function.md",
+      "sourceHash": "2432eef1f58bbf57db12c12e60cb328b7a9cf012870cfe1b0c1166480f8042fb"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-FunctionScore.md",
-      "sourceHash": "c90886142db2e7abf6976ef74b03ca980698506855a091cc27cecae4f376aee9"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Function/Function-add_function.md",
+      "sourceHash": "1a81e88e409d94f2ed4dc132fa436a01195b673b64230a9db78e518580389f3a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-add_index.md",
-      "sourceHash": "56ce19bddaafced844325f02de26bed140909b9347e389b181c1d6f0317c981c"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Function/Function-construct_from_dict.md",
+      "sourceHash": "496836f10e276c64e36909dd4d07b914cce155727bc5829b4dcc34985ef81cf6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-alter_index_properties.md",
-      "sourceHash": "a1ecb7ccedbce872c9ddee058a24d250820b1ce20156da62b648c52b42577565"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Function/Function-to_dict.md",
+      "sourceHash": "1e62e7eb68b1d665c9f5674dd9828502f93499ee0fdf62250286357c06a87f15"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-compact.md",
-      "sourceHash": "2db9f55fb0c66d4f0ba05bff458b1ff9e007f83bb79b5b3cd692475526de2cd1"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Function/Function-verify.md",
+      "sourceHash": "249a4dcfea94fd96478234d9c2fafc4c3d0ae0c249706d39d59e28e2122da962"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-create_index.md",
-      "sourceHash": "a754e9374f1fa11c0cfb9ae39377be4834a8aa2e8e8ae9df2b065d61034adf86"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/StructFieldSchema/StructFieldSchema-StructFieldSchema.md",
+      "sourceHash": "50621bed17212124c738fa642cb78a3e617971b6f532177bf987343b4bc0d1c0"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-describe_index.md",
-      "sourceHash": "e42f917e6a0fba134f49d9d1a377486d66eb2dfc374570674503be8004eaa3e3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/StructFieldSchema/StructFieldSchema-add_field.md",
+      "sourceHash": "27058a34369f185ea2ef65dde6fca5b473055cf76b71d5ef380f5c61d169b7fa"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-drop_index.md",
-      "sourceHash": "7993bee58c12616eaa76b34ce1da4072f110e7ddb295ee72e5f5caf15c93817d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/StructFieldSchema/StructFieldSchema-construct_from_dict.md",
+      "sourceHash": "56b66e04fbb4b219cba960873f45c6043fb95589da3683303b4a3becd8d33f5a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-drop_index_properties.md",
-      "sourceHash": "3302b955c19816483524810aba8c722379b4eadb37b355baa45bb98860bd3de8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/StructFieldSchema/StructFieldSchema-to_dict.md",
+      "sourceHash": "27cb4714e76f5045d64c762f1225742961dc2af01ab6e4cfd523a3aabf16c5ea"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-dump_messages.md",
-      "sourceHash": "5da386eb8b43d06a99ff2119f552194dc013682da0087ff19394ad74275a8a79"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-alter_database_properties.md",
+      "sourceHash": "53cad9b99c3c4426f5d39e0b618aa52d849234d4c5d502f130617583ba8e602a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-flush.md",
-      "sourceHash": "568ed9bfc516937af311e158a786b4e1a180ace5767b8264783e2b5f3e731688"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-create_database.md",
+      "sourceHash": "81c6809a985ddc8317577ddb3bbf8c011ec5e3e2d427e2acc0a98a59fdc65694"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-flush_all.md",
-      "sourceHash": "b444d099adba667ee788c8778b1a974bd608e6729c1044e5298933a61e4e3496"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-describe_database.md",
+      "sourceHash": "777d7c9cb18a1d60f2207c1f570392842bf96029f1a83bbee503eddcd1cdf8b7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_compact_state.md",
-      "sourceHash": "21de66235121c8d472d4ebf7348f2c80fa66d60b442ef9aeec91ac42b71a0b65"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-drop_database.md",
+      "sourceHash": "26c0baa04d7d7cc1ed3dd0b822eec68ce948d3c04cfbda5995888bae9d70feb3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_compaction_plans.md",
-      "sourceHash": "fa0d45039632a50bcaa9a413e1ec88763c41a4b7ca820b4504ab6b6ac030ad2b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-drop_database_properties.md",
+      "sourceHash": "d7cbfbdc7c780e488c6093d06fe65771d27f016615dd59e2e96ebb170a919632"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_compaction_state.md",
-      "sourceHash": "7c73ec775faa4d711121ddc71378347960a1f18b574b4656b2357d121d4d0fbf"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-list_databases.md",
+      "sourceHash": "fb5e5ab2ff82f5f803090a01cc083a0d1375caceb0a9f43a3e88b8a47c11c5df"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_flush_all_state.md",
-      "sourceHash": "5d6fa8ab303af5e6cf3ab5332339ac46cfa203142f1628541481b07e906b0e1e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-use_database.md",
+      "sourceHash": "11c7b310cd1f3b41e116658d226c23ae604ef753ce58a629f2d749f961bf5631"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_load_state.md",
-      "sourceHash": "7be0cc934f0f5f104efdfba44b969197e4960696953003700dcffef3547496cf"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Database/Database-using_database.md",
+      "sourceHash": "1f3511db133775128c92e96a6caa40f90a50965b3b41d3beb00e6824d479c2e8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_replicate_info.md",
-      "sourceHash": "68d1d55f5def13bd97c5a6396fd421dc47eaf14274bf37fb455c74f885ddb8ab"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-add_index.md",
+      "sourceHash": "13c36fd9f59a178f860acdb01989a7b913c6eaacb911ae6e4f6836e3e6391eba"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_compaction_tasks.md",
-      "sourceHash": "9f632fc49fd50ea92eda43ad30bb4728fb90a36a2f1787cb7ede67a2362db667"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-alter_index_properties.md",
+      "sourceHash": "2d6dff061b1f5195f5f1ae56b51078ec2da0c6e4cfc7afb28583f1d130c24a21"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_indexes.md",
-      "sourceHash": "f0e2081adce2c126b024aff48c2e66516d2998a72de0d7541ab50bfe170fa852"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-compact.md",
+      "sourceHash": "4384c685cad15593064f2f88c091696ac022c33c4f44455bf4bff5505ba05e6f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_loaded_segments.md",
-      "sourceHash": "b53a599a313af14c0bda379aac9c27befe725aa616e7075b9ab4f8abe5021a0b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-create_index.md",
+      "sourceHash": "7315765c9e3bff049706180f50fb3bed2ebd34c083b1ae0ebd839c44e4eecf0c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_persistent_segments.md",
-      "sourceHash": "72c4b35213500c4cf695797f02a20ca75a6116089da7011bc85c66e69b2cc7f5"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-describe_index.md",
+      "sourceHash": "4c3ac65264c1acbc26d94564ca8aad7ef95a0f5650f54363d61e407b97e6bc39"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_segments.md",
-      "sourceHash": "7204c35bb38a8b80460625a892d092d31309688b8370e3a543bf79c36b557306"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-drop_index.md",
+      "sourceHash": "974e1ecfa266fd102d3cabd629338d9f84acc3ab2c267bd56172d6574aab24e1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-load_collection.md",
-      "sourceHash": "cda4d2aec308146ca1774a450579f570bd318eeafebb337a953550622887c69f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-drop_index_properties.md",
+      "sourceHash": "dc59fe03f992c46179ba3532ba52616408289d731a76596b6ff19235502c4066"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-optimize.md",
-      "sourceHash": "a05e40e4205e7bf23a61eeab5aba07a6e9e8b54eb501c873505f22bfda74f2bb"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-dump_messages.md",
+      "sourceHash": "e94799ec849fb5b2efc4c66af3b48c1e1f2b419a708459202b95d48720cc731f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-prepare_index_params.md",
-      "sourceHash": "557e34772800b34712f339d400b3a178c1d2f12e3458f9966d8196d3cd5d6abb"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-flush.md",
+      "sourceHash": "5c135d0bfbb30f0c96cc6361ee375c65f654d69fc84d734502a37576077f7bcd"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-refresh_load.md",
-      "sourceHash": "e2dc395efae5153389005afd4a4f6cab4fa080709f2f8d4f4866741cb507015e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-flush_all.md",
+      "sourceHash": "db226d42169dba0bab04fa18560ca5aaa5c299bb79ade13422a9e3278acc6152"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-release_collection.md",
-      "sourceHash": "1670dfd467da42e5798155691f32e19b8af351d43b78aafc24492c7a6bb73601"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_compaction_plans.md",
+      "sourceHash": "7b3b0d58720fa54d508dacf7908315210592a830a117b2779867898a3dd9da48"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-create_partition.md",
-      "sourceHash": "ef9709896ffbe0c0b78f4cbb3c4009a3f85efb8e93a2161398f94b179fa28d96"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_compaction_state.md",
+      "sourceHash": "7514470f7269f7abc9785039e30b0f55385d40211049eed649ca70cd1b2a9131"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-drop_partition.md",
-      "sourceHash": "bccbfa9cc757f65d114c832b8a3c6188a72ddf180628e054fed65d6cd58d6b6d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_flush_all_state.md",
+      "sourceHash": "e4423b3a139fb2dc430693bb8648a9b1f0908722b1fb6c7de1c402027d68ad27"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-get_partition_stats.md",
-      "sourceHash": "4ed5194463c1f71d9b0e1ec81cf0deeff335364de4f4ebc8952cb0faba74263b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_load_state.md",
+      "sourceHash": "6791aae1243b51754595b7235bd3090c6a693b221d8db810dfe607290d3c89cf"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-has_partition.md",
-      "sourceHash": "1fbb9ceb166383cb7509c6f59b0d2655ccc2e6865a20463d4d4bbffb2c5d9757"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_replicate_info.md",
+      "sourceHash": "24b4e6b24444aacdda09f4a366add59b754e9cac4dbdbc0baa424f30348f6bb7"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-list_partitions.md",
-      "sourceHash": "177139f3a165341c2a1fb499a27fce0340bd1a6fbe88207501f9379f88875268"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_server_type.md",
+      "sourceHash": "52d8de8531cc7952118fe54fb3b4293d8249924e632d401d62193afcab400735"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-load_partitions.md",
-      "sourceHash": "03c25345844f32c0c69846fb97b5211942c195edbffeb7da7417fd028ab76050"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-get_server_version.md",
+      "sourceHash": "b57e5ec2ee05ed2fc60c720ab29e0be5980d30cb2a12824a0d52265f7ee785e6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-release_partitions.md",
-      "sourceHash": "d00a345b9a85944101c09df36a51df170b08c71d5225bb123f4f7ff09c9f8d15"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-list_compaction_tasks.md",
+      "sourceHash": "9db7d3c0e4cbd7e9fcef8ec6322e8064586f25fd97c4993fb750dfdd1a211e81"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-create_snapshot.md",
-      "sourceHash": "c78ca5c8f71c942cdc5d63519e9a2dfb35924bdd4cc24f26c23dec1fa826bee2"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-list_indexes.md",
+      "sourceHash": "d852a3c210be635ab84e1548fac4ac073ee3abcb8956cdc85cab5b2b332d8699"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-describe_snapshot.md",
-      "sourceHash": "7c4d2144acc3daff30981a1cbd03271ba98fbe6a5de6aaff7128f79bc6486966"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-list_loaded_segments.md",
+      "sourceHash": "548638be67315485eda28087739a6ff5beeacc691cc311d43df62ac6dd6cd7b8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-drop_snapshot.md",
-      "sourceHash": "ec5e5bd14bbc6aed831847c0028c7b01f8419a3e5b59d9133c8ee03c7897e30d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-list_persistent_segments.md",
+      "sourceHash": "c3555055f4c82c241428b2414e50e6fa7f000714859ec4356fbae513966b80ff"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-get_restore_snapshot_state.md",
-      "sourceHash": "117cba25fdf9fc8e9ae525c767c7b2fe6abc2f1a10fe350b065714871433d38e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-list_segments.md",
+      "sourceHash": "2b1d2e04d185e249347ca484ba30eaa6c5a57c0ad58c9b3e0bf929c46b0e52d5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-list_restore_snapshot_jobs.md",
-      "sourceHash": "fa47a0e2ea858af6ac0a39ba0a7aae2a403979f91cc82d557d8009bcb09adf5f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-load_collection.md",
+      "sourceHash": "60b48e3baaaebbf90d4658ad627633e6b234e70fa7db30196276a25e67e770c2"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-list_snapshots.md",
-      "sourceHash": "83478b2247809db72acf02e8428d35acce4dad119b6c3810d017d9eeb815d8e3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-optimize.md",
+      "sourceHash": "5a0f858203419e5b28c75da08530fbb1d489159423defcea13502744969aa1f8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-pin_snapshot_data.md",
-      "sourceHash": "216270780c81f5a6fe4117a7e9e0910912675d6b93c7be9dc39ac8d32271af2d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-prepare_index_params.md",
+      "sourceHash": "b90e405e5a2531a72a0dbd8451969bafce3b6ac3c8621ea5c301a901a5ad7e8d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-restore_snapshot.md",
-      "sourceHash": "23dff5bd7b874b6551afe3ef08b4021b4fb85a800e0ad65150c87e4a5dd48fda"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-refresh_load.md",
+      "sourceHash": "f237bbb3fdf143da1f8c29cf5b753f65f23210db83254dbf152c885c9e2f73a5"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Snapshot/Snapshot-unpin_snapshot_data.md",
-      "sourceHash": "2be590eb87c90aa8590629b2953565be658f0d62ba3e4af7d3ad44aa844ce56b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Management/Management-release_collection.md",
+      "sourceHash": "8a519d6b84df47e7a68688694e7ac4b1a3b30951d144f13e440e11e987d21d72"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-StructFieldSchema/MilvusClient-StructFieldSchema.md",
-      "sourceHash": "b0720d2981cdcebbfc1636fb28b83db07764a19a165e3fcd7c8c0835f23cae00"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-create_partition.md",
+      "sourceHash": "f63ce543bcdcb1257777aaf9befd40415e7a9ff91a3396860fb5ef49b1f97123"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-StructFieldSchema/StructFieldSchema-add_field.md",
-      "sourceHash": "1e9d58e3fdcecad9363b93e010372914a92dd606ee6550ca8ce07a08e92d4b2f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-drop_partition.md",
+      "sourceHash": "c11a02feda41cff2f2329bbd026669c673d40b9b43c60e37af9bd7bcd32a9db1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-StructFieldSchema/StructFieldSchema-construct_from_dict.md",
-      "sourceHash": "f738ae97e48ffd303f954d42193903a7a61821b941fbd4f6a9b87e0c9e31271f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-get_partition_stats.md",
+      "sourceHash": "2dfa06b2939d617b04aab47334f59b7e1b40951822535ccf670081bd0b81d78d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-StructFieldSchema/StructFieldSchema-to_dict.md",
-      "sourceHash": "d223e64853e10238a18afc432ead8df28fc71d3a8490d51e55107d8840c738cf"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-has_partition.md",
+      "sourceHash": "53192586f0cef51f955096a4954de7fbe6f07f92bd022defe5b7d8a030ca062e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/EmbeddingList-add.md",
-      "sourceHash": "857a5033acef3973c6c671bffa4c8aeda3a91147e51a868e54ce256d46979f5d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-list_partitions.md",
+      "sourceHash": "cdcffd0bad03ec84163a89f02f690ebef205df9d98c8b39462430a6c7f440059"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/EmbeddingList-add_batch.md",
-      "sourceHash": "eb456f6ef7711b470e651c2f4cdae43b51b658eebe082d416859eff715e1d4d4"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-load_partitions.md",
+      "sourceHash": "ee9c63f08e97a3884296d05427117d1e888eee2dcd810bb59773731655736fea"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/EmbeddingList-clear.md",
-      "sourceHash": "6f82b5cc0a4db7695777a517797a31f78d87bb51a78c18f592a0bc217e3409f3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Partitions/Partitions-release_partitions.md",
+      "sourceHash": "f9f5dc927c4fc72c31b90508b91dbaf513042b2c643277ef9c8cf2ff3f166e7b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/EmbeddingList-to_flat_array.md",
-      "sourceHash": "500781d627e8da475525018652674f0068a7fabc7a409dcaf4dfc91cf4fb7405"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-ResourceGroupConfig.md",
+      "sourceHash": "374481d29b9da92f066ef4066319ee0c47a4bf124a89cb21bf562b977ea6c831"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/EmbeddingList-to_numpy.md",
-      "sourceHash": "be7061e617197fda72425c7622489285d54496e298eca6c7bca5983b911744e7"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-create_resource_group.md",
+      "sourceHash": "bb35f0e7f1d74e43735ced5fea3c21a53793105811d022e287a85dc8481338d6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-EmbeddingList/MilvusClient-EmbeddingList.md",
-      "sourceHash": "f75ced29a554473439f3d17ec559152bfb7845522cd57a95cde0d580f2ff8647"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-describe_replica.md",
+      "sourceHash": "465044237d15fc7b92fada95b8a3fe264735fa1b983e654492a402debde0cb24"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Highlighter/Highlighter-LexicalHighlighter.md",
-      "sourceHash": "218fdb9919734425813ceb51d0544abc4eab2107521a8abf2e6eea5f6d45f3fe"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-describe_resource_group.md",
+      "sourceHash": "6c4c8a66e0e273eeb5dda947c537c37594f4634b65568a64cddf0d9a63645e9c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Highlighter/Highlighter-with_query.md",
-      "sourceHash": "6973e199ba7ad397705ae64c39b07cde8c7dda83f39da7d4c63ddd850722935e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-drop_resource_group.md",
+      "sourceHash": "ed609ab130b3bedd763b9d46bdc894c5befd07af4f63ef976d170f26fe51ce03"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-AggregationBucket.md",
-      "sourceHash": "ab2eff0fe8595f2bc5505dc379e89fdb7d13a60adc55f60bc8cf3695e2ebb46b"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-get_replicate_configuration.md",
+      "sourceHash": "d4f3308d398fc42bac37bfdf42cebe53746b42ab49e7c999368f6c2b74ea23e1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-AggregationHit.md",
-      "sourceHash": "f1a6b8362a74110eab9cd9cb0e967552c29043ccbf88252ee8d236c3c21bd45a"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-list_resource_groups.md",
+      "sourceHash": "70c3cd85cd4b8cc328bdc641d2ae090c7172b20c611018792000bb7b6adda7cb"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-FieldOp/FieldOp-FieldOpType.md",
-      "sourceHash": "492bc15f0d65ea40cea400d6c803bbf988af1d44cec997fd2417ac6274183831"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-transfer_replica.md",
+      "sourceHash": "95504fb6292929604f60bdef7e9bfd50e508a9713b2835797f454d362a2879ef"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-FieldOp/FieldOp-array_append.md",
-      "sourceHash": "12e5a81bc831284876c27c71d0632c9d81266435c8445a4ad11012d14bae206a"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-update_replicate_configuration.md",
+      "sourceHash": "b7484bd1d78a4c950699e49c203a63feeaece64f6a5b5c5e749fcc8414b79824"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-FieldOp/FieldOp-array_remove.md",
-      "sourceHash": "b19729cf575ab98b15a02caff700ffd3677b63496e0359f478dd1389b6fce2f5"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/ResourceGroup/ResourceGroup-update_resource_groups.md",
+      "sourceHash": "58689f8459af340d250bb9645521fdb67e27f2c2675e608e4f26b8deb4e668ec"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-FieldOp/FieldOp-replace.md",
-      "sourceHash": "31d392437625dd95366c8036496f6ace12426da3e26f1b16124fec4d37b984df"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-create_snapshot.md",
+      "sourceHash": "70e9760e489c3adfe7c2c5ca0f1cb059a091ebd7bc7a919524beb55502955ef8"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-FieldOp/Vector-FieldOp.md",
-      "sourceHash": "90c17c7f738a1036f475baff6905c9fd5cdf4cdff2b5dca7d9e28bdb277a9931"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-describe_snapshot.md",
+      "sourceHash": "340b3568a7881cf311e9df893159fd890d5f44f1117a96a9faa847a0c47188e1"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-SearchAggregation.md",
-      "sourceHash": "7c22e8bb53a6461c1046085f424a9d0dd0d35d90730f3cc79e34b5dbe77199f0"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-drop_snapshot.md",
+      "sourceHash": "6147acd907888b46a5cc6b86b6092bef89976d7dbf5a772908161aca58a731dd"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-TopHits.md",
-      "sourceHash": "c94b54405e0c611de412f3fb15825db8c8c74c0882be11b2640f00342dead329"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-get_restore_snapshot_state.md",
+      "sourceHash": "5a6b342781ca90b7055d0c621dcc993126fc65ff2485672ebb3d77f8e74f823e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-delete.md",
-      "sourceHash": "f6e33af4a5e4b07b0b5670ccd161833266cb4bc264b067b8580fda810f7dd19a"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-list_restore_snapshot_jobs.md",
+      "sourceHash": "ce08fefba4c75d0cf3daca8a59c7c1afda03dd1b8ca9f3ca741be7e2a3db00cb"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-get.md",
-      "sourceHash": "7dc3c475bb4f3c889e639d69b0d81d8010436d753eabc5dca24d12dd83c2bd12"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-list_snapshots.md",
+      "sourceHash": "5e22efe15aa161fca272c4d652b5e982c508146c8c10452cc7184de2c0a03797"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-hybrid_search.md",
-      "sourceHash": "864f9e7f7dbb415a4948ab131d9d140ee2ff435ed1d50def635b34ff78342b2c"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-pin_snapshot_data.md",
+      "sourceHash": "33ea81d62adcca24cf876b5793a7675b286e67a07d12d2d2e1187f0d04135321"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-insert.md",
-      "sourceHash": "241afd433e1cf0a1e08b08feb10ed02a12a7f8180e8f4b6a3546325ea18005b0"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-restore_snapshot.md",
+      "sourceHash": "09cfe27723b5be889530180c8bef2b0653a3d5ba01602cbc69dfa86b6b949964"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-query.md",
-      "sourceHash": "512621d61547f7e255b27380a7c75f9a7a773d5c0f21ec4809f04e8645f60df7"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-unpin_snapshot_data.md",
+      "sourceHash": "6ffa6e9097e2f81de13df4b249a48f2c6616ffad29977554eea669f38ad848e3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-query_iterator.md",
-      "sourceHash": "56dfc88f7c94e69d87ee80a14da76f0fb60513f728d8876261ee52520514116e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-EmbeddingList.md",
+      "sourceHash": "93a0a2550528a7486f723045f68b681bad48f917766c6110fbb647fa2e415baa"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-search.md",
-      "sourceHash": "1f698844f89b6f5cece8ba941acd170d8ccc7c04a07b30de374e6c5aedcb75c8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-add.md",
+      "sourceHash": "496e31b9bcae507e040575811256c96952c73a9e015b1d2539d114e967708049"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-search_iterator.md",
-      "sourceHash": "6059e04cd0a095b975c94f76c6e31e754b7032bc140502d0062891f2c68020bd"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-add_batch.md",
+      "sourceHash": "f2ba95966ce968b2b5cb573aaeba8798c3bc0bc72e3ac19ff103a29184a62a93"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-upsert.md",
-      "sourceHash": "6ecf5515f531dc2bc3952d1fdba8dec1ffaf6cb07460f5dd80f36eebca9567d6"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-clear.md",
+      "sourceHash": "f0fdc68652c61e3e299cb6fd619d7e28644a2dec2a6b503c661d74a33f74a049"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-compact.md",
-      "sourceHash": "6cba69cc4f26106a1f3882c1f2f95ae0fcf055e968b36e66dff2cddbb4507e79"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-to_flat_array.md",
+      "sourceHash": "f1b38e0c0c5aa2d3fbb22500b967971886feb3bbd491ea4c15506bdec4e4a859"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-construct_from_dataframe.md",
-      "sourceHash": "d2590dafae6fc6d77de025daa019c2e32fd86399b92310a70beb69b27b1a4dde"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-to_numpy.md",
+      "sourceHash": "9de7e8d7faf5b2bd14eb16450c0950e67e4d5feeef393538e9ec193cb722a30f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-create_index.md",
-      "sourceHash": "16c8288f7c889fd0cf05c7c5e09ac713e11166e5f0d94c0af7de701131f59c01"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOp.md",
+      "sourceHash": "b9dcc2e42cfc3674638ba7830a82f296ab14ce50de8abcd829999ff198f48f97"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-create_partition.md",
-      "sourceHash": "d8657f900e50d8bb0a5b6de42a4dd1e91ef4714355858149262b3bb503f25823"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOpType.md",
+      "sourceHash": "9ba94a4585341f8ece7fc0c880b229203080aa6e6f9f7aead2244ed4654ac855"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-delete.md",
-      "sourceHash": "205215ee3f0ea3c60fab80d425c461eb835ab2c92b9d40f5d7e71cef35ff1376"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_append.md",
+      "sourceHash": "b172b14d5a5e36a9798c37ecd241c191fec7cb9e82c50f6cc3be58247a258487"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-describe.md",
-      "sourceHash": "44ba3e221fd4bd6b74814b4c50224493a7194468114f60d503e1699a3d69f6bd"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_remove.md",
+      "sourceHash": "8f58c364bc837918f0cfd71fb83e59f2bdc57c799d47bff1c655b4dad17ab36c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-drop.md",
-      "sourceHash": "49e3727b1fe9f0b4c3aeca117d586e345ef38931a08093ea1063b5322b2a8a25"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-path_replace.md",
+      "sourceHash": "1f544947b7408b39b1a0783476f36dbe0f7c20df631e668f2d6146a1183ce1d2"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-drop_index.md",
-      "sourceHash": "6e071bc25ec3d990e9122db396283b3d20ee6a97d232e8ad5cb68906888876a8"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-replace.md",
+      "sourceHash": "1f362e582d1bddc034c6456631e0de049aea29c7cbd7ba23691b3e844274b4ad"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-drop_partition.md",
-      "sourceHash": "db63aa32ef2d2e414970cc64497071906082d4484610c87970a8d794165cade3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "sourceHash": "dae403a9f75bfae7baacb9924a853adf045901521d73fc3d637981ee6a0741e9"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-flush.md",
-      "sourceHash": "c6577c44e618738ce4d34e783a272c43c1032caf2bb355db8e0a4afd4be52318"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "sourceHash": "eeb935633aab5431f9f5ce0e7f6d04eff69939ff3c09b8c22fff8f9ba5fd2f02"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-get_compaction_plans.md",
-      "sourceHash": "71f65c872fecc57b32eb47e3c8c26a385ebae173b65e37a795d63abe9e5710f0"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Highlighter/Highlighter-with_query.md",
+      "sourceHash": "305132cd1cfd99ed4da7d92d411ecaf4f3f109c2a6aaf57f79d8b2596a44f17b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-get_compaction_state.md",
-      "sourceHash": "7399a75f3387cc5788b88beddc0821a041939089b4f6bc0597d851b40f8d2d93"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-AggregationBucket.md",
+      "sourceHash": "5d9e8613afe49b22489dfd42ad5122ca29a5820f19b9a8adee9456c34fe58e4b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-get_replicas.md",
-      "sourceHash": "3a634e52d748da84b1c1c068f332ac2e997a5725b55e88d097a2a3dd4bdb6366"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-AggregationHit.md",
+      "sourceHash": "627e670fdb214f7644021f1e6bbcce303bf1746ff78f3029af25d4a93b8ff3b6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-has_index.md",
-      "sourceHash": "dfb3af0e46982e386b5c7a7c4359c74ab0466d81c4b5a5cd1ea4536f008df066"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-BaseRanker.md",
+      "sourceHash": "1fda9689beed9dc14806e63c330f964a54bdc55714cc6d5808794c22ba91d122"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-has_partition.md",
-      "sourceHash": "9423b518ef708329f4d65a57ce9cd76870e6a27413437bf57e6d88ca343a82c3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-FunctionChain.md",
+      "sourceHash": "80d6b205942bebe7b8f0287b230259dfb9e890740f4bf80ddbc0cf883d814829"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-hybrid_search.md",
-      "sourceHash": "2712a5c7aafbf101cba3520ab11f669cc95ae11e5063f81c593e014e0ac99acf"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-FunctionChainStage.md",
+      "sourceHash": "496da74b68ee1143100e357fefbe70182727d5478855a12c652dc94c67646e65"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-index.md",
-      "sourceHash": "bd03419d802b6eedf514abf471f6ff4661040d0535c7c70ca5b5fff5c63252f6"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-FunctionScore.md",
+      "sourceHash": "7bcb047d748a7e11f279e22e8c00bcfccad1f55424f25ca5cd3f0cd4c32ad51c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-insert.md",
-      "sourceHash": "7cef1e14a14d24f2486f0d6fa8ff98b88428bb796eadca0e4b3045168442e4c3"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-SearchAggregation.md",
+      "sourceHash": "874064e859560f3f515ab5b9dd03524e89876a112a2099bfa088e6088286c179"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-load.md",
-      "sourceHash": "4fb2ecec62b316211f85727810290bd08c47db98c8b40cf5ddf57b81090beaba"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-TopHits.md",
+      "sourceHash": "fd83ba20d9d1fc60d46863fb3ede4dd09dbb05f4048e6c07bcd84080cccd2503"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-partition.md",
-      "sourceHash": "39f0dd289505fed5fed45fe05130db5f0b27b968d95943a9c826aac4fd61fdfd"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-delete.md",
+      "sourceHash": "5676719c92f99319e6dbbbc72bebb58f8454476a2433f7b3fae7c8e6b2b630e3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-query.md",
-      "sourceHash": "7e262616136649c9d1e5a5dc047975d71fd3af7db1f852f470644bebda4cad69"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-get.md",
+      "sourceHash": "23b9a798132b402719687a798f88c3189613d896d2e0c41ba19396a8d3744692"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-query_iterator.md",
-      "sourceHash": "4ec3c12f52f6295ddb6b971a6e7291f64dc0e972052dac56dc7ad7660ca406ae"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-hybrid_search.md",
+      "sourceHash": "9a65133f9191c69d09e989b0f8526e7b6c1271c8c49cdf5e0a9e5961b720abc3"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-release.md",
-      "sourceHash": "a5cf404c96cb77cb33479fa471e999223fb4d951831fa91ecbbaed80114fe81e"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-insert.md",
+      "sourceHash": "21fedb19c7a48058666d2ae1f432024f8ca87bcf04416b8bf428fe8c1b1f0940"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-search.md",
-      "sourceHash": "565d39f150007b573744b28bc2d047d2b02a8a119853904f0f5fdf18aab01d89"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-query.md",
+      "sourceHash": "f76c0db17c33a963b09709b6910d87d7927a767605a852061935014cc5385b2d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-search_iterator.md",
-      "sourceHash": "c17dd9360f35722ceaf322ef61fbf472cc7554f851b514a018bc4cb776d09d33"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-query_iterator.md",
+      "sourceHash": "6a5fa515f1eff54a9feb874e2e882fa44b8f7e2a86f5a79599301ee7ac1f4a7c"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-set_properties.md",
-      "sourceHash": "fb6b0e7c6be7f2a433da8a725c1da763162c574066f8cf06833c3f776f27ab2d"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-search.md",
+      "sourceHash": "915e92fc5bf9d626f72cbbfa540bb87d5b72f82aba57f2053a5ed58db550d12b"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-upsert.md",
-      "sourceHash": "6eca937e3c56dfc6cb535ef125e2d7c98792dee92d2ff3672b71d00e58469e31"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-search_iterator.md",
+      "sourceHash": "6e858e4d47bcc217b0394e3858cb9b421152780a2cdef9f3c9370f1cea6efd28"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/Collection-wait_for_compaction_completed.md",
-      "sourceHash": "1121ae6a756b0f611dce24332f22367ba1878c4f649d7abdb4a75473547b111f"
+      "sourcePath": "content/en/reference/api/python/python/MilvusClient/Vector/Vector-upsert.md",
+      "sourceHash": "d850c9eefd7262efb624ce5ecbf4dbe4a1ee178edeaf0894470c667f7a568e61"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Collection/ORM-Collection.md",
-      "sourceHash": "a5bd7feed9d9f86c04fb95f04947bb9962b186c9b480c051227b3018958a6aa8"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/BGERerankFunction/BGERerankFunction-BGERerankFunction.md",
+      "sourceHash": "bc28c984112daed69d3b049121b7b235523c7302c423ed2a4768596709462f48"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-construct_from_dict_1.md",
-      "sourceHash": "a818ee06af31eb3a9ee020444d8df563a9ff9c63a4c21df3cedb3497bbde5681"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/BGERerankFunction/BGERerankFunction-__call__.md",
+      "sourceHash": "43dbe06f2a75463ceb14b7286bbd6d70e74e7595b9504a8d6c6cea1808a3967d"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-to_dict_1.md",
-      "sourceHash": "1730a83020a53857c4759db68400dcdc45be249a32345bc1b2b7544c1b3fa9ca"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/CohereRerankFunction/CohereRerankFunction-CohereRerankFunction.md",
+      "sourceHash": "86f570ca162c381850742bb269a579b76692d83f29f1612425d8e295dd0c1f46"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-verify_1.md",
-      "sourceHash": "a725d74f2fb5807aad38f292ad0dc511843314d43a47a725e6ff97ac2dedb4f7"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/CohereRerankFunction/CohereRerankFunction-__call__.md",
+      "sourceHash": "a36b3125aebccc5b5ae32bbbf075f7c4836ffbb54462be796d2cbc11f9a73425"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/ORM-CollectionSchema.md",
-      "sourceHash": "a4c6a696d3c0c3f74eda13699e4a1b77a958c8c2e5380cc4b14fd8d95e8f912b"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/CrossEncoderRerankFunction/CrossEncoderRerankFunction-CrossEncoderRerankFunction.md",
+      "sourceHash": "23198800d1e798fc127d963ece08f146126cc65ab7ae3302f936217e0692789a"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-add_connection.md",
-      "sourceHash": "53dd61ef45a6bd149dd760cdc0a6293b4f48b695afccc1952e8ab76854008f5c"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/CrossEncoderRerankFunction/CrossEncoderRerankFunction-__call__.md",
+      "sourceHash": "8365350cfc15760ef57b777a807a0d371c6349b1f0e975bfed6bee9bea86e873"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-connect.md",
-      "sourceHash": "7109eff656e9886425526c669839d15c73247affcd20fc90fbaf5c9055874a72"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/JinaRerankFunction/JinaRerankFunction-JinaRerankFunction.md",
+      "sourceHash": "d16a5c0ef4213b5436e4c87dd62e6244e2dd4a9497cd8e63e3da486cd0c82e9f"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-disconnect.md",
-      "sourceHash": "1a2a27bee63b2d85d0c08d10ff745446bd538374beaf32cec1dc90ea3347d2da"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/JinaRerankFunction/JinaRerankFunction-__call__.md",
+      "sourceHash": "3ab985af4bce91412d0650bbd8b6ffbfb3de4a45d6bb62dbac325fc580576525"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-get_connection_addr.md",
-      "sourceHash": "11bfc9d9152231f32453f305c6db0a4a80eeb9d2c5aa666d2adc7c78170a1ccb"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/TEIRerankFunction/TEIRerankFunction-TEIRerankFunction.md",
+      "sourceHash": "99479abc0a08e1fa8da9c1b092d862889dc82dd54e9d9225ba249f2c63a4a7de"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-has_connection.md",
-      "sourceHash": "388a575867fb56034b1adb0b872f63daa007e7fa9e0345a0f9c0b28da0c9e53e"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/TEIRerankFunction/TEIRerankFunction-__call__.md",
+      "sourceHash": "eb02be6c7a30aa6d39fc0e18ace5a6097c0cca939e5020a9279077e07a00e452"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-list_connections.md",
-      "sourceHash": "0e4d408fa3b43c4350f14846be72f162465bba377aef6902eac64e97dce961d3"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/VoyageRerankFunction/VoyageRerankFunction-VoyageRerankFunction.md",
+      "sourceHash": "a5bcfb4ad3a06f2a994975c61861ae4af37813e2aa3affc3164e6c6eb4153962"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/Connections-remove_connection.md",
-      "sourceHash": "6e72b6445d64634602feea3134a6613866dc7569d8ad26199d74fe1fc8da44d4"
+      "sourcePath": "content/en/reference/api/python/python/Rerankers/VoyageRerankFunction/VoyageRerankFunction-__call__.md",
+      "sourceHash": "025ee6c20c7ce41d188c2bbf771fd2f131625a3945c1ec2b13bba1a9c909edbe"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Connections/ORM-Connections.md",
-      "sourceHash": "5bf9e31a1f4984aca839fb8a94db37acb135db2179b0a32e4b3e8bacb7da26d6"
+      "sourcePath": "content/en/reference/api/python/python/Volume/VolumeFileManager/VolumeFileManager-upload_file_to_volume.md",
+      "sourceHash": "1207f2fa504373bc75fcc26d1f22d8657c7e7762e9bdbebbf10e356cf326c208"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/ORM-Partition.md",
-      "sourceHash": "edeb71cc01259f20f6422509a1bb13a8e8db9231194571af6a8dc8202ecf8798"
+      "sourcePath": "content/en/reference/api/python/python/Volume/VolumeManager/VolumeManager-create_volume.md",
+      "sourceHash": "d7ea0a1cc7c52f34c5e2b907972bca4c59e0d3b13b5bdc53bb2f23091c23644e"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-delete.md",
-      "sourceHash": "ec47fc7133b3de706c7443d2b7952f7fdd67010e678bdb163c1ad1027fe396e6"
+      "sourcePath": "content/en/reference/api/python/python/Volume/VolumeManager/VolumeManager-delete_volume.md",
+      "sourceHash": "321ec4f9dc2b23faf80dab862751fa08fe982666f5ab439ab8a7761db6ff1aa6"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-drop.md",
-      "sourceHash": "47c113431631c19d67a10e4bdcdea74bb412b1c8b10a58a8261785d2d8eb7dee"
+      "sourcePath": "content/en/reference/api/python/python/Volume/VolumeManager/VolumeManager-describe_volume.md",
+      "sourceHash": "233f3120a17543413f7fe1ba7c76544ac332a12c5a8b3929352559e21be6e140"
     },
     {
       "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-flush.md",
-      "sourceHash": "a269892067569208679f139e44ad1546be9138be40b61e7fc5eace96b301ce38"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-get_replicas.md",
-      "sourceHash": "875355f3d8b143aa9d87e237a4d287bd1d204adc8716d574cfdcd0a1dd6d1c3e"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-insert.md",
-      "sourceHash": "14bc95f119ad923b0e683412ef2b92737908b0b01a055fbbdc059232adc5c8b0"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-load.md",
-      "sourceHash": "4cdea511cfe390999aa2d31eebc1c79b8c9069e28597cd5bf5bca70546d17ad1"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-query.md",
-      "sourceHash": "9fdb3b0e3efdaf44281f951890a10aab60482a75f38ad0b8b05ae247bb3afd58"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-release.md",
-      "sourceHash": "7a9f57e9bfdb3e3c77f2345a6ebbc34bcfc500242b81a75dab2c30fb0e0540c7"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-search.md",
-      "sourceHash": "2bbf6105ea53f75beb3dc4343ac2d0bf31bafbaac48987f2c2b2625ecafa197a"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Partition/Partition-upsert.md",
-      "sourceHash": "6e2647369645d479147846c7e51ed710346a92495ac66c084bfcbc91812e1847"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/ORM-Role.md",
-      "sourceHash": "6cd2fb5c8294dac2efec31a6f085844306ba8f52b2bd406c551882f673b4f093"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-add_user.md",
-      "sourceHash": "49d299ce24e5e83151fc41852a4eae2674f51009ae071e5a651c6ee50fbef506"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-create.md",
-      "sourceHash": "934b39449ad19a69d1cc9e3f95f9a7183fef16ae3c0a1a49f496119157ee2169"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-drop.md",
-      "sourceHash": "e8c017cfc805e865b5d600facd144283087b9b78ac88d9ff434f2da61e8dec8f"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-get_users.md",
-      "sourceHash": "d158143e612815479247001f0ecba77141cdbf5dae2019c74109e9463618e328"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-grant.md",
-      "sourceHash": "f5f7c07c1a5d5c920e174caf2b6a79c616b7e6a22b629a18b207df68dc1b4373"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-is_exist.md",
-      "sourceHash": "d02cef4e6e3b1864e18b15e0bf5355337730b50d3735cd904b633e1e851f0908"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-list_grant.md",
-      "sourceHash": "7c60b53bc6efecf67e87c0a5964abf58abea208a675fe853656ab75c52d43105"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-list_grants.md",
-      "sourceHash": "6d17648a4498bcf3e120b59b125c74d52344e1f87eb70fa1c465aa121937fae9"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-remove_user.md",
-      "sourceHash": "bedc1027e4231b750b6aec6bcda598df17f2531304217e5d35aee083c1a53dfd"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-Role/Role-revoke.md",
-      "sourceHash": "9fa7fd99d2105e7de3274c2b4fe242d3ead2adfa27d9f49fa2a87ea777cb74db"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/db-create_database.md",
-      "sourceHash": "1309e212f8cc610705d2343f2b4e2c0f41fce9a9aa17fd82f51d32aff4770da1"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/db-drop_database.md",
-      "sourceHash": "d25471a4c7b6d980affd3740d88359cc26ccc3a4cc40eefaa26cdf0ef1e14bf2"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/db-list_database.md",
-      "sourceHash": "985c19227e0bc56c2a08c0edbc08e88944f4e5f8014f608b9d4472a7370f708d"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/db-using_database.md",
-      "sourceHash": "617437584eb1070f71bb7d954ec9465dbe382ed918261f12372f95055dd80a86"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-BulkInsertState.md",
-      "sourceHash": "6d1f637e300061b6625ee15fa1faaa32e0501a5a2f062be58c44f12c97d8e899"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-alter_alias.md",
-      "sourceHash": "7878514f23b4886f076e33ddc9ec259d91d77b2c21ab1cddb7b9094d46a85254"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-create_alias.md",
-      "sourceHash": "1a4a59efd20fec0dceb510bd9449c074265386fe70aa8a9bd731ca353f126215"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-create_resource_group.md",
-      "sourceHash": "6a3e4fa1230bfc76a57524058c8e9316a97e33134f702e1a2251a95ffd2ca349"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-create_user.md",
-      "sourceHash": "181d32f92971bfa4473e35e3b73d3d91b553caab5d0bdacd62ab0f6aaae55175"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-delete_user.md",
-      "sourceHash": "827b04ef3c952f087e45308c11532301920641aa10f9b96e76f5851bf3a786b7"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-describe_resource_group.md",
-      "sourceHash": "3b37fcbe7896fc5a350f7126c05b8acee88502b3bd1b175b5d3424665e1e0bed"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-do_bulk_insert.md",
-      "sourceHash": "d7fd001de3e891b05929599e4e878edff559b34f81a01f363b581f9ee0f5995b"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-drop_alias.md",
-      "sourceHash": "231472eff7cbf809b6572fc85932b6a2d72d29ee48427adc2422def03b2e6be8"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-drop_collection.md",
-      "sourceHash": "5c067cabba1ae0be20ef391dcc853968ec6cd8d402c7467c583687c6705dc6b5"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-drop_resource_group.md",
-      "sourceHash": "7fb054e2b72f5c6ad25b0c789613057e18b08eb876f04525010da892ed03c379"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-flush_all.md",
-      "sourceHash": "30b91bdee8616ee122bbab835d83f5dd88dd1eac85a3ddf79eb341a1b8d7e90f"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-get_bulk_insert_state.md",
-      "sourceHash": "1b5793c1e990f550b72aa59f6e6c596018f23155d7a336022241b7fc2671a72e"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-get_query_segment_info.md",
-      "sourceHash": "1197fe32701e0135ec0c7e711816a97fe0d4361e1d9cef7e034063a4dc336f89"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-get_server_type.md",
-      "sourceHash": "59493f2a7c7cac51e3940eca5ec0b03214871cb029a4957288dd663a16758eeb"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-get_server_version.md",
-      "sourceHash": "25c3b6bc1a3aeb3b990197b372cc27f1947d99d864ff84fcdb79c374bd13decd"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-has_collection.md",
-      "sourceHash": "1293d45a2314692903e0aa4498afafd1b243f2ab32b4778fca3be033818c7a10"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-has_partition.md",
-      "sourceHash": "a0e74fbd9d59e397232fccb620cff23cbb77a687672f4470cfcee85825948bad"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-hybridts_to_datetime.md",
-      "sourceHash": "b190d0b82725288477169ac9a424cf832d02017ce638699e9f7bcd90abe01f82"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-hybridts_to_unixtime.md",
-      "sourceHash": "aca5bc177ef14ae1995a7dc520b5e903367bd3ff67b506648cd4b52534d928b6"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-index_building_progress.md",
-      "sourceHash": "2173b001e7437c62b30f38e2143f8fecc348741e2595918e2da7895fceff9253"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_aliases.md",
-      "sourceHash": "cdbee137f4c2a9d3ceae30ff136ea5467a59da394f1b32c1ab54669db052af62"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_bulk_insert_tasks.md",
-      "sourceHash": "6bd36fdaac3ffebf719966e41b28136d68eb31e3727b00a05dbe5f9c2edac9d7"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_collections.md",
-      "sourceHash": "3f5e69deac9810dce5899dab523292b4fe22cbcbd10a08fefcf36631dbabdd2a"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_indexes.md",
-      "sourceHash": "637fedcfcd46736165b79ab998bbc3f7b65ee8d354983903b361894106fb1778"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_resource_groups.md",
-      "sourceHash": "8c9fa7c0f9affe61dc16b48f672e467ce845d9f30b0cbcf1c88c113aae06da7a"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_roles.md",
-      "sourceHash": "923f254dd06d680d133276b7900c8fa12139e096972d298aa876a9ded0bb92db"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_user.md",
-      "sourceHash": "72fd9a070fd5bd3d99dd7bac16a6733e49eb9da37d9a83dfda1aa2498e19aa63"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_usernames.md",
-      "sourceHash": "3b5803435178944e7f608ace982d987074bed921ba2868c9497ed40c12c102df"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-list_users.md",
-      "sourceHash": "2414fef53e1e7538394433779131d5b37f2d687703972c75a2539a8a30c4cc34"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-load_balance.md",
-      "sourceHash": "d81aadd99a1716235f884456ee434a9ae3013de6b5214a20f37555e8aaa561c5"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-load_state.md",
-      "sourceHash": "6278b353fc5cb5bbbad5eebf78795a4ca3cb01c06c4e1488ffaf3c14bf7c1d56"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-loading_progress.md",
-      "sourceHash": "b59ce071355a9b915584d6b673e6c871edb8c8a7a1fbe5086cb5bc11cfaf0e6a"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-mkts_from_datetime.md",
-      "sourceHash": "4b616748230ab33887da1081db64da1fe51e2a6acfedb362f4735e54199525f6"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-mkts_from_hybridts.md",
-      "sourceHash": "96114fb40e70190aa2d1798372b74bd71a16dfc4e91a3eec8d1c75677ecb1c39"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-mkts_from_unixtime.md",
-      "sourceHash": "da0cb94972c4590f6b1dca51b8c108390ef28fe4394b9c4f5836f8df92c0bcf1"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-rename_collection.md",
-      "sourceHash": "9be4cc0564a8b075cdb794d8af45d06ba61bcd0413b1617bb5ff84a5a210efdd"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-reset_password.md",
-      "sourceHash": "043921225d5a1c0f2f42bbb50f1f4c4f45bf51d48f32f6683c2e408f0bc9f8d5"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-transfer_node.md",
-      "sourceHash": "97c0d0bf060e1ea98409c87d5ac252c0c515200e1800433983eea4059c7fb97d"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-transfer_replica.md",
-      "sourceHash": "66ea7116f91be32ac6eecec945131901482703dca5efbf83e7084ddfc7f9aae0"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-update_password.md",
-      "sourceHash": "6580ba86a5f427e4a9f283de710edba3fa745322b2822edd051ae838adbcec81"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-wait_for_index_building_complete.md",
-      "sourceHash": "29180f194377a2af350fbc4653480ec16e2a1b74a16faa3431a8afeb0b4e0806"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/utility-wait_for_loading_complete.md",
-      "sourceHash": "e9cc1f57b38a32f9ff35d78ef601901234eec50144b0436ee8b9c9765639d12e"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-BGERerankFunction/BGERerankFunction-__call__.md",
-      "sourceHash": "8471aa29ded478689974b2b08ee588478d14dbc08cfc06dc18cb804fd307fc02"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-BGERerankFunction/Rerankers-BGERerankFunction.md",
-      "sourceHash": "90148b02ce789331f774c7800ead5d2c65c0bea309df7b0d3335836ab2edfd21"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-CohereRerankFunction/CohereRerankFunction-__call__.md",
-      "sourceHash": "1e219858f1023b4c940bea5351e58ed4f2d0c7aba65fc9ef0ba4ecd38343dfd2"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-CohereRerankFunction/Rerankers-CohereRerankFunction.md",
-      "sourceHash": "80318a1de7be4891f60189e53f636c7c30f615cf145b72aedbb13b55635e5e42"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-CrossEncoderRerankFunction/CrossEncoderRerankFunction-__call__.md",
-      "sourceHash": "1e934e9a511921457fa890e6dfd19bcb2908deb0abd55da72be6b8449efdc7bc"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-CrossEncoderRerankFunction/Rerankers-CrossEncoderRerankFunction.md",
-      "sourceHash": "ed1e0b674b203ed0af45b87d08b17db07638c4e4c71945baf528f439db9dc94b"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-JinaRerankFunction/JinaRerankFunction-__call__.md",
-      "sourceHash": "756e2a2a0a91f414734ed74148792bf21188f05a58b691d847feab6654ad8aff"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-JinaRerankFunction/Rerankers-JinaRerankFunction.md",
-      "sourceHash": "901186faa4168deb78c33aeab76aa70b6c00da203474d5fb033238f2b8943ccb"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-VoyageRerankFunction/Rerankers-VoyageRerankFunction.md",
-      "sourceHash": "fc5a2c3b2433b394de69183bdf4a290fd170361410e3ff6fa813c85e621f288d"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers-VoyageRerankFunction/VoyageRerankFunction-__call__.md",
-      "sourceHash": "bdb3ecc01b458ecd60ab62aefba579ac019c1f05f0f7a76d872145434f50c842"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeFileManager/Volume-VolumeFileManager.md",
-      "sourceHash": "23aea21ca44ea9477abdf14ca311e190764d1aeaaf1dbce3419428c4b13a0333"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeFileManager/VolumeFileManager-upload_file_to_volume.md",
-      "sourceHash": "f35ef161b49718332aec15b90778f9b301fc55dfb1361fc009ca4463a54e4ce3"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeManager/Volume-VolumeManager.md",
-      "sourceHash": "9c000dd5fcf7fccdee30c2b2255a1a67a9ead485a4030e3e8c54f07dfd211b32"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-create_volume.md",
-      "sourceHash": "6d31607f09002027b078ced34e2a96e884bd75b3af356084528786f9d258ee23"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-delete_volume.md",
-      "sourceHash": "a7d0cfd0f042712b93f7ec4cfe76d99e5141d7dc60a22927f1bf0932074f77a6"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-describe_volume.md",
-      "sourceHash": "a7e29bb52352f057e0e8310dea197a21109715ab975f01087ebfb81eb06f9b46"
-    },
-    {
-      "manual": "python",
-      "sourcePath": "content/en/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-list_volumes.md",
-      "sourceHash": "6dcb3ccbced16d882dae50ac19f00dd79e53ebbe0699c2e54e4c7fb94abaf8f0"
+      "sourcePath": "content/en/reference/api/python/python/Volume/VolumeManager/VolumeManager-list_volumes.md",
+      "sourceHash": "63d939fa7676ced4ad026e1a8d2af29c0fd46244ea503c15e8b987e5ac54889d"
     },
     {
       "manual": "python",
