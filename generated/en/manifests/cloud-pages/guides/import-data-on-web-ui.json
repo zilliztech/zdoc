@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "import-data-on-web-ui",
-  "master_sha": "82d4f3aead0965af229e41a6efadced9981c149c",
-  "dev_commit": "1d5973d17247a3948f2a6f46975be25702a4f399",
+  "master_sha": "fa0c794e7fc01643f3691991156b78960ca27fe2",
+  "dev_commit": "d716f8c38db87bcd04e1a8b8e1644cc67eb9c419",
   "channel": null,
   "source_sha256": "6b3acb88911f366d6d6d5a3d2acf6375ea3ccceb97eda2cad50b07c914a98c27",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
