@@ -255,8 +255,8 @@ describe('manual registry contract', () => {
         // their zh-CN source comes from the in-repo fragments (OpenAPI x-i18n
         // / command fragments / Terraform fragments + the i18n overlay), not
         // committed local content.
-        expect(['rest', 'cli', 'terraform']).toContain(source.sourceType);
-        expect(source.sourceDir).toMatch(/^packages\/docs-tooling\/src\/reference\/(?:rest\/meta\/openapi|cli\/meta\/commands|terraform\/meta)$/u);
+        expect(['rest', 'cli', 'terraform', 'cloud-sdk']).toContain(source.sourceType);
+        expect(source.sourceDir).toMatch(/^packages\/docs-tooling\/src\/reference\/(?:rest\/meta\/openapi|cli\/meta\/commands|terraform\/meta|cloud-sdk\/meta)$/u);
       } else {
         expect(source.sourceType).toBe('local');
         expect(source.sourceDir).toMatch(/^content\/zh-CN\/reference(?:\/|$)/);

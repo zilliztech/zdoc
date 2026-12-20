@@ -135,6 +135,7 @@
           "content/en/reference/api/python/python/python.md",
           "content/en/reference/api/rust/rust/rust.md",
           "content/en/reference/cli/cli/Overview.md",
+          "content/en/reference/cloud-sdk/index.md",
           "content/en/reference/terraform/index.md"
         ]
       }
@@ -260,6 +261,20 @@
           "content/en/reference/terraform/index.md"
         ]
       },
+      "cloud-sdk": {
+        "mode": "automatic",
+        "automaticKinds": [
+          "delete_target",
+          "remove_navigation_only",
+          "replace_path"
+        ],
+        "maxOperations": 1000,
+        "maxPercent": 100,
+        "requiresCompletenessEvidence": false,
+        "preservedRoots": [
+          "content/en/reference/cloud-sdk/index.md"
+        ]
+      },
       "reference-landings": {
         "mode": "review_required",
         "automaticKinds": [],
@@ -274,6 +289,7 @@
           "content/en/reference/api/python/python/python.md",
           "content/en/reference/api/rust/rust/rust.md",
           "content/en/reference/cli/cli/Overview.md",
+          "content/en/reference/cloud-sdk/index.md",
           "content/en/reference/terraform/index.md"
         ]
       }

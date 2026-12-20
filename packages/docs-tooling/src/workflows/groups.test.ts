@@ -74,7 +74,7 @@ describe('site-owned publication groups', () => {
       ],
     });
     expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform', 'cloud-sdk']);
-    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'onpremise', 'rest', 'terraform']);
+    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'cloud-sdk', 'onpremise', 'rest', 'terraform']);
   });
 
   it('rejects Agent-produced Chinese Reference and Tools groups', () => {

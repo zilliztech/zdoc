@@ -180,7 +180,10 @@ function renderRestLine(method, locale) {
   const labels = SECTION_LABELS[locale]
   if (!method.http) return null
   const call = `\`${method.http.method} ${method.http.path}\``
-  const restfulHref = locale === 'en' ? '/reference/restful' : '/zh-CN/reference/restful'
+  // The locale prefix is added by the site router, not the document URL; generated
+  // links use the shared canonical route in every locale (integrity scans only allow
+  // /docs, /img and /reference route prefixes).
+  const restfulHref = '/reference/restful'
   if (method.restAnchor) {
     return `**${labels.restfulApi}:** ${labels.restfulSameOperation} [${labels.restful}](${restfulHref}) — ${call}`
   }

@@ -17,7 +17,7 @@ export const referenceTargetAliases: Readonly<Record<string, ReferenceTargetKind
 };
 
 export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]; landingChannel?: 'next'}>> = [
-  {kind: "cloud-sdk", label: {en: "Zilliz SDK (Python)", 'zh-CN': "Zilliz SDK (Python)"}, landingHref: "/reference/cloud-sdk", hrefPrefixes: ["/reference/cloud-sdk"], sites: ["en"], landingChannel: "next"},
+  {kind: "cloud-sdk", label: {en: "Zilliz SDK (Python)", 'zh-CN': "Zilliz SDK (Python)"}, landingHref: "/reference/cloud-sdk", hrefPrefixes: ["/reference/cloud-sdk"], sites: ["en", "zh-CN"], landingChannel: "next"},
   {kind: "python", label: {en: "Python SDK", 'zh-CN': "Python SDK"}, landingHref: "/reference/python", hrefPrefixes: ["/reference/python"], sites: ["en", "zh-CN"]},
   {kind: "java", label: {en: "Java SDK", 'zh-CN': "Java SDK"}, landingHref: "/reference/java", hrefPrefixes: ["/reference/java"], sites: ["en", "zh-CN"]},
   {kind: "nodejs", label: {en: "Node.js SDK", 'zh-CN': "Node.js SDK"}, landingHref: "/reference/nodejs", hrefPrefixes: ["/reference/nodejs", "/reference/node"], sites: ["en", "zh-CN"]},

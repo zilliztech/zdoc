@@ -146,8 +146,10 @@ test('categories carry the three planes with both locales', () => {
   assert.deepEqual(categories.categories.map(category => category.dir), ['global-plane', 'region-plane', 'data-plane'])
 })
 
-test('P3 locales include zh-CN while the overlay is absent from the committed meta', () => {
+test('P3 locales include zh-CN with the committed zh-CN overlay', () => {
   assert.deepEqual(LOCALES, ['en', 'zh-CN'])
   assert.deepEqual(Object.keys(LOCALE_ROOTS), ['en', 'zh-CN'])
-  assert.equal(loadTranslations(META_DIR, 'zh-CN'), null)
+  const overlay = loadTranslations(META_DIR, 'zh-CN')
+  assert.ok(overlay && overlay.locale === 'zh-CN')
+  assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
 })
