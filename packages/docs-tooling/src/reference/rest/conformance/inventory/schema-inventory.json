@@ -35,7 +35,7 @@
   "31-storage-integration-v2.json": "3b2069acf409",
   "32-spark-job-v2.json": "a37fc408807e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
-  "34-cloud-access-control-operations-v2.json": "385e70e40d29",
+  "34-cloud-access-control-operations-v2.json": "bcb5a900abea",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "d784ea094593",
@@ -48979,7 +48979,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "data",

@@ -2798,7 +2798,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2807,7 +2807,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/WhoamiResponse"
