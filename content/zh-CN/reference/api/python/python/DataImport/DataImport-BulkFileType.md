@@ -12,48 +12,82 @@ type: docx
 token: NV3Ud1M9iojhaSxZY4ec8RjgnlP
 sidebar_position: 1
 keywords: 
-  - llm eval
-  - 稀疏 vs 稠密
+  - LLM 评估
+  - 稀疏与稠密
   - 稠密向量
   - 分层可导航小世界
-  - zilliz
-  - zilliz cloud
-  - cloud
+  - Zilliz
+  - Zilliz Cloud
+  - 云
   - BulkFileType
   - pymilvus30
 displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # BulkFileType
 
 这是一个提供以下常量的枚举。
 
-## 常量\{#constants}
+```python
+class BulkFileType(IntEnum):
+    NUMPY = 1
+    NPY = 1
+    JSON = 2
+    JSON_RB = 2
+    PARQUET = 3
+    CSV = 4
+    JSONL = 5
+```
 
-- **NPY** = 1
+**常量：**
 
-    将文件类型设置为 **NumPy** (*.npy*)。
+- **NUMPY**（1）
 
-- **JSON** = 2
+    将文件类型设置为 **NumPy**（*.npy*）。
 
-    将文件类型设置为 **JSON** (*.json*)。 
+- **NPY**（1）
 
-- **PARQUET** = 3
+    **已弃用。**请改用 **NUMPY**。
 
-    将文件类型设置为 [Parquet](https://parquet.apache.org/) (*.parquet*)。
+    将文件类型设置为 **NumPy**（*.npy*）。
 
-- **CSV** = 4
+- **JSON**（2）
 
-    将文件类型设置为 **CSV** (*.csv*)。
+    将文件类型设置为 **JSON**（*.json*）。
 
-## 示例\{#examples}
+- **JSON_RB**（2）
+
+    **已弃用。**请改用 **JSON**。
+
+    将文件类型设置为基于行的 **JSON**（*.json*）。
+
+- **PARQUET**（3）
+
+    将文件类型设置为 [Parquet](https://parquet.apache.org/)（*.parquet*）。
+
+- **CSV**（4）
+
+    将文件类型设置为 **CSV**（*.csv*）。
+
+- **JSONL**（5）
+
+    将文件类型设置为 JSON Lines（*.jsonl*）。
+
+## 示例\{#example}
 
 ```python
-from pymilvus import LocalBulkWriter, BulkFileType
+from pathlib import Path
+from pymilvus import CollectionSchema, FieldSchema, DataType
+from pymilvus.bulk_writer import LocalBulkWriter, BulkFileType
+
+OUTPUT_PATH = "/tmp/output"
+
+# Set up a schema
+schema = CollectionSchema(fields=[
+    FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
+    FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=5),
+])
 
 local_writer = LocalBulkWriter(
     schema=schema,

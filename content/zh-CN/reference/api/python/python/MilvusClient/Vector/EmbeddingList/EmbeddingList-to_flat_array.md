@@ -1,0 +1,66 @@
+---
+title: "to_flat_array() | Python"
+slug: /python/python/EmbeddingList-to_flat_array
+sidebar_label: "to_flat_array()"
+beta: false
+added_since: v2.6.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "此操作将当前 EmbeddingList 实例转换为一个扁平化的 NumPy 数组，其中包含所有拼接后的向量嵌入。 | Python"
+type: docx
+token: EH8ndWH5FoGTlExix0tcZjUEnKd
+sidebar_position: 5
+keywords: 
+  - 开源向量 Database
+  - 向量索引
+  - 向量 Database 开源
+  - 开源向量数据库
+  - Zilliz
+  - Zilliz Cloud
+  - 云
+  - to_flat_array()
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# to_flat_array()
+
+此操作将当前 **[EmbeddingList](./EmbeddingList-EmbeddingList)** 实例转换为一个扁平化的 NumPy 数组，其中包含所有拼接后的向量嵌入。
+
+## 请求语法\{#request-syntax}
+
+```python
+to_flat_array()
+```
+
+**返回类型：**
+
+*np.ndarray*
+
+**返回：**
+
+一个扁平化的 NumPy 数组，其中包含所有拼接后的向量嵌入。
+
+**异常：**
+
+- **ValueError**：
+
+    如果当前 **[EmbeddingList](./EmbeddingList-EmbeddingList)** 实例为空，则会引发此异常。
+
+## 示例\{#example}
+
+```python
+from pymilvus.client.embedding_list import EmbeddingList
+
+# create an empty embedding list
+embeddingList = EmbeddingList()
+
+# add multiple vector embeddings in a batch
+embeddingList.add_batch(
+    embeddings=[[0.1, 0.2, 0.3, 0.4, 0.5], [0.5, 0.4, 0.3, 0.2, 0.1]]
+)
+
+embeddingList.to_flat_array()
+```

@@ -1,0 +1,96 @@
+---
+title: "encode_documents() | Python"
+slug: /python/python/OnnxEmbeddingFunction-encode_documents
+sidebar_label: "encode_documents()"
+beta: false
+added_since: v2.4.x
+last_modified: false
+deprecate_since: false
+notebook: false
+description: "此操作接收文档并将其编码为向量嵌入。 | Python"
+type: docx
+token: XfxvdiIdOokuN1xiVBWct34Wnre
+sidebar_position: 1
+keywords: 
+  - 词法搜索
+  - 最近邻搜索
+  - 智能体 RAG
+  - RAG LLM 架构
+  - Zilliz
+  - Zilliz Cloud
+  - 云
+  - encode_documents()
+  - pymilvus30
+displayed_sidebar: pythonSidebar
+
+---
+
+# encode_documents()
+
+此操作接收文档并将其编码为向量嵌入。
+
+## 请求语法\{#request-syntax}
+
+```python
+encode_documents(
+    documents: List[str], 
+) -> List[np.array]
+```
+
+**参数：**
+
+- **documents** （*List[str]*）
+
+    一个字符串值列表，其中每个字符串表示一个将传递给嵌入模型进行编码的文档。模型将为列表中的每个字符串生成一个嵌入向量。
+
+**返回类型：**
+
+*List[np.array]*
+
+**返回：**
+
+一个列表，其中每个元素均为 NumPy 数组。
+
+**异常：**
+
+*None*
+
+**异常：**
+
+- **ValueError**
+
+    当尝试对嵌入对象执行不受支持的操作时，将引发此异常。
+
+## 示例\{#example}
+
+```python
+from pymilvus.model.dense import OnnxEmbeddingFunction
+
+onnx_ef = OnnxEmbeddingFunction(
+    model_name="GPTCache/paraphrase-albert-onnx", # Defaults to \`GPTCache/paraphrase-albert-onnx\`
+    tokenizer_name="GPTCache/paraphrase-albert-small-v2" # Defaults to \`GPTCache/paraphrase-albert-small-v2\`
+)
+
+docs = [
+    "Artificial intelligence was founded as an academic discipline in 1956.",
+    "Alan Turing was the first person to conduct substantial research in AI.",
+    "Born in Maida Vale, London, Turing was raised in southern England.",
+]
+
+docs_embeddings = onnx_ef.encode_documents(docs)
+
+# Print embeddings
+print("Embeddings:", docs_embeddings)
+# Print dimension and shape of embeddings
+print("Dim:", onnx_ef.dim, docs_embeddings[0].shape)
+
+# Embeddings: [array([ 1.07279094e-02, -3.58951056e-02,  1.87497448e-02,  1.63487596e-02,
+#         3.65169223e-02,  3.58818956e-03, -4.00472457e-04,  2.85293215e-02,
+#         2.27457494e-03,  1.83626742e-03,  4.22583687e-03,  2.71739219e-02,
+#        -3.68434680e-03,  3.07914883e-02,  4.50544517e-03,  4.42281208e-02,
+# ...
+#         4.97930995e-02,  4.34017292e-02, -4.95981596e-02,  2.43449939e-02,
+#         1.97417933e-02,  2.92120624e-02, -4.64168786e-02,  3.49774291e-03,
+#         7.58170658e-02, -5.85279444e-02, -7.13737298e-03, -4.12926800e-02])]
+# Dim: 768 (768,)
+```
