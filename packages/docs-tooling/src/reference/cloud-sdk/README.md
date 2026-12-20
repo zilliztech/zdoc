@@ -15,8 +15,8 @@ gates), with the pinned SDK source as the capability truth.
   peeled `ec51f7a26c…`), the committed skeleton, 43 client hub fragments + 451 method fragments + the
   landing fragment (451 methods, 144 computed rest anchors), the generator,
   the parity suite, and the manual registry wiring (`navOrder: 1` — first
-  entry of the "API & SDK" dropdown — `localizedSites: []` en-only, whole
-  manual staged on the NEXT release channel like terraform P0). The 495
+  entry of the "API & SDK" dropdown — whole manual staged on the NEXT release
+  channel like terraform P0). The 495
   generated pages (landing + 43 client hubs + 451 method pages), the sidebar and the revision inventory seed are dev-owned
   publication state: NOT committed on master — the first
   `fetch-docs.yml --group cloud-sdk` dispatch after the master→dev tooling
@@ -110,7 +110,12 @@ gates), with the pinned SDK source as the capability truth.
   whitespace error. The published pages, sidebar
   and derivation manifest are dev-owned publication state: the refresh only
   proves they generate, the master→dev sync regenerates them.
-- **Not yet built (design/15 P3):** the zh-CN overlay flip.
+- **P3 landed (2026-12-20):** the zh-CN overlay flip. `meta/i18n/zh-CN.json`
+  carries all 495 page summaries and 451 method summaries; the manual
+  publishes zh-CN via the `chineseTranslation` source, the fetch pipeline
+  regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
+  the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
+  ja-JP remains deferred (D8).
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
@@ -224,14 +229,16 @@ sidebar nests plane → client → method with `()` labels on method entries.
 
 ## Localization
 
-- English only at P0 (`localizedSites: []` — the terraform-before-P3 shape):
-  excluded from translation units, landing reconciliation and zh sidebar
-  derivation.
-- zh-CN is the P3 flip: `meta/i18n/zh-CN.json` overlay (`summaries` keyed by
+- zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by
   slug, `methodSummaries` keyed by `<mount>#<method>`), registry
-  `localizedSites: ['zh-CN']` + `chineseTranslation` source, and the
-  spec-generated exclusion lists extend to the fourth lane. Generation fails
-  closed (`CLOUD_SDK_TRANSLATION_INCOMPLETE`) on missing translations.
+  `localizedSites: ['zh-CN']` + `chineseTranslation` source, `sidebar-overrides/zh-CN/cloud-sdk.json`,
+  and the spec-generated exclusion lists include the fourth lane (`cloud-sdk`).
+  Generation fails closed (`CLOUD_SDK_TRANSLATION_MISSING` /
+  `CLOUD_SDK_TRANSLATION_INCOMPLETE`) on a missing or partial overlay.
+- `cloudSdkUpstreamRefresh`'s staging smoke gate stays English-only because a
+  refresh that adds pages has no zh overlay for them yet; publication
+  validation fails closed on the missing zh summary until the PR updates
+  `meta/i18n/zh-CN.json`.
 - ja-JP stays deferred (D8): no `localizedSites` entry, so every ja selector
   returns no targets.
 
