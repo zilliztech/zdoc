@@ -32,7 +32,7 @@ const requireFragment = relative => {
 
 function generateInto() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
-  const result = generateReference({outputRoot: root, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+  const result = generateReference({locales: ['en'], outputRoot: root, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
   return {root, result}
 }
 
@@ -128,7 +128,7 @@ test('a curated per-parameter description renders inside its bullet', () => {
     param.description = 'The number of items per page; the curated prose a reviewer authors.'
     fs.writeFileSync(path.join(fragmentRoot, 'services/clusters/list_clusters.json'), JSON.stringify(fragment, null, 2))
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
-    generateReference({outputRoot: root, fragmentRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+    generateReference({locales: ['en'], outputRoot: root, fragmentRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
     const page = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/services/clusters/list_clusters.md'), 'utf8')
     assert.match(page, /- \*\*page_size\*\* \(\*int \| None\*\) -\n\n\s+The number of items per page/)
   } finally {
@@ -213,7 +213,7 @@ test('the transport section is a shared markdown fragment included on every meth
     fs.cpSync(META_DIR, fragmentRoot, {recursive: true})
     fs.writeFileSync(path.join(fragmentRoot, 'fragments', 'transport-parameters.md'), 'SHARED TRANSPORT FRAGMENT MARKER.\n')
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
-    generateReference({outputRoot: out, fragmentRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+    generateReference({locales: ['en'], outputRoot: out, fragmentRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
     for (const page of methodPages) {
       const content = fs.readFileSync(path.join(out, 'content/en/reference/cloud-sdk', page.file), 'utf8')
       assert.ok(content.includes('SHARED TRANSPORT FRAGMENT MARKER.'), `${page.file} uses the updated fragment`)
@@ -230,13 +230,13 @@ test('a missing or empty transport fragment fails closed', () => {
     fs.cpSync(META_DIR, missingRoot, {recursive: true})
     fs.rmSync(path.join(missingRoot, 'fragments', 'transport-parameters.md'))
     assert.throws(
-      () => generateReference({outputRoot: path.join(missingRoot, 'out'), fragmentRoot: missingRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
+      () => generateReference({locales: ['en'], outputRoot: path.join(missingRoot, 'out'), fragmentRoot: missingRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
       /CLOUD_SDK_GEN_FRAGMENT_MISSING: fragments\/transport-parameters\.md/,
     )
     fs.cpSync(META_DIR, emptyRoot, {recursive: true})
     fs.writeFileSync(path.join(emptyRoot, 'fragments', 'transport-parameters.md'), '   \n')
     assert.throws(
-      () => generateReference({outputRoot: path.join(emptyRoot, 'out'), fragmentRoot: emptyRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
+      () => generateReference({locales: ['en'], outputRoot: path.join(emptyRoot, 'out'), fragmentRoot: emptyRoot, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}),
       /CLOUD_SDK_GEN_FRAGMENT_EMPTY: fragments\/transport-parameters\.md/,
     )
   } finally {
@@ -350,5 +350,90 @@ test('section labels exist for both locales even though P0 generates en only', (
     for (const key of ['client', 'methods', 'requestSyntax', 'parameters', 'returnType', 'example', 'install', 'extras', 'extrasIntro', 'extrasInstall', 'extrasNote', 'planeLabels']) {
       assert.ok(SECTION_LABELS[locale][key], `${locale}.${key}`)
     }
+  }
+})
+
+function writeZhOverlay(fragmentRoot) {
+  const {pages} = require('./cloudSdkFragments').loadPages(fragmentRoot)
+  const summaries = {}
+  const methodSummaries = {}
+  for (const [index, page] of pages.entries()) {
+    summaries[page.slug] = `中文摘要 ${index}`
+    if (page.kind === 'method') methodSummaries[`${page.mount}#${page.name}`] = `中文方法摘要 ${index}`
+  }
+  fs.mkdirSync(path.join(fragmentRoot, 'i18n'), {recursive: true})
+  fs.writeFileSync(path.join(fragmentRoot, 'i18n', 'zh-CN.json'),
+    JSON.stringify({locale: 'zh-CN', summaries, methodSummaries}, null, 2))
+  return {pages, summaries, methodSummaries}
+}
+
+test('a missing zh-CN overlay fails closed instead of crashing on undefined summaries', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-missing-'))
+  assert.throws(
+    () => generateReference({
+      outputRoot: out,
+      fragmentRoot: META_DIR,
+      locales: ['zh-CN'],
+      localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+      sidebarLocales: ['zh-CN'],
+      toolingSha: TOOLING_SHA,
+      generatedAt: GENERATED_AT,
+    }),
+    /CLOUD_SDK_TRANSLATION_MISSING: zh-CN/,
+  )
+})
+
+test('an incomplete zh-CN overlay fails closed with CLOUD_SDK_TRANSLATION_INCOMPLETE', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-incomplete-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    const overlay = writeZhOverlay(root)
+    const firstSlug = Object.keys(overlay.summaries)[0]
+    delete overlay.summaries[firstSlug]
+    fs.writeFileSync(path.join(root, 'i18n', 'zh-CN.json'),
+      JSON.stringify({locale: 'zh-CN', summaries: overlay.summaries, methodSummaries: overlay.methodSummaries}, null, 2))
+    assert.throws(
+      () => generateReference({
+        outputRoot: path.join(root, 'out'),
+        fragmentRoot: root,
+        locales: ['zh-CN'],
+        localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+        sidebarLocales: ['zh-CN'],
+        toolingSha: TOOLING_SHA,
+        generatedAt: GENERATED_AT,
+      }),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN/,
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('a complete zh-CN overlay generates every page, sidebar and manifest', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-complete-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    const overlay = writeZhOverlay(root)
+    const out = path.join(root, 'out')
+    const result = generateReference({
+      outputRoot: out,
+      fragmentRoot: root,
+      locales: ['zh-CN'],
+      localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+      sidebarLocales: ['zh-CN'],
+      toolingSha: TOOLING_SHA,
+      generatedAt: GENERATED_AT,
+    })
+    assert.equal(result.files.length, PAGE_COUNT)
+    const contentRoot = path.join(out, 'content/zh-CN/reference/cloud-sdk')
+    assert.ok(fs.existsSync(path.join(contentRoot, 'index.md')))
+    assert.ok(fs.existsSync(path.join(contentRoot, 'services/clusters.md')))
+    assert.ok(fs.existsSync(path.join(out, 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js')))
+    assert.ok(fs.existsSync(path.join(out, 'generated/zh-CN/manifests/cloud-sdk-derivation.json')))
+    const landing = fs.readFileSync(path.join(contentRoot, 'index.md'), 'utf8')
+    assert.match(landing, /中文摘要 0/)
+    assert.ok(overlay.pages.some(page => page.slug === '/cloud-sdk'))
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
   }
 })

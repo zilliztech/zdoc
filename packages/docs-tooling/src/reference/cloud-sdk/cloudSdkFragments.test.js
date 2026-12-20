@@ -146,8 +146,8 @@ test('categories carry the three planes with both locales', () => {
   assert.deepEqual(categories.categories.map(category => category.dir), ['global-plane', 'region-plane', 'data-plane'])
 })
 
-test('P0 publishes English only and the zh overlay is optional until the flip', () => {
-  assert.deepEqual(LOCALES, ['en'])
-  assert.deepEqual(Object.keys(LOCALE_ROOTS), ['en'])
+test('P3 locales include zh-CN while the overlay is absent from the committed meta', () => {
+  assert.deepEqual(LOCALES, ['en', 'zh-CN'])
+  assert.deepEqual(Object.keys(LOCALE_ROOTS), ['en', 'zh-CN'])
   assert.equal(loadTranslations(META_DIR, 'zh-CN'), null)
 })
