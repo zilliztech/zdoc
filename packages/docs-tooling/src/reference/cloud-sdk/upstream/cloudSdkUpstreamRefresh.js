@@ -729,6 +729,7 @@ async function runRefresh({
                 outputRoot: path.join(stage, 'generated'),
                 fragmentRoot: stagedMeta,
                 categoriesPath: path.join(stagedMeta, 'categories.json'),
+                locales: ['en'],
                 toolingSha: '0'.repeat(40),
                 generatedAt,
             })

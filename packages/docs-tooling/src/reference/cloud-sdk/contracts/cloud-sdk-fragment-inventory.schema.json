@@ -14,7 +14,8 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
-        "en": { "type": "object", "additionalProperties": false, "required": ["root"], "properties": { "root": { "const": "content/en/reference/cloud-sdk" } } }
+        "en": { "type": "object", "additionalProperties": false, "required": ["root"], "properties": { "root": { "const": "content/en/reference/cloud-sdk" } } },
+        "zh-CN": { "type": "object", "additionalProperties": false, "required": ["root"], "properties": { "root": { "const": "content/zh-CN/reference/cloud-sdk" } } }
       }
     },
     "pages": {

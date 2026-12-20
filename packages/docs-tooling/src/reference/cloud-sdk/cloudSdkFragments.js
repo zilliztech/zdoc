@@ -64,15 +64,15 @@ const categoriesSchema = {
   },
 }
 
-// P0 publishes English only (D8 defers ja-JP; `localizedSites: []` in the
-// registry keeps cloud-sdk out of translation units and landing reconciliation
-// until the P3 zh flip adds the zh-CN root here).
+// P3: zh-CN rides the same fragment set with `meta/i18n/zh-CN.json` as the
+// prose overlay. ja-JP stays deferred (D8).
 const LOCALE_ROOTS = Object.freeze({
   en: 'content/en/reference/cloud-sdk',
+  'zh-CN': 'content/zh-CN/reference/cloud-sdk',
 })
-const LOCALES = Object.freeze(['en'])
-const SUPPORTED_LOCALES = Object.freeze(['en'])
-const TRANSLATED_LOCALES = Object.freeze([])
+const LOCALES = Object.freeze(['en', 'zh-CN'])
+const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN'])
+const TRANSLATED_LOCALES = Object.freeze(['zh-CN'])
 
 const PLANE_CATEGORIES = Object.freeze({
   global: 'global-plane',
