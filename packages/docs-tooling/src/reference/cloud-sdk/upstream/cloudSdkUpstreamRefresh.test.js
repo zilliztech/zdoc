@@ -830,6 +830,197 @@ test('setPageGate keeps the bootstrap key position when a gate is inserted', () 
     assert.deepEqual(Object.keys(setPageGate(plainMethod, 'include')), ['schemaVersion', 'kind', 'summary', 'docstring', 'nextChannel', 'params'])
 })
 
+// ---------------------------------------------------------------------------
+// Agent describe + triage stage (plan 2026-12-19, PR 1): default off is
+// byte-identical to a run without the stage; a scripted client adopts prose
+// onto new nodes only; a failing gateway degrades to the seeder bytes.
+
+// Build decisions for every candidate record of the user payload, the same
+// shape the gateway will emit: document prose for hubs / methods / params,
+// a report-only proposal for reworded-summary ids.
+function scriptedAgentDecisions(user) {
+    const lines = []
+    for (const raw of user.split('\n')) {
+        if (!raw.startsWith('{')) continue
+        const record = JSON.parse(raw)
+        if (record.kind === 'hub') {
+            lines.push({
+                id: record.id, verdict: 'document', reason: 'grounded on the class docstring', confidence: 0.9,
+                summary: `Curated hub summary for ${record.mount}.`,
+                evidence: [{source: 'docstring', ref: 'docstring'}],
+            })
+        } else if (record.kind === 'method') {
+            const invocation = record.required.length > 0
+                ? `client.${record.mount}.${record.name}(\n${record.required.map(name => `        ${name}="sample",`).join('\n')}\n    )`
+                : `client.${record.mount}.${record.name}()`
+            const body = record.iteration ? `for item in ${invocation}:\n    print(item)` : `result = ${invocation}`
+            const indented = body.split('\n').map(line => `    ${line}`).join('\n')
+            lines.push({
+                id: record.id, verdict: 'document', reason: 'grounded on the anchor', confidence: 0.85,
+                summary: `Curated summary for ${record.name}.`,
+                example: `from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n${indented}`,
+                params: Object.fromEntries(record.params.map(param => [param.name, `Curated description for ${param.name}.`])),
+                evidence: [{source: 'docstring', ref: 'docstring'}],
+            })
+        } else if (record.kind === 'param') {
+            lines.push({
+                id: record.id, verdict: 'document', reason: 'grounded on the operation', confidence: 0.8,
+                description: `Curated description for ${record.name}.`,
+                evidence: [{source: 'docstring', ref: 'docstring'}],
+            })
+        } else {
+            lines.push({
+                id: record.id, verdict: 'document', reason: 'the rewording adds reader facts', confidence: 0.7,
+                proposal: `Curated proposal for ${record.mount}.`,
+                evidence: [{source: 'docstring', ref: 'docstring'}],
+            })
+        }
+    }
+    return lines.map(line => JSON.stringify(line)).join('\n')
+}
+
+test('runRefresh: the agent stage off keeps every byte identical to a run without the stage', async () => {
+    const baseline = setupFixture()
+    const explicit = setupFixture()
+    try {
+        const withoutAgent = await runRefresh(runOptions(baseline, {apply: true}))
+        const withOff = await runRefresh(runOptions(explicit, {apply: true, agentMode: 'off'}))
+        assert.deepEqual(treeDigest(explicit.metaDir), treeDigest(baseline.metaDir), 'agent off installs the same bytes')
+        assert.equal(
+            fs.readFileSync(path.join(explicit.outDir, 'refresh-plan.md'), 'utf8'),
+            fs.readFileSync(path.join(baseline.outDir, 'refresh-plan.md'), 'utf8'),
+            'agent off renders the same plan',
+        )
+        assert.equal(withoutAgent.agent, undefined)
+        assert.equal(withOff.agent, undefined)
+        // A dry run with the stage requested must not even build candidates.
+        const dry = setupFixture()
+        try {
+            const before = treeDigest(dry.metaDir)
+            const report = await runRefresh(runOptions(dry, {agentMode: 'apply', agentClient: {model: 'fake', decide: async () => ''}}))
+            assert.equal(report.status, 'refresh-available')
+            assert.equal(report.agent, undefined, 'the stage runs only with --apply')
+            assert.deepEqual(treeDigest(dry.metaDir), before)
+        } finally {
+            fs.rmSync(dry.root, {recursive: true, force: true})
+        }
+    } finally {
+        fs.rmSync(baseline.root, {recursive: true, force: true})
+        fs.rmSync(explicit.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: a scripted gateway adopts prose onto new nodes only and reports the rest', async () => {
+    const fixture = setupFixture()
+    try {
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            agentMode: 'apply',
+            agentClient: {model: 'fake-model', decide: ({user}) => scriptedAgentDecisions(user)},
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        assert.equal(report.status, 'applied')
+        // The narrative ledger is untouched by the agent stage.
+        assert.deepEqual(report.narrative, {
+            preservedPages: PINNED_HUBS - 1,
+            preservedMethods: PINNED_METHODS - CREDENTIALS_METHODS,
+            seededPages: ['widgets'],
+            seededMethods: ['acl#list_widget_links', ...serviceOf(fixture.next, 'widgets').methods.map(method => `widgets#${method.name}`)].sort(),
+            orphanedParamDescriptions: ['acl#list_acl_groups.group_name'],
+            gate: {include: NEXT_PAGES - 1, none: 0},
+            preservedDocstringChanged: {pages: ['models'], methods: ['acl#list_acl_groups']},
+        })
+        // New nodes carry the agent prose; audited narrative and shared
+        // fragments do not move.
+        assert.equal(readJson(path.join(fixture.metaDir, 'services', 'widgets.json')).summary, 'Curated hub summary for widgets.')
+        const added = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_widget_links.json'))
+        assert.equal(added.summary, 'Curated summary for list_widget_links.')
+        assert.ok(added.example.includes('client.acl.list_widget_links'), 'the agent example landed on the new page')
+        for (const param of added.params.filter(candidate => !candidate.plumbing)) {
+            assert.equal(param.description, `Curated description for ${param.name}.`)
+        }
+        const lastAclMethod = requireService(COMMITTED_SKELETON, 'acl').methods.at(-1).name
+        const changed = readJson(path.join(fixture.metaDir, 'services', 'acl', `${lastAclMethod}.json`))
+        assert.equal(changed.params.find(param => param.name === 'extra_filter').description, 'Curated description for extra_filter.')
+        assert.equal(readJson(path.join(fixture.metaDir, 'services', 'acl.json')).summary, 'CURATED acl page summary.', 'surviving pages keep their reviewed summary')
+        assert.equal(readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_acl_groups.json')).summary, 'CURATED list_acl_groups summary.', 'proposals never apply')
+        assert.equal(
+            fs.readFileSync(path.join(fixture.metaDir, 'fragments', 'transport-parameters.md'), 'utf8'),
+            fs.readFileSync(path.join(COMMITTED_META, 'fragments', 'transport-parameters.md'), 'utf8'),
+        )
+        // Report: adopted / proposals / no degrades, artifacts written.
+        assert.equal(report.agent.status, 'apply')
+        assert.equal(report.agent.model, 'fake-model')
+        assert.ok(report.agent.adopted.length >= 3, `hub, the new method and the new param were adopted: ${JSON.stringify(report.agent.adopted)}`)
+        assert.deepEqual(report.agent.proposals.map(entry => entry.id).sort(), ['summary-proposal:hub:models', 'summary-proposal:method:acl#list_acl_groups'])
+        assert.equal(report.agent.degraded.length, 0)
+        assert.ok(fs.existsSync(path.join(fixture.outDir, 'agent-candidates.json')))
+        assert.ok(fs.existsSync(path.join(fixture.outDir, 'agent-report.json')))
+        // The plan renders the agent section and the extra checklist line.
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### Agent stage \(describe \+ triage\)/)
+        assert.match(markdown, /status: \*\*apply\*\* · model `fake-model`/)
+        assert.match(markdown, /#### Proposals — NOT applied/)
+        assert.match(markdown, /Re-read the Adopted list in the agent stage/)
+        assert.match(markdown, /### Verification in this run/, 'the agent section sits between narrative and verification')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: a failing gateway degrades the stage and installs the seeder bytes', async () => {
+    const baseline = setupFixture()
+    const fixture = setupFixture()
+    try {
+        const withoutAgent = await runRefresh(runOptions(baseline, {apply: true}))
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            agentMode: 'apply',
+            agentClient: {model: 'fake-model', decide: async () => { throw new Error('gateway down') }},
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        assert.equal(report.status, 'applied', 'the refresh still lands the pin bump')
+        assert.equal(report.agent.status, 'degraded')
+        assert.ok(report.agent.degraded.length > 0)
+        assert.equal(report.agent.adopted.length, 0)
+        assert.deepEqual(treeDigest(fixture.metaDir), treeDigest(baseline.metaDir), 'a fully degraded stage installs the seeder bytes of a run without the stage')
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /status: \*\*degraded\*\*/)
+        assert.doesNotMatch(markdown, /Re-read the Adopted list/, 'no adopted checklist line when nothing was adopted')
+    } finally {
+        fs.rmSync(baseline.root, {recursive: true, force: true})
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('renderRefreshReportMarkdown collapses the agent section under the PR-body budget', () => {
+    const empty = {added: [], removed: [], changed: [], docstringOnly: []}
+    const agent = {
+        status: 'apply', mode: 'apply', model: 'm', calls: 9,
+        counts: {candidates: 2000, hubs: 40, methods: 1900, params: 50, summaryProposals: 10},
+        adopted: Array.from({length: 1900}, (_, index) => ({id: `method:m#method_${index}`, confidence: 0.9, evidence: ['docstring']})),
+        needsHuman: [],
+        proposals: [],
+        degraded: [],
+        skipped: [],
+        parseErrors: [],
+    }
+    const markdown = renderRefreshReportMarkdown({
+        schemaVersion: '1.0',
+        generatedAt: NOW.toISOString(),
+        status: 'applied',
+        source: {id: 'zilliz-sdk', repository: 'zilliztech/zilliz-cloud'},
+        from: {version: COMMITTED_SKELETON.source.version, tag: COMMITTED_SKELETON.source.tag, commit: PIN},
+        to: {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT},
+        diff: {clientChanged: false, services: empty, pages: {added: [], removed: []}, methods: empty, methodCount: {before: 451, after: 451}, anchors: {before: 144, after: 144, gained: [], lost: []}},
+        agent,
+    })
+    assert.ok(markdown.length <= 65000, `the collapsed plan fits GitHub's body window: ${markdown.length}`)
+    assert.match(markdown, /collapsed: the plan hit the PR-body budget/)
+    assert.match(markdown, /agent-report\.json/)
+    assert.doesNotMatch(markdown, /method_15[^0-9]/, 'per-item adopted entries are collapsed to counts')
+})
+
 test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the review checklist', () => {
     const empty = {added: [], removed: [], changed: [], docstringOnly: []}
     const applied = renderRefreshReportMarkdown({
