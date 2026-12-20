@@ -13,7 +13,7 @@ in the design repository) and design 13 §6.
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `cli-upstream-drift-watchdog.yml` | daily `43 4 * * *` UTC + manual | Reads the public mirror's release tags, compares them with the lock's pin, writes report v2 and a dispatch plan, and dispatches the refresh workflow for a newer published release. |
-| `cli-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Resolves the target release to its monorepo version-bump commit, re-extracts the Click skeleton, re-verifies the committed baseline, rewrites the lock + skeleton, and opens a Draft PR against `master` when review is needed. |
+| `cli-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Resolves the target release to its monorepo version-bump commit, re-extracts the Click skeleton, reconciles fragments against that skeleton, installs inventory + skeleton, writes the lock last, and opens a Draft PR against `master` when review is needed. |
 
 When the CLI command tree is unchanged apart from source commit and release, and the gap report has no outstanding drift,
 the refresh retains its evidence and skips the PR. The reviewed pin stays
@@ -89,9 +89,13 @@ gh workflow run cli-upstream-refresh.yml \
 `release` empty means the newest published release. `source` must equal the
 lock's source id and `base_ref` must be `master`; the workflow validates both
 before any paid stage. The gate refuses when an open refresh PR already exists.
-The resulting PR moves `cli-upstream-lock.json` and `cli-upstream-skeleton.json`
-together and carries the gap report, which is the triage input for the next
-content batch.
+The resulting PR moves the command fragments, `fragment-inventory.json`,
+`cli-upstream-skeleton.json` and `cli-upstream-lock.json` together (lock last)
+and carries the gap report plus the narrative/pending-translation list, which
+is the triage input for review. Missing x-i18n keys are listed fail-closed;
+the refresh does not invent translations or start paid translation. Hidden
+commands stay ledger-gated, and a new command whose group has no existing
+category mapping fails closed.
 
 ## When the watchdog fails
 

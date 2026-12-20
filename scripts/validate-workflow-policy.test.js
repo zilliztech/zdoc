@@ -4438,3 +4438,40 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('the cloud-sdk refresh agent stage rides the provisioned gateway chain with a gated key environment', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const file = path.join(process.cwd(), '.github/workflows/cloud-sdk-upstream-refresh.yml')
+  const mutations = [
+    ['an always-on gateway key', source => source.replace(
+      "AGENTIC_PROVIDER_API_KEY: ${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}",
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}'),
+      'cloud-sdk-upstream-refresh.yml: the gateway key enters the environment only when the resolved mode is non-empty, via the exact provisioned chain'],
+    ['a lane-private model variable', source => source.replace(
+      'CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}',
+      'CLOUD_SDK_AGENT_MODEL: ${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODEL }}'),
+      'cloud-sdk-upstream-refresh.yml: the agent model must ride the exact provisioned chain with the dispatch override first'],
+    ['a mode resolver without the whitelist glob', source => source.replace(
+      "''|off|proposals|apply) ;;",
+      '*) mode="x" ;;'),
+      'cloud-sdk-upstream-refresh.yml: the agent mode value must be whitelisted by a whole-value case glob before anything echoes it'],
+    ['the key name leaking as a value argument', source => source.replace(
+      '--api-key-env AGENTIC_PROVIDER_API_KEY', '--api-key-env "$API_KEY_NAME"'),
+      'cloud-sdk-upstream-refresh.yml: the CLI must read the gateway key by the AGENTIC_PROVIDER_API_KEY name; the value is never an argument'],
+  ]
+  for (const [name, mutate, expected] of mutations) {
+    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cloud-sdk-agent-policy-'))
+    try {
+      fs.cpSync(sourceDirectory, directory, { recursive: true })
+      const destination = path.join(directory, 'cloud-sdk-upstream-refresh.yml')
+      const original = fs.readFileSync(file, 'utf8')
+      const mutated = mutate(original)
+      assert.notEqual(mutated, original, `${name} mutation must change source`)
+      fs.writeFileSync(destination, mutated)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(errors.includes(expected), `${name}: expected "${expected}"; got:\n${errors.join('\n')}`)
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true })
+    }
+  }
+})

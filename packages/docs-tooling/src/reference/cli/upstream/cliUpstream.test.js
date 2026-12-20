@@ -70,8 +70,11 @@ test('the committed lock pins one source whose fields the watchdog and extractor
     assert.equal(lock.sources.length, 1)
     assert.equal(source.id, 'zilliz-cli')
     assert.equal(source.repository, 'zilliztech/zilliz-cloud')
-    assert.equal(source.release.version, '2.0.5')
+    const skeleton = JSON.parse(fs.readFileSync(SKELETON, 'utf8'))
+    assert.equal(source.release.version, skeleton.source.release)
+    assert.equal(source.release.tag, `zilliz-v${skeleton.source.release}`)
     assert.match(source.pin.commit, /^[a-f0-9]{40}$/)
+    assert.equal(source.pin.commit, skeleton.source.commit)
     assert.equal(cliSourceDir(source), 'vdc/zilliz-cli/src')
 })
 

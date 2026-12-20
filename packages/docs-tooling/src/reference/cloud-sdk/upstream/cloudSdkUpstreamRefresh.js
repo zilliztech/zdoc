@@ -19,8 +19,8 @@
 // refresh workflow owns git delivery, and the lock is the last file installed,
 // so it never moves without the skeleton and fragments it was derived from.
 //
-// Unlike the Terraform refresh (lock + skeleton only), this lane regenerates
-// the fragments too: the page set is derived from the pinned skeleton
+// Like the CLI and Terraform refresh lanes, this lane regenerates the
+// fragments too: the page set is derived from the pinned skeleton
 // (design/15 §11.5), so a pin bump that left the fragments behind would fail
 // parity on the very commit it produced.
 
@@ -577,6 +577,9 @@ async function runRefresh({
     agentClient = null,
     agentLimits = {},
     exampleValidator = null,
+    // `--agent-decisions` replay: re-validate a recorded agent-decisions.jsonl
+    // at zero cost instead of calling the gateway (plan §7.3).
+    agentReplayContent = null,
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     // The lock lives one level below meta/ (`meta/upstream/`), so the default
@@ -705,10 +708,13 @@ async function runRefresh({
                     mode: agentMode,
                     limits: agentLimits,
                     ...(exampleValidator ? {exampleValidator} : {}),
+                    ...(agentReplayContent ? {replayContent: agentReplayContent} : {}),
                 })
                 if (outDir) {
                     writeJsonAtomic(path.join(scratch, 'agent-candidates.json'), candidates.records)
                     writeJsonAtomic(path.join(scratch, 'agent-report.json'), agent)
+                    const recorded = (agent.transcript ?? []).map(entry => entry.content).join('\n')
+                    if (recorded) writeJsonAtomic(path.join(scratch, 'agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
                 }
             }
             // The mirrored fragments and the mirrored inventory must agree

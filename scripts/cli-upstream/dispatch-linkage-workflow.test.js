@@ -121,3 +121,15 @@ test('the refresh gate keys on the source slug and the delivery names the same b
   assert.match(delivery.run, /dispatch-pr-validation\.js/)
   assert.match(delivery.run, /localized-docs-validate\.yml/)
 })
+
+test('the refresh workflow stages the whole CLI meta tree after the publication contract', () => {
+  const refreshJob = refresh.jobs.refresh
+  const apply = stepNamed(refreshJob, 'Resolve and apply the pin bump')
+  const publication = stepNamed(refreshJob, 'Run the CLI publication contract')
+  const stage = stepNamed(refreshJob, 'Stage the pin bump and check whitespace')
+  assert.match(apply.run, /git status --porcelain -- "\$meta"/)
+  assert.equal(publication.run.trim(), 'pnpm test:cli-publication-contract')
+  assert.match(stage.run, /git add "\$META"/)
+  assert.match(stage.run, /packages\/docs-tooling\/src\/reference\/cli\/meta/)
+  assert.ok(indexOfStep(refreshJob.steps, 'Run the CLI publication contract') < indexOfStep(refreshJob.steps, 'Stage the pin bump and check whitespace'))
+})

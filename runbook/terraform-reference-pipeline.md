@@ -16,7 +16,7 @@ the shared closed vocabulary documented in
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `terraform-upstream-drift-watchdog.yml` | daily `31 5 * * *` UTC (disjoint from REST `17 4` and CLI `43 4`) + manual | Compares the newest **stable** `zilliztech/terraform-provider-zillizcloud` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-extracts the pinned schema to prove the committed skeleton is reproducible. |
-| `terraform-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Re-resolves the target release through the checksum-anchored offline extraction, rewrites the lock + skeleton together, and opens a Draft PR against `master` when review is needed. |
+| `terraform-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Re-resolves the target release through the checksum-anchored offline extraction, reconciles fragments against the new schema, installs inventory + skeleton, writes the lock last, and opens a Draft PR against `master` when review is needed. |
 
 When the full provider skeleton is unchanged and release discovery was complete,
 the refresh retains its evidence and skips the PR. The reviewed pin stays
@@ -62,32 +62,28 @@ the same `.md` files to the step summary:
 
 ## Reviewing and absorbing a refresh PR
 
-The PR moves exactly two files in one commit —
-`meta/upstream/terraform-upstream-lock.json` and
-`meta/upstream/terraform-upstream-skeleton.json` — and its body **is**
-`refresh-plan.md` from the run artifact: the skeleton diff plus, when
-resources were added or changed, the UAT3 validation checklist. Absorption is
-not a rubber-stamp merge; work through:
+The PR moves the provider fragments, examples, `fragment-inventory.json`,
+`meta/upstream/terraform-upstream-skeleton.json` and
+`meta/upstream/terraform-upstream-lock.json` in one commit (lock last). Its
+body **is** `refresh-plan.md` from the run artifact: the skeleton diff, the
+narrative layer (preserved / seeded / removed pages, pending zh overlay keys)
+and, when resources were added or changed, the UAT3 validation checklist.
+Absorption is not a rubber-stamp merge; work through:
 
-1. **Read the diff section** (`+added / ~changed / -removed` for resources and
-   data sources). It decides everything below.
-2. **Update fragments to the new schema.** The refresh PR moved only the lock
-   and the skeleton; the fragment reconciliation is the reviewer's job.
-   Bootstrap candidate fragments from the new schema
-   (`packages/docs-tooling/src/reference/terraform/scripts/bootstrap-from-schema.mjs`
-   with the release's `providers schema -json` and the provider source at the
-   new tag), then reconcile `meta/resources/*.json` and
-   `meta/data-sources/*.json` against the skeleton. The bootstrap script does
-   **not** stamp release-channel gates: re-apply `nextChannel` on every new or
-   regenerated fragment before publishing, or a refresh silently turns a
-   NEXT-staged page CURRENT. Run `node scripts/generate-reference-presentation.js`
-   if a landing gate changed.
+1. **Read the diff and narrative sections** (`+added / ~changed / -removed`
+   for resources and data sources, plus seeded pages). Surviving pages keep
+   reviewed titles, order, summaries, examples, import snippets and
+   `nextChannel`.
+2. **Curate seeded pages.** New pages are mechanically seeded from the schema
+   and, when needed, from the tagged provider docs/examples. The refresh does
+   not invent zh overlay entries.
 3. **Feed the zh overlay in the same PR.** Schema `MarkdownDescription`
-   strings are the zh translation keys (verbatim English). Any changed
+   strings are the zh translation keys (verbatim English). Any new or changed
    description requires the matching entry in `meta/i18n/zh-CN.json` in the
    same change; otherwise zh generation fails closed with
-   `TERRAFORM_TRANSLATION_INCOMPLETE`. That failure is the designed guardrail,
-   not a build bug — do not weaken the keying, add the keys.
+   `TERRAFORM_TRANSLATION_INCOMPLETE`. Missing keys are listed in the plan.
+   That failure is the designed guardrail, not a build bug — do not weaken
+   the keying, add the keys. Do not start paid translation from this lane.
 4. **Gate the schema face**: `node scripts/verify-terraform-schema-parity.mjs`
    (add `--schema <providers schema -json>` to re-derive the skeleton first, so
    a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`

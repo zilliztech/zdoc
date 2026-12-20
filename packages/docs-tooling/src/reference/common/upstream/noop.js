@@ -106,6 +106,9 @@ function classify(lane) {
     buildRefreshPrBody({...inputs, source, upstreamCommit: head, summary})
     if (restQuiet(inputs, summary, previousPin, source, head, identicalSpec)) return receiptKey(lane, source, head, null, 'HEAD^')
   } else if (files.includes(lock) && files.every(file => file === lock || file === skeleton)) {
+    // A fragment-moving refresh commits more than lock+skeleton, so it cannot
+    // be classified as a verified no-op. Source-only bumps that leave the
+    // command/page tree byte-identical still reach this branch.
     const plan = JSON.parse(fs.readFileSync('tmp/' + lane + '-upstream-refresh/refresh-plan.json', 'utf8'))
     if (releaseMetadataOnly(lane, source, previous(lock), current(lock), plan) &&
         releaseQuiet(lane, previous(skeleton), current(skeleton), plan)) {

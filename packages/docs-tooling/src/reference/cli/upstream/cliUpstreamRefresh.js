@@ -6,18 +6,25 @@
 //   release tag (public mirror) -> version-bump commit (private monorepo)
 //     -> re-extract the Click skeleton at that commit
 //     -> diff against the committed fragments
-//     -> write the lock + skeleton baseline
+//     -> (with --apply) stage the meta tree, reconcile fragments, mirror
+//          reviewed narrative onto surviving commands, run an English
+//          generation smoke gate, then install fragments + inventory +
+//          skeleton and write the lock last
 //
 // Read-only by default. `apply` is what a refresh PR runs; nothing here opens
-// the PR or pushes a branch, and the lock never moves without the skeleton it
-// was verified against moving in the same change.
+// the PR or pushes a branch, and the lock never moves without the skeleton and
+// fragments it was verified against moving in the same change. When the
+// caller has no real meta tree (unit tests that only pin lock/skeleton), apply
+// still writes the lock and skeleton together.
 
 const fs = require('node:fs')
+const os = require('node:os')
 const path = require('node:path')
 
 const {loadFragmentGroups} = require('../cliFragments')
 const {extractUpstreamSkeleton, loadCliUpstreamLock, readSkeletonFile, validateSkeleton} = require('./cliUpstream')
 const {buildUpstreamGapReport, renderGapReportMarkdown} = require('./cliUpstreamDiff')
+const {installCliMetaTree, reconcileCliFragments} = require('./cliFragmentReconcile')
 const {
     GITHUB_API,
     compareVersions,
@@ -176,8 +183,8 @@ function renderRefreshReportMarkdown(report) {
     lines.push('')
     lines.push(
         report.status === 'applied'
-            ? 'The lock pin and the skeleton baseline were rewritten from the new commit, and the skeleton was validated against the new lock.'
-            : 'Dry run: the pin bump is available; re-run with `--apply` to write the lock and skeleton.',
+            ? 'The fragments, inventory, skeleton baseline and lock pin were rewritten from the new commit. The lock is the last file installed.'
+            : 'Dry run: the pin bump is available; re-run with `--apply` to stage fragments and write the lock last.',
     )
     if (report.gap) {
         lines.push('')
@@ -191,22 +198,45 @@ function renderRefreshReportMarkdown(report) {
         lines.push('')
         lines.push(renderGapReportMarkdown(report.gap))
     }
+    if (report.narrative) {
+        const {preservedCommands, seededCommands, removedCommands, seededOptions, skippedHiddenCommands, pendingTranslations, translationsComplete, generation} = report.narrative
+        lines.push('')
+        lines.push('### Narrative layer')
+        lines.push('')
+        lines.push(`- reviewed titles, order, prose, examples and x-i18n mirrored onto surviving commands: ${preservedCommands}`)
+        lines.push(`- new commands seeded from Click help: ${seededCommands.length}`)
+        lines.push(`- documented commands removed upstream: ${removedCommands.length}`)
+        lines.push(`- new option rows seeded: ${seededOptions.length}`)
+        lines.push(`- hidden commands left ledger-gated: ${skippedHiddenCommands.length}`)
+        const list = (label, items) => {
+            if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+        }
+        list('seeded commands', seededCommands)
+        list('removed commands', removedCommands)
+        list('seeded options', seededOptions)
+        list('skipped hidden commands', skippedHiddenCommands)
+        lines.push(`- pending x-i18n keys (fail-closed; no translation was invented): ${pendingTranslations.length}`)
+        list('pending translations', pendingTranslations)
+        lines.push(`- translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        if (generation) lines.push(`- generation smoke gate: ${generation.pages} English pages`)
+    }
     lines.push('')
     lines.push('### Review checklist')
     lines.push('')
     lines.push('- [ ] the target tag is the intended release and the provenance PR is the version bump')
     lines.push('- [ ] `--verify-skeleton` reproduces the committed baseline at the new pin')
-    lines.push('- [ ] the gap list above is triaged: new commands and drift are either batched into a content PR or recorded in the ledger')
-    lines.push('- [ ] `pnpm test:cli-upstream` and the change-scoped union are green')
+    lines.push('- [ ] seeded commands and options above are curated; hidden commands stay ledger-gated')
+    lines.push('- [ ] pending x-i18n keys listed above are filled by review; do not merge untranslated mechanical seeds')
+    lines.push('- [ ] `pnpm test:cli-upstream`, `pnpm test:cli-publication-contract` and the change-scoped union are green')
     return lines.join('\n')
 }
 
 /**
  * Resolve the newest published release (or `targetVersion`) to its monorepo
  * version-bump commit, re-extract the skeleton at that commit, and — with
- * `apply` — write the lock and skeleton baseline together. The extraction runs
- * before anything is written, so a failed checkout or reflection leaves the
- * committed state untouched.
+ * `apply` — reconcile fragments and write inventory, skeleton and lock together
+ * (lock last). The extraction runs before anything is written, so a failed
+ * checkout or reflection leaves the committed state untouched.
  */
 async function runRefresh({
     lockPath,
@@ -295,18 +325,42 @@ async function runRefresh({
     }
 
     if (apply) {
-        // Skeleton first, lock second: if the second rename fails the tree has a
-        // skeleton newer than the lock, which every verifier rejects loudly.
-        // The reverse order would leave a lock claiming content that was never
-        // extracted.
-        writeJsonAtomic(skeletonPath, skeleton)
-        writeJsonAtomic(lockPath, {schemaVersion: lock.schemaVersion, sources: [nextSource]})
+        const nextLock = {schemaVersion: lock.schemaVersion, sources: [nextSource]}
+        const metaRoot = fragmentsRoot ? path.resolve(fragmentsRoot, '..') : path.resolve(path.dirname(lockPath), '..')
+        const canReconcile = Boolean(
+            fragmentsRoot
+            && fs.existsSync(path.join(metaRoot, 'commands'))
+            && fs.existsSync(path.join(metaRoot, 'categories.json')),
+        )
+        if (canReconcile) {
+            const scratch = outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-'))
+            const stage = path.join(scratch, 'stage')
+            const stagedMeta = path.join(stage, 'meta')
+            try {
+                report.narrative = reconcileCliFragments({
+                    metaRoot,
+                    skeleton,
+                    ledger,
+                    version: target.versionText,
+                    generatedAt: now(),
+                    stageRoot: stagedMeta,
+                })
+                installCliMetaTree({from: stagedMeta, to: metaRoot, lockPath, lock: nextLock})
+            } finally {
+                if (!outDir) fs.rmSync(scratch, {recursive: true, force: true})
+            }
+        } else {
+            // Skeleton first, lock second: if the second rename fails the tree has a
+            // skeleton newer than the lock, which every verifier rejects loudly.
+            writeJsonAtomic(skeletonPath, skeleton)
+            writeJsonAtomic(lockPath, nextLock)
+        }
         // Re-read through the same validators CI uses, so a write that the
         // schema or the lock/skeleton pairing rejects fails the refresh run
         // instead of the next build.
         const verified = loadCliUpstreamLock(lockPath)
         readSkeletonFile(skeletonPath, {source: verified.source})
-        report.applied = {lockPath, skeletonPath, commit: nextSource.pin.commit}
+        report.applied = {lockPath, skeletonPath, commit: nextSource.pin.commit, fragments: canReconcile}
     }
 
     return writeRefreshReport(report, outDir)

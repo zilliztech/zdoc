@@ -221,10 +221,11 @@ open the PR with the built-in
 `GITHUB_TOKEN` (author `github-actions[bot]`) and dispatch `site-validation`,
 `shared-docs-validate`, and `localized-docs-validate` explicitly, because a
 `GITHUB_TOKEN`-created PR never triggers `pull_request` workflows. The same
-commit bumps the lock pin to the refreshed upstream commit with its content
-SHA (atomic adoption: the watchdog goes quiet exactly when the PR merges) and
-lands ledger proposals as conservative `deferred` ledger entries so the PR
-stays atomic; human review reclassifies them in the PR. For milvus
+commit lands fragments, titles, inventories, and ledger proposals as
+conservative `deferred` ledger entries, then bumps the lock pin last to the
+refreshed upstream commit with its content SHA (atomic adoption: the watchdog
+goes quiet exactly when the PR merges). Human review reclassifies ledger
+proposals in the PR. For milvus
 data-plane dispatches, pass `lifecycle_track` (e.g. `3.0.x`) to make the diff
 derive `x-added-at`/`x-last-modified`/`x-deprecated-since` suggestions; the
 applier binds lifecycle change-set values to those suggestions and requires an
