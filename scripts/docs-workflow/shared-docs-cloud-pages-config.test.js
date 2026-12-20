@@ -242,3 +242,12 @@ test('derives the Go monorepo repository and track from the real v2 configuratio
     assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
     assert.equal(outputs.track, 'master')
 })
+
+test('derives the Rust SDK repository and track from the real v2 configuration', () => {
+    const { status, stderr, outputs } = runConfigStep({ group: 'rust' })
+    assert.equal(status, 0, stderr)
+    assert.equal(outputs.sdk_repository, 'milvus-io/milvus-sdk-rust')
+    assert.deepEqual(JSON.parse(outputs.sdk_tracks), ['main'])
+    assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
+    assert.equal(outputs.track, 'master')
+})
