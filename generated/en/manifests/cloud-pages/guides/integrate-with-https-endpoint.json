@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "integrate-with-https-endpoint",
-  "master_sha": "7da33c0055857f164459372ee02b485166863203",
-  "dev_commit": "40c7116e628b644a453b1a08bf387c62e7621ff5",
+  "master_sha": "7ffa72eb044a198b1ac322a4d838bd850b3c45e2",
+  "dev_commit": "4f7b96f03ded231e2e269f7cd223452ef1114031",
   "channel": null,
   "source_sha256": "8e7c7d6b787031406baa191f12ea789696f6c578dac68e29b4afd66aa87cafe2",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",

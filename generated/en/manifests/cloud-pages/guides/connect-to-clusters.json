@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "connect-to-clusters",
-  "master_sha": "7da33c0055857f164459372ee02b485166863203",
-  "dev_commit": "40c7116e628b644a453b1a08bf387c62e7621ff5",
+  "master_sha": "7ffa72eb044a198b1ac322a4d838bd850b3c45e2",
+  "dev_commit": "4f7b96f03ded231e2e269f7cd223452ef1114031",
   "channel": null,
   "source_sha256": "04f5cde0988403710c20069dc04195fcf39d3304ab7b84cbf131889d9bb3a115",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
