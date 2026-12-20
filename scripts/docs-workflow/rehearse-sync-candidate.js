@@ -14,16 +14,23 @@ const COMMIT_SHA = /^[0-9a-f]{40}$/;
 // verifies the composed candidate before it opens its PR. This rehearsal runs
 // the same compose → regenerate → verify sequence plus an MDX compile sweep
 // over the regenerated content (the sweep module's header explains the
-// 2026-12-19 #2460 failure class it closes) in a read-only local checkout —
-// nothing is pushed — so site validation's sync-candidate rehearsal job can
-// surface a cross-boundary break (a tooling change the dev tip cannot absorb,
-// or dev-owned drift master's harness cannot route) on the pull request
-// instead of in the production sync. Attribution is the caller's business:
-// rerun this script with origin/master's tip in a separate worktree and
-// compare, exactly like the workflow's attribution step does.
+// 2026-12-19 #2460 failure class it closes) and the Translation suite against
+// the composed tree (the 2026-12-20 #2486 sync failed because PR CI ran those
+// tests on master's leftover generated Python pages) in a read-only local
+// checkout — nothing is pushed — so site validation's sync-candidate rehearsal
+// job can surface a cross-boundary break (a tooling change the dev tip cannot
+// absorb, or dev-owned drift master's harness cannot route) on the pull
+// request instead of in the production sync. Attribution is the caller's
+// business: rerun this script with origin/master's tip in a separate worktree
+// and compare, exactly like the workflow's attribution step does.
+
+// The rehearsal checks out the full `dev` tip, whose tracked-path listings
+// already exceed Node's default 1 MiB spawnSync buffer. Keep the same 32 MiB
+// ceiling as the other workflow git helpers.
+const GIT_MAX_BUFFER = 32 * 1024 * 1024;
 
 function runGit(cwd, args, {allowFailure = false} = {}) {
-  const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
+  const result = spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
     throw new Error(result.stderr.trim() || result.stdout.trim() || `git ${args[0]} exited ${result.status}`);
@@ -84,7 +91,7 @@ function composeCandidate(cwd, {devSha, toolingSha, log}) {
 }
 
 function requireNoTrackedChanges(cwd, moment) {
-  const output = spawnSync('git', ['status', '--porcelain=v1', '--untracked-files=no', '-z'], {cwd, encoding: 'utf8'});
+  const output = spawnSync('git', ['status', '--porcelain=v1', '--untracked-files=no', '-z'], {cwd, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER});
   if (output.error) throw output.error;
   if (output.stdout.trim()) throw new Error(`Working tree has uncommitted tracked changes ${moment}`);
 }
@@ -115,6 +122,10 @@ function rehearseSyncCandidate({
   // the candidate so @mdx-js/mdx resolves from the candidate's own apps/docs.
   run({command: process.execPath, args: [path.join(__dirname, 'rehearse-sync-candidate-mdx-sweep.js')]}, {cwd, env: environment});
   run({command: 'pnpm', args: ['docs-tooling', 'validate-revision-inventory', '--site', 'en']}, {cwd, env: environment});
+  // PR tooling checks run on master's tree. The post-merge sync validates the
+  // composed candidate, whose generated pages can already have moved. Run the
+  // Translation suite here so that class of break fails the pull request.
+  run({command: 'pnpm', args: ['test:translation']}, {cwd, env: environment});
 
   const headSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
   if (headSha !== regenerated.candidateSha) throw new Error('HEAD moved away from the verified candidate');
