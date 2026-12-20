@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: false
 deprecate_since: false
 notebook: false
-description: "`addfileresource()` を介して以前に登録されたファイルリソースを Milvus クラスターから削除します。この呼び出しは冪等です。現在登録されていない名前を削除しても、例外は発生せず正常に完了します。 | Python"
+description: "\"`addfileresource()` を介して以前に登録されたファイルリソースを Milvus クラスターから削除します。この呼び出しは冪等です。現在登録されていない名前を削除しても、例外は発生せず正常に完了します。 | Python\" | Python"
 type: docx
 token: DLsXdlRA3odugzx4sIccnBVKn0d
 sidebar_position: 3
@@ -25,12 +25,15 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # remove_file_resource()
 
 `add_file_resource()` を介して以前に登録されたファイルリソースを Milvus クラスターから削除します。この呼び出しは冪等です。現在登録されていない名前を削除しても、例外は発生せず正常に完了します。
+
+**例外：**
+
+- **[MilvusException](./Exceptions-MilvusException)**
+
+    この操作中に何らかのエラーが発生した場合、この例外がスローされます。
 
 ## リクエスト構文\{#request-syntax}
 
@@ -42,19 +45,23 @@ remove_file_resource(
 )
 ```
 
-**パラメータ**:
+**パラメーター：**
 
-- **name** (*str*) -<br/>
-   `add_file_resource()` に元々渡された、削除するリソースの名前です。
+- **name** (*str*)
+ `add_file_resource()` にもともと渡した、削除するリソースの名前です。
 
-- **timeout** (*float* | *None*) -<br/>
-   この操作のタイムアウト時間（秒）です。値が `None` の場合、タイムアウトは適用されません。
+- **timeout** (*float* | *None*)
+ この操作のタイムアウト時間（秒）です。`None` の場合、タイムアウトは適用されません。
 
-**戻り値**:
+**戻り値の型：**
 
 *None*
 
-## 例\{#examples}
+**戻り値：**
+
+*None*
+
+## 例\{#example}
 
 ```python
 from pymilvus import MilvusClient
