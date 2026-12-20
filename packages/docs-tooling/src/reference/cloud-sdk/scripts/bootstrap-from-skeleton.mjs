@@ -52,7 +52,7 @@ const laneRoot = path.resolve(HERE, '..')
 const require = createRequire(import.meta.url)
 
 const {restUniverse, REST_META_RELATIVE} = require(path.join(laneRoot, 'cloudSdkParity.js'))
-const {assertInventoryShape, docstringBody, mountPath} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
+const {LOCALE_ROOTS, assertInventoryShape, docstringBody, mountPath} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
 const {defaultMethodExample} = require(path.join(laneRoot, 'cloudSdkExamples.js'))
 const {defaultParamDescription} = require(path.join(laneRoot, 'cloudSdkParamDescriptions.js'))
 
@@ -295,7 +295,7 @@ export function bootstrapFromSkeleton(options) {
   const inventory = {
     schemaVersion: '1.0',
     pageCount: pages.length,
-    locales: {en: {root: 'content/en/reference/cloud-sdk'}},
+    locales: Object.fromEntries(Object.entries(LOCALE_ROOTS).map(([locale, root]) => [locale, {root}])),
     pages,
   }
   assertInventoryShape(inventory)

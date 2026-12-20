@@ -224,3 +224,30 @@ test('real shared-docs groups parse cleanly and have canonical, collision-free c
             `${group}: unregistered watcher pages changed; register them in manual.yaml or add an explicit KNOWN_UNREGISTERED exception`)
     }
 })
+
+test('derives the Java SDK repository and track from the real v2 java configuration', () => {
+    const { status, stderr, outputs } = runConfigStep({ group: 'java' })
+    assert.equal(status, 0, stderr)
+    assert.equal(outputs.sdk_repository, 'milvus-io/milvus-sdk-java')
+    assert.deepEqual(JSON.parse(outputs.sdk_tracks), ['master'])
+    assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
+    assert.equal(outputs.track, 'master')
+})
+
+test('derives the Go monorepo repository and track from the real v2 configuration', () => {
+    const { status, stderr, outputs } = runConfigStep({ group: 'go' })
+    assert.equal(status, 0, stderr)
+    assert.equal(outputs.sdk_repository, 'milvus-io/milvus')
+    assert.deepEqual(JSON.parse(outputs.sdk_tracks), ['master'])
+    assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
+    assert.equal(outputs.track, 'master')
+})
+
+test('derives the Rust SDK repository and track from the real v2 configuration', () => {
+    const { status, stderr, outputs } = runConfigStep({ group: 'rust' })
+    assert.equal(status, 0, stderr)
+    assert.equal(outputs.sdk_repository, 'milvus-io/milvus-sdk-rust')
+    assert.deepEqual(JSON.parse(outputs.sdk_tracks), ['main'])
+    assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
+    assert.equal(outputs.track, 'master')
+})

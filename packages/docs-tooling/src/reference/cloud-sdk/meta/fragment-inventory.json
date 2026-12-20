@@ -4,6 +4,9 @@
   "locales": {
     "en": {
       "root": "content/en/reference/cloud-sdk"
+    },
+    "zh-CN": {
+      "root": "content/zh-CN/reference/cloud-sdk"
     }
   },
   "pages": [
