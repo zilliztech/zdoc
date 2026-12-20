@@ -113,7 +113,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This is an enumeration that provides the following constants. | Python"'
+    description: This is an enumeration that provides the following constants.
     last_modified: v2.5.x
     notebook: false
     type: docx
@@ -133,7 +133,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This function submits a bulk import job for open-source Milvus or Zilliz Cloud. | Python"'
+    description: This function submits a bulk import job for open-source Milvus or Zilliz Cloud.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -153,7 +153,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This function returns the current status of a bulk import job. | Python"'
+    description: This function returns the current status of a bulk import job.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -173,7 +173,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This function lists bulk import jobs with optional collection and pagination filters. | Python"'
+    description: This function lists bulk import jobs with optional collection and pagination filters.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -193,7 +193,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"A LocalBulkWriter instance rewrites your raw data locally in a format that Zilliz Cloud understands. | Python"'
+    description: A LocalBulkWriter instance rewrites your raw data locally in a format that Zilliz Cloud understands.
     last_modified: v2.5.x
     notebook: false
     type: docx
@@ -213,7 +213,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation appends records to the writer. | Python"'
+    description: This operation appends records to the writer.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -233,7 +233,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation commits the appended data. | Python"'
+    description: This operation commits the appended data.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -253,7 +253,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"An AzureConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python"'
+    description: An AzureConnectParam instance sets connection parameters for a RemoteBulkWriter instance.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -273,7 +273,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"A RemoteBulkWriter instance writes your raw data in a format that Zilliz Cloud understands into an AWS-S3-compatible bucket. | Python"'
+    description: A RemoteBulkWriter instance writes your raw data in a format that Zilliz Cloud understands into an AWS-S3-compatible bucket.
     last_modified: v2.5.x
     notebook: false
     type: docx
@@ -293,7 +293,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"An S3ConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python"'
+    description: An S3ConnectParam instance sets connection parameters for a RemoteBulkWriter instance.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -313,7 +313,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation appends records to the writer. | Python"'
+    description: This operation appends records to the writer.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -333,7 +333,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation commits the appended data. | Python"'
+    description: This operation commits the appended data.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -353,7 +353,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"A VolumeBulkWriter instance writes local data as files to a Zilliz Cloud volume for bulk import. | Python"'
+    description: A VolumeBulkWriter instance writes local data as files to a Zilliz Cloud volume for bulk import.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -373,7 +373,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation appends a single row of data to the internal buffer. When the buffer size exceeds the configured chunk size, the buffer is automatically flushed to local files and uploaded to the remote volume. | Python"'
+    description: This operation appends a single row of data to the internal buffer. When the buffer size exceeds the configured chunk size, the buffer is automatically flushed to local files and uploaded to the remote volume.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -393,7 +393,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation persists the buffered data to local files and uploads them to the remote volume configured in the VolumeBulkWriter instance. | Python"'
+    description: This operation persists the buffered data to local files and uploads them to the remote volume configured in the VolumeBulkWriter instance.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -413,7 +413,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"A `VolumeFileManager` instance maintains a connection to a specific Zilliz Cloud managed volume. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance. | Python"'
+    description: A `VolumeFileManager` instance maintains a connection to a specific Zilliz Cloud managed volume. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -433,7 +433,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"A `VolumeManager` instance maintains a connection to Zilliz Cloud''s Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance. | Python"'
+    description: A `VolumeManager` instance maintains a connection to Zilliz Cloud's Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -453,7 +453,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"BGEM3EmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the BGE M3 model to support embedding retrieval in Milvus. | Python"'
+    description: BGEM3EmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the BGE M3 model to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -473,7 +473,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation in BGEM3EmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in BGEM3EmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -493,7 +493,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -513,7 +513,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -533,7 +533,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"CohereEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Cohere embedding models to support embedding retrieval in Milvus. | Python"'
+    description: CohereEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Cohere embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -553,7 +553,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in CohereEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in CohereEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -573,7 +573,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -593,7 +593,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -613,7 +613,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the GeminiEmbeddingFunction module to support embedding retrieval in Milvus. | Python"'
+    description: Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the GeminiEmbeddingFunction module to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -633,7 +633,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -653,7 +653,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -673,7 +673,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -693,7 +693,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"InstructorEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the Instructor embedding model to support embedding retrieval in Milvus. | Python"'
+    description: InstructorEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the Instructor embedding model to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -713,7 +713,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in InstructorEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in InstructorEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -733,7 +733,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -753,7 +753,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -773,7 +773,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"JinaEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Jina AI embedding models to support embedding retrieval in Milvus. | Python"'
+    description: JinaEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Jina AI embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -793,7 +793,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in JinaEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in JinaEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -813,7 +813,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -833,7 +833,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -853,7 +853,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"MGTEEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using MGTE embedding models to support embedding retrieval in Milvus. | Python"'
+    description: MGTEEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using MGTE embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -873,7 +873,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in MGTEEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in MGTEEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -893,7 +893,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -913,7 +913,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -933,7 +933,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"MistralAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Mistral AI embedding models to support embedding retrieval in Milvus. | Python"'
+    description: MistralAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Mistral AI embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -953,7 +953,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in MistralAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in MistralAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -973,7 +973,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -993,7 +993,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1013,7 +1013,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the model2vec module to support embedding retrieval in Milvus. | Python"'
+    description: Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the model2vec module to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1033,7 +1033,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1053,7 +1053,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1073,7 +1073,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1093,7 +1093,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"NomicEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Nomic embedding models to support embedding retrieval in Milvus. | Python"'
+    description: NomicEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Nomic embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1113,7 +1113,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in NomicEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in NomicEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1133,7 +1133,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1153,7 +1153,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1173,7 +1173,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"OnnxEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Open Neural Network Exchange (ONNX) embedding models to support embedding retrieval in Milvus. | Python"'
+    description: OnnxEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Open Neural Network Exchange (ONNX) embedding models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1193,7 +1193,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in OnnxEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in OnnxEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1213,7 +1213,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1233,7 +1233,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1253,7 +1253,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"OpenAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using OpenAI models to support embedding retrieval in Milvus. | Python"'
+    description: OpenAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using OpenAI models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1273,7 +1273,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation in OpenAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in OpenAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1293,7 +1293,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1313,7 +1313,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1333,7 +1333,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"SentenceTransformerEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Sentence Transformer models to support embedding retrieval in Milvus. | Python"'
+    description: SentenceTransformerEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Sentence Transformer models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1353,7 +1353,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation in SentenceTransformerEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in SentenceTransformerEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1373,7 +1373,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1393,7 +1393,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1413,7 +1413,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"SpladeEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using SPLADE models to support embedding retrieval in Milvus. | Python"'
+    description: SpladeEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using SPLADE models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1433,7 +1433,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation in SpladeEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in SpladeEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1453,7 +1453,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1473,7 +1473,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1493,7 +1493,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"VoyageEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Voyage models to support embedding retrieval in Milvus. | Python"'
+    description: VoyageEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Voyage models to support embedding retrieval in Milvus.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1513,7 +1513,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in VoyageEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    description: This operation in VoyageEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1533,7 +1533,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    description: This operation takes in documents and encodes them into vector embeddings.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1553,7 +1553,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    description: This operation takes in a list of query strings and encodes each query into a vector embedding.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1573,7 +1573,7 @@ metadata:
     beta: PRIVATE
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve. | Python"'
+    description: "Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve."
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1593,7 +1593,7 @@ metadata:
     beta: PRIVATE
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \"get\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python"'
+    description: Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated "get" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1613,7 +1613,7 @@ metadata:
     beta: PRIVATE
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception. | Python"'
+    description: Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1633,7 +1633,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation changes the description of an existing role.'
+    description: This operation changes the description of an existing role.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1653,7 +1653,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates a role for role-based access control.'
+    description: This operation creates a role for role-based access control.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1673,7 +1673,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates a user.'
+    description: This operation creates a user.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1693,7 +1693,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation describes a specific role.'
+    description: This operation describes a specific role.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1713,7 +1713,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation describes a specific user.'
+    description: This operation describes a specific user.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1733,7 +1733,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops a custom role.'
+    description: This operation drops a custom role.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -1753,7 +1753,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops a user.'
+    description: This operation drops a user.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1773,7 +1773,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation grants the specified privilege or privilege group to the specified role.'
+    description: This operation grants the specified privilege or privilege group to the specified role.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1793,7 +1793,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation grants a role to a user.'
+    description: This operation grants a role to a user.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1813,7 +1813,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation lists all existing privilege groups.'
+    description: This operation lists all existing privilege groups.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1833,7 +1833,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists all custom roles.'
+    description: This operation lists all custom roles.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1853,7 +1853,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists the names of all existing users.'
+    description: This operation lists the names of all existing users.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1873,7 +1873,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation removes the specified privileges from a group.'
+    description: This operation removes the specified privileges from a group.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1893,7 +1893,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation revokes a privilege previously granted to a role on a specific object. Use this method to restrict a role''s access to a particular resource.'
+    description: This operation revokes a privilege previously granted to a role on a specific object. Use this method to restrict a role's access to a particular resource.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1913,7 +1913,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation revokes the specified privilege or privilege group from the specified role.'
+    description: This operation revokes the specified privilege or privilege group from the specified role.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1933,7 +1933,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation revokes the role assigned to a user.'
+    description: This operation revokes the role assigned to a user.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1953,7 +1953,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation updates the password of a specific user.'
+    description: This operation updates the password of a specific user.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -1973,7 +1973,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation updates the description of an existing user.'
+    description: This operation updates the description of an existing user.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -1993,7 +1993,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"An AsyncMilvusClient instance represents an asynchronous Python client that connects to a specific Zilliz Cloud cluster. It provides the same parameter sets and behaviors as MilvusClient, and the only difference lies in the way you call them.'
+    description: An AsyncMilvusClient instance represents an asynchronous Python client that connects to a specific Zilliz Cloud cluster. It provides the same parameter sets and behaviors as MilvusClient, and the only difference lies in the way you call them.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2013,7 +2013,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"A MilvusClient instance represents a Python client that connects to a specific Zilliz Cloud cluster.'
+    description: A MilvusClient instance represents a Python client that connects to a specific Zilliz Cloud cluster.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2033,7 +2033,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation closes the current Milvus client.'
+    description: This operation closes the current Milvus client.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2053,7 +2053,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.'
+    description: This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2073,7 +2073,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"A CollectionSchema instance represents the schema of a collection. A schema sketches the structure of a collection.'
+    description: A CollectionSchema instance represents the schema of a collection. A schema sketches the structure of a collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2093,7 +2093,7 @@ metadata:
     beta: NEAR DEPRECATE
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation adds a field to the schema of a collection.'
+    description: This operation adds a field to the schema of a collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2113,7 +2113,7 @@ metadata:
     beta: NEAR DEPRECATE
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation constructs a CollectionSchema object from a dictionary representation.'
+    description: This operation constructs a CollectionSchema object from a dictionary representation.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2133,7 +2133,7 @@ metadata:
     beta: NEAR DEPRECATE
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation converts a CollectionSchema object to a dictionary representation.'
+    description: This operation converts a CollectionSchema object to a dictionary representation.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2153,7 +2153,7 @@ metadata:
     beta: NEAR DEPRECATE
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation performs final validation checks on the CollectionSchema to detect any obvious problems.'
+    description: This operation performs final validation checks on the CollectionSchema to detect any obvious problems.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2173,7 +2173,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This is an enumeration that provides the following constants.'
+    description: This is an enumeration that provides the following constants.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2193,7 +2193,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"Defines a field''s name, data type, description, and additional schema options.'
+    description: Defines a field's name, data type, description, and additional schema options.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2213,7 +2213,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation constructs a FieldSchema object from a dictionary representation.'
+    description: This operation constructs a FieldSchema object from a dictionary representation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2233,7 +2233,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This operation converts a FieldSchema object to a dictionary representation.'
+    description: This operation converts a FieldSchema object to a dictionary representation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2253,7 +2253,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"A `Function` instance for generating vector embeddings from user-provided raw data or applying a reranking strategy to the search results in Milvus.'
+    description: A `Function` instance for generating vector embeddings from user-provided raw data or applying a reranking strategy to the search results in Milvus.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2273,7 +2273,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation adds a function to convert raw data into vector representations.'
+    description: This operation adds a function to convert raw data into vector representations.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2293,7 +2293,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation constructs a `Function` object from a dictionary representation.'
+    description: This operation constructs a `Function` object from a dictionary representation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2313,7 +2313,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation returns a dictionary representation of the `Function` object.'
+    description: This operation returns a dictionary representation of the `Function` object.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2333,7 +2333,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation validates the input and output fields of a function defined in the CollectionSchema.'
+    description: This operation validates the input and output fields of a function defined in the CollectionSchema.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2353,7 +2353,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This is an enumeration that provides the following constants.'
+    description: This is an enumeration that provides the following constants.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2373,7 +2373,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: Inherit
-    description: '"This is an enumeration that provides the following constants.'
+    description: This is an enumeration that provides the following constants.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -2393,7 +2393,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"Constructor behavior changed. New nullable property documented on the existing class page.'
+    description: Constructor behavior changed. New nullable property documented on the existing class page.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2413,7 +2413,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation adds a field to the schema of a struct element in an array of structs field.'
+    description: This operation adds a field to the schema of a struct element in an array of structs field.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2433,7 +2433,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation constructs a StructFieldSchema object from a dictionary representation.'
+    description: This operation constructs a StructFieldSchema object from a dictionary representation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2453,7 +2453,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation converts a StructFieldSchema object to a dictionary representation.'
+    description: This operation converts a StructFieldSchema object to a dictionary representation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2473,7 +2473,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation adds a new scalar field to an existing collection without recreating it. The field becomes available almost immediately with minimal delay due to internal schema synchronization.'
+    description: This operation adds a new scalar field to an existing collection without recreating it. The field becomes available almost immediately with minimal delay due to internal schema synchronization.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2493,7 +2493,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation adds a new function to the collection. Functions allow you to define custom processing logic such as BM25 scoring or embedding generation.'
+    description: This operation adds a new function to the collection. Functions allow you to define custom processing logic such as BM25 scoring or embedding generation.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2513,7 +2513,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation adds a new nullable struct field to an existing collection.'
+    description: This operation adds a new nullable struct field to an existing collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2533,7 +2533,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation adds a function-backed field to an existing collection. It is a high-level convenience wrapper that commits the schema change — the new output field plus the function definition — together with the index meta bound to the new output field. The server creates the index meta atomically with the schema change, so backfill compaction is never blocked on a missing vector index.'
+    description: This operation adds a function-backed field to an existing collection. It is a high-level convenience wrapper that commits the schema change — the new output field plus the function definition — together with the index meta bound to the new output field. The server creates the index meta atomically with the schema change, so backfill compaction is never blocked on a missing vector index.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2553,7 +2553,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation reassigns the alias of one collection to another.'
+    description: This operation reassigns the alias of one collection to another.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2573,7 +2573,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation changes the specified collection field parameters.'
+    description: This operation changes the specified collection field parameters.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2593,7 +2593,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation alters an existing function in the collection by replacing it with a new function schema.'
+    description: This operation alters an existing function in the collection by replacing it with a new function schema.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2613,7 +2613,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation alters the specified collection properties.'
+    description: This operation alters the specified collection properties.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2633,7 +2633,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates an alias for an existing collection.'
+    description: This operation creates an alias for an existing collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2653,7 +2653,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation supports creating a collection in two distinct ways quick setup or custom setup.'
+    description: This operation supports creating a collection in two distinct ways quick setup or custom setup.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2673,7 +2673,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates a collection schema.'
+    description: This operation creates a collection schema.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2693,7 +2693,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation displays the details of an alias.'
+    description: This operation displays the details of an alias.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2713,7 +2713,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists detailed information about a specific collection.'
+    description: This operation lists detailed information about a specific collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2733,7 +2733,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops a specified collection alias.'
+    description: This operation drops a specified collection alias.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2753,7 +2753,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops a collection.'
+    description: This operation drops a collection.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -2773,7 +2773,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation removes a field from an existing collection schema by field name or field ID.'
+    description: This operation removes a field from an existing collection schema by field name or field ID.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2793,7 +2793,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation drops an existing function from the collection.'
+    description: This operation drops an existing function from the collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2813,7 +2813,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation drops the specified collection properties.'
+    description: This operation drops the specified collection properties.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2833,7 +2833,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation removes a function field from an existing collection it drops the bound function, the field, and its backing index.'
+    description: This operation removes a function field from an existing collection it drops the bound function, the field, and its backing index.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2853,7 +2853,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists the statistics collected on a specific collection.'
+    description: This operation lists the statistics collected on a specific collection.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -2873,7 +2873,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation returns the progress of a specified external collection refresh job.'
+    description: This operation returns the progress of a specified external collection refresh job.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2893,7 +2893,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation checks whether a specific collection exists.'
+    description: This operation checks whether a specific collection exists.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2913,7 +2913,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists all existing aliases for a specific collection.'
+    description: This operation lists all existing aliases for a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2933,7 +2933,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists all existing collections.'
+    description: This operation lists all existing collections.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -2953,7 +2953,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation lists the external collection refresh jobs of all or specified collections.'
+    description: This operation lists the external collection refresh jobs of all or specified collections.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2973,7 +2973,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files.'
+    description: This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -2993,7 +2993,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation renames an existing collection.'
+    description: This operation renames an existing collection.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3013,7 +3013,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation processes the input data and generates tokenized output.'
+    description: This operation processes the input data and generates tokenized output.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3033,7 +3033,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation removes all entities while preserving the collection''s schema, constraints, and indexes. It is more efficient than deleting entities because it hides all entities flushed before the current timestamp from searches and queries and drops them in the background.'
+    description: This operation removes all entities while preserving the collection's schema, constraints, and indexes. It is more efficient than deleting entities because it hides all entities flushed before the current timestamp from searches and queries and drops them in the background.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3053,7 +3053,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation modifies the properties of the specified database.'
+    description: This operation modifies the properties of the specified database.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3073,7 +3073,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation creates a database.'
+    description: This operation creates a database.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3093,7 +3093,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation lists detailed information about the specified database.'
+    description: This operation lists detailed information about the specified database.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3113,7 +3113,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation drops the specified database.'
+    description: This operation drops the specified database.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3133,7 +3133,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation drops the setting of the specified properties.'
+    description: This operation drops the setting of the specified properties.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3153,7 +3153,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation lists all existing databases.'
+    description: This operation lists all existing databases.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3173,7 +3173,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation switches the client to use a different database. Future operations will use the specified database. The method validates that the database exists before switching.'
+    description: This operation switches the client to use a different database. Future operations will use the specified database. The method validates that the database exists before switching.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3193,7 +3193,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation changes the database currently in use.'
+    description: This operation changes the database currently in use.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3213,7 +3213,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation adds index parameters for a specific field in a collection.'
+    description: This operation adds index parameters for a specific field in a collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3233,7 +3233,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation changes the specified index properties.'
+    description: This operation changes the specified index properties.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3253,7 +3253,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation starts a compaction job that merges small segments in a collection to improve storage layout and query efficiency.'
+    description: This operation starts a compaction job that merges small segments in a collection to improve storage layout and query efficiency.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3273,7 +3273,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates an index for a specific collection.'
+    description: This operation creates an index for a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3293,7 +3293,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation describes a specific index.'
+    description: This operation describes a specific index.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3313,7 +3313,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops an index from a specific collection.'
+    description: This operation drops an index from a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3333,7 +3333,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation drops the specified index properties.'
+    description: This operation drops the specified index properties.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3353,7 +3353,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation dumps the messages of a physical channel between the given message IDs and timeticks.'
+    description: This operation dumps the messages of a physical channel between the given message IDs and timeticks.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3373,7 +3373,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation flushes the streaming data and seals segments. It is not advised to call this operation after all the data has been inserted into a collection to avoid small segments, which may degrade search performance.'
+    description: This operation flushes the streaming data and seals segments. It is not advised to call this operation after all the data has been inserted into a collection to avoid small segments, which may degrade search performance.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3393,7 +3393,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation flushes all collections in the current database. This ensures all inserted data is written to persistent storage.'
+    description: This operation flushes all collections in the current database. This ensures all inserted data is written to persistent storage.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3413,7 +3413,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined.'
+    description: This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3433,7 +3433,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation returns the current state of a compaction job. Use this after calling `compact()` to verify that compaction has completed.'
+    description: This operation returns the current state of a compaction job. Use this after calling `compact()` to verify that compaction has completed.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3453,7 +3453,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation returns whether a flush-all operation has completed. Use this after calling `flushall()` to check the flush status.'
+    description: This operation returns whether a flush-all operation has completed. Use this after calling `flushall()` to check the flush status.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3473,7 +3473,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation displays whether a specified collection or partition is loaded or not.'
+    description: This operation displays whether a specified collection or partition is loaded or not.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3493,7 +3493,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation gets the replication checkpoint state for a source cluster and source pchannel.'
+    description: This operation gets the replication checkpoint state for a source cluster and source pchannel.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3513,7 +3513,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation lists all compaction tasks still retained for a collection.'
+    description: This operation lists all compaction tasks still retained for a collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3533,7 +3533,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists all indexes of a specific collection.'
+    description: This operation lists all indexes of a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3553,7 +3553,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation lists all currently loaded segments for a collection, including information about row count, sort status, storage level, and memory size.'
+    description: This operation lists all currently loaded segments for a collection, including information about row count, sort status, storage level, and memory size.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3573,7 +3573,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation lists all persistent (flushed) segments for a collection, including information about row count, sort status, and storage level.'
+    description: This operation lists all persistent (flushed) segments for a collection, including information about row count, sort status, and storage level.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3593,7 +3593,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation lists a collection''s segments still retained in the requested lifecycle states.'
+    description: This operation lists a collection's segments still retained in the requested lifecycle states.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3613,7 +3613,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation loads the data of a specific collection into memory.'
+    description: This operation loads the data of a specific collection into memory.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3633,7 +3633,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"- isl0 (bool) -'
+    description: "- isl0 (bool) -"
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3653,7 +3653,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation prepares index parameters to build indexes for a specific collection.'
+    description: This operation prepares index parameters to build indexes for a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3673,7 +3673,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation loads the unloaded data of a loaded collection into memory.'
+    description: This operation loads the unloaded data of a loaded collection into memory.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3693,7 +3693,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation releases the data of a specific collection from memory.'
+    description: This operation releases the data of a specific collection from memory.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3713,7 +3713,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation creates a partition in the target collection.'
+    description: This operation creates a partition in the target collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3733,7 +3733,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation drops a specified partition from the current collection.'
+    description: This operation drops a specified partition from the current collection.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3753,7 +3753,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation displays the statistics collected on a specific partition.'
+    description: This operation displays the statistics collected on a specific partition.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3773,7 +3773,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation checks whether the specified partition exists in the specified collection.'
+    description: This operation checks whether the specified partition exists in the specified collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3793,7 +3793,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation lists the partitions in a specified collection.'
+    description: This operation lists the partitions in a specified collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3813,7 +3813,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation loads a specific set of partitions in a specified collection into memory.'
+    description: This operation loads a specific set of partitions in a specified collection into memory.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -3833,7 +3833,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation releases the partitions in a specified collection from memory.'
+    description: This operation releases the partitions in a specified collection from memory.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3853,7 +3853,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation creates a point-in-time snapshot of a collection. Use snapshots to back up collection data and metadata for disaster recovery or migration.'
+    description: This operation creates a point-in-time snapshot of a collection. Use snapshots to back up collection data and metadata for disaster recovery or migration.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3873,7 +3873,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation retrieves detailed metadata about a specific snapshot, including the source collection, partition names, creation timestamp, and storage location.'
+    description: This operation retrieves detailed metadata about a specific snapshot, including the source collection, partition names, creation timestamp, and storage location.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3893,7 +3893,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered.'
+    description: This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3913,7 +3913,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation queries the status and progress of an asynchronous restore snapshot job.'
+    description: This operation queries the status and progress of an asynchronous restore snapshot job.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -3933,7 +3933,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection.'
+    description: This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3953,7 +3953,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation lists all snapshot names. Optionally filter by collection name to list snapshots belonging to a specific collection.'
+    description: This operation lists all snapshot names. Optionally filter by collection name to list snapshots belonging to a specific collection.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3973,7 +3973,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files.'
+    description: This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -3993,7 +3993,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress.'
+    description: This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4013,7 +4013,7 @@ metadata:
     beta: ON REQUEST
     deprecate_since: false
     added_since: v3.0.x
-    description: '"This operation releases a snapshot pin created by `pinsnapshotdata()` so normal snapshot data garbage collection can resume.'
+    description: This operation releases a snapshot pin created by `pinsnapshotdata()` so normal snapshot data garbage collection can resume.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4033,7 +4033,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups.'
+    description: A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4053,7 +4053,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields.'
+    description: A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4073,7 +4073,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"An EmbeddingList instance represents a list of vector embeddings. You can use an EmbeddingList instance to build the query vectors in a search against a vector field in an Array of Structs field.'
+    description: An EmbeddingList instance represents a list of vector embeddings. You can use an EmbeddingList instance to build the query vectors in a search against a vector field in an Array of Structs field.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4093,7 +4093,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation adds a single vector embedding to the current EmbeddingList instance.'
+    description: This operation adds a single vector embedding to the current EmbeddingList instance.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4113,7 +4113,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation adds multiple vector embeddings to the current EmbeddingList instance.'
+    description: This operation adds multiple vector embeddings to the current EmbeddingList instance.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4133,7 +4133,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation clears the vector embeddings from the current EmbeddingList instance.'
+    description: This operation clears the vector embeddings from the current EmbeddingList instance.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4153,7 +4153,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation converts the current EmbeddingList instance into a flattened NumPy array containing all vector embeddings concatenated.'
+    description: This operation converts the current EmbeddingList instance into a flattened NumPy array containing all vector embeddings concatenated.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4173,7 +4173,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"This operation converts the current EmbeddingList instance into a two-dimensional (2D) NumPy array containing all vector embeddings.'
+    description: This operation converts the current EmbeddingList instance into a two-dimensional (2D) NumPy array containing all vector embeddings.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4193,7 +4193,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Factory class for field-level partial-update operations.'
+    description: Factory class for field-level partial-update operations.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4213,7 +4213,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Enum alias for field-level partial-update operation types.'
+    description: Enum alias for field-level partial-update operation types.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4233,7 +4233,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Creates an operation that appends incoming array elements to the existing field value during an upsert.'
+    description: Creates an operation that appends incoming array elements to the existing field value during an upsert.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4253,7 +4253,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Creates an operation that removes matching array elements from the existing field value during an upsert.'
+    description: Creates an operation that removes matching array elements from the existing field value during an upsert.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4273,7 +4273,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"Creates an explicit replacement operation for a field during an upsert.'
+    description: Creates an explicit replacement operation for a field during an upsert.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4293,7 +4293,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A FunctionChain instance composes a server-side function chain a named sequence of map and sort operations bound to one execution stage.'
+    description: A FunctionChain instance composes a server-side function chain a named sequence of map and sort operations bound to one execution stage.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4313,7 +4313,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A FunctionChainStage instance is one execution stage where a function chain can run.'
+    description: A FunctionChainStage instance is one execution stage where a function chain can run.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4333,7 +4333,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"A FunctionScore instance combines multiple Functions in a configurable manner. You can use a FunctionScore instance as a ranker to combine multiple reranking Functions.'
+    description: A FunctionScore instance combines multiple Functions in a configurable manner. You can use a FunctionScore instance as a ranker to combine multiple reranking Functions.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4353,7 +4353,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"The LexicalHighlighter configures post-processing term highlighting for text fields in search results. Highlighting annotates matched spans using customizable tags, and can return fragment-based snippets for improved readability and UI rendering. It does not impact retrieval, filtering, ranking, or scoring.'
+    description: The LexicalHighlighter configures post-processing term highlighting for text fields in search results. Highlighting annotates matched spans using customizable tags, and can return fragment-based snippets for improved readability and UI rendering. It does not impact retrieval, filtering, ranking, or scoring.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4373,7 +4373,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.6.x
-    description: '"Adds a query-term definition to a `LexicalHighlighter` configuration for highlighting text matched by filtering expressions (e.g., TEXTMATCH). This augments `highlightquery` with one entry describing which field and terms to highlight and which filter type produced them. Highlighting runs as post-processing and does not affect retrieval, filtering, ranking, or scoring.'
+    description: Adds a query-term definition to a `LexicalHighlighter` configuration for highlighting text matched by filtering expressions (e.g., TEXTMATCH). This augments `highlightquery` with one entry describing which field and terms to highlight and which filter type produced them. Highlighting runs as post-processing and does not affect retrieval, filtering, ranking, or scoring.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4393,7 +4393,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A SearchAggregation instance defines one level of bucket aggregation for a vector search.'
+    description: A SearchAggregation instance defines one level of bucket aggregation for a vector search.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4413,7 +4413,7 @@ metadata:
     beta: PUBLIC
     deprecate_since: false
     added_since: v3.0.x
-    description: '"A TopHits instance configures the representative entities returned from each SearchAggregation bucket.'
+    description: A TopHits instance configures the representative entities returned from each SearchAggregation bucket.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4433,7 +4433,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation deletes entities by their IDs or with a boolean expression.'
+    description: This operation deletes entities by their IDs or with a boolean expression.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4453,7 +4453,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation gets specific entities by their IDs.'
+    description: This operation gets specific entities by their IDs.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4473,7 +4473,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation conducts a hybrid vector search across multiple vector fields, combining and reranking the results of several ANN searches.'
+    description: This operation conducts a hybrid vector search across multiple vector fields, combining and reranking the results of several ANN searches.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -4493,7 +4493,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation inserts data into a specific collection.'
+    description: This operation inserts data into a specific collection.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4513,7 +4513,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation conducts a scalar filtering with a specified boolean expression.'
+    description: This operation conducts a scalar filtering with a specified boolean expression.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4533,7 +4533,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation conducts a scalar filtering with a specified boolean expression in an iterative manner.'
+    description: This operation conducts a scalar filtering with a specified boolean expression in an iterative manner.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4553,7 +4553,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation conducts a vector similarity search with an optional scalar filtering expression.'
+    description: This operation conducts a vector similarity search with an optional scalar filtering expression.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4573,7 +4573,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.5.x
-    description: '"This operation conducts a vector similarity search with an optional scalar filtering expression in an iterative manner.'
+    description: This operation conducts a vector similarity search with an optional scalar filtering expression in an iterative manner.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4593,7 +4593,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.3.x
-    description: '"This operation inserts new data or updates existing data in a specific collection, with optional partial updates for array fields.'
+    description: This operation inserts new data or updates existing data in a specific collection, with optional partial updates for array fields.
     last_modified: v2.6.x
     notebook: false
     type: docx
@@ -4613,7 +4613,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"BGERerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying BGE reranking model. | Python"'
+    description: BGERerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying BGE reranking model.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4633,7 +4633,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in BGERerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    description: This operation in BGERerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4653,7 +4653,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"CohereRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cohere reranking model. | Python"'
+    description: CohereRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cohere reranking model.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4673,7 +4673,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in CohereRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    description: This operation in CohereRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4693,7 +4693,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"CrossEncoderRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cross-Encoder reranking model. | Python"'
+    description: CrossEncoderRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cross-Encoder reranking model.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4713,7 +4713,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in CrossEncoderRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    description: This operation in CrossEncoderRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4733,7 +4733,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"JinaRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Jina AI reranking model. | Python"'
+    description: JinaRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Jina AI reranking model.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4753,7 +4753,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in JinaRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    description: This operation in JinaRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4773,7 +4773,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"VoyageRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Voyage reranking model. | Python"'
+    description: VoyageRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Voyage reranking model.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4793,7 +4793,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: v2.4.x
-    description: '"This operation in VoyageRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    description: This operation in VoyageRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4813,7 +4813,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"This operation uploads the local file at the specified source path to the target file path within the specified managed volume. | Python"'
+    description: This operation uploads the local file at the specified source path to the target file path within the specified managed volume.
     last_modified: v3.0.x
     notebook: false
     type: docx
@@ -4833,7 +4833,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"This operation creates a volume in the specified project and region. | Python"'
+    description: This operation creates a volume in the specified project and region.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4853,7 +4853,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"This operation deletes a volume. | Python"'
+    description: This operation deletes a volume.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4873,7 +4873,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"This operation returns detailed information about a specific volume. | Python"'
+    description: This operation returns detailed information about a specific volume.
     last_modified: 'false'
     notebook: false
     type: docx
@@ -4893,7 +4893,7 @@ metadata:
     beta: false
     deprecate_since: false
     added_since: 'false'
-    description: '"This operation lists volumes under a project with pagination. | Python"'
+    description: This operation lists volumes under a project with pagination.
     last_modified: 'false'
     notebook: false
     type: docx
