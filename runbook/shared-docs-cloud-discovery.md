@@ -112,6 +112,13 @@ slug and registers the page in `manual.yaml` (or replies `accept` to the PR's ad
 and the executor inserts the registration). Closing the PR is a complete reject: nothing else
 changed.
 
+Before relying on the lane, the config test parses `shared-docs/<group>/cloud-source.yaml`,
+`cloud-source.lock.yaml`, `manual.yaml`, `source.yaml` and `Variables.json` and runs the
+parser, lock-shape, canonical-order and watcher-binding checks over every real group.
+The typed identity check rejects an unregistered watcher page only when its derived page ID or
+publish path collides with a registered cloud page (`CLOUD_SOURCE_PAGE_IDENTITY_COLLISION`);
+novel unregistered pages remain allowed so layer 2 can still draft them under D4.
+
 Two guards keep a drafted new page from becoming a silent orphan. The validating build runs with
 `--require-registered-content`, so `content/` may only hold files `cloud_pages` or `transforms`
 declare and a branch with an unregistered new page cannot merge green. If one still merges, the
@@ -122,6 +129,25 @@ include the page.
 
 If the proposed page path is wrong for product reasons, edit the `cloud_pages` keys in the PR before
 merging. The logical path becomes the page identity, so a rename after merge is a different page.
+
+## Group onboarding status
+
+Current layer coverage for the shared-docs manuals (reviewed 2026-12-20):
+
+| Group | Layer 0 discovery | Layer 1 transforms | Layer 2 cloud pages | Notes |
+| --- | --- | --- | --- | --- |
+| `node` | marker-gap report only | yes (`manual.yaml` `transforms`) | yes (`cloud-source.yaml`, `discovery: false` watchers) | 3 transformed upstream pages; cloud pages registered in `manual.yaml`. |
+| `cpp` | source surfaces reported (`discovery: true`) | none | yes (`cloud-source.yaml`) | Cloud-only import request pages registered. |
+| `python` | marker-gap report only | none | yes (`cloud-source.yaml`, `discovery: false`) | `client-session` binds `MilvusClient/Client/session.md`; lock is kept in canonical order. |
+| `java` | `@zillizCloudOnly` source surfaces | none | yes (`cloud-source.yaml`, `discovery: false`) | 12 registered cloud pages tracked from `milvus-io/milvus-sdk-java`. |
+| `go` | marker-gap report only | none | yes (`cloud-source.yaml`, `discovery: false`) | Monorepo subtree `milvus-io/milvus` `client/`; hand-authored pages `Client/session.md` and `DataImport/CloudBulkImport.md`. |
+| `rust` | source surfaces reported | yes (`Client/ConnectConfig.md`) | yes (`cloud-source.yaml`, `discovery: false`) | Re-entered after `Client/MilvusClientV2Session.md` became a registered cloud page; no `cloud-state.yaml` exit entry remains. |
+| `guides` | n/a (no SDK repository) | n/a | n/a | Guides use the separate cloud Guides lane. |
+
+An SDK without `Zilliz Cloud only` source markers stays hand-authored (`discovery: false`) until
+the marker convention is adopted upstream; source markers feed the discovery report, not a config
+rewrite for an already configured group. Cloud-only pages live in `shared-docs/<group>/content/`;
+they are not contributed to the open-source `web-content` repository.
 
 ## Failure modes
 
