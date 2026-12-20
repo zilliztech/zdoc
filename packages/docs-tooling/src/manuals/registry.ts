@@ -362,14 +362,16 @@ const definitions = [
     kind: 'reference',
     // Greenfield generated reference for the zilliz-sdk Python package
     // (design 13 §5 + design 15), pinned to release tags `zilliz-sdk-v*`
-    // (CD1). English-only at P0: `localizedSites: []` keeps the lane out of
-    // translation units until the P3 zh flip. ja-JP stays deferred (D8).
+    // (CD1). zh-CN rides the `meta/i18n/zh-CN.json` overlay since P3; ja-JP
+    // stays deferred (D8).
     sources: {
       canonical: cloudSdk('packages/docs-tooling/src/reference/cloud-sdk/meta'),
+      chineseTranslation: cloudSdk('packages/docs-tooling/src/reference/cloud-sdk/meta'),
     },
-    sourceOrder: ['canonical'],
+    sourceOrder: ['canonical', 'chineseTranslation'],
     publications: {
       en: publication('en', 'canonical', 'reference/cloud-sdk', 'reference', 'cloud-sdk', 'zilliz'),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/cloud-sdk', 'reference', 'cloud-sdk', 'zilliz'),
     },
     presentation: {
       referenceKind: 'cloud-sdk',
@@ -387,7 +389,7 @@ const definitions = [
       minimumHeadingCount: 3,
       requireSourceDifference: false,
       specGenerated: true,
-      localizedSites: [],
+      localizedSites: ['zh-CN'],
     },
   },
   {

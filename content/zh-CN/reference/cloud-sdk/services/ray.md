@@ -1,0 +1,38 @@
+---
+title: "ray | Cloud"
+slug: /cloud-sdk/services/ray
+sidebar_label: "ray"
+sidebar_class_name: verbatim-label
+beta: true
+added_since: false
+last_modified: false
+deprecate_since: false
+channel: next
+description: "通过 Compute Gateway 操作按需 Ray 集群的数据面客户端。 | Cloud"
+sidebar_position: 432
+sidebar_custom_props:
+  channel: next
+displayed_sidebar: cloudSdkSidebar
+---
+
+# ray
+
+通过 Compute Gateway 操作按需 Ray 集群的数据面客户端。
+
+## 客户端\{#client}
+
+```python
+zilliz_sdk.data.ray.RayDataClient
+```
+
+- 客户端: `RayDataClient` — `client.ray`
+- 数据面
+
+## 方法\{#methods}
+- [`close()`](./ray/close.md)
+- [`cluster()`](./ray/cluster.md)
+- [`connect()`](./ray/connect.md)
+- [`prepare()`](./ray/prepare.md)
+- [`run()`](./ray/run.md)
+- [`runtime_info()`](./ray/runtime_info.md)
+- [`stop()`](./ray/stop.md)

@@ -291,7 +291,7 @@ function assessLegacyBootstrap({target, group, state, sourceManifest, repository
 function resolveBootstrapDecision({requestedMode = 'auto', target, group, state, sourceManifest, repositoryRoot = canonicalRoot()}) {
   if (!['auto', 'full', 'incremental'].includes(requestedMode)) throw new Error(`Unsupported translation mode: ${requestedMode}`);
   if (typeof group !== 'string' || group === '') throw new Error('Translation group is required');
-  if (target === 'zh-CN-reference' && ['rest', 'cli', 'terraform'].includes(group)) throw new Error('Chinese spec-generated reference (REST/CLI/Terraform) is excluded from generic Translation bootstrap resolution');
+  if (target === 'zh-CN-reference' && ['rest', 'cli', 'terraform', 'cloud-sdk'].includes(group)) throw new Error('Chinese spec-generated reference (REST/CLI/Terraform/cloud-sdk) is excluded from generic Translation bootstrap resolution');
   if (requestedMode === 'full') return {mode: 'full', status: 'explicit_full', summary: `${target}/${group}: explicit full mode requested`};
   if (state?.bootstrapCompletedGroups?.includes(group)) return {mode: 'incremental', status: 'marked', summary: `${target}/${group}: bootstrap marker present; incremental mode`};
   if (requestedMode === 'incremental') throw new Error(`Translation bootstrap is not complete for group ${group}`);

@@ -33,7 +33,7 @@ function selectionItem(locale, group, order) {
 // generators (OpenAPI x-i18n, Click fragments, Terraform fragments + overlay),
 // so the generic Translation chain never selects them. ja follows
 // localizedSites (Terraform ja stays deferred, D8).
-const SPEC_GENERATED_GROUPS = ['rest', 'cli', 'terraform'];
+const SPEC_GENERATED_GROUPS = ['rest', 'cli', 'terraform', 'cloud-sdk'];
 
 function targetsFor(group, locale) {
   if (locale === 'ja-JP') return SPEC_GENERATED_GROUPS.includes(group) || !hasLocalizedSite(group, 'ja-JP') ? [] : ['ja-JP'];

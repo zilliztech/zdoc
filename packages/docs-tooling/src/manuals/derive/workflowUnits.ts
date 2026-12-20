@@ -48,6 +48,7 @@ export const FETCH_BUSINESS_ORDER = Object.freeze([
   'source/rest-zh-CN',
   'source/cli-zh-CN',
   'source/terraform-zh-CN',
+  'source/cloud-sdk-zh-CN',
   'source/guides-en', 'source/guides-zh-CN',
 ]) as readonly string[];
 
@@ -91,6 +92,7 @@ export function fetchUnitDefinitions(): readonly FetchUnitDefinition[] {
     {unitKey: 'source/rest-zh-CN', producerJob: 'publish_rest_zh-CN', site: 'zh-CN' as SiteId, group: 'rest', translationSourceGroup: null, commitMessage: 'docs(rest): publish REST reference'},
     {unitKey: 'source/cli-zh-CN', producerJob: 'publish_cli_zh-CN', site: 'zh-CN' as SiteId, group: 'cli', translationSourceGroup: null, commitMessage: 'docs(cli): publish CLI reference'},
     {unitKey: 'source/terraform-zh-CN', producerJob: 'publish_terraform_zh-CN', site: 'zh-CN' as SiteId, group: 'terraform', translationSourceGroup: null, commitMessage: 'docs(terraform): publish Terraform reference'},
+    {unitKey: 'source/cloud-sdk-zh-CN', producerJob: 'publish_cloud-sdk_zh-CN', site: 'zh-CN' as SiteId, group: 'cloud-sdk', translationSourceGroup: null, commitMessage: 'docs(cloud-sdk): publish cloud-sdk reference'},
     {unitKey: 'source/guides-en', producerJob: 'produce_guides', site: 'en' as SiteId, group: 'guides', translationSourceGroup: 'guides', commitMessage: 'docs(guides): publish fetched content'},
     {unitKey: 'source/guides-zh-CN', producerJob: 'produce_zh_guides', site: 'zh-CN' as SiteId, group: 'guides', translationSourceGroup: null, commitMessage: 'docs(guides): publish fetched content'},
   ];
@@ -190,7 +192,7 @@ export function referenceSidebarsByGroup(): Readonly<Record<string, readonly str
 export const TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
   ...sdkGroupIds().flatMap((id) => {
-    if (id === 'rest' || id === 'cli' || id === 'terraform') return [];
+    if (id === 'rest' || id === 'cli' || id === 'terraform' || id === 'cloud-sdk') return [];
     const sites = manualSites(referenceManual(id));
     return [
       ...(sites.includes('ja-JP') ? [`translation/ja-JP/${id}`] : []),

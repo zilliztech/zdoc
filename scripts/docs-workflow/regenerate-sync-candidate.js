@@ -46,8 +46,11 @@ const TERRAFORM_DERIVED_PATHS = Object.freeze([
 // like terraform's.
 const CLOUD_SDK_DERIVED_PATHS = Object.freeze([
   'content/en/reference/cloud-sdk',
+  'content/zh-CN/reference/cloud-sdk',
   'generated/en/manifests/cloud-sdk-derivation.json',
   'generated/en/sidebars/cloud-sdk.sidebar.js',
+  'generated/zh-CN/manifests/cloud-sdk-derivation.json',
+  'generated/zh-CN/sidebars/cloud-sdk.sidebar.js',
 ]);
 
 const REST_DERIVED_PATHS = Object.freeze([
@@ -92,7 +95,9 @@ function cliPublicationCommands() {
 }
 
 function cloudSdkPublicationCommands() {
-  return ['en'].flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
+  // Cloud-sdk is zh-CN-localized since P3: regenerate both sites from the
+  // committed fragments + zh-CN i18n overlay.
+  return REST_PUBLICATION_SITES.flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
     command: 'pnpm',
     args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'cloud-sdk', '--stage', stage]),
   })));

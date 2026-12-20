@@ -10,6 +10,7 @@ function tryRequire(path: string): any[] {
 }
 
 const sidebars = {
+  cloudSdkSidebar: loadPublishedSidebar("cloud-sdk", () => tryRequire('../../../../../generated/zh-CN/sidebars/cloud-sdk.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/cloud-sdk.json')),
   pythonSidebar: loadPublishedSidebar("python", () => tryRequire('../../../../../generated/zh-CN/sidebars/python.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/python.json')),
   javaSidebar: loadPublishedSidebar("java", () => tryRequire('../../../../../generated/zh-CN/sidebars/java.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/java.json')),
   nodeSidebar: loadPublishedSidebar("node", () => tryRequire('../../../../../generated/zh-CN/sidebars/node.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/node.json')),
