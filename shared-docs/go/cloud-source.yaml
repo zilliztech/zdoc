@@ -1,0 +1,37 @@
+schema_version: 1
+# OpenAPI fragments documenting the same Cloud capability as the watched Go code.
+rest_openapi_refs:
+  - packages/docs-tooling/src/reference/rest/meta/openapi/11-import-operations-v2.json
+  - packages/docs-tooling/src/reference/rest/meta/openapi/20-volume-operations-v2.json
+
+# One watched source. The Go SDK lives in the milvus monorepo under client/ and its
+# cloud-only surface is the DQL cluster session routing plus the cloud bulk-import options.
+sources:
+  - id: sdk
+    repository: milvus-io/milvus
+    track: master
+    paths:
+      - client/milvusclient/session.go
+      - client/bulkwriter/bulk_import.go
+
+# One watcher per registered cloud page. milvus-io/milvus carries no `Zilliz Cloud only`
+# marker convention, so layer-0 discovery cannot propose these pages; they are hand-authored
+# and pinned `discovery: false` so the refresh lane never widens the bindings without review.
+watchers:
+  - name: client-session
+    source: sdk
+    paths:
+      - client/milvusclient/session.go
+    symbols: [semantic:session, semantic:cluster]
+    discovery: false
+    cloud_pages:
+      - Client/session.md
+
+  - name: cloud-bulk-import
+    source: sdk
+    paths:
+      - client/bulkwriter/bulk_import.go
+    symbols: [semantic:import_job, semantic:volume, semantic:project, semantic:region, semantic:api_key]
+    discovery: false
+    cloud_pages:
+      - DataImport/CloudBulkImport.md

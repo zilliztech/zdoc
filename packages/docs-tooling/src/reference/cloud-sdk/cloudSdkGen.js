@@ -473,21 +473,22 @@ function generateReference(options) {
       continue
     }
     const translations = loadTranslations(fragmentRoot, locale)
-    if (translations) {
-      // P3 completeness gate: every page summary and every method summary
-      // must have a translation once the locale is generated (fail-closed,
-      // terraform TERRAFORM_TRANSLATION_INCOMPLETE precedent).
-      const missing = []
-      const methodSummaries = translations.methodSummaries ?? {}
-      for (const page of pages) {
-        if (typeof (translations.summaries ?? {})[page.slug] !== 'string') missing.push(`${page.slug} summary`)
-        if (page.kind === 'method' && typeof methodSummaries[`${page.mount}#${page.name}`] !== 'string') {
-          missing.push(`${page.mount}#${page.name} summary`)
-        }
+    if (!translations) {
+      throw new Error(`CLOUD_SDK_TRANSLATION_MISSING: ${locale}: i18n/${locale}.json`)
+    }
+    // P3 completeness gate: every page summary and every method summary
+    // must have a translation once the locale is generated (fail-closed,
+    // terraform TERRAFORM_TRANSLATION_INCOMPLETE precedent).
+    const missing = []
+    const methodSummaries = translations.methodSummaries ?? {}
+    for (const page of pages) {
+      if (typeof (translations.summaries ?? {})[page.slug] !== 'string') missing.push(`${page.slug} summary`)
+      if (page.kind === 'method' && typeof methodSummaries[`${page.mount}#${page.name}`] !== 'string') {
+        missing.push(`${page.mount}#${page.name} summary`)
       }
-      if (missing.length > 0) {
-        throw new Error(`CLOUD_SDK_TRANSLATION_INCOMPLETE: ${locale}: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` (+${missing.length - 5})` : ''}`)
-      }
+    }
+    if (missing.length > 0) {
+      throw new Error(`CLOUD_SDK_TRANSLATION_INCOMPLETE: ${locale}: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` (+${missing.length - 5})` : ''}`)
     }
     translationsByLocale[locale] = translations
   }

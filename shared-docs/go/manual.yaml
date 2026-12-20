@@ -3066,6 +3066,40 @@ metadata:
       - cloud
       - Upsert()
       - gov230
+  Client/session.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation creates a lightweight DQL session bound to a target cluster ID in a global-cluster deployment.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    sidebar_position: 6
+    keywords:
+      - session()
+      - Zilliz Cloud
+      - zilliz cloud
+      - cloud
+      - global cluster
+      - cluster routing
+      - gov230
+  DataImport/CloudBulkImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation submits a bulk import job to a Zilliz Cloud cluster through the RESTful import API, including cloud object-URL and volume import sources.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    sidebar_position: 14
+    keywords:
+      - bulk import
+      - Zilliz Cloud
+      - zilliz cloud
+      - cloud
+      - object URL
+      - volume import
+      - gov230
 # Module-level exclusions follow the rust/cpp precedent. CDC is new for this wave:
 # go is the first manual that already publishes CDC routes, so those four live pages
 # retire to the landing page instead of never having existed.
@@ -3077,3 +3111,8 @@ milvus_values:
   endpoint: 127.0.0.1:19530
   endpoint_localhost: localhost:19530
   token: root:Milvus
+cloud_pages:
+  Client/session.md:
+    file: session.md
+  DataImport/CloudBulkImport.md:
+    file: DataImport-CloudBulkImport.md
