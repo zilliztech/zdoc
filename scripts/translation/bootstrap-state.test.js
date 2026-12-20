@@ -67,6 +67,7 @@ const REFERENCE_LANDING_SOURCES = [
   'content/en/reference/api/cpp/cpp/cpp.md',
   'content/en/reference/api/rust/rust/rust.md',
   'content/en/reference/terraform/index.md',
+  'content/en/reference/cloud-sdk/index.md',
 ];
 
 function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
@@ -83,7 +84,7 @@ function referenceLandingsFixture({state = {}, targetFiles = true} = {}) {
             : sourcePath.includes('/api/go/') ? 'go'
               : sourcePath.includes('/api/cpp/') ? 'cpp'
                 : sourcePath.includes('/api/rust/') ? 'rust'
-                  : sourcePath.includes('/terraform/') ? 'terraform' : 'cli',
+                  : sourcePath.includes('/terraform/') ? 'terraform' : sourcePath.includes('/cloud-sdk/') ? 'cloud-sdk' : 'cli',
       sourcePath,
       sourceHash: sha256(`# ${sourcePath}\n`),
     })).sort((left, right) => left.manual.localeCompare(right.manual) || left.sourcePath.localeCompare(right.sourcePath)),

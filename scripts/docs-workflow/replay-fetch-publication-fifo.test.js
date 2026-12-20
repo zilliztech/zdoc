@@ -41,6 +41,7 @@ function fixture(t) {
     'source/rest-zh-CN': '2026-08-04T00:00:01.000Z',
     'source/cli-zh-CN': '2026-08-04T00:00:01.000Z',
     'source/terraform-zh-CN': '2026-08-04T00:00:01.000Z',
+    'source/cloud-sdk-zh-CN': '2026-08-04T00:00:01.000Z',
     'source/java': '2026-08-04T00:00:02.000Z',
     'source/guides-en': '2026-08-04T00:00:03.000Z',
     'source/guides-zh-CN': '2026-08-04T00:00:03.000Z',
@@ -99,6 +100,7 @@ function faultFixture(t) {
   })
   const completionOrder = [
     'source/rest', 'source/rest-zh-CN', 'source/cli-zh-CN', 'source/terraform-zh-CN', 'source/go', 'source/cli', 'source/node',
+    'source/cloud-sdk-zh-CN',
     'source/java', 'source/guides-zh-CN', 'source/cpp', 'source/rust', 'source/python', 'source/guides-en',
   ]
   const jobs = selection.units.map((unit, index) => ({
@@ -128,16 +130,16 @@ test('trusted Jobs facts derive FIFO while the canonical order remains fixed', t
   assert.deepEqual(value.selection.units.map(unit => unit.unitKey), [
     'source/python', 'source/java', 'source/node', 'source/go', 'source/cli',
     'source/cpp', 'source/rust', 'source/rest', 'source/terraform', 'source/cloud-sdk', 'source/rest-zh-CN', 'source/cli-zh-CN',
-    'source/terraform-zh-CN', 'source/guides-en', 'source/guides-zh-CN',
+    'source/terraform-zh-CN', 'source/cloud-sdk-zh-CN', 'source/guides-en', 'source/guides-zh-CN',
   ])
   assert.deepEqual(deriveFifoUnitKeys(value.selection, value.jobs), [
-    'source/cli-zh-CN', 'source/rest', 'source/rest-zh-CN', 'source/terraform-zh-CN', 'source/java',
+    'source/cli-zh-CN', 'source/cloud-sdk-zh-CN', 'source/rest', 'source/rest-zh-CN', 'source/terraform-zh-CN', 'source/java',
     'source/guides-en', 'source/guides-zh-CN', 'source/node', 'source/go',
     'source/cli', 'source/cpp', 'source/rust', 'source/terraform', 'source/cloud-sdk', 'source/python',
   ])
 })
 
-test('replay preflights all fifteen archives before extraction and publishes both orders', async t => {
+test('replay preflights all sixteen archives before extraction and publishes both orders', async t => {
   const value = fixture(t)
   const calls = []
   const published = {canonical: [], fifo: []}
@@ -161,13 +163,13 @@ test('replay preflights all fifteen archives before extraction and publishes bot
     },
   })
 
-  assert.equal(calls.filter(call => call.startsWith('preflight:')).length, 15)
-  assert.equal(calls.filter(call => call.startsWith('extract:')).length, 15)
+  assert.equal(calls.filter(call => call.startsWith('preflight:')).length, 16)
+  assert.equal(calls.filter(call => call.startsWith('extract:')).length, 16)
   assert.ok(calls.lastIndexOf('preflight:source/guides-zh-CN') < calls.indexOf('extract:source/java'))
   assert.deepEqual(published.canonical, value.selection.units.map(unit => unit.unitKey))
   assert.deepEqual(published.fifo, deriveFifoUnitKeys(value.selection, value.jobs))
   assert.equal(result.canonicalTree, result.fifoTree)
-  assert.equal(result.unitCount, 15)
+  assert.equal(result.unitCount, 16)
   assert.deepEqual(verifyEvidence({evidenceRoot: value.evidenceRoot}).fifoUnitKeys, published.fifo)
 })
 
@@ -218,7 +220,7 @@ test('replay rejects missing units, mixed baselines, tree differences, and impli
     bareRemote: missing.bareRemote,
     evidenceRoot: missing.evidenceRoot,
     dependencies: {},
-  }), /exactly 15 checkpoint artifacts/i)
+  }), /exactly 16 checkpoint artifacts/i)
 
   const mixed = fixture(t)
   let preflightCount = 0
@@ -228,11 +230,11 @@ test('replay rejects missing units, mixed baselines, tree differences, and impli
     evidenceRoot: mixed.evidenceRoot,
     dependencies: {
       assertBareRemote() {},
-      preflight() { preflightCount += 1; return {manifest: {devBaselineSha: preflightCount === 15 ? SHA('9') : SHA('2'), masterSha: SHA('1')}} },
+      preflight() { preflightCount += 1; return {manifest: {devBaselineSha: preflightCount === 16 ? SHA('9') : SHA('2'), masterSha: SHA('1')}} },
       extract() { throw new Error('must not extract mixed baselines') },
     },
   }), /baseline/i)
-  assert.equal(preflightCount, 15)
+  assert.equal(preflightCount, 16)
 
   const trees = fixture(t)
   await assert.rejects(replayRun({
@@ -284,7 +286,7 @@ test('fault injection validates the retained run and routes an approved scenario
     status: 'injected',
     runId: 123,
     runAttempt: 1,
-    unitCount: 15,
+    unitCount: 16,
     failedUnitKey: 'source/go',
   })
   assert.deepEqual(

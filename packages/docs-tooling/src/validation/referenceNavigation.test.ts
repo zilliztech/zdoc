@@ -33,7 +33,10 @@ const targets = (JSON.parse(readFileSync(navigationConfigPath, 'utf8')) as {targ
 // The zh-CN validation site only covers manuals with a zh publication
 // (`localizedSites`); an en-only manual's artifacts must not be failure-injected
 // on the zh site because the validator tolerates their absence.
-const zhTargets = targets.filter((target) => manualLocalizedSites(target.manual).includes('zh-CN'));
+const localizedZhTargets = targets.filter((target) => manualLocalizedSites(target.manual).includes('zh-CN'));
+// The shared fixture seeds every localized target; scenario assertions target a
+// translated manual (spec-generated references carry requireSourceDifference: false).
+const zhTargets = localizedZhTargets.filter((target) => target.requireSourceDifference);
 
 function write(root: string, relativePath: string, contents: string): void {
   const absolutePath = path.join(root, relativePath);
@@ -104,7 +107,7 @@ function fixture(): string {
     writeSidebar(root, 'en', target, sidebarFor(target, extraId));
     write(root, `content/en/reference/${target.landingPage}`, strongLanding('en', target));
     write(root, `content/en/reference/${extraId}.md`, `# en operation\n\nUseful en operation details.\n`);
-    if (!zhTargets.includes(target)) continue;
+    if (!localizedZhTargets.includes(target)) continue;
     writeSidebar(root, 'zh-CN', target, sidebarFor(target, extraId));
     write(root, `content/zh-CN/reference/${target.landingPage}`, strongLanding('zh-CN', target));
     write(root, `content/zh-CN/reference/${extraId}.md`, `# zh-CN operation\n\nUseful zh-CN operation details.\n`);

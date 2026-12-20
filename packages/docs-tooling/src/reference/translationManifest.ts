@@ -513,12 +513,12 @@ export function buildReferenceManifests(options: BuildReferenceManifestOptions):
       });
       continue;
     }
-    // REST (OpenAPI), CLI (Click fragments), and Terraform (fragments + the
-    // i18n overlay) localization is generated independently for each site.
+    // REST (OpenAPI), CLI (Click fragments), Terraform and cloud-sdk (fragments
+    // + the i18n overlay) localization is generated independently for each site.
     // None is an en -> zh-CN Translation pairing. Language exclusions above
     // remain explicit, while either site's generated output may exist before
     // the other site's publication without becoming pending or retired.
-    if (manual === 'rest' || manual === 'cli' || manual === 'terraform') continue;
+    if (manual === 'rest' || manual === 'cli' || manual === 'terraform' || manual === 'cloud-sdk') continue;
     if (!manualHasLocalizedSite(manual, 'zh-CN')) continue;
     if (source && previousSourcePaths.has(sourcePath) && !previous && !previousPending && !previousExcluded) {
       throw new Error(`Historical Reference source is missing its translation record, pending record, or language-excluded record: ${sourcePath}`);

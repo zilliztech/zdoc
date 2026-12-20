@@ -368,19 +368,25 @@ function writeZhOverlay(fragmentRoot) {
 }
 
 test('a missing zh-CN overlay fails closed instead of crashing on undefined summaries', () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-missing-'))
-  assert.throws(
-    () => generateReference({
-      outputRoot: out,
-      fragmentRoot: META_DIR,
-      locales: ['zh-CN'],
-      localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
-      sidebarLocales: ['zh-CN'],
-      toolingSha: TOOLING_SHA,
-      generatedAt: GENERATED_AT,
-    }),
-    /CLOUD_SDK_TRANSLATION_MISSING: zh-CN/,
-  )
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-missing-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    fs.rmSync(path.join(root, 'i18n', 'zh-CN.json'))
+    assert.throws(
+      () => generateReference({
+        outputRoot: path.join(root, 'out'),
+        fragmentRoot: root,
+        locales: ['zh-CN'],
+        localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+        sidebarLocales: ['zh-CN'],
+        toolingSha: TOOLING_SHA,
+        generatedAt: GENERATED_AT,
+      }),
+      /CLOUD_SDK_TRANSLATION_MISSING: zh-CN/,
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
 })
 
 test('an incomplete zh-CN overlay fails closed with CLOUD_SDK_TRANSLATION_INCOMPLETE', () => {
@@ -433,6 +439,9 @@ test('a complete zh-CN overlay generates every page, sidebar and manifest', () =
     const landing = fs.readFileSync(path.join(contentRoot, 'index.md'), 'utf8')
     assert.match(landing, /中文摘要 0/)
     assert.ok(overlay.pages.some(page => page.slug === '/cloud-sdk'))
+    const method = fs.readFileSync(path.join(contentRoot, 'services/acl/add_acl_group_role.md'), 'utf8')
+    assert.match(method, /\[RESTful API\]\(\/reference\/restful\)/)
+    assert.doesNotMatch(method, /\/zh-CN\/reference\/restful/)
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }
