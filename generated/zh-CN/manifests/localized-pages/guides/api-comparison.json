@@ -5,8 +5,8 @@
   "page": "api-comparison",
   "page_url": "tutorials/management/limits/api-comparison",
   "inputs": {
-    "master_commit": "e249c972fbf87de5b9213cbd8844a564e318f929",
-    "dev_commit": "9d6618c6fabf87bab34260dc4069ea5b1460963b",
+    "master_commit": "82d4f3aead0965af229e41a6efadced9981c149c",
+    "dev_commit": "1d5973d17247a3948f2a6f46975be25702a4f399",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50517311690",
+  "fetch_run_id": "50570240874",
   "reference_record_id": "toc0ec03b556f5efa47bd797616"
 }
