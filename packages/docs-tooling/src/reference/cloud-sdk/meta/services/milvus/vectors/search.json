@@ -11,6 +11,7 @@
   "summary": "Perform approximate nearest neighbor vector search.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.vectors.search(\n        collection_name=\"my_collection\",\n        data=[[0.1, 0.2, 0.3, 0.4]],\n        limit=5,\n        output_fields=[\"text\"],\n    )",
   "signatureClass": "MilvusVectorsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "data",
@@ -30,7 +32,8 @@
       "annotation": "Sequence[Any]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Query vector or batch of query vectors."
     },
     {
       "name": "anns_field",
@@ -40,7 +43,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector field to search (defaults to the collection's vector field)."
     },
     {
       "name": "limit",
@@ -50,7 +54,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "filter",
@@ -60,7 +65,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Scalar boolean filter expression."
     },
     {
       "name": "output_fields",
@@ -70,7 +76,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Fields to include in returned entities."
     },
     {
       "name": "search_params",
@@ -80,7 +87,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector search parameters."
     },
     {
       "name": "partition_names",
@@ -90,14 +98,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Partition names."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

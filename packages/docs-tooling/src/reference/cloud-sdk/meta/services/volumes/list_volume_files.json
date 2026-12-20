@@ -11,6 +11,7 @@
   "summary": "List Volume Files (GET /v2/volumes/{VOLUME_NAME}/files).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.list_volume_files(volume_name=\"incoming\")",
   "signatureClass": "GeneratedVolumesClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "prefix",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Relative file path or directory prefix."
     },
     {
       "name": "continuation_token",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Continuation token returned by a previous truncated response."
     },
     {
       "name": "extra_query",

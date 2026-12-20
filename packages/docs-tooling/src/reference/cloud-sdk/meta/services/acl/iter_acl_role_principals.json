@@ -11,6 +11,7 @@
   "summary": "Iterate all items from list_acl_role_principals across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.acl.iter_acl_role_principals(\n        role_id=\"role-xxxxxxxx\",\n        current_page=1,\n        page_size=10,\n    ):\n        print(item)",
   "signatureClass": "GeneratedAclClient",
   "generated": true,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the role."
     },
     {
       "name": "current_page",
@@ -30,7 +32,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "page_size",
@@ -38,7 +41,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "project_id",
@@ -48,7 +52,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "extra_query",

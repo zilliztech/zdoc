@@ -11,6 +11,7 @@
   "summary": "Create Project (POST /v2/projects).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.projects.create_project(\n        project_name=\"my-project\",\n        plan=\"Standard\",\n        region_ids=[\"aws-us-west-2\"],\n    )",
   "signatureClass": "GeneratedProjectsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Project name (at most 50 characters)."
     },
     {
       "name": "plan",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Project subscription plan."
     },
     {
       "name": "description",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "region_ids",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifiers of the cloud regions."
     },
     {
       "name": "extra_query",

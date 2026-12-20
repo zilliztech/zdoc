@@ -11,6 +11,7 @@
   "summary": "Return collection row-count and storage statistics.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.collections.get_stats(collection_name=\"my_collection\")",
   "signatureClass": "MilvusCollectionsClient",
   "generated": false,
   "http": null,
@@ -22,14 +23,16 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

@@ -127,9 +127,11 @@ publish, so the release→commit mapping is exact):
   source of truth for published pages. Mechanical fields (params, HTTP triples,
   pagination, iter pairing, returns) are bootstrap copies of the pinned
   skeleton and are gated by `cloudSdkParity.js`; the page `title`, the
-  sidebar `order` and the `summary` prose are the curated layer (the refresh
-  lane mirrors all three onto surviving pages, so a pin bump never resets
-  them).
+  sidebar `order`, the `summary` prose, per-parameter `description`s and the
+  method `example` are the curated layer (the refresh lane mirrors them onto
+  surviving pages, so a pin bump never resets them). Shared markdown under
+  `meta/fragments/` — currently `transport-parameters.md` — is included on
+  every method page and bound into the derivation manifest.
 - `meta/upstream/cloud-sdk-upstream-skeleton.json` is the extractor output
   (reflection for signatures/docstrings/defaults/pagination, AST for the
   `_call(plane, METHOD, PATH)` / `_call_region_raw(METHOD, PATH)` constants).
@@ -148,10 +150,10 @@ publish, so the release→commit mapping is exact):
   after the last surviving one); the landing body is curated in the
   generator.
 
-Bootstrap (re-running overwrites curated titles, orders, summaries and
-per-parameter descriptions; the refresh lane mirrors the narrative layer back
-after calling it, a hand re-run does not — diff the curated layer the way the
-terraform description reconciliation does):
+Bootstrap (re-running overwrites curated titles, orders, summaries,
+per-parameter descriptions and method examples; the refresh lane mirrors the
+narrative layer back after calling it, a hand re-run does not — diff the
+curated layer the way the terraform description reconciliation does):
 
 ```bash
 /tmp/zcsdk-venv/bin/python packages/docs-tooling/src/reference/cloud-sdk/python/extract_sdk_skeleton.py \
@@ -188,14 +190,17 @@ navOrder-6 tie orders CLI before C++ by registry order.
 
 ## Page format
 
-One page per client hub (root or nested — the pymilvus class-page analog) and one page per method (the pymilvus method-page analog): a client's hub renders the fully qualified class fence and a link index of its methods and sub-clients, and a method page carries the pymilvus anatomy — `## Request syntax` with one parameter per signature line, `**PARAMETERS:**` bullets (`- **name** (*type*) -`, `**[REQUIRED]**`, curated per-parameter description), the transport-kwargs note, pagination/iteration lines and `**RETURN TYPE:**`. Front
+One page per client hub (root or nested — the pymilvus class-page analog) and one page per method (the pymilvus method-page analog): a client's hub renders the fully qualified class fence and a link index of its methods and sub-clients, and a method page carries the pymilvus anatomy — `## Request syntax` with one parameter per signature line, `**PARAMETERS:**` bullets (`- **name** (*type*) -`, `**[REQUIRED]**`, curated per-parameter description), the shared transport-parameters fragment, pagination/iteration lines, `**RETURN TYPE:**` and a curated `## Example`. Front
 matter is the CLI shape (`beta: true` — the package is 0.1.x Alpha;
 `sidebar_class_name: verbatim-label`). Method-page body: the summary line and
 the docstring body (upstream prose, parity-checked), the request-syntax
-signature fence, the pymilvus parameter bullets (transport kwargs documented
-by the per-page transport note), the REST cross-reference when anchored
+signature fence, the pymilvus parameter bullets, the shared
+`meta/fragments/transport-parameters.md` section included on every method
+page, the REST cross-reference when anchored
 (links to the RESTful reference landing — deep REST slugs stay inside
-`refGen.js`, not duplicated here), and pagination/iteration notes. The
+`refGen.js`, not duplicated here), pagination/iteration notes, and the method
+example. The landing page documents extras installation for `client.milvus`,
+`client.spark` and `client.ray`. The
 sidebar nests plane → client → method with `()` labels on method entries.
 
 ## Localization

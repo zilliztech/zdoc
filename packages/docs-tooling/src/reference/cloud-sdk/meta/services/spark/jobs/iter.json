@@ -11,6 +11,7 @@
   "summary": "Iterate all Spark batch jobs across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.spark.jobs.iter(page_size=10):\n        print(item)",
   "signatureClass": "SparkJobsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "page_token",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor returned by the previous page."
     },
     {
       "name": "page_size",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "status",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Filter Spark jobs by status."
     },
     {
       "name": "created_after",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional ISO 8601 UTC lower bound on job creation time."
     },
     {
       "name": "created_before",
@@ -74,7 +80,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional ISO 8601 UTC upper bound on job creation time."
     },
     {
       "name": "extra_query",

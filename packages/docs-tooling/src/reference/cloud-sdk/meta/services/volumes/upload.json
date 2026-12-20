@@ -11,6 +11,7 @@
   "summary": "Upload a local file or directory into a managed volume with multipart and retry support.",
   "docstring": "Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:\nuploading a single file to a non-empty target without a trailing ``/`` (for example\n``\"volume://vol/dir/file.parquet\"`` or ``remote_path=\"dir/file.parquet\"``) writes directly to that\nexact object key, whereas an empty target, a trailing ``/`` (``\"dir/\"``), or a directory source\ntreats ``remote_path`` as a target directory prefix. Pass ``exact_path=True`` or ``exact_path=False``\nexplicitly to override this inference.",
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.upload(\n        \"incoming\",\n        \"./local_datasets\",\n        remote_path=\"datasets/v1\",\n        policy=\"skip-if-same-size\",\n        concurrency=5,\n    )",
   "signatureClass": "VolumesClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the volume."
     },
     {
       "name": "source",
@@ -30,7 +32,8 @@
       "annotation": "str | os.PathLike[str]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Local file or directory to upload."
     },
     {
       "name": "remote_path",
@@ -40,7 +43,8 @@
         "literal": ""
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Remote volume path."
     },
     {
       "name": "exact_path",
@@ -50,7 +54,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Force exact object-key (`True`) or directory-prefix (`False`) upload semantics."
     },
     {
       "name": "concurrency",
@@ -60,7 +65,8 @@
         "literal": 5
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of concurrent upload parts."
     },
     {
       "name": "part_size",
@@ -70,7 +76,8 @@
         "literal": 0
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Multipart upload part size in bytes (0 uses the default)."
     },
     {
       "name": "policy",
@@ -80,7 +87,8 @@
         "literal": "skip-if-same-size"
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upload conflict policy (for example, `skip-if-same-size` or `overwrite`)."
     },
     {
       "name": "max_retries",
@@ -90,7 +98,8 @@
         "literal": 5
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of retries."
     },
     {
       "name": "retry_interval",
@@ -100,7 +109,8 @@
         "literal": 5
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Delay in seconds between upload retries."
     },
     {
       "name": "on_bytes",
@@ -110,7 +120,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional progress callback invoked with the number of bytes uploaded."
     },
     {
       "name": "options",
@@ -120,7 +131,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upload options bundle (`UploadOptions`); overrides the individual upload tuning parameters when provided."
     },
     {
       "name": "storage_endpoint_override",
@@ -130,7 +142,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional storage endpoint override."
     },
     {
       "name": "timeout",

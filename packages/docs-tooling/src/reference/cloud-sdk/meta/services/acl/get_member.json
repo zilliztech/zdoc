@@ -11,6 +11,7 @@
   "summary": "Resolve an organization member by email or user_id (GET /v2/members).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.get_member(email=\"user@example.com\")",
   "signatureClass": "AclClient",
   "generated": false,
   "http": {
@@ -32,7 +33,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Organization member email address."
     },
     {
       "name": "user_id",
@@ -42,7 +44,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Organization member user ID."
     },
     {
       "name": "extra_query",

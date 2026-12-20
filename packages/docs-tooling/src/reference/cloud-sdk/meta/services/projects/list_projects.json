@@ -11,6 +11,7 @@
   "summary": "List Projects (GET /v2/projects).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.projects.list_projects()",
   "signatureClass": "GeneratedProjectsClient",
   "generated": true,
   "http": {

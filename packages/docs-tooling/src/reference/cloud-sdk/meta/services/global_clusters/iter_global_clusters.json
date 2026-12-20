@@ -11,6 +11,7 @@
   "summary": "Iterate all items from list_global_clusters across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.global_clusters.iter_global_clusters(page_size=10):\n        print(item)",
   "signatureClass": "GeneratedGlobalClustersClient",
   "generated": true,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "current_page",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "extra_query",

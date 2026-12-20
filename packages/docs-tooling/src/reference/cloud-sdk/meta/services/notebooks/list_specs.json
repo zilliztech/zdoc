@@ -11,6 +11,7 @@
   "summary": "List active compute specs available for Notebooks (or paid-only Job specs when ``job_only=True``).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.list_specs()",
   "signatureClass": "NotebooksClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Return only paid compute specs eligible for Pipelines."
     },
     {
       "name": "project_id",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "extra_query",

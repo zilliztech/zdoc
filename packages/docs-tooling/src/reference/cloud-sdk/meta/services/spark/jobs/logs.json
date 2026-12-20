@@ -11,6 +11,7 @@
   "summary": "Read bounded driver/executor logs for a Spark batch job.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.logs(job_id=\"job-xxxxxxxx\")",
   "signatureClass": "SparkJobsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the job."
     },
     {
       "name": "project_id",
@@ -32,14 +34,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

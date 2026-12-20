@@ -222,6 +222,7 @@ function setupFixture() {
     // ledger case).
     groups.params.find(param => param.name === 'page_size').description = 'CURATED page_size description.'
     groups.params.find(param => param.name === 'group_name').description = 'CURATED group_name description.'
+    groups.example = 'from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    print("CURATED example")'
     fs.writeFileSync(groupsPath, `${JSON.stringify(groups, null, 2)}\n`)
 
     const checkoutRoots = []
@@ -389,11 +390,27 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         assert.equal(alertsOf(fixture.metaDir).title, alertsOf(COMMITTED_META).title)
         const aclGroups = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_acl_groups.json'))
         assert.equal(aclGroups.summary, 'CURATED list_acl_groups summary.')
+        assert.equal(aclGroups.example, 'from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    print("CURATED example")', 'the curated example survives')
         assert.equal(aclGroups.params.find(param => param.name === 'page_size').description, 'CURATED page_size description.', 'the curated per-parameter description survives')
         assert.equal(aclGroups.params.some(param => param.name === 'group_name'), false, 'the removed parameter is gone')
         const added = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_widget_links.json'))
         assert.equal(added.summary, 'List widget links.')
         assert.equal(added.http.path, '/v2/widget-links')
+        assert.ok(typeof added.example === 'string' && added.example.includes('client.acl.list_widget_links'), 'a new method page is seeded with a mechanical example')
+        for (const param of added.params.filter(candidate => !candidate.plumbing)) {
+            assert.equal(typeof param.description, 'string', `new method ${param.name} is seeded with a description`)
+            assert.ok(param.description.trim().length > 0, `new method ${param.name} description is not empty`)
+        }
+        const lastAclMethod = requireService(COMMITTED_SKELETON, 'acl').methods.at(-1).name
+        const changed = readJson(path.join(fixture.metaDir, 'services', 'acl', `${lastAclMethod}.json`))
+        const extraFilter = changed.params.find(param => param.name === 'extra_filter')
+        assert.equal(typeof extraFilter.description, 'string', 'a newly added parameter is seeded with a description')
+        assert.ok(extraFilter.description.trim().length > 0)
+        assert.equal(
+            fs.readFileSync(path.join(fixture.metaDir, 'fragments', 'transport-parameters.md'), 'utf8'),
+            fs.readFileSync(path.join(COMMITTED_META, 'fragments', 'transport-parameters.md'), 'utf8'),
+            'shared markdown fragments survive the refresh install',
+        )
         // The gate keeps its committed value and the bootstrap's key position
         // (between the curated layer and the mechanical layer): a pin bump
         // never flips a channel, and a regenerated fragment stays byte-stable.
@@ -491,6 +508,8 @@ test('installMetaTree installs fragments, then the shared files, then the skelet
         const {bootstrapFromSkeleton} = await import(pathToFileURL(path.join(LANE_ROOT, 'scripts', 'bootstrap-from-skeleton.mjs')).href)
         const staged = path.join(fixture.root, 'staged-meta')
         bootstrapFromSkeleton({skeleton: path.join(fixture.root, 'next-skeleton.json'), restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
+        fs.cpSync(path.join(fixture.metaDir, 'fragments'), path.join(staged, 'fragments'), {recursive: true})
+        fs.writeFileSync(path.join(staged, 'fragments', 'transport-parameters.md'), 'STAGED TRANSPORT FRAGMENT.\n')
         const lock = refreshedLock(COMMITTED_LOCK, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT, now: NOW.toISOString()})
         const SKELETON = 'cloud-sdk-upstream-skeleton.json'
         const LOCK = 'cloud-sdk-upstream-lock.json'
@@ -525,6 +544,11 @@ test('installMetaTree installs fragments, then the shared files, then the skelet
             fs.readFileSync(path.join(staged, 'fragment-inventory.json'), 'utf8'),
             'the shared files are installed before the skeleton',
         )
+        assert.equal(
+            fs.readFileSync(path.join(atSkeleton, 'fragments', 'transport-parameters.md'), 'utf8'),
+            'STAGED TRANSPORT FRAGMENT.\n',
+            'shared markdown fragments are installed before the skeleton',
+        )
         assert.equal(fs.readFileSync(path.join(atSkeleton, 'upstream', LOCK), 'utf8'), committedLock, 'the lock is never written before the skeleton')
 
         const atLock = installStoppedAt(LOCK)
@@ -558,6 +582,12 @@ test('mirrorNarrativeLayer gives every surviving node back its committed summary
         const staged = path.join(fixture.root, 'staged')
         bootstrapFromSkeleton({skeleton: nextFile, restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
         const narrative = mirrorNarrativeLayer({from: fixture.metaDir, to: staged})
+        assert.equal(
+            fs.readFileSync(path.join(staged, 'fragments', 'transport-parameters.md'), 'utf8'),
+            fs.readFileSync(path.join(fixture.metaDir, 'fragments', 'transport-parameters.md'), 'utf8'),
+            'the mirror carries shared markdown fragments into the staged tree',
+        )
+        assert.equal(readJson(path.join(staged, 'services', 'acl', 'list_acl_groups.json')).example, 'from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    print("CURATED example")')
         assert.equal(Object.hasOwn(alertsOf(staged), 'nextChannel'), false)
         assert.deepEqual(Object.keys(alertsOf(staged)), Object.keys(promoted))
         assert.equal(readJson(path.join(staged, 'services', 'widgets.json')).nextChannel, 'include')

@@ -11,6 +11,7 @@
   "summary": "Call ComputeProxy/Prepare(ENGINE_SPARK) and poll until READY or failure.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.prepare(\n        executor_cu=2,\n        executor_count=2,\n    )",
   "signatureClass": "SparkDataClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Driver compute units."
     },
     {
       "name": "executor_cu",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Executor compute units."
     },
     {
       "name": "executor_count",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of Spark executors."
     },
     {
       "name": "client_engine_version",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Client engine version used for compatibility pre-flight checks."
     },
     {
       "name": "timeout",
@@ -84,7 +89,8 @@
         "literal": 30
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
     },
     {
       "name": "max_transient_unavailable",
@@ -94,7 +100,8 @@
         "literal": 3
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster."
     },
     {
       "name": "on_stage",
@@ -104,7 +111,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional callback invoked with each `PrepareStatus` update."
     },
     {
       "name": "target",
@@ -114,7 +122,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
     },
     {
       "name": "insecure",
@@ -124,7 +133,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
     },
     {
       "name": "channel_options",
@@ -134,7 +144,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
     },
     {
       "name": "root_certificates",
@@ -144,7 +155,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
     }
   ],
   "pagination": null,

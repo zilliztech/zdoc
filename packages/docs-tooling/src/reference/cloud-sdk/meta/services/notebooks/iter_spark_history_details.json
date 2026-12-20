@@ -11,6 +11,7 @@
   "summary": "Iterate all items from get_spark_history_details across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.notebooks.iter_spark_history_details(\n        notebook_id=\"nb-xxxxxxxx\",\n        execution_id=\"nbe-xxxxxxxx\",\n        kind=\"JOB\",\n        cell_execution_id=\"ce-xxxxxxxx\",\n        limit=10,\n    ):\n        print(item)",
   "signatureClass": "GeneratedNotebooksClient",
   "generated": true,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
     },
     {
       "name": "execution_id",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Notebook or Pipeline execution ID."
     },
     {
       "name": "kind",
@@ -38,7 +41,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "History record kind to read (for example, `JOB`, `STAGE`, or `TASK`)."
     },
     {
       "name": "cell_execution_id",
@@ -46,7 +50,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Cell execution ID."
     },
     {
       "name": "project_id",
@@ -56,7 +61,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -66,7 +72,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "object_key",
@@ -76,7 +83,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Object key to read from Spark history details."
     },
     {
       "name": "after_id",
@@ -86,7 +94,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`."
     },
     {
       "name": "limit",
@@ -96,7 +105,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "extra_query",

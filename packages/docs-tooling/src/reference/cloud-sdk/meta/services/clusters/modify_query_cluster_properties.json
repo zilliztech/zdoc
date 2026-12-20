@@ -11,6 +11,7 @@
   "summary": "Update On-Demand Cluster Info (POST /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.clusters.modify_query_cluster_properties(cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\")",
   "signatureClass": "GeneratedClustersClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "org_id",
@@ -40,7 +42,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Organization ID."
     },
     {
       "name": "cluster_name",
@@ -50,7 +53,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the cluster."
     },
     {
       "name": "description",
@@ -60,7 +64,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "public_address_enabled",
@@ -70,7 +75,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Whether the cluster's public address is enabled."
     },
     {
       "name": "extra_query",

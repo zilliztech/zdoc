@@ -11,6 +11,7 @@
   "summary": "Iterate all members from list_group_members across pages.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for item in client.acl.iter_group_members(group_id=\"group-xxxxxxxx\"):\n        print(item)",
   "signatureClass": "AclClient",
   "generated": false,
   "http": null,
@@ -22,14 +23,16 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "SCIM group ID."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

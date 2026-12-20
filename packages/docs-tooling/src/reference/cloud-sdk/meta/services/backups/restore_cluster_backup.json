@@ -11,6 +11,7 @@
   "summary": "Restore Cluster Backup (POST /v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.backups.restore_cluster_backup(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        backup_id=\"backup-xxxxxxxx\",\n        cluster_name=\"my-cluster\",\n        cu_size=8,\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n    )",
   "signatureClass": "GeneratedBackupsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "backup_id",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the backup."
     },
     {
       "name": "cluster_name",
@@ -46,7 +49,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the cluster."
     },
     {
       "name": "cu_size",
@@ -54,7 +58,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Compute unit (CU) size."
     },
     {
       "name": "project_id",
@@ -62,7 +67,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "description",
@@ -72,7 +78,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional description of the resource."
     },
     {
       "name": "collection_status",
@@ -82,7 +89,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Status of collections in a restored cluster (defaults to `RELEASE`)."
     },
     {
       "name": "restore_version_policy",
@@ -92,7 +100,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Milvus version selection policy for the restored cluster: `LATEST` or `ORIGINAL`."
     },
     {
       "name": "version",
@@ -102,7 +111,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Version selection or version metadata."
     },
     {
       "name": "extra_query",

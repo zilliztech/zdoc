@@ -11,6 +11,7 @@
   "summary": "List snapshot restore jobs in a database (optionally filtered by collection_name).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.snapshots.list_restore_jobs()",
   "signatureClass": "MilvusSnapshotsClient",
   "generated": false,
   "http": null,
@@ -24,14 +25,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

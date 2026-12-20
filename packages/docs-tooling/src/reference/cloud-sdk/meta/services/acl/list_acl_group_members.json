@@ -11,6 +11,7 @@
   "summary": "List Group Members (GET /v2/groups/{groupId}/members).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.list_acl_group_members(\n        group_id=\"group-xxxxxxxx\",\n        current_page=1,\n        page_size=10,\n    )",
   "signatureClass": "GeneratedAclClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "SCIM group ID."
     },
     {
       "name": "current_page",
@@ -38,7 +40,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "page_size",
@@ -46,7 +49,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "extra_query",

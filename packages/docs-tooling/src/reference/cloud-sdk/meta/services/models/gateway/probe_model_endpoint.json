@@ -11,6 +11,7 @@
   "summary": "Probe connectivity and capability for an upstream model credential or endpoint (POST /v2/models/probe).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.models.gateway.probe_model_endpoint(\n        capability=\"EMBEDDING\",\n        provider=\"openai\",\n        upstream_model=\"text-embedding-3-small\",\n        credential_id=\"cred-xxxxxxxx\",\n    )",
   "signatureClass": "GeneratedModelGatewayClient",
   "generated": true,
   "http": {
@@ -28,7 +29,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -38,7 +40,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "mode",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`."
     },
     {
       "name": "capability",
@@ -58,7 +62,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model capability: `EMBEDDING`, `RERANK`, or `LLM`."
     },
     {
       "name": "provider",
@@ -68,7 +73,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model provider identifier."
     },
     {
       "name": "upstream_model",
@@ -78,7 +84,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream model identifier."
     },
     {
       "name": "credential_id",
@@ -88,7 +95,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Model credential ID."
     },
     {
       "name": "auth_type",
@@ -98,7 +106,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Authentication type for the provider credential."
     },
     {
       "name": "auth_config",
@@ -108,7 +117,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider-specific authentication configuration."
     },
     {
       "name": "api_key",
@@ -118,7 +128,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider API key used for authentication."
     },
     {
       "name": "endpoint_url",
@@ -128,7 +139,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Upstream provider endpoint URL."
     },
     {
       "name": "vendor_region",
@@ -138,7 +150,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Provider region (for example, `us-east-1`)."
     },
     {
       "name": "dimension",
@@ -148,7 +161,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Vector dimension."
     },
     {
       "name": "extra_query",

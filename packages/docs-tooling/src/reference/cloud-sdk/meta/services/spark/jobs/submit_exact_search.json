@@ -11,6 +11,7 @@
   "summary": "Submit a managed Spark brute-force exact-search job.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.submit_exact_search(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        input={\"type\": \"volume\", \"volumeName\": \"incoming\", \"paths\": [\"datasets/base/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\"},\n        output={\"type\": \"volume\", \"volumeName\": \"incoming\", \"path\": \"results/exact-search/\", \"format\": \"parquet\", \"writeMode\": \"ERROR_IF_EXISTS\"},\n        query={\"volumeName\": \"incoming\", \"paths\": [\"queries/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\", \"metric\": \"COSINE\", \"topK\": 10},\n    )",
   "signatureClass": "SparkJobsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
     },
     {
       "name": "region_id",
@@ -34,14 +36,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
     },
     {
       "name": "kwargs",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the underlying client or operation."
     }
   ],
   "pagination": null,

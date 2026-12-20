@@ -11,6 +11,7 @@
   "summary": "List SCIM Groups (GET /v2/groups).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.list_acl_groups(\n        current_page=1,\n        page_size=10,\n    )",
   "signatureClass": "GeneratedAclClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "1-based page number to return."
     },
     {
       "name": "page_size",
@@ -38,7 +40,8 @@
       "annotation": "int",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Number of items to return per page."
     },
     {
       "name": "group_name",
@@ -48,7 +51,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Substring to match against group display names."
     },
     {
       "name": "extra_query",

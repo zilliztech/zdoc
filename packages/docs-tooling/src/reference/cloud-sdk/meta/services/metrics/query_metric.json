@@ -11,6 +11,7 @@
   "summary": "Query Cluster Metrics (POST /v2/clusters/{CLUSTER_ID}/metrics/query).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.metrics.query_metric(\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        granularity=\"PT1M\",\n        metric_queries=[{\"name\": \"REQ_SEARCH_COUNT\"}],\n    )",
   "signatureClass": "GeneratedMetricsClient",
   "generated": true,
   "http": {
@@ -30,7 +31,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "granularity",
@@ -38,7 +40,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Metrics reporting interval as an ISO 8601 duration (minimum `PT30S`)."
     },
     {
       "name": "metric_queries",
@@ -46,7 +49,8 @@
       "annotation": "list[Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Metric queries to execute."
     },
     {
       "name": "start",
@@ -56,7 +60,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Start of the metrics period in ISO 8601 UTC format."
     },
     {
       "name": "end",
@@ -66,7 +71,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "End of the metrics period in ISO 8601 UTC format."
     },
     {
       "name": "period",
@@ -76,7 +82,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Metrics duration as an ISO 8601 duration."
     },
     {
       "name": "db_name",
@@ -86,7 +93,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the database."
     },
     {
       "name": "collection_name",
@@ -96,7 +104,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "extra_query",

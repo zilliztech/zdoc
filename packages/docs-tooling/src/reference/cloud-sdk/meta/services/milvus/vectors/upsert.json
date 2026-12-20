@@ -11,6 +11,7 @@
   "summary": "Upsert (insert or overwrite) entities in a collection.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.vectors.upsert(\n        collection_name=\"my_collection\",\n        data=[{\"id\": 1, \"vector\": [0.1, 0.2, 0.3, 0.4], \"text\": \"hello\"}],\n    )",
   "signatureClass": "MilvusVectorsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "data",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Entity object or sequence of entity objects to upsert."
     },
     {
       "name": "partition_name",
@@ -44,14 +47,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the partition."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

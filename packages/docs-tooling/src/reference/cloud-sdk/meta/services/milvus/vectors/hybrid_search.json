@@ -11,6 +11,7 @@
   "summary": "Perform multi-vector hybrid search with reranking.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.vectors.hybrid_search(\n        collection_name=\"my_collection\",\n        search=[{\"data\": [[0.1, 0.2, 0.3, 0.4]], \"anns_field\": \"vector\", \"params\": {\"metric_type\": \"COSINE\"}}],\n        rerank={\"strategy\": \"rrf\", \"params\": {\"k\": 60}},\n        limit=5,\n        output_fields=[\"text\"],\n    )",
   "signatureClass": "MilvusVectorsClient",
   "generated": false,
   "http": null,
@@ -24,7 +25,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the collection."
     },
     {
       "name": "search",
@@ -34,7 +36,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Hybrid search requests (one mapping per vector field)."
     },
     {
       "name": "rerank",
@@ -44,7 +47,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Hybrid search reranking configuration."
     },
     {
       "name": "limit",
@@ -54,7 +58,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of items to return."
     },
     {
       "name": "output_fields",
@@ -64,7 +69,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Fields to include in returned entities."
     },
     {
       "name": "partition_names",
@@ -74,14 +80,16 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Partition names."
     },
     {
       "name": "options",
       "variadic": true,
       "annotation": null,
       "default": null,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional keyword arguments forwarded to the Milvus REST operation."
     }
   ],
   "pagination": null,

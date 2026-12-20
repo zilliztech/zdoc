@@ -11,6 +11,7 @@
   "summary": "Create a chat completion via the Unified Model Gateway (`POST /v2/model/chat/completions`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    reply = client.models.chat(\n        [{\"role\": \"user\", \"content\": \"Summarize how On-Demand Kite works.\"}],\n        model=\"openai/gpt-4o-mini\",\n        temperature=0.2,\n        max_tokens=256,\n    )\n    print(reply[\"choices\"][0][\"message\"][\"content\"])\n\n    with client.models.chat(\n        [{\"role\": \"user\", \"content\": \"Give 3 tips for vector indexing.\"}],\n        model=\"openai/gpt-4o-mini\",\n        stream=True,\n    ) as stream:\n        for chunk in stream:\n            print(chunk)",
   "signatureClass": "ModelsClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "Sequence[Mapping[str, Any]]",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Chat messages in OpenAI chat format."
     },
     {
       "name": "model",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Chat model identifier (for example, `openai/gpt-4o-mini`)."
     },
     {
       "name": "temperature",
@@ -40,7 +43,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Sampling temperature for chat completions."
     },
     {
       "name": "max_tokens",
@@ -50,7 +54,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Maximum number of chat completion tokens."
     },
     {
       "name": "stream",
@@ -90,7 +95,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional HTTP headers for the Model Gateway request."
     }
   ],
   "pagination": null,

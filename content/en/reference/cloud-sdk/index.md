@@ -48,4 +48,15 @@ client = ZillizCloudClient(
 
 ## Extras-gated clients\{#extras-gated-clients}
 
-The `client.milvus`, `client.spark` and `client.ray` factories wrap external tools (pymilvus, Apache Spark, Ray). Install the matching extra and follow the wrapped tool's documentation for capability details; this reference only covers how the SDK hands off to them.
+The `client.milvus`, `client.spark` and `client.ray` factories wrap external tools (pymilvus, Apache Spark, Ray). Install the matching optional extra before calling them:
+
+```bash
+pip install "zilliz-sdk[milvus]"   # pymilvus
+pip install "zilliz-sdk[spark]"    # Apache Spark
+pip install "zilliz-sdk[ray]"      # Ray
+
+# Combine extras when needed:
+pip install "zilliz-sdk[milvus,spark,ray]"
+```
+
+The base `pip install zilliz-sdk` includes only the HTTP client (`requests`). Inside Zilliz Cloud Notebook runtime images the package is pre-installed with the `[milvus]` extra. Follow the wrapped tool's documentation for capability details; this reference only covers how the SDK hands off to them.

@@ -11,6 +11,7 @@
   "summary": "Restore a collection snapshot and optionally wait until the restore job completes.",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.restore_snapshot(\n        source_collection_name=\"my_collection\",\n        target_collection_name=\"restored_collection\",\n        snapshot_name=\"my_snapshot\",\n        cluster_id=\"in01-xxxxxxxxxxxxxxxxxxxx\",\n        wait=True,\n    )",
   "signatureClass": "MilvusDataClient",
   "generated": false,
   "http": null,
@@ -22,7 +23,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Source collection name."
     },
     {
       "name": "target_collection_name",
@@ -30,7 +32,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target collection name."
     },
     {
       "name": "snapshot_name",
@@ -38,7 +41,8 @@
       "annotation": "str",
       "default": null,
       "required": true,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Snapshot name."
     },
     {
       "name": "cluster_id",
@@ -48,7 +52,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Identifier of the cluster."
     },
     {
       "name": "endpoint",
@@ -58,7 +63,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Milvus endpoint URL."
     },
     {
       "name": "db_name",
@@ -68,7 +74,8 @@
         "literal": ""
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Name of the database."
     },
     {
       "name": "source_db_name",
@@ -78,7 +85,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Source database name."
     },
     {
       "name": "target_db_name",
@@ -88,7 +96,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target database name."
     },
     {
       "name": "wait",
@@ -98,7 +107,8 @@
         "literal": true
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Wait for the operation to reach a terminal state."
     },
     {
       "name": "poll_interval",
@@ -128,7 +138,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key."
     },
     {
       "name": "on_demand",
@@ -138,7 +149,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs."
     },
     {
       "name": "allow_custom_endpoint",
@@ -148,7 +160,8 @@
         "literal": false
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Allow an explicit endpoint outside the standard Zilliz Cloud domains."
     },
     {
       "name": "extra_body",
@@ -188,7 +201,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Per-request HTTP timeout in seconds; `None` uses the client default."
     }
   ],
   "pagination": null,

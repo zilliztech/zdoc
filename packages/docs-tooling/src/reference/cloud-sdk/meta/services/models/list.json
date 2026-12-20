@@ -11,6 +11,7 @@
   "summary": "List callable models on the project data plane (`GET /v2/model/models`).",
   "docstring": null,
   "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    for model in client.models.list()[\"data\"]:\n        print(model[\"capability\"], model[\"id\"])",
   "signatureClass": "ModelsClient",
   "generated": false,
   "http": null,
@@ -34,7 +35,8 @@
         "literal": null
       },
       "required": false,
-      "plumbing": false
+      "plumbing": false,
+      "description": "Additional HTTP headers for the Model Gateway request."
     }
   ],
   "pagination": null,
