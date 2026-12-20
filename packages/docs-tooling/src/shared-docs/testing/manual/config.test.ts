@@ -1,4 +1,7 @@
 // @vitest-environment node
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
 import { parseManualConfig } from '../../core/manual-config'
 import type { ConfigResult, ManualConfig, SharedDocsError } from '../../core/types'
@@ -120,5 +123,42 @@ describe('parseManualConfig', () => {
     expect(errorsOf(badPosition).map(error => error.message).join('\n')).toContain('sidebar_position must be an integer')
     const badKeywords = parse(`${base}metadata:\n  Collections/createCollection.md:\n    keywords: []\n`)
     expect(errorsOf(badKeywords).map(error => error.message).join('\n')).toContain('keywords must be a nonempty list')
+  })
+
+  it('rejects wrapping quotes copied from published front matter', () => {
+    const wrapped = parse(`${base}metadata:\n  Collections/createCollection.md:\n    description: '"Creates a collection. | Node.js"'\n`)
+    expect(errorsOf(wrapped).map(error => error.message).join('\n')).toContain('description must be plain prose without wrapping quotes')
+    const leading = parse(`${base}metadata:\n  Collections/createCollection.md:\n    description: '"Creates a collection.'\n`)
+    expect(errorsOf(leading).map(error => error.message).join('\n')).toContain('description must be plain prose without wrapping quotes')
+    const accepted = parse(`${base}metadata:\n  Collections/createCollection.md:\n    description: Creates a collection.\n`)
+    expect('config' in accepted && accepted.config.metadata?.['Collections/createCollection.md']?.description).toBe('Creates a collection.')
+  })
+})
+
+describe('committed manual descriptions', () => {
+  it('stores plain prose the publisher can quote and suffix once', () => {
+    const root = process.cwd()
+    const groups = readdirSync(join(root, 'shared-docs'), { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && existsSync(join(root, 'shared-docs', entry.name, 'manual.yaml')))
+      .map(entry => entry.name)
+    expect(groups.length).toBeGreaterThan(0)
+    const problems: string[] = []
+    for (const group of groups) {
+      const sourcePath = join(root, 'shared-docs', group, 'source.yaml')
+      const source = existsSync(sourcePath) ? load(readFileSync(sourcePath, 'utf8')) as { presentation?: Record<string, { title_suffix?: string }> } : {}
+      const suffix = source.presentation?.[group]?.title_suffix
+      const manual = load(readFileSync(join(root, 'shared-docs', group, 'manual.yaml'), 'utf8')) as ManualConfig
+      for (const [key, metadata] of Object.entries(manual.metadata ?? {})) {
+        const description = metadata.description
+        if (description === undefined) continue
+        if (description.startsWith('"') || description.endsWith('"')) {
+          problems.push(`${group}:${key} wraps the description in quotes`)
+        }
+        if (suffix && description.endsWith(` | ${suffix}`)) {
+          problems.push(`${group}:${key} already includes the published | ${suffix} suffix`)
+        }
+      }
+    }
+    expect(problems).toEqual([])
   })
 })
