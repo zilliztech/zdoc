@@ -224,7 +224,7 @@ describe('typed publication group execution', () => {
       {site: 'en', group: 'python', stage: 'validate'},
       {repositoryRoot: root},
     );
-    expect(result.sourceSnapshots).toEqual(['packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json']);
+    expect(result.sourceSnapshots).toEqual([]);
   });
 
   it('rejects a validated-stage attestation replayed across group, manual, and stage identity', async () => {

@@ -224,7 +224,7 @@ test('validate executes and preserves the pinned Japanese allow-pending command'
   const strategyInputs = await inputs(fixture, pythonArtifactValues('new\n'), pythonArtifactValues(), {
     group: 'python',
     validationCommands: [pinnedCommand],
-  }, {group: 'python', snapshotManual: 'pymilvus30'})
+  }, {group: 'python', snapshotManual: null})
   const candidate = await translationCheckpointStrategy.compose({latestDevSha: fixture.baselineSha, inputs: strategyInputs})
   const validation = await translationCheckpointStrategy.validate({candidate})
 

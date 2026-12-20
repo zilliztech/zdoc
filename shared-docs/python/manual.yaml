@@ -1,0 +1,4933 @@
+schema_version: 1
+# The English producer is the whole-manual shared-docs pipeline (shared-docs/python,
+# Git-pinned through its lock.yaml at API_Reference/pymilvus/v3.0.x). The retired Lark
+# drive chain (english-v2.4 → v2.5 → v2.6 → v3.0) is dropped outright. The P0 audit
+# (plans/2026-12-19-python-shared-docs-migration-p0-baseline.md §10) showed the four
+# snapshot trees are token-disjoint and 72% of published pages were served from the
+# fallback trees, so this migration retires the whole fragmented chain rather than a
+# redundant fallback: the web-content v3.0.x tree carries the complete published
+# surface (198 same + 36 rename + 49 new + the two Volume class pages), the six
+# cloud-only pages move to content/ below, and ORM retires wholesale per the
+# 2026-12-06 decision.
+source:
+  dir: API_Reference/pymilvus/v3.0.x
+publish:
+  manual: python
+metadata:
+  DataImport/:
+    sidebar_position: 1
+    title: Data Import
+  FileResource/:
+    sidebar_position: 2
+  MilvusClient/:
+    sidebar_position: 3
+  Volume/:
+    sidebar_position: 4
+  EmbeddingModels/:
+    sidebar_position: 5
+  Rerankers/:
+    sidebar_position: 6
+  Exceptions/:
+    sidebar_position: 7
+  DataImport/BulkImport/:
+    sidebar_position: 1
+  DataImport/LocalBulkWriter/:
+    sidebar_position: 1
+  DataImport/RemoteBulkWriter/:
+    sidebar_position: 1
+  DataImport/VolumeBulkWriter/:
+    sidebar_position: 1
+  EmbeddingModels/BGEM3EmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/CohereEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/GeminiEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/InstructorEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/JinaEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/MGTEEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/MistralAIEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/Model2VecEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/NomicEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/OnnxEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/OpenAIEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/SentenceTransformerEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/SpladeEmbeddingFunction/:
+    sidebar_position: 1
+  EmbeddingModels/VoyageEmbeddingFunction/:
+    sidebar_position: 1
+  MilvusClient/Authentication/:
+    sidebar_position: 1
+  MilvusClient/Client/:
+    sidebar_position: 1
+  MilvusClient/Collections/:
+    sidebar_position: 1
+  MilvusClient/Collections/CollectionSchema/:
+    sidebar_position: 1
+  MilvusClient/Collections/FieldSchema/:
+    sidebar_position: 1
+  MilvusClient/Collections/Function/:
+    sidebar_position: 1
+  MilvusClient/Collections/StructFieldSchema/:
+    sidebar_position: 1
+  MilvusClient/Database/:
+    sidebar_position: 1
+  MilvusClient/Management/:
+    sidebar_position: 1
+  MilvusClient/Partitions/:
+    sidebar_position: 1
+  MilvusClient/Snapshot/:
+    sidebar_position: 1
+  MilvusClient/Vector/:
+    sidebar_position: 1
+  MilvusClient/Vector/EmbeddingList/:
+    sidebar_position: 1
+  MilvusClient/Vector/FieldOp/:
+    sidebar_position: 1
+  MilvusClient/Vector/Highlighter/:
+    sidebar_position: 1
+  Rerankers/BGERerankFunction/:
+    sidebar_position: 1
+  Rerankers/CohereRerankFunction/:
+    sidebar_position: 1
+  Rerankers/CrossEncoderRerankFunction/:
+    sidebar_position: 1
+  Rerankers/JinaRerankFunction/:
+    sidebar_position: 1
+  Rerankers/VoyageRerankFunction/:
+    sidebar_position: 1
+  Volume/VolumeFileManager/:
+    sidebar_position: 1
+  Volume/VolumeManager/:
+    sidebar_position: 1
+  DataImport/BulkFileType.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This is an enumeration that provides the following constants. | Python"'
+    last_modified: v2.5.x
+    notebook: false
+    type: docx
+    token: NV3Ud1M9iojhaSxZY4ec8RjgnlP
+    sidebar_position: 1
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BulkFileType
+      - pymilvus30
+  DataImport/BulkImport/bulk_import.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This function submits a bulk import job for open-source Milvus or Zilliz Cloud. | Python"'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: HVwRdVSbAo2jUexpxmdczdqPnzh
+    sidebar_position: 1
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - bulk_import()
+      - pymilvus30
+  DataImport/BulkImport/get_import_progress.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This function returns the current status of a bulk import job. | Python"'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: CNQIdgQvXoux0KxpXHxca8EMnjg
+    sidebar_position: 2
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_import_progress()
+      - pymilvus30
+  DataImport/BulkImport/list_import_jobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This function lists bulk import jobs with optional collection and pagination filters. | Python"'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: N13hd7jVjoA6B1xlgwic2GKRn5f
+    sidebar_position: 3
+    keywords:
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_import_jobs()
+      - pymilvus30
+  DataImport/LocalBulkWriter/LocalBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"A LocalBulkWriter instance rewrites your raw data locally in a format that Zilliz Cloud understands. | Python"'
+    last_modified: v2.5.x
+    notebook: false
+    type: docx
+    token: RcvXdmCVBog9M8xNyUFcwefnneh
+    sidebar_position: 3
+    keywords:
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LocalBulkWriter
+      - pymilvus30
+  DataImport/LocalBulkWriter/append_row.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation appends records to the writer. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WCxIdVwCpoIaMUxbabWcSRCkn2g
+    sidebar_position: 1
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - append_row()
+      - pymilvus30
+  DataImport/LocalBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation commits the appended data. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: EtBDdoGaFo3bOExKxCHcKgpenib
+    sidebar_position: 2
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - pymilvus30
+  DataImport/RemoteBulkWriter/AzureConnectParam.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"An AzureConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: C2YSddNqZoDNmNxWqqEcuzhKn4f
+    sidebar_position: 2
+    keywords:
+      - Vector store
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AzureConnectParam
+      - pymilvus30
+  DataImport/RemoteBulkWriter/RemoteBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"A RemoteBulkWriter instance writes your raw data in a format that Zilliz Cloud understands into an AWS-S3-compatible bucket. | Python"'
+    last_modified: v2.5.x
+    notebook: false
+    type: docx
+    token: BDP4dew9to9tQoxNEMPcBR5xnZb
+    sidebar_position: 4
+    keywords:
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RemoteBulkWriter
+      - pymilvus30
+  DataImport/RemoteBulkWriter/S3ConnectParam.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"An S3ConnectParam instance sets connection parameters for a RemoteBulkWriter instance. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CSpOd0XgWoVAhzx5xbVcpCVfnPg
+    sidebar_position: 5
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - S3ConnectParam
+      - pymilvus30
+  DataImport/RemoteBulkWriter/append_row.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation appends records to the writer. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: F1MFdP8VvoMu17x4Vg9cH6ztnqb
+    sidebar_position: 1
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - append_row()
+      - pymilvus30
+  DataImport/RemoteBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation commits the appended data. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: VccVd4MTgoPzCixDVtgcEoKWnPf
+    sidebar_position: 3
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - pymilvus30
+  DataImport/VolumeBulkWriter/VolumeBulkWriter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"A VolumeBulkWriter instance writes local data as files to a Zilliz Cloud volume for bulk import. | Python"'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: KOiCdsfhvoyfgdxbzbFcZOHmnXf
+    sidebar_position: 3
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeBulkWriter
+      - pymilvus30
+  DataImport/VolumeBulkWriter/append_row.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation appends a single row of data to the internal buffer. When the buffer size exceeds the configured chunk size, the buffer is automatically flushed to local files and uploaded to the remote volume. | Python"'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Wlw2dkci9oDVsmx8hkDcf85qndf
+    sidebar_position: 1
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - append_row()
+      - pymilvus30
+  DataImport/VolumeBulkWriter/commit.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation persists the buffered data to local files and uploads them to the remote volume configured in the VolumeBulkWriter instance. | Python"'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: FfGddUVeSolWXUxHWLoc8c6JnBd
+    sidebar_position: 2
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - commit()
+      - pymilvus30
+  DataImport/VolumeFileManager.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"A `VolumeFileManager` instance maintains a connection to a specific Zilliz Cloud managed volume. Before uploading data files to a volume, you need to initiate a `VolumeFileManager` instance. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: IbWgdAwWOoTa1exF2LicP9henJJ
+    sidebar_position: 2
+    keywords:
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - IVF
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeFileManager
+      - pymilvus30
+  DataImport/VolumeManager.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"A `VolumeManager` instance maintains a connection to Zilliz Cloud''s Volume service. Before creating, listing, or deleting volumes, you need to initiate a `VolumeManager` instance. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: G5c6dxWkno5FRAxeDMycR6AVntf
+    sidebar_position: 5
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VolumeManager
+      - pymilvus30
+  EmbeddingModels/BGEM3EmbeddingFunction/BGEM3EmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"BGEM3EmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the BGE M3 model to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: XYSVdCqCDoJ9Y5xqKEAceYkpnnh
+    sidebar_position: 1
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BGEM3EmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/BGEM3EmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation in BGEM3EmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: K7qWdSwtNo976VxcvopczGLjnLf
+    sidebar_position: 4
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/BGEM3EmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Q0rYdTPkEoRZgUx99LCcfMDUnvh
+    sidebar_position: 2
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/BGEM3EmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: UehMdosTGoZVzaxdTcUcpy1ynef
+    sidebar_position: 3
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/CohereEmbeddingFunction/CohereEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"CohereEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Cohere embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: JzDLdkv3QoCY8OxKpBjc5zsmnId
+    sidebar_position: 1
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CohereEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/CohereEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in CohereEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: P2n8d2wQtoK8YqxnccocmNwRnKb
+    sidebar_position: 4
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call()\_\_
+      - pymilvus30
+  EmbeddingModels/CohereEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FIyedc51So0onWxtPAjcHFkmnHe
+    sidebar_position: 2
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/CohereEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: BqtYdPHHPoNhyKxhSnEcVOKenFb
+    sidebar_position: 3
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/GeminiEmbeddingFunction/GeminiEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the GeminiEmbeddingFunction module to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: DhZRdYbfMoYIBtxrudGcwWjrngd
+    sidebar_position: 3
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GeminiEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/GeminiEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Pvdhdb8IrozdCgx3N4fcTWdWnPg
+    sidebar_position: 4
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/GeminiEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Tjq5dE0wdodKcgxH0yZcmNdrnSg
+    sidebar_position: 1
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/GeminiEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: KtyxdkxpSoTvacxJp27cOXwCnhe
+    sidebar_position: 2
+    keywords:
+      - private llms
+      - nn search
+      - llm eval
+      - Sparse vs Dense
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/InstructorEmbeddingFunction/InstructorEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"InstructorEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the Instructor embedding model to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: YmnmdEeHFoctZexccqNcr8xXn8c
+    sidebar_position: 3
+    keywords:
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - image similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - InstructorEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/InstructorEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in InstructorEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: VmAIdW9J2oH6iWxDh2PcJYfRnne
+    sidebar_position: 4
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/InstructorEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Mp7CdNfJnoBF2DxscRNc6RO0n7d
+    sidebar_position: 1
+    keywords:
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/InstructorEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: LrvhdFR5Vo1ZnExohgicdi58njc
+    sidebar_position: 2
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/JinaEmbeddingFunction/JinaEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"JinaEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Jina AI embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: U7NJd5eKAo0c1TxYZndcgPj2nlc
+    sidebar_position: 3
+    keywords:
+      - Unstructured Data
+      - vector database
+      - IVF
+      - knn
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - JinaEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/JinaEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in JinaEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Yf9GddNheoKrFCxcUeYc7NHjnVb
+    sidebar_position: 4
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/JinaEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ZMs1dJJOGobyBjxRo7icXtE8nPe
+    sidebar_position: 1
+    keywords:
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/JinaEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FgbjdQHBEoITxgxk7NMc1NzpnAc
+    sidebar_position: 2
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/MGTEEmbeddingFunction/MGTEEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"MGTEEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using MGTE embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: OF1mdh4tSo8ZQQxxVgEcdITRndb
+    sidebar_position: 3
+    keywords:
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MGTEEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/MGTEEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in MGTEEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: L4PUdEhrpoS1Q5xN3m2chVVEnWg
+    sidebar_position: 4
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/MGTEEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: GyrmdRjGZoOFKdxsYyCcvNG7npg
+    sidebar_position: 1
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/MGTEEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: HEWIdid9BoFMyNxN8Bbc0P3nn6g
+    sidebar_position: 2
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/MistralAIEmbeddingFunction/MistralAIEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"MistralAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Mistral AI embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CvxodXz8OoWXrlxD7OVcqqJLn8e
+    sidebar_position: 3
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MistralAIEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/MistralAIEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in MistralAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Z23IddhHhom7AyxDMXecLORVnDh
+    sidebar_position: 4
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/MistralAIEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: SeFLdfKVjoGX8Xx11e3cmkY4n7g
+    sidebar_position: 1
+    keywords:
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/MistralAIEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: SptWdOyFqoGM5VxVS16cofqfnDg
+    sidebar_position: 2
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/Model2VecEmbeddingFunction/Model2VecEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"Model2VecEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using the model2vec module to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WiT4dJ1SJod0fdx4z23cwFbAn7c
+    sidebar_position: 3
+    keywords:
+      - Vector store
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Model2VecEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/Model2VecEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation in Model2VecEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WJpVd6gQzoxCEUxM93ScXsL5ntA
+    sidebar_position: 4
+    keywords:
+      - Chroma vector database
+      - nlp search
+      - hallucinations llm
+      - Multimodal search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/Model2VecEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WJY1dMUO5owB1gxkOlLcaB2Rn7g
+    sidebar_position: 1
+    keywords:
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/Model2VecEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Px9Ydg6KSoNFV2xBumpcGBNqn8d
+    sidebar_position: 2
+    keywords:
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/NomicEmbeddingFunction/NomicEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"NomicEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Nomic embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: OOQvdXDqdoqKfmxEkTecfuVMnsb
+    sidebar_position: 3
+    keywords:
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - NomicEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/NomicEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in NomicEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Dsl1dDLBeoGixjxt2lpcFP5ynSA
+    sidebar_position: 4
+    keywords:
+      - how does milvus work
+      - Zilliz vector database
+      - Zilliz database
+      - Unstructured Data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/NomicEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: H8ncdzr6roh9G6xQm8BcJFamnhf
+    sidebar_position: 1
+    keywords:
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - managed milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/NomicEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: KBujdxXhko2zJjx4hFmcsHGhn4g
+    sidebar_position: 2
+    keywords:
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/OnnxEmbeddingFunction/OnnxEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"OnnxEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Open Neural Network Exchange (ONNX) embedding models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MVLRdU9nPonUeExs7ogctwZ1n4c
+    sidebar_position: 3
+    keywords:
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - OnnxEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/OnnxEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in OnnxEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: PlzSdJTGnoFVH6xSlS6cYBHZnph
+    sidebar_position: 4
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/OnnxEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: XfxvdiIdOokuN1xiVBWct34Wnre
+    sidebar_position: 1
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/OnnxEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ZkWBdbMZkoBjT1xe4qDcTBOHnGx
+    sidebar_position: 2
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/OpenAIEmbeddingFunction/OpenAIEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"OpenAIEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using OpenAI models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: QPcodlsnAoSMvIxEFmlcMNPbntd
+    sidebar_position: 3
+    keywords:
+      - Unstructured Data
+      - vector database
+      - IVF
+      - knn
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - OpenAIEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/OpenAIEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation in OpenAIEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FieTdj7WDoVbBVxp5xjcqO02nrh
+    sidebar_position: 4
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/OpenAIEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: UrG5delwyok3RPx0UBlcdBQ5nZd
+    sidebar_position: 1
+    keywords:
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/OpenAIEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Sf9UdzL3rolQNAxDm8Ecga3snhg
+    sidebar_position: 2
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/SentenceTransformerEmbeddingFunction/SentenceTransformerEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"SentenceTransformerEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Sentence Transformer models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: JOFedA4h8otTjHxsYQ7cnjsunHd
+    sidebar_position: 3
+    keywords:
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SentenceTransformerEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/SentenceTransformerEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation in SentenceTransformerEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ZWLCdBWwOo4OSVxfnNRcDrv5nhe
+    sidebar_position: 4
+    keywords:
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/SentenceTransformerEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MOPzdeyjzoO8DlxAlL0clX00nBc
+    sidebar_position: 1
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/SentenceTransformerEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: HTx1dgoAloCELUxWLGxc0GPlno6
+    sidebar_position: 2
+    keywords:
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/SpladeEmbeddingFunction/SpladeEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"SpladeEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using SPLADE models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: UdeRd0YVhoDBeVxrQaBcoikVnAI
+    sidebar_position: 3
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SpladeEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/SpladeEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation in SpladeEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: LJqud2x3AojxV4xKONocTe4YnFb
+    sidebar_position: 4
+    keywords:
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/SpladeEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: PwL1dndmVoxP98xp0pXcOci4nSe
+    sidebar_position: 1
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/SpladeEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: S9zPdiLkpokjfkxfZ68cWIFynnd
+    sidebar_position: 2
+    keywords:
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  EmbeddingModels/VoyageEmbeddingFunction/VoyageEmbeddingFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"VoyageEmbeddingFunction is a class in pymilvus that handles encoding text into embeddings using Voyage models to support embedding retrieval in Milvus. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: HEyLd2lxzo3bl4xqVBOco8vWn1c
+    sidebar_position: 3
+    keywords:
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VoyageEmbeddingFunction
+      - pymilvus30
+  EmbeddingModels/VoyageEmbeddingFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in VoyageEmbeddingFunction takes a list of text strings and directly encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: DQFbdMhfcodFuxxhYFeccDzEnkf
+    sidebar_position: 4
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  EmbeddingModels/VoyageEmbeddingFunction/encode_documents.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in documents and encodes them into vector embeddings. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: S9zrdw1etovCFKx0gcic6AiVn0e
+    sidebar_position: 1
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_documents()
+      - pymilvus30
+  EmbeddingModels/VoyageEmbeddingFunction/encode_queries.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation takes in a list of query strings and encodes each query into a vector embedding. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CHnGdE7XlosONPxsVDDc6Fv5n8c
+    sidebar_position: 2
+    keywords:
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - encode_queries()
+      - pymilvus30
+  FileResource/add_file_resource.md:
+    beta: PRIVATE
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: F9CHd2o4po3VC2xX3zHczWVan2c
+    sidebar_position: 1
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_file_resource()
+      - pymilvus30
+  FileResource/list_file_resources.md:
+    beta: PRIVATE
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated \"get\" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: VWCwdHpnbofX9pxw4D1chAghnJg
+    sidebar_position: 2
+    keywords:
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_file_resources()
+      - pymilvus30
+  FileResource/remove_file_resource.md:
+    beta: PRIVATE
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: DLsXdlRA3odugzx4sIccnBVKn0d
+    sidebar_position: 3
+    keywords:
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - Vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - remove_file_resource()
+      - pymilvus30
+  MilvusClient/Authentication/alter_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation changes the description of an existing role.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Nz26dTDqnoSqmhxRRK5cUNVunQd
+    sidebar_position: 21
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_role()
+      - pymilvus30
+  MilvusClient/Authentication/create_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates a role for role-based access control.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HRqudGOOnokInhxczclcADBDn8g
+    sidebar_position: 3
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_role()
+      - pymilvus30
+  MilvusClient/Authentication/create_user.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates a user.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EglSdm1jkozDSlxq6SEc4CRonVe
+    sidebar_position: 4
+    keywords:
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_user()
+      - pymilvus30
+  MilvusClient/Authentication/describe_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation describes a specific role.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: KoC3dcgn8oiJkNx8uZNcHvE4nxe
+    sidebar_position: 5
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_role()
+      - pymilvus30
+  MilvusClient/Authentication/describe_user.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation describes a specific user.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: M1KhdfoEDokSUIxwB8fcKBeMn2b
+    sidebar_position: 6
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_user()
+      - pymilvus30
+  MilvusClient/Authentication/drop_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops a custom role.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: KUAXdm3o3opQPex8N69cMlPbnTh
+    sidebar_position: 8
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_role()
+      - pymilvus30
+  MilvusClient/Authentication/drop_user.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops a user.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WtyZdeFKMoSv5exaYRxcPLCSndg
+    sidebar_position: 9
+    keywords:
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_user()
+      - pymilvus30
+  MilvusClient/Authentication/grant_privilege_v2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation grants the specified privilege or privilege group to the specified role.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: EiTMdIbTgoc9vVxDHUQc1zPpnch
+    sidebar_position: 11
+    keywords:
+      - private llms
+      - nn search
+      - llm eval
+      - Sparse vs Dense
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - grant_privilege_v2()
+      - pymilvus30
+  MilvusClient/Authentication/grant_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation grants a role to a user.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: DsnpdZuDGo77TYxFuYvcDpOgnIf
+    sidebar_position: 12
+    keywords:
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - grant_role()
+      - pymilvus30
+  MilvusClient/Authentication/list_privilege_groups.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation lists all existing privilege groups.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: N6kjdex5Ao0lRqxPXBhcxq4AnNh
+    sidebar_position: 13
+    keywords:
+      - hnsw algorithm
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_privilege_groups()
+      - pymilvus30
+  MilvusClient/Authentication/list_roles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists all custom roles.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MApVdDl17oU8OixzbMPcgceKnOh
+    sidebar_position: 14
+    keywords:
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_roles()
+      - pymilvus30
+  MilvusClient/Authentication/list_users.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists the names of all existing users.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: EZ2YdBHoDoRTlxx91tscffm1nSb
+    sidebar_position: 15
+    keywords:
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_users()
+      - pymilvus30
+  MilvusClient/Authentication/remove_privileges_from_group.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation removes the specified privileges from a group.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Vm7vddGfYo6dYsxJi1Ycjuycnad
+    sidebar_position: 16
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - remove_privileges_from_group()
+      - pymilvus30
+  MilvusClient/Authentication/revoke_privilege.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation revokes a privilege previously granted to a role on a specific object. Use this method to restrict a role''s access to a particular resource.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QWmhdTWWao6UH4xnS0sc4WJfnzg
+    sidebar_position: 22
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revoke_privilege()
+      - pymilvus30
+  MilvusClient/Authentication/revoke_privilege_v2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation revokes the specified privilege or privilege group from the specified role.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WazKdTlcOoYoBWxIJEEc7gFMnfC
+    sidebar_position: 18
+    keywords:
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revoke_privilege_v2()
+      - pymilvus30
+  MilvusClient/Authentication/revoke_role.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation revokes the role assigned to a user.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: JJOId59ePoMLefxz1ChcBZ6inOh
+    sidebar_position: 19
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - revoke_role()
+      - pymilvus30
+  MilvusClient/Authentication/update_password.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation updates the password of a specific user.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZbGcdPeOZoyFpPxfKwnclTv5ncf
+    sidebar_position: 20
+    keywords:
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - nn search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - update_password()
+      - pymilvus30
+  MilvusClient/Authentication/update_user.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation updates the description of an existing user.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ScbQdPbi5obs0ex85uucaO2Mnzd
+    sidebar_position: 23
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - update_user()
+      - pymilvus30
+  MilvusClient/Client/AsyncMilvusClient.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"An AsyncMilvusClient instance represents an asynchronous Python client that connects to a specific Zilliz Cloud cluster. It provides the same parameter sets and behaviors as MilvusClient, and the only difference lies in the way you call them.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MIKkdpGuuoEaGWx1m7Fcw52inKg
+    sidebar_position: 3
+    keywords:
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AsyncMilvusClient
+      - pymilvus30
+  MilvusClient/Client/MilvusClient.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"A MilvusClient instance represents a Python client that connects to a specific Zilliz Cloud cluster.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SojTdgw1joOuA8xMzb5cMUFYnce
+    sidebar_position: 2
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MilvusClient
+      - pymilvus30
+  MilvusClient/Client/close.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation closes the current Milvus client.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CWZGd48FJoFHXYx40NMcTd2FnKc
+    sidebar_position: 1
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - close()
+      - pymilvus30
+  MilvusClient/Client/session.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: UASmdlcqvojCe4xNY94cz9Wznyh
+    sidebar_position: 4
+    keywords:
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - session()
+      - pymilvus30
+  MilvusClient/Collections/CollectionSchema/CollectionSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"A CollectionSchema instance represents the schema of a collection. A schema sketches the structure of a collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SSiodq10FoH26hx2HlccfcAgnje
+    sidebar_position: 2
+    keywords:
+      - Chroma vector database
+      - nlp search
+      - hallucinations llm
+      - Multimodal search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CollectionSchema
+      - pymilvus30
+  MilvusClient/Collections/CollectionSchema/add_field.md:
+    beta: NEAR DEPRECATE
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation adds a field to the schema of a collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: N3Fbd0ZZVoFo8DxJ9r8cNgcCnOd
+    sidebar_position: 1
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_field()
+      - pymilvus30
+  MilvusClient/Collections/CollectionSchema/construct_from_dict.md:
+    beta: NEAR DEPRECATE
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation constructs a CollectionSchema object from a dictionary representation.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Ld10d5YWJofvgGxtwYscGlWunDg
+    sidebar_position: 3
+    keywords:
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - construct_from_dict()
+      - pymilvus30
+  MilvusClient/Collections/CollectionSchema/to_dict.md:
+    beta: NEAR DEPRECATE
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation converts a CollectionSchema object to a dictionary representation.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: NnIxd6VYso9IBPx6bJDcJJmUnNd
+    sidebar_position: 4
+    keywords:
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_dict()
+      - pymilvus30
+  MilvusClient/Collections/CollectionSchema/verify.md:
+    beta: NEAR DEPRECATE
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation performs final validation checks on the CollectionSchema to detect any obvious problems.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: TfV3dOYPyoKVSMxShrTc9SZ2nqh
+    sidebar_position: 5
+    keywords:
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - verify()
+      - pymilvus30
+  MilvusClient/Collections/DataType.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This is an enumeration that provides the following constants.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MKrAdumLvohQfDxgpMwcEB8dnqb
+    sidebar_position: 7
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DataType
+      - pymilvus30
+  MilvusClient/Collections/FieldSchema/FieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"Defines a field''s name, data type, description, and additional schema options.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: OD8mdC5aXo0XHbxSthRczioXnaf
+    sidebar_position: 1
+    keywords:
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FieldSchema
+      - pymilvus30
+  MilvusClient/Collections/FieldSchema/construct_from_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation constructs a FieldSchema object from a dictionary representation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ASRmddh2eo3Q4axtV3RcLfvmnYU
+    sidebar_position: 2
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - construct_from_dict()
+      - pymilvus30
+  MilvusClient/Collections/FieldSchema/to_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This operation converts a FieldSchema object to a dictionary representation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DkqSdCSOJo5DI1xZ7z3cTZuUnAc
+    sidebar_position: 3
+    keywords:
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_dict()
+      - pymilvus30
+  MilvusClient/Collections/Function/Function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"A `Function` instance for generating vector embeddings from user-provided raw data or applying a reranking strategy to the search results in Milvus.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GaCYdVohYoHFhrx897zcmcNfn6e
+    sidebar_position: 3
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Function
+      - pymilvus30
+  MilvusClient/Collections/Function/add_function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation adds a function to convert raw data into vector representations.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Mzq0dJGdSo4PBBxO3QLcjtjPnxf
+    sidebar_position: 1
+    keywords:
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_function()
+      - pymilvus30
+  MilvusClient/Collections/Function/construct_from_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation constructs a `Function` object from a dictionary representation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: I0EbdzommoeSo7xQSeXcRXeanfg
+    sidebar_position: 2
+    keywords:
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - construct_from_dict()
+      - pymilvus30
+  MilvusClient/Collections/Function/to_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation returns a dictionary representation of the `Function` object.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HacudytI2olONTxEtofcuXLin1f
+    sidebar_position: 4
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_dict()
+      - pymilvus30
+  MilvusClient/Collections/Function/verify.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation validates the input and output fields of a function defined in the CollectionSchema.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HR2Sd7RpWoy3Jrxt7zCcrUFjnmf
+    sidebar_position: 5
+    keywords:
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - verify()
+      - pymilvus30
+  MilvusClient/Collections/FunctionType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This is an enumeration that provides the following constants.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IU0idURLBoJNlZxgkiUcQaOYnIf
+    sidebar_position: 19
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionType
+      - pymilvus30
+  MilvusClient/Collections/IndexType.md:
+    beta: false
+    deprecate_since: false
+    added_since: Inherit
+    description: '"This is an enumeration that provides the following constants.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: SlrCd1GEbooMh2xLylZc6Oirnrc
+    sidebar_position: 15
+    keywords:
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - IndexType
+      - pymilvus30
+  MilvusClient/Collections/StructFieldSchema/StructFieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"Constructor behavior changed. New nullable property documented on the existing class page.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: R4vxd8dReoaZ85xZ23qctjfLnDh
+    sidebar_position: 3
+    keywords:
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - StructFieldSchema
+      - pymilvus30
+  MilvusClient/Collections/StructFieldSchema/add_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation adds a field to the schema of a struct element in an array of structs field.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ACHhd1AsKoJaHIxqnNfcV8ljnpd
+    sidebar_position: 1
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_field()
+      - pymilvus30
+  MilvusClient/Collections/StructFieldSchema/construct_from_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation constructs a StructFieldSchema object from a dictionary representation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WYu2duq4QoTr0YxGWnIcAmornge
+    sidebar_position: 2
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - construct_from_dict()
+      - pymilvus30
+  MilvusClient/Collections/StructFieldSchema/to_dict.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation converts a StructFieldSchema object to a dictionary representation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Q2ArdGwoDoZcAxxsVTRcqrudnvg
+    sidebar_position: 4
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_dict()
+      - pymilvus30
+  MilvusClient/Collections/add_collection_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation adds a new scalar field to an existing collection without recreating it. The field becomes available almost immediately with minimal delay due to internal schema synchronization.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MJmwdWRwgoLKtExkF6bcKBPTnQh
+    sidebar_position: 20
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_collection_field()
+      - pymilvus30
+  MilvusClient/Collections/add_collection_function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation adds a new function to the collection. Functions allow you to define custom processing logic such as BM25 scoring or embedding generation.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SHnzddV1yo6yO3xCxJpcztCCnsw
+    sidebar_position: 21
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_collection_function()
+      - pymilvus30
+  MilvusClient/Collections/add_collection_struct_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation adds a new nullable struct field to an existing collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: M97RdhP3Co4QadxrDFGcpV8EnYe
+    sidebar_position: 26
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_collection_struct_field()
+      - pymilvus30
+  MilvusClient/Collections/add_function_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation adds a function-backed field to an existing collection. It is a high-level convenience wrapper that commits the schema change — the new output field plus the function definition — together with the index meta bound to the new output field. The server creates the index meta atomically with the schema change, so backfill compaction is never blocked on a missing vector index.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SPl9dAH9noQ2e9xu86Zcy4XxnTb
+    sidebar_position: 6
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_function_field()
+      - pymilvus30
+  MilvusClient/Collections/alter_alias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation reassigns the alias of one collection to another.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CBc3d1mrdoYqmDxe4Kcc9zxAnzh
+    sidebar_position: 1
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_alias()
+      - pymilvus30
+  MilvusClient/Collections/alter_collection_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation changes the specified collection field parameters.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: JdR3dVpCaoq6s2xSFmsc0e13nnh
+    sidebar_position: 2
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_collection_field()
+      - pymilvus30
+  MilvusClient/Collections/alter_collection_function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation alters an existing function in the collection by replacing it with a new function schema.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TBe0dMVZlogHEdxUs97cHDownUd
+    sidebar_position: 22
+    keywords:
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_collection_function()
+      - pymilvus30
+  MilvusClient/Collections/alter_collection_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation alters the specified collection properties.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SJ1FdUQQnohtObxhNgpcHalMnUc
+    sidebar_position: 3
+    keywords:
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_collection_properties()
+      - pymilvus30
+  MilvusClient/Collections/create_alias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates an alias for an existing collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Kqlodu0AWoefKvxczcxc1c36nlf
+    sidebar_position: 4
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_alias()
+      - pymilvus30
+  MilvusClient/Collections/create_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation supports creating a collection in two distinct ways quick setup or custom setup.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NbYidGUPcokra9xJ6IAcUNLEn9f
+    sidebar_position: 5
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_collection()
+      - pymilvus30
+  MilvusClient/Collections/create_schema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates a collection schema.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Er8vdVepxoqhPFxVyZUcxSHMnqe
+    sidebar_position: 6
+    keywords:
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_schema()
+      - pymilvus30
+  MilvusClient/Collections/describe_alias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation displays the details of an alias.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: HN7nddgueo3scIxmPXAcpjkFnDf
+    sidebar_position: 8
+    keywords:
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_alias()
+      - pymilvus30
+  MilvusClient/Collections/describe_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists detailed information about a specific collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: OdEsdo0lHom3YlxHHVMcerhdnWe
+    sidebar_position: 9
+    keywords:
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_collection()
+      - pymilvus30
+  MilvusClient/Collections/drop_alias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops a specified collection alias.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FpWXdmIuforYz9xUCsqclyCXnLe
+    sidebar_position: 10
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_alias()
+      - pymilvus30
+  MilvusClient/Collections/drop_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops a collection.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: HZByd7LqQoiorTxCgyrcu3VUnof
+    sidebar_position: 11
+    keywords:
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_collection()
+      - pymilvus30
+  MilvusClient/Collections/drop_collection_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation removes a field from an existing collection schema by field name or field ID.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SpmqdHRBjoRKQuxTibQcx0zMnnb
+    sidebar_position: 27
+    keywords:
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_collection_field()
+      - pymilvus30
+  MilvusClient/Collections/drop_collection_function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation drops an existing function from the collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MFoOd3DJEoRgbnxgAOdcVlecnQc
+    sidebar_position: 24
+    keywords:
+      - rag llm architecture
+      - private llms
+      - nn search
+      - llm eval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_collection_function()
+      - pymilvus30
+  MilvusClient/Collections/drop_collection_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation drops the specified collection properties.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HTnvdQ8SbodURtxPEv5cURL0n5b
+    sidebar_position: 12
+    keywords:
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_collection_properties()
+      - pymilvus30
+  MilvusClient/Collections/drop_function_field.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation removes a function field from an existing collection it drops the bound function, the field, and its backing index.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: UxyedGPErolaikxcssgc2IF1nAh
+    sidebar_position: 7
+    keywords:
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_function_field()
+      - pymilvus30
+  MilvusClient/Collections/get_collection_stats.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists the statistics collected on a specific collection.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: VfaldXzLUocBrJxffw6cJHPinlh
+    sidebar_position: 13
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_collection_stats()
+      - pymilvus30
+  MilvusClient/Collections/get_refresh_external_collection_progress.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation returns the progress of a specified external collection refresh job.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HITBdKb0HotcK0xCKsycEeuqnXe
+    sidebar_position: 28
+    keywords:
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_refresh_external_collection_progress()
+      - pymilvus30
+  MilvusClient/Collections/has_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation checks whether a specific collection exists.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: SSQ6dFGdxouy7hxRwCOcatnEn0e
+    sidebar_position: 14
+    keywords:
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - has_collection()
+      - pymilvus30
+  MilvusClient/Collections/list_aliases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists all existing aliases for a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Cpynd2OFJoIXhLx3dQNct7Wgn6f
+    sidebar_position: 16
+    keywords:
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_aliases()
+      - pymilvus30
+  MilvusClient/Collections/list_collections.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists all existing collections.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: BHyidrVcyoPwxexHLrnceOSAnRe
+    sidebar_position: 17
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_collections()
+      - pymilvus30
+  MilvusClient/Collections/list_refresh_external_collection_jobs.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation lists the external collection refresh jobs of all or specified collections.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VkBFdLHwao9hVMxzRurcBYIynFh
+    sidebar_position: 29
+    keywords:
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_refresh_external_collection_jobs()
+      - pymilvus30
+  MilvusClient/Collections/refresh_external_collection.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZVs4dDpvmoXI0OxOnKhc9numnJd
+    sidebar_position: 30
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - refresh_external_collection()
+      - pymilvus30
+  MilvusClient/Collections/rename_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation renames an existing collection.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: WR4qdjFUXog2JHxuJpMcWcVlnEf
+    sidebar_position: 18
+    keywords:
+      - vector database example
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - rename_collection()
+      - pymilvus30
+  MilvusClient/Collections/run_analyzer.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation processes the input data and generates tokenized output.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: X7tsd4oAxoqVEvxXRkNc1Exqnif
+    sidebar_position: 6
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - run_analyzer()
+      - pymilvus30
+  MilvusClient/Collections/truncate_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation removes all entities while preserving the collection''s schema, constraints, and indexes. It is more efficient than deleting entities because it hides all entities flushed before the current timestamp from searches and queries and drops them in the background.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QsIndHtmXohzARxrQdBcVTJun9g
+    sidebar_position: 25
+    keywords:
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - truncate_collection()
+      - pymilvus30
+  MilvusClient/Database/alter_database_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation modifies the properties of the specified database.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: HCWBdorQdoONw2xaawacJWQkn1e
+    sidebar_position: 1
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_database_properties()
+      - pymilvus30
+  MilvusClient/Database/create_database.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation creates a database.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: S278drWUVoRZ5fx8XkfcWaZfnwh
+    sidebar_position: 2
+    keywords:
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_database()
+      - pymilvus30
+  MilvusClient/Database/describe_database.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation lists detailed information about the specified database.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: LEaYdk179oZn0vxqa0lcn4mnnrg
+    sidebar_position: 3
+    keywords:
+      - what is semantic search
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_database()
+      - pymilvus30
+  MilvusClient/Database/drop_database.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation drops the specified database.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Vjd7dE5OyoGvYaxd7OCcubBWnLd
+    sidebar_position: 4
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_database()
+      - pymilvus30
+  MilvusClient/Database/drop_database_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation drops the setting of the specified properties.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: AdSXdtNDsoTMnJx1QoGcSsnZnWd
+    sidebar_position: 5
+    keywords:
+      - Multimodal search
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_database_properties()
+      - pymilvus30
+  MilvusClient/Database/list_databases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation lists all existing databases.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FZuddXocNopEufxRFGdcbvkRnnb
+    sidebar_position: 6
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_databases()
+      - pymilvus30
+  MilvusClient/Database/use_database.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation switches the client to use a different database. Future operations will use the specified database. The method validates that the database exists before switching.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Y78mdDHzuoSOXoxMkUTcxF0nnWh
+    sidebar_position: 8
+    keywords:
+      - Faiss vector database
+      - Chroma vector database
+      - nlp search
+      - hallucinations llm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - use_database()
+      - pymilvus30
+  MilvusClient/Database/using_database.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation changes the database currently in use.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: OCfid8DdPo1ga1x24JZcV92xnwd
+    sidebar_position: 7
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - using_database()
+      - pymilvus30
+  MilvusClient/Management/add_index.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation adds index parameters for a specific field in a collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: SM7ld0ZsEoYLqaxVMZxcSH82n9f
+    sidebar_position: 1
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_index()
+      - pymilvus30
+  MilvusClient/Management/alter_index_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation changes the specified index properties.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GzNUdJIhVoWjgLxEimrctGvUnJg
+    sidebar_position: 14
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - alter_index_properties()
+      - pymilvus30
+  MilvusClient/Management/compact.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation starts a compaction job that merges small segments in a collection to improve storage layout and query efficiency.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CQawdFCJcodv5lx91kBck7rLnwh
+    sidebar_position: 2
+    keywords:
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - compact()
+      - pymilvus30
+  MilvusClient/Management/create_index.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates an index for a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: B3n3db0idoia02xXxJfcONK8nRh
+    sidebar_position: 3
+    keywords:
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_index()
+      - pymilvus30
+  MilvusClient/Management/describe_index.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation describes a specific index.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: WhsHdyIgyoFlsQxNJt9cFCTxnDe
+    sidebar_position: 4
+    keywords:
+      - rag llm architecture
+      - private llms
+      - nn search
+      - llm eval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_index()
+      - pymilvus30
+  MilvusClient/Management/drop_index.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops an index from a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: NPnQdZCJ7oF002xTntecdI2ini8
+    sidebar_position: 5
+    keywords:
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_index()
+      - pymilvus30
+  MilvusClient/Management/drop_index_properties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation drops the specified index properties.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: M2kXd5zWSoMIOnxXWamcgCkznih
+    sidebar_position: 15
+    keywords:
+      - milvus benchmark
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_index_properties()
+      - pymilvus30
+  MilvusClient/Management/dump_messages.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation dumps the messages of a physical channel between the given message IDs and timeticks.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: W2HMdGNjrokVNvxQqYEcFR5Yn4g
+    sidebar_position: 16
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - dump_messages()
+      - pymilvus30
+  MilvusClient/Management/flush.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation flushes the streaming data and seals segments. It is not advised to call this operation after all the data has been inserted into a collection to avoid small segments, which may degrade search performance.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: JnPrdOiPyo2e5gxzzFycbnvwnSd
+    sidebar_position: 6
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - flush()
+      - pymilvus30
+  MilvusClient/Management/flush_all.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation flushes all collections in the current database. This ensures all inserted data is written to persistent storage.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: YaXGd43eqog2RExt8btcwxQOn0f
+    sidebar_position: 17
+    keywords:
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - flush_all()
+      - pymilvus30
+  MilvusClient/Management/get_compaction_plans.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation returns the compaction plans for a specific compaction job, including the merge plans showing which segments will be combined.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: XnCrdUF2MoACxExami4c5B5Hnph
+    sidebar_position: 18
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_compaction_plans()
+      - pymilvus30
+  MilvusClient/Management/get_compaction_state.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation returns the current state of a compaction job. Use this after calling `compact()` to verify that compaction has completed.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: MSDVdu103obklexX8GvcW5cWnCf
+    sidebar_position: 19
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_compaction_state()
+      - pymilvus30
+  MilvusClient/Management/get_flush_all_state.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation returns whether a flush-all operation has completed. Use this after calling `flushall()` to check the flush status.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Y1ZHdwi2wotA3wxwZGsc0Nsnnvc
+    sidebar_position: 20
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_flush_all_state()
+      - pymilvus30
+  MilvusClient/Management/get_load_state.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation displays whether a specified collection or partition is loaded or not.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: KEPYdKup1o3nHdxKbjvcQUzwnnd
+    sidebar_position: 8
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_load_state()
+      - pymilvus30
+  MilvusClient/Management/get_replicate_info.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation gets the replication checkpoint state for a source cluster and source pchannel.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: C5UqdwH46o2mt1xleeRcx51knJA
+    sidebar_position: 22
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_replicate_info()
+      - pymilvus30
+  MilvusClient/Management/list_compaction_tasks.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation lists all compaction tasks still retained for a collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: G3gAdImCAoH7wCxiur7co8JTnz8
+    sidebar_position: 27
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_compaction_tasks()
+      - pymilvus30
+  MilvusClient/Management/list_indexes.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists all indexes of a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ZqmudJWyFonUKGxAxXncYrLZn2e
+    sidebar_position: 9
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_indexes()
+      - pymilvus30
+  MilvusClient/Management/list_loaded_segments.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation lists all currently loaded segments for a collection, including information about row count, sort status, storage level, and memory size.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: QWlfd7SO1ojpdHxM968coTYQnYg
+    sidebar_position: 24
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_loaded_segments()
+      - pymilvus30
+  MilvusClient/Management/list_persistent_segments.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation lists all persistent (flushed) segments for a collection, including information about row count, sort status, and storage level.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EvBwdrnRHoExdlxVKcLcZyeQnHg
+    sidebar_position: 25
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_persistent_segments()
+      - pymilvus30
+  MilvusClient/Management/list_segments.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation lists a collection''s segments still retained in the requested lifecycle states.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: XQaYdrunfo03uZxNvv9csRTGnYc
+    sidebar_position: 28
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_segments()
+      - pymilvus30
+  MilvusClient/Management/load_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation loads the data of a specific collection into memory.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: YtiQdxTYzoCaYDxEMZcc8TEenQb
+    sidebar_position: 10
+    keywords:
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - load_collection()
+      - pymilvus30
+  MilvusClient/Management/optimize.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"- isl0 (bool) -'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MhRidjHwYorxaexS8WXcaxWQnjd
+    sidebar_position: 26
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - optimize()
+      - pymilvus30
+  MilvusClient/Management/prepare_index_params.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation prepares index parameters to build indexes for a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: CAzpdAw3wo4ZqrxhjTLcEGBBn1S
+    sidebar_position: 11
+    keywords:
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - managed milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - prepare_index_params()
+      - pymilvus30
+  MilvusClient/Management/refresh_load.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation loads the unloaded data of a loaded collection into memory.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: X3NXdtC2koiAxyxhcUBcv38Wnsh
+    sidebar_position: 12
+    keywords:
+      - rag llm architecture
+      - private llms
+      - nn search
+      - llm eval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - refresh_load()
+      - pymilvus30
+  MilvusClient/Management/release_collection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation releases the data of a specific collection from memory.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QT0QdN7aQoqWBZxbkAic3EPDnLK
+    sidebar_position: 13
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - release_collection()
+      - pymilvus30
+  MilvusClient/Partitions/create_partition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation creates a partition in the target collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: I6hvdlYUuoUaw3xWqSnce4Fin9g
+    sidebar_position: 1
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_partition()
+      - pymilvus30
+  MilvusClient/Partitions/drop_partition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation drops a specified partition from the current collection.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: HkOFdhgbOoz1wlxJIgWcU7EonWc
+    sidebar_position: 2
+    keywords:
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_partition()
+      - pymilvus30
+  MilvusClient/Partitions/get_partition_stats.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation displays the statistics collected on a specific partition.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Jjbsd2I8doQ9pBxBp57ckRdZnZd
+    sidebar_position: 3
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_partition_stats()
+      - pymilvus30
+  MilvusClient/Partitions/has_partition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation checks whether the specified partition exists in the specified collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MxTAd0haboKnRrxQvoOckGghn1T
+    sidebar_position: 4
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - has_partition()
+      - pymilvus30
+  MilvusClient/Partitions/list_partitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation lists the partitions in a specified collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Dxgqdvlk5o2VScxqmL1ctc1Inqb
+    sidebar_position: 5
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_partitions()
+      - pymilvus30
+  MilvusClient/Partitions/load_partitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation loads a specific set of partitions in a specified collection into memory.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: TMq5d6wFmoT8u3xwuruc8k6wnTg
+    sidebar_position: 6
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - load_partitions()
+      - pymilvus30
+  MilvusClient/Partitions/release_partitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation releases the partitions in a specified collection from memory.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: VblKdUEU4o4t31xcFiicIGtjn9g
+    sidebar_position: 7
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - release_partitions()
+      - pymilvus30
+  MilvusClient/Snapshot/create_snapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation creates a point-in-time snapshot of a collection. Use snapshots to back up collection data and metadata for disaster recovery or migration.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: C8vld732kopQNMxbHyLcrORNnze
+    sidebar_position: 1
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_snapshot()
+      - pymilvus30
+  MilvusClient/Snapshot/describe_snapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation retrieves detailed metadata about a specific snapshot, including the source collection, partition names, creation timestamp, and storage location.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GF0yd9S4RoImivxbIlPcicEynQb
+    sidebar_position: 2
+    keywords:
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_snapshot()
+      - pymilvus30
+  MilvusClient/Snapshot/drop_snapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: UknCdYmtRoVIZ9xWcLnc02b0ndZ
+    sidebar_position: 3
+    keywords:
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - vector similarity search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - drop_snapshot()
+      - pymilvus30
+  MilvusClient/Snapshot/get_restore_snapshot_state.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation queries the status and progress of an asynchronous restore snapshot job.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Ky0pdpA6WorUvbxwN3ucwUjgnec
+    sidebar_position: 4
+    keywords:
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get_restore_snapshot_state()
+      - pymilvus30
+  MilvusClient/Snapshot/list_restore_snapshot_jobs.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PtHQdGNfaoI4Mux05rbcRWTVnMp
+    sidebar_position: 5
+    keywords:
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_restore_snapshot_jobs()
+      - pymilvus30
+  MilvusClient/Snapshot/list_snapshots.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation lists all snapshot names. Optionally filter by collection name to list snapshots belonging to a specific collection.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WgmLdM6nUogd7LxGtmfc5dBKnku
+    sidebar_position: 6
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_snapshots()
+      - pymilvus30
+  MilvusClient/Snapshot/pin_snapshot_data.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NqWDdRxKYoi6uTxHaYEcafx9nGc
+    sidebar_position: 7
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - pin_snapshot_data()
+      - pymilvus30
+  MilvusClient/Snapshot/restore_snapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: I2OZdk40IomugOx9MTqcooVcnEf
+    sidebar_position: 8
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - restore_snapshot()
+      - pymilvus30
+  MilvusClient/Snapshot/unpin_snapshot_data.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"This operation releases a snapshot pin created by `pinsnapshotdata()` so normal snapshot data garbage collection can resume.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: RSOkdriHRoRd8ixyVZOch1l9nDd
+    sidebar_position: 9
+    keywords:
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - unpin_snapshot_data()
+      - pymilvus30
+  MilvusClient/Vector/AggregationBucket.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PK8NdNMMnonB66xrVDbcTYdZnah
+    sidebar_position: 11
+    keywords:
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AggregationBucket
+      - pymilvus30
+  MilvusClient/Vector/AggregationHit.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SSsbdMWqsoapZ8xQSRtcOXdInAh
+    sidebar_position: 12
+    keywords:
+      - hallucinations llm
+      - Multimodal search
+      - vector search algorithms
+      - Question answering system
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AggregationHit
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/EmbeddingList.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"An EmbeddingList instance represents a list of vector embeddings. You can use an EmbeddingList instance to build the query vectors in a search against a vector field in an Array of Structs field.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: UFBPdaaIloEeBexOxG3c6WMZnLe
+    sidebar_position: 4
+    keywords:
+      - IVF
+      - knn
+      - Image Search
+      - LLMs
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - EmbeddingList
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/add.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation adds a single vector embedding to the current EmbeddingList instance.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NP6adseqQoQS2zxaxYhc1kn6n9c
+    sidebar_position: 1
+    keywords:
+      - knn
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add()
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/add_batch.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation adds multiple vector embeddings to the current EmbeddingList instance.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PSbXd6sMGoLK6Ix6BRpciHQEnVb
+    sidebar_position: 2
+    keywords:
+      - Multimodal search
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - add_batch()
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/clear.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation clears the vector embeddings from the current EmbeddingList instance.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DCf4dDSyMoclYrxrZoCcyqrrnhg
+    sidebar_position: 3
+    keywords:
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - clear()
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/to_flat_array.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation converts the current EmbeddingList instance into a flattened NumPy array containing all vector embeddings concatenated.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EH8ndWH5FoGTlExix0tcZjUEnKd
+    sidebar_position: 5
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_flat_array()
+      - pymilvus30
+  MilvusClient/Vector/EmbeddingList/to_numpy.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"This operation converts the current EmbeddingList instance into a two-dimensional (2D) NumPy array containing all vector embeddings.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EDYMdVqgYoY5wuxcm5mcAwGsnWb
+    sidebar_position: 6
+    keywords:
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - to_numpy()
+      - pymilvus30
+  MilvusClient/Vector/FieldOp/FieldOp.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Factory class for field-level partial-update operations.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: LKTzdLal1oEAJYxzEWJcfgkgnhb
+    sidebar_position: 3
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FieldOp
+      - pymilvus30
+  MilvusClient/Vector/FieldOp/FieldOpType.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Enum alias for field-level partial-update operation types.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: I8zBdZOdaorBS1xAxl4cC4E5njf
+    sidebar_position: 4
+    keywords:
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FieldOpType
+      - pymilvus30
+  MilvusClient/Vector/FieldOp/array_append.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Creates an operation that appends incoming array elements to the existing field value during an upsert.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: S7Otdiukfo0a4GxNUWpcQca3nSb
+    sidebar_position: 1
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - array_append()
+      - pymilvus30
+  MilvusClient/Vector/FieldOp/array_remove.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Creates an operation that removes matching array elements from the existing field value during an upsert.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Ki33dZaE6oZq0fxDSHcc9cKzn5d
+    sidebar_position: 2
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - array_remove()
+      - pymilvus30
+  MilvusClient/Vector/FieldOp/replace.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"Creates an explicit replacement operation for a field during an upsert.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: ES6KdwdwUoN700xriVUcS3EBnVc
+    sidebar_position: 5
+    keywords:
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - replace()
+      - pymilvus30
+  MilvusClient/Vector/FunctionChain.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A FunctionChain instance composes a server-side function chain a named sequence of map and sort operations bound to one execution stage.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Qp9tdzovXo3xCvxPlszcLGcInPh
+    sidebar_position: 1
+    keywords:
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChain
+      - pymilvus30
+  MilvusClient/Vector/FunctionChainStage.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A FunctionChainStage instance is one execution stage where a function chain can run.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: IUVldU03IosKJqxo8W9cU0g5nWh
+    sidebar_position: 2
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChainStage
+      - pymilvus30
+  MilvusClient/Vector/FunctionScore.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"A FunctionScore instance combines multiple Functions in a configurable manner. You can use a FunctionScore instance as a ranker to combine multiple reranking Functions.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TXPxdXNMtoKZcRxkirkccYSsnId
+    sidebar_position: 12
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionScore
+      - pymilvus30
+  MilvusClient/Vector/Highlighter/LexicalHighlighter.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"The LexicalHighlighter configures post-processing term highlighting for text fields in search results. Highlighting annotates matched spans using customizable tags, and can return fragment-based snippets for improved readability and UI rendering. It does not impact retrieval, filtering, ranking, or scoring.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WytXd3BYFo2bY2xDrRIcCcoXnb0
+    sidebar_position: 1
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LexicalHighlighter
+      - pymilvus30
+  MilvusClient/Vector/Highlighter/with_query.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: '"Adds a query-term definition to a `LexicalHighlighter` configuration for highlighting text matched by filtering expressions (e.g., TEXTMATCH). This augments `highlightquery` with one entry describing which field and terms to highlight and which filter type produced them. Highlighting runs as post-processing and does not affect retrieval, filtering, ranking, or scoring.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: SzT2dS1cko3x0RxjkAEcMJLwnlf
+    sidebar_position: 3
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - with_query()
+      - pymilvus30
+  MilvusClient/Vector/SearchAggregation.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A SearchAggregation instance defines one level of bucket aggregation for a vector search.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ccr8dU36Lo7Wz9xhDozcrtGenAd
+    sidebar_position: 16
+    keywords:
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SearchAggregation
+      - pymilvus30
+  MilvusClient/Vector/TopHits.md:
+    beta: PUBLIC
+    deprecate_since: false
+    added_since: v3.0.x
+    description: '"A TopHits instance configures the representative entities returned from each SearchAggregation bucket.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: PszSdqvtRo4t96xrW0ycWlVAnfc
+    sidebar_position: 17
+    keywords:
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - Zilliz database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - TopHits
+      - pymilvus30
+  MilvusClient/Vector/delete.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation deletes entities by their IDs or with a boolean expression.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: DWLXdSCYnoPT4ExktRKceEqLnAd
+    sidebar_position: 1
+    keywords:
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - delete()
+      - pymilvus30
+  MilvusClient/Vector/get.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation gets specific entities by their IDs.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: TEUDde2xbo0JT7xtVvtcF53Nnub
+    sidebar_position: 2
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - get()
+      - pymilvus30
+  MilvusClient/Vector/hybrid_search.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation conducts a hybrid vector search across multiple vector fields, combining and reranking the results of several ANN searches.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: Iv1PdIVxYoDOMax47xDcLnbEnXb
+    sidebar_position: 9
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - hybrid_search()
+      - pymilvus30
+  MilvusClient/Vector/insert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation inserts data into a specific collection.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: QI87dhVnioL9JLxnNKxcM8jWnkh
+    sidebar_position: 3
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - insert()
+      - pymilvus30
+  MilvusClient/Vector/query.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation conducts a scalar filtering with a specified boolean expression.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ShzCdNgEGozKi3xa3lUcHpxQnaf
+    sidebar_position: 4
+    keywords:
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - Video deduplication
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - query()
+      - pymilvus30
+  MilvusClient/Vector/query_iterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation conducts a scalar filtering with a specified boolean expression in an iterative manner.'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: L6i8dmvsBogcmIxtORsc1Mu0nhg
+    sidebar_position: 5
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - query_iterator()
+      - pymilvus30
+  MilvusClient/Vector/search.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation conducts a vector similarity search with an optional scalar filtering expression.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: DvaZdhYnyoo7lOxNIBwc5eKEn7d
+    sidebar_position: 6
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - search()
+      - pymilvus30
+  MilvusClient/Vector/search_iterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.5.x
+    description: '"This operation conducts a vector similarity search with an optional scalar filtering expression in an iterative manner.'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Z8WId53zDonHYuxckCDccOEcnjb
+    sidebar_position: 7
+    keywords:
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - search_iterator()
+      - pymilvus30
+  MilvusClient/Vector/upsert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.3.x
+    description: '"This operation inserts new data or updates existing data in a specific collection, with optional partial updates for array fields.'
+    last_modified: v2.6.x
+    notebook: false
+    type: docx
+    token: UjjpdBwaooRDdlxFHScc6dKwnTg
+    sidebar_position: 8
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - upsert()
+      - pymilvus30
+  Rerankers/BGERerankFunction/BGERerankFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"BGERerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying BGE reranking model. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: GxAZd9O9gozzhExhMHWcMnXPngh
+    sidebar_position: 1
+    keywords:
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BGERerankFunction
+      - pymilvus30
+  Rerankers/BGERerankFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in BGERerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: C2AbdIReZos7HwxiZXIcyW8nnm1
+    sidebar_position: 2
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  Rerankers/CohereRerankFunction/CohereRerankFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"CohereRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cohere reranking model. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: GAWOdft83oZPvHxtxzZcjrQunGg
+    sidebar_position: 1
+    keywords:
+      - rag vector database
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CohereRerankFunction
+      - pymilvus30
+  Rerankers/CohereRerankFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in CohereRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: M7pWdbu8foKkJAxY3uBcMfHrnrh
+    sidebar_position: 2
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  Rerankers/CrossEncoderRerankFunction/CrossEncoderRerankFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"CrossEncoderRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Cross-Encoder reranking model. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: HVGNdMYOvojQoXxvDmEcnHYanMh
+    sidebar_position: 1
+    keywords:
+      - Managed vector database
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CrossEncoderRerankFunction
+      - pymilvus30
+  Rerankers/CrossEncoderRerankFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in CrossEncoderRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Vy5GdSeTdoNbSqxCdsOcSmQPnvf
+    sidebar_position: 2
+    keywords:
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  Rerankers/JinaRerankFunction/JinaRerankFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"JinaRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Jina AI reranking model. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: E3opdXwZCoY8igxMjQ1cwsTbnzh
+    sidebar_position: 1
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - JinaRerankFunction
+      - pymilvus30
+  Rerankers/JinaRerankFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in JinaRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: R3gEdUOSfo6JzMxwUsTcevNHn9g
+    sidebar_position: 2
+    keywords:
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  Rerankers/VoyageRerankFunction/VoyageRerankFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"VoyageRerankFunction is a class in milvusmodel that takes a query and document as input and directly returns a similarity score instead of embeddings. This functionality uses the underlying Voyage reranking model. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: Smobd2lIho2yQPxtRhLcLcKznCf
+    sidebar_position: 1
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - VoyageRerankFunction
+      - pymilvus30
+  Rerankers/VoyageRerankFunction/__call__.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.4.x
+    description: '"This operation in VoyageRerankFunction takes in a query and document strings and returns a list of `RerankResult` objects with the top k documents ranked by score. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: N2aHdla1Uohk1HxGyPHcdG4lnnb
+    sidebar_position: 2
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - \_\_call\_\_()
+      - pymilvus30
+  Volume/VolumeFileManager/upload_file_to_volume.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"This operation uploads the local file at the specified source path to the target file path within the specified managed volume. | Python"'
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MDzcdn1cIoX5Xtx3vo9cjSeLnT4
+    sidebar_position: 1
+    keywords:
+      - image similarity search
+      - Context Window
+      - Natural language search
+      - Similarity Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - upload_file_to_volume()
+      - pymilvus30
+  Volume/VolumeManager/create_volume.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"This operation creates a volume in the specified project and region. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: GtNKdyeDCoPxQXxvohIcYQ47nee
+    sidebar_position: 1
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - create_volume()
+      - pymilvus30
+  Volume/VolumeManager/delete_volume.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"This operation deletes a volume. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: FbzLd0f5ToAPRdxa8XWcWfUwnwe
+    sidebar_position: 2
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - delete_volume()
+      - pymilvus30
+  Volume/VolumeManager/describe_volume.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"This operation returns detailed information about a specific volume. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: MwfQdhukeoxOh0xPLySc0wJjn5f
+    sidebar_position: 3
+    keywords:
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - describe_volume()
+      - pymilvus30
+  Volume/VolumeManager/list_volumes.md:
+    beta: false
+    deprecate_since: false
+    added_since: 'false'
+    description: '"This operation lists volumes under a project with pagination. | Python"'
+    last_modified: 'false'
+    notebook: false
+    type: docx
+    token: SyiHdehPHoO4l4x11tqcjzpOnLd
+    sidebar_position: 4
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - list_volumes()
+      - pymilvus30
+milvus_values:
+  endpoint: http://localhost:19530
+  token: root:Milvus
+# ORM retires wholesale (110 en / 120 zh pages, 2026-12-06 decision); About.md is the
+# upstream landing twin of the preserved python.md.
+exclude:
+  - About.md
+  - ORM/
+# Cloud-only pages served from content/ below (P0 §4; upstream has no counterparts).
+cloud_pages:
+  MilvusClient/Client/session.md:
+    file: Client-session.md
+  Volume/VolumeFileManager/upload_file_to_volume.md:
+    file: VolumeFileManager-upload_file_to_volume.md
+  Volume/VolumeManager/create_volume.md:
+    file: VolumeManager-create_volume.md
+  Volume/VolumeManager/delete_volume.md:
+    file: VolumeManager-delete_volume.md
+  Volume/VolumeManager/describe_volume.md:
+    file: VolumeManager-describe_volume.md
+  Volume/VolumeManager/list_volumes.md:
+    file: VolumeManager-list_volumes.md

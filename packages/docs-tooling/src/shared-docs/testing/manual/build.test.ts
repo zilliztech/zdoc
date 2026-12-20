@@ -108,6 +108,21 @@ it('rejects cloud pages colliding with upstream, excluded, or sibling identities
   expect(invalid.errors.some(error => error.code === 'CONFIG_PAGE_ID_INVALID')).toBe(true)
 })
 
+it('lets a published upstream page win the identity of an excluded duplicate while clouds stay reserved', () => {
+  // The python ORM retirement excludes ORM/CollectionSchema/CollectionSchema.md while the
+  // live MilvusClient/Collections/CollectionSchema/ tree derives the same page ID. The
+  // reservation binds cloud claims only; the published page claims the identity and the
+  // same-basename excluded duplicate stops stripping links (mirroring the basename rule).
+  const excluded = `${sourceDir}/ORM/CollectionSchema/CollectionSchema.md`
+  const published = `${sourceDir}/MilvusClient/Collections/CollectionSchema/CollectionSchema.md`
+  const base: ManualConfig = { schema_version: 1, source: { dir: sourceDir }, publish: { manual: 'node' }, exclude: ['ORM/'] }
+  const kept = expandManualPages([excluded, published], base)
+  expect(kept.errors).toEqual([])
+  expect([...kept.pages.keys()]).toEqual(['CollectionSchema-CollectionSchema'])
+  const cloudClaim = expandManualPages([excluded], base, new Map([['MilvusClient/Collections/CollectionSchema/CollectionSchema.md', { file: 'shared-docs/node/content/overview.md', text: '' }]]))
+  expect(cloudClaim.errors.some(error => error.code === 'CONFIG_SLUG_DUPLICATE' && error.message.includes('excluded upstream page'))).toBe(true)
+})
+
 it('derives the title and description from the first heading', () => {
   expect(deriveHeadingMetadata('# createCollection()\n\nCreates a collection.\n\n## Example\n...')).toEqual({
     title: 'createCollection()', description: 'Creates a collection.' })

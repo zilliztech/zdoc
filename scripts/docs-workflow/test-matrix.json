@@ -1896,7 +1896,11 @@
         "scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "shared-docs/node/cloud-source.yaml",
-        "shared-docs/node/cloud-source.lock.yaml"
+        "shared-docs/node/cloud-source.lock.yaml",
+        "shared-docs/cpp/cloud-source.yaml",
+        "shared-docs/cpp/cloud-source.lock.yaml",
+        "shared-docs/python/cloud-source.yaml",
+        "shared-docs/python/cloud-source.lock.yaml"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
@@ -2590,6 +2594,22 @@
         "git diff --check"
       ],
       "reason": "Read-only toc-validate required PR workflow (no top-level paths filter, in-job detect-changes.cjs fast-skip for unrelated PRs, immutable SHA checkout without credential persistence, toc Vitest suite and pnpm docs-tooling toc validate execution against sparse origin/dev baseline)."
+    },
+    {
+      "id": "doc-publish-bot",
+      "paths": [
+        "scripts/doc-publish-bot/**"
+      ],
+      "focusedTests": [
+        "pnpm test:doc-publish-bot"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The Feishu publish bot republishes remaining Lark-source manuals and must keep its request parser, base resolver, job runner, and router contracts green when the current SDK manual set or bridge mapping changes."
     }
   ]
 }

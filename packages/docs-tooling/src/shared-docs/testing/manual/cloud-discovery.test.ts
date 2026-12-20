@@ -132,9 +132,7 @@ describe('sdkRepositoryFor', () => {
   it('derives the SDK repository by convention and keeps explicit overrides', () => {
     expect(sdkRepositoryFor('node')).toBe('milvus-io/milvus-sdk-node')
     expect(sdkRepositoryFor('rust')).toBe('milvus-io/milvus-sdk-rust')
-    // The override table is reachable only once the group joins SHARED_DOC_GROUPS, which is
-    // the same registry change that makes the manual publishable.
-    expect(sdkRepositoryFor('python')).toBeUndefined()
+    expect(sdkRepositoryFor('python')).toBe('milvus-io/pymilvus')
     expect(sdkRepositoryFor('guides')).toBeUndefined()
     expect(sdkRepositoryFor('unknown')).toBeUndefined()
   })

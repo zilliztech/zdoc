@@ -109,7 +109,7 @@ test('creates a deterministic, sorted artifact with changed, new, binary, and de
   ]);
   assert.deepEqual(manifest.deletions, [`${root}/deleted.md`]);
   assert.deepEqual(manifest.validation, { commands: ['node --test'], passed: true });
-  assert.equal(manifest.snapshotManual, 'pymilvus30');
+  assert.equal(manifest.snapshotManual, null);
   assert.equal(manifest.ownershipVersion, 1);
   assert.deepEqual(await readFile(path.join(f.output, 'payload', root, 'z-new.bin')), Buffer.from([0, 255, 1, 2]));
   assert.deepEqual(JSON.parse(await readFile(path.join(f.output, 'manifest.json'), 'utf8')), manifest);

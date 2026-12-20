@@ -14,7 +14,9 @@ export const MANUAL_RECORD_SCHEMA_VERSION = 1
 const SHA = /^[a-f0-9]{64}$/
 const COMMIT = /^[a-f0-9]{40}$/
 const CHANNELS = ['current', 'next', 'retire-in-next'] as const
-const SAFE_PATH = /^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/
+// Leading underscores are legal repository file names (python SDK pages like
+// `__call__.md`); a `.` first character still cannot start a segment, so traversal stays out.
+const SAFE_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(?:\/[A-Za-z0-9_][A-Za-z0-9._-]*)*$/
 
 export type RecordChannel = (typeof CHANNELS)[number]
 /** Where a page's bytes came from: an upstream file at one commit (null = both locked

@@ -29,7 +29,7 @@ export function groupContext(directory: string, repositoryRoot = process.cwd()):
   const path = (outside ? root : repositoryPath).split(sep).join('/')
   const name = basename(root)
   if (!SUPPORTED_GROUPS.has(name)) return { errors: [{ code: 'CONFIG_FIELD_MISSING',
-    message: 'Only the guides, node, rust, cpp, go, and java groups are supported; --shared-docs must select its group directory',
+    message: 'Only the guides, node, rust, cpp, go, java, and python groups are supported; --shared-docs must select its group directory',
     file: path, line: 1, channel: 'both' as const }] }
   return { root, path, name, file: (file: string) => groupFile(path, file) }
 }
