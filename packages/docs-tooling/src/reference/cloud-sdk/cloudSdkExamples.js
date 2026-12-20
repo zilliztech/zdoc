@@ -478,10 +478,168 @@ function defaultMethodExample(method) {
   return `from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n${indented}`
 }
 
+// ---------------------------------------------------------------------------
+// Python AST example checking
+//
+// The publication contract parses every committed example with the BASE
+// checker below (moved here verbatim from cloudSdkGen.test.js so both callers
+// share one source). The AGENT checker adds the strict addendum for
+// agent-proposed examples (plan 2026-12-19 §4.4): house import shape, exactly
+// one keyword-only target call with every required parameter, an allowlist
+// for every other call, credential-shaped literals rejected unless they use
+// the YOUR_* / seed placeholder shapes, iterators inside a for loop, and
+// hard line/length caps. The committed tree is NOT held to the strict gate;
+// only the agent stage runs it.
+
+const EXAMPLE_CHECKER_SOURCE = `
+import ast, json, sys
+cases = json.load(sys.stdin)
+bad = []
+for case in cases:
+    try:
+        tree = ast.parse(case["example"])
+    except SyntaxError as error:
+        bad.append(f"{case['key']}: syntax {error.msg} at line {error.lineno}")
+        continue
+    allowed = set(case["allowed"])
+    mount, name = case["key"].split("#", 1)
+    expected = mount.split(".") + [name]
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        parts = []
+        current = node.func
+        while isinstance(current, ast.Attribute):
+            parts.append(current.attr)
+            current = current.value
+        if not (isinstance(current, ast.Name) and current.id == "client"):
+            continue
+        parts = list(reversed(parts))
+        if parts != expected:
+            continue
+        for keyword in node.keywords:
+            if keyword.arg is None:
+                continue
+            if keyword.arg not in allowed and not case["hasKwargs"]:
+                bad.append(f"{case['key']}: unexpected keyword {keyword.arg}")
+if bad:
+    print("\\n".join(bad))
+    sys.exit(1)
+`
+
+const AGENT_EXAMPLE_CHECKER_SOURCE = `
+import ast, json, re, sys
+cases = json.load(sys.stdin)
+bad = []
+ALLOWED_BUILTINS = {"print","len","str","int","float","bool","list","dict","tuple","set","range","enumerate","zip","sorted","sum","min","max"}
+FORBIDDEN = {"open","exec","eval","compile","__import__","input","exit","quit","globals","locals","getattr","setattr"}
+def subtree_contains(root, needle):
+    for node in ast.walk(root):
+        if node is needle:
+            return True
+    return False
+for case in cases:
+    key = case["key"]
+    example = case["example"]
+    if len(example.splitlines()) > 25:
+        bad.append(f"{key}: more than 25 lines")
+        continue
+    if len(example) > 1500:
+        bad.append(f"{key}: longer than 1500 characters")
+        continue
+    if "\`" in example or "\\t" in example:
+        bad.append(f"{key}: backtick or tab in example")
+        continue
+    try:
+        tree = ast.parse(example)
+    except SyntaxError as error:
+        bad.append(f"{key}: syntax {error.msg} at line {error.lineno}")
+        continue
+    body = tree.body
+    if not body or not isinstance(body[0], ast.ImportFrom) or body[0].module != "zilliz_sdk" or [alias.name for alias in body[0].names] != ["ZillizCloudClient"]:
+        bad.append(f"{key}: first statement must be 'from zilliz_sdk import ZillizCloudClient'")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            bad.append(f"{key}: plain import is not allowed")
+        if isinstance(node, ast.ImportFrom) and node.module != "zilliz_sdk":
+            bad.append(f"{key}: import of {node.module} is not allowed")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            value = node.value
+            if "YOUR_" in value or "xxxx" in value:
+                continue
+            if re.match(r"sk-[A-Za-z0-9]{8,}", value) or value.startswith("AKIA") or "-----BEGIN" in value:
+                bad.append(f"{key}: credential-shaped literal")
+                continue
+            if len(value) > 32 and (re.fullmatch(r"[0-9a-fA-F]+", value) or re.fullmatch(r"[A-Za-z0-9+/]{40,}={0,2}", value)):
+                bad.append(f"{key}: credential-shaped literal")
+    target_parts = case["target"].split(".")
+    target_calls = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        parts = []
+        current = node.func
+        while isinstance(current, ast.Attribute):
+            parts.append(current.attr)
+            current = current.value
+        if isinstance(current, ast.Name) and current.id == "client" and list(reversed(parts)) == target_parts:
+            target_calls.append(node)
+            continue
+        name = node.func.id if isinstance(node.func, ast.Name) else (node.func.attr if isinstance(node.func, ast.Attribute) else None)
+        if name == "ZillizCloudClient":
+            for keyword in node.keywords:
+                if keyword.arg in ("api_key", "token", "password", "secret"):
+                    literal = keyword.value
+                    if isinstance(literal, ast.Constant) and isinstance(literal.value, str) and not literal.value.startswith("YOUR_"):
+                        bad.append(f"{key}: credential keyword {keyword.arg} must use a YOUR_ placeholder")
+            continue
+        if name in ALLOWED_BUILTINS:
+            continue
+        if name in FORBIDDEN:
+            bad.append(f"{key}: forbidden call {name}")
+            continue
+        bad.append(f"{key}: unexpected call {name}")
+    if len(target_calls) != 1:
+        bad.append(f"{key}: expected exactly one call to client.{case['target']}, found {len(target_calls)}")
+        continue
+    call = target_calls[0]
+    if call.args:
+        bad.append(f"{key}: target call must use keyword arguments only")
+    allowed = set(case["allowed"])
+    required = set(case.get("required", []))
+    provided = set()
+    for keyword in call.keywords:
+        if keyword.arg is None:
+            bad.append(f"{key}: ** splat in target call")
+            continue
+        provided.add(keyword.arg)
+        if keyword.arg not in allowed and not case.get("hasVariadic", False):
+            bad.append(f"{key}: unexpected keyword {keyword.arg}")
+    missing = required - provided
+    if missing:
+        bad.append(f"{key}: missing required parameter(s) {', '.join(sorted(missing))}")
+    if case.get("iterLike", False) and not any(isinstance(node, ast.For) and subtree_contains(node.iter, call) for node in ast.walk(tree)):
+        bad.append(f"{key}: iterator target must be iterated in a for loop")
+if bad:
+    print("\\n".join(bad))
+    sys.exit(1)
+`
+
+function checkExamples({cases, pythonBin = 'python3', strict = false}) {
+  const {spawnSync} = require('node:child_process')
+  return spawnSync(pythonBin, ['-c', strict ? AGENT_EXAMPLE_CHECKER_SOURCE : EXAMPLE_CHECKER_SOURCE], {
+    encoding: 'utf8',
+    input: JSON.stringify(cases),
+  })
+}
+
 module.exports = {
   defaultMethodExample,
   formatCall,
   valueFor,
+  checkExamples,
+  EXAMPLE_CHECKER_SOURCE,
+  AGENT_EXAMPLE_CHECKER_SOURCE,
   SAMPLE_VALUES,
   METHOD_VALUES,
 }

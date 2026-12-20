@@ -36,6 +36,14 @@ const {generateReference} = require('../cloudSdkGen')
 const {restUniverse, verify: verifyParity} = require('../cloudSdkParity')
 const {findSdkReleaseTag, latestStableRelease, loadCloudSdkUpstreamLock, scanSdkTags} = require('./cloudSdkUpstreamRelease')
 const {extractSourceSkeleton} = require('./cloudSdkSkeleton')
+const {
+    AGENT_BODY_BUDGET,
+    AGENT_BODY_HARD_CAP,
+    assertCandidateIsolation,
+    buildAgentCandidates,
+    renderAgentSection,
+    runAgentStage,
+} = require('./cloudSdkNarrativeAgent')
 
 const LANE_ROOT = path.resolve(__dirname, '..')
 const REPO_ROOT = path.resolve(LANE_ROOT, '..', '..', '..', '..', '..')
@@ -443,82 +451,100 @@ function installMetaTree({from, to, skeletonPath, lockPath, lock}) {
 // ---------------------------------------------------------------------------
 
 function renderRefreshReportMarkdown(report) {
-    const lines = [`## cloud-sdk (zilliz-sdk) upstream refresh — ${report.generatedAt}`, '']
-    lines.push(`- status: **${report.status}**`)
-    lines.push(`- repository: \`${report.source.repository}\``)
-    lines.push(`- from: \`${report.from.tag}\` (\`${report.from.commit.slice(0, 7)}\`)`)
-    if (report.to) lines.push(`- to: \`${report.to.tag}\` (\`${report.to.commit.slice(0, 7)}\`)`)
-    if (report.diff) {
-        const {clientChanged, services, pages, methods, methodCount, anchors} = report.diff
-        lines.push('')
-        lines.push('### Skeleton diff')
-        lines.push('')
-        lines.push(`- client entry changed: ${clientChanged ? 'yes' : 'no'}`)
-        lines.push(`- services: +${services.added.length} / ~${services.changed.length} / -${services.removed.length} (client pages +${pages.added.length} / -${pages.removed.length}; each new method below is also a new page)`)
-        lines.push(`- methods: +${methods.added.length} / ~${methods.changed.length} / -${methods.removed.length} (${methodCount.before} -> ${methodCount.after}); docstring-only: ${methods.docstringOnly.length}`)
-        lines.push(`- REST anchors: ${anchors.before} -> ${anchors.after} (+${anchors.gained.length} gained / -${anchors.lost.length} lost)`)
-        const list = (label, items) => {
-            if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+    // refresh-plan.md becomes the Draft PR body, so a large agent section is
+    // collapsed before the plan can outgrow GitHub's body limit — a failed
+    // `gh pr create` would trip the lane's backoff instead of opening the PR
+    // (plan §5.4). Off keeps today's bytes exactly.
+    const render = collapsed => {
+        const lines = [`## cloud-sdk (zilliz-sdk) upstream refresh — ${report.generatedAt}`, '']
+        lines.push(`- status: **${report.status}**`)
+        lines.push(`- repository: \`${report.source.repository}\``)
+        lines.push(`- from: \`${report.from.tag}\` (\`${report.from.commit.slice(0, 7)}\`)`)
+        if (report.to) lines.push(`- to: \`${report.to.tag}\` (\`${report.to.commit.slice(0, 7)}\`)`)
+        if (report.diff) {
+            const {clientChanged, services, pages, methods, methodCount, anchors} = report.diff
+            lines.push('')
+            lines.push('### Skeleton diff')
+            lines.push('')
+            lines.push(`- client entry changed: ${clientChanged ? 'yes' : 'no'}`)
+            lines.push(`- services: +${services.added.length} / ~${services.changed.length} / -${services.removed.length} (client pages +${pages.added.length} / -${pages.removed.length}; each new method below is also a new page)`)
+            lines.push(`- methods: +${methods.added.length} / ~${methods.changed.length} / -${methods.removed.length} (${methodCount.before} -> ${methodCount.after}); docstring-only: ${methods.docstringOnly.length}`)
+            lines.push(`- REST anchors: ${anchors.before} -> ${anchors.after} (+${anchors.gained.length} gained / -${anchors.lost.length} lost)`)
+            const list = (label, items) => {
+                if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+            }
+            list('added services', services.added)
+            list('removed services', services.removed)
+            list('changed services', services.changed)
+            list('docstring-only services', services.docstringOnly)
+            list('added methods', methods.added)
+            list('removed methods', methods.removed)
+            list('changed methods (params / http / pagination / returns)', methods.changed)
+            list('docstring-only methods', methods.docstringOnly)
+            list('anchors gained', anchors.gained)
+            list('anchors lost', anchors.lost)
         }
-        list('added services', services.added)
-        list('removed services', services.removed)
-        list('changed services', services.changed)
-        list('docstring-only services', services.docstringOnly)
-        list('added methods', methods.added)
-        list('removed methods', methods.removed)
-        list('changed methods (params / http / pagination / returns)', methods.changed)
-        list('docstring-only methods', methods.docstringOnly)
-        list('anchors gained', anchors.gained)
-        list('anchors lost', anchors.lost)
-    }
-    if (report.narrative) {
-        const {preservedPages, preservedMethods, seededPages, seededMethods, orphanedParamDescriptions = [], gate, preservedDocstringChanged} = report.narrative
-        lines.push('')
-        lines.push('### Narrative layer')
-        lines.push('')
-        lines.push(`- reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${preservedPages} client page(s), ${preservedMethods} method page(s)`)
-        lines.push(`- per-page release-channel gate preserved: ${gate.include} staged on NEXT, ${gate.none} without a gate (a pin bump never flips a channel)`)
-        lines.push(`- needs summary curation (seeded from the upstream docstring): ${seededPages.length} new client page(s), ${seededMethods.length} new method page(s)`)
-        const list = (label, items) => {
-            if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+        if (report.narrative) {
+            const {preservedPages, preservedMethods, seededPages, seededMethods, orphanedParamDescriptions = [], gate, preservedDocstringChanged} = report.narrative
+            lines.push('')
+            lines.push('### Narrative layer')
+            lines.push('')
+            lines.push(`- reviewed titles, sidebar order and summaries mirrored onto surviving pages: ${preservedPages} client page(s), ${preservedMethods} method page(s)`)
+            lines.push(`- per-page release-channel gate preserved: ${gate.include} staged on NEXT, ${gate.none} without a gate (a pin bump never flips a channel)`)
+            lines.push(`- needs summary curation (seeded from the upstream docstring): ${seededPages.length} new client page(s), ${seededMethods.length} new method page(s)`)
+            const list = (label, items) => {
+                if (items.length > 0) lines.push(`  - ${label}: ${items.map(item => `\`${item}\``).join(', ')}`)
+            }
+            list('new clients (hub plus their method pages)', seededPages)
+            list('new methods (each a new page)', seededMethods)
+            if (seededPages.length > 0) {
+                lines.push(`- new pages are numbered after the last surviving page (the sidebar groups pages by plane and client and sorts within each group, so a new client lands last in its plane's category and a new method page last in its client's); move one with \`order\` and the matching \`fragment-inventory.json\` entry in this PR if it belongs elsewhere`)
+            }
+            lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
+            list('pages', preservedDocstringChanged.pages)
+            list('methods', preservedDocstringChanged.methods)
+            if (orphanedParamDescriptions.length > 0) {
+                lines.push(`- curated parameter descriptions whose parameter the release removed (re-home or drop them): ${orphanedParamDescriptions.length}`)
+                list('descriptions', orphanedParamDescriptions)
+            }
         }
-        list('new clients (hub plus their method pages)', seededPages)
-        list('new methods (each a new page)', seededMethods)
-        if (seededPages.length > 0) {
-            lines.push(`- new pages are numbered after the last surviving page (the sidebar groups pages by plane and client and sorts within each group, so a new client lands last in its plane's category and a new method page last in its client's); move one with \`order\` and the matching \`fragment-inventory.json\` entry in this PR if it belongs elsewhere`)
+        if (report.agent && report.agent.status !== 'off') {
+            lines.push(...renderAgentSection(report.agent, {collapsed}))
         }
-        lines.push(`- preserved summaries whose upstream docstring changed (decide whether the reviewed wording still fits): ${preservedDocstringChanged.pages.length} page(s), ${preservedDocstringChanged.methods.length} method(s)`)
-        list('pages', preservedDocstringChanged.pages)
-        list('methods', preservedDocstringChanged.methods)
-        if (orphanedParamDescriptions.length > 0) {
-            lines.push(`- curated parameter descriptions whose parameter the release removed (re-home or drop them): ${orphanedParamDescriptions.length}`)
-            list('descriptions', orphanedParamDescriptions)
+        if (report.parity) {
+            lines.push('')
+            lines.push('### Verification in this run')
+            lines.push('')
+            lines.push(`- parity: ${report.parity.pages} pages, ${report.parity.methods} methods, ${report.parity.anchored} REST anchors against ${report.parity.restOps} REST operations`)
+            lines.push(`- generation smoke gate: ${report.generation.pages} pages, sidebar and derivation manifest generated into a scratch root (the published pages, sidebar and manifest are dev-owned publication state regenerated by the master-to-dev sync, never committed here)`)
+            lines.push('')
+            lines.push('### Review checklist')
+            lines.push('')
+            lines.push('- [ ] Curate the seeded summaries listed above (the only prose a refresh writes is the docstring seed).')
+            lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
+            lines.push('- [ ] Removed services / methods: confirm the retired pages and anchors are intended upstream removals.')
+            lines.push('- [ ] Changed methods: read the params / http / pagination sections of the affected method pages.')
+            if (report.agent?.status === 'apply') {
+                lines.push('- [ ] Re-read the Adopted list in the agent stage; that prose is model-drafted and validated, not human-written.')
+            }
+            lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
         }
+        if (report.status === 'refresh-available') {
+            lines.push('')
+            lines.push('A newer stable release is available. Re-run with `--apply` (or let the watchdog dispatch the refresh workflow) to move the pin.')
+        }
+        if (report.tagsTruncated) {
+            lines.push('')
+            lines.push('- warning: tag listing reached its page limit and may be truncated; verify the target release exists before relying on this report')
+        }
+        return `${lines.join('\n')}\n`
     }
-    if (report.parity) {
-        lines.push('')
-        lines.push('### Verification in this run')
-        lines.push('')
-        lines.push(`- parity: ${report.parity.pages} pages, ${report.parity.methods} methods, ${report.parity.anchored} REST anchors against ${report.parity.restOps} REST operations`)
-        lines.push(`- generation smoke gate: ${report.generation.pages} pages, sidebar and derivation manifest generated into a scratch root (the published pages, sidebar and manifest are dev-owned publication state regenerated by the master-to-dev sync, never committed here)`)
-        lines.push('')
-        lines.push('### Review checklist')
-        lines.push('')
-        lines.push('- [ ] Curate the seeded summaries listed above (the only prose a refresh writes is the docstring seed).')
-        lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
-        lines.push('- [ ] Removed services / methods: confirm the retired pages and anchors are intended upstream removals.')
-        lines.push('- [ ] Changed methods: read the params / http / pagination sections of the affected method pages.')
-        lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
-    }
-    if (report.status === 'refresh-available') {
-        lines.push('')
-        lines.push('A newer stable release is available. Re-run with `--apply` (or let the watchdog dispatch the refresh workflow) to move the pin.')
-    }
-    if (report.tagsTruncated) {
-        lines.push('')
-        lines.push('- warning: tag listing reached its page limit and may be truncated; verify the target release exists before relying on this report')
-    }
-    return `${lines.join('\n')}\n`
+    const full = render(false)
+    if (!report.agent || report.agent.status === 'off' || full.length <= AGENT_BODY_BUDGET) return full
+    const collapsed = render(true)
+    if (collapsed.length <= AGENT_BODY_HARD_CAP) return collapsed
+    const note = '\n- warning: the plan body exceeded the hard cap and was truncated; the full plan and agent-report.json are in the run artifact\n'
+    return collapsed.slice(0, AGENT_BODY_HARD_CAP - note.length).replace(/\n[^\n]*\n$/u, '\n') + note
 }
 
 function writeRefreshReport(report, outDir) {
@@ -543,6 +569,14 @@ async function runRefresh({
     token = null,
     checkoutRootFactory = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-refresh-')),
     now = new Date(),
+    // Agent describe + triage stage (plan 2026-12-19). Default `off` keeps
+    // every byte of the refresh identical to a run without the stage; the
+    // HTTP gateway client is injected by the refresh CLI (agent-gateway.js),
+    // never built here — this module stays network-free.
+    agentMode = 'off',
+    agentClient = null,
+    agentLimits = {},
+    exampleValidator = null,
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     // The lock lives one level below meta/ (`meta/upstream/`), so the default
@@ -621,6 +655,7 @@ async function runRefresh({
         const diff = {...diffSkeletons(committed, extracted), anchors: diffAnchors(committed, extracted, universe)}
 
         let narrative = null
+        let agent = null
         let parity = null
         let generation = null
         if (apply) {
@@ -644,6 +679,38 @@ async function runRefresh({
                 to: stagedMeta,
                 docstringChanged: {pages: new Set(diff.services.docstringChanged), methods: new Set(diff.methods.docstringChanged)},
             })
+            // Agent describe + triage (plan 2026-12-19 §0 step 7): runs on the
+            // staged tree only, between the narrative mirror and every later
+            // gate. Inventory, parity and the generation smoke gate below
+            // still see the final bytes, and a gateway outage degrades to the
+            // seeder defaults instead of failing the refresh. Only a
+            // mechanical drift of the staged tree (CLOUD_SDK_AGENT_MECHANICAL_DRIFT,
+            // thrown by the stage) or a wiring error fails the run.
+            if (agentMode !== 'off') {
+                const candidates = buildAgentCandidates({
+                    previous: committed,
+                    next: extracted,
+                    narrative,
+                    stagedMeta,
+                    committedMeta,
+                    restMetaDir,
+                    repositoryRoot: REPO_ROOT,
+                    limits: agentLimits,
+                })
+                assertCandidateIsolation(candidates.records, REPO_ROOT)
+                agent = await runAgentStage({
+                    candidates,
+                    stagedMeta,
+                    client: agentClient,
+                    mode: agentMode,
+                    limits: agentLimits,
+                    ...(exampleValidator ? {exampleValidator} : {}),
+                })
+                if (outDir) {
+                    writeJsonAtomic(path.join(scratch, 'agent-candidates.json'), candidates.records)
+                    writeJsonAtomic(path.join(scratch, 'agent-report.json'), agent)
+                }
+            }
             // The mirrored fragments and the mirrored inventory must agree
             // here, on the staged tree, so an inconsistency fails the refresh
             // itself instead of the workflow's publication-contract step.
@@ -676,6 +743,7 @@ async function runRefresh({
             to: {version: target.version, tag: target.tag, commit: target.commit},
             diff,
             ...(narrative ? {narrative} : {}),
+            ...(agent ? {agent} : {}),
             ...(parity ? {parity, generation} : {}),
         }, outDir)
     } finally {
