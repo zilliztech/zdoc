@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "billing.invoices",
+  "name": "list_invoices",
+  "file": "services/billing/invoices/list_invoices.md",
+  "slug": "/cloud-sdk/services/billing/invoices/list_invoices",
+  "title": "list_invoices",
+  "order": 9,
+  "clientClass": "InvoicesClient",
+  "summary": "List invoices (GET /v2/invoices).",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.billing.invoices.list_invoices()",
+  "signatureClass": "GeneratedInvoicesClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/invoices"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/minimal-sdk.openapi.json",
+    "method": "GET",
+    "path": "/v2/invoices"
+  },
+  "params": [
+    {
+      "name": "invoice_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the invoice."
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

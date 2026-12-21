@@ -23,6 +23,7 @@ const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling'
 const REPO_ROOT = path.resolve(DEFAULT_ROOT, '..', '..', '..', '..', '..')
 
 const {assertCandidateIsolation, buildAgentCandidates, runAgentStage} = require(path.join(DEFAULT_ROOT, 'upstream', 'cloudSdkNarrativeAgent'))
+const {createAgentProposalsArtifact} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'production-schemas'))
 const {createGatewayAgentClient, resolveAgentWiring} = require('./agent-gateway')
 
 function usage() {
@@ -100,6 +101,10 @@ async function main(argv) {
         limits: {maxItems: Number(args['max-items'])},
     })
     fs.writeFileSync(path.join(args.out, 'agent-report.json'), `${JSON.stringify(report, null, 2)}\n`)
+    fs.writeFileSync(
+        path.join(args.out, 'describe-triage.proposals.json'),
+        `${JSON.stringify(createAgentProposalsArtifact({lane: 'cloud-sdk', stage: 'describe-triage', proposals: report.proposals ?? []}), null, 2)}\n`,
+    )
     const recorded = (report.transcript ?? []).map(entry => entry.content).join('\n')
     if (recorded) fs.writeFileSync(path.join(args.out, 'agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
     process.stdout.write(`rehearsal: ${report.status} · ${candidates.records.length} candidate(s) · calls ${report.calls ?? 0} · adopted ${report.adopted?.length ?? 0} (never applied) · needs human ${report.needsHuman?.length ?? 0} · degraded ${report.degraded?.length ?? 0} -> ${args.out}\n`)

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus",
+  "name": "connect",
+  "file": "services/milvus/connect.md",
+  "slug": "/cloud-sdk/services/milvus/connect",
+  "title": "connect",
+  "order": 20,
+  "clientClass": "MilvusDataClient",
+  "summary": "Connect to a Milvus endpoint.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.connect(\n        endpoint=\"https://in01-xxxxxxxxxxxxxxxxxxxx.serverless.aws-us-west-2.cloud.zilliz.com\",\n    )",
+  "signatureClass": "MilvusDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "endpoint",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Milvus endpoint URL."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

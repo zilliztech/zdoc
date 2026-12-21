@@ -59,10 +59,16 @@ test('committed fragments load: one landing, one hub per client, one page per me
     assert.ok(page.summary.length > 0, `${page.mount}#${page.name} summary`)
     assert.equal(page.title, page.name)
   }
-  assert.equal(byIdentity.get('clusters').plane, 'global')
-  assert.equal(byIdentity.get('notebooks').plane, 'region')
-  assert.equal(byIdentity.get('milvus').plane, 'data')
-  assert.equal(byIdentity.get('milvus.collections#list').name, 'list')
+  // No specific mount is assumed: every hub's plane matches the pinned
+  // skeleton and at least one data/region/global hub exists to exercise all
+  // three sidebar planes without coupling the fixture to current mounts.
+  for (const service of SKELETON.services) {
+    assert.equal(byIdentity.get(service.mount).plane, service.plane, `${service.mount} plane matches skeleton`)
+  }
+  const planes = new Set(hubs.map(hub => hub.plane))
+  for (const plane of ['global', 'region', 'data']) assert.equal(planes.has(plane), true, `${plane} plane hub present`)
+  const firstMethod = methods[0]
+  assert.equal(byIdentity.get(`${firstMethod.mount}#${firstMethod.name}`).name, firstMethod.name)
 })
 
 test('orders are unique and the sequence is landing-first then ascending', () => {
@@ -75,20 +81,24 @@ test('orders are unique and the sequence is landing-first then ascending', () =>
 })
 
 test('a duplicated slug fails closed', () => {
+  const {pages} = loadPages()
+  const [first, second] = pages.filter(page => page.kind === 'service')
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/acl.json')
+    const file = path.join(target, fragmentPathFor(first))
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'))
-    fragment.slug = '/cloud-sdk/services/clusters'
+    fragment.slug = second.slug
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2))
   })
   assert.throws(() => loadPages(root), /CLOUD_SDK_FRAGMENT_SLUG_DUPLICATE/)
 })
 
 test('a fragment in the wrong place fails closed', () => {
+  const {pages} = loadPages()
+  const hub = pages.find(page => page.kind === 'service' && SKELETON.services.find(service => service.mount === page.mount)?.root)
   const root = copyMeta(target => {
-    const file = path.join(target, 'services/acl.json')
+    const file = path.join(target, fragmentPathFor(hub))
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'))
-    fragment.mount = 'acl.renamed'
+    fragment.mount = `${fragment.mount}.renamed`
     fs.writeFileSync(file, JSON.stringify(fragment, null, 2))
   })
   assert.throws(() => loadPages(root), /CLOUD_SDK_FRAGMENT_FILE_NAME/)

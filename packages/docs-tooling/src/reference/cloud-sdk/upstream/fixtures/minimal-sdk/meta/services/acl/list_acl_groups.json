@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "list_acl_groups",
+  "file": "services/acl/list_acl_groups.md",
+  "slug": "/cloud-sdk/services/acl/list_acl_groups",
+  "title": "list_acl_groups",
+  "order": 3,
+  "clientClass": "AclClient",
+  "summary": "List SCIM Groups (GET /v2/groups).",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.list_acl_groups(\n        current_page=1,\n        page_size=10,\n    )",
+  "signatureClass": "GeneratedAclClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/groups"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/minimal-sdk.openapi.json",
+    "method": "GET",
+    "path": "/v2/groups"
+  },
+  "params": [
+    {
+      "name": "current_page",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "1-based page number to return."
+    },
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Number of items to return per page."
+    },
+    {
+      "name": "group_name",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Substring to match against group display names."
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "groups",
+    "count_field": "count"
+  },
+  "iterVariant": null,
+  "returns": "Any"
+}

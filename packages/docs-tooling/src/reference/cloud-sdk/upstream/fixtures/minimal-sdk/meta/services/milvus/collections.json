@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus.collections",
+  "file": "services/milvus/collections.md",
+  "slug": "/cloud-sdk/services/milvus/collections",
+  "title": "collections",
+  "order": 21,
+  "plane": "data",
+  "clientClass": "CollectionsClient",
+  "module": "zilliz_sdk.data.milvus.collections",
+  "summary": "Collection management sub-client.",
+  "nextChannel": "include"
+}

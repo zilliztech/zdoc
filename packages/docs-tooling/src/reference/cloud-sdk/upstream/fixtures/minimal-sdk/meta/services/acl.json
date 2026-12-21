@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "acl",
+  "file": "services/acl.md",
+  "slug": "/cloud-sdk/services/acl",
+  "title": "acl",
+  "order": 1,
+  "plane": "global",
+  "clientClass": "AclClient",
+  "module": "zilliz_sdk.control.acl",
+  "summary": "Global ACL (RBAC) control-plane client.",
+  "nextChannel": "include"
+}
