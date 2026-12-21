@@ -9,6 +9,46 @@ description: "(placeholder)"
 
     <div>
 
+        **2026 年 12 月 21 日**
+
+    </div>
+
+    <div>
+
+        ## Dedicated 集群现已支持 Milvus 3.0 正式版\{#milvus-30-is-generally-available-for-dedicated-clusters}
+
+        在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，您现在只能选择 Milvus 3.0。
+
+        - <strong>Milvus 3.0 公测版中的所有功能现已正式发布。</strong>详情可参阅 [10 月 29 日](./release-notes-2610#milvus-v30x-public-preview)和 [12 月 7 日](#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)的版本说明。
+
+        - <strong>Collection 现已支持 Snapshot。</strong>您可以手动创建 Snapshot 或设置定时策略，并将 Snapshot 恢复到同一集群中的新 Collection。更多内容，可以查看[管理 Snapshot（控制台）](./manage-snapshots-console)。
+
+        - <strong>转换为全球集群（需申请开通）。</strong>您可以将多地域项目中符合条件的 Milvus 3.0 Dedicated 集群转换为全球集群，实现跨地域容灾。原集群将作为主集群，您可以在其他地域添加只读从集群。如需开通全球集群，请[提交工单](https://support.zilliz.com.cn/)。更多内容，可以查看[转换为全球集群](./manage-cluster#convert-to-a-global-cluster)。
+
+        <Admonition type="warning" title="转换前请注意">
+
+        已有 Snapshot 不影响集群转换。转换完成后，您将无法访问之前创建的 Snapshot，也无法在全球集群上执行任何 Snapshot 操作。
+
+        </Admonition>
+
+        ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}
+
+        Milvus 3.0 的每份新备份都包含数据、Index 定义和已构建的 Index 文件。备份时无法排除 Index 文件。
+
+        - <strong>恢复时间可能缩短。</strong>恢复时，Milvus 可以直接复用备份中兼容的 Index 文件，无需重建这些 Index。实际节省的时间取决于工作负载和 Index 类型。
+
+        - <strong>备份存储费用可能增加。</strong>您所在地域的备份存储单价（每 GB 每月）保持不变。由于 Index 文件占用的空间计入备份存储用量，即使数据量和保留时长不变，费用也可能增加。更多内容，可以查看[存储费用](./storage-cost)。
+
+        已有的 Milvus 2.6 备份保持不变，仍只包含数据和 Index 定义。
+
+    </div>
+
+</Grid>
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
         **2026 年 12 月 7 日**
 
     </div>
