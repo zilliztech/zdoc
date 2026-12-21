@@ -22,6 +22,7 @@ const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 
 const { parseManualConfig, PAGE_METADATA_FIELDS } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'manual-config.ts'))
 const { parseVariables } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'variables.ts'))
 const { DOC_HEADING_TAGS } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-ui', 'src', 'shared', 'utils', 'docHeadingTags.ts'))
+const { resolveMissingKeyPolicyForGroup } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config'))
 
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000
 const DEFAULT_RETRIES = 3
@@ -243,8 +244,9 @@ function readUpstreamHead(repoPath, sourceDir, commit, file) {
     }
 }
 
-async function decideManualAdditions({ laneReportPath, sharedDocsPath, repoPath, outPath, reportPath, baseUrl, apiKeyEnv, model, timeoutMs = DEFAULT_TIMEOUT_MS, retries = DEFAULT_RETRIES, maxPromptBytes = DEFAULT_MAX_PROMPT_BYTES, fetchImpl = globalThis.fetch }) {
+async function decideManualAdditions({ laneReportPath, sharedDocsPath, repoPath, outPath, reportPath, baseUrl, apiKeyEnv, model, timeoutMs = DEFAULT_TIMEOUT_MS, retries = DEFAULT_RETRIES, maxPromptBytes = DEFAULT_MAX_PROMPT_BYTES, fetchImpl = globalThis.fetch, missingKeyPolicy = null }) {
     if (!laneReportPath || !sharedDocsPath || !repoPath || !outPath || !reportPath || !baseUrl || !apiKeyEnv || !model) fail(usage())
+    const resolvedMissingKeyPolicy = missingKeyPolicy ?? resolveMissingKeyPolicyForGroup(path.resolve(REPOSITORY_ROOT, sharedDocsPath), 'manual-decide')
     if (!Number.isFinite(maxPromptBytes) || maxPromptBytes <= 0) fail(usage())
     const laneReport = JSON.parse(fs.readFileSync(laneReportPath, 'utf8'))
     if (laneReport.kind !== 'shared-manual-update') fail(`lane report kind mismatch: ${laneReport.kind}`)
@@ -266,7 +268,10 @@ async function decideManualAdditions({ laneReportPath, sharedDocsPath, repoPath,
     }
     const apiKey = process.env[apiKeyEnv]
     if (!apiKey) {
-        // Advisory stage: a missing credential degrades the run instead of failing it.
+        if (resolvedMissingKeyPolicy === 'fail') {
+            throw new Error(`missing API key: --api-key-env ${apiKeyEnv} is not set and agent.missing_key is fail`)
+        }
+        // Advisory stage: a missing credential degrades the run when agent.missing_key is degrade (the default).
         const summary = { pending: pending.length, proposed: 0, rejectedLines: 0, missingContent: 0, budgetTruncated: 0, degraded: true, reason: `--api-key-env ${apiKeyEnv} is not set` }
         writeReport(summary)
         return { summary, batches: [] }

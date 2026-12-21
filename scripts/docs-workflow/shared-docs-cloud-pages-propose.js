@@ -114,6 +114,9 @@ const { defaultScratchRoot, prepareWritingUnit } =
     require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'agent-writing-unit'))
 const { createFlagsValidator } =
     require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'agentSandbox', 'flags'))
+const { resolveMissingKeyPolicyForGroup } =
+    require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config'))
+const { mergeCanonicalIntoAdjudicationState } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-decisions'))
 
 const {
     parseCloudSourceConfig,
@@ -1162,6 +1165,7 @@ async function proposeCloudPages({
     sandboxRoot: sandboxOverride = null,
     repositoryRoot = REPOSITORY_ROOT,
     runThread: injectedRunThread = null,
+    missingKeyPolicy = null,
 } = {}) {
     if (!sharedDocsPath || !repoPath || !outDir || !baseUrl || !model) fail(usage())
     if (!Number.isFinite(maxPromptBytes) || maxPromptBytes <= 0) fail(`${usage()}\n--max-prompt-bytes must be a positive number`)
@@ -1185,6 +1189,7 @@ async function proposeCloudPages({
     if (!SHARED_DOC_GROUPS.includes(groupName)) {
         fail(`group directory ${groupDir} is named ${groupName}; the shared-docs build accepts only ${SHARED_DOC_GROUPS.join(', ')}`)
     }
+    const missingKeyPolicyResolved = missingKeyPolicy ?? resolveMissingKeyPolicyForGroup(path.resolve(groupDir), 'cloud-propose', {expectedId: groupName})
     const groupRelative = path.relative(path.resolve(repositoryRoot), groupDir).split(path.sep).join('/')
     // Where a human registers a new page. An out-of-tree group (a sandbox, a test fixture) has no
     // useful repository-relative path, so the human-facing text names the canonical location
@@ -1272,6 +1277,10 @@ async function proposeCloudPages({
     let adjudicationState
     try {
         adjudicationState = readAdjudication({ groupDir, group: groupName, mode: 'cloud-pages' }).state
+        const mergedDecisions = mergeCanonicalIntoAdjudicationState({
+            groupDir, group: groupName, mode: 'cloud-pages', snapshot: { decisions: adjudicationState.decisions },
+        }).decisions
+        adjudicationState = { ...adjudicationState, decisions: mergedDecisions }
     } catch (error) {
         if (error instanceof CloudAdjudicationError) fail(error.message)
         throw error
@@ -1686,6 +1695,9 @@ async function proposeCloudPages({
     const rulesText = renderProductRules({ productNames: productNames.rules, milvusValues: manual.milvus_values })
     const indexText = renderPageIndex(index)
     const apiKey = process.env[apiKeyEnv]
+    if (apiKey === undefined && missingKeyPolicyResolved === 'fail') {
+        fail(`missing API key: --api-key-env ${apiKeyEnv} is not set and agent.missing_key is fail`)
+    }
     const scratchRoot = scratchRootOverride
         ? path.resolve(scratchRootOverride)
         : defaultScratchRoot('cloud-pages-write-')

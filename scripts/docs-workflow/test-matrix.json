@@ -394,6 +394,9 @@
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-translation.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/gateway-client.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/production-schemas.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/marker-delivery.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/decision-appliers.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/decision-store.test.js",
         "node --test scripts/rest-upstream/drift-watchdog.test.js",
         "node --test scripts/rest-upstream/dispatch-refresh.test.js",
         "node --test scripts/docs-workflow/dispatch-pr-validation.test.js",
@@ -409,7 +412,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; shared delivery/rearm semantics (`delete-stale-when-no-open-pr`), Draft PR/label/validation-dispatch argument builders, and the report/stage/apply mode skeleton live in `delivery.js` and `mode.js`, and every lane refresh workflow plus the shared-docs git-writing lanes invoke the shared rearm helper before their non-forceful branch push. PR-3 adds the shared agent runtime (declarative stage execution, budget/deadline, partial overflow pending, retry/concurrency, missing-key degrade/fail, offline decisions-JSONL replay, call-event/usage/cost accounting and adapter validation hooks), D6 shared provider credential/account resolution with per-scope knobs and total/sub-budget guardrails, the cloud-only shared zh-CN translation stage (pending collection, cache, validation, write-back hooks, provenance, translation-pending.json), and the production-run/decision-store/artifact schemas; all are pure, default off and network-free in tests. lane-config semantic validation rejects unsupported test-block adapters and enforces the D2 upstream-contribution policy (disabled cloud content; propose-pr requires marker-only, human approval and draft PR)."
+      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; shared delivery/rearm semantics (`delete-stale-when-no-open-pr`), Draft PR/label/validation-dispatch argument builders, and the report/stage/apply mode skeleton live in `delivery.js` and `mode.js`, and every lane refresh workflow plus the shared-docs git-writing lanes invoke the shared rearm helper before their non-forceful branch push. US-06 adds the unified decision store dual-read/migration (D4: shared-docs ledger/adjudication + REST/CLI legacy, empty Terraform/cloud-sdk stores), deterministic shared-docs decision appliers (surgical YAML preservation, build-proof content writes, advisory fallback for non-preservable inline YAML), and the human-approved marker-only upstream Draft PR planner/executor (diff whitelist, shared rearm, Draft+label, persisted URL/head/status, closed-unmerged rejection, pin catch-up gate for local transforms). PR-3 adds the shared agent runtime (declarative stage execution, budget/deadline, partial overflow pending, retry/concurrency, missing-key degrade/fail, offline decisions-JSONL replay, call-event/usage/cost accounting and adapter validation hooks), D6 shared provider credential/account resolution with per-scope knobs and total/sub-budget guardrails, the cloud-only shared zh-CN translation stage (pending collection, cache, validation, write-back hooks, provenance, translation-pending.json), and the production-run/decision-store/artifact schemas; all are pure, default off and network-free in tests. lane-config semantic validation rejects unsupported test-block adapters and enforces the D2 upstream-contribution policy (disabled cloud content; propose-pr requires marker-only, human approval and draft PR)."
     },
     {
       "id": "cli-upstream-pipeline",
@@ -2650,6 +2653,31 @@
         "git diff --check"
       ],
       "reason": "The Feishu publish bot republishes remaining Lark-source manuals and must keep its request parser, base resolver, job runner, and router contracts green when the current SDK manual set or bridge mapping changes."
+    },
+    {
+      "id": "shared-docs-decision-store",
+      "paths": [
+        "scripts/docs-workflow/migrate-decisions.js",
+        "scripts/docs-workflow/shared-docs-decisions.js",
+        "scripts/docs-workflow/shared-docs-deliver-marker-pr.js",
+        "scripts/lib/shared-docs-decisions.js"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/upstream/decision-store.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/decision-appliers.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/marker-delivery.test.js",
+        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js",
+        "node --test scripts/docs-workflow/shared-docs-manual-decide.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:shared-docs",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "pnpm typecheck",
+        "git diff --check"
+      ],
+      "reason": "US-06 shared-docs decision store + appliers + approved marker delivery (D2/D4): the unified decisions.store reader/writer and deterministic one-time migration utility cover shared-docs ledger/cloud-proposals/cloud-pages adjudication plus REST/CLI legacy files and new empty Terraform/cloud-sdk stores without ever writing legacy files; canonical decisions are append-only, deduped, conflict fail-closed, and dual-read by both L1/L2 propose stages with a shared query/record CLI. Deterministic appliers implement adopt_new_page/exclude_page/defer_page/update_metadata/add_milvus_value/update_transform_fragment/flag_cloud_incompatibility/propose_upstream_marker with surgical YAML preservation, staged-tree/build-proof requirements, and advisory fail-safe on inline YAML. propose_upstream_marker only records a proposal; after human approval the shared marker delivery helper opens a marker-only Draft PR containing only paired doc:block start/end markers, validates a hard diff whitelist, uses the shared rearm helper/Draft+label args, persists URL/head/state, dedupes open PRs/already-present markers, rejects closed-unmerged PRs without reopening, and gates local transform apply on pin catch-up. Register PRs use Draft+label+rearm; shared-docs stages honor agent.missing_key (degrade default, fail when configured) while build/validation gates stay fail-closed."
     }
   ]
 }

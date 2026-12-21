@@ -175,9 +175,13 @@ jobs:
               echo ''
               cat "$out/cloud-pages-registration.md"
             } > "$RUNNER_TEMP/registration-pr-body-$group.md"
-            gh pr create --repo "$REPOSITORY" --base master --head "$branch" \
+            # Label/Draft delivery contract (US-06): registration PRs follow the shared
+            # Draft-PR + label shape, created with the built-in GITHUB_TOKEN.
+            gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-pages lane' --repo "$REPOSITORY" > /dev/null 2>&1 || true
+            gh pr create --repo "$REPOSITORY" --base master --head "$branch" --draft \
               --title "chore(shared-docs): register staged $group cloud page(s)" \
-              --body-file "$RUNNER_TEMP/registration-pr-body-$group.md"
+              --body-file "$RUNNER_TEMP/registration-pr-body-$group.md" \
+              --label 'shared-docs-cloud-pages'
             # A bot-authored PR gets no native pull_request runs when GitHub holds
             # them: dispatch the substantive validation plus both required master
             # checks (same contract as rest-upstream-refresh.yml).

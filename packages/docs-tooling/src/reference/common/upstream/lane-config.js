@@ -393,6 +393,26 @@ function loadAllLaneConfigs({repositoryRoot = REPOSITORY_ROOT} = {}) {
   return deepFreeze(configs)
 }
 
+/** Resolve the configured missing-model-key policy for one agent stage. Defaults to
+ * `degrade` so advisory stages stay advisory unless a lane explicitly opts into fail. */
+function resolveAgentMissingKeyPolicy(config, stageId) {
+  if (!isPlainObject(config)) return 'degrade'
+  const stage = Array.isArray(config.agent?.stages)
+    ? config.agent.stages.find(entry => entry && entry.id === stageId)
+    : undefined
+  const policy = stage?.missing_key ?? config.agent?.missing_key ?? 'degrade'
+  return policy === 'fail' ? 'fail' : 'degrade'
+}
+
+/** Read a lane.yaml next to a shared-docs group and resolve the stage policy. A missing
+ * lane.yaml keeps the historical degrade default; a malformed one fails closed. */
+function resolveMissingKeyPolicyForGroup(groupDir, stageId, {expectedId} = {}) {
+  const file = path.join(path.resolve(groupDir), 'lane.yaml')
+  if (!fs.existsSync(file)) return 'degrade'
+  const config = loadLaneConfig(file, {expectedId: expectedId ?? path.basename(path.resolve(groupDir))})
+  return resolveAgentMissingKeyPolicy(config, stageId)
+}
+
 module.exports = {
   ALL_LANE_IDS,
   DEFAULT_VALIDATION_WORKFLOWS,
@@ -408,5 +428,7 @@ module.exports = {
   loadLaneConfig,
   normalizeLaneConfig,
   parseLaneConfig,
+  resolveAgentMissingKeyPolicy,
+  resolveMissingKeyPolicyForGroup,
   validateLaneConfig: assertValidSchema,
 }
