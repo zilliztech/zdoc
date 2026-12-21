@@ -1,7 +1,7 @@
 ---
 title: "Hugging Face Ranker | Cloud"
 slug: /hugging-face-ranker
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "feature-availability",
-  "master_sha": "37c655770d67c59662dab26f7378eb9b6905c488",
-  "dev_commit": "1eb46e2696f755aa4de955d80d955b2f4b63583f",
+  "master_sha": "1498e7bb78675ff141caefb004246ae4a32db4dd",
+  "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
   "channel": null,
-  "source_sha256": "7f0d036a0f415e56db8d32f2b9542ec760ea7a44a530c25ea101abd10602218e",
-  "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
+  "source_sha256": "041dcbe3555172b6aa5c72041ecf081d2f93f11a6ac389b46d585d5f8b5504ea",
+  "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/feature-availability.md",
-      "sha256": "d11c7463519558e01453c59b6abd8c4a8299d1405fb647124d49c710a3bceb8a",
+      "sha256": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc",
       "channels": {
-        "current_sha256": "9b6f17ba1f6d7e80348059017f18942ee3c10ea0f025d0e46db2bd7065cf55b8",
-        "next_sha256": "9b6f17ba1f6d7e80348059017f18942ee3c10ea0f025d0e46db2bd7065cf55b8"
+        "current_sha256": "4049c572877ba745ed26ba49a89f7f0cfe16f7d7393f99a1ac35a7b82395e9db",
+        "next_sha256": "4049c572877ba745ed26ba49a89f7f0cfe16f7d7393f99a1ac35a7b82395e9db"
       }
     }
   ],

@@ -1,7 +1,7 @@
 ---
 title: "Hybrid Search with StructArray | Cloud"
 slug: /hybrid-search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

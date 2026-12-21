@@ -501,7 +501,7 @@ curl --request POST \
 
 <a id="Sort-Query-Results"></a>
 
-### Sort Query Results | PUBLIC\{#sort-query-results}
+### Sort Query Results\{#sort-query-results}
 
 By default, Query returns results in an unspecified order. Use the `order_by` parameter to sort results by one or more scalar fields. When using `order_by`, note that:
 
@@ -1130,7 +1130,7 @@ curl --request POST \
 
 </Tabs>
 
-### Aggregate Query Results | PUBLIC\{#aggregate-query-results}
+### Aggregate Query Results\{#aggregate-query-results}
 
 You can group query results by one or more scalar fields and compute aggregations per group. The supported aggregation operators are `count`, `min`, `max`, `sum`, and `avg`.
 

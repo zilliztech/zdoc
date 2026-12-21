@@ -1,7 +1,7 @@
 ---
 title: "Manage Snapshots (Console) | Cloud"
 slug: /manage-snapshots-console
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false

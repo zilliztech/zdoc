@@ -1,7 +1,7 @@
 ---
 title: "Create a StructArray Field | BYOC"
 slug: /create-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

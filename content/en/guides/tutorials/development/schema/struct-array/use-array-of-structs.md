@@ -1,7 +1,7 @@
 ---
 title: "StructArray Overview | Cloud"
 slug: /use-array-of-structs
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

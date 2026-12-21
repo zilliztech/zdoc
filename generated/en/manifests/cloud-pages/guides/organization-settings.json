@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "organization-settings",
-  "master_sha": "37c655770d67c59662dab26f7378eb9b6905c488",
-  "dev_commit": "1eb46e2696f755aa4de955d80d955b2f4b63583f",
+  "master_sha": "1498e7bb78675ff141caefb004246ae4a32db4dd",
+  "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
   "channel": null,
   "source_sha256": "6f4ce00bdf3ae33ea5afb82a68d5cced23d2dcc401ddbdfdaf9bb2458f19d7c8",
-  "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
+  "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
   "outputs": [
     {
       "manual": "guides",

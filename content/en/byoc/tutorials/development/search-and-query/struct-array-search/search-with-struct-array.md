@@ -1,7 +1,7 @@
 ---
 title: "Basic Vector Search with StructArray | BYOC"
 slug: /search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
