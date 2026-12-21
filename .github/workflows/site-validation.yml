@@ -769,6 +769,12 @@ jobs:
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # The Chinese REST adapter validates the image origin even for pages
+    # without images. Fork previews may lack repository variables. Use the
+    # public zh-CN image host for both the preview and its master comparison.
+    env:
+      DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages/docs-tooling/providers/aliyun-oss-validator.mjs
+      IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL || (github.event.pull_request.head.repo.fork == true && 'https://zdoc-images.oss-cn-hangzhou.aliyuncs.com') || '' }}
     steps:
       # A delayed run keeps the event's old merge commit. Pin both remote tips
       # once and compose master with the exact reviewed head, never a branch tip.
@@ -819,11 +825,6 @@ jobs:
         env:
           TOOLING_SHA: ${{ steps.preview.outputs.tooling_sha }}
           DEV_SHA: ${{ steps.preview.outputs.dev_sha }}
-          # The Chinese REST lane runs the zh-CN publication adapters, whose
-          # Aliyun image validator needs the provider module and image-bed
-          # origin even though spec-generated REST pages carry no images.
-          DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages/docs-tooling/providers/aliyun-oss-validator.mjs
-          IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
           set -euo pipefail
           node scripts/docs-workflow/rehearse-sync-candidate.js \
@@ -834,11 +835,6 @@ jobs:
         env:
           MASTER_SHA: ${{ steps.preview.outputs.master_sha }}
           DEV_SHA: ${{ steps.preview.outputs.dev_sha }}
-          # The Chinese REST lane runs the zh-CN publication adapters, whose
-          # Aliyun image validator needs the provider module and image-bed
-          # origin even though spec-generated REST pages carry no images.
-          DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages/docs-tooling/providers/aliyun-oss-validator.mjs
-          IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
           set -euo pipefail
           echo "The sync candidate rehearsal failed with this PR's merge preview against the dev tip."
