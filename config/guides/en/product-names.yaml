@@ -176,6 +176,7 @@ allow:
   - 'specify a Milvus version in your request'
   - 'with a specific Milvus version'
   - 'match the Milvus version of a source cluster'
+  - 'you can specify a Milvus version when creating a Dedicated cluster'
   - 'select a specific Milvus version'
   - 'Retrieve the available Milvus versions'
   - 'The Milvus version family returned by the query'
@@ -356,9 +357,24 @@ allow:
 
   # December 2026 release notes for Dedicated clusters.
   - "## Milvus 3.0 is generally available for Dedicated clusters"
+  - "Milvus 3.0 is generally available for Dedicated clusters"
   - "Milvus 3.0 is now the only version you can select when you create an eligible Dedicated cluster"
+  - "For an eligible Dedicated cluster, Milvus 3.0 is the only version you can select and is selected by default."
+  - "Milvus 3.0 is selected by default for eligible Dedicated clusters."
+  - "For eligible Dedicated clusters, Milvus 3.0 is selected by default."
+  - "For eligible Dedicated clusters, Milvus 3.0 is the only version you can select, and it is selected by default."
+  - "Snapshots are available on Dedicated clusters compatible with Milvus 3.0.x."
+  - "This feature is available for Dedicated clusters compatible with Milvus 3.0.x."
+  - "If you are creating a new Dedicated cluster, Milvus 3.0 is selected by default for eligible clusters"
+  - "To upgrade the compatible Milvus version of an existing Dedicated cluster"
+  - "Clusters compatible with Milvus 3.0.x cannot be converted"
+  - "You cannot create a Global Cluster on Milvus 3.0.x."
+  - "and you cannot create a Global Cluster on Milvus 3.0.x."
+  - "For backups of clusters running Milvus 3.0.x, Zilliz Cloud can reuse compatible built index files from the backup instead of rebuilding those indexes, which can shorten the restore time."
   - "## Milvus 3.0 backups include built index files"
+  - "Milvus 3.0 backups include built index files"
   - "Every new backup of a cluster running Milvus 3.0 includes your data, index definitions, and built index files."
+  - "Every new backup of a cluster running Milvus 3.0 includes built index files, which can shorten restores and increase backup storage charges."
   - "Existing Milvus 2.6 backups are unchanged."
 
   # Release notes engine compatibility declarations.

@@ -151,4 +151,6 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
 </include>
 
+    - Clusters compatible with Milvus 3.0.x cannot be created as or converted to a Global Cluster.
+
     - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
