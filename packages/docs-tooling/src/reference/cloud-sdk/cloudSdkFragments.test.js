@@ -152,4 +152,21 @@ test('P3 locales include zh-CN with the committed zh-CN overlay', () => {
   const overlay = loadTranslations(META_DIR, 'zh-CN')
   assert.ok(overlay && overlay.locale === 'zh-CN')
   assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
+  assert.equal(Object.hasOwn(overlay, 'methodSummaries'), false)
+})
+
+test('a legacy methodSummaries section in an overlay is tolerated and ignored', () => {
+  const root = copyMeta(target => {
+    const file = path.join(target, 'i18n', 'zh-CN.json')
+    const overlay = JSON.parse(fs.readFileSync(file, 'utf8'))
+    overlay.methodSummaries = {'acl#legacy_only': '旧方法摘要'}
+    fs.writeFileSync(file, JSON.stringify(overlay, null, 2))
+  })
+  try {
+    const overlay = loadTranslations(root, 'zh-CN')
+    assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
+    assert.deepEqual(overlay.methodSummaries, {'acl#legacy_only': '旧方法摘要'})
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
 })

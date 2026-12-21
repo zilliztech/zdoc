@@ -230,10 +230,11 @@ configuration signal, not a content failure.
 ## Chinese publication (P3)
 
 The reference publishes zh-CN from the same fragments; `meta/i18n/zh-CN.json`
-is the prose overlay (`summaries` keyed by slug and `methodSummaries` keyed by
-`<mount>#<method>`). `cloudSdkGen` fails closed with
+is the prose overlay (`summaries` keyed by page slug, covering every page
+including method pages; a legacy `methodSummaries` section is ignored per D8).
+`cloudSdkGen` fails closed with
 `CLOUD_SDK_TRANSLATION_MISSING` when the overlay file is absent and
-`CLOUD_SDK_TRANSLATION_INCOMPLETE` when any page/method summary is missing.
+`CLOUD_SDK_TRANSLATION_INCOMPLETE` when any page summary is missing.
 `fetch-docs.yml` runs `publish_cloud-sdk_zh-CN` (`source/cloud-sdk-zh-CN`), and
 the master→dev sync regenerates the zh pages, sidebar and derivation manifest
 alongside the English ones. A refresh that adds a page or method needs its

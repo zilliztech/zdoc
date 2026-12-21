@@ -1,0 +1,880 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/upstream-lane.schema.json",
+  "title": "Upstream Lane Configuration",
+  "description": "Declarative production configuration for a cloud-only generated reference lane or a manual-oriented shared-docs group. Validation is fail-closed: every object rejects unknown fields. The loader normalizes defaults before consumers project fields from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "display_name",
+    "source",
+    "pages",
+    "translation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "generated-reference",
+        "shared-docs-manual"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/capabilities"
+    },
+    "pages": {
+      "$ref": "#/$defs/pages"
+    },
+    "translation": {
+      "$ref": "#/$defs/translation"
+    },
+    "agent": {
+      "$ref": "#/$defs/agent"
+    },
+    "decisions": {
+      "$ref": "#/$defs/decisions"
+    },
+    "staging": {
+      "$ref": "#/$defs/staging"
+    },
+    "delivery": {
+      "$ref": "#/$defs/delivery"
+    },
+    "ownership": {
+      "$ref": "#/$defs/ownership"
+    },
+    "observability": {
+      "$ref": "#/$defs/observability"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "semantics"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "semantics": {
+          "enum": [
+            "global",
+            "per-watcher",
+            "per-source"
+          ]
+        },
+        "pending": {
+          "enum": [
+            "inline",
+            "none"
+          ]
+        }
+      }
+    },
+    "sdkSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "config",
+        "lock"
+      ],
+      "properties": {
+        "config": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "lock": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "state": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "pin_semantics": {
+          "enum": [
+            "global",
+            "per-watcher",
+            "per-source"
+          ]
+        },
+        "pending": {
+          "enum": [
+            "inline",
+            "none"
+          ]
+        }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "branch_prefix": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "pr_label": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "kill_switch_var": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "pat_secret": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "refresh_delivery_token": {
+          "enum": [
+            "github-token",
+            "pat"
+          ]
+        },
+        "private_token_envs": {
+          "$ref": "#/$defs/stringList"
+        },
+        "public_token_envs": {
+          "$ref": "#/$defs/stringList"
+        },
+        "drift_dir": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "refresh_dir": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "drift_artifact": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "refresh_artifact": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "test_command": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_dir": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "artifact_prefix": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "laneSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "api_surface"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "repository": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "track": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "paths": {
+          "$ref": "#/$defs/stringList"
+        },
+        "api_surface": {
+          "enum": [
+            "control-plane",
+            "data-plane"
+          ]
+        },
+        "agents": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "pin"
+      ],
+      "properties": {
+        "adapter": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "repository": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "track": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "paths": {
+          "$ref": "#/$defs/stringList"
+        },
+        "pin": {
+          "$ref": "#/$defs/pin"
+        },
+        "sdk_source": {
+          "$ref": "#/$defs/sdkSource"
+        },
+        "settlement": {
+          "$ref": "#/$defs/settlement"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/laneSource"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "probes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "markers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "pattern"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "pattern": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "scope": {
+                "enum": [
+                  "sdk-source",
+                  "upstream-doc"
+                ]
+              }
+            }
+          }
+        },
+        "lexicon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "excludes": {
+              "$ref": "#/$defs/stringList"
+            },
+            "test_file_globs": {
+              "$ref": "#/$defs/stringList"
+            },
+            "test_block_adapter": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        },
+        "discovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "report_truncation": {
+              "type": "boolean"
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "sdk-source",
+                  "upstream-doc"
+                ]
+              }
+            }
+          }
+        },
+        "upstream_contribution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "enum": [
+                "disabled"
+              ]
+            },
+            "markers": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "disabled",
+                    "advisory-report-only",
+                    "propose-pr"
+                  ]
+                },
+                "target_repository": {
+                  "$ref": "#/$defs/nullableString"
+                },
+                "marker_only": {
+                  "type": "boolean"
+                },
+                "approval": {
+                  "enum": [
+                    "required",
+                    "advisory"
+                  ]
+                },
+                "draft_pr": {
+                  "type": "boolean"
+                },
+                "branch_prefix": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "labels": {
+                  "$ref": "#/$defs/stringList"
+                },
+                "credentials_ref": {
+                  "$ref": "#/$defs/nullableString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model"
+      ],
+      "properties": {
+        "model": {
+          "enum": [
+            "manual-layout",
+            "fragments-skeleton"
+          ]
+        },
+        "manual_config": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "pubspec": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "identity_adapter": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline",
+        "locales"
+      ],
+      "properties": {
+        "locales": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "zh-CN",
+              "ja-JP"
+            ]
+          }
+        },
+        "primary": {
+          "enum": [
+            "zh-CN",
+            "ja-JP"
+          ]
+        },
+        "secondary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "zh-CN": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ja-JP": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "pipeline": {
+          "enum": [
+            "fetch-manual",
+            "shared-translation"
+          ]
+        },
+        "surface": {
+          "enum": [
+            "x-i18n",
+            "overlay",
+            "overlay-json",
+            "summary-overlay"
+          ]
+        },
+        "overlay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "$ref": "#/$defs/stringList"
+            },
+            "scope": {
+              "enum": [
+                "summaries",
+                "full"
+              ]
+            },
+            "schema": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "provenance_required_keys": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "report": {
+              "enum": [
+                "pending-list",
+                "fail-closed"
+              ]
+            },
+            "stage": {
+              "enum": [
+                "fail-closed"
+              ]
+            },
+            "apply": {
+              "enum": [
+                "fail-closed"
+              ]
+            },
+            "publish": {
+              "enum": [
+                "fail-closed"
+              ]
+            },
+            "pending_artifact": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "agent": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stage": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "prompt_adapter": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "applies_to": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "future_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "docstrings": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "params": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "examples": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "legacy_compat": {
+          "type": "boolean"
+        },
+        "legacy_seed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "locales": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "zh-CN",
+                  "ja-JP"
+                ]
+              }
+            },
+            "provenance": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "counts_as_reviewed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "agentStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "adapter": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "prompt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mode": {
+          "enum": [
+            "off",
+            "proposals",
+            "apply"
+          ]
+        },
+        "mode_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limits_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "missing_key": {
+          "enum": [
+            "degrade",
+            "fail"
+          ]
+        },
+        "replay": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runtime": {
+          "enum": [
+            "shared"
+          ]
+        },
+        "default_mode": {
+          "enum": [
+            "off",
+            "proposals",
+            "apply"
+          ]
+        },
+        "missing_key": {
+          "enum": [
+            "degrade",
+            "fail"
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agentStage"
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_batches": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "deadline_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_concurrency": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_cost_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "overflow": {
+              "enum": [
+                "process-partial-with-pending",
+                "pending-only"
+              ]
+            }
+          }
+        },
+        "replay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "decisions_input": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "artifact": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "persist": {
+              "enum": [
+                "artifact",
+                "repo"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "store": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "legacy_readers": {
+          "$ref": "#/$defs/stringList"
+        },
+        "appliers": {
+          "$ref": "#/$defs/stringList"
+        },
+        "artifacts": {
+          "$ref": "#/$defs/stringList"
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "zero_auto_adoption": {
+              "type": "boolean"
+            },
+            "exited_state_stages": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "discover",
+                  "propose",
+                  "stage",
+                  "apply",
+                  "refresh",
+                  "publish"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "gate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "command": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "adapter": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      ]
+    },
+    "staging": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "report",
+              "stage",
+              "apply"
+            ]
+          }
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        },
+        "gate_adapters": {
+          "$ref": "#/$defs/stringList"
+        },
+        "install_order": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lock_last": {
+          "type": "boolean"
+        },
+        "retain_failed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "watchdog_workflow": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "refresh_workflow": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "branch_prefix": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "rearm": {
+          "enum": [
+            "delete-stale-when-no-open-pr",
+            "none"
+          ]
+        },
+        "draft_pr": {
+          "type": "boolean"
+        },
+        "labels": {
+          "$ref": "#/$defs/stringList"
+        },
+        "validation_workflows": {
+          "$ref": "#/$defs/stringList"
+        },
+        "kill_switch_blocks_delivery": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "publication_outputs": {
+          "$ref": "#/$defs/stringList"
+        },
+        "sync": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "master_to_dev": {
+              "type": "boolean"
+            },
+            "derived_paths": {
+              "$ref": "#/$defs/stringList"
+            },
+            "commands": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_report"
+      ],
+      "properties": {
+        "run_report": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "retained_replay": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "rollback": {
+          "enum": [
+            "close-pr",
+            "revert-commit"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -204,6 +204,48 @@ test('report-only mode writes no content and no lock', async() => {
     }
 })
 
+test('--mode report|stage|apply maps to the dispatch vocabulary, stays backward compatible, and rejects conflicts', async() => {
+    const { root, cleanup } = await temp('cloud-pages-stage-mode-')
+    try {
+        const reportFixture = await writeFixture(path.join(root, 'report'))
+        const lockBefore = await readFile(lockPath(reportFixture), 'utf8')
+        const contentBefore = await readFile(contentPath(reportFixture, 'VolumeManager.md'), 'utf8')
+        const reported = await run(reportFixture, { stage: undefined, mode: 'report' })
+        assert.equal(reported.report.stage, false)
+        assert.equal(reported.report.mode, 'report')
+        assert.equal(reported.report.counts.staged, 1)
+        assert.equal(await readFile(lockPath(reportFixture), 'utf8'), lockBefore)
+        assert.equal(await readFile(contentPath(reportFixture, 'VolumeManager.md'), 'utf8'), contentBefore)
+
+        for (const mode of ['stage', 'apply']) {
+            const staged = await writeFixture(path.join(root, `mode-${mode}`), {
+                items: [baseItem({ proposed_content: `# VolumeManager\n\nMode ${mode}.\n` })],
+            })
+            const result = await run(staged, { stage: undefined, mode })
+            assert.equal(result.report.stage, true, `${mode} writes content`)
+            assert.equal(result.report.mode, mode)
+            assert.equal(result.report.lock.advanced, true, `${mode} writes the lock`)
+            assert.equal(await readFile(contentPath(staged, 'VolumeManager.md'), 'utf8'), `# VolumeManager\n\nMode ${mode}.\n`)
+        }
+
+        const conflict = spawnSync(process.execPath, [SCRIPT,
+            '--proposals', reportFixture.proposalsPath, '--report', reportFixture.reportPath,
+            '--shared-docs', reportFixture.groupDir, '--out', reportFixture.outDir,
+            '--mode', 'report', '--stage'], { encoding: 'utf8' })
+        assert.notEqual(conflict.status, 0)
+        assert.match(conflict.stderr, /conflicts with --stage/)
+
+        const invalid = spawnSync(process.execPath, [SCRIPT,
+            '--proposals', reportFixture.proposalsPath, '--report', reportFixture.reportPath,
+            '--shared-docs', reportFixture.groupDir, '--out', reportFixture.outDir,
+            '--mode', 'bogus'], { encoding: 'utf8' })
+        assert.notEqual(invalid.status, 0)
+        assert.match(invalid.stderr, /--mode must be one of report, stage, apply/)
+    } finally {
+        await cleanup()
+    }
+})
+
 test('rejects low confidence, failed validation, a target mismatch, and a non-cloud-page kind', async() => {
     const { root, cleanup } = await temp('cloud-pages-stage-reject-')
     try {
@@ -318,7 +360,7 @@ test('a new page below the high-confidence bar is refused before it is written',
     }
 })
 
-test('staging advances every watcher the report names, in canonical serializer form', async() => {
+test('staging advances only the watcher whose page was staged and records pending for the rest', async() => {
     const { root, cleanup } = await temp('cloud-pages-stage-lock-')
     try {
         const fixture = await writeFixture(root, {
@@ -342,12 +384,79 @@ test('staging advances every watcher the report names, in canonical serializer f
             '  bulkwriter-volume:',
             `    commit: ${HEAD}`,
             '  data-import:',
-            `    commit: ${HEAD}`,
+            `    commit: ${IMPORT_PIN}`,
+            '    pending:',
+            `      from: ${IMPORT_PIN}`,
+            `      to: ${HEAD}`,
+            '      reason: "no cloud page staged for watcher"',
             '',
         ].join('\n'))
-        // A mechanical bump must not claim a human review.
+        // A mechanical bump must not claim a human review; the un-staged watcher keeps its pin.
         assert.doesNotMatch(text, /verified_at/)
-        assert.deepEqual(report.lock.watchers.map(entry => entry.pin), [HEAD, HEAD])
+        assert.deepEqual(report.lock.watchers.map(entry => entry.pin), [HEAD, IMPORT_PIN])
+        const byName = new Map(report.lock.watchers.map(entry => [entry.name, entry]))
+        assert.equal(byName.get('bulkwriter-volume').installed, true)
+        assert.equal(byName.get('bulkwriter-volume').pending, undefined)
+        assert.equal(byName.get('data-import').installed, false)
+        assert.deepEqual(byName.get('data-import').pending, {
+            from: IMPORT_PIN, to: HEAD, reason: 'no cloud page staged for watcher',
+        })
+        assert.equal(report.lock.pending.length, 1)
+        assert.equal(report.lock.pending[0].name, 'data-import')
+        const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-staging.md'), 'utf8')
+        assert.match(markdown, /### Pending pin ranges/)
+        assert.match(markdown, /data-import/)
+    } finally {
+        await cleanup()
+    }
+})
+
+test('a quarantined watcher keeps its pin with pending; the next run retries from pending.from and clears it', async() => {
+    const { root, cleanup } = await temp('cloud-pages-stage-pending-retry-')
+    try {
+        const failed = baseItem({
+            id: 'cp-import', page: 'DataImport/BulkWriterOptions.md', target_file: 'DataImport-BulkWriterOptions.md',
+            confidence: 'medium',
+        })
+        const fixture = await writeFixture(root, { items: [baseItem(), failed] })
+        const { report } = await run(fixture)
+        assert.equal(report.lock.advanced, true)
+        assert.equal(report.counts.staged, 1)
+        assert.equal(report.counts.not_staged, 1)
+        // The failed page's bytes were never replaced (isolated draft retention); its watcher
+        // keeps the old pin and records the attempted range with traceability.
+        assert.equal(await readFile(contentPath(fixture, 'DataImport-BulkWriterOptions.md'), 'utf8'), '# BulkWriterOptions\n\nOld body.\n')
+        const lockAfterFirst = await readFile(lockPath(fixture), 'utf8')
+        assert.match(lockAfterFirst, new RegExp(`bulkwriter-volume:\\n    commit: ${HEAD}`))
+        assert.match(lockAfterFirst, new RegExp(`data-import:\\n    commit: ${IMPORT_PIN}\\n    pending:\\n      from: ${IMPORT_PIN}\\n      to: ${HEAD}\\n      proposal_id: cp-import\\n      reason: "not staged \\(low-confidence\\): DataImport/BulkWriterOptions.md"`))
+
+        const nextHead = 'e'.repeat(40)
+        const retry = await writeFixture(path.join(root, 'retry'), {
+            lockText: lockAfterFirst,
+            items: [baseItem({
+                id: 'cp-import', page: 'DataImport/BulkWriterOptions.md', target_file: 'DataImport-BulkWriterOptions.md',
+                proposed_content: '# BulkWriterOptions\n\nRetried body.\n',
+            })],
+            heads: [
+                { name: 'bulkwriter-volume', head: HEAD, from: HEAD },
+                { name: 'data-import', head: nextHead, from: IMPORT_PIN },
+            ],
+        })
+        const second = await run(retry)
+        // The previously successful watcher is unchanged; the retried watcher advances from
+        // pending.from to the new head and its pending block is cleared.
+        const lockAfterSecond = await readFile(lockPath(retry), 'utf8')
+        assert.equal(lockAfterSecond, [
+            'schema_version: 1',
+            'watchers:',
+            '  bulkwriter-volume:',
+            `    commit: ${HEAD}`,
+            '  data-import:',
+            `    commit: ${nextHead}`,
+            '',
+        ].join('\n'))
+        assert.equal(second.report.lock.pending.length, 0)
+        assert.equal(await readFile(contentPath(retry, 'DataImport-BulkWriterOptions.md'), 'utf8'), '# BulkWriterOptions\n\nRetried body.\n')
     } finally {
         await cleanup()
     }
@@ -409,10 +518,11 @@ test('keeps verified_at on watchers whose pin did not move', async() => {
             '',
         ].join('\n')
 
-        // Advance only data-import.
+        // Advance only data-import (its page is the staged item).
         const otherAdvanced = await writeFixture(path.join(root, 'other'), {
             lockText,
             heads: [{ name: 'data-import', head: HEAD, from: IMPORT_PIN }],
+            items: [baseItem({ id: 'cp-import', page: 'DataImport/BulkWriterOptions.md', target_file: 'DataImport-BulkWriterOptions.md' })],
         })
         const first = await run(otherAdvanced)
         assert.equal(first.report.lock.advanced, true)

@@ -154,12 +154,13 @@ jobs:
               continue
             fi
             git commit -m "chore(shared-docs): register staged $group cloud page(s)"
-            # A deterministic branch name is reused after its PR closes; replace the stale one.
-            if [ "$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')" = 0 ] \
-              && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
-              echo "::notice::Replacing the stale registration branch $branch (its pull request is closed)."
-              git push --delete "$push_url" "$branch"
-            fi
+            # Shared delivery/rearm: a deterministic branch name is reused after its PR closes;
+            # with no open PR for this branch, replace the stale remote branch before pushing.
+            node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+              --repository "$GITHUB_REPOSITORY" \
+              --branch "$branch" \
+              --mode delete-stale-when-no-open-pr \
+              --token-env GITHUB_TOKEN
             git push "$push_url" "HEAD:refs/heads/$branch"
             {
               echo "## Register staged Cloud page(s) for \`$group\`"

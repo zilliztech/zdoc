@@ -97,6 +97,15 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     // the PAT (which stays watchdog-dispatch only).
     const deliverStep = workflow.jobs.refresh.steps.find(step => /gh pr create/.test(String(step.run || '')))
     assert.ok(deliverStep, 'the refresh workflow must open its PR in a dedicated step')
+    const deliverRun = String(deliverStep.run || '')
+    const rearmIndex = deliverRun.indexOf('packages/docs-tooling/src/reference/common/upstream/delivery.js rearm')
+    const pushIndex = deliverRun.indexOf('git push ')
+    assert.ok(rearmIndex >= 0, 'the refresh delivery step must use the shared delivery/rearm helper')
+    assert.ok(pushIndex > rearmIndex, 'the shared rearm helper must run before the branch push')
+    assert.match(deliverRun, /--repository "\$GITHUB_REPOSITORY"/)
+    assert.match(deliverRun, /--branch "\$branch"/)
+    assert.match(deliverRun, /--mode delete-stale-when-no-open-pr/)
+    assert.match(deliverRun, /--token-env GITHUB_TOKEN/)
     if (lane.refreshDeliveryToken === 'github-token') {
       assert.equal(deliverStep.env.GITHUB_TOKEN, '${{ github.token }}')
       assert.doesNotMatch(source, new RegExp(`secrets\\.${lane.patSecret}`))

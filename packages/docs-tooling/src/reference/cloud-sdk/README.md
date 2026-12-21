@@ -111,7 +111,8 @@ gates), with the pinned SDK source as the capability truth.
   and derivation manifest are dev-owned publication state: the refresh only
   proves they generate, the master→dev sync regenerates them.
 - **P3 landed (2026-12-20):** the zh-CN overlay flip. `meta/i18n/zh-CN.json`
-  carries all 495 page summaries and 451 method summaries; the manual
+  carries all 495 page summaries under `summaries` (keyed by page slug,
+  including the 451 method pages — the single source per D8); the manual
   publishes zh-CN via the `chineseTranslation` source, the fetch pipeline
   regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
   the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
@@ -229,8 +230,9 @@ sidebar nests plane → client → method with `()` labels on method entries.
 
 ## Localization
 
-- zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by
-  slug, `methodSummaries` keyed by `<mount>#<method>`), registry
+- zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by slug,
+  covering every page including method pages; the retired
+  `methodSummaries` section from old overlays is ignored, D8), registry
   `localizedSites: ['zh-CN']` + `chineseTranslation` source, `sidebar-overrides/zh-CN/cloud-sdk.json`,
   and the spec-generated exclusion lists include the fourth lane (`cloud-sdk`).
   Generation fails closed (`CLOUD_SDK_TRANSLATION_MISSING` /

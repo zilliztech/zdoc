@@ -33,6 +33,7 @@ Zilliz Cloud 按月度出账单，您可以根据账单数据与 Zilliz Cloud �
 ![example-invoice-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/example-invoice-cn.png "example-invoice-cn")
 
 </include>
+
 ### 账单计费周期\{#billing-cycle}
 
 账单的计费周期显示在账单顶部，反映了计算费用的期间以及账单到期日。
@@ -316,6 +317,7 @@ API 返回的结果中，所有金额单位为分。
 </Tabs>
 
 <include target="saas">
+
 ### 确认账单\{#confirm-invoice}
 
 本节仅适用于已与 Zilliz Cloud 签订合同，且合同中约定了账期的用户，此类用户继续按原有流程手动确认账单并申请开票。合同中未约定账期的用户，现金充值到账后由系统自动申请开票，无需通过消费账单再次申请。
@@ -329,6 +331,7 @@ API 返回的结果中，所有金额单位为分。
 ![confirm-invoice-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/confirm-invoice-cn.png "confirm-invoice-cn")
 
 </include>
+
 ### 支付账单\{#pay-invoice}
 
 账单逾期后，可以先检查您的优惠券余额和现金余额，然后尝试重新支付账单。

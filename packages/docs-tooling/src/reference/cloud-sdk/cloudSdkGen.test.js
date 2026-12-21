@@ -353,18 +353,16 @@ test('section labels exist for both locales even though P0 generates en only', (
   }
 })
 
-function writeZhOverlay(fragmentRoot) {
+function writeZhOverlay(fragmentRoot, extra = {}) {
   const {pages} = require('./cloudSdkFragments').loadPages(fragmentRoot)
   const summaries = {}
-  const methodSummaries = {}
   for (const [index, page] of pages.entries()) {
     summaries[page.slug] = `中文摘要 ${index}`
-    if (page.kind === 'method') methodSummaries[`${page.mount}#${page.name}`] = `中文方法摘要 ${index}`
   }
   fs.mkdirSync(path.join(fragmentRoot, 'i18n'), {recursive: true})
   fs.writeFileSync(path.join(fragmentRoot, 'i18n', 'zh-CN.json'),
-    JSON.stringify({locale: 'zh-CN', summaries, methodSummaries}, null, 2))
-  return {pages, summaries, methodSummaries}
+    JSON.stringify({locale: 'zh-CN', summaries, ...extra}, null, 2))
+  return {pages, summaries}
 }
 
 test('a missing zh-CN overlay fails closed instead of crashing on undefined summaries', () => {
@@ -397,7 +395,7 @@ test('an incomplete zh-CN overlay fails closed with CLOUD_SDK_TRANSLATION_INCOMP
     const firstSlug = Object.keys(overlay.summaries)[0]
     delete overlay.summaries[firstSlug]
     fs.writeFileSync(path.join(root, 'i18n', 'zh-CN.json'),
-      JSON.stringify({locale: 'zh-CN', summaries: overlay.summaries, methodSummaries: overlay.methodSummaries}, null, 2))
+      JSON.stringify({locale: 'zh-CN', summaries: overlay.summaries}, null, 2))
     assert.throws(
       () => generateReference({
         outputRoot: path.join(root, 'out'),
@@ -410,6 +408,59 @@ test('an incomplete zh-CN overlay fails closed with CLOUD_SDK_TRANSLATION_INCOMP
       }),
       /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN/,
     )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('a missing summary for a method page still fails closed (summaries is the single source)', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-method-missing-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    const overlay = writeZhOverlay(root)
+    const methodSlug = overlay.pages.find(page => page.kind === 'method').slug
+    delete overlay.summaries[methodSlug]
+    fs.writeFileSync(path.join(root, 'i18n', 'zh-CN.json'),
+      JSON.stringify({locale: 'zh-CN', summaries: overlay.summaries}, null, 2))
+    assert.throws(
+      () => generateReference({
+        outputRoot: path.join(root, 'out'),
+        fragmentRoot: root,
+        locales: ['zh-CN'],
+        localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+        sidebarLocales: ['zh-CN'],
+        toolingSha: TOOLING_SHA,
+        generatedAt: GENERATED_AT,
+      }),
+      new RegExp(`CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN: ${methodSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} summary`),
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('a legacy methodSummaries section is tolerated and ignored', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-legacy-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    // Deliberately incomplete/garbage legacy section: completeness must only
+    // require summaries[slug], and generation must not read methodSummaries.
+    const overlay = writeZhOverlay(root, {methodSummaries: {'legacy#only': '旧字段'}})
+    const out = path.join(root, 'out')
+    const result = generateReference({
+      outputRoot: out,
+      fragmentRoot: root,
+      locales: ['zh-CN'],
+      localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+      sidebarLocales: ['zh-CN'],
+      toolingSha: TOOLING_SHA,
+      generatedAt: GENERATED_AT,
+    })
+    assert.equal(result.files.length, PAGE_COUNT)
+    const methodPage = overlay.pages.find(page => page.kind === 'method')
+    const method = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk', methodPage.file), 'utf8')
+    assert.ok(method.includes(`中文摘要 ${overlay.pages.indexOf(methodPage)}`))
+    assert.ok(!method.includes('旧字段'))
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }

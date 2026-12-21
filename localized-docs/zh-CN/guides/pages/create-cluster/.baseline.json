@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "create-cluster",
-    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/create-cluster.json",
-    "file_sha256": "869d84fd44534be4600e6418aba635240c83f655e68acba92dfcfbf9ab8ccc34",
+    "file_sha256": "700076956d6a1920355b8ebbcbb1470a639598c74a16a86fe4bc17b724e889f5",
     "channels": {
-      "current_sha256": "cc46c1cc506e657a76ab7829ce3c368d802c189be56f2d0d2da1b91cb7ab07ae",
+      "current_sha256": "576908669095eb17eac4723276391f8d1dd982c536aeadb3eafb5b2ddd6e3ea7",
       "next_sha256": "576908669095eb17eac4723276391f8d1dd982c536aeadb3eafb5b2ddd6e3ea7"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "35ebc5cc3aac5a69a4434f58803c072b2b443af4b66a2511d66b4efdf323e106",
+    "source_sha256": "405a76172232e1ffd7c15e23efab81050a287754e1bffda4da344c5a87aca7bf",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "0493142aa4892452e0f7007f5f9a60fa01904ad079aea88db30a2edd3de561d1",
-      "zh_sha256": "3111ec9bc421228bb152a2697607c73131004e93a4515bb44c3a18c27e4faf83",
+      "en_sha256": "53321b5404ccf9cf0ff69a737429561920f234dae0f7b04b793f598f6c8fc213",
+      "zh_sha256": "5c1f4592eda74d3eb2e40654de95329e85fa8c02c30c506ed8051e8a0703917d",
       "code_blocks": []
     },
     {
