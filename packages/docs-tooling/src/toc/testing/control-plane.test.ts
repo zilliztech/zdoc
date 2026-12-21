@@ -3,9 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { loadTocGuidesControlPlaneFromStore } from '../../shared-docs/adapters/toc-guides-store.ts'
+import { BatchGitStore, batchBudget } from '../../shared-docs/adapters/updates/batch-source.ts'
+import { readTocSiteFromGitRef } from '../adapters/git-reader.ts'
 import { buildTocGuidesControlPlaneFromBlobs, localizedPagePublish, parsePageYamlMeta } from '../adapters/control-plane-blobs.ts'
 import {
   assertZeroUnmigratedPages,
+  computeTocTreeSha256,
+  computeTocTreeSha256FromGit,
   createTocIdFactory,
   loadTocGuidesControlPlane,
   loadTocGuidesControlPlaneFromGit,
@@ -355,6 +360,157 @@ describe('toc control-plane', () => {
       'shared-intro',
     ])
     expect(loaded.tocTreeSha256).toMatch(/^[a-f0-9]{64}$/)
+  })
+
+  it('rejects legacy keep-alive pairings only when they bypass whole-page feature gates', () => {
+    const build = (nodes: string) => buildTocGuidesControlPlaneFromBlobs({
+      site: 'en',
+      tocYamlBlobs: new Map([
+        ['index.yaml', Buffer.from('sections: [{ group: Start, file: start.yaml, targets: [saas] }]')],
+        ['start.yaml', Buffer.from(`pages: [${nodes}]`)],
+      ]),
+      featureFiles: new Map([['releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch']]),
+      cloudPageFiles: new Map([['old', { pageYaml: 'publish: [{ manual: guides, path: tutorials/old }]' }]]),
+    })
+    for (const next of [
+      '{ link: old, label: Continue, channel: next }',
+      '{ page: old, channel: next }',
+      '{ group: Continue, channel: next, index: old, pages: [] }',
+      '{ group: Continue, channel: next, pages: [{ link: old, label: More }] }',
+    ]) {
+      expect(() => build(`{ page: old, retired_by: launch }, ${next}`)).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+      const legacy = build(`{ page: old, channel: retire-in-next }, ${next}`)
+      expect(legacy.view.expectedChannelRoutes.retiredRoutes).toEqual([])
+      expect(legacy.view.pagesById.get('old')?.navOnly).toBe(true)
+    }
+    expect(() => build('{ page: old, channel: retire-in-next }, { page: old, feature: launch }'))
+      .toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    const valid = build('{ page: old, retired_by: launch }, { link: old, label: Continue }')
+    expect(valid.view.expectedChannelRoutes.retiredRoutes).toEqual(['/docs/old'])
+    expect(valid.view.pagesById.get('old')?.navOnly).toBe(false)
+  })
+
+  it('requires the same whole-page binding across both manuals, including hidden retirements', () => {
+    const build = (saas: string, paas: string) => buildTocGuidesControlPlaneFromBlobs({
+      site: 'en',
+      tocYamlBlobs: new Map([
+        ['index.yaml', Buffer.from('sections: [{ group: Start, file: start.yaml }]')],
+        ['start.yaml', Buffer.from(`pages: [{page: old, targets: [saas], ${saas}}, {page: old, targets: [paas], ${paas}}]`)],
+      ]),
+      featureFiles: new Map([
+        ['releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch'],
+        ['releases/features/live.yaml', 'id: live\nstage: current\nsummary: Live'],
+      ]),
+      cloudPageFiles: new Map([['old', { pageYaml: 'publish: [{manual: guides, path: tutorials/old}, {manual: guides-byoc, path: tutorials/old}]' }]]),
+    })
+    for (const binding of ['feature: launch', 'retired_by: launch', 'retired_by: live']) {
+      expect(() => build(binding, 'label: Old')).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    }
+    expect(() => build('feature: live', 'feature: launch')).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    const same = build('feature: launch', 'feature: launch')
+    expect(toGuidesRecords(same.view)).toMatchObject([{ slug: 'old', release_channel: 'NEXT' }])
+  })
+
+  it('hydrates missing historical declarations only for PR comparisons in a partial clone', () => {
+    const repositoryRoot = makeTempDir('toc-history-')
+    const clone = makeTempDir('toc-partial-')
+    const path = 'releases/features/launch.yaml'
+    const yaml = 'id: launch\nstage: next\nsummary: Launch\n'
+    writeFileTree(repositoryRoot, {
+      [path]: yaml,
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      'toc/en/guides/start.yaml': 'pages: [{page: new, feature: launch}]',
+    })
+    const baseCommitSha = initGitCommit(repositoryRoot)
+    const run = (...args: string[]) => execFileSync('git', ['-C', repositoryRoot, ...args], { stdio: 'pipe' })
+    writeFileTree(repositoryRoot, { [path]: yaml.replace('next', 'current') })
+    run('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '--no-gpg-sign', '-am', 'Promote')
+    run('config', 'uploadpack.allowFilter', 'true')
+    run('clone', '--no-local', '--filter=blob:none', repositoryRoot, clone)
+    const missing = () => run('-C', clone, 'rev-list', '--objects', '--all', '--missing=print').toString().includes('\n?')
+    expect(missing()).toBe(true)
+    const base = readTocSiteFromGitRef({ repositoryRoot: clone, baseCommitSha, site: 'en' })
+    expect(base.tree?.sections.get('start.yaml')?.pages[0]).toMatchObject({ channel: 'next' })
+    expect(missing()).toBe(false)
+  })
+
+  it('keeps unprojected feature text out of both manuals in every reader', async () => {
+    const repositoryRoot = makeTempDir('toc-heading-')
+    const site = 'en'
+    const storePath = 'cloud-docs/guides/pages/intro'
+    writeFileTree(repositoryRoot, {
+      'releases/features/launch.yaml': 'id: launch\nstage: next\nsummary: Launch\n',
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      'toc/en/guides/start.yaml': 'pages: [intro]',
+      [storePath + '/page.yaml']: 'publish: [{ manual: guides, path: tutorials/intro }, { manual: guides-byoc, path: tutorials/intro }]',
+    })
+    for (const body of [
+      '# New <Feature id="launch">Secret</Feature> Guide',
+      '<Feature id="launch">\n# Secret\n</Feature>',
+    ]) {
+      writeFileTree(repositoryRoot, { [storePath + '/source.md']: body })
+      const masterCommit = initGitCommit(repositoryRoot)
+      const store = await BatchGitStore.open(repositoryRoot, batchBudget())
+      for (const loaded of [
+        await loadTocGuidesControlPlane({ site, repositoryRoot }),
+        await loadTocGuidesControlPlaneFromGit({ site, masterRepository: repositoryRoot, masterCommit }),
+        await loadTocGuidesControlPlaneFromStore({ store, masterCommit }),
+      ]) {
+        expect(JSON.stringify(loaded.view.compiled)).not.toMatch(/Secret|<Feature/)
+      }
+    }
+  })
+
+  it('pins page visibility and tree hashes to feature manifests in every reader', async () => {
+    const repositoryRoot = makeTempDir('toc-features-')
+    const site = 'en'
+    const path = 'releases/features/launch.yaml'
+    const yaml = 'id: launch\nstage: next\nsummary: Launch\n'
+    const section = 'toc/en/guides/start.yaml'
+    const pages = 'pages: [{ page: new, feature: launch }, { page: old, retired_by: launch }]'
+    writeFileTree(repositoryRoot, {
+      [path]: yaml,
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      [section]: pages,
+      'shared-docs/guides/pages/new/page.yaml': 'publish: [{ manual: guides, path: tutorials/new }]',
+      'cloud-docs/guides/pages/old/page.yaml': 'publish: [{ manual: guides, path: tutorials/old }]',
+      'cloud-docs/guides/pages/old/source.md': 'Example: `<Feature id="launch">`',
+    })
+    const masterCommit = initGitCommit(repositoryRoot)
+    const load = () => loadTocGuidesControlPlane({ site, repositoryRoot })
+    const before = await load()
+    expect(before.view.expectedChannelRoutes).toEqual({ nextRoutes: ['/docs/new'], retiredRoutes: ['/docs/old'] })
+    writeFileTree(repositoryRoot, { [path]: yaml.replace('next', 'current') })
+    const after = await load()
+    expect(toGuidesRecords(after.view)).toMatchObject([{ slug: 'new', release_channel: 'CURRENT' }])
+    expect(JSON.stringify(after.view.compiled.guidesSidebar)).not.toContain('tutorials/old')
+    expect(after.view.expectedChannelRoutes).toEqual({ nextRoutes: [], retiredRoutes: [] })
+    expect(after.tocTreeSha256).not.toBe(before.tocTreeSha256)
+    expect(await computeTocTreeSha256(join(repositoryRoot, 'toc'), site)).toBe(after.tocTreeSha256)
+    expect(computeTocTreeSha256FromGit(repositoryRoot, masterCommit, site)).toBe(before.tocTreeSha256)
+    expect(readTocSiteFromGitRef({ repositoryRoot, baseCommitSha: masterCommit, site }).tree).toEqual(before.tree)
+    const store = await BatchGitStore.open(repositoryRoot, batchBudget())
+    for (const loaded of [
+      await loadTocGuidesControlPlaneFromGit({ site, masterRepository: repositoryRoot, masterCommit }),
+      await loadTocGuidesControlPlaneFromStore({ store, masterCommit, checkOrphans: true }),
+    ]) {
+      expect(loaded.tocTreeSha256).toBe(before.tocTreeSha256)
+      expect(loaded.tree).toEqual(before.tree)
+    }
+
+    writeFileTree(repositoryRoot, { [section]: pages.replace('new, feature', 'old, feature') })
+    await expect(load()).rejects.toThrow(/TOC_DUPLICATE_SLUG/)
+    writeFileTree(repositoryRoot, { [section]: 'pages: [{ page: old, retired_by: launch }]' })
+    await expect(load()).rejects.toThrow(/TOC_ORPHAN_PAGE.*new/)
+    writeFileTree(repositoryRoot, {
+      [section]: pages,
+      [path]: yaml,
+      'cloud-docs/guides/pages/old/source.md': '<Feature id="launch">\nAdded\n</Feature>',
+    })
+    await expect(load()).rejects.toThrow(/RETIRE_IN_NEXT_WITH_NEXT_CHANNEL/)
+    const bad = initGitCommit(repositoryRoot)
+    await expect(loadTocGuidesControlPlaneFromStore({ store, masterCommit: bad }))
+      .rejects.toThrow(/RETIRE_IN_NEXT_WITH_NEXT_CHANNEL/)
   })
 
   it('writes staged sidebars and synthesizes fetch inputs with zero Lark credentials while preserving active shared record IDs', async () => {

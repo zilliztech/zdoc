@@ -246,6 +246,14 @@ test('manual target Check workflows route only through the dedicated shared-docs
   }
 })
 
+test('a feature stage edit alone selects both site builds and the Cloud gate', () => {
+  assert.deepEqual(evaluateChangedPaths(['releases/features/preview.yaml'], filters), {
+    checks: ['build:en', 'build:zh-CN'],
+    matchedRules: ['cloudDocs'],
+    unclassifiedPaths: [],
+  });
+});
+
 test('cloudDocs changes match exclusively cloudDocs without triggering shared-docs heavy suite', () => {
   assert.deepEqual(evaluateChangedPaths(['packages/docs-tooling/src/cloud-docs/core/compile.ts'], filters), {
     checks: ['build:en', 'build:zh-CN'],

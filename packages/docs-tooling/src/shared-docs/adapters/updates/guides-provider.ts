@@ -28,7 +28,7 @@ import { isMilvusPagePath, milvusPageMetadata } from '../links-input'
 import type { LinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
 import { resolvePinnedGuidesPathsFromTree } from '../guides-config'
-import { detectGuidesControlPlaneSource, GUIDES_TOC_DIR, GUIDES_TOC_INDEX_PATH, loadTocGuidesControlPlaneFromStore, tocBaseAppToken } from '../toc-guides'
+import { detectGuidesControlPlaneSource, GUIDES_TOC_EXPORT_ROOTS, GUIDES_TOC_INDEX_PATH, loadTocGuidesControlPlaneFromStore, tocBaseAppToken } from '../toc-guides'
 import { createTocIdFactory, loadTocGuidesControlPlaneFromGit } from '../../../toc/adapters/control-plane'
 import { toActiveState, toCompatibilitySnapshot } from '../../../toc/core/control-plane'
 import { resolveManualPublication } from '../../../manuals/registry'
@@ -566,7 +566,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     await exportBatchTree(repositoryRoot, request.pins.master, [
       'shared-docs/guides',
       'config/guides/en',
-      ...(controlPlaneSource === 'git-toc' ? [GUIDES_TOC_DIR, 'cloud-docs/guides/pages'] : []),
+      ...(controlPlaneSource === 'git-toc' ? GUIDES_TOC_EXPORT_ROOTS : []),
     ], configRoot, temporary)
     const configFiles = (await reads.inventory(repositoryRoot, request.pins.master, ['shared-docs/guides', 'config/guides/en']))
       .sort((a, b) => compareUtf8(a.path, b.path))

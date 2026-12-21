@@ -432,6 +432,8 @@ const batchMasterProtectedPrefixes = [
   'shared-docs/guides/',
   'config/guides/en/',
   'toc/en/guides/',
+  'releases/features/',
+  'packages/docs-tooling/src/features/',
   'packages/docs-tooling/src/shared-docs/',
   'packages/docs-tooling/src/toc/',
   'scripts/docs-workflow/shared-guides-update/',
@@ -825,7 +827,7 @@ function parseTocIndexSpec(text) {
 }
 
 /** Zero-dependency parser for toc/en/guides/*.yaml returning mounted page channels and visibility. */
-export function parseMasterTocPages(filesByName) {
+function parseMasterTocMounts(filesByName) {
   check(filesByName instanceof Map && filesByName.has('index.yaml'), 'INVALID_MASTER_TOC_YAML')
   const { sections } = parseTocIndexSpec(filesByName.get('index.yaml'))
   const referencedFiles = sections.map(s => s.file)
@@ -835,13 +837,20 @@ export function parseMasterTocPages(filesByName) {
 
   const mountsByPage = new Map()
   const slotsByTargetPage = new Map()
-  const recordPage = (page, channel, hidden, targets, navOnly = false) => {
+  const recordPage = (page, channel, hidden, targets, navOnly = false, node = {}) => {
+    const keys = ['feature', 'retired_by'].filter(key => Object.hasOwn(node, key))
+    const binding = keys[0]
+    if (binding) {
+      check(keys.length === 1 && !navOnly && !node.explicitChannel && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(node[binding]), 'INVALID_MASTER_TOC_YAML')
+    }
     check(pageIdPattern.test(page), 'INVALID_MASTER_TOC_YAML')
     check(validTocChannels.has(channel), 'INVALID_MASTER_TOC_YAML')
     const normalizedTargets = targets instanceof Set ? new Set(targets) : new Set(targets || ['saas', 'paas'])
     const isHidden = Boolean(hidden)
     const isNavOnly = Boolean(navOnly)
-    const mount = { channel, hidden: isHidden, navOnly: isNavOnly, targets: normalizedTargets }
+    const mount = { channel, hidden: isHidden, navOnly: isNavOnly, targets: normalizedTargets, binding, id: binding ? node[binding] : undefined }
+    const priorMount = mountsByPage.get(page)?.[0]
+    if (priorMount) check(priorMount.binding === binding && priorMount.id === mount.id, 'CONFLICTING_MASTER_TOC_PAGE')
     for (const target of normalizedTargets) {
       const slotKey = `${target}:${page}`
       const priorMounts = slotsByTargetPage.get(slotKey) ?? []
@@ -889,7 +898,7 @@ export function parseMasterTocPages(filesByName) {
     const flushFrame = frame => {
       finalizeTargets(frame)
       if (frame.kind === 'page' && frame.page) {
-        recordPage(frame.page, frame.channel, frame.hidden, frame.targets, frame.navOnly)
+        recordPage(frame.page, frame.channel, frame.hidden, frame.targets, frame.navOnly, frame)
       } else if (frame.kind === 'group' && frame.index && !frame.indexRecorded) {
         recordPage(frame.index, frame.channel, frame.hidden, frame.targets, frame.navOnly)
         frame.indexRecorded = true
@@ -941,7 +950,7 @@ export function parseMasterTocPages(filesByName) {
           const nodeTargets = intersectTargetSets(parentTargets, ownTargets)
           const navOnly = map.nav_only === 'true'
           if (typeof map.page === 'string' && map.page) {
-            recordPage(map.page, map.channel || parentChannel, map.status === 'hidden', nodeTargets, navOnly)
+            recordPage(map.page, map.channel || parentChannel, map.status === 'hidden', nodeTargets, navOnly, { ...map, explicitChannel: Object.hasOwn(map, 'channel') })
           } else if (typeof map.group === 'string' && typeof map.index === 'string' && map.index) {
             recordPage(map.index, map.channel || parentChannel, map.status === 'hidden', nodeTargets, navOnly)
           }
@@ -973,6 +982,9 @@ export function parseMasterTocPages(filesByName) {
         if (key === 'channel' && val) {
           check(validTocChannels.has(val), 'INVALID_MASTER_TOC_YAML')
           frame.channel = val
+          frame.explicitChannel = true
+        } else if (key === 'feature' || key === 'retired_by') {
+          frame[key] = val
         } else if (key === 'targets') {
           if (valRaw.trim()) {
             frame.ownTargets = parseTargetsList(valRaw)
@@ -1005,6 +1017,10 @@ export function parseMasterTocPages(filesByName) {
       } else if (key === 'channel' && val) {
         check(validTocChannels.has(val), 'INVALID_MASTER_TOC_YAML')
         current.channel = val
+        current.explicitChannel = true
+      } else if (key === 'feature' || key === 'retired_by') {
+        check(!Object.hasOwn(current, key), 'INVALID_MASTER_TOC_YAML')
+        current[key] = val
       } else if (key === 'targets') {
         if (valRaw.trim()) {
           current.ownTargets = parseTargetsList(valRaw)
@@ -1028,8 +1044,27 @@ export function parseMasterTocPages(filesByName) {
     while (stack.length > 0) flushFrame(stack.pop())
   }
 
+  return mountsByPage
+}
+
+export function parseMasterTocPages(filesByName, stages = new Map()) {
+  return resolveMasterTocPages(parseMasterTocMounts(filesByName), stages)
+}
+
+function resolveMasterTocPages(mountsByPage, stages) {
   const pages = new Map()
   for (const [page, mounts] of mountsByPage) {
+    const { binding, id } = mounts[0]
+    if (binding) {
+      const stage = stages.get(id)
+      check(stage === 'current' || stage === 'next', 'FEATURE_UNKNOWN_ID')
+      const retired = binding === 'retired_by'
+      pages.set(page, {
+        channel: retired && stage === 'next' ? 'retire-in-next' : stage,
+        hidden: (retired && stage === 'current') || mounts.every(m => m.hidden),
+      })
+      continue
+    }
     const active = mounts.filter(m => !m.hidden)
     if (active.length === 0) {
       pages.set(page, { channel: mounts[0]?.channel ?? 'current', hidden: true })
@@ -1076,7 +1111,36 @@ async function readMasterTocTree(read, master) {
     check(bytes.length === blob.size && blob.sha === oid, 'INVALID_MASTER_TOC_BYTES')
     filesByName.set(entry.path, new TextDecoder('utf-8', { fatal: true }).decode(bytes))
   }
-  return parseMasterTocPages(filesByName)
+  // This job runs before dependency installation. Read only the referenced
+  // declarations from the same Git tree as the TOC, once per feature.
+  const mounts = parseMasterTocMounts(filesByName)
+  const stages = new Map()
+  for (const [first] of mounts.values()) {
+    if (!first.binding || stages.has(first.id)) continue
+    const bytes = await readDevTreeBlob(read, master, 'releases/features/' + first.id + '.yaml', 256 * 1024, true)
+    check(bytes, 'FEATURE_UNKNOWN_ID')
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+    stages.set(first.id, readFeatureStage(text, first.id))
+  }
+  return resolveMasterTocPages(mounts, stages)
+}
+
+// The schema gate owns full YAML validation. This zero-dependency preflight
+// accepts plain top-level fields and flow maps, and never guesses a stage.
+export function readFeatureStage(text, expectedId) {
+  const lines = text.split(/\r?\n/).map(stripYamlComment)
+  const source = lines.join('\n').trim()
+  const fields = source.startsWith('{') ? parseFlowMapping(source) : {}
+  if (!source.startsWith('{')) {
+    for (const line of lines) {
+      const match = /^(id|stage):[ \t]*(.*)$/.exec(line)
+      if (!match) continue
+      check(!Object.hasOwn(fields, match[1]), 'INVALID_MASTER_FEATURE')
+      fields[match[1]] = unquoteYamlScalar(match[2])
+    }
+  }
+  check(fields.id === expectedId && ['current', 'next'].includes(fields.stage), 'INVALID_MASTER_FEATURE')
+  return fields.stage
 }
 
 function computeGuidesUnitKey(pageIds) {

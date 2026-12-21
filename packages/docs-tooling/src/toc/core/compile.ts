@@ -8,6 +8,7 @@ import type {
   TocChannel,
   TocCompiledPageBinding,
   TocCompileResult,
+  TocDiagnostic,
   TocIndexSection,
   TocLinkNode,
   TocNode,
@@ -21,6 +22,7 @@ import {
   manualToTarget,
   routePrefixForTarget,
   targetToManual,
+  tocError,
 } from './types.ts'
 
 export interface CompileTocInput {
@@ -114,6 +116,7 @@ export function resolveEffectiveNodeTargets(
 }
 
 interface PairingIndex {
+  releasesByPage: Map<string, Set<string>>
   nextPagesByTarget: Map<TocTarget, Set<string>>
   retiredPagesByTarget: Map<TocTarget, Map<string, string>> // target -> pageId -> retiredDocId
   nextRefTargetsByTarget: Map<TocTarget, Set<string>>
@@ -138,6 +141,15 @@ function buildPairingIndex(tree: TocTreeDocument, inventory: TocPageInventory): 
     ['paas', new Map()],
   ])
 
+  // A Guides record has one release channel for both manuals. Preserve the
+  // binding identity even when two independent features currently agree.
+  const releasesByPage = new Map<string, Set<string>>()
+  const register = (id: string, binding: string) => {
+    const bindings = releasesByPage.get(id) ?? new Set<string>()
+    bindings.add(binding)
+    releasesByPage.set(id, bindings)
+  }
+
   const recordPage = (target: TocTarget, pageId: string, channel: TocChannel, docId: string): void => {
     if (channel === 'next') nextPagesByTarget.get(target)!.add(pageId)
     if (channel === 'retire-in-next') retiredPagesByTarget.get(target)!.set(pageId, docId)
@@ -158,6 +170,7 @@ function buildPairingIndex(tree: TocTreeDocument, inventory: TocPageInventory): 
   ): void => {
     for (const node of nodes) {
       if (node.kind === 'page') {
+        register(node.page, node.feature ? `feature:${node.feature}` : node.retired_by ? `retired_by:${node.retired_by}` : 'legacy')
         if (node.status === 'hidden') continue
         const pageMeta = inventory.pages.get(node.page)
         const targets = resolveEffectiveNodeTargets(parentExplicitTargets, node.targets, pageMeta)
@@ -176,6 +189,7 @@ function buildPairingIndex(tree: TocTreeDocument, inventory: TocPageInventory): 
         const nextExplicitTargets = intersectTargets(parentExplicitTargets, node.targets)
         const channel = node.channel ?? parentChannel
         if (node.index) {
+          register(node.index, 'legacy')
           const pageMeta = inventory.pages.get(node.index)
           const targets = resolveEffectiveNodeTargets(nextExplicitTargets, undefined, pageMeta)
           for (const target of targets) {
@@ -206,6 +220,7 @@ function buildPairingIndex(tree: TocTreeDocument, inventory: TocPageInventory): 
     const sectionKey = deriveSectionKey(section)
     const sectionPath = keyToCategoryPath(sectionKey)
     if (section.index) {
+      register(section.index, 'legacy')
       const pageMeta = inventory.pages.get(section.index)
       const targets = resolveEffectiveNodeTargets(section.targets, undefined, pageMeta)
       for (const target of targets) {
@@ -227,6 +242,7 @@ function buildPairingIndex(tree: TocTreeDocument, inventory: TocPageInventory): 
   }
 
   return {
+    releasesByPage,
     nextPagesByTarget,
     retiredPagesByTarget,
     nextRefTargetsByTarget,
@@ -250,9 +266,20 @@ function buildCustomProps(
   return Object.keys(props).length > 0 ? props : undefined
 }
 
-export function compileToc(input: CompileTocInput): TocCompileResult {
+export function compileToc(input: CompileTocInput, diagnostics?: TocDiagnostic[]): TocCompileResult {
   const { tree, inventory } = input
   const pairing = buildPairingIndex(tree, inventory)
+  for (const [page, bindings] of pairing.releasesByPage) {
+    if (bindings.size <= 1) continue
+    const diagnostic = tocError(
+      'TOC_CHANNEL_AMBIGUOUS',
+      `Page "${page}" must use the same feature binding across all mounts and manuals`,
+      { site: tree.site, page },
+      1,
+    )
+    if (!diagnostics) throw new Error(`${diagnostic.code}: ${diagnostic.message}`)
+    diagnostics.push(diagnostic)
+  }
   const bindings: TocCompiledPageBinding[] = []
 
   const compileNodesForTarget = (
@@ -304,6 +331,20 @@ export function compileToc(input: CompileTocInput): TocCompileResult {
             pairing.nextRefTargetsByTarget.get(target)!.has(node.page))
         const isPairedNext =
           channel === 'next' && pairing.retiredPagesByTarget.get(target)!.has(node.page)
+        // Legacy navigation moves keep a paired route live on both deployments.
+        // A whole-page feature gate must never be converted into such a move.
+        const feature = node.feature ?? node.retired_by
+        if (feature && (isPairedRetired || isPairedNext)) {
+          const diagnostic = tocError(
+            'TOC_CHANNEL_AMBIGUOUS',
+            `Page "${node.page}" gated by feature "${feature}" cannot be paired with an opposite-channel mount or shortcut on "${target}"`,
+            { site: tree.site, file: sectionFile, page: node.page },
+            node.line,
+          )
+          if (!diagnostics) throw new Error(`${diagnostic.code}: ${diagnostic.message}`)
+          diagnostics.push(diagnostic)
+          continue
+        }
         const navOnly = Boolean(node.nav_only || isPairedRetired)
 
         bindings.push({

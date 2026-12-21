@@ -9,6 +9,8 @@ const { execFileSync } = require('node:child_process')
 
 const CLOUD_DOCS_WATCHED_PATHS = [
   'cloud-docs/guides/',
+  'releases/features/',
+  'packages/docs-tooling/src/features/',
   'config/guides/en/',
 ]
 

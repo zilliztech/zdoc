@@ -88,7 +88,7 @@ export async function runTocBuild(
   try {
     const repoRoot = resolve(options.repositoryRoot ?? process.cwd())
     const resolvedTocRoot = resolve(repoRoot, options.tocRoot)
-    const readResult = await readTocSite(resolvedTocRoot, options.site)
+    const readResult = await readTocSite(resolvedTocRoot, options.site, { repositoryRoot: repoRoot })
 
     if (readResult.errors.length > 0 || !readResult.tree) {
       if (options.json) {

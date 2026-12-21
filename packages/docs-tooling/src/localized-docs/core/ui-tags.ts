@@ -1070,12 +1070,19 @@ function findFenceCloseLine(
   lines: readonly string[],
   openLineIdx: number,
   openFence: ParsedFenceOpener,
+  inJsx: boolean,
 ): number {
   const { bqDepth: targetDepth, markerChar, markerLen } = openFence
   for (let k = openLineIdx + 1; k < lines.length; k += 1) {
     const { bqDepth, rest } = stripBlockquotePrefix(lines[k])
     if (bqDepth < targetDepth) return -1
     if (bqDepth === targetDepth) {
+      // A top-level indented code line cannot borrow the closing marker of
+      // a later independent example. JSX and nested Markdown have their own bounds.
+      if (!inJsx && !targetDepth && !openFence.is0to3 && /^ {0,3}\S/.test(rest)) {
+        const next = matchIndentedFenceOpener(rest)
+        if (next?.markerChar === markerChar && next.markerLen >= markerLen && !matchFenceCloserAtDepth(rest, 0)) return -1
+      }
       const closeFence = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(rest)
       if (closeFence && closeFence[1][0] === markerChar && closeFence[1].length >= markerLen) {
         return k
@@ -1531,7 +1538,7 @@ export function maskCodeAndCommentsWithRanges(
               : maxTlSameDepthAfter[preLineIdx]
           const closeLine =
             maxAvail >= openFence.markerLen
-              ? findFenceCloseLine(lines, preLineIdx, openFence)
+              ? findFenceCloseLine(lines, preLineIdx, openFence, preInJsx)
               : -1
 
           if (closeLine >= 0) {

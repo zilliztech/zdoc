@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import test from 'node:test'
-import { discover, findRetiredOpenPulls, inspectBatchWriterHistory, inspectBatchWriterScope, parseMasterTocPages, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
+import { discover, findRetiredOpenPulls, inspectBatchWriterHistory, inspectBatchWriterScope, parseMasterTocPages, readFeatureStage, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
 
 const repo = 'zilliztech/zdoc'
 const source = 'milvus-io/milvus-docs'
@@ -659,6 +659,22 @@ test('findRetiredOpenPulls reads > 1 MiB dev snapshots via Git Trees/Blobs API a
   await assert.rejects(() => findRetiredOpenPulls({ read: makeReader(baseSnapshot, { pages: 'not-an-array' }).read, nowMs }), /INVALID_ACTIVE_STATE/)
 })
 
+test('retirement discovery rejects ambiguous bindings and incomplete declarations', () => {
+  assert.equal(readFeatureStage('{id: launch, stage: "next", summary: Launch}', 'launch'), 'next')
+  for (const declaration of ['id: other\nstage: next', 'id: launch\nsummary: stage: current', 'id: launch\nstage: next\nstage: current']) {
+    assert.throws(() => readFeatureStage(declaration, 'launch'), /INVALID_MASTER_FEATURE/)
+  }
+  const pages = entry => parseMasterTocPages(new Map([
+    ['index.yaml', 'sections:\n  - { group: Start, file: start.yaml }\n'],
+    ['start.yaml', 'pages:\n  - ' + entry + '\n'],
+  ]), new Map([['launch', 'next']]))
+  for (const entry of [
+    '{ page: old, feature: launch, retired_by: launch }',
+    'retired_by: launch\n    page: old\n    nav_only: true',
+    'page: old\n    feature: launch\n    channel: current',
+  ]) assert.throws(() => pages(entry), /INVALID_MASTER_TOC_YAML/)
+})
+
 test('parseMasterTocPages parses real repository toc/en/guides/*.yaml files with zero external dependencies', () => {
   const tocDir = fileURLToPath(new URL('../../../toc/en/guides/', import.meta.url))
   const files = new Map()
@@ -667,7 +683,13 @@ test('parseMasterTocPages parses real repository toc/en/guides/*.yaml files with
       files.set(name, readFileSync(join(tocDir, name), 'utf8'))
     }
   }
-  const pages = parseMasterTocPages(files)
+  const featureDir = fileURLToPath(new URL('../../../releases/features/', import.meta.url))
+  const stages = new Map()
+  for (const name of existsSync(featureDir) ? readdirSync(featureDir) : []) {
+    const id = name.replace(/\.yaml$/, '')
+    stages.set(id, readFeatureStage(readFileSync(join(featureDir, name), 'utf8'), id))
+  }
+  const pages = parseMasterTocPages(files, stages)
   assert.ok(pages.size > 100, `expected >100 real TOC pages, got ${pages.size}`)
   assert.deepEqual(pages.get('integrate-with-gcp'), { channel: 'current', hidden: false })
   for (const [pageId, meta] of pages) {
@@ -877,6 +899,23 @@ test('findRetiredOpenPulls operates in git-toc mode without guides-uat-last-succ
     reasons: [],
   })
   assert.equal(autoFound.pages.find(p => p.pageId === 'active-page')?.lifecycle.state, 'active')
+
+  const originalSection = masterFiles['toc/en/guides/get-started.yaml']
+  masterFiles['toc/en/guides/get-started.yaml'] = originalSection
+    .replace('  - active-page', '  - page: active-page\n    feature: launch')
+    .replace('channel: retire-in-next', 'retired_by: launch')
+  masterFiles['releases/features/launch.yaml'] = 'id: launch\nsummary: Launch\nstage: next\n'
+  const bound = () => findRetiredOpenPulls({ read: makeGitTocReader(), master, dev, nowMs, env: {} })
+  const pending = await bound()
+  assert.equal(pending.pages.find(p => p.pageId === 'retire-ok')?.lifecycle.state, 'retire')
+  assert.equal(pending.pages.find(p => p.pageId === 'active-page')?.lifecycle.channel, 'next')
+  masterFiles['releases/features/launch.yaml'] = 'id: launch\nsummary: Launch\nstage: current\n'
+  const live = await bound()
+  assert.equal(live.pages.find(p => p.pageId === 'retire-ok')?.lifecycle.state, 'unknown')
+  assert.equal(live.pages.find(p => p.pageId === 'active-page')?.lifecycle.channel, 'current')
+  delete masterFiles['releases/features/launch.yaml']
+  await assert.rejects(bound(), /FEATURE_UNKNOWN_ID/)
+  masterFiles['toc/en/guides/get-started.yaml'] = originalSection
 
   // 2. Explicit GUIDES_TOC_SOURCE=git overrides even an old guides-uat-last-success.json without STALE_OBSERVATION
   const explicitGit = await findRetiredOpenPulls({

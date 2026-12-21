@@ -14,7 +14,7 @@ import {referencesPage, selectedAdoptionScope} from '../../core/updates/units'
 import type {AnchorRelation, PageIdentity, PageObservation} from '../../core/updates/types'
 import {GitShaSchema} from '../../core/updates/envelope'
 import {guidesSnapshotPath} from '../guides-snapshot'
-import {GUIDES_SHARED_ACTIVE_PATH, GUIDES_TOC_DIR} from '../toc-guides'
+import {GUIDES_SHARED_ACTIVE_PATH, GUIDES_TOC_EXPORT_ROOTS} from '../toc-guides'
 import {createHistoricalMdxFinalizer} from '../mdx'
 import {createHistoricalCandidateCollector, readReportConfiguration} from './candidate'
 import {observeGuidesPage} from './runner'
@@ -177,7 +177,7 @@ export async function inspectBatchScopePage(options: {pins: Pins; pageId: string
   const temporary = await mkdtemp(join(tmpdir(), 'guides-scope-page-'))
   try {
     const master = join(temporary, 'master'), dev = join(temporary, 'dev')
-    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot, 'config/guides/en', GUIDES_TOC_DIR, 'cloud-docs/guides/pages'], master, temporary)
+    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot, 'config/guides/en', ...GUIDES_TOC_EXPORT_ROOTS], master, temporary)
     await exportBatchTree(zdocRepository, pins.dev, ['content/en/guides', 'content/en/byoc', guidesSnapshotPath, GUIDES_SHARED_ACTIVE_PATH], dev, temporary)
     const registry = join(master, guidesRegistryRoot), ids = (await readdir(join(registry, 'pages'))).sort()
     if (!ids.includes(pageId)) throw Error('SCOPE_PAGE_NOT_REGISTERED')

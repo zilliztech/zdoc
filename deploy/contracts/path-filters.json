@@ -197,7 +197,8 @@
     },
     "cloudDocs": {
       "include": [
-        "packages/docs-tooling/src/cloud-docs/**"
+        "packages/docs-tooling/src/cloud-docs/**",
+        "releases/features/**"
       ],
       "checks": [
         "build:en",

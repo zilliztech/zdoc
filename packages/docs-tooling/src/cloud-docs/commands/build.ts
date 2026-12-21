@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { createCloudCompileAdapters } from '../adapters/code-variant-filter.ts'
 import {
-  DEFAULT_CLOUD_BETA_VALUES,
+  cloudCompileConfig,
   inferCloudRepositoryRoot,
   pathsOverlap,
   readCloudGroup,
@@ -218,11 +218,7 @@ export async function runBuild(
         pageId: page.pageId,
         pageYamlText: page.pageYamlText,
         sourceMdText: page.sourceMdText,
-        variablesJsonText: group.variablesJsonText,
-        productNamesYamlText: group.productNamesYamlText,
-        productNamesRules: group.productNames,
-        tabsRulesYamlText: group.tabsRulesYamlText,
-        betaValues: DEFAULT_CLOUD_BETA_VALUES,
+        ...cloudCompileConfig(group),
         siteIndex,
         imageAllowlist,
         masterSha: options.masterSha ?? null,

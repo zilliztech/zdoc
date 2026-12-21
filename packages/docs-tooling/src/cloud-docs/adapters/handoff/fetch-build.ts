@@ -171,6 +171,7 @@ export async function buildCloudFetchPage(input: CloudFetchBuildInput): Promise<
       pageId: input.pageId,
       pageYamlText: input.pinnedInput.pageYamlText,
       sourceMdText: input.pinnedInput.sourceMdText,
+      features: input.configTexts.features,
       variablesJsonText: input.configTexts.variablesJsonText,
       productNamesYamlText: input.configTexts.productNamesYamlText,
       tabsRulesYamlText: input.configTexts.tabsRulesYamlText,
