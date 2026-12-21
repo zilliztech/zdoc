@@ -142,6 +142,56 @@ include the page.
 If the proposed page path is wrong for product reasons, edit the `cloud_pages` keys in the PR before
 merging. The logical path becomes the page identity, so a rename after merge is a different page.
 
+## Adjudicating a candidate PR (PR-5 surfaces)
+
+The adjudication reply has two equivalent surfaces, one engine:
+
+- **Short commands (preferred).** The PR body's "How to adjudicate" section opens with a status
+  line (changes / pending additions / advisory findings / pages not proposed) and the copyable
+  default: `/adjudicate accept all` in staging mode (the bytes are already in the PR) or
+  `/adjudicate defer all` in report mode (posting it unchanged publishes nothing). Per-item
+  forms: `/adjudicate accept <id>[,<id>…]`, `/adjudicate reject <id>[,<id>…] reason="why"`,
+  `/adjudicate defer <id>[,<id>…]`. An `accept` of a new page pre-fills the host-derived
+  `content_file` (the published slug) and the `next` channel; explicit
+  `content_file=<name.md>` / `channel=current|next|retire-in-next` override them, and whitelisted
+  metadata can be overridden inline (`description="…"`, `keywords="a,b"`, `sidebar_position=7`).
+- **Canonical JSON block.** The same block as before, in the collapsible "Decision block"
+  section — the audit-compatible format the commands parse into.
+
+Both bind to the exact proposal revision and head automatically: a human never copies a hash,
+and any new commit invalidates earlier replies (copy the current command or block again). The
+executor refuses a whole comment on any unknown id, duplicate id, unknown or over-privileged
+option, missing reject reason, or a comment that carries both a block and commands; a
+metadata override merges over the item's `metadata_draft`, and an `accept` with neither stays
+pending. Editing the PR body — including any checkbox — does nothing: the executor reads PR
+comments only.
+
+### Exact-head write-review approval gate (H.3)
+
+Shared-docs candidate PRs (lane branches `shared-docs-update|promote/<group>-<hash>`,
+`shared-docs-cloud-pages/<group>[-multi]-<hash>`, or the `shared-docs-lane` label) and cloud-sdk
+English curation PRs (the `cloud-sdk-english-curation` label) additionally carry the
+**write review approval** check: the current head commit must have at least one APPROVED review
+from a real user who is not the PR author and holds write/admin/maintain permission. Any new
+push invalidates older approvals and the check fails until the new head is re-approved; a
+CHANGES_REQUESTED review at the current head from such a reviewer also fails with its own
+reason. Unrelated PRs report `not-required` and pass, so the check can be added to the master
+branch protection as a required status check without touching anything else. Bot-authored lane
+PRs (which receive no `pull_request` runs) get the check dispatched by
+`dispatch-pr-validation.js`; a submitted or dismissed review re-runs it automatically. This gate
+is additive — comment commands, the validation checks and the human merge button work exactly as
+before, and nothing merges automatically.
+
+### Issue surfaces and labels (read-only)
+
+Issues exist only where no candidate PR can carry the request: a blocked removal (the lane
+files one open issue per group, updated in place with the new run link), upstream marker
+requests without a candidate PR, and cross-group placement suggestions. Every issue body states
+explicitly that it is a notification only — issue activity never triggers a write. Titles are
+stable so runs dedupe by exact title. Candidate PRs carry the `awaiting-adjudication` label
+(alongside the lane label) as a non-blocking status/filter; it never substitutes for the gates
+above.
+
 ## Group onboarding status
 
 Current layer coverage for the shared-docs manuals (reviewed 2026-12-21):

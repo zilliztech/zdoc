@@ -25,6 +25,7 @@ const {githubJson: sharedGithubJson} = require(path.join(__dirname, '..', '..', 
 const PLAN_SCHEMA_VERSION = 1
 const SITE_VALIDATION_WORKFLOW = 'site-validation.yml'
 const SHARED_DOCS_VALIDATE_WORKFLOW = 'shared-docs-validate.yml'
+const WRITE_REVIEW_APPROVAL_WORKFLOW = 'write-review-approval.yml'
 const SHA_PATTERN = /^[0-9a-f]{40}$/
 const DEFAULT_API_BASE = 'https://api.github.com'
 const DEFAULT_OUTPUT = 'tmp/dispatch-pr-validation.json'
@@ -124,6 +125,15 @@ function decideWorkflows({pull, prNumber, coverage, force}) {
       inputs: {pr_number: String(prNumber), source_sha: pull.headSha, base_sha: pull.baseSha},
       covered: coverage[SHARED_DOCS_VALIDATE_WORKFLOW],
     },
+    {
+      // The exact-head write-review approval gate (H.3) runs on the same identity inputs; a
+      // bot-authored lane PR never triggers pull_request workflows, so the gate rides this
+      // dispatcher like the other validation checks. `pull_request_review` re-runs it.
+      workflow: WRITE_REVIEW_APPROVAL_WORKFLOW,
+      ref: pull.headRefName,
+      inputs: {pr_number: String(prNumber), source_sha: pull.headSha, base_sha: pull.baseSha},
+      covered: coverage[WRITE_REVIEW_APPROVAL_WORKFLOW],
+    },
   ].map(entry => {
     const skipped = entry.covered && !force
     return {
@@ -159,7 +169,7 @@ function validatePlan(plan) {
       // dispatch is unrepresentable, not merely unlikely.
       const expected = entry.workflow === SITE_VALIDATION_WORKFLOW
         ? {ref: plan.headRefName, inputs: {site: 'auto', source_ref: plan.headSha, base_sha: plan.baseSha, publish: 'false'}}
-        : entry.workflow === SHARED_DOCS_VALIDATE_WORKFLOW
+        : entry.workflow === SHARED_DOCS_VALIDATE_WORKFLOW || entry.workflow === WRITE_REVIEW_APPROVAL_WORKFLOW
           ? {ref: plan.headRefName, inputs: {pr_number: String(plan.prNumber), source_sha: plan.headSha, base_sha: plan.baseSha}}
           : null
       if (!expected) fail(`dispatch plan workflow ${entry.workflow} is not a known validation workflow`)
@@ -228,6 +238,7 @@ async function run({
   const coverage = {
     [SITE_VALIDATION_WORKFLOW]: await hasHeadRuns(fetchImpl, {apiBase, repository, token, workflow: SITE_VALIDATION_WORKFLOW, headSha: pull.headSha}),
     [SHARED_DOCS_VALIDATE_WORKFLOW]: await hasHeadRuns(fetchImpl, {apiBase, repository, token, workflow: SHARED_DOCS_VALIDATE_WORKFLOW, headSha: pull.headSha}),
+    [WRITE_REVIEW_APPROVAL_WORKFLOW]: await hasHeadRuns(fetchImpl, {apiBase, repository, token, workflow: WRITE_REVIEW_APPROVAL_WORKFLOW, headSha: pull.headSha}),
   }
   const workflows = decideWorkflows({pull, prNumber, coverage, force})
 
@@ -293,6 +304,7 @@ module.exports = {
   SHARED_DOCS_VALIDATE_WORKFLOW,
   SITE_VALIDATION_WORKFLOW,
   USAGE,
+  WRITE_REVIEW_APPROVAL_WORKFLOW,
   commandPreview,
   decideWorkflows,
   fetchPull,

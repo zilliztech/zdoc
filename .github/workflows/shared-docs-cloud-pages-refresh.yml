@@ -634,13 +634,15 @@ jobs:
           append_pr_section "$out/audit/cloud-param-audit.md"
           printf '\n</details>\n' >> "$body"
           gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
+          gh label create awaiting-adjudication --color FBCA04 --description 'Shared-docs/cloud-sdk candidate awaiting human adjudication or review' --repo "$REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT_PR" == true ]] && draft_args=(--draft)
           gh pr create \
             --repo "$REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
             --title "shared-docs: refresh $GROUP cloud pages to $suffix" \
             --body-file "$RUNNER_TEMP/cloud-pages-pr-body.md" \
-            --label 'shared-docs-cloud-pages' | tee "$RUNNER_TEMP/cloud-pages-pr-url"
+            --label 'shared-docs-cloud-pages' \
+            --label 'awaiting-adjudication' | tee "$RUNNER_TEMP/cloud-pages-pr-url"
           # A bot-authored PR gets no native pull_request runs when GitHub holds
           # them: dispatch the substantive validation plus both required master
           # checks (same contract as rest-upstream-refresh.yml).

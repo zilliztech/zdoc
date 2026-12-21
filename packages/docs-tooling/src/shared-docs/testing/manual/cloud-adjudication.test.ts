@@ -19,6 +19,8 @@ import {
   filterSuppressed,
   insertCloudPageRegistration,
   isSuppressed,
+  parseAdjudicationCommandReply,
+  parseAdjudicationCommentReply,
   parseAdjudicationReply,
   parseAdjudicationSnapshot,
   removeCloudPageRegistration,
@@ -573,6 +575,139 @@ it('parses manual item decisions without new-page fields and pre-fills actionabl
   expect(template).toContain('cross-group — advisory only, not executed')
   expect(template).toContain('Metadata draft: none')
   expect(template).toContain('Source range:')
+})
+
+const commandSnapshotOf = (overrides: {
+  items?: AdjudicationItem[]
+  advisory?: AdjudicationAdvisory[]
+  manualItems?: AdjudicationManualItem[]
+  staged?: boolean
+} = {}) => {
+  const items = overrides.items ?? [bodyItem(), bodyItem({ id: 'cp-002', target_file: 'Other.md' })]
+  const bodies = new Map(items.map(item => [item.id, item.id === 'cp-new' ? '# Snapshot\n' : `#${item.id} body\n`]))
+  const built = buildAdjudicationSnapshot({
+    group: 'node',
+    mode: 'cloud-pages',
+    staged: overrides.staged ?? true,
+    prHead: HEAD,
+    items,
+    advisory: overrides.advisory ?? [advisory()],
+    manualItems: overrides.manualItems,
+    bodies,
+  })
+  expect('snapshot' in built).toBe(true)
+  if (!('snapshot' in built)) throw new Error('fixture failed')
+  return built.snapshot
+}
+
+const parseCommand = (text: string, snapshot: AdjudicationSnapshot = commandSnapshotOf()) =>
+  parseAdjudicationCommentReply(text, { snapshot })
+
+it('parses short commands into the same decisions the JSON block produces', () => {
+  const snapshot = commandSnapshotOf()
+  const command = parseCommand('/adjudicate accept all')
+  const json = parseAdjudicationReply(
+    `${REPLY_BLOCK_BEGIN}\n${JSON.stringify({
+      schema_version: snapshot.schema_version,
+      group: snapshot.group,
+      proposals_sha256: snapshot.proposals_sha256,
+      decisions: snapshot.items.map(item => ({ id: item.id, action: 'accept' }))
+        .concat(snapshot.advisory.map(entry => ({ id: entry.id, action: 'accept' }))),
+    }, null, 2)}\n${REPLY_BLOCK_END}\n`,
+    { snapshot },
+  )
+  expect('decisions' in command).toBe(true)
+  expect('decisions' in json).toBe(true)
+  if (!('decisions' in command) || !('decisions' in json)) return
+  const shape = (decisions: Array<{ id: string; action: string }>) =>
+    decisions.map(decision => ({ id: decision.id, action: decision.action }))
+  expect(shape(command.decisions)).toEqual(shape(json.decisions))
+  expect(command.decisions.map(decision => decision.id)).toEqual(['cp-001', 'cp-002', 'cf-001'])
+
+  // Comma- and whitespace-separated id lists, per-action decisions, prose around the command.
+  const mixed = parseCommand([
+    'LGTM, one nit below.',
+    '/adjudicate accept cp-001,cp-002',
+    '/adjudicate defer cf-001',
+  ].join('\n'))
+  expect('decisions' in mixed && mixed.decisions.map(decision => `${decision.id}:${decision.action}`)).toEqual(['cp-001:accept', 'cp-002:accept', 'cf-001:defer'])
+
+  // reject requires a reason; quoted values keep spaces.
+  const rejected = parseCommand('/adjudicate reject cp-001 reason="not this release, see #123"')
+  expect('decisions' in rejected && rejected.decisions[0]).toMatchObject({ id: 'cp-001', action: 'reject', reason: 'not this release, see #123' })
+  const missingReason = parseCommand('/adjudicate reject cp-001')
+  expect('errors' in missingReason && missingReason.errors.join(' ')).toMatch(/reason is required/)
+})
+
+it('short-command failure modes refuse the whole comment', () => {
+  const snapshot = commandSnapshotOf()
+  const refuses = (text: string, pattern: RegExp) => {
+    const result = parseCommand(text, snapshot)
+    expect('errors' in result, text).toBe(true)
+    if (!('errors' in result)) return
+    expect(result.errors.join(' ')).toMatch(pattern)
+  }
+  refuses('/adjudicate accept cp-unknown', /not an id in this pull request's proposals/)
+  refuses('/adjudicate accept cp-001 cp-001', /decided more than once/)
+  refuses('/adjudicate accept cp-001\n/adjudicate defer cp-001', /decided more than once/)
+  refuses('/adjudicate accept all cp-001', /"all" must be the only target/)
+  refuses('/adjudicate revise cp-001', /action must be one of/)
+  refuses('/adjudicate accept cp-001 bogus=1', /option "bogus" is not allowed on accept/)
+  refuses('/adjudicate defer cp-001 reason="why"', /option "reason" is not allowed on defer/)
+  refuses('/adjudicate reject cp-001 content_file=x.md', /option "content_file" is not allowed on reject/)
+  refuses('/adjudicate accept cp-001 "unterminated', /unterminated double-quoted value/)
+  refuses('/adjudicate accept cp-001 notebook=maybe', /notebook must be true or false/)
+
+  // JSON block and short command in one comment are ambiguous and refused wholesale.
+  const both = parseCommand([
+    `${REPLY_BLOCK_BEGIN}\n{"schema_version":1,"group":"node","proposals_sha256":"${'f'.repeat(64)}","decisions":[]}\n${REPLY_BLOCK_END}`,
+    '/adjudicate accept all',
+  ].join('\n'), snapshot)
+  expect('errors' in both && both.errors.join(' ')).toMatch(/post exactly one form/)
+})
+
+it('short commands validate metadata overrides against the closed whitelist', () => {
+  const snapshot = commandSnapshotOf({
+    manualItems: [manualItem()],
+  })
+  const accepted = parseCommand('/adjudicate accept manual-adopt-new-page-1234567890ab description="Better prose." keywords="sdk, client" sidebar_position=7', snapshot)
+  expect('decisions' in accepted).toBe(true)
+  if ('decisions' in accepted) {
+    expect(accepted.decisions[0].metadata).toMatchObject({ description: 'Better prose.', keywords: ['sdk', 'client'], sidebar_position: 7 })
+  }
+  const unknownField = parseCommand('/adjudicate accept manual-adopt-new-page-1234567890ab title="Nope"', snapshot)
+  expect('errors' in unknownField && unknownField.errors.join(' ')).toMatch(/option "title" is not allowed on accept/)
+  const badPosition = parseCommand('/adjudicate accept manual-adopt-new-page-1234567890ab sidebar_position=high', snapshot)
+  expect('errors' in badPosition && badPosition.errors.join(' ')).toMatch(/sidebar_position must be an integer/)
+  const onReject = parseCommand('/adjudicate reject manual-adopt-new-page-1234567890ab reason="x" description="Nope"', snapshot)
+  expect('errors' in onReject && onReject.errors.join(' ')).toMatch(/option "description" is not allowed on reject/)
+})
+
+it('short commands pre-fill a new-page accept exactly like the JSON template', () => {
+  const snapshot = commandSnapshotOf({
+    items: [bodyItem({ id: 'cp-new', new_page: true, target_file: 'VolumeSnapshot.md', content_sha256: sha256Hex('# Snapshot\n') })],
+  })
+  const accepted = parseCommand('/adjudicate accept cp-new', snapshot)
+  expect('decisions' in accepted && accepted.decisions[0]).toMatchObject({ id: 'cp-new', action: 'accept', content_file: 'VolumeSnapshot.md' })
+  const overridden = parseCommand('/adjudicate accept cp-new content_file=other-slug.md channel=current', snapshot)
+  expect('decisions' in overridden && overridden.decisions[0]).toMatchObject({ id: 'cp-new', action: 'accept', content_file: 'other-slug.md', channel: 'current' })
+  const unsafe = parseCommand('/adjudicate accept cp-new content_file=nested/x.md', snapshot)
+  expect('errors' in unsafe && unsafe.errors.join(' ')).toMatch(/bare \.md filename/)
+  const declarableOnly = parseCommand('/adjudicate accept cp-new channel=both', snapshot)
+  expect('errors' in declarableOnly && declarableOnly.errors.join(' ')).toMatch(/not a declarable channel/)
+})
+
+it('the template surfaces status counts, copyable commands and the inert-body rule', () => {
+  const staging = renderAdjudicationTemplate(commandSnapshotOf())
+  expect(staging).toContain('**Status:** 2 changes · 0 pending upstream additions · 1 advisory finding · 0 pages not proposed.')
+  expect(staging).toContain('/adjudicate accept all')
+  expect(staging).toContain('/adjudicate reject <id> reason="why"')
+  expect(staging).toContain('Editing this pull request body does nothing')
+  expect(staging).toContain('invalidates earlier replies')
+  const report = renderAdjudicationTemplate(commandSnapshotOf({ staged: false }))
+  expect(report).toContain('/adjudicate defer all')
+  expect(report).toContain('Publish nothing')
+  expect(report).toContain('"action": "defer"')
 })
 
 it('declares one adjudication file per lane mode', () => {

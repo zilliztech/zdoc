@@ -381,33 +381,16 @@ jobs:
             echo 'Commit the adjudication on master, then re-run the lane.'
           } >> "$GITHUB_STEP_SUMMARY"
           jq -r '.removedPublished[]' "$CANDIDATE_OUT/report.json" | sed 's/^/blocked-removal: /'
-          title="[shared-docs-lane] $GROUP blocked: removed page(s) still published at the pin"
+          # Title/body come from the tested renderer (stable dedupe title, not-executable note).
+          notice="$RUNNER_TEMP/shared-docs-blocked-issue.json"
+          node scripts/docs-workflow/shared-docs-issue-notices.js blocked-removal \
+            --group "$GROUP" \
+            --report "$CANDIDATE_OUT/report.json" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --out "$notice"
+          title=$(jq -r '.title' "$notice")
           body="$RUNNER_TEMP/shared-docs-blocked-issue.md"
-          {
-            echo "The \`$GROUP\` manual update lane could not stage a candidate: the upstream tracking head removed page(s) that are still published at the current pin. Retiring a live route needs a human redirect decision, so nothing was staged or delivered."
-            echo ''
-            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-            echo ''
-            echo "Tracking pin: \`$(jq -r '.from' "$CANDIDATE_OUT/report.json")\` → \`$(jq -r '.to' "$CANDIDATE_OUT/report.json")\`"
-            echo ''
-            echo '### Removed but still published'
-            echo ''
-            jq -r '.removedPublished[] | "- `" + . + "`"' "$CANDIDATE_OUT/report.json"
-            echo ''
-            if [ "$(jq -r '.counts.addedPending' "$CANDIDATE_OUT/report.json")" -gt 0 ]; then
-              echo '### Unadjudicated additions (likely rename targets)'
-              echo ''
-              jq -r '.addedPending[] | "- `" + . + "`"' "$CANDIDATE_OUT/report.json"
-              echo ''
-            fi
-            echo '### Adjudication recipe'
-            echo ''
-            echo '- **retire** — add the file to the exclude list, drop its metadata key, and file the redirect.'
-            echo '- **keep** — leave the lock as is.'
-            echo '- **rename** — exclude the old path, adopt the new path, and move the metadata key.'
-            echo ''
-            echo "Commit the adjudication on master, then re-run the lane (\`workflow_dispatch\` → \`update\`, group \`$GROUP\`). The lane opens the candidate PR once the block clears. This issue stays open until then; later blocked runs append a comment with the new run link instead of opening a duplicate."
-          } > "$body"
+          jq -r '.body' "$notice" > "$body"
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number,title \
             --jq '.[] | [.number, .title] | @tsv' | awk -F'\t' -v t="$title" '$2 == t {print $1; exit}') || true
           if [ -n "$issue" ]; then
@@ -757,13 +740,15 @@ jobs:
           append_pr_section "$CANDIDATE_OUT/cloud-proposals.md"
           append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"
           gh label create shared-docs-lane --color D4C5F9 --description 'Automated shared-docs manual lane' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          gh label create awaiting-adjudication --color FBCA04 --description 'Shared-docs/cloud-sdk candidate awaiting human adjudication or review' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT" == true ]] && draft_args=(--draft)
           gh pr create \
             --repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
             --title "shared-docs: $MODE $GROUP to $TRACK ${candidate:0:12}" \
             --body-file "$RUNNER_TEMP/shared-docs-pr-body.md" \
-            --label 'shared-docs-lane' | tee "$RUNNER_TEMP/shared-docs-pr-url"
+            --label 'shared-docs-lane' \
+            --label 'awaiting-adjudication' | tee "$RUNNER_TEMP/shared-docs-pr-url"
           # A bot-authored PR gets no native pull_request runs when GitHub holds
           # them: dispatch the substantive validation plus both required master
           # checks (same contract as rest-upstream-refresh.yml).

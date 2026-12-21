@@ -621,7 +621,15 @@ function renderEnglishPolishReportMarkdown({report, decisionStore = null, propos
   }
   lines.push(...renderEnglishPolishSection({report, decisionStore, proposalOverlayPath}))
   if (proposalOverlayPath) {
-    lines.push('', '### Review checklist', '')
+    // Two-step review recipe (PR-5 / H.2): the native review is the gate, the checkboxes below
+    // are display-only — editing this body never triggers or authorizes anything. The
+    // `write review approval` check fails until a write-permission reviewer approves the
+    // exact current head; a new commit invalidates the approval.
+    lines.push('', '### How to review', '')
+    lines.push('1. Read the proposal summary below; open `meta/i18n/en.proposals.json` for the full texts.')
+    lines.push('2. Happy with the batch → **Files changed → Review changes → Approve** on the current commit (a reviewer with write permission); the `write review approval` check turns green once it sees your approval on this exact head.')
+    lines.push('3. Want changes → **Request changes** (or comment) — nothing merges automatically either way.')
+    lines.push('', '### Review checklist (display only — checkboxes do not execute anything)', '')
     lines.push(`- [ ] Review \`meta/${proposalOverlayPath}\` entries; every entry is \`agent_proposed\` and is ignored by the generator/parity/derivation manifest until a human promotes it.`)
     lines.push('- [ ] Promote accepted entries explicitly into `meta/i18n/en.json` (`provenance: reviewed`) or ask for a revised run; merge only after human review.')
     lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
