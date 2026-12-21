@@ -792,7 +792,7 @@ function deriveSharedDocsGroupFromPath(filePath) {
   return parts[index + 1]
 }
 
-function inferLegacyFormat(filePath, {lane, scope, format} = {}) {
+function inferLegacyFormat(filePath, {lane, scope, format, group} = {}) {
   if (format) {
     if (!Object.values(LEGACY_FORMATS).includes(format)) {
       throw fail('DECISION_LEGACY_FORMAT_UNKNOWN', `unknown legacy format: ${format}`)
@@ -805,7 +805,7 @@ function inferLegacyFormat(filePath, {lane, scope, format} = {}) {
   }
   if (base === 'adjudications.json' || base === 'adjudications.jsonl') return LEGACY_FORMATS.restAdjudications
   if (base === 'ledger.json') {
-    if (filePath.split(/[\\/]/).includes('shared-docs')) return LEGACY_FORMATS.sharedDocsLedger
+    if (filePath.split(/[\\/]/).includes('shared-docs') || group) return LEGACY_FORMATS.sharedDocsLedger
     if (lane === 'rest' || filePath.split(/[\\/]/).includes('rest')) return LEGACY_FORMATS.restLedger
     if (lane === 'cli' || filePath.split(/[\\/]/).includes('cli')) return LEGACY_FORMATS.cliLedger
     if (scope?.startsWith?.('shared-docs')) return LEGACY_FORMATS.sharedDocsLedger
@@ -819,33 +819,38 @@ function inferLegacyFormat(filePath, {lane, scope, format} = {}) {
 function normalizeLegacyText({
   text,
   filePath = 'legacy.json',
+  displayPath,
   format,
   lane,
   scope,
   group,
 }) {
-  const resolvedFormat = inferLegacyFormat(filePath, {lane, scope, format})
+  const resolvedFormat = inferLegacyFormat(filePath, {lane, scope, format, group})
   let resolvedGroup = group
+  let legacyLabel = displayPath ?? filePath
   if (resolvedFormat === LEGACY_FORMATS.sharedDocsLedger || resolvedFormat === LEGACY_FORMATS.sharedDocsAdjudication) {
     resolvedGroup = group ?? deriveSharedDocsGroupFromPath(filePath)
     if (!resolvedGroup) {
       throw fail('DECISION_LEGACY_INVALID', `cannot derive shared-docs group from ${filePath}; pass group explicitly`)
     }
+    // Canonical record details/evidence carry a stable repository-style reference, never the
+    // caller's absolute checkout path, so the migrated store is byte-identical across clones.
+    legacyLabel = `shared-docs/${resolvedGroup}/${path.basename(filePath)}`
   }
   let records
   if (resolvedFormat === LEGACY_FORMATS.sharedDocsLedger) {
-    records = normalizeSharedDocsLedger({text, legacyPath: filePath, group: resolvedGroup})
+    records = normalizeSharedDocsLedger({text, legacyPath: legacyLabel, group: resolvedGroup})
   } else if (resolvedFormat === LEGACY_FORMATS.sharedDocsAdjudication) {
     const mode = path.basename(filePath) === 'cloud-pages-adjudication.json'
       ? 'cloud-pages'
       : path.basename(filePath) === 'cloud-proposals-adjudication.json' ? 'shared-page' : undefined
-    records = normalizeSharedDocsAdjudication({text, legacyPath: filePath, group: resolvedGroup, mode})
+    records = normalizeSharedDocsAdjudication({text, legacyPath: legacyLabel, group: resolvedGroup, mode})
   } else if (resolvedFormat === LEGACY_FORMATS.restLedger) {
-    records = normalizeRestLedger({text, legacyPath: filePath})
+    records = normalizeRestLedger({text, legacyPath: legacyLabel})
   } else if (resolvedFormat === LEGACY_FORMATS.restAdjudications) {
-    records = normalizeRestAdjudications({text, legacyPath: filePath})
+    records = normalizeRestAdjudications({text, legacyPath: legacyLabel})
   } else if (resolvedFormat === LEGACY_FORMATS.cliLedger) {
-    records = normalizeCliLedger({text, legacyPath: filePath})
+    records = normalizeCliLedger({text, legacyPath: legacyLabel})
   } else {
     throw fail('DECISION_LEGACY_FORMAT_UNKNOWN', `unsupported legacy format: ${resolvedFormat}`)
   }
@@ -873,7 +878,7 @@ function readDecisions({
       legacySummaries.push({path: file, format: normalized.format, records: normalized.records.length})
     } else {
       const text = file.text ?? fs.readFileSync(file.path, 'utf8')
-      const normalized = normalizeLegacyText({text, filePath: file.path, format: file.format, lane, scope, group: file.group ?? group})
+      const normalized = normalizeLegacyText({text, filePath: file.path, displayPath: file.displayPath, format: file.format, lane, scope, group: file.group ?? group})
       legacyRecords.push(...normalized.records)
       legacySummaries.push({path: file.path, format: normalized.format, records: normalized.records.length})
     }
@@ -956,6 +961,7 @@ function planDecisionMigration({
     const normalized = normalizeLegacyText({
       text,
       filePath: spec.path,
+      displayPath: spec.displayPath,
       format: spec.format,
       lane,
       scope,
@@ -992,8 +998,11 @@ function migrateDecisionStore(options = {}) {
   if (options.write !== true) return {...plan, written: false}
   if (!options.storePath) throw fail('DECISION_STORE_PATH_REQUIRED', 'migration --write requires storePath')
   assertNotLegacyTarget(options.storePath, options.legacyFiles ?? [])
-  if (!plan.changed && fs.existsSync(options.storePath)) {
-    return {...plan, written: false}
+  if (!plan.changed) {
+    if (fs.existsSync(options.storePath)) return {...plan, written: false}
+    // An empty store is only materialized on explicit request; a group with no legacy
+    // decisions does not grow a zero-byte file as a side effect of a migration pass.
+    if (!plan.createEmpty) return {...plan, written: false}
   }
   writeFileAtomic(options.storePath, plan.text)
   return {...plan, written: true}

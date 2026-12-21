@@ -84,8 +84,15 @@ function migrateCli(argv = process.argv.slice(2)) {
   if (args['legacy-format'] && legacyFiles.length > 1) {
     throw new Error('--legacy-format applies to a single legacy file; pass one --legacy when specifying a format')
   }
+  const displayLegacyPath = file => {
+    const relative = path.relative(REPOSITORY_ROOT, file)
+    return relative !== '' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
+      ? relative.split(path.sep).join('/')
+      : file
+  }
   const specs = legacyFiles.map((file, index) => ({
     path: file,
+    displayPath: displayLegacyPath(file),
     ...(args['legacy-format'] && index === 0 ? {format: args['legacy-format']} : {}),
     ...(group ? {group} : {}),
   }))
