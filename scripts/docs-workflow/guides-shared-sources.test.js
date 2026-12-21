@@ -8,6 +8,7 @@ const yaml = require('js-yaml')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {git, write, pageYaml} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/testing/build/demo.ts'))
 const adapter = require('../../packages/docs-tooling/src/lark/sharedPageFetch')
+const {createFirstRenderReplay} = require('./guides-shared-sources-replay')
 const {inspectSharedReuse, generateSharedSources: productionGenerateSharedSources} = require('./guides-shared-sources')
 const generateSharedSources = (options, dependencies = {}) => productionGenerateSharedSources(options, {assertToolIdentity: () => {}, ...dependencies})
 const {createSourceSnapshot} = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
@@ -287,6 +288,23 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
         const outputs = forced.outcomes[0].outputs.map(({manual, path, sha256}) => [manual, path, sha256])
         outputs.sort(([a], [b]) => a.localeCompare(b))
         assert.equal(result.outputDigest, adapter.digest(JSON.stringify(outputs)))
+        const audit = []
+        const replay = createFirstRenderReplay(audit)
+        const compare = (name, replayFirstRender) => generateSharedSources({...structuredClone(options),
+          forceRebuild: true, out: options.out + name, scratch: options.scratch + name}, {fetchOld, replayFirstRender})
+        const shadow = await compare('-shadow', replay)
+        assert.deepEqual(audit, [{page: 'sample', reason: 'candidate', outputs: 2}])
+        assert.deepEqual(shadow.effective_active, forced.effective_active)
+        assert.deepEqual(shadow.effective_active.pages[0].feishu_aliases, activationEntry.feishu_aliases)
+        assert.deepEqual(shadow.outcomes, forced.outcomes)
+        assert.deepEqual(shadow.notices, forced.notices)
+        const mismatch = await compare('-invalid', input => {
+          const pages = replay(input)
+          pages[0].mdx += 'unverified text'
+          return pages
+        })
+        assert.equal(mismatch.outcomes[0].status, 'fallback')
+        assert.equal(mismatch.outcomes[0].code, 'PUBLISH_REGEN_MISMATCH')
         await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /^Error: Unable to verify Shared reuse inputs$/)
       } else {
         assert.equal(result.reason, label === 5 ? 'identity' : 'record')
@@ -1810,6 +1828,25 @@ test('active shared pages cannot silently retire a previously published target',
 })
 const originUrl = 'https://origin.test/diagram.png'
 const changedImage = Buffer.from([137, 80, 78, 71, 9, 8, 7])
+test('forced replay rechecks image origins and preserves both manuals and change notices', {timeout: 120000}, async t => {
+  const options = await fixture(t, {externalImage: true})
+  const deps = {fetcher: {fetch: async () => image}, readAcceptedImage: async () => image}
+  await publishedBaseline(options, deps)
+  await publishedBaseline(options, deps)
+  const audit = []
+  const run = (label, replayFirstRender) => generateSharedSources({...structuredClone(options),
+    out: options.out + label, scratch: options.scratch + label, forceRebuild: true},
+  {...deps, fetcher: {fetch: async () => changedImage}, replayFirstRender})
+  const full = await run('-full')
+  const shadow = await run('-shadow', createFirstRenderReplay(audit))
+  assert.deepEqual(audit, [{page: 'sample', reason: 'images'}])
+  assert.equal(full.outcomes[0].status, 'success')
+  assert.equal(full.outcomes[0].outputs.length, 2)
+  assert.deepEqual(shadow.outcomes, full.outcomes)
+  assert.deepEqual(shadow.notices, full.notices)
+  assert.deepEqual(shadow.notices.map(item => item.code), ['IMAGE_SOURCE_CHANGED'])
+})
+
 test('[IMAGE_SOURCE_CHANGED] recorded images retain authenticated acceptance across both manuals and repeated occurrences', {timeout: 120000}, async t => {
   for (const mode of ['changed', 'unchanged', 'missing', 'corrupt', 'unavailable-origin']) await t.test(mode, async t => {
     const options = await fixture(t, {externalImage: true})

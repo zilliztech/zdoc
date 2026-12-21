@@ -1873,6 +1873,17 @@ async function publishPureGitGuides(options = {}) {
   git(repositoryRoot, ['check-ref-format', '--branch', targetBranch])
   git(repositoryRoot, ['config', '--get', `remote.${remote}.url`])
 
+  // Replay dependencies have no CLI switch. Keep both ends of a comparison
+  // on one local bare repository, including any separately configured push URL.
+  if (deps.buildCloudPageFn || deps.sharedDependencies?.replayFirstRender) {
+    const message = 'Feature replay requires an isolated local bare remote'
+    if (production || remote === 'origin') throw new Error(message)
+    const url = git(repositoryRoot, ['remote', 'get-url', '--all', remote]).stdout.trimEnd()
+    const push = git(repositoryRoot, ['remote', 'get-url', '--push', '--all', remote]).stdout.trimEnd()
+    if (!path.isAbsolute(url) || url.includes('\n') || url !== push ||
+        git(url, ['rev-parse', '--is-bare-repository']).stdout.trim() !== 'true') throw new Error(message)
+  }
+
   let masterSha = options.masterSha || null
   if (!masterSha && options.masterRef) {
     masterSha = git(repositoryRoot, ['rev-parse', '--verify', `${options.masterRef}^{commit}`]).stdout.trim()

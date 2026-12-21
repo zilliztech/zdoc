@@ -21,6 +21,8 @@ const {
   stripLarkCredentials,
 } = require('./pure-git-guides-publish')
 const cloudSources = require('./guides-cloud-sources')
+const { createFirstRenderReplay } = require('./guides-shared-sources-replay')
+const { validateRegenerationEvidence } = require('./guides-shared-regeneration')
 const { hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 const { resolvePublishedSourceUnit } = require('./build-manual-translation-handoff')
 
@@ -662,7 +664,7 @@ test('[WP4b-4] Production stops on drift before writing, never retries a rejecte
   assert.equal(pushes, 2)
 })
 
-async function bootstrapBaseline(fx, runId = '100') {
+async function bootstrapBaseline(fx, runId = '100', dependencies = offlineDeps()) {
   // Round 1: initial activation of shared-intro, cloud pages, and localized pages.
   const first = await publishPureGitGuides({
     repositoryRoot: fx.masterRoot,
@@ -674,7 +676,7 @@ async function bootstrapBaseline(fx, runId = '100') {
     runId,
     forceBootstrap: true,
     environment: cleanLarkEnv(),
-    dependencies: offlineDeps(),
+    dependencies,
   })
   assert.equal(first.status, 'published', `Bootstrap activation failed: ${JSON.stringify(first.failure)}`)
   assert.equal(first.commitShas.length, 2)
@@ -693,7 +695,7 @@ async function bootstrapBaseline(fx, runId = '100') {
     runId: String(Number(runId) + 1),
     forceBootstrap: true,
     environment: cleanLarkEnv(),
-    dependencies: offlineDeps(),
+    dependencies,
   })
   assert.equal(converged.status, 'published', `Bootstrap convergence failed: ${JSON.stringify(converged.failure)}`)
   const devTip = syncDevCheckout(fx)
@@ -2318,6 +2320,73 @@ test('Guides feature impact compares a body-only stage edit against the full pub
   ])
 })
 
+function checkSharedCandidate(fx, sha, head, dev) {
+  const root = 'generated/en/manifests/shared-pages/guides/'
+  const read = file => execFileSync('git', ['show', sha + ':' + file], { cwd: fx.masterRoot })
+  const authority = JSON.parse(read(root + '_publication.json'))
+  const receipt = JSON.parse(read(root + 'shared-intro.json'))
+  assert.equal(authority.dev_commit, dev)
+  assert.equal(receipt.inputs.zdoc.commit, head)
+  assert.equal(receipt.inputs.tools.zdoc, head)
+  assert.deepEqual(authority.active, JSON.parse(read(root + 'active.json')))
+  assert.deepEqual(authority.active, JSON.parse(git(fx.masterRoot, 'show', dev + ':' + root + 'active.json')))
+  assert.ok(authority.alias_evidence)
+  const record = authority.active.pages.find(entry => entry.page === receipt.page).record
+  assert.deepEqual(receipt.outputs.map(row => row.manual).sort(), ['guides', 'guides-byoc'])
+  validateRegenerationEvidence(authority.regeneration[record], receipt,
+    receipt.outputs.map(row => ({ ...row, bytes: read(row.path) })))
+  return receipt
+}
+
+test('Guides feature replay rejects production and non-isolated push targets before a write', async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const dependencies = offlineDeps({ sharedDependencies: { replayFirstRender: createFirstRenderReplay([]) } })
+  const options = { ...featureReplayOptions(fx, fx.initialMasterSha, '4949'), dependencies }
+  const error = /isolated local bare remote/
+  await assert.rejects(publishPureGitGuides({ ...options, production: true }), error)
+  git(fx.masterRoot, 'remote', 'add', 'origin', fx.remoteGit)
+  await assert.rejects(publishPureGitGuides({ ...options, remote: 'origin' }), error)
+  git(fx.masterRoot, 'remote', 'set-url', '--push', 'replay', fx.devRoot)
+  await assert.rejects(publishPureGitGuides(options), error)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), fx.initialDevSha)
+})
+
+function forkReplayRemote(fx, remote) {
+  const fork = path.join(fx.root, remote + '.git')
+  git(fx.root, 'clone', '--bare', fx.remoteGit, fork)
+  git(fx.masterRoot, 'remote', 'add', remote, fork)
+}
+
+test('Guides feature replay retains accepted image bytes on a full-render miss', { timeout: 2 * timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t, { sharedImage: true })
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  const image = Buffer.from([137, 80, 78, 71, 1, 2, 3])
+  const sharedDependencies = { readAcceptedImage: async () => image }
+  const initialMasterSha = commitMasterChange(fx, {
+    [declaration]: pending,
+    'cloud-docs/guides/pages/cloud-guide/source.md': '# Cloud Guide\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview while retaining a shared image')
+  const { devTip } = await bootstrapBaseline({ ...fx, initialMasterSha }, '4930', offlineDeps({ sharedDependencies }))
+  const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: current') }, 'docs: current')
+  forkReplayRemote(fx, 'image-control')
+  const audit = []
+  const run = async (remote, replayFirstRender) => {
+    const result = await publishPureGitGuides({ ...featureReplayOptions(fx, head, '4932'), remote,
+      dependencies: offlineDeps({ sharedDependencies: { ...sharedDependencies, replayFirstRender } }) })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    return result.resultSha
+  }
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
+  const full = await run('image-control')
+  const shadow = await run('replay', createFirstRenderReplay(audit))
+  assert.deepEqual(audit, [{ page: 'shared-intro', reason: 'images' }])
+  assert.equal(git(fx.masterRoot, 'diff', '--name-only', full, shadow), '')
+  const receipt = checkSharedCandidate(fx, shadow, head, devTip)
+  assert.deepEqual(receipt.inputs.images.map(row => row.sha256),
+    [require('node:crypto').createHash('sha256').update(image).digest('hex')])
+})
+
 test('Guides feature page cache preserves both sites on promotion and withdrawal', { timeout: 2 * timeout }, async t => {
   const { fx, devTip } = await cloneConvergedFixture(t)
   const { createHash, generateKeyPairSync, sign } = require('node:crypto')
@@ -2360,9 +2429,8 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
   for (const [stage, runId] of [['current', '4951'], ['next', '4952']]) {
     const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: ' + stage) }, 'docs: ' + stage)
     const remote = 'cache-' + stage
-    const fork = path.join(fx.root, remote + '.git')
-    git(fx.root, 'clone', '--bare', fx.remoteGit, fork)
-    git(fx.masterRoot, 'remote', 'add', remote, fork)
+    forkReplayRemote(fx, remote)
+    if (stage === 'current') forkReplayRemote(fx, 'invalid-cache')
     const start = performance.now()
     const current = producer(head, dev, runId)
     const cache = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current, prior })
@@ -2373,6 +2441,7 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
     t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
     async function run(options) {
       const before = performance.now()
+      const cpu = process.cpuUsage()
       const result = await publishPureGitGuides({
         ...featureReplayOptions(fx, head, runId), ...options,
       })
@@ -2387,12 +2456,41 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       }
       assert.equal(state.sites.en.shared_skipped, false)
       assert.deepEqual(state.sites.en.cloud_outcomes, { success: 3 })
-      return { sha, ms: Math.round(performance.now() - before) }
+      const used = process.cpuUsage(cpu)
+      return { sha, en: result.enCommitSha, ms: Math.round(performance.now() - before),
+        nodeCpuMs: Math.round((used.user + used.system) / 1000) }
     }
+    const shared = []
     const full = await run({ remote })
-    const incremental = await run({ dependencies: offlineDeps({ buildCloudPageFn: cache.buildPageFn }) })
+    const incremental = await run({ dependencies: offlineDeps({
+      buildCloudPageFn: cache.buildPageFn,
+      sharedDependencies: { replayFirstRender: createFirstRenderReplay(shared) },
+    }) })
+    if (stage === 'current') {
+      const rejected = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current,
+        prior: { ...prior, read: limit => ({ ...prior.read(limit), signature: Buffer.alloc(64) }) } })
+      assert.equal(rejected.status, 'rejected')
+      const fallback = []
+      const firstRender = createFirstRenderReplay(fallback)
+      const rebuilt = await run({ remote: 'invalid-cache', dependencies: offlineDeps({
+        buildCloudPageFn: rejected.buildPageFn,
+        sharedDependencies: { replayFirstRender: input => firstRender({
+          ...input, inspectReuse: () => {
+            const { reuse } = input.inspectReuse()
+            return { reuse: { ...reuse, proof: null } }
+          },
+        }) },
+      }) })
+      assert.deepEqual(rejected.audit.map(row => row.reason), ['rejected', 'rejected', 'rejected'])
+      assert.deepEqual(fallback, [{ page: 'shared-intro', reason: 'unverified' }])
+      assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
+        git(fx.masterRoot, 'rev-parse', rebuilt.sha + '^{tree}'))
+    }
     t.mock.timers.reset()
-    t.diagnostic(JSON.stringify({ stage, restoreMs, full, incremental, audit: cache.audit }))
+    assert.deepEqual(shared, [{ page: 'shared-intro', reason: 'candidate', outputs: 2 }])
+    checkSharedCandidate(fx, incremental.sha, head, dev)
+    assert.equal(git(fx.masterRoot, 'rev-parse', full.en + '^{tree}'),
+      git(fx.masterRoot, 'rev-parse', incremental.en + '^{tree}'))
     assert.equal(git(fx.masterRoot, 'diff', '--name-only', full.sha, incremental.sha), '')
     assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
       git(fx.masterRoot, 'rev-parse', incremental.sha + '^{tree}'))
@@ -2406,7 +2504,11 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
         git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
     }
+    const exportStart = performance.now()
     prior = retain(cache, current, incremental.sha, prior)
+    const exportMs = Math.round(performance.now() - exportStart)
+    t.diagnostic('[feature-replay] ' + JSON.stringify({ stage, restoreMs, exportMs, full, incremental, shared,
+      cloud: cache.audit.map(({ page, reason }) => ({ page, reason })) }))
     base = head
     dev = incremental.sha
   }

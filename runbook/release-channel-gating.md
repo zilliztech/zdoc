@@ -49,7 +49,11 @@ Run `pnpm docs-tooling features impact --base <full-sha> --head <full-sha>` with
 
 Review `featureIds`, `bodies`, and `navigation` for references from either revision, including dependent features and removed mounts. Check `changedPaths` for unrelated changes. `bodyManuals` lists the combined publication targets of each page. Product filters can still hide individual paragraphs. `tocFingerprints` shows each site's catalog-sensitive hashes before and after the change, even when no mount changes. Only a stage change confined to English Cloud bodies can select the `english-body-only` offline experiment. Other changes return `full` with `fallbackReasons`. Both manuals, links, translations, and localization still require validation.
 
-Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It exercises a fixed fixture, independently of the commits passed to the CLI. Compare the actual page counts and retained evidence in the diagnostics. The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
+Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It uses a fixed fixture and separate local bare repositories, independently of the commits passed to the CLI. The test compares the English and final two-site Git trees for promotion and withdrawal. It also tests a bad cache signature, missing regeneration proof, and a retained image. Shared candidates still go through activation, fresh receipt construction and independent regeneration. Image sources are observed again on every forced render.
+
+Look for `[feature-replay]` in a passing run. Compare `full.ms` with the sum of `restoreMs`, `incremental.ms` and `exportMs`. Cache import and export use local files. The per-run `nodeCpuMs` covers the publishing Node process only, excluding its child processes. Count Cloud hits and Shared candidates separately. The measurements exclude production uploads, deployment, and full site builds. A small fixture cannot predict production savings.
+
+The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
 
 ### Read Guides timings
 

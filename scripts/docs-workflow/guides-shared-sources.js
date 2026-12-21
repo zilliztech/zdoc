@@ -286,10 +286,9 @@ function createPagePlanner(options, data, imageBaseUrl) {
         throw Object.assign(new Error('Changing an active shared page target set requires an explicit migration'), {code: 'OWNERSHIP_PATH_MISMATCH'})
       }
     }
-    const decision = checkReuse
-      ? planReuse(record, input, targets, active, previousReceipt, previousSnapshot)
-      : {reason: 'forced'}
-    return {shared, upstream, upstreamLag, targets, previousReceipt, lock, upstreamRepository, decision}
+    const inspectReuse = () => planReuse(record, input, targets, active, previousReceipt, previousSnapshot)
+    const decision = checkReuse ? inspectReuse() : {reason: 'forced'}
+    return {shared, upstream, upstreamLag, targets, previousReceipt, lock, upstreamRepository, decision, inspectReuse}
   }
 }
 
@@ -377,7 +376,7 @@ async function generateSharedSources(options, dependencies = {}) {
     let stage = 'setup'
     try {
       const {shared, upstream, upstreamLag, targets, previousReceipt, lock, upstreamRepository,
-        decision: {reuse}} = await prepare(record, {checkReuse: !options.forceRebuild})
+        decision: {reuse}, inspectReuse} = await prepare(record, {checkReuse: !options.forceRebuild})
       if (reuse) {
         for (const output of reuse.outputs) write(out, output.file, fetch.regularBytes(baselineRoot, output.path))
         write(out, reuse.receipt.file, reuse.receiptBytes)
@@ -402,7 +401,12 @@ async function generateSharedSources(options, dependencies = {}) {
       const buildErrors = []
       stage = 'build'
       const buildStart = performance.now()
-      const code = await runBuild({sharedDocs: path.join(repositoryRoot, groupPaths.overlayRoot), repo, dev: baselineRoot, out: buildOut, page,
+      // The isolated comparison can supply only the first render. Activation,
+      // fresh receipt construction and independent regeneration still run below.
+      if (group === 'guides' && options.forceRebuild && dependencies.replayFirstRender) {
+        built = dependencies.replayFirstRender({page, inspectReuse, previousReceipt, targets, baselineRoot, engineSha256})
+      }
+      const code = built ? 0 : await runBuild({sharedDocs: path.join(repositoryRoot, groupPaths.overlayRoot), repo, dev: baselineRoot, out: buildOut, page,
         imageTimeout: options.imageTimeout ?? 120}, text => { log += text }, {repositoryRoot, fetchContext, fetcher: dependencies.fetcher, readAcceptedImage, onErrors: errors => buildErrors.push(...errors), onBuilt: pages => { built = pages }})
       if (code || !built || built.length !== targets.length
         || new Set(built.map(output => output.manual)).size !== targets.length
