@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "f79dc4991936e8ba38affe1f628e297f8b269a6e",
-  "dev_baseline_sha": "09fda6d2a4e3a96bf957e480932dffb8b4694634",
-  "route": "mixed",
+  "last_published_master_sha": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+  "dev_baseline_sha": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
+  "route": "guides-only",
   "sites": {
     "en": {
       "affected": true,
@@ -10,9 +10,18 @@
       "rebuild_all": true,
       "toc_changed": false,
       "needs_upstream_milvus_repo": true,
-      "shared_pages": [],
+      "shared_pages": [
+        "snapshots"
+      ],
       "cloud_pages": [
-        "release-notes-2612"
+        "changelogs",
+        "create-cluster",
+        "create-global-cluster",
+        "global-cluster-explained",
+        "manage-cluster",
+        "manage-snapshots-console",
+        "release-notes-2612",
+        "restore-from-backup-files"
       ],
       "toc_tree_sha256": "14745d73004a13106dcc8e0c3fe39c8298e6ee68882bc5e46097ab2cfb5cc920",
       "shared_skipped": false,
@@ -29,14 +38,28 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "release-notes-2612"
+        "changelogs",
+        "create-annual-subscription-cluster",
+        "create-cluster",
+        "create-global-cluster",
+        "create-pay-as-you-go-cluster",
+        "global-cluster-explained",
+        "install-sdks",
+        "manage-cluster",
+        "manage-projects",
+        "manage-snapshots-console",
+        "release-notes-2612",
+        "restore-from-backup-files",
+        "select-zilliz-cloud-service-plans",
+        "snapshots",
+        "zilliz-resource-planning-prompts"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 366,
-        "success": 1
+        "reused": 352,
+        "success": 15
       }
     }
   },
-  "updated_at": "2026-12-21T11:25:04.859Z"
+  "updated_at": "2026-12-21T12:18:52.567Z"
 }

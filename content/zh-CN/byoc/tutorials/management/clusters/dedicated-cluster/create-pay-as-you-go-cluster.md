@@ -62,20 +62,18 @@ import Procedures from '@site/src/components/Procedures';
     | --- | --- |
     | **集群名称** | 请输入集群的名称。当前存在随机默认值，您可根据需要修改该名称 |
     | **集群描述（可选）** | 请输入集群的描述。最多 255 字符。 |
-    | **Milvus 版本** | 选择集群使用的 Milvus 版本。默认选择稳定版（**GA**），推荐用于生产环境。如需提前体验新功能，可选择**公测版**（Public Preview），适用于功能评估及非关键业务的生产环境。公测功能在正式发布前可能调整 |
+    | **Milvus 版本** | 选择集群使用的 Milvus 版本。对于符合条件的 Dedicated 集群，Milvus 3.0 是唯一可选版本，且默认选择该版本。 |
     | **集群类型** | 想了解更多关于集群类型的相关内容，可参见[选择合适的 CU 类型](/docs/cu-types-explained)。 |
     | **Query CU** | 您可以使用[计算器](https://zilliz.com.cn/pricing#calculator)估算所需 Query CU 数量。对于使用个人邮箱创建的组织，即使已配置支付方式，Dedicated 集群的 Query CU 最大也只能设置为 32。<br/>默认启用自动扩缩容。您可以在输入框中输入数值，或拖动滑块，配置自动扩缩容的最小和最大 Query CU 数量。有关自动扩缩容的详细信息，请参阅[手动扩缩容](./manual-scaling)。 |
     | **备份策略（可选）** | 设置定时创建备份的频率。更多详细信息，请参考 [设置定时自动备份](./schedule-automatic-backups)。 |
 
     <Admonition type="info" title="说明">
 
-    - 默认选择稳定版（GA）Milvus。您可以按需选择公测版，但选择后不支持降级至较早的 Milvus 版本。
+    - 对于符合条件的 Dedicated 集群，默认选择 Milvus 3.0。选择后不支持降级至较早的 Milvus 版本。
 
     - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
 
-    - Milvus 3.0 集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。如需后续转换为全球集群，请选择 Milvus 2.6。
-
-    - 公测版适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
+    - 兼容 Milvus 3.0.x 的集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。
 
     </Admonition>
 
@@ -136,7 +134,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **使用指定的 Milvus 版本创建集群**
 
-    如果您希望体验公测版本中的新功能，或在数据迁移时与源集群的 Milvus 版本保持一致，可以在创建 Dedicated 集群时指定 Milvus 版本。
+    如果您需要在数据迁移时与源集群的 Milvus 版本保持一致，可以在创建 Dedicated 集群时指定版本。
 
     <Procedures>
 
@@ -160,7 +158,7 @@ import Procedures from '@site/src/components/Procedures';
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
-               "clusterName": "my-preview-cluster",
+               "clusterName": "my-cluster",
                "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
                "regionId": "ali-cn-hangzhou",
                "plan": "Enterprise",
@@ -168,20 +166,18 @@ import Procedures from '@site/src/components/Procedures';
                "cuSize": 1,
                "version": {
                  "milvusVersion": "3.0.x",
-                 "channel": "PUBLIC_PREVIEW"
+                 "channel": "GA"
                }
              }'
         ```
 
         <Admonition type="info" title="说明">
 
-        - 默认选择稳定版（GA）Milvus。您可以按需选择公测版，但选择后不支持降级至较早的 Milvus 版本。
+        - 对于符合条件的 Dedicated 集群，默认选择 Milvus 3.0。选择后不支持降级至较早的 Milvus 版本。
 
         - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
 
-        - Milvus 3.0 集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。如需后续转换为全球集群，请选择 Milvus 2.6。
-
-        - 公测版适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
+        - 兼容 Milvus 3.0.x 的集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。
 
         </Admonition>
 
@@ -195,8 +191,8 @@ import Procedures from '@site/src/components/Procedures';
 
 **能否在创建 Dedicated 集群时指定 Milvus 版本？**
 
-支持。当有多个可用的 Milvus 版本时，您可以在创建 Dedicated 集群时选择版本。默认选择稳定版（GA）。
+支持。对于符合条件的 Dedicated 集群，Milvus 3.0 是唯一可选版本，且默认选择该版本。
 
 Free 和 Serverless 集群不支持选择 Milvus 版本。
 
-如需升级已有 Dedicated 集群以体验公测功能，请参见[管理集群](./manage-cluster)。
+如需升级已有 Dedicated 集群，请参见[管理集群](./manage-cluster)。

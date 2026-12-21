@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "d3483033722fc6e219dbb9332cf9f6f1304bff5b7976347091ae37f1c7e42a49",
+  "effective_sha256": "52e208bb1e8ca14d2c1f16606b7f8199aaacdb84d20edd723a0c7c5c53a74981",
   "pages": [
     {
       "page": "access-control-overview",
@@ -219,7 +219,7 @@
       "page": "changelogs",
       "page_url": "tutorials/get-started/release-notes/changelogs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
-      "output_sha256": "56e3535deb63d5d6664378e57aacb405d8c681f4f74e5e87493b414bcd5f33bb"
+      "output_sha256": "6178b2f2eb27b3bce0b3a93a93bbbd59bf84a1155c28c377194a579f3c3c8158"
     },
     {
       "page": "chinese-analyzer",
@@ -351,7 +351,7 @@
       "page": "create-annual-subscription-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-annual-subscription-cluster.json",
-      "output_sha256": "e49bb648ab692de57d3c1082494bb2076764f5833912584c251f327f41e8d818"
+      "output_sha256": "cda8723e5060539f39728130aeac6d56b1624ef63495583ed56c73020ca934d0"
     },
     {
       "page": "create-backup",
@@ -363,7 +363,7 @@
       "page": "create-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
-      "output_sha256": "f8489c872df546f44b254c1deeccced00324a8d7faf40b618b4aead6e512db4d"
+      "output_sha256": "fa492f5b62790ac95c3a47fdd0253fe830623f0032dfffdb289ede753d323f8c"
     },
     {
       "page": "create-external-collection",
@@ -375,7 +375,7 @@
       "page": "create-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
-      "output_sha256": "d6e01245e483c36ec9b56e450206b2a38705871cb33df3ee5f194eef461a420e"
+      "output_sha256": "befbfabf9f66268494c2508d8e8e590b4b85a2ca11d0127721b470fbe9124b56"
     },
     {
       "page": "create-lake-search-cluster",
@@ -387,7 +387,7 @@
       "page": "create-pay-as-you-go-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-pay-as-you-go-cluster.json",
-      "output_sha256": "0698a48b39b2d9fb268c3e6300186526ebdb545aa4899e35522300f58179dfde"
+      "output_sha256": "6224ee2593d456e6ec438646ce9d3b809c33254a8a7696316906ceb415cc028d"
     },
     {
       "page": "create-struct-array",
@@ -753,7 +753,7 @@
       "page": "global-cluster-explained",
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
-      "output_sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2"
+      "output_sha256": "81594889c47b6d15b5d016e71a9eeb6fc10f7be7f6c4443c1dca4871af8163e8"
     },
     {
       "page": "google-antigravity-plugin",
@@ -849,7 +849,7 @@
       "page": "install-sdks",
       "page_url": "tutorials/client-libraries/install-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/install-sdks.json",
-      "output_sha256": "a15ee5b8548d1e17671e380a23618c753ff3a485701df37d5c9f8a6c307e3f7f"
+      "output_sha256": "a145b3f18845c48dbac98b2b851743399b23dcf3b3f8344bc2cdfa45170c4d56"
     },
     {
       "page": "integrate-with-alibaba-cloud-oss",
@@ -1011,7 +1011,7 @@
       "page": "manage-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
-      "output_sha256": "fa294b53091dceef1a12663ca2ddca18d3c26bc1ce10813e54c069403d32ddd1"
+      "output_sha256": "381169c4125fa9755ef115cc1ce8fb48ca12c398278dfddfc2a9d992ec5a9921"
     },
     {
       "page": "manage-collections",
@@ -1101,7 +1101,7 @@
       "page": "manage-projects",
       "page_url": "tutorials/management/projects/manage-projects",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-projects.json",
-      "output_sha256": "58bbd533a418fc89a0253889f9cda9e47066b1bebbe61d01521ac9ebec63b5a4"
+      "output_sha256": "deb7b58b54145b462db1f5c97b102a34668fa59ebd128005679a9ad485e32267"
     },
     {
       "page": "manage-service-accounts",
@@ -1119,7 +1119,7 @@
       "page": "manage-snapshots-console",
       "page_url": "tutorials/development/snapshots/manage-snapshots-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
-      "output_sha256": "5611e19855866378345b8f9f5b6e86e1153de4f58b62b8614a06c5e87bc378ee"
+      "output_sha256": "bdd749014817439d1bfb08072bbe673340edd955b09a2a513ec4cec4e077846a"
     },
     {
       "page": "managed-volume",
@@ -1569,7 +1569,7 @@
       "page": "release-notes-2612",
       "page_url": "tutorials/get-started/release-notes/release-notes-2612",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
-      "output_sha256": "04e9b041f848aac5566a94b60937b3217183e710c96b6b711d97bb3891ef1e51"
+      "output_sha256": "b0c6835e7fd6a360d303672447b39cfb29adc445247ccf7a0326334930aeb93d"
     },
     {
       "page": "release-notes-270",
@@ -1623,7 +1623,7 @@
       "page": "restore-from-backup-files",
       "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
-      "output_sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4"
+      "output_sha256": "95461291b83d8b4aa1dd9d7d6b34af61efcf43eefb98057d27c6eb5812c103e5"
     },
     {
       "page": "rtree-index-type",
@@ -1707,7 +1707,7 @@
       "page": "select-zilliz-cloud-service-plans",
       "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/select-zilliz-cloud-service-plans.json",
-      "output_sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
+      "output_sha256": "989713a626d2fc3f3acc56cd15c0f8ba1eeb140af2e393a9044b842e5b2a4737"
     },
     {
       "page": "serverless-cluster-cost",
@@ -1785,7 +1785,7 @@
       "page": "snapshots",
       "page_url": "tutorials/development/snapshots/snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
-      "output_sha256": "4abcbdad4ef37918acaa57147969b960c0ba359e7792c28e32d2b0876258ad4c"
+      "output_sha256": "890c8b85b74c545c3bea678a646e451cd184b7b2f0f8f5ccb577292ccfed52b4"
     },
     {
       "page": "standard-analyzer",
@@ -2187,7 +2187,7 @@
       "page": "zilliz-resource-planning-prompts",
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-resource-planning-prompts.json",
-      "output_sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
+      "output_sha256": "218f88fa98f268cb641143e8bc351d9241ebdc346bb7cc036fdfff9103a14283"
     },
     {
       "page": "zilliz-schema-design-prompts",

@@ -24,7 +24,6 @@ Zilliz Cloud 提供 Free、Serverless、Dedicated 三种部署方式的集群。
 
 本文将介绍 Dedicated 集群两种计费方式的区别。如需了解各种部署方式，请参考 [Zilliz Cloud 定价](http://zilliz.com.cn/pricing)。
 
-
 ### 包年包月 vs 按量计费\{#annual-subscription-vs-usage-based}
 
 Zilliz Cloud 针对 Dedicated 集群提供按量计费和包年包月两种计费模式，以满足不同场景下的用户需求。

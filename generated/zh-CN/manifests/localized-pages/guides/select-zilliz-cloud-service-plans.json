@@ -5,8 +5,8 @@
   "page": "select-zilliz-cloud-service-plans",
   "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+    "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/select-zilliz-cloud-service-plans/.baseline.json",
-        "sha256": "c6c73d2a42a2911ed163f2777d20e6a7f7edf4fe8b56e5ba743aa40cfc7e9c49"
+        "sha256": "8879b5258d4c7f839eed90f516c2fd02eb56e83ab16e6eb0c92178563a4ff944"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/select-zilliz-cloud-service-plans/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/select-zilliz-cloud-service-plans/source.md",
-        "sha256": "82802cab954046d97ff66f8a675be0083617480c5b9cba132fd8d2ff54c1d84d"
+        "sha256": "044221e54a38bfb2ae4aea6d1406412000ca84bb2a113272817617679d02a9f6"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-    "sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
+    "sha256": "989713a626d2fc3f3acc56cd15c0f8ba1eeb140af2e393a9044b842e5b2a4737"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a"
+      "sha256": "989713a626d2fc3f3acc56cd15c0f8ba1eeb140af2e393a9044b842e5b2a4737"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "b7f92b0beca25ecabd2d48b32011ec737ed24187289c0ec19cf34b09c2c3fb9c"
+      "sha256": "2960e385736985a9ff9ac7713d3c48571d1cfc48b0c99f2ac1797062e02ad2cf"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50793281695",
   "reference_record_id": "toc8e7dc00171f102e39b97f076"
 }

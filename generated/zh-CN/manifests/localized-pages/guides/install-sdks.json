@@ -5,8 +5,8 @@
   "page": "install-sdks",
   "page_url": "tutorials/client-libraries/install-sdks",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+    "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/install-sdks/.baseline.json",
-        "sha256": "bb5a4a5b18b228c73efcbb4adec27b8fb5bbbbef7db4d89324898a563385033c"
+        "sha256": "dc51bff3dbab0a36e6de979cc5619b4d4fa43dc37734602d644d217cfe6c0749"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/install-sdks/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/install-sdks/source.md",
-        "sha256": "9089763d0e638306200f8a15e0c3d4d9a3b9e332d8d38ce5564372530b4caba9"
+        "sha256": "eb52200a38609065af7aa93ede7098aa0e03b4747d6863772ade034180b7bc8e"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/client-libraries/install-sdks.md",
-    "sha256": "a15ee5b8548d1e17671e380a23618c753ff3a485701df37d5c9f8a6c307e3f7f"
+    "sha256": "a145b3f18845c48dbac98b2b851743399b23dcf3b3f8344bc2cdfa45170c4d56"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/client-libraries/install-sdks.md",
-      "sha256": "a15ee5b8548d1e17671e380a23618c753ff3a485701df37d5c9f8a6c307e3f7f"
+      "sha256": "a145b3f18845c48dbac98b2b851743399b23dcf3b3f8344bc2cdfa45170c4d56"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/client-libraries/install-sdks.md",
-      "sha256": "9b7434fb0f20639c6443f6061e8acc49b6f73410ecc2a0def0171dbb86e302cc"
+      "sha256": "43fb674ce47d788834adf7fe90ec8e602458bb31d5f83c3d6f1ad48b4c777fb9"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50793281695",
   "reference_record_id": "toc83817d8e9e93442c6ed08cb8"
 }

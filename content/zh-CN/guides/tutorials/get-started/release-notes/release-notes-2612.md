@@ -16,7 +16,6 @@ displayed_sidebar: releasesSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Grid from '@site/src/components/Grid';
 
 # 版本说明书（2026/12）
@@ -39,13 +38,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Collection 现已支持 Snapshot。</strong>您可以手动创建 Snapshot 或设置定时策略，并将 Snapshot 恢复到同一集群中的新 Collection。更多内容，可以查看[管理 Snapshot（控制台）](./manage-snapshots-console)。
 
-        - <strong>转换为全球集群（需申请开通）。</strong>您可以将多地域项目中符合条件的 Milvus 3.0 Dedicated 集群转换为全球集群，实现跨地域容灾。原集群将作为主集群，您可以在其他地域添加只读从集群。如需开通全球集群，请[提交工单](https://support.zilliz.com.cn/)。更多内容，可以查看[转换为全球集群](./manage-cluster#convert-to-a-global-cluster)。
-
-        <Admonition type="warning" title="转换前请注意">
-
-        已有 Snapshot 不影响集群转换。转换完成后，您将无法访问之前创建的 Snapshot，也无法在全球集群上执行任何 Snapshot 操作。
-
-        </Admonition>
+        - <strong>全球集群限制。</strong>兼容 Milvus 3.0.x 的集群不支持转换为全球集群，也不能在 Milvus 3.0.x 上创建全球集群。更多内容，可以查看[全球集群说明](./global-cluster-explained)。
 
         ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}
 

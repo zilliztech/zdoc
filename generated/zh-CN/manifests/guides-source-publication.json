@@ -652,7 +652,7 @@
   "records": [
     {
       "path": "content/zh-CN/byoc/tutorials/client-libraries/install-sdks.md",
-      "sha256": "9b7434fb0f20639c6443f6061e8acc49b6f73410ecc2a0def0171dbb86e302cc",
+      "sha256": "43fb674ce47d788834adf7fe90ec8e602458bb31d5f83c3d6f1ad48b4c777fb9",
       "docToken": "zh-install-sdks",
       "revisionId": null
     },
@@ -1678,7 +1678,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "b7f92b0beca25ecabd2d48b32011ec737ed24187289c0ec19cf34b09c2c3fb9c",
+      "sha256": "2960e385736985a9ff9ac7713d3c48571d1cfc48b0c99f2ac1797062e02ad2cf",
       "docToken": "zh-select-zilliz-cloud-service-plans",
       "revisionId": null
     },
@@ -1798,7 +1798,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "7504b050a467078710c6340ded5009ff4e17491d763aec526f1976a9f3b46361",
+      "sha256": "47dbe5fc7455c49ce3cd7564258801531811708d13755f83cccc15c09d47d570",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
@@ -1870,13 +1870,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "2559b9d65f46fc9fb0c2e06259eb236d749eecd87fb7c6b3bd37fea69940f8fd",
+      "sha256": "b694517608d13c7088094e1c960771a627b8e51a0ce4c4babb9b4003d3134728",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "ac21f5cb782ce2562ecbe9f2e89de43528d465c7ce9038b6d54d9299490c797a",
+      "sha256": "3ce72d28d131ab868204b62c89acdf43436440383d289a765b5f0a3a61a088f1",
       "docToken": "zh-create-pay-as-you-go-cluster",
       "revisionId": null
     },
@@ -1936,13 +1936,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "bad623c421958c7e7393fd31b30be9c6f057127ad6b2955a51e3e498f08c9476",
+      "sha256": "812b2a94c1d5643b408576c131a7ff48f9626bf901c55fcf4354898b785a04df",
       "docToken": "zh-create-global-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "89b9417a76bb3dcc3b3c072d3557056ea29ba5d769b4fa3231c4fcd151b2b716",
+      "sha256": "79edee1176c0e82efbb86006810984796a503e8bcc769df0743409f310bed767",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -2320,7 +2320,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/client-libraries/install-sdks.md",
-      "sha256": "a15ee5b8548d1e17671e380a23618c753ff3a485701df37d5c9f8a6c307e3f7f",
+      "sha256": "a145b3f18845c48dbac98b2b851743399b23dcf3b3f8344bc2cdfa45170c4d56",
       "docToken": "zh-install-sdks",
       "revisionId": null
     },
@@ -3280,7 +3280,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/manage-snapshots-console.md",
-      "sha256": "5611e19855866378345b8f9f5b6e86e1153de4f58b62b8614a06c5e87bc378ee",
+      "sha256": "bdd749014817439d1bfb08072bbe673340edd955b09a2a513ec4cec4e077846a",
       "docToken": "zh-manage-snapshots-console",
       "revisionId": null
     },
@@ -3292,7 +3292,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-      "sha256": "4abcbdad4ef37918acaa57147969b960c0ba359e7792c28e32d2b0876258ad4c",
+      "sha256": "890c8b85b74c545c3bea678a646e451cd184b7b2f0f8f5ccb577292ccfed52b4",
       "docToken": "zh-snapshots",
       "revisionId": null
     },
@@ -3454,7 +3454,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "56e3535deb63d5d6664378e57aacb405d8c681f4f74e5e87493b414bcd5f33bb",
+      "sha256": "6178b2f2eb27b3bce0b3a93a93bbbd59bf84a1155c28c377194a579f3c3c8158",
       "docToken": "zh-changelogs",
       "revisionId": null
     },
@@ -3628,7 +3628,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md",
-      "sha256": "04e9b041f848aac5566a94b60937b3217183e710c96b6b711d97bb3891ef1e51",
+      "sha256": "b0c6835e7fd6a360d303672447b39cfb29adc445247ccf7a0326334930aeb93d",
       "docToken": "zh-release-notes-2612",
       "revisionId": null
     },
@@ -3658,7 +3658,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "sha256": "86c0b8ad017a97298a242a7e1c00ffdfae36116cb32af410dd703c6d83ee249a",
+      "sha256": "989713a626d2fc3f3acc56cd15c0f8ba1eeb140af2e393a9044b842e5b2a4737",
       "docToken": "zh-select-zilliz-cloud-service-plans",
       "revisionId": null
     },
@@ -3784,7 +3784,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4",
+      "sha256": "95461291b83d8b4aa1dd9d7d6b34af61efcf43eefb98057d27c6eb5812c103e5",
       "docToken": "zh-restore-from-backup-files",
       "revisionId": null
     },
@@ -3880,25 +3880,25 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster.md",
-      "sha256": "e49bb648ab692de57d3c1082494bb2076764f5833912584c251f327f41e8d818",
+      "sha256": "cda8723e5060539f39728130aeac6d56b1624ef63495583ed56c73020ca934d0",
       "docToken": "zh-create-annual-subscription-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "f8489c872df546f44b254c1deeccced00324a8d7faf40b618b4aead6e512db4d",
+      "sha256": "fa492f5b62790ac95c3a47fdd0253fe830623f0032dfffdb289ede753d323f8c",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "0698a48b39b2d9fb268c3e6300186526ebdb545aa4899e35522300f58179dfde",
+      "sha256": "6224ee2593d456e6ec438646ce9d3b809c33254a8a7696316906ceb415cc028d",
       "docToken": "zh-create-pay-as-you-go-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "fa294b53091dceef1a12663ca2ddca18d3c26bc1ce10813e54c069403d32ddd1",
+      "sha256": "381169c4125fa9755ef115cc1ce8fb48ca12c398278dfddfc2a9d992ec5a9921",
       "docToken": "zh-manage-cluster",
       "revisionId": null
     },
@@ -3952,13 +3952,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "d6e01245e483c36ec9b56e450206b2a38705871cb33df3ee5f194eef461a420e",
+      "sha256": "befbfabf9f66268494c2508d8e8e590b4b85a2ca11d0127721b470fbe9124b56",
       "docToken": "zh-create-global-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2",
+      "sha256": "81594889c47b6d15b5d016e71a9eeb6fc10f7be7f6c4443c1dca4871af8163e8",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -4288,7 +4288,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "58bbd533a418fc89a0253889f9cda9e47066b1bebbe61d01521ac9ebec63b5a4",
+      "sha256": "deb7b58b54145b462db1f5c97b102a34668fa59ebd128005679a9ad485e32267",
       "docToken": "zh-manage-projects",
       "revisionId": null
     },
@@ -4432,7 +4432,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-      "sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad",
+      "sha256": "218f88fa98f268cb641143e8bc351d9241ebdc346bb7cc036fdfff9103a14283",
       "docToken": "zh-zilliz-resource-planning-prompts",
       "revisionId": null
     },

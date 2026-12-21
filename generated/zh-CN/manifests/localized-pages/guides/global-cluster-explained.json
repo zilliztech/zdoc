@@ -5,8 +5,8 @@
   "page": "global-cluster-explained",
   "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+    "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/global-cluster-explained/.baseline.json",
-        "sha256": "d2ff7e8f17be9cf54e878e6206a9f2c9d083d9e9318da99977a68ab358980ba1"
+        "sha256": "8564497136ae122061c22a30584bebf310ec3dc78fd791513e5982185f418e0a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/global-cluster-explained/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/global-cluster-explained/source.md",
-        "sha256": "a9907fb0ef506c3e6a4bf281e5269e61942bc7b1ea69e314f0af6df05244aad4"
+        "sha256": "22bb1d848c9dbeed8ea602332c75a91b6f0a8d84680b4ae9c0ef0d3403cc177a"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-    "sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2"
+    "sha256": "81594889c47b6d15b5d016e71a9eeb6fc10f7be7f6c4443c1dca4871af8163e8"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2"
+      "sha256": "81594889c47b6d15b5d016e71a9eeb6fc10f7be7f6c4443c1dca4871af8163e8"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "89b9417a76bb3dcc3b3c072d3557056ea29ba5d769b4fa3231c4fcd151b2b716"
+      "sha256": "79edee1176c0e82efbb86006810984796a503e8bcc769df0743409f310bed767"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50793281695",
   "reference_record_id": "toca2b785d3010fa5023b54a0a0"
 }

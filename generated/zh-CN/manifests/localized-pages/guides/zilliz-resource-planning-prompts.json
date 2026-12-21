@@ -5,8 +5,8 @@
   "page": "zilliz-resource-planning-prompts",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+    "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/.baseline.json",
-        "sha256": "5ec256be71388312a1c0ca464cac4921f8c1b47585c5257750f1dd6e95b72502"
+        "sha256": "837b40f7a8c57dce0f4d861ceea5f65bdce3afb40e48ff61ccc3261fc219070e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/zilliz-resource-planning-prompts/source.md",
-        "sha256": "786022ef4f09bfe74e286513a403f8104e7854d6b8b94b77e80a93d5e7f39990"
+        "sha256": "789c7bd347d56903aa95d1fac1fd4ca0930ec985f877da4fbae52be05fa9150e"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,16 +32,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-    "sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
+    "sha256": "218f88fa98f268cb641143e8bc351d9241ebdc346bb7cc036fdfff9103a14283"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
-      "sha256": "d7a2e0a5b6c16c21db0c31b65732ba51156d225e0aff9b2063b6718f7b8afdad"
+      "sha256": "218f88fa98f268cb641143e8bc351d9241ebdc346bb7cc036fdfff9103a14283"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50793281695",
   "reference_record_id": "tocbe55d549ce6fea36ce765ab4"
 }

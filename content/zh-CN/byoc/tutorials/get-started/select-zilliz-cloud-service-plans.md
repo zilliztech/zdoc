@@ -110,7 +110,6 @@ Zilliz Cloud 提供多样的项目版本类型以满足不同的用户需求。�
 
 |  | **Free** | **Serverless** | **Dedicated 企业版** | **Bring Your Own Cloud (BYOC)** |
 | --- | --- | --- | --- | --- |
-| CMEK |  |  | [联系我们](https://zilliz.com.cn/contact-sales) | [联系我们](https://zilliz.com.cn/contact-sales) |
 | [MFA](./multi-factor-auth) |  | ✔ | ✔ | ✔ |
 | [审计系统](./audit-logs-ref) |  |  | ✔ | ✔ |
 | [API 密钥管理](./manage-api-keys) |  | ✔ | ✔ | ✔ |

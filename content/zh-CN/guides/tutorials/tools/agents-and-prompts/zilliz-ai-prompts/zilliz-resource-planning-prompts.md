@@ -122,6 +122,5 @@ displayed_sidebar: default
   - enterprise SSO
   - auditing
   - cross-region backup
-  - CMEK
   - 更强的 HA / support 预期
 ```

@@ -26,7 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="说明">
 
-该功能仅适用于 Dedicated 集群。
+该功能适用于兼容 Milvus 3.0.x 的 Dedicated 集群，默认可用，无需额外申请开通。
 
 - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
 

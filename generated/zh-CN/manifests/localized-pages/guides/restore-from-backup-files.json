@@ -5,8 +5,8 @@
   "page": "restore-from-backup-files",
   "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+    "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/.baseline.json",
-        "sha256": "b7ac135c005f447f9f382aa0e241f9a89b2de865d728f318e6d803ee1ccd2fcb"
+        "sha256": "05b1a3148fc8114f6e72880c1817e1f8c5a4f70f3a9d73343a2d6e980cb9f252"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/source.md",
-        "sha256": "7cc592cb3c1381e28b62a609f467f24b77bc3b0004aaa31102958a357e8425dd"
+        "sha256": "87e19504bb400e16ecea060b724467b7be7ec45ad487b0e4e8c4b7e70bf3a198"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-    "sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4"
+    "sha256": "95461291b83d8b4aa1dd9d7d6b34af61efcf43eefb98057d27c6eb5812c103e5"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "7299f07d9a18e7e0a5ec99f98a9f720bb39e1b7bf0efb4ad5a8d288092c13bf4"
+      "sha256": "95461291b83d8b4aa1dd9d7d6b34af61efcf43eefb98057d27c6eb5812c103e5"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "7504b050a467078710c6340ded5009ff4e17491d763aec526f1976a9f3b46361"
+      "sha256": "47dbe5fc7455c49ce3cd7564258801531811708d13755f83cccc15c09d47d570"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50793281695",
   "reference_record_id": "tocca7d5c942b46446aeb3df165"
 }
