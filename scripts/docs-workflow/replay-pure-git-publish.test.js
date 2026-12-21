@@ -2293,3 +2293,80 @@ test('Guides feature impact compares a body-only stage edit against the full pub
     zhSnapshot,
   ])
 })
+
+test('Guides feature page cache preserves both sites on promotion and withdrawal', { timeout: 2 * timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  const { prepareFeatureCache } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/adapters/handoff/feature-cache.ts'),
+  )
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  let base = commitMasterChange(fx, {
+    [declaration]: pending,
+    'cloud-docs/guides/pages/cloud-guide/source.md': '# Cloud Guide\n\nStable.\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview accounts')
+  const initial = await publishPureGitGuides(featureReplayOptions(fx, base, '4950'))
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  let dev = initial.resultSha
+  for (const [stage, runId] of [['current', '4951'], ['next', '4952']]) {
+    const baselineRoot = path.join(fx.root, 'baseline-' + stage)
+    git(fx.root, 'clone', '--branch', 'dev', fx.remoteGit, baselineRoot)
+    assert.equal(git(baselineRoot, 'rev-parse', 'HEAD'), dev)
+    const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: ' + stage) }, 'docs: ' + stage)
+    const remote = 'cache-' + stage
+    const fork = path.join(fx.root, remote + '.git')
+    git(fx.root, 'clone', '--bare', fx.remoteGit, fork)
+    git(fx.masterRoot, 'remote', 'add', remote, fork)
+    const start = performance.now()
+    const cache = await prepareFeatureCache({ repositoryRoot: fx.masterRoot, base, head, dev }, async buildPageFn => {
+      const snapshotPath = path.join(baselineRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
+      const result = await cloudSources.generateCloudSources({
+        workspace: fx.masterRoot, baselineRoot, masterSha: base, devBaselineSha: dev,
+        snapshotPath, previousSnapshotPath: snapshotPath, forceRebuild: true, buildPageFn,
+        outDir: path.join(fx.runnerTemp, 'warm-' + stage),
+      })
+      return result.bundle
+    })
+    const warmMs = Math.round(performance.now() - start)
+    // The TOC snapshot includes wall time in the authenticated Shared and
+    // localized digests. Pin Date in the test only. Keep performance.now real.
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
+    async function run(options) {
+      const before = performance.now()
+      const result = await publishPureGitGuides({
+        ...featureReplayOptions(fx, head, runId), ...options,
+      })
+      assert.equal(result.status, 'published', JSON.stringify(result.failure))
+      const sha = result.resultSha
+      const state = JSON.parse(git(fx.masterRoot, 'show', sha + ':' + PUBLISH_STATE_PATH))
+      assert.equal(state.last_published_master_sha, head)
+      assert.equal(state.dev_baseline_sha, dev)
+      for (const site of ['en', 'zh-CN']) {
+        assert.equal(state.sites[site].toc_tree_sha256, cache.impact.tocFingerprints.head[site])
+        assert.equal(state.sites[site].published, true)
+      }
+      assert.equal(state.sites.en.shared_skipped, false)
+      assert.deepEqual(state.sites.en.cloud_outcomes, { success: 3 })
+      return { sha, ms: Math.round(performance.now() - before) }
+    }
+    const full = await run({})
+    const incremental = await run({ remote, dependencies: offlineDeps({ buildCloudPageFn: cache.buildPageFn }) })
+    t.mock.timers.reset()
+    t.diagnostic(JSON.stringify({ stage, warmMs, full, incremental, audit: cache.audit }))
+    assert.equal(git(fx.masterRoot, 'diff', '--name-only', full.sha, incremental.sha), '')
+    assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
+      git(fx.masterRoot, 'rev-parse', incremental.sha + '^{tree}'))
+    assert.equal(cache.audit.length, 3)
+    assert.deepEqual(cache.audit.filter(row => row.reason !== 'hit').map(row => row.page), ['cloud-guide'])
+    for (const row of cache.audit) {
+      assert.equal(row.compiled.master, row.page === 'cloud-guide' ? head : base)
+      assert.equal(row.published.master, head)
+      assert.equal(row.published.dev, dev)
+      const file = 'generated/en/manifests/cloud-pages/guides/' + row.page + '.json'
+      assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
+        git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
+    }
+    base = head
+    dev = full.sha
+  }
+})

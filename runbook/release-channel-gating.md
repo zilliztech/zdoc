@@ -51,6 +51,10 @@ Review `featureIds`, `bodies`, and `navigation` for references from either revis
 
 Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It exercises a fixed fixture, independently of the commits passed to the CLI. Compare the actual page counts and retained evidence in the diagnostics. The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
 
+For the page cache comparison, run `node --test --test-name-pattern='Guides feature page cache' scripts/docs-workflow/replay-pure-git-publish.test.js`. The test keeps the complete two-site plan. It warms the English Cloud compiler on the pinned base, then publishes the same stage change with and without the cache to separate local bare repositories. It compares the entire Git tree with the same snapshot clock and repeats the check for withdrawal. The earlier narrowed-plan test remains a negative control.
+
+Read the per-page audit alongside the timings. On a hit, `compiled` identifies the original compiler receipt and `published` identifies the fresh candidate receipt. The publisher records a successful generation for both hits and misses. A hit requires the same page inputs, referenced Feature declarations and dependencies, effective manuals, configuration, navigation and link index. The cache only lives in the replay process. Include warm-up when measuring a cold run. No workflow imports the adapter or persists a cache. Omit the adapter to run the normal full compilation.
+
 ## Staging and promoting a split or restructure (RETIRE-IN-NEXT)
 
 To split one legacy page into two new pages (or restructure a section) without disturbing production URLs:
