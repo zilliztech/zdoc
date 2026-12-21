@@ -2426,9 +2426,9 @@
       "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
-      "sourceHash": "28c3df8930386cb6e13f89eae948e4787542b7e24d4878b26c422018d9982941",
+      "sourceHash": "7c12104dc28fc5ecd32b04c3606ca9d631d8f831e1c111f6c1e6ba6574349870",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md",
-      "translatedAt": "2026-11-11T12:07:36.534Z"
+      "translatedAt": "2026-12-21T11:33:47.650Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array.md": {
       "sourceHash": "d60dcd332b22d2542c0e36d3bf4040ebf9c3e9a4878e2abb2d378e4ef28654bf",
