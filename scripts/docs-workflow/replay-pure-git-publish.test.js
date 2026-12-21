@@ -2297,6 +2297,7 @@ test('Guides feature impact compares a body-only stage edit against the full pub
 test('Guides feature page cache preserves both sites on promotion and withdrawal', { timeout: 2 * timeout }, async t => {
   const { fx, devTip } = await cloneConvergedFixture(t)
   const { createHash, generateKeyPairSync, sign } = require('node:crypto')
+  const { retainArtifact, readArtifact } = require('./replay-pure-git-publish-artifact')
   const { publicKey, privateKey } = generateKeyPairSync('ed25519')
   const { createFeatureRun } = loadTypeScript(
     path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/adapters/handoff/feature-artifact.ts'),
@@ -2315,8 +2316,8 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
     const compiled = new Map(cache.audit.map(row =>
       [row.page, row.reason === 'hit' ? previous.compiled.get(row.page) : receipts.get(row.page)]))
     const bytes = cache.finish(receipts, published)
-    const signature = sign(null, bytes, privateKey)
-    return { publicKey, expected, published, receipts, compiled, conclusion: 'success', read: () => ({ bytes, signature }) }
+    const dir = retainArtifact(fx.root, bytes, sign(null, bytes, privateKey))
+    return { publicKey, expected, published, receipts, compiled, conclusion: 'success', read: limit => readArtifact(dir, limit) }
   }
   const declaration = 'releases/features/account.yaml'
   const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
@@ -2385,4 +2386,17 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
     base = head
     dev = incremental.sha
   }
+})
+
+test('Guides feature file transport bounds reads and never follows a downloaded symlink', t => {
+  const { retainArtifact, readArtifact } = require('./replay-pure-git-publish-artifact')
+  const root = makeTempDir(t, 'feature-artifact-test-')
+  const dir = retainArtifact(root, Buffer.from('first'), Buffer.alloc(64))
+  const other = retainArtifact(root, Buffer.from('second'), Buffer.alloc(64))
+  assert.notEqual(dir, other)
+  assert.equal(readArtifact(dir, 5).bytes.toString(), 'first')
+  assert.throws(() => readArtifact(dir, 4), /Invalid feature artifact file/)
+  fs.renameSync(path.join(dir, 'payload.json'), path.join(dir, 'original'))
+  fs.symlinkSync(path.join(other, 'payload.json'), path.join(dir, 'payload.json'))
+  assert.throws(() => readArtifact(dir, 100), { code: 'ELOOP' })
 })
