@@ -35,7 +35,6 @@
             "description": "Lake-Searchでクラスタを作成します。"
           }
         },
-        "x-beta": "PUBLIC",
         "tags": [
           "Lake-Search Operations (V2)"
         ],
@@ -509,7 +508,6 @@
         "tags": [
           "Lake-Search Operations (V2)"
         ],
-        "x-beta": "PUBLIC",
         "parameters": [
           {
             "name": "Authorization",
@@ -1089,7 +1087,6 @@
         "tags": [
           "Lake-Search Operations (V2)"
         ],
-        "x-beta": "PUBLIC",
         "parameters": [
           {
             "name": "Authorization",
@@ -1321,7 +1318,6 @@
         "tags": [
           "Lake-Search Operations (V2)"
         ],
-        "x-beta": "PUBLIC",
         "parameters": [
           {
             "name": "Authorization",

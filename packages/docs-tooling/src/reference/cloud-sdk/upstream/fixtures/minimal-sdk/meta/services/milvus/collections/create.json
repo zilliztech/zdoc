@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "milvus.collections",
+  "name": "create",
+  "file": "services/milvus/collections/create.md",
+  "slug": "/cloud-sdk/services/milvus/collections/create",
+  "title": "create",
+  "order": 22,
+  "clientClass": "CollectionsClient",
+  "summary": "Create a collection.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.milvus.collections.create(collection_name=\"my_collection\")",
+  "signatureClass": "CollectionsClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Name of the collection."
+    },
+    {
+      "name": "dimension",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Vector dimension."
+    },
+    {
+      "name": "schema",
+      "variadic": false,
+      "annotation": "dict | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Full collection schema for collection creation."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

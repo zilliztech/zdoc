@@ -120,8 +120,13 @@ and the executor inserts the registration). Closing the PR is a complete reject:
 changed.
 
 Before relying on the lane, the config test parses `shared-docs/<group>/cloud-source.yaml`,
-`cloud-source.lock.yaml`, `manual.yaml`, `source.yaml` and `Variables.json` and runs the
-parser, lock-shape, canonical-order and watcher-binding checks over every real group.
+`cloud-source.lock.yaml`, `manual.yaml`, `source.yaml`, `Variables.json` and the group's
+`lane.yaml` over every real group (all six manual cloud-source groups). It runs the parser,
+lock-shape, canonical-order and watcher-binding checks, verifies D2 `upstream_contribution`
+policy and D7 registered-page coverage (every registered cloud page must have a watcher or an
+explicit `{owner, reason}` allowlist entry, and stale allowlist entries fail), and exercises
+cloud discovery read-only, manual build-input loading with `--require-registered-content`, and
+cloud-pages staging in `report` mode with zero writes for every group.
 The typed identity check rejects an unregistered watcher page only when its derived page ID or
 publish path collides with a registered cloud page (`CLOUD_SOURCE_PAGE_IDENTITY_COLLISION`);
 novel unregistered pages remain allowed so layer 2 can still draft them under D4.
@@ -143,12 +148,12 @@ Current layer coverage for the shared-docs manuals (reviewed 2026-12-21):
 
 | Group | Layer 0 discovery | Layer 1 transforms | Layer 2 cloud pages | Notes |
 | --- | --- | --- | --- | --- |
-| `node` | marker-gap report only | yes (`manual.yaml` `transforms`) | yes (`cloud-source.yaml`, 12 watchers: 10 `discovery: true`, 2 `discovery: false`) | 3 transformed upstream pages; cloud pages registered in `manual.yaml`. |
-| `cpp` | source surfaces reported (`discovery: true`) | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: true`) | D7 session watchers `Client/Session.md` (`MilvusClientV2.h`) and `Client/MilvusClientV2Session.md` (`MilvusClientV2Session.h`), plus cloud-only import request pages. |
-| `python` | marker-gap report only | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: false`) | `client-session` binds `MilvusClient/Client/session.md`; lock is kept in canonical order. |
-| `java` | `@zillizCloudOnly` source surfaces (`capabilities.markers`) | none | yes (`cloud-source.yaml`, 12 watchers: all `discovery: false`) | 12 registered cloud pages tracked from `milvus-io/milvus-sdk-java`. |
-| `go` | marker-gap report only | none | yes (`cloud-source.yaml`, 2 watchers: all `discovery: false`) | Monorepo subtree `milvus-io/milvus` `client/`; hand-authored pages `Client/session.md` and `DataImport/CloudBulkImport.md`; `_test.go` excluded from lexicon discovery. |
-| `rust` | source surfaces reported (`rust-cfg-test` masks inline tests) | yes (`Client/ConnectConfig.md`) | yes (`cloud-source.yaml`, 1 watcher: `discovery: false`) | Re-entered after `Client/MilvusClientV2Session.md` became a registered cloud page; no `cloud-state.yaml` exit entry remains. |
+| `node` | marker-gap report only | yes (`manual.yaml` `transforms`) | yes (`cloud-source.yaml`, 12 watchers: 10 `discovery: true`, 2 `discovery: false`) | 3 transformed upstream pages; cloud pages registered in `manual.yaml`; migrated `decisions.jsonl` beside read-only legacy `ledger.json` and `cloud-pages-adjudication.json`. |
+| `cpp` | source surfaces reported (`discovery: true`) | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: true`) | D7 session watchers `Client/Session.md` (`MilvusClientV2.h`) and `Client/MilvusClientV2Session.md` (`MilvusClientV2Session.h`), plus cloud-only import request pages; migrated `decisions.jsonl` beside read-only legacy `cloud-pages-adjudication.json`. |
+| `python` | marker-gap report only | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: false`) | `client-session` binds `MilvusClient/Client/session.md`; lock is kept in canonical order; no legacy decision files. |
+| `java` | `@zillizCloudOnly` source surfaces (`capabilities.markers`) | none | yes (`cloud-source.yaml`, 12 watchers: all `discovery: false`) | 12 registered cloud pages tracked from `milvus-io/milvus-sdk-java`; no legacy decision files. |
+| `go` | marker-gap report only | none | yes (`cloud-source.yaml`, 2 watchers: all `discovery: false`) | Monorepo subtree `milvus-io/milvus` `client/`; hand-authored pages `Client/session.md` and `DataImport/CloudBulkImport.md`; `_test.go` excluded from lexicon discovery; no legacy decision files. |
+| `rust` | source surfaces reported (`rust-cfg-test` masks inline tests) | yes (`Client/ConnectConfig.md`) | yes (`cloud-source.yaml`, 1 watcher: `discovery: false`) | Re-entered after `Client/MilvusClientV2Session.md` became a registered cloud page; no `cloud-state.yaml` exit entry remains; migrated `decisions.jsonl` beside read-only legacy `ledger.json`. |
 | `guides` | n/a (no SDK repository) | n/a | n/a | Guides use the separate cloud Guides lane. |
 
 An SDK without `Zilliz Cloud only` / `Zilliz Cloud-only` / `@zillizCloudOnly` source markers stays
@@ -156,6 +161,20 @@ hand-authored (`discovery: false`) until the marker convention is adopted upstre
 feed the discovery report, not a config rewrite for an already configured group. Cloud-only pages
 live in `shared-docs/<group>/content/`; they are not contributed to the open-source `web-content`
 repository.
+
+### Shared-docs decision store (D4)
+
+Each group's `lane.yaml` names its canonical append-only store
+`shared-docs/<group>/decisions.jsonl` and the read-only legacy files it supersedes
+(`ledger.json`, `cloud-proposals-adjudication.json`, `cloud-pages-adjudication.json`). L1/L2
+stages dual-read canonical plus legacy records; new decisions are written only to the canonical
+store, and the legacy files stay frozen read-only. `node`, `cpp` and `rust` carry deterministic
+migrations from their existing legacy files; `python`, `java` and `go` have no legacy decision
+data and keep no empty store. The config contract checks each committed store against the
+reproducible migration plan and verifies absolute/relative group paths dual-read identically.
+Preview with `node scripts/docs-workflow/migrate-decisions.js --shared-docs shared-docs/<group>`
+(dry-run) and write only with `--write`; never hand-edit migrated records or re-run a migration
+over a conflicting store.
 
 ## Failure modes
 

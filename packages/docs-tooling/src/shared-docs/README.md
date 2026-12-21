@@ -133,6 +133,10 @@ candidate output must be outside both input checkouts, the selected group,
 and the repository-root `shared-docs/` tree. Build output remains an empty or
 absent directory outside all inputs.
 
+The manual-oriented shared-docs groups are `node`, `cpp`, `python`, `java`,
+`go`, and `rust`. `shared-docs/guides` is the separate Guides lane (no
+`manual.yaml`) and is not part of the manual-oriented group set.
+
 ## Manual layout (whole-manual groups)
 
 A group whose root contains `manual.yaml` instead of `pages/` uses the manual
@@ -231,8 +235,9 @@ patterns declared in the group's `lane.yaml` (`Zilliz Cloud only`, `Zilliz Cloud
 `@zillizCloudOnly`), skipping lane-configured test/generated paths and Rust inline `#[cfg(test)]`
 blocks. The report records truncation and omitted counts when scan caps are reached. The SDK
 repository is resolved without per-group configuration:
-`milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` as the one override;
-`guides` has no SDK repository and is skipped. The run writes a read-only report
+`milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` for
+`python` and the `client/` subtree of the `milvus-io/milvus` monorepo for `go`
+as the two overrides; `guides` has no SDK repository and is skipped. The run writes a read-only report
 (`cloud-discovery.json` / `.md`). For a group with no `cloud-source.yaml`, an unambiguous new-page
 candidate (marked Cloud-only and named by no upstream page) also produces **one Draft PR adding
 exactly `cloud-source.yaml` + `cloud-source.lock.yaml`**; merging that PR is the adoption decision
@@ -245,24 +250,33 @@ dispatched explicitly because a bot-authored PR does not trigger them. See
 [runbook/shared-docs-cloud-discovery.md](../../../../runbook/shared-docs-cloud-discovery.md).
 
 **Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
-described in [Manual layout](#manual-layout-whole-manual-groups) and register the
-manual as an active shared source in
-`packages/docs-tooling/src/manuals/registry.ts`. That is the whole onboarding:
-`shared-docs-manual-update.yml` discovers every registered manual group
-automatically (multi-group schedule, single-group `workflow_dispatch`) and the
-shared-page cloud-content proposal stage runs for its changed pages. No lane
-file, script, or workflow change is needed.
+described in [Manual layout](#manual-layout-whole-manual-groups), add the group's
+declarative `shared-docs/<sdk>/lane.yaml` (schema, capabilities/markers/lexicon
+exclusions, D2 `upstream_contribution`, decision store/policy and staging/delivery
+settings; validated fail-closed by `packages/docs-tooling/src/reference/common/upstream/lane-config.js`)
+and register the manual as an active shared source in
+`packages/docs-tooling/src/manuals/registry.ts`. `shared-docs-manual-update.yml`
+discovers every registered manual group automatically (multi-group schedule,
+single-group `workflow_dispatch`) and the shared-page cloud-content proposal stage
+runs for its changed pages. No script or workflow change is needed.
 
 **Layer 2 — optional, only when the SDK publishes `cloud_pages`.** A cloud-only
 page has no upstream prose to diff, so its truth lives in the SDK source
-repository. Add two files next to `manual.yaml`:
+repository. Add two files next to `manual.yaml` (the group's `lane.yaml` declares
+`source.sdk_source` pointing at them):
 
-- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): one or more watchers,
-  each declaring a `repository` (`owner/repo`), a `track` (branch name),
-  `source_globs` (repository-relative Git pathspecs), and the `cloud_pages`
-  logical paths it feeds. Optionally declare `rest_openapi_refs` — JSON
-  fragments under `packages/docs-tooling/src/reference/rest/meta/openapi/` that
-  document the same Cloud capability.
+- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): the current v2 shape
+  declares one or more `sources` (each with an `id`, `repository`
+  (`owner/repo`), `track` (branch or tag), and `paths` — repository-relative
+  Git pathspecs for the watched scope) plus `watchers` that reference a
+  `source` by id and declare `cloud_pages` (the logical page paths it feeds),
+  optional page-level `paths` narrowing, `symbols` (`semantic:<key>` anchors),
+  and `discovery` (whether heuristic discovery may propose unknown
+  identifiers). Optionally declare `rest_openapi_refs` — JSON fragments under
+  `packages/docs-tooling/src/reference/rest/meta/openapi/` that document the
+  same Cloud capability. The legacy v1 shape is still read for existing
+  configs (a watcher carries its own repository, track, and file globs instead
+  of referencing `sources`); new groups should use `sources`/`watchers`.
 - `shared-docs/<sdk>/cloud-source.lock.yaml` (tool-owned): every watcher pinned
   at the commit it was last reviewed at, plus an optional inline `pending` range
   (`from`, `to`, optional `proposal_id` and `reason`) recorded when that
@@ -327,6 +341,16 @@ nothing opens no PR, pushes nothing, and changes no lock. Dispatch `mode`
 defaults to `apply`; `report` classifies without writing any group file or
 opening a PR, and `stage` writes the staged tree+lock into the run artifact
 without delivery.
+
+**Decision store (decision D4).** `lane.yaml` names the group's canonical
+append-only `shared-docs/<group>/decisions.jsonl` and its read-only legacy readers
+(`ledger.json`, `cloud-proposals-adjudication.json`, `cloud-pages-adjudication.json`).
+The L1/L2 stages dual-read canonical plus legacy records, never write legacy files, and
+accept only final decision results in the canonical store. A group with existing legacy
+data migrates once with `node scripts/docs-workflow/migrate-decisions.js --shared-docs
+shared-docs/<group>` (dry-run by default; `--write` writes only `decisions.jsonl`); the
+legacy files remain frozen as audit inputs. Groups with no legacy data keep no empty
+store unless `--create-empty` is passed.
 
 **Private source repositories (decision D9).** Today's sources
 (`milvus-io/web-content`, `milvus-io/milvus-sdk-node`) are public and every
@@ -1116,3 +1140,5 @@ candidate branch. The block and its template are rendered from the snapshot, pre
   `shared-docs/<group>/cloud-pages-adjudication.json` (cloud-pages lane) hold both the current
   snapshot and the append-only decision ledger, so the two lanes can hold PRs for one group
   without conflicting. The lane re-run replaces the snapshot fields and preserves `decisions`.
+  Final decisions are also dual-read from the canonical `shared-docs/<group>/decisions.jsonl`
+  store described above; the legacy files become read-only inputs once migrated.

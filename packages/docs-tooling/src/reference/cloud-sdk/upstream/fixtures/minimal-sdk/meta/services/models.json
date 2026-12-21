@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "models",
+  "file": "services/models.md",
+  "slug": "/cloud-sdk/services/models",
+  "title": "models",
+  "order": 13,
+  "plane": "global",
+  "clientClass": "ModelsClient",
+  "module": "zilliz_sdk.control.models",
+  "summary": "Models control-plane client.",
+  "nextChannel": "include"
+}

@@ -16,6 +16,7 @@ const {pathToFileURL} = require('node:url')
 
 const {
     assertInventoryMatches,
+    assertTranslationsComplete,
     buildInventory,
     loadPages,
     loadTranslations,
@@ -23,6 +24,13 @@ const {
     walkAttributes,
 } = require('../terraformFragments')
 const {generateReference} = require('../terraformGen')
+const {resolveTranslationMode} = require('../../common/upstream/lane-translation')
+const {
+    provenancePathFor,
+    readProvenanceFile,
+    runTerraformTranslation,
+} = require('./terraformTranslation')
+const {runTerraformProsePatchStage} = require('./terraformProsePatchAgent')
 
 const PROJECTION = path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')
 const VERIFY = path.join(__dirname, '..', '..', '..', '..', '..', '..', 'scripts', 'verify-terraform-schema-parity.mjs')
@@ -45,6 +53,15 @@ function writeJsonAtomic(filePath, value) {
     const temp = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
     fs.writeFileSync(temp, `${JSON.stringify(value, null, 2)}\n`)
     fs.renameSync(temp, filePath)
+}
+
+function writeTextAtomicIfChanged(filePath, text) {
+    fs.mkdirSync(path.dirname(filePath), {recursive: true})
+    if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === text) return false
+    const temp = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
+    fs.writeFileSync(temp, text)
+    fs.renameSync(temp, filePath)
+    return true
 }
 
 function writeJsonIfChanged(filePath, value) {
@@ -245,8 +262,17 @@ async function reconcileTerraformFragments({
     stageRoot,
     providerRepo = null,
     fetchProviderSource = null,
+    translation = {},
+    translationMode = undefined,
+    changedKeys = [],
+    agent = null,
+    ...options
 }) {
     if (!schema) fail('TERRAFORM_UPSTREAM_SCHEMA_REQUIRED', 'fragment reconciliation needs the extracted provider schema')
+    const mode = resolveTranslationMode(
+        {translationMode, translation, mode: options.mode},
+        {defaultMode: 'report'},
+    )
     copyDir(metaRoot, stageRoot)
     const {projectSchema} = await import(pathToFileURL(PROJECTION).href)
     const projection = projectSchema(schema)
@@ -311,6 +337,44 @@ async function reconcileTerraformFragments({
     reconcileKind('resource', projection.resources)
     reconcileKind('data-source', projection.dataSources)
 
+    let agentState = null
+    const agentChangedKeys = []
+    if (agent && (mode === 'stage' || mode === 'apply')) {
+        const stagedBeforeAgent = loadPages(stageRoot)
+        const agentResult = await runTerraformProsePatchStage({
+            pages: stagedBeforeAgent.pages,
+            previousPages: previous.pages,
+            stageRoot,
+            mode: agent.mode,
+            limits: agent.limits,
+            env: agent.env ?? process.env,
+            client: agent.client,
+            createClient: agent.createClient,
+            provider: agent.provider,
+            providerOptions: agent.providerOptions,
+            account: agent.account,
+            accountId: agent.accountId,
+            pricing: agent.pricing,
+            totalBudgetUsd: agent.totalBudgetUsd,
+            scopeBudgetsUsd: agent.scopeBudgetsUsd,
+            replayContent: agent.replayContent ?? null,
+            replayDecisionsPath: agent.replayDecisionsPath ?? null,
+            now: agent.now,
+            sleep: agent.sleep,
+            hooks: agent.hooks,
+            estimateCostUsd: agent.estimateCostUsd,
+            secretValues: agent.secretValues,
+            artifactDir: agent.artifactDir ?? null,
+            storePath: agent.storePath ?? path.join(stageRoot, 'upstream', 'decisions.jsonl'),
+            generatedAt,
+            candidatePages: agent.candidatePages ?? null,
+        })
+        if (agentResult.mode !== 'off') {
+            agentState = agentResult
+            agentChangedKeys.push(...(agentResult.changedKeys ?? []))
+        }
+    }
+
     const staged = loadPages(stageRoot)
     pruneRemovedExamples(stageRoot, staged.pages)
     const inventory = buildInventory(staged.pages)
@@ -318,29 +382,63 @@ async function reconcileTerraformFragments({
     writeJsonAtomic(path.join(stageRoot, 'upstream', 'terraform-upstream-skeleton.json'), skeleton)
     assertInventoryMatches(inventory, staged.pages)
 
+    const existingTranslations = loadTranslations(stageRoot, 'zh-CN')
+    const provenanceState = readProvenanceFile(provenancePathFor(stageRoot))
+    const translationOptions = {...translation}
+    const mergedChangedKeys = [...new Set([...(changedKeys ?? translation.changedKeys ?? []), ...agentChangedKeys])].sort()
+    const translationRun = await runTerraformTranslation({
+        pages: staged.pages,
+        translations: existingTranslations,
+        provenanceState,
+        mode,
+        changedKeys: mergedChangedKeys,
+        ...translationOptions,
+    })
+
+    if (mode === 'stage' || mode === 'apply') {
+        writeJsonIfChanged(path.join(stageRoot, 'i18n', 'zh-CN.json'), translationRun.overlay)
+        writeJsonIfChanged(provenancePathFor(stageRoot), translationRun.provenance)
+    }
+    if (translationRun.translationsComplete) {
+        const written = loadTranslations(stageRoot, 'zh-CN')
+        assertTranslationsComplete(staged.pages, written, 'zh-CN')
+    }
+
     const {verify} = await import(pathToFileURL(VERIFY).href)
     const parity = verify({
         meta: stageRoot,
         skeletonPath: path.join(stageRoot, 'upstream', 'terraform-upstream-skeleton.json'),
     })
+    const complete = translationRun.translationsComplete === true
+    const bilingual = complete && (mode === 'stage' || mode === 'apply' || mode === 'publish')
     const generated = generateReference({
         outputRoot: path.join(path.dirname(stageRoot), 'generated'),
         fragmentRoot: stageRoot,
         categoriesPath: path.join(stageRoot, 'categories.json'),
-        locales: ['en'],
-        localeRoots: {en: 'content/en/reference/terraform'},
-        sidebarLocales: ['en'],
+        locales: bilingual ? ['en', 'zh-CN'] : ['en'],
+        localeRoots: {en: 'content/en/reference/terraform', 'zh-CN': 'content/zh-CN/reference/terraform'},
+        sidebarLocales: bilingual ? ['en', 'zh-CN'] : ['en'],
         toolingSha: '0'.repeat(40),
         generatedAt,
         writeManifests: false,
     })
-    const pendingTranslations = missingTranslations(staged.pages, loadTranslations(stageRoot, 'zh-CN'))
     return {
         preservedPages: pending.preservedPages,
         seededPages: pending.seededPages.sort(),
         removedPages: pending.removedPages.sort(),
-        pendingTranslations,
-        translationsComplete: pendingTranslations.length === 0,
+        pendingTranslations: translationRun.pendingTranslations,
+        translationsComplete: translationRun.translationsComplete,
+        translationPending: translationRun.result.pending,
+        translation: {
+            mode,
+            status: translationRun.result.status,
+            complete: translationRun.translationsComplete,
+            counts: translationRun.result.pending?.counts ?? null,
+            provenance: translationRun.result.pending?.provenance ?? null,
+        },
+        removedTranslations: translationRun.removedKeys,
+        ...(agentState?.report && agentState.report.status !== 'off' ? {agent: agentState.report} : {}),
+        ...(agentState?.decisionStore ? {agentDecisionStore: agentState.decisionStore} : {}),
         parity,
         generation: {pages: generated.pages.length},
     }
@@ -366,8 +464,24 @@ function installTerraformMetaTree({from, to, lockPath, lock}) {
         fs.rmSync(path.join(to, 'examples'), {recursive: true, force: true})
         copyDir(path.join(from, 'examples'), path.join(to, 'examples'))
     }
+    const stagedI18n = path.join(from, 'i18n')
+    if (fs.existsSync(stagedI18n)) {
+        const targetI18n = path.join(to, 'i18n')
+        fs.mkdirSync(targetI18n, {recursive: true})
+        const stagedFiles = fs.readdirSync(stagedI18n).filter(name => name.endsWith('.json')).sort()
+        for (const file of stagedFiles) {
+            writeJsonIfChanged(path.join(targetI18n, file), JSON.parse(fs.readFileSync(path.join(stagedI18n, file), 'utf8')))
+        }
+        for (const file of fs.readdirSync(targetI18n).filter(name => name.endsWith('.json'))) {
+            if (!stagedFiles.includes(file)) fs.rmSync(path.join(targetI18n, file))
+        }
+    }
     writeJsonIfChanged(path.join(to, 'fragment-inventory.json'), JSON.parse(fs.readFileSync(path.join(from, 'fragment-inventory.json'), 'utf8')))
     writeJsonAtomic(path.join(to, 'upstream', 'terraform-upstream-skeleton.json'), JSON.parse(fs.readFileSync(path.join(from, 'upstream', 'terraform-upstream-skeleton.json'), 'utf8')))
+    const stagedDecisions = path.join(from, 'upstream', 'decisions.jsonl')
+    if (fs.existsSync(stagedDecisions)) {
+        writeTextAtomicIfChanged(path.join(to, 'upstream', 'decisions.jsonl'), fs.readFileSync(stagedDecisions, 'utf8'))
+    }
     writeJsonAtomic(lockPath, lock)
 }
 

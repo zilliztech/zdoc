@@ -9,12 +9,13 @@ const test = require('node:test')
 
 const {generateReference, loadTransportParametersFragment, mdxSafeText, renderSignature, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
 
-const META_DIR = path.join(__dirname, 'meta')
+const {META_DIR} = require('./upstream/fixtures/minimalSdkFixture')
 const TRANSPORT_FRAGMENT = path.join(META_DIR, 'fragments', 'transport-parameters.md')
-// Derived from the committed skeleton, not pinned: the refresh workflow runs
-// this suite against an installed tree, so a release that adds or removes a
-// client, a method or a page would fail a stale literal (see
-// cloudSdkParity.test.mjs).
+// Frozen minimal synthetic SDK metadata fixture (US-11): generation behavior
+// is exercised against a small fixture instead of the 495-page committed
+// skeleton so upstream mount churn never breaks the generator suite. The real
+// committed tree stays gated by the publication-contract parity/fragment
+// suites.
 const SKELETON = JSON.parse(fs.readFileSync(path.join(META_DIR, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
 const SERVICE_COUNT = SKELETON.services.length
 const METHOD_COUNT = SKELETON.services.reduce((sum, service) => sum + service.methods.length, 0)
@@ -32,7 +33,7 @@ const requireFragment = relative => {
 
 function generateInto() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
-  const result = generateReference({locales: ['en'], outputRoot: root, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+  const result = generateReference({locales: ['en'], outputRoot: root, fragmentRoot: META_DIR, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
   return {root, result}
 }
 
@@ -196,7 +197,7 @@ test('the landing page renders install, construction and the extras install comm
 test('the transport section is a shared markdown fragment included on every method page', () => {
   const fragment = fs.readFileSync(TRANSPORT_FRAGMENT, 'utf8').trim()
   assert.ok(fragment.length > 0)
-  assert.equal(loadTransportParametersFragment(), fragment)
+  assert.equal(loadTransportParametersFragment(META_DIR), fragment)
   const {root, result} = generateInto()
   const methodPages = result.pages.filter(page => page.kind === 'method')
   assert.ok(methodPages.length > 0)
@@ -298,7 +299,7 @@ test('the sidebar nests plane → client → method with explicit keys and paren
     'category:cloud-sdk/data-plane',
   ])
   const global = items[1]
-  assert.ok(global.items.length >= 10)
+  assert.ok(global.items.length >= 5)
   for (const client of global.items) {
     assert.equal(client.type, 'category')
     assert.match(client.key, /^category:cloud-sdk\/services\//)

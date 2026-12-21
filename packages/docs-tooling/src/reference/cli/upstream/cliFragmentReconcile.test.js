@@ -122,7 +122,7 @@ test('surviving commands keep reviewed prose and i18n while mechanical option fl
     assert.equal(report.generation.pages, 1)
 })
 
-test('new documentable commands are seeded and pending x-i18n keys are listed', () => {
+test('new documentable commands are seeded without English zh-CN text and pending zh keys are listed', () => {
     const metaRoot = tempDir('cli-reconcile-')
     const stageRoot = path.join(tempDir('cli-reconcile-stage-'), 'meta')
     writeMeta(metaRoot)
@@ -139,9 +139,13 @@ test('new documentable commands are seeded and pending x-i18n keys are listed', 
     assert.deepEqual(report.seededCommands, ['zilliz cluster describe'])
     assert.ok(report.pendingTranslations.includes('zilliz cluster describe zh-CN summary'))
     assert.equal(report.translationsComplete, false)
-    const seeded = loadFragmentGroups(path.join(stageRoot, 'commands')).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(report.translationPending.lane, 'cli')
+    const seeded = loadFragmentGroups(path.join(stageRoot, 'commands'), {allowIncompleteI18n: true}).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
     assert.equal(seeded.summary, 'describe help')
     assert.equal(seeded.baseName, 'Cluster-describe')
+    assert.equal(seeded['x-i18n']['zh-CN'], undefined, 'English seed text is never written as zh-CN')
+    assert.equal(seeded['x-i18n']['ja-JP'].summary, 'describe help', 'ja-JP keeps its independent legacy seed')
+    assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
 })
 
 test('hidden commands stay ledger-gated and new unmapped groups fail closed', () => {
@@ -270,6 +274,182 @@ test('surviving commands do not auto-document inherited globals or factory flags
     assert.deepEqual(report.seededOptions, [])
 })
 
+function fakeTranslationClient({translations = text => `译文:${text}`, calls = []} = {}) {
+    return {
+        model: 'test-translate-model',
+        async decide({user}) {
+            calls.push(user)
+            const parsed = JSON.parse(user)
+            const items = parsed.items || []
+            return JSON.stringify({
+                translations: items.map(item => ({
+                    id: item.id,
+                    translation: typeof translations === 'function' ? translations(item.text, item) : (translations[item.id] ?? `译文:${item.text}`),
+                })),
+            })
+        },
+    }
+}
+
+function pendingRepository(metaRoot, stageRoot) {
+    writeMeta(metaRoot)
+    return reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([
+            leaf('list', ['zilliz', 'cluster']),
+            leaf('describe', ['zilliz', 'cluster'], {
+                params: [{name: 'output', opts: ['--output'], kind: 'option', type: 'string', required: false, hidden: false, requiredUntil: null}],
+            }),
+        ]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+    })
+}
+
+test('apply mode translates missing zh-CN keys via the shared stage and preserves reviewed ones', async () => {
+    const metaRoot = tempDir('cli-reconcile-translate-')
+    const stageRoot = path.join(tempDir('cli-reconcile-translate-stage-'), 'meta')
+    writeMeta(metaRoot)
+    const calls = []
+    const client = fakeTranslationClient({calls, translations: text => `译:${text.trim()}`})
+    const report = await reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([
+            leaf('list', ['zilliz', 'cluster']),
+            leaf('describe', ['zilliz', 'cluster']),
+        ]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {client},
+    })
+    assert.equal(report.translationsComplete, true)
+    assert.deepEqual(report.pendingTranslations, [])
+    assert.equal(calls.length, 1)
+    const groups = loadFragmentGroups(path.join(stageRoot, 'commands')).groups
+    const surviving = groups[0].commands.find(item => item.command === 'zilliz cluster list')
+    assert.equal(surviving['x-i18n']['zh-CN'].summary, '列出集群。', 'reviewed zh-CN is preserved verbatim')
+    assert.equal(surviving['x-i18n']['ja-JP'].summary, 'クラスターを一覧します。')
+    const seeded = groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(seeded['x-i18n']['zh-CN'].summary, '译:describe help')
+    assert.notEqual(seeded['x-i18n']['zh-CN'].summary, seeded.summary)
+    assert.equal(seeded['x-i18n']['zh-CN'].provenance, 'translated')
+    assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
+    // The zh stage only receives the missing zh-CN key, never the reviewed one.
+    assert.match(calls[0], /zilliz cluster describe zh-CN summary/)
+    assert.doesNotMatch(calls[0], /zilliz cluster list zh-CN summary/)
+    assert.equal(report.generation.pages, 4, 'apply mode generates en + zh-CN pages for both commands')
+})
+
+test('report and publish modes list pending without calling a model; publish fails closed', async () => {
+    const metaRoot = tempDir('cli-reconcile-report-')
+    writeMeta(metaRoot)
+    const stageRoot = path.join(tempDir('cli-reconcile-report-stage-'), 'meta')
+    let called = 0
+    const client = {model: 'x', async decide() { called += 1; throw new Error('must not call model in report mode') }}
+    const report = await reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([
+            leaf('list', ['zilliz', 'cluster']),
+            leaf('describe', ['zilliz', 'cluster']),
+        ]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+        translationMode: 'report',
+        translation: {client},
+    })
+    assert.equal(called, 0)
+    assert.equal(report.translationsComplete, false)
+    assert.ok(report.pendingTranslations.includes('zilliz cluster describe zh-CN summary'))
+    assert.equal(report.translationPending.complete, false)
+    await assert.rejects(
+        () => reconcileCliFragments({
+            metaRoot,
+            skeleton: skeleton([leaf('list', ['zilliz', 'cluster']), leaf('describe', ['zilliz', 'cluster'])]),
+            version: '2.0.6',
+            generatedAt: '2026-12-20T00:00:00Z',
+            stageRoot: path.join(tempDir('cli-reconcile-publish-'), 'meta'),
+            translationMode: 'publish',
+        }),
+        error => {
+            assert.match(error.message, /TRANSLATION_INCOMPLETE/)
+            assert.equal(error.pending.lane, 'cli')
+            return true
+        },
+    )
+})
+
+test('apply/stage fail closed when pending zh-CN keys remain and never count legacy seeds as reviewed', async () => {
+    const metaRoot = tempDir('cli-reconcile-fail-')
+    const stageRoot = path.join(tempDir('cli-reconcile-fail-stage-'), 'meta')
+    writeMeta(metaRoot)
+    await assert.rejects(
+        () => reconcileCliFragments({
+            metaRoot,
+            skeleton: skeleton([leaf('list', ['zilliz', 'cluster']), leaf('describe', ['zilliz', 'cluster'])]),
+            version: '2.0.6',
+            generatedAt: '2026-12-20T00:00:00Z',
+            stageRoot,
+            translationMode: 'apply',
+            translation: {client: null, env: {}},
+        }),
+        error => {
+            assert.match(error.message, /TRANSLATION_INCOMPLETE/)
+            assert.equal(error.pending.lane, 'cli')
+            return true
+        },
+    )
+
+    const seededMeta = tempDir('cli-reconcile-seed-zh-')
+    writeMeta(seededMeta, [command({'x-i18n': {
+        'zh-CN': {summary: 'Lists clusters.', options: {'--output': '    Output format.'}, provenance: 'seed'},
+        'ja-JP': {summary: 'クラスターを一覧します。', options: {'--output': '    出力形式。'}},
+    }})])
+    const seededReport = reconcileCliFragments({
+        metaRoot: seededMeta,
+        skeleton: skeleton([leaf('list', ['zilliz', 'cluster'])]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot: path.join(tempDir('cli-reconcile-seed-zh-stage-'), 'meta'),
+    })
+    assert.equal(seededReport.translationsComplete, false)
+    assert.ok(seededReport.pendingTranslations.includes('zilliz cluster list zh-CN summary'))
+    assert.equal(seededReport.translationPending.pending.every(item => item.reason === 'seed-unreviewed'), true)
+})
+
+test('stage mode writes translations into the isolated tree and fails closed without a provider', async () => {
+    const metaRoot = tempDir('cli-reconcile-stage-')
+    const stageRoot = path.join(tempDir('cli-reconcile-stage-only-'), 'meta')
+    writeMeta(metaRoot)
+    await assert.rejects(
+        () => reconcileCliFragments({
+            metaRoot,
+            skeleton: skeleton([leaf('list', ['zilliz', 'cluster']), leaf('describe', ['zilliz', 'cluster'])]),
+            version: '2.0.6',
+            generatedAt: '2026-12-20T00:00:00Z',
+            stageRoot,
+            translationMode: 'stage',
+            translation: {env: {}},
+        }),
+        /TRANSLATION_INCOMPLETE/,
+    )
+    writeMeta(metaRoot)
+    const report = await reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([leaf('list', ['zilliz', 'cluster']), leaf('describe', ['zilliz', 'cluster'])]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+        translationMode: 'stage',
+        translation: {client: fakeTranslationClient()},
+    })
+    assert.equal(report.translationsComplete, true)
+    assert.equal(JSON.parse(fs.readFileSync(path.join(metaRoot, 'commands', 'CloudManagement-Cluster.json'), 'utf8')).commands.length, 1)
+})
+
 test('install writes fragments and inventory before the lock', () => {
     const from = tempDir('cli-install-from-')
     const to = tempDir('cli-install-to-')
@@ -285,4 +465,116 @@ test('install writes fragments and inventory before the lock', () => {
     })
     assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).schemaVersion, '1.0')
     assert.ok(fs.existsSync(path.join(to, 'fragment-inventory.json')))
+})
+
+function treeBytes(root) {
+    const entries = {}
+    const visit = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+            const full = path.join(directory, entry.name)
+            if (entry.isDirectory()) visit(full)
+            else entries[path.relative(root, full).split(path.sep).join('/')] = fs.readFileSync(full, 'utf8')
+        }
+    }
+    visit(root)
+    return entries
+}
+
+test('agent stage off is byte-identical to an absent agent stage and enabled proposals never mutate the tree', async () => {
+    const metaRoot = tempDir('cli-reconcile-agent-off-')
+    writeMeta(metaRoot)
+    const skeletonValue = skeleton([
+        leaf('list', ['zilliz', 'cluster']),
+        leaf('describe', ['zilliz', 'cluster']),
+    ])
+    const plainRoot = path.join(tempDir('cli-reconcile-agent-plain-'), 'meta')
+    const offRoot = path.join(tempDir('cli-reconcile-agent-off-stage-'), 'meta')
+    const common = {
+        metaRoot,
+        skeleton: skeletonValue,
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+    }
+    const plain = reconcileCliFragments({...common, stageRoot: plainRoot})
+    const off = await reconcileCliFragments({...common, stageRoot: offRoot, agent: {env: {}, artifactDir: path.join(tempDir('cli-reconcile-agent-off-art-'), 'out')}})
+    assert.equal(off.agent, undefined)
+    assert.equal(off.agentDecisionStore, undefined)
+    assert.deepEqual(off, plain)
+    assert.deepEqual(treeBytes(offRoot), treeBytes(plainRoot))
+
+    let called = 0
+    const client = {
+        model: 'test-agent-model',
+        async decide({user}) {
+            called += 1
+            const id = JSON.parse(user).items[0].id
+            return JSON.stringify({decisions: [{id, summary: 'Proposed summary.'}]})
+        },
+    }
+    const proposalsRoot = path.join(tempDir('cli-reconcile-agent-proposals-'), 'meta')
+    const artifactDir = tempDir('cli-reconcile-agent-proposals-out-')
+    const proposals = await reconcileCliFragments({
+        ...common,
+        stageRoot: proposalsRoot,
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient()},
+        agent: {mode: 'proposals', client, artifactDir},
+    })
+    assert.equal(called, 1)
+    assert.equal(proposals.agent.status, 'proposals')
+    assert.equal(proposals.agent.counts.proposals, 1)
+    assert.equal(fs.existsSync(path.join(proposalsRoot, 'upstream', 'decisions.jsonl')), false)
+    assert.equal(fs.readFileSync(path.join(artifactDir, 'agent-report.json'), 'utf8').includes('"status": "proposals"'), true)
+    const seeded = loadFragmentGroups(path.join(proposalsRoot, 'commands'), {allowIncompleteI18n: true}).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(seeded.summary, 'describe help', 'proposals mode does not write the staged tree')
+})
+
+test('enabled agent apply writes the staged decision store, changes only prose, and feeds translation', async () => {
+    const metaRoot = tempDir('cli-reconcile-agent-apply-')
+    writeMeta(metaRoot)
+    const stageRoot = path.join(tempDir('cli-reconcile-agent-apply-stage-'), 'meta')
+    const artifactDir = tempDir('cli-reconcile-agent-apply-out-')
+    const agentCalls = []
+    const agentClient = {
+        model: 'test-agent-model',
+        async decide({user}) {
+            agentCalls.push(user)
+            const id = JSON.parse(user).items[0].id
+            return JSON.stringify({decisions: [{id, summary: 'Describes a cluster in detail.'}]})
+        },
+    }
+    const translationCalls = []
+    const translationClient = {
+        model: 'test-translate-model',
+        async decide({user}) {
+            translationCalls.push(user)
+            const parsed = JSON.parse(user)
+            return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+        },
+    }
+    const report = await reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([
+            leaf('list', ['zilliz', 'cluster']),
+            leaf('describe', ['zilliz', 'cluster']),
+        ]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {client: translationClient},
+        agent: {mode: 'apply', client: agentClient, artifactDir},
+    })
+    assert.equal(agentCalls.length, 1)
+    assert.equal(report.agent.status, 'apply')
+    assert.equal(report.agent.counts.applied, 1)
+    assert.equal(report.agentDecisionStore.written, 1)
+    const staged = loadFragmentGroups(path.join(stageRoot, 'commands')).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(staged.summary, 'Describes a cluster in detail.')
+    assert.equal(staged['x-i18n']['zh-CN'].summary, '译:Describes a cluster in detail.')
+    assert.ok(translationCalls.some(call => call.includes('zilliz cluster describe zh-CN summary')))
+    const records = fs.readFileSync(path.join(stageRoot, 'upstream', 'decisions.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line))
+    assert.equal(records.length, 1)
+    assert.equal(records[0].lane, 'cli')
+    assert.equal(records[0].outcome, 'applied')
 })

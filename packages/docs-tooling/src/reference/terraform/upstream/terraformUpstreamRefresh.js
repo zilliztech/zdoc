@@ -26,6 +26,8 @@ const {spawnSync} = require('node:child_process')
 const {isDeepStrictEqual} = require('node:util')
 
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
+const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
+const {renderProsePatchAgentMarkdown} = require('../../common/upstream/prose-patch-agent')
 const {
     latestStableRelease,
     loadTerraformUpstreamLock,
@@ -169,18 +171,34 @@ function renderRefreshReportMarkdown(report) {
         }
         list('seeded pages', seededPages)
         list('removed pages', removedPages)
-        lines.push(`- pending zh overlay keys (fail-closed; no translation was invented): ${pendingTranslations.length}`)
+        lines.push(`- pending zh-CN overlay keys (shared translation stage; report lists pending, stage/apply/publish fail closed): ${pendingTranslations.length}`)
         list('pending translations', pendingTranslations)
-        lines.push(`- translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        lines.push(`- zh-CN translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        if (report.narrative.translation) {
+            lines.push(`- translation stage: mode ${report.narrative.translation.mode}${report.narrative.translation.complete ? ', complete' : ', pending'}`)
+        }
+        if ((report.narrative.removedTranslations?.summaries?.length ?? 0) + (report.narrative.removedTranslations?.descriptions?.length ?? 0) > 0) {
+            lines.push(`- stale overlay keys cleaned: ${report.narrative.removedTranslations.summaries.length} summary, ${report.narrative.removedTranslations.descriptions.length} description`)
+        }
         if (report.parity) {
             lines.push(`- parity: ${report.parity.pages} pages against the new skeleton`)
         }
         if (generation) lines.push(`- generation smoke gate: ${generation.pages} English pages`)
+        if (report.narrative.agent && report.narrative.agent.status !== 'off') {
+            lines.push(...renderProsePatchAgentMarkdown(report.narrative.agent, {
+                storeSummary: report.narrative.agentDecisionStore ?? null,
+            }))
+        }
         lines.push('')
         lines.push('### Review checklist')
         lines.push('')
         lines.push('- [ ] seeded pages above are curated; surviving examples and NEXT gates were preserved')
-        lines.push('- [ ] pending zh overlay keys listed above are filled by review; do not merge with a missing overlay')
+        lines.push('- [ ] pending zh-CN overlay keys listed above are completed by the shared translation stage before merge; stage/apply/publish fail closed on missing zh-CN')
+        if (report.narrative.agent && report.narrative.agent.status !== 'off') {
+            lines.push(report.narrative.agent.mode === 'apply'
+                ? '- [ ] re-read the prose-patch agent applied entries above; model-drafted prose is validated, not human-written'
+                : '- [ ] review the prose-patch agent proposals above before merging; proposals are never auto-applied')
+        }
         lines.push('- [ ] `pnpm test:terraform-upstream`, `pnpm test:terraform-publication-contract` and the change-scoped union are green')
     }
     if (report.tagsTruncated) {
@@ -197,6 +215,9 @@ function writeRefreshReport(report, outDir, schema) {
     fs.writeFileSync(path.join(outDir, 'refresh-plan.md'), renderRefreshReportMarkdown(report))
     if (schema) {
         fs.writeFileSync(path.join(outDir, 'provider-schema.json'), JSON.stringify(schema))
+    }
+    if (report.narrative?.translationPending) {
+        fs.writeFileSync(path.join(outDir, 'translation-pending.json'), `${JSON.stringify(report.narrative.translationPending, null, 2)}\n`)
     }
     return report
 }
@@ -254,9 +275,18 @@ async function runRefresh({
     now = new Date(),
     providerRepo = null,
     fetchProviderSource = null,
+    mode: explicitMode = null,
+    translation = {},
+    agent = null,
+    ...translationOptions
 } = {}) {
     if (!lockPath) fail('TERRAFORM_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     if (!skeletonPath) fail('TERRAFORM_UPSTREAM_SKELETON_PATH_REQUIRED', 'pass skeletonPath')
+    const mode = explicitMode !== null && explicitMode !== undefined
+        ? normalizeLaneTranslationMode(explicitMode)
+        : (apply ? 'apply' : 'report')
+    const reportStage = mode === 'report' && explicitMode !== null && explicitMode !== undefined
+    const shouldStage = mode === 'apply' || mode === 'stage' || mode === 'publish' || reportStage
 
     const {lock, source} = loadTerraformUpstreamLock(lockPath)
     const pinnedTriple = parseVersion(source.release.version, {errorPrefix: 'TERRAFORM_UPSTREAM_LOCK_INVALID'})
@@ -301,7 +331,8 @@ async function runRefresh({
 
     let narrative = null
     let parity = null
-    if (apply) {
+    let staged = null
+    if (shouldStage) {
         const nextLock = refreshedLock(lock, {
             version: target.version,
             tag: target.tag,
@@ -312,6 +343,11 @@ async function runRefresh({
         })
         const committedMeta = metaDir ?? path.resolve(path.dirname(lockPath), '..')
         const canReconcile = fs.existsSync(path.join(committedMeta, 'provider.json'))
+        const effectiveTranslation = {
+            ...translation,
+            ...pickTranslationOptions({...translationOptions, translation}),
+            ...(translationOptions.env ? {env: translationOptions.env} : {}),
+        }
         if (canReconcile) {
             const scratch = outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-refresh-'))
             const stage = path.join(scratch, 'stage')
@@ -331,22 +367,32 @@ async function runRefresh({
                         fetchImpl,
                         dest: path.join(scratch, 'provider-source'),
                     })),
+                    translationMode: mode,
+                    translation: effectiveTranslation,
+                    changedKeys: translationOptions.changedKeys ?? translation.changedKeys ?? [],
+                    ...(agent ? {agent: {...agent, artifactDir: agent.artifactDir ?? outDir}} : {}),
                 })
                 parity = narrative.parity
-                installTerraformMetaTree({from: stagedMeta, to: committedMeta, lockPath, lock: nextLock})
+                if (mode === 'apply') {
+                    installTerraformMetaTree({from: stagedMeta, to: committedMeta, lockPath, lock: nextLock})
+                } else if (mode === 'stage') {
+                    staged = {stageRoot: stagedMeta, commit: target.commit}
+                }
             } finally {
-                if (!outDir) fs.rmSync(scratch, {recursive: true, force: true})
+                if (!outDir && (mode === 'apply' || mode === 'stage' || reportStage)) fs.rmSync(scratch, {recursive: true, force: true})
             }
-        } else {
+        } else if (mode === 'apply') {
             writeJsonAtomic(skeletonPath, extracted.skeleton)
             writeJsonAtomic(lockPath, nextLock)
+        } else {
+            fail('TERRAFORM_UPSTREAM_META_TREE_REQUIRED', `${mode} mode requires a real Terraform meta tree`)
         }
     }
 
     const report = {
         schemaVersion: '1.0',
         generatedAt,
-        status: apply ? 'applied' : 'refresh-available',
+        status: mode === 'apply' ? 'applied' : mode === 'stage' ? 'staged' : mode === 'publish' ? 'verified' : 'refresh-available',
         source: {id: source.id, repository: source.repository},
         from: {version: source.release.version, tag: source.release.tag, commit: source.pin.commit},
         to: {
@@ -357,6 +403,7 @@ async function runRefresh({
         },
         diff,
         ...(narrative ? {narrative, parity, generation: narrative.generation} : {}),
+        ...(staged ? {staged} : {}),
         ...(tagsTruncated ? {tagsTruncated: true} : {}),
     }
     return writeRefreshReport(report, outDir, extracted.schema)

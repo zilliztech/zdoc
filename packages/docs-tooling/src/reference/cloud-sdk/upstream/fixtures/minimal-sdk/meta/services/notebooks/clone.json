@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "notebooks",
+  "name": "clone",
+  "file": "services/notebooks/clone.md",
+  "slug": "/cloud-sdk/services/notebooks/clone",
+  "title": "clone",
+  "order": 18,
+  "clientClass": "NotebooksClient",
+  "summary": "Clone a Notebook.",
+  "docstring": "Omit ``folder_id`` (and leave ``to_root=False``) to keep the source Notebook's folder.",
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.clone(\n        notebook_id=\"nb-xxxxxxxx\",\n        name=\"my-resource\",\n    )",
+  "signatureClass": "NotebooksClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "notebook_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Identifier of the Notebook."
+    },
+    {
+      "name": "name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Resource name."
+    },
+    {
+      "name": "folder_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Notebook folder ID; an empty string selects the project root where supported."
+    },
+    {
+      "name": "to_root",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Clone into the project root instead of keeping the source folder."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

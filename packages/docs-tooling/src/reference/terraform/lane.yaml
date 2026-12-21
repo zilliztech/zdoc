@@ -54,7 +54,8 @@ agent:
   stages:
     - id: prose-patch
       adapter: terraform-prose-patch
-      mode: proposals
+      mode_var: TERRAFORM_UPSTREAM_AGENT_MODE
+      limits_var: TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS
       missing_key: degrade
   limits:
     max_items: 60
@@ -68,6 +69,11 @@ decisions:
   store: packages/docs-tooling/src/reference/terraform/meta/upstream/decisions.jsonl
   legacy_readers: []
   appliers: []
+  artifacts:
+    - agent-candidates.json
+    - agent-report.json
+    - agent-decisions.jsonl
+    - prose-patch.proposals.json
   policy:
     zero_auto_adoption: true
 staging:

@@ -245,6 +245,177 @@ test('new pages are seeded, pending zh keys are listed, and missing provider sou
     assert.equal(seeded.import.code.includes('terraform import'), true)
 })
 
+function fakeTranslationClient({translations = text => `译文:${text}`, calls = []} = {}) {
+    return {
+        model: 'test-translate-model',
+        async decide({user}) {
+            calls.push(user)
+            const parsed = JSON.parse(user)
+            const items = parsed.items || []
+            return JSON.stringify({
+                translations: items.map(item => ({
+                    id: item.id,
+                    translation: typeof translations === 'function' ? translations(item.text, item) : (translations[item.id] ?? `译文:${item.text}`),
+                })),
+            })
+        },
+    }
+}
+
+async function nextSchemaFixture(metaRoot) {
+    const nextSchema = makeSchema({resources: ['zillizcloud_cluster', 'zillizcloud_byoc']})
+    const projection = await loadProjection()
+    const nextSkeleton = projection.skeletonFromProjection(projection.projectSchema(nextSchema))
+    const providerRepo = tempDir('tf-provider-translate-')
+    fs.mkdirSync(path.join(providerRepo, 'docs', 'resources'), {recursive: true})
+    fs.mkdirSync(path.join(providerRepo, 'examples', 'resources', 'zillizcloud_byoc'), {recursive: true})
+    fs.writeFileSync(path.join(providerRepo, 'docs', 'resources', 'byoc.md'), '---\ndescription: BYOC resource from provider docs\n---\n\n## Import\n\n```shell\nterraform import zillizcloud_byoc.this id\n```\n')
+    fs.writeFileSync(path.join(providerRepo, 'examples', 'resources', 'zillizcloud_byoc', 'resource.tf'), 'resource "zillizcloud_byoc" "this" {}\n')
+    return {nextSchema, nextSkeleton, providerRepo}
+}
+
+test('report mode lists pending zh keys without writing or calling a model', async () => {
+    const metaRoot = tempDir('tf-reconcile-report-')
+    await writeMeta(metaRoot, makeSchema())
+    const {nextSchema, nextSkeleton, providerRepo} = await nextSchemaFixture(metaRoot)
+    const stageRoot = path.join(tempDir('tf-reconcile-report-stage-'), 'meta')
+    let called = 0
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema: nextSchema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        providerRepo,
+        translationMode: 'report',
+        translation: {client: {model: 'x', async decide() { called += 1; throw new Error('must not call') }}},
+    })
+    assert.equal(called, 0)
+    assert.equal(report.translationsComplete, false)
+    assert.ok(report.pendingTranslations.includes('/terraform/resources/zillizcloud_byoc summary'))
+    assert.equal(report.translationPending.lane, 'terraform')
+    assert.equal(
+        fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'),
+        fs.readFileSync(path.join(metaRoot, 'i18n', 'zh-CN.json'), 'utf8'),
+        'report mode does not rewrite the overlay',
+    )
+})
+
+test('apply mode translates new zh keys, preserves reviewed values and writes the full overlay', async () => {
+    const metaRoot = tempDir('tf-reconcile-apply-')
+    await writeMeta(metaRoot, makeSchema())
+    const {nextSchema, nextSkeleton, providerRepo} = await nextSchemaFixture(metaRoot)
+    const stageRoot = path.join(tempDir('tf-reconcile-apply-stage-'), 'meta')
+    const calls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema: nextSchema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        providerRepo,
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient({calls, translations: text => `译:${text}`})},
+    })
+    assert.equal(report.translationsComplete, true)
+    assert.deepEqual(report.pendingTranslations, [])
+    assert.equal(calls.length, 1)
+    assert.match(calls[0], /zillizcloud_byoc summary/)
+    assert.doesNotMatch(calls[0], /zillizcloud_cluster summary/)
+    const overlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.deepEqual(Object.keys(overlay), ['locale', 'summaries', 'descriptions'])
+    assert.equal(overlay.locale, 'zh-CN')
+    assert.equal(overlay.summaries['/terraform/resources/zillizcloud_cluster'], '集群资源', 'reviewed value preserved verbatim')
+    assert.equal(overlay.summaries['/terraform/resources/zillizcloud_byoc'], '译:BYOC resource from provider docs')
+    assert.equal(Object.values(overlay.summaries).some(value => value === 'BYOC resource from provider docs'), false)
+    const provenance = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.provenance.json'), 'utf8'))
+    assert.equal(provenance.locale, 'zh-CN')
+    assert.equal(provenance.summaries['/terraform/resources/zillizcloud_byoc'].provenance, 'translated')
+    assert.equal(provenance.summaries['/terraform/resources/zillizcloud_cluster'].provenance, 'reviewed')
+    assert.equal(report.generation.pages, 4)
+    assert.equal(fs.existsSync(path.join(path.dirname(stageRoot), 'generated', 'content', 'zh-CN', 'reference', 'terraform', 'resources', 'zillizcloud_byoc.md')), true, 'bilingual generation smoke renders zh-CN pages too')
+})
+
+test('apply/publish fail closed on pending zh keys without a provider', async () => {
+    const metaRoot = tempDir('tf-reconcile-fail-')
+    await writeMeta(metaRoot, makeSchema())
+    const {nextSchema, nextSkeleton, providerRepo} = await nextSchemaFixture(metaRoot)
+    const before = fs.readFileSync(path.join(metaRoot, 'i18n', 'zh-CN.json'), 'utf8')
+    await assert.rejects(
+        () => reconcileTerraformFragments({
+            metaRoot,
+            schema: nextSchema,
+            skeleton: nextSkeleton,
+            generatedAt: '2026-12-20T00:00:00.000Z',
+            stageRoot: path.join(tempDir('tf-reconcile-fail-stage-'), 'meta'),
+            providerRepo,
+            translationMode: 'apply',
+            translation: {env: {}},
+        }),
+        error => {
+            assert.match(error.message, /TRANSLATION_INCOMPLETE/)
+            assert.equal(error.pending.lane, 'terraform')
+            return true
+        },
+    )
+    assert.equal(fs.readFileSync(path.join(metaRoot, 'i18n', 'zh-CN.json'), 'utf8'), before)
+    await assert.rejects(
+        () => reconcileTerraformFragments({
+            metaRoot,
+            schema: nextSchema,
+            skeleton: nextSkeleton,
+            generatedAt: '2026-12-20T00:00:00.000Z',
+            stageRoot: path.join(tempDir('tf-reconcile-publish-stage-'), 'meta'),
+            providerRepo,
+            translationMode: 'publish',
+        }),
+        /TRANSLATION_INCOMPLETE/,
+    )
+})
+
+test('stale overlay keys are removed and changed summaries are re-translated', async () => {
+    const metaRoot = tempDir('tf-reconcile-cleaning-')
+    await writeMeta(metaRoot, makeSchema())
+    const overlayPath = path.join(metaRoot, 'i18n', 'zh-CN.json')
+    const overlay = JSON.parse(fs.readFileSync(overlayPath, 'utf8'))
+    overlay.summaries['/terraform/removed-page'] = '移除页面'
+    overlay.descriptions['Stale description.'] = '旧描述'
+    fs.writeFileSync(overlayPath, `${JSON.stringify(overlay, null, 2)}\n`)
+    const hash = require('node:crypto').createHash('sha256').update('Old summary source').digest('hex')
+    writeJson(path.join(metaRoot, 'i18n', 'zh-CN.provenance.json'), {
+        schemaVersion: '1.0',
+        locale: 'zh-CN',
+        summaries: {'/terraform': {sourceHash: hash, provenance: 'reviewed'}},
+        descriptions: {},
+    })
+    const schema = makeSchema({nameRequired: false})
+    const projection = await loadProjection()
+    const nextSchema = makeSchema({nameRequired: false})
+    const skeleton = projection.skeletonFromProjection(projection.projectSchema(nextSchema))
+    const stageRoot = path.join(tempDir('tf-reconcile-cleaning-stage-'), 'meta')
+    const calls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient({calls, translations: text => `新译:${text}`})},
+    })
+    assert.ok(calls.length >= 1)
+    const callsText = calls.join('\n')
+    assert.match(callsText, /Provider summary/)
+    assert.doesNotMatch(callsText, /集群资源/)
+    assert.equal(report.removedTranslations.summaries.includes('/terraform/removed-page'), true)
+    assert.equal(report.removedTranslations.descriptions.includes('Stale description.'), true)
+    const staged = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.equal('/terraform/removed-page' in staged.summaries, false)
+    assert.equal('Stale description.' in staged.descriptions, false)
+    assert.equal(staged.summaries['/terraform'], '新译:Provider summary')
+    assert.equal(staged.summaries['/terraform/resources/zillizcloud_cluster'], '集群资源')
+})
+
 test('reconciling the committed tree against the pinned skeleton leaves fragments unchanged', async () => {
     const metaRoot = path.join(__dirname, '..', 'meta')
     const skeleton = JSON.parse(fs.readFileSync(path.join(metaRoot, 'upstream', 'terraform-upstream-skeleton.json'), 'utf8'))
@@ -275,4 +446,140 @@ test('reconciling the committed tree against the pinned skeleton leaves fragment
     const resource = loadPages(stageRoot).byName.get('resource:zillizcloud_cluster')
     assert.equal(resource.nextChannel, 'include')
     assert.equal(resource.example.file, 'examples/resources/zillizcloud_cluster.tf')
+})
+
+function treeBytes(root) {
+    const entries = {}
+    const visit = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+            const full = path.join(directory, entry.name)
+            if (entry.isDirectory()) visit(full)
+            else entries[path.relative(root, full).split(path.sep).join('/')] = fs.readFileSync(full, 'utf8')
+        }
+    }
+    visit(root)
+    return entries
+}
+
+test('agent stage off is byte-identical to an absent agent stage and proposals never mutate staged pages', async () => {
+    const metaRoot = tempDir('tf-reconcile-agent-off-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const plainStage = path.join(tempDir('tf-reconcile-agent-plain-'), 'meta')
+    const offStage = path.join(tempDir('tf-reconcile-agent-off-stage-'), 'meta')
+    const base = {
+        metaRoot,
+        schema,
+        skeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient()},
+    }
+    const plain = await reconcileTerraformFragments({...base, stageRoot: plainStage})
+    const off = await reconcileTerraformFragments({
+        ...base,
+        stageRoot: offStage,
+        agent: {env: {}, artifactDir: path.join(tempDir('tf-reconcile-agent-off-out-'), 'out')},
+    })
+    assert.equal(off.agent, undefined)
+    assert.equal(off.agentDecisionStore, undefined)
+    const normalizePaths = report => JSON.parse(JSON.stringify(report, (key, value) => (key === 'skeleton' && typeof value === 'string' ? '<skeleton>' : value)))
+    assert.deepEqual(normalizePaths(off), normalizePaths(plain))
+    assert.deepEqual(treeBytes(offStage), treeBytes(plainStage))
+
+    let called = 0
+    const proposalsStage = path.join(tempDir('tf-reconcile-agent-proposals-'), 'meta')
+    const artifactDir = tempDir('tf-reconcile-agent-proposals-out-')
+    const proposals = await reconcileTerraformFragments({
+        ...base,
+        stageRoot: proposalsStage,
+        agent: {
+            mode: 'proposals',
+            candidatePages: ['resource:zillizcloud_cluster'],
+            artifactDir,
+            client: {
+                model: 'test-agent-model',
+                async decide() {
+                    called += 1
+                    return JSON.stringify({decisions: [{id: 'resource:zillizcloud_cluster', summary: 'Proposed cluster summary.'}]})
+                },
+            },
+        },
+    })
+    assert.equal(called, 1)
+    assert.equal(proposals.agent.status, 'proposals')
+    assert.equal(proposals.agent.counts.proposals, 1)
+    assert.equal(loadPages(proposalsStage).byName.get('resource:zillizcloud_cluster').summary, 'Reviewed cluster summary')
+    assert.equal(fs.existsSync(path.join(proposalsStage, 'upstream', 'decisions.jsonl')), false)
+    assert.equal(fs.existsSync(path.join(artifactDir, 'prose-patch.proposals.json')), true)
+})
+
+test('enabled agent apply updates staged prose, feeds the zh overlay stage, and writes/copies the decision store', async () => {
+    const metaRoot = tempDir('tf-reconcile-agent-apply-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const stageRoot = path.join(tempDir('tf-reconcile-agent-apply-stage-'), 'meta')
+    const artifactDir = tempDir('tf-reconcile-agent-apply-out-')
+    const agentCalls = []
+    const translationCalls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {
+            client: {
+                model: 'test-translate-model',
+                async decide({user}) {
+                    translationCalls.push(user)
+                    const parsed = JSON.parse(user)
+                    return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+                },
+            },
+        },
+        agent: {
+            mode: 'apply',
+            candidatePages: ['resource:zillizcloud_cluster'],
+            artifactDir,
+            client: {
+                model: 'test-agent-model',
+                async decide({user}) {
+                    agentCalls.push(user)
+                    return JSON.stringify({
+                        decisions: [{
+                            id: 'resource:zillizcloud_cluster',
+                            summary: 'Managed Zilliz Cloud cluster.',
+                            descriptions: {name: 'The cluster display name.'},
+                        }],
+                    })
+                },
+            },
+        },
+    })
+    assert.equal(agentCalls.length, 1)
+    assert.equal(report.agent.status, 'apply')
+    assert.equal(report.agent.counts.applied, 1)
+    assert.equal(report.agentDecisionStore.written, 1)
+    const page = loadPages(stageRoot).byName.get('resource:zillizcloud_cluster')
+    assert.equal(page.summary, 'Managed Zilliz Cloud cluster.')
+    assert.equal(page.attributes.find(attribute => attribute.name === 'name').description, 'The cluster display name.')
+    const overlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.equal(overlay.summaries['/terraform/resources/zillizcloud_cluster'], '译:Managed Zilliz Cloud cluster.')
+    assert.equal(overlay.descriptions['The cluster display name.'], '译:The cluster display name.')
+    assert.ok(translationCalls.some(call => call.includes('/terraform/resources/zillizcloud_cluster summary')))
+    const storePath = path.join(stageRoot, 'upstream', 'decisions.jsonl')
+    const records = fs.readFileSync(storePath, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+    assert.equal(records.length, 1)
+    assert.equal(records[0].lane, 'terraform')
+    assert.equal(records[0].outcome, 'applied')
+
+    const targetRoot = tempDir('tf-reconcile-agent-install-')
+    fs.cpSync(metaRoot, targetRoot, {recursive: true})
+    const lockPath = path.join(targetRoot, 'upstream', 'terraform-upstream-lock.json')
+    fs.writeFileSync(lockPath, JSON.stringify({schemaVersion: '1.0'}, null, 2))
+    const {installTerraformMetaTree} = require('./terraformFragmentReconcile')
+    installTerraformMetaTree({from: stageRoot, to: targetRoot, lockPath, lock: {schemaVersion: '1.0'}})
+    assert.equal(fs.readFileSync(path.join(targetRoot, 'upstream', 'decisions.jsonl'), 'utf8'), fs.readFileSync(storePath, 'utf8'))
 })

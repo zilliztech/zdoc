@@ -39,7 +39,17 @@ function parseRestUpstreamLedger(text, label = 'ledger.json') {
 }
 
 function loadRestUpstreamLedger(filePath) {
-    return parseRestUpstreamLedger(fs.readFileSync(filePath, 'utf8'), path.basename(filePath))
+    const legacy = parseRestUpstreamLedger(fs.readFileSync(filePath, 'utf8'), path.basename(filePath))
+    // US-09 dual-read compatibility: canonical REST decision records live next
+    // to the legacy ledger as decisions.jsonl; legacy stays read-only. A
+    // present-but-broken store fails closed like the legacy file.
+    const decisionsPath = path.join(path.dirname(filePath), 'decisions.jsonl')
+    if (!fs.existsSync(decisionsPath)) return legacy
+    const {readDecisionStoreFile} = require(path.join(__dirname, '..', '..', 'common', 'upstream', 'decision-store'))
+    const {dualReadRestLedger} = require('./restDecisions')
+    const merged = dualReadRestLedger({legacyLedger: legacy, records: readDecisionStoreFile(decisionsPath).records})
+    assertLedgerShape(merged)
+    return merged
 }
 
 // Append-only lookup: the ledger records decisions about upstream deltas; absence means undecided.

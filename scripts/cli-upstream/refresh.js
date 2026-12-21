@@ -23,6 +23,7 @@ const {
     runRefresh,
 } = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh')
 const {extractUpstreamSkeleton} = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstream')
+const {createGatewayClient} = require('../../packages/docs-tooling/src/reference/common/upstream/gateway-client')
 
 const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cli')
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-lock.json')
@@ -38,10 +39,15 @@ function parseArgs(argv) {
         ledger: DEFAULT_LEDGER,
         out: null,
         release: null,
+        mode: null,
         apply: false,
         python: process.env.CLI_UPSTREAM_PYTHON || 'python3',
         git: 'git',
         tokenEnv: 'CLI_UPSTREAM_GITHUB_TOKEN',
+        agentMode: null,
+        agentMaxItems: null,
+        agentDeadlineMs: null,
+        agentDecisions: null,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -58,9 +64,14 @@ function parseArgs(argv) {
             case '--ledger': args.ledger = next(); break
             case '--out': args.out = next(); break
             case '--release': args.release = next(); break
+            case '--mode': args.mode = next(); break
             case '--python': args.python = next(); break
             case '--git': args.git = next(); break
             case '--token-env': args.tokenEnv = next(); break
+            case '--agent-mode': args.agentMode = next(); break
+            case '--agent-max-items': args.agentMaxItems = next(); break
+            case '--agent-deadline-ms': args.agentDeadlineMs = next(); break
+            case '--agent-decisions': args.agentDecisions = next(); break
             case '--apply': args.apply = true; break
             case '--help': args.help = true; break
             default: throw new Error(`unknown argument: ${arg}`)
@@ -69,14 +80,29 @@ function parseArgs(argv) {
     return args
 }
 
+function parsePositiveIntegerArg(value, flag) {
+    if (value === null || value === undefined) return undefined
+    if (!/^[0-9]+$/u.test(String(value))) {
+        throw new Error(`CLI_UPSTREAM_AGENT_LIMITS_INVALID: ${flag} must be a positive integer; got ${JSON.stringify(String(value)).slice(0, 40)}`)
+    }
+    const parsed = Number(value)
+    if (!Number.isInteger(parsed) || parsed <= 0) {
+        throw new Error(`CLI_UPSTREAM_AGENT_LIMITS_INVALID: ${flag} must be a positive integer; got ${JSON.stringify(String(value)).slice(0, 40)}`)
+    }
+    return parsed
+}
+
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--fragments DIR] [--python BIN] [--git BIN] [--token-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--mode report|stage|apply|publish] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--fragments DIR] [--python BIN] [--git BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-max-items N] [--agent-deadline-ms MS] [--agent-decisions PATH]\n')
         return 0
     }
     const privateToken = process.env[args.tokenEnv] || process.env.REST_UPSTREAM_GITHUB_TOKEN || process.env.PRODUCT_DOC_LINKS_GITHUB_TOKEN || null
     const ledger = fs.existsSync(args.ledger) ? JSON.parse(fs.readFileSync(args.ledger, 'utf8')) : null
+    const mode = args.mode || (args.apply ? 'apply' : undefined)
+    const maxItems = parsePositiveIntegerArg(args.agentMaxItems, '--agent-max-items')
+    const deadlineMs = parsePositiveIntegerArg(args.agentDeadlineMs, '--agent-deadline-ms')
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
@@ -85,6 +111,19 @@ async function main(argv) {
         tokens: {private: privateToken, public: process.env.GITHUB_TOKEN || null},
         targetVersion: args.release,
         apply: args.apply,
+        ...(mode ? {mode} : {}),
+        translation: {
+            env: process.env,
+            createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
+        },
+        agent: {
+            ...(args.agentMode ? {mode: args.agentMode} : {}),
+            ...(maxItems !== undefined ? {limits: {maxItems}} : {}),
+            ...(deadlineMs !== undefined ? {limits: {...(maxItems !== undefined ? {maxItems} : {}), deadlineMs}} : {}),
+            ...(args.agentDecisions ? {replayDecisionsPath: args.agentDecisions} : {}),
+            env: process.env,
+            createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
+        },
         extract: ({source}) => extractUpstreamSkeleton({source, pythonBin: args.python, gitBin: args.git, token: privateToken}),
         outDir: args.out,
     })

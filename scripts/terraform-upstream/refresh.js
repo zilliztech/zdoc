@@ -26,6 +26,7 @@ const {
     renderRefreshReportMarkdown,
     runRefresh,
 } = require(path.join(DEFAULT_ROOT, 'upstream', 'terraformUpstreamRefresh'))
+const {createGatewayClient} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'gateway-client'))
 
 function parseArgs(argv) {
     const args = {
@@ -37,7 +38,12 @@ function parseArgs(argv) {
         platform: undefined,
         terraformBin: 'terraform',
         tokenEnv: 'TERRAFORM_UPSTREAM_GITHUB_TOKEN',
+        mode: null,
         apply: false,
+        agentMode: null,
+        agentMaxItems: null,
+        agentDeadlineMs: null,
+        agentDecisions: null,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -53,9 +59,14 @@ function parseArgs(argv) {
             case '--meta': args.meta = next(); break
             case '--out': args.out = next(); break
             case '--release': args.release = next(); break
+            case '--mode': args.mode = next(); break
             case '--platform': args.platform = next(); break
             case '--terraform-bin': args.terraformBin = next(); break
             case '--token-env': args.tokenEnv = next(); break
+            case '--agent-mode': args.agentMode = next(); break
+            case '--agent-max-items': args.agentMaxItems = next(); break
+            case '--agent-deadline-ms': args.agentDeadlineMs = next(); break
+            case '--agent-decisions': args.agentDecisions = next(); break
             case '--apply': args.apply = true; break
             case '--help': args.help = true; break
             default: throw new Error(`unknown argument: ${arg}`)
@@ -64,19 +75,51 @@ function parseArgs(argv) {
     return args
 }
 
+function parsePositiveIntegerArg(value, flag) {
+    if (value === null || value === undefined) return undefined
+    if (!/^[0-9]+$/u.test(String(value))) {
+        throw new Error(`TERRAFORM_UPSTREAM_AGENT_LIMITS_INVALID: ${flag} must be a positive integer; got ${JSON.stringify(String(value)).slice(0, 40)}`)
+    }
+    const parsed = Number(value)
+    if (!Number.isInteger(parsed) || parsed <= 0) {
+        throw new Error(`TERRAFORM_UPSTREAM_AGENT_LIMITS_INVALID: ${flag} must be a positive integer; got ${JSON.stringify(String(value)).slice(0, 40)}`)
+    }
+    return parsed
+}
+
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--meta DIR] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--mode report|stage|apply|publish] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--meta DIR] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-max-items N] [--agent-deadline-ms MS] [--agent-decisions PATH]\n')
         return 0
     }
     const token = process.env[args.tokenEnv] || process.env.GITHUB_TOKEN || null
+    const mode = args.mode || (args.apply ? 'apply' : undefined)
+    const maxItems = parsePositiveIntegerArg(args.agentMaxItems, '--agent-max-items')
+    const deadlineMs = parsePositiveIntegerArg(args.agentDeadlineMs, '--agent-deadline-ms')
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
         metaDir: args.meta,
         targetVersion: args.release,
         apply: args.apply,
+        ...(mode ? {mode} : {}),
+        translation: {
+            env: process.env,
+            createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
+        },
+        agent: {
+            ...(args.agentMode ? {mode: args.agentMode} : {}),
+            ...(maxItems !== undefined || deadlineMs !== undefined ? {
+                limits: {
+                    ...(maxItems !== undefined ? {maxItems} : {}),
+                    ...(deadlineMs !== undefined ? {deadlineMs} : {}),
+                },
+            } : {}),
+            ...(args.agentDecisions ? {replayDecisionsPath: args.agentDecisions} : {}),
+            env: process.env,
+            createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
+        },
         outDir: args.out,
         platform: args.platform,
         terraformBin: args.terraformBin,

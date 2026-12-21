@@ -1,1 +1,1 @@
-## Bitwise operators | PUBLIC
+## Bitwise operators

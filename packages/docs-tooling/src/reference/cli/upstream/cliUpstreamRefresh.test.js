@@ -435,3 +435,264 @@ test('the GitHub reads send Accept and bearer only, and a page that is not a lis
         {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} -> 403`},
     )
 })
+
+test('refresh report lists pending zh-CN keys, apply translates them, and missing provider fails closed', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-translate-'))
+    const metaRoot = path.join(root, 'meta')
+    const lockPath = path.join(metaRoot, 'upstream', 'cli-upstream-lock.json')
+    const skeletonPath = path.join(metaRoot, 'upstream', 'cli-upstream-skeleton.json')
+    const fragmentsRoot = path.join(metaRoot, 'commands')
+    fs.mkdirSync(path.join(metaRoot, 'upstream'), {recursive: true})
+    fs.mkdirSync(fragmentsRoot, {recursive: true})
+    fs.writeFileSync(lockPath, `${JSON.stringify({schemaVersion: '1.0', sources: [BASE_SOURCE]}, null, 2)}\n`)
+    fs.writeFileSync(path.join(metaRoot, 'categories.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        landing: {documentId: 'cli/cli/Overview', labels: {en: 'Overview', 'zh-CN': '概述'}},
+        categories: [{label: 'Cloud Management', dir: 'CloudManagement', groups: [{label: 'Cluster', dir: 'CloudManagement-Cluster'}]}],
+    }, null, 2)}\n`)
+    const fragmentPath = path.join(fragmentsRoot, 'CloudManagement-Cluster.json')
+    fs.writeFileSync(fragmentPath, `${JSON.stringify({
+        schemaVersion: '1.0',
+        category: 'CloudManagement',
+        group: 'Cluster',
+        commands: [{
+            command: 'zilliz cluster list', h1: 'list', dir: 'CloudManagement/CloudManagement-Cluster',
+            baseName: 'Cluster-list', slug: '/cli/cli/Cluster-list', sidebarLabel: 'list', title: 'list | Cloud',
+            order: 1, lifecycle: {addedSince: 'v2.0.x', lastModified: false, deprecatedSince: false, beta: false},
+            summary: 'Lists clusters.', synopsis: 'zilliz cluster list', examples: 'zilliz cluster list',
+            'x-i18n': {'zh-CN': {summary: '列出集群。'}, 'ja-JP': {summary: 'クラスターを一覧します。'}},
+        }],
+    }, null, 2)}\n`)
+    const skeletonWithNew = source => skeletonFor(source, [
+        commandNode('list', ['zilliz', 'cluster']),
+        commandNode('describe', ['zilliz', 'cluster']),
+    ])
+    const opts = {
+        lockPath, skeletonPath, fragmentsRoot,
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonWithNew(source),
+        now: () => '2026-12-05T01:02:03Z',
+    }
+    try {
+        const reportOut = path.join(root, 'report-out')
+        const report = await runRefresh({...opts, mode: 'report', outDir: reportOut})
+        assert.equal(report.status, 'refresh-available')
+        assert.equal(report.narrative.translationsComplete, false)
+        assert.ok(report.narrative.pendingTranslations.includes('zilliz cluster describe zh-CN summary'))
+        assert.equal(fs.existsSync(path.join(reportOut, 'translation-pending.json')), true)
+        assert.equal(JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands.length, 1, 'report mode does not install')
+
+        await assert.rejects(() => runRefresh({...opts, apply: true, translation: {env: {}}}), /TRANSLATION_INCOMPLETE/)
+        assert.equal(JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands.length, 1, 'failed apply leaves the meta tree untouched')
+
+        const client = {
+            model: 'test-model',
+            async decide({user}) {
+                const items = JSON.parse(user).items || []
+                return JSON.stringify({translations: items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+            },
+        }
+        const applied = await runRefresh({...opts, apply: true, outDir: path.join(root, 'apply-out'), translation: {client}})
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.narrative.translationsComplete, true)
+        const commands = JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands
+        const seeded = commands.find(item => item.command === 'zilliz cluster describe')
+        assert.equal(seeded['x-i18n']['zh-CN'].summary, '译:zilliz cluster describe command.')
+        assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+function writeCliRefreshMeta(root) {
+    const metaRoot = path.join(root, 'meta')
+    const lockPath = path.join(metaRoot, 'upstream', 'cli-upstream-lock.json')
+    const skeletonPath = path.join(metaRoot, 'upstream', 'cli-upstream-skeleton.json')
+    const fragmentsRoot = path.join(metaRoot, 'commands')
+    fs.mkdirSync(path.join(metaRoot, 'upstream'), {recursive: true})
+    fs.mkdirSync(fragmentsRoot, {recursive: true})
+    fs.writeFileSync(lockPath, `${JSON.stringify({schemaVersion: '1.0', sources: [BASE_SOURCE]}, null, 2)}\n`)
+    fs.writeFileSync(path.join(metaRoot, 'categories.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        landing: {documentId: 'cli/cli/Overview', labels: {en: 'Overview', 'zh-CN': '概述'}},
+        categories: [{label: 'Cloud Management', dir: 'CloudManagement', groups: [{label: 'Cluster', dir: 'CloudManagement-Cluster'}]}],
+    }, null, 2)}\n`)
+    fs.writeFileSync(path.join(fragmentsRoot, 'CloudManagement-Cluster.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        category: 'CloudManagement',
+        group: 'Cluster',
+        commands: [{
+            command: 'zilliz cluster list', h1: 'list', dir: 'CloudManagement/CloudManagement-Cluster',
+            baseName: 'Cluster-list', slug: '/cli/cli/Cluster-list', sidebarLabel: 'list', title: 'list | Cloud',
+            order: 1, lifecycle: {addedSince: 'v2.0.x', lastModified: false, deprecatedSince: false, beta: false},
+            summary: 'Lists clusters.', synopsis: 'zilliz cluster list', examples: 'zilliz cluster list',
+            'x-i18n': {'zh-CN': {summary: '列出集群。'}, 'ja-JP': {summary: 'クラスターを一覧します。'}},
+        }],
+    }, null, 2)}\n`)
+    return {metaRoot, lockPath, skeletonPath, fragmentsRoot}
+}
+
+test('agent stage off keeps refresh outputs byte-identical to a run without the agent', async () => {
+    const roots = [fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-agent-off-a-')), fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-agent-off-b-'))]
+    try {
+        const fixtures = roots.map(root => {
+            const fixture = writeCliRefreshMeta(root)
+            fixture.outDir = path.join(root, 'out')
+            return fixture
+        })
+        const opts = fixture => ({
+            lockPath: fixture.lockPath,
+            skeletonPath: fixture.skeletonPath,
+            fragmentsRoot: fixture.fragmentsRoot,
+            fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+            tokens: {private: 't'},
+            extract: ({source}) => skeletonFor(source, [
+                commandNode('list', ['zilliz', 'cluster']),
+                commandNode('describe', ['zilliz', 'cluster']),
+            ]),
+            apply: true,
+            outDir: fixture.outDir,
+            now: () => '2026-12-05T01:02:03Z',
+        })
+        const translationClient = {
+            model: 'test-translate-model',
+            async decide({user}) {
+                const parsed = JSON.parse(user)
+                return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+            },
+        }
+        const baseline = await runRefresh({...opts(fixtures[0]), translation: {client: translationClient}})
+        const withOffAgent = await runRefresh({
+            ...opts(fixtures[1]),
+            translation: {client: translationClient},
+            agent: {env: {}, artifactDir: path.join(roots[1], 'agent-out')},
+        })
+        assert.equal(withOffAgent.narrative.agent, undefined)
+        assert.equal(withOffAgent.narrative.agentDecisionStore, undefined)
+        const normalize = value => JSON.parse(JSON.stringify(value).split(roots[1]).join('<root>')).toString()
+        assert.equal(normalize(withOffAgent), normalize(baseline).replaceAll(roots[0], '<root>'))
+        for (const file of ['refresh-plan.json', 'refresh-plan.md', 'translation-pending.json']) {
+            const actual = fs.readFileSync(path.join(fixtures[1].outDir, file), 'utf8').split(roots[1]).join('<root>')
+            const expected = fs.readFileSync(path.join(fixtures[0].outDir, file), 'utf8').split(roots[0]).join('<root>')
+            assert.equal(actual, expected, file)
+        }
+        assert.equal(fs.existsSync(path.join(fixtures[1].metaRoot, 'upstream', 'decisions.jsonl')), false)
+        assert.equal(fs.existsSync(path.join(roots[1], 'agent-out')), false, 'off writes no agent artifacts')
+    } finally {
+        for (const root of roots) fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('enabled CLI prose-patch agent applies in the staged tree, renders the PR section and installs decisions store', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-agent-apply-'))
+    try {
+        const fixture = writeCliRefreshMeta(root)
+        const outDir = path.join(root, 'out')
+        const agentCalls = []
+        const translationCalls = []
+        const report = await runRefresh({
+            lockPath: fixture.lockPath,
+            skeletonPath: fixture.skeletonPath,
+            fragmentsRoot: fixture.fragmentsRoot,
+            fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+            tokens: {private: 't'},
+            extract: ({source}) => skeletonFor(source, [
+                commandNode('list', ['zilliz', 'cluster']),
+                commandNode('describe', ['zilliz', 'cluster']),
+            ]),
+            apply: true,
+            outDir,
+            now: () => '2026-12-05T01:02:03Z',
+            translation: {
+                client: {
+                    model: 'test-translate-model',
+                    async decide({user}) {
+                        translationCalls.push(user)
+                        const parsed = JSON.parse(user)
+                        return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+                    },
+                },
+            },
+            agent: {
+                mode: 'apply',
+                client: {
+                    model: 'test-agent-model',
+                    async decide({user}) {
+                        agentCalls.push(user)
+                        const parsed = JSON.parse(user)
+                        return JSON.stringify({
+                            decisions: parsed.items.map(item => ({id: item.id, summary: `${item.summary} Reviewed by agent.`})),
+                        })
+                    },
+                },
+            },
+        })
+        assert.equal(report.status, 'applied')
+        assert.equal(agentCalls.length, 1)
+        assert.equal(report.narrative.agent.status, 'apply')
+        assert.equal(report.narrative.agent.counts.applied, 1)
+        assert.equal(report.narrative.agentDecisionStore.written, 1)
+        assert.ok(translationCalls.some(call => call.includes('zilliz cluster describe zh-CN summary')))
+        const commands = JSON.parse(fs.readFileSync(path.join(fixture.fragmentsRoot, 'CloudManagement-Cluster.json'), 'utf8')).commands
+        assert.equal(commands.find(item => item.command === 'zilliz cluster describe').summary, 'zilliz cluster describe command. Reviewed by agent.')
+        assert.equal(commands.find(item => item.command === 'zilliz cluster list').summary, 'Lists clusters.', 'off-candidate commands stay untouched')
+        const decisionsPath = path.join(fixture.metaRoot, 'upstream', 'decisions.jsonl')
+        const records = fs.readFileSync(decisionsPath, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+        assert.equal(records.length, 1)
+        assert.equal(records[0].lane, 'cli')
+        assert.equal(records[0].outcome, 'applied')
+        for (const artifact of ['agent-report.json', 'agent-candidates.json', 'agent-decisions.jsonl', 'prose-patch.proposals.json']) {
+            assert.equal(fs.existsSync(path.join(outDir, artifact)), true, artifact)
+        }
+        const markdown = renderRefreshReportMarkdown(report)
+        assert.match(markdown, /### Agent \(prose-patch\)/)
+        assert.match(markdown, /status: \*\*apply\*\*/)
+        assert.match(markdown, /applied: `zilliz cluster describe`/)
+        assert.match(markdown, /review the prose-patch agent|re-read the prose-patch agent applied entries/)
+        assert.match(markdown, /prose-patch agent applied entries/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('enabled CLI agent degrade keeps pending items visible in the PR report', async () => {
+    const report = {
+        status: 'applied',
+        from: {version: '2.0.5', tag: 'zilliz-v2.0.5', commit: PIN},
+        to: {version: '2.0.6', tag: 'zilliz-v2.0.6', commit: BUMP, provenance: {kind: 'version-bump-commit', ref: 'zilliztech/zilliz-cloud#12000'}},
+        gap: null,
+        narrative: {
+            preservedCommands: 1,
+            seededCommands: [],
+            removedCommands: [],
+            seededOptions: [],
+            skippedHiddenCommands: [],
+            pendingTranslations: [],
+            translationsComplete: true,
+            agent: {
+                stage: 'prose-patch',
+                mode: 'proposals',
+                status: 'degraded',
+                reason: 'missing-provider-key',
+                model: null,
+                replayed: false,
+                counts: {items: 2, calls: 0, accepted: 0, applied: 0, proposals: 0, rejected: 0, pending: 2},
+                usage: {totalTokens: 0, costUsd: 0},
+                deadline: {deadlineMs: 1800000, exhausted: false},
+                replay: {used: false, source: null, lineCount: 0},
+                results: {accepted: [], applied: [], proposals: [], rejected: [], pending: [
+                    {id: 'zilliz cluster describe', reason: 'missing-provider-key'},
+                    {id: 'zilliz cluster delete', reason: 'pending-over-cap'},
+                ]},
+            },
+        },
+    }
+    const markdown = renderRefreshReportMarkdown(report)
+    assert.match(markdown, /### Agent \(prose-patch\)/)
+    assert.match(markdown, /missing-provider-key/)
+    assert.match(markdown, /pending items/)
+    assert.match(markdown, /zilliz cluster describe \(missing-provider-key\)/)
+    assert.match(markdown, /zilliz cluster delete \(pending-over-cap\)/)
+    assert.match(markdown, /review the prose-patch agent proposals/)
+})

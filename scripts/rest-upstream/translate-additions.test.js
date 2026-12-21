@@ -9,12 +9,12 @@ const CHANGE_SET = {
     source: 'zilliz-cloud-control-plane',
     diffDigest: 'sha256:' + 'a'.repeat(64),
     entries: [
-        // carries upstream zh already: only ja needs translating
+        // carries upstream zh already: zh must be preserved; ja is still filled
         {diffEntryId: 'upstream-modified|post /v2/x|01-a.json|requestBody|||data|schema|mirror', kind: 'mirror',
             targetFragment: '01-a.json', opPath: '/paths/~1v2~1x/post/requestBody/content/application~1json/schema/properties/data',
             value: {type: 'object', properties: {jobId: {type: 'string', description: 'ID of the job.',
                 'x-i18n': {'zh-CN': {description: '任务 ID'}}}}}, requiredMembership: null, evidence: 'e', override: false},
-        // carries nothing: both locales must be filled
+        // carries nothing: zh goes through the shared translation stage, ja through the independent fill
         {diffEntryId: 'upstream-added-field|post /v2/x|01-a.json|response||200|result|field-uncovered|', kind: 'addition',
             targetFragment: '01-a.json', opPath: '/paths/~1v2~1x/post/responses/200/content/application~1json/schema/properties',
             value: {result: {type: 'string', description: 'The result.'}}},
@@ -23,121 +23,184 @@ const CHANGE_SET = {
     ],
 }
 
-function stubFetch(byCall) {
+function fakeTranslateClient({calls = [], translations = text => `译文:${text}`, fail = false} = {}) {
+    return {
+        model: 'test-model',
+        async decide({system, user}) {
+            const parsed = JSON.parse(user)
+            const items = parsed.items || []
+            calls.push({system, items})
+            if (fail) throw new Error('gateway down')
+            return JSON.stringify({
+                translations: items.map(item => ({
+                    id: item.id,
+                    translation: typeof translations === 'function' ? translations(item.text, item, system) : (translations[item.id] ?? `译文:${item.text}`),
+                })),
+            })
+        },
+    }
+}
+
+test('control-plane apply translates missing zh-CN via the shared stage and preserves reviewed zh values', async () => {
     const calls = []
+    const client = fakeTranslateClient({
+        calls,
+        translations: (text, item, system) => `${system.includes('into Japanese') ? '日本語:' : '中文:'}${text}`,
+    })
+    const {changeSet, report, complete} = await translateChangeSet({
+        changeSet: structuredClone(CHANGE_SET),
+        mode: 'apply',
+        client,
+    })
+    assert.equal(complete, true)
+    assert.equal(report.complete, true)
+    assert.equal(report.pending.complete, true)
+    const mirror = changeSet.entries[0]
+    assert.equal(mirror.value.properties.jobId['x-i18n']['zh-CN'].description, '任务 ID')
+    assert.equal(mirror.value.properties.jobId['x-i18n']['ja-JP'].description, '日本語:ID of the job.')
+    const addition = changeSet.entries[1]
+    assert.equal(addition.value.result['x-i18n']['zh-CN'].description, '中文:The result.')
+    assert.equal(addition.value.result['x-i18n']['ja-JP'].description, '日本語:The result.')
+    assert.equal(changeSet.entries.length, 3)
+    const zhCalls = calls.filter(call => !call.system.includes('into Japanese'))
+    const jaCalls = calls.filter(call => call.system.includes('into Japanese'))
+    assert.equal(zhCalls.length, 1, 'only the missing zh-CN key is sent to the shared zh stage')
+    assert.equal(zhCalls[0].items.length, 1)
+    assert.equal(zhCalls[0].items[0].text, 'The result.')
+    assert.equal(jaCalls.length, 1, 'ja is translated independently')
+})
+
+test('control-plane report lists exact zh-CN pending keys without calling a model or writing', async () => {
+    const before = structuredClone(CHANGE_SET)
+    let called = 0
+    const {changeSet, report, pending} = await translateChangeSet({
+        changeSet: structuredClone(CHANGE_SET),
+        mode: 'report',
+        client: {model: 'x', async decide() { called += 1; throw new Error('must not call report mode') }},
+    })
+    assert.equal(called, 0)
+    assert.deepEqual(changeSet, before)
+    assert.equal(report.complete, false)
+    assert.equal(pending.lane, 'rest')
+    assert.equal(pending.locale, 'zh-CN')
+    assert.deepEqual(pending.pending.map(entry => entry.key), ['upstream-added-field|post /v2/x|01-a.json|response||200|result|field-uncovered|#0'])
+    assert.equal(report.complete, false)
+})
+
+test('control-plane publish verifies zh completeness fail-closed without model calls', async () => {
+    let called = 0
+    const client = {model: 'x', async decide() { called += 1; throw new Error('must not call publish mode') }}
+    await assert.rejects(
+        () => translateChangeSet({changeSet: structuredClone(CHANGE_SET), mode: 'publish', client}),
+        error => {
+            assert.match(error.message, /TRANSLATION_INCOMPLETE/)
+            assert.equal(error.pending.lane, 'rest')
+            return true
+        },
+    )
+    assert.equal(called, 0)
+    const completeSet = structuredClone(CHANGE_SET)
+    completeSet.entries[1].value.result['x-i18n'] = {'zh-CN': {description: '结果。'}}
+    const {report, complete} = await translateChangeSet({changeSet: completeSet, mode: 'publish', client})
+    assert.equal(complete, true)
+    assert.equal(report.mode, 'publish')
+    assert.equal(report.translatedEntries, 0)
+    assert.equal(called, 0)
+})
+
+test('control-plane apply fails closed when model output leaves zh pending or the key is missing', async () => {
+    await assert.rejects(
+        () => translateChangeSet({
+            changeSet: structuredClone(CHANGE_SET),
+            mode: 'apply',
+            client: fakeTranslateClient({fail: true}),
+        }),
+        /TRANSLATION_INCOMPLETE/,
+    )
+    await assert.rejects(
+        () => translateChangeSet({
+            changeSet: structuredClone(CHANGE_SET),
+            mode: 'apply',
+            baseUrl: 'https://gateway.invalid',
+            apiKeyEnv: 'TRANSLATE_TEST_KEY_ABSENT',
+            model: 'm',
+            fetchImpl: async () => { throw new Error('must not call') },
+        }),
+        /REST_UPSTREAM_TRANSLATE_API_KEY_MISSING/,
+    )
+})
+
+test('control-plane changed zh keys are re-translated through the shared stage', async () => {
+    const calls = []
+    const changeSet = structuredClone(CHANGE_SET)
+    const {changeSet: translated} = await translateChangeSet({
+        changeSet,
+        mode: 'apply',
+        changedKeys: ['upstream-modified|post /v2/x|01-a.json|requestBody|||data|schema|mirror#0'],
+        client: fakeTranslateClient({calls, translations: text => `新译:${text}`}),
+    })
+    assert.equal(translated.entries[0].value.properties.jobId['x-i18n']['zh-CN'].description, '新译:ID of the job.')
+    assert.equal(calls[0].items.some(item => item.text === 'ID of the job.'), true)
+})
+
+test('data-plane keeps the unchanged legacy translation path', async () => {
+    process.env.TRANSLATE_TEST_KEY = 'key'
+    const byCall = [
+        {translations: [{i: 0, zh: '任务 ID（新）', ja: 'ジョブ ID'}]},
+        {translations: [{i: 0, zh: '结果。', ja: '結果。'}]},
+    ]
     let index = 0
+    const bodies = []
     const fetchImpl = async (url, options) => {
-        const body = JSON.parse(options.body)
-        calls.push({url, items: body.messages[1].content.split('\n\n')[1].split('\n').filter(Boolean).map(line => JSON.parse(line))})
+        bodies.push({url, body: JSON.parse(options.body)})
         const payload = byCall[index]
         index += 1
         if (payload instanceof Error) return {ok: false, status: 500, text: async () => payload.message}
         return {ok: true, status: 200, text: async () => '', json: async () => ({choices: [{message: {content: JSON.stringify(payload)}}]})}
     }
-    return {calls, fetchImpl}
-}
-
-test('translateChangeSet fills missing locales and keeps upstream zh verbatim', async () => {
-    process.env.TRANSLATE_TEST_KEY = 'key'
-    const {calls, fetchImpl} = stubFetch([
-        {translations: [{i: 0, zh: '任务 ID（日语）', ja: 'ジョブ ID'}]},
-        {translations: [{i: 0, zh: '结果。', ja: '結果。'}]},
-    ])
-    const {changeSet, report} = await translateChangeSet({
-        changeSet: structuredClone(CHANGE_SET), baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY',
-        model: 'm', fetchImpl,
+    const changeSet = {...structuredClone(CHANGE_SET), source: 'milvus-data-plane'}
+    const {changeSet: translated, report} = await translateChangeSet({
+        changeSet,
+        baseUrl: 'https://gateway.invalid',
+        apiKeyEnv: 'TRANSLATE_TEST_KEY',
+        model: 'm',
+        fetchImpl,
     })
+    assert.equal(report.mode, 'legacy')
     assert.equal(report.translatedEntries, 2)
     assert.equal(report.translatedNodes, 2)
-    assert.deepEqual(report.degraded, [])
-    const mirror = changeSet.entries[0]
-    assert.equal(mirror.value.properties.jobId['x-i18n']['zh-CN'].description, '任务 ID')
-    assert.equal(mirror.value.properties.jobId['x-i18n']['ja-JP'].description, 'ジョブ ID')
-    const addition = changeSet.entries[1]
-    assert.deepEqual(addition.value.result['x-i18n'], {'zh-CN': {description: '结果。'}, 'ja-JP': {description: '結果。'}})
-    assert.equal(changeSet.entries.length, 3)
-    // one batch call per translatable entry; non-translatable kinds untouched
-    assert.equal(calls.length, 2)
-    assert.ok(calls.every(call => call.url === 'https://gateway.invalid/v1/chat/completions'))
+    // legacy keeps upstream zh verbatim? It translates when missing; mirror has upstream zh so only ja filled; addition both.
+    assert.equal(translated.entries[0].value.properties.jobId['x-i18n']['zh-CN'].description, '任务 ID')
+    assert.equal(translated.entries[0].value.properties.jobId['x-i18n']['ja-JP'].description, 'ジョブ ID')
+    assert.deepEqual(translated.entries[1].value.result['x-i18n'], {'zh-CN': {description: '结果。'}, 'ja-JP': {description: '結果。'}})
+    assert.equal(bodies.length, 2)
+    assert.ok(bodies.every(call => call.url === 'https://gateway.invalid/v1/chat/completions'))
 })
 
-test('an entry whose translation cannot be completed is dropped to the degrade list, never half-applied', async () => {
+test('data-plane legacy still drops an entry whose translation cannot be completed', async () => {
     process.env.TRANSLATE_TEST_KEY = 'key'
-    const {fetchImpl} = stubFetch([
-        {translations: [{i: 0, zh: '任务 ID（日语）', ja: 'ジョブ ID'}]},
-        new Error('gateway down'),
-        new Error('gateway down'),
-        new Error('gateway down'),
-    ])
-    const {changeSet, report} = await translateChangeSet({
-        changeSet: structuredClone(CHANGE_SET), baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY',
-        model: 'm', retries: 4, fetchImpl,
-    })
-    assert.deepEqual(report.degraded.map(entry => entry.diffEntryId),
-        ['upstream-added-field|post /v2/x|01-a.json|response||200|result|field-uncovered|'])
-    assert.ok(!changeSet.entries.some(entry => entry.kind === 'addition'))
-    // the mirror survived (its first batch succeeded)
-    assert.equal(changeSet.entries.length, 2)
-})
-
-test('a degraded-then-completed response still fails the post-verify when lines are missing', async () => {
-    process.env.TRANSLATE_TEST_KEY = 'key'
-    // model returns only one of two requested nodes: dropped, not partial
-    const {fetchImpl} = stubFetch([
-        {translations: [{i: 0, zh: '任务 ID（日语）', ja: 'ジョブ ID'}]},
-        {translations: [{i: 0, zh: '结果。', ja: ''}]},
-        {translations: [{i: 0, zh: '结果。', ja: ''}]},
-        {translations: [{i: 0, zh: '结果。', ja: ''}]},
-    ])
-    const {changeSet, report} = await translateChangeSet({
-        changeSet: structuredClone(CHANGE_SET), baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY',
-        model: 'm', retries: 4, fetchImpl,
-    })
-    assert.equal(report.degraded.length, 1)
-    assert.ok(!changeSet.entries.some(entry => entry.kind === 'addition'))
-})
-
-
-
-test('entries with zero pending prose pass through without a model call and never false-fail', async () => {
-    process.env.TRANSLATE_TEST_KEY = 'key'
-    // the milvus structure-only shape: mirrors carry no prose at all, so the
-    // translate stage has nothing to do — it must succeed with zero model
-    // calls, not report ALL_DEGRADED (P1-B regression)
-    const changeSet = {
-        schemaVersion: '1.0', source: 's', diffDigest: 'sha256:' + 'a'.repeat(64),
-        entries: [
-            {diffEntryId: 'm1', kind: 'mirror', targetFragment: '01-a.json', opPath: '/p',
-                value: {type: 'object', properties: {id: {type: 'string'}}}, requiredMembership: null, evidence: 'e', override: false},
-            {diffEntryId: 'm2', kind: 'mirror', targetFragment: '01-a.json', opPath: '/q',
-                value: {type: 'string'}, requiredMembership: null, evidence: 'e', override: false},
-        ],
+    let calls = 0
+    const fetchImpl = async () => {
+        calls += 1
+        return {ok: false, status: 500, text: async () => 'gateway down'}
     }
-    let called = 0
-    const {changeSet: translated, report} = await translateChangeSet({
-        changeSet, baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY', model: 'm',
-        fetchImpl: async () => { called += 1; throw new Error('must not be called') },
-    })
-    assert.equal(called, 0)
-    assert.equal(report.translatedEntries, 0)
-    assert.deepEqual(report.degraded, [])
-    assert.equal(translated.entries.length, 2)
-})
-
-test('every entry degrading fails with its own code, not an opaque schema error', async () => {
-    process.env.TRANSLATE_TEST_KEY = 'key'
-    const {fetchImpl} = stubFetch([new Error('gateway down'), new Error('gateway down'), new Error('gateway down'), new Error('gateway down')])
     await assert.rejects(
-        translateChangeSet({changeSet: structuredClone(CHANGE_SET), baseUrl: 'https://gateway.invalid',
-            apiKeyEnv: 'TRANSLATE_TEST_KEY', model: 'm', retries: 4, fetchImpl}),
+        () => translateChangeSet({
+            changeSet: {...structuredClone(CHANGE_SET), source: 'milvus-data-plane'},
+            baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY', model: 'm', retries: 4, fetchImpl,
+        }),
         /REST_UPSTREAM_TRANSLATE_ALL_DEGRADED/,
     )
+    assert.ok(calls > 0)
 })
 
-test('missing api key fails closed before any model call', async () => {
+test('missing api key fails closed before any model call on the control-plane apply path', async () => {
     let called = 0
     await assert.rejects(
-        translateChangeSet({changeSet: CHANGE_SET, baseUrl: 'https://gateway.invalid', apiKeyEnv: 'TRANSLATE_TEST_KEY_ABSENT', model: 'm', fetchImpl: async () => {called += 1}}),
+        translateChangeSet({
+            changeSet: structuredClone(CHANGE_SET), baseUrl: 'https://gateway.invalid',
+            apiKeyEnv: 'TRANSLATE_TEST_KEY_ABSENT', model: 'm', fetchImpl: async () => { called += 1 },
+        }),
         /REST_UPSTREAM_TRANSLATE_API_KEY_MISSING/,
     )
     assert.equal(called, 0)
@@ -154,15 +217,9 @@ test('missingLanguage and proseNodes agree on the ladder problem', () => {
     const node = {description: 'x', 'x-i18n': {'zh-CN': {description: '中'}, 'ja-JP': {description: '日'}}}
     assert.equal(missingLanguage(node, 'zh-CN'), false)
     assert.equal(missingLanguage(node, 'ja-JP'), false)
-    // the walker must not treat translations as new source prose
     assert.deepEqual(proseNodes(node), [node])
 })
 
-// The CLI entry never ran anywhere before the first mirror-model refresh
-// dispatch (the replay drives translateChangeSet directly), so a broken
-// import contract surfaced as `parseArgs is not a function` only in CI.
-// Smoke-test the argv path: missing required flags must fail with the usage
-// line, not with a module-level TypeError.
 test('the CLI fails with usage, not a TypeError, when flags are missing', () => {
     const {spawnSync} = require('node:child_process')
     const repositoryRoot = path.resolve(__dirname, '../..')

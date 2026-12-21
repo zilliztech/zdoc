@@ -1,4 +1,4 @@
-# Cloud SDK reference (P0)
+# Cloud SDK reference
 
 Generated reference for the `zilliz-sdk` Python package (the `ZillizCloudClient`
 cloud SDK — **not** pymilvus), produced from in-repo fragments under `meta/` by
@@ -116,7 +116,7 @@ gates), with the pinned SDK source as the capability truth.
   publishes zh-CN via the `chineseTranslation` source, the fetch pipeline
   regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
   the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
-  ja-JP remains deferred (D8).
+  ja-JP remains deferred and independent of the zh-CN gate (D1).
 - **PR-8a / US-08B landed (2026-12-21):** cloud-sdk zh-CN `summaries` land in
   the same refresh/PR as English through the shared translation stage
   (`common/upstream/translation-stage.js`) and shared D6 provider chain
@@ -135,6 +135,31 @@ gates), with the pinned SDK source as the capability truth.
   `CLOUD_SDK_TRANSLATION_MISSING`, legacy `methodSummaries` ignored), and the
   refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
   P3b docstrings/params/examples remain out of scope.
+
+- **US-11 landed (2026-12-21): agent completeness + fixture decoupling.**
+  The describe+triage stage's default `maxItems=60` overflow is
+  `process-partial-with-pending` (configurable `pending-only`): over the cap it
+  processes the deterministic candidate prefix and lists every remaining
+  candidate as `pending-over-cap` in the report/PR body instead of a
+  zero-call `over-item-cap` skip. The refresh workflow exposes dispatch input
+  `agent_max_items` over repository variable
+  `CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS` with safe positive-integer validation
+  and fallback to the lane default. Final outcomes
+  (`accepted`/`rejected`/`deferred`/`needs_human`/`applied` with candidate id,
+  input hash, actor, scope, reason/evidence) are appended to the canonical
+  long-term store `meta/upstream/decisions.jsonl` through the shared
+  `common/upstream/decision-store.js` reader/writer/schema (US-06);
+  `upstream/cloudSdkDecisionStore.js` is only the narrow adapter mapping the
+  describe+triage report outcomes/candidate records to normalized decisions and
+  staging the merged store for installation, while `agent-candidates.json`,
+  `agent-report.json`, `agent-decisions.jsonl` and
+  `describe-triage.proposals.json` remain short-term run artifacts;
+  `--agent-decisions` replay works from the artifact at zero gateway calls and
+  never overwrites the recording. The refresh,
+  translation and generator test suites now run against a frozen minimal
+  synthetic SDK fixture under `upstream/fixtures/minimal-sdk/` instead of the
+  495-page committed skeleton; the publication-contract parity/fragment suites
+  still validate the real committed tree.
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
@@ -255,12 +280,15 @@ sidebar nests plane → client → method with `()` labels on method entries.
   and the spec-generated exclusion lists include the fourth lane (`cloud-sdk`).
   Generation fails closed (`CLOUD_SDK_TRANSLATION_MISSING` /
   `CLOUD_SDK_TRANSLATION_INCOMPLETE`) on a missing or partial overlay.
-- `cloudSdkUpstreamRefresh`'s staging smoke gate stays English-only because a
-  refresh that adds pages has no zh overlay for them yet; publication
-  validation fails closed on the missing zh summary until the PR updates
-  `meta/i18n/zh-CN.json`.
-- ja-JP stays deferred (D8): no `localizedSites` entry, so every ja selector
-  returns no targets.
+- `cloudSdkUpstreamRefresh`'s staging smoke gate generates both `en` and
+  `zh-CN`; missing or changed zh summary keys are completed in the same
+  refresh/PR by the shared translation stage into the staged
+  `meta/i18n/zh-CN.json` overlay (preserving reviewed entries and recording
+  source hashes in `meta/i18n/zh-CN.provenance.json`). `report` mode lists the
+  exact pending keys in `translation-pending.json` and writes nothing;
+  `stage`/`apply`/`publish` fail closed while any zh summary remains pending.
+- ja-JP stays deferred and independent of the zh-CN gate (D1): no
+  `localizedSites` entry, so every ja selector returns no targets.
 
 ## Commands
 
@@ -271,10 +299,10 @@ node -e "require('./packages/docs-tooling/src/reference/cloud-sdk/cloudSdkGen').
 # Parity: fragments vs committed skeleton + computed rest anchors
 node -e "console.log(require('./packages/docs-tooling/src/reference/cloud-sdk/cloudSdkParity').verify())"
 
-# P0 contract suite
+# Publication contract suite
 pnpm test:cloud-sdk-publication-contract
 
-# P1 + P2 upstream suite (fully stubbed: fetch/git/python injected) + shared lane contract
+# Upstream lane suite (fully stubbed: fetch/git/python injected) + shared lane contract
 pnpm test:cloud-sdk-upstream
 
 # Live read-only loop (needs a contents:read token on the private monorepo)

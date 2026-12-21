@@ -1,7 +1,7 @@
 
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### Add a sub-field to an existing StructArray field | PUBLIC
+### Add a sub-field to an existing StructArray field
 
 Use `add_collection_field()` with the sub-field path as the field name to add a sub-field to a StructArray field that already holds data. This workflow is supported on Dedicated Clusters compatible with Milvus v3.0.x; it is not yet available on On-Demand Clusters. To add a sub-field, do as follows:
 
