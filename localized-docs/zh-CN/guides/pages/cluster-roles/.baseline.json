@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "cluster-roles",
-    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
-    "file_sha256": "28322e0b0dff5e99a4a057f405bad2fe9cf5c4f71ac1d04eeba81ec05b50f9b1",
+    "file_sha256": "0d2f07b480fde30bcc5510060fa1f36a6f04e4a566535dbe1eae83c06906410a",
     "channels": {
-      "current_sha256": "330c88a46a56bd2a4e267c0f9b3b606d6a55c7955818bff4d62d08cd676bf193",
-      "next_sha256": "330c88a46a56bd2a4e267c0f9b3b606d6a55c7955818bff4d62d08cd676bf193"
+      "current_sha256": "4297a937b12c8e4e611420974db390c63d53bf8c81518306cf4721c5625a9a3e",
+      "next_sha256": "4297a937b12c8e4e611420974db390c63d53bf8c81518306cf4721c5625a9a3e"
     }
   },
   "zh_reviewed": {
     "source_sha256": "604d40a4cbb38e54ff200e6743e9077600caf8994d39f986123e0d8680a71d1f",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:52:52.870Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -40,31 +40,31 @@
     },
     {
       "anchor": "创建自定义集群角色create-a-custom-cluster-role",
-      "en_sha256": "9fee9aacbff0402cace070b5755924aa5933f0edcdfdbcc6f22805cba1e9799e",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "3a420f80823d6bfd01d20c95198fd913cea1d6862237ba29c592fee7812a9b8f",
       "code_blocks": []
     },
     {
       "anchor": "grant-a-role-to-a-user",
-      "en_sha256": "5f200f6606dcd55bdea97a9578b92d3000867c304f85c4b8978dc62c0fcf5957",
+      "en_sha256": "1f593cd160f588be3dd7780b30fa6ef21ed4d3fed2e9dd1c4f577a1e9cf91fa8",
       "zh_sha256": "2b112c5dd19446b3221b82dba29e967d9c1092fd9098d585d2b24dfdb943357b",
       "code_blocks": []
     },
     {
       "anchor": "revoke-a-role-from-a-user",
-      "en_sha256": "f9215a3ffed58cbd6e2b1bb99b8ed85e7ed8d6686f3fed0ce97e2df203324ce4",
+      "en_sha256": "449eb2855c50dd92106130b07075183bac084edb3982d20fd7a73f3ddbf04f75",
       "zh_sha256": "b4e338fcd18da58a56fd8990c1057dd59695997a743d23c3aded299a147ac22b",
       "code_blocks": []
     },
     {
       "anchor": "edit-a-custom-cluster-role",
-      "en_sha256": "5560e8ea962ad1eebebb499890029b48081f9073f6cef9421b09309c34dc7a99",
+      "en_sha256": "206f395cf5bafc98cc2fb8cbbe7b3f4ed6ea6d4e55a612b0b102c25ea9ff12d7",
       "zh_sha256": "846a2022da27fe50f28bca9fd3727c1cde7625597f94de3d1bb6879653bf2976",
       "code_blocks": []
     },
     {
       "anchor": "delete-a-custom-cluster-role",
-      "en_sha256": "3daf48bf89e2517ede01eecf46c057c6a4e4f027d04355284798674f27109286",
+      "en_sha256": "0a4511f23584e04cd4b72dfdab791ee418e7351c09de93252ff47160962dc1a6",
       "zh_sha256": "a2deadf7730f19577331878c4f7642349f15a2b1c5dc61e8b2c80f51dc06f487",
       "code_blocks": []
     }
