@@ -1,7 +1,7 @@
 ---
 title: "StructArray 演算子 | BYOC"
 slug: /struct-array-filtering
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -37,11 +37,11 @@ StructArray 演算子では、スカラーサブフィールドと配列サブ�
 
 | 目的 | 使用するもの |
 | --- | --- |
-| スカラー条件に一致する要素に要素レベルベクトル検索を制限する。 | `element_filter` |
-| 同じ Struct 要素内で複数のスカラー条件を一致させる。 | `element_filter` |
-| 少なくとも 1 つの Struct 要素が述語を満たすエンティティのみを返す。 | `MATCH_ANY` |
-| すべての Struct 要素が述語を満たすエンティティのみを返す。 | `MATCH_ALL` |
-| 少なくとも、最大で、またはちょうど `N` 個の Struct 要素が述語を満たすエンティティのみを返す。 | `MATCH_LEAST`, `MATCH_MOST`, または `MATCH_EXACT` |
+| スカラー条件に一致する要素に要素レベルベクトル検索を制限します。 | `element_filter` |
+| 同じ Struct 要素内で複数のスカラー条件を一致させます。 | `element_filter` |
+| 少なくとも 1つの Struct 要素が述語を満たすエンティティのみを返します。 | `MATCH_ANY` |
+| すべての Struct 要素が述語を満たすエンティティのみを返します。 | `MATCH_ALL` |
+| 少なくとも、最大で、またはちょうど `N` 個の Struct 要素が述語を満たすエンティティのみを返します。 | `MATCH_LEAST`、`MATCH_MOST`、または `MATCH_EXACT` |
 | 特定の位置（最初のチャンクなど）にある Struct 要素を確認します。 | `chunks[0][section]` などの位置指定パス |
 | エンティティ内の Struct 要素数でフィルタリングします。 | `array_length(chunks)` |
 | 同じ要素に対する条件を組み合わせずに、いずれかの Struct 要素がサブフィールド値を持つかどうかを確認します。 | `chunks[section]` などのサブフィールドパスに対する `array_contains`、`array_contains_any`、または `array_contains_all` |
@@ -143,17 +143,17 @@ element_filter(chunks, $[quality_score] > 0.9) && category == "index"
 
 | 演算子 | 意味 |
 | --- | --- |
-| `MATCH_ANY(field, predicate)` | 少なくとも 1 つの Struct 要素が述語を満たします。 |
+| `MATCH_ANY(field, predicate)` | 少なくとも 1つの Struct 要素が述語を満たします。 |
 | `MATCH_ALL(field, predicate)` | すべての Struct 要素が述語を満たします。 |
 | `MATCH_LEAST(field, predicate, threshold=N)` | 少なくとも `N` 個の Struct 要素が述語を満たします。 |
-| `MATCH_MOST(field, predicate, threshold=N)` | 高々 `N` 個の Struct 要素が述語を満たします。 |
+| `MATCH_MOST(field, predicate, threshold=N)` | 最大 `N` 個の Struct 要素が述語を満たします。 |
 | `MATCH_EXACT(field, predicate, threshold=N)` | ちょうど `N` 個の Struct 要素が述語を満たします。 |
 
-`MATCH_ANY` と `element_filter` はどちらも、少なくとも 1 つの Struct 要素が述語を満たすことを表現できます。行レベルフィルタリングのみが必要な場合は `MATCH_ANY` を使用してください。要素レベルベクトル検索に参加する Struct 要素をフィルタリングするなど、要素レベルの制約が必要な場合は `element_filter` を使用してください。
+`MATCH_ANY` と `element_filter` はどちらも、少なくとも 1つの Struct 要素が述語を満たすことを表現できます。行レベルフィルタリングのみが必要な場合は `MATCH_ANY` を使用してください。要素レベルベクトル検索に参加する Struct 要素をフィルタリングするなど、要素レベルの制約が必要な場合は `element_filter` を使用してください。
 
 ### MATCH_ANY\{#matchany}
 
-`MATCH_ANY` は、StructArray 内の少なくとも 1 つの要素が述語を満たす場合に `true` と評価されます。
+`MATCH_ANY` は、StructArray 内の少なくとも 1つの要素が述語を満たす場合に `true` と評価されます。
 
 ```text
 MATCH_ANY(chunks, $[section] == "index")
@@ -327,7 +327,7 @@ chunks is null
 chunks is not null
 ```
 
-適用可能性については、[null 許容と動的スキーマの制限](./struct-array-limits#nullable-and-dynamic-schema-limits) を参照してください。エンティティ A とエンティティ B はどちらも NULL 以外の StructArray 値を持っています。
+適用条件については、[null 許容と動的スキーマの制限](./struct-array-limits#nullable-and-dynamic-schema-limits) を参照してください。エンティティ A とエンティティ B はどちらも NULL 以外の StructArray 値を持っています。
 
 ## サポートされる述語\{#supported-predicates}
 
@@ -335,7 +335,7 @@ chunks is not null
 
 | サブフィールド型 | 要素レベル述語のサポート |
 | --- | --- |
-| `BOOL` | `$[has_code] == true` や `!($[has_code] == true)` のようなスカラー述語。`$[has_code]` のような裸の boolean 式は避けてください。 |
+| `BOOL` | `$[has_code] == true` や `!($[has_code] == true)` のようなスカラー述語。`$[has_code]` のような単独の boolean 式は避けてください。 |
 | `INT8`, `INT16`, `INT32`, `INT64` | 比較、連鎖範囲、`in`、`not in`、`+`、`-`、`*`、`/`、`%` を使った算術式の後に比較を続ける形式、および論理結合。 |
 | `FLOAT`, `DOUBLE` | 比較、連鎖範囲、`in`、`not in`、`+`、`-`、`*`、`/` を使った算術式の後に比較を続ける形式、および論理結合。浮動小数点サブフィールドでは `%` 演算子はサポートされません。 |
 | `VARCHAR` | 文字列比較、連鎖範囲、`in`、`not in`、`like`、`=~`、`!~`、および論理結合。 |
@@ -359,7 +359,7 @@ chunks is not null
 
 - `$[subfield] is null` と `$[subfield] is not null` は常に true または false になります。これらは現在の要素の有効性を読み取るため、`$[lang] is null` は `lang` 値が null である要素に正確に一致します。
 
-- 配列サブフィールドでは、`$[tags]` に対する `array_contains*` は null の内側の値をスキップし、null の内側の配列には決して一致しません。`array_length($[tags])` は null の内側の値をカウントし、`$[tags] is null` は null の内側の配列に対してのみ true になります。
+- 配列サブフィールドでは、`$[tags]` に対する `array_contains*` は内側の null 値をスキップし、内側の配列が null の場合は一致しません。`array_length($[tags])` は内側の null 値をカウントし、`$[tags] is null` は内側の配列が null の場合にのみ true になります。
 
 ```python
 # Chunks whose language is unknown.
@@ -380,7 +380,7 @@ MATCH_ANY(chunks, array_contains($[tags], "tuning"))
 
 - `text_match(field, "...")` や `phrase_match(field, "...")` などのテキスト一致関数。
 
-- JSON path 構文、JSON path に対する `exists`、または `json_contains`、`json_contains_all`、`json_contains_any` などの JSON 関数。
+- JSON パス構文、JSON パスに対する `exists`、または `json_contains`、`json_contains_all`、`json_contains_any` などの JSON 関数。
 
 - スカラーサブフィールドの `$[subfield]` に対する `array_contains`、`array_contains_all`、`array_contains_any`、`array_length` などの配列コンテナ関数。代わりに、行レベル述語の `chunks[section]` などのサブフィールドパスでこれらの関数を使用してください。スカラー `ARRAY` サブフィールドの `$[tags]` ではサポートされます。
 
@@ -405,7 +405,7 @@ MATCH_ANY(chunks, array_contains($[tags], "tuning"))
 
 - `$[subfield]` は `element_filter` または `MATCH_*` 述語の内部でのみ使用してください。たとえば、`array_length($[section])` は拒否されます。
 
-- `$[subfield]` を JSON path、配列コンテナ、またはベクトルフィールド参照として使用しないでください。
+- `$[subfield]` を JSON パス、配列コンテナ、またはベクトルフィールド参照として使用しないでください。
 
 - 別の StructArray 演算子の内部に `element_filter` や `MATCH_*` をネストしないでください。
 

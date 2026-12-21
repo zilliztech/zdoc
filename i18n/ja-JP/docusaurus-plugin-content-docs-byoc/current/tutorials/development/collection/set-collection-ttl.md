@@ -1,12 +1,12 @@
 ---
-title: "コレクションの TTL を設定する | BYOC"
+title: "コレクション TTL を設定する | BYOC"
 slug: /set-collection-ttl
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud では、Time-to-Live（TTL）ポリシーを使用してエンティティを自動的に期限切れにできます。期限切れのエンティティはクエリおよび検索結果にすぐに表示されなくなり、次の Compaction サイクルでストレージから物理的に削除されます。通常、これは 24 時間以内に実行されます。 | BYOC"
+description: "Zilliz Cloud は、Time-to-Live（TTL）ポリシーを使用してエンティティの有効期限を自動的に切ることができます。期限切れのエンティティはクエリ結果および検索結果に直ちに表示されなくなり、次の Compaction サイクル（通常は 24 時間以内）でストレージから物理的に削除されます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-set-collection-ttl
@@ -20,33 +20,33 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# コレクションの TTL を設定する
+# コレクション TTL を設定する
 
-Zilliz Cloud では、**Time-to-Live（TTL）** ポリシーを使用してエンティティを自動的に期限切れにできます。期限切れのエンティティはクエリおよび検索結果にすぐに表示されなくなり、次の Compaction サイクルでストレージから物理的に削除されます。通常、これは 24 時間以内に実行されます。
+Zilliz Cloud は、**Time-to-Live（TTL）** ポリシーを使用してエンティティの有効期限を自動的に切ることができます。期限切れのエンティティはクエリ結果および検索結果に直ちに表示されなくなり、次の Compaction サイクル（通常は 24 時間以内）でストレージから物理的に削除されます。
 
-TTL には次の 2 つのモードがあります。
+TTL には次の 2つのモードがあります。
 
-- **コレクションレベルの TTL** — すべてのエンティティで共有される単一の保持期間です。`collection.ttl.seconds` プロパティで設定します。
+- **コレクションレベルの TTL**：すべてのエンティティで共有される単一の保持期間で、`collection.ttl.seconds` プロパティを通じて設定します。
 
-- **エンティティレベルの TTL** — 各エンティティは、専用の `TIMESTAMPTZ` フィールドに独自の絶対有効期限を持ちます。このフィールドは、`ttl_field` プロパティによって TTL フィールドとして指定されます。
+- **エンティティレベルの TTL**：各エンティティが専用の `TIMESTAMPTZ` フィールドに独自の絶対有効期限を持ち、`ttl_field` プロパティで TTL フィールドとして指定されます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-この機能はマネージドコレクションにのみ適用されます。
+この機能は管理対象コレクションにのみ適用されます。
 
 </Admonition>
 
-## 制限\{#limits}
+## 制限事項\{#limits}
 
-- 2 つの TTL モードは相互に排他的です。コレクションで `collection.ttl.seconds` と `ttl_field` を同時に設定することはできません。切り替えるには、[2 つのモード間の移行](./set-collection-ttl#migrate-between-the-two-modes) を参照してください。
+- 2つの TTL モードは相互に排他的です。コレクションでは `collection.ttl.seconds` と `ttl_field` を同時に設定できません。切り替えるには、[2つのモード間で移行する](./set-collection-ttl#migrate-between-the-two-modes) を参照してください。
 
-- コレクションレベルの TTL は、コレクション全体に 1 つの保持期間を適用します。特定の行に異なる有効期間が必要な場合は、エンティティレベルの TTL を使用してください。
+- コレクションレベルの TTL は、コレクション全体に単一の期間を適用します。特定の行に異なる有効期間が必要な場合は、エンティティレベルの TTL を使用してください。
 
-- エンティティレベルの TTL に使用するフィールドは `TIMESTAMPTZ` である必要があります。その他の型は拒否されます。
+- エンティティレベルの TTL に使用するフィールドは `TIMESTAMPTZ` である必要があります。それ以外の型は拒否されます。
 
-- コレクションごとに TTL フィールドは 1 つだけです。スキーマには複数の `TIMESTAMPTZ` フィールドを含めることができますが、`ttl_field` で指定できるのはそのうち 1 つだけです。
+- TTL フィールドはコレクションごとに 1つです。スキーマには複数の `TIMESTAMPTZ` フィールドを含めることができますが、`ttl_field` に指定できるのは 1つだけです。
 
-- `ttl_field` を削除しても、期限切れのエンティティが再び表示されることはありません。期限切れのエンティティを復元するには、`NULL` または将来の有効期限タイムスタンプを指定して upsert してください。
+- `ttl_field` を削除しても、期限切れのエンティティが再び表示されることはありません。期限切れのエンティティを復元するには、`NULL` または将来の有効期限タイムスタンプを指定して upsert します。
 
 ## 概要\{#overview}
 
@@ -56,37 +56,37 @@ TTL には次の 2 つのモードがあります。
 
 ### TTL を使用する場合\{#when-to-use-ttl}
 
-保持が **ポリシー** である場合、TTL が適切な手段です。特定のエンティティが最終的に削除されるべきであることを事前に把握しており、cron ジョブを作成することなくクラスターにそのポリシーを適用したい場合に使用します。
+TTL は、保持が**ポリシー**である場合に適した手段です。つまり、特定のエンティティをいずれ削除する必要があることを事前に把握しており、cron ジョブを作成せずにクラスターでそのポリシーを適用したい場合に使用します。
 
-一般的なシナリオは次のとおりです。
+主なシナリオは次の通りです。
 
-- **時間枠で区切られたデータセット。** ログ、メトリクス、イベント、または短命な特徴量キャッシュの直近 N 日分のみを保持します。
+- **期間指定されたデータセット**：ログ、メトリクス、イベント、または短期間の特徴量キャッシュのうち、直近 N 日分のみを保持します。
 
-- **マルチテナントのコレクション。** 同じコレクション内で、テナントごとに異なる保持期間を設定します。
+- **マルチテナントコレクション**：同じコレクション内で、テナントごとに保持期間が異なります。
 
-- **レコード単位の保持ポリシー。** IoT パイプライン、ドキュメントストア、または MLOps 特徴量ストアで、ドキュメントごとの有効期間を設定します。
+- **レコードごとの保持ポリシー**：IoT パイプライン、ドキュメントストア、または MLOps フィーチャーストアにおけるドキュメントごとの有効期間です。
 
-- **ホットデータとコールドデータの混在。** 短命なエンティティと長期間保持するエンティティを同じコレクション内に共存させます。
+- **ホットデータとコールドデータの混在**：同じコレクション内で、短命なエンティティと長期的なエンティティが共存します。
 
-- **コンプライアンスに基づく期限切れ。** 各レコードが独自の「削除期限」を持つ、GDPR 形式のデータ最小化です。
+- **コンプライアンス主導の有効期限**：各レコードが独自の「delete by」日付を持つ GDPR 形式のデータ最小化です。
 
-- **ビジネス上の時刻に基づく期限切れ。** エンティティが、特定の絶対時点（キャンペーンの終了、セッションの期限切れなど）までのみ有効なレコードを表す場合に使用します。
+- **ビジネス時刻に基づく有効期限**：エンティティが表すレコードが、キャンペーンの終了やセッションの期限切れなど、特定の絶対時点までのみ有効である場合です。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-期限切れのエンティティは、検索結果やクエリ結果に表示されません。ただし、後続のデータ Compaction が実行されるまでストレージに残る可能性があります。この Compaction は、次の 24 時間以内に実行される必要があります。
+期限切れのエンティティは、検索結果にもクエリ結果にも表示されません。ただし、後続のデータ Compaction が実行されるまでストレージに残る場合があります。このデータ Compaction は、今後 24 時間以内に実行される必要があります。
 
 </Admonition>
 
 ### TTL モード\{#ttl-modes}
 
-2 つのモードは、保持に関する異なる課題に対応します。
+2つのモードは、異なる保持要件に対応します。
 
-- **コレクションレベルの TTL** は、すべてのエンティティに単一の保持期間を適用します。各エンティティは `insert_ts + ttl_seconds` で期限切れになります。
+- **コレクションレベルの TTL**：すべてのエンティティに単一の保持期間を適用します。各エンティティは `insert_ts + ttl_seconds` の時点で期限切れになります。
 
-- **エンティティレベルの TTL** では、各エンティティが独自の絶対有効期限を `TIMESTAMPTZ` フィールドに保存できます。このフィールドの値が `NULL` の場合、そのエンティティは期限切れになりません。
+- **エンティティレベルの TTL**：各エンティティが独自の絶対有効期限を `TIMESTAMPTZ` フィールドに保存できるようにします。このフィールドの値が `NULL` の場合、エンティティは期限切れになりません。
 
-コレクションは一度に **1 つ** のモードを使用します。2 つのモードは相互に排他的です。モードの切り替えは複数の手順を必要とする操作です。2 つのモード間の移行を参照してください。
+コレクションは一度に**1つ**のモードを使用します。2つのモードは相互に排他的です。切り替えは複数ステップの操作です。詳細は「2つのモード間で移行する」を参照してください。
 
 モードを選択するには、次の表を使用してください。
 
@@ -96,32 +96,32 @@ TTL には次の 2 つのモードがあります。
      <th><p><strong>使用するモード</strong></p></th>
    </tr>
    <tr>
-     <td><p>コレクション内のすべてのエンティティが同じ保持期間に従う場合</p></td>
+     <td><p>コレクション内のすべてのエンティティが同じ保持期間に従う必要がある場合</p></td>
      <td><p>コレクションレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>保持期間が「挿入時点から N 秒間保持する」という条件である場合</p></td>
+     <td><p>保持期間が「挿入時点から N 秒間」である場合</p></td>
      <td><p>コレクションレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>同じコレクション内でエンティティごとに異なる有効期間が必要な場合（テナント別、hot/cold, ドキュメント別）</p></td>
+     <td><p>同じコレクション内でエンティティごとに異なる有効期間が必要な場合（テナントごと、hot/cold, ドキュメントごと）</p></td>
      <td><p>エンティティレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>保持期間が絶対的な実時刻（たとえば 2027-01-01T00:00:00Z）である場合</p></td>
+     <td><p>保持期間が絶対的な実時間（例：2027-01-01T00:00:00Z）である場合</p></td>
      <td><p>エンティティレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>保持期間が挿入タイムスタンプではなくビジネス上のタイムスタンプに基づく場合</p></td>
+     <td><p>保持期間が挿入タイムスタンプではなくビジネスタイムスタンプによって決まる場合</p></td>
      <td><p>エンティティレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>挿入後にエンティティの有効期間を更新または延長する場合</p></td>
+     <td><p>挿入後にエンティティの有効期間を更新または延長したい場合</p></td>
      <td><p>エンティティレベルの TTL</p></td>
    </tr>
    <tr>
-     <td><p>一部のエンティティは期限切れにせず、他のエンティティは期限切れにする場合</p></td>
-     <td><p>エンティティレベルの TTL（期限切れにしないエンティティには NULL を使用）</p></td>
+     <td><p>一部のエンティティは無期限とし、他のエンティティは期限切れにする必要がある場合</p></td>
+     <td><p>エンティティレベルの TTL（無期限のエンティティには NULL を使用）</p></td>
    </tr>
 </table>
 
@@ -129,11 +129,11 @@ TTL には次の 2 つのモードがあります。
 
 ## コレクションレベルの TTL を設定する\{#set-collection-level-ttl}
 
-コレクション内のすべてのエンティティが同じ保持期間に従う場合は、コレクションレベルの TTL を使用してください。
+コレクション内のすべてのエンティティが同じ保持期間に従う必要がある場合は、コレクションレベルの TTL を使用します。
 
 ### 新しいコレクションで有効にする\{#enable-on-a-new-collection}
 
-作成時に、`collection.ttl.seconds`（整数、秒単位）を `properties` マップで指定します。
+作成時に、`properties` マップを通じて `collection.ttl.seconds`（整数、秒単位）を渡します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -428,7 +428,7 @@ curl --request POST \
 
 ### 既存のコレクションで有効にする\{#enable-on-an-existing-collection}
 
-使用中のコレクションに TTL を適用するには、`properties` マップで `collection.ttl.seconds` を指定して `alter_collection_properties` を呼び出します。
+すでに使用中のコレクションに TTL を適用するには、`properties` マップに `collection.ttl.seconds` を指定して `alter_collection_properties` を呼び出します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -945,13 +945,13 @@ curl --request POST \
 
 </Tabs>
 
-## エンティティレベルの TTL を設定する | PUBLIC\{#set-entity-level-ttl}
+## エンティティレベルの TTL を設定する\{#set-entity-level-ttl}
 
-エンティティレベルの TTL では、各エンティティが独自の絶対有効期限を持ちます。この時刻は、スキーマで宣言する専用の `TIMESTAMPTZ` 列に保存され、コレクションの `ttl_field` プロパティを通じて TTL フィールドとして指定されます。
+エンティティレベルの TTL を使用すると、各エンティティが独自の絶対有効期限を持てます。この時刻はスキーマで宣言する専用の `TIMESTAMPTZ` 列に保存され、`ttl_field` コレクションプロパティを通じてその列を TTL フィールドとして指定します。
 
 ### 新しいコレクションで有効にする\{#enable-on-a-new-collection-1}
 
-作成時にエンティティレベルの TTL を有効にするには、同じ `create_collection` 呼び出しで 2 つの項目を追加します。スキーマに `TIMESTAMPTZ` フィールドを追加し、そのフィールドを指す `ttl_field` プロパティを設定します。
+作成時にエンティティレベルの TTL を有効にするには、同じ `create_collection` 呼び出しで 2つの追加が必要です。スキーマに `TIMESTAMPTZ` フィールドを追加し、そのフィールドを指す `ttl_field` プロパティを指定します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1252,7 +1252,7 @@ curl --request POST \
 
 </Tabs>
 
-コレクションを作成したら、[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) のタイムスタンプ文字列を使用してエンティティを挿入します。
+コレクションが作成されたら、[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) のタイムスタンプ文字列を使用してエンティティを挿入します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1526,7 +1526,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" --he
 
 </Tabs>
 
-すべてのクエリとベクトル検索で、サーバーは TTL フィルターを自動的に挿入します。フィルターを自分で記述する必要はなく、期限切れのエンティティが結果に表示されることもありません。
+各クエリおよびベクトル検索では、サーバーが TTL フィルターを自動的に挿入します。ユーザーがフィルターを自分で記述する必要はなく、期限切れのエンティティが結果に表示されることもありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1766,7 +1766,7 @@ curl --request POST \
 
 同じ自動フィルターは `client.search()` にも適用されます。
 
-Compaction によってエンティティが物理的に削除される前にその有効期間を延長するには、より後の有効期限タイムスタンプ、または `None` を指定して upsert し、エンティティをクエリ可能なセットに戻します。
+Compaction がエンティティを物理的に削除する前に有効期間を延長するには、より後の有効期限タイムスタンプまたは `None` を指定して upsert し、エンティティをクエリ可能な状態に戻します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1980,7 +1980,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" --he
 
 ### 既存のコレクションで有効にする\{#enable-on-an-existing-collection-1}
 
-コレクションがすでに存在し、`collection.ttl.seconds` が設定されていない場合は、`add_collection_field` で `TIMESTAMPTZ` 列を追加し、`alter_collection_properties` でその列を TTL フィールドとして指定します。オプションで、履歴行の有効期限タイムスタンプをバックフィルするために upsert を実行できます。バックフィルしない行は `NULL` のままで、期限切れになりません。
+コレクションがすでに存在し、`collection.ttl.seconds` が設定されていない場合は、`add_collection_field` で `TIMESTAMPTZ` 列を追加してから、`alter_collection_properties` でその列を TTL フィールドとして指定します。必要に応じて、履歴行の有効期限タイムスタンプをバックフィルするために upsert します。バックフィルしない行は `NULL` のままで、期限切れになりません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2324,7 +2324,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" --he
 
 ### TTL 設定を削除する\{#drop-the-ttl-setting-1}
 
-エンティティごとの期限切れを停止するには、`property_keys` で `ttl_field` を指定して `drop_collection_properties` を呼び出します。`TIMESTAMPTZ` 列自体はスキーマに残るため、通常のフィールドとして引き続きクエリできます。
+エンティティごとの有効期限を停止するには、`property_keys` に `ttl_field` を指定して `drop_collection_properties` を呼び出します。`TIMESTAMPTZ` 列自体はスキーマに残ります。通常のフィールドとしてクエリすることもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2490,15 +2490,15 @@ curl --request POST \
 
 </Tabs>
 
-`ttl_field` を削除すると、以降のクエリでは自動フィルターが無効になりますが、すでに期限切れになったエンティティが自動的に再表示されることはありません。以前に期限切れになったエンティティを表示するには、`None` または将来の有効期限タイムスタンプを指定して upsert してください。これが、同じロードセッション内で期限切れの行へのアクセスを復元する唯一の方法です。
+`ttl_field` を削除すると、今後のクエリで自動フィルターが無効になりますが、すでに期限切れだったエンティティが自動的に再び表示されることはありません。以前に期限切れになったエンティティを表示可能にするには、`None` または将来の有効期限タイムスタンプを指定して upsert する必要があります。これが、同じロードセッション内で期限切れの行へのアクセスを復元する唯一の方法です。
 
-## 2 つのモード間の移行\{#migrate-between-the-two-modes}
+## 2つのモード間で移行する\{#migrate-between-the-two-modes}
 
-2 つの TTL モードは相互に排他的であるため、モードを切り替えるには複数の手順を実行する必要があります。
+2つの TTL モードは相互に排他的であるため、切り替えは複数ステップの操作です。
 
 ### コレクションレベルの TTL からエンティティレベルの TTL に切り替える\{#switch-from-collection-level-to-entity-level-ttl}
 
-コレクションを `collection.ttl.seconds` で作成し、エンティティごとの期限切れに切り替える場合は、以下の手順に従ってください。ステップ 1 を省略すると、ステップ 3 は `collection TTL is already set, cannot be set ttl field` で失敗します。
+コレクションが `collection.ttl.seconds` で作成されており、エンティティごとの有効期限に切り替えたい場合は、次の手順に従います。ステップ 1 を省略すると、ステップ 3 は `collection TTL is already set, cannot be set ttl field` で失敗します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2858,7 +2858,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/alter_pro
 
 </Tabs>
 
-`expire_at` をバックフィルしない既存のエンティティは、その列に `NULL` が入り、期限切れになることはありません。有効期間を有限にする必要がある行のみをバックフィルしてください。
+`expire_at` をバックフィルしない履歴エンティティは、その列が `NULL` になるため、期限切れになりません。有効期間を有限にする必要がある行のみをバックフィルしてください。
 
 ### エンティティレベルの TTL からコレクションレベルの TTL に切り替える\{#switch-from-entity-level-to-collection-level-ttl}
 
@@ -3085,18 +3085,18 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/alter_pro
 
 </Tabs>
 
-## FAQ\{#faqs}
+## よくある質問\{#faqs}
 
 ### TTL 設定によりデータはいつ期限切れになりますか？\{#when-does-data-expire-due-to-ttl-settings}
 
-データは、挿入または upsert された時点に基づいて期限切れになります。期限切れのデータは検索結果に表示されません。詳細については、[例](./set-collection-ttl#set-collection-level-ttl) を参照してください。
+データは、挿入または upsert された時点に基づいて期限切れになります。期限切れのデータは検索結果に表示されません。詳細は、[例](./set-collection-ttl#set-collection-level-ttl) を参照してください。
 
 ### 期限切れのデータはいつ物理的に削除されますか？\{#when-will-the-expired-data-be-physically-deleted}
 
-データは期限切れになると、検索結果に含まれなくなります。ただし、クラスターの Compaction ポリシーに従い、次のシステム Compaction が実行された後にのみ物理的に削除されます。
+データは期限切れになると、どの検索結果にも含まれなくなります。ただし、クラスターの Compaction ポリシーに従い、後続のシステム Compaction が実行された後にのみ物理的に削除されます。
 
-期限切れ後すぐにデータを削除する必要がある場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us/requests/new)。
+期限切れ直後にデータを削除する必要がある場合は、[お問い合わせください](https://support.zilliz.com/hc/en-us/requests/new)。
 
 ### CU 容量はいつ減少しますか？\{#when-will-the-cu-capacity-decrease}
 
-クラスターの CU 容量は、メモリ使用量とストレージ使用量のうち大きい方になります。ストレージ使用量が適用される場合、期限切れのデータが物理的に削除された後、Zilliz Cloud コンソールで CU 容量の減少を確認できます。
+クラスターの CU 容量は、メモリ使用量とストレージ使用量のうち高い方です。ストレージ使用量が適用される場合、期限切れのデータが物理的に削除された後、Zilliz Cloud コンソールで CU 容量の減少を確認できます。

@@ -1,7 +1,7 @@
 ---
 title: "StructArray の制限 | BYOC"
 slug: /struct-array-limits
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -20,7 +20,7 @@ custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/u
 
 StructArray のサポートは、スキーマ定義、挿入ペイロード、インデックス作成、検索モード、StructArray 固有のフィルターに及びます。本番環境で StructArray の動作に依存する前に、このページを制限事項のリファレンスとして使用してください。
 
-StructArray の制限の多くは、StructArray スキーマモデル、ベクトルサブフィールドに選択する検索モード、コレクションが実行される Zilliz Cloud のバージョンの 3 つのいずれかに起因します。
+StructArray の制限の多くは、StructArray スキーマモデル、ベクトルサブフィールドに選択する検索モード、コレクションが実行される Zilliz Cloud のバージョンの3つのうちのいずれかに起因します。
 
 ## 制限の概要\{#limits-at-a-glance}
 
@@ -29,13 +29,13 @@ StructArray の制限の多くは、StructArray スキーマモデル、ベク�
 | 領域 | 制限 |
 | --- | --- |
 | スキーマの形状 | Struct は Array フィールドの要素型としてのみ使用できます。Struct はトップレベルのコレクションフィールドとしてはサポートされていません。 |
-| サブフィールドスキーマ | 同じ StructArray フィールド内のすべての Struct 要素は、1 つの事前定義された Struct スキーマを共有します。 |
+| サブフィールドスキーマ | 同じ StructArray フィールド内のすべての Struct 要素は、1つの事前定義された Struct スキーマを共有します。 |
 | ネストされたサブフィールド | Struct には、1 レベルのネストを持つスカラー `ARRAY` サブフィールドを含めることができます。ネストされた `Struct`、`ArrayOfStruct`、JSON サブフィールドは、どのバージョンでもサポートされていません。 |
-| 容量 | `max_capacity` は必須で、1 つのエンティティが StructArray フィールドに格納できる Struct 要素数を制限します。 |
+| 容量 | `max_capacity` は必須で、1つのエンティティが StructArray フィールドに格納できる Struct 要素数を制限します。 |
 | サブフィールドの変更 | 既存の StructArray フィールドに要素レベルの NULL を許可するサブフィールドを追加したり、サブフィールドを削除したりできます。 |
 | サブフィールドのパス | インデックス、検索対象、出力フィールド、フィルターには、`chunks[emb]` などの `structArray[subfield]` パスを使用します。`chunks.emb` は使用しないでください。 |
 | 挿入の形状 | StructArray フィールドはオブジェクトの配列として挿入します。挿入ペイロード内ではパス構文を使用しないでください。 |
-| ベクトルインデックス | ベクトルフィールドまたはベクトルサブフィールドは、1 つのインデックスのみを受け入れます。EmbeddingList 検索と要素レベルの検索には、別々のベクトルサブフィールドを使用します。 |
+| ベクトルインデックス | ベクトルフィールドまたはベクトルサブフィールドは、1つのインデックスのみを受け入れます。EmbeddingList 検索と要素レベルの検索には、別々のベクトルサブフィールドを使用します。 |
 | 関数 | フィールド関数は、StructArray フィールド内のフィールドまたはサブフィールドではサポートされていません。 |
 | NULL 許容フィールド | NULL 許容の StructArray フィールドはバージョンによって制限されます。行レベルの NULL は StructArray フィールド全体に適用されます。サブフィールドでは、個々の Struct 要素で NULL 値を追加で許可できます。スカラーまたはベクトルサブフィールドでは `nullable=True`、配列サブフィールドでは `element_nullable=True` を設定します。Struct 要素自体を NULL にすることはできません。 |
 | フィールドの動的追加 | 既存のコレクションへの StructArray フィールドの追加はバージョンによって制限され、追加するフィールドを NULL 許容にする必要があります。 |
@@ -48,8 +48,8 @@ StructArray スキーマには次の制限があります。
 | 制限 | 詳細 |
 | --- | --- |
 | Struct はトップレベルのフィールド型ではありません。 | StructArray フィールドは、`datatype=DataType.ARRAY`、`element_type=DataType.STRUCT`、および `struct_schema` を指定して作成します。 |
-| すべての要素が 1 つのスキーマを共有します。 | StructArray フィールド内のすべての Struct 要素は、同じサブフィールドリストとサブフィールドのデータ型に従います。 |
-| `max_capacity` は必須です。 | 1 つのエンティティ内の Struct 要素数は、StructArray フィールドに設定された `max_capacity` を超えてはなりません。 |
+| すべての要素が 1つのスキーマを共有します。 | StructArray フィールド内のすべての Struct 要素は、同じサブフィールドリストとサブフィールドのデータ型に従います。 |
+| `max_capacity` は必須です。 | 1つのエンティティ内の Struct 要素数は、StructArray フィールドに設定された `max_capacity` を超えてはなりません。 |
 | スカラー `ARRAY` サブフィールドにはサブフィールドごとの `max_capacity` があります。 | スカラー `ARRAY` サブフィールドは内側の配列に対して `max_capacity` を宣言し、Zilliz Cloud は、内側の配列がそのサブフィールドに宣言された容量を超える Struct 要素を拒否します。値はサブフィールド間で一致する必要はありません。値は 0 より大きく、デフォルトが 4096 の `proxy.maxArrayCapacity` を超えてはなりません。 |
 | サブフィールドは変更できます。 | 要素レベルの NULL を許可するサブフィールドを追加するか、`chunks[lang]` などのパスでサブフィールドを削除します。StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または関数で使用されているサブフィールドは削除できません。 |
 | ネストされた Struct はサポートされていません。 | Struct には、ネストされた `Struct`、`ArrayOfStruct`、または JSON サブフィールドを含めることはできません。Struct には、1 レベルのネストを持つスカラー `ARRAY` サブフィールドを含めることができます。`ARRAY` サブフィールドにベクトルを格納することはできません。 |
@@ -81,24 +81,24 @@ StructArray のサブフィールドは、物理的な配列形式のストレ�
 | Array&lt;Geometry&gt; | 非サポート | StructArray フィールドでは Geometry サブフィールドと GIS 関数はサポートされていません。 |
 | Array&lt;Text&gt; | 非サポート | StructArray フィールドではテキストサブフィールドはサポートされていません。 |
 | Array&lt;Timestamptz&gt; | 非サポート | StructArray フィールドでは Timestamptz サブフィールドと時刻固有の式はサポートされていません。 |
-| Array&lt;Array&gt; | サポート | サブフィールドを、スカラーの `element_type` と内側の配列用の `max_capacity` を持つ `DataType.ARRAY` として定義します。その後、各 Struct 要素は 1 つの内側の配列を保持します。サブフィールドで `nullable=True` を設定すると内側の配列に NULL を許可でき、`element_nullable=True` を設定するとその内部で NULL 値を許可できます。 |
-| `Array` of `Array` of `Array`, `Array` of ベクトル, `Struct`, or `ArrayOfStruct` | 非サポート | Struct 内の Array ネストは 1 レベルに制限され、内側の配列にベクトルを格納することはできず、ネストされた Struct または Array-of-Struct サブフィールドはサポートされていません。 |
+| Array&lt;Array&gt; | サポート | サブフィールドを、スカラーの `element_type` と内側の配列用の `max_capacity` を持つ `DataType.ARRAY` として定義します。各 Struct 要素は 1つの内側の配列を保持します。サブフィールドで `nullable=True` を設定すると内側の配列に NULL を許可でき、`element_nullable=True` を設定するとその内部で NULL 値を許可できます。 |
+| `Array` の `Array` の `Array`、ベクトルの `Array`、`Struct`、または `ArrayOfStruct` | 非サポート | Struct 内の Array のネストは 1 レベルに制限され、内側の配列にベクトルを格納することはできず、ネストされた Struct または Array-of-Struct サブフィールドはサポートされていません。 |
 
 
 ## NULL 許容スキーマと動的スキーマの制限\{#nullable-and-dynamic-schema-limits}
 
-次の表では、下記の提供状況に関する記述に従うことを前提として、NULL 許容の StructArray の動作と StructArray フィールドの動的追加について説明します。
+次の表では、下記の利用可否に関する記述に従うことを前提として、NULL 許容の StructArray の動作と StructArray フィールドの動的追加について説明します。
 
 | 機能 | 制限 |
 | --- | --- |
-| NULL 許容の StructArray フィールド | 下記の提供状況に関する記述に従い、StructArray の親で `nullable=True` を設定します。Struct サブフィールドを個別に NULL 許容として構成しないでください。 |
+| NULL 許容の StructArray フィールド | 下記の利用可否に関する記述に従い、StructArray の親で `nullable=True` を設定します。Struct サブフィールドを個別に NULL 許容として構成しないでください。 |
 | Python での NULL 値 | Python で NULL の StructArray 値を挿入するには `None` を使用します。`Null` または `null` は使用しないでください。 |
 | NULL のスコープ | NULL は StructArray フィールド全体に適用されます。たとえば、`chunks=None` は `chunks` が NULL 許容の場合にのみ有効です。 |
 | 部分的に NULL の StructArray 値 | StructArray フィールドに有効な配列値が含まれる場合、同じ値内で NULL のサブフィールド配列と有効なサブフィールド配列を混在させないでください。 |
 | 要素レベルの NULL | サポートされています。スカラー、ベクトル、または `ARRAY` サブフィールドでは、個々の Struct 要素で NULL 値を許可できます。スカラーまたはベクトルサブフィールドでは `nullable=True`、`ARRAY` サブフィールドでは `element_nullable=True` を設定します。行レベルの `nullable` 設定は引き続き StructArray の親から取得されます。サブフィールドで `nullable=True` を設定すると、行レベルの NULL ではなく要素レベルの NULL が有効になります。 |
-| NULL の Struct 要素 | Struct 要素自体を NULL にすることはできません（例: `[null, {...}]`）。代わりに、その要素のサブフィールド値を NULL に設定してください。 |
+| NULL の Struct 要素 | Struct 要素自体を NULL にすることはできません（例：`[null, {...}]`）。代わりに、その要素のサブフィールド値を NULL に設定してください。 |
 | 省略されたサブフィールド | Struct 要素から要素レベルの NULL を許可するサブフィールドを省略でき、Zilliz Cloud はそのサブフィールドに NULL を格納します。要素レベルの NULL を許可しないサブフィールドは、すべての Struct 要素に存在する必要があります。 |
-| StructArray フィールドの動的追加 | 下記の提供状況に関する記述に従います。 |
+| StructArray フィールドの動的追加 | 下記の利用可否に関する記述に従います。 |
 | 動的追加における NULL 許容の要件 | 既存のコレクションに追加する StructArray フィールドは、既存のエンティティに新しいフィールドの値がないため、NULL 許容である必要があります。 |
 | 動的追加後の既存エンティティ | 既存のエンティティは、追加された StructArray フィールドに対して `null` を返します。 |
 | サブフィールドの動的追加 | サポートされています。追加するサブフィールドは `nullable=True` で作成する必要があります。追加する `ARRAY` サブフィールドでは、さらに `element_nullable=True` を指定して内側の配列内の NULL 値を許可します。既存のエンティティは、各 Struct 要素で新しいサブフィールドに対して NULL を返し、StructArray フィールドが NULL のエンティティは NULL のままです。既存のサブフィールドを後から `element_nullable` に変更することはできません。 |
@@ -123,14 +123,14 @@ StructArray の挿入ペイロードには次の制限があります。
 | ペイロードの形状 | StructArray フィールドは、`chunks: [{"text": "...", "emb": [...]}]` などの Struct オブジェクトの配列として挿入します。 |
 | サブフィールド名 | 各 Struct オブジェクト内では、`chunks[text]` などのパスではなく、`text` や `emb` などのサブフィールド名を使用します。 |
 | スキーマの整合性 | 各 Struct 要素は Struct スキーマに一致する必要があります。要素レベルの NULL を許可するサブフィールドは、Struct 要素内で省略するか、`null` に設定できます。 |
-| 容量 | 1 つのエンティティ内の Struct 要素数は、`max_capacity` を超えてはなりません。 |
+| 容量 | 1つのエンティティ内の Struct 要素数は、`max_capacity` を超えてはなりません。 |
 | ベクトルの次元 | ベクトル値は、ベクトルサブフィールドに設定された `dim` と一致する必要があります。 |
-| 検索モードの重複 | EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2 つの別々のベクトルサブフィールドにベクトルを書き込みます。 |
+| 検索モードの重複 | EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2つの別々のベクトルサブフィールドにベクトルを書き込みます。 |
 
 
 ## インデックスとメトリクスの制限\{#index-and-metric-limits}
 
-StructArray のベクトルサブフィールドは、EmbeddingList 検索または要素レベルの検索のいずれか用にインデックスを作成できます。各ベクトルフィールドまたはベクトルサブフィールドは 1 つのインデックスのみを受け入れるため、同じベクトルサブフィールドで両方のメトリクスファミリーを使用することはできません。検索モードでは、次のメトリクスファミリーを使用します。
+StructArray のベクトルサブフィールドは、EmbeddingList 検索または要素レベルの検索のいずれか用にインデックスを作成できます。各ベクトルフィールドまたはベクトルサブフィールドは 1つのインデックスのみを受け入れるため、同じベクトルサブフィールドで両方のメトリクスファミリーを使用することはできません。検索モードでは、次のメトリクスファミリーを使用します。
 
 | 検索モード | メトリクスファミリー | 結果レベル |
 | --- | --- | --- |
@@ -141,7 +141,7 @@ StructArray のベクトルサブフィールドは、EmbeddingList 検索また
 
 StructArray のベクトルサブフィールドは、デフォルトが 10 のコレクションレベルの制限 `proxy.maxVectorFieldNum` に対してベクトルフィールドとしてカウントされます。ベクトルサブフィールドがコレクション内の唯一のベクトルフィールドである StructArray フィールドは有効です。また、そのようなフィールドを削除した結果、コレクションにベクトルフィールドが残らなくなる場合、削除は拒否されます。ベクトルフィールドとベクトルサブフィールドの合計数を、対象バージョンとサービス階層の制限内に収めてください。
 
-StructArray フィールドは、デフォルトが 256 のコレクションレベルのフィールド制限 `proxy.maxFieldNum` にもカウントされます。各 StructArray フィールドは 1 とそのサブフィールド数の合計としてカウントされます。動的フィールド（`$meta`）はカウントされません。この制限は、既存のコレクションにフィールドを追加する場合にも適用されます。
+StructArray フィールドは、デフォルトが 256 のコレクションレベルのフィールド制限 `proxy.maxFieldNum` にもカウントされます。各 StructArray フィールドは、1 にそのサブフィールドの数を加えた値としてカウントされます。動的フィールド（`$meta`）はカウントされません。この制限は、既存のコレクションにフィールドを追加する場合にも適用されます。
 
 要素レベルの NULL を許可するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。`MAX_SIM*` メトリクス、EmbeddingList インデックス、および EmbeddingList 検索は、要素レベルの NULL を許可するベクトルサブフィールドでは拒否され、`AUTOINDEX` はそれらに対して `MAX_SIM*` メトリクスを選択しません。NULL ベクトルは検索に参加しません。スカラーインデックスは、要素レベルの NULL を許可するサブフィールドまたはスカラー `ARRAY` サブフィールドではサポートされていません。
 
@@ -169,7 +169,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 - `$[subfield]` は StructArray 演算子の内部でのみ使用します。
 
-- 行レベルのフィルター式では、StructArray パスを直接参照することもできます。1 つの要素位置には `chunks[0][section]`、要素数には `array_length(chunks)`、要素間のサブフィールド値には `array_contains(chunks[section], ...)`、NULL 許容の StructArray フィールドには `chunks is null` を使用します。
+- 行レベルのフィルター式では、StructArray パスを直接参照することもできます。1つの要素位置には `chunks[0][section]`、要素数には `array_length(chunks)`、要素間のサブフィールド値には `array_contains(chunks[section], ...)`、NULL 許容の StructArray フィールドには `chunks is null` を使用します。
 
 - スカラー述語にはスカラーサブフィールドを使用します。
 
