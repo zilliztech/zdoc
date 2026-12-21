@@ -28,6 +28,11 @@ on:
         required: false
         default: ''
         type: string
+      mode:
+        description: 'Refresh mode: report (evidence + pending only), stage (isolated staged tree only), apply (commit/push/PR; default)'
+        required: false
+        default: 'apply'
+        type: string
 
 permissions:
   contents: write
@@ -85,6 +90,11 @@ jobs:
     env:
       STAGING: rest-upstream-staging
       APPLIED: rest-upstream-applied
+      REST_UPSTREAM_AUTO_REFRESH_DISABLED: ${{ vars.REST_UPSTREAM_AUTO_REFRESH_DISABLED || '' }}
+      REST_UPSTREAM_AGENT_MAX_ITEMS: ${{ vars.REST_UPSTREAM_AGENT_MAX_ITEMS || '' }}
+      REST_UPSTREAM_AGENT_DEADLINE_MS: ${{ vars.REST_UPSTREAM_AGENT_DEADLINE_MS || '' }}
+      REST_UPSTREAM_AGENT_MAX_CONCURRENCY: ${{ vars.REST_UPSTREAM_AGENT_MAX_CONCURRENCY || '' }}
+      REST_UPSTREAM_AGENT_MAX_COST_USD: ${{ vars.REST_UPSTREAM_AGENT_MAX_COST_USD || '' }}
     steps:
       - name: Check out the refresh base
         uses: actions/checkout@v5
@@ -115,11 +125,27 @@ jobs:
       - name: Validate dispatch inputs
         env:
           BASE_REF: ${{ inputs.base_ref }}
+          MODE: ${{ inputs.mode }}
         run: |
           test "$BASE_REF" = 'master' || {
             echo "base_ref must be 'master' (got '$BASE_REF')" >&2
             exit 1
           }
+          case "$MODE" in
+            report|stage|apply) ;;
+            *) echo "mode must be 'report', 'stage' or 'apply' (got '$MODE')" >&2; exit 1 ;;
+          esac
+
+      - name: Resolve refresh policy
+        id: policy
+        env:
+          MODE: ${{ inputs.mode }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          node scripts/rest-upstream/refresh-policy.js \
+            --mode "$MODE" \
+            --source "$SOURCE" \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Resolve upstream revision
         id: upstream
@@ -342,21 +368,26 @@ jobs:
       # assembler derives every byte. Prose, mirrors, and additions are auto or
       # report lanes; the model judges deprecation/attribution semantics only.
       - name: Decide the refresh stances
+        if: ${{ steps.policy.outputs.decide_batches == 'true' }}
         env:
-          # Same gateway credential and base URL the translation agent uses:
-          # the dedicated names fall back to the provisioned translation ones.
+          # D6 shared provider credential/base-URL chain: dedicated names fall
+          # back to the provisioned translation ones; the shared runtime
+          # resolves them and degrades a missing key only in report mode.
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          MODE: ${{ inputs.mode }}
+          SOURCE: ${{ inputs.source }}
         run: |
-          test -n "$AGENTIC_PROVIDER_API_KEY" || { echo 'AGENTIC_PROVIDER_API_KEY (or DEEPSEEK_API_KEY) is not configured' >&2; exit 1; }
-          test -n "$REST_UPSTREAM_AGENT_MODEL" || { echo 'REST_UPSTREAM_AGENT_MODEL (or AGENTIC_TRANSLATION_MODEL) var is not configured' >&2; exit 1; }
-          test -n "$REST_UPSTREAM_AGENT_BASE_URL" || { echo 'REST_UPSTREAM_AGENT_BASE_URL (or DEEPSEEK_BASE_URL) var is not configured' >&2; exit 1; }
           node scripts/rest-upstream/decide-batches.js \
+            --mode "$MODE" \
+            --source "$SOURCE" \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
             --out "$RUNNER_TEMP/$STAGING/decisions.jsonl" \
             --report "$RUNNER_TEMP/$STAGING/decision-report.json" \
             --adjudications "$RUNNER_TEMP/$STAGING/meta/adjudications.json" \
+            --rest-decisions-out "$RUNNER_TEMP/$STAGING/rest-decisions.jsonl" \
+            --agent-artifacts-dir "$RUNNER_TEMP/$STAGING/agent/decide-batches" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
@@ -367,16 +398,22 @@ jobs:
       # copies ids and picks branch labels from a closed set; omissions
       # degrade to the PR human-review list.
       - name: Plan the branch placements
+        if: ${{ steps.policy.outputs.branch_plan == 'true' }}
         env:
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          MODE: ${{ inputs.mode }}
+          SOURCE: ${{ inputs.source }}
         run: |
           node scripts/rest-upstream/branch-plan.js \
+            --mode "$MODE" \
+            --source "$SOURCE" \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
             --fragments "$RUNNER_TEMP/$STAGING/fragments" \
             --out "$RUNNER_TEMP/$STAGING/branch-plan.json" \
             --report "$RUNNER_TEMP/$STAGING/branch-plan-report.json" \
+            --agent-artifacts-dir "$RUNNER_TEMP/$STAGING/agent/branch-plan" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
@@ -390,6 +427,7 @@ jobs:
       # reconcile + denylist/x-*/oneOf assertions) then run in
       # rest-upstream-apply, which never trusts the assembled output alone.
       - name: Assemble the change set deterministically
+        if: ${{ steps.policy.outputs.mode != 'report' }}
         run: |
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-assemble \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
@@ -412,18 +450,24 @@ jobs:
       # human-review list and the entry still lands undescribed. zh-CN/ja-JP are
       # filled by the translation stage that runs next.
       - name: Describe the added and mirrored fields
+        if: ${{ steps.policy.outputs.mode != 'report' && steps.policy.outputs.describe_additions == 'true' }}
         env:
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          MODE: ${{ inputs.mode }}
+          SOURCE: ${{ inputs.source }}
         run: |
           node scripts/rest-upstream/describe-additions.js \
+            --mode "$MODE" \
+            --source "$SOURCE" \
             --change-set "$RUNNER_TEMP/$STAGING/change-set.json" \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
             --fragments "$RUNNER_TEMP/$STAGING/fragments" \
             --adjudications "$RUNNER_TEMP/$STAGING/meta/adjudications.json" \
             --out "$RUNNER_TEMP/$STAGING/change-set-described.json" \
             --report "$RUNNER_TEMP/$STAGING/describe-report.json" \
+            --agent-artifacts-dir "$RUNNER_TEMP/$STAGING/agent/describe-additions" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
@@ -435,22 +479,28 @@ jobs:
       # drafted. Entries that cannot be completed degrade to the PR
       # human-review list — never half-translated content.
       - name: Translate the added and mirrored prose
+        if: ${{ steps.policy.outputs.mode != 'report' }}
         env:
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          MODE: ${{ inputs.mode }}
+          SOURCE: ${{ inputs.source }}
         run: |
           node scripts/rest-upstream/translate-additions.js \
-            --mode apply \
+            --mode "$MODE" \
+            --source "$SOURCE" \
             --change-set "$RUNNER_TEMP/$STAGING/change-set-described.json" \
             --out "$RUNNER_TEMP/$STAGING/change-set-translated.json" \
             --report "$RUNNER_TEMP/$STAGING/translate-report.json" \
             --pending "$RUNNER_TEMP/$STAGING/translation-pending.json" \
+            --agent-artifacts-dir "$RUNNER_TEMP/$STAGING/agent/translate-additions" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
 
       - name: Apply the change set deterministically
+        if: ${{ steps.policy.outputs.mode != 'report' }}
         run: |
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-apply \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
@@ -464,6 +514,7 @@ jobs:
       # lock pin, so the watchdog goes quiet exactly when the refresh PR
       # merges (no hand-edited lock follow-up).
       - name: Land applied fragments, titles, inventories, and the lock pin bump on the refresh branch
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         env:
           SOURCE: ${{ inputs.source }}
           UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
@@ -563,6 +614,22 @@ jobs:
             fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`)
             console.log(`ledger: landed ${added} draft entr(ies) as deferred (${applied.ledgerDrafts.length} proposed)`)
           }
+          // US-09: final agent decisions land in the unified canonical
+          // decisions.store (legacy ledger.json/adjudications.json stay
+          // read-only inputs for dual-read). The short-term staging artifact
+          // only transports the records into this apply-mode commit.
+          const restDecisionsFile = path.join(process.env.RUNNER_TEMP, process.env.STAGING, 'rest-decisions.jsonl')
+          if (fs.existsSync(restDecisionsFile)) {
+            const {parseDecisionStoreText, recordRestDecisions} = require('./packages/docs-tooling/src/reference/rest/upstreamDiff/restDecisions')
+            const records = parseDecisionStoreText(fs.readFileSync(restDecisionsFile, 'utf8'), {label: restDecisionsFile})
+            if (records.length > 0) {
+              const recorded = recordRestDecisions({
+                storePath: path.join(restMeta, 'upstream', 'decisions.jsonl'),
+                records,
+              })
+              console.log(`decisions store: ${recorded.results.filter(entry => entry.appended).length} new / ${records.length} decision record(s)`)
+            }
+          }
           const lockPath = path.join(restMeta, 'upstream', 'rest-upstream-lock.json')
           const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
           const source = lock.sources.find(entry => entry.id === process.env.SOURCE)
@@ -594,6 +661,7 @@ jobs:
       # upstream@pin op the fragments lack has a ledger entry by now, so this
       # gate re-proves it against the landed ledger before anything is pushed.
       - name: Gate the ledger accounting for the refreshed surface
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         run: |
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-accounting \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json"
@@ -603,6 +671,7 @@ jobs:
       # the generator and fires in build:zh-CN (next step). Any failure stops
       # the run with the evidence in the artifacts.
       - name: Verify canonical fragment bytes
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         run: node packages/docs-tooling/src/reference/rest/index.js rest-upstream-format
 
       # The track projections have no production consumer of their own (their
@@ -613,9 +682,11 @@ jobs:
       # A deliberate surface change updates the pinned counts in the same
       # change — that pause for review is the point.
       - name: Assert release-track projections (drift gate)
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         run: node --test scripts/rest-upstream/assert-track-projection.test.js
 
       - name: Run the change-scoped test union
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         run: |
           readarray -t changed_paths < <(git diff --name-only 'HEAD~1' 'HEAD')
           test "${#changed_paths[@]}" -gt 0
@@ -639,6 +710,7 @@ jobs:
       # candidate build on the dev tree, which this PR feeds through the
       # normal master→dev channel right after merge.
       - name: Check whitespace
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         run: git diff --check 'HEAD~1' 'HEAD'
 
       - name: Upload refresh evidence
@@ -652,6 +724,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Check for a verified no-op
+        if: ${{ steps.policy.outputs.deliver == 'true' }}
         id: noop
         env:
           SOURCE: ${{ inputs.source }}
@@ -659,7 +732,7 @@ jobs:
         run: node packages/docs-tooling/src/reference/common/upstream/noop.js rest
 
       - name: Retain the verification receipt
-        if: ${{ steps.noop.outputs.receipt != '' && inputs.base_ref == 'master' && github.ref == 'refs/heads/master' }}
+        if: ${{ steps.noop.outputs.receipt != '' && inputs.base_ref == 'master' && github.ref == 'refs/heads/master' && steps.policy.outputs.deliver == 'true' }}
         uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.noop.outputs.receipt }}
@@ -675,7 +748,7 @@ jobs:
       # explicitly once the PR exists. The agent holds no git credentials at
       # any point.
       - name: Open the refresh pull request
-        if: ${{ steps.noop.outputs.receipt == '' }}
+        if: ${{ steps.noop.outputs.receipt == '' && steps.policy.outputs.deliver == 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}

@@ -31,6 +31,7 @@ const DEFAULTS = {
     lock: path.join(REST_ROOT, 'meta', 'upstream', 'rest-upstream-lock.json'),
     ledger: path.join(REST_ROOT, 'meta', 'upstream', 'ledger.json'),
     adjudications: path.join(REST_ROOT, 'meta', 'upstream', 'adjudications.json'),
+    decisions: path.join(REST_ROOT, 'meta', 'upstream', 'decisions.jsonl'),
     rules: path.join(REST_ROOT, 'meta', 'upstream', 'refresh-rules.json'),
     fragments: path.join(REST_ROOT, 'meta', 'openapi'),
     titles: path.join(REST_ROOT, 'meta', 'titles.json'),
@@ -399,6 +400,7 @@ function registerPrepareCommand(command) {
         .option('--lock <path>', 'Lock file path', DEFAULTS.lock)
         .option('--ledger <path>', 'Ledger file path', DEFAULTS.ledger)
         .option('--adjudications <path>', 'Semantic adjudications file to stage for the decision/describe stages (validated when present, skipped when absent)', DEFAULTS.adjudications)
+        .option('--decisions-store <path>', 'Canonical REST decisions store staged for dual-read when present', DEFAULTS.decisions)
         .option('--rules <path>', 'Refresh ruleset path', DEFAULTS.rules)
         .option('--titles <path>', 'titles.json path', DEFAULTS.titles)
         .option('--fragments <dir>', 'Fragment directory', DEFAULTS.fragments)
@@ -435,6 +437,7 @@ function registerPrepareCommand(command) {
                 ledgerPath: opts.ledger,
                 lockPath: opts.lock,
                 adjudicationsPath: stagedAdjudicationsPath,
+                decisionsStorePath: opts.decisions || null,
             })
             console.log(`staged ${touchedFiles.length} fragment(s), ${drift.length} substantive drift entr(ies) -> ${opts.staging}`)
             console.log(`diff ${manifest.diffDigest}`)
@@ -504,11 +507,17 @@ function registerAccountingCommand(command) {
         .description('Ledger accounting for the upstream operation surface (T4): every upstream-added operation must carry a ledger decision')
         .requiredOption('--diff <path>', 'diff.json to account (digest-bound into the statement)')
         .option('--ledger <path>', 'Ledger file path', DEFAULTS.ledger)
+        .option('--decisions-store <path>', 'Canonical REST decisions store merged into the ledger view when present', DEFAULTS.decisions)
         .option('--out <file>', 'Write the accounting statement JSON to this path')
         .option('--report-only', 'Exit 0 even when operations are unaccounted (inspection mode)', false)
         .action(opts => {
             const diff = JSON.parse(fs.readFileSync(opts.diff, 'utf8'))
-            const ledger = loadRestUpstreamLedger(opts.ledger)
+            let ledger = loadRestUpstreamLedger(opts.ledger)
+            if (opts.decisionsStore && fs.existsSync(opts.decisionsStore)) {
+                const {readDecisionStoreFile} = require(path.join(__dirname, '..', '..', 'common', 'upstream', 'decision-store'))
+                const {dualReadRestLedger} = require('./restDecisions')
+                ledger = dualReadRestLedger({legacyLedger: ledger, records: readDecisionStoreFile(opts.decisionsStore).records})
+            }
             const statement = accountUpstreamOperations({diff, ledger})
             if (opts.out) {
                 fs.mkdirSync(path.dirname(path.resolve(opts.out)), {recursive: true})
