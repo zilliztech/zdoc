@@ -570,6 +570,18 @@ function renderRefreshReportMarkdown(report) {
                 const headingScope = translationScope === 'full' ? 'P3b full' : translationScope
                 lines.push(`### Translation (${headingScope}: ${localeEntries.map(([locale]) => locale).join(', ')})`)
                 lines.push('')
+                if (report.translation.pilot) {
+                    const pilotParts = []
+                    if (report.translation.pilot.sections?.length > 0) pilotParts.push(`sections: ${report.translation.pilot.sections.map(section => `\`${section}\``).join(', ')}`)
+                    if (report.translation.pilot.pageSlugs?.length > 0) pilotParts.push(`page slugs: ${report.translation.pilot.pageSlugs.map(slug => `\`${slug}\``).join(', ')}`)
+                    lines.push(`- pilot scope (authorized backfill subset; out-of-scope fields keep their English bytes): ${pilotParts.join(' · ')}`)
+                }
+                if (report.translation.limits && Object.keys(report.translation.limits).length > 0) {
+                    const limitParts = Object.entries(report.translation.limits)
+                        .filter(([, value]) => value !== null && value !== undefined)
+                        .map(([key, value]) => `${key}=${value}`)
+                    if (limitParts.length > 0) lines.push(`- limits: ${limitParts.join(' · ')}`)
+                }
                 for (const [locale, localeReport] of localeEntries) {
                     const {complete, counts, pending = [], mode, status, reason} = localeReport
                     lines.push(`- **${locale}**: stage \`${mode ?? 'report'}\` · status **${status ?? 'report'}**${reason ? ` (${reason})` : ''} · ${complete ? 'complete' : `\`${localeReport.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` ${counts?.pending ?? pending.length}/${counts?.total ?? 0} pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}, pending English review ${counts?.pendingEnglishReview ?? 0})`}`)
@@ -680,12 +692,23 @@ async function runRefresh({
     // grouped pending artifact, fail-closed gates).
     translationScope = 'summaries',
     translationLocales = null,
+    // P3b pilot scope (PR-8): deterministic in-scope field restriction shared
+    // with the generator completeness gate; null/undefined is the full
+    // universe.
+    translationPilot = null,
+    // P3b enablement observability: the resolved limits/budget echoed into
+    // the run report so a pilot's caps are auditable in the PR body.
+    translationLimitsMeta = null,
     translationClient = null,
     translationCreateClient = null,
     translationEnv = undefined,
     translationLimits = {},
     translationCache = undefined,
     translationChangedKeys = [],
+    // P3b replay (PR-8): re-validate a recorded translation decisions JSONL at
+    // zero cost instead of calling the gateway.
+    translationReplayContent = null,
+    translationReplayPath = null,
     translationProvider = undefined,
     translationNow = undefined,
     translationSleep = undefined,
@@ -751,6 +774,7 @@ async function runRefresh({
                 translationScope,
                 mode: runTranslationMode,
                 changedKeys: translationChangedKeys,
+                ...(translationPilot ? {pilot: translationPilot} : {}),
                 ...(translationClient ? {client: translationClient} : {}),
                 ...(translationCreateClient ? {createClient: translationCreateClient} : {}),
                 ...(translationEnv !== undefined ? {env: translationEnv} : {}),
@@ -761,6 +785,8 @@ async function runRefresh({
                 ...(translationSleep !== undefined ? {sleep: translationSleep} : {}),
                 ...(translationHooks !== undefined ? {hooks: translationHooks} : {}),
                 ...(translationModel !== undefined ? {model: translationModel} : {}),
+                ...(translationReplayContent !== null && translationReplayContent !== undefined ? {replayContent: translationReplayContent} : {}),
+                ...(translationReplayPath ? {replayDecisionsPath: translationReplayPath} : {}),
                 missingKey: translationMissingKey,
             })
             const pendingArtifactPath = outDir
@@ -793,7 +819,14 @@ async function runRefresh({
         const byLocale = Object.fromEntries(localeReports.map(entry => [entry.locale, entry.report]))
         const primary = byLocale[primaryTranslationLocale] ?? localeReports[0].report
         if (localeReports.length === 1) {
-            return {...primary, locale: localeReports[0].locale, scope: primary.scope, locales: byLocale}
+            return {
+                ...primary,
+                locale: localeReports[0].locale,
+                scope: primary.scope,
+                locales: byLocale,
+                ...(translationPilot ? {pilot: primary.pilot ?? translationPilot} : {}),
+                ...(translationLimitsMeta ? {limits: translationLimitsMeta} : {}),
+            }
         }
         const complete = localeReports.every(entry => entry.report.complete)
         const pending = localeReports.flatMap(entry => entry.report.pending.map(item => ({...item, locale: entry.locale})))
@@ -827,6 +860,8 @@ async function runRefresh({
             code: complete ? null : 'CLOUD_SDK_TRANSLATION_PENDING',
             counts,
             sections: Object.keys(sections).length > 0 ? sections : null,
+            pilot: primary.pilot ?? (translationPilot ?? null),
+            ...(translationLimitsMeta ? {limits: translationLimitsMeta} : {}),
             pendingEnglishReview: counts.pendingEnglishReview,
             pending,
             locales: byLocale,
@@ -1074,6 +1109,9 @@ async function runRefresh({
                 // any reviewed English source or translation is incomplete.
                 locales: ['en', ...effectiveTranslationLocales],
                 translationScope,
+                // The pilot scope agrees with the translation stage above so
+                // the smoke gate only requires the declared in-scope subset.
+                ...(translationPilot ? {translationPilot} : {}),
                 toolingSha: '0'.repeat(40),
                 generatedAt,
             })
