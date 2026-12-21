@@ -19,10 +19,10 @@
 // The lane is narrower than REST/CLI on purpose (design/15 §5.1): no
 // titles.json (the mount/name is the slug for every locale), no dual-target
 // or release-track metadata, and P0 publishes English only (`localizedSites:
-// []` in the manual registry; zh-CN is the P3 flip). The zh-CN prose will
-// live in meta/i18n/zh-CN.json as an overlay keyed by the English summary
-// string — the loader already accepts it so the P3 flip is a data change,
-// but a missing overlay fails closed at generation time.
+// []` in the manual registry; zh-CN is the P3 flip). The zh-CN prose lives
+// in meta/i18n/zh-CN.json as an overlay keyed by page slug — the loader
+// already accepts it so the P3 flip is a data change, but a missing overlay
+// fails closed at generation time.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -248,11 +248,11 @@ function readCloudSdkLandingGate(fragmentRoot = META_DIR) {
   return resolveNextChannel(page)
 }
 
-// zh-CN overlay (P3): summaries keyed by page slug, method summaries keyed by
-// `<mount>#<method>` (docstrings repeat across services far less than schema
-// descriptions do, so path keys stay readable). Loading here keeps the P3
-// flip a data change; completeness is asserted by the generator when the
-// locale is actually generated.
+// zh-CN overlay (P3): `summaries` keyed by page slug is the single source for
+// every page, method pages included (D8: the legacy `methodSummaries` section
+// is retired and any leftover copy in an old overlay is ignored). Loading
+// here keeps the P3 flip a data change; completeness is asserted by the
+// generator when the locale is actually generated.
 function translationsPath(fragmentRoot, locale) {
   return path.join(fragmentRoot, 'i18n', `${locale}.json`)
 }
@@ -262,10 +262,8 @@ function loadTranslations(fragmentRoot, locale) {
   if (!fs.existsSync(file)) return null
   const value = JSON.parse(fs.readFileSync(file, 'utf8'))
   if (value.locale !== locale) fail('CLOUD_SDK_TRANSLATION_LOCALE', `${file}: ${value.locale}`)
-  for (const key of ['summaries', 'methodSummaries']) {
-    if (value[key] !== undefined && (typeof value[key] !== 'object' || Array.isArray(value[key]))) {
-      fail('CLOUD_SDK_TRANSLATION_SECTION', `${file}: ${key}`)
-    }
+  if (value.summaries !== undefined && (typeof value.summaries !== 'object' || Array.isArray(value.summaries))) {
+    fail('CLOUD_SDK_TRANSLATION_SECTION', `${file}: summaries`)
   }
   return value
 }
@@ -273,11 +271,6 @@ function loadTranslations(fragmentRoot, locale) {
 function pageSummary(page, locale, translations) {
   if (locale === 'en') return page.summary
   return translations.summaries[page.slug]
-}
-
-function methodSummary(page, locale, translations) {
-  if (locale === 'en') return page.summary
-  return translations.methodSummaries[`${page.mount}#${page.name}`]
 }
 
 function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
@@ -341,7 +334,6 @@ module.exports = {
   loadCategories,
   loadPages,
   loadTranslations,
-  methodSummary,
   mountPath,
   outputPathFor,
   pageIdentity,
