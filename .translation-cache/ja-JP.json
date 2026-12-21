@@ -7976,19 +7976,19 @@
       "translatedAt": "2026-12-20T12:27:10.150Z"
     },
     "content/en/reference/api/python/python/FileResource/FileResource-add_file_resource.md": {
-      "sourceHash": "4126d4085c4212dab0cb8cf965d1132b0659c61a2dccd43f340b41fb8aaf88dd",
+      "sourceHash": "3012cb8fed766605f71853f1bf2f1532f52fb0a6175aaf6ca72cf9707deec3d0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/FileResource/FileResource-add_file_resource.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/FileResource/FileResource-list_file_resources.md": {
-      "sourceHash": "91be7f6598cae3dfe0f5d8f31cb8932c84825caae9f61bfb1172d8483f2f3002",
+      "sourceHash": "9f513ea384990375f13464e90e9b7ea8f8820073b27cbfc0073b634b08c84295",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/FileResource/FileResource-list_file_resources.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/FileResource/FileResource-remove_file_resource.md": {
-      "sourceHash": "664314a52258887b073da51013749a692a281377bac9deac3e008387eaac11ec",
+      "sourceHash": "3b5f12d61401fcb1efa10c06a4389c83ecbad2a0ab197ea23caa38916e4db783",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/FileResource/FileResource-remove_file_resource.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Authentication/Authentication-add_privileges_to_group.md": {
       "sourceHash": "eb89b268c49583aeb701e92d38d7d70bc075a7394ae99bf4d92a72464744f28c",
@@ -8156,9 +8156,9 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Client/Client-session.md": {
-      "sourceHash": "910fbb2f2b550c11eee29424bbe75763ccb38c82669e86603d4c759511258b1d",
+      "sourceHash": "982849567bce10f6092fbe73fb256d1870ddb995c34012193c4a48022dc4397b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Client/Client-session.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md": {
       "sourceHash": "cacbe6ac5ea67d1ee0bb5fed7b83c0777e44279c7545cf1558b7f9cdb212bf3e",
@@ -8326,9 +8326,9 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-get_refresh_external_collection_progress.md": {
-      "sourceHash": "a0d154b5d518809675aa85c437f5f51c83a22602e0ef99e30ff60f74f0182a41",
+      "sourceHash": "675b5cd142c717c77cf1e8b994a07f31ae12cb5d818b03b297cc3947fb7603ab",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Collections/Collections-get_refresh_external_collection_progress.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-has_collection.md": {
       "sourceHash": "439029d01df56a2be2068cb6de4c6a74ef7f776c3bbcb56436bd4677ea29c659",
@@ -8346,14 +8346,14 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-list_refresh_external_collection_jobs.md": {
-      "sourceHash": "88ef067070403d3979fe5898a5da5d2b8b34e8814f6058d7a26289957dfd4fac",
+      "sourceHash": "9b68cdcdd9ad1b235db9cde9d208ca8be52e0fda34ece29e551e9646b78793e3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Collections/Collections-list_refresh_external_collection_jobs.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-refresh_external_collection.md": {
-      "sourceHash": "4029932bcdc4c61ff2c8b8d3414dbcb0579fc1c19b27e0d0c886cfbaf40a578e",
+      "sourceHash": "89a1fa40764d2de5331db376c1646d7119d5e73be275ba2a963960d13dd99a91",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Collections/Collections-refresh_external_collection.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-rename_collection.md": {
       "sourceHash": "89695b8bf29748b7884b7ebef20addeb360f7acca2db0a641dc3f44fe3b178ba",
@@ -8691,49 +8691,49 @@
       "translatedAt": "2026-12-20T12:27:10.150Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-create_snapshot.md": {
-      "sourceHash": "d191d012678fad4e39454d11c1461641d14f743eeecb8a41e237b3fba9e0c0f7",
+      "sourceHash": "7260e3866efe618244e27d99526b981a27ffe6ea75c31d596fffaac387da353c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-create_snapshot.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-describe_snapshot.md": {
-      "sourceHash": "da2ff76c004af2911bbeb15826d2bec6180a64b0e6681d1537bbf149db79e770",
+      "sourceHash": "97c4d685111cf6c162e952001fe012491a10f1ec77c1d37647880ba64f2f5938",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-describe_snapshot.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-drop_snapshot.md": {
-      "sourceHash": "ee813757e5db3881a0ad97acbb4f20a1817cd751f2de9d5a342493fb1f1de474",
+      "sourceHash": "ef7b21fe438ea5d05c1d7afe491bf7931fb0fffbf1144eb0fde5075500ab1cbb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-drop_snapshot.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-get_restore_snapshot_state.md": {
-      "sourceHash": "78685fcd22f869003ef2d213a5cbd2ee0f90f43ed29ba242a6e8637efe52bc05",
+      "sourceHash": "ea87a89053cd90935ada49f47aa8b3f1a432a3fa6505ee4d8437e23e667df0d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-get_restore_snapshot_state.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-list_restore_snapshot_jobs.md": {
-      "sourceHash": "fc512ef778ff7a1b3b742aafabb993450654e74d2f6c556aaf75a7bce8cc0db0",
+      "sourceHash": "286561b818726707eda301ed608e52f55640514cbea89e4b5113d7ac0dac5d3d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-list_restore_snapshot_jobs.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-list_snapshots.md": {
-      "sourceHash": "0e382a8be8677a79ca1207d1d1af67d485d25d95a584be8428d8ee3f719d7b85",
+      "sourceHash": "1f180b05b817298c512406e926c417faa60a569f2696a9cf694693dfddcbc72c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-list_snapshots.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-pin_snapshot_data.md": {
-      "sourceHash": "f3aab5954214ea40d4a4b4a8494565a866453c1b1af815c0aed9b4139a50aae9",
+      "sourceHash": "13f8457f098def195fe4f83e06cd106bf839d1149e99755e0dc57ac7f1758f66",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-pin_snapshot_data.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-restore_snapshot.md": {
-      "sourceHash": "520b64665c09654b995d48af2ef1621f4c4943cb9db017c4a02ee972598bc737",
+      "sourceHash": "c05c41abf06757df555f24bc61f6c134d1c730887590bf9eac6e5eba2fde0ecc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-restore_snapshot.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Snapshot/Snapshot-unpin_snapshot_data.md": {
-      "sourceHash": "bcdb73a6a2978c93353631f737bf681379e3365fc8e3af57dd67e65fb2abbb8f",
+      "sourceHash": "11637b7d40a755becf348a59c96ec76ce5a49724b4553d5b743851d2acfe2585",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Snapshot/Snapshot-unpin_snapshot_data.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/EmbeddingList/EmbeddingList-EmbeddingList.md": {
       "sourceHash": "8723f76231594169705c2a082053576d4156c8f4563327fa18c83ac64783f9f5",
@@ -8766,24 +8766,24 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOp.md": {
-      "sourceHash": "92a593628b5924804701ecb241926d60a4b171f1dad5831f06e42930f9b87d88",
+      "sourceHash": "02c42a95d19dfdc8a3a90f862931980d88e0d52ce226517ea9ff2b13317c318f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOp.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOpType.md": {
-      "sourceHash": "86c5fae9d0dbe14245f6f9322f01d54ef7f6147f1c9b8dd7305b13f60a40658c",
+      "sourceHash": "d8265d3d95001e62153d9f09e46536b61090980e797421c54941565263a9505e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-FieldOpType.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_append.md": {
-      "sourceHash": "22b15b51e125e1581e06aceaa316e4f192572a64f6ee8e3693ffb679418a8109",
+      "sourceHash": "f726cbc877220fa4e239c6260435c56cd94286dad0e5f6003e0e8cb286242a09",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_append.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_remove.md": {
-      "sourceHash": "80fe433d4b7aabd8e3be0b4f1c788434fcb6d78575d488f3acdd224ad9864766",
+      "sourceHash": "83301a6f3d76c516a9f73756548587271b2df8a5e1a19d5256ba78231cc34238",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-array_remove.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-path_replace.md": {
       "sourceHash": "1f544947b7408b39b1a0783476f36dbe0f7c20df631e668f2d6146a1183ce1d2",
@@ -8791,9 +8791,9 @@
       "translatedAt": "2026-12-20T12:27:10.150Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-replace.md": {
-      "sourceHash": "eaf54b7c50d1de5400ef3efe64e908b52f185f8591bb2fd3f4c37c0e3d1d9636",
+      "sourceHash": "c3407e7bfc9d8db562dac279abc3224aeecab6da2b55a413f58ad4f91f817a13",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/FieldOp/FieldOp-replace.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Highlighter/Highlighter-LexicalHighlighter.md": {
       "sourceHash": "1cf034d3cd7504cdf33555cd6f443e57ac234abeda2aaede03e4a87e37d999bf",
@@ -8811,14 +8811,14 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-AggregationBucket.md": {
-      "sourceHash": "445cdd1490a4647e7ea0c5b4e7f4210b8cbdebf6a9e82c9631a1a347a476b26a",
+      "sourceHash": "584bc2159137d10a10fe513264605f625a5bf2aa28b3c910b55076cec69b928d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/Vector-AggregationBucket.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-AggregationHit.md": {
-      "sourceHash": "504957ad84b21eae01598a34a90a3bbe95c90552e90b2fadd2229c249c6cf694",
+      "sourceHash": "f395b5b42e135aaeceb06092295c15c8c03238ce631cb65835aa6ae3c364cad6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/Vector-AggregationHit.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-BaseRanker.md": {
       "sourceHash": "1fda9689beed9dc14806e63c330f964a54bdc55714cc6d5808794c22ba91d122",
@@ -8841,14 +8841,14 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-SearchAggregation.md": {
-      "sourceHash": "93a0df527e359c311a06f404131e1f98f27ad23128c9be0e12ba2a48567e08d6",
+      "sourceHash": "85e3561485fa38f6473ad4d7eca6cf3abe36ac606c258617253270fba93b1963",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/Vector-SearchAggregation.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-TopHits.md": {
-      "sourceHash": "b414c813d83c2f7c63dc0f6814ad61a017e4d73bb9f8572f565bb59d247da5e3",
+      "sourceHash": "2e55ff843ba285fed12ce1bc2318088c852cba76a9a9c8839bf80d9febafe09a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Vector/Vector-TopHits.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-21T09:41:50.004Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Vector/Vector-delete.md": {
       "sourceHash": "c11a4f13fb9d5dcfffdf995812c5774ff2b02c7b2e5e9fc84b6453b2583aaa94",

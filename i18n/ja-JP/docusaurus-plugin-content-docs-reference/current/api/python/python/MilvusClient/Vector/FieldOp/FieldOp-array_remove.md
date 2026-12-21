@@ -2,7 +2,7 @@
 title: "array_remove() | Python"
 slug: /python/python/FieldOp-array_remove
 sidebar_label: "array_remove()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false

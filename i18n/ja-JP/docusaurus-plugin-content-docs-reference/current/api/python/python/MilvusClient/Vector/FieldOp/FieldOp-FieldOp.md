@@ -2,7 +2,7 @@
 title: "FieldOp | Python"
 slug: /python/python/FieldOp-FieldOp
 sidebar_label: "FieldOp"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false

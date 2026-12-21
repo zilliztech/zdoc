@@ -2,7 +2,7 @@
 title: "remove_file_resource() | Python"
 slug: /python/python/FileResource-remove_file_resource
 sidebar_label: "remove_file_resource()"
-beta: PRIVATE
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false

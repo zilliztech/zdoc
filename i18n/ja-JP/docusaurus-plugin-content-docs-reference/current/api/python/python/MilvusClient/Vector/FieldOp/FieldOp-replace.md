@@ -2,7 +2,7 @@
 title: "replace() | Python"
 slug: /python/python/FieldOp-replace
 sidebar_label: "replace()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false

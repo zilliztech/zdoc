@@ -2,7 +2,7 @@
 title: "list_snapshots() | Python"
 slug: /python/python/Snapshot-list_snapshots
 sidebar_label: "list_snapshots()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
