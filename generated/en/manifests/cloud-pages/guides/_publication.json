@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "ab5830d7ba56bc870c85da4aa168037b5820139b",
-  "dev_baseline_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
+  "master_commit": "232da0edd9daa130adff19766e20c5d4715d0713",
+  "dev_baseline_commit": "4f9e8ae3859668275188a16308d484a4f40ad0aa",
   "cache_eligible": true,
   "pages": [
     {

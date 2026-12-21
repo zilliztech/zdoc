@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "ab5830d7ba56bc870c85da4aa168037b5820139b",
-  "dev_baseline_sha": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
-  "route": "guides-only",
+  "last_published_master_sha": "232da0edd9daa130adff19766e20c5d4715d0713",
+  "dev_baseline_sha": "4f9e8ae3859668275188a16308d484a4f40ad0aa",
+  "route": "mixed",
   "sites": {
     "en": {
       "affected": true,
@@ -10,19 +10,8 @@
       "rebuild_all": true,
       "toc_changed": false,
       "needs_upstream_milvus_repo": true,
-      "shared_pages": [
-        "snapshots"
-      ],
-      "cloud_pages": [
-        "changelogs",
-        "create-cluster",
-        "create-global-cluster",
-        "global-cluster-explained",
-        "manage-cluster",
-        "manage-snapshots-console",
-        "release-notes-2612",
-        "restore-from-backup-files"
-      ],
+      "shared_pages": [],
+      "cloud_pages": [],
       "toc_tree_sha256": "14745d73004a13106dcc8e0c3fe39c8298e6ee68882bc5e46097ab2cfb5cc920",
       "shared_skipped": false,
       "shared_outcomes": {
@@ -33,33 +22,12 @@
       }
     },
     "zh-CN": {
-      "affected": true,
-      "published": true,
+      "affected": false,
+      "published": false,
       "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": [
-        "changelogs",
-        "create-annual-subscription-cluster",
-        "create-cluster",
-        "create-global-cluster",
-        "create-pay-as-you-go-cluster",
-        "global-cluster-explained",
-        "install-sdks",
-        "manage-cluster",
-        "manage-projects",
-        "manage-snapshots-console",
-        "release-notes-2612",
-        "restore-from-backup-files",
-        "select-zilliz-cloud-service-plans",
-        "snapshots",
-        "zilliz-resource-planning-prompts"
-      ],
-      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
-      "localized_outcomes": {
-        "reused": 352,
-        "success": 15
-      }
+      "localized_pages": []
     }
   },
-  "updated_at": "2026-12-21T12:18:52.567Z"
+  "updated_at": "2026-12-21T14:17:20.947Z"
 }
