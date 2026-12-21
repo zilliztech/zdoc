@@ -81,6 +81,8 @@ test('the only shell examples are trusted local checks', () => {
     'pnpm docs-tooling cloud-docs pr-check --root cloud-docs/guides --base origin/master --head HEAD',
     'pnpm docs-tooling localized-docs pr-check --root localized-docs/zh-CN/guides --base origin/master --head HEAD',
     'pnpm docs-tooling toc validate',
+    'pnpm docs-tooling features report',
+    'pnpm docs-tooling features report --promote external-collection-structarray-projection',
     'git diff --check',
     'md2md-blocks check site/en',
   ])
@@ -103,4 +105,16 @@ test('a change to either entry point alone selects this contract', () => {
   for (const input of [file, alias, `${alias}/SKILL.md`]) {
     assert.ok(selectTests([input]).commands.includes('node --test scripts/docs-workflow/writer-skill.test.js'), input)
   }
+})
+
+test('feature releases use one ID, preview the impact and keep a human release decision', () => {
+  for (const token of [
+    'releases/features/<id>.yaml', 'stage: next', 'sites: [en]', 'depends_on',
+    '<Feature id="account-roles">', 'feature: account-roles', 'retired_by: account-roles',
+    'changedCurrentBodies', 'navigation', 'stage: current',
+  ]) assert.ok(text.includes(token), token)
+  requireSentence('Use feature blocks only in English Cloud guide bodies.')
+  requireSentence('Never mix `<Feature>` with `<NextChannel>` or channel code directives on the same page.')
+  requireSentence('Require documentation lead review for promotion, withdrawal and deletion.')
+  requireSentence('The report simulates promotion without writing files.')
 })

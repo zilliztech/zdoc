@@ -1,6 +1,6 @@
 ---
 name: zdoc-guides-writer
-description: Use when drafting, editing, reviewing, onboarding, or troubleshooting Zilliz Cloud user guides in zilliztech/zdoc or milvus-io/milvus-docs, covering shared-docs/guides, cloud-docs/guides, localized-docs/zh-CN/guides, toc/ sidebar YAML, page.yaml, transforms, MDX components, Image Offload Bot, and Chinese translation PRs. Not for API Reference (reference/), Japanese offline retranslation (i18n/ja-JP/), or legacy Feishu bot skills.
+description: Use when drafting, editing, reviewing, onboarding, or troubleshooting Zilliz Cloud user guides in zilliztech/zdoc or milvus-io/milvus-docs, covering shared-docs/guides, cloud-docs/guides, localized-docs/zh-CN/guides, toc/ sidebar YAML, page.yaml, feature-based releases, <Feature>, transforms, MDX components, Image Offload Bot, and Chinese translation PRs. Not for API Reference (reference/), Japanese offline retranslation (i18n/ja-JP/), or legacy Feishu bot skills.
 ---
 
 # Zilliz Cloud user guides writer
@@ -24,6 +24,7 @@ Thin operational router and guardrails for pairing with a technical writer in `z
 | Chinese user guide (translated or `zh_only`) | `zilliztech/zdoc` (`master`) → `localized-docs/zh-CN/guides/pages/<page-id>/` |
 | Shared variables (`Variables.json`) and EN product-name rules (`product-names.yaml`) | `zilliztech/zdoc` (`master`) → `config/guides/en/` or `config/guides/zh-CN/` (`Variables.json` only) |
 | Sidebar placement, order, groups, and page channels | `zilliztech/zdoc` (`master`) → `toc/en/guides/` or `toc/zh-CN/guides/` |
+| Independently staged Cloud feature | `zilliztech/zdoc` (`master`) → `releases/features/<id>.yaml` plus affected English Cloud sources and individual Git TOC pages |
 | Proposed 301 redirects for retired pages (repository files only) | `zilliztech/zdoc` (`master`) → `deploy/en/nginx.conf` or `deploy/zh-CN/nginx.conf` |
 
 Always inspect live repo state before creating or editing files: check a sibling `page.yaml`, `toc/`, and `config/guides/{en,zh-CN}/Variables.json` in `zdoc` rather than guessing names or paths.
@@ -53,9 +54,19 @@ Always inspect live repo state before creating or editing files: check a sibling
 - Mount every Git-owned page in `toc/` (unless `page.yaml` sets `unlisted: true`) to avoid `TOC_ORPHAN_PAGE`.
 - Never write `type:`, `beta:`, or redundant `key:` fields in `toc/` YAML. `zdoc` infers entry kinds from `page`/`group`/`link`, derives keys automatically, and reads badges from `page.yaml` (writing `type:` fails `TOC_SCHEMA_INVALID`).
 - Keep `extra_sidebars` in `index.yaml` to the two-line shorthand (`releasesSidebar: releases.yaml`).
-- Confirm the release channel before mounting a new page in `toc/`: omitting `channel` defaults to `current` (publishes to both UAT and Production and triggers a `toc-validate` PR warning). Unless the writer confirmed immediate Production launch, ask before omitting `channel: next`.
-- Use `channel: retire-in-next` before removing a live page from `toc/`. Only after the removal is deployed, propose a verified same-site static 301 in a `master` PR for the appropriate repository file. Never edit host configuration, reload services, or deploy.
-- Hand-write `<NextChannel action="include|exclude">` (or `# next-channel-*` code directives) only in live `cloud-docs/` pages and `zh_only`/`manual` Chinese pages. Never hand-write `<NextChannel>` in `shared-docs/` (derived from `lock.yaml`) or `mode: incremental` Chinese pages (mirrored by Translation Bot), never nest it, and never put confidential launches inside it.
+- Confirm the effective channel and launch intent before mounting a page. A bare page inherits its parent and defaults to `current`. For a standalone preview use `channel: next`. For a named launch use the feature binding below.
+- Use `channel: retire-in-next` for standalone retirement. Keep the old source during preview. Only after the removal is deployed, propose a verified same-site static 301 in a `master` PR for the appropriate repository file. Never edit host configuration, reload services, or deploy.
+- Preserve existing `<NextChannel>` and code directives on legacy live English Cloud pages and eligible Chinese `zh_only` or `manual` pages. Never nest them. Shared Guides use `lock.yaml` and their own Promote workflow. Incremental Chinese consumes published English output. Never hand-write channel wrappers on either of those tracks.
+
+### Feature-based releases (pilot)
+
+- Leave ordinary corrections untagged. Prefer one ID per independently timed launch across pages. Never put confidential details in either channel.
+- Register `releases/features/<id>.yaml` with a matching lowercase hyphenated `id`, nonempty `summary` and `stage: next`. Use `sites: [en]` for English only (default both sites). Keep `depends_on` acyclic and release prerequisites first.
+- Use feature blocks only in English Cloud guide bodies. Never mix `<Feature>` with `<NextChannel>` or channel code directives on the same page. If a legacy page needs a feature, plan a separate migration and compare both views before switching. Never copy feature tags into Shared or Chinese source.
+- For example, wrap new prose in `<Feature id="account-roles">...</Feature>`. For removal add `action="remove"` around old text. For replacement put `<Current>old</Current>` then `<Next>new</Next>` inside the feature. Keep product filters inside, use complete table rows, separate independent paragraphs and avoid nested features. Check hotfixes against both versions manually.
+- Bind a single English or Chinese TOC page with `feature: account-roles` for introduction or `retired_by: account-roles` for retirement. Check site scope. Never combine these with one another, `channel` or `nav_only: true`. Use the same binding across all mounts and manuals for that page on the site. Avoid opposite-channel shortcuts. Groups and links cannot bind a feature. Keep retired source until reviewed cleanup.
+- Run the report below with the actual pending ID. The report simulates promotion without writing files. Inspect `changedCurrentBodies` and `navigation`. Check translation, links, TOCs and rendered SaaS/BYOC separately. Changing a declaration currently rebuilds both sites.
+- Propose a separate PR changing only the chosen declaration to `stage: current`. To withdraw, check dependents and return it to `stage: next` in a reviewed PR. Require documentation lead review for promotion, withdrawal and deletion. CODEOWNERS and green checks alone cannot establish approval. Keep other pending features out of current. Recheck the new candidate’s current and next views and record its commit and image digest per site. A preview or merged PR cannot establish deployment. For an authorized verification, match the site commit and `result_sha` in the published `publication.json` to the Jenkins build and deployed revision. Follow the release verification section in `README.md` and report missing evidence.
 
 ### Chinese guides (`zh-CN`)
 
@@ -79,6 +90,10 @@ pnpm docs-tooling localized-docs pr-check --root localized-docs/zh-CN/guides --b
 
 # Sidebar navigation (toc/) changes
 pnpm docs-tooling toc validate
+
+# Feature impact (replace the example ID with an existing pending ID)
+pnpm docs-tooling features report
+pnpm docs-tooling features report --promote external-collection-structarray-projection
 
 # Whitespace and conflict markers
 git diff --check
