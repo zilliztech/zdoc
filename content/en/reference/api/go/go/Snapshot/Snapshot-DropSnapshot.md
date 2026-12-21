@@ -2,7 +2,7 @@
 title: "DropSnapshot() | Go"
 slug: /go/go/Snapshot-DropSnapshot
 sidebar_label: "DropSnapshot()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
