@@ -1,0 +1,160 @@
+schema_version: 1
+id: python
+kind: shared-docs-manual
+display_name: Python SDK
+owner: docs-team
+source:
+  adapter: shared-docs-git-docs
+  repository: milvus-io/web-content
+  track: master
+  paths:
+    - API_Reference/pymilvus/v3.0.x
+  pin:
+    file: shared-docs/python/lock.yaml
+    semantics: global
+    pending: inline
+  sdk_source:
+    config: shared-docs/python/cloud-source.yaml
+    lock: shared-docs/python/cloud-source.lock.yaml
+    pin_semantics: per-watcher
+    pending: inline
+  settlement:
+    branch_prefix: shared-docs-cloud-pages/python
+    pr_label: shared-docs-cloud-pages
+    kill_switch_var: null
+    pat_secret: null
+    refresh_delivery_token: github-token
+    private_token_envs: []
+    public_token_envs:
+      - GITHUB_TOKEN
+    drift_dir: tmp/shared-docs-pin-drift/python
+    refresh_dir: null
+    drift_artifact: null
+    refresh_artifact: shared-docs-cloud-pages-python
+    test_command: pnpm test:shared-docs
+    evidence_dir: null
+    artifact_prefix: shared-docs-cloud-pages-python
+capabilities:
+  probes:
+    - git-diff
+    - marker
+    - lexicon
+  markers:
+    - id: zilliz-cloud-only
+      pattern: Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly
+      scope: sdk-source
+  lexicon:
+    file: packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml
+    excludes:
+      - '**/*.test.*'
+    test_file_globs:
+      - '**/tests/**'
+      - '**/test_*.py'
+    test_block_adapter: null
+  discovery:
+    enabled: true
+    report_truncation: true
+    scope:
+      - sdk-source
+      - upstream-doc
+  upstream_contribution:
+    content: disabled
+    markers:
+      mode: propose-pr
+      target_repository: milvus-io/web-content
+      marker_only: true
+      approval: required
+      draft_pr: true
+      branch_prefix: cloud-marker/
+      labels:
+        - cloud-marker
+      credentials_ref: UPSTREAM_MARKER_PAT
+pages:
+  model: manual-layout
+  manual_config: shared-docs/python/manual.yaml
+  identity_adapter: manual-page-identity
+translation:
+  locales:
+    - zh-CN
+    - ja-JP
+  primary: zh-CN
+  pipeline: fetch-manual
+agent:
+  runtime: shared
+  default_mode: off
+  missing_key: degrade
+  stages:
+    - id: cloud-propose
+      adapter: shared-docs-cloud-pages-propose
+      missing_key: degrade
+    - id: manual-decide
+      adapter: shared-docs-manual-decide
+      missing_key: degrade
+  limits:
+    max_items: 60
+    deadline_ms: 1080000
+    max_concurrency: 3
+    max_cost_usd: null
+    overflow: process-partial-with-pending
+  replay:
+    decisions_input: --agent-decisions
+    artifact: agent-decisions.jsonl
+    persist: artifact
+decisions:
+  store: shared-docs/python/decisions.jsonl
+  legacy_readers: []
+  appliers:
+    - adopt_new_page
+    - exclude_page
+    - defer_page
+    - update_metadata
+    - add_milvus_value
+    - update_transform_fragment
+    - flag_cloud_incompatibility
+    - propose_upstream_marker
+  policy:
+    zero_auto_adoption: true
+    exited_state_stages:
+      - discover
+      - propose
+      - stage
+      - refresh
+staging:
+  modes:
+    - report
+    - stage
+    - apply
+  gates:
+    - id: build
+      command: pnpm docs-tooling shared-docs build --shared-docs shared-docs/python --repo "$UPSTREAM" --dev . --out "$OUT"
+    - id: translation-completeness
+  gate_adapters:
+    - shared-docs-build
+  install_order:
+    - content
+    - lock
+  lock_last: true
+  retain_failed: true
+delivery:
+  refresh_workflow: shared-docs-cloud-pages-refresh.yml
+  rearm: delete-stale-when-no-open-pr
+  draft_pr: true
+  labels:
+    - shared-docs-cloud-pages
+  validation_workflows:
+    - site-validation.yml
+    - shared-docs-validate.yml
+    - localized-docs-validate.yml
+  kill_switch_blocks_delivery: true
+ownership:
+  publication_outputs:
+    - shared-docs/python/content
+  sync:
+    master_to_dev: true
+    derived_paths:
+      - shared-docs/python/content
+    commands: []
+observability:
+  run_report: production-run.json
+  retained_replay: test:replay:cloud-pages
+  rollback: close-pr

@@ -1,0 +1,151 @@
+schema_version: 1
+id: cloud-sdk
+kind: generated-reference
+display_name: Cloud SDK
+owner: docs-team
+source:
+  adapter: cloud-sdk-reflection-ast
+  repository: zilliztech/zilliz-cloud
+  track: zilliz-sdk-v0.1.2
+  paths:
+    - vdc/zilliz-cloud-sdk
+  pin:
+    file: packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/cloud-sdk-upstream-lock.json
+    semantics: global
+    pending: inline
+  settlement:
+    branch_prefix: cloud-sdk-upstream-refresh
+    pr_label: cloud-sdk-upstream-refresh
+    kill_switch_var: CLOUD_SDK_UPSTREAM_AUTO_REFRESH_DISABLED
+    pat_secret: REST_UPSTREAM_REFRESH_PAT
+    refresh_delivery_token: github-token
+    private_token_envs:
+      - CLOUD_SDK_UPSTREAM_GITHUB_TOKEN
+      - REST_UPSTREAM_GITHUB_TOKEN
+      - PRODUCT_DOC_LINKS_GITHUB_TOKEN
+    public_token_envs:
+      - GITHUB_TOKEN
+    drift_dir: tmp/cloud-sdk-upstream-watchdog
+    refresh_dir: tmp/cloud-sdk-upstream-refresh
+    drift_artifact: cloud-sdk-upstream-drift
+    refresh_artifact: cloud-sdk-upstream-refresh
+    test_command: pnpm test:cloud-sdk-upstream
+pages:
+  model: fragments-skeleton
+  pubspec: packages/docs-tooling/src/reference/cloud-sdk/meta
+translation:
+  locales:
+    - zh-CN
+  primary: zh-CN
+  pipeline: shared-translation
+  surface: summary-overlay
+  overlay:
+    files:
+      - packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/zh-CN.json
+    scope: summaries
+  gate:
+    report: pending-list
+    stage: fail-closed
+    apply: fail-closed
+    publish: fail-closed
+    pending_artifact: translation-pending.json
+  agent:
+    stage: translate-zh
+    applies_to:
+      - new-pages
+      - new-methods
+  future_scope:
+    docstrings: P3b
+    params: P3b
+    examples: P3b
+agent:
+  runtime: shared
+  missing_key: degrade
+  stages:
+    - id: describe-triage
+      adapter: cloud-sdk-narrative
+      mode_var: CLOUD_SDK_UPSTREAM_AGENT_MODE
+      limits_var: CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS
+      missing_key: degrade
+  limits:
+    max_items: 60
+    max_batches: 50
+    deadline_ms: 1800000
+    overflow: process-partial-with-pending
+  replay:
+    decisions_input: --agent-decisions
+    artifact: agent-decisions.jsonl
+    persist: artifact
+decisions:
+  store: packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/decisions.jsonl
+  legacy_readers: []
+  appliers:
+    - apply_narrative_new_nodes
+  artifacts:
+    - agent-candidates.json
+    - agent-report.json
+    - agent-decisions.jsonl
+  policy:
+    zero_auto_adoption: true
+staging:
+  modes:
+    - report
+    - stage
+    - apply
+  gates:
+    - id: cloud-sdk-upstream
+      command: pnpm test:cloud-sdk-upstream
+    - id: cloud-sdk-publication-contract
+      command: pnpm test:cloud-sdk-publication-contract
+    - id: translation-completeness
+  gate_adapters:
+    - parity
+    - smoke
+  install_order:
+    - fragments
+    - skeleton
+    - inventory
+    - lock
+    - i18n-overlay
+  lock_last: true
+  retain_failed: true
+delivery:
+  watchdog_workflow: cloud-sdk-upstream-drift-watchdog.yml
+  refresh_workflow: cloud-sdk-upstream-refresh.yml
+  rearm: delete-stale-when-no-open-pr
+  draft_pr: true
+  labels:
+    - cloud-sdk-upstream-refresh
+  validation_workflows:
+    - site-validation.yml
+    - shared-docs-validate.yml
+    - localized-docs-validate.yml
+  kill_switch_blocks_delivery: true
+ownership:
+  publication_outputs:
+    - content/en/reference/cloud-sdk
+    - content/zh-CN/reference/cloud-sdk
+    - generated/en/manifests/cloud-sdk-derivation.json
+    - generated/en/sidebars/cloud-sdk.sidebar.js
+    - generated/zh-CN/manifests/cloud-sdk-derivation.json
+    - generated/zh-CN/sidebars/cloud-sdk.sidebar.js
+  sync:
+    master_to_dev: true
+    derived_paths:
+      - content/en/reference/cloud-sdk
+      - content/zh-CN/reference/cloud-sdk
+      - generated/en/manifests/cloud-sdk-derivation.json
+      - generated/en/sidebars/cloud-sdk.sidebar.js
+      - generated/zh-CN/manifests/cloud-sdk-derivation.json
+      - generated/zh-CN/sidebars/cloud-sdk.sidebar.js
+    commands:
+      - pnpm docs-tooling publish-group --site en --group cloud-sdk --stage fetch
+      - pnpm docs-tooling publish-group --site en --group cloud-sdk --stage validate
+      - pnpm docs-tooling publish-group --site en --group cloud-sdk --stage publish
+      - pnpm docs-tooling publish-group --site zh-CN --group cloud-sdk --stage fetch
+      - pnpm docs-tooling publish-group --site zh-CN --group cloud-sdk --stage validate
+      - pnpm docs-tooling publish-group --site zh-CN --group cloud-sdk --stage publish
+observability:
+  run_report: production-run.json
+  retained_replay: null
+  rollback: close-pr
