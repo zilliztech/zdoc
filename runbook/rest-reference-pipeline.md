@@ -1,6 +1,7 @@
 # REST reference pipeline
 
-How the REST reference is produced: OpenAPI fragments, upstream drift, and
+Operator reference for the REST reference (one of the cloud-only reference
+lanes: REST, CLI, Terraform, cloud-sdk): OpenAPI fragments, upstream drift, and
 availability operations. The runbook and section index live in
 [README.md](../README.md).
 
@@ -265,6 +266,33 @@ constraint-only losses (an enum or bound dropped while the field survives) —
 check the fragment-level diff before accepting them, and remember a container
 rename reports every inner field as retired.
 
+**Shared runtime, modes and translation (US-08C/US-09).** The refresh dispatch
+accepts `mode` = `report` (read-only evidence and pending lists),
+`stage` (isolated staged tree only) or `apply` (default: commit, push and
+Draft PR). Delivery runs the shared rearm helper; the
+`REST_UPSTREAM_AUTO_REFRESH_DISABLED` kill switch blocks delivery in every
+mode while the evidence artifact still uploads. `rest/lane.yaml` splits
+sources by `api_surface`: only `zilliz-cloud-control-plane` enables the four
+paid agent stages (`decide-batches`, `branch-plan`,
+`describe-additions`/`describe-backfill`, `translate-additions`);
+`milvus-data-plane` keeps deterministic diff/lifecycle and the legacy
+translation path only. Every paid stage runs on the shared agent runtime with
+shared budgets and D6 provider accounting: optional repository variables
+`REST_UPSTREAM_AGENT_MAX_ITEMS`, `REST_UPSTREAM_AGENT_DEADLINE_MS`,
+`REST_UPSTREAM_AGENT_MAX_CONCURRENCY` and `REST_UPSTREAM_AGENT_MAX_COST_USD`
+bound each run. A missing model key degrades to explicit pending entries in
+`report` mode and `stage`/`apply`/`publish` fail closed. `--agent-decisions
+<artifact>` replays recorded decisions offline with zero calls and never
+overwrites its input. Final long-term decision records append to the canonical
+`packages/docs-tooling/src/reference/rest/meta/upstream/decisions.jsonl` store
+(D4; legacy `ledger.json`/`adjudications.json` stay dual-read inputs), while
+`agent-candidates.json`, `agent-report.json`, `agent-decisions.jsonl` and
+proposals are short-term run artifacts only (D3). Control-plane zh-CN
+translation uses the shared translation stage in the same refresh/PR:
+existing reviewed `x-i18n` values are kept, `report` lists pending keys in
+`translation-pending.json`, and `stage`/`apply`/`publish` fail closed while any
+zh-CN key is missing; ja-JP stays independent of the zh-CN gate.
+
 The diff compares the whole pinned upstream tree, so a daily scan re-reports
 every standing difference against the fragments. Two report-only lanes keep that
 stock out of the decision load (2026-12-06):
@@ -451,15 +479,21 @@ Required credentials and variables (all fail closed when missing):
   capability before clearing `REST_UPSTREAM_AUTO_REFRESH_DISABLED`:
   a PAT without it fails the watchdog's dispatch step visibly (fail closed,
   artifact retained).
-- `AGENTIC_PROVIDER_API_KEY` plus `REST_UPSTREAM_AGENT_MODEL` and
-  `REST_UPSTREAM_AGENT_BASE_URL` (each falls back to the translation agent's
-  `AGENTIC_*` counterparts).
+- `AGENTIC_PROVIDER_API_KEY` (or `DEEPSEEK_API_KEY`) plus
+  `REST_UPSTREAM_AGENT_MODEL` and `REST_UPSTREAM_AGENT_BASE_URL` (each falls
+  back to the translation agent's `AGENTIC_*`/`DEEPSEEK_*` counterparts).
+- Optional shared-runtime budget repository variables:
+  `REST_UPSTREAM_AGENT_MAX_ITEMS`, `REST_UPSTREAM_AGENT_DEADLINE_MS`,
+  `REST_UPSTREAM_AGENT_MAX_CONCURRENCY`, `REST_UPSTREAM_AGENT_MAX_COST_USD`.
 
-Upstream deltas are classified in the append-only ledger
+Upstream deltas are still classified in the append-only ledger
 (`meta/upstream/ledger.json`): `adopted`, `rejected`, `deferred`, or
 `external`. Bootstrap (2026-10-28) pre-registered the 51 stock fragment-only
 operations (v1 legacy, spark, access-control, api-keys, private-endpoint) as
-`external` plus 3 deferred decisions. Generate or merge further classifications
+`external` plus 3 deferred decisions. Final agent decision records append to
+the canonical `meta/upstream/decisions.jsonl` store (D4), which is dual-read
+with the legacy ledger/adjudications files; ledger drafts continue to land as
+deferred ledger entries for the T4 accounting gate. Generate or merge further classifications
 with:
 
 ```bash
