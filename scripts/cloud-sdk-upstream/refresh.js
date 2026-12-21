@@ -183,7 +183,7 @@ function resolveAgentStage(args, agentMode) {
         } catch (error) {
             fail('CLOUD_SDK_AGENT_WIRING', `--agent-decisions ${replayPath} is not readable: ${error.message}`)
         }
-        return {agentClient: null, replayContent: content, limits: agentLimitsFrom(args)}
+        return {agentClient: null, replayContent: content, replayPath, limits: agentLimitsFrom(args)}
     }
     const wiring = resolveAgentWiring({model: args['agent-model'], baseUrl: args['agent-base-url'], apiKeyEnv: args['api-key-env']})
     if (!wiring.configured) {
@@ -198,6 +198,13 @@ function resolveAgentStage(args, agentMode) {
 }
 
 function agentLimitsFrom(args) {
+    const rawMaxItems = args['agent-max-items']
+    if (rawMaxItems !== undefined && !/^[0-9]+$/u.test(String(rawMaxItems))) {
+        fail('CLOUD_SDK_AGENT_WIRING', `--agent-max-items must be a positive integer; got ${JSON.stringify(rawMaxItems).slice(0, 40)}`)
+    }
+    if (rawMaxItems !== undefined && Number(rawMaxItems) <= 0) {
+        fail('CLOUD_SDK_AGENT_WIRING', `--agent-max-items must be a positive integer; got ${JSON.stringify(rawMaxItems).slice(0, 40)}`)
+    }
     const numeric = [['agent-max-items', 'maxItems'], ['agent-timeout-ms', 'timeoutMs'], ['agent-retries', 'attempts'], ['agent-deadline-ms', 'deadlineMs'], ['agent-min-confidence', 'minConfidence']]
     const limits = {}
     for (const [flag, key] of numeric) {
@@ -249,6 +256,7 @@ async function main(argv) {
         ...(stage.agentClient ? {agentClient: stage.agentClient} : {}),
         ...(Object.keys(stage.limits).length > 0 ? {agentLimits: stage.limits} : {}),
         ...(stage.replayContent ? {agentReplayContent: stage.replayContent} : {}),
+        ...(stage.replayPath ? {agentReplayPath: stage.replayPath} : {}),
         translationMode,
         ...(translationStage.translationClient ? {translationClient: translationStage.translationClient} : {}),
         translationEnv: translationStage.translationEnv,

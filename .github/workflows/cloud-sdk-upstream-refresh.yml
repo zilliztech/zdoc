@@ -47,6 +47,11 @@ on:
         required: false
         default: ''
         type: string
+      agent_max_items:
+        description: 'Agent item cap override (positive integer; default follows vars.CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS; unset = lane default 60; over the cap processes a deterministic prefix and lists the rest as pending)'
+        required: false
+        default: 'default'
+        type: string
 
 permissions:
   contents: write
@@ -170,6 +175,37 @@ jobs:
           esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
+      # The agent item cap (P1-1): dispatch input overrides the repository
+      # variable; anything that is not a positive integer falls back to the
+      # lane default (60) with a warning instead of injecting argv or skipping
+      # the whole stage. Whole-string digit validation rejects multi-line
+      # values before anything echoes them.
+      - name: Resolve the agent item cap
+        id: agent_limits
+        env:
+          AGENT_MAX_ITEMS_INPUT: ${{ inputs.agent_max_items || 'default' }}
+          AGENT_MAX_ITEMS_VAR: ${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS || '' }}
+        run: |
+          raw="$AGENT_MAX_ITEMS_INPUT"
+          if [ "$raw" = 'default' ]; then raw="$AGENT_MAX_ITEMS_VAR"; fi
+          case "$raw" in
+            '') ;;
+            *[!0-9]*)
+              echo '::warning::CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS must be a positive integer; using the lane default (60)' >&2
+              raw='';;
+            *)
+              normalized=$(printf '%s' "$raw" | sed 's/^0*//')
+              if [ -n "$normalized" ] && [ "$normalized" -gt 0 ] 2>/dev/null; then
+                raw="$normalized"
+              else
+                echo '::warning::CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS must be a positive integer; using the lane default (60)' >&2
+                raw=''
+              fi;;
+          esac
+          if [ -n "$raw" ]; then
+            echo "max_items=$raw" >> "$GITHUB_OUTPUT"
+          fi
+
       # Sparse-checks out the target tag commit from the private monorepo,
       # re-runs the vendored extractor, diffs the skeleton semantically, and
       # only then regenerates the fragments and the inventory in a staging
@@ -183,6 +219,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RELEASE_INPUT: ${{ inputs.release }}
           CLOUD_SDK_UPSTREAM_AGENT_MODE: ${{ steps.agent.outputs.mode }}
+          CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS: ${{ steps.agent_limits.outputs.max_items }}
           CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           CLOUD_SDK_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
           # The exact provisioned gateway chain of the REST refresh; both the
@@ -193,6 +230,7 @@ jobs:
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
           agent_args=(--agent-mode "${CLOUD_SDK_UPSTREAM_AGENT_MODE:-off}" --api-key-env AGENTIC_PROVIDER_API_KEY)
+          if [ -n "$CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS" ]; then agent_args+=(--agent-max-items "$CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS"); fi
           if [ -n "$CLOUD_SDK_AGENT_MODEL" ]; then agent_args+=(--agent-model "$CLOUD_SDK_AGENT_MODEL"); fi
           if [ -n "$CLOUD_SDK_AGENT_BASE_URL" ]; then agent_args+=(--agent-base-url "$CLOUD_SDK_AGENT_BASE_URL"); fi
           node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh "${args[@]}" "${agent_args[@]}"
