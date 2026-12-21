@@ -83,7 +83,7 @@ Both lanes share the same state machine afterwards:
 
 ## What CI validates, and where
 
-Content validation runs where the content is authoritative — never on `master`. `master`'s own tree keeps dev-owned leftovers (partial `content/`, stale `generated/en/manifests/reference.json`), so its site build and `validate-reference` would fail on artifacts the sync will soon overwrite. The tree that must build is the sync candidate: `dev` content merged with `master` tooling.
+Content validation runs where the content is authoritative — never on `master`. `master`'s own tree keeps dev-owned leftovers (partial `content/`, stale `generated/en/manifests/reference.json`) and is missing candidate-derived publication inputs, so `validate-reference` fails explicitly on the missing dev-owned publication state and its site build cannot produce authoritative provenance. The tree that must build is the sync candidate: `dev` content merged with `master` tooling. See README "Local development and builds" for the disposable candidate worktree commands.
 
 | Tree | Trigger | Validates |
 |---|---|---|

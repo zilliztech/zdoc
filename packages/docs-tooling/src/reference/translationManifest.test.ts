@@ -1380,6 +1380,73 @@ describe('Reference translation provenance', () => {
     )).rejects.toThrow(/source hash|declared snapshot/i);
   });
 
+  it('reports missing candidate-derived dev-owned publication state before content validation', async () => {
+    const roots = fixture();
+    mkdirSync(path.join(roots.repositoryRoot, 'deploy/contracts'), {recursive: true});
+    writeFileSync(
+      path.join(roots.repositoryRoot, 'deploy/contracts/master-tooling-sync.json'),
+      `${JSON.stringify({
+        schemaVersion: 1,
+        masterAuthoritativePaths: [],
+        candidateDerivedPaths: [
+          'content/en/reference/cloud-sdk',
+          'content/zh-CN/reference/cloud-sdk',
+        ],
+      })}\n`,
+    );
+
+    await expect(executeReferenceDocsToolingCommand(['validate-reference', '--site', 'zh-CN'], {
+      repositoryRoot: roots.repositoryRoot,
+      environment: {},
+      verifySourceRevision: () => undefined,
+      manualForPath: () => 'python',
+    })).rejects.toThrow(/dev-owned publication state[\s\S]*content\/zh-CN\/reference\/cloud-sdk[\s\S]*sync candidate/i);
+  });
+
+  it('still fails closed on an unapproved retired record when publication state is complete', async () => {
+    const roots = fixture();
+    const sourcePath = 'content/en/reference/api/python/page.md';
+    const targetPath = 'content/zh-CN/reference/api/python/page.md';
+    const source = '# source\n';
+    writeFileSync(path.join(roots.repositoryRoot, sourcePath), source);
+    writeMinimalReferenceSidebarTemplates(roots.repositoryRoot);
+    mkdirSync(path.join(roots.repositoryRoot, 'deploy/contracts'), {recursive: true});
+    writeFileSync(
+      path.join(roots.repositoryRoot, 'deploy/contracts/master-tooling-sync.json'),
+      `${JSON.stringify({schemaVersion: 1, masterAuthoritativePaths: [], candidateDerivedPaths: [sourcePath]})}\n`,
+    );
+    mkdirSync(path.join(roots.repositoryRoot, 'generated/en/manifests'), {recursive: true});
+    mkdirSync(path.join(roots.repositoryRoot, 'generated/zh-CN/manifests'), {recursive: true});
+    writeFileSync(
+      path.join(roots.repositoryRoot, 'generated/en/manifests/reference.json'),
+      `${JSON.stringify({schemaVersion: 1, sourceCommit: 'a'.repeat(40), records: [{manual: 'python', sourcePath, sourceHash: sha256(source)}]}, null, 2)}\n`,
+    );
+    writeFileSync(
+      path.join(roots.repositoryRoot, 'generated/zh-CN/manifests/reference-translations.json'),
+      `${JSON.stringify({
+        schemaVersion: 1,
+        records: [{
+          manual: 'python',
+          sourcePath,
+          targetPath,
+          sourceCommit: 'a'.repeat(40),
+          sourceHash: sha256(source),
+          targetHash: EMPTY_FILE_SHA256,
+          status: 'retired',
+        }],
+      }, null, 2)}\n`,
+    );
+
+    await expect(executeReferenceDocsToolingCommand(['validate-reference', '--site', 'zh-CN'], {
+      repositoryRoot: roots.repositoryRoot,
+      environment: {},
+      verifySourceRevision: () => undefined,
+      manualForPath: () => 'python',
+      retirementRegistry: {schemaVersion: 2, retirements: []},
+      validateReferenceNavigation: vi.fn(),
+    })).rejects.toThrow(/Reference retirement lacks an active registry approval or verifiable checkpoint evidence/);
+  });
+
   it('does not require a retired record when an authenticated language exclusion covers the registry tuple', async () => {
     const roots = fixture();
     const sourcePath = 'content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx';
