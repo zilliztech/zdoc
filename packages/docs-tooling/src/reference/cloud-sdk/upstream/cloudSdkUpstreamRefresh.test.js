@@ -226,10 +226,23 @@ function setupFixture() {
     fs.writeFileSync(groupsPath, `${JSON.stringify(groups, null, 2)}\n`)
 
     const checkoutRoots = []
+    // Shared translation stage fake: zero network, deterministic Chinese that
+    // preserves every placeholder/code token/reference so the stage validator
+    // accepts it. Tests that need degrade/failure inject their own client.
+    const translationClient = {
+        model: 'fake-translate-model',
+        async decide({user}) {
+            const payload = JSON.parse(user)
+            return JSON.stringify({
+                translations: payload.items.map(item => ({id: item.id, translation: `中文摘要：${item.text}`})),
+            })
+        },
+    }
     return {
         root,
         metaDir,
         next,
+        translationClient,
         lockPath: path.join(metaDir, 'upstream', 'cloud-sdk-upstream-lock.json'),
         outDir: path.join(root, 'out'),
         fetchImpl: tagsFetch([pinnedTag(), nextTag()]),
@@ -254,6 +267,7 @@ function runOptions(fixture, overrides = {}) {
         pythonBin: fixture.pythonBin,
         gitBin: fixture.gitBin,
         checkoutRootFactory: fixture.checkoutRootFactory,
+        translationClient: fixture.translationClient,
         now: NOW,
         ...overrides,
     }
@@ -444,6 +458,25 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         // And the real publication-contract check over the installed tree.
         assertInventoryMatches(inventory, loadPages(fixture.metaDir).pages)
 
+        // The staged overlay carries the new pages/method translations and
+        // keeps every surviving reviewed summary untouched (D8 single source,
+        // no methodSummaries).
+        const originalZh = readJson(path.join(COMMITTED_META, 'i18n', 'zh-CN.json'))
+        const installedZh = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.json'))
+        assert.deepEqual(Object.keys(installedZh), ['locale', 'summaries'])
+        assert.equal(Object.hasOwn(installedZh, 'methodSummaries'), false)
+        for (const [slug, value] of Object.entries(originalZh.summaries)) {
+            assert.equal(installedZh.summaries[slug], value, `${slug}: reviewed zh summary preserved`)
+        }
+        const widgetsZh = readJson(path.join(fixture.metaDir, 'services', 'widgets.json')).summary
+        assert.equal(installedZh.summaries['/cloud-sdk/services/widgets'], `中文摘要：${widgetsZh}`)
+        const addedZh = readJson(path.join(fixture.metaDir, 'services', 'acl', 'list_widget_links.json')).summary
+        assert.equal(installedZh.summaries['/cloud-sdk/services/acl/list_widget_links'], `中文摘要：${addedZh}`)
+        const zhProvenance = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.provenance.json'))
+        assert.equal(zhProvenance.locale, 'zh-CN')
+        assert.equal(zhProvenance.entries['/cloud-sdk/services/widgets'].provenance, 'translated')
+        assert.equal(zhProvenance.entries['/cloud-sdk'].provenance, 'reviewed')
+
         // Pages the release did not touch are byte-identical to the committed
         // bootstrap output: the mirror rewrites nothing it did not have to.
         // Every name must be a real fragment, or the comparison is vacuous.
@@ -477,7 +510,7 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
             anchored: anchoredKeys(fixture.next).size,
             restOps: UNIVERSE.size,
         })
-        assert.deepEqual(report.generation, {pages: NEXT_PAGES, manifests: ['en']})
+        assert.deepEqual(report.generation, {pages: NEXT_PAGES, manifests: ['en', 'zh-CN']})
         // The generation smoke gate wrote into the scratch root, never into
         // the committed tree (pages, sidebar and manifest are dev-owned
         // publication state).
@@ -510,6 +543,8 @@ test('installMetaTree installs fragments, then the shared files, then the skelet
         bootstrapFromSkeleton({skeleton: path.join(fixture.root, 'next-skeleton.json'), restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
         fs.cpSync(path.join(fixture.metaDir, 'fragments'), path.join(staged, 'fragments'), {recursive: true})
         fs.writeFileSync(path.join(staged, 'fragments', 'transport-parameters.md'), 'STAGED TRANSPORT FRAGMENT.\n')
+        fs.mkdirSync(path.join(staged, 'i18n'), {recursive: true})
+        fs.writeFileSync(path.join(staged, 'i18n', 'zh-CN.json'), '{"locale":"zh-CN","summaries":{"staged":"已暂存"}}\n')
         const lock = refreshedLock(COMMITTED_LOCK, {version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT, now: NOW.toISOString()})
         const SKELETON = 'cloud-sdk-upstream-skeleton.json'
         const LOCK = 'cloud-sdk-upstream-lock.json'
@@ -548,6 +583,11 @@ test('installMetaTree installs fragments, then the shared files, then the skelet
             fs.readFileSync(path.join(atSkeleton, 'fragments', 'transport-parameters.md'), 'utf8'),
             'STAGED TRANSPORT FRAGMENT.\n',
             'shared markdown fragments are installed before the skeleton',
+        )
+        assert.equal(
+            fs.readFileSync(path.join(atSkeleton, 'i18n', 'zh-CN.json'), 'utf8'),
+            '{"locale":"zh-CN","summaries":{"staged":"已暂存"}}\n',
+            'the zh-CN overlay installs before the skeleton and the lock',
         )
         assert.equal(fs.readFileSync(path.join(atSkeleton, 'upstream', LOCK), 'utf8'), committedLock, 'the lock is never written before the skeleton')
 
@@ -1047,7 +1087,7 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
             preservedDocstringChanged: {pages: ['environments'], methods: ['models#chat', 'models#embed']},
         },
         parity: {pages: 478, services: 43, methods: 452, anchored: 144, restOps: 280},
-        generation: {pages: 478, manifests: ['en']},
+        generation: {pages: 478, manifests: ['en', 'zh-CN']},
     })
     assert.match(applied, /status: \*\*applied\*\*/)
     assert.ok(applied.includes(`- to: \`${NEXT_TAG}\` (\`bbbbbbb\`)`))
@@ -1062,4 +1102,159 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
     assert.match(applied, /- \[ \] Preserved summaries over a changed upstream docstring/)
     assert.match(applied, /docstring-only methods: `models#list`/)
     assert.match(applied, /pnpm test:cloud-sdk-publication-contract/)
+})
+
+// ---------------------------------------------------------------------------
+// Shared zh-CN summary translation stage (US-08B / PR-8a, D1 + D8).
+
+function missingZhKeys(fixture) {
+    const widgets = serviceOf(fixture.next, 'widgets')
+    return [
+        '/cloud-sdk/services/acl/list_widget_links',
+        '/cloud-sdk/services/widgets',
+        ...widgets.methods.map(method => `/cloud-sdk/services/widgets/${method.name}`),
+    ].sort()
+}
+
+test('runRefresh report mode lists exact pending zh keys, makes zero calls and writes nothing', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        let calls = 0
+        const report = await runRefresh(runOptions(fixture, {
+            translationClient: {
+                model: 'fake-report-client',
+                async decide() {
+                    calls += 1
+                    throw new Error('report mode must never call a model')
+                },
+            },
+        }))
+        assert.equal(calls, 0)
+        assert.equal(report.status, 'refresh-available')
+        assert.equal(report.translation.complete, false)
+        assert.equal(report.translation.code, 'CLOUD_SDK_TRANSLATION_PENDING')
+        assert.deepEqual(report.translation.pending.map(entry => entry.key).sort(), missingZhKeys(fixture))
+        assert.ok(report.translation.pending.every(entry => entry.reason === 'missing'))
+        assert.equal(report.translation.gate.decision, 'report-pending-list')
+        assert.deepEqual(report.translation.pending.map(entry => entry.key).sort(), missingZhKeys(fixture))
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'report mode never writes the committed meta tree')
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'zh-CN.provenance.json')), false)
+        const artifact = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        assert.equal(artifact.complete, false)
+        assert.deepEqual(artifact.pending.map(entry => entry.key).sort(), missingZhKeys(fixture))
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### Translation \(zh-CN summaries\)/)
+        assert.match(markdown, /CLOUD_SDK_TRANSLATION_PENDING/)
+        assert.match(markdown, /`\/cloud-sdk\/services\/widgets`/)
+        assert.match(markdown, /`\/cloud-sdk\/services\/acl\/list_widget_links`/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh apply/stage fail closed when zh summaries stay missing (degrade path, no install)', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {
+                apply: true,
+                translationClient: null,
+                translationEnv: {},
+            })),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending translation gate installs nothing')
+        const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        assert.equal(pending.complete, false)
+        assert.deepEqual(pending.pending.map(entry => entry.key).sort(), missingZhKeys(fixture))
+
+        // A failing gateway degrades the same way: the pending list is exact
+        // and the lock/skeleton/fragments/overlay stay uninstalled.
+        const failing = setupFixture()
+        try {
+            const failingBefore = treeDigest(failing.metaDir)
+            await assert.rejects(
+                () => runRefresh(runOptions(failing, {
+                    apply: true,
+                    translationClient: {
+                        model: 'fake-failing',
+                        async decide() {
+                            throw new Error('gateway down')
+                        },
+                    },
+                })),
+                /CLOUD_SDK_TRANSLATION_PENDING/,
+            )
+            assert.deepEqual(treeDigest(failing.metaDir), failingBefore)
+            assert.equal(readJson(path.join(failing.outDir, 'translation-pending.json')).complete, false)
+        } finally {
+            fs.rmSync(failing.root, {recursive: true, force: true})
+        }
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh stage mode translates into the isolated staging tree without installing', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        const report = await runRefresh(runOptions(fixture, {mode: 'stage'}))
+        assert.equal(report.status, 'staged')
+        assert.equal(report.translation.complete, true)
+        assert.equal(report.translation.code, null)
+        assert.deepEqual(report.generation, {pages: NEXT_PAGES, manifests: ['en', 'zh-CN']})
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'stage mode never installs into the committed tree')
+        const stagedOverlay = readJson(path.join(fixture.outDir, 'stage', 'meta', 'i18n', 'zh-CN.json'))
+        assert.ok(typeof stagedOverlay.summaries['/cloud-sdk/services/widgets'] === 'string')
+        assert.equal(Object.hasOwn(stagedOverlay, 'methodSummaries'), false)
+        const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        assert.equal(pending.complete, true)
+        assert.deepEqual(pending.pending, [])
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh fails closed when the committed zh-CN overlay file is missing', async () => {
+    const fixture = setupFixture()
+    try {
+        fs.rmSync(path.join(fixture.metaDir, 'i18n', 'zh-CN.json'))
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture)),
+            /CLOUD_SDK_TRANSLATION_MISSING: zh-CN/,
+        )
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh validation failure fails closed and writes no invalid prose', async () => {
+    const fixture = setupFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        await assert.rejects(
+            () => runRefresh(runOptions(fixture, {
+                apply: true,
+                translationClient: {
+                    model: 'fake-invalid',
+                    async decide({user}) {
+                        const payload = JSON.parse(user)
+                        return JSON.stringify({
+                            translations: payload.items.map(item => ({id: item.id, translation: ''})),
+                        })
+                    },
+                },
+            })),
+            /CLOUD_SDK_TRANSLATION_PENDING/,
+        )
+        assert.deepEqual(treeDigest(fixture.metaDir), before)
+        const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        assert.equal(pending.complete, false)
+        assert.ok(pending.pending.some(entry => entry.key === '/cloud-sdk/services/widgets'))
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
 })
