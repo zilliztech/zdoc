@@ -499,7 +499,16 @@ test('refresh report lists pending zh-CN keys, apply translates them, and missin
         const commands = JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands
         const seeded = commands.find(item => item.command === 'zilliz cluster describe')
         assert.equal(seeded['x-i18n']['zh-CN'].summary, '译:zilliz cluster describe command.')
-        assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
+        // PR-9 (H14): ja-JP is translated by the shared stage in the same run
+        // — the mechanical English seed never survives a completed refresh.
+        assert.equal(seeded['x-i18n']['ja-JP'].summary, '译:zilliz cluster describe command.')
+        assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'translated')
+        // The per-key provenance sidecar is installed with the meta tree.
+        const sidecar = JSON.parse(fs.readFileSync(path.join(metaRoot, 'upstream', 'i18n-provenance.json'), 'utf8'))
+        assert.equal(sidecar.schemaVersion, '1.0')
+        assert.ok(sidecar.locales['zh-CN']['zilliz cluster describe zh-CN summary'])
+        assert.equal(sidecar.locales['zh-CN']['zilliz cluster describe zh-CN summary'].provenance, 'translated')
+        assert.ok(sidecar.locales['ja-JP']['zilliz cluster describe ja-JP summary'])
     } finally {
         fs.rmSync(root, {recursive: true, force: true})
     }

@@ -482,6 +482,12 @@
             },
             "provenance_required_keys": {
               "$ref": "#/$defs/stringList"
+            },
+            "descriptions_key": {
+              "enum": [
+                "source-string",
+                "identity"
+              ]
             }
           }
         },
@@ -676,6 +682,24 @@
               "type": "boolean"
             }
           }
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "translatable"
+          ],
+          "properties": {
+            "translatable": {
+              "$ref": "#/$defs/stringList"
+            },
+            "invariant": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "provenance_sidecar": {
+          "$ref": "#/$defs/nonEmptyString"
         }
       }
     },

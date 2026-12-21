@@ -39,15 +39,36 @@ translation:
     - ja-JP
   primary: zh-CN
   secondary:
-    ja-JP: legacy-pending
+    # PR-9 (H14): ja-JP is produced by the shared translation stage in the
+    # same refresh/PR. The mechanical English seed for brand-new commands is
+    # only a bootstrap and never counts as reviewed; each locale keeps its own
+    # pending list and fail-closed gate, and a per-key sourceHash sidecar
+    # (meta/upstream/i18n-provenance.json) flips changed English prose back to
+    # pending outside explicit changedKeys.
+    ja-JP: auto-translate
   pipeline: shared-translation
   surface: x-i18n
+  fields:
+    translatable:
+      - summary
+      - description
+      - options[flag]
+      - shellCompletion
+    invariant:
+      # title/h1/sidebarLabel are command names; examples/synopsis are command
+      # grammar (H13/H16).
+      - title
+      - h1
+      - sidebarLabel
+      - synopsis
+      - examples
   gate:
     report: pending-list
     stage: fail-closed
     apply: fail-closed
     publish: fail-closed
     pending_artifact: translation-pending.json
+  provenance_sidecar: packages/docs-tooling/src/reference/cli/meta/upstream/i18n-provenance.json
   legacy_seed:
     locales:
       - ja-JP
