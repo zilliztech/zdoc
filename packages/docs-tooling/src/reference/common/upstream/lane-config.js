@@ -270,6 +270,16 @@ function normalizeLaneConfig(input, {file = '<inline>'} = {}) {
     })
   }
 
+  // D2 marker target defaults to the group's source repository when a lane declares
+  // `markers.mode: propose-pr` without repeating the slug (schema: target_repository defaults
+  // from the group's source.repository).
+  const markerPolicy = normalized.capabilities?.upstream_contribution?.markers
+  if (isPlainObject(markerPolicy) && markerPolicy.mode === 'propose-pr'
+    && (markerPolicy.target_repository === null || markerPolicy.target_repository === undefined)
+    && typeof normalized.source?.repository === 'string' && normalized.source.repository.trim() !== '') {
+    markerPolicy.target_repository = normalized.source.repository
+  }
+
   // Preserve the existing lane-registry fields as a single canonical value while keeping the
   // planning aliases (`delivery.branch_prefix`, `delivery.labels`) in sync when one side is set.
   const settlement = normalized.source.settlement
@@ -312,6 +322,27 @@ function assertLaneConfigSemantics(config, file) {
       new RegExp(marker.pattern)
     } catch (error) {
       fail(`capabilities.markers ${marker.id} has an invalid pattern: ${error.message}`)
+    }
+  }
+  const adapter = config.capabilities.lexicon?.test_block_adapter
+  if (adapter !== null && adapter !== undefined && adapter !== 'rust-cfg-test') {
+    fail(`capabilities.lexicon.test_block_adapter ${JSON.stringify(adapter)} is not supported`)
+  }
+  // D2 capability policy: cloud-only content is never written upstream, and a propose-pr marker
+  // mode is marker-only, human-approved and draft PR only.
+  const contribution = config.capabilities.upstream_contribution
+  if (contribution !== undefined) {
+    if (contribution.content !== 'disabled') {
+      fail('capabilities.upstream_contribution.content must be disabled; cloud-only content is never written upstream')
+    }
+    const markers = contribution.markers ?? {}
+    if (markers.mode === 'propose-pr') {
+      if (markers.marker_only !== true) fail('capabilities.upstream_contribution.markers.marker_only must be true when mode is propose-pr')
+      if (markers.approval !== 'required') fail('capabilities.upstream_contribution.markers.approval must be required when mode is propose-pr')
+      if (markers.draft_pr !== true) fail('capabilities.upstream_contribution.markers.draft_pr must be true when mode is propose-pr')
+      if (typeof markers.target_repository !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(markers.target_repository)) {
+        fail('capabilities.upstream_contribution.markers.target_repository must be an owner/repo slug when mode is propose-pr')
+      }
     }
   }
 }

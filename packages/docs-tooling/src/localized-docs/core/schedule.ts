@@ -983,7 +983,7 @@ export function renderDailyDigestCardNote(
         ? `\`dev@${shortCommit(item.enBaseCommit)}\` ➔ \`dev@${shortCommit(item.enNewCommit)}\``
         : `\`dev@${shortCommit(item.enNewCommit)}\``
       lines.push(
-        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef} · ${range} · 待确认项 ${item.todoCount} 项`,
+        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef} · ${range} · 审校重点 ${item.todoCount} 项`,
       )
     }
   }

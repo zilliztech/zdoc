@@ -502,6 +502,7 @@ describe('core/schedule renderDailyDigestCardNote', () => {
     expect(digest.shouldNotify).toBe(true)
     expect(digest.counts).toEqual({ prs: 1, deferred: 1, manual: 1, blocked: 2, totalActionable: 5 })
     expect(digest.markdown).toContain('### 1. 新开 / 更新的中文翻译 PR')
+    expect(digest.markdown).toContain('审校重点 1 项')
     expect(digest.markdown).toContain('### 2. `deferred` 页新增变化 / 到期提醒')
     expect(digest.markdown).toContain('自暂缓后新变化')
     expect(digest.markdown).toContain('自上次合入累计变化')

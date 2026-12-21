@@ -296,3 +296,56 @@ test('derives the Rust SDK repository and track from the real v2 configuration',
     assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content')
     assert.equal(outputs.track, 'master')
 })
+
+test('runbook shared-docs onboarding status table matches lane and cloud-source configuration', () => {
+    const yaml = require('js-yaml')
+    const runbook = readFileSync(path.join(REPOSITORY_ROOT, 'runbook/shared-docs-cloud-discovery.md'), 'utf8')
+    const section = /## Group onboarding status\n([\s\S]*?)(?:\n## |$)/.exec(runbook)
+    assert.ok(section, 'runbook must keep the group onboarding status section')
+    const rows = new Map()
+    for (const line of section[1].split('\n')) {
+        const match = /^\| `([a-z]+)` \| (.*) \| (.*) \| (.*) \| (.*) \|$/.exec(line)
+        if (match) rows.set(match[1], {layer0: match[2], layer1: match[3], layer2: match[4], notes: match[5]})
+    }
+    for (const group of ['node', 'cpp', 'python', 'java', 'go', 'rust', 'guides']) {
+        assert.ok(rows.has(group), `runbook status table missing ${group}`)
+    }
+
+    for (const group of ['node', 'cpp', 'python', 'java', 'go', 'rust']) {
+        const row = rows.get(group)
+        const lane = yaml.load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs', group, 'lane.yaml'), 'utf8'))
+        const cloudSource = yaml.load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs', group, 'cloud-source.yaml'), 'utf8'))
+        const manual = yaml.load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs', group, 'manual.yaml'), 'utf8'))
+        const watchers = cloudSource.watchers ?? []
+        const trueCount = watchers.filter(watcher => watcher.discovery === true).length
+        const falseCount = watchers.filter(watcher => watcher.discovery === false).length
+        const rowText = `${row.layer0} ${row.layer1} ${row.layer2} ${row.notes}`
+        const watcherLabel = `${watchers.length} watcher${watchers.length === 1 ? '' : 's'}`
+        assert.ok(rowText.includes(watcherLabel), `${group}: status table must state ${watcherLabel}`)
+        if (trueCount > 0) assert.ok(rowText.includes('discovery: true'), `${group}: status table must mention discovery: true`)
+        if (falseCount > 0) assert.ok(rowText.includes('discovery: false'), `${group}: status table must mention discovery: false`)
+        assert.equal(row.layer1.startsWith(Object.keys(manual.transforms ?? {}).length > 0 ? 'yes' : 'none'), true,
+            `${group}: layer-1 status does not match manual.yaml transforms`)
+        assert.equal(row.layer2.startsWith('yes'), true, `${group}: layer-2 status must report cloud-source coverage`)
+        for (const marker of lane.capabilities?.markers ?? []) {
+            assert.equal(new RegExp(marker.pattern, 'i').test('@zillizCloudOnly'), true, `${group}: marker pattern must cover @zillizCloudOnly`)
+            assert.equal(new RegExp(marker.pattern, 'i').test('Zilliz Cloud-only'), true, `${group}: marker pattern must cover Zilliz Cloud-only`)
+        }
+        const contribution = lane.capabilities?.upstream_contribution
+        assert.equal(contribution?.content, 'disabled', `${group}: cloud-only content must stay disabled`)
+        assert.equal(contribution?.markers?.mode, 'propose-pr', `${group}: marker mode`)
+        assert.equal(contribution?.markers?.marker_only, true, `${group}: marker-only delivery`)
+        assert.equal(contribution?.markers?.approval, 'required', `${group}: human approval required`)
+        assert.equal(contribution?.markers?.draft_pr, true, `${group}: draft PR only`)
+    }
+
+    const java = rows.get('java')
+    assert.ok(java.layer0.includes('@zillizCloudOnly'), 'java status must document @zillizCloudOnly source surfaces')
+    const cpp = rows.get('cpp')
+    const cppPages = new Set((yaml.load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs/cpp/cloud-source.yaml'), 'utf8')).watchers ?? [])
+        .flatMap(watcher => watcher.cloud_pages ?? []))
+    for (const page of ['Client/Session.md', 'Client/MilvusClientV2Session.md']) {
+        assert.ok(cppPages.has(page), `cpp must keep the D7 watcher page ${page}`)
+        assert.ok(cpp.notes.includes(page), `cpp status notes must document the D7 watcher page ${page}`)
+    }
+})

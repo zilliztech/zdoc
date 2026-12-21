@@ -568,3 +568,92 @@ test('prose-only still fails closed without manual.yaml, and full mode keeps req
         )
     } finally { await cleanup() }
 })
+
+const LANE_YAML = (group, extraCapabilities = '') => [
+    'schema_version: 1',
+    `id: ${group}`,
+    'kind: shared-docs-manual',
+    'display_name: Audit Fixture',
+    'source:',
+    '  adapter: shared-docs-git-docs',
+    '  pin:',
+    `    file: shared-docs/${group}/lock.yaml`,
+    '    semantics: global',
+    'pages:',
+    '  model: manual-layout',
+    `  manual_config: shared-docs/${group}/manual.yaml`,
+    'translation:',
+    '  pipeline: fetch-manual',
+    '  locales: [zh-CN]',
+    'capabilities:',
+    extraCapabilities,
+    '',
+].join('\n')
+
+test('reads lane capabilities: excludes Go/Python tests, generated paths and Rust inline test blocks', async () => {
+    const { root, cleanup } = await temp('cloud-audit-lane-config-')
+    try {
+        const fixture = await writeFixture(root, {
+            watcherPaths: ['milvus/**'],
+            plainSources: {
+                'milvus/bulkwriter/go_volume_test.go': 'package bulkwriter\nconst testOnlyQuasarId = 1\n',
+                'milvus/bulkwriter/tests/test_volume.py': 'test_only_quasar_id = "cloud project"\n',
+                'milvus/bulkwriter/Generated.pb.ts': 'export const generatedQuasarId = 1\n',
+                'milvus/bulkwriter/inline.rs': [
+                    'pub struct ProductionSurface;',
+                    '#[cfg(test)]',
+                    'mod tests {',
+                    '  const inlineTestQuasarId: u64 = 1;',
+                    '}',
+                ].join('\n'),
+                'milvus/bulkwriter/real.go': 'package bulkwriter\nconst quasarProductionId: string = "x"\n',
+            },
+        })
+        await write(fixture.groupDir, 'lane.yaml', LANE_YAML('node', [
+            '  markers:',
+            '    - id: zilliz-cloud-only',
+            "      pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly'",
+            '      scope: sdk-source',
+            '  lexicon:',
+            "    excludes: ['**/*.test.*']",
+            '    test_file_globs:',
+            "      - '**/*_test.go'",
+            "      - '**/tests/**'",
+            "      - '**/test_*.py'",
+            '    test_block_adapter: rust-cfg-test',
+        ].join('\n')))
+        const { report, proposals } = await audit(fixture)
+        assert.equal(report.lane_config.present, true)
+        assert.equal(report.lane_config.file, 'shared-docs/node/lane.yaml')
+        assert.equal(report.capabilities.lexicon.test_block_adapter, 'rust-cfg-test')
+        assert.equal(report.scan.summary.filtered_files.test, 2)
+        assert.equal(report.scan.summary.filtered_files.generated, 1)
+        const identifiers = proposals.proposals.map(proposal => proposal.identifier)
+        for (const noise of ['testOnlyQuasarId', 'test_only_quasar_id', 'generatedQuasarId', 'inlineTestQuasarId']) {
+            assert.equal(identifiers.includes(noise), false, noise)
+        }
+        assert.ok(identifiers.includes('quasarProductionId'), identifiers.join(', '))
+    } finally { await cleanup() }
+})
+
+test('reports omitted proposal counts when the lexicon proposal cap is exceeded', async () => {
+    const { root, cleanup } = await temp('cloud-audit-truncated-')
+    try {
+        const lines = ['export interface Many {']
+        for (let index = 0; index < 205; index++) lines.push(`  quasarWidget${index}Id?: string;`)
+        lines.push('}')
+        const fixture = await writeFixture(root, {
+            plainSources: { 'milvus/bulkwriter/Many.ts': `${lines.join('\n')}\n` },
+        })
+        const { report, proposals } = await audit(fixture)
+        assert.equal(report.scan.summary.truncated, true)
+        assert.ok(report.scan.summary.proposals_total > 200, String(report.scan.summary.proposals_total))
+        assert.equal(report.scan.summary.omitted_proposals, report.scan.summary.proposals_total - proposals.proposals.length)
+        assert.ok(report.scan.summary.omitted_proposals > 0)
+        assert.equal(proposals.proposals.length, 200)
+        assert.equal(proposals.scan.omitted_proposals, report.scan.summary.omitted_proposals)
+        const rendered = renderReport({ report, proposals }, '/out')
+        assert.match(rendered, /omitted proposals=/)
+        assert.match(rendered, /proposal\(s\) were omitted beyond the 200-proposal cap/)
+    } finally { await cleanup() }
+})

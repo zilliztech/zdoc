@@ -598,3 +598,96 @@ describe('renderCloudProposalsMarkdown', () => {
     expect(rendered).toContain('No cloud-content proposals.')
   })
 })
+
+describe('upstream contribution policy validation and truncation reporting', () => {
+  function markerItem(overrides: Partial<CloudProposalItem> = {}): CloudProposalItem {
+    return {
+      id: 'cp-marker',
+      kind: 'propose_upstream_marker',
+      page: 'Client/MilvusClientV2.md',
+      confidence: 'low',
+      evidence: [{ source: 'cloud-param-audit', ref: 'Client/MilvusClientV2.md' }],
+      summary: 'Add an upstream marker.',
+      upstream_marker_request: {
+        repository: 'milvus-io/web-content',
+        file: 'API_Reference/sdk/v3/Client/MilvusClientV2.md',
+        anchor_heading: 'Parameters',
+        proposed_block_id: 'node-client-token-note',
+        transform_draft: { operation: 'add', position: 'after' },
+      },
+      ...overrides,
+    }
+  }
+
+  it('allows marker items only under the configured D2 policy and target repository', () => {
+    const policyContext: CloudProposalValidationContext = {
+      ...CONTEXT,
+      upstreamContribution: {
+        content: 'disabled',
+        markers: {
+          mode: 'propose-pr',
+          target_repository: 'milvus-io/web-content',
+          marker_only: true,
+          approval: 'required',
+          draft_pr: true,
+        },
+      },
+    }
+    expect(validateCloudProposalItem(markerItem(), policyContext)).toEqual({ passed: true, errors: [] })
+
+    const mismatch = validateCloudProposalItem(markerItem({
+      upstream_marker_request: {
+        ...markerItem().upstream_marker_request!,
+        repository: 'milvus-io/other-repo',
+      },
+    }), policyContext)
+    expect(mismatch.passed).toBe(false)
+    expect(mismatch.errors).toContain('upstream_marker_request.repository must equal capabilities.upstream_contribution.markers.target_repository (milvus-io/web-content)')
+
+    const disabled = validateCloudProposalItem(markerItem(), {
+      ...CONTEXT,
+      upstreamContribution: {
+        content: 'disabled',
+        markers: { mode: 'disabled', marker_only: true, approval: 'required', draft_pr: true },
+      },
+    })
+    expect(disabled.passed).toBe(false)
+    expect(disabled.errors).toContain('propose_upstream_marker is disabled by capabilities.upstream_contribution.markers.mode')
+
+    const unsafe = validateCloudProposalItem(markerItem(), {
+      ...CONTEXT,
+      upstreamContribution: {
+        content: 'enabled',
+        markers: { mode: 'propose-pr', marker_only: false, approval: 'advisory', draft_pr: false },
+      },
+    })
+    expect(unsafe.passed).toBe(false)
+    expect(unsafe.errors).toEqual(expect.arrayContaining([
+      'capabilities.upstream_contribution.content must be disabled; cloud-only content is never written upstream',
+      'capabilities.upstream_contribution.markers.marker_only must be true when mode is propose-pr',
+      'capabilities.upstream_contribution.markers.approval must be required when mode is propose-pr',
+      'capabilities.upstream_contribution.markers.draft_pr must be true when mode is propose-pr',
+    ]))
+  })
+
+  it('renders explicit truncation accounting when candidates were omitted', () => {
+    const doc: CloudProposalsDocument = {
+      schema_version: 1,
+      group: 'node',
+      mode: 'shared-page',
+      base_pin: '1111111111111111111111111111111111111111',
+      head_pin: '2222222222222222222222222222222222222222',
+      model: 'gpt-5-mini',
+      degraded: false,
+      truncation: {
+        omittedPages: 2,
+        auditTruncated: true,
+        auditOmittedProposals: 4,
+        auditSkippedFiles: 3,
+      },
+      items: [],
+    }
+    const rendered = renderCloudProposalsMarkdown(doc)
+    expect(rendered).toContain('- Truncated: 2 changed page(s) omitted over the cap; the audit artifact was truncated; 4 audit proposal(s) omitted; 3 audit source file(s) skipped.')
+  })
+})

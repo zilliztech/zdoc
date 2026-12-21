@@ -529,11 +529,11 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   const run = (job, name) => String(step(job, name)?.run || '')
   const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
 
-  if (workflow.concurrency?.group !== 'localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}' ||
+  if (workflow.concurrency?.group !== "localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}" ||
       workflow.concurrency?.['cancel-in-progress'] !== true ||
       workflow.concurrency?.queue !== undefined ||
       Object.values(jobs).some(job => job.concurrency !== undefined)) {
-    fail('must use isolated per-PR and per-event concurrency without the production queue')
+    fail('must use isolated per-PR and per-event concurrency, sharing one check per translation head')
   }
 
   const nonPrBodySteps = allSteps.filter(item => item.name !== 'Extract PR body metadata')
@@ -548,19 +548,20 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
-  if (jobs.validate?.name !== 'localized-docs-validate' ||
-      jobs.validate?.if !== undefined ||
+  if (jobs.validate?.name !== "${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}" ||
+      jobs.validate?.if !== "github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))" ||
       jobs.validate?.['timeout-minutes'] !== 30) {
     fail('must define a single stable validate job with a 30-minute timeout')
   }
 
   const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited']
-  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,pull_request_review,workflow_dispatch' ||
+      JSON.stringify(workflow.on?.pull_request_review) !== JSON.stringify({types: ['submitted', 'dismissed']}) ||
       JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
       workflow.on?.pull_request?.paths !== undefined ||
       workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
       JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(expectedTypes)) {
-    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with edited in pull_request types plus workflow_dispatch')
+    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with edited in pull_request types plus submitted/dismissed reviews and workflow_dispatch')
   }
 
   const inputs = workflow.on?.workflow_dispatch?.inputs || {}
@@ -623,6 +624,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   const installStep = step('validate', 'Install tooling')
   const expectedPrBodyEnv = {
     PR_NUMBER: '${{ steps.identity.outputs.pr_number }}',
+    SOURCE_SHA: '${{ steps.identity.outputs.source_sha }}',
     GH_API_URL: '${{ github.api_url }}',
     GH_PR_READ_TOKEN: '${{ github.token }}',
   }
@@ -631,7 +633,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
       JSON.stringify(prBodyStep?.env || {}) !== JSON.stringify(expectedPrBodyEnv) ||
       prBodyRun.includes('GITHUB_EVENT_PATH') ||
       prBodyRun.includes("GITHUB_EVENT_NAME !== 'pull_request'") ||
-      !prBodyRun.includes('/repos/${repo}/pulls/${prNumber}') ||
+      !prBodyRun.includes('await get(`pulls/${prNumber}`)') ||
       !prBodyRun.includes('localized-docs-pr-body.md') ||
       steps.indexOf(prBodyStep) < 0 ||
       steps.indexOf(installStep) < 0 ||
@@ -640,12 +642,26 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must fetch live PR body via read-only GitHub API before installing tooling and running pr-check')
   }
 
+  const approval = step('validate', 'Check translation approval')
+  if (!prBodyRun.includes("pr.head.ref.startsWith('translate/zh-guides-')") ||
+      !prBodyRun.includes('pr.head?.sha !== process.env.SOURCE_SHA') ||
+      !prBodyRun.includes('/reviews?per_page=100&page=') ||
+      !prBodyRun.includes('review.commit_id !== pr.head.sha') ||
+      !prBodyRun.includes("if (review.state === 'APPROVED') approval = 'approved'") ||
+      approval?.env?.APPROVAL !== '${{ steps.pr_body.outputs.approval }}' ||
+      approval?.if !== "steps.changes.outputs.changed == 'true'" ||
+      approval?.['continue-on-error'] === true ||
+      !approval?.run?.includes('approved|not-required) exit 0') ||
+      !approval?.run?.trim().endsWith('exit 1')) {
+    fail('must require a live approval for the current translation head')
+  }
+
   if (checkStep?.['continue-on-error'] === true ||
       checkStep?.if !== "steps.changes.outputs.changed == 'true'" ||
       checkStep?.env?.HAS_PR_BODY_FILE !== '${{ steps.pr_body.outputs.has_file }}' ||
       checkStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
       checkStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
-      checkStep?.env?.IS_FORK !== "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}" ||
+      checkStep?.env?.IS_FORK !== "${{ github.event_name != 'workflow_dispatch' && github.event.pull_request.head.repo.full_name != github.repository }}" ||
       checkStep?.env?.ZH_CN_IMAGE_BED_URL !== "${{ vars.ZH_CN_IMAGE_BED_URL || '' }}" ||
       !checkRun.includes('pnpm docs-tooling localized-docs pr-check') ||
       !checkRun.includes('--base "$BASE_SHA"') ||
@@ -1012,6 +1028,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       !cloud.includes('--api-key-env AGENTIC_PROVIDER_API_KEY') ||
       !cloud.includes('test -n "$REST_UPSTREAM_AGENT_MODEL"') || !cloud.includes('test -n "$REST_UPSTREAM_AGENT_BASE_URL"')) {
     fail('the cloud-content stage must preflight its wiring vars and run the degrade-safe propose script')
+  }
+  if (!cloud.includes('--audit-dir "$out/cloud-param-audit"')) {
+    fail('the cloud-content stage must pass the prose-only audit output directory through --audit-dir')
   }
   if (cloud.includes('addedPending')) {
     fail('the cloud-content stage must not inherit the advisory pending-additions gate: it reviews changed pages')
