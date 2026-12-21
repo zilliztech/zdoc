@@ -2095,47 +2095,117 @@ test('[WP4a-11] Activate a minimal translation and revert a Chinese original to 
   assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/get-started/cloud-guide.md')), false)
 })
 
-test('Guides feature release replays a manifest-only promotion without exposing another preview', { timeout }, async t => {
+function featureReplayOptions(fx, masterSha, runId) {
+  return {
+    repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev',
+    masterSha, milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp,
+    runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
+  }
+}
+
+async function checkFeatureRoutes(fx, promoted) {
+  const plugin = require('../../apps/docs/plugins/release-channel-routes')
+  const folder = path.join(fx.devRoot, 'content/en/guides')
+  const outDir = fs.mkdtempSync(path.join(fx.runnerTemp, 'routes-'))
+  const routesPaths = []
+  for (const id of ['second-cloud', 'new-cloud']) {
+    const file = path.join(folder, 'tutorials/get-started', id + '.md')
+    if (id === 'second-cloud' && promoted) {
+      assert.equal(fs.existsSync(file), false, 'retired route must leave the generated site')
+      continue
+    }
+    const slug = fs.readFileSync(file, 'utf8').match(/^slug:\s*(\S+)/m)?.[1]
+    assert.equal(slug, '/' + id)
+    routesPaths.push('/docs' + slug)
+  }
+  await plugin({}, { sources: [{ id: 'guides', folder, route: 'docs' }] })
+    .postBuild({ outDir, routesPaths, baseUrl: '/' })
+  const read = name => fs.readFileSync(path.join(outDir, name), 'utf8').trim()
+  assert.equal(read('release-channel-routes.txt'), promoted ? '' : '/docs/new-cloud')
+  assert.equal(read('release-channel-retired-routes.txt'), promoted ? '' : '/docs/second-cloud')
+}
+
+test('Guides feature release promotes and withdraws A across pages and routes while B stays pending', { timeout }, async t => {
   const { fx } = await cloneConvergedFixture(t)
   const { projectCurrentNext } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/core/project-channel.ts'))
+  const { collectHeadings } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/core/links/anchors.ts'))
+  const { releaseReport } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/features/report.ts'))
   const declaration = 'releases/features/account.yaml'
-  const pending = 'id: account\nstage: next\nsummary: Accounts\n'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
   const publish = async (files, runId) => {
     const masterSha = commitMasterChange(fx, files, 'docs: update feature state')
-    const result = await publishPureGitGuides({
-      repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev',
-      masterSha, milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp,
-      runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
-    })
+    const result = await publishPureGitGuides(featureReplayOptions(fx, masterSha, runId))
     assert.equal(result.status, 'published', JSON.stringify(result.failure))
-    syncDevCheckout(fx)
+    assert.equal(syncDevCheckout(fx), result.resultSha)
+    t.diagnostic(JSON.stringify({ runId, masterSha, resultSha: result.resultSha }))
     return result
   }
-  const check = promoted => {
-    const readPage = page => fs.readFileSync(path.join(fx.devRoot, 'content/en/guides/tutorials/get-started', page + '.md'), 'utf8')
-    const content = readPage('cloud-guide')
-    assert.doesNotMatch(content, /<Feature/)
-    const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
-    assert.match(currentMarkdown, /Public correction/)
-    assert.equal(currentMarkdown.includes('Account instructions'), promoted)
-    assert.doesNotMatch(currentMarkdown, /Backup preview/)
-    assert.match(nextMarkdown, /Account instructions/)
-    assert.match(nextMarkdown, /Backup preview/)
-    assert.equal(/^channel:\s*['"]?next/m.test(readPage('second-cloud')), !promoted)
+  const read = file => fs.readFileSync(path.join(fx.devRoot, file), 'utf8')
+  const shared = read('content/en/guides/tutorials/get-started/shared-intro.mdx')
+  const check = async promoted => {
+    const views = []
+    for (const manual of ['guides', 'byoc']) {
+      const saas = manual === 'guides'
+      const content = read('content/en/' + manual + '/tutorials/get-started/cloud-guide.md')
+      assert.doesNotMatch(content, /<Feature/)
+      const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
+      for (const [markdown, preview] of [[currentMarkdown, false], [nextMarkdown, true]]) {
+        assert.match(markdown, /Public correction/)
+        assert.equal(markdown.includes('Account instructions'), promoted || preview)
+        assert.equal(markdown.includes('Old instructions'), !promoted && !preview)
+        assert.equal(markdown.includes('Backup preview'), preview)
+        assert.equal(markdown.includes('SaaS note'), saas && (promoted || preview))
+        assert.deepEqual(collectHeadings(markdown).filter(h => h.level === 2).map(h => h.cloud), ['account-settings'])
+        views.push(markdown)
+      }
+      const sidebarFile = path.join(fx.devRoot, 'generated/en/sidebars', (saas ? 'guides' : 'guides-byoc') + '.sidebar.js')
+      delete require.cache[require.resolve(sidebarFile)]
+      const items = require(sidebarFile)[0].items
+      const find = id => items.find(item => item.id === 'tutorials/get-started/' + id)
+      assert.equal(find('cloud-guide')?.label, 'Cloud Guide')
+      assert.equal(Boolean(find('new-cloud')), saas)
+      assert.equal(Boolean(find('second-cloud')), saas && !promoted)
+      if (saas) {
+        assert.equal(find('new-cloud').customProps?.channel, promoted ? undefined : 'next')
+        if (!promoted) assert.equal(find('second-cloud').customProps.channel, 'retire-in-next')
+      }
+    }
+    const notes = projectCurrentNext(read('content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md'))
+    assert.equal(notes.currentMarkdown.includes('Account launch'), promoted)
+    assert.match(notes.nextMarkdown, /Account launch/)
+    assert.equal(read('content/en/guides/tutorials/get-started/shared-intro.mdx'), shared)
+    const legacy = projectCurrentNext(read('content/en/guides/tutorials/get-started/legacy-cloud.md'))
+    assert.doesNotMatch(legacy.currentMarkdown, /Legacy preview/)
+    assert.match(legacy.nextMarkdown, /Legacy preview/)
+    await checkFeatureRoutes(fx, promoted)
+    return views
   }
+
   await publish({
     [declaration]: pending,
-    'releases/features/backup.yaml': 'id: backup\nstage: next\nsummary: Backups\n',
+    'releases/features/backup.yaml': 'id: backup\nstage: next\nsummary: Backups\nsites: [en]\n',
     'cloud-docs/guides/pages/cloud-guide/source.md': [
-      '# Cloud Guide', 'Public correction.',
-      '<Feature id="account">Account instructions.</Feature>',
+      '# Cloud Guide', 'Public correction.', '## Account settings',
+      '<Feature id="account"><Current>Old instructions.</Current><Next>Account instructions.</Next></Feature>',
+      '<Feature id="account">\n\n<include target="saas">\n\nSaaS note.\n\n</include>\n\n</Feature>',
       '<Feature id="backup">Backup preview.</Feature>',
     ].join('\n\n'),
-    'toc/en/guides/get-started.yaml': 'pages: [shared-intro, cloud-guide, {page: second-cloud, feature: account}]\n',
+    'cloud-docs/guides/pages/release-notes-2604/source.md': '# April 2026\n\n<Feature id="account">Account launch.</Feature>\n',
+    'cloud-docs/guides/pages/legacy-cloud/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/get-started/legacy-cloud}]\n',
+    'cloud-docs/guides/pages/legacy-cloud/source.md': '# Legacy Guide\n\nStable.\n\n<NextChannel action="include">Legacy preview.</NextChannel>\n',
+    'cloud-docs/guides/pages/new-cloud/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/get-started/new-cloud}]\n',
+    'cloud-docs/guides/pages/new-cloud/source.md': '# New Cloud Guide\n\nNew instructions.\n',
+    'toc/en/guides/get-started.yaml': 'pages: [shared-intro, cloud-guide, {page: second-cloud, retired_by: account}, {page: new-cloud, feature: account}, legacy-cloud]\n',
   }, '4801')
-  check(false)
+  const before = await check(false)
+  const report = releaseReport(fx.masterRoot, 'account')
+  assert.deepEqual(report.changedCurrentBodies, ['cloud-guide', 'release-notes-2604'].map(id => 'cloud-docs/guides/pages/' + id + '/source.md'))
+  assert.deepEqual(report.features.find(f => f.id === 'account').navigation.map(n => [n.page, n.binding]),
+    [['second-cloud', 'retired_by'], ['new-cloud', 'feature']])
   const promoted = await publish({ [declaration]: pending.replace('stage: next', 'stage: current') }, '4802')
   assert.equal(promoted.plan.en.tocChanged, true)
   assert.equal(promoted.plan.zh.tocChanged, true)
-  check(true)
+  await check(true)
+  await publish({ [declaration]: pending }, '4803')
+  assert.deepEqual(await check(false), before)
 })
