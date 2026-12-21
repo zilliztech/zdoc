@@ -1037,6 +1037,14 @@ export async function executeReferenceDocsToolingCommand(
       throw new Error('Usage: docs-tooling validate-reference --site <en|zh-CN|ja-JP>');
     }
     assertDevOwnedPublicationState(repositoryRoot, argv[2]);
+    // Fetch producers stage uncommitted Reference output from the immutable
+    // master tooling checkout. The post-publish reconcile updates the manifest
+    // pair and the final verification job validates the exact dev result, so
+    // the sourceCommit tree check cannot run against the staged candidate.
+    if (environment.ZDOC_FETCH_REFERENCE_CANDIDATE === '1') {
+      dependencies.write?.(`skipped Reference provenance validation for Fetch candidate (${argv[2]})`);
+      return;
+    }
     const sourceManifest = parseReferenceSourceManifest(readJson(repositoryRoot, REFERENCE_SOURCE_MANIFEST));
     const sourceSnapshot = captureReferenceTree(repositoryRoot, REFERENCE_SOURCE_ROOT);
     const externalSnapshot = resolveExternalSnapshotIdentity(repositoryRoot, environment);
