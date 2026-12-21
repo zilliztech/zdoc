@@ -1,0 +1,160 @@
+schema_version: 1
+id: rest
+kind: generated-reference
+display_name: REST
+owner: docs-team
+source:
+  adapter: rest-openapi-track
+  pin:
+    file: packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json
+    semantics: per-source
+    pending: inline
+  sources:
+    - id: zilliz-cloud-control-plane
+      repository: zilliztech/zilliz-cloud
+      track: master
+      api_surface: control-plane
+      agents:
+        - decide-batches
+        - describe-additions
+        - describe-backfill
+        - translate-additions
+    - id: milvus-data-plane
+      repository: milvus-io/milvus
+      track: master
+      api_surface: data-plane
+      agents: []
+  settlement:
+    branch_prefix: rest-upstream-refresh
+    pr_label: rest-upstream-refresh
+    kill_switch_var: REST_UPSTREAM_AUTO_REFRESH_DISABLED
+    pat_secret: REST_UPSTREAM_REFRESH_PAT
+    refresh_delivery_token: github-token
+    private_token_envs:
+      - REST_UPSTREAM_GITHUB_TOKEN
+      - PRODUCT_DOC_LINKS_GITHUB_TOKEN
+    public_token_envs:
+      - REST_UPSTREAM_PUBLIC_GITHUB_TOKEN
+      - GITHUB_TOKEN
+    drift_dir: tmp/rest-upstream-watchdog
+    refresh_dir: tmp/rest-upstream-refresh
+    drift_artifact: rest-upstream-drift
+    refresh_artifact: rest-upstream-refresh
+    test_command: pnpm test:rest-upstream
+pages:
+  model: fragments-skeleton
+  pubspec: packages/docs-tooling/src/reference/rest/meta
+translation:
+  locales:
+    - zh-CN
+    - ja-JP
+  primary: zh-CN
+  secondary:
+    ja-JP: auto-translate
+  pipeline: shared-translation
+  surface: x-i18n
+  gate:
+    report: pending-list
+    stage: fail-closed
+    apply: fail-closed
+    publish: fail-closed
+    pending_artifact: translation-pending.json
+  agent:
+    stage: translate-additions
+    applies_to:
+      - x-i18n-missing-keys
+agent:
+  runtime: shared
+  missing_key: degrade
+  stages:
+    - id: decide-batches
+      adapter: rest-decide-batches
+      missing_key: degrade
+    - id: describe-additions
+      adapter: rest-describe-additions
+      missing_key: degrade
+    - id: describe-backfill
+      adapter: rest-describe-backfill
+      missing_key: degrade
+    - id: translate-additions
+      adapter: rest-translate-additions
+      missing_key: degrade
+  limits:
+    max_items: 60
+    deadline_ms: 1800000
+    overflow: process-partial-with-pending
+  replay:
+    decisions_input: --agent-decisions
+    artifact: agent-decisions.jsonl
+    persist: artifact
+decisions:
+  store: packages/docs-tooling/src/reference/rest/meta/upstream/decisions.jsonl
+  legacy_readers:
+    - packages/docs-tooling/src/reference/rest/meta/upstream/ledger.json
+    - packages/docs-tooling/src/reference/rest/meta/upstream/adjudications.json
+  appliers: []
+  policy:
+    zero_auto_adoption: true
+staging:
+  modes:
+    - report
+    - stage
+    - apply
+  gates:
+    - id: verify-rest-meta
+      command: node scripts/rest-upstream/verify-rest-meta.js
+    - id: smoke-integrated-spec
+      command: node scripts/rest-upstream/smoke-integrated-spec.mjs
+    - id: translation-completeness
+  gate_adapters:
+    - smoke
+  install_order:
+    - fragments
+    - generators-meta
+    - lock
+  lock_last: true
+  retain_failed: true
+delivery:
+  watchdog_workflow: rest-upstream-drift-watchdog.yml
+  refresh_workflow: rest-upstream-refresh.yml
+  rearm: delete-stale-when-no-open-pr
+  draft_pr: true
+  labels:
+    - rest-upstream-refresh
+  validation_workflows:
+    - site-validation.yml
+    - shared-docs-validate.yml
+    - localized-docs-validate.yml
+  kill_switch_blocks_delivery: true
+ownership:
+  publication_outputs:
+    - content/en/reference/api/restful/restful
+    - content/zh-CN/reference/api/restful/restful
+    - generated/en/manifests/rest-derivation.json
+    - generated/en/sidebars/restful.sidebar.js
+    - generated/ja-JP/manifests/rest-derivation.json
+    - generated/zh-CN/manifests/rest-derivation.json
+    - generated/zh-CN/sidebars/restful.sidebar.js
+    - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful
+  sync:
+    master_to_dev: true
+    derived_paths:
+      - content/en/reference/api/restful/restful
+      - content/zh-CN/reference/api/restful/restful
+      - generated/en/manifests/rest-derivation.json
+      - generated/en/sidebars/restful.sidebar.js
+      - generated/ja-JP/manifests/rest-derivation.json
+      - generated/zh-CN/manifests/rest-derivation.json
+      - generated/zh-CN/sidebars/restful.sidebar.js
+      - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful
+    commands:
+      - pnpm docs-tooling publish-group --site en --group rest --stage fetch
+      - pnpm docs-tooling publish-group --site en --group rest --stage validate
+      - pnpm docs-tooling publish-group --site en --group rest --stage publish
+      - pnpm docs-tooling publish-group --site zh-CN --group rest --stage fetch
+      - pnpm docs-tooling publish-group --site zh-CN --group rest --stage validate
+      - pnpm docs-tooling publish-group --site zh-CN --group rest --stage publish
+observability:
+  run_report: production-run.json
+  retained_replay: null
+  rollback: close-pr
