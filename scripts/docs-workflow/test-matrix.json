@@ -1904,7 +1904,9 @@
         "shared-docs/python/cloud-source.yaml",
         "shared-docs/python/cloud-source.lock.yaml",
         "shared-docs/rust/cloud-source.yaml",
-        "shared-docs/rust/cloud-source.lock.yaml"
+        "shared-docs/rust/cloud-source.lock.yaml",
+        "scripts/docs-workflow/replay-shared-docs-cloud-pages.js",
+        "scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
@@ -1912,7 +1914,9 @@
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         "node --test scripts/lib/agent-writing-unit.test.js",
-        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js"
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "node --test scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js",
+        "pnpm test:replay:shared-docs-cloud-pages"
       ],
       "harnesses": [
         "pnpm test:replay"
@@ -1922,7 +1926,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The layer-2 cloud-pages lane has two halves. The drafting agent reads the cloud-source contract and source diff (CA-WP4), writes one page per sandboxed writing unit (CA-WP8: declared materials only, one draft.md and optional flags.json collected as text, bounded repair from the link and build diagnostics, unit_too_large instead of truncation), and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. When the per-page diff budget withholds every hunk a page matched (an added file's whole-file hunk is one hunk), the unit receives the changed files' text at the scanned head as a fallback material instead of an empty diff. The deterministic staging step is the only writer: it re-derives each page's content file from manual.yaml, writes the proposed bytes exactly only for a high-confidence build-validated draft, writes a build-validated new page's content file but never registers it in manual.yaml (D4: the published slug is a human decision; the adjudication executor can insert the registration), and advances the cloud-source pin alongside any written page so a reviewed range is not re-proposed. A new-page-only run still delivers a PR. The workflow that calls both, and the node pilot's cloud-source config plus lock, ride the same gate so a change can never silently leave the refresh lane unmapped. Both node --test suites spawn the real build or the real CLI, so the grouped shared-docs suite must stay green alongside them."
+      "reason": "The layer-2 cloud-pages lane has two halves. The drafting agent reads the cloud-source contract and source diff (CA-WP4), writes one page per sandboxed writing unit (CA-WP8: declared materials only, one draft.md and optional flags.json collected as text, bounded repair from the link and build diagnostics, unit_too_large instead of truncation), and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. When the per-page diff budget withholds every hunk a page matched (an added file's whole-file hunk is one hunk), the unit receives the changed files' text at the scanned head as a fallback material instead of an empty diff. The deterministic staging step is the only writer: it re-derives each page's content file from manual.yaml, writes the proposed bytes exactly only for a high-confidence build-validated draft, writes a build-validated new page's content file but never registers it in manual.yaml (D4: the published slug is a human decision; the adjudication executor can insert the registration), and advances only watchers whose pages actually staged+installed, while failed/quarantined/un-staged watchers keep their reviewed pin and record an inline pending retry range (D5) that the next run retries from pending.from and clears on success; --mode report|stage|apply makes report-only and workspace-only staging explicit. A new-page-only run still delivers a PR. The workflow that calls both, and the node pilot's cloud-source config plus lock, ride the same gate so a change can never silently leave the refresh lane unmapped. Both node --test suites spawn the real build or the real CLI, so the grouped shared-docs suite must stay green alongside them. The L2 retained-artifact replay harness (replay-shared-docs-cloud-pages.js/.test.js) replays a retained proposals/report bundle through the same staging step on an isolated group copy, and the configuration contract fails closed when a registered manual cloud page has no watcher binding unless explicitly allowlisted with owner/reason (D7 added cpp's two session watchers with initial master pins)."
     },
     {
       "id": "shared-docs-adjudication",
