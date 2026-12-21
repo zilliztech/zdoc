@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/agent-decision-artifact.schema.json",
+  "title": "Short-term agent decisions replay artifact line (agent-decisions.jsonl)",
+  "description": "One decision line recorded in the run artifact. Stage adapters add their closed decision vocabulary; the only shared requirement is a non-empty candidate id so `--agent-decisions` replay can map lines back to candidate items. This artifact is not a long-term state store.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 }
+  }
+}

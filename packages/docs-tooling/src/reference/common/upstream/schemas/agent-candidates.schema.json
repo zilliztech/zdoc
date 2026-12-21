@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/agent-candidates.schema.json",
+  "title": "Agent candidates run artifact (agent-candidates.json)",
+  "description": "Deterministic candidate table produced by the lane adapter before model calls. Short-term run artifact. Items carry a stable id and may add lane-specific fields; inputHash binds the candidate to the source bytes when available.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "lane", "stage", "candidates"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "lane": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "inputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "truncation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["truncated", "omitted"],
+      "properties": {
+        "truncated": { "type": "boolean" },
+        "omitted": { "type": "integer", "minimum": 0 },
+        "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}
