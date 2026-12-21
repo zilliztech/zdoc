@@ -2,7 +2,7 @@
 title: "CreateSnapshot() | C++"
 slug: /cpp/cpp/Snapshots-CreateSnapshot
 sidebar_label: "CreateSnapshot()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: FALSE
 deprecate_since: false
@@ -117,3 +117,4 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
+

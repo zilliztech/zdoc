@@ -1347,74 +1347,74 @@
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "a04c3e86ff3388cfe7fc2685a47c92542fd25f4f62ff17dd4e3eeb9b18257e08",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "dd25e1899586a70f9a493c0710ecfe59f3bd8cd7894b2102878e3dca3602594a",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-CreateSnapshot.md",
       "status": "translated",
-      "targetHash": "748034fd20bdac9f75c2d2c26f477eab5b08ad13934ab59059691591a83ad66c",
+      "targetHash": "f76f9a9247efe8212f7fcec6fdf9ab10a671fd634513ba9529975207a67b3883",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-CreateSnapshot.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "87520d4599fa712880091477e45ba233743f1fda20e1f046707e68845eb882c7",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "8015f454d75b0ac2b84224763086152b844807b7634017bce73bf70c3bf6f44c",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DescribeSnapshot.md",
       "status": "translated",
-      "targetHash": "c49dcb3253008f9576184243ece437cb938fafd2c8d762416357529916b952a1",
+      "targetHash": "6a64a1eeb9dd9b453b3caacf698816cda3ca68b7ae6a454130cd7e09d267c85f",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-DescribeSnapshot.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "4365fb3ad84196fbc5868d9667ac59d06c30e4d4efbb9ced5fd8259eb211c740",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "359242a3b3d819511b0e259b20c9a37d8a1334b64e86e4c1a3b1694c66093d6d",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DropSnapshot.md",
       "status": "translated",
-      "targetHash": "e652d0b049ba304bb29a069ca08661930294ae5520855efaf504b7cdeb184cb2",
+      "targetHash": "336e9e610f3f81257519d6f06d441f6741790003410a6392f13b4b14fec09d55",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-DropSnapshot.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "7acc3b34869e01ee1d6cdeeaaa05544383332ba5e591cb28e1e61feabd4e04ba",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "da67b69d483373c3ee412eb9493990b32204b55b7409268945073de0717b304f",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-GetRestoreSnapshotState.md",
       "status": "translated",
-      "targetHash": "8f52ca79bac908eff67e29f53d461c1b6dcb17ad2a20e9170fcbdf348112a455",
+      "targetHash": "9a34af8dd44b73d648b1f92dc40eea9b6be4062355d945f39d927db168b023c3",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-GetRestoreSnapshotState.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "395741ff57300201eace43785facdafd4ecf8d6a67c7e8765ac90334f86686ff",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "7b2e708e280fd509529f5d1905d1d1da513fb3ad5fe2d64195a83223d42f2203",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListRestoreSnapshotJobs.md",
       "status": "translated",
-      "targetHash": "3ac4ad8be2af8b3f4ca76aab478175ee8ef8377a8933d789e08dc1051e68c666",
+      "targetHash": "7c6b7a91eb892641f87ff48e8939f2d83acdf2dddef73733fbc5255545055d17",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-ListRestoreSnapshotJobs.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "33f4a850cac06122c979ce659c4ade112c49546a9ed37630e8e4f40c15fae9b5",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "fb63b04fa44afa19eeb1cf0b7cdf48c5f0874ca9fa7bdc09a75206d8dd43b464",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListSnapshots.md",
       "status": "translated",
-      "targetHash": "cf252b9cecaecacc33ef4ae23ce573579ce76cdd5b3b4d48bb6bccc940d97368",
+      "targetHash": "feaaa1ac8d4543d8e845fd908560b17bb823e351bca2dcc1021110ca0c10b41d",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-ListSnapshots.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "ba9e7ecd1013d00ed4ed9437e6088312d2f3b96fdea1147f3e1315f5d8124bad",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "f8cb20ff102542800261d56a951c5f107cd571358a8e90ad7251a6928b28d4f6",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-PinSnapshotData.md",
       "status": "translated",
-      "targetHash": "b705ff657da40e749c9b83ad6ca4c8226ecdaffe6477b49f6c837930294c322d",
+      "targetHash": "f7f64f8d983c065fced197b098c57bc5d23312b28f1e4252c703a213b1842832",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-PinSnapshotData.md"
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "656f7ca6c4e470b77da9918b9a9d4e958e519c36f1eaab5fd1d86948a338d9c9",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "6e9030773ed9bfaaadf111c9a9340fffd8b9e270cc95d31912d64f7204fbf701",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshot.md",
       "status": "translated",
-      "targetHash": "d57008cae1788adbe5f90d662bd712b5a52364d2db1530e743b260e77c87063c",
+      "targetHash": "f40e54e26013050863a3235511f2caec0263ad284536c82fe267fc546810455a",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshot.md"
     },
     {
@@ -1437,11 +1437,11 @@
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "aa2d686f5ceacbb2d44f95cc196c2750c4bab8467dc866437e5ab530f2d4c88f",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "83600144248643c17f54532a04e83618a14d159126d248126768d18f60f319fb",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData.md",
       "status": "translated",
-      "targetHash": "afc3dd625f575d9cc2a6d8058a31e283f7974c8dcda39d494b8786b559908753",
+      "targetHash": "b3fb425e3d6d91e755054627213223a572ee4a22098747dff5795e46aa153383",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData.md"
     },
     {
