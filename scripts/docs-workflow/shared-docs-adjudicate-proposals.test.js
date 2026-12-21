@@ -776,7 +776,9 @@ test('both lanes place the adjudication template before any truncatable appendix
         assert.ok(templateAt < appendAt, `${file}: the template must be written before the truncatable appendices`)
         assert.equal(/STAGE_CLOUD_PATCHES/.test(deliverRun), false, `${file}: the template must not be gated on staging`)
         assert.ok(deliverRun.includes('adjudication-template.md'), `${file}: template source`)
-        assert.ok(deliverRun.includes('--delete'), `${file}: stale branch cleanup`)
+        assert.ok(deliverRun.includes('packages/docs-tooling/src/reference/common/upstream/delivery.js rearm'), `${file}: stale branch cleanup uses the shared delivery rearm helper`)
+        assert.match(deliverRun, /--mode delete-stale-when-no-open-pr/, `${file}: stale branch cleanup uses delete-stale-when-no-open-pr`)
+        assert.doesNotMatch(deliverRun, /git push --delete/, `${file}: no duplicated inline stale-branch deletion`)
     }
     const manual = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-manual-update.yml'), 'utf8')
     assert.ok(/-candidate|--candidate/.test(manual), 'the manual stage step must mark the delivered candidate')

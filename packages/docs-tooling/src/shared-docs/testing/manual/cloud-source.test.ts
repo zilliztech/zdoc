@@ -9,9 +9,11 @@ import {
   CLOUD_SOURCE_CONFIG_FILE,
   CLOUD_SOURCE_LOCK_FILE,
   REST_OPENAPI_ROOT,
+  effectiveCloudSourcePin,
   parseCloudSourceConfig,
   parseCloudSourceLock,
   planCloudSourceLock,
+  planCloudSourceLockAfterStage,
   serializeCloudSourceLock,
   validateCloudSourceAncestry,
   validateCloudSourceBindings,
@@ -31,6 +33,9 @@ vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 const exec = promisify(execFile)
 const COMMIT = 'a'.repeat(40)
 const OTHER_COMMIT = 'b'.repeat(40)
+const HEAD = 'c'.repeat(40)
+const VOLUME_PIN = 'd'.repeat(40)
+const IMPORT_PIN = 'e'.repeat(40)
 
 function errorsOf<T extends { errors: SharedDocsError[] }>(result: T | unknown): SharedDocsError[] {
   if (!result || typeof result !== 'object' || !('errors' in result)) {
@@ -275,6 +280,213 @@ it('serializes watchers in stable order', () => {
   expect(Object.keys(reparsed.lock.watchers)).toEqual(['node', 'rust'])
 })
 
+it('reads a legacy lock as having no pending ranges and validates the optional pending block', () => {
+  const legacy = parseCloudSourceLock(baseLock)
+  if (!('lock' in legacy)) throw new Error('expected a lock')
+  expect(legacy.lock.watchers.node.pending).toBeUndefined()
+  expect(effectiveCloudSourcePin(legacy.lock.watchers.node)).toBe(COMMIT)
+
+  const pendingText = `${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: ${COMMIT}\n      proposal_id: cp-example-deadbeef\n      reason: "not staged (validation-failed): Volume/VolumeManager.md"\n`
+  const pending = parseCloudSourceLock(pendingText)
+  if (!('lock' in pending)) throw new Error(`expected a lock, got ${JSON.stringify(pending)}`)
+  expect(pending.lock.watchers.node).toEqual({
+    commit: COMMIT,
+    pending: {
+      from: OTHER_COMMIT,
+      to: COMMIT,
+      proposal_id: 'cp-example-deadbeef',
+      reason: 'not staged (validation-failed): Volume/VolumeManager.md',
+    },
+  })
+  // The retry starts from pending.from, never from the retained reviewed commit.
+  expect(effectiveCloudSourcePin(pending.lock.watchers.node)).toBe(OTHER_COMMIT)
+
+  for (const [bad, code] of [
+    [`${baseLock}    pending: null\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: HEAD\n      to: ${COMMIT}\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: HEAD\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: ${COMMIT}\n      extra: 1\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: ${COMMIT}\n      proposal_id: "not an id"\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: ${COMMIT}\n      reason: ""\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+    [`${baseLock}    pending:\n      from: ${OTHER_COMMIT}\n      to: ${COMMIT}\n      reason: "two\\nlines"\n`, 'CLOUD_SOURCE_LOCK_INVALID'],
+  ] as const) {
+    expect(codesOf(parseCloudSourceLock(bad)), bad).toContain(code)
+  }
+})
+
+it('serializes pending ranges canonically and round-trips them byte-exactly', () => {
+  const lock: CloudSourceLock = {
+    schema_version: 1,
+    watchers: {
+      rust: { commit: OTHER_COMMIT },
+      node: {
+        commit: COMMIT,
+        verified_at: '2026-12-04',
+        pending: {
+          from: COMMIT,
+          to: OTHER_COMMIT,
+          proposal_id: 'cp-example-deadbeef',
+          reason: 'quarantined: Volume/VolumeManager.md',
+        },
+      },
+    },
+  }
+  const text = serializeCloudSourceLock(lock)
+  expect(text).toBe(`schema_version: 1
+watchers:
+  node:
+    commit: ${COMMIT}
+    verified_at: 2026-12-04
+    pending:
+      from: ${COMMIT}
+      to: ${OTHER_COMMIT}
+      proposal_id: cp-example-deadbeef
+      reason: "quarantined: Volume/VolumeManager.md"
+  rust:
+    commit: ${OTHER_COMMIT}
+`)
+  const reparsed = parseCloudSourceLock(text)
+  if (!('lock' in reparsed)) throw new Error(`expected a lock, got ${JSON.stringify(reparsed)}`)
+  expect(reparsed.lock).toEqual(lock)
+  expect(serializeCloudSourceLock(reparsed.lock)).toBe(text)
+  // Legacy locks keep their exact bytes: no pending block is invented.
+  expect(serializeCloudSourceLock({ schema_version: 1, watchers: { node: { commit: COMMIT } } }))
+    .toBe(`schema_version: 1\nwatchers:\n  node:\n    commit: ${COMMIT}\n`)
+})
+
+it('plans per-watcher pins after a partial install: one success advances, the other keeps its pin with pending', () => {
+  const lock: CloudSourceLock = {
+    schema_version: 1,
+    watchers: {
+      failed: { commit: IMPORT_PIN, verified_at: '2026-12-04' },
+      ok: { commit: VOLUME_PIN },
+    },
+  }
+  const heads = [
+    { name: 'failed', from: IMPORT_PIN, head: HEAD },
+    { name: 'ok', from: VOLUME_PIN, head: HEAD },
+  ]
+  const planned = planCloudSourceLockAfterStage({
+    lock,
+    heads,
+    outcomes: [
+      { name: 'ok', installed: true },
+      { name: 'failed', installed: false, proposal_id: 'cp-failed-1234', reason: 'quarantined: DataImport/BulkWriterOptions.md' },
+    ],
+  })
+  if (!('lock' in planned)) throw new Error(`expected a lock, got ${JSON.stringify(planned)}`)
+  // Only the installed watcher moves; the failed watcher retains its reviewed commit and
+  // records the retry range with traceability fields.
+  expect(planned.lock.watchers).toEqual({
+    failed: {
+      commit: IMPORT_PIN,
+      verified_at: '2026-12-04',
+      pending: {
+        from: IMPORT_PIN,
+        to: HEAD,
+        proposal_id: 'cp-failed-1234',
+        reason: 'quarantined: DataImport/BulkWriterOptions.md',
+      },
+    },
+    ok: { commit: HEAD },
+  })
+  // The input lock is never mutated.
+  expect(lock.watchers.ok.commit).toBe(VOLUME_PIN)
+  expect(lock.watchers.failed.pending).toBeUndefined()
+})
+
+it('retries from pending.from across runs, clears pending on success, and expands the range on another failure', () => {
+  const base: CloudSourceLock = {
+    schema_version: 1,
+    watchers: {
+      node: {
+        commit: VOLUME_PIN,
+        verified_at: '2026-12-04',
+        pending: { from: IMPORT_PIN, to: HEAD, proposal_id: 'cp-old', reason: 'not staged' },
+      },
+    },
+  }
+  // The diff starts from pending.from, not commit.
+  expect(effectiveCloudSourcePin(base.watchers.node)).toBe(IMPORT_PIN)
+
+  // A second failed run keeps `from` at pending.from and extends `to` to the new head.
+  const laterHead = 'f'.repeat(40)
+  const failedAgain = planCloudSourceLockAfterStage({
+    lock: base,
+    heads: [{ name: 'node', from: IMPORT_PIN, head: laterHead }],
+    outcomes: [{ name: 'node', installed: false, proposal_id: 'cp-new', reason: 'not staged: Volume/VolumeManager.md' }],
+  })
+  if (!('lock' in failedAgain)) throw new Error('expected a lock')
+  expect(failedAgain.lock.watchers.node).toEqual({
+    commit: VOLUME_PIN,
+    verified_at: '2026-12-04',
+    pending: {
+      from: IMPORT_PIN,
+      to: laterHead,
+      proposal_id: 'cp-new',
+      reason: 'not staged: Volume/VolumeManager.md',
+    },
+  })
+
+  // Success advances the commit and clears pending.
+  const cleared = planCloudSourceLockAfterStage({
+    lock: failedAgain.lock,
+    heads: [{ name: 'node', from: IMPORT_PIN, head: laterHead }],
+    outcomes: [{ name: 'node', installed: true }],
+  })
+  if (!('lock' in cleared)) throw new Error('expected a lock')
+  expect(cleared.lock.watchers.node).toEqual({ commit: laterHead })
+  expect(serializeCloudSourceLock(cleared.lock)).not.toContain('pending:')
+
+  // If the tracked head no longer extends past pending.from, the stale range clears while the
+  // reviewed commit and verified_at stay untouched.
+  const emptyRange = planCloudSourceLockAfterStage({
+    lock: base,
+    heads: [{ name: 'node', from: IMPORT_PIN, head: IMPORT_PIN }],
+    outcomes: [{ name: 'node', installed: false, reason: 'no cloud page staged for watcher' }],
+  })
+  if (!('lock' in emptyRange)) throw new Error('expected a lock')
+  expect(emptyRange.lock.watchers.node).toEqual({ commit: VOLUME_PIN, verified_at: '2026-12-04' })
+})
+
+it('keeps unchanged verified pins byte-stable and rejects malformed install plans', () => {
+  const lock: CloudSourceLock = {
+    schema_version: 1,
+    watchers: { node: { commit: COMMIT, verified_at: '2026-12-04' } },
+  }
+  // No install and no upstream movement: no pending block is invented and verified_at stays.
+  const unchanged = planCloudSourceLockAfterStage({
+    lock,
+    heads: [{ name: 'node', from: COMMIT, head: COMMIT }],
+    outcomes: [{ name: 'node', installed: false, reason: 'no cloud page staged for watcher' }],
+  })
+  if (!('lock' in unchanged)) throw new Error('expected a lock')
+  expect(unchanged.lock.watchers.node).toEqual({ commit: COMMIT, verified_at: '2026-12-04' })
+  expect(serializeCloudSourceLock(unchanged.lock)).toBe(serializeCloudSourceLock(lock))
+
+  expect(codesOf(planCloudSourceLockAfterStage({ lock, heads: [], outcomes: [{ name: 'node', installed: true }] })))
+    .toContain('CLOUD_SOURCE_LOCK_INCOMPLETE')
+  expect(codesOf(planCloudSourceLockAfterStage({
+    lock, heads: [{ name: 'node', from: COMMIT, head: OTHER_COMMIT }], outcomes: [],
+  }))).toContain('CLOUD_SOURCE_LOCK_INCOMPLETE')
+  expect(codesOf(planCloudSourceLockAfterStage({
+    lock, heads: [{ name: 'node', from: COMMIT, head: OTHER_COMMIT }],
+    outcomes: [{ name: 'node', installed: true }, { name: 'ghost', installed: true }],
+  }))).toContain('CLOUD_SOURCE_LOCK_UNKNOWN')
+  expect(codesOf(planCloudSourceLockAfterStage({
+    lock, heads: [{ name: 'node', from: COMMIT, head: 'HEAD' }],
+    outcomes: [{ name: 'node', installed: true }],
+  }))).toContain('CLOUD_SOURCE_LOCK_INVALID')
+  expect(codesOf(planCloudSourceLockAfterStage({
+    lock, heads: [{ name: 'node', from: COMMIT, head: OTHER_COMMIT }],
+    outcomes: [{ name: 'node', installed: false, reason: 'line\nbreak' }],
+  }))).toContain('CLOUD_SOURCE_LOCK_INVALID')
+  expect(codesOf(planCloudSourceLockAfterStage({
+    lock, heads: [{ name: 'node', from: COMMIT, head: OTHER_COMMIT }],
+    outcomes: [{ name: 'node', installed: false, proposal_id: 'bad id' }],
+  }))).toContain('CLOUD_SOURCE_LOCK_INVALID')
+})
+
 it('fails closed when a pin is not an ancestor of the tracked head', () => {
   expect(validateCloudSourceAncestry([{ name: 'node', from: COMMIT, to: OTHER_COMMIT, ancestor: true }])).toEqual([])
   const errors = validateCloudSourceAncestry([
@@ -489,6 +701,32 @@ it('is up to date only when every watcher is clean', async () => {
   expect(mixed.upToDate).toBe(false)
   expect(mixed.watchers[0].changed).toEqual([])
   expect(mixed.watchers[1].changed).toEqual([{ path: 'src/main.rs', status: 'modified' }])
+})
+
+it('diffs from pending.from when a watcher carries a pending retry range', async () => {
+  const fixture = await temp('cloud-source-pending-')
+  for (const [path, text] of Object.entries(TS_FILES)) await write(fixture.upstream, path, text)
+  const pinA = await commit(fixture.upstream, 'Pinned source')
+  await write(fixture.upstream, 'src/volume.ts', 'export class VolumeManager { async createVolume() {} }\n')
+  const pinB = await commit(fixture.upstream, 'Failed range head')
+  await write(fixture.upstream, 'src/client.ts', 'export class MilvusClient { open() {} }\n')
+  const headC = await commit(fixture.upstream, 'Later head')
+
+  const lock: CloudSourceLock = {
+    schema_version: 1,
+    watchers: {
+      node: {
+        commit: pinB,
+        pending: { from: pinA, to: pinB, proposal_id: 'cp-volume', reason: 'not staged' },
+      },
+    },
+  }
+  const diff = await extractCloudSourceDiff({ config: nodeConfig, lock, upstream: fixture.upstream, repositoryRoot: fixture.repositoryRoot })
+  // The retained commit is pinB, but the pending range retries from pinA, so both changes are
+  // visible instead of silently dropping the failed range between pinA and pinB.
+  expect(diff.heads).toEqual([{ name: 'node', from: pinA, head: headC }])
+  expect(diff.watchers[0].from).toBe(pinA)
+  expect(diff.watchers[0].changed.map(change => change.path).sort()).toEqual(['src/client.ts', 'src/volume.ts'])
 })
 
 it('proves the extractor is language-agnostic: the same code path serves .ts and .rs', async () => {
