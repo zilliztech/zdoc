@@ -1,7 +1,7 @@
 
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### Drop a StructArray sub-field | PUBLIC
+### Drop a StructArray sub-field
 
 On Dedicated Clusters compatible with Milvus v3.0.x, you can drop an individual sub-field from a StructArray field with `drop_collection_field()` by passing the sub-field path; this capability is not yet available on On-Demand Clusters. {{var.product_name}} removes the sub-field from the schema together with its index; its data is reclaimed as described in [When is storage space reclaimed after dropping a field?](#When-is-storage-space-reclaimed-after-dropping-a-field).
 

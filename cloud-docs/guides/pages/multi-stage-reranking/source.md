@@ -80,7 +80,7 @@ This example uses Function Chains to implement multi-stage reranking for a news 
 
 ### Before you start
 
-Before using this feature, make sure your Zilliz Cloud cluster is upgraded to Milvus 3.0.x (Public Preview).
+Before using this feature, make sure your Zilliz Cloud cluster is upgraded to Milvus 3.0.x.
 
 ### Create a collection
 
