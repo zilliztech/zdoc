@@ -66,6 +66,23 @@ translation:
     applies_to:
       - new-pages
       - new-methods
+curation:
+  english:
+    stage: english-polish
+    workflow: cloud-sdk-english-curation.yml
+    mode: off
+    mode_var: CLOUD_SDK_ENGLISH_POLISH_MODE
+    limits_var: CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS
+    candidate_set: new-or-changed
+    candidate_set_var: CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET
+    paths: []
+    paths_var: CLOUD_SDK_ENGLISH_POLISH_PATHS
+    reviewed_overlay:
+      file: packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/en.json
+      schema: packages/docs-tooling/src/reference/cloud-sdk/contracts/cloud-sdk-english-overlay.schema.json
+    proposal_overlay:
+      file: packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/en.proposals.json
+      schema: packages/docs-tooling/src/reference/cloud-sdk/contracts/cloud-sdk-english-proposals.schema.json
 agent:
   runtime: shared
   missing_key: degrade
@@ -74,6 +91,11 @@ agent:
       adapter: cloud-sdk-narrative
       mode_var: CLOUD_SDK_UPSTREAM_AGENT_MODE
       limits_var: CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS
+      missing_key: degrade
+    - id: english-polish
+      adapter: cloud-sdk-english-polish
+      mode_var: CLOUD_SDK_ENGLISH_POLISH_MODE
+      limits_var: CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS
       missing_key: degrade
   limits:
     max_items: 60
@@ -89,10 +111,12 @@ decisions:
   legacy_readers: []
   appliers:
     - apply_narrative_new_nodes
+    - apply_english_polish_proposals
   artifacts:
     - agent-candidates.json
     - agent-report.json
     - agent-decisions.jsonl
+    - english-polish.proposals.json
   policy:
     zero_auto_adoption: true
 staging:

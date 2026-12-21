@@ -29,13 +29,15 @@ This feature is available only to **Dedicated** clusters.
 
 You can restore an entire cluster, including all databases and collections, to a **new** cluster. This is useful for cloning environments for testing or recovery. To restore an entire cluster, the backup file must be a cluster backup.
 
+For backups of clusters running Milvus 3.0.x, Zilliz Cloud can reuse compatible built index files from the backup instead of rebuilding those indexes, which can shorten the restore time.
+
 During restoration, you may also configure the followings:
 
 - Choose whether to include RBAC settings.
 
 - Select the Milvus version of the restored new cluster.
 
-    - Available options depend on the backup, the source cluster’s region, and backup and feature compatibility. Options may include a stable (GA) version, a public preview version, or the original version recorded in the backup.
+    - Available options depend on the backup, the source cluster’s region, and backup and feature compatibility. Options may include a stable (GA) version or the original version recorded in the backup.
 
     - The original version is available only if the backup is within the supported restore window and meets compatibility requirements.
 

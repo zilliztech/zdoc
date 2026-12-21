@@ -39,6 +39,7 @@ const {
 const LANE = 'cloud-sdk'
 const DEFAULT_SCOPE = 'zilliz-sdk'
 const STAGE = 'describe-triage'
+const ENGLISH_POLISH_STAGE = 'english-polish'
 const STORE_RELATIVE = path.join('upstream', DECISION_STORE_FILENAME)
 
 function fail(code, message) {
@@ -207,14 +208,128 @@ function persistCloudSdkDecisionResults({
     }
 }
 
+/** Map one shared-runtime English polish report + deterministic candidate
+ * table to long-term D3 outcome records. Only final outcomes are recorded
+ * (applied/accepted/rejected/deferred); raw proposal text and transcripts stay
+ * in the short-term proposal overlay and run artifacts. */
+function buildEnglishPolishDecisionRecords({
+    report,
+    candidates,
+    lane = LANE,
+    scope = DEFAULT_SCOPE,
+    stage = ENGLISH_POLISH_STAGE,
+    decidedAt = new Date().toISOString(),
+} = {}) {
+    if (!report || typeof report !== 'object') fail('CLOUD_SDK_DECISION_REPORT_REQUIRED', 'agent report is required')
+    const recordsList = Array.isArray(candidates) ? candidates : candidates?.candidates ?? candidates?.records
+    if (!Array.isArray(recordsList)) fail('CLOUD_SDK_DECISION_CANDIDATES_REQUIRED', 'candidate table is required')
+    const applied = new Set((report.results?.applied ?? []).map(entry => entry?.id).filter(Boolean))
+    const accepted = new Map((report.results?.accepted ?? []).map(entry => [entry.id, entry.decision ?? {}]))
+    const rejected = new Map((report.results?.rejected ?? []).map(entry => [entry.id, entry.reason]).filter(([id]) => typeof id === 'string'))
+    const pending = new Map((report.results?.pending ?? []).map(entry => [entry.id, entry]))
+    const actor = {type: 'agent', id: report.model ?? 'cloud-sdk-english-polish-agent'}
+    const records = []
+    for (const candidate of recordsList) {
+        if (!candidate || typeof candidate.id !== 'string' || typeof candidate.inputHash !== 'string') {
+            fail('CLOUD_SDK_DECISION_CANDIDATE_INVALID', 'each candidate needs id and inputHash')
+        }
+        const id = candidate.id
+        const decision = accepted.get(id) ?? null
+        let outcome
+        let reason
+        if (applied.has(id)) {
+            outcome = 'applied'
+            reason = nonEmptyString(decision?.reason) ?? 'staged proposal written with provenance agent_proposed'
+        } else if (accepted.has(id)) {
+            outcome = 'accepted'
+            reason = nonEmptyString(decision?.reason) ?? (report.mode === 'proposals' ? 'proposals-mode' : 'validated-proposal')
+        } else if (rejected.has(id)) {
+            outcome = 'rejected'
+            reason = nonEmptyString(rejected.get(id)) ?? 'validation-failed'
+        } else if (pending.has(id)) {
+            outcome = 'deferred'
+            const entry = pending.get(id)
+            reason = entry.detail ? `${entry.reason}: ${entry.detail}` : (entry.reason ?? 'pending')
+        } else {
+            outcome = 'deferred'
+            reason = 'unrecorded-by-agent-stage'
+        }
+        const inputHash = decisionInputHash(candidate)
+        const evidenceSource = decision?.evidence?.length > 0
+            ? decision.evidence
+            : [{source: 'candidate-record', ref: id}]
+        records.push(createDecisionRecord({
+            id: `${stage}:${id}:${outcome}:${inputHash.slice(0, 16)}`,
+            lane,
+            scope: nonEmptyString(scope) ?? DEFAULT_SCOPE,
+            stage,
+            proposalId: id,
+            candidateId: id,
+            inputHash,
+            actor,
+            outcome,
+            reason,
+            decidedAt,
+            ...(outcome === 'applied' ? {appliedAt: decidedAt} : {}),
+            evidence: normalizeEvidence(evidenceSource, {id}),
+            details: {
+                kind: 'english_polish',
+                field: candidate.kind,
+                identity: candidate.identity,
+                slug: candidate.slug,
+                ...(candidate.param ? {param: candidate.param} : {}),
+                proposalOverlay: 'i18n/en.proposals.json',
+                provenance: 'agent_proposed',
+            },
+        }))
+    }
+    return records
+}
+
+/** Persist the English polish stage's final decisions into the staged meta
+ * tree's canonical store. The base is the staged store when it already carries
+ * records (for example the describe+triage stage ran in the same refresh),
+ * otherwise the committed store. Existing records are never rewritten. */
+function persistEnglishPolishDecisionResults({
+    committedMeta,
+    stagedMeta,
+    report,
+    candidates,
+    scope = DEFAULT_SCOPE,
+    decidedAt = new Date().toISOString(),
+    lane = LANE,
+    stage = ENGLISH_POLISH_STAGE,
+} = {}) {
+    if (!nonEmptyString(stagedMeta)) fail('CLOUD_SDK_DECISION_STORE_STAGED_REQUIRED', 'stagedMeta is required')
+    const staged = readDecisionStore(stagedMeta)
+    const committed = committedMeta ? readDecisionStore(committedMeta) : {records: []}
+    const base = staged.exists && staged.records.length > 0 ? staged.records : committed.records
+    const nextRecords = buildEnglishPolishDecisionRecords({report, candidates, lane, scope, stage, decidedAt})
+    const merged = mergeDecisionStore(base, nextRecords)
+    const stagedFile = decisionStorePath(stagedMeta)
+    const written = writeDecisionStoreFile(stagedFile, merged.records, {sort: false})
+    return {
+        path: stagedFile,
+        relativePath: STORE_RELATIVE,
+        existing: base.length,
+        appended: merged.appended.length,
+        total: merged.records.length,
+        written: written.written,
+        records: merged.appended,
+    }
+}
+
 module.exports = {
     DEFAULT_SCOPE,
+    ENGLISH_POLISH_STAGE,
     LANE,
     STAGE,
     STORE_RELATIVE,
     buildDecisionRecords,
+    buildEnglishPolishDecisionRecords,
     decisionStorePath,
     mergeDecisionStore,
     persistCloudSdkDecisionResults,
+    persistEnglishPolishDecisionResults,
     readDecisionStore,
 }

@@ -123,8 +123,6 @@ import { MilvusClient } from "@zilliz/milvus2-sdk-node"
     implementation 'io.milvus:milvus-sdk-java-bulkwriter:3.0.15'
     ```
 
-如果您的集群兼容 **Milvus v3.0.x** 的公测版本，请将上述版本号由 `2.6.24` 修改为 `3.0.8`。
-
 ## 安装 Go SDK\{#install-go-sdk}
 
 您可以通过 `go get` 安装 Go SDK。您可以在 [GitHub](https://github.com/milvus-io/milvus-sdk-go) 找到相关源代码。
@@ -133,8 +131,6 @@ import { MilvusClient } from "@zilliz/milvus2-sdk-node"
 # Install the Go SDK compatible with Milvus v3.0.x
 go get -u github.com/milvus-io/milvus/client/v3
 ```
-
-如果您的集群兼容 **Milvus v3.0.x** 的公测版本，请将上述版本号由 `2.6.5` 修改为 `3.0.0-beta`。
 
 ## 安装 C++ SDK\{#install-cpp-sdk}
 

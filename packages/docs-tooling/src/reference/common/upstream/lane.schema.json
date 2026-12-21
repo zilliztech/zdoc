@@ -52,6 +52,9 @@
     "translation": {
       "$ref": "#/$defs/translation"
     },
+    "curation": {
+      "$ref": "#/$defs/curation"
+    },
     "agent": {
       "$ref": "#/$defs/agent"
     },
@@ -565,6 +568,77 @@
               "type": "boolean"
             }
           }
+        }
+      }
+    },
+    "englishCurationOverlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "schema"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "englishCuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "workflow": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mode": {
+          "enum": [
+            "off",
+            "proposals",
+            "apply"
+          ]
+        },
+        "mode_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limits_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "candidate_set": {
+          "enum": [
+            "new-or-changed",
+            "backfill"
+          ]
+        },
+        "candidate_set_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "paths": {
+          "$ref": "#/$defs/stringList"
+        },
+        "paths_var": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reviewed_overlay": {
+          "$ref": "#/$defs/englishCurationOverlay"
+        },
+        "proposal_overlay": {
+          "$ref": "#/$defs/englishCurationOverlay"
+        }
+      }
+    },
+    "curation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "english": {
+          "$ref": "#/$defs/englishCuration"
         }
       }
     },

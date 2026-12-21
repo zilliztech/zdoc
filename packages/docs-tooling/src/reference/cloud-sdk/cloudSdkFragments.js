@@ -789,6 +789,7 @@ module.exports = {
   SUPPORTED_LOCALES,
   TRANSLATED_LOCALES,
   TRANSLATION_SCOPES,
+  assertCuratedProse,
   assertInventoryMatches,
   assertInventoryShape,
   buildInventory,

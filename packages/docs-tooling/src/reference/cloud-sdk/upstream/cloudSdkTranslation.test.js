@@ -536,8 +536,13 @@ const {
     loadEnglishOverlay,
     loadTranslationProvenance,
     loadTranslations,
+    overlayDocstringSourceHash,
     sha256Text,
 } = require('../cloudSdkFragments')
+const {
+    promoteEnglishProposals,
+    writeEnglishProposalDocument,
+} = require('./cloudSdkEnglishProposals')
 const {
     buildFullTranslations,
     buildReviewedEnglishOverlay,
@@ -897,6 +902,70 @@ test('P3b seed provenance and missing provenance never count as complete transla
             ].sort(),
         )
         assert.throws(() => assertGate({pending: report.pending, mode: 'apply'}), /CLOUD_SDK_TRANSLATION_PENDING/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('PR-2 English proposal channel is never a P3b translation source until explicit human promotion', async () => {
+    const root = copyMeta()
+    try {
+        const {pages} = loadPages(root)
+        const summaries = {}
+        const docstrings = {}
+        const paramDescriptions = {}
+        for (const page of pages) {
+            summaries[page.slug] = {
+                text: `Curated summary: ${page.summary}`,
+                sourceHash: sha256Text(page.summary),
+                provenance: 'agent_proposed',
+            }
+            if (page.kind === 'service' || (page.kind === 'method' && typeof page.docstring === 'string' && page.docstring.length > 0)) {
+                const identity = page.kind === 'method' ? `${page.mount}#${page.name}` : page.mount
+                docstrings[identity] = {
+                    text: `Curated docstring: ${page.kind === 'method' ? page.docstring : page.summary}`,
+                    sourceDocstringSha256: overlayDocstringSourceHash(page),
+                    provenance: 'agent_proposed',
+                }
+            }
+            if (page.kind === 'method') {
+                const identity = `${page.mount}#${page.name}`
+                for (const param of page.params.filter(candidate => !candidate.plumbing)) {
+                    if (!paramDescriptions[identity]) paramDescriptions[identity] = {}
+                    paramDescriptions[identity][param.name] = {
+                        text: `Curated paramDescription: ${param.description ?? param.name}`,
+                        sourceHash: sha256Text(param.description ?? ''),
+                        provenance: 'agent_proposed',
+                    }
+                }
+            }
+        }
+        writeEnglishProposalDocument(root, {summaries, docstrings, paramDescriptions}, {pages})
+        assert.equal(fs.existsSync(englishOverlayPath(root)), false, 'proposal channel is not reviewed en.json')
+
+        const beforePromotion = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(beforePromotion.pending.complete, false)
+        assert.ok(beforePromotion.pending.pending
+            .filter(entry => entry.key !== 'transportParameters')
+            .every(entry => entry.reason === 'pending-english-review'), 'agent proposals never count as reviewed English')
+
+        const promoted = promoteEnglishProposals({metaDir: root})
+        assert.ok(promoted.promoted.length > 0)
+        assert.equal(fs.existsSync(englishOverlayPath(root)), true, 'explicit promotion writes reviewed en.json')
+        const afterPromotion = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(afterPromotion.pending.counts.pendingEnglishReview, 0, 'promoted reviewed English becomes a P3b source')
     } finally {
         fs.rmSync(root, {recursive: true, force: true})
     }

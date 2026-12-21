@@ -404,3 +404,24 @@ test('enforces D2 upstream contribution policy and supported test block adapters
   assert.ok(configs.python.capabilities.lexicon.test_file_globs.includes('**/test_*.py'))
   assert.ok(configs.java.capabilities.lexicon.test_file_globs.includes('**/*Test.java'))
 })
+
+test('curation.english defaults to off and rejects unknown fields fail-closed', () => {
+  const configs = loadAllLaneConfigs()
+  for (const config of Object.values(configs)) {
+    assert.equal(config.curation.english.mode, 'off')
+    assert.equal(config.curation.english.candidate_set, 'new-or-changed')
+    assert.deepEqual(config.curation.english.paths, [])
+  }
+  const cloudSdk = rawConfig('packages/docs-tooling/src/reference/cloud-sdk/lane.yaml')
+  assert.equal(cloudSdk.curation.english.mode_var, 'CLOUD_SDK_ENGLISH_POLISH_MODE')
+  assert.equal(cloudSdk.curation.english.proposal_overlay.schema.endsWith('cloud-sdk-english-proposals.schema.json'), true)
+  const unknownTop = rawConfig('packages/docs-tooling/src/reference/cloud-sdk/lane.yaml')
+  unknownTop.curation.english.__unknown__ = true
+  assert.throws(() => normalizeLaneConfig(unknownTop, {file: 'cloud-sdk/lane.yaml'}), /LANE_CONFIG_SCHEMA_INVALID/)
+  const unknownOverlay = rawConfig('packages/docs-tooling/src/reference/cloud-sdk/lane.yaml')
+  unknownOverlay.curation.english.proposal_overlay.__unknown__ = true
+  assert.throws(() => normalizeLaneConfig(unknownOverlay, {file: 'cloud-sdk/lane.yaml'}), /LANE_CONFIG_SCHEMA_INVALID/)
+  const badSelection = rawConfig('packages/docs-tooling/src/reference/cloud-sdk/lane.yaml')
+  badSelection.curation.english.candidate_set = 'everything'
+  assert.throws(() => normalizeLaneConfig(badSelection, {file: 'cloud-sdk/lane.yaml'}), /LANE_CONFIG_SCHEMA_INVALID/)
+})

@@ -42,6 +42,11 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // (PR author github-actions[bot], validation dispatched explicitly), opened
   // as a master PR, never master or dev directly.
   ['cloud-sdk-upstream-refresh.yml', new Set(['refresh'])],
+  // The optional cloud-sdk English curation workflow pushes one run-scoped
+  // proposal branch with the built-in GITHUB_TOKEN and opens a Draft PR with
+  // the non-reviewed proposal channel + decisions store only; it never pushes
+  // master or dev and never auto-merges.
+  ['cloud-sdk-english-curation.yml', new Set(['curate'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
   // replies to that branch with the PAT so the synchronize event keeps re-running
@@ -109,6 +114,10 @@ const publishingWorkflows = new Set([
   // push + PR (author github-actions[bot]) with the validation workflows dispatched
   // explicitly, so it carries a real contents: write ceiling like the REST refresh lane.
   'cloud-sdk-upstream-refresh.yml',
+  // The optional cloud-sdk English curation workflow delivers a Draft PR with
+  // the non-reviewed proposal channel + decisions store only, using the
+  // built-in GITHUB_TOKEN and explicit validation dispatch.
+  'cloud-sdk-english-curation.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the
@@ -1824,6 +1833,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
     if (file === 'cloud-sdk-upstream-refresh.yml') validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
+    if (file === 'cloud-sdk-english-curation.yml') validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors)
     if (file === 'cli-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'CLI_UPSTREAM_AGENT'})
     if (file === 'terraform-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'TERRAFORM_UPSTREAM_AGENT'})
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
@@ -3827,6 +3837,150 @@ function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
     fail('the CLI must pass the resolved base URL through env')
   }
   if (source.includes('REST_UPSTREAM_REFRESH_PAT')) fail('the refresh job never reads the dispatch PAT')
+}
+
+// The optional cloud-sdk English curation workflow (plan PR-2, H.10-H.12):
+// dispatch-only, default off, whitelisted mode/max-items/candidate-set/paths
+// resolution, the shared D6 provider chain, and a Draft-PR delivery limited to
+// the non-reviewed proposal channel + canonical decisions store.
+function validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: ${message}`)
+  const triggers = workflow.on ?? workflow[true] ?? {}
+  if (JSON.stringify(Object.keys(triggers)) !== JSON.stringify(['workflow_dispatch'])) {
+    fail('English curation must be dispatch-only (workflow_dispatch)')
+  }
+  const inputs = triggers.workflow_dispatch?.inputs ?? {}
+  const mode = inputs.mode
+  if (!mode || mode.type !== 'choice' || mode.default !== 'default' ||
+      JSON.stringify(mode.options) !== JSON.stringify(['default', 'off', 'proposals', 'apply'])) {
+    fail('mode must be a choice input with options [default, off, proposals, apply] defaulting to default')
+  }
+  if (!inputs.max_items || inputs.max_items.type !== 'string' || inputs.max_items.default !== 'default') {
+    fail('max_items must be an optional string input defaulting to default')
+  }
+  const candidateSet = inputs.candidate_set
+  if (!candidateSet || candidateSet.type !== 'choice' || candidateSet.default !== 'default' ||
+      JSON.stringify(candidateSet.options) !== JSON.stringify(['default', 'new-or-changed', 'backfill'])) {
+    fail('candidate_set must be a choice input with options [default, new-or-changed, backfill] defaulting to default')
+  }
+  if (!inputs.paths || inputs.paths.type !== 'string' || inputs.paths.default !== '') {
+    fail('paths must be an optional string input defaulting to the empty value')
+  }
+  const job = workflow.jobs?.curate
+  if (!job || !Number.isFinite(job['timeout-minutes'])) {
+    fail('the curate job must declare a bounded timeout')
+    return
+  }
+  const steps = job.steps ?? []
+  const byName = name => steps.find(step => step.name === name)
+  const modeStep = byName('Resolve the English curation mode')
+  if (!modeStep || modeStep.id !== 'curation_mode') {
+    fail('the curation mode must be resolved by the dedicated "Resolve the English curation mode" step with id curation_mode')
+  } else {
+    const env = modeStep.env ?? {}
+    if (env.CURATION_MODE_INPUT !== "${{ inputs.mode || 'default' }}") fail('the mode dispatch input must reach the resolver through env')
+    if (env.CURATION_MODE_VAR !== "${{ vars.CLOUD_SDK_ENGLISH_POLISH_MODE || '' }}") fail('the mode repo variable must reach the resolver through env')
+    const run = modeStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the mode resolver script')
+    if (!run.includes("''|default) mode='off' ;;")) fail('the mode resolver must default to off when the input is default and the repo variable is unset')
+    if (!run.includes('off|proposals|apply)')) fail('the mode value must be whitelisted by a whole-value case glob before anything echoes it')
+  }
+  const maxStep = byName('Resolve the English curation item cap')
+  if (!maxStep || maxStep.id !== 'curation_max_items') {
+    fail('the item cap must be resolved by the dedicated "Resolve the English curation item cap" step with id curation_max_items')
+  } else {
+    const env = maxStep.env ?? {}
+    if (env.CURATION_MAX_ITEMS_INPUT !== "${{ inputs.max_items || 'default' }}") fail('the max_items dispatch input must reach the resolver through env')
+    if (env.CURATION_MAX_ITEMS_VAR !== "${{ vars.CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS || '' }}") fail('the max_items repo variable must reach the resolver through env')
+    const run = maxStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the item cap resolver script')
+    if (!run.includes('*[!0-9]*)')) fail('the item cap resolver must reject non-integer and multi-line values with a whole-value case glob')
+  }
+  const candidateStep = byName('Resolve the English curation candidate set')
+  if (!candidateStep || candidateStep.id !== 'curation_candidate_set') {
+    fail('the candidate set must be resolved by the dedicated "Resolve the English curation candidate set" step with id curation_candidate_set')
+  } else {
+    const env = candidateStep.env ?? {}
+    if (env.CURATION_CANDIDATE_SET_INPUT !== "${{ inputs.candidate_set || 'default' }}") fail('the candidate_set dispatch input must reach the resolver through env')
+    if (env.CURATION_CANDIDATE_SET_VAR !== "${{ vars.CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET || '' }}") fail('the candidate_set repo variable must reach the resolver through env')
+    const run = candidateStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the candidate set resolver script')
+    if (!run.includes("''|default) raw='new-or-changed' ;;")) fail('the candidate set resolver must default to new-or-changed')
+    if (!run.includes('new-or-changed|backfill)')) fail('the candidate set value must be whitelisted by a whole-value case glob')
+  }
+  const pathStep = byName('Resolve the English curation paths')
+  if (!pathStep || pathStep.id !== 'curation_paths') {
+    fail('paths must be resolved by the dedicated "Resolve the English curation paths" step with id curation_paths')
+  } else {
+    const env = pathStep.env ?? {}
+    if (env.CURATION_PATHS_INPUT !== "${{ inputs.paths || '' }}") fail('the paths dispatch input must reach the resolver through env')
+    if (env.CURATION_PATHS_VAR !== "${{ vars.CLOUD_SDK_ENGLISH_POLISH_PATHS || '' }}") fail('the paths repo variable must reach the resolver through env')
+    const run = pathStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the paths resolver script')
+    if (!run.includes('*[!A-Za-z0-9_./,#-]*)')) fail('the paths resolver must whitelist path filter characters')
+  }
+  const runStep = byName('Run the English polish stage')
+  if (!runStep || runStep.id !== 'curate_run') {
+    fail('the stage must run in the dedicated "Run the English polish stage" step with id curate_run')
+  } else {
+    if (String(runStep.if || '').trim() !== "${{ steps.curation_mode.outputs.mode != 'off' }}") {
+      fail('the stage run step must be skipped when the resolved mode is off')
+    }
+    const env = runStep.env ?? {}
+    if (env.CURATION_MODE !== '${{ steps.curation_mode.outputs.mode }}') fail('the mode must come from the resolved step output')
+    if (env.CURATION_MAX_ITEMS !== '${{ steps.curation_max_items.outputs.max_items }}') fail('the item cap must come from the resolved step output')
+    if (env.CURATION_CANDIDATE_SET !== '${{ steps.curation_candidate_set.outputs.candidate_set }}') fail('the candidate set must come from the resolved step output')
+    if (env.CURATION_PATHS !== '${{ steps.curation_paths.outputs.paths }}') fail('the paths must come from the resolved step output')
+    if (env.CLOUD_SDK_AGENT_MODEL !== '${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}') {
+      fail('the agent model must ride the provisioned shared chain')
+    }
+    if (env.CLOUD_SDK_AGENT_BASE_URL !== '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}') {
+      fail('the agent base URL must ride the provisioned shared chain')
+    }
+    if (env.AGENTIC_PROVIDER_API_KEY !== '${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}') {
+      fail('the gateway key rides the exact provisioned chain (AGENTIC_PROVIDER_API_KEY || DEEPSEEK_API_KEY)')
+    }
+    const run = runStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the curation run script')
+    if (!run.includes('--mode "$CURATION_MODE"')) fail('the CLI must receive the resolved mode with the off default')
+    if (!run.includes('--api-key-env AGENTIC_PROVIDER_API_KEY')) fail('the CLI must read the gateway key by the AGENTIC_PROVIDER_API_KEY name')
+  }
+  const deliveryStep = byName('Stage the English curation delivery and run gates')
+  if (!deliveryStep || deliveryStep.id !== 'delivery') {
+    fail('delivery must run in the dedicated "Stage the English curation delivery and run gates" step with id delivery')
+  } else {
+    if (String(deliveryStep.if || '').trim() !== "${{ steps.curation_mode.outputs.mode == 'apply' }}") {
+      fail('delivery to the repository tree must be restricted to apply mode')
+    }
+    const env = deliveryStep.env ?? {}
+    if (env.META !== 'packages/docs-tooling/src/reference/cloud-sdk/meta') fail('delivery must target the cloud-sdk meta tree only')
+    const run = deliveryStep.run || ''
+    if (!run.includes('cp "$staged/i18n/en.proposals.json" "$META/i18n/en.proposals.json"')) {
+      fail('delivery must copy only the non-reviewed proposal overlay from the staged tree')
+    }
+    if (!run.includes('cp "$staged/upstream/decisions.jsonl" "$META/upstream/decisions.jsonl"')) {
+      fail('delivery must copy the staged canonical decisions store')
+    }
+    if (!run.includes('pnpm test:cloud-sdk-publication-contract') || !run.includes('pnpm test:cloud-sdk-upstream')) {
+      fail('delivery must run the cloud-sdk publication contract and upstream gates before committing')
+    }
+    if (!run.includes('git add "$META"')) fail('delivery must stage only the cloud-sdk meta tree')
+  }
+  const prStep = byName('Open the English curation Draft PR')
+  if (!prStep) {
+    fail('the curation workflow must open its Draft PR in a dedicated step')
+  } else {
+    const env = prStep.env ?? {}
+    if (env.GITHUB_TOKEN !== '${{ github.token }}' || env.GH_TOKEN !== '${{ github.token }}') {
+      fail('the Draft PR delivery must use the built-in GITHUB_TOKEN')
+    }
+    const run = prStep.run || ''
+    if (!run.includes('--draft')) fail('the curation PR must be opened as a Draft PR')
+    if (/--auto-merge|gh pr merge/.test(run)) fail('the curation PR must never auto-merge')
+    if (!run.includes('dispatch-pr-validation.js')) fail('the curation PR must dispatch validation workflows explicitly')
+  }
+  if (/REST_UPSTREAM_REFRESH_PAT/.test(source)) fail('the curation workflow never reads the refresh dispatch PAT')
+  if (/--promote\b/.test(source)) fail('the curation workflow must never promote proposals into reviewed en.json')
 }
 
 // The CLI and Terraform refresh lanes' prose-patch agent stage (US-10, PR-10)

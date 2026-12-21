@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-english-polish-input.schema.json",
+  "title": "Cloud SDK English polish agent candidate input",
+  "description": "One deterministic candidate record for the cloud-sdk English prose polish stage. The model sees only the page/method facts and source prose needed to rewrite one narrative field: a summary, a curated docstring body (method or hub) or one visible parameter description. No repository paths, examples, titles, static labels, credentials or generated content are passed. Candidate records are closed; unknown fields fail closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "identity",
+    "slug",
+    "pageKind",
+    "mount",
+    "method",
+    "param",
+    "origin",
+    "seedText",
+    "reviewedText",
+    "sourceHash",
+    "facts",
+    "inputHash"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": ["summary", "docstring", "paramDescription"]
+    },
+    "identity": {
+      "description": "Stable page identity: `<mount>#<name>` for method pages, `<mount>` for client hubs and `index` for the landing page.",
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pageKind": {
+      "enum": ["landing", "service", "method"]
+    },
+    "mount": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "type": ["string", "null"]
+    },
+    "param": {
+      "type": ["string", "null"]
+    },
+    "origin": {
+      "description": "Why the candidate is offered: `uncovered` has no reviewed en.json entry, `changed` has a stale reviewed entry whose source moved, `reviewed` is a current reviewed entry offered only in backfill selection.",
+      "enum": ["uncovered", "changed", "reviewed"]
+    },
+    "seedText": {
+      "type": "string"
+    },
+    "reviewedText": {
+      "type": ["string", "null"]
+    },
+    "sourceHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "method", "docstring"],
+      "properties": {
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "slug", "identity", "mount", "name", "title", "summary", "clientClass", "module"],
+          "properties": {
+            "kind": { "enum": ["landing", "service", "method"] },
+            "slug": { "type": "string", "minLength": 1 },
+            "identity": { "type": "string", "minLength": 1 },
+            "mount": { "type": "string", "minLength": 1 },
+            "name": { "type": ["string", "null"] },
+            "title": { "type": "string", "minLength": 1 },
+            "summary": { "type": "string", "minLength": 1 },
+            "clientClass": { "type": ["string", "null"] },
+            "module": { "type": ["string", "null"] }
+          }
+        },
+        "method": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "mount", "signature", "params", "returns", "http", "pagination", "iterVariant"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "mount": { "type": "string", "minLength": 1 },
+                "signature": { "type": "string", "minLength": 1 },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "annotation", "required", "default", "plumbing", "variadic", "description"],
+                    "properties": {
+                      "name": { "type": "string", "minLength": 1 },
+                      "annotation": { "type": ["string", "null"] },
+                      "required": { "type": "boolean" },
+                      "default": {},
+                      "plumbing": { "type": "boolean" },
+                      "variadic": { "type": "boolean" },
+                      "description": { "type": ["string", "null"] }
+                    }
+                  }
+                },
+                "returns": { "type": ["string", "null"] },
+                "http": {
+                  "oneOf": [
+                    { "type": "null" },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["method", "path"],
+                      "properties": {
+                        "method": { "type": "string", "minLength": 1 },
+                        "path": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  ]
+                },
+                "pagination": {
+                  "oneOf": [
+                    { "type": "null" },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["mode", "page_param", "size_param"],
+                      "properties": {
+                        "mode": { "type": "string", "minLength": 1 },
+                        "page_param": { "type": "string", "minLength": 1 },
+                        "size_param": { "type": "string", "minLength": 1 },
+                        "items_field": { "type": "string", "minLength": 1 },
+                        "next_cursor_field": { "type": "string", "minLength": 1 },
+                        "count_field": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  ]
+                },
+                "iterVariant": { "type": ["string", "null"] }
+              }
+            }
+          ]
+        },
+        "docstring": { "type": ["string", "null"] }
+      }
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
