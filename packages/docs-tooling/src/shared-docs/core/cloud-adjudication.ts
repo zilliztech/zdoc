@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { CLOUD_PAGE_CHANNELS, CLOUD_PROPOSAL_BODY_KINDS } from './cloud-proposals'
 import type { CloudPageChannel } from './cloud-proposals'
+import { PAGE_METADATA_FIELDS } from './manual-config'
 import { collectHeadings } from './links/anchors'
 import { isRepositoryPath } from './yaml'
 
@@ -39,12 +40,28 @@ import { isRepositoryPath } from './yaml'
  * wholesale, never reapplied to different bytes (design rev 9).
  */
 
-export const ADJUDICATION_SCHEMA_VERSION = 1 as const
+/**
+ * Schema v2 adds `manual_items` (L1 pending upstream additions and metadata proposals) and
+ * optional advisory `metadata_draft`/`placement` suggestions. v1 snapshots remain strictly
+ * readable: they may not carry any v2 field, and their `proposals_sha256` keeps the v1
+ * identity-tuple shape (see `computeProposalsSha256`). New builders write v2.
+ */
+export const ADJUDICATION_SCHEMA_VERSION = 2 as const
+export const ADJUDICATION_SUPPORTED_SCHEMA_VERSIONS = [1, 2] as const
+export type AdjudicationSchemaVersion = (typeof ADJUDICATION_SUPPORTED_SCHEMA_VERSIONS)[number]
 export const ADJUDICATION_MODES = ['shared-page', 'cloud-pages'] as const
 export type AdjudicationMode = (typeof ADJUDICATION_MODES)[number]
 
 export const ADJUDICATION_ACTIONS = ['accept', 'reject', 'defer'] as const
 export type AdjudicationAction = (typeof ADJUDICATION_ACTIONS)[number]
+
+/** Shared-applier kinds a manual_items entry can drive deterministically. */
+export const ADJUDICATION_MANUAL_ITEM_KINDS = ['adopt_new_page'] as const
+export type AdjudicationManualItemKind = (typeof ADJUDICATION_MANUAL_ITEM_KINDS)[number]
+
+/** Placement suggestions are advisory only; the executor only mutates the current group. */
+export const ADJUDICATION_PLACEMENT_MODES = ['transform_fragment', 'cloud_page', 'exclude', 'defer'] as const
+export type AdjudicationPlacementMode = (typeof ADJUDICATION_PLACEMENT_MODES)[number]
 
 /**
  * The channels a reply may *declare* in `manual.yaml`.
@@ -100,6 +117,20 @@ export interface AdjudicationEvidence {
   ref: string
 }
 
+/** Whitelisted page metadata fields (`PAGE_METADATA_FIELDS`). Host-validated before use. */
+export type AdjudicationMetadataDraft = Record<string, string | number | boolean | string[]>
+
+/** Advisory placement suggestion attached to an item or manual item. */
+export interface AdjudicationPlacement {
+  group: string
+  page?: string
+  mode: AdjudicationPlacementMode
+  content_file?: string
+  channel?: DeclarableChannel
+  metadata?: AdjudicationMetadataDraft
+  reasons?: string[]
+}
+
 /** One build-proven body proposal, as committed in the snapshot. */
 export interface AdjudicationItem {
   id: string
@@ -125,6 +156,32 @@ export interface AdjudicationItem {
    * `defer` records it so the next lane run can re-read exactly that range (gap 1). */
   base_pin?: string
   head_pin?: string
+  /** Optional L2 metadata suggestion, written to `manual.yaml` on an accepted new page. */
+  metadata_draft?: AdjudicationMetadataDraft
+  /** Optional advisory placement suggestion; never executed across groups. */
+  placement?: AdjudicationPlacement
+}
+
+/** One L1 pending upstream addition / manual ledger proposal (schema v2). */
+export interface AdjudicationManualItem {
+  id: string
+  page: string
+  kind: AdjudicationManualItemKind
+  summary: string
+  recommended_action?: AdjudicationAction
+  action_options: AdjudicationAction[]
+  metadata_draft?: AdjudicationMetadataDraft
+  placement?: AdjudicationPlacement
+  evidence?: AdjudicationEvidence[]
+  reason?: string
+  gate?: string
+  matched_by?: string
+  base_pin?: string
+  head_pin?: string
+  /** sha256 of `manual.yaml` the proposal was generated against (target revision guard). */
+  manual_sha256?: string
+  /** Stable proposal identity hash; derived from page/kind/metadata when omitted. */
+  input_sha256?: string
 }
 
 /** One advisory proposal: it carries no bytes, so its decisions never remove anything. */
@@ -176,7 +233,7 @@ export interface PreservationDelta {
 }
 
 export interface AdjudicationSnapshot {
-  schema_version: 1
+  schema_version: AdjudicationSchemaVersion
   kind: typeof ADJUDICATION_SNAPSHOT_KIND
   group: string
   mode: AdjudicationMode
@@ -190,6 +247,8 @@ export interface AdjudicationSnapshot {
   decisions: AdjudicationDecisionEntry[]
   items: AdjudicationItem[]
   advisory: AdjudicationAdvisory[]
+  /** Schema v2: L1 pending additions / ledger proposals. */
+  manual_items?: AdjudicationManualItem[]
   /** Bodies for new pages in both modes; for every body item in report mode (rev 8 / gap 2). */
   proposed_content?: Record<string, string>
   /** Pages the lane could not propose (global review gap 7); never counted as unreviewed. */
@@ -197,8 +256,8 @@ export interface AdjudicationSnapshot {
 }
 
 /**
- * One parsed, snapshot-resolved decision. `target` is the item or advisory it names; `body` says
- * whether it carries bytes and therefore whether `reject`/`defer` must remove something.
+ * One parsed, snapshot-resolved decision. `target` is the item, manual item or advisory it
+ * names; `body` says whether it carries bytes and `manual` whether it is an L1 manual item.
  */
 export interface AdjudicationDecision {
   id: string
@@ -206,8 +265,9 @@ export interface AdjudicationDecision {
   reason?: string
   content_file?: string
   channel?: DeclarableChannel
-  target: AdjudicationItem | AdjudicationAdvisory
+  target: AdjudicationItem | AdjudicationAdvisory | AdjudicationManualItem
   body: boolean
+  manual: boolean
 }
 
 export interface AdjudicationParseResult {
@@ -234,6 +294,22 @@ export function sha256Hex(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex')
 }
 
+/** Stable JSON for hashing objects with deterministic key order. */
+function canonicalJson(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value)
+  if (Array.isArray(value)) return `[${value.map(entry => canonicalJson(entry)).join(',')}]`
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, entry]) => entry !== undefined)
+    .sort(([left], [right]) => compareStrings(left, right))
+  return `{${entries.map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`).join(',')}}`
+}
+
+/** Stable host-derived id for one L1 manual item: kind + page only, never display wording. */
+export function manualItemId(input: { kind: string; page: string }): string {
+  const slug = input.kind.replace(/_/g, '-')
+  return `manual-${slug}-${sha256Hex(`${input.kind}\u0000${input.page}`).slice(0, 12)}`
+}
+
 /**
  * Canonical proposal identity. Only the item tuples participate, deliberately excluding the
  * envelope (`model`, `base_pin`, `head_pin`) and every presentational field (`summary`,
@@ -241,12 +317,18 @@ export function sha256Hex(value: string): string {
  * proposals must leave every pending reply valid (design rev 2).
  *
  * Tuple layout, sorted by id (byte order):
- *   items    → [id, page, kind, target_file ?? null, channel ?? null, new_page, content_sha256]
- *   advisory → [id, page, kind, summary]
+ *   items        → [id, page, kind, target_file ?? null, channel ?? null, new_page, content_sha256]
+ *   advisory     → [id, page, kind, summary]
+ *   manual_items → [id, page, kind, metadata_draft ?? null] (v2 only; placement/metadata
+ *                  suggestions are advisory/display except the metadata draft the accept applies)
+ *
+ * For schema v1 compatibility the v1 payload shape is preserved whenever there are no manual
+ * items, so an old snapshot keeps verifying byte-for-byte.
  */
 export function computeProposalsSha256(input: {
   items: readonly AdjudicationItem[]
   advisory: readonly AdjudicationAdvisory[]
+  manual_items?: readonly AdjudicationManualItem[]
 }): string {
   const items = [...input.items]
     .sort((left, right) => compareStrings(left.id, right.id))
@@ -262,7 +344,197 @@ export function computeProposalsSha256(input: {
   const advisory = [...input.advisory]
     .sort((left, right) => compareStrings(left.id, right.id))
     .map(entry => [entry.id, entry.page, entry.kind, entry.summary])
-  return sha256Hex(JSON.stringify({ items, advisory }))
+  const manualItems = [...(input.manual_items ?? [])]
+    .sort((left, right) => compareStrings(left.id, right.id))
+    .map(item => [
+      item.id,
+      item.page,
+      item.kind,
+      item.metadata_draft === undefined ? null : canonicalJson(item.metadata_draft),
+    ])
+  if (manualItems.length === 0) return sha256Hex(JSON.stringify({ items, advisory }))
+  return sha256Hex(JSON.stringify({ items, advisory, manual_items: manualItems }))
+}
+
+const METADATA_DRAFT_KEYS = new Set<string>(PAGE_METADATA_FIELDS)
+
+/** Validate the closed page-metadata draft shape. Run-time manual-config validation still runs
+ * in the snapshot builder and the build proof before anything is written. */
+function parseMetadataDraft(value: unknown, label: string, errors: string[]): AdjudicationMetadataDraft | undefined {
+  if (!isPlainObject(value)) { errors.push(`${label} must be an object`); return undefined }
+  const keys = Object.keys(value)
+  if (keys.length === 0) { errors.push(`${label} must not be empty`); return undefined }
+  const out: AdjudicationMetadataDraft = {}
+  for (const key of keys) {
+    const entry = value[key]
+    if (!METADATA_DRAFT_KEYS.has(key)) { errors.push(`${label}: unknown page metadata field ${key}`); continue }
+    if (key === 'sidebar_position') {
+      if (typeof entry !== 'number' || !Number.isInteger(entry)) errors.push(`${label}.${key} must be an integer`)
+      else out[key] = entry
+    } else if (key === 'notebook') {
+      if (typeof entry !== 'boolean') errors.push(`${label}.${key} must be a boolean`)
+      else out[key] = entry
+    } else if (key === 'keywords') {
+      if (!Array.isArray(entry) || entry.length === 0 || entry.some(item => typeof item !== 'string' || item.trim() === '')) {
+        errors.push(`${label}.${key} must be a nonempty array of nonempty strings`)
+      } else out[key] = [...entry] as string[]
+    } else if (key === 'deprecate_since' || key === 'beta') {
+      if (typeof entry !== 'string' && entry !== false) { errors.push(`${label}.${key} must be a string or false`); continue }
+      out[key] = entry
+    } else {
+      if (typeof entry !== 'string') { errors.push(`${label}.${key} must be a string`); continue }
+      if (key === 'description' && (entry.startsWith('"') || entry.endsWith('"'))) {
+        errors.push(`${label}.${key} must be plain prose without wrapping quotes`)
+        continue
+      }
+      out[key] = entry
+    }
+  }
+  if (Object.keys(out).length === 0) return undefined
+  return Object.fromEntries(Object.entries(out).sort(([left], [right]) => compareStrings(left, right)))
+}
+
+const PLACEMENT_KEYS = new Set(['group', 'page', 'mode', 'content_file', 'channel', 'metadata', 'reasons'])
+
+function parsePlacement(value: unknown, label: string, errors: string[]): AdjudicationPlacement | undefined {
+  if (!isPlainObject(value)) { errors.push(`${label} must be an object`); return undefined }
+  checkUnknownKeys(value, PLACEMENT_KEYS, label, errors)
+  if (typeof value.group !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.group)) {
+    errors.push(`${label}.group must be a lowercase slug`)
+  }
+  if (value.page !== undefined) {
+    if (typeof value.page !== 'string' || !isRepositoryPath(value.page) || !value.page.endsWith('.md')) {
+      errors.push(`${label}.page must be a repository-relative .md path`)
+    }
+  }
+  if (typeof value.mode !== 'string' || !ADJUDICATION_PLACEMENT_MODES.includes(value.mode as AdjudicationPlacementMode)) {
+    errors.push(`${label}.mode must be one of ${ADJUDICATION_PLACEMENT_MODES.join(', ')}`)
+  }
+  let contentFile: string | undefined
+  if (value.content_file !== undefined) {
+    if (typeof value.content_file !== 'string') errors.push(`${label}.content_file must be a string`)
+    else {
+      const normalized = value.content_file.startsWith('content/') ? value.content_file.slice('content/'.length) : value.content_file
+      if (normalized.includes('/') || !SAFE_CONTENT_FILENAME.test(normalized)) {
+        errors.push(`${label}.content_file must be a bare .md filename under content/`)
+      } else contentFile = normalized
+    }
+  }
+  let channel: DeclarableChannel | undefined
+  if (value.channel !== undefined) {
+    if (!isDeclarableChannel(value.channel)) errors.push(`${label}.channel must be one of ${CLOUD_PAGE_DECLARABLE_CHANNELS.join(', ')}`)
+    else channel = value.channel
+  }
+  const metadata = value.metadata === undefined ? undefined : parseMetadataDraft(value.metadata, `${label}.metadata`, errors)
+  let reasons: string[] | undefined
+  if (value.reasons !== undefined) {
+    if (!Array.isArray(value.reasons) || value.reasons.some(entry => !isNonEmptyString(entry))) {
+      errors.push(`${label}.reasons must be an array of nonempty strings`)
+    } else reasons = [...value.reasons]
+  }
+  return {
+    group: String(value.group),
+    ...(value.page !== undefined ? { page: String(value.page) } : {}),
+    mode: value.mode as AdjudicationPlacementMode,
+    ...(contentFile !== undefined ? { content_file: contentFile } : {}),
+    ...(channel !== undefined ? { channel } : {}),
+    ...(metadata !== undefined ? { metadata } : {}),
+    ...(reasons !== undefined ? { reasons } : {}),
+  }
+}
+
+const MANUAL_ITEM_ALLOWED_KEYS = new Set([
+  'id', 'page', 'kind', 'summary', 'recommended_action', 'action_options', 'metadata_draft', 'placement',
+  'evidence', 'reason', 'gate', 'matched_by', 'base_pin', 'head_pin', 'manual_sha256', 'input_sha256',
+])
+
+function parseEvidenceList(value: unknown, label: string, errors: string[]): AdjudicationEvidence[] {
+  if (!Array.isArray(value)) { errors.push(`${label} must be an array`); return [] }
+  const evidence: AdjudicationEvidence[] = []
+  for (const [index, proof] of value.entries()) {
+    if (!isPlainObject(proof) || !isNonEmptyString(proof.source) || !isNonEmptyString(proof.ref)) {
+      errors.push(`${label}[${index}] must be {source, ref}`)
+      continue
+    }
+    evidence.push({ source: proof.source, ref: proof.ref })
+  }
+  return evidence
+}
+
+function parseManualItem(value: unknown, label: string, errors: string[]): AdjudicationManualItem | undefined {
+  if (!isPlainObject(value)) { errors.push(`${label} must be an object`); return undefined }
+  checkUnknownKeys(value, MANUAL_ITEM_ALLOWED_KEYS, label, errors)
+  for (const key of ['id', 'page', 'kind', 'summary']) {
+    if (!isNonEmptyString(value[key])) errors.push(`${label}.${key} must be a nonempty string`)
+  }
+  if (typeof value.page === 'string' && (!isRepositoryPath(value.page) || !value.page.endsWith('.md'))) {
+    errors.push(`${label}.page must be a repository-relative .md path`)
+  }
+  if (typeof value.kind === 'string' && !ADJUDICATION_MANUAL_ITEM_KINDS.includes(value.kind as AdjudicationManualItemKind)) {
+    errors.push(`${label}.kind must be one of ${ADJUDICATION_MANUAL_ITEM_KINDS.join(', ')}`)
+  }
+  let actionOptions: AdjudicationAction[] = [...ADJUDICATION_ACTIONS]
+  if (value.action_options !== undefined) {
+    if (!Array.isArray(value.action_options) || value.action_options.length === 0) {
+      errors.push(`${label}.action_options must be a nonempty array of ${ADJUDICATION_ACTIONS.join(', ')}`)
+    } else {
+      const unique = new Set<string>()
+      let valid = true
+      for (const action of value.action_options) {
+        if (!isAdjudicationAction(action) || unique.has(action)) { valid = false; break }
+        unique.add(action)
+      }
+      if (!valid) errors.push(`${label}.action_options must contain unique actions from ${ADJUDICATION_ACTIONS.join(', ')}`)
+      else actionOptions = value.action_options as AdjudicationAction[]
+    }
+  }
+  if (value.recommended_action !== undefined) {
+    if (!isAdjudicationAction(value.recommended_action)) errors.push(`${label}.recommended_action must be one of ${ADJUDICATION_ACTIONS.join(', ')}`)
+    else if (!actionOptions.includes(value.recommended_action)) errors.push(`${label}.recommended_action must be listed in action_options`)
+  }
+  const metadataDraft = value.metadata_draft === undefined ? undefined : parseMetadataDraft(value.metadata_draft, `${label}.metadata_draft`, errors)
+  const placement = value.placement === undefined ? undefined : parsePlacement(value.placement, `${label}.placement`, errors)
+  if (value.evidence !== undefined && !Array.isArray(value.evidence)) errors.push(`${label}.evidence must be an array`)
+  const evidence = value.evidence === undefined ? [] : parseEvidenceList(value.evidence, `${label}.evidence`, errors)
+  for (const key of ['reason', 'gate', 'matched_by']) {
+    if (value[key] !== undefined && typeof value[key] !== 'string') errors.push(`${label}.${key} must be a string`)
+  }
+  if (value.matched_by !== undefined && !isNonEmptyString(value.matched_by)) errors.push(`${label}.matched_by must be a nonempty string`)
+  for (const key of ['base_pin', 'head_pin']) {
+    if (value[key] !== undefined && (typeof value[key] !== 'string' || !COMMIT_HEX.test(value[key] as string))) {
+      errors.push(`${label}.${key} must be a 40-hex commit when provided`)
+    }
+  }
+  for (const key of ['manual_sha256', 'input_sha256']) {
+    if (value[key] !== undefined && (typeof value[key] !== 'string' || !SHA256_HEX.test(value[key] as string))) {
+      errors.push(`${label}.${key} must be a lowercase sha256 when provided`)
+    }
+  }
+  const kind = String(value.kind)
+  const page = String(value.page)
+  const id = String(value.id)
+  const metadataJson = metadataDraft === undefined ? null : canonicalJson(metadataDraft)
+  const inputSha256 = typeof value.input_sha256 === 'string'
+    ? value.input_sha256
+    : sha256Hex(JSON.stringify([id, page, kind, metadataJson]))
+  return {
+    id,
+    page,
+    kind: kind as AdjudicationManualItemKind,
+    summary: String(value.summary),
+    ...(value.recommended_action !== undefined ? { recommended_action: value.recommended_action as AdjudicationAction } : {}),
+    action_options: actionOptions,
+    ...(metadataDraft !== undefined ? { metadata_draft: metadataDraft } : {}),
+    ...(placement !== undefined ? { placement } : {}),
+    ...(evidence.length > 0 ? { evidence } : {}),
+    ...(value.reason !== undefined ? { reason: String(value.reason) } : {}),
+    ...(value.gate !== undefined ? { gate: String(value.gate) } : {}),
+    ...(value.matched_by !== undefined ? { matched_by: String(value.matched_by) } : {}),
+    ...(value.base_pin !== undefined ? { base_pin: String(value.base_pin) } : {}),
+    ...(value.head_pin !== undefined ? { head_pin: String(value.head_pin) } : {}),
+    ...(value.manual_sha256 !== undefined ? { manual_sha256: String(value.manual_sha256) } : {}),
+    input_sha256: inputSha256,
+  }
 }
 
 /** Byte length of a UTF-8 string without depending on Buffer. */
@@ -335,6 +607,8 @@ export interface BuildSnapshotInput {
   items: readonly (Omit<AdjudicationItem, 'content_sha256' | 'new_page'> &
     Partial<Pick<AdjudicationItem, 'content_sha256' | 'new_page'>>)[]
   advisory: readonly AdjudicationAdvisory[]
+  /** Schema v2 L1 pending additions / ledger proposals. */
+  manualItems?: readonly AdjudicationManualItem[]
   /** id → the exact body bytes the item proposes. Required for every body item. */
   bodies: ReadonlyMap<string, string> | Readonly<Record<string, string>>
   decisions?: readonly AdjudicationDecisionEntry[]
@@ -388,6 +662,13 @@ export function buildAdjudicationSnapshot(input: BuildSnapshotInput): SnapshotBu
       continue
     }
     const contentSha256 = sha256Hex(body)
+    const itemLabel = `items[${items.length}]`
+    const metadataDraft = raw.metadata_draft === undefined
+      ? undefined
+      : parseMetadataDraft(raw.metadata_draft, `${itemLabel}.metadata_draft`, errors)
+    const placement = raw.placement === undefined
+      ? undefined
+      : parsePlacement(raw.placement, `${itemLabel}.placement`, errors)
     const item: AdjudicationItem = {
       id: raw.id,
       page: raw.page,
@@ -403,6 +684,8 @@ export function buildAdjudicationSnapshot(input: BuildSnapshotInput): SnapshotBu
       ...(raw.preservation !== undefined ? { preservation: raw.preservation } : {}),
       ...(raw.base_pin !== undefined ? { base_pin: raw.base_pin } : {}),
       ...(raw.head_pin !== undefined ? { head_pin: raw.head_pin } : {}),
+      ...(metadataDraft !== undefined ? { metadata_draft: metadataDraft } : {}),
+      ...(placement !== undefined ? { placement } : {}),
     }
     items.push(item)
     if (input.staged === false || item.new_page) proposedContent[item.id] = body
@@ -418,6 +701,18 @@ export function buildAdjudicationSnapshot(input: BuildSnapshotInput): SnapshotBu
     }
     advisorySeen.add(entry.id)
   }
+  const manualItems: AdjudicationManualItem[] = []
+  const manualSeen = new Set<string>()
+  for (const [index, raw] of (input.manualItems ?? []).entries()) {
+    if (seen.has(raw.id) || advisorySeen.has(raw.id) || manualSeen.has(raw.id)) {
+      errors.push(`duplicate proposal id ${raw.id}`)
+      continue
+    }
+    const parsed = parseManualItem(raw, `manual_items[${index}]`, errors)
+    if (parsed === undefined) continue
+    manualSeen.add(parsed.id)
+    manualItems.push(parsed)
+  }
   if (errors.length > 0) return { errors }
 
   const snapshot: AdjudicationSnapshot = {
@@ -429,23 +724,32 @@ export function buildAdjudicationSnapshot(input: BuildSnapshotInput): SnapshotBu
     pr_head: input.prHead,
     ...(input.basePin !== undefined ? { base_pin: input.basePin } : {}),
     ...(input.headPin !== undefined ? { head_pin: input.headPin } : {}),
-    proposals_sha256: computeProposalsSha256({ items, advisory: input.advisory }),
+    proposals_sha256: computeProposalsSha256({ items, advisory: input.advisory, manual_items: manualItems }),
     decisions: [...(input.decisions ?? [])],
     items,
     advisory: [...input.advisory],
+    ...(manualItems.length > 0 ? { manual_items: manualItems } : {}),
     ...(Object.keys(proposedContent).length > 0 ? { proposed_content: proposedContent } : {}),
     not_proposed: [...(input.notProposed ?? [])],
   }
   return { snapshot }
 }
 
-const SNAPSHOT_ALLOWED_KEYS = new Set([
+const SNAPSHOT_ALLOWED_KEYS_V1 = new Set([
   'schema_version', 'kind', 'group', 'mode', 'staged', 'pr_head', 'base_pin', 'head_pin',
   'proposals_sha256', 'decisions', 'items', 'advisory', 'proposed_content', 'not_proposed',
 ])
-const ITEM_ALLOWED_KEYS = new Set([
+const SNAPSHOT_ALLOWED_KEYS = new Set([
+  ...SNAPSHOT_ALLOWED_KEYS_V1,
+  'manual_items',
+])
+const ITEM_ALLOWED_KEYS_V1 = new Set([
   'id', 'page', 'kind', 'target_file', 'channel', 'new_page', 'content_sha256', 'matched_by',
   'summary', 'evidence', 'gate', 'preservation', 'base_pin', 'head_pin',
+])
+const ITEM_ALLOWED_KEYS = new Set([
+  ...ITEM_ALLOWED_KEYS_V1,
+  'metadata_draft', 'placement',
 ])
 const ADVISORY_ALLOWED_KEYS = new Set(['id', 'page', 'kind', 'summary', 'matched_by'])
 const DECISION_ALLOWED_KEYS = new Set([
@@ -516,10 +820,14 @@ export function parseAdjudicationSnapshot(
 ): SnapshotParseResult {
   const errors: string[] = []
   if (!isPlainObject(value)) return { errors: ['the adjudication file must be a JSON object'] }
-  checkUnknownKeys(value, SNAPSHOT_ALLOWED_KEYS, 'snapshot', errors)
-  if (value.schema_version !== ADJUDICATION_SCHEMA_VERSION) {
-    errors.push(`schema_version must be ${ADJUDICATION_SCHEMA_VERSION}`)
+  if (!ADJUDICATION_SUPPORTED_SCHEMA_VERSIONS.includes(value.schema_version as AdjudicationSchemaVersion)) {
+    errors.push(`schema_version must be one of ${ADJUDICATION_SUPPORTED_SCHEMA_VERSIONS.join(', ')}`)
   }
+  const schemaVersion = ADJUDICATION_SUPPORTED_SCHEMA_VERSIONS.includes(value.schema_version as AdjudicationSchemaVersion)
+    ? value.schema_version as AdjudicationSchemaVersion
+    : ADJUDICATION_SCHEMA_VERSION
+  const legacyV1 = schemaVersion === 1
+  checkUnknownKeys(value, legacyV1 ? SNAPSHOT_ALLOWED_KEYS_V1 : SNAPSHOT_ALLOWED_KEYS, 'snapshot', errors)
   if (value.kind !== ADJUDICATION_SNAPSHOT_KIND) errors.push(`kind must be ${ADJUDICATION_SNAPSHOT_KIND}`)
   if (value.group !== context.group) {
     errors.push(`group ${JSON.stringify(value.group)} does not match ${JSON.stringify(context.group)}`)
@@ -533,14 +841,19 @@ export function parseAdjudicationSnapshot(
   if (value.head_pin !== undefined && !isNonEmptyString(value.head_pin)) errors.push('head_pin must be a nonempty string')
 
   const items: AdjudicationItem[] = []
+  const seenProposalIds = new Set<string>()
   if (!Array.isArray(value.items)) errors.push('items must be an array')
   else {
     for (const [index, entry] of value.items.entries()) {
       const label = `items[${index}]`
       if (!isPlainObject(entry)) { errors.push(`${label} must be an object`); continue }
-      checkUnknownKeys(entry, ITEM_ALLOWED_KEYS, label, errors)
+      checkUnknownKeys(entry, legacyV1 ? ITEM_ALLOWED_KEYS_V1 : ITEM_ALLOWED_KEYS, label, errors)
       for (const key of ['id', 'page', 'kind', 'summary']) {
         if (!isNonEmptyString(entry[key])) errors.push(`${label}.${key} must be a nonempty string`)
+      }
+      if (isNonEmptyString(entry.id)) {
+        if (seenProposalIds.has(entry.id)) errors.push(`${label}.id ${JSON.stringify(entry.id)} duplicates another proposal id`)
+        seenProposalIds.add(entry.id)
       }
       if (entry.target_file !== undefined && !isNonEmptyString(entry.target_file)) {
         errors.push(`${label}.target_file must be a nonempty string when provided`)
@@ -570,6 +883,12 @@ export function parseAdjudicationSnapshot(
         }
       }
       const preservation = parsePreservation(entry.preservation, `${label}.preservation`, errors)
+      const metadataDraft = legacyV1 || entry.metadata_draft === undefined
+        ? undefined
+        : parseMetadataDraft(entry.metadata_draft, `${label}.metadata_draft`, errors)
+      const placement = legacyV1 || entry.placement === undefined
+        ? undefined
+        : parsePlacement(entry.placement, `${label}.placement`, errors)
       items.push({
         id: String(entry.id), page: String(entry.page), kind: String(entry.kind),
         ...(entry.target_file !== undefined ? { target_file: String(entry.target_file) } : {}),
@@ -583,6 +902,8 @@ export function parseAdjudicationSnapshot(
         ...(preservation !== undefined ? { preservation } : {}),
         ...(entry.base_pin !== undefined ? { base_pin: String(entry.base_pin) } : {}),
         ...(entry.head_pin !== undefined ? { head_pin: String(entry.head_pin) } : {}),
+        ...(metadataDraft !== undefined ? { metadata_draft: metadataDraft } : {}),
+        ...(placement !== undefined ? { placement } : {}),
       })
     }
   }
@@ -597,12 +918,30 @@ export function parseAdjudicationSnapshot(
       for (const key of ['id', 'page', 'kind', 'summary']) {
         if (!isNonEmptyString(entry[key])) errors.push(`${label}.${key} must be a nonempty string`)
       }
+      if (isNonEmptyString(entry.id)) {
+        if (seenProposalIds.has(entry.id)) errors.push(`${label}.id ${JSON.stringify(entry.id)} duplicates another proposal id`)
+        seenProposalIds.add(entry.id)
+      }
       if (entry.matched_by !== undefined && !isNonEmptyString(entry.matched_by)) errors.push(`${label}.matched_by must be a nonempty string`)
       advisory.push({
         id: String(entry.id), page: String(entry.page), kind: String(entry.kind),
         summary: String(entry.summary),
         ...(entry.matched_by !== undefined ? { matched_by: String(entry.matched_by) } : {}),
       })
+    }
+  }
+
+  const manualItems: AdjudicationManualItem[] = []
+  if (!legacyV1 && value.manual_items !== undefined) {
+    if (!Array.isArray(value.manual_items)) errors.push('manual_items must be an array')
+    else for (const [index, entry] of value.manual_items.entries()) {
+      const label = `manual_items[${index}]`
+      if (!isPlainObject(entry)) { errors.push(`${label} must be an object`); continue }
+      const parsed = parseManualItem(entry, label, errors)
+      if (parsed === undefined) continue
+      if (seenProposalIds.has(parsed.id)) errors.push(`${label}.id ${JSON.stringify(parsed.id)} duplicates another proposal id`)
+      seenProposalIds.add(parsed.id)
+      manualItems.push(parsed)
     }
   }
 
@@ -672,7 +1011,7 @@ export function parseAdjudicationSnapshot(
   const recorded = value.proposals_sha256
   if (typeof recorded !== 'string' || !SHA256_HEX.test(recorded)) {
     errors.push('proposals_sha256 must be a lowercase sha256')
-  } else if (computeProposalsSha256({ items, advisory }) !== recorded) {
+  } else if (computeProposalsSha256({ items, advisory, manual_items: manualItems }) !== recorded) {
     errors.push('proposals_sha256 does not match the snapshot items; the snapshot was modified after it was written')
   }
 
@@ -698,7 +1037,7 @@ export function parseAdjudicationSnapshot(
   if (errors.length > 0) return { errors }
   return {
     snapshot: {
-      schema_version: ADJUDICATION_SCHEMA_VERSION,
+      schema_version: schemaVersion,
       kind: ADJUDICATION_SNAPSHOT_KIND,
       group: String(value.group),
       mode: value.mode as AdjudicationMode,
@@ -710,6 +1049,7 @@ export function parseAdjudicationSnapshot(
       decisions,
       items,
       advisory,
+      ...(manualItems.length > 0 ? { manual_items: manualItems } : {}),
       ...(Object.keys(proposedContent).length > 0 ? { proposed_content: proposedContent } : {}),
       not_proposed: notProposed,
     },
@@ -765,8 +1105,8 @@ export function parseAdjudicationReply(
 
   const errors: string[] = []
   checkUnknownKeys(parsed, REPLY_TOP_LEVEL_KEYS, 'reply', errors)
-  if (parsed.schema_version !== ADJUDICATION_SCHEMA_VERSION) {
-    errors.push(`reply.schema_version must be ${ADJUDICATION_SCHEMA_VERSION}`)
+  if (parsed.schema_version !== context.snapshot.schema_version) {
+    errors.push(`reply.schema_version must match the snapshot schema version ${context.snapshot.schema_version}`)
   }
   if (parsed.group !== context.snapshot.group) {
     errors.push(`reply.group ${JSON.stringify(parsed.group)} does not match this pull request's group ${JSON.stringify(context.snapshot.group)}`)
@@ -777,9 +1117,10 @@ export function parseAdjudicationReply(
     errors.push(`reply.proposals_sha256 ${parsed.proposals_sha256} does not match this pull request's proposals (${context.snapshot.proposals_sha256}); copy the current block from the pull request body`)
   }
 
-  const byId = new Map<string, { target: AdjudicationItem | AdjudicationAdvisory; body: boolean }>()
-  for (const item of context.snapshot.items) byId.set(item.id, { target: item, body: isBodyItem(item) })
-  for (const entry of context.snapshot.advisory) byId.set(entry.id, { target: entry, body: false })
+  const byId = new Map<string, { target: AdjudicationItem | AdjudicationAdvisory | AdjudicationManualItem; body: boolean; manual: boolean }>()
+  for (const item of context.snapshot.items) byId.set(item.id, { target: item, body: isBodyItem(item), manual: false })
+  for (const entry of context.snapshot.advisory) byId.set(entry.id, { target: entry, body: false, manual: false })
+  for (const entry of context.snapshot.manual_items ?? []) byId.set(entry.id, { target: entry, body: false, manual: true })
 
   const decisions: AdjudicationDecision[] = []
   const seenIds = new Set<string>()
@@ -814,7 +1155,7 @@ export function parseAdjudicationReply(
       errors.push(`${label}.reason must be a string`)
     }
     const item = known.target as AdjudicationItem
-    const isNewPage = known.body && item.new_page === true
+    const isNewPage = known.body && !known.manual && item.new_page === true
     let contentFile: string | undefined
     if (entry.content_file !== undefined) {
       if (!isNewPage) {
@@ -857,6 +1198,7 @@ export function parseAdjudicationReply(
       ...(channel !== undefined ? { channel } : {}),
       target: known.target,
       body: known.body,
+      manual: known.manual,
     })
   }
 
@@ -1007,23 +1349,33 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
   const staging = snapshot.staged
   const defaultAction: AdjudicationAction = staging ? 'accept' : 'defer'
   const items = [...snapshot.items].sort((left, right) => compareStrings(left.id, right.id))
+  const manualItems = [...(snapshot.manual_items ?? [])].sort((left, right) => compareStrings(left.id, right.id))
   const advisory = [...snapshot.advisory].sort((left, right) => compareStrings(left.id, right.id))
+  const crossGroup = (placement: AdjudicationPlacement | undefined): boolean =>
+    placement !== undefined && placement.group !== snapshot.group
   const decisions: Array<Record<string, string>> = []
   for (const item of items) {
-    if (defaultAction === 'accept' && item.new_page) {
+    const action: AdjudicationAction = defaultAction === 'accept' && !crossGroup(item.placement) ? 'accept' : 'defer'
+    if (action === 'accept' && item.new_page) {
       decisions.push({
         id: item.id,
-        action: defaultAction,
+        action,
         content_file: item.target_file ?? '',
         channel: DEFAULT_NEW_PAGE_CHANNEL,
       })
     } else {
-      decisions.push({ id: item.id, action: defaultAction })
+      decisions.push({ id: item.id, action })
     }
+  }
+  for (const item of manualItems) {
+    // A pending addition without a metadata draft cannot be accepted (H.4); pre-filling defer
+    // keeps the copied template honest instead of proposing an accept that would stay pending.
+    const actionable = staging && item.metadata_draft !== undefined && !crossGroup(item.placement)
+    decisions.push({ id: item.id, action: actionable ? 'accept' : 'defer' })
   }
   for (const entry of advisory) decisions.push({ id: entry.id, action: defaultAction })
   const block = {
-    schema_version: ADJUDICATION_SCHEMA_VERSION,
+    schema_version: snapshot.schema_version,
     group: snapshot.group,
     proposals_sha256: snapshot.proposals_sha256,
     decisions,
@@ -1058,7 +1410,7 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     '',
   )
 
-  if (items.length === 0 && advisory.length === 0) {
+  if (items.length === 0 && manualItems.length === 0 && advisory.length === 0) {
     lines.push('No adjudicable cloud-content proposals in this candidate.', '')
   }
   for (const item of items) {
@@ -1079,6 +1431,40 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     if (item.matched_by !== undefined) lines.push(`- Matched by: ${quote(item.matched_by)}`)
     if (item.preservation !== undefined) lines.push(`- Preservation: ${renderPreservation(item.preservation)}`)
     lines.push(`- Summary: ${sanitizeInline(item.summary)}`, '')
+  }
+
+  if (manualItems.length > 0) {
+    lines.push('## Pending upstream additions — manual.yaml', '')
+    lines.push('These upstream pages are currently excluded from `manual.yaml`. `accept` removes the exclusion and writes the metadata draft through the shared deterministic applier, then proves the whole manual with a full build. Without a metadata draft, `accept` leaves the item pending; `reject` keeps it excluded and suppresses it; `defer` keeps it excluded and re-proposes it next round.')
+    lines.push('')
+    for (const item of manualItems) {
+      lines.push(`### ${quote(item.id)} · ${quote(item.page)} · ${quote(item.kind)}`)
+      if (item.recommended_action !== undefined) lines.push(`- Recommended action: ${quote(item.recommended_action)}`)
+      lines.push(`- Summary: ${sanitizeInline(item.summary)}`)
+      if (item.reason !== undefined) lines.push(`- Proposal reason: ${sanitizeInline(item.reason)}`)
+      if (item.metadata_draft !== undefined) {
+        const fields = Object.entries(item.metadata_draft)
+          .map(([field, value]) => `${field}=${Array.isArray(value) ? value.join(', ') : String(value)}`)
+          .join('; ')
+        lines.push(`- Metadata draft: ${sanitizeInline(fields)}`)
+      } else {
+        lines.push('- Metadata draft: none — an `accept` stays pending until metadata is supplied.')
+      }
+      if (item.placement !== undefined) {
+        const target = item.placement.group !== snapshot.group
+          ? `${item.placement.group} (cross-group — advisory only, not executed)`
+          : `${item.placement.group}${item.placement.page ? `/${item.placement.page}` : ''} (${item.placement.mode})`
+        lines.push(`- Placement suggestion: ${sanitizeInline(target)}`)
+      }
+      if (item.evidence && item.evidence.length > 0) {
+        lines.push(`- Evidence: ${item.evidence.map(entry => `${quote(entry.source)} ${quote(entry.ref)}`).join(', ')}`)
+      }
+      if (item.gate !== undefined) lines.push(`- Gate: ${sanitizeInline(item.gate)}`)
+      if (item.base_pin !== undefined || item.head_pin !== undefined) {
+        lines.push(`- Source range: ${quote(`${(item.base_pin ?? '?').slice(0, 12)}..${(item.head_pin ?? '?').slice(0, 12)}`)}`)
+      }
+      lines.push('')
+    }
   }
 
   if (advisory.length > 0) {
@@ -1112,6 +1498,7 @@ export type AdjudicationOutcomeKind =
   | 'reviewed'
   | 'suppressed'
   | 'unchanged'
+  | 'pending'
   | 'failed'
 
 export interface AdjudicationOutcome {
@@ -1126,6 +1513,9 @@ export interface AdjudicationOutcome {
   preservation?: PreservationDelta
   outcome: AdjudicationOutcomeKind
   detail?: string
+  /** Structured reason for `pending`: absent metadata or an advisory-only cross-group placement. */
+  pending_reason?: 'metadata_required' | 'cross_group_placement'
+  needs_metadata?: boolean
 }
 
 export interface AdjudicationCounts {
@@ -1134,17 +1524,19 @@ export interface AdjudicationCounts {
   deferred: number
   unchanged: number
   failed: number
+  pending: number
   /** Report-mode accepts that landed bytes. Kept apart from `removed`, which counts reverts. */
   accepted: number
 }
 
 export function countAdjudicationOutcomes(outcomes: readonly AdjudicationOutcome[]): AdjudicationCounts {
-  const counts: AdjudicationCounts = { reviewed: outcomes.length, removed: 0, deferred: 0, unchanged: 0, failed: 0, accepted: 0 }
+  const counts: AdjudicationCounts = { reviewed: outcomes.length, removed: 0, deferred: 0, unchanged: 0, failed: 0, pending: 0, accepted: 0 }
   for (const outcome of outcomes) {
     if (outcome.outcome === 'removed') counts.removed += 1
     else if (outcome.outcome === 'accepted') counts.accepted += 1
     else if (outcome.outcome === 'deferred') counts.deferred += 1
     else if (outcome.outcome === 'failed') counts.failed += 1
+    else if (outcome.outcome === 'pending') counts.pending += 1
     else counts.unchanged += 1
   }
   return counts
@@ -1157,6 +1549,7 @@ const OUTCOME_LABEL: Record<AdjudicationOutcomeKind, string> = {
   reviewed: 'reviewed, no bytes',
   suppressed: 'suppressed (never proposed again)',
   unchanged: 'unchanged',
+  pending: 'pending — needs metadata or an executable placement',
   failed: 'FAILED — left untouched',
 }
 
@@ -1193,18 +1586,19 @@ export function renderAdjudicationConfirmation(input: {
     lines.push(`- Head: \`${input.prHead}\``)
     return `${lines.join('\n')}\n`
   }
-  const counts = input.counts ?? { reviewed: 0, removed: 0, deferred: 0, unchanged: 0, failed: 0, accepted: 0 }
+  const counts = input.counts ?? { reviewed: 0, removed: 0, deferred: 0, unchanged: 0, failed: 0, pending: 0, accepted: 0 }
   lines.push(`${ADJUDICATION_CONFIRMATION_PREFIX} (comment \`${sanitizeInline(input.commentId)}\`).`, '')
   lines.push(`- Snapshot: \`${sanitizeInline(input.snapshotPath)}\``)
   lines.push(`- Proposals: \`${input.proposalsSha256}\``)
   lines.push(`- Head: \`${input.prHead}\`${input.newHead ? ` → \`${input.newHead}\`` : ' (unchanged)'}`)
-  lines.push(`- reviewed ${counts.reviewed} / removed ${counts.removed} / deferred ${counts.deferred} / unchanged ${counts.unchanged}${counts.accepted > 0 ? ` / landed ${counts.accepted}` : ''}${counts.failed > 0 ? ` / failed ${counts.failed}` : ''}`)
+  lines.push(`- reviewed ${counts.reviewed} / removed ${counts.removed} / deferred ${counts.deferred} / unchanged ${counts.unchanged}${counts.accepted > 0 ? ` / landed ${counts.accepted}` : ''}${counts.pending > 0 ? ` / pending ${counts.pending}` : ''}${counts.failed > 0 ? ` / failed ${counts.failed}` : ''}`)
   lines.push('')
   for (const outcome of input.outcomes ?? []) {
     const target = outcome.target_file ? ` · \`content/${sanitizeInline(outcome.content_file ?? outcome.target_file)}\`` : ''
     lines.push(`- \`${sanitizeInline(outcome.id)}\` · \`${sanitizeInline(outcome.page)}\` · \`${sanitizeInline(outcome.kind)}\`${target} — **${sanitizeInline(outcome.action)}**: ${OUTCOME_LABEL[outcome.outcome]}`)
     if (outcome.channel) lines.push(`  - Effective channel: \`${sanitizeInline(outcome.channel)}\``)
     if (outcome.matched_by) lines.push(`  - Matched by: \`${sanitizeInline(outcome.matched_by)}\``)
+    if (outcome.pending_reason) lines.push(`  - Pending reason: \`${sanitizeInline(outcome.pending_reason)}\``)
     if (outcome.preservation) lines.push(`  - Preservation: ${renderPreservation(outcome.preservation)}`)
     if (outcome.detail) lines.push(`  - ${sanitizeInline(outcome.detail)}`)
   }

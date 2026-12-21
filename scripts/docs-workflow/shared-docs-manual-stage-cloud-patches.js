@@ -44,6 +44,8 @@ const {
     resolvePrHead,
     writeAdjudicationSnapshot,
 } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
+const { mergeCanonicalIntoAdjudicationState } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-decisions'))
+const { buildManualSnapshotItems } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-manual-adjudication'))
 const {
     collectTransformContentFiles,
     collectTransformContentFilesByPage,
@@ -69,10 +71,11 @@ const GATE_BUDGET_MS = 20 * 60 * 1000
 const MAX_DIAGNOSTIC_CHARS = 2000
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js --proposals <cloud-proposals.json> --shared-docs <groupDir> --repo <upstream-clone> --dev <repo-root> --out <dir> [--report <cloud-propose-report.json>] [--pr-head <commit>] [--candidate] [--stage]\n' +
+    return 'Usage: node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js [--proposals <cloud-proposals.json>] --shared-docs <groupDir> --repo <upstream-clone> --dev <repo-root> --out <dir> [--report <cloud-propose-report.json>] [--ledger <ledger.json>] [--lane-report <report.json>] [--pr-head <commit>] [--candidate] [--stage]\n' +
         '  --candidate  this run is the delivered candidate: write the adjudication snapshot even in\n' +
         '               report mode (staged: false, with every proposed body). The lane always passes it.\n' +
-        '  --stage      additionally write the accepted fragments (decision D1; default off).'
+        '  --stage      additionally write the accepted fragments (decision D1; default off).\n' +
+        '  --ledger / --lane-report add the L1 pending-addition manual_items to the schema-v2 snapshot.'
 }
 
 function fail(message) {
@@ -477,7 +480,7 @@ function collectNotProposed(report) {
  * match. The existing decision ledger is preserved — a lane re-run replaces the proposal
  * snapshot, never the human decisions — and `git add`s exactly this one path.
  */
-function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, originals, proposeReport, buildCount, prHead, staged }) {
+function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, originals, proposeReport, buildCount, prHead, staged, manualItems = [], fallbackPins = {} }) {
     const items = accepted.map(candidate => ({
         id: candidate.id,
         page: candidate.page,
@@ -502,6 +505,8 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, o
             kind: item.kind,
             summary: item.summary,
         }))
+    const basePin = typeof document.base_pin === 'string' ? document.base_pin : fallbackPins.base_pin
+    const headPin = typeof document.head_pin === 'string' ? document.head_pin : fallbackPins.head_pin
     const written = writeAdjudicationSnapshot({
         groupDir,
         group: groupName,
@@ -511,10 +516,11 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, o
             mode: 'shared-page',
             staged,
             prHead,
-            ...(typeof document.base_pin === 'string' ? { basePin: document.base_pin } : {}),
-            ...(typeof document.head_pin === 'string' ? { headPin: document.head_pin } : {}),
+            ...(typeof basePin === 'string' ? { basePin } : {}),
+            ...(typeof headPin === 'string' ? { headPin } : {}),
             items,
             advisory,
+            ...(manualItems.length > 0 ? { manualItems } : {}),
             bodies: new Map(accepted.map(candidate => [candidate.id, candidate.content])),
             decisions,
             notProposed: collectNotProposed(proposeReport),
@@ -539,7 +545,8 @@ function renderStagingMarkdown(report) {
         `## Cloud patch staging (${report.group})`,
         '',
         `- Mode: ${mode}`,
-        `- Proposals: \`${path.basename(report.proposals)}\``,
+        `- Proposals: \`${report.proposals ? path.basename(report.proposals) : 'none'}\``,
+        ...(report.adjudication?.manual_items ? [`- Pending manual additions: ${report.adjudication.manual_items}`] : []),
         `- Candidates: ${report.counts.candidates}; accepted: ${report.counts.accepted}; skipped: ${report.counts.skipped}; rolled back: ${report.counts.rolledBack}`,
         `- Builds run: ${report.builds}`,
         '',
@@ -581,14 +588,16 @@ function renderStagingMarkdown(report) {
     } else lines.push('No file was written. Re-run with `stage_cloud_patches=true` after the proposals have been reviewed.', '')
     if (report.adjudication) {
         const action = report.stage ? 'to drop an item' : 'to land, defer or reject an item'
-        lines.push('', `Adjudication snapshot: \`${report.adjudication.path}\` (${report.adjudication.items} item(s), ${report.adjudication.advisory} advisory, ${report.adjudication.not_proposed} page(s) not proposed). Reply in a PR comment with the block in the "Cloud-content proposals" section ${action}.`, '')
+        lines.push('', `Adjudication snapshot: \`${report.adjudication.path}\` (${report.adjudication.items} item(s), ${report.adjudication.manual_items ?? 0} pending manual addition(s), ${report.adjudication.advisory} advisory, ${report.adjudication.not_proposed} page(s) not proposed). Reply in a PR comment with the block in the "Cloud-content proposals" section ${action}.`, '')
     }
     return lines.join('\n')
 }
 
 async function stageCloudPatches({
-    proposalsPath,
+    proposalsPath = undefined,
     reportPath = undefined,
+    ledgerPath = undefined,
+    laneReportPath = undefined,
     sharedDocsPath = 'shared-docs',
     repoPath,
     devPath,
@@ -600,20 +609,51 @@ async function stageCloudPatches({
     buildRunner = runRealBuild,
     deadlineMs = Date.now() + GATE_BUDGET_MS,
 } = {}) {
-    if (!proposalsPath || !sharedDocsPath || !repoPath || !devPath || !outDir) fail(usage())
+    if ((!proposalsPath && !ledgerPath && !laneReportPath) || !sharedDocsPath || !repoPath || !devPath || !outDir) fail(usage())
     const resolvedGroupDir = path.resolve(process.cwd(), sharedDocsPath)
     if (!fs.existsSync(path.join(resolvedGroupDir, 'manual.yaml'))) fail(`${sharedDocsPath} is not a manual-layout group: manual.yaml is missing`)
     if (!fs.existsSync(repoPath)) fail(`--repo ${repoPath} does not exist`)
     const groupName = path.basename(resolvedGroupDir)
 
-    let document
-    try {
-        document = JSON.parse(fs.readFileSync(proposalsPath, 'utf8'))
-    } catch (error) {
-        fail(`cannot read --proposals: ${error.message}`)
+    let laneReport
+    if (laneReportPath !== undefined) {
+        try {
+            laneReport = JSON.parse(fs.readFileSync(laneReportPath, 'utf8'))
+        } catch (error) {
+            fail(`cannot read --lane-report: ${error.message}`)
+        }
+        if (!laneReport || typeof laneReport !== 'object' || Array.isArray(laneReport)) fail('--lane-report must be a lane report object')
     }
-    if (!document || typeof document !== 'object' || Array.isArray(document) || !Array.isArray(document.items)) {
-        fail('--proposals must be a cloud-proposals document with an items array')
+    let ledgerText
+    if (ledgerPath !== undefined) {
+        try {
+            ledgerText = fs.readFileSync(ledgerPath, 'utf8')
+        } catch (error) {
+            fail(`cannot read --ledger: ${error.message}`)
+        }
+    }
+    let document
+    if (proposalsPath !== undefined) {
+        try {
+            document = JSON.parse(fs.readFileSync(proposalsPath, 'utf8'))
+        } catch (error) {
+            fail(`cannot read --proposals: ${error.message}`)
+        }
+        if (!document || typeof document !== 'object' || Array.isArray(document) || !Array.isArray(document.items)) {
+            fail('--proposals must be a cloud-proposals document with an items array')
+        }
+    } else {
+        // L1 pending additions can produce the snapshot without any cloud-fragment proposal.
+        document = {
+            schema_version: 1,
+            group: groupName,
+            mode: 'shared-page',
+            base_pin: typeof laneReport?.from === 'string' ? laneReport.from : undefined,
+            head_pin: typeof laneReport?.to === 'string' ? laneReport.to : undefined,
+            model: '',
+            degraded: false,
+            items: [],
+        }
     }
     let proposeReport
     if (reportPath !== undefined) {
@@ -628,6 +668,45 @@ async function stageCloudPatches({
     const selection = selectCandidates(document.items, truth, { groupDir: resolvedGroupDir })
     // A delivered candidate always needs the head binding; a pure dry run does not.
     const gitRoot = stage || candidate ? resolveGitRoot(resolvedGroupDir) : undefined
+
+    // L1 pending additions: read the decision state (legacy snapshot + canonical store) so a
+    // rejected page stays suppressed and a deferred page keeps its pinned source range.
+    let manualItems = []
+    if (laneReport !== undefined || ledgerText !== undefined) {
+        let state = { group: groupName, mode: 'shared-page', decisions: [] }
+        try {
+            const existing = readAdjudication({ groupDir: resolvedGroupDir, group: groupName, mode: 'shared-page' })
+            state = existing.state
+        } catch (error) {
+            if (!(error instanceof CloudAdjudicationError)) throw error
+            fail(error.message)
+        }
+        try {
+            const merged = mergeCanonicalIntoAdjudicationState({
+                groupDir: resolvedGroupDir,
+                group: groupName,
+                mode: 'shared-page',
+                snapshot: { decisions: state.decisions },
+            })
+            state = { ...state, decisions: merged.decisions }
+        } catch {
+            // Missing/unreadable canonical stores are handled by the adjudication reader itself;
+            // the legacy snapshot state remains authoritative for this builder.
+        }
+        const manualText = fs.readFileSync(path.join(resolvedGroupDir, 'manual.yaml'), 'utf8')
+        try {
+            manualItems = buildManualSnapshotItems({
+                groupDir: resolvedGroupDir,
+                group: groupName,
+                manualText,
+                ledgerText,
+                laneReport: laneReport ?? { addedPending: [], from: document.base_pin, to: document.head_pin },
+                state,
+            })
+        } catch (error) {
+            fail(`cannot derive manual adjudication items: ${error.message}`)
+        }
+    }
 
     const createdWorkRoot = workRoot === undefined
     // The build refuses an output path with a symlink component (`/tmp` is one on macOS),
@@ -680,7 +759,7 @@ async function stageCloudPatches({
     // pipeline is a durable copy of them (global review gap 2); the local dry run still writes
     // nothing because it passes neither flag.
     let adjudicationResult
-    if ((stage || candidate) && accepted.length > 0) {
+    if ((stage || candidate) && (accepted.length > 0 || manualItems.length > 0)) {
         try {
             adjudicationResult = writeAdjudication({
                 groupDir: resolvedGroupDir,
@@ -693,6 +772,11 @@ async function stageCloudPatches({
                 buildCount: attempts.length,
                 prHead: prHead ?? resolvePrHead(gitRoot),
                 staged: stage,
+                manualItems,
+                fallbackPins: {
+                    ...(typeof laneReport?.from === 'string' ? { base_pin: laneReport.from } : {}),
+                    ...(typeof laneReport?.to === 'string' ? { head_pin: laneReport.to } : {}),
+                },
             })
         } catch (error) {
             if (error instanceof CloudAdjudicationError) fail(error.message)
@@ -706,7 +790,12 @@ async function stageCloudPatches({
         candidate,
         group: groupName,
         proposals: proposalsPath,
-        pins: { base_pin: document.base_pin, head_pin: document.head_pin },
+        ledger: ledgerPath,
+        lane_report: laneReportPath,
+        pins: {
+            base_pin: document.base_pin ?? laneReport?.from,
+            head_pin: document.head_pin ?? laneReport?.to,
+        },
         builds: attempts.length,
         counts: {
             items: document.items.length,
@@ -736,6 +825,7 @@ async function stageCloudPatches({
             pr_head: adjudicationResult.snapshot.pr_head,
             items: adjudicationResult.snapshot.items.length,
             advisory: adjudicationResult.snapshot.advisory.length,
+            manual_items: adjudicationResult.snapshot.manual_items?.length ?? 0,
             not_proposed: adjudicationResult.snapshot.not_proposed.length,
         },
         attempts,
@@ -762,11 +852,13 @@ async function main() {
         process.stdout.write(`${usage()}\n`)
         return
     }
-    const known = new Set(['proposals', 'report', 'shared-docs', 'repo', 'dev', 'out', 'stage', 'candidate', 'group', 'pr-head', 'help'])
+    const known = new Set(['proposals', 'report', 'ledger', 'lane-report', 'shared-docs', 'repo', 'dev', 'out', 'stage', 'candidate', 'group', 'pr-head', 'help'])
     for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
     await stageCloudPatches({
-        proposalsPath: args.get('proposals'),
+        proposalsPath: args.get('proposals') ?? undefined,
         reportPath: args.get('report'),
+        ledgerPath: args.get('ledger') ?? undefined,
+        laneReportPath: args.get('lane-report') ?? undefined,
         sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
         repoPath: args.get('repo'),
         devPath: args.get('dev'),

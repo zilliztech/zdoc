@@ -510,8 +510,8 @@ function normalizeSharedDocsAdjudication({text, legacyPath, group, mode}) {
   } catch (error) {
     throw fail('DECISION_LEGACY_INVALID', `${legacyPath} is not valid JSON: ${error.message}`)
   }
-  if (!isPlainObject(parsed) || parsed.schema_version !== 1 || !Array.isArray(parsed.items) || !Array.isArray(parsed.decisions)) {
-    throw fail('DECISION_LEGACY_INVALID', `${legacyPath} must be a schema_version 1 adjudication snapshot with items[] and decisions[]`)
+  if (!isPlainObject(parsed) || ![1, 2].includes(parsed.schema_version) || !Array.isArray(parsed.items) || !Array.isArray(parsed.decisions)) {
+    throw fail('DECISION_LEGACY_INVALID', `${legacyPath} must be a schema_version 1 or 2 adjudication snapshot with items[] and decisions[]`)
   }
   if (parsed.group !== group) {
     throw fail('DECISION_LEGACY_INVALID', `${legacyPath} group ${JSON.stringify(parsed.group)} does not match ${JSON.stringify(group)}`)
@@ -522,6 +522,9 @@ function normalizeSharedDocsAdjudication({text, legacyPath, group, mode}) {
   const itemsById = new Map()
   for (const item of parsed.items) if (isPlainObject(item) && typeof item.id === 'string') itemsById.set(item.id, item)
   for (const entry of Array.isArray(parsed.advisory) ? parsed.advisory : []) {
+    if (isPlainObject(entry) && typeof entry.id === 'string' && !itemsById.has(entry.id)) itemsById.set(entry.id, entry)
+  }
+  for (const entry of Array.isArray(parsed.manual_items) ? parsed.manual_items : []) {
     if (isPlainObject(entry) && typeof entry.id === 'string' && !itemsById.has(entry.id)) itemsById.set(entry.id, entry)
   }
   const seenDecisions = new Set()
@@ -570,6 +573,7 @@ function normalizeSharedDocsAdjudication({text, legacyPath, group, mode}) {
       kind,
       action: decision.action,
       page: decision.page,
+      ...(isPlainObject(item?.metadata_draft) ? {metadata: canonicalValue(item.metadata_draft)} : {}),
       ...(item?.kind !== undefined ? {proposal_kind: item.kind} : {}),
       ...(targetFile !== undefined ? {target_file: targetFile} : {}),
       ...(contentFile !== undefined ? {file: contentFile} : {}),

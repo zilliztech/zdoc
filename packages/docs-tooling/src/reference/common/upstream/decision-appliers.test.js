@@ -319,6 +319,30 @@ test('all shared-docs appliers apply deterministically and the result passes a r
   }
 })
 
+test('adopt_new_page with metadata only removes the exclude entry through the shared applier', () => {
+  const {root, cleanup} = tempDir('decision-appliers-manual-')
+  try {
+    const groupDir = path.join(root, 'shared-docs', 'node')
+    fs.mkdirSync(path.join(groupDir, 'content'), {recursive: true})
+    fs.writeFileSync(path.join(groupDir, 'manual.yaml'), manualText())
+    const adopted = decision('adopt_new_page', {
+      page: 'Client/excluded.md',
+      metadata: {description: 'A newly adopted upstream page.', keywords: ['excluded', 'page'], sidebar_position: 6},
+    })
+    const result = applyDecision({decision: adopted, groupDir, staged: true})
+    assert.equal(result.status, 'applied')
+    assert.deepEqual(result.changedFiles, ['manual.yaml'])
+    const after = fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8')
+    assert.match(after, /exclude: \[\]/)
+    assert.doesNotMatch(after, /  - Client\/excluded\.md/)
+    assert.match(after, /  Client\/excluded\.md:\n    description: "A newly adopted upstream page\."\n    keywords:\n      - "excluded"\n      - "page"\n    sidebar_position: 6/)
+    // No cloud_pages registration is created for an upstream page.
+    assert.doesNotMatch(after, /cloud_pages:\n(?:.*\n)*  Client\/excluded\.md:/)
+  } finally {
+    cleanup()
+  }
+})
+
 test('rejected or deferred decisions are skipped and batch failures roll back changed files', () => {
   const {root, cleanup} = tempDir('decision-appliers-skip-')
   try {

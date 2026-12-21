@@ -1973,6 +1973,7 @@
         "scripts/docs-workflow/shared-docs-adjudicate-proposals.js",
         "scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
         "scripts/lib/cloud-adjudication-state.js",
+        "scripts/lib/shared-docs-manual-adjudication.js",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
         ".github/workflows/_shared-docs-adjudicate-apply.yml"
       ],
@@ -1989,7 +1990,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The PR-comment adjudication executor turns a human's decision into a deterministic commit on a shared-docs candidate branch, so its identity predicates, revision binding, file-level revert with a build proof, surgical manual.yaml registration, append-only ledger and idempotency are all contract surfaces. The gate workflow and its internal reusable writer ride the same area: the workflow decides who may adjudicate and the reusable joins the scheduled lane's per-group lock. The core schema (packages/docs-tooling/src/shared-docs/**) is covered by the shared-docs area; this entry pins the node-level executor suite and the two staging suites that write the snapshot. US-07 keeps the template/snapshot wiring assertion aligned with the mode-aware effectiveStage staging step."
+      "reason": "The PR-comment adjudication executor turns a human's decision into a deterministic commit on a shared-docs candidate branch, so its identity predicates, revision binding, file-level revert with a build proof, surgical manual.yaml registration, append-only ledger and idempotency are all contract surfaces. Schema v2 adds L1 pending-addition manual_items with host-derived stable ids, metadata_draft and advisory placement; the L1 executor applies accept only with metadata_draft through the shared decision appliers (removing exclude, writing metadata and proving the build, rolling back byte-for-byte on failure), keeps accept without metadata pending with no write, records reject suppression and defer source ranges in the legacy ledger plus canonical decisions.jsonl, never writes across groups, and keeps v1 snapshots strictly readable. The gate workflow and its internal reusable writer ride the same area: the workflow decides who may adjudicate and the reusable joins the scheduled lane's per-group lock; the manual-update staging builder reads ledger + lane report into the same snapshot and template. The core schema (packages/docs-tooling/src/shared-docs/**) is covered by the shared-docs area; this entry pins the node-level executor suite and the two staging suites that write the snapshot. US-07 keeps the template/snapshot wiring assertion aligned with the mode-aware effectiveStage staging step."
     },
     {
       "id": "shared-docs-cloud-page-registration",
