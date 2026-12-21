@@ -193,4 +193,70 @@ describe('shared-docs cloud-discover', () => {
     expect(report.config_present).toBe(true)
     expect(report.proposal).toBeNull()
   })
+
+  it('reads marker patterns and test exclusions from the group lane.yaml', () => {
+    const { group, docs, sdk, out } = fixture()
+    write(sdk, 'src/v2/client/go_session_test.go', '// Zilliz Cloud only\npackage client\n')
+    const sdkWithTest = commit(sdk, 'sdk with test file')
+    write(group, 'lane.yaml', [
+      'schema_version: 1',
+      'id: fixture',
+      'kind: shared-docs-manual',
+      'display_name: Fixture',
+      'source:',
+      '  adapter: shared-docs-git-docs',
+      '  pin:',
+      '    file: shared-docs/fixture/lock.yaml',
+      '    semantics: global',
+      'pages:',
+      '  model: manual-layout',
+      '  manual_config: shared-docs/fixture/manual.yaml',
+      'translation:',
+      '  pipeline: fetch-manual',
+      '  locales: [zh-CN]',
+      'capabilities:',
+      '  markers:',
+      '    - id: zilliz-cloud-only',
+      "      pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly'",
+      '      scope: sdk-source',
+      '  lexicon:',
+      "    excludes: ['**/*.test.*']",
+      "    test_file_globs: ['**/*_test.go']",
+      '',
+    ].join('\n'))
+    run([
+      '--shared-docs', group,
+      '--repo', docs,
+      '--source-repo', sdk,
+      '--source-ref', sdkWithTest,
+      '--source-track', 'main',
+      '--source-repository', 'milvus-io/milvus-fixture',
+      '--out', out,
+      '--json',
+    ])
+    const report = JSON.parse(readFileSync(join(out, 'cloud-discovery.json'), 'utf8')) as {
+      source: { sha: string }
+      surfaces: {
+        candidates: { file: string }[]
+        total_candidates: number
+        omitted_candidates: number
+        truncated: boolean
+        filtered_files: { test: number; generated: number; excluded: number; non_source: number }
+      }
+      pages: { total_candidates: number; omitted_candidates: number; truncated: boolean }
+      lexicon_gaps_total: number
+      lexicon_gaps_omitted: number
+    }
+    expect(report.source.sha).toBe(sdkWithTest)
+    const files = report.surfaces.candidates.map(surface => surface.file)
+    expect(files).not.toContain('src/v2/client/go_session_test.go')
+    expect(files).toContain('src/v2/client/global_cluster.rs')
+    expect(report.surfaces.filtered_files.test).toBe(1)
+    expect(typeof report.surfaces.total_candidates).toBe('number')
+    expect(typeof report.surfaces.omitted_candidates).toBe('number')
+    expect(typeof report.pages.total_candidates).toBe('number')
+    expect(typeof report.lexicon_gaps_total).toBe('number')
+    expect(typeof report.lexicon_gaps_omitted).toBe('number')
+  })
+
 })

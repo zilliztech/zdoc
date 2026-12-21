@@ -3548,6 +3548,7 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').env.REST_UPSTREAM_AGENT_BASE_URL = '${{ vars.DEEPSEEK_BASE_URL }}' }), 'same provisioned gateway chain as the REST refresh'],
     [source => source.replace('shared-docs-manual-decide.js', 'decide-batches.js'), 'gated decide script'],
     [source => source.replace('--api-key-env AGENTIC_PROVIDER_API_KEY', '--api-key-env OTHER_KEY'), 'gated decide script'],
+    [source => source.replace('--audit-dir "$out/cloud-param-audit"', '--audit-dir "$out/audit"'), 'the cloud-content stage must pass the prose-only audit output directory through --audit-dir'],
     [source => source.replace('shared-docs-manual-merge-proposals.js', 'merge.js'), 'deterministic and absent'],
     [source => source.replace('[ -f "$out/proposals.jsonl" ]', 'true'), 'deterministic and absent'],
     [source => source.replace('if [ -f "$out/manual.yaml" ]', 'if false'), 'exclusion pairing and the decision ledger atomically'],
