@@ -1059,7 +1059,7 @@ metadata:
       - createAlias()
       - nodejs30
   Collections/addFunctionField.md:
-    beta: PUBLIC
+    beta: 'false'
     description: >-
       This operation adds a field to the collection schema along with a
       function.
@@ -1080,7 +1080,7 @@ metadata:
       - addFunctionField()
       - nodejs30
   Collections/alterCollectionSchema.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation alters the schema of an existing collection.
     sidebar_position: 30
     type: docx
@@ -1099,7 +1099,7 @@ metadata:
       - alterCollectionSchema()
       - nodejs30
   Collections/dropCollectionField.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation drops a field from the collection schema.
     sidebar_position: 31
     type: docx
@@ -1117,7 +1117,7 @@ metadata:
       - dropCollectionField()
       - nodejs30
   Collections/dropFunctionField.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation drops a function from the collection schema.
     sidebar_position: 32
     type: docx
@@ -1168,7 +1168,7 @@ metadata:
       - cloud
       - nodejs30
   Collections/FunctionObject.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation describes the function object used in a collection schema.
     type: origin
     added_since: v3.0.x
@@ -1184,7 +1184,7 @@ metadata:
       - cloud
       - nodejs30
   Collections/RefreshExternalCollectionJobInfo.md:
-    beta: PUBLIC
+    beta: 'false'
     description: >-
       This operation describes the job information returned by external
       collection refresh operations.
@@ -2149,7 +2149,7 @@ metadata:
       - useDatabase()
       - nodejs30
   FileResources/addFileResource.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation adds a named file resource to Milvus metadata.
     sidebar_position: 1
     type: docx
@@ -2168,7 +2168,7 @@ metadata:
       - addFileResource()
       - nodejs30
   FileResources/listFileResources.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation lists the file resources registered in Milvus metadata.
     sidebar_position: 2
     type: docx
@@ -2187,7 +2187,7 @@ metadata:
       - listFileResources()
       - nodejs30
   FileResources/removeFileResource.md:
-    beta: PUBLIC
+    beta: 'false'
     description: This operation removes a named file resource from Milvus metadata.
     sidebar_position: 3
     type: docx
@@ -3449,7 +3449,7 @@ metadata:
       - getMetric()
       - nodejs30
   Vector/FunctionScore.md:
-    beta: PUBLIC
+    beta: 'false'
     description: Describes a function-score reranking configuration for search.
     type: origin
     added_since: v3.0.x

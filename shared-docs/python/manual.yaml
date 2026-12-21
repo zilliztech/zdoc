@@ -1570,7 +1570,7 @@ metadata:
       - encode_queries()
       - pymilvus30
   FileResource/add_file_resource.md:
-    beta: PRIVATE
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: "Registers a file that has already been uploaded to the object store configured for the Milvus cluster as a named file resource. Once registered, the resource can be referenced from analyzer parameters that accept an external dictionary — such as `extradictfile` on the `jieba` tokenizer, `stopwordsfile` on the `stop` filter, `wordlistfile` on the `decompounder` filter, and `synonymsfile` on the `synonym` filter — using `{\"type\" \"remote\", \"resourcename\": \"\", \"filename\": \"\"}`. The target file must exist in the object store at the time of this call; the server validates `path` synchronously and fails the request if it does not resolve."
@@ -1590,7 +1590,7 @@ metadata:
       - add_file_resource()
       - pymilvus30
   FileResource/list_file_resources.md:
-    beta: PRIVATE
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Returns all file resources currently registered on the Milvus cluster. Each entry is a `FileResourceInfo` object exposing the `name` under which the resource was registered via `addfileresource()` and the `path` (object key in the configured object store) that it points to. There is no dedicated "get" API for a single resource — `listfileresources()` is the canonical way to inspect registered resources.
@@ -1610,7 +1610,7 @@ metadata:
       - list_file_resources()
       - pymilvus30
   FileResource/remove_file_resource.md:
-    beta: PRIVATE
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Removes a file resource previously registered via `addfileresource()` from the Milvus cluster. The call is idempotent removing a name that is not currently registered completes successfully without raising an exception.
@@ -2050,7 +2050,7 @@ metadata:
       - close()
       - pymilvus30
   MilvusClient/Client/session.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `clusterid`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.
@@ -2870,7 +2870,7 @@ metadata:
       - get_collection_stats()
       - pymilvus30
   MilvusClient/Collections/get_refresh_external_collection_progress.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation returns the progress of a specified external collection refresh job.
@@ -2950,7 +2950,7 @@ metadata:
       - list_collections()
       - pymilvus30
   MilvusClient/Collections/list_refresh_external_collection_jobs.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists the external collection refresh jobs of all or specified collections.
@@ -2970,7 +2970,7 @@ metadata:
       - list_refresh_external_collection_jobs()
       - pymilvus30
   MilvusClient/Collections/refresh_external_collection.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation scans the data files in the schema-defined external storage and generates metadata files that record their mapping relationship to those data files.
@@ -3850,7 +3850,7 @@ metadata:
       - release_partitions()
       - pymilvus30
   MilvusClient/Snapshot/create_snapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation creates a point-in-time snapshot of a collection. Use snapshots to back up collection data and metadata for disaster recovery or migration.
@@ -3870,7 +3870,7 @@ metadata:
       - create_snapshot()
       - pymilvus30
   MilvusClient/Snapshot/describe_snapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation retrieves detailed metadata about a specific snapshot, including the source collection, partition names, creation timestamp, and storage location.
@@ -3890,7 +3890,7 @@ metadata:
       - describe_snapshot()
       - pymilvus30
   MilvusClient/Snapshot/drop_snapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered.
@@ -3910,7 +3910,7 @@ metadata:
       - drop_snapshot()
       - pymilvus30
   MilvusClient/Snapshot/get_restore_snapshot_state.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation queries the status and progress of an asynchronous restore snapshot job.
@@ -3930,7 +3930,7 @@ metadata:
       - get_restore_snapshot_state()
       - pymilvus30
   MilvusClient/Snapshot/list_restore_snapshot_jobs.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists all restore snapshot jobs. Optionally filter by collection name to see restore jobs targeting a specific collection.
@@ -3950,7 +3950,7 @@ metadata:
       - list_restore_snapshot_jobs()
       - pymilvus30
   MilvusClient/Snapshot/list_snapshots.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists all snapshot names. Optionally filter by collection name to list snapshots belonging to a specific collection.
@@ -3970,7 +3970,7 @@ metadata:
       - list_snapshots()
       - pymilvus30
   MilvusClient/Snapshot/pin_snapshot_data.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation pins snapshot data for a period of time so garbage collection does not remove it while you export or back up files.
@@ -3990,7 +3990,7 @@ metadata:
       - pin_snapshot_data()
       - pymilvus30
   MilvusClient/Snapshot/restore_snapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation restores a snapshot to a new target collection, optionally across databases. The restore runs asynchronously — use `getrestoresnapshotstate()` to monitor progress.
@@ -4010,7 +4010,7 @@ metadata:
       - restore_snapshot()
       - pymilvus30
   MilvusClient/Snapshot/unpin_snapshot_data.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation releases a snapshot pin created by `pinsnapshotdata()` so normal snapshot data garbage collection can resume.
@@ -4030,7 +4030,7 @@ metadata:
       - unpin_snapshot_data()
       - pymilvus30
   MilvusClient/Vector/AggregationBucket.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: A Bucket instance is one aggregation bucket of a SearchAggregation result, carrying the grouping key, per-metric values, counts, hits, and nested sub-groups.
@@ -4050,7 +4050,7 @@ metadata:
       - AggregationBucket
       - pymilvus30
   MilvusClient/Vector/AggregationHit.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: A Hit instance is one document inside an aggregation bucket, carrying its primary key, similarity score, and output fields.
@@ -4190,7 +4190,7 @@ metadata:
       - to_numpy()
       - pymilvus30
   MilvusClient/Vector/FieldOp/FieldOp.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Factory class for field-level partial-update operations.
@@ -4210,7 +4210,7 @@ metadata:
       - FieldOp
       - pymilvus30
   MilvusClient/Vector/FieldOp/FieldOpType.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Enum alias for field-level partial-update operation types.
@@ -4230,7 +4230,7 @@ metadata:
       - FieldOpType
       - pymilvus30
   MilvusClient/Vector/FieldOp/array_append.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Creates an operation that appends incoming array elements to the existing field value during an upsert.
@@ -4250,7 +4250,7 @@ metadata:
       - array_append()
       - pymilvus30
   MilvusClient/Vector/FieldOp/array_remove.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Creates an operation that removes matching array elements from the existing field value during an upsert.
@@ -4270,7 +4270,7 @@ metadata:
       - array_remove()
       - pymilvus30
   MilvusClient/Vector/FieldOp/replace.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: Creates an explicit replacement operation for a field during an upsert.
@@ -4390,7 +4390,7 @@ metadata:
       - with_query()
       - pymilvus30
   MilvusClient/Vector/SearchAggregation.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: A SearchAggregation instance defines one level of bucket aggregation for a vector search.
@@ -4410,7 +4410,7 @@ metadata:
       - SearchAggregation
       - pymilvus30
   MilvusClient/Vector/TopHits.md:
-    beta: PUBLIC
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: A TopHits instance configures the representative entities returned from each SearchAggregation bucket.
