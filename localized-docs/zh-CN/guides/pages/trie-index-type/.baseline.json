@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "trie-index-type",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx",
     "manifest_path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-    "file_sha256": "d0174de11ba32ae34425be6d2b90f14c115db0d8372df1b24e14cd9ff7e3fa5b",
+    "file_sha256": "9f3044ccac4cb724b4ed8bf11f3eb644d03a412e847fa495f065534942f1034a",
     "channels": {
-      "current_sha256": "06cdf957b5329aa17596454997f41614bff14c43a4658231e8963b18c52950c3",
+      "current_sha256": "9cfa60de6ac034b50ab7b31a9dbef2cc92a1dd470d04152e3123c7da9af8ca01",
       "next_sha256": "9cfa60de6ac034b50ab7b31a9dbef2cc92a1dd470d04152e3123c7da9af8ca01"
     }
   },
   "zh_reviewed": {
     "source_sha256": "b0732b3d00d6ba9f512beb22fd37a0d2d59d77ada161472ed27f6aa00eea721f",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -40,8 +40,8 @@
     },
     {
       "anchor": "filter-acceleration",
-      "en_sha256": "0b6a1cb437cc2fd71ae9d9e75eb3043c0fbfe504c6eb38a2dc7d4249f59ba8e2",
-      "zh_sha256": "6882d8995e9c12cde4320fd5ac2ec4e6ce6d9c1a97a3124fe74dfe55c12db730",
+      "en_sha256": "9c69fc7650aa4757f84353bd43a2d5527c68960dccf0501bf93de168a6c5aaea",
+      "zh_sha256": "63241d6ce6dfb0a57657ce9c1a644358fd6a5e04df00ac0995fbac57a239419a",
       "code_blocks": []
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "anchor": "drop-an-index",
-      "en_sha256": "8e438f41b564fc8b09ac404f905be0313672ef48fafc6c3d6c724823f04df7c1",
+      "en_sha256": "569b72a6d985865ffec6ee8829d4202b64d4dcace0c29f9d403974de06bc22d0",
       "zh_sha256": "2b3e28351d6f080fb9943fc64830deb32501251e27aa944533ceacd5313876b7",
       "code_blocks": [
         {
