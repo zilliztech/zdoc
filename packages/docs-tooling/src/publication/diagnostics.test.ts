@@ -15,7 +15,7 @@ import path from 'node:path';
 
 import {describe, expect, it, vi} from 'vitest';
 
-import {resolveManualPublication} from '../manuals/registry.ts';
+import {publicationPreservedPaths, resolveManualPublication} from '../manuals/registry.ts';
 import {
   PUBLICATION_DIAGNOSTICS_FILE,
   publicationAnchorPath,
@@ -84,14 +84,19 @@ describe('publication diagnostics owned-target set', () => {
     expect(baseline.ownedTargets.filter(owned => owned === expected)).toHaveLength(1);
     // The structural targets stay in place next to the record.
     expect(baseline.ownedTargets).toEqual(expect.arrayContaining([...publicationOwnedTargets(identity.site, identity.publication)]));
-    // Non-shared sources keep the structural set with no record path.
+    // Python is a shared-docs manual too (2026-12-20 migration), so it frames
+    // the shared record just like node.
     const python = resolveManualPublication('python', 'en');
-    const pythonDiagnostics = createPublicationDiagnostics({
-      site: 'en', manual: 'python', stage: 'tmp/docs-tooling/en/python', publication: python.publication, sourceChain: python.sourceChain,
+    expect(sharedManualRecordTarget('en', 'python', python.sourceChain))
+      .toBe('generated/en/manifests/shared-manuals/python.json');
+    // Non-shared sources keep the structural set with no record path.
+    const guides = resolveManualPublication('guides', 'en');
+    const guidesDiagnostics = createPublicationDiagnostics({
+      site: 'en', manual: 'guides', stage: 'tmp/docs-tooling/en/guides', publication: guides.publication, sourceChain: guides.sourceChain,
     }, `sha256:${'1'.repeat(64)}`);
-    expect(pythonDiagnostics.ownedTargets).toEqual(expect.arrayContaining([...publicationOwnedTargets('en', python.publication)]));
-    expect(pythonDiagnostics.ownedTargets).toHaveLength(publicationOwnedTargets('en', python.publication).length);
-    expect(sharedManualRecordTarget('en', 'python', python.sourceChain)).toBeUndefined();
+    expect(guidesDiagnostics.ownedTargets).toEqual(expect.arrayContaining([...publicationOwnedTargets('en', guides.publication)]));
+    expect(guidesDiagnostics.ownedTargets).toHaveLength(publicationOwnedTargets('en', guides.publication).length);
+    expect(sharedManualRecordTarget('en', 'guides', guides.sourceChain)).toBeUndefined();
     expect(sharedManualRecordTarget('zh-CN', 'node', resolveManualPublication('node', 'zh-CN').sourceChain)).toBeUndefined();
     // Only the ACTIVE source frames the record: a shared source that is merely a
     // non-active fallback entry must not leak into the owned-target set.
@@ -372,7 +377,14 @@ describe('localized REST publication targets', () => {
   });
 
   it('includes repository-relative preserved landing paths in the owned targets', () => {
-    const java = resolveManualPublication('java', 'en').publication;
-    expect(publicationOwnedTargets('en', java)).toContain('content/en/reference/api/java/java/java.md');
+    // Current publications declare landing pages as preservedFiles relative to
+    // the outputDir, so the landing resolves inside the owned outputDir tree.
+    const resolved = resolveManualPublication('java', 'en');
+    const preserved = publicationPreservedPaths(resolved.publication);
+    expect(preserved).toContain('content/en/reference/api/java/java/java.md');
+    expect(publicationOwnedTargets('en', resolved.publication)).toContain(resolved.publication.outputDir);
+    // Explicit repository-relative preservedPaths stay exact owned targets.
+    const explicit = {...resolved.publication, preservedPaths: ['content/en/reference/api/java/java/landing.md']};
+    expect(publicationOwnedTargets('en', explicit)).toContain('content/en/reference/api/java/java/landing.md');
   });
 });

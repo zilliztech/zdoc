@@ -48,6 +48,25 @@ pnpm start:zh-CN
 pnpm build:zh-CN
 ```
 
+Site builds validate the published content tree and require the dev-owned publication state
+(generated derivation manifests, derived reference output, and publication manifests). A clean
+`master`/tooling checkout carries only stale dev-owned leftovers and is missing candidate-derived
+publication inputs, so `pnpm build:zh-CN` and `pnpm build:en` stop there with a missing-publication-state
+error instead of reporting a misleading Reference-retirement failure. To validate and build locally from
+a tooling branch, compose a disposable sync-candidate worktree from `dev` plus your committed tooling:
+
+```bash
+git worktree add --detach .claude/worktrees/site-build-candidate origin/dev
+cd .claude/worktrees/site-build-candidate
+git merge --no-edit <tooling-branch>
+pnpm install --frozen-lockfile
+pnpm build:zh-CN
+```
+
+If the branch changes generator fragments or other candidate-derived inputs, let the sync-candidate
+rehearsal/regeneration step materialize them first (see [Replay harnesses](runbook/replay-harnesses.md)
+and `scripts/docs-workflow/regenerate-sync-candidate.js`).
+
 `pnpm test:shared-docs` and `pnpm test:frontend` discover their complete Vitest
 file selection and run ordinary files in parallel. Frontend (`all` scope) then runs
 the complete `translationManifest.integration.test.ts` file in a separate
