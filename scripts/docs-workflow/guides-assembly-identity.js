@@ -63,6 +63,10 @@ const FINGERPRINT_FILES = Object.freeze([
   'packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts',
   'packages/docs-tooling/src/cloud-docs/core/handoff/routing.ts',
   'packages/docs-tooling/src/cloud-docs/core/handoff/receipt.ts',
+  'packages/docs-tooling/src/features/adapters/catalog.ts',
+  'packages/docs-tooling/src/features/schema.ts',
+  'packages/docs-tooling/src/features/parser.ts',
+  'packages/docs-tooling/src/features/project.ts',
   'packages/docs-tooling/src/cloud-docs/core/compile.ts',
   'packages/docs-tooling/src/cloud-docs/adapters/handoff/fetch-build.ts',
   'scripts/docs-workflow/guides-shared-sources.js',
@@ -411,6 +415,19 @@ function collectTocYamlPaths(repositoryRoot, site, fsImpl, identity) {
   return found
 }
 
+function collectFeaturePaths(identity, fsImpl) {
+  const prefix = 'releases/features'
+  const { target, ancestors, ancestorMissing } = safeRepositoryPath(
+    identity.directory, `${prefix}/entry.yaml`, 'Feature declarations', fsImpl, identity,
+  )
+  if (ancestorMissing) return []
+  verifyAncestorChain(ancestors, fsImpl)
+  return fsImpl.readdirSync(path.dirname(target)).sort(compareCodePoints).map(name => {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.yaml$/.test(name)) throw new Error(`Invalid feature declaration: ${name}`)
+    return `${prefix}/${name}`
+  })
+}
+
 function generatorFingerprint({
   repositoryRoot,
   masterSha,
@@ -425,7 +442,7 @@ function generatorFingerprint({
   verifyDirectoryIdentity(identity, fsImpl)
   const resolvedSite = resolveAssemblySite({ site })
   const inputs = resolvedSite === 'zh-CN' ? [...FINGERPRINT_FILES, ...LOCALIZED_PUBLISH_FILES] : FINGERPRINT_FILES
-  const files = inputs.map(relativePath => {
+  const files = [...inputs, ...collectFeaturePaths(identity, fsImpl)].map(relativePath => {
     const fact = readRegularFileFact(repositoryRoot, relativePath, `Generator fingerprint file ${relativePath}`, fsImpl, identity)
     if (!fact.present || !fact.valid) throw new Error(`Generator fingerprint file must be a regular non-symlink file: ${relativePath}`)
     return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }

@@ -17,13 +17,13 @@ export {
 
 /**
  * Pure check for whether a Markdown source body contains either block-level
- * `<NextChannel>` tags (outside inline code, code fences, and HTML comments)
+ * `<NextChannel>` or `<Feature>` tags (outside inline code, code fences, and HTML comments)
  * or fenced-code channel directives (`# current-channel-*`, `# next-channel-*`, etc.).
  */
 export function hasInlineChannelDirectives(markdown: string): boolean {
   const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
   const { masked, fenceRanges } = maskCodeAndCommentsWithRanges(normalized)
-  if (/<NextChannel(?=$|[\s/>])/.test(masked)) {
+  if (/<(?:NextChannel|Feature)(?=$|[\s/>])/.test(masked)) {
     return true
   }
 

@@ -5,6 +5,7 @@ import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { collectPageAnchors } from '../../cloud-docs/core/links.ts'
+import { readFeatureFiles, readPinnedFeatureFiles } from '../../features/adapters/catalog.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { compileToc } from '../core/compile.ts'
 import {
@@ -45,6 +46,7 @@ import {
   buildTocGuidesControlPlaneFromBlobs as buildTocGuidesControlPlaneFromBlobsBase,
   buildTocTreeFromYamlBlobs,
   createTocIdFactory,
+  cloudSourceTitle,
   formatDiagnosticsError,
   frameHashEntries,
   localizedPagePublish,
@@ -199,7 +201,11 @@ async function writeAtomicExternalFile(
   return canonicalTarget
 }
 
-export async function computeTocTreeSha256(tocRoot: string, site: TocSite): Promise<string> {
+export async function computeTocTreeSha256(
+  tocRoot: string,
+  site: TocSite,
+  featureFiles?: ReadonlyMap<string, string>,
+): Promise<string> {
   const canonicalTocRoot = await canonicalizeExistingRootDir(tocRoot, 'TOC root')
   const dir = resolveTocSiteDir(canonicalTocRoot, site)
   await assertNoSymlinkedComponents(dir, `TOC directory (${site})`)
@@ -218,7 +224,7 @@ export async function computeTocTreeSha256(tocRoot: string, site: TocSite): Prom
   if (pairs.length === 0) {
     throw new Error(`TOC directory contains no YAML files: ${realDir}`)
   }
-  return frameHashEntries(pairs)
+  return frameHashEntries([...pairs, ...(featureFiles ?? readFeatureFiles(dirname(canonicalTocRoot)))])
 }
 
 function runGit(
@@ -314,7 +320,7 @@ export function computeTocTreeSha256FromGit(
   if (pairs.length === 0) {
     throw new Error(`TOC tree ${prefix} at commit ${commit} contains no YAML files`)
   }
-  return frameHashEntries(pairs)
+  return frameHashEntries([...pairs, ...readPinnedFeatureFiles(repository, commit)])
 }
 
 async function readActiveSharedStateFromDir(
@@ -413,13 +419,14 @@ export async function loadTocGuidesControlPlane(
     ? await canonicalizeExistingRootDir(baselineActiveRoot, 'Baseline active root')
     : resolvedDevRoot
 
-  const readResult = await readTocSite(tocRoot, site)
+  const featureFiles = readFeatureFiles(resolvedRepo)
+  const readResult = await readTocSite(tocRoot, site, { featureFiles })
   if (readResult.errors.length > 0 || !readResult.tree) {
     throw formatDiagnosticsError(`Failed to load TOC for site "${site}"`, readResult.errors)
   }
   assertTreeSectionCompleteness(readResult.tree)
 
-  const tocTreeSha256 = await computeTocTreeSha256(tocRoot, site)
+  const tocTreeSha256 = await computeTocTreeSha256(tocRoot, site, featureFiles)
   const inventory = await loadTocPageInventory({
     site,
     repositoryRoot: resolvedRepo,
@@ -498,7 +505,7 @@ function readTocTreeFromGit(
     const bytes = readGitBlobIfExists(repository, commit, blob.path)
     if (bytes) yamlBlobs.set(rel, bytes)
   }
-  return buildTocTreeFromYamlBlobs(site, yamlBlobs, `commit ${commit}`)
+  return buildTocTreeFromYamlBlobs(site, yamlBlobs, `commit ${commit}`, readPinnedFeatureFiles(repository, commit))
 }
 
 export async function loadTocGuidesControlPlaneFromGit(
@@ -553,8 +560,7 @@ export async function loadTocGuidesControlPlaneFromGit(
 
     for (const [pageId, entry] of cloudMap) {
       const dev = devFallbackInventory.pages.get(pageId)
-      const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMeta(entry.sourceMd) : {}
-      const title = entry.info.title ?? mdMeta.title ?? dev?.title
+      const title = entry.info.title ?? cloudSourceTitle(pageId, entry.sourceMd, extractMarkdownTitleAndMeta) ?? dev?.title
       const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
       const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()

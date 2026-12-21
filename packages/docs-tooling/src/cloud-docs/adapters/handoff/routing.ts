@@ -1,3 +1,4 @@
+import { loadFeatureCatalog } from '../../../features/adapters/catalog.ts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
@@ -37,6 +38,7 @@ const CLOUD_PAGES_ROOT = 'cloud-docs/guides/pages'
 const CLOUD_CONFIG_ROOT = 'config/guides/en'
 
 export interface PinnedCloudConfigTexts {
+  features?: ReturnType<typeof loadFeatureCatalog>
   variablesJsonText: string
   productNamesYamlText: string | undefined
   tabsRulesYamlText: string | undefined
@@ -220,6 +222,7 @@ export function readPinnedCloudConfigTexts(
   repositoryRoot: string,
   masterCommit: string,
 ): PinnedCloudConfigTexts {
+  const features = loadFeatureCatalog(repositoryRoot, masterCommit)
   const configEntries = listPinnedTreeEntries(repositoryRoot, masterCommit, CLOUD_CONFIG_ROOT)
   const legacyEntries = listPinnedTreeEntries(repositoryRoot, masterCommit, 'shared-docs/guides/config/en')
   const tabsEntries = listPinnedTreeEntries(repositoryRoot, masterCommit, 'shared-docs/guides/presentation')
@@ -258,6 +261,7 @@ export function readPinnedCloudConfigTexts(
 
   const sharedConfigSha256 = sha256Text(
     JSON.stringify({
+      ...(features.size ? { features: [...features.values()] } : {}),
       variablesPath: resolved.variablesPath,
       variablesSha256: sha256Text(variablesJsonText),
       productNamesPath: resolved.productNamesPath ?? null,
@@ -270,6 +274,7 @@ export function readPinnedCloudConfigTexts(
   )
 
   return {
+    features,
     variablesJsonText,
     productNamesYamlText,
     tabsRulesYamlText,

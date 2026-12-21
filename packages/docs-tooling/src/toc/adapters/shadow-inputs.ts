@@ -154,6 +154,7 @@ export async function loadShadowCompareInputs(
   const resolvedTocRoot = resolve(repoRoot, options.tocRoot)
 
   const readResult = await readTocSite(resolvedTocRoot, options.site, {
+    repositoryRoot: repoRoot,
     allowFlatFallback: options.allowFlatFallback ?? false,
   })
   if (readResult.errors.length > 0 || !readResult.tree) {

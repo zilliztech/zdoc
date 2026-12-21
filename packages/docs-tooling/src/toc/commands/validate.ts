@@ -106,6 +106,7 @@ export async function runTocValidate(
     }
     for (const targetSite of readSites) {
       const readResult = await readTocSite(resolvedTocRoot, targetSite, {
+        repositoryRoot: repoRoot,
         allowFlatFallback: options.site !== 'all' && targetSite === options.site,
       })
       if (sites.includes(targetSite)) {

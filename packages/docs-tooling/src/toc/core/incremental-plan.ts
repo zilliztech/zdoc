@@ -249,6 +249,18 @@ export function planGuidesIncrementalPublish(
       continue
     }
 
+    // A declaration can change both bodies and navigation without touching either source.
+    // Include removals and transitive dependencies even when the old graph is unavailable.
+    if (matchesPathRoot(filePath, 'releases/features')) {
+      guidesPaths.push(filePath)
+      enTocChanged = zhTocChanged = true
+      enRebuildAll = zhRebuildAll = true
+      enNeedsUpstreamMilvusRepo = true
+      enReasons.add('feature-declarations')
+      zhReasons.add('feature-declarations')
+      continue
+    }
+
     // 4. Declarative Git TOC trees
     if (matchesPathRoot(filePath, 'toc/en/guides')) {
       guidesPaths.push(filePath)
@@ -332,6 +344,7 @@ export function planGuidesIncrementalPublish(
         continue
       }
       if (
+        matchesPathRoot(filePath, 'packages/docs-tooling/src/features') ||
         matchesPathRoot(filePath, 'packages/docs-tooling/src/toc') ||
         matchesPathRoot(filePath, 'packages/docs-tooling/src/manuals') ||
         matchesPathRoot(filePath, 'packages/docs-tooling/src/markdown') ||
@@ -348,7 +361,7 @@ export function planGuidesIncrementalPublish(
             ? 'toc'
             : matchesPathRoot(filePath, 'packages/docs-tooling/src/manuals')
               ? 'manuals'
-              : 'markdown'
+              : matchesPathRoot(filePath, 'packages/docs-tooling/src/features') ? 'features' : 'markdown'
         enReasons.add(`compiler-kernel:${kernelName}`)
         zhReasons.add(`compiler-kernel:${kernelName}`)
         continue

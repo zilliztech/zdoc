@@ -1,3 +1,4 @@
+import { FEATURE_ID, requireFeature, type FeatureCatalog } from '../../features/schema.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import type {
   TocChannel,
@@ -34,7 +35,9 @@ const INDEX_SECTION_ALLOWED_KEYS = new Set([
 const EXTRA_SIDEBARS_ALLOWED_KEYS = new Set(['releasesSidebar'])
 const EXTRA_SIDEBAR_ENTRY_ALLOWED_KEYS = new Set(['file', 'key', 'label', 'targets'])
 const SECTION_ROOT_ALLOWED_KEYS = new Set(['schema_version', 'pages'])
-const PAGE_NODE_ALLOWED_KEYS = new Set(['page', 'label', 'targets', 'status', 'channel', 'key', 'nav_only'])
+const PAGE_NODE_ALLOWED_KEYS = new Set([
+  'page', 'label', 'targets', 'status', 'channel', 'feature', 'retired_by', 'key', 'nav_only',
+])
 const GROUP_NODE_ALLOWED_KEYS = new Set([
   'group',
   'pages',
@@ -46,8 +49,6 @@ const GROUP_NODE_ALLOWED_KEYS = new Set([
   'channel',
 ])
 const LINK_NODE_ALLOWED_KEYS = new Set(['label', 'link', 'key', 'targets', 'channel'])
-
-const PHASE4_RESERVED_FIELDS = ['feature', 'retired_by'] as const
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -87,19 +88,6 @@ function checkForbiddenCommonFields(
         doc.line([...path, 'beta', '$key']),
       ),
     )
-  }
-  for (const field of PHASE4_RESERVED_FIELDS) {
-    if (Object.hasOwn(record, field)) {
-      handled.add(field)
-      errors.push(
-        tocError(
-          'TOC_SCHEMA_INVALID',
-          `Field "${field}" is reserved for Phase 4 feature-based releases and is not supported in Phase 3`,
-          context,
-          doc.line([...path, field, '$key']),
-        ),
-      )
-    }
   }
   return handled
 }
@@ -557,12 +545,65 @@ export function parseTocIndexYaml(
   }
 }
 
+function resolvePageRelease(
+  node: Record<string, unknown>,
+  path: KeyPath,
+  doc: ParsedYamlDoc,
+  context: TocDiagnosticContext,
+  errors: TocDiagnostic[],
+  catalog: FeatureCatalog,
+): Pick<TocPageNode, 'channel' | 'status' | 'feature' | 'retired_by'> {
+  const fields = (['channel', 'feature', 'retired_by'] as const).filter(key => Object.hasOwn(node, key))
+  const field = fields[0]
+  if (!field) return {}
+  if (fields.length > 1 || (field !== 'channel' && node.nav_only === true)) {
+    errors.push(tocError(
+      'TOC_CHANNEL_AMBIGUOUS',
+      'Use only one of "channel", "feature", or "retired_by". Feature bindings control the entire page and cannot be nav_only.',
+      context,
+      doc.line(path),
+    ))
+    return {}
+  }
+  const keyPath = [...path, field]
+  const value = node[field]
+  if (field === 'channel') {
+    return { channel: validateChannelField(value, keyPath, doc, context, errors) }
+  }
+  if (typeof value !== 'string' || !FEATURE_ID.test(value) || !context.site) {
+    errors.push(tocError(
+      'TOC_SCHEMA_INVALID',
+      `"${field}" requires a lowercase hyphenated feature ID and a TOC site`,
+      context,
+      doc.line(keyPath),
+    ))
+    return {}
+  }
+  try {
+    const { stage } = requireFeature(catalog, value, context.site)
+    if (field === 'feature') return { feature: value, channel: stage }
+    // Keep the retired mount for ownership, target, orphan and shortcut validation.
+    return stage === 'next'
+      ? { retired_by: value, channel: 'retire-in-next' }
+      : { retired_by: value, status: 'hidden' }
+  } catch (error) {
+    errors.push(tocError(
+      'FEATURE_UNKNOWN_ID',
+      error instanceof Error ? error.message : String(error),
+      context,
+      doc.line(keyPath),
+    ))
+    return {}
+  }
+}
+
 function parseTocNodeList(
   rawList: unknown,
   path: KeyPath,
   doc: ParsedYamlDoc,
   context: TocDiagnosticContext,
   errors: TocDiagnostic[],
+  catalog: FeatureCatalog,
 ): TocNode[] {
   if (!Array.isArray(rawList)) {
     errors.push(
@@ -658,9 +699,7 @@ function parseTocNodeList(
           status = 'hidden'
         }
       }
-      const channel = Object.hasOwn(rawNode, 'channel')
-        ? validateChannelField(rawNode.channel, [...nodePath, 'channel'], doc, context, errors)
-        : undefined
+      const release = resolvePageRelease(rawNode, nodePath, doc, context, errors, catalog)
       const key = Object.hasOwn(rawNode, 'key')
         ? validateNonEmptyString(rawNode.key, [...nodePath, 'key'], doc, context, errors)
         : undefined
@@ -686,7 +725,7 @@ function parseTocNodeList(
           ...(label !== undefined ? { label } : {}),
           ...(targets !== undefined ? { targets } : {}),
           ...(status !== undefined ? { status } : {}),
-          ...(channel !== undefined ? { channel } : {}),
+          ...release,
           ...(key !== undefined ? { key } : {}),
           ...(navOnly !== undefined ? { nav_only: navOnly } : {}),
           line,
@@ -710,7 +749,7 @@ function parseTocNodeList(
         )
       }
       const pages = Object.hasOwn(rawNode, 'pages')
-        ? parseTocNodeList(rawNode.pages, [...nodePath, 'pages'], doc, context, errors)
+        ? parseTocNodeList(rawNode.pages, [...nodePath, 'pages'], doc, context, errors, catalog)
         : []
       const key = Object.hasOwn(rawNode, 'key')
         ? validateNonEmptyString(rawNode.key, [...nodePath, 'key'], doc, context, errors)
@@ -806,6 +845,7 @@ export function parseTocSectionYaml(
   file: string,
   text: string,
   context: TocDiagnosticContext = {},
+  catalog: FeatureCatalog = new Map(),
 ): { section: TocSectionDocument } | { errors: TocDiagnostic[] } {
   const location: TocDiagnosticContext = { file: context.file ?? file, ...context }
   const parsed = parseYaml(text, 'TOC_YAML_SYNTAX_INVALID', { file: location.file })
@@ -833,7 +873,7 @@ export function parseTocSectionYaml(
   if (!Object.hasOwn(value, 'pages')) {
     errors.push(tocError('TOC_SCHEMA_INVALID', `Missing required field "pages" in ${file}`, location, 1))
   } else {
-    pages = parseTocNodeList(value.pages, ['pages'], doc, location, errors)
+    pages = parseTocNodeList(value.pages, ['pages'], doc, location, errors, catalog)
   }
 
   if (errors.length > 0) {

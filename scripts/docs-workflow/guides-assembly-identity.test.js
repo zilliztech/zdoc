@@ -46,6 +46,10 @@ const ALLOWLIST = [
   'packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts',
   'packages/docs-tooling/src/cloud-docs/core/handoff/routing.ts',
   'packages/docs-tooling/src/cloud-docs/core/handoff/receipt.ts',
+  'packages/docs-tooling/src/features/adapters/catalog.ts',
+  'packages/docs-tooling/src/features/schema.ts',
+  'packages/docs-tooling/src/features/parser.ts',
+  'packages/docs-tooling/src/features/project.ts',
   'packages/docs-tooling/src/cloud-docs/core/compile.ts',
   'packages/docs-tooling/src/cloud-docs/adapters/handoff/fetch-build.ts',
   'scripts/docs-workflow/guides-shared-sources.js',
@@ -237,6 +241,25 @@ test('strict projections reject missing nullable fields, duplicates, unsafe sour
   assert.throws(() => navigationOwnershipProjection(snapshot({ navigation_records: [{ ...navigation, order: -0 }] })), /order/i)
   assert.throws(() => navigationOwnershipProjection(snapshot({ navigation_records: [{ ...navigation, parent_record_ids: ['a', 'a'] }] })), /duplicate/i)
   assert.throws(() => navigationOwnershipProjection(snapshot({ table_digests: { other: 'b'.repeat(64) } })), /table.*match|digest.*table/i)
+})
+
+test('declaration contents affect assembly identity without touching page sources', () => {
+  const f = fixture()
+  try {
+    const compute = () => generatorFingerprint({ repositoryRoot: f.root, masterSha: SHA_A })
+    const empty = compute()
+    const file = path.join(f.root, 'releases/features/example.yaml')
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, 'stage: next')
+    const pending = compute()
+    assert.notEqual(pending, empty)
+    fs.writeFileSync(file, 'stage: current')
+    assert.notEqual(compute(), pending)
+    fs.unlinkSync(file)
+    assert.equal(compute(), empty)
+    fs.symlinkSync(path.join(f.root, ALLOWLIST[0]), file)
+    assert.throws(compute, /symlink|regular/i)
+  } finally { cleanup(f) }
 })
 
 test('generator fingerprint changes with masterSha and approved file bytes', () => {
