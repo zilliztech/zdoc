@@ -362,6 +362,34 @@ describe('toc control-plane', () => {
     expect(loaded.tocTreeSha256).toMatch(/^[a-f0-9]{64}$/)
   })
 
+  it('rejects legacy keep-alive pairings only when they bypass whole-page feature gates', () => {
+    const build = (nodes: string) => buildTocGuidesControlPlaneFromBlobs({
+      site: 'en',
+      tocYamlBlobs: new Map([
+        ['index.yaml', Buffer.from('sections: [{ group: Start, file: start.yaml, targets: [saas] }]')],
+        ['start.yaml', Buffer.from(`pages: [${nodes}]`)],
+      ]),
+      featureFiles: new Map([['releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch']]),
+      cloudPageFiles: new Map([['old', { pageYaml: 'publish: [{ manual: guides, path: tutorials/old }]' }]]),
+    })
+    for (const next of [
+      '{ link: old, label: Continue, channel: next }',
+      '{ page: old, channel: next }',
+      '{ group: Continue, channel: next, index: old, pages: [] }',
+      '{ group: Continue, channel: next, pages: [{ link: old, label: More }] }',
+    ]) {
+      expect(() => build(`{ page: old, retired_by: launch }, ${next}`)).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+      const legacy = build(`{ page: old, channel: retire-in-next }, ${next}`)
+      expect(legacy.view.expectedChannelRoutes.retiredRoutes).toEqual([])
+      expect(legacy.view.pagesById.get('old')?.navOnly).toBe(true)
+    }
+    expect(() => build('{ page: old, channel: retire-in-next }, { page: old, feature: launch }'))
+      .toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    const valid = build('{ page: old, retired_by: launch }, { link: old, label: Continue }')
+    expect(valid.view.expectedChannelRoutes.retiredRoutes).toEqual(['/docs/old'])
+    expect(valid.view.pagesById.get('old')?.navOnly).toBe(false)
+  })
+
   it('pins page visibility and tree hashes to feature manifests in every reader', async () => {
     const repositoryRoot = makeTempDir('toc-features-')
     const site = 'en'

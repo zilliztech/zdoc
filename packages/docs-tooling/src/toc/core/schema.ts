@@ -552,7 +552,7 @@ function resolvePageRelease(
   context: TocDiagnosticContext,
   errors: TocDiagnostic[],
   catalog: FeatureCatalog,
-): Pick<TocPageNode, 'channel' | 'status'> {
+): Pick<TocPageNode, 'channel' | 'status' | 'feature' | 'retired_by'> {
   const fields = (['channel', 'feature', 'retired_by'] as const).filter(key => Object.hasOwn(node, key))
   const field = fields[0]
   if (!field) return {}
@@ -581,9 +581,11 @@ function resolvePageRelease(
   }
   try {
     const { stage } = requireFeature(catalog, value, context.site)
-    if (field === 'feature') return { channel: stage }
+    if (field === 'feature') return { feature: value, channel: stage }
     // Keep the retired mount for ownership, target, orphan and shortcut validation.
-    return stage === 'next' ? { channel: 'retire-in-next' } : { status: 'hidden' }
+    return stage === 'next'
+      ? { retired_by: value, channel: 'retire-in-next' }
+      : { retired_by: value, status: 'hidden' }
   } catch (error) {
     errors.push(tocError(
       'FEATURE_UNKNOWN_ID',
@@ -698,8 +700,6 @@ function parseTocNodeList(
         }
       }
       const release = resolvePageRelease(rawNode, nodePath, doc, context, errors, catalog)
-      const channel = release.channel
-      status ??= release.status
       const key = Object.hasOwn(rawNode, 'key')
         ? validateNonEmptyString(rawNode.key, [...nodePath, 'key'], doc, context, errors)
         : undefined
@@ -725,7 +725,7 @@ function parseTocNodeList(
           ...(label !== undefined ? { label } : {}),
           ...(targets !== undefined ? { targets } : {}),
           ...(status !== undefined ? { status } : {}),
-          ...(channel !== undefined ? { channel } : {}),
+          ...release,
           ...(key !== undefined ? { key } : {}),
           ...(navOnly !== undefined ? { nav_only: navOnly } : {}),
           line,

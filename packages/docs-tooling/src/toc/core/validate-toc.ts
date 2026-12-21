@@ -670,7 +670,7 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
 
   // 3b. TOC_DUPLICATE_KEY: catch duplicate compiled category/link sidebar keys per target before production Fetch
   // (Doc slug/output-stem ambiguity is owned separately by TOC_DUPLICATE_SLUG and PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS.)
-  const compiled = compileToc({ tree, inventory })
+  const compiled = compileToc({ tree, inventory }, errors)
   const compiledSidebars: Array<{ sidebarName: string; items: readonly SidebarItem[] }> = [
     { sidebarName: 'guides', items: compiled.guidesSidebar },
     { sidebarName: 'guides-byoc', items: compiled.guidesByocSidebar },

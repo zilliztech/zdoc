@@ -8,6 +8,7 @@ import type {
   TocChannel,
   TocCompiledPageBinding,
   TocCompileResult,
+  TocDiagnostic,
   TocIndexSection,
   TocLinkNode,
   TocNode,
@@ -21,6 +22,7 @@ import {
   manualToTarget,
   routePrefixForTarget,
   targetToManual,
+  tocError,
 } from './types.ts'
 
 export interface CompileTocInput {
@@ -250,7 +252,7 @@ function buildCustomProps(
   return Object.keys(props).length > 0 ? props : undefined
 }
 
-export function compileToc(input: CompileTocInput): TocCompileResult {
+export function compileToc(input: CompileTocInput, diagnostics?: TocDiagnostic[]): TocCompileResult {
   const { tree, inventory } = input
   const pairing = buildPairingIndex(tree, inventory)
   const bindings: TocCompiledPageBinding[] = []
@@ -304,6 +306,20 @@ export function compileToc(input: CompileTocInput): TocCompileResult {
             pairing.nextRefTargetsByTarget.get(target)!.has(node.page))
         const isPairedNext =
           channel === 'next' && pairing.retiredPagesByTarget.get(target)!.has(node.page)
+        // Legacy navigation moves keep a paired route live on both deployments.
+        // A whole-page feature gate must never be converted into such a move.
+        const feature = node.feature ?? node.retired_by
+        if (feature && (isPairedRetired || isPairedNext)) {
+          const diagnostic = tocError(
+            'TOC_CHANNEL_AMBIGUOUS',
+            `Page "${node.page}" gated by feature "${feature}" cannot be paired with an opposite-channel mount or shortcut on "${target}"`,
+            { site: tree.site, file: sectionFile, page: node.page },
+            node.line,
+          )
+          if (!diagnostics) throw new Error(`${diagnostic.code}: ${diagnostic.message}`)
+          diagnostics.push(diagnostic)
+          continue
+        }
         const navOnly = Boolean(node.nav_only || isPairedRetired)
 
         bindings.push({
