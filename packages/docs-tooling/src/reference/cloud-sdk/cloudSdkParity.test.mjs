@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const {verify} = require(path.join(HERE, 'cloudSdkParity.js'));
+const {docstringSourceSha256, englishOverlayPath, sha256Text} = require(path.join(HERE, 'cloudSdkFragments.js'));
 
 const META_DIR = path.join(HERE, 'meta');
 const REST_META = path.join(HERE, '..', '..', 'rest', 'meta', 'openapi');
@@ -31,6 +32,11 @@ function copyMeta(filter) {
   fs.cpSync(META_DIR, root, {recursive: true});
   if (filter) filter(root);
   return root;
+}
+
+function writeEnglishOverlay(root, overlay) {
+  fs.mkdirSync(path.dirname(englishOverlayPath(root)), {recursive: true});
+  fs.writeFileSync(englishOverlayPath(root), JSON.stringify(overlay, null, 2));
 }
 
 test('committed fragments match the pinned skeleton with computed anchors', () => {
@@ -133,4 +139,99 @@ test('a missing skeleton file fails closed', () => {
     fs.rmSync(path.join(target, 'upstream', 'cloud-sdk-upstream-skeleton.json'));
   });
   assert.throws(() => verify({metaDir: root}), /ENOENT/);
+});
+
+function methodFragment(root, mount, name) {
+  const mountPath = mount.replace(/\./g, '/');
+  return {file: path.join(root, 'services', mountPath, `${name}.json`), fragment: JSON.parse(fs.readFileSync(path.join(root, 'services', mountPath, `${name}.json`), 'utf8'))};
+}
+
+test('a reviewed curated English overlay validates and is exempt from raw docstring byte parity', () => {
+  const root = copyMeta();
+  try {
+    const {file: cloneFile, fragment: clone} = methodFragment(root, 'notebooks', 'clone');
+    assert.equal(typeof clone.docstring, 'string');
+    const {file: listFile, fragment: list} = methodFragment(root, 'clusters', 'list_clusters');
+    const param = list.params.find(candidate => !candidate.plumbing && candidate.description);
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      summaries: {
+        [clone.slug]: {text: 'Curated clone summary.', sourceHash: sha256Text(clone.summary), provenance: 'reviewed'},
+      },
+      docstrings: {
+        'notebooks#clone': {
+          text: 'Curated docstring prose that deliberately differs from the upstream body.',
+          sourceDocstringSha256: docstringSourceSha256(clone.docstring),
+          provenance: 'reviewed',
+        },
+      },
+      paramDescriptions: {
+        'clusters#list_clusters': {
+          [param.name]: {text: 'Curated parameter description.', sourceHash: sha256Text(param.description), provenance: 'reviewed'},
+        },
+      },
+    });
+    assert.equal(JSON.parse(fs.readFileSync(cloneFile, 'utf8')).docstring, clone.docstring, 'fragment docstring stays untouched');
+    const result = verify({metaDir: root});
+    assert.equal(result.pages, PAGE_COUNT);
+    assert.equal(result.methods, METHOD_COUNT);
+    assert.ok(fs.existsSync(listFile));
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('stale or invalid curated English overlay entries fail parity validation', () => {
+  const root = copyMeta();
+  try {
+    const {fragment: clone} = methodFragment(root, 'notebooks', 'clone');
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      docstrings: {
+        'notebooks#clone': {text: 'Curated docstring prose.', sourceDocstringSha256: '0'.repeat(64), provenance: 'reviewed'},
+      },
+    });
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_EN_OVERLAY_STALE/);
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      docstrings: {
+        'notebooks#clone': {
+          text: 'Curated docstring prose.',
+          sourceDocstringSha256: docstringSourceSha256(clone.docstring),
+          provenance: 'reviewed',
+        },
+      },
+      unknownSection: {},
+    });
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('tampered mechanical docstring still fails parity when a curated overlay is present', () => {
+  const root = copyMeta();
+  try {
+    const {file, fragment} = methodFragment(root, 'notebooks', 'clone');
+    assert.equal(typeof fragment.docstring, 'string');
+    fragment.docstring = `${fragment.docstring}\nDrifted sentence.`;
+    fs.writeFileSync(file, JSON.stringify(fragment, null, 2));
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      docstrings: {
+        'notebooks#clone': {
+          text: 'Curated docstring prose.',
+          sourceDocstringSha256: docstringSourceSha256(fragment.docstring),
+          provenance: 'reviewed',
+        },
+      },
+    });
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_DOCSTRING: notebooks#clone/);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
 });

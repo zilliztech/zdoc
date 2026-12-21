@@ -22,8 +22,11 @@
 // []` in the manual registry; zh-CN is the P3 flip). The zh-CN prose lives
 // in meta/i18n/zh-CN.json as an overlay keyed by page slug — the loader
 // already accepts it so the P3 flip is a data change, but a missing overlay
-// fails closed at generation time.
+// fails closed at generation time. A reviewed English prose overlay may live
+// beside it in meta/i18n/en.json; it is optional, strictly validated, and only
+// replaces rendered narrative prose without changing any fragment mechanics.
 
+const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 const Ajv2020 = require('ajv/dist/2020')
@@ -33,6 +36,7 @@ const META_DIR = path.join(__dirname, 'meta')
 
 const pageSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-page-fragment.schema.json'), 'utf8'))
 const inventorySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-fragment-inventory.schema.json'), 'utf8'))
+const englishOverlaySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-english-overlay.schema.json'), 'utf8'))
 const categoriesSchema = {
   type: 'object',
   additionalProperties: false,
@@ -83,6 +87,9 @@ const PLANE_CATEGORIES = Object.freeze({
 const validatePage = new Ajv2020({allErrors: true, strict: false}).compile(pageSchema)
 const validateInventory = new Ajv2020({allErrors: true, strict: false}).compile(inventorySchema)
 const validateCategories = new Ajv2020({allErrors: true, strict: false}).compile(categoriesSchema)
+const validateEnglishOverlay = new Ajv2020({allErrors: true, strict: false}).compile(englishOverlaySchema)
+
+const ENGLISH_OVERLAY_FILE = 'i18n/en.json'
 
 function fail(code, message) {
   throw new Error(`${code}: ${message}`)
@@ -268,9 +275,213 @@ function loadTranslations(fragmentRoot, locale) {
   return value
 }
 
-function pageSummary(page, locale, translations) {
-  if (locale === 'en') return page.summary
-  return translations.summaries[page.slug]
+function sha256Text(text) {
+  return crypto.createHash('sha256').update(String(text ?? ''), 'utf8').digest('hex')
+}
+
+// Source hash rule for curated method docstring bodies: the exact mechanical
+// fragment `docstring` body bytes; the SHA-256 of the empty string when the
+// upstream docstring is single-line and the body is null, so a method with no
+// mechanical body can still carry curated prose.
+function docstringSourceSha256(docstring) {
+  return sha256Text(docstring ?? '')
+}
+
+function overlayDocstringSourceHash(page) {
+  return page.kind === 'method' ? docstringSourceSha256(page.docstring) : sha256Text(page.summary)
+}
+
+function formatEnglishOverlayErrors() {
+  return validateEnglishOverlay.errors
+    .map(error => `${error.instancePath || '/'} ${error.message}${error.params?.additionalProperty ? ` (${error.params.additionalProperty})` : ''}`)
+    .join('; ')
+}
+
+// Curated prose is rendered through the generator's mdxSafeText sanitizer, so
+// braces are escaped; a raw JSX/HTML tag, an MDX ESM statement, a control
+// character or an unbalanced code span/fence is not made safe by that
+// sanitizer and fails closed here instead of reaching the MDX build.
+function assertCuratedProse(text, label) {
+  if (typeof text !== 'string' || text.trim().length === 0) {
+    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: text must be a non-empty string`)
+  }
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(text)) {
+    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: control character`)
+  }
+  const lines = text.split(/\r?\n/u)
+  let fence = null
+  const proseLines = []
+  for (const line of lines) {
+    if (fence) {
+      const close = line.match(/^[ \t]*(`{3,}|~{3,})[ \t]*$/u)
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null
+      continue
+    }
+    const open = line.match(/^[ \t]*(`{3,}|~{3,})/u)
+    if (open) {
+      fence = open[1]
+      continue
+    }
+    proseLines.push(line)
+  }
+  if (fence) fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unterminated code fence`)
+  let remaining = ''
+  const prose = proseLines.join('\n')
+  let index = 0
+  while (index < prose.length) {
+    if (prose[index] !== '`') {
+      remaining += prose[index]
+      index += 1
+      continue
+    }
+    let open = index
+    while (prose[open] === '`') open += 1
+    const delimiter = prose.slice(index, open)
+    const close = prose.indexOf(delimiter, open)
+    if (close === -1) fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unbalanced inline code span`)
+    index = close + delimiter.length
+  }
+  if (/<[A-Za-z/!?]/u.test(remaining)) {
+    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: raw JSX or HTML tag is not MDX-safe`)
+  }
+  if (/^\s*(?:import|export)\b/mu.test(remaining)) {
+    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: MDX ESM statement is not allowed`)
+  }
+}
+
+function englishOverlayPath(fragmentRoot = META_DIR) {
+  return path.join(fragmentRoot, ENGLISH_OVERLAY_FILE)
+}
+
+// Reviewed English prose overlay (H.10/H.11, design follow-up PR-1):
+// `meta/i18n/en.json` overrides narrative prose for the English render only.
+// It is optional (an absent file keeps every existing byte identical); when
+// present it is validated fail-closed against the overlay schema, the loaded
+// pages (known slugs/method identities/visible parameters) and the source text
+// each reviewed entry curates (source hashes). The mechanical fragment fields,
+// examples, titles and static labels are never read from or changed by it.
+function loadEnglishOverlay(fragmentRoot = META_DIR, {pages} = {}) {
+  const file = englishOverlayPath(fragmentRoot)
+  if (!fs.existsSync(file)) return null
+  let value
+  try {
+    value = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    fail('CLOUD_SDK_EN_OVERLAY_INVALID', `${file}: ${error.message}`)
+  }
+  if (!validateEnglishOverlay(value)) {
+    fail('CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID', `${file}: ${formatEnglishOverlayErrors()}`)
+  }
+  const loadedPages = pages ?? loadPages(fragmentRoot).pages
+  const bySlug = new Map(loadedPages.map(page => [page.slug, page]))
+  const byIdentity = new Map(loadedPages.map(page => [pageIdentity(page), page]))
+  const summaries = value.summaries ?? {}
+  const docstrings = value.docstrings ?? {}
+  const paramDescriptions = value.paramDescriptions ?? {}
+  for (const [slug, entry] of Object.entries(summaries)) {
+    const page = bySlug.get(slug)
+    if (!page) fail('CLOUD_SDK_EN_OVERLAY_UNKNOWN_SLUG', slug)
+    assertCuratedProse(entry.text, `summaries[${slug}]`)
+    if (entry.sourceHash !== sha256Text(page.summary)) {
+      fail('CLOUD_SDK_EN_OVERLAY_STALE', `summaries[${slug}]: sourceHash does not match the fragment summary`)
+    }
+  }
+  for (const [identity, entry] of Object.entries(docstrings)) {
+    const page = byIdentity.get(identity)
+    if (!page || (page.kind !== 'method' && page.kind !== 'service')) {
+      fail('CLOUD_SDK_EN_OVERLAY_UNKNOWN_DOCSTRING', identity)
+    }
+    assertCuratedProse(entry.text, `docstrings[${identity}]`)
+    if (entry.sourceDocstringSha256 !== overlayDocstringSourceHash(page)) {
+      fail(
+        'CLOUD_SDK_EN_OVERLAY_STALE',
+        `docstrings[${identity}]: sourceDocstringSha256 does not match the ${page.kind === 'method' ? 'mechanical fragment docstring body' : 'hub summary seed'}`,
+      )
+    }
+  }
+  for (const [identity, params] of Object.entries(paramDescriptions)) {
+    const page = byIdentity.get(identity)
+    if (!page || page.kind !== 'method') {
+      fail('CLOUD_SDK_EN_OVERLAY_UNKNOWN_PARAM', `${identity}: unknown method`)
+    }
+    for (const [name, entry] of Object.entries(params)) {
+      const param = page.params.find(candidate => candidate.name === name)
+      if (!param) fail('CLOUD_SDK_EN_OVERLAY_UNKNOWN_PARAM', `${identity}.${name}`)
+      if (param.plumbing) fail('CLOUD_SDK_EN_OVERLAY_PLUMBING_PARAM', `${identity}.${name}`)
+      assertCuratedProse(entry.text, `paramDescriptions[${identity}].${name}`)
+      if (entry.sourceHash !== sha256Text(param.description ?? '')) {
+        fail('CLOUD_SDK_EN_OVERLAY_STALE', `paramDescriptions[${identity}].${name}: sourceHash does not match the fragment description`)
+      }
+    }
+  }
+  return {
+    schemaVersion: value.schemaVersion,
+    locale: value.locale,
+    summaries,
+    docstrings,
+    paramDescriptions,
+  }
+}
+
+// Single render-time prose resolver. English prefers a validated reviewed
+// overlay entry and otherwise falls back to the fragment/upstream value; zh-CN
+// keeps the existing summary-only overlay (P3b docstring/param/transport
+// translation stays out of scope for PR-1) and its current fragment fallback
+// for every other field. `sources` exposes whether a field came from reviewed
+// English or from the seed/fragment fallback for the later reviewed-English
+// translation-source layer.
+function resolvePageProse(page, locale, {translations = null, englishOverlay = null} = {}) {
+  if (locale === 'en') {
+    const summaryEntry = englishOverlay?.summaries?.[page.slug] ?? null
+    const docstringKey = page.kind === 'method'
+      ? `${page.mount}#${page.name}`
+      : page.kind === 'service'
+        ? page.mount
+        : null
+    const docstringEntry = docstringKey ? englishOverlay?.docstrings?.[docstringKey] ?? null : null
+    const paramEntries = page.kind === 'method'
+      ? englishOverlay?.paramDescriptions?.[`${page.mount}#${page.name}`] ?? {}
+      : {}
+    const paramDescriptions = Object.fromEntries(Object.entries(paramEntries).map(([name, entry]) => [name, entry.text]))
+    return {
+      summary: summaryEntry ? summaryEntry.text : page.summary,
+      docstring: docstringEntry ? docstringEntry.text : page.kind === 'method' ? page.docstring ?? null : null,
+      paramDescriptions,
+      sources: {
+        summary: summaryEntry ? 'reviewed' : 'seed',
+        docstring: docstringEntry ? 'reviewed' : 'upstream',
+      },
+    }
+  }
+  if (locale === 'zh-CN') {
+    if (!translations) fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: i18n/${locale}.json`)
+    return {
+      summary: translations.summaries[page.slug],
+      docstring: page.kind === 'method' ? page.docstring ?? null : null,
+      paramDescriptions: {},
+      sources: {
+        summary: 'translation',
+        docstring: 'upstream',
+      },
+    }
+  }
+  fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
+}
+
+// Shared transport-parameter prose is single-sourced in the curated markdown
+// fragment meta/fragments/transport-parameters.md (a derivation input); it is
+// deliberately not duplicated into en.json. Resolution keeps every locale on
+// that fragment until P3b adds a zh overlay section.
+function resolveTransportParameters({fragments = null, locale = 'en'} = {}) {
+  const content = fragments?.transportParameters
+  if (typeof content !== 'string' || content.trim().length === 0) {
+    fail('CLOUD_SDK_GEN_FRAGMENT_MISSING', `${locale}: fragments/transport-parameters.md`)
+  }
+  return content
+}
+
+function pageSummary(page, locale, translations, englishOverlay = null) {
+  return resolvePageProse(page, locale, {translations, englishOverlay}).summary
 }
 
 function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
@@ -318,6 +529,7 @@ function assertInventoryMatches(inventory, pages, localeRoots = LOCALE_ROOTS) {
 }
 
 module.exports = {
+  ENGLISH_OVERLAY_FILE,
   LOCALES,
   LOCALE_ROOTS,
   META_DIR,
@@ -330,14 +542,21 @@ module.exports = {
   buildInventory,
   collectServiceFragments,
   docstringBody,
+  docstringSourceSha256,
+  englishOverlayPath,
   fragmentPathFor,
   loadCategories,
+  loadEnglishOverlay,
   loadPages,
   loadTranslations,
   mountPath,
   outputPathFor,
+  overlayDocstringSourceHash,
   pageIdentity,
   pageSummary,
   readCloudSdkLandingGate,
   resolveNextChannel,
+  resolvePageProse,
+  resolveTransportParameters,
+  sha256Text,
 }

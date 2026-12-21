@@ -18,6 +18,11 @@
 //    minus the first line. Summaries, page titles, sidebar orders, per-param
 //    `description` prose, method `example` source and the rest anchors are
 //    exempt (anchors and the docstring are checked by their own rules below).
+//    The reviewed English curated overlay (meta/i18n/en.json) is exempt from
+//    the raw fragment byte parity — it never changes the mechanical
+//    `docstring` field or any other fragment field — but it is validated here
+//    through its own strict schema, stable identity and source-hash layer,
+//    including the pinned skeleton docstring hash for curated method bodies.
 // 3. Computed rest anchors — a method page with an http triple whose
 //    (method, path) exists in the REST fragment universe MUST carry a
 //    restAnchor naming the fragment that carries the pair; a restAnchor for
@@ -29,7 +34,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const {docstringBody, loadPages} = require('./cloudSdkFragments')
+const {docstringBody, docstringSourceSha256, loadEnglishOverlay, loadPages} = require('./cloudSdkFragments')
 
 const REST_META_RELATIVE = 'packages/docs-tooling/src/reference/rest/meta/openapi'
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options']
@@ -95,6 +100,11 @@ function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaD
   const universe = restUniverse(restDirectory)
 
   const {pages, byIdentity} = loadPages(meta)
+  // Strict curated-English layer validation (optional file; absent is the
+  // legacy fragments-only state). Invalid schema, unknown identities, MDX
+  // hazards or stale source hashes fail closed here rather than reaching the
+  // generator; mechanical parity below stays unchanged.
+  const englishOverlay = loadEnglishOverlay(meta, {pages})
   const landing = pages.find(page => page.kind === 'landing')
   if (!landing) throw new Error('CLOUD_SDK_PARITY_LANDING_MISSING')
 
@@ -164,6 +174,15 @@ function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaD
       const page = byIdentity.get(`${service.mount}#${skeletonMethod.name}`)
       if (page.docstring !== docstringBody(skeletonMethod.docstring)) {
         throw new Error(`CLOUD_SDK_PARITY_DOCSTRING: ${service.mount}#${page.name}: docstring body differs from skeleton`)
+      }
+      const curatedDocstring = englishOverlay?.docstrings?.[`${service.mount}#${skeletonMethod.name}`]
+      if (curatedDocstring) {
+        // Curated docstring prose is exempt from raw byte parity (it renders
+        // instead of the mechanical body) but its source hash must bind to the
+        // pinned skeleton's docstring body, not just the fragment copy.
+        if (curatedDocstring.sourceDocstringSha256 !== docstringSourceSha256(docstringBody(skeletonMethod.docstring))) {
+          throw new Error(`CLOUD_SDK_PARITY_CURATED_DOCSTRING_STALE: ${service.mount}#${skeletonMethod.name}`)
+        }
       }
       if (JSON.stringify(mechanicalMethodPage(page)) !== JSON.stringify(skeletonMethodWanted(skeletonMethod))) {
         throw new Error(`CLOUD_SDK_PARITY_MISMATCH: ${service.mount}#${page.name} differs from skeleton`)
