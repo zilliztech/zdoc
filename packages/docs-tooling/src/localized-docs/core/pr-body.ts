@@ -61,6 +61,7 @@ export interface PrBodyInput {
     mdxAndChannelPassed: boolean
     linksAndImagesChecked?: boolean
   }
+  sourceChanged?: boolean
   reviewTodos: ReviewTodo[]
   localeContractWarnings?: string[]
   /**
@@ -459,8 +460,11 @@ export function renderPrBody(input: PrBodyInput): string {
       ].join('')
 
   const reviewEntryLine = zhRenderedUrl
-    ? `[查看完整中文渲染页（\`source.md\`）](${zhRenderedUrl}) · 如需修改译文，请直接在本 PR 的 **Files changed** 编辑 \`source.md\` 并提交`
-    : '请在本 PR 的 **Files changed** 中打开 `source.md`（点击右上角 `···` → `View file` 查看完整渲染效果并在线编辑）'
+    ? `[查看完整中文渲染页（\`source.md\`）](${zhRenderedUrl})`
+    : '请打开中文原文，对照本次英文改动审校。'
+  const scope = input.sourceChanged === false
+    ? '仅更新翻译基线，中文正文未改动。请对照英文改动核实原译文是否仍然适用。'
+    : '请在 **Files changed** 中核对 `source.md` 的改动。'
 
   const channelDiffs = input.channelDiffSections ?? []
   const channelStatusLine =
@@ -469,11 +473,6 @@ export function renderPrBody(input: PrBodyInput): string {
       : `存在 \`<NextChannel>\` 差异（共 ${channelDiffs.length} 个小节不同，见下方折叠对照）`
 
   const todoCount = input.reviewTodos.length
-  const todoStatusBadge =
-    todoCount > 0
-      ? `⏳ 待确认项（${todoCount} 项未清零，合入已拦截）`
-      : '✅ 待确认项（0 项）'
-
   const checkBadges: string[] = []
   if (!isInitial) {
     checkBadges.push(`${input.autoChecks.untouchedBytePreserved ? '✅' : '❌'} 未涉及段落逐字保留`)
@@ -482,20 +481,79 @@ export function renderPrBody(input: PrBodyInput): string {
     `${input.autoChecks.codeProtectionPassed ? '✅' : '❌'} 术语契约与代码块保护${input.autoChecks.localeContractPassed ? '通过' : '含告警'}`,
   )
   checkBadges.push(`${input.autoChecks.mdxAndChannelPassed ? '✅' : '❌'} MDX 与双通道边界校验`)
-  checkBadges.push(todoStatusBadge)
 
   const lines: string[] = [
     `## 中文 Guides 翻译审校：\`${sanitizeInline(input.pageId)}\``,
     '',
+    reviewEntryLine,
+    '',
+    scope,
+    '',
+    '- **确认无误**　进入 **Files changed → Review changes → Approve → Submit review**，一次批准整篇译文。',
+    '- **需要修改**　选择 **Request changes** 并说明原因。',
+    '',
+    '若 `localized-docs-validate` 提示「等待审校」，批准后会自动重跑。若有新提交，请重新审校。',
+    '',
     `- **类型**：${modeLabel}（${sanitizeInline(manualLabel)}）`,
     `- **英文来源**：${enVersionLine}`,
-    `- **直达审校**：${reviewEntryLine}`,
     `- **通道差异**：${channelStatusLine}`,
     `- **自动检查**：${checkBadges.join(' · ')}`,
     '',
   ]
 
-  if (input.sectionChanges.length > 0 || (input.codeBlockSyncNotes && input.codeBlockSyncNotes.length > 0)) {
+  if (input.localeContractWarnings && input.localeContractWarnings.length > 0) {
+    lines.push('### 术语契约告警')
+    lines.push('')
+    for (const warning of input.localeContractWarnings) {
+      lines.push(`- ${sanitizeInline(warning)}`)
+    }
+    lines.push('')
+  }
+
+  lines.push(`### 审校重点（${todoCount} 项）`)
+  lines.push('')
+  lines.push(REVIEW_TODOS_START_MARKER)
+  if (todoCount === 0) {
+    lines.push('本次没有额外的审校重点。')
+  } else {
+    for (const todo of input.reviewTodos) {
+      const anchorTag = todo.sectionAnchor ? ` · ${formatSectionLabel(todo.sectionAnchor)}` : ''
+      lines.push(
+        `- **${sanitizeInline(todo.title)}**（\`${todo.kind}\`${anchorTag}）：${sanitizeInline(todo.details)}`,
+      )
+      if (todo.enBefore !== undefined && todo.enBefore.trim()) {
+        lines.push(formatIndentedEvidence('英文改前', todo.enBefore))
+      }
+      if (todo.enAfter !== undefined && todo.enAfter.trim()) {
+        lines.push(formatIndentedEvidence('英文改后', todo.enAfter))
+      } else if (todo.kind === 'en-deleted') {
+        lines.push('  - 英文改后：（已删除）')
+      }
+      const hasZhCurrent = todo.zhCurrent !== undefined && todo.zhCurrent.trim().length > 0
+      const hasZhCandidate = todo.zhCandidate !== undefined && todo.zhCandidate.trim().length > 0
+      if (hasZhCurrent) {
+        lines.push(formatIndentedEvidence('原中文', todo.zhCurrent!))
+      }
+      if (todo.autoApplied === 'removed') {
+        lines.push('  - 更新后中文：（已同步删除）')
+      } else if (todo.autoApplied === 'drafted') {
+        if (hasZhCandidate) {
+          lines.push(formatIndentedEvidence('更新后中文（已写入）', todo.zhCandidate!))
+        } else {
+          lines.push('  - 更新后中文：（已按最新英文重新起草并写入，详见 Files changed）')
+        }
+      } else if (hasZhCandidate) {
+        lines.push(formatIndentedEvidence('候选建议', todo.zhCandidate!))
+      } else if (hasZhCurrent && todo.kind !== 'ui-term') {
+        lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
+      }
+    }
+  }
+  lines.push(REVIEW_TODOS_END_MARKER)
+
+  lines.push('')
+
+  if (input.sourceChanged !== false && (input.sectionChanges.length > 0 || input.codeBlockSyncNotes?.length)) {
     lines.push('### 变更摘要')
     lines.push('')
     if (input.sectionChanges.length > 0) {
@@ -537,59 +595,11 @@ export function renderPrBody(input: PrBodyInput): string {
     lines.push('')
     lines.push('</details>')
     lines.push('')
-    lines.push('_对照中文逐行改动，请切换至上方 **Files changed** 查看 `source.md`。_')
-    lines.push('')
-  }
-
-  if (input.localeContractWarnings && input.localeContractWarnings.length > 0) {
-    lines.push('### 术语契约告警')
-    lines.push('')
-    for (const warning of input.localeContractWarnings) {
-      lines.push(`- ${sanitizeInline(warning)}`)
-    }
-    lines.push('')
-  }
-
-  lines.push(`### 待主审确认（${todoCount} 项${todoCount > 0 ? '，清零前拦住合入' : ''}）`)
-  lines.push('')
-  lines.push(REVIEW_TODOS_START_MARKER)
-  if (todoCount === 0) {
-    lines.push('_当前无待主审确认项，审校译文无误即可合入。_')
-  } else {
-    for (const todo of input.reviewTodos) {
-      const anchorTag = todo.sectionAnchor ? ` · ${formatSectionLabel(todo.sectionAnchor)}` : ''
-      lines.push(
-        `- [ ] **${sanitizeInline(todo.title)}**（\`${todo.kind}\`${anchorTag}）：${sanitizeInline(todo.details)}`,
-      )
-      if (todo.enBefore !== undefined && todo.enBefore.trim()) {
-        lines.push(formatIndentedEvidence('英文改前', todo.enBefore))
-      }
-      if (todo.enAfter !== undefined && todo.enAfter.trim()) {
-        lines.push(formatIndentedEvidence('英文改后', todo.enAfter))
-      } else if (todo.kind === 'en-deleted') {
-        lines.push('  - 英文改后：（已删除）')
-      }
-      const hasZhCurrent = todo.zhCurrent !== undefined && todo.zhCurrent.trim().length > 0
-      const hasZhCandidate = todo.zhCandidate !== undefined && todo.zhCandidate.trim().length > 0
-      if (hasZhCurrent) {
-        lines.push(formatIndentedEvidence('原中文', todo.zhCurrent!))
-      }
-      if (todo.autoApplied === 'removed') {
-        lines.push('  - 更新后中文：（已同步删除）')
-      } else if (todo.autoApplied === 'drafted') {
-        if (hasZhCandidate) {
-          lines.push(formatIndentedEvidence('更新后中文（已写入）', todo.zhCandidate!))
-        } else {
-          lines.push('  - 更新后中文：（已按最新英文重新起草并写入，详见 Files changed）')
-        }
-      } else if (hasZhCandidate) {
-        lines.push(formatIndentedEvidence('候选建议', todo.zhCandidate!))
-      } else if (hasZhCurrent && todo.kind !== 'ui-term') {
-        lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
-      }
+    if (input.sourceChanged !== false) {
+      lines.push('_对照中文逐行改动，请切换至上方 **Files changed** 查看 `source.md`。_')
+      lines.push('')
     }
   }
-  lines.push(REVIEW_TODOS_END_MARKER)
 
   if (channelDiffs.length > 0) {
     lines.push('')
