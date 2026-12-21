@@ -2,7 +2,7 @@
 title: "removeFileResource() | Node.js"
 slug: /node/node/FileResources-removeFileResource
 sidebar_label: "removeFileResource()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

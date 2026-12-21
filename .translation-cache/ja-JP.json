@@ -6851,9 +6851,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-FunctionObject.md": {
-      "sourceHash": "8806765bc7b080723201fe5e348136151da424dc5c7816c5b57f3ebb241ef62d",
+      "sourceHash": "079593861cb7b2494b24256047c9dd745b427d99cf2fb3f3f4a12a46c55eabf5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-FunctionObject.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-FunctionType.md": {
       "sourceHash": "a9fb67a444d0854d2fef075d492fefabf26faef1fa3cdfea462a4e4291002141",
@@ -6861,9 +6861,9 @@
       "translatedAt": "2026-11-18T17:00:07.283Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-RefreshExternalCollectionJobInfo.md": {
-      "sourceHash": "29f559f2713e115e19434f074ddbacf9fce4daa064c372c055cb0039071316bc",
+      "sourceHash": "f2b36d9b67bfc08428da7e1a786d21d70651b01370102774cd48da6f68a9b5ea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-RefreshExternalCollectionJobInfo.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-addCollectionField.md": {
       "sourceHash": "b60b3c3dec2d6cfd7c941ee3363843ea50d203127e4f52029cbfba0bcd25ed27",
@@ -6881,9 +6881,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-addFunctionField.md": {
-      "sourceHash": "214af16871eac8040d1659be468bbe3875e8fa6000526684b6cb0ab3cecee3bc",
+      "sourceHash": "e124522f3c70a40a9b1dc534ff2f7761c7c98ccca5ee59a5b9726dc424d4c236",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-addFunctionField.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterAlias.md": {
       "sourceHash": "18fdd831e6cf4fb6dc523a41afc309f8fc6ff6a6c1c08e1aea1d9b2ca34af541",
@@ -6906,9 +6906,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md": {
-      "sourceHash": "2605b217185e45686ea6b9ada666c24d57b399855869d3de1fab9186107537fe",
+      "sourceHash": "0efb029e9dd2cfab4bab0bbe8f41d76924e8a0ace9ebe69adf4cf48ee5b9a439",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-batchDescribeCollections.md": {
       "sourceHash": "9f6e9c244fcc71ebdef0327ace8461956969f811c8bf7c83ed6d9d658e6833ff",
@@ -6946,9 +6946,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionField.md": {
-      "sourceHash": "ac93ef5d40213918c87c760382f6405b2fb2f3193c2db97fc43ff5dc952b4a6b",
+      "sourceHash": "68cd1c5c2c573e1d4f2b74b54e4fe50b0fb87995c81be6f14a6443ea024b389b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-dropCollectionField.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionFunction.md": {
       "sourceHash": "787b077557552aea8fe5362f2c46c72f27e9caaf303ed85c6bc4c8c37c6b2693",
@@ -6961,9 +6961,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropFunctionField.md": {
-      "sourceHash": "711131eb6cca81e2329c11629aa40797fc1f574a64c3859b8c513d46f481644b",
+      "sourceHash": "c815ff157fb025bff1eef921c28b07b2aa9d2dc0b21c5a9d1ddee885806a537d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-dropFunctionField.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-getCollectionStatistics.md": {
       "sourceHash": "7ba1a063ef510866729f1601a2347b7d55ff83a2ff37e8eab7b786bb9061c584",
@@ -7161,19 +7161,19 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-addFileResource.md": {
-      "sourceHash": "c10f5d06acfa7dfd083cb0fad480b67dc65674c40aa576d6a8e88cb5bcc0e505",
+      "sourceHash": "165024a88f8698774dbb78ce5a63b84b8b3bd2fa229315830076442fbfc5836d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/FileResources/FileResources-addFileResource.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-listFileResources.md": {
-      "sourceHash": "8883819839bd3fd2f190635974bdd421c3b1c9ed20679b2579e46f5b49da35cb",
+      "sourceHash": "aad8afcb345bcaa63486b0fa77f484c7cfc6319c7f947ab95702f11d056745cc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/FileResources/FileResources-listFileResources.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-removeFileResource.md": {
-      "sourceHash": "b8eca48c6d5c4dd2d0014a11d163bac18d2cb129b1a1060be2f10bd11e4b8aaa",
+      "sourceHash": "fe5ff2604687cf67ab7c39e93637f98b824675d1f655827463a72dd3f5d4ef90",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/FileResources/FileResources-removeFileResource.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Management/Management-CompactionState.md": {
       "sourceHash": "658d3f57692f3e66ad71a62d46bdace4a8af7bacabaf174138a0af413af72a8f",
@@ -7421,9 +7421,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md": {
-      "sourceHash": "81a307a213a65e6c63e355c2725b9370bf434124a96aa855189d07caaef2d449",
+      "sourceHash": "5be5ffe06e2c1821ba0f07950cb4eb95c23d3268a8c58deb44c445aeffc1cd2b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Vector/Vector-FunctionScore.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-21T09:44:03.480Z"
     },
     "content/en/reference/api/nodejs/nodejs/Vector/Vector-Highlighter.md": {
       "sourceHash": "5e21e6ef7ff57122a7e5bf96c34bd562c4631e7e081a09380fa3a9b964534ece",

@@ -2,7 +2,7 @@
 title: "addFileResource() | Node.js"
 slug: /node/node/FileResources-addFileResource
 sidebar_label: "addFileResource()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
