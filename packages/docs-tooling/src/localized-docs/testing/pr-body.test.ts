@@ -93,9 +93,18 @@ describe('localized-docs core/pr-body (Option A concise template & WP4 controlle
 
     const controlled = extractControlledTodoBlock(md)
     const checkboxes = controlled.match(/^- \[[ xX]\] /gm) ?? []
-    expect(checkboxes).toHaveLength(1)
+    expect(checkboxes).toHaveLength(0)
+    expect(md).toContain('Review changes → Approve → Submit review')
+    expect(md).not.toContain('清零')
     expect(controlled).toContain('确认中文独有提示的摆放位置')
     expect(controlled).toContain('interstitial-zh')
+  })
+
+  it('distinguishes baseline-only updates from prose edits', () => {
+    const md = renderPrBody({...makeBasePrBodyInput(), sourceChanged: false})
+    expect(md).toContain('仅更新翻译基线')
+    expect(md).not.toContain('对照中文逐行改动')
+    expect(md).toContain('查看完整中文')
   })
 
   it('omits duplicate body previews when Prod and UAT are identical and humanizes __h1__ for initial translations', () => {
@@ -120,10 +129,10 @@ describe('localized-docs core/pr-body (Option A concise template & WP4 controlle
     expect(md).not.toContain('__h1__')
     expect(md).not.toContain('未涉及段落逐字保留')
     expect(md).not.toContain('### Prod / UAT 通道差异小节')
-    expect(md).toContain('✅ 待确认项（0 项）')
+    expect(md).toContain('Review changes → Approve → Submit review')
 
     const controlled = extractControlledTodoBlock(md)
-    expect(controlled).toContain('_当前无待主审确认项，审校译文无误即可合入。_')
+    expect(controlled).toContain('本次没有额外的审校重点。')
     const checkboxes = controlled.match(/^- \[[ xX]\] /gm) ?? []
     expect(checkboxes).toHaveLength(0)
   })
@@ -159,7 +168,8 @@ describe('localized-docs core/pr-body (Option A concise template & WP4 controlle
     const controlled = extractControlledTodoBlock(md)
     const unchecked = controlled.match(/^[ \t]*- \[ \] /gm) ?? []
     const checked = controlled.match(/^[ \t]*- \[[xX]\] /gm) ?? []
-    expect(unchecked).toHaveLength(2)
+    expect(unchecked).toHaveLength(0)
+    expect(controlled).toContain('核对中国站定制代码冲突')
     expect(checked).toHaveLength(0)
   })
 
@@ -360,6 +370,7 @@ uri = "next"
 
     const md = renderPrBody(makeBasePrBodyInput({ englishDiff: diff }))
     expect(md).toContain('### 本次英文改动')
+    expect(md.indexOf('### 审校重点')).toBeLessThan(md.indexOf('### 本次英文改动'))
     expect(md).toContain('<details open>')
     expect(md).toContain('本次英文正文 Diff（<code>use-text-field.md</code>，+1 / -1 行）')
     expect(md).toContain('````diff')

@@ -1163,7 +1163,10 @@ export async function runSchedule(
         baseEnBody: prBodyBaseEn?.stripped.body,
         newEnBody: newEn?.stripped.body,
       })
-      let prBody = renderPrBody(prBodyInput)
+      let prBody = renderPrBody({
+        ...prBodyInput,
+        sourceChanged: draftResult.candidateSourceMd !== page.sourceMdText,
+      })
 
       if (decision.action === 'update-deferred-pr') {
         const dualDiffNote = renderDeferredDualDiffSection({
