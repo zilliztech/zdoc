@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # グループ検索
 
-グループ検索を使用すると、Zilliz Cloud は検索結果を指定したフィールドの値でグループ化し、より上位のレベルでデータを集計できます。たとえば、基本的な ANN 検索を使用して手持ちの書籍に類似する書籍を探せますが、グループ検索を使用すると、その書籍で扱われているトピックに関連する可能性がある書籍カテゴリを見つけられます。このトピックでは、グループ検索の使用方法と主な考慮事項について説明します。
+グループ検索を使用すると、Zilliz Cloud は検索結果を指定したフィールドの値でグループ化し、より上位のレベルでデータを集計できます。たとえば、基本的な近似最近傍（ANN）検索を使用して手持ちの書籍に類似する書籍を探せますが、グループ検索を使用すると、その書籍で扱われているトピックに関連する可能性がある書籍カテゴリを見つけられます。このトピックでは、グループ検索の使用方法と主な考慮事項について説明します。
 
 ## 概要\{#overview}
 
@@ -42,11 +42,11 @@ import TabItem from '@theme/TabItem';
 
 - 指定した `group_by_field`（`docId` など）で検索結果をグループ化します。
 
-- `limit` パラメーターで定義されたとおりに各グループの上位結果を返します。各グループからは最も類似するエンティティが返されます。
+- `limit` パラメーターで定義されたとおりに、各グループから最も類似するエンティティを含む上位結果を返します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-デフォルトでは、グループ検索はグループごとに 1 つのエンティティのみを返します。グループごとに返す結果の数を増やす場合は、`group_size` と `strict_group_size` パラメーターで制御できます。
+デフォルトでは、グループ検索はグループごとに 1 件のエンティティのみを返します。グループごとに返す結果の数を増やす場合は、`group_size` と `strict_group_size` パラメーターで制御できます。
 
 </Admonition>
 
@@ -70,7 +70,7 @@ import TabItem from '@theme/TabItem';
 
 ```
 
-検索リクエストで、`group_by_field` と `output_fields` の両方を `docId` に設定します。Zilliz Cloud は、指定したフィールドで結果をグループ化し、各グループから最も類似するエンティティを返します。返される各エンティティには `docId` の値が含まれます。
+検索リクエストでは、`group_by_field` と `output_fields` の両方を `docId` に設定します。Zilliz Cloud は指定したフィールドで結果をグループ化し、各グループから最も類似するエンティティを返します。返される各エンティティには `docId` の値が含まれます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -389,11 +389,11 @@ zilliz vector search \
 
 </Tabs>
 
-上記のリクエストでは、`limit=3` は、システムが 3 つのグループから検索結果を返し、各グループにクエリベクトルに最も類似する単一のエンティティが含まれることを示します。
+上記のリクエストでは、`limit=3` は、システムが 3つのグループから検索結果を返し、各グループにクエリベクトルに最も類似する単一のエンティティが含まれることを示します。
 
 ## グループサイズを設定する\{#configure-group-size}
 
-デフォルトでは、グループ検索はグループごとに 1 つのエンティティのみを返します。グループごとに複数の結果が必要な場合は、`group_size` と `strict_group_size` パラメーターを調整します。
+デフォルトでは、グループ検索はグループごとに 1 件のエンティティのみを返します。グループごとに複数の結果が必要な場合は、`group_size` と `strict_group_size` パラメーターを調整します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -698,17 +698,17 @@ zilliz vector search \
 
 上記の例では：
 
-- `group_size`: グループごとに返すエンティティの希望数を指定します。たとえば、`group_size=2` に設定すると、各グループ（または各 `docId`）は理想的には最も類似する 2 つの段落（または **チャンク**）を返します。`group_size` を設定しない場合、システムはデフォルトでグループごとに 1 つの結果を返します。
+- `group_size`: グループごとに返すエンティティの望ましい数を指定します。たとえば、`group_size=2` に設定すると、各グループ（または各 `docId`）は理想的には最も類似する 2つの段落（または **チャンク**）を返す必要があります。`group_size` を設定しない場合、システムはデフォルトでグループごとに 1 件の結果を返します。
 
-- `strict_group_size`: このブール値パラメーターは、`group_size` で設定された数をシステムが厳密に適用するかどうかを制御します。`strict_group_size=True` の場合、システムは、そのグループに十分なデータがない場合を除き、各グループに `group_size` で指定された正確な数のエンティティ（たとえば 2 つの段落）を含めようとします。デフォルト（`strict_group_size=False`）では、システムは各グループに `group_size` 個のエンティティが含まれることを保証するのではなく、`limit` パラメーターで指定されたグループ数を満たすことを優先します。このアプローチは、データ分布が不均一な場合に一般に効率的です。
+- `strict_group_size`: このブール値パラメーターは、`group_size` で設定された数をシステムが厳密に適用するかどうかを制御します。`strict_group_size=True` の場合、システムは、そのグループに十分なデータがない場合を除き、各グループに `group_size` で指定された正確な数のエンティティ（たとえば 2つの段落）を含めようとします。デフォルト（`strict_group_size=False`）では、システムは各グループに `group_size` 個のエンティティが含まれることを保証するのではなく、`limit` パラメーターで指定されたグループ数を満たすことを優先します。このアプローチは、データ分布が不均一な場合に一般に効率的です。
 
 パラメーターの詳細については、[search](https://docs.zilliz.com/reference/python/python/Vector-search) を参照してください。
 
-## スカラーフィールドでグループを並べ替える | PUBLIC\{#order-groups-by-a-scalar-field}
+## スカラーフィールドでグループを並べ替える\{#order-groups-by-a-scalar-field}
 
 グループ検索を `order_by_fields` と組み合わせることで、グループをスカラーフィールドで並べ替えられます。これは、グループ間で多様な結果を得ながら、価格や評価などのビジネス上重要な順序でグループを並べたい場合に便利です。
 
-次の例では、検索結果を `category` でグループ化し、グループごとに最大 3 つのエンティティを返し、返されたグループを `price` の低い順から高い順に並べ替えます。
+次の例では、検索結果を `category` でグループ化し、グループごとに最大 3 件のエンティティを返し、返されたグループを `price` の昇順で並べ替えます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -977,5 +977,4 @@ zilliz vector search \
 
 - **厳密なグループサイズ**: `strict_group_size=True` の場合、システムは、そのグループに十分なデータがない場合を除き、各グループに指定された数のエンティティ（`group_size`）を返そうとします。この設定により、グループごとのエンティティ数を一定に保てますが、データ分布が不均一な場合やリソースが限られている場合はパフォーマンスが低下する可能性があります。厳密なエンティティ数が不要な場合は、`strict_group_size=False` に設定するとクエリ速度を向上させられます。
 
-- クエリベクトルが対象のコレクションにすでに存在する場合は、検索前に取得するのではなく、`ids` を使用することを検討してください。詳細は、[Primary-Key Search](./primary-key-search) を参照してください。
-
+- クエリベクトルが対象のコレクションにすでに存在する場合は、検索前に取得するのではなく、`ids` を使用することを検討してください。詳細は、[主キー検索](./primary-key-search) を参照してください。

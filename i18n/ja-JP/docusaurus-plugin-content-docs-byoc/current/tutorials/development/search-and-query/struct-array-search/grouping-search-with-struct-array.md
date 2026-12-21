@@ -1,16 +1,16 @@
 ---
-title: "StructArray でのグループ化検索 | BYOC"
+title: "StructArray によるグループ検索 | BYOC"
 slug: /grouping-search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "StructArray の要素レベルの検索結果を親エンティティでグループ化するには、このページを使用します。複数の Struct 要素がクエリに一致すると、要素レベルの検索で同じエンティティから複数のヒットが返されることがあります。グループ化はそれらの要素のヒットをまとめ、各親エンティティが最大 1 回だけ現れるようにします。 | BYOC"
+description: "このページでは、StructArray の要素レベルの検索結果を親エンティティごとにグループ化する方法について説明します。複数の Struct 要素がクエリに一致すると、要素レベルの検索で同じエンティティから複数のヒットが返されることがあります。グループ化すると、それらの要素ヒットがまとめられ、各親エンティティは最大 1 回だけ表示されます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-grouping-search-with-struct-array
-sidebar_label: "グループ化検索"
+sidebar_label: "グループ検索"
 sidebar_position: 4
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/grouping-search-with-structarray.md"
 
@@ -20,46 +20,46 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# StructArray でのグループ化検索
+# StructArray によるグループ検索
 
-このページを使用して、StructArray の要素レベルの検索結果を親エンティティでグループ化します。複数の Struct 要素がクエリに一致すると、要素レベルの検索で同じエンティティから複数のヒットが返されることがあります。グループ化はそれらの要素のヒットをまとめ、各親エンティティが最大 1 回だけ現れるようにします。
+このページでは、StructArray の要素レベルの検索結果を親エンティティごとにグループ化する方法について説明します。複数の Struct 要素がクエリに一致すると、要素レベルの検索で同じエンティティから複数のヒットが返されることがあります。グループ化すると、それらの要素ヒットがまとめられ、各親エンティティは最大 1 回だけ表示されます。
 
-このページでは、[StructArray フィールドの作成](./create-struct-array) の `tech_articles` コレクションを使用します。コレクションには `chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドは、通常のベクトルメトリクスを使用した要素レベルの検索用にインデックスが作成されています。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) で作成した `tech_articles` コレクションを使用します。コレクションには `chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドは、通常のベクトルメトリクスを使用した要素レベルの検索用にインデックス付けされています。
 
-例では、デフォルトのグループサイズである 1 を使用します。
+例では、デフォルトのグループサイズ 1 を使用します。
 
-これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには、4 次元のベクトルを使用します。各コードブロックは、そのコードブロック内で改めて定義されていない限り、同じ言語の前の例で定義された接続と変数を使用することを前提としています。
+これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元ベクトルを使用します。各コードブロックは、同じ言語の先行する例で使用した接続と変数を、そのコードブロックで再定義しない限り引き継ぐことを前提としています。
 
-## StructArray でのグループ化の適用方法\{#how-grouping-applies-to-structarray}
+## StructArray におけるグループ化の適用\{#how-grouping-applies-to-structarray}
 
 | 検索モード | グループ化の動作 | 結果の動作 |
 | --- | --- | --- |
 | EmbeddingList 検索 | サポートされていません。 | 該当しません。 |
-| 要素レベルの検索 | プライマリキーによるグループ化でサポートされます。 | 親エンティティごとに最大 1 件の結果を返します。要素レベルのメタデータは保持されるため、API または SDK で公開されている場合は、選択された要素のインデックスまたはオフセットを返すことができます。 |
+| 要素レベルの検索 | プライマリキーによるグループ化でサポートされます。 | 親エンティティごとに最大 1 件の結果を返します。要素レベルのメタデータは保持されるため、API または SDK によって公開されている場合は、選択された要素のインデックスまたはオフセットを返すことができます。 |
 | ハイブリッド検索 | すべてのサブ検索が同じ StructArray フィールド配下の要素レベルのベクトルフィールドを対象とする場合にのみサポートされます。 | 要素レベルのサブ検索は、最終的な結果処理の前にプライマリキーでグループ化されます。 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-グループ化されていない要素レベルの検索で重複する親エンティティが多数返される場合は、グループ化を使用してください。一致するすべての Struct 要素を個別のヒットとして取得する場合は、`group_by_field` を指定せずに [StructArray での基本ベクトル検索](./search-with-struct-array) を使用してください。
+グループ化されていない要素レベルの検索で重複する親エンティティが多すぎる場合は、グループ化を使用します。一致する各 Struct 要素を個別のヒットとして取得する場合は、`group_by_field` を指定せずに [StructArray による基本ベクトル検索](./search-with-struct-array) を使用します。
 
 </Admonition>
 
 ## 事前準備\{#before-you-begin}
 
-グループ化検索を実行する前に、コレクション、データ、インデックスを準備します。
+グループ検索を実行する前に、コレクション、データ、インデックスを準備してください。
 
 | 要件 | 詳細 |
 | --- | --- |
-| 要素レベルのベクトルサブフィールド | `chunks[emb]` のような StructArray のベクトルサブフィールドを使用し、通常のベクトルメトリクスでインデックスを作成します。 |
+| 要素レベルのベクトルサブフィールド | `chunks[emb]` など、通常のベクトルメトリクスでインデックス付けされた StructArray のベクトルサブフィールドを使用します。 |
 | 通常のベクトルクエリ | `EmbeddingList` ではなく、通常のクエリベクトルを使用します。 |
-| プライマリキーによるグループ化 | `doc_id` など、コレクションのプライマリキーを `group_by_field` として使用します。 |
-| 範囲パラメーターの不使用 | グループ化検索を、`radius` や `range_filter` などの範囲検索パラメーターと組み合わせないでください。 |
+| プライマリキーによるグループ化 | コレクションのプライマリキーを、`doc_id` などの `group_by_field` として使用します。 |
+| 範囲パラメーターを使用しない | グループ検索を、`radius` や `range_filter` などの範囲検索パラメーターと組み合わせないでください。 |
 
-インデックスの設定については、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
+インデックスの設定については、[StructArray フィールドのインデックスを作成する](./index-struct-array) を参照してください。
 
 ## グループ化された要素レベルの検索を実行する\{#run-grouped-element-level-search}
 
-次の例では、個々のチャンクを先に検索してから、要素のヒットを親エンティティのプライマリキーでグループ化します。
+次の例では、まず個々のチャンクを検索し、その後、要素ヒットを親エンティティのプライマリキーでグループ化します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -360,11 +360,11 @@ curl --request POST \
 
 </Tabs>
 
-グループ化しない場合、複数のチャンクがクエリに一致すると、同じ `doc_id` が複数回現れることがあります。`group_by_field="doc_id"` を指定すると、各親エンティティは最大 1 回だけ現れます。グループ化は要素レベルのメタデータを保持するため、API または SDK で公開されている場合は、グループ化された結果に選択された Struct 要素のインデックスまたはオフセットを含めることができます。
+グループ化しない場合、複数のチャンクがクエリに一致すると、同じ `doc_id` が複数回表示されることがあります。`group_by_field="doc_id"` を指定すると、各親エンティティは最大 1 回だけ表示されます。グループ化では要素レベルのメタデータが保持されるため、API または SDK が公開している場合は、グループ化された結果に選択された Struct 要素のインデックスまたはオフセットを含めることができます。
 
 ## スカラーフィルターを追加する\{#add-scalar-filters}
 
-グループ化検索を StructArray のスカラーフィルタリングと組み合わせることができます。スカラー条件によって、要素レベルのベクトル検索に参加する Struct 要素を制限する場合は、`element_filter` を使用します。
+グループ検索を StructArray のスカラーフィルタリングと組み合わせることができます。スカラー条件によって、要素レベルのベクトル検索に参加する Struct 要素を制限する場合は、`element_filter` を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -615,13 +615,13 @@ curl --request POST \
 
 </Tabs>
 
-最上位の述語は候補エンティティを選択します。`element_filter` 述語は、要素レベルのベクトル検索を一致する Struct 要素に制限します。その後、グループ化によって一致する要素のヒットがプライマリキーでまとめられます。
+最上位の述語は候補エンティティを選択します。`element_filter` 述語は、要素レベルのベクトル検索を一致する Struct 要素に制限します。その後、グループ化によって一致する要素ヒットがプライマリキーごとにまとめられます。
 
 ## ハイブリッド検索でグループ化を使用する\{#use-grouping-in-hybrid-search}
 
 StructArray でのハイブリッドグループ化は要素レベルの機能です。すべてのサブ検索が同じ StructArray フィールド配下の要素レベルのベクトルフィールドを対象とする場合にのみサポートされます。グループ化された StructArray ハイブリッド検索では、EmbeddingList レベルのリクエストを使用しないでください。
 
-次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という 2 つの要素レベルのベクトルサブフィールドがあり、どちらも `COSINE` でインデックスが作成されていることを前提としています。コレクションの作成時に、追加の 4 次元 `code_emb` サブフィールドを定義してデータを格納してください。これは、上記でリンクされている基本スキーマには含まれていません。
+次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という 2 つの要素レベルのベクトルサブフィールドがあり、両方とも `COSINE` でインデックス付けされていることを前提としています。コレクションの作成時に、4 次元の追加サブフィールド `code_emb` を定義し、データを投入してください。このサブフィールドは、上記のリンク先の基本スキーマには含まれていません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -877,9 +877,9 @@ curl --request POST \
 
 </Tabs>
 
-Milvus 3.0.2 に付属する Go クライアントのソースでは、`NewHybridSearchOption` を通じて最終的なハイブリッドグループ化を公開していません。各サブリクエストに `WithGroupByField` を設定しても、最終的なハイブリッドグループ化は構成されません。NodeJS 3.0.6 も、ハイブリッドランキングパラメーターからトップレベルの `group_by_field` を省略しています。この例では、上記に示す API のいずれかを使用してください。
+Milvus 3.0.2 に同梱されている Go クライアントのソースでは、`NewHybridSearchOption` を介した最終的なハイブリッドグループ化が公開されていません。各サブリクエストに `WithGroupByField` を設定しても、最終的なハイブリッドグループ化は構成されません。NodeJS 3.0.6 でも、ハイブリッドランクパラメーターからトップレベルの `group_by_field` が省略されています。この例では、上記に示したいずれかの API を使用してください。
 
-この例では、両方のサブリクエストが同じ StructArray フィールド `chunks` 配下の要素レベルのベクトルフィールドを対象としています。ハイブリッド検索で通常のベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストを混在させる場合、要素レベルの group-by はサポートされません。
+この例では、両方のサブリクエストが同じ StructArray フィールド `chunks` 配下の要素レベルのベクトルフィールドを対象としています。ハイブリッド検索で通常のベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストが混在している場合、要素レベルの group-by はサポートされません。
 
 ## グループ化された結果を解釈する\{#interpret-grouped-results}
 
@@ -888,43 +888,43 @@ Milvus 3.0.2 に付属する Go クライアントのソースでは、`NewHybri
 | プライマリキー（これらの例では `doc_id`） | グループ化された親エンティティのプライマリキーです。 |
 | `distance` またはスコア | その親エンティティに対して選択された Struct 要素のスコアまたは距離です。 |
 | `offset` | 返される場合の、選択された Struct 要素の 0 から始まる位置です。 |
-| プライマリキーの重複 | プライマリキーでグループ化する場合、想定されません。 |
+| 重複するプライマリキー | プライマリキーでグループ化する場合、想定されません。 |
 | `limit` | グループ化された親エンティティの結果に適用されます。 |
 
 ## 制限事項\{#limitations}
 
-- グループ化検索は、要素レベルの StructArray ベクトル検索にのみ適用されます。EmbeddingList 検索および EmbeddingList レベルのハイブリッド検索では、group-by はサポートされません。
+- グループ検索は、要素レベルの StructArray ベクトル検索にのみ適用されます。EmbeddingList 検索および EmbeddingList レベルのハイブリッド検索は、group-by をサポートしていません。
 
-- プライマリキーを `group_by_field` として使用してください。StructArray の要素レベルのグループ化は、任意のスカラーフィールドに対する汎用的な group-by ではありません。
+- `group_by_field` としてプライマリキーを使用します。StructArray の要素レベルのグループ化は、任意のスカラーフィールドに対する汎用的な group-by ではありません。
 
-- グループ化検索を範囲検索と組み合わせないでください。
+- グループ検索を範囲検索と組み合わせないでください。
 
-- グループ化検索には、`EmbeddingList` クエリまたは `MAX_SIM*` メトリクスを使用しないでください。
+- グループ検索には、`EmbeddingList` クエリまたは `MAX_SIM*` メトリクスを使用しないでください。
 
 - ハイブリッドグループ化は、すべてのサブ検索が同じ StructArray フィールド配下の要素レベルのベクトルフィールドを対象とする場合にのみサポートされます。
 
-- ハイブリッド検索で通常のベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストを混在させる場合、ハイブリッドグループ化はサポートされません。
+- ハイブリッド検索で通常のベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストが混在している場合、ハイブリッドグループ化はサポートされません。
 
 ## よくある間違い\{#common-mistakes}
 
-- EmbeddingList 検索用の `chunks[emb_list_vector]` でグループ化を使用する。
+- EmbeddingList 検索を目的とした `chunks[emb_list_vector]` でのグループ化。
 
-- プライマリキー以外のスカラーフィールドでグループ化する。
+- プライマリキー以外のスカラーフィールドによるグループ化。
 
-- 複数のフィールドでグループ化する。StructArray の要素レベルのグループ化は、プライマリキーによるグループ化のみをサポートします。
+- 複数のフィールドによるグループ化。StructArray の要素レベルのグループ化は、プライマリキーによるグループ化のみをサポートします。
 
-- グループ化された結果が、一致したすべての Struct 要素を表すと期待する。グループ化は、親エンティティごとに最大 1 件の結果を返します。
+- グループ化された結果が一致するすべての Struct 要素を表すという想定。グループ化では、親エンティティごとに最大 1 件の結果が返されます。
 
-- グループ化された要素レベルの検索が EmbeddingList 形式の `MAX_SIM*` スコアを再計算すると想定する。グループ化は要素レベルのヒットをまとめるだけで、スコアリングモデルは変更しません。
+- グループ化された要素レベルの検索が EmbeddingList 形式の `MAX_SIM*` スコアを再計算するという想定。グループ化は要素レベルのヒットをまとめるだけであり、スコアリングモデルを変更しません。
 
-- `group_by_field` を `radius` または `range_filter` と組み合わせる。
+- `group_by_field` と `radius` または `range_filter` の組み合わせ。
 
 ## 次のステップ\{#next-steps}
 
-1. グループ化されていない要素レベルの検索を先に学ぶには、[StructArray での基本ベクトル検索](./search-with-struct-array) を参照してください。
+1. グループ化されていない要素レベルの検索について先に学ぶには、[StructArray による基本ベクトル検索](./search-with-struct-array) を参照してください。
 
-2. グループ化検索にスカラーフィルターを追加するには、[StructArray でのフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
+2. グループ検索にスカラーフィルターを追加するには、[StructArray によるフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
 
-3. グループ化の代わりにスコアまたは距離の境界を使用するには、[StructArray での範囲検索](./range-search-with-struct-arrays) を参照してください。
+3. グループ化の代わりにスコアまたは距離の境界を使用するには、[StructArray による範囲検索](./range-search-with-struct-arrays) を参照してください。
 
-4. StructArray の検索制限を確認するには、[StructArray の制限事項](./struct-array-limits) を参照してください。
+4. StructArray 検索の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。

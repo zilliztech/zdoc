@@ -1,12 +1,12 @@
 ---
-title: "StructArray を使用した範囲検索 | BYOC"
+title: "StructArray の範囲検索 | BYOC"
 slug: /range-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このページでは、StructArray のベクトルサブフィールドに対して範囲検索を実行する方法について説明します。範囲検索は、スコアまたは距離が指定された境界内にあるベクトルヒットを返します。StructArray フィールドの場合は、各 Struct 要素を個別に検索する要素レベルのベクトル検索で範囲検索を使用します。 | BYOC"
+description: "このページでは、StructArray のベクトルサブフィールドに対して範囲検索を実行する方法を説明します。範囲検索は、スコアまたは距離が指定した境界内にあるベクトルヒットを返します。StructArray フィールドでは、各 Struct 要素を個別に検索する要素レベルのベクトル検索で範囲検索を使用します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-range-search-with-struct-arrays
@@ -20,25 +20,25 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# StructArray を使用した範囲検索
+# StructArray の範囲検索
 
-このページでは、StructArray のベクトルサブフィールドに対して範囲検索を実行する方法について説明します。範囲検索は、スコアまたは距離が指定された境界内にあるベクトルヒットを返します。StructArray フィールドの場合は、各 Struct 要素を個別に検索する要素レベルのベクトル検索で範囲検索を使用します。
+このページでは、StructArray のベクトルサブフィールドに対して範囲検索を実行する方法を説明します。範囲検索は、スコアまたは距離が指定した境界内にあるベクトルヒットを返します。StructArray フィールドでは、各 Struct 要素を個別に検索する要素レベルのベクトル検索で範囲検索を使用します。
 
-このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。このコレクションには、`chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックを使用した要素レベル検索用にインデックス化されています。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。コレクションには、`chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドには、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックを使用した要素レベル検索用のインデックスが作成されています。
 
-これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元のベクトルを使用します。各コードブロックでは、同じ言語の前の例で定義された接続と変数を引き継ぐことを前提としています（そのコードブロック内で再定義されている場合を除く）。
+これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元ベクトルを使用します。各コードブロックは、同じ言語の先行する例で定義された接続と変数を、ブロック内で再定義されていない限り前提としています。
 
-## StructArray における範囲検索の適用方法\{#how-range-search-applies-to-structarray}
+## StructArray に範囲検索を適用する方法\{#how-range-search-applies-to-structarray}
 
 | 検索モード | 範囲検索の動作 | 結果の粒度 |
 | --- | --- | --- |
 | EmbeddingList 検索 | サポートされていません。 | 該当しません。 |
-| 要素レベル検索 | `radius` を指定し、必要に応じて `range_filter` も指定した通常のベクトルクエリを使用します。 | Struct 要素レベル。 |
-| ハイブリッド検索 | StructArray リクエストが要素レベルのベクトルフィールドを対象とする場合にサポートされます。EmbeddingList レベルのリクエストでは範囲検索はサポートされません。 | 要素レベルのサブ検索の後、ハイブリッド再ランキングが行われます。 |
+| 要素レベルの検索 | `radius` と、必要に応じて `range_filter` を指定した通常のベクトルクエリを使用します。 | Struct 要素レベル |
+| ハイブリッド検索 | StructArray リクエストが要素レベルのベクトルフィールドを対象とする場合にサポートされます。EmbeddingList レベルのリクエストでは範囲検索をサポートしていません。 | 要素レベルのサブ検索後、ハイブリッド再ランキングを実行 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-最近傍の Struct 要素のみが必要な場合は、[StructArray を使用した基本ベクトル検索](./search-with-struct-array) から始めてください。結果が top-K ランキングだけでなくスコアまたは距離の境界を満たす必要がある場合は、範囲検索を使用します。
+最も近い Struct 要素のみが必要な場合は、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) から始めてください。結果が top-K ランキングだけでなくスコアまたは距離の境界も満たす必要がある場合は、範囲検索を使用します。
 
 </Admonition>
 
@@ -48,27 +48,27 @@ import TabItem from '@theme/TabItem';
 
 | 要件 | 詳細 |
 | --- | --- |
-| StructArray フィールド | コレクションには、`chunks` などの StructArray フィールドが含まれています。 |
-| 要素レベルのベクトルサブフィールド | 対象のベクトルサブフィールドは `chunks[emb]` であり、`chunks[emb_list_vector]` ではありません。 |
-| インデックスのメトリック | ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックでインデックス化されています。 |
+| StructArray フィールド | コレクションに `chunks` などの StructArray フィールドが含まれている必要があります。 |
+| 要素レベルのベクトルサブフィールド | 対象のベクトルサブフィールドは `chunks[emb_list_vector]` ではなく、`chunks[emb]` です。 |
+| インデックスメトリック | ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックでインデックスが作成されている必要があります。 |
 | クエリデータ | クエリは通常のベクトルであり、`EmbeddingList` ではありません。 |
 
-インデックスの設定については、[StructArray フィールドのインデックス化](./index-struct-array) を参照してください。
+インデックスの設定については、[StructArray フィールドにインデックスを作成する](./index-struct-array) を参照してください。
 
 ## radius と range_filter を使用する\{#use-radius-and-rangefilter}
 
-検索境界を定義するには、`radius` を設定します。内側の境界も必要な場合は、`range_filter` を設定します。方向は、小さい距離ほど良いか、大きい類似度スコアほど良いかによって異なります。
+`radius` を設定して検索境界を定義します。内側の境界も必要な場合は、`range_filter` を設定します。方向は、小さい距離の方が優れているか、大きい類似度スコアの方が優れているかによって異なります。
 
-| メトリックタイプ | スコアが高いほど良いですか？ | `range_filter` を使用する場合の範囲条件 |
+| メトリックタイプ | スコアが高いほど優れていますか？ | `range_filter` を使用する場合の範囲条件 |
 | --- | --- | --- |
-| `L2` | いいえ。距離が小さいほど良くなります。 | `range_filter <= distance < radius` |
-| `IP`、`COSINE` | はい。スコアが大きいほど良くなります。 | `radius < distance <= range_filter` |
+| `L2` | いいえ。距離が小さいほど優れています。 | `range_filter <= distance < radius` |
+| `IP`、`COSINE` | はい。スコアが大きいほど優れています。 | `radius < distance <= range_filter` |
 
-`radius` のみを設定した場合、範囲検索はそのメトリックの外側の境界を満たすヒットを返します。埋め込みのスコアまたは距離のスケールに合わせて値を選択してください。
+`radius` のみを設定した場合、範囲検索はそのメトリックの外側の境界を満たすヒットを返します。埋め込みのスコアまたは距離のスケールに応じて値を選択してください。
 
 ## 要素レベルの範囲検索を実行する\{#run-element-level-range-search}
 
-例では、`chunks[emb]` に `COSINE` インデックスを使用し、4 次元のクエリベクトルを使用します。以下の例では、`chunks[emb]` ベクトルがクエリベクトルとの類似度が十分に高い個々のチャンクを検索します。結果の各ヒットは、一致した Struct 要素を表します。
+例では、`chunks[emb]` の `COSINE` インデックスと 4 次元のクエリベクトルを使用します。次の例では、`chunks[emb]` ベクトルがクエリベクトルに十分類似している個々のチャンクを検索します。各結果ヒットは、一致した Struct 要素を表します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -370,7 +370,7 @@ curl --request POST \
 
 </Tabs>
 
-この例では、`COSINE` は類似度ベースのメトリックであるため、結果の範囲は `radius` より大きく、`range_filter` 以下です。`offset` 値は、返されたときに `chunks` 配列内で一致した Struct 要素を識別します。
+この例では、`COSINE` は類似度ベースのメトリックであるため、結果範囲は `radius` より大きく、`range_filter` 以下です。`offset` の値は、返されたときに `chunks` 配列内の一致した Struct 要素を識別します。
 
 ## スカラーフィルターを追加する\{#add-scalar-filters}
 
@@ -684,11 +684,11 @@ curl --request POST \
 
 </Tabs>
 
-トップレベルの述語は候補エンティティを選択します。`element_filter` 述語は、ベクトル範囲検索を一致する Struct 要素に制限します。その他のフィルタリング例については、[StructArray を使用したフィルター付き検索](./filtered-search-with-struct-arrays) を参照してください。
+トップレベルの述語は候補エンティティを選択します。`element_filter` 述語は、ベクトル範囲検索を一致する Struct 要素に制限します。フィルタリングのその他の例については、[StructArray を使用したフィルター付き検索](./filtered-search-with-struct-arrays) を参照してください。
 
 ## ハイブリッド検索で範囲検索を使用する\{#use-range-search-in-hybrid-search}
 
-StructArray の要素レベルベクトルフィールドは、ハイブリッド検索での範囲検索をサポートしています。StructArray の要素レベルベクトルフィールドを対象とする `AnnSearchRequest` に、`radius` と、必要に応じて `range_filter` を追加します。
+StructArray の要素レベルのベクトルフィールドは、ハイブリッド検索での範囲検索をサポートしています。StructArray の要素レベルのベクトルフィールドを対象とする `AnnSearchRequest` に、`radius` と、必要に応じて `range_filter` を追加します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1054,42 +1054,42 @@ curl --request POST \
 
 ## 範囲検索の結果を解釈する\{#interpret-range-results}
 
-次の表は、単独の要素レベル範囲検索について説明します。上記の混合ハイブリッド検索の例では、再ランキングの前に要素のヒットが親エンティティに集約されるため、最終結果はエンティティレベルとなり、要素のオフセットは保持されません。
+次の表は、単独の要素レベルの範囲検索について説明します。上記のハイブリッド検索を組み合わせた例では、再ランキング前に要素のヒットが親エンティティにまとめられるため、最終結果はエンティティレベルになり、要素のオフセットは保持されません。
 
 | 結果項目 | 意味 |
 | --- | --- |
-| 主キー（これらの例では `doc_id`） | 一致した Struct 要素を含むエンティティの主キー。 |
-| `distance` またはスコア | クエリベクトルと、一致した Struct 要素ベクトルの間のスコアまたは距離。 |
-| `offset` | 返されたときの、StructArray フィールド内での一致した Struct 要素の 0 から始まる位置。 |
-| 主キーの重複 | 発生する可能性があります。同じエンティティ内の複数の Struct 要素が指定された範囲に含まれることがあります。 |
+| 主キー（これらの例では `doc_id`） | 一致した Struct 要素を含むエンティティの主キーです。 |
+| `distance` またはスコア | クエリベクトルと一致した Struct 要素のベクトルの間のスコアまたは距離です。 |
+| `offset` | 返された場合の、StructArray フィールド内における一致した Struct 要素の 0 ベースの位置です。 |
+| 重複する主キー | 発生する可能性があります。同じエンティティ内の複数の Struct 要素が指定した範囲に含まれることがあります。 |
 | `limit` | 一意の親エンティティではなく、要素のヒットに適用されます。 |
 
 ## 制限事項\{#limitations}
 
-- StructArray のベクトルサブフィールドに対する範囲検索では、`EmbeddingList` クエリまたは `MAX_SIM*` メトリックを使用しないでください。EmbeddingList レベルの検索では、範囲検索はサポートされていません。
+- StructArray のベクトルサブフィールドに対する範囲検索では、`EmbeddingList` クエリや `MAX_SIM*` メトリックを使用しないでください。EmbeddingList レベルの検索は範囲検索をサポートしていません。
 
 - 範囲検索とグループ化検索を組み合わせないでください。親エンティティごとに 1 件の結果が必要な場合は、範囲パラメーターを指定せずに要素レベルの検索を実行し、サポートされている場合はグループ化を使用してください。
 
-- ハイブリッド範囲検索は、StructArray の要素レベルベクトルフィールドでサポートされています。EmbeddingList レベルの StructArray リクエストではサポートされていません。
+- ハイブリッド範囲検索は、StructArray の要素レベルのベクトルフィールドでサポートされています。EmbeddingList レベルの StructArray リクエストではサポートされていません。
 
 ## よくある間違い\{#common-mistakes}
 
-- `chunks[emb_list_vector]` に対して範囲検索を実行することです。これは EmbeddingList 検索を目的としています。
+- EmbeddingList 検索用の `chunks[emb_list_vector]` に対して範囲検索を実行しています。
 
-- 要素レベルの範囲検索で、`COSINE` などの通常のメトリックの代わりに `MAX_SIM_COSINE` を使用することです。
+- 要素レベルの範囲検索で、`COSINE` などの通常のメトリックの代わりに `MAX_SIM_COSINE` を使用しています。
 
-- 通常のベクトルクエリの代わりに `EmbeddingList` クエリを使用することです。
+- 通常のベクトルクエリの代わりに `EmbeddingList` クエリを使用しています。
 
-- 範囲検索の結果が親エンティティごとに一意であると期待することです。範囲検索は、一致する Struct 要素のヒットを返します。
+- 範囲検索の結果が親エンティティごとに一意であることを期待しています。範囲検索は、一致する Struct 要素のヒットを返します。
 
-- 必須のサブフィールドパス構文 `chunks[emb]` の代わりに `chunks.emb` を使用することです。
+- 必要なサブフィールドパス構文 `chunks[emb]` の代わりに `chunks.emb` を使用しています。
 
 ## 次のステップ\{#next-steps}
 
-1. StructArray の 2 つの基本的なベクトル検索モードについては、[StructArray を使用した基本ベクトル検索](./search-with-struct-array) を参照してください。
+1. StructArray の 2 つの基本的なベクトル検索モードについては、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
 2. 範囲検索にスカラーフィルターを追加するには、[StructArray を使用したフィルター付き検索](./filtered-search-with-struct-arrays) を参照してください。
 
-3. サポートされている場合に親エンティティごとに最大 1 件の結果を返すには、[StructArray を使用したグループ化検索](./grouping-search-with-struct-array) を参照してください。
+3. サポートされている場合は親エンティティごとに最大 1 件の結果を返すには、[StructArray を使用したグループ化検索](./grouping-search-with-struct-array) を参照してください。
 
 4. バージョン固有の検索制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。
