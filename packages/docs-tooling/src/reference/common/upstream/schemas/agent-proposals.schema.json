@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/agent-proposals.schema.json",
+  "title": "Agent proposals run artifact (*.proposals.json)",
+  "description": "Review-only proposals produced by an agent stage. Short-term run artifact shown in the PR body; never a long-term decision store and never auto-applied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "lane", "stage", "proposals"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "lane": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

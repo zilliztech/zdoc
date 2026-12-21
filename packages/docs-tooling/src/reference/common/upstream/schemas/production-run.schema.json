@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/production-run.schema.json",
+  "title": "Unified documentation production run report (production-run.json)",
+  "description": "One lane/run report shared by cloud-only generated-reference lanes and shared-docs groups: counts, explicit truncation, pending work, agent calls/duration/timeouts/cost, gates, lock before/after, delivery, and the replay command. Production-run.json is a short-term run artifact; it is never the source of long-term decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lane",
+    "generatedAt",
+    "mode",
+    "status",
+    "counts",
+    "truncation",
+    "pending",
+    "agent",
+    "gates",
+    "lock",
+    "delivery",
+    "replay"
+  ],
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens", "costUsd"],
+      "properties": {
+        "inputTokens": { "type": "integer", "minimum": 0 },
+        "cachedInputTokens": { "type": "integer", "minimum": 0 },
+        "outputTokens": { "type": "integer", "minimum": 0 },
+        "totalTokens": { "type": "integer", "minimum": 0 },
+        "costUsd": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "lane": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "generatedAt": { "$ref": "#/$defs/timestamp" },
+    "mode": { "enum": ["report", "stage", "apply"] },
+    "status": { "enum": ["success", "failed", "degraded"] },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changes", "items", "agentCalls", "agentAccepted", "agentRejected", "agentPending", "translationPending"],
+      "properties": {
+        "changes": { "type": "integer", "minimum": 0 },
+        "items": { "type": "integer", "minimum": 0 },
+        "agentCalls": { "type": "integer", "minimum": 0 },
+        "agentAccepted": { "type": "integer", "minimum": 0 },
+        "agentRejected": { "type": "integer", "minimum": 0 },
+        "agentPending": { "type": "integer", "minimum": 0 },
+        "translationPending": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "truncation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["truncated", "omitted"],
+      "properties": {
+        "truncated": { "type": "boolean" },
+        "omitted": { "type": "integer", "minimum": 0 },
+        "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "translation"],
+      "properties": {
+        "agent": { "type": "integer", "minimum": 0 },
+        "translation": { "type": "integer", "minimum": 0 },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["agent", "translation", "staging", "delivery"] },
+              "count": { "type": "integer", "minimum": 0 },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stages", "totals"],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "mode", "status", "calls", "durationMs", "timedOut"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "mode": { "enum": ["off", "proposals", "apply"] },
+              "status": { "type": "string", "minLength": 1 },
+              "reason": { "type": ["string", "null"] },
+              "model": { "type": ["string", "null"] },
+              "replayed": { "type": "boolean" },
+              "calls": { "type": "integer", "minimum": 0 },
+              "durationMs": { "type": "integer", "minimum": 0 },
+              "timedOut": { "type": "boolean" },
+              "accepted": { "type": "integer", "minimum": 0 },
+              "rejected": { "type": "integer", "minimum": 0 },
+              "pending": { "type": "integer", "minimum": 0 },
+              "usage": { "$ref": "#/$defs/usage" }
+            }
+          }
+        },
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["calls", "durationMs", "timedOut", "usage"],
+          "properties": {
+            "calls": { "type": "integer", "minimum": 0 },
+            "durationMs": { "type": "integer", "minimum": 0 },
+            "timedOut": { "type": "boolean" },
+            "usage": { "$ref": "#/$defs/usage" }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["pass", "fail", "skipped"] },
+          "durationMs": { "type": ["integer", "null"], "minimum": 0 },
+          "detail": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after", "advanced"],
+      "properties": {
+        "before": { "type": ["string", "null"] },
+        "after": { "type": ["string", "null"] },
+        "advanced": { "type": "boolean" },
+        "pending": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["branch", "prUrl", "draft"],
+      "properties": {
+        "branch": { "type": ["string", "null"] },
+        "prUrl": { "type": ["string", "null"] },
+        "prNumber": { "type": ["integer", "null"], "minimum": 1 },
+        "draft": { "type": "boolean" },
+        "killSwitchBlocked": { "type": "boolean" }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "decisionsArtifact"],
+      "properties": {
+        "command": { "type": ["string", "null"] },
+        "decisionsArtifact": { "type": ["string", "null"] }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidates": { "type": "string", "minLength": 1 },
+        "report": { "type": "string", "minLength": 1 },
+        "decisions": { "type": "string", "minLength": 1 },
+        "translationPending": { "type": "string", "minLength": 1 },
+        "proposals": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}
