@@ -1013,6 +1013,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       !cloud.includes('test -n "$REST_UPSTREAM_AGENT_MODEL"') || !cloud.includes('test -n "$REST_UPSTREAM_AGENT_BASE_URL"')) {
     fail('the cloud-content stage must preflight its wiring vars and run the degrade-safe propose script')
   }
+  if (!cloud.includes('--audit-dir "$out/cloud-param-audit"')) {
+    fail('the cloud-content stage must pass the prose-only audit output directory through --audit-dir')
+  }
   if (cloud.includes('addedPending')) {
     fail('the cloud-content stage must not inherit the advisory pending-additions gate: it reviews changed pages')
   }
