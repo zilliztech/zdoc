@@ -47,6 +47,7 @@ import {
 import {validateStageFilesystem, type StageInventory} from './validation/filesystem.ts';
 import {
   buildReferenceManifests,
+  assertDevOwnedPublicationState,
   assertSafeRepositoryPathChain,
   captureReferenceTree,
   masterAuthoritativeSourcePaths,
@@ -1035,6 +1036,7 @@ export async function executeReferenceDocsToolingCommand(
     if (argv.length !== 3 || argv[1] !== '--site' || (argv[2] !== 'en' && argv[2] !== 'zh-CN' && argv[2] !== 'ja-JP')) {
       throw new Error('Usage: docs-tooling validate-reference --site <en|zh-CN|ja-JP>');
     }
+    assertDevOwnedPublicationState(repositoryRoot, argv[2]);
     const sourceManifest = parseReferenceSourceManifest(readJson(repositoryRoot, REFERENCE_SOURCE_MANIFEST));
     const sourceSnapshot = captureReferenceTree(repositoryRoot, REFERENCE_SOURCE_ROOT);
     const externalSnapshot = resolveExternalSnapshotIdentity(repositoryRoot, environment);
