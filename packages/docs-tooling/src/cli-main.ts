@@ -991,8 +991,8 @@ async function main(): Promise<void> {
     if (argv[0] === 'feature-release') {
       // Preserve operator settings before any legacy adapter can load checkout
       // dotenv values. Keep the Jenkins token out of Git and GitHub children.
-      const token = process.env.VDC_JENKINS_PREVIEW_API_TOKEN;
-      delete process.env.VDC_JENKINS_PREVIEW_API_TOKEN;
+      const {captureJenkinsPreviewEnvironment} = await import('./shared-docs/adapters/jenkins-promotion-evidence.ts');
+      const jenkins = captureJenkinsPreviewEnvironment();
       const environment = {...process.env};
       const {loadTypeScript} = requireFromDocsTooling('../../../scripts/lib/load-typescript.js') as {
         loadTypeScript: (file: string) => typeof import('./features/release.ts');
@@ -1002,10 +1002,7 @@ async function main(): Promise<void> {
         if (!Object.hasOwn(environment, key)) delete process.env[key];
       }
       Object.assign(process.env, environment);
-      process.exitCode = await runFeatureRelease(repositoryRoot, argv.slice(1), {
-        origin: environment.VDC_JENKINS_PREVIEW_ORIGIN, job: environment.VDC_JENKINS_PREVIEW_JOB,
-        user: environment.VDC_JENKINS_PREVIEW_USER, token,
-      });
+      process.exitCode = await runFeatureRelease(repositoryRoot, argv.slice(1), jenkins);
       return;
     }
     if (argv[0] === 'shared-docs' && argv[1] === 'update-plan') {

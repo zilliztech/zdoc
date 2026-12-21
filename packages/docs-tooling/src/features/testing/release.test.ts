@@ -3,12 +3,12 @@ import { chmodSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { compareRelease, planRelease } from '../adapters/release.ts'
-import { alpha, beta, pending, released, repository } from './release-fixture.ts'
+import { alpha, beta, pending, released, repository, samplePage } from './release-fixture.ts'
 
 it('applies a single stage change, preserves comments and a pending sibling, and withdraws byte for byte', () => {
   const { git, commit, root } = repository()
   const other = pending.replace('alpha', 'beta')
-  const base = commit({ [alpha]: pending, [beta]: other })
+  const base = commit({ ...samplePage, [alpha]: pending, [beta]: other })
   const promote = planRelease(root, base, 'alpha', 'current')
   expect(git(['status', '--porcelain'])).toBe('')
   git(['apply', '--check', '-'], promote.patch)

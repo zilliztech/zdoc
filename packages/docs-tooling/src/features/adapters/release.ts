@@ -1,35 +1,8 @@
-import { execFileSync } from 'node:child_process'
 import { isDeepStrictEqual } from 'node:util'
-import { readPinnedFeatureFiles } from './catalog.ts'
-import { FEATURE_ID, parseFeatureCatalog, type Feature } from '../schema.ts'
+import { FEATURE_ID, parseFeatureCatalog } from '../schema.ts'
+import { pilotPages, readGit, revision, type Stage } from './pilot.ts'
 
-export type Stage = Feature['stage']
-export const pinned = /^(?!0{40}$)[0-9a-f]{40}$/
 const declarationPath = (id: string) => 'releases/features/' + id + '.yaml'
-
-// Never run candidate code, check out its files or download missing objects.
-export function readGit(root: string, args: string[]) {
-  const clean = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
-  return execFileSync('git', ['--no-replace-objects', '-C', root, ...args], {
-    env: { ...clean, GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' },
-    stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000, maxBuffer: 16 * 1024 * 1024,
-  })
-}
-
-export function revision(root: string, sha: string) {
-  if (!pinned.test(sha) || readGit(root, ['cat-file', '-t', sha]).toString().trim() !== 'commit') {
-    throw new Error('Expected an exact feature commit')
-  }
-  for (const directory of ['releases', 'releases/features']) {
-    const entry = readGit(root, ['ls-tree', sha, '--', directory]).toString()
-    if (entry && !entry.startsWith('040000 tree ')) throw new Error('Invalid feature directory')
-  }
-  const files = readPinnedFeatureFiles(root, sha)
-  for (const text of files.values()) {
-    if (text.includes('\uFFFD') || text.includes('\0')) throw new Error('Invalid feature text')
-  }
-  return { files, catalog: parseFeatureCatalog(files) }
-}
 
 function stageChange(source: string, from: Stage, to: Stage, path: string) {
   // Only a single, plain, top-level stage is safe to rewrite without a YAML
@@ -73,7 +46,10 @@ function prepare(root: string, base: string, before: ReturnType<typeof revision>
 }
 
 export function planRelease(root: string, base: string, id: string, to: Stage) {
-  return prepare(root, base, revision(root, base), id, to).plan
+  const before = revision(root, base)
+  const { plan } = prepare(root, base, before, id, to)
+  pilotPages(root, base, before.catalog, id)
+  return plan
 }
 
 type Change = { id: string; kind: 'add-current' | 'add-preview' | 'promote' | 'withdraw' | 'edit' | 'delete' | 'rename'

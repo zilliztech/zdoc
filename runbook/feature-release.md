@@ -3,6 +3,10 @@
 Keep the [release channels](release-channel-gating.md) for the two reader views.
 A declaration in `releases/features/<id>.yaml` controls which feature blocks appear in those views.
 One declaration can affect several pages and both Cloud and BYOC.
+This pilot supports declarations with exactly `sites: [en]` and one additive body
+block per affected page. It stops for TOC bindings, including `retired_by`,
+successor chains, removals, replacements and features without visible targets.
+Use manual review for those cases.
 
 Run `pnpm --silent docs-tooling feature-release` in a trusted tooling checkout with the exact Git objects available locally.
 Keep the candidate as Git objects. Never run its scripts, read its configuration as operator policy or load its credentials.
@@ -12,12 +16,12 @@ They neither trigger Jenkins nor merge, publish or release content.
 
 ## Prepare a change and check the review
 
-Set `BASE` to the full protected master commit, `HEAD_SHA` to the full proposed commit,
+Set `PATCH_FILE` to an unused private temporary file, `BASE` to the full protected master commit, `HEAD_SHA` to the full proposed commit,
 `FEATURE` to the feature ID and `PR` to the upstream PR number.
 
 ```bash
-pnpm --silent docs-tooling feature-release plan --base "$BASE" --feature "$FEATURE" --to current --patch > /tmp/feature.diff
-git apply --check /tmp/feature.diff
+pnpm --silent docs-tooling feature-release plan --base "$BASE" --feature "$FEATURE" --to current --patch > "$PATCH_FILE"
+git apply --check "$PATCH_FILE"
 pnpm --silent docs-tooling feature-release compare --base "$BASE" --head "$HEAD_SHA"
 pnpm --silent docs-tooling feature-release review --pr "$PR"
 ```
@@ -95,7 +99,8 @@ both views of **every** target returned by the command.
 }
 ```
 
-Count a distinctive marker in the new text on the rendered page. Verify links and
+Count a distinctive marker in the new text on the rendered page. Use exactly
+one occurrence where visible and zero where hidden. Verify links and
 layout manually. A preview marker appears only in next. After promotion it appears
 in both views. An excluded manual must show zero in both. Observations must agree
 with the selected build, digest, feature and computed visibility. They cannot prove

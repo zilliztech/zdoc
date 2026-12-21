@@ -4,7 +4,8 @@ import * as z from 'zod'
 import type { JenkinsPreviewEnvironment } from '../shared-docs/adapters/jenkins-promotion-evidence.ts'
 import { resetGitEnvironment } from '../shared-docs/adapters/updates/git.ts'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
-import { compareRelease, planRelease, pinned } from './adapters/release.ts'
+import { pinned } from './adapters/pilot.ts'
+import { compareRelease, planRelease } from './adapters/release.ts'
 import { reviewRelease } from './adapters/review.ts'
 import { readPublication } from './adapters/github.ts'
 import { checkRelease, inspectEvent } from './adapters/uat.ts'
@@ -76,7 +77,8 @@ export async function runFeatureRelease(root: string, argv: string[], jenkins: J
     }
     if (action === 'uat') {
       const request = uat.parse(flags)
-      const result = await checkRelease(root, request.run, request.feature, request.stage, {
+      const publication = await readPublication(root, request.run, request.feature, request.stage)
+      const result = await checkRelease(root, publication, {
         build: request['uat-build'], jenkinsBuild: request['jenkins-build'], jenkins,
         botId: process.env.GUIDES_UAT_BOT_ID, viewsPath: request.views,
         views: request.views ? readInput(request.views) : undefined,

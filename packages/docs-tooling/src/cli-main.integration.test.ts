@@ -779,6 +779,10 @@ describe('read-only feature release dispatch', () => {
       mkdirSync(path.dirname(target), {recursive: true});
       const source = 'id: sample\nsummary: Demo\nstage: next # preview\nsites: [en]\n';
       writeFileSync(target, source);
+      const page = path.join(root, 'cloud-docs/guides/pages/sample');
+      mkdirSync(page, {recursive: true});
+      writeFileSync(path.join(page, 'source.md'), '# Sample\n\n<Feature id="sample">Preview</Feature>\n');
+      writeFileSync(path.join(page, 'page.yaml'), 'schema_version: 1\npublish: [{manual: guides, path: intro}]\n');
       commitGitRepository(root, 'preview');
       const base = spawnSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).stdout.trim();
       const result = run(root, ['plan', '--base', base, '--feature', 'sample', '--to', 'current', '--patch']);

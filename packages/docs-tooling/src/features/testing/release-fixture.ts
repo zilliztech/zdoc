@@ -9,6 +9,12 @@ export const beta = 'releases/features/beta.yaml'
 export const pending = 'id: alpha\nsummary: Sample\nstage: next # wait\nsites: [en]\n'
 export const released = pending.replace('stage: next', 'stage: current')
 
+export const samplePath = 'cloud-docs/guides/pages/sample/'
+export const samplePage = {
+  [samplePath + 'source.md']: '# Sample\n\n<Feature id="alpha">Preview</Feature>\n',
+  [samplePath + 'page.yaml']: 'schema_version: 1\npublish: [{manual: guides, path: tutorials/sample}]\n',
+}
+
 export function repository() {
   const root = mkdtempSync(join(tmpdir(), 'feature-gate-'))
   onTestFinished(() => rmSync(root, { recursive: true, force: true }))

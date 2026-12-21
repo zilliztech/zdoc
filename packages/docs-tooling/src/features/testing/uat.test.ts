@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { expect, it, vi } from 'vitest'
 import { featureOutputs, readPublication } from '../adapters/github.ts'
 import { inspectEvent, inspectUat, planUat } from '../adapters/uat.ts'
-import { alpha, pending, repository } from './release-fixture.ts'
+import { alpha, beta, pending, repository } from './release-fixture.ts'
 
 const sha = (char: string) => char.repeat(40)
 const image = 'sha256:' + 'a'.repeat(64)
@@ -99,6 +99,8 @@ it('requires all four page/manual pairs in both views and never releases to prod
     const checks = data.checks.map(row => ({ ...row, expected: count, observed: count }))
     expect((await observe({ ...data, checks })).reasons).toContain('unexpected-visibility')
   }
+  const duplicates = data.checks.map(row => row.expected ? { ...row, expected: 2, observed: 2 } : row)
+  expect((await observe({ ...data, checks: duplicates })).reasons).toContain('unexpected-visibility')
   data.checks[0].observed++
   expect((await observe(data)).reasons).toContain('page-check-failed')
   for (const change of [{ feature: 'different' }, { stage: 'current' }, { sourceSha: sha('9') }, { buildNumber: '34' },
@@ -169,31 +171,41 @@ it('rejects untrusted workflow and archive metadata without downloading the arch
 
 it('matches actual source references, publication rows, page receipts and exact output bytes', async () => {
   const { root, commit } = repository()
-  const source = '# Sample\n\n<Feature id="alpha">Preview</Feature>\n'
-  const config = 'schema_version: 1\npublish: [{manual: guides, path: tutorials/sample}]\n'
+  const source = '# Sample\n\n<Feature id="alpha">\n\n<include target="saas">\nPreview\n</include>\n\n</Feature>\n\n' +
+    '<Feature id="beta">Unrelated pending change for both manuals</Feature>\n'
+  const config = 'schema_version: 1\npublish:\n  - {manual: guides, path: tutorials/sample}\n' +
+    '  - {manual: guides-byoc, path: tutorials/sample}\n'
   const prefix = 'cloud-docs/guides/pages/sample/'
-  const master = commit({ [alpha]: pending, [prefix + 'source.md']: source, [prefix + 'page.yaml']: config })
+  const master = commit({ [alpha]: pending, [beta]: pending.replace('alpha', 'beta'),
+    [prefix + 'source.md']: source, [prefix + 'page.yaml']: config })
   const doc = { master_sha: master, dev_baseline_sha: sha('1'), en_commit_sha: sha('2'), result_sha: sha('3') }
   const hash = (value: string) => createHash('sha256').update(value).digest('hex')
   const output = { manual: 'guides', path: 'content/en/guides/tutorials/sample.md', sha256: hash('body') }
+  const byoc = { manual: 'guides-byoc', path: 'content/en/byoc/tutorials/sample.md', sha256: hash('filtered') }
   const folder = 'generated/en/manifests/cloud-pages/guides/'
-  const page = { page: 'sample', status: 'published', record: folder + 'sample.json', outputs: [output] }
+  const page = { page: 'sample', status: 'published', record: folder + 'sample.json', outputs: [output, byoc] }
   const authority = { schema_version: 1, locale: 'en', group: 'guides', cache_eligible: true,
     master_commit: master, dev_baseline_commit: doc.dev_baseline_sha, pages: [page] }
   const receipt = { schema_version: 1, page_id: 'sample', master_sha: master, dev_commit: doc.dev_baseline_sha,
     source_sha256: hash(source), shared_config_sha256: hash('config'), channel: null,
-    active_features: { current: [], next: ['alpha'] },
-    outputs: [{ ...output, channels: { current_sha256: hash('before'), next_sha256: hash('preview') } }] }
+    active_features: { current: [], next: ['alpha', 'beta'] },
+    outputs: [
+      { ...output, channels: { current_sha256: hash('before'), next_sha256: hash('preview') } },
+      { ...byoc, channels: { current_sha256: hash('filtered'), next_sha256: hash('other feature') } },
+    ] }
   const data = new Map([
-    [master + ':' + prefix + 'source.md', source], [master + ':' + prefix + 'page.yaml', config],
+    [sha('2') + ':' + byoc.path, 'filtered'], [sha('3') + ':' + byoc.path, 'filtered'],
     [sha('3') + ':' + alpha, pending], [sha('2') + ':' + folder + '_publication.json', JSON.stringify(authority)],
     [sha('2') + ':' + page.record, JSON.stringify(receipt)], [sha('2') + ':' + output.path, 'body'],
     [sha('3') + ':' + output.path, 'body'],
   ])
   const check = () => featureOutputs(root, 'alpha', 'next', doc, async (commit, file) => Buffer.from(data.get(commit + ':' + file)!))
-  await expect(check()).resolves.toEqual([{ page: 'sample', manual: 'guides', sha256: output.sha256, applies: true }])
+  await expect(check()).resolves.toEqual([
+    { page: 'sample', manual: 'guides', sha256: output.sha256, applies: true },
+    { page: 'sample', manual: 'guides-byoc', sha256: byoc.sha256, applies: false },
+  ])
   for (const [key, replacement] of [
-    [sha('3') + ':' + alpha, 'unrelated'], [sha('3') + ':' + output.path, 'other'],
+    [sha('3') + ':' + byoc.path, 'leaked'], [sha('3') + ':' + alpha, 'unrelated'], [sha('3') + ':' + output.path, 'other'],
     [sha('2') + ':' + output.path, 'other'],
     [sha('2') + ':' + folder + '_publication.json', JSON.stringify({ ...authority, pages: [] })],
     [sha('2') + ':' + folder + '_publication.json', JSON.stringify({ ...authority, pages: [page, page] })],

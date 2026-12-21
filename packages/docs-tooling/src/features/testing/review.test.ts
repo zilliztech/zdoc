@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { expect, it } from 'vitest'
 import { reviewRelease } from '../adapters/review.ts'
-import { alpha, pending, released, repository } from './release-fixture.ts'
+import { alpha, pending, released, repository, samplePage } from './release-fixture.ts'
 
 const path = 'repos/zilliztech/zdoc/pulls/42'
 const reviewer = { type: 'User', id: 17 }
 const author = { type: 'User', id: 12 }
-function fixture() {
+function fixture(sites = '[en]') {
   const { root, commit } = repository()
-  const base = commit({ [alpha]: pending })
-  const head = commit({ [alpha]: released })
+  const base = commit({ ...samplePage, [alpha]: pending.replace('[en]', sites) })
+  const head = commit({ [alpha]: released.replace('[en]', sites) })
   const pull = {
     number: 42, state: 'open', draft: false, user: author, head: { sha: head },
     base: { ref: 'master', sha: base, repo: { id: 660446555 } },
@@ -57,6 +57,13 @@ it('stops on absent, stale, dismissed, self, bot and superseded approvals and on
   await expect(inspect([approval], '17', current)).resolves.toMatchObject({ decision: 'hold', reviewIds: [] })
   await expect(inspect([{ ...approval, commit_id: changed }], '17', current)).resolves.toMatchObject({
     decision: 'hold', reasons: ['manual-change-review'],
+  })
+})
+
+it('holds a reviewed stage-only change outside the English Cloud pilot', async () => {
+  const { inspect, approval } = fixture('[zh-CN]')
+  await expect(inspect([approval])).resolves.toMatchObject({
+    decision: 'hold', reasons: ['outside-feature-pilot'], stageOnly: true,
   })
 })
 

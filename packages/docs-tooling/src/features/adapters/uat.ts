@@ -5,8 +5,8 @@ import { openEnglishUatEvidence } from '../../../../../deploy/contracts/verify-i
 import { readCurrentUat, requireSuccessfulEnglishUat } from '../../../../../scripts/docs-workflow/shared-guides-promote/deployment.mjs'
 import { openJenkinsUatEvidence, type JenkinsPreviewEnvironment } from '../../shared-docs/adapters/jenkins-promotion-evidence.ts'
 import type { JenkinsUatDeployment } from '../../shared-docs/core/promotion.ts'
-import { readPublication } from './github.ts'
-import { pinned, type Stage } from './release.ts'
+import type { readPublication } from './github.ts'
+import { pinned } from './pilot.ts'
 
 type Publication = Awaited<ReturnType<typeof readPublication>>
 const digest = z.string().regex(/^sha256:[a-f0-9]{64}$/)
@@ -63,7 +63,7 @@ function checkViews(candidate: Publication['candidate'], deployed: z.infer<typeo
     if (item.expected !== item.observed) return 'page-check-failed'
     const key = [item.page, item.manual, item.view].join('/')
     if (!required.has(key)) return 'unexpected-page-check'
-    if (required.get(key) !== (item.expected > 0)) return 'unexpected-visibility'
+    if (item.expected !== Number(required.get(key))) return 'unexpected-visibility'
     required.delete(key)
   }
   return required.size ? 'missing-page-check' : null
@@ -98,10 +98,9 @@ export async function inspectUat(publication: Publication, read: ReadDeployment 
   return { candidate, key, deployment, reasons, decision: reasons.length ? 'hold' : 'manual-confirmation-required' }
 }
 
-export async function checkRelease(root: string, run: number, id: string, stage: Stage,
+export async function checkRelease(root: string, publication: Publication,
   options: { build?: string; jenkinsBuild?: string; jenkins: JenkinsPreviewEnvironment; botId?: string;
     views?: unknown; viewsPath?: string }) {
-  const publication = await readPublication(root, run, id, stage)
   let read: ReadDeployment | undefined
   const bot = options.botId
   if (options.jenkinsBuild) {

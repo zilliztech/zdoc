@@ -1,7 +1,8 @@
 import { execFile } from 'node:child_process'
 import { isDeepStrictEqual, promisify } from 'node:util'
 import * as z from 'zod'
-import { compareRelease, pinned } from './release.ts'
+import { OutsidePilot, pilotPages, pinned, revision } from './pilot.ts'
+import { compareRelease } from './release.ts'
 
 const exec = promisify(execFile)
 const repo = 'repos/zilliztech/zdoc'
@@ -66,6 +67,14 @@ export async function reviewRelease(root: string, pr: number, configured: string
   const reasons: string[] = []
   if (pull.draft) reasons.push('draft')
   if (!diff.stageOnly) reasons.push('manual-change-review')
+  else {
+    try {
+      pilotPages(root, pull.head.sha, revision(root, pull.head.sha).catalog, diff.changes[0].id)
+    } catch (error) {
+      if (!(error instanceof OutsidePilot)) throw error
+      reasons.push('outside-feature-pilot')
+    }
+  }
   const decisions = new Map<number, z.infer<typeof review>>()
   for (const row of reviews) {
     if (row.state !== 'COMMENTED') decisions.set(row.user.id, row)
