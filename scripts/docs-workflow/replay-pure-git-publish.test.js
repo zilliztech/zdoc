@@ -2128,7 +2128,7 @@ async function checkFeatureRoutes(fx, promoted) {
 test('Guides feature release promotes and withdraws A across pages and routes while B stays pending', { timeout }, async t => {
   const { fx } = await cloneConvergedFixture(t)
   const { projectCurrentNext } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/core/project-channel.ts'))
-  const { collectHeadings } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/core/links/anchors.ts'))
+  const { collectHeadings, withoutFrontMatter } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/core/links/anchors.ts'))
   const { releaseReport } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/features/report.ts'))
   const declaration = 'releases/features/account.yaml'
   const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
@@ -2142,6 +2142,8 @@ test('Guides feature release promotes and withdraws A across pages and routes wh
   }
   const read = file => fs.readFileSync(path.join(fx.devRoot, file), 'utf8')
   const shared = read('content/en/guides/tutorials/get-started/shared-intro.mdx')
+  // A promoted first paragraph can also populate the SEO description.
+  // Count occurrences in the page body and check metadata separately.
   const check = async promoted => {
     const views = []
     for (const manual of ['guides', 'byoc']) {
@@ -2175,7 +2177,9 @@ test('Guides feature release promotes and withdraws A across pages and routes wh
         if (!promoted) assert.equal(find('second-cloud').customProps.channel, 'retire-in-next')
       }
     }
-    const notes = projectCurrentNext(read('content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md'))
+    const releaseNotes = read('content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md')
+    if (!promoted) assert.doesNotMatch(releaseNotes, /^description:.*Account launch/m)
+    const notes = projectCurrentNext(withoutFrontMatter(releaseNotes))
     assert.equal(notes.currentMarkdown.split('Account launch').length - 1, Number(promoted))
     assert.equal(notes.nextMarkdown.split('Account launch').length - 1, 1)
     views.push(notes.currentMarkdown, notes.nextMarkdown)
