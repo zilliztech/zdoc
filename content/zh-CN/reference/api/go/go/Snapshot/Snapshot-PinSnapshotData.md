@@ -2,7 +2,7 @@
 title: "PinSnapshotData() | Go"
 slug: /go/go/Snapshot-PinSnapshotData
 sidebar_label: "PinSnapshotData()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.0
 last_modified: v3.0.x
 deprecate_since: false
