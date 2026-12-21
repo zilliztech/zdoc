@@ -11,10 +11,12 @@
 export function globMatches(pattern: string, path: string): boolean {
   const escaped = pattern
     .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-    .replaceAll('**', '\0')
+    .replaceAll('**/', '\0S\0')
+    .replaceAll('**', '\0A\0')
     .replaceAll('*', '[^/]*')
     .replaceAll('?', '[^/]')
-    .replaceAll('\0', '.*')
+    .replaceAll('\0S\0', '(?:.*/)?')
+    .replaceAll('\0A\0', '.*')
   return new RegExp(`^(?:${escaped}|.*/${escaped})$`).test(path)
 }
 

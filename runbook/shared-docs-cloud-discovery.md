@@ -11,11 +11,16 @@ that makes the answer visible to layer 2.
 - **Upstream pages** at the group's `lock.next` pin: the full page body plus `manual.yaml`
   metadata, through the shared `cloud-param-lexicon.yaml`. Pages already excluded, transformed or
   registered as `cloud_pages` are not candidates.
-- **SDK source** at the default-branch HEAD (recorded as a full SHA): files carrying an explicit
-  `Zilliz Cloud only` marker (case-insensitive) are the high-precision signal. The marker's file
-  identity, the declarations in the file and the module name produce the semantic anchors. A file
-  that merely contains cloud-looking identifiers shows up in the lexicon-gap list instead; it never
-  enters a config proposal by itself.
+- **SDK source** at the default-branch HEAD (recorded as a full SHA): files carrying any marker
+  pattern declared in the group's `lane.yaml` `capabilities.markers` (case-insensitive) are the
+  high-precision signal. All six groups configure `Zilliz Cloud only`, `Zilliz Cloud-only`, and
+  Java's `@zillizCloudOnly` annotation. The marker's file identity, the declarations in the file
+  and the module name produce the semantic anchors. Files selected by `capabilities.lexicon`
+  `test_file_globs`/`excludes` or the shared generated-path globs (`**/*.pb.ts`, generated protocol
+  bindings) are skipped before scanning, and the Rust `rust-cfg-test` adapter masks inline
+  `#[cfg(test)]` modules while preserving line numbers, so tests never create cloud candidates.
+  A file that merely contains cloud-looking identifiers shows up in the lexicon-gap list instead;
+  it never enters a config proposal by itself.
 - **Lexicon gaps**: identifiers the scanner does not classify yet, for a human to add to
   `packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml` through a reviewed PR.
 
@@ -31,8 +36,10 @@ that makes the answer visible to layer 2.
   that subtree, and the scan applies its caps to the subtree listing. Watchers written for such a
   group carry monorepo-relative paths.
 
-The report is read-only. If a scan changes any of the group's files, the command fails; it writes
-only into `--out`.
+The report is read-only. If a scan changes any of the group's files (including `lane.yaml`), the
+command fails; it writes only into `--out`. The JSON report and Markdown carry explicit truncation
+accounting: page/surface/lexicon-gap omitted counts, file caps, skipped-file breakdown and the
+`truncated` flag, so a capped scan is never read as an all-clear.
 
 Only files with the explicit marker can produce a config proposal. An SDK that encodes Cloud-only
 surface without that phrase (the node SDK's module families, for example) reports page candidates
@@ -132,22 +139,23 @@ merging. The logical path becomes the page identity, so a rename after merge is 
 
 ## Group onboarding status
 
-Current layer coverage for the shared-docs manuals (reviewed 2026-12-20):
+Current layer coverage for the shared-docs manuals (reviewed 2026-12-21):
 
 | Group | Layer 0 discovery | Layer 1 transforms | Layer 2 cloud pages | Notes |
 | --- | --- | --- | --- | --- |
-| `node` | marker-gap report only | yes (`manual.yaml` `transforms`) | yes (`cloud-source.yaml`, `discovery: false` watchers) | 3 transformed upstream pages; cloud pages registered in `manual.yaml`. |
-| `cpp` | source surfaces reported (`discovery: true`) | none | yes (`cloud-source.yaml`) | Cloud-only import request pages registered. |
-| `python` | marker-gap report only | none | yes (`cloud-source.yaml`, `discovery: false`) | `client-session` binds `MilvusClient/Client/session.md`; lock is kept in canonical order. |
-| `java` | `@zillizCloudOnly` source surfaces | none | yes (`cloud-source.yaml`, `discovery: false`) | 12 registered cloud pages tracked from `milvus-io/milvus-sdk-java`. |
-| `go` | marker-gap report only | none | yes (`cloud-source.yaml`, `discovery: false`) | Monorepo subtree `milvus-io/milvus` `client/`; hand-authored pages `Client/session.md` and `DataImport/CloudBulkImport.md`. |
-| `rust` | source surfaces reported | yes (`Client/ConnectConfig.md`) | yes (`cloud-source.yaml`, `discovery: false`) | Re-entered after `Client/MilvusClientV2Session.md` became a registered cloud page; no `cloud-state.yaml` exit entry remains. |
+| `node` | marker-gap report only | yes (`manual.yaml` `transforms`) | yes (`cloud-source.yaml`, 12 watchers: 10 `discovery: true`, 2 `discovery: false`) | 3 transformed upstream pages; cloud pages registered in `manual.yaml`. |
+| `cpp` | source surfaces reported (`discovery: true`) | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: true`) | D7 session watchers `Client/Session.md` (`MilvusClientV2.h`) and `Client/MilvusClientV2Session.md` (`MilvusClientV2Session.h`), plus cloud-only import request pages. |
+| `python` | marker-gap report only | none | yes (`cloud-source.yaml`, 6 watchers: all `discovery: false`) | `client-session` binds `MilvusClient/Client/session.md`; lock is kept in canonical order. |
+| `java` | `@zillizCloudOnly` source surfaces (`capabilities.markers`) | none | yes (`cloud-source.yaml`, 12 watchers: all `discovery: false`) | 12 registered cloud pages tracked from `milvus-io/milvus-sdk-java`. |
+| `go` | marker-gap report only | none | yes (`cloud-source.yaml`, 2 watchers: all `discovery: false`) | Monorepo subtree `milvus-io/milvus` `client/`; hand-authored pages `Client/session.md` and `DataImport/CloudBulkImport.md`; `_test.go` excluded from lexicon discovery. |
+| `rust` | source surfaces reported (`rust-cfg-test` masks inline tests) | yes (`Client/ConnectConfig.md`) | yes (`cloud-source.yaml`, 1 watcher: `discovery: false`) | Re-entered after `Client/MilvusClientV2Session.md` became a registered cloud page; no `cloud-state.yaml` exit entry remains. |
 | `guides` | n/a (no SDK repository) | n/a | n/a | Guides use the separate cloud Guides lane. |
 
-An SDK without `Zilliz Cloud only` source markers stays hand-authored (`discovery: false`) until
-the marker convention is adopted upstream; source markers feed the discovery report, not a config
-rewrite for an already configured group. Cloud-only pages live in `shared-docs/<group>/content/`;
-they are not contributed to the open-source `web-content` repository.
+An SDK without `Zilliz Cloud only` / `Zilliz Cloud-only` / `@zillizCloudOnly` source markers stays
+hand-authored (`discovery: false`) until the marker convention is adopted upstream; source markers
+feed the discovery report, not a config rewrite for an already configured group. Cloud-only pages
+live in `shared-docs/<group>/content/`; they are not contributed to the open-source `web-content`
+repository.
 
 ## Failure modes
 
@@ -157,8 +165,8 @@ they are not contributed to the open-source `web-content` repository.
   continue, and the artifact is retained.
 - **Pins unreadable**: page presence degrades to `unknown`, so no config proposal is emitted for a
   page whose absence is unproven.
-- **Scan cap reached**: the report sets `truncated`; treat it as "not an all-clear", not as "no
-  cloud surfaces".
+- **Scan cap reached**: the report sets `truncated` and reports omitted candidate/proposal counts
+  plus skipped-file counts; treat it as "not an all-clear", not as "no cloud surfaces".
 - **A validation dispatch fails after the PR is opened**: the PR exists, but a bot-authored PR
   gets no native `pull_request` runs. Re-run
   `node scripts/docs-workflow/dispatch-pr-validation.js --pr <number> --repo <owner/repo> --execute`
@@ -178,7 +186,13 @@ never the delivery token.
 
 ## Boundaries
 
-- Discovery never writes `manual.yaml`, `content/`, an authored `cloud-source.yaml`, or the lexicon.
+- Discovery never writes `manual.yaml`, `content/`, an authored `cloud-source.yaml`, the lexicon,
+  or `lane.yaml`.
 - The model is not involved: the scan and the config bytes are deterministic, so a proposal can be
   reproduced from the report.
 - An already-configured group is reported, never rewritten. Its config is a human-owned surface.
+- D2 policy is declared in `capabilities.upstream_contribution`: `content: disabled` means cloud-only
+  content, pages or fragments are never written to upstream `web-content`; `markers.mode: propose-pr`
+  requires `marker_only: true`, `approval: required` and `draft_pr: true`. The manual-update lanes
+  only emit advisory `propose_upstream_marker` requests (including host-composed audit candidates)
+  and never open an upstream PR automatically.

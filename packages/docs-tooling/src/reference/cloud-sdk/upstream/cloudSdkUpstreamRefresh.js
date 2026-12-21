@@ -37,6 +37,12 @@ const {restUniverse, verify: verifyParity} = require('../cloudSdkParity')
 const {findSdkReleaseTag, latestStableRelease, loadCloudSdkUpstreamLock, scanSdkTags} = require('./cloudSdkUpstreamRelease')
 const {extractSourceSkeleton} = require('./cloudSdkSkeleton')
 const {
+  assertCloudSdkTranslationComplete,
+  buildTranslationReport,
+  runCloudSdkSummaryTranslation,
+  writeTranslationPendingArtifact,
+} = require('./cloudSdkTranslation')
+const {
     AGENT_BODY_BUDGET,
     AGENT_BODY_HARD_CAP,
     assertCandidateIsolation,
@@ -521,6 +527,21 @@ function renderRefreshReportMarkdown(report) {
         if (report.agent && report.agent.status !== 'off') {
             lines.push(...renderAgentSection(report.agent, {collapsed}))
         }
+        if (report.translation) {
+            const {complete, counts, pending = [], mode, status, reason} = report.translation
+            lines.push('')
+            lines.push('### Translation (zh-CN summaries)')
+            lines.push('')
+            lines.push(`- stage: \`${mode ?? 'report'}\` · status: **${status ?? 'report'}**${reason ? ` (${reason})` : ''}`)
+            if (complete) {
+                lines.push(`- all ${counts?.total ?? 0} page summary key(s) present under \`summaries\` (reviewed or translated; D8 single source, no \`methodSummaries\`)`)
+            } else {
+                lines.push(`- status code: \`${report.translation.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` — ${counts?.pending ?? pending.length} of ${counts?.total ?? 0} summary key(s) pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}); report mode lists them, stage/apply/publish fail closed`)
+                if (pending.length > 0) {
+                    lines.push(`- pending keys: ${pending.slice(0, 20).map(entry => `\`${entry.key}\` (${entry.reason})`).join(', ')}${pending.length > 20 ? ` (+${pending.length - 20} more in \`translation-pending.json\`)` : ''}`)
+                }
+            }
+        }
         if (report.parity) {
             lines.push('')
             lines.push('### Verification in this run')
@@ -531,6 +552,9 @@ function renderRefreshReportMarkdown(report) {
             lines.push('### Review checklist')
             lines.push('')
             lines.push('- [ ] Curate the seeded summaries listed above (the only prose a refresh writes is the docstring seed).')
+            if (report.translation && report.translation.complete === false) {
+                lines.push('- [ ] Fill the pending zh-CN summary keys listed under Translation; stage/apply/publish fail closed until every page summary is present.')
+            }
             lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
             lines.push('- [ ] Removed services / methods: confirm the retired pages and anchors are intended upstream removals.')
             lines.push('- [ ] Changed methods: read the params / http / pagination sections of the affected method pages.')
@@ -590,8 +614,59 @@ async function runRefresh({
     // `--agent-decisions` replay: re-validate a recorded agent-decisions.jsonl
     // at zero cost instead of calling the gateway (plan §7.3).
     agentReplayContent = null,
+    // Staging mode (US-01/03/08B): `report` is read-only, `stage` writes only
+    // the isolated staging tree, `apply` installs after every gate. Omitted
+    // keeps the legacy `--apply` behavior (apply=true -> apply, else report).
+    mode = null,
+    // Cloud-sdk zh-CN summaries translation stage (D1): shared stage mode
+    // resolved on the staged tree. Stage/apply default `apply` (translate
+    // missing/changed keys and fail closed if incomplete); report always runs
+    // the zero-call report mode.
+    translationMode = null,
+    translationClient = null,
+    translationCreateClient = null,
+    translationEnv = undefined,
+    translationLimits = {},
+    translationCache = undefined,
+    translationChangedKeys = [],
+    translationProvider = undefined,
+    translationNow = undefined,
+    translationSleep = undefined,
+    translationHooks = undefined,
+    translationModel = undefined,
+    translationMissingKey = 'degrade',
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
+    const effectiveMode = mode ?? (apply ? 'apply' : 'report')
+    if (!['report', 'stage', 'apply'].includes(effectiveMode)) {
+        fail('CLOUD_SDK_REFRESH_MODE_INVALID', `mode must be one of report, stage, apply; got ${JSON.stringify(effectiveMode).slice(0, 60)}`)
+    }
+    const stageEnabled = effectiveMode !== 'report'
+    const installEnabled = effectiveMode === 'apply'
+    const effectiveTranslationMode = effectiveMode === 'report' ? 'report' : (translationMode ?? 'apply')
+
+    async function translateMeta(metaDir, runTranslationMode) {
+        const translation = await runCloudSdkSummaryTranslation({
+            metaDir,
+            mode: runTranslationMode,
+            changedKeys: translationChangedKeys,
+            ...(translationClient ? {client: translationClient} : {}),
+            ...(translationCreateClient ? {createClient: translationCreateClient} : {}),
+            ...(translationEnv !== undefined ? {env: translationEnv} : {}),
+            ...(translationLimits ? {limits: translationLimits} : {}),
+            ...(translationCache !== undefined ? {cache: translationCache} : {}),
+            ...(translationProvider !== undefined ? {provider: translationProvider} : {}),
+            ...(translationNow !== undefined ? {now: translationNow} : {}),
+            ...(translationSleep !== undefined ? {sleep: translationSleep} : {}),
+            ...(translationHooks !== undefined ? {hooks: translationHooks} : {}),
+            ...(translationModel !== undefined ? {model: translationModel} : {}),
+            missingKey: translationMissingKey,
+        })
+        const pendingArtifactPath = outDir
+            ? writeTranslationPendingArtifact(translation.pending, outDir)
+            : null
+        return {translation, pendingArtifactPath}
+    }
     // The lock lives one level below meta/ (`meta/upstream/`), so the default
     // meta tree — what the workflow and the runbook's --apply use, neither of
     // which passes --meta — is exactly one level up from the lock.
@@ -620,7 +695,24 @@ async function runRefresh({
         fail('CLOUD_SDK_UPSTREAM_RELEASE_OLDER', `target release ${target.version} is older than pinned ${source.release.version}`)
     }
     if (comparison === 0) {
-        return writeRefreshReport({...base, status: 'current', to: null}, outDir)
+        let translation = null
+        if (effectiveMode === 'report') {
+            const {translation: reportTranslation, pendingArtifactPath} = await translateMeta(committedMeta, 'report')
+            const gate = assertCloudSdkTranslationComplete({pending: reportTranslation.pending, mode: 'report'})
+            translation = buildTranslationReport({
+                result: reportTranslation.result,
+                pending: reportTranslation.pending,
+                gate,
+                gateMode: 'report',
+                artifactPath: pendingArtifactPath,
+            })
+        }
+        return writeRefreshReport({
+            ...base,
+            status: 'current',
+            to: null,
+            ...(translation ? {translation} : {}),
+        }, outDir)
     }
 
     // The diff — and the narrative mirror after it — start from the pinned
@@ -671,10 +763,12 @@ async function runRefresh({
         let agent = null
         let parity = null
         let generation = null
-        if (apply) {
+        let translation = null
+        if (stageEnabled) {
             // Stage, mirror, verify, and only then install: nothing under the
             // committed meta tree changes until the regenerated tree has
-            // passed parity and generated a full page set.
+            // passed translation completeness, parity and generated a full
+            // en + zh-CN page set.
             const stage = path.join(scratch, 'stage')
             const stagedMeta = path.join(stage, 'meta')
             const {bootstrapFromSkeleton} = await import(pathToFileURL(BOOTSTRAP).href)
@@ -727,6 +821,24 @@ async function runRefresh({
                     if (recorded) writeJsonAtomic(path.join(scratch, 'agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
                 }
             }
+            // Shared zh-CN summary translation stage (US-08B, D1): runs on the
+            // final staged prose (after the agent applier), writes reviewed/
+            // translated values into the staged overlay and emits the
+            // validated translation-pending.json artifact. Stage/apply fail
+            // closed below when any page summary key is still missing or
+            // changed; report never reaches this branch.
+            const {translation: stageTranslation, pendingArtifactPath} = await translateMeta(stagedMeta, effectiveTranslationMode)
+            const translationGate = assertCloudSdkTranslationComplete({
+                pending: stageTranslation.pending,
+                mode: effectiveMode,
+            })
+            translation = buildTranslationReport({
+                result: stageTranslation.result,
+                pending: stageTranslation.pending,
+                gate: translationGate,
+                gateMode: effectiveMode,
+                artifactPath: pendingArtifactPath,
+            })
             // The mirrored fragments and the mirrored inventory must agree
             // here, on the staged tree, so an inconsistency fails the refresh
             // itself instead of the workflow's publication-contract step.
@@ -739,31 +851,66 @@ async function runRefresh({
                 outputRoot: path.join(stage, 'generated'),
                 fragmentRoot: stagedMeta,
                 categoriesPath: path.join(stagedMeta, 'categories.json'),
-                // The staging smoke gate stays English-only: a refresh that adds
-                // a page has no zh overlay for it yet, and publication validation
-                // fails closed on the missing zh summary until the PR adds one.
-                locales: ['en'],
+                // The staging smoke gate generates both published locales: a
+                // refresh that adds a page or method must have its zh-CN
+                // summary overlay complete in the same change (D1).
+                locales: ['en', 'zh-CN'],
                 toolingSha: '0'.repeat(40),
                 generatedAt,
             })
             generation = {pages: generated.pages.length, manifests: Object.keys(generated.manifests).sort()}
 
-            installMetaTree({
-                from: stagedMeta,
-                to: committedMeta,
-                skeletonPath: committedSkeleton,
-                lockPath,
-                lock: refreshedLock(lock, {version: target.version, tag: target.tag, commit: target.commit, now: generatedAt}),
-            })
+            if (installEnabled) {
+                installMetaTree({
+                    from: stagedMeta,
+                    to: committedMeta,
+                    skeletonPath: committedSkeleton,
+                    lockPath,
+                    lock: refreshedLock(lock, {version: target.version, tag: target.tag, commit: target.commit, now: generatedAt}),
+                })
+            }
+        } else {
+            // Report mode is read-only for the committed tree: bootstrap and
+            // mirror into a throwaway preview so the pending list names the
+            // exact new/changed page summaries the next stage/apply must fill.
+            const previewRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-translation-report-'))
+            try {
+                const previewMeta = path.join(previewRoot, 'meta')
+                const {bootstrapFromSkeleton} = await import(pathToFileURL(BOOTSTRAP).href)
+                bootstrapFromSkeleton({
+                    skeleton: extractedRoot,
+                    restMeta: restMetaDir,
+                    verifiedAt: generatedAt,
+                    out: previewMeta,
+                    nextChannel: readCloudSdkLandingGate(committedMeta) ? 'include' : 'none',
+                })
+                mirrorNarrativeLayer({
+                    from: committedMeta,
+                    to: previewMeta,
+                    docstringChanged: {pages: new Set(diff.services.docstringChanged), methods: new Set(diff.methods.docstringChanged)},
+                })
+                const {translation: reportTranslation, pendingArtifactPath} = await translateMeta(previewMeta, 'report')
+                const gate = assertCloudSdkTranslationComplete({pending: reportTranslation.pending, mode: 'report'})
+                translation = buildTranslationReport({
+                    result: reportTranslation.result,
+                    pending: reportTranslation.pending,
+                    gate,
+                    gateMode: 'report',
+                    artifactPath: pendingArtifactPath,
+                })
+            } finally {
+                fs.rmSync(previewRoot, {recursive: true, force: true})
+            }
         }
 
         return writeRefreshReport({
             ...base,
-            status: apply ? 'applied' : 'refresh-available',
+            status: effectiveMode === 'apply' ? 'applied' : effectiveMode === 'stage' ? 'staged' : 'refresh-available',
             to: {version: target.version, tag: target.tag, commit: target.commit},
             diff,
             ...(narrative ? {narrative} : {}),
             ...(agent ? {agent} : {}),
+            ...(translation ? {translation} : {}),
             ...(parity ? {parity, generation} : {}),
         }, outDir)
     } finally {

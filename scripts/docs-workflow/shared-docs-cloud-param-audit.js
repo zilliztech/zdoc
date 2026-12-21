@@ -81,6 +81,12 @@ const { codeOnlyLines, isCodeShapedIdentifier } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'code-tokens.ts'))
 const { parseLock } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'lock.ts'))
+const {
+    classifyCloudSourcePath,
+    normalizeCloudCapabilities,
+    sourceScanContent,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-capabilities.ts'))
+const { parseLaneConfig } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config.js'))
 
 const LEXICON_FILE = 'packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml'
 // A whole-tree T1 scan is bounded: the audit must finish on a laptop, and a truncated scan is
@@ -146,6 +152,23 @@ const readText = (file, { optional = false } = {}) => {
         if (optional && error.code === 'ENOENT') return undefined
         throw error
     }
+}
+
+/** Read and validate the group's lane.yaml capabilities when present. Absent keeps the
+ * historical defaults so synthetic fixtures and not-yet-onboarded groups keep working. */
+function loadGroupLaneConfig(sharedDocs, group) {
+    const file = path.join(sharedDocs, group, 'lane.yaml')
+    let text
+    try {
+        text = fs.readFileSync(file, 'utf8')
+    } catch (error) {
+        if (error.code === 'ENOENT') return null
+        throw error
+    }
+    const relative = `shared-docs/${group}/lane.yaml`
+    const config = parseLaneConfig(text, { file: relative })
+    if (config.id !== group) fail(`LANE_CONFIG_SEMANTIC_INVALID: ${relative}: id ${config.id} does not match group ${group}`)
+    return { config, file: relative }
 }
 
 const errorsToMessage = errors => errors.map(error => `${error.code}: ${error.message}`).join('\n')
@@ -327,10 +350,14 @@ async function runAudit(options) {
     }
 
     const groupName = path.basename(groupDir)
+    const lane = loadGroupLaneConfig(sharedDocs, groupName)
+    const capabilities = normalizeCloudCapabilities(lane?.config.capabilities)
+    const lexiconFile = capabilities.lexicon.file || LEXICON_FILE
+    const lexiconPath = path.isAbsolute(lexiconFile) ? lexiconFile : path.join(REPOSITORY_ROOT, lexiconFile)
     const configText = proseOnly ? undefined : readText(path.join(groupDir, 'cloud-source.yaml'))
     const lockText = proseOnly ? undefined : readText(path.join(groupDir, 'cloud-source.lock.yaml'))
     const manualText = readText(path.join(groupDir, 'manual.yaml'))
-    const lexiconText = readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))
+    const lexiconText = readText(lexiconPath)
 
     let config = null
     let lock = null
@@ -344,7 +371,7 @@ async function runAudit(options) {
         const shapeErrors = validateCloudSourceLockShape(config, lock, { file: `${groupName}/cloud-source.lock.yaml` })
         if (shapeErrors.length) fail(errorsToMessage(shapeErrors))
     }
-    const parsedLexicon = loadCloudParamLexicon(lexiconText, { file: LEXICON_FILE })
+    const parsedLexicon = loadCloudParamLexicon(lexiconText, { file: lexiconFile })
     if ('errors' in parsedLexicon) fail(errorsToMessage(parsedLexicon.errors))
     const lexicon = parsedLexicon.lexicon
     if (!proseOnly) {
@@ -477,12 +504,16 @@ async function runAudit(options) {
             scanned_bytes: 0,
             limits: { max_files: MAX_SCAN_FILES, max_file_bytes: MAX_SCAN_FILE_BYTES, max_total_bytes: MAX_SCAN_TOTAL_BYTES },
             truncated: false,
+            skipped_breakdown: { cap: 0, too_large: 0, unreadable: 0 },
+            filtered_files: { test: 0, generated: 0, excluded: 0 },
+            proposals_total: 0,
+            omitted_proposals: 0,
             in_binding: 0,
             out_of_binding: 0,
             scopes: [],
         },
     }
-    const scan = proseOnly ? emptyScan : scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
+    const scan = proseOnly ? emptyScan : scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames, capabilities })
 
     // -----------------------------------------------------------------------------------
     // The four tables.
@@ -585,10 +616,22 @@ async function runAudit(options) {
             .sort()
             .map(name => [name, lock.watchers[name].commit])),
         lexicon: {
-            file: LEXICON_FILE,
+            file: lexiconFile,
             schema_version: lexicon.schemaVersion,
             classes: lexicon.classes.map(cloudClass => cloudClass.key),
             threshold: lexicon.discovery.threshold,
+        },
+        lane_config: { file: lane?.file ?? null, present: lane !== null },
+        capabilities: {
+            markers: capabilities.markers,
+            lexicon: {
+                file: lexiconFile,
+                excludes: capabilities.lexicon.excludes,
+                test_file_globs: capabilities.lexicon.test_file_globs,
+                test_block_adapter: capabilities.lexicon.test_block_adapter,
+            },
+            discovery: capabilities.discovery,
+            upstream_contribution: capabilities.upstream_contribution,
         },
         counts: {
             manual_pages: manualPages.length,
@@ -628,7 +671,7 @@ async function runAudit(options) {
         kind: 'shared-docs-cloud-param-lexicon-proposals',
         group: groupName,
         generated_by: 'scripts/docs-workflow/shared-docs-cloud-param-audit.js',
-        lexicon_file: LEXICON_FILE,
+        lexicon_file: lexiconFile,
         note: 'Advisory only. Nothing edits the lexicon automatically: review an entry, add the class'
             + ' (or its negative context) to the YAML with its trigger sample, and land it in a reviewed PR.',
         threshold: lexicon.discovery.threshold,
@@ -652,11 +695,13 @@ async function runAudit(options) {
         config: hashOrEmpty(readText(path.join(groupDir, 'cloud-source.yaml'), { optional: true })),
         lock: hashOrEmpty(readText(path.join(groupDir, 'cloud-source.lock.yaml'), { optional: true })),
         manual: hashOrEmpty(readText(path.join(groupDir, 'manual.yaml'))),
-        lexicon: hashOrEmpty(readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))),
+        lane: hashOrEmpty(readText(path.join(groupDir, 'lane.yaml'), { optional: true })),
+        lexicon: hashOrEmpty(readText(lexiconPath)),
         content: contentHash(),
     })
     const before = {
         config: hashOrEmpty(configText), lock: hashOrEmpty(lockText), manual: hashOrEmpty(manualText),
+        lane: hashOrEmpty(readText(path.join(groupDir, 'lane.yaml'), { optional: true })),
         lexicon: hashOrEmpty(lexiconText), content: contentHash(),
     }
     const after = inputs()
@@ -675,7 +720,7 @@ async function runAudit(options) {
  * reported as such (`scan.truncated`), so "no proposals" is never mistaken for "nothing in
  * the tree".
  */
-function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames }) {
+function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames, capabilities = normalizeCloudCapabilities(undefined) }) {
     // Which files a page boundary actually covers. A v2 watcher narrows with `paths`; a v1
     // watcher declares no narrowing, so its whole scope is the page's scope (the legacy
     // whole-diff behaviour the extraction still honours).
@@ -685,6 +730,8 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
     let totalBytes = 0
     let scannedFiles = 0
     let skippedFiles = 0
+    const skippedBreakdown = { cap: 0, too_large: 0, unreadable: 0 }
+    const filteredFiles = { test: 0, generated: 0, excluded: 0 }
     const occurrences = new Map()   // identifier → { score, signals, locations[] }
 
     const uniqueWatches = []
@@ -705,26 +752,36 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
         }
         byWatcher.push({ watcher: watch.watcher.name, pin, files: files.length })
         for (const file of files) {
-            if (scannedFiles >= MAX_SCAN_FILES || totalBytes >= MAX_SCAN_TOTAL_BYTES) { skippedFiles++; continue }
             if (seenFiles.has(`${pin}\u0000${file}`)) continue
             seenFiles.add(`${pin}\u0000${file}`)
+            const classification = classifyCloudSourcePath(file, lexicon, capabilities)
+            if (classification !== 'source') { filteredFiles[classification]++; continue }
+            if (scannedFiles >= MAX_SCAN_FILES || totalBytes >= MAX_SCAN_TOTAL_BYTES) {
+                skippedBreakdown.cap++
+                skippedFiles++
+                continue
+            }
             let text
             try {
                 text = fileAtPin(sourceRepo, pin, file)
             } catch {
+                skippedBreakdown.unreadable++
                 skippedFiles++
                 continue
             }
             const bytes = Buffer.byteLength(text, 'utf8')
-            if (bytes > MAX_SCAN_FILE_BYTES) { skippedFiles++; continue }
-            if (totalBytes + bytes > MAX_SCAN_TOTAL_BYTES) { skippedFiles++; continue }
+            if (bytes > MAX_SCAN_FILE_BYTES) { skippedBreakdown.too_large++; skippedFiles++; continue }
+            if (totalBytes + bytes > MAX_SCAN_TOTAL_BYTES) { skippedBreakdown.too_large++; skippedFiles++; continue }
             totalBytes += bytes
             scannedFiles++
+            // Lane-configured inline test blocks (Rust `#[cfg(test)]`) are masked before any
+            // marker or identifier scan, preserving line numbers while removing test-only noise.
+            const scanText = sourceScanContent(file, text, capabilities)
             // Code only: a comment or a string literal next to the code is prose, and its words
             // are not parameters (`The`, `This`, `applies`, `IVF` were the first review
             // complaint). The raw line stays available as scoring context, so a docstring that
             // names the concept still contributes the docstring signal.
-            const lines = codeOnlyLines(text, file)
+            const lines = codeOnlyLines(scanText, file)
             const lineClasses = lines.map(() => [])
             const known = new Set()
             for (const [index, { code, raw }] of lines.entries()) {
@@ -790,10 +847,12 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
         }
     }
 
-    const proposals = [...occurrences.values()]
+    const sortedOccurrences = [...occurrences.values()]
         .sort((left, right) => Number(right.in_binding) - Number(left.in_binding)
             || right.score - left.score || right.occurrences - left.occurrences
             || (left.identifier < right.identifier ? -1 : 1))
+    const proposalsTotal = sortedOccurrences.length
+    const proposals = sortedOccurrences
         .slice(0, MAX_PROPOSALS)
         .map(entry => ({
             identifier: entry.identifier,
@@ -807,6 +866,7 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
             occurrences: entry.occurrences,
             locations: entry.locations,
         }))
+    const omittedProposals = Math.max(0, proposalsTotal - proposals.length)
     return {
         proposals,
         summary: {
@@ -814,7 +874,11 @@ function scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
             skipped_files: skippedFiles,
             scanned_bytes: totalBytes,
             limits: { max_files: MAX_SCAN_FILES, max_file_bytes: MAX_SCAN_FILE_BYTES, max_total_bytes: MAX_SCAN_TOTAL_BYTES },
-            truncated: skippedFiles > 0,
+            truncated: skippedFiles > 0 || omittedProposals > 0,
+            skipped_breakdown: skippedBreakdown,
+            filtered_files: filteredFiles,
+            proposals_total: proposalsTotal,
+            omitted_proposals: omittedProposals,
             in_binding: proposals.filter(proposal => proposal.binding === 'in').length,
             out_of_binding: proposals.filter(proposal => proposal.binding === 'out').length,
             scopes: byWatcher,
@@ -853,7 +917,9 @@ function renderReport({ report, proposals }, outDir) {
     lines.push(`- Lexicon: \`${report.lexicon.file}\` (${report.lexicon.classes.length} classes, threshold ${report.lexicon.threshold})`)
     lines.push(`- Manual pages scanned: ${report.counts.manual_pages} (${report.counts.registered_cloud_pages} registered cloud pages, ${report.counts.bound_pages} bound)`)
     lines.push(`- Prose hits: ${report.counts.prose_hits} (${report.counts.suppressed_hits} suppressed by a negative context)`)
-    lines.push(`- Source scan: ${report.scan.summary.scanned_files} file(s), ${report.scan.summary.skipped_files} skipped, truncated=${report.scan.summary.truncated}`)
+    const skippedBreakdown = report.scan.summary.skipped_breakdown ?? { cap: 0, too_large: 0, unreadable: 0 }
+    const filteredFiles = report.scan.summary.filtered_files ?? { test: 0, generated: 0, excluded: 0 }
+    lines.push(`- Source scan: ${report.scan.summary.scanned_files} file(s), ${report.scan.summary.skipped_files} skipped (cap ${skippedBreakdown.cap}, too large ${skippedBreakdown.too_large}, unreadable ${skippedBreakdown.unreadable}), filtered ${filteredFiles.test} test / ${filteredFiles.generated} generated / ${filteredFiles.excluded} excluded file(s), truncated=${report.scan.summary.truncated}, omitted proposals=${report.scan.summary.omitted_proposals ?? 0}`)
     if (report.upstream.probed) {
         lines.push(`- Upstream checkout: \`${report.upstream.repo}\` at \`${report.upstream.source_dir}\`; pins current=\`${report.upstream.pins.current}\`, next=\`${report.upstream.pins.next}\``)
     } else {
@@ -905,6 +971,9 @@ function renderReport({ report, proposals }, outDir) {
                 'review only.', '')
         }
         if (proposals.proposals.length > 25) lines.push(`(${proposals.proposals.length - 25} more in the JSON artifact)`, '')
+        if ((proposals.scan?.omitted_proposals ?? 0) > 0) {
+            lines.push(`(${proposals.scan.omitted_proposals} proposal(s) were omitted beyond the ${MAX_PROPOSALS}-proposal cap; the scan is truncated, not an all-clear)`, '')
+        }
     }
     lines.push('These are proposals only: nothing edits the lexicon, `manual.yaml` or `content/`.', '')
     lines.push(`Artifacts: \`${path.join(outDir, 'cloud-param-audit.json')}\`, \`${path.join(outDir, proposals.proposals_file ?? 'cloud-param-lexicon-proposals.json')}\``)

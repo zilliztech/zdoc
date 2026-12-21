@@ -117,6 +117,24 @@ gates), with the pinned SDK source as the capability truth.
   regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
   the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
   ja-JP remains deferred (D8).
+- **PR-8a / US-08B landed (2026-12-21):** cloud-sdk zh-CN `summaries` land in
+  the same refresh/PR as English through the shared translation stage
+  (`common/upstream/translation-stage.js`) and shared D6 provider chain
+  (`AGENTIC_*`/`DEEPSEEK_*` fallback). `upstream/cloudSdkTranslation.js`
+  supplies the key model — one `summaries[slug]` per page, method pages
+  included, never `methodSummaries` — and validates placeholders/code tokens
+  through the stage hook. Existing reviewed entries are preserved; new or
+  changed keys are written back to the staged overlay with an optional
+  `meta/i18n/zh-CN.provenance.json` source-hash sidecar. `report` mode makes
+  zero calls, writes nothing to the meta tree and emits the exact
+  `translation-pending.json` list with `CLOUD_SDK_TRANSLATION_PENDING`;
+  `stage`/`apply`/`publish` fail closed when any summary remains pending,
+  leaving the committed tree and lock untouched. The staging smoke generates
+  both `en` and `zh-CN`, the publication contract validates completeness per
+  page and per method from `summaries` (missing overlay still
+  `CLOUD_SDK_TRANSLATION_MISSING`, legacy `methodSummaries` ignored), and the
+  refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
+  P3b docstrings/params/examples remain out of scope.
 
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
