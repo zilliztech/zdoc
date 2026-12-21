@@ -2295,39 +2295,52 @@ test('Guides feature impact compares a body-only stage edit against the full pub
 })
 
 test('Guides feature page cache preserves both sites on promotion and withdrawal', { timeout: 2 * timeout }, async t => {
-  const { fx } = await cloneConvergedFixture(t)
-  const { prepareFeatureCache } = loadTypeScript(
-    path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/adapters/handoff/feature-cache.ts'),
+  const { fx, devTip } = await cloneConvergedFixture(t)
+  const { createHash, generateKeyPairSync, sign } = require('node:crypto')
+  const { publicKey, privateKey } = generateKeyPairSync('ed25519')
+  const { createFeatureRun } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/adapters/handoff/feature-artifact.ts'),
   )
+  const producer = (master, dev, run) => ({
+    repository: 'zilliztech/zdoc', workflow: '.github/workflows/sync-master-tooling-to-dev.yml',
+    ref: 'refs/heads/master', master, dev, run, attempt: 1,
+  })
+  function retain(cache, expected, published) {
+    const read = file => execFileSync('git', ['show', published + ':' + file], { cwd: fx.masterRoot })
+    const authority = JSON.parse(read('generated/en/manifests/cloud-pages/guides/_publication.json'))
+    assert.equal(authority.master_commit, expected.master)
+    assert.equal(authority.dev_baseline_commit, expected.dev)
+    const receipts = new Map(authority.pages.map(row =>
+      [row.page, createHash('sha256').update(read(row.record)).digest('hex')]))
+    const bytes = cache.finish(receipts)
+    const signature = sign(null, bytes, privateKey)
+    return { publicKey, expected, receipts, conclusion: 'success', read: () => ({ bytes, signature }) }
+  }
   const declaration = 'releases/features/account.yaml'
   const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
   let base = commitMasterChange(fx, {
     [declaration]: pending,
     'cloud-docs/guides/pages/cloud-guide/source.md': '# Cloud Guide\n\nStable.\n\n<Feature id="account">Accounts.</Feature>\n',
   }, 'docs: preview accounts')
-  const initial = await publishPureGitGuides(featureReplayOptions(fx, base, '4950'))
+  const seed = producer(base, devTip, '4950')
+  const cold = createFeatureRun({ repositoryRoot: fx.masterRoot, producer: seed })
+  const initial = await publishPureGitGuides({
+    ...featureReplayOptions(fx, base, seed.run), dependencies: offlineDeps({ buildCloudPageFn: cold.buildPageFn }),
+  })
   assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
   let dev = initial.resultSha
+  let prior = retain(cold, seed, dev)
   for (const [stage, runId] of [['current', '4951'], ['next', '4952']]) {
-    const baselineRoot = path.join(fx.root, 'baseline-' + stage)
-    git(fx.root, 'clone', '--branch', 'dev', fx.remoteGit, baselineRoot)
-    assert.equal(git(baselineRoot, 'rev-parse', 'HEAD'), dev)
     const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: ' + stage) }, 'docs: ' + stage)
     const remote = 'cache-' + stage
     const fork = path.join(fx.root, remote + '.git')
     git(fx.root, 'clone', '--bare', fx.remoteGit, fork)
     git(fx.masterRoot, 'remote', 'add', remote, fork)
     const start = performance.now()
-    const cache = await prepareFeatureCache({ repositoryRoot: fx.masterRoot, base, head, dev }, async buildPageFn => {
-      const snapshotPath = path.join(baselineRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
-      const result = await cloudSources.generateCloudSources({
-        workspace: fx.masterRoot, baselineRoot, masterSha: base, devBaselineSha: dev,
-        snapshotPath, previousSnapshotPath: snapshotPath, forceRebuild: true, buildPageFn,
-        outDir: path.join(fx.runnerTemp, 'warm-' + stage),
-      })
-      return result.bundle
-    })
-    const warmMs = Math.round(performance.now() - start)
+    const current = producer(head, dev, runId)
+    const cache = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current, prior })
+    assert.equal(cache.status, 'verified')
+    const restoreMs = Math.round(performance.now() - start)
     // The TOC snapshot includes wall time in the authenticated Shared and
     // localized digests. Pin Date in the test only. Keep performance.now real.
     t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
@@ -2352,20 +2365,21 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
     const full = await run({})
     const incremental = await run({ remote, dependencies: offlineDeps({ buildCloudPageFn: cache.buildPageFn }) })
     t.mock.timers.reset()
-    t.diagnostic(JSON.stringify({ stage, warmMs, full, incremental, audit: cache.audit }))
+    t.diagnostic(JSON.stringify({ stage, restoreMs, full, incremental, audit: cache.audit }))
     assert.equal(git(fx.masterRoot, 'diff', '--name-only', full.sha, incremental.sha), '')
     assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
       git(fx.masterRoot, 'rev-parse', incremental.sha + '^{tree}'))
     assert.equal(cache.audit.length, 3)
     assert.deepEqual(cache.audit.filter(row => row.reason !== 'hit').map(row => row.page), ['cloud-guide'])
     for (const row of cache.audit) {
-      assert.equal(row.compiled.master, row.page === 'cloud-guide' ? head : base)
+      assert.equal(row.compiled.master, row.page === 'cloud-guide' ? head : seed.master)
       assert.equal(row.published.master, head)
       assert.equal(row.published.dev, dev)
       const file = 'generated/en/manifests/cloud-pages/guides/' + row.page + '.json'
       assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
         git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
     }
+    prior = retain(cache, current, incremental.sha)
     base = head
     dev = full.sha
   }

@@ -1,10 +1,11 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, generateKeyPairSync, sign } from 'node:crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
+import { createFeatureRun, type Producer, type PriorPublication } from '../../adapters/handoff/feature-artifact.ts'
 import { prepareFeatureCache } from '../../adapters/handoff/feature-cache.ts'
 import { buildCloudFetchPage, type CloudFetchBuildInput } from '../../adapters/handoff/fetch-build.ts'
 import { computePinnedCloudInputs } from '../../adapters/handoff/routing.ts'
@@ -135,3 +136,78 @@ it.each(['anchors', 'redirects', 'navigation', 'fragments', 'channel', 'dependen
     expect(cache.audit[0].reason).toBe('inputs-changed')
   },
 )
+
+async function retainedFixture() {
+  const { plan, input } = fixture()
+  const { repositoryRoot, base, head } = plan
+  const expected: Producer = {
+    repository: 'zilliztech/zdoc', workflow: '.github/workflows/sync-master-tooling-to-dev.yml',
+    ref: 'refs/heads/master', run: '100', attempt: 1, master: base, dev: base,
+  }
+  const producer = { ...expected, run: '101', master: head, dev: head }
+  const cold = createFeatureRun({ repositoryRoot, producer: expected })
+  const source = { ...input(base), devCommit: base }
+  const candidate = { ...input(head), devCommit: head }
+  const result = await cold.buildPageFn(source)
+  if ('message' in result) throw new Error(result.message)
+  const sha = createHash('sha256').update(JSON.stringify(result.receipt, null, 2) + '\n').digest('hex')
+  const receipts = new Map([['backup', sha]])
+  const bytes = cold.finish(receipts)
+  const { publicKey, privateKey } = generateKeyPairSync('ed25519')
+  const signed = (body: Buffer) => ({ bytes: body, signature: sign(null, body, privateKey) })
+  const detached = signed(bytes)
+  const prior: PriorPublication = { expected, receipts, publicKey, conclusion: 'success', read: () => detached }
+  const restore = (overrides: Partial<PriorPublication>) =>
+    createFeatureRun({ repositoryRoot, producer, base, prior: { ...prior, ...overrides } })
+  return { restore, prior, candidate, signed, detached, cold, source }
+}
+
+it('verifies a separate producer, isolates restored bytes and renews dev provenance', async () => {
+  const { restore, candidate, detached, cold, source } = await retainedFixture()
+  const cache = restore({})
+  expect(cache.status).toBe('verified')
+  detached.bytes.fill(0)
+  expect(await cache.buildPageFn(candidate)).toEqual(await buildCloudFetchPage(candidate))
+  expect(cache.audit[0]).toMatchObject({
+    reason: 'hit', compiled: { master: source.masterSha, dev: source.devCommit },
+    published: { master: candidate.masterSha, dev: candidate.devCommit },
+  })
+  expect(() => cold.finish(new Map())).toThrow('Incomplete')
+  await expect(cold.buildPageFn(source)).rejects.toThrow('Unexpected')
+})
+
+it('rejects untrusted or incomplete runs before reuse and compiles the exact full result', async () => {
+  const { restore, prior, candidate, signed, detached } = await retainedFixture()
+  const full = await buildCloudFetchPage(candidate)
+  const modified = Buffer.from(detached.bytes)
+  modified[0] ^= 1
+  const malformed = JSON.parse(detached.bytes.toString())
+  malformed.entries[0].outputs[0].mdx += 'unverified'
+  const incompatible = JSON.parse(detached.bytes.toString())
+  incompatible.compiler = 'a'.repeat(64)
+  const duplicate = JSON.parse(detached.bytes.toString())
+  duplicate.entries.push(duplicate.entries[0])
+  const incomplete = new Map([...prior.receipts, ['missing', '0'.repeat(64)] as const])
+  const invalid: Record<string, Partial<PriorPublication>> = {
+    missing: { read: () => { throw new Error('missing') } },
+    bytes: { read: () => ({ ...detached, bytes: modified }) },
+    unsigned: { read: () => ({ ...detached, signature: Buffer.alloc(0) }) },
+    issuer: { publicKey: generateKeyPairSync('ed25519').publicKey },
+    attempt: { expected: { ...prior.expected, attempt: 2 } },
+    run: { expected: { ...prior.expected, run: '99' } },
+    failed: { conclusion: 'failure' },
+    master: { expected: { ...prior.expected, master: candidate.masterSha } },
+    receipt: { receipts: new Map([['backup', '0'.repeat(64)]]) },
+    partial: { receipts: incomplete },
+    duplicate: { receipts: incomplete, read: () => signed(Buffer.from(JSON.stringify(duplicate))) },
+    output: { read: () => signed(Buffer.from(JSON.stringify(malformed))) },
+    compiler: { read: () => signed(Buffer.from(JSON.stringify(incompatible))) },
+    malformed: { read: () => signed(Buffer.from('{')) },
+  }
+  for (const [reason, evidence] of Object.entries(invalid)) {
+    const cache = restore(evidence)
+    expect(cache.status, reason).toBe('rejected')
+    expect(await cache.buildPageFn(candidate), reason).toEqual(full)
+    expect(cache.audit.map(a => a.reason), reason).toEqual(['rejected'])
+  }
+}, 30000)

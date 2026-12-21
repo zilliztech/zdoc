@@ -11,7 +11,7 @@ import {
   type CloudFetchBuildInput, type CloudFetchBuildResult,
 } from './fetch-build.ts'
 
-type Success = Extract<CloudFetchBuildResult, { ok: true }>
+export type Success = Extract<CloudFetchBuildResult, { ok: true }>
 type Builder = typeof buildCloudFetchPage
 type WarmBundle = {
   master_sha: string
@@ -21,7 +21,7 @@ type WarmBundle = {
 }
 
 const hash = (bytes: string) => createHash('sha256').update(bytes).digest('hex')
-const receiptDigest = (receipt: CloudPageReceipt) => hash(JSON.stringify(receipt, null, 2) + '\n')
+export const receiptDigest = (receipt: CloudPageReceipt) => hash(JSON.stringify(receipt, null, 2) + '\n')
 
 // Index objects contain mutable Maps and Sets. Recheck their contents even
 // when a caller passes the same object to consecutive compiler calls.
@@ -33,7 +33,7 @@ function indexHash(index: ZdocSiteIndex) {
   }))
 }
 
-function pageIdentity(input: CloudFetchBuildInput) {
+export function pageIdentity(input: CloudFetchBuildInput) {
   const { configTexts: config, pinnedInput: page, pageId, siteIndex } = input
   if (!siteIndex || !config.features || page.page !== pageId) return null
   const betaValues = input.betaValues ?? loadDefaultBetaValues(input.repositoryRoot)
@@ -63,7 +63,7 @@ function pageIdentity(input: CloudFetchBuildInput) {
   return { key, config: parsed.config, featureIds }
 }
 
-function reissue(input: CloudFetchBuildInput, identity: NonNullable<ReturnType<typeof pageIdentity>>, old: Success): Success {
+export function reissue(input: CloudFetchBuildInput, identity: NonNullable<ReturnType<typeof pageIdentity>>, old: Success): Success {
   const { pageId, pinnedInput, configTexts, channel } = input
   const outputs = structuredClone(old.outputs)
   const ids = identity.featureIds
