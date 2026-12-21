@@ -60,8 +60,18 @@ function parseRestUpstreamAdjudications(text, label = 'adjudications.json') {
 // of failing closed on history. A file that EXISTS but is malformed or
 // duplicated still fails closed.
 function loadRestUpstreamAdjudications(filePath) {
-    if (!fs.existsSync(filePath)) return null
-    return parseRestUpstreamAdjudications(fs.readFileSync(filePath, 'utf8'), path.basename(filePath))
+    const legacy = fs.existsSync(filePath)
+        ? parseRestUpstreamAdjudications(fs.readFileSync(filePath, 'utf8'), path.basename(filePath))
+        : null
+    const decisionsPath = path.join(path.dirname(filePath), 'decisions.jsonl')
+    if (!fs.existsSync(decisionsPath)) return legacy
+    const {readDecisionStoreFile} = require(path.join(__dirname, '..', '..', 'common', 'upstream', 'decision-store'))
+    const {dualReadRestAdjudications} = require('./restDecisions')
+    const records = readDecisionStoreFile(decisionsPath).records
+    if (!legacy && !records.some(record => record.stage === 'rest_adjudication' || record.details?.kind === 'rest_adjudication')) return null
+    const merged = dualReadRestAdjudications({legacyAdjudications: legacy, records})
+    assertAdjudicationsShape(merged)
+    return merged
 }
 
 // Parameter-scope diff entries name the field "name:in" (plus copy indexes);
