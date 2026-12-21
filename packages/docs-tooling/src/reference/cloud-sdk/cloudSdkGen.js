@@ -37,6 +37,7 @@ const {
   loadTranslationProvenance,
   loadTranslations,
   mountPath,
+  normalizeP3bPilot,
   normalizeTranslationScope,
   resolveNextChannel,
   resolvePageProse,
@@ -294,7 +295,7 @@ function renderMethodPage(page, locale, translations, fragments, options = {}) {
   // curated English single source and is resolved through the shared resolver
   // (P3b full renders the localized overlay section for translated locales).
   const transportFragment = fragments?.transportParameters !== undefined
-    ? resolveTransportParameters({fragments, locale, translations, translationScope})
+    ? resolveTransportParameters({fragments, locale, translations, translationScope, pilot: options.pilot})
     : loadTransportParametersFragment()
   parts.push([`**${labels.transportParameters}:**`, mdxSafeText(transportFragment)].join('\n\n'))
   const pagination = renderPagination(page, locale)
@@ -377,16 +378,16 @@ function frontMatterDescription(summary) {
   return `${first} | Cloud`
 }
 
-function renderPage(page, locale, translations, categories, pages, fragments, englishOverlay = null, translationScope = 'summaries') {
+function renderPage(page, locale, translations, categories, pages, fragments, englishOverlay = null, translationScope = 'summaries', pilot = undefined) {
   if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_INVALID: ${locale}`)
-  const prose = resolvePageProse(page, locale, {translations, englishOverlay, translationScope})
+  const prose = resolvePageProse(page, locale, {translations, englishOverlay, translationScope, pilot})
   const summary = mdxSafeText(prose.summary)
   const h1 = titleFor(page, locale)
   const body = page.kind === 'landing'
     ? renderLandingBody(pages, locale)
     : page.kind === 'service'
       ? renderHubBody(page, pages, locale, prose)
-      : renderMethodPage(page, locale, translations, fragments, {prose, translationScope})
+      : renderMethodPage(page, locale, translations, fragments, {prose, translationScope, pilot})
   return environment.render(PAGE_TEMPLATE, {
     title: yamlString(`${h1} | Cloud`),
     slug: page.slug,
@@ -488,9 +489,14 @@ function generateReference(options) {
     generatedAt,
     writeManifests = true,
     translationScope = 'summaries',
+    translationPilot = undefined,
   } = options
   if (!outputRoot) throw new Error('CLOUD_SDK_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
   const scope = normalizeTranslationScope(translationScope)
+  // P3b pilot scope (PR-8): one validated filter shared with the translation
+  // stage and the refresh gate; undefined/empty keeps every consumer on the
+  // full-universe default (byte-identical).
+  const pilot = normalizeP3bPilot(translationPilot)
   const effectiveLocaleRoots = {...LOCALE_ROOTS, ...EXTRA_LOCALE_ROOTS, ...localeRoots}
   const {pages} = loadPages(fragmentRoot)
   const categories = loadCategories(categoriesPath)
@@ -522,7 +528,9 @@ function generateReference(options) {
       // P3b completeness gate: every covered narrative field must have a
       // reviewed English source, a valid localized translation and matching
       // reviewed source provenance. No model call happens here; missing
-      // reviewed English is `pending-english-review` and fails closed.
+      // reviewed English is `pending-english-review` and fails closed. An
+      // active pilot narrows the required universe to the same deterministic
+      // subset the translation stage planned.
       const provenance = loadTranslationProvenance(fragmentRoot, locale, {pages})
       const completeness = evaluateCloudSdkP3bCompleteness({
         fragmentRoot,
@@ -531,6 +539,7 @@ function generateReference(options) {
         provenance,
         pages,
         englishOverlay,
+        ...(pilot !== null ? {pilot} : {}),
       })
       if (!completeness.complete) {
         const summary = completeness.pending
@@ -563,7 +572,7 @@ function generateReference(options) {
     for (const page of pages) {
       const target = path.join(root, page.file)
       fs.mkdirSync(path.dirname(target), {recursive: true})
-      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments, englishOverlay, scope))
+      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments, englishOverlay, scope, pilot))
       files.push(target)
     }
   }

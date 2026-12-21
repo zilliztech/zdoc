@@ -55,6 +55,39 @@ translation:
       - sourceHash
       - provenance
       - sourceKind
+  # PR-8 P3b production-enablement controls (D6 + H.11/H.12/H.14). The
+  # committed default is disabled: flipping `overlay.scope` to `full` (or
+  # setting the enabled var/flag for one run) activates the P3b scope, and a
+  # pilot declares the deterministic in-scope field subset shared with the
+  # generator completeness gate. `budget_usd` has no committed value: a real
+  # paid run needs an explicit per-run budget through the env var/flag, and
+  # tests/CI never authorize one.
+  p3b:
+    enabled: false
+    enabled_var: CLOUD_SDK_P3B_TRANSLATION_ENABLED
+    locales:
+      - zh-CN
+      - ja-JP
+    max_items: 40
+    max_items_var: CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS
+    budget_usd: null
+    budget_usd_var: CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD
+    deadline_ms: 1800000
+    deadline_ms_var: CLOUD_SDK_P3B_TRANSLATION_DEADLINE_MS
+    max_concurrency: 1
+    max_concurrency_var: CLOUD_SDK_P3B_TRANSLATION_MAX_CONCURRENCY
+    retry_attempts: 2
+    retry_attempts_var: CLOUD_SDK_P3B_TRANSLATION_RETRY_ATTEMPTS
+    retry_delay_ms: 2000
+    retry_delay_ms_var: CLOUD_SDK_P3B_TRANSLATION_RETRY_DELAY_MS
+    overflow: process-partial-with-pending
+    overflow_var: CLOUD_SDK_P3B_TRANSLATION_OVERFLOW
+    replay_artifact: translation-decisions.jsonl
+    pilot:
+      # Empty committed pilot = the full P3b field universe; an authorized
+      # backfill run narrows it via the env vars or the flags.
+      sections_var: CLOUD_SDK_P3B_TRANSLATION_PILOT_SECTIONS
+      page_slugs_var: CLOUD_SDK_P3B_TRANSLATION_PILOT_PAGE_SLUGS
   gate:
     report: pending-list
     stage: fail-closed
@@ -154,22 +187,32 @@ delivery:
     - localized-docs-validate.yml
   kill_switch_blocks_delivery: true
 ownership:
+  # ja-JP publication activation (PR-8): the ja output rides the English site
+  # publication (the CLI-lane docusaurus-i18n model) and is generated only
+  # while the P3b full scope is enabled; the committed default (summaries
+  # scope) never writes these paths, keeping every build byte-identical.
+  # Flipping `translation.overlay.scope: full` is the activation step that
+  # must land together with the matching master-tooling-sync contract update.
   publication_outputs:
     - content/en/reference/cloud-sdk
     - content/zh-CN/reference/cloud-sdk
+    - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk
     - generated/en/manifests/cloud-sdk-derivation.json
     - generated/en/sidebars/cloud-sdk.sidebar.js
     - generated/zh-CN/manifests/cloud-sdk-derivation.json
     - generated/zh-CN/sidebars/cloud-sdk.sidebar.js
+    - generated/ja-JP/manifests/cloud-sdk-derivation.json
   sync:
     master_to_dev: true
     derived_paths:
       - content/en/reference/cloud-sdk
       - content/zh-CN/reference/cloud-sdk
+      - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk
       - generated/en/manifests/cloud-sdk-derivation.json
       - generated/en/sidebars/cloud-sdk.sidebar.js
       - generated/zh-CN/manifests/cloud-sdk-derivation.json
       - generated/zh-CN/sidebars/cloud-sdk.sidebar.js
+      - generated/ja-JP/manifests/cloud-sdk-derivation.json
     commands:
       - pnpm docs-tooling publish-group --site en --group cloud-sdk --stage fetch
       - pnpm docs-tooling publish-group --site en --group cloud-sdk --stage validate

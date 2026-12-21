@@ -1808,3 +1808,155 @@ test('runRefresh P3b full apply installs zh/ja overlays and provenance, and fail
         fs.rmSync(failing.root, {recursive: true, force: true})
     }
 })
+
+test('runRefresh P3b pilot consumes a deterministic subset, stages clean and echoes the pilot scope and limits in the PR body', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const {pages} = loadPages(fixture.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+        const before = treeDigest(fixture.metaDir)
+        let requested = []
+        const report = await runRefresh(p3bRunOptions(fixture, {
+            mode: 'stage',
+            translationPilot: {pageSlugs: ['/cloud-sdk/services/alerts']},
+            translationLimitsMeta: {max_items: 40, budget_usd: 0.5},
+            translationClient: {
+                model: 'fake-pilot-client',
+                async decide({user}) {
+                    const payload = JSON.parse(user)
+                    requested.push(...payload.items.map(item => item.id))
+                    return JSON.stringify({translations: payload.items.map(item => ({id: item.id, translation: `译文：${item.text}`}))})
+                },
+            },
+        }))
+        assert.equal(report.status, 'staged')
+        assert.deepEqual(report.translation.pilot, {pageSlugs: ['/cloud-sdk/services/alerts'], sections: []}, 'the aggregate echoes the normalized pilot scope')
+        assert.ok(report.translation.locales['zh-CN'].pilot, 'the zh locale report carries the pilot scope')
+        assert.deepEqual(report.translation.locales['zh-CN'].pilot.pageSlugs, ['/cloud-sdk/services/alerts'])
+        assert.equal(report.translation.complete, true, 'the pilot universe completes and stages clean')
+        assert.ok(requested.every(key => key.includes('alerts') || key === 'transportParameters'), 'the refresh pilot consumes only the alerts subset plus transport')
+        assert.deepEqual(report.generation, {pages: PINNED_PAGES, manifests: ['en', 'ja-JP', 'zh-CN']}, 'the staging smoke generates every locale under the pilot scope')
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /pilot scope \(authorized backfill subset/)
+        assert.match(markdown, /`\/cloud-sdk\/services\/alerts`/)
+        assert.match(markdown, /limits: max_items=40 · budget_usd=0\.5/)
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'stage never installs')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b pilot apply installs only the pilot subset and preserves out-of-scope overlay bytes', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const {pages} = loadPages(fixture.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+        const before = treeDigest(fixture.metaDir)
+        const applied = await runRefresh(p3bRunOptions(fixture, {
+            apply: true,
+            translationPilot: {sections: ['docstrings']},
+            translationClient: {
+                model: 'fake-pilot-apply',
+                async decide({user}) {
+                    const payload = JSON.parse(user)
+                    return JSON.stringify({translations: payload.items.map(item => ({id: item.id, translation: `【中文】${item.text}`}))})
+                },
+            },
+        }))
+        assert.equal(applied.status, 'applied')
+        assert.notEqual(treeDigest(fixture.metaDir), before, 'the pilot apply installs the pilot subset')
+        const installed = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.json'))
+        assert.ok(installed.docstrings, 'in-pilot docstrings are installed')
+        assert.equal(installed.transportParameters, undefined, 'out-of-pilot transport is not installed')
+        assert.equal(installed.paramDescriptions, undefined, 'out-of-pilot params are not installed')
+        // The committed summaries stay byte-identical (nothing re-wrote them).
+        assert.deepEqual(installed.summaries, readJson(path.join(COMMITTED_META, 'i18n', 'zh-CN.json')).summaries)
+        const provenance = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.provenance.json'))
+        assert.ok(Object.keys(provenance.entries).every(key => key.startsWith('docstring:') || key.startsWith('summary:') || /^[^:]+$/.test(key)), 'provenance covers only preserved and in-scope keys')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b budget cap degrades fail-closed with zero calls and installs nothing', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const {pages} = loadPages(fixture.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+        const before = treeDigest(fixture.metaDir)
+        let calls = 0
+        await assert.rejects(
+            () => runRefresh(p3bRunOptions(fixture, {
+                apply: true,
+                translationLimits: {maxCostUsd: 0},
+                translationClient: {
+                    model: 'fake-budget-client',
+                    async decide() {
+                        calls += 1
+                        return JSON.stringify({translations: []})
+                    },
+                },
+            })),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+        assert.equal(calls, 0, 'an exhausted budget blocks every model call')
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a degraded run installs nothing')
+        const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        assert.equal(pending.complete, false)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b replay re-validates a recorded decisions artifact with zero model calls and identical staged bytes', async () => {
+    const first = setupP3bFixture()
+    const second = setupP3bFixture()
+    try {
+        for (const fixture of [first, second]) {
+            const {pages} = loadPages(fixture.metaDir)
+            p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+        }
+        const recorded = await runRefresh(p3bRunOptions(first, {
+            apply: true,
+            translationLocales: ['zh-CN'],
+            translationLimits: {maxItems: 1000},
+            translationClient: {
+                model: 'fake-record',
+                async decide({user}) {
+                    const payload = JSON.parse(user)
+                    return JSON.stringify({translations: payload.items.map(item => ({id: item.id, translation: `【中文】${item.text}`}))})
+                },
+            },
+        }))
+        assert.equal(recorded.status, 'applied')
+        const decisions = recorded.translation.locales['zh-CN'].runtime.decisions
+        assert.ok(decisions.length > 0)
+        const artifact = path.join(first.root, 'translation-decisions.jsonl')
+        fs.writeFileSync(artifact, `${decisions.map(decision => JSON.stringify(decision)).join('\n')}\n`)
+        let calls = 0
+        const replayed = await runRefresh(p3bRunOptions(second, {
+            apply: true,
+            translationLocales: ['zh-CN'],
+            translationLimits: {maxItems: 1000},
+            translationReplayPath: artifact,
+            translationClient: {
+                model: 'fake-replay-must-not-call',
+                async decide() {
+                    calls += 1
+                    throw new Error('replay must not call a model')
+                },
+            },
+        }))
+        assert.equal(calls, 0)
+        assert.equal(replayed.status, 'applied')
+        assert.equal(replayed.translation.locales['zh-CN'].runtime.replay.used, true)
+        assert.equal(
+            readJson(path.join(second.metaDir, 'i18n', 'zh-CN.json')).transportParameters,
+            readJson(path.join(first.metaDir, 'i18n', 'zh-CN.json')).transportParameters,
+            'replay reproduces the recorded translation',
+        )
+    } finally {
+        fs.rmSync(first.root, {recursive: true, force: true})
+        fs.rmSync(second.root, {recursive: true, force: true})
+    }
+})

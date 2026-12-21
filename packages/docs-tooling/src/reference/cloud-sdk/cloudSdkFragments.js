@@ -85,12 +85,94 @@ const LOCALE_ROOTS = Object.freeze({
   'zh-CN': 'content/zh-CN/reference/cloud-sdk',
 })
 const EXTRA_LOCALE_ROOTS = Object.freeze({
-  'ja-JP': 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk',
+  // The docusaurus-i18n mirror of the English reference content root:
+  // `current/<path relative to content/en/reference>`, matching the REST/CLI
+  // ja output convention (current/api/..., current/cli/...).
+  'ja-JP': 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk',
 })
 const LOCALES = Object.freeze(['en', 'zh-CN'])
 const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN', 'ja-JP'])
 const TRANSLATED_LOCALES = Object.freeze(['zh-CN', 'ja-JP'])
 const TRANSLATION_SCOPES = Object.freeze(['summaries', 'full'])
+
+// P3b pilot scope (PR-8 production enablement): a pilot declares the
+// deterministic in-scope subset of the P3b field universe for an authorized
+// backfill run — `sections` (allowlist of the four overlay sections) and
+// `pageSlugs` (page-slug prefix allowlist). An empty/absent pilot is the full
+// universe and every consumer keeps its default behavior byte-identical.
+// Every P3b consumer shares this one filter — the translation stage
+// (planning + pending), the refresh gate, the generator completeness gate and
+// the render-time resolver — so a pilot-authorized build is fail-closed
+// inside its declared scope while out-of-scope fields keep their English
+// source bytes until a later batch covers them.
+const P3B_PILOT_SECTIONS = Object.freeze(['summaries', 'docstrings', 'paramDescriptions', 'transportParameters'])
+
+function normalizeP3bPilot(pilot) {
+  if (pilot === undefined || pilot === null) return null
+  if (typeof pilot !== 'object' || Array.isArray(pilot)) {
+    fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', 'pilot must be an object')
+  }
+  const unknown = Object.keys(pilot).filter(key => key !== 'sections' && key !== 'pageSlugs' && key !== 'page_slugs')
+  if (unknown.length > 0) {
+    fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', `pilot has unknown fields: ${unknown.sort().join(', ')}`)
+  }
+  const rawSections = pilot.sections
+  const rawPageSlugs = pilot.pageSlugs ?? pilot.page_slugs
+  const sections = Array.isArray(rawSections) ? [...rawSections] : []
+  for (const section of sections) {
+    if (!P3B_PILOT_SECTIONS.includes(section)) {
+      fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', `pilot section ${JSON.stringify(String(section))} must be one of ${P3B_PILOT_SECTIONS.join(', ')}`)
+    }
+  }
+  const pageSlugs = Array.isArray(rawPageSlugs) ? [...rawPageSlugs] : []
+  for (const slug of pageSlugs) {
+    if (typeof slug !== 'string' || slug.trim().length === 0) {
+      fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', 'pilot pageSlugs must be non-empty strings')
+    }
+  }
+  if (new Set(sections).size !== sections.length) {
+    fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', 'pilot sections must be unique')
+  }
+  if (new Set(pageSlugs).size !== pageSlugs.length) {
+    fail('CLOUD_SDK_TRANSLATION_PILOT_INVALID', 'pilot pageSlugs must be unique')
+  }
+  if (sections.length === 0 && pageSlugs.length === 0) return null
+  return {
+    sections: [...sections].sort(),
+    pageSlugs: [...pageSlugs].sort(),
+  }
+}
+
+function pageSlugInPilotScope(pageSlug, pilot) {
+  if (!pilot || pilot.pageSlugs.length === 0) return true
+  return pilot.pageSlugs.some(prefix => pageSlug === prefix || pageSlug.startsWith(prefix))
+}
+
+/** Page+section level pilot check used by the render-time resolver. The
+ * shared transport prose is global: only the sections allowlist governs it. */
+function pageInPilotScope(page, section, pilot) {
+  if (!pilot) return true
+  if (section === 'transportParameters') return pilot.sections.length === 0 || pilot.sections.includes(section)
+  if (pilot.sections.length > 0 && !pilot.sections.includes(section)) return false
+  return pageSlugInPilotScope(page.slug, pilot)
+}
+
+/** Deterministic pilot filter over collected P3b field descriptors (order
+ * preserved). Field descriptors carry `section` and `pageSlug`. */
+function applyP3bPilotFilter(fields, pilot) {
+  const normalized = normalizeP3bPilot(pilot)
+  if (!normalized) return fields
+  return fields.filter(field => {
+    if (normalized.sections.length > 0 && !normalized.sections.includes(field.section)) return false
+    if (normalized.pageSlugs.length > 0) {
+      if (field.section === 'transportParameters') return true
+      const pageSlug = field.pageSlug ?? field.sectionKey ?? null
+      if (pageSlug === null) return true
+      return normalized.pageSlugs.some(prefix => pageSlug === prefix || pageSlug.startsWith(prefix))
+    }
+    return true
+  })
+}
 
 const PLANE_CATEGORIES = Object.freeze({
   global: 'global-plane',
@@ -637,7 +719,7 @@ function normalizeTranslationScope(translationScope) {
 // the P3b `full` scope renders localized docstrings, per-parameter
 // descriptions and the shared transport prose and fails closed
 // (`CLOUD_SDK_TRANSLATION_MISSING`) when a covered field is absent.
-function resolvePageProse(page, locale, {translations = null, englishOverlay = null, translationScope = 'summaries'} = {}) {
+function resolvePageProse(page, locale, {translations = null, englishOverlay = null, translationScope = 'summaries', pilot = undefined} = {}) {
   const scope = normalizeTranslationScope(translationScope)
   if (locale === 'en') {
     const summaryEntry = englishOverlay?.summaries?.[page.slug] ?? null
@@ -659,7 +741,21 @@ function resolvePageProse(page, locale, {translations = null, englishOverlay = n
   }
   if (!TRANSLATED_LOCALES.includes(locale)) fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
   if (!translations) fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: i18n/${locale}.json`)
+  // P3b pilot scope (PR-8): out-of-pilot fields are not REQUIRED in the
+  // localized overlay yet — the completeness gate uses the same filter — but
+  // an existing translation always keeps rendering (a narrowed pilot never
+  // regresses already-published localized bytes). Fields with no translation
+  // yet fall back to their English source bytes (curated overlay text when
+  // reviewed curation exists, otherwise the fragment seed) until an
+  // authorized batch covers them.
+  const normalizedPilot = normalizeP3bPilot(pilot)
+  const summaryInScope = normalizedPilot === null
+    ? true
+    : pageInPilotScope(page, 'summaries', normalizedPilot)
   const summary = translations.summaries?.[page.slug]
+    ?? (summaryInScope
+      ? undefined
+      : englishOverlay?.summaries?.[page.slug]?.text ?? page.summary)
   if (scope !== 'full') {
     return {
       summary,
@@ -675,36 +771,60 @@ function resolvePageProse(page, locale, {translations = null, englishOverlay = n
     fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: summaries[${page.slug}]`)
   }
   const docstringIdentity = pageDocstringIdentity(page)
+  const docstringInScope = normalizedPilot === null
+    ? true
+    : docstringIdentity === null
+      ? false
+      : pageInPilotScope(page, 'docstrings', normalizedPilot)
+  const curatedDocstring = docstringIdentity ? englishOverlay?.docstrings?.[docstringIdentity] ?? null : null
   const sourceHasDocstring = Boolean(docstringIdentity) && (
     (page.kind === 'method' && typeof page.docstring === 'string' && page.docstring.trim().length > 0) ||
-    Boolean(englishOverlay?.docstrings?.[docstringIdentity])
+    Boolean(curatedDocstring)
   )
+  const localizedDocstring = sourceHasDocstring ? translations.docstrings?.[docstringIdentity] ?? null : null
   let docstring = null
-  if (sourceHasDocstring) {
-    const translatedDocstring = translations.docstrings?.[docstringIdentity]
-    if (typeof translatedDocstring !== 'string' || translatedDocstring.trim().length === 0) {
-      fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: docstrings[${docstringIdentity}]`)
-    }
-    docstring = translatedDocstring
+  let docstringSource = 'upstream'
+  if (localizedDocstring !== null && localizedDocstring.trim().length > 0) {
+    docstring = localizedDocstring
+    docstringSource = 'translation'
+  } else if (docstringInScope && sourceHasDocstring) {
+    // In-pilot fields must be localized: a missing overlay entry fails closed.
+    fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: docstrings[${docstringIdentity}]`)
+  } else if (sourceHasDocstring) {
+    docstring = page.kind === 'method'
+      ? curatedDocstring ? curatedDocstring.text : page.docstring ?? null
+      : curatedDocstring ? curatedDocstring.text : null
+    docstringSource = curatedDocstring ? 'pilot-english-fallback' : 'upstream'
   }
   const paramDescriptions = {}
+  const paramSources = {}
   if (page.kind === 'method') {
     const identity = `${page.mount}#${page.name}`
     for (const param of page.params.filter(candidate => !candidate.plumbing)) {
-      const value = translations.paramDescriptions?.[identity]?.[param.name]
-      if (typeof value !== 'string' || value.trim().length === 0) {
+      const localized = translations.paramDescriptions?.[identity]?.[param.name]
+      if (typeof localized === 'string' && localized.trim().length > 0) {
+        paramDescriptions[param.name] = localized
+        paramSources[param.name] = 'translation'
+        continue
+      }
+      const inScope = normalizedPilot === null || pageInPilotScope(page, 'paramDescriptions', normalizedPilot)
+      if (inScope) {
         fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: paramDescriptions[${identity}][${param.name}]`)
       }
-      paramDescriptions[param.name] = value
+      const curated = englishOverlay?.paramDescriptions?.[identity]?.[param.name] ?? null
+      paramDescriptions[param.name] = curated ? curated.text : param.description ?? ''
+      paramSources[param.name] = curated ? 'pilot-english-fallback' : 'seed'
     }
   }
   return {
     summary,
     docstring,
     paramDescriptions,
+    paramSources,
     sources: {
-      summary: 'translation',
-      docstring: docstring !== null ? 'translation' : 'upstream',
+      summary: summaryInScope ? 'translation' : normalizedPilot ? 'pilot-english-fallback' : 'translation',
+      docstring: docstringSource,
+      paramDescriptions: paramSources,
     },
   }
 }
@@ -714,7 +834,7 @@ function resolvePageProse(page, locale, {translations = null, englishOverlay = n
 // deliberately not duplicated into en.json. The legacy `summaries` scope keeps
 // every locale on that fragment; P3b `full` renders the localized overlay
 // section for translated locales and fails closed when it is missing.
-function resolveTransportParameters({fragments = null, locale = 'en', translations = null, translationScope = 'summaries'} = {}) {
+function resolveTransportParameters({fragments = null, locale = 'en', translations = null, translationScope = 'summaries', pilot = undefined} = {}) {
   const scope = normalizeTranslationScope(translationScope)
   const content = fragments?.transportParameters
   if (typeof content !== 'string' || content.trim().length === 0) {
@@ -723,10 +843,13 @@ function resolveTransportParameters({fragments = null, locale = 'en', translatio
   if (locale === 'en' || scope !== 'full') return content
   if (!TRANSLATED_LOCALES.includes(locale)) fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
   const localized = translations?.transportParameters
-  if (typeof localized !== 'string' || localized.trim().length === 0) {
-    fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: transportParameters`)
-  }
-  return localized
+  if (typeof localized === 'string' && localized.trim().length > 0) return localized
+  // Out-of-pilot transport prose keeps the English fragment bytes until an
+  // authorized batch covers it; an in-pilot locale fails closed on the
+  // missing overlay section (same rule as the per-page resolver).
+  const normalizedPilot = normalizeP3bPilot(pilot)
+  if (normalizedPilot && !pageInPilotScope(null, 'transportParameters', normalizedPilot)) return content
+  fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: transportParameters`)
 }
 
 function pageSummary(page, locale, translations, englishOverlay = null, translationScope = 'summaries') {
@@ -785,10 +908,12 @@ module.exports = {
   LOCALE_ROOTS,
   META_DIR,
   NEXT_CHANNEL_VOCABULARY,
+  P3B_PILOT_SECTIONS,
   PLANE_CATEGORIES,
   SUPPORTED_LOCALES,
   TRANSLATED_LOCALES,
   TRANSLATION_SCOPES,
+  applyP3bPilotFilter,
   assertCuratedProse,
   assertInventoryMatches,
   assertInventoryShape,
@@ -806,11 +931,13 @@ module.exports = {
   loadTranslationProvenance,
   loadTranslations,
   mountPath,
+  normalizeP3bPilot,
   normalizeTranslationScope,
   outputPathFor,
   overlayDocstringSourceHash,
   pageDocstringIdentity,
   pageIdentity,
+  pageInPilotScope,
   pageSummary,
   proseMdxIssue,
   readCloudSdkLandingGate,
