@@ -898,9 +898,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       jobs.lane?.strategy?.matrix?.group !== '${{ fromJSON(needs.discover.outputs.groups) }}') {
     fail('lane must fan out across discovered groups with fail-fast: false')
   }
-  if (jobs.lane?.concurrency?.group !== 'shared-docs-manual-lane-${{ matrix.group }}' ||
+  if (jobs.lane?.concurrency?.group !== 'shared-docs-group-${{ matrix.group }}' ||
       jobs.lane?.concurrency?.['cancel-in-progress'] !== false || jobs.lane?.concurrency?.queue !== undefined) {
-    fail('lane must serialize per matrix group without cancellation or the production queue')
+    fail('lane must serialize per matrix group on the unified shared-docs-group lock without cancellation or the production queue')
   }
   const discoverEnv = jobs.discover?.env || {}
   if (discoverEnv.EVENT_NAME !== '${{ github.event_name }}' || discoverEnv.MODE !== modeFallback ||
@@ -1616,10 +1616,10 @@ function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
   if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'})) {
     fail('must keep top-level permissions read-only')
   }
-  if (workflow.concurrency?.group !== 'shared-docs-promote-guides' ||
+  if (workflow.concurrency?.group !== 'shared-docs-group-guides' ||
       workflow.concurrency?.['cancel-in-progress'] !== false ||
       workflow.concurrency?.queue !== undefined) {
-    fail('must serialize dispatches on shared-docs-promote-guides without acquiring the production queue')
+    fail('must serialize dispatches on shared-docs-group-guides without acquiring the production queue')
   }
   if (JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['prepare_promotion', 'authenticate_publication', 'open_promotion_pr'])) {
     fail('must separate preparation, read-only publication authentication and the promotion writer')
