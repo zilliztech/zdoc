@@ -36,7 +36,8 @@ test('matrix entries have unique identities, existing path roots, and nonempty r
       // These runtime input trees are created by the first onboarding PR, not by tooling installation.
       const prospectiveSharedDocsInputs = entry.id === 'shared-docs' && pattern === 'shared-docs/**'
       const prospectiveLocalizedDocsInputs = entry.id === 'localized-docs-content' && pattern === 'localized-docs/zh-CN/guides/**'
-      assert.equal(patternHasMatch(pattern) || declaredByOwnership || prospectiveSharedDocsInputs || prospectiveLocalizedDocsInputs, true, `${entry.id}: ${pattern}`)
+      const prospectiveFeatureInputs = entry.id === 'guides-feature-release' && pattern === 'releases/features/**'
+      assert.equal(patternHasMatch(pattern) || declaredByOwnership || prospectiveSharedDocsInputs || prospectiveLocalizedDocsInputs || prospectiveFeatureInputs, true, `${entry.id}: ${pattern}`)
     }
     for (const key of ['focusedTests', 'harnesses', 'gates']) assert.equal(Array.isArray(entry[key]), true, `${entry.id}: ${key}`)
     for (const command of [...entry.focusedTests, ...entry.harnesses, ...entry.gates]) {

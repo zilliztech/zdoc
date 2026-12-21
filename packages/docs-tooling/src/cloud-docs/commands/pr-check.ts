@@ -660,6 +660,7 @@ export async function runPrCheck(
         pageId: page.pageId,
         pageYamlText: page.pageYamlText,
         sourceMdText: page.sourceMdText,
+        features: group.features,
         variablesJsonText: group.variablesJsonText,
         productNamesYamlText: group.productNamesYamlText,
         productNamesRules: group.productNames,

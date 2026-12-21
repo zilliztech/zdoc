@@ -253,6 +253,7 @@ export async function executeVerifyMigration(
       pageId: page.pageId,
       pageYamlText: page.pageYamlText,
       sourceMdText: page.sourceMdText,
+      features: group.features,
       variablesJsonText: group.variablesJsonText,
       productNamesYamlText: group.productNamesYamlText,
       productNamesRules: group.productNames,

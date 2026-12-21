@@ -2408,6 +2408,27 @@
       "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff (with multi-output publish support across content/zh-CN/guides/ and content/zh-CN/byoc/), Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides/BYOC write-boundary isolation and per-page fallback."
     },
     {
+      "id": "guides-feature-release",
+      "paths": [
+        "packages/docs-tooling/src/features/**",
+        "releases/features/**"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/features --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [
+        "pnpm test:replay:pure-git-publish"
+      ],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "Feature declarations, dependencies, source projections and release impact checks for Guides."
+    },
+    {
       "id": "cloud-docs-core",
       "paths": [
         "packages/docs-tooling/src/cloud-docs/**"

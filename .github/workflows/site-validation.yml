@@ -611,6 +611,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Run cloud-docs Vitest suite
         run: pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1
+      - name: Test Guides feature releases
+        run: pnpm exec vitest run packages/docs-tooling/src/features --pool=forks --isolate --maxWorkers=1
 
   localized_docs_tests:
     name: Localized-docs Vitest gate

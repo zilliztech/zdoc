@@ -1,3 +1,4 @@
+import { loadFeatureCatalog } from '../../features/adapters/catalog.ts'
 import { existsSync } from 'node:fs'
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
@@ -26,6 +27,7 @@ export interface ReadCloudPageEntry {
 }
 
 export interface ReadCloudGroupResult {
+  features?: ReturnType<typeof loadFeatureCatalog>
   root: string
   realRoot: string
   sharedConfigRoot: string
@@ -530,6 +532,7 @@ export async function readCloudGroup(options: {
 
   return {
     root: resolvedRoot,
+    features: effectiveRepositoryRoot ? loadFeatureCatalog(effectiveRepositoryRoot) : undefined,
     realRoot,
     sharedConfigRoot,
     sharedConfigPath,
