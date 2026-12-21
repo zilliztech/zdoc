@@ -5,8 +5,8 @@
   "page": "full-text-search",
   "page_url": "tutorials/development/search-and-query/full-text-search",
   "inputs": {
-    "master_commit": "ce5cb09ee9553ab9cb6fc87368439e74f3383603",
-    "dev_commit": "1ae75b6c0c7a134d95dd7073e9067bd5bcc1f524",
+    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
+    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50742664493",
+  "fetch_run_id": "50758878059",
   "reference_record_id": "tocb7d23a424f93b4c43c2cae9b"
 }

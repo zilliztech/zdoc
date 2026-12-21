@@ -2,7 +2,7 @@
   "schema_version": 3,
   "manual": "guides",
   "control_plane_source": "git-toc",
-  "toc_tree_sha256": "55fce53169b8efbb1a5cb8032a6697f2bed74ec33778bbc17ee379d0035d2042",
+  "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
   "targets_built": [
     "zilliz.saas",
     "zilliz.paas"
@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-21T04:46:50.903Z",
+  "generated_at": "2026-12-21T08:42:59.459Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [

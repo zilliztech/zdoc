@@ -1,18 +1,21 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "ce5cb09ee9553ab9cb6fc87368439e74f3383603",
-  "dev_baseline_sha": "1ae75b6c0c7a134d95dd7073e9067bd5bcc1f524",
+  "last_published_master_sha": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
+  "dev_baseline_sha": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
   "route": "mixed",
   "sites": {
     "en": {
       "affected": true,
       "published": true,
       "rebuild_all": true,
-      "toc_changed": false,
+      "toc_changed": true,
       "needs_upstream_milvus_repo": true,
       "shared_pages": [],
-      "cloud_pages": [],
-      "toc_tree_sha256": "2030682f4a091db230f4487bb434328c266dc3a0e5905b700c363365fe6d788a",
+      "cloud_pages": [
+        "external-collection-limits",
+        "use-collection-from-a-dedicated-cluster-as-data-source"
+      ],
+      "toc_tree_sha256": "14745d73004a13106dcc8e0c3fe39c8298e6ee68882bc5e46097ab2cfb5cc920",
       "shared_skipped": false,
       "shared_outcomes": {
         "success": 134
@@ -25,13 +28,13 @@
       "affected": true,
       "published": true,
       "rebuild_all": true,
-      "toc_changed": false,
+      "toc_changed": true,
       "localized_pages": [],
-      "toc_tree_sha256": "55fce53169b8efbb1a5cb8032a6697f2bed74ec33778bbc17ee379d0035d2042",
+      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
         "success": 367
       }
     }
   },
-  "updated_at": "2026-12-21T07:25:59.009Z"
+  "updated_at": "2026-12-21T08:51:44.444Z"
 }
