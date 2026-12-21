@@ -1,1 +1,1 @@
-## Sort Search Results by Scalar Fields | PUBLIC
+## Sort Search Results by Scalar Fields

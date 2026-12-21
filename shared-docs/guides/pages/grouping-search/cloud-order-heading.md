@@ -1,1 +1,1 @@
-## Order groups by a scalar field | PUBLIC
+## Order groups by a scalar field

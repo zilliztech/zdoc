@@ -4,7 +4,6 @@ source:
   file: site/en/userGuide/schema/create-structarray-field.md
 
 metadata:
-  beta: PUBLIC
   description: "Create a StructArray field when one entity needs to contain an ordered list of structured elements. Each Struct element follows the same schema and can contain scalar subfields, vector subfields, and scalar array subfields."
 
 publish:

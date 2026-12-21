@@ -3,9 +3,6 @@ schema_version: 1
 source:
   file: site/en/userGuide/embeddings-reranking/reranking/hugging-face-ranker.md
 
-metadata:
-  beta: PUBLIC
-
 publish:
   - manual: guides
     path: tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker
