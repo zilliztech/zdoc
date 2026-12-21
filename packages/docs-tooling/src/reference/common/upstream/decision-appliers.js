@@ -100,7 +100,9 @@ function validateMetadataFields(fields) {
     if (!PAGE_METADATA_FIELDS.includes(field)) {
       fail('APPLIER_METADATA_INVALID', `unknown page metadata field: ${field}`)
     }
-    if (field === 'description' || field === 'added_since' || field === 'last_modified' || field === 'deprecate_since' || field === 'type' || field === 'token' || field === 'beta') {
+    if (field === 'deprecate_since' || field === 'beta') {
+      if (typeof value !== 'string' && value !== false) fail('APPLIER_METADATA_INVALID', `${field} must be a string or false`)
+    } else if (field === 'description' || field === 'added_since' || field === 'last_modified' || field === 'type' || field === 'token') {
       if (typeof value !== 'string') fail('APPLIER_METADATA_INVALID', `${field} must be a string`)
       if (field === 'description' && (value.startsWith('"') || value.endsWith('"'))) {
         fail('APPLIER_METADATA_INVALID', 'description must be plain prose without wrapping quotes')

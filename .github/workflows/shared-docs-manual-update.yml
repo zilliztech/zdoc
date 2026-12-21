@@ -582,17 +582,33 @@ jobs:
         run: |
           set -euo pipefail
           out="$CANDIDATE_OUT"
-          [ -f "$out/cloud-proposals.json" ] || { echo 'No cloud-proposal artifact; nothing to stage.'; exit 0; }
+          if [ -f "$out/cloud-proposals.json" ] || [ -f "$out/ledger.json" ]; then
+            :
+          else
+            echo 'No cloud-proposal or manual-ledger artifact; nothing to stage.'
+            exit 0
+          fi
           # `--pr-head` is the commit the adjudication snapshot is written on top of (the future
           # candidate's parent); `--report` supplies the per-unit statuses for the "pages not
-          # proposed" section (CA-WP7 global review gaps 7 and 8).
+          # proposed" section (CA-WP7 global review gaps 7 and 8). `--ledger`/`--lane-report`
+          # add the L1 pending-addition manual_items to the schema-v2 snapshot (accept removes
+          # the exclude entry and writes metadata_draft via the shared applier + build proof).
           # `--candidate` tells the stage step this run is the candidate that will be delivered, so
           # it writes the adjudication snapshot even in report mode (`staged: false`, bodies
           # included). `--pr-head` binds the snapshot to the commit it is written on top of.
-          args=(--proposals "$out/cloud-proposals.json" --shared-docs "shared-docs/$GROUP" --repo "$RUNNER_TEMP/upstream/$GROUP" \
+          args=(--shared-docs "shared-docs/$GROUP" --repo "$RUNNER_TEMP/upstream/$GROUP" \
             --dev .shared-docs-dev --out "$out" --pr-head "$(git rev-parse HEAD)" --candidate)
+          if [ -f "$out/cloud-proposals.json" ]; then
+            args+=(--proposals "$out/cloud-proposals.json")
+          fi
           if [ -f "$out/cloud-propose-report.json" ]; then
             args+=(--report "$out/cloud-propose-report.json")
+          fi
+          if [ -f "$out/ledger.json" ]; then
+            args+=(--ledger "$out/ledger.json")
+          fi
+          if [ -f "$out/report.json" ]; then
+            args+=(--lane-report "$out/report.json")
           fi
           if [ "$STAGE_CLOUD_PATCHES" = true ]; then
             args+=(--stage)
@@ -673,7 +689,7 @@ jobs:
             if [ -f "$CANDIDATE_OUT/ledger.json" ]; then
               pending=$(jq -r '.counts.addedPending' "$CANDIDATE_OUT/report.json")
               entries=$(jq -r '.entries | length' "$CANDIDATE_OUT/ledger.json")
-              echo "Zero-auto-adoption pairing: ${pending} added page(s) ride behind new \`exclude\` entries; \`ledger.json\` carries ${entries} deferred entr(ies) to adjudicate — adopting a page means deleting its \`exclude\` line (optionally copying its \`proposal.metadata_draft\`)."
+              echo "Zero-auto-adoption pairing: ${pending} added page(s) ride behind new \`exclude\` entries; \`ledger.json\` carries ${entries} deferred entr(ies) to adjudicate. Each pending page is also an adjudicable \`manual_items\` entry in the decision block below: an \`accept\` with a metadata draft removes the \`exclude\` line and writes the metadata through the shared applier after a full build proof (without a metadata draft the item stays pending)."
               echo ''
             fi
             if [ -f "$CANDIDATE_OUT/decide-report.json" ]; then
@@ -706,7 +722,7 @@ jobs:
             printf '\n' >> "$body"
             cat "$template" >> "$body"
           else
-            printf '\n> No adjudication template: this candidate staged no cloud-content fragments.\n' >> "$body"
+            printf '\n> No adjudication template: this candidate staged no cloud-content fragments or pending manual additions.\n' >> "$body"
           fi
           # GitHub caps a PR body at 65536 characters. The lane report and the adjudication
           # template above are never cut; the cloud-content sections are appended under a
