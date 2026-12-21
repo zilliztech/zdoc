@@ -58,9 +58,9 @@ ANN 検索は構築済みのインデックスに依存し、検索スループ�
 
 ## 単一ベクトル検索\{#single-vector-search}
 
-ANN 検索では、単一ベクトル検索とは、1 つのクエリベクトルのみを使用する検索を指します。事前に構築されたインデックスと検索リクエストに含まれるメトリックタイプに基づいて、Zilliz Cloud はクエリベクトルに最も類似した上位 K 件のベクトルを検索します。
+ANN 検索において、単一ベクトル検索とは、1 つのクエリベクトルのみを使用する検索を指します。事前に構築されたインデックスと検索リクエストに含まれるメトリックタイプに基づいて、Zilliz Cloud はクエリベクトルに最も類似した上位 K 件のベクトルを検索します。
 
-このセクションでは、単一ベクトル検索を実行する方法について説明します。検索リクエストには 1 つのクエリベクトルが含まれ、Zilliz Cloud が内積（IP）を使用してクエリベクトルとコレクション内のベクトル間の類似度を計算し、最も類似した 3 件を返すように要求します。
+このセクションでは、単一ベクトル検索を実行する方法について説明します。検索リクエストには 1 つのクエリベクトルが含まれ、Zilliz Cloud は内積（IP）を使用してクエリベクトルとコレクション内のベクトル間の類似度を計算し、最も類似した 3 件を返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -437,7 +437,7 @@ Zilliz Cloud は、検索結果をクエリベクトルとの類似度スコア�
    </tr>
    <tr>
      <td><p><code>HAMMING</code></p></td>
-     <td><p>A smaller value indicates a higher similarity.</p></td>
+     <td><p>値が小さいほど類似度が高くなります。</p></td>
      <td><p>[0, dim(vector)]</p></td>
    </tr>
 </table>
@@ -1295,7 +1295,7 @@ zilliz vector search \
 
 ## 出力フィールドの使用\{#use-output-fields}
 
-検索結果には、Zilliz Cloud によってデフォルトで、上位 K 件のベクトル埋め込みを含むエンティティのプライマリフィールドの値と類似度の距離（distance/scores）が含まれます。検索リクエストで出力フィールドとして対象フィールド（ベクトルフィールドとスカラーフィールドの両方）の名前を指定すると、検索結果にこれらのエンティティの他のフィールドの値を含めることができます。
+Zilliz Cloud は、検索結果にデフォルトで、上位 K 件のベクトル埋め込みを含むエンティティのプライマリフィールドの値と類似度の距離（distance/scores）を含めます。検索リクエストで出力フィールドとして対象フィールド（ベクトルフィールドとスカラーフィールドの両方）の名前を指定すると、検索結果にこれらのエンティティの他のフィールドの値を含めることができます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1583,7 +1583,7 @@ zilliz vector search \
 
 </Tabs>
 
-## スカラーフィールドで検索結果を並べ替える | PUBLIC\{#sort-search-results-by-scalar-fields}
+## スカラーフィールドで検索結果を並べ替える\{#sort-search-results-by-scalar-fields}
 
 デフォルトでは、Zilliz Cloud はクエリベクトルとの類似度スコア順に検索結果を並べ替えます。返されるエンティティをスカラーフィールドの順序に従わせる場合は、`order_by_fields` を検索リクエストに追加します。
 
@@ -2633,7 +2633,7 @@ AUTOINDEX は ANN 検索の学習曲線を大幅に緩和します。ただし�
 
     Zilliz Cloud のキーワード一致により、特定の用語に基づく正確なドキュメント取得が可能になります。この機能は主に、特定の条件を満たすためのフィルタ検索に使用され、スカラーフィルタリングを組み込んでクエリ結果を絞り込み、スカラー条件を満たすベクトル内での類似検索を可能にします。
 
-    キーワード一致の詳細については、[Keyword Match](./text-match) を参照してください。
+    キーワード一致の詳細については、[テキストマッチ](./text-match) を参照してください。
 
 - パーティションキーの使用
 
@@ -2647,11 +2647,11 @@ AUTOINDEX は ANN 検索の学習曲線を大幅に緩和します。ただし�
 
 - 再ランキングの使用
 
-    検索結果の関連性を高めるためにランカーを使用する方法の詳細は、[Decay Ranker Overview](./decay-ranker-oveview) および [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
+    検索結果の関連性を高めるためにランカーを使用する方法の詳細は、[Decay Ranker の概要](./decay-ranker-oveview) および [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
 
 ## level の使用\{#use-level}
 
-ANN 検索を最適化するため、Zilliz Cloud は、検索の最適化を簡素化しながら検索精度を制御する `level` という名前のパラメーターを提供しています。
+ANN 検索を最適化するため、Zilliz Cloud は、検索最適化を簡素化しながら検索精度を制御する `level` というパラメーターを提供しています。
 
 このパラメーターの範囲は `1` から `10` で、デフォルトは `1` です。値を大きくすると検索パフォーマンスが低下する代わりに検索の再現率が向上します。通常、デフォルト値では最大 90% の再現率が得られます。必要に応じて値を大きくできます。
 

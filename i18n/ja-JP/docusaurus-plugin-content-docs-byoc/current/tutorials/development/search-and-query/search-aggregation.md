@@ -1,7 +1,7 @@
 ---
 title: "Search Aggregation | BYOC"
 slug: /search-aggregation
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -1232,7 +1232,7 @@ curl --request POST \
 
 各 `order` エントリは、キーを `"asc"` または `"desc"` にマッピングします。Zilliz Cloud は複数のエントリを最初から最後まで評価します。`order` を省略した場合、Zilliz Cloud は保持候補セットから得られたバケットの検出順を維持します。
 
-バケットをベクトルの一致品質で並べ替えるには、まず `_score` からバケットレベルのメトリクスを計算し、次にそのメトリクスエイリアスを `order` で使用します。各バケットには複数のエンティティスコアを含めることができるため、`_score` をバケットの並べ替えキーとして直接使用することはできません。たとえば、`COSINE` または `IP` の場合:
+バケットをベクトルの一致品質で並べ替えるには、まず `_score` からバケットレベルのメトリクスを計算し、次にそのメトリクスエイリアスを `order` で使用します。各バケットには複数のエンティティスコアを含めることができるため、`_score` をバケットの並べ替えキーとして直接使用することはできません。たとえば、`COSINE` または `IP` の場合：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1950,7 +1950,7 @@ Zilliz Cloud は最初に、`product_count` で並べ替えた最大 2 つのカ
 
 Search Aggregation は、保持された ANN 候補を要約します。コレクション全体の集約は実行しません。
 
-候補の保持には 2 つの近似ステージがあります。ANN 検索は関連するコレクションエンティティを省略する可能性があり、グループ化ステージは完全な複合キーごとに最大で最大の `TopHits.size` の候補を保持します。どのレベルにも `top_hits` が設定されていない場合、このキーごとの上限は 1 です。
+候補の保持には 2 つの近似ステージがあります。ANN 検索は関連するコレクションエンティティを省略する可能性があり、グループ化ステージは完全な複合キーごとに、最大の `TopHits.size` を上限として候補を保持します。どのレベルにも `top_hits` が設定されていない場合、このキーごとの上限は 1 です。
 
 たとえば、コレクションに 5,000 個の Brand A 商品が含まれ、その多くがベクトルクエリに関連しているとします。集約で `TopHits(size=4)` を使用する場合、Brand A バケットは完全な複合キーごとに最大 4 つの候補を保持できます。その `count` とメトリクスは、関連するすべての Brand A 商品ではなく、これらの保持候補を表します。また、5,000 個すべてのコレクションエンティティを表すものでもありません。
 

@@ -297,39 +297,39 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code>collection.ttl.seconds</code></p></td>
-     <td><p>コレクションのデータを特定の期間後に削除する必要がある場合は、Time-To-Live（TTL）を秒単位で設定することを検討してください。TTL がタイムアウトすると、Zilliz Cloud はコレクションからすべてのエンティティを削除します。</p><p>削除は非同期で行われるため、削除が完了する前でも検索やクエリを実行できます。</p><p>詳細は、<a href="./set-collection-ttl">コレクション単位の TTL を設定する</a>を参照してください。</p></td>
+     <td><p>コレクションのデータを特定の期間後に削除する必要がある場合は、Time-To-Live（TTL）を秒単位で設定することを検討してください。TTL がタイムアウトすると、Zilliz Cloud はコレクションからすべてのエンティティを削除します。</p><p>削除は非同期で行われるため、削除が完了する前でも検索やクエリを実行できます。</p><p>詳細は、<a href="./set-collection-ttl">コレクションレベル TTL を設定する</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>ttl_field</code></p></td>
-     <td><p>各エンティティの絶対有効期限タイムスタンプ（<strong>エンティティ単位の TTL</strong>）を格納する <code>TIMESTAMPTZ</code> フィールドの名前です。各エンティティは、実時間がこのフィールドに格納された値に達した時点で正確に期限切れになります。フィールドの値が <code>NULL</code> の場合は、エンティティが期限切れになることはありません。<code>collection.ttl.seconds</code> とは相互に排他的です。</p><p>詳細は、<a href="./set-collection-ttl">エンティティ単位の TTL を設定する</a>を参照してください。</p></td>
+     <td><p>各エンティティの絶対有効期限タイムスタンプ（<strong>エンティティレベル TTL</strong>）を格納する <code>TIMESTAMPTZ</code> フィールドの名前です。各エンティティは、実時間がこのフィールドに格納された値に達した時点で正確に期限切れになります。フィールドの値が <code>NULL</code> の場合は、エンティティが期限切れになることはありません。<code>collection.ttl.seconds</code> とは相互に排他的です。</p><p>詳細は、<a href="./set-collection-ttl">エンティティレベル TTL を設定する</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>mmap.enabled</code></p></td>
-     <td><p>メモリマッピング（Mmap）を使用すると、ディスク上の大きなファイルに直接メモリでアクセスできるため、Zilliz Cloud はインデックスとデータをメモリとハードドライブの両方に保存できます。この方法は、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。</p><p>Zilliz Cloud は、クラスターに対してグローバルな mmap 設定を実装しています。設定は、特定のフィールドまたはそのインデックスで変更できます。</p><p>詳細は、<a href="./use-mmap">mmap を使用する</a>を参照してください。</p></td>
+     <td><p>メモリマッピング（Mmap）を使用すると、ディスク上の大きなファイルに直接メモリでアクセスできるため、Zilliz Cloud はインデックスとデータをメモリとハードドライブの両方に保存できます。この方法は、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。</p><p>Zilliz Cloud は、クラスターに対してグローバルな mmap 設定を実装しています。設定は、特定のフィールドまたはそのインデックスで変更できます。</p><p>詳細は、<a href="./use-mmap">mmap を使用する</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>partitionkey.isolation</code></p></td>
-     <td><p>Partition Key Isolation を有効にすると、Zilliz Cloud は Partition Key の値に基づいてエンティティをグループ化し、各グループに個別のインデックスを作成します。検索リクエストを受信すると、Zilliz Cloud はフィルタリング条件で指定された Partition Key の値に基づいてインデックスを特定し、検索範囲をそのインデックスに含まれるエンティティ内に制限します。これにより、検索時に無関係なエンティティのスキャンを回避し、検索パフォーマンスを大幅に向上させます。</p><p>詳細は、<a href="./use-partition-key#use-partition-key-isolation">Partition Key Isolation を使用する</a>を参照してください。</p></td>
+     <td><p>Partition Key Isolation を有効にすると、Zilliz Cloud は Partition Key の値に基づいてエンティティをグループ化し、各グループに個別のインデックスを作成します。検索リクエストを受信すると、Zilliz Cloud はフィルター条件で指定された Partition Key の値に基づいてインデックスを特定し、検索範囲をそのインデックスに含まれるエンティティ内に制限します。これにより、検索時に無関係なエンティティのスキャンを回避し、検索パフォーマンスを大幅に向上させます。</p><p>詳細は、<a href="./use-partition-key#use-partition-key-isolation">Partition Key Isolation を使用する</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>dynamicfield.enabled</code></p></td>
-     <td><p>動的フィールドを有効にせずに作成されたコレクションに対して、動的フィールドを有効にします。有効にすると、元のスキーマで定義されていないフィールドを持つエンティティを挿入できます。詳細は、<a href="./enable-dynamic-field">動的フィールド</a>を参照してください。</p></td>
+     <td><p>動的フィールドを有効にせずに作成されたコレクションに対して、動的フィールドを有効にします。有効にすると、元のスキーマで定義されていないフィールドを持つエンティティを挿入できます。詳細は、<a href="./enable-dynamic-field">動的フィールド</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>allow_insert_auto_id</code></p></td>
-     <td><p>Whether to allow a コレクション to accept user-provided primary key values when AutoID has been enabled for the コレクション.</p><ul><li><p>When set to <strong>"true"</strong>: Inserts, upserts, and bulk imports use the user-provided primary key if present; otherwise, primary key values are auto-generated.</p></li><li><p>When set to <strong>"false"</strong>: User-provided primary key values are rejected or ignored and primary key values are always auto-generated. The default is <strong>"false"</strong>.</p></li></ul></td>
+     <td><p>AutoID が有効なコレクションで、ユーザー指定の主キー値を受け入れるかどうかを指定します。</p><ul><li><p><strong>"true"</strong> に設定すると、挿入、アップサート、および一括インポートでは、ユーザー指定の主キーがある場合はそれを使用し、ない場合は主キー値を自動生成します。</p></li><li><p><strong>"false"</strong> に設定すると、ユーザー指定の主キー値は拒否または無視され、主キー値は常に自動生成されます。デフォルトは <strong>"false"</strong> です。</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>timezone</code></p></td>
-     <td><p>時刻に依存する操作、特に <code>TIMESTAMPTZ</code> フィールドを処理する際の、このコレクションのデフォルトタイムゾーンを指定します。タイムスタンプは内部的に UTC で保存され、Zilliz Cloud はこの設定に従って、表示および比較のために値を変換します。設定した場合、コレクションのタイムゾーンはデータベースのデフォルトタイムゾーンを上書きします。クエリの timezone パラメーターは、その両方を一時的に上書きできます。値は有効な <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA タイムゾーン識別子</a>（例: <strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong>、<strong>UTC</strong>）である必要があります。<code>TIMESTAMPTZ</code> フィールドの使用方法については、<a href="./use-timestamptz-field">TIMESTAMPTZ フィールド</a>を参照してください。</p></td>
+     <td><p>時刻に依存する操作、特に <code>TIMESTAMPTZ</code> フィールドを処理する際に使用する、このコレクションのデフォルトタイムゾーンを指定します。タイムスタンプは内部的に UTC で保存され、Zilliz Cloud はこの設定に従って、表示および比較用の値を変換します。設定した場合、コレクションのタイムゾーンはデータベースのデフォルトタイムゾーンを上書きします。クエリの timezone パラメーターは、その両方を一時的に上書きできます。値は有効な <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA タイムゾーン識別子</a>（例：<strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong>、または <strong>UTC</strong>）である必要があります。<code>TIMESTAMPTZ</code> フィールドの使用方法については、<a href="./use-timestamptz-field">TIMESTAMPTZ フィールド</a> を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code>consistency_level</code></p></td>
-     <td><p>コレクションの整合性レベルを変更します。新しいレベルは、整合性レベルを独自に指定しない、このコレクションに対する後続の検索とクエリに適用されます。リクエストごとの設定が引き続き優先されます。値は <strong>Strong</strong>、<strong>Session</strong>、<strong>Bounded</strong>（デフォルト）、または <strong>Eventually</strong> のいずれかである必要があります。このプロパティを変更しても、コレクションを解放する必要はありません。詳細は、<a href="./consistency-level">整合性レベル</a>を参照してください。</p></td>
+     <td><p>コレクションの整合性レベルを変更します。新しいレベルは、このコレクションで実行される後続の検索およびクエリのうち、整合性レベルを独自に指定しないものに適用されます。リクエストごとの設定が引き続き優先されます。値は <strong>Strong</strong>、<strong>Session</strong>、<strong>Bounded</strong>（デフォルト）、または <strong>Eventually</strong> のいずれかである必要があります。このプロパティを変更しても、コレクションを解放する必要はありません。詳細は、<a href="./consistency-level">整合性レベル</a> を参照してください。</p></td>
    </tr>
 </table>
 
-### 例 1: コレクション単位の TTL を設定する\{#example-1-set-collection-level-ttl}
+### 例 1: コレクションレベル TTL を設定する\{#example-1-set-collection-level-ttl}
 
 次のコードスニペットは、コレクション TTL を設定する方法を示しています。
 
@@ -462,11 +462,11 @@ curl --request POST \
 
 </Tabs>
 
-### 例 2: エンティティ単位の TTL を設定する | PUBLIC\{#example-2-set-entity-level-ttl}
+### 例 2: エンティティレベル TTL を設定する\{#example-2-set-entity-level-ttl}
 
-次のコードスニペットは、既存の `TIMESTAMPTZ` フィールド（`expire_at`）をエンティティ単位の TTL 用の TTL フィールドとして指定します。コレクションには、その名前の `TIMESTAMPTZ` フィールドがすでに含まれている必要があり、`collection.ttl.seconds` を設定してはいけません。2 つの TTL モードは相互に排他的です。
+次のコードスニペットは、既存の `TIMESTAMPTZ` フィールド（`expire_at`）をエンティティレベル TTL 用の TTL フィールドとして指定します。コレクションには、その名前の `TIMESTAMPTZ` フィールドがすでに含まれている必要があり、`collection.ttl.seconds` を設定してはいけません。2つの TTL モードは相互に排他的です。
 
-エンティティ単位の TTL のワークフロー全体（スキーマの設定、挿入、クエリ、リフレッシュ、削除）については、[エンティティ単位の TTL を設定する](./set-collection-ttl)を参照してください。
+エンティティレベル TTL のワークフロー全体（スキーマの設定、挿入、クエリ、リフレッシュ、削除）については、[エンティティレベル TTL を設定する](./set-collection-ttl) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -993,7 +993,7 @@ curl --request POST \
 
 ### 例 6: allow_insert_auto_id を有効にする\{#example-6-enable-allowinsertautoid}
 
-`allow_insert_auto_id` プロパティを使用すると、AutoID が有効なコレクションが、挿入、アップサート、一括インポート時にユーザー指定の主キー値を受け入れられるようになります。**"true"** に設定すると、Zilliz Cloud はユーザー指定の主キー値があればそれを使用し、ない場合は自動生成します。デフォルトは **"false"** です。
+`allow_insert_auto_id` プロパティを使用すると、AutoID が有効なコレクションでは、挿入、アップサート、および一括インポート時にユーザー指定の主キー値を受け入れられるようになります。**"true"** に設定すると、Zilliz Cloud はユーザー指定の主キー値がある場合はそれを使用し、ない場合は自動生成します。デフォルトは **"false"** です。
 
 次の例は、`allow_insert_auto_id` を有効にする方法を示しています。
 
@@ -1260,7 +1260,7 @@ curl --request POST \
 
 ### 例 8: 整合性レベルを変更する\{#example-8-alter-the-consistency-level}
 
-次のコードスニペットは、既存のコレクションの整合性レベルを **Eventually** に変更します。新しいレベルは、整合性レベルを明示的に設定しない、このコレクションに対する後続の検索とクエリに適用されます。リクエストごとの設定が引き続き優先されます。詳細は、[整合性レベル](./consistency-level)を参照してください。
+次のコードスニペットは、既存のコレクションの整合性レベルを **Eventually** に変更します。新しいレベルは、このコレクションで実行される後続の検索およびクエリのうち、整合性レベルを明示的に設定しないものに適用されます。リクエストごとの設定が引き続き優先されます。詳細は、[整合性レベル](./consistency-level) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

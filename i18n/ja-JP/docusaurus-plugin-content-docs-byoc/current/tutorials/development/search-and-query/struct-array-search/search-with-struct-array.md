@@ -1,12 +1,12 @@
 ---
 title: "StructArray による基本的なベクトル検索 | BYOC"
 slug: /search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このページでは、StructArray フィールド内のベクトルサブフィールドに対してベクトル検索を実行する方法を説明します。StructArray は、2 つの基本的なベクトル検索モードをサポートしています。1 つは EmbeddingList 検索で、各エンティティに格納されている埋め込みリストをスコアリングします。もう 1 つは要素レベルの検索で、各 Struct 要素を個別に検索します。 | BYOC"
+description: "このページでは、StructArray フィールド内のベクトルサブフィールドに対してベクトル検索を実行します。StructArray は、EmbeddingList 検索と要素レベル検索の 2つの基本的なベクトル検索モードをサポートします。EmbeddingList 検索では各エンティティに保存された埋め込みリストをスコアリングし、要素レベル検索では各 Struct 要素を個別に検索します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-search-with-struct-array
@@ -22,44 +22,44 @@ import TabItem from '@theme/TabItem';
 
 # StructArray による基本的なベクトル検索
 
-このページでは、StructArray フィールド内のベクトルサブフィールドに対してベクトル検索を実行する方法を説明します。StructArray は、2 つの基本的なベクトル検索モードをサポートしています。1 つは EmbeddingList 検索で、各エンティティに格納されている埋め込みリストをスコアリングします。もう 1 つは要素レベルの検索で、各 Struct 要素を個別に検索します。
+このページでは、StructArray フィールド内のベクトルサブフィールドに対してベクトル検索を実行します。StructArray は、EmbeddingList 検索と要素レベル検索の 2つの基本的なベクトル検索モードをサポートします。EmbeddingList 検索では各エンティティに保存された埋め込みリストをスコアリングし、要素レベル検索では各 Struct 要素を個別に検索します。
 
-このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。このコレクションには、`chunks` という名前の StructArray フィールドがあります。各チャンクには、テキスト、スカラーメタデータ、EmbeddingList 検索用のインデックスを持つ `emb_list_vector` という名前のベクトルサブフィールド、および要素レベルの検索用のインデックスを持つ `emb` という名前のベクトルサブフィールドが含まれています。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) で作成する `tech_articles` コレクションを使用します。このコレクションには、`chunks` という名前の StructArray フィールドがあります。各チャンクには、テキスト、スカラーメタデータ、EmbeddingList 検索用のインデックスを持つ `emb_list_vector` という名前のベクトルサブフィールド、および要素レベル検索用のインデックスを持つ `emb` という名前のベクトルサブフィールドが含まれます。
 
 ## 事前準備\{#before-you-begin}
 
-コレクションのスキーマ、データ、インデックスが事前に準備されていることを確認してください。サンプルのベクトルは 4 次元です。各検索例では、クライアントを初期化し、検索を実行する前に `tech_articles` がロードされるのを待機します。cURL の場合は、ロード状態のレスポンスを確認するために `jq` をインストールしてください。
+コレクションのスキーマ、データ、およびインデックスがすでに準備されていることを確認してください。例で使用するベクトルは 4 次元です。各検索例では、クライアントを初期化し、検索前に `tech_articles` が読み込まれるのを待ちます。cURL の場合は、読み込み状態の応答を確認するために `jq` をインストールしてください。
 
-| 要件 | 準備場所 |
+| 要件 | 準備する場所 |
 | --- | --- |
 | `chunks` などの StructArray フィールドを作成します。 | [StructArray フィールドを作成する](./create-struct-array) |
 | `chunks` フィールドに Struct オブジェクトを含むエンティティを挿入します。 | [StructArray フィールドにデータを挿入する](./insert-struct-array) |
-| `MAX_SIM*` インデックスを EmbeddingList 検索用に `chunks[emb_list_vector]` に作成します。 | [StructArray フィールドにインデックスを作成する](./index-struct-array) |
-| 要素レベルの検索用に `chunks[emb]` に通常のベクトルメトリクスのインデックスを作成します。 | [StructArray フィールドにインデックスを作成する](./index-struct-array) |
+| EmbeddingList 検索用に `chunks[emb_list_vector]` に `MAX_SIM*` インデックスを作成します。 | [StructArray フィールドにインデックスを作成する](./index-struct-array) |
+| 要素レベル検索用に `chunks[emb]` に通常のベクトルメトリクスインデックスを作成します。 | [StructArray フィールドにインデックスを作成する](./index-struct-array) |
 
 <Admonition type="info" icon="📘" title="Notes">
 
 警告
 
-ベクトルフィールドまたはベクトルサブフィールドに設定できるインデックスは 1 つだけです。EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2 つの別々のベクトルサブフィールドを作成してください。このページでは、`chunks[emb_list_vector]` は EmbeddingList 検索用にインデックスが作成され、`chunks[emb]` は要素レベルの検索用にインデックスが作成されています。
+ベクトルフィールドまたはベクトルサブフィールドで使用できるインデックスは 1つだけです。EmbeddingList 検索と要素レベル検索の両方が必要な場合は、2つの別個のベクトルサブフィールドを作成します。このページでは、`chunks[emb_list_vector]` は EmbeddingList 検索用、`chunks[emb]` は要素レベル検索用にインデックス化されています。
 
 </Admonition>
 
 ## 検索モードを選択する\{#choose-a-search-mode}
 
-| 項目 | EmbeddingList 検索 | 要素レベルの検索 |
+| 項目 | EmbeddingList 検索 | 要素レベル検索 |
 | --- | --- | --- |
 | 対象サブフィールド | `chunks[emb_list_vector]` | `chunks[emb]` |
-| クエリデータ | 1 つ以上のベクトルを含む埋め込みリスト。 | 通常のベクトル。 |
-| メトリクスファミリー | `MAX_SIM*`（`MAX_SIM_COSINE` など）。 | `COSINE`、`IP`、`L2` などの通常のベクトルメトリクス。 |
-| 1 件のヒットが表すもの | StructArray のベクトルサブフィールドがクエリの埋め込みリストに類似している、一致したエンティティ。 | StructArray フィールド内の一致した Struct 要素。 |
-| 結果の粒度 | エンティティレベル。 | Struct 要素レベル。 |
-| オフセット | 該当しません。 | 返される際の、一致した Struct 要素の 0 から始まる位置を示します。 |
-| 一般的な用途 | ColBERT、ColPali、その他の late-interaction 検索パターン。 | チャンクレベル、パッセージレベル、クリップレベル、パッチレベル、またはファクトレベルの検索。 |
+| クエリデータ | 1つ以上のベクトルを含む埋め込みリストです。 | 通常のベクトルです。 |
+| メトリクスファミリー | `MAX_SIM_COSINE` などの `MAX_SIM*` メトリクスです。 | `COSINE`、`IP`、`L2` などの通常のベクトルメトリクスです。 |
+| 1 件のヒットが表す内容 | クエリの埋め込みリストに類似する StructArray ベクトルサブフィールドを持つ、一致したエンティティです。 | StructArray フィールド内で一致した Struct 要素です。 |
+| 結果の粒度 | エンティティレベルです。 | Struct 要素レベルです。 |
+| オフセット | 該当しません。 | 返されたときの、一致した Struct 要素の 0 始まりの位置を表します。 |
+| 一般的な用途 | ColBERT、ColPali、その他のレイトインタラクション検索パターンです。 | チャンクレベル、パッセージレベル、クリップレベル、パッチレベル、またはファクトレベルの検索です。 |
 
 ## EmbeddingList 検索を実行する\{#run-embeddinglist-search}
 
-クエリ自体が複数のベクトルを含み、対象の StructArray ベクトルサブフィールドが `MAX_SIM*` メトリクスでインデックス付けされている場合は、EmbeddingList 検索を使用します。結果はエンティティレベルの一致となります。
+クエリ自体に複数のベクトルが含まれ、対象の StructArray ベクトルサブフィールドが `MAX_SIM*` メトリクスでインデックス化されている場合は、EmbeddingList 検索を使用します。結果はエンティティレベルの一致です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -435,17 +435,17 @@ curl --request POST \
 
 </Tabs>
 
-この検索モードでは、`limit` はクエリごとに返されるエンティティの数を制御します。出力には StructArray サブフィールドを含めることができますが、ヒット自体は特定の Struct 要素ではなく、一致した親エンティティを表します。
+この検索モードでは、`limit` によってクエリごとに返されるエンティティ数を制御します。出力には StructArray サブフィールドを含めることができますが、ヒット自体は特定の Struct 要素ではなく、一致した親エンティティを表します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ColBERT または ColPali スタイルの完全なチュートリアルについては、[Embedding List を使用した検索](./tutorial-colbert-colpali) を参照してください。このページでは、StructArray の基本的な検索動作についてのみ説明します。
+ColBERT または ColPali 形式の完全なウォークスルーについては、[埋め込みリストを使用した検索](./tutorial-colbert-colpali) を参照してください。このページでは、StructArray の基本的な検索動作のみを扱います。
 
 </Admonition>
 
-## 要素レベルの検索を実行する\{#run-element-level-search}
+## 要素レベル検索を実行する\{#run-element-level-search}
 
-各 Struct 要素を個別にベクトル検索に参加させる場合は、要素レベルの検索を使用します。クエリは通常のベクトルであり、対象のベクトルサブフィールドは通常のベクトルメトリクスでインデックス付けされている必要があります。
+各 Struct 要素を独立してベクトル検索の対象とする場合は、要素レベル検索を使用します。クエリは通常のベクトルであり、対象のベクトルサブフィールドは通常のベクトルメトリクスでインデックス化されている必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -812,42 +812,42 @@ curl --request POST \
 
 </Tabs>
 
-要素レベルの検索では、各ヒットが一致した Struct 要素を表します。`offset` 値は、StructArray フィールド内におけるその要素の 0 から始まる位置です。複数の Struct 要素がクエリに一致する場合、同じエンティティが複数回現れることがあります。`limit` 値は、一意の親エンティティではなく、要素のヒットに適用されます。
+要素レベル検索では、各ヒットが一致した Struct 要素を表します。`offset` の値は、StructArray フィールド内のその要素の 0 始まりの位置です。クエリに複数の Struct 要素が一致した場合、同じエンティティが複数回現れることがあります。`limit` の値は、一意の親エンティティではなく、要素のヒットに適用されます。
 
 ## 結果を解釈する\{#interpret-results}
 
-| 結果項目 | EmbeddingList 検索 | 要素レベルの検索 |
+| 結果項目 | EmbeddingList 検索 | 要素レベル検索 |
 | --- | --- | --- |
-| 主キー（このスキーマの `doc_id`） | 一致したエンティティの主キー。 | 一致した Struct 要素を含むエンティティの主キー。 |
-| `distance` またはスコア | クエリの埋め込みリストと格納されている埋め込みリストの間のスコアまたは距離。 | クエリベクトルと一致した Struct 要素のベクトルの間のスコアまたは距離。 |
-| `offset` | 該当しません。 | 返される際の、一致した Struct 要素の 0 から始まる位置。 |
-| 主キーの重複 | 結果はエンティティレベルであるため、単一のクエリでは想定されません。 | 同じエンティティ内の複数の Struct 要素が一致する可能性があるため、発生する可能性があります。 |
-| 要求された StructArray 出力フィールド | 一致したエンティティから返されます。 | 対象の API と SDK がサポートする要素レベルのヒット形式で返されます。 |
+| 主キー（このスキーマでは `doc_id`） | 一致したエンティティの主キーです。 | 一致した Struct 要素を含むエンティティの主キーです。 |
+| `distance` またはスコア | クエリの埋め込みリストと保存された埋め込みリストの間のスコアまたは距離です。 | クエリベクトルと一致した Struct 要素のベクトルの間のスコアまたは距離です。 |
+| `offset` | 該当しません。 | 返されたときの、一致した Struct 要素の 0 始まりの位置です。 |
+| 重複する主キー | 結果がエンティティレベルであるため、単一のクエリでは想定されません。 | 同じエンティティ内の複数の Struct 要素が一致する可能性があるため、発生する可能性があります。 |
+| 要求された StructArray 出力フィールド | 一致したエンティティから返されます。 | 対象の API および SDK でサポートされる要素レベルのヒット形式で返されます。 |
 
-Python の例では PyMilvus 3.0.2 を使用し、主キーにはスキーマ名 `doc_id` でアクセスします。結果のアクセサーは SDK によって異なります。Go client/v3.0.0 では、`ResultSet` に要素のオフセットが公開されません。その他の例では、SDK がサポートする結果インターフェースを通じてのみオフセットを表示します。
+Python の例では PyMilvus 3.0.2 を使用し、スキーマ名 `doc_id` で主キーにアクセスします。結果のアクセサーは SDK によって異なります。Go client/v3.0.0 では、`ResultSet` で要素のオフセットを公開していません。その他の例では、各自の SDK がサポートする結果インターフェースを通じてのみオフセットを表示します。
 
 ## よくある間違い\{#common-mistakes}
 
-- `chunks.emb` を必須のサブフィールドパス構文 `chunks[emb]` の代わりに使用しています。
+- 必須のサブフィールドパス構文 `chunks[emb]` ではなく `chunks.emb` を使用しています。
 
-- 通常のベクトルメトリクスでインデックス付けされたベクトルサブフィールドに対して EmbeddingList クエリを使用しています。
+- 通常のベクトルメトリクスでインデックス化されたベクトルサブフィールドに対して EmbeddingList クエリを使用しています。
 
-- `MAX_SIM*` メトリクスでインデックス付けされたベクトルサブフィールドに対して通常のベクトルクエリを使用しています。
+- `MAX_SIM*` メトリクスでインデックス化されたベクトルサブフィールドに対して通常のベクトルクエリを使用しています。
 
-- 要素レベルの検索の `limit` が、その数だけ一意の親エンティティを返すことを期待しています。実際には要素のヒットを返します。
+- 要素レベル検索の `limit` が、その数だけの一意の親エンティティを返すことを期待しています。要素のヒットが返されます。
 
-- EmbeddingList 検索が特定の要素オフセットを返すことを期待しています。実際にはエンティティレベルの一致を返します。
+- EmbeddingList 検索が 1つの特定の要素オフセットを返すことを期待しています。エンティティレベルの一致が返されます。
 
-- 両方の検索モードで 1 つのベクトルサブフィールドを再利用しています。各ベクトルサブフィールドに設定できるインデックスは 1 つだけなので、別々のベクトルサブフィールドを使用してください。
+- 1つのベクトルサブフィールドを両方の検索モードで再利用しています。各ベクトルサブフィールドは 1つのインデックスのみを受け入れるため、別々のベクトルサブフィールドを使用します。
 
 ## 次のステップ\{#next-steps}
 
-1. スカラー条件で要素レベルの検索を絞り込むには、[StructArray でのフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
+1. スカラー条件で要素レベル検索を絞り込むには、[StructArray でのフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
 
 2. スコアまたは距離の境界で検索するには、[StructArray での範囲検索](./range-search-with-struct-arrays) を参照してください。
 
-3. 要素レベルの検索後に親エンティティごとに最大 1 件の結果を返すには、[StructArray でのグループ化検索](./grouping-search-with-struct-array) を参照してください。
+3. 要素レベル検索後に親エンティティごとに最大 1 件の結果を返すには、[StructArray でのグループ化検索](./grouping-search-with-struct-array) を参照してください。
 
 4. StructArray 検索を他のベクトル検索と組み合わせるには、[StructArray でのハイブリッド検索](./hybrid-search-with-struct-array) を参照してください。
 
-5. サポートされているデータ型、メトリクス、フィルター、バージョン固有の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。
+5. サポートされているデータ型、メトリクス、フィルター、およびバージョン固有の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。

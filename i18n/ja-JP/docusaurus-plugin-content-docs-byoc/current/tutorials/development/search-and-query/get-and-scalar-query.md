@@ -32,7 +32,7 @@ ANN 検索に加えて、Zilliz Cloud はクエリによるメタデータフィ
 
 ## 概要\{#overview}
 
-コレクションにはさまざまなタイプのスカラーフィールドを格納できます。Zilliz Cloud では、1 つ以上のスカラーフィールドに基づいてエンティティをフィルタリングできます。Zilliz Cloud は Query、Get、QueryIterator の 3 種類のクエリを提供します。以下の表では、これら 3 種類のクエリを比較します。
+コレクションにはさまざまなタイプのスカラーフィールドを格納できます。Zilliz Cloud では、1つ以上のスカラーフィールドに基づいてエンティティをフィルタリングできます。Zilliz Cloud は Query、Get、QueryIterator の 3 種類のクエリを提供します。以下の表では、これら 3 種類のクエリを比較します。
 
 <table>
    <tr>
@@ -73,11 +73,11 @@ ANN 検索に加えて、Zilliz Cloud はクエリによるメタデータフィ
    </tr>
 </table>
 
-メタデータフィルタリングの詳細については、[Boolean Expression Rules](./basic-filtering-operators) を参照してください。
+メタデータフィルタリングの詳細については、[基本演算子](./basic-filtering-operators) を参照してください。
 
 ## Get の使用\{#use-get}
 
-プライマリキーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という名前の 3 つのフィールドがあることを前提としています。
+プライマリキーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という名前の 3つのフィールドがあることを前提としています。
 
 ```plaintext
 [
@@ -321,7 +321,7 @@ curl --request POST \
 
 ### 基本的なクエリ\{#basic-query}
 
-カスタムフィルタリング条件でエンティティを検索する必要がある場合は、**Query** メソッドを使用します。以下のコード例では、`id`、`vector`、`color` という名前の 3 つのフィールドがあることを前提とし、`color` 値が `red` で始まるエンティティを指定した数だけ返します。
+カスタムフィルタリング条件でエンティティを検索する必要がある場合は、**Query** メソッドを使用します。以下のコード例では、`id`、`vector`、`color` という名前の 3つのフィールドがあることを前提とし、`color` 値が `red` で始まるエンティティを指定した数だけ返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -501,9 +501,9 @@ curl --request POST \
 
 <a id="Sort-Query-Results"></a>
 
-### クエリ結果の並べ替え | PUBLIC\{#sort-query-results}
+### クエリ結果の並べ替え\{#sort-query-results}
 
-デフォルトでは、Query は結果を不特定の順序で返します。1 つ以上のスカラーフィールドで結果を並べ替えるには、`order_by` パラメーターを使用します。`order_by` を使用する際は、次の点に注意してください。
+デフォルトでは、Query は結果を不特定の順序で返します。1つ以上のスカラーフィールドで結果を並べ替えるには、`order_by` パラメーターを使用します。`order_by` を使用する際は、次の点に注意してください。
 
 - `order_by` は `limit` と組み合わせて使用する必要があります。
 
@@ -681,7 +681,7 @@ curl --request POST \
 
 #### 複数フィールドの並べ替え\{#multi-field-sort}
 
-複数のフィールドで一度に並べ替えることができます。結果はまず、リスト内の最初のフィールドで並べ替えられます。2 つの行でそのフィールドの値が同じ場合、2 番目のフィールドによって順序が決定され、以降も同様です。
+複数のフィールドで一度に並べ替えることができます。結果はまず、リスト内の最初のフィールドで並べ替えられます。2つの行でそのフィールドの値が同じ場合、2 番目のフィールドによって順序が決定され、以降も同様です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1130,9 +1130,9 @@ curl --request POST \
 
 </Tabs>
 
-### クエリ結果の集計 | PUBLIC\{#aggregate-query-results}
+### クエリ結果の集計\{#aggregate-query-results}
 
-1 つ以上のスカラーフィールドでクエリ結果をグループ化し、グループごとに集計を計算できます。サポートされる集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
+1つ以上のスカラーフィールドでクエリ結果をグループ化し、グループごとに集計を計算できます。サポートされる集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
 
 `group_by_fields` を使用する際は、次の点に注意してください。
 
@@ -1763,7 +1763,7 @@ curl --request POST \
 
 ## QueryIterator の使用\{#use-queryiterator}
 
-ページネーションクエリでカスタムフィルタリング条件によりエンティティを検索する必要がある場合は、**QueryIterator** を作成し、その **next()** メソッドを使用してすべてのエンティティを反復処理し、フィルタリング条件を満たすものを検索します。以下のコード例では、`id`、`vector`、`color` という名前の 3 つのフィールドがあることを前提とし、`color` 値が `red` で始まるすべてのエンティティを返します。
+ページネーションクエリでカスタムフィルタリング条件によりエンティティを検索する必要がある場合は、**QueryIterator** を作成し、その **next()** メソッドを使用してすべてのエンティティを反復処理し、フィルタリング条件を満たすものを検索します。以下のコード例では、`id`、`vector`、`color` という名前の 3つのフィールドがあることを前提とし、`color` 値が `red` で始まるすべてのエンティティを返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1933,7 +1933,7 @@ await foreach (IReadOnlyList<FieldData> batch in client.QueryIteratorAsync(new Q
 
 ## パーティション内でのクエリ\{#queries-in-partitions}
 
-Get、Query、QueryIterator の各リクエストにパーティション名を含めることで、1 つまたは複数のパーティション内でクエリを実行することもできます。以下のコード例では、コレクション内に **PartitionA** という名前のパーティションがあることを前提としています。
+Get、Query、QueryIterator の各リクエストにパーティション名を含めることで、1つまたは複数のパーティション内でクエリを実行することもできます。以下のコード例では、コレクション内に **PartitionA** という名前のパーティションがあることを前提としています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2687,4 +2687,3 @@ QueryResp results = await client.QueryAsync(new QueryReq
 </TabItem>
 
 </Tabs>
-

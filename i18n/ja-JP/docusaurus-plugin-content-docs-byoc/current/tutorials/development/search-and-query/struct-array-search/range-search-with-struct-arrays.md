@@ -1,7 +1,7 @@
 ---
 title: "StructArray を使用した範囲検索 | BYOC"
 slug: /range-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -24,7 +24,7 @@ import TabItem from '@theme/TabItem';
 
 このページでは、StructArray のベクトルサブフィールドに対して範囲検索を実行する方法について説明します。範囲検索は、スコアまたは距離が指定された境界内にあるベクトルヒットを返します。StructArray フィールドの場合は、各 Struct 要素を個別に検索する要素レベルのベクトル検索で範囲検索を使用します。
 
-このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。このコレクションには、`chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックを使用した要素レベル検索用にインデックス化されています。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。このコレクションには、`chunks` という名前の StructArray フィールドがあります。`chunks[emb]` ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリクスを使用した要素レベル検索用にインデックス化されています。
 
 これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元のベクトルを使用します。各コードブロックでは、同じ言語の前の例で定義された接続と変数を引き継ぐことを前提としています（そのコードブロック内で再定義されている場合を除く）。
 
@@ -33,7 +33,7 @@ import TabItem from '@theme/TabItem';
 | 検索モード | 範囲検索の動作 | 結果の粒度 |
 | --- | --- | --- |
 | EmbeddingList 検索 | サポートされていません。 | 該当しません。 |
-| 要素レベル検索 | `radius` を指定し、必要に応じて `range_filter` も指定した通常のベクトルクエリを使用します。 | Struct 要素レベル。 |
+| 要素レベル検索 | `radius` を指定し、必要に応じて `range_filter` も指定した通常のベクトルクエリを使用します。 | Struct 要素レベル |
 | ハイブリッド検索 | StructArray リクエストが要素レベルのベクトルフィールドを対象とする場合にサポートされます。EmbeddingList レベルのリクエストでは範囲検索はサポートされません。 | 要素レベルのサブ検索の後、ハイブリッド再ランキングが行われます。 |
 
 <Admonition type="info" icon="📘" title="Notes">
@@ -50,7 +50,7 @@ import TabItem from '@theme/TabItem';
 | --- | --- |
 | StructArray フィールド | コレクションには、`chunks` などの StructArray フィールドが含まれています。 |
 | 要素レベルのベクトルサブフィールド | 対象のベクトルサブフィールドは `chunks[emb]` であり、`chunks[emb_list_vector]` ではありません。 |
-| インデックスのメトリック | ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリックでインデックス化されています。 |
+| インデックスのメトリクス | ベクトルサブフィールドは、`COSINE`、`IP`、`L2` などの通常のベクトルメトリクスでインデックス化されています。 |
 | クエリデータ | クエリは通常のベクトルであり、`EmbeddingList` ではありません。 |
 
 インデックスの設定については、[StructArray フィールドのインデックス化](./index-struct-array) を参照してください。
@@ -59,12 +59,12 @@ import TabItem from '@theme/TabItem';
 
 検索境界を定義するには、`radius` を設定します。内側の境界も必要な場合は、`range_filter` を設定します。方向は、小さい距離ほど良いか、大きい類似度スコアほど良いかによって異なります。
 
-| メトリックタイプ | スコアが高いほど良いですか？ | `range_filter` を使用する場合の範囲条件 |
+| メトリクスタイプ | スコアが高いほど良いですか？ | `range_filter` を使用する場合の範囲条件 |
 | --- | --- | --- |
-| `L2` | いいえ。距離が小さいほど良くなります。 | `range_filter <= distance < radius` |
-| `IP`、`COSINE` | はい。スコアが大きいほど良くなります。 | `radius < distance <= range_filter` |
+| `L2` | いいえ。距離が小さいほど良いです。 | `range_filter <= distance < radius` |
+| `IP`、`COSINE` | はい。スコアが大きいほど良いです。 | `radius < distance <= range_filter` |
 
-`radius` のみを設定した場合、範囲検索はそのメトリックの外側の境界を満たすヒットを返します。埋め込みのスコアまたは距離のスケールに合わせて値を選択してください。
+`radius` のみを設定した場合、範囲検索はそのメトリクスの外側の境界を満たすヒットを返します。埋め込みのスコアまたは距離のスケールに合わせて値を選択してください。
 
 ## 要素レベルの範囲検索を実行する\{#run-element-level-range-search}
 
@@ -370,7 +370,7 @@ curl --request POST \
 
 </Tabs>
 
-この例では、`COSINE` は類似度ベースのメトリックであるため、結果の範囲は `radius` より大きく、`range_filter` 以下です。`offset` 値は、返されたときに `chunks` 配列内で一致した Struct 要素を識別します。
+この例では、`COSINE` は類似度ベースのメトリクスであるため、結果の範囲は `radius` より大きく、`range_filter` 以下です。`offset` 値は、返されたときに `chunks` 配列内で一致した Struct 要素を識別します。
 
 ## スカラーフィルターを追加する\{#add-scalar-filters}
 
@@ -1066,7 +1066,7 @@ curl --request POST \
 
 ## 制限事項\{#limitations}
 
-- StructArray のベクトルサブフィールドに対する範囲検索では、`EmbeddingList` クエリまたは `MAX_SIM*` メトリックを使用しないでください。EmbeddingList レベルの検索では、範囲検索はサポートされていません。
+- StructArray のベクトルサブフィールドに対する範囲検索では、`EmbeddingList` クエリまたは `MAX_SIM*` メトリクスを使用しないでください。EmbeddingList レベルの検索では、範囲検索はサポートされていません。
 
 - 範囲検索とグループ化検索を組み合わせないでください。親エンティティごとに 1 件の結果が必要な場合は、範囲パラメーターを指定せずに要素レベルの検索を実行し、サポートされている場合はグループ化を使用してください。
 
@@ -1076,7 +1076,7 @@ curl --request POST \
 
 - `chunks[emb_list_vector]` に対して範囲検索を実行することです。これは EmbeddingList 検索を目的としています。
 
-- 要素レベルの範囲検索で、`COSINE` などの通常のメトリックの代わりに `MAX_SIM_COSINE` を使用することです。
+- 要素レベルの範囲検索で、`COSINE` などの通常のメトリクスの代わりに `MAX_SIM_COSINE` を使用することです。
 
 - 通常のベクトルクエリの代わりに `EmbeddingList` クエリを使用することです。
 

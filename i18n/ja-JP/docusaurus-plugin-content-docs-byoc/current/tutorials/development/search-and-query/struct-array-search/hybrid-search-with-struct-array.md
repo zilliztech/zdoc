@@ -1,12 +1,12 @@
 ---
 title: "StructArray を使用したハイブリッド検索 | BYOC"
 slug: /hybrid-search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このページでは、StructArray のベクトル検索と他のベクトル検索を 1 つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray ハイブリッド検索では、組み合わせる AnnSearchRequest オブジェクトに応じて、エンティティレベルの結果またはエレメントレベルの結果を返すことができます。 | BYOC"
+description: "このページでは、StructArray のベクトル検索と他のベクトル検索を 1つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray ハイブリッド検索では、組み合わせる AnnSearchRequest オブジェクトに応じて、エンティティレベルの結果またはエレメントレベルの結果を返すことができます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-hybrid-search-with-struct-array
@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # StructArray を使用したハイブリッド検索
 
-このページでは、StructArray のベクトル検索と他のベクトル検索を 1 つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray ハイブリッド検索では、組み合わせる `AnnSearchRequest` オブジェクトに応じて、エンティティレベルの結果またはエレメントレベルの結果を返すことができます。
+このページでは、StructArray のベクトル検索と他のベクトル検索を 1つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray ハイブリッド検索では、組み合わせる `AnnSearchRequest` オブジェクトに応じて、エンティティレベルの結果またはエレメントレベルの結果を返すことができます。
 
 このページでは、[StructArray フィールドの作成](./create-struct-array) で作成した `tech_articles` コレクションを使用します。このコレクションには、`title_vector` というトップレベルのベクトルフィールドと、`chunks` という StructArray フィールドがあります。`chunks[emb_list_vector]` サブフィールドは EmbeddingList 検索用に、`chunks[emb]` はエレメントレベル検索用にインデックスが作成されています。
 
@@ -33,9 +33,9 @@ import TabItem from '@theme/TabItem';
 | `AnnSearchRequest` の組み合わせ | 最終候補スコープ | 結果の動作 | `element_scope` |
 | --- | --- | --- | --- |
 | コレクションレベルのベクトルフィールド + StructArray の EmbeddingList サブフィールド | エンティティレベル | 最終候補はプライマリキーをキーとして管理されます。 | 使用しません。 |
-| コレクションレベルのベクトルフィールド + StructArray のエレメントレベルサブフィールド | エンティティレベル | ハイブリッドリランキングの前に、エレメントレベルのヒットがエンティティレベルの候補に折りたたまれます。 | StructArray のエレメントレベル `AnnSearchRequest` に対するオプションの折りたたみ設定。 |
+| コレクションレベルのベクトルフィールド + StructArray のエレメントレベルサブフィールド | エンティティレベル | ハイブリッドリランキングの前に、エレメントレベルのヒットがエンティティレベルの候補に折りたたまれます。 | StructArray のエレメントレベル `AnnSearchRequest` に対するオプションの折りたたみ設定 |
 | 同じ StructArray フィールド配下の複数のエレメントレベルサブフィールド | エレメントレベル | 最終候補は、プライマリキーと Struct エレメントのオフセットをキーとして管理されます。 | 使用しません。 |
-| 異なる StructArray フィールド配下のエレメントレベルサブフィールド | エンティティレベル | エレメントオフセットは同一の識別情報を共有しないため、各 StructArray エレメントレベルの `AnnSearchRequest` はリランキングの前に折りたたまれます。 | 各 StructArray エレメントレベル `AnnSearchRequest` に対するオプションの折りたたみ設定。 |
+| 異なる StructArray フィールド配下のエレメントレベルサブフィールド | エンティティレベル | エレメントオフセットは同一の識別情報を共有しないため、各 StructArray エレメントレベルの `AnnSearchRequest` はリランキングの前に折りたたまれます。 | 各 StructArray エレメントレベル `AnnSearchRequest` に対するオプションの折りたたみ設定 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -60,7 +60,7 @@ import TabItem from '@theme/TabItem';
 
 ## EmbeddingList リクエストを使用したハイブリッド検索の実行\{#run-hybrid-search-with-an-embeddinglist-request}
 
-StructArray のベクトルサブフィールドに対する EmbeddingList 検索は、ハイブリッド検索ではエンティティレベルです。これはエンティティレベルのベクトル検索リクエストと同様に動作し、一致した Struct エレメントのオフセットを 1 つ返すことはありません。
+StructArray のベクトルサブフィールドに対する EmbeddingList 検索は、ハイブリッド検索ではエンティティレベルです。これはエンティティレベルのベクトル検索リクエストと同様に動作し、一致した Struct エレメントのオフセットを 1つ返すことはありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -413,7 +413,7 @@ curl --request POST \
 
 すべての `AnnSearchRequest` オブジェクトが同じ StructArray フィールド配下のエレメントレベルベクトルサブフィールドを対象とする場合、ハイブリッド検索はリランキングを通じてエレメントレベルの候補を維持できます。最終結果がエレメントレベルのまま保持されるのは、この StructArray ハイブリッドモードのみです。
 
-次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という 2 つのエレメントレベルのベクトルサブフィールドがあり、どちらも `COSINE` を使用することを前提としています。コレクションの作成時に、追加の 4 次元 `code_emb` サブフィールドを定義してデータを格納してください。これは、上記でリンクされている基本スキーマには含まれていません。
+次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という 2つのエレメントレベルのベクトルサブフィールドがあり、どちらも `COSINE` を使用することを前提としています。コレクションの作成時に、追加の 4 次元 `code_emb` サブフィールドを定義してデータを格納してください。これは、上記でリンクされている基本スキーマには含まれていません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -957,19 +957,19 @@ curl --request POST \
 
 </Tabs>
 
-C++ および Rust 3.0.2 SDK のビルダーと C# 3.0.0 SDK は、文字列値の追加パラメーターインターフェイスを通じて、この例で使用するネストされた `element_scope` オブジェクトをエンコードしません。この折りたたみ戦略を構成するには、上記のいずれかの SDK または REST API を使用してください。
+C++ および Rust 3.0.2 SDK のビルダーと C# 3.0.0 SDK は、文字列値の追加パラメーターインターフェースを通じて、この例で使用するネストされた `element_scope` オブジェクトをエンコードしません。この折りたたみ戦略を構成するには、上記のいずれかの SDK または REST API を使用してください。
 
-この例では、`title_req` はエンティティレベルであるため、最終的なハイブリッド検索結果もエンティティレベルになります。`chunk_req` リクエストは最初に `chunks[emb]` からエレメントのヒットを返し、次に同じエンティティから返されたエレメントのうち、上位 3 つのエレメントスコアを合計することで折りたたみます。エンティティレベルの折りたたみが必要なときに `element_scope` を省略すると、折りたたみ戦略はデフォルトで `max` になります。
+この例では、`title_req` はエンティティレベルであるため、最終的なハイブリッド検索結果もエンティティレベルになります。`chunk_req` リクエストは最初に `chunks[emb]` からエレメントのヒットを返し、次に同じエンティティから返されたエレメントのうち、上位 3つのエレメントスコアを合計することで折りたたみます。エンティティレベルの折りたたみが必要なときに `element_scope` を省略すると、折りたたみ戦略はデフォルトで `max` になります。
 
 ## 折りたたみ戦略の選択\{#choose-a-collapse-strategy}
 
 | 戦略 | 動作 | `topk` | メトリクスの要件 |
 | --- | --- | --- | --- |
-| `max` | エンティティについて返された最も良いエレメントスコアを保持します。 | 指定できません。 | サポートされている任意の通常ベクトルメトリクス。 |
-| `sum` | エンティティについて返されたすべてのエレメントスコアを合計します。 | 指定できません。 | `IP` や `COSINE` など、正の相関を持つメトリクスのみ。 |
-| `avg` | エンティティについて返されたすべてのエレメントスコアを平均します。 | 指定できません。 | サポートされている任意の通常ベクトルメトリクス。 |
-| `topk_sum` | エンティティについて返された上位 `K` 個のエレメントスコアを合計します。 | 必須で、正の値である必要があります。 | `IP` や `COSINE` など、正の相関を持つメトリクスのみ。 |
-| `topk_avg` | エンティティについて返された上位 `K` 個のエレメントスコアを平均します。 | 必須で、正の値である必要があります。 | サポートされている任意の通常ベクトルメトリクス。 |
+| `max` | エンティティについて返された最も良いエレメントスコアを保持します。 | 指定できません。 | サポートされている任意の通常ベクトルメトリクス |
+| `sum` | エンティティについて返されたすべてのエレメントスコアを合計します。 | 指定できません。 | `IP` や `COSINE` など、正の相関を持つメトリクスのみ |
+| `avg` | エンティティについて返されたすべてのエレメントスコアを平均します。 | 指定できません。 | サポートされている任意の通常ベクトルメトリクス |
+| `topk_sum` | エンティティについて返された上位 `K` 個のエレメントスコアを合計します。 | 必須で、正の値である必要があります。 | `IP` や `COSINE` など、正の相関を持つメトリクスのみ |
+| `topk_avg` | エンティティについて返された上位 `K` 個のエレメントスコアを平均します。 | 必須で、正の値である必要があります。 | サポートされている任意の通常ベクトルメトリクス |
 
 折りたたみでは、その StructArray エレメントレベル `AnnSearchRequest` によって返されたエレメントのヒットのみを使用します。ANN 検索後にエンティティ内のすべての Struct エレメントをスキャンするわけではありません。折りたたみに使用するエレメントを十分に取得できるよう、リクエストの `limit` を高めに設定してください。
 
@@ -985,8 +985,8 @@ StructArray のエレメントレベルベクトルフィールドは、ハイ�
 
 | 最終候補スコープ | 結果のキー | オフセットの動作 | 発生条件 |
 | --- | --- | --- | --- |
-| エンティティレベル | プライマリキー。 | 最終結果にエレメントオフセットは含まれません。 | ハイブリッドリクエストに、コレクションレベルのベクトルフィールド、EmbeddingList リクエスト、または異なる StructArray フィールド配下のエレメントレベルリクエストが含まれている場合。 |
-| エレメントレベル | プライマリキー、親 StructArray フィールド、およびエレメントオフセット。 | API または SDK で公開されている場合、選択されたエレメントオフセットを返すことができます。 | すべての `AnnSearchRequest` オブジェクトがエレメントレベルで、同じ StructArray フィールド配下にある場合。 |
+| エンティティレベル | プライマリキー | 最終結果にエレメントオフセットは含まれません。 | ハイブリッドリクエストに、コレクションレベルのベクトルフィールド、EmbeddingList リクエスト、または異なる StructArray フィールド配下のエレメントレベルリクエストが含まれている場合。 |
+| エレメントレベル | プライマリキー、親 StructArray フィールド、およびエレメントオフセット | API または SDK で公開されている場合、選択されたエレメントオフセットを返すことができます。 | すべての `AnnSearchRequest` オブジェクトがエレメントレベルで、同じ StructArray フィールド配下にある場合。 |
 
 ## 制限事項\{#limitations}
 
@@ -1006,19 +1006,19 @@ StructArray のエレメントレベルベクトルフィールドは、ハイ�
 
 ## よくある間違い\{#common-mistakes}
 
-- 同一 StructArray のエレメントレベルハイブリッドリクエストに `element_scope` を追加する。このリクエストはエレメントレベルのままであり、エンティティレベルの折りたたみは行われません。
+- 同一 StructArray のエレメントレベルハイブリッドリクエストに `element_scope` を追加すると、そのリクエストはエレメントレベルのままであり、エンティティレベルの折りたたみは行われません。
 
-- `chunks[emb_list_vector]` に `element_scope` を追加する。EmbeddingList 検索はすでにエンティティレベルです。
+- `chunks[emb_list_vector]` に `element_scope` を追加しないでください。EmbeddingList 検索はすでにエンティティレベルです。
 
-- 2 つの StructArray フィールドがエレメントオフセットを共有していると想定する。`chunks` のオフセット `3` と別の StructArray フィールドのオフセット `3` は異なるエレメントであるため、ハイブリッドリクエストはエンティティレベルになります。
+- 2つの StructArray フィールドがエレメントオフセットを共有していると想定しないでください。`chunks` のオフセット `3` と別の StructArray フィールドのオフセット `3` は異なるエレメントであるため、ハイブリッドリクエストはエンティティレベルになります。
 
-- `topk_sum` を `L2` とともに使用する。負の距離メトリクスには、`max`、`avg`、または `topk_avg` を使用してください。
+- `topk_sum` を `L2` とともに使用しないでください。負の距離メトリクスには、`max`、`avg`、または `topk_avg` を使用してください。
 
-- 折りたたみ後に、エンティティレベルのハイブリッド検索結果に選択された Struct エレメントのオフセットが含まれると期待する。
+- 折りたたみ後に、エンティティレベルのハイブリッド検索結果に選択された Struct エレメントのオフセットが含まれると期待しないでください。
 
 ## 次のステップ\{#next-steps}
 
-1. StructArray の 2 つの基本的なベクトル検索モードについては、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
+1. StructArray の 2つの基本的なベクトル検索モードについては、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
 1. ハイブリッド検索にスカラーフィルターを追加する方法については、[StructArray を使用したフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
 

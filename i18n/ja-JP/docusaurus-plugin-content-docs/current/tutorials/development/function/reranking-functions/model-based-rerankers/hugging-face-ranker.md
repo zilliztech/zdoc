@@ -1,7 +1,7 @@
 ---
 title: "Hugging Face Ranker | Cloud"
 slug: /hugging-face-ranker
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 ## 制限\{#limits}
 
-- 関数は、`input_field_names` 内の null を許容しない `VARCHAR` フィールドを正確に 1 つ参照する必要があります。
+- 関数は、`input_field_names` 内の null を許容しない `VARCHAR` フィールドを正確に 1つ参照する必要があります。
 - `queries` 内の文字列の数は、検索クエリ（`nq`）の数と等しくなければなりません。
 
 ## 仕組み\{#how-it-works}
@@ -40,7 +40,7 @@ Hugging Face Ranker は、最初のベクトル検索の後に実行されます
 1. **候補エンティティを取得します。** Zilliz Cloud は、構成されたベクトルフィールドを検索し、候補エンティティを収集します。
 1. **再ランク付け用のテキストを準備します。** 関数は、`params.queries` からクエリテキストを読み取り、`input_field_names` で指定された `VARCHAR` フィールドから候補テキストを読み取ります。
 1. **類似度スコアを要求します。** Zilliz Cloud は、クエリを `source_sentence` として、候補テキストを `sentences` として、`hf-inference` を介して Hugging Face の `sentence-similarity` パイプラインに送信します。
-1. **候補を再ランク付けします。** Hugging Face は候補ごとに 1 つのスコアを返します。Zilliz Cloud は候補をスコアの降順に並べ替え、再ランク付けされた結果を返します。
+1. **候補を再ランク付けします。** Hugging Face は候補ごとに 1つのスコアを返します。Zilliz Cloud は候補をスコアの降順に並べ替え、再ランク付けされた結果を返します。
 
 **類似度スコアの計算方法**
 
@@ -50,7 +50,7 @@ Hugging Face モデルは、次の3つの段階でスコアを計算します：
 
 1. **テキスト入力を準備します。** Ranker は、`params.queries` からクエリテキストを読み取り、構成された `VARCHAR` フィールドから候補テキストを読み取ります。
 1. **モデル表現を個別に作成します。** Zilliz Cloud は、クエリを `source_sentence` として、候補テキストを `sentences` として送信します。モデルは内部的に、クエリと各候補を個別にエンコードします。
-1. **比較してスコアを返します。** モデルは、クエリの表現を各候補の表現と比較し、候補ごとに 1 つの類似度スコアを返します。
+1. **比較してスコアを返します。** モデルは、クエリの表現を各候補の表現と比較し、候補ごとに 1つの類似度スコアを返します。
 
 Hugging Face モデルが使用する埋め込みまたは表現は、モデルによる中間処理です。Hugging Face はベクトルではなくスコアを返します。そのため、初期ベクトル取得とモデルによる再ランク付けでは別々の表現が使用され、異なるモデルが使用される場合もあります。
 
@@ -68,7 +68,7 @@ Zilliz Cloud は、[`hf-inference`](https://huggingface.co/docs/inference-provid
 
 - モデルの Hugging Face ページを開き、**Inference Providers** セクションを確認すること。`hf-inference` が現在、`sentence-similarity` タスク用にそのモデルを提供していることを確認してください。
 
-- コレクションが、null を許容しない `VARCHAR` フィールドに候補テキストを保存していること。再ランク関数は、`input_field_names` 内のそのようなフィールドを正確に 1 つ参照する必要があります。コレクションには他のテキストフィールドを含めることができます。
+- コレクションが、null を許容しない `VARCHAR` フィールドに候補テキストを保存していること。再ランク関数は、`input_field_names` 内のそのようなフィールドを正確に 1つ参照する必要があります。コレクションには他のテキストフィールドを含めることができます。
 
 ## Hugging Face Ranker の使用方法\{#use-hugging-face-ranker}
 
@@ -657,7 +657,7 @@ export RANKER='{
 | `reranker` | はい | 再ランク付けの実装です。この値には `model` を設定します。 |
 | `provider` | はい | Zilliz Cloud のモデルプロバイダーです。この値には `huggingface` を設定します。 |
 | `model_name` | はい | `sentence-similarity` タスク用に `hf-inference` を介して現在提供されているモデルの Hugging Face モデル ID です。 |
-| `queries` | はい | 再ランク付けに使用するクエリテキストのリストです。最初の検索でクエリベクトルを使用する場合でも、検索クエリ（`nq`）ごとに 1 つの文字列を指定します。 |
+| `queries` | はい | 再ランク付けに使用するクエリテキストのリストです。最初の検索でクエリベクトルを使用する場合でも、検索クエリ（`nq`）ごとに 1つの文字列を指定します。 |
 | `integration_id` | はい | Hugging Face モデルプロバイダー統合の ID です。手順については、[モデルプロバイダーとの統合](./integrate-with-model-providers) を参照してください。 |
 | `max_client_batch_size` | いいえ | 1 回のリクエストで Hugging Face に送信する候補テキストの最大数です。デフォルト値は `32` です。値は `0` より大きい必要があります。 |
 
@@ -854,11 +854,11 @@ Hugging Face でモデルのページを開き、**Inference Providers** セク�
 
 ### クエリ文字列の数が検索リクエストと一致しない場合\{#the-number-of-query-strings-does-not-match-the-search-request}
 
-`queries` 内の文字列の数は、検索クエリ（`nq`）の数と等しくなければなりません。1 つのクエリベクトルを使用する検索では、クエリ文字列を正確に 1 つ指定してください。
+`queries` 内の文字列の数は、検索クエリ（`nq`）の数と等しくなければなりません。1つのクエリベクトルを使用する検索では、クエリ文字列を正確に 1つ指定してください。
 
 ### 候補テキストが欠落しているか、null を許容している場合\{#candidate-text-is-missing-or-nullable}
 
-`input_field_names` に null を許容しない `VARCHAR` フィールドが正確に 1 つ含まれ、すべての候補エンティティのそのフィールドにテキストが含まれていることを確認してください。
+`input_field_names` に null を許容しない `VARCHAR` フィールドが正確に 1つ含まれ、すべての候補エンティティのそのフィールドにテキストが含まれていることを確認してください。
 
 ## 次のステップ\{#next-steps}
 

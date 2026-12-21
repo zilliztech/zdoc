@@ -1,7 +1,7 @@
 ---
 title: "StructArray によるフィルター検索 | BYOC"
 slug: /filtered-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -1186,9 +1186,9 @@ JSON パス、テキストマッチ関数、Geometry 関数、Timestamptz 式、
 
 ## よくある間違い\{#common-mistakes}
 
-- `element_filter` または `MATCH_*` の外で `$[subfield]` を使用しないでください。
+- `$[subfield]` を `element_filter` または `MATCH_*` の外で使用しないでください。
 
-- `element_filter(chunks, $[section] == "index")` などの StructArray 演算子構文の代わりに `chunks.section` を使用しないでください。
+- `chunks.section` を、`element_filter(chunks, $[section] == "index")` などの StructArray 演算子構文の代わりに使用しないでください。
 
 - 行レベルのフィルタリングのみが必要な場合は、`element_filter` を使用しないでください。エンティティを選択するだけでよい場合は、代わりに `MATCH_ANY` を使用します。
 
