@@ -1,10 +1,14 @@
 schema_version: 1
 watchers:
+  client-session:
+    commit: cb20c6fadeee875d12df10396e08c9044679bbd7
   cloud-describe-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
   cloud-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
   cloud-list-import-jobs-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
+  milvus-client-v2-session:
+    commit: cb20c6fadeee875d12df10396e08c9044679bbd7
   volume-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f

@@ -163,6 +163,11 @@ test('fails closed when a group resolves to more than one SDK repository', () =>
  * intentional unregistered binding must be listed explicitly in KNOWN_UNREGISTERED. */
 const KNOWN_UNREGISTERED = {}
 
+/** Registered `manual.yaml` cloud pages intentionally left without an L2 watcher. Every entry
+ * must name an owner and a reason; an unbound registered page that is not listed here fails
+ * the configuration contract closed (the D7 cpp session pages were bound instead of skipped). */
+const UNBOUND_CLOUD_PAGE_ALLOWLIST = {}
+
 test('real shared-docs groups parse cleanly and have canonical, collision-free cloud bindings', () => {
     const root = REPOSITORY_ROOT
     const { parseSourceConfig } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/config.ts'))
@@ -222,6 +227,46 @@ test('real shared-docs groups parse cleanly and have canonical, collision-free c
         const allowed = [...(KNOWN_UNREGISTERED[group] ?? [])].sort()
         assert.deepEqual(unregistered, allowed,
             `${group}: unregistered watcher pages changed; register them in manual.yaml or add an explicit KNOWN_UNREGISTERED exception`)
+
+        // Every registered cloud page must be covered by at least one watcher unless an
+        // explicit owner/reason allowlist entry says it is manually maintained. A missing
+        // binding fails closed: a registered page with no watcher would never refresh.
+        const boundPages = new Set(config.config.watchers.flatMap(watcher => watcher.cloud_pages))
+        const unbound = Object.keys(manual.config.cloud_pages ?? {}).sort().filter(page => !boundPages.has(page))
+        const allowlist = UNBOUND_CLOUD_PAGE_ALLOWLIST[group] ?? {}
+        for (const page of unbound) {
+            const exception = allowlist[page]
+            assert.ok(exception && typeof exception.owner === 'string' && exception.owner.trim() !== ''
+                && typeof exception.reason === 'string' && exception.reason.trim() !== '',
+            `${group}: registered cloud page ${page} has no watcher binding; bind it in cloud-source.yaml or add an explicit {owner, reason} allowlist entry`)
+        }
+        const stale = Object.keys(allowlist).filter(page => !unbound.includes(page)).sort()
+        assert.deepEqual(stale, [],
+            `${group}: allowlisted unbound cloud pages are stale (now bound or not registered): ${stale.join(', ')}`)
+    }
+    assert.deepEqual(Object.keys(UNBOUND_CLOUD_PAGE_ALLOWLIST).filter(group => !groups.includes(group)), [],
+        'UNBOUND_CLOUD_PAGE_ALLOWLIST must only name real manual cloud-source groups')
+})
+
+test('cpp binds both registered client session pages to their SDK headers', () => {
+    const config = require('js-yaml').load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs/cpp/cloud-source.yaml'), 'utf8'))
+    const lock = require('js-yaml').load(readFileSync(path.join(REPOSITORY_ROOT, 'shared-docs/cpp/cloud-source.lock.yaml'), 'utf8'))
+    const expected = {
+        'Client/Session.md': { watcher: 'client-session', path: 'src/include/milvus/MilvusClientV2.h' },
+        'Client/MilvusClientV2Session.md': { watcher: 'milvus-client-v2-session', path: 'src/include/milvus/MilvusClientV2Session.h' },
+    }
+    const source = config.sources.find(entry => entry.id === 'sdk')
+    assert.ok(source, 'cpp cloud-source.yaml must declare the sdk source')
+    assert.equal(source.repository, 'milvus-io/milvus-sdk-cpp')
+    assert.equal(source.track, 'master')
+    for (const [page, binding] of Object.entries(expected)) {
+        const watcher = config.watchers.find(entry => entry.name === binding.watcher)
+        assert.ok(watcher, `${binding.watcher} must exist in cpp cloud-source.yaml`)
+        assert.equal(watcher.source, 'sdk')
+        assert.deepEqual(watcher.paths, [binding.path])
+        assert.deepEqual(watcher.cloud_pages, [page])
+        assert.ok(source.paths.includes(binding.path), `${binding.path} must stay inside the sdk source scope`)
+        assert.match(lock.watchers[binding.watcher]?.commit ?? '', /^[a-f0-9]{40}$/)
     }
 })
 

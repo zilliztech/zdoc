@@ -2076,3 +2076,34 @@ test('a deferred cloud page is re-proposed with no new upstream change', SLOW, a
         assert.ok(sink.some(turn => turn.unit.page === TS.page), 'the revived page reached a writing unit')
     } finally { await cleanup() }
 })
+
+test('a pending retry range is diffed from pending.from and propose never writes the lock', SLOW, async () => {
+    const { root, cleanup } = await temp('cloud-pages-pending-')
+    try {
+        // The reviewed commit already equals the tracked head; only pending.from is behind it,
+        // so a run that ignored the pending block would report up_to_date and skip the page.
+        const fixture = await writeFixture(root, { pin: 'to' })
+        const lockText = [
+            'schema_version: 1',
+            'watchers:',
+            '  volume-manager:',
+            `    commit: ${fixture.to}`,
+            '    pending:',
+            `      from: ${fixture.from}`,
+            `      to: ${fixture.to}`,
+            '      proposal_id: cp-previous',
+            '      reason: "not staged"',
+            '',
+        ].join('\n')
+        const lockFile = path.join(fixture.groupDir, 'cloud-source.lock.yaml')
+        await writeFile(lockFile, lockText)
+        process.env[API_KEY_ENV] = 'k'
+        const result = await run(fixture, { runThread: fakeThread({ [TS.page]: draftedBody(TS) }) })
+        assert.equal(result.report.diff.up_to_date, false)
+        assert.deepEqual(result.report.heads.map(head => ({ name: head.name, from: head.from, head: head.head })),
+            [{ name: 'volume-manager', from: fixture.from, head: fixture.to }])
+        assert.ok(result.document.items.some(item => item.page === TS.page))
+        // Propose is advisory: the tool-owned lock is byte-identical after it runs.
+        assert.equal(await readFile(lockFile, 'utf8'), lockText)
+    } finally { await cleanup() }
+})

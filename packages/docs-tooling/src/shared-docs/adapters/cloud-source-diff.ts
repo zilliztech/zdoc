@@ -6,7 +6,8 @@ import type {
   ResolvedCloudSourceWatch,
 } from '../core/cloud-source'
 import {
-  planCloudSourceAnchorProbes, resolveCloudSourceWatches, validateCloudSourceAncestry, validateCloudSourceAnchors,
+  effectiveCloudSourcePin, planCloudSourceAnchorProbes, resolveCloudSourceWatches, validateCloudSourceAncestry,
+  validateCloudSourceAnchors,
 } from '../core/cloud-source'
 import type { CloudParamLexicon } from '../core/cloud-param-lexicon'
 import { classifyIdentifier, normalizeIdentifier, scoreCloudTendency, semanticAnchorKey } from '../core/cloud-param-lexicon'
@@ -199,7 +200,7 @@ export interface CloudSourceDiff {
   truncated: boolean
   watchers: CloudSourceWatcherDiff[]
   openApiSummary: CloudSourceOpenApiSummary[]
-  /** Resolved heads per watcher, ready for `planCloudSourceLock`. */
+  /** Resolved heads per watcher, ready for `planCloudSourceLockAfterStage`/`planCloudSourceLock`. */
   heads: CloudSourceHead[]
   /** Every declared semantic anchor resolved against the pin tree (the existence gate). */
   anchors: CloudSourceAnchorProbe[]
@@ -1019,8 +1020,8 @@ function renderScopeDiff(scope: ScopeDiff, budgetBytes: number):
  *
  * Read-only with respect to the repository and the workspace: it runs Git, reads the
  * referenced fragments, and returns the facts. Persisting a new pin is the caller's
- * decision through `planCloudSourceLock`; writing here would let a partially successful run
- * advance a pin past changes nobody reviewed.
+ * decision through `planCloudSourceLockAfterStage`; writing here would let a partially
+ * successful run advance a pin past changes nobody reviewed.
  *
  * Language-agnostic by construction — the only per-SDK input is configuration (a scope plus
  * optional semantic anchors), so a new SDK adds YAML rather than code.
@@ -1068,14 +1069,17 @@ export async function extractCloudSourceDiff(input: ExtractCloudSourceDiffInput)
     const pin = lock.watchers[watch.watcher.name]
     if (!pin) throw new CloudSourceDiffError('CLOUD_SOURCE_PIN_MISSING', `Watcher ${watch.watcher.name} has no lock entry`)
     const to = await resolveTrack(repository, watch.track, watch.trackKind, limits)
-    const from = await tryResolve(repository, pin.commit, limits)
+    // A pending range retries from `pending.from`; `commit` stays at the last reviewed pin
+    // until the range is actually installed, so a failed watcher is never silently skipped.
+    const effectiveFrom = effectiveCloudSourcePin(pin)
+    const from = await tryResolve(repository, effectiveFrom, limits)
     if (!from) {
       throw new CloudSourceDiffError('CLOUD_SOURCE_PIN_MISSING',
-        `Watcher ${watch.watcher.name} pin ${pin.commit} is not in the upstream checkout`)
+        `Watcher ${watch.watcher.name} pin ${effectiveFrom} is not in the upstream checkout`)
     }
     const ancestor = await isAncestor(repository, from, to, limits)
     ancestry.push({ name: watch.watcher.name, from, to, ancestor })
-    heads.push({ name: watch.watcher.name, head: to, from: pin.commit })
+    heads.push({ name: watch.watcher.name, head: to, from: effectiveFrom })
     if (!ancestor) {
       // Report the watcher as clean and let the caller fail on the ancestry facts: diffing a
       // divergent range would attribute unrelated commits to this watcher's cloud pages.
