@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "snapshots",
-    "dev_commit": "35f2ac31f332708073ae0d8124e68ee347748d45",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/development/snapshots/snapshots.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-    "file_sha256": "5ead2741209e5f9fcdb08a3fb1d5b44055a4a1482bd93b586f062ff639ecd0d7",
+    "file_sha256": "1a9a001572a52c60d7d1fb138af6bd23c4b25c82765eb1a85e2c1748a7e2d7a4",
     "channels": {
-      "current_sha256": "53650189734474b3a88b1d25d62efa5bb624307c8117f7af8d87d076006f46b4",
+      "current_sha256": "fd902a3350aea2d679642b0fd96bcfd5c4ad7b3dd808695ee81cacb450ac69cc",
       "next_sha256": "fd902a3350aea2d679642b0fd96bcfd5c4ad7b3dd808695ee81cacb450ac69cc"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a3c651ccbb8eaec3e3ee20e9bbdc0c1619aadf7a0db422231e42f2e883aed9f5",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "limits-and-restrictions",
-      "en_sha256": "09ba5e0319e8c3618ac233e65c9ed1b46ec6932d139b120be08bbbb0df76470a",
-      "zh_sha256": "2faa1b16e93cbe6b4996879dba1326ec08239c9d3a5877af7ccebb1a3ac1e9bb",
+      "en_sha256": "e26586f9797c0b9923d4d5c9d1de79dd1394dcc381f5b7f155e5d4f390a4eaa4",
+      "zh_sha256": "04f6e628c611bcb16a098c12cd06aac84eefa3d429ca81ef5d4f38c7e1eac89a",
       "code_blocks": []
     },
     {
