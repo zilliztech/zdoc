@@ -390,6 +390,50 @@ describe('toc control-plane', () => {
     expect(valid.view.pagesById.get('old')?.navOnly).toBe(false)
   })
 
+  it('requires the same whole-page binding across both manuals, including hidden retirements', () => {
+    const build = (saas: string, paas: string) => buildTocGuidesControlPlaneFromBlobs({
+      site: 'en',
+      tocYamlBlobs: new Map([
+        ['index.yaml', Buffer.from('sections: [{ group: Start, file: start.yaml }]')],
+        ['start.yaml', Buffer.from(`pages: [{page: old, targets: [saas], ${saas}}, {page: old, targets: [paas], ${paas}}]`)],
+      ]),
+      featureFiles: new Map([
+        ['releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch'],
+        ['releases/features/live.yaml', 'id: live\nstage: current\nsummary: Live'],
+      ]),
+      cloudPageFiles: new Map([['old', { pageYaml: 'publish: [{manual: guides, path: tutorials/old}, {manual: guides-byoc, path: tutorials/old}]' }]]),
+    })
+    for (const binding of ['feature: launch', 'retired_by: launch', 'retired_by: live']) {
+      expect(() => build(binding, 'label: Old')).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    }
+    expect(() => build('feature: live', 'feature: launch')).toThrow(/TOC_CHANNEL_AMBIGUOUS.*old/)
+    const same = build('feature: launch', 'feature: launch')
+    expect(toGuidesRecords(same.view)).toMatchObject([{ slug: 'old', release_channel: 'NEXT' }])
+  })
+
+  it('hydrates missing historical declarations only for PR comparisons in a partial clone', () => {
+    const repositoryRoot = makeTempDir('toc-history-')
+    const clone = makeTempDir('toc-partial-')
+    const path = 'releases/features/launch.yaml'
+    const yaml = 'id: launch\nstage: next\nsummary: Launch\n'
+    writeFileTree(repositoryRoot, {
+      [path]: yaml,
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      'toc/en/guides/start.yaml': 'pages: [{page: new, feature: launch}]',
+    })
+    const baseCommitSha = initGitCommit(repositoryRoot)
+    const run = (...args: string[]) => execFileSync('git', ['-C', repositoryRoot, ...args], { stdio: 'pipe' })
+    writeFileTree(repositoryRoot, { [path]: yaml.replace('next', 'current') })
+    run('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '--no-gpg-sign', '-am', 'Promote')
+    run('config', 'uploadpack.allowFilter', 'true')
+    run('clone', '--no-local', '--filter=blob:none', repositoryRoot, clone)
+    const missing = () => run('-C', clone, 'rev-list', '--objects', '--all', '--missing=print').toString().includes('\n?')
+    expect(missing()).toBe(true)
+    const base = readTocSiteFromGitRef({ repositoryRoot: clone, baseCommitSha, site: 'en' })
+    expect(base.tree?.sections.get('start.yaml')?.pages[0]).toMatchObject({ channel: 'next' })
+    expect(missing()).toBe(false)
+  })
+
   it('pins page visibility and tree hashes to feature manifests in every reader', async () => {
     const repositoryRoot = makeTempDir('toc-features-')
     const site = 'en'

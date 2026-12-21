@@ -374,6 +374,8 @@ pages:
       ['\t<Feature id="f">\n\tsample\n\t</Feature>', false],
       ['>     <Feature id="f">', false],
       ['Paragraph\n    <Feature id="f">', true],
+      ['- item\n\n    ```\n<Feature id="f">\ntext\n</Feature>', true],
+      ['- item\n\n    ```\n    <Feature id="f">\n    text\n    </Feature>', false],
       ['- item\n\n    <Feature id="f">', true],
       ['<Tabs>\n\n    <Feature id="f">\n\n</Tabs>', true],
       ['# Title\n\n<NextChannel action="include">\nNew\n</NextChannel>\n', true],

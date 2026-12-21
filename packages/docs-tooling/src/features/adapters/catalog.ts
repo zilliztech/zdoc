@@ -23,12 +23,12 @@ export function readFeatureFiles(root: string): Map<string, string> {
   return files
 }
 
-export function readPinnedFeatureFiles(root: string, commit: string): Map<string, string> {
+export function readPinnedFeatureFiles(root: string, commit: string, mode: 'offline' | 'pr-diff' = 'offline'): Map<string, string> {
   if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error('Feature inputs require a pinned Git commit')
   const clean = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   const git = (...args: string[]) => execFileSync('git', ['--no-replace-objects', '-C', root, ...args], {
     encoding: 'utf8',
-    env: { ...clean, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' },
+    env: { ...clean, ...(mode === 'offline' ? { GIT_NO_LAZY_FETCH: '1' } : {}), GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' },
   })
   const files = new Map<string, string>()
   for (const entry of git('ls-tree', '-rz', commit, '--', directory).split('\0')) {

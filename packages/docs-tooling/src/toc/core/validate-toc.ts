@@ -99,19 +99,22 @@ function pairedFenceLines(lines: string[]): Set<number> {
 export function hasInlineChannelDirectivesLite(markdown: string): boolean {
   const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
   const lines = normalized.split('\n')
-  let activeFence: { char: '`' | '~'; length: number; bqDepth: number } | null = null
+  let activeFence: { char: '`' | '~'; length: number; bqDepth: number; listIndent: number } | null = null
   let inHtmlComment = false
   let inJsxComment = false
 
   let paired: Set<number> | undefined
   let blockStart = true
-  let listContinuation = false
+  let listIndent = 0
   let containerDepth = 0
   let previousDepth = 0
   for (const [line, rawLine] of lines.entries()) {
     if (activeFence !== null) {
       const stripped = stripBlockquoteMarkers(rawLine, activeFence.bqDepth)
-      if (stripped.bqDepth < activeFence.bqDepth) {
+      // An unclosed fence inside a list ends when prose leaves the item.
+      const outdented = activeFence.listIndent > 0 && stripped.rest.trim() &&
+        /^[ \t]*/.exec(stripped.rest)![0].replace(/\t/g, '    ').length < activeFence.listIndent
+      if (stripped.bqDepth < activeFence.bqDepth || outdented) {
         activeFence = null
       } else {
         const closeMatch = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(stripped.rest)
@@ -134,7 +137,7 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
     const { bqDepth, rest } = stripBlockquoteMarkers(rawLine)
     if (bqDepth !== previousDepth) {
       blockStart = true
-      listContinuation = false
+      listIndent = 0
       previousDepth = bqDepth
     }
     if (!inHtmlComment && !inJsxComment) {
@@ -145,23 +148,26 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
       // Indentation cannot interrupt a paragraph. Four spaces can also
       // continue a list item or indent children inside an MDX container.
       const indented = /^(?: {4}| {0,3}\t)/.test(rest)
-      const code = indented && blockStart && !listContinuation && !containerDepth
+      const code = indented && blockStart && !listIndent && !containerDepth
       const openMatch = /^(?:[ \t]*(?:[-*+]|\d+[.)])[ \t]+)?[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
       if (openMatch) {
         const marker = openMatch[1]
         const info = openMatch[2] ?? ''
         const char = marker[0] as '`' | '~'
         if (!(char === '`' && info.includes('`'))) {
-          if (indented && !listContinuation && !containerDepth) {
+          if (indented && !listIndent && !containerDepth) {
             paired ??= pairedFenceLines(lines)
             if (!paired.has(line)) continue
           }
-          activeFence = { char, length: marker.length, bqDepth }
+          const item = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.exec(rest)
+          const inList = item?.[0].length ?? (indented ? listIndent : 0)
+          if (inList) paired ??= pairedFenceLines(lines)
+          activeFence = { char, length: marker.length, bqDepth, listIndent: paired?.has(line) ? 0 : inList }
           continue
         }
       }
       if (code) continue
-      if (!indented) listContinuation = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.test(rest)
+      if (!indented) listIndent = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.exec(rest)?.[0].length ?? 0
     }
 
     let visible = ''
