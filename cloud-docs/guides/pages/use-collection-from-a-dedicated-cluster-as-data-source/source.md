@@ -130,11 +130,11 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-<NextChannel action="include">
+<Feature id="external-collection-structarray-projection">
 
 If the source collection has StructArray fields, the target external collection can project a subset of the source Struct subfields. This covers a NULL StructArray value in the source row, empty subfield arrays, null values in individual Struct elements (element-nullable subfields), and nested Array subfields inside the Struct.
 
-</NextChannel>
+</Feature>
 
 ## Verify with describe
 
