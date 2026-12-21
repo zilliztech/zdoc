@@ -57,6 +57,10 @@ function isDerivationInput(relative) {
   // depth.
   if (/^services\/[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)*\.json$/u.test(relative)) return true
   if (/^fragments\/[a-z0-9][a-z0-9._-]*\.md$/u.test(relative)) return true
+  // Locale overlays: the zh-CN summary overlay and the reviewed curated
+  // English prose overlay (meta/i18n/en.json) are derivation inputs whenever
+  // present, so an overlay edit or stale file moves the manifest hash.
+  if (relative === 'i18n/en.json') return true
   if (/^i18n\/[a-z]{2}(?:-[A-Z]{2})?\.json$/u.test(relative)) return true
   return false
 }

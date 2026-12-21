@@ -86,6 +86,31 @@ test('validate fails closed on fragment drift', () => {
   )
 })
 
+test('curated English overlay is a derivation input when present and drift fails closed', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-en-'))
+  const meta = path.join(root, 'meta-copy')
+  try {
+    fs.cpSync(META_DIR, meta, {recursive: true})
+    assert.equal(Object.hasOwn(fragmentHashes(meta), 'i18n/en.json'), false)
+    const overlayPath = path.join(meta, 'i18n', 'en.json')
+    const overlay = JSON.stringify({schemaVersion: '1.0', locale: 'en', summaries: {}, docstrings: {}, paramDescriptions: {}}, null, 2)
+    fs.writeFileSync(overlayPath, `${overlay}\n`)
+    const hashes = fragmentHashes(meta)
+    assert.ok(hashes['i18n/en.json'], 'en.json is hashed when present')
+    assert.equal(hashes['i18n/en.json'].length, 64)
+    const target = path.join(root, 'cloud-sdk-derivation.json')
+    writeCloudSdkDerivationManifest({fragmentRoot: meta, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, outputPath: target})
+    assert.equal(validateCloudSdkDerivationManifest({fragmentRoot: meta, manifestPath: target, locale: 'en'}).locale, 'en')
+    fs.writeFileSync(overlayPath, `${JSON.stringify({...JSON.parse(overlay), docstrings: {}}, null, 2)}\nDrifted overlay bytes.\n`)
+    assert.throws(
+      () => validateCloudSdkDerivationManifest({fragmentRoot: meta, manifestPath: target, locale: 'en'}),
+      /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
 test('validate fails closed on shared markdown fragment drift', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-fragment-'))
   const target = path.join(root, 'cloud-sdk-derivation.json')

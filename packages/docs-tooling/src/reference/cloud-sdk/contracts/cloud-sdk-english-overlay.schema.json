@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-english-overlay.schema.json",
+  "title": "Cloud SDK Curated English Prose Overlay",
+  "description": "Reviewed English prose overlay for the cloud-sdk reference (meta/i18n/en.json). It replaces rendered narrative prose only: page summaries, method/hub docstring bodies and per-parameter descriptions. The mechanical fragment fields (including `docstring`, params, HTTP triples, pagination, returns), examples, titles, sidebar labels and static labels are never stored or altered here. Every entry is a reviewed overlay entry keyed by a stable identity and bound to the source it curates by a SHA-256 hash, so a source drift fails closed instead of rendering stale prose. Unknown top-level or entry fields fail closed; in particular the retired `methodSummaries` section and an `examples` section are not accepted. Shared transport-parameter prose stays single-sourced in meta/fragments/transport-parameters.md and is not duplicated into this overlay.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "locale"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "const": "en"
+    },
+    "summaries": {
+      "description": "Page summaries keyed by page slug (landing, client hub and method pages alike), matching the zh-CN overlay key model. `sourceHash` is the SHA-256 of the fragment page summary the curated prose replaces.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/summaryEntry"
+      }
+    },
+    "docstrings": {
+      "description": "Curated docstring-body prose keyed by stable page identity: `<mount>#<name>` for method pages and `<mount>` for client hub pages. Method entries bind to the mechanical fragment `docstring` body (SHA-256 of the empty string when the upstream docstring is single-line and the body is null); client-hub entries bind to the hub summary seed because hub fragments carry no separate mechanical docstring field. The mechanical `docstring` fragment field itself is never modified or stored here. Landing pages are generator-curated and rejected.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*(?:#[a-z][a-z0-9_]*)?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/docstringEntry"
+      }
+    },
+    "paramDescriptions": {
+      "description": "Per-parameter descriptions keyed by method identity `<mount>#<name>` and then by the visible parameter name (a method + parameter stable identity, never a flat prose key). Plumbing parameters are rejected because they are documented by the shared transport fragment. `sourceHash` is the SHA-256 of the fragment parameter `description` the curated prose replaces (SHA-256 of the empty string when absent).",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/paramDescriptionEntry"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reviewedProvenance": {
+      "const": "reviewed"
+    },
+    "summaryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceHash", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceHash": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/reviewedProvenance" }
+      }
+    },
+    "docstringEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceDocstringSha256", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceDocstringSha256": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/reviewedProvenance" }
+      }
+    },
+    "paramDescriptionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceHash", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceHash": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/reviewedProvenance" }
+      }
+    }
+  }
+}
