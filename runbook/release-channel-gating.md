@@ -9,6 +9,38 @@ Guides records carry a `Release Channel` field in the Feishu Base. `CURRENT` is 
 - To promote a page, flip `Release Channel` from `NEXT` to `CURRENT` in the Base; the next Fetch re-renders the page and every environment picks it up on its next deployment. The new-record default of `NEXT` means every newly created record must be promoted explicitly before it reaches production.
 - `<NextChannel>` block tags are rejected on RETIRE-IN-NEXT records at Fetch: the page ships its final CURRENT wording and is removed wholesale.
 
+## Releasing one feature in Git-managed Guides
+
+Use this pilot for English Cloud Guides prose and individual page entries in the English and Chinese Git TOCs. The existing runtime still serves two channels. The feature declaration determines which changes reach `current`. Keep unreleased secrets out of both channels because an image can contain both views.
+
+1. Add `releases/features/account-roles.yaml` on a reviewed `master` branch. Use the filename stem as the ID. The default sites are `en` and `zh-CN`. Set `sites: [en]` for an English-only feature.
+
+   ```yaml
+   id: account-roles
+   summary: Show the new account roles
+   stage: next
+   depends_on: []
+   ```
+
+2. In `cloud-docs/guides/pages/<page-id>/source.md`, keep ordinary corrections outside feature blocks. For a replacement, use the following form.
+
+   ```md
+   <Feature id="account-roles">
+   <Current>Choose an administrator.</Current>
+   <Next>Choose an administrator or an auditor.</Next>
+   </Feature>
+   ```
+
+   For additions, put only the new text inside the block. For removals, wrap the old text in `<Feature id="account-roles" action="remove">` and `</Feature>`. Replace entire table rows and keep table rows contiguous. Keep product filters inside the block. Avoid mixing feature blocks with legacy channel tags or code directives on the same page. Declare dependencies before releasing related edits. A dependent feature cannot reach `current` before its prerequisites.
+
+3. For a whole page in `toc/{en,zh-CN}/guides/*.yaml`, use `{page: new-roles, feature: account-roles}`. To retire a page, use `{page: old-roles, retired_by: account-roles}`. While pending, the new page is preview-only and the old page stays on current. After promotion the new page is public and the old mount is hidden. Keep its source until cleanup. Verify direct URLs and follow the redirect sequence below. Avoid combining bindings with explicit channels, navigation-only shortcuts, groups or links.
+
+4. Run `pnpm docs-tooling features report --promote account-roles` locally. This simulates the stage change without writing files. Check `changedCurrentBodies` for changes to English source projections and `navigation` for associated mounts. Run without the flag to inspect the working copy. The report excludes generated translations, link effects and rendered output. Check those separately in PR validation. Chinese incremental translation still consumes published English artifacts. Raw feature blocks in Chinese source are rejected. Shared Guides keep their existing lock-based promotion.
+
+5. In a separate PR, change only the chosen declaration to `stage: current`. Require a documentation lead to review promotions, withdrawals and deletions during the pilot. CODEOWNERS routes requests to the documentation team. It cannot enforce a separate lead decision by stage. A declaration change conservatively invalidates both sites. Check the SaaS and BYOC outputs, both site TOCs and translations. Verify the **current view of the newly built candidate** in addition to the next preview, including a still-pending feature. Record the commit and per-site image digests. Use the existing Jenkins approval and deploy the exact accepted digest for each site. A Git change alone does not confirm deployment.
+
+For a withdrawal, return the stage to `next` in a reviewed PR and check dependents. Rebuild and repeat acceptance. If urgent, restore the previously accepted image through the existing operational process. Keep legacy pages on their existing channel workflow until migrated deliberately.
+
 ## Staging and promoting a split or restructure (RETIRE-IN-NEXT)
 
 To split one legacy page into two new pages (or restructure a section) without disturbing production URLs:
