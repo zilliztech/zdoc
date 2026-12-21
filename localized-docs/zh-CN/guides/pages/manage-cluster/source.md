@@ -250,19 +250,15 @@ curl --request POST \
 
 ## 升级集群兼容版本以试用公测版功能\{#upgrade-cluster-for-preview-features}
 
-如需在已有 Dedicated 集群上试用公测版新功能，请参考以下 Demo 升级集群的兼容 Milvus 版本。
+如需升级已有 Dedicated 集群的兼容 Milvus 版本，请参考以下 Demo。控制台当前将该操作标记为 **试用公测版新功能**。
 
-如果您准备创建新的 Dedicated 集群，可以在创建时直接选择公测版 Milvus，无需在创建后额外升级。具体操作，请参见[创建按量计费集群](./create-pay-as-you-go-cluster)。
+如果您准备创建新的 Dedicated 集群，符合条件的集群会默认选择 Milvus 3.0，无需在创建后额外升级。具体操作，请参见[创建按量计费集群](./create-pay-as-you-go-cluster)。
 
 <Admonition type="info" title="说明">
-
-- 公测版功能适用于功能评估及非关键业务的生产环境，相关功能在正式发布前可能调整。
 
 - 升级后不支持降级至较早的 Milvus 版本。
 
 - 升级前，请检查 SDK 版本并按需更新。详情请参见[安装 SDK](./install-sdks)。
-
-- 已启用客户管理的加密密钥（CMEK）的集群暂不支持升级到 Milvus 3.0.x。自动升级时，Zilliz Cloud 会跳过这些集群。手动升级时，系统会报错。
 
 </Admonition>
 
@@ -284,7 +280,7 @@ curl --request POST \
 
 <Admonition type="info" title="说明">
 
-- 全球集群兼容 Milvus 3.0.x 版本。
+- 兼容 Milvus 3.0.x 的集群不支持转换为全球集群。
 
 - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
 

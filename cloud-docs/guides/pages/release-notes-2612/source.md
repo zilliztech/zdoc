@@ -29,13 +29,7 @@ description: "(placeholder)"
 
         - **Collection snapshots.** You can take a snapshot manually or set a schedule. You can restore a snapshot to a new collection in the same cluster. For details, see [Manage Snapshots (Console)](./manage-snapshots-console).
 
-        - **Global Cluster conversion.** You can convert an eligible Dedicated cluster compatible with Milvus 3.0.x to a Global Cluster for cross-region disaster recovery. Your existing cluster becomes the primary, and you can add read-only secondary clusters in other regions. For details, see [Convert to a Global Cluster](./manage-cluster#convert-to-a-global-cluster).
-
-        <Admonition type="warning" title="Before you convert">
-
-        You can convert a cluster that has snapshots. After conversion, you can no longer access those snapshots or perform any snapshot operations on the Global Cluster.
-
-        </Admonition>
+        - **Global Cluster restrictions.** Clusters compatible with Milvus 3.0.x cannot be converted to a Global Cluster, and you cannot create a Global Cluster on Milvus 3.0.x. For details, see [Global Cluster Explained](./global-cluster-explained).
 
         ## Milvus 3.0 backups include built index files
 

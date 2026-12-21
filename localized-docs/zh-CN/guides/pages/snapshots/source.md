@@ -13,7 +13,7 @@ Snapshot 不能替代 Backup。Snapshot 的创建与恢复速度快，适用于�
 
 <Admonition type="info" title="说明">
 
-此功能仅限 Dedicated 集群使用。
+此功能适用于兼容 Milvus 3.0.x 的 Dedicated 集群，默认可用，无需额外申请开通。全球集群不支持 Snapshot。
 
 </Admonition>
 

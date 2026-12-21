@@ -9,7 +9,7 @@ Instead of managing snapshots programmatically using SDKs, you can also manage t
 
 <Admonition type="info" title="Note">
 
-This feature is available only for Dedicated clusters.
+This feature is available for Dedicated clusters compatible with Milvus 3.0.x. It is enabled by default and does not require an access request.
 
 Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 
