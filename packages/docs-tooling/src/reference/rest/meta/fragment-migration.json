@@ -294,6 +294,13 @@
       "service": "customer-managed-encryption-keys-v2",
       "operationCount": 6,
       "migrationState": "legacy-shadow-required"
+    },
+    {
+      "file": "42-studio-access.json",
+      "apiSurface": "control-plane",
+      "service": "studio-access",
+      "operationCount": 2,
+      "migrationState": "legacy-shadow-required"
     }
   ]
 }

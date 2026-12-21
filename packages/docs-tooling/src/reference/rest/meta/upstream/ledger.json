@@ -836,6 +836,17 @@
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
+      "opKey": "get /v2/projects/{projectId}/studio/access",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "3e8a1f2b0394100bd4d423911c9d178e69d2c270",
+      "firstSeenAt": "2026-12-21",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-21 adjudication of refresh PR #2547 (control-plane @ 3e8a1f2): placed GET /v2/projects/{projectId}/studio/access in 42-studio-access.json with x-next-channel include gating, zh-CN/ja-JP documentation, and a zh-CN titles.json mapping.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-21",
+      "fragment": "42-studio-access.json"
+    },
+    {
       "opKey": "get /v2/roles",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -1326,6 +1337,17 @@
       "owner": "doc-team",
       "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
+    },
+    {
+      "opKey": "post /v2/projects/{projectId}/studio/compute-access-requests",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "3e8a1f2b0394100bd4d423911c9d178e69d2c270",
+      "firstSeenAt": "2026-12-21",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-21 adjudication of refresh PR #2547 (control-plane @ 3e8a1f2): placed POST /v2/projects/{projectId}/studio/compute-access-requests in 42-studio-access.json with x-next-channel include gating, zh-CN/ja-JP documentation, and a zh-CN titles.json mapping.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-21",
+      "fragment": "42-studio-access.json"
     },
     {
       "opKey": "post /v2/roles",
