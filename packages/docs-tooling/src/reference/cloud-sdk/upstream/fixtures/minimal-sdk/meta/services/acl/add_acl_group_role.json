@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "acl",
+  "name": "add_acl_group_role",
+  "file": "services/acl/add_acl_group_role.md",
+  "slug": "/cloud-sdk/services/acl/add_acl_group_role",
+  "title": "add_acl_group_role",
+  "order": 2,
+  "clientClass": "AclClient",
+  "summary": "Add a role to an ACL group.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.acl.add_acl_group_role(\n        group_name=None,\n        role_name=\"my-role\",\n    )",
+  "signatureClass": "GeneratedAclClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/groups/{group_name}/roles"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/minimal-sdk.openapi.json",
+    "method": "POST",
+    "path": "/v2/groups/{group_name}/roles"
+  },
+  "params": [
+    {
+      "name": "group_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Substring to match against group display names."
+    },
+    {
+      "name": "role_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Name of the role."
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

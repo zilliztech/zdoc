@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "alerts",
+  "name": "create_alert_rule",
+  "file": "services/alerts/create_alert_rule.md",
+  "slug": "/cloud-sdk/services/alerts/create_alert_rule",
+  "title": "create_alert_rule",
+  "order": 5,
+  "clientClass": "AlertsClient",
+  "summary": "Create an alert rule.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.alerts.create_alert_rule(\n        rule_name=\"high-cpu\",\n        level=\"WARNING\",\n    )",
+  "signatureClass": "GeneratedAlertsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/alert-rules"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/minimal-sdk.openapi.json",
+    "method": "POST",
+    "path": "/v2/alert-rules"
+  },
+  "params": [
+    {
+      "name": "rule_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Alert rule name."
+    },
+    {
+      "name": "level",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Alert rule level: `WARNING` or `CRITICAL`."
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "Any"
+}

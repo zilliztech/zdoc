@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "alerts",
+  "file": "services/alerts.md",
+  "slug": "/cloud-sdk/services/alerts",
+  "title": "alerts",
+  "order": 4,
+  "plane": "global",
+  "clientClass": "AlertsClient",
+  "module": "zilliz_sdk.control.alerts",
+  "summary": "Alert rules control-plane client.",
+  "nextChannel": "include"
+}

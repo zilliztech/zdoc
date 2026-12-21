@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "pageCount": 23,
+  "locales": {
+    "en": {
+      "root": "content/en/reference/cloud-sdk"
+    },
+    "zh-CN": {
+      "root": "content/zh-CN/reference/cloud-sdk"
+    }
+  },
+  "pages": [
+    {
+      "filePath": "index.md",
+      "kind": "landing",
+      "mount": "index",
+      "slug": "/cloud-sdk",
+      "fragment": "landing.json",
+      "order": 0
+    },
+    {
+      "filePath": "services/acl.md",
+      "kind": "service",
+      "mount": "acl",
+      "slug": "/cloud-sdk/services/acl",
+      "fragment": "services/acl.json",
+      "order": 1
+    },
+    {
+      "filePath": "services/acl/add_acl_group_role.md",
+      "kind": "method",
+      "mount": "acl",
+      "slug": "/cloud-sdk/services/acl/add_acl_group_role",
+      "fragment": "services/acl/add_acl_group_role.json",
+      "order": 2
+    },
+    {
+      "filePath": "services/acl/list_acl_groups.md",
+      "kind": "method",
+      "mount": "acl",
+      "slug": "/cloud-sdk/services/acl/list_acl_groups",
+      "fragment": "services/acl/list_acl_groups.json",
+      "order": 3
+    },
+    {
+      "filePath": "services/alerts.md",
+      "kind": "service",
+      "mount": "alerts",
+      "slug": "/cloud-sdk/services/alerts",
+      "fragment": "services/alerts.json",
+      "order": 4
+    },
+    {
+      "filePath": "services/alerts/create_alert_rule.md",
+      "kind": "method",
+      "mount": "alerts",
+      "slug": "/cloud-sdk/services/alerts/create_alert_rule",
+      "fragment": "services/alerts/create_alert_rule.json",
+      "order": 5
+    },
+    {
+      "filePath": "services/alerts/list_alert_rules.md",
+      "kind": "method",
+      "mount": "alerts",
+      "slug": "/cloud-sdk/services/alerts/list_alert_rules",
+      "fragment": "services/alerts/list_alert_rules.json",
+      "order": 6
+    },
+    {
+      "filePath": "services/billing.md",
+      "kind": "service",
+      "mount": "billing",
+      "slug": "/cloud-sdk/services/billing",
+      "fragment": "services/billing.json",
+      "order": 7
+    },
+    {
+      "filePath": "services/billing/invoices.md",
+      "kind": "service",
+      "mount": "billing.invoices",
+      "slug": "/cloud-sdk/services/billing/invoices",
+      "fragment": "services/billing/invoices.json",
+      "order": 8
+    },
+    {
+      "filePath": "services/billing/invoices/list_invoices.md",
+      "kind": "method",
+      "mount": "billing.invoices",
+      "slug": "/cloud-sdk/services/billing/invoices/list_invoices",
+      "fragment": "services/billing/invoices/list_invoices.json",
+      "order": 9
+    },
+    {
+      "filePath": "services/clusters.md",
+      "kind": "service",
+      "mount": "clusters",
+      "slug": "/cloud-sdk/services/clusters",
+      "fragment": "services/clusters.json",
+      "order": 10
+    },
+    {
+      "filePath": "services/clusters/iter_clusters.md",
+      "kind": "method",
+      "mount": "clusters",
+      "slug": "/cloud-sdk/services/clusters/iter_clusters",
+      "fragment": "services/clusters/iter_clusters.json",
+      "order": 11
+    },
+    {
+      "filePath": "services/clusters/list_clusters.md",
+      "kind": "method",
+      "mount": "clusters",
+      "slug": "/cloud-sdk/services/clusters/list_clusters",
+      "fragment": "services/clusters/list_clusters.json",
+      "order": 12
+    },
+    {
+      "filePath": "services/models.md",
+      "kind": "service",
+      "mount": "models",
+      "slug": "/cloud-sdk/services/models",
+      "fragment": "services/models.json",
+      "order": 13
+    },
+    {
+      "filePath": "services/models/list_models.md",
+      "kind": "method",
+      "mount": "models",
+      "slug": "/cloud-sdk/services/models/list_models",
+      "fragment": "services/models/list_models.json",
+      "order": 14
+    },
+    {
+      "filePath": "services/models/credentials.md",
+      "kind": "service",
+      "mount": "models.credentials",
+      "slug": "/cloud-sdk/services/models/credentials",
+      "fragment": "services/models/credentials.json",
+      "order": 15
+    },
+    {
+      "filePath": "services/models/credentials/create_credential.md",
+      "kind": "method",
+      "mount": "models.credentials",
+      "slug": "/cloud-sdk/services/models/credentials/create_credential",
+      "fragment": "services/models/credentials/create_credential.json",
+      "order": 16
+    },
+    {
+      "filePath": "services/notebooks.md",
+      "kind": "service",
+      "mount": "notebooks",
+      "slug": "/cloud-sdk/services/notebooks",
+      "fragment": "services/notebooks.json",
+      "order": 17
+    },
+    {
+      "filePath": "services/notebooks/clone.md",
+      "kind": "method",
+      "mount": "notebooks",
+      "slug": "/cloud-sdk/services/notebooks/clone",
+      "fragment": "services/notebooks/clone.json",
+      "order": 18
+    },
+    {
+      "filePath": "services/milvus.md",
+      "kind": "service",
+      "mount": "milvus",
+      "slug": "/cloud-sdk/services/milvus",
+      "fragment": "services/milvus.json",
+      "order": 19
+    },
+    {
+      "filePath": "services/milvus/connect.md",
+      "kind": "method",
+      "mount": "milvus",
+      "slug": "/cloud-sdk/services/milvus/connect",
+      "fragment": "services/milvus/connect.json",
+      "order": 20
+    },
+    {
+      "filePath": "services/milvus/collections.md",
+      "kind": "service",
+      "mount": "milvus.collections",
+      "slug": "/cloud-sdk/services/milvus/collections",
+      "fragment": "services/milvus/collections.json",
+      "order": 21
+    },
+    {
+      "filePath": "services/milvus/collections/create.md",
+      "kind": "method",
+      "mount": "milvus.collections",
+      "slug": "/cloud-sdk/services/milvus/collections/create",
+      "fragment": "services/milvus/collections/create.json",
+      "order": 22
+    }
+  ]
+}

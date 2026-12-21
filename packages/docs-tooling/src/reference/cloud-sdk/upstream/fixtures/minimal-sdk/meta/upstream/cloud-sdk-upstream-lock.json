@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "source": {
+    "id": "zilliz-sdk",
+    "repository": "zilliztech/zilliz-cloud",
+    "path": "vdc/zilliz-cloud-sdk",
+    "package": "zilliz-sdk",
+    "release": {
+      "version": "0.2.0",
+      "tag": "zilliz-sdk-v0.2.0"
+    },
+    "pin": {
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "trackedRef": "zilliz-sdk-v0.2.0",
+    "lastVerifiedAt": "2026-12-21T00:00:00.000Z",
+    "provenance": {
+      "kind": "release-tag",
+      "ref": "zilliztech/zilliz-cloud/releases/tag/zilliz-sdk-v0.2.0"
+    }
+  }
+}

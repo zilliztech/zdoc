@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "notebooks",
+  "file": "services/notebooks.md",
+  "slug": "/cloud-sdk/services/notebooks",
+  "title": "notebooks",
+  "order": 17,
+  "plane": "region",
+  "clientClass": "NotebooksClient",
+  "module": "zilliz_sdk.control.notebooks",
+  "summary": "Region notebook control-plane client.",
+  "nextChannel": "include"
+}
