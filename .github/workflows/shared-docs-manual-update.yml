@@ -195,9 +195,9 @@ jobs:
       # promote rewrite the same group lock, so they must never run concurrently).
       # Running inside the per-group concurrency lock guarantees a queued dispatch
       # or schedule observes any PR just opened for this group before staging.
-      # The hex tail keeps per-candidate branches apart; a closed PR leaves its
-      # branch to the operator (the next identical candidate dies as a
-      # non-fast-forward instead of resurrecting a reviewed branch).
+      # The hex tail keeps per-candidate branches apart; after a PR closes, the
+      # deliver step's shared rearm helper deletes the stale branch before pushing
+      # the next candidate fresh.
       - name: Gate the single-flight lane per group
         id: single_flight
         env:
@@ -647,14 +647,14 @@ jobs:
           # pull_request workflows (the bot-PR phantom CI lesson), so the
           # validation workflows are dispatched explicitly once the PR exists.
           push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          # Global review gap 6: with no open PR for this deterministic branch, a remote branch of
-          # the same name is left over from a closed PR; delete it once and push fresh instead of
-          # failing as a non-fast-forward on every run.
-          open_for_branch=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length')
-          if [ "$open_for_branch" = 0 ] && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
-            echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
-            git push --delete "$push_url" "$branch"
-          fi
+          # Shared delivery/rearm (global review gap 6): with no open PR for this deterministic
+          # branch, a remote branch of the same name left over from a closed PR is deleted once
+          # before the fresh push; an open PR's branch is never deleted.
+          node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+            --repository "$GITHUB_REPOSITORY" \
+            --branch "$branch" \
+            --mode delete-stale-when-no-open-pr \
+            --token-env GITHUB_TOKEN
           git push "$push_url" "HEAD:refs/heads/$branch"
           {
             echo '## Shared-docs manual candidate'

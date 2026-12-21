@@ -199,10 +199,9 @@ jobs:
           test -f "shared-docs/$GROUP/cloud-source.yaml" || { echo "::error::shared-docs/$GROUP has no cloud-source.yaml, so it is not a layer-2 cloud-pages group"; exit 1; }
 
       # Single flight per group, matching the manual lane's branch shape. The hex suffix keeps
-      # per-candidate branches apart; a closed PR leaves its branch to the operator (the next
-      # identical candidate fails as a non-fast-forward instead of resurrecting a reviewed
-      # branch). Running inside the per-group concurrency lock means a queued run observes the
-      # PR its predecessor just opened.
+      # per-candidate branches apart; after a PR closes, the deliver step's shared rearm helper
+      # deletes the stale branch before pushing the next candidate fresh. Running inside the
+      # per-group concurrency lock means a queued run observes the PR its predecessor just opened.
       - name: Gate the single-flight lane per group
         id: single_flight
         env:
@@ -542,14 +541,15 @@ jobs:
           # pull_request workflows (the bot-PR phantom CI lesson), so the
           # validation workflows are dispatched explicitly once the PR exists.
           push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
-          # Global review gap 6: a deterministic branch name is reused after its PR closes, and the
-          # next push would be a non-fast-forward forever. With no open PR for this branch, delete
-          # the stale remote branch once and push fresh.
-          open_for_branch=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')
-          if [ "$open_for_branch" = 0 ] && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
-            echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
-            git push --delete "$push_url" "$branch"
-          fi
+          # Shared delivery/rearm (global review gap 6): a deterministic branch name is reused
+          # after its PR closes; with no open PR for this branch, the shared helper deletes the
+          # stale remote branch once and the fresh push succeeds. If an open PR exists it is
+          # never deleted.
+          node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+            --repository "$GITHUB_REPOSITORY" \
+            --branch "$branch" \
+            --mode delete-stale-when-no-open-pr \
+            --token-env GITHUB_TOKEN
           git push "$push_url" "HEAD:refs/heads/$branch"
           base_pin=$(jq -r '.base_pin // empty' "$out/cloud-pages-propose-report.json")
           lock_advanced=$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")
