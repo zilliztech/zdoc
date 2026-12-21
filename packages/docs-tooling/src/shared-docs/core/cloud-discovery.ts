@@ -1,6 +1,15 @@
 import type { ManualConfig } from './types'
 import { anyGlobMatches } from './path-glob'
 import {
+  classifyCloudSourcePath,
+  compileCloudMarkers,
+  isCloudSourceExtension,
+  normalizeCloudCapabilities,
+  sourceScanContent,
+  type CloudCapabilitiesInput,
+  type NormalizedCloudCapabilities,
+} from './cloud-capabilities'
+import {
   CLOUD_SOURCE_SCHEMA_VERSION,
   type CloudSourceConfig,
   type CloudSourceLock,
@@ -38,16 +47,6 @@ import { exitedDeliveryNote } from './cloud-state'
 
 export const CLOUD_DISCOVERY_KIND = 'shared-docs-cloud-discovery'
 export const CLOUD_DISCOVERY_SCHEMA_VERSION = 1
-
-/** The exact marker the source scan trusts. A weaker "cloud" mention is left to the lexicon. */
-const CLOUD_ONLY_MARKER = /\bzilliz\s+cloud\s+only\b/i
-
-/** Source files worth reading. The list is deliberately broad: a new SDK must not need a parser
- * module here, only an extension. */
-const SOURCE_EXTENSIONS = new Set([
-  '.rs', '.ts', '.tsx', '.js', '.mjs', '.cjs', '.go', '.java', '.kt', '.scala', '.py', '.rb',
-  '.cs', '.fs', '.cpp', '.cc', '.cxx', '.hpp', '.h', '.swift', '.dart', '.php', '.lua',
-])
 
 const LIMITS = {
   maxPages: 400,
@@ -137,14 +136,24 @@ export interface CloudDiscoveryReport {
     scanned: number
     skipped: { page: string; reason: string }[]
     candidates: CloudDiscoveryPageCandidate[]
+    total_candidates: number
+    omitted_candidates: number
+    unscanned_pages: number
+    truncated: boolean
   }
   surfaces: {
     scanned_files: number
     skipped_files: number
     truncated: boolean
+    total_candidates: number
+    omitted_candidates: number
+    skipped_breakdown: { cap: number; too_large: number; unreadable: number }
+    filtered_files: { test: number; generated: number; excluded: number; non_source: number }
     candidates: CloudDiscoverySurface[]
   }
   lexicon_gaps: CloudDiscoveryLexiconGap[]
+  lexicon_gaps_total: number
+  lexicon_gaps_omitted: number
   proposal: CloudDiscoveryProposal | null
   proposal_skipped: string | null
   notes: string[]
@@ -172,6 +181,9 @@ export interface CloudDiscoveryInput {
   lexicon: CloudParamLexicon
   source: CloudDiscoverySource | null
   configPresent: boolean
+  /** Lane capability config (`capabilities` of `shared-docs/<group>/lane.yaml`). When absent the
+   * historical single-marker/default behavior applies. */
+  capabilities?: CloudCapabilitiesInput
   /** Upstream pages at the group's `lock.next` pin, repository-relative to `source.dir`. */
   pages: readonly string[]
   pageBody: (page: string) => string | undefined
@@ -297,12 +309,13 @@ export function commonScope(files: readonly string[]): string {
   return common ? `${common}/**` : '**'
 }
 
-function isSourceCandidateFile(lexicon: CloudParamLexicon, file: string): boolean {
-  const dot = file.lastIndexOf('.')
-  if (dot < 0 || !SOURCE_EXTENSIONS.has(file.slice(dot).toLowerCase())) return false
-  if (anyGlobMatches(lexicon.discovery.generatedPathGlobs, file)) return false
-  if (anyGlobMatches(lexicon.discovery.testPathGlobs, file)) return false
-  return true
+function sourcePathClassification(
+  lexicon: CloudParamLexicon,
+  capabilities: NormalizedCloudCapabilities,
+  file: string,
+): 'non_source' | 'source' | 'test' | 'generated' | 'excluded' {
+  if (!isCloudSourceExtension(file)) return 'non_source'
+  return classifyCloudSourcePath(file, lexicon, capabilities)
 }
 
 function pageCorpus(page: string, manual: ManualConfig, body: string | undefined): string {
@@ -325,8 +338,12 @@ function scanPages(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits, bod
   const candidates: CloudDiscoveryPageCandidate[] = []
   const skipped: { page: string; reason: string }[] = []
   let scanned = 0
-  for (const page of logical) {
-    if (scanned >= limits.maxPages) break
+  let unscannedPages = 0
+  for (const [index, page] of logical.entries()) {
+    if (scanned >= limits.maxPages) {
+      unscannedPages = logical.length - index
+      break
+    }
     if (isExcluded(manual, page)) { skipped.push({ page, reason: 'excluded from publication' }); continue }
     if (isTransformed(manual, page)) { skipped.push({ page, reason: 'owned by a manual transform' }); continue }
     if (manual.cloud_pages?.[page] !== undefined) { skipped.push({ page, reason: 'registered cloud page' }); continue }
@@ -349,7 +366,16 @@ function scanPages(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits, bod
     })
   }
   candidates.sort((left, right) => right.classes.length - left.classes.length || (left.page < right.page ? -1 : 1))
-  return { scanned, skipped, candidates: candidates.slice(0, limits.maxPageCandidates) }
+  const omittedCandidates = Math.max(0, candidates.length - limits.maxPageCandidates)
+  return {
+    scanned,
+    skipped,
+    candidates: candidates.slice(0, limits.maxPageCandidates),
+    total_candidates: candidates.length,
+    omitted_candidates: omittedCandidates,
+    unscanned_pages: unscannedPages,
+    truncated: unscannedPages > 0 || omittedCandidates > 0,
+  }
 }
 
 /**
@@ -359,17 +385,39 @@ function scanPages(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits, bod
  * the 80-line prose window: a nearby import or comment must not add an anchor (`organization`
  * next to a cluster file) that the lane would then use to attribute unrelated hunks.
  */
-function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits): CloudDiscoveryReport['surfaces'] & { lexiconGaps: CloudDiscoveryLexiconGap[] } {
+function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits, capabilities: NormalizedCloudCapabilities): CloudDiscoveryReport['surfaces'] & {
+  lexiconGaps: CloudDiscoveryLexiconGap[]
+  lexiconGapsTotal: number
+  lexiconGapsOmitted: number
+  lexiconGapsScanCapped: boolean
+} {
   const surfaces: CloudDiscoverySurface[] = []
   const gaps = new Map<string, CloudDiscoveryLexiconGap>()
+  const markers = compileCloudMarkers(capabilities, 'sdk-source')
+  const filtered = { test: 0, generated: 0, excluded: 0, non_source: 0 }
+  const skippedBreakdown = { cap: 0, too_large: 0, unreadable: 0 }
   let scannedFiles = 0
   let skippedFiles = 0
   let totalBytes = 0
+  let lexiconGapsScanCapped = false
   if (input.source === null) {
-    return { scanned_files: 0, skipped_files: 0, truncated: false, candidates: [], lexiconGaps: [] }
+    return {
+      scanned_files: 0,
+      skipped_files: 0,
+      truncated: false,
+      total_candidates: 0,
+      omitted_candidates: 0,
+      skipped_breakdown: skippedBreakdown,
+      filtered_files: filtered,
+      candidates: [],
+      lexiconGaps: [],
+      lexiconGapsTotal: 0,
+      lexiconGapsOmitted: 0,
+      lexiconGapsScanCapped: false,
+    }
   }
   // The mapping corpus is what the manual actually claims, not only upstream bodies: a page
-// whose metadata names the symbol (a registered cloud page, for example) already documents it.
+  // whose metadata names the symbol (a registered cloud page, for example) already documents it.
   const mappingPages = uniqueSorted([
     ...input.pages,
     ...Object.keys(input.manual.cloud_pages ?? {}),
@@ -378,19 +426,42 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
   const pageBodies = new Map<string, string | undefined>()
   for (const page of mappingPages) pageBodies.set(page, pageCorpus(page, input.manual, input.pageBody(page)))
   for (const file of input.sourceFiles) {
-    if (scannedFiles >= limits.maxSourceFiles || totalBytes >= limits.maxSourceBytes) { skippedFiles += 1; continue }
-    if (!isSourceCandidateFile(input.lexicon, file)) continue
+    const classification = sourcePathClassification(input.lexicon, capabilities, file)
+    if (classification !== 'source') {
+      filtered[classification] += 1
+      continue
+    }
+    if (scannedFiles >= limits.maxSourceFiles || totalBytes >= limits.maxSourceBytes) {
+      skippedBreakdown.cap += 1
+      skippedFiles += 1
+      continue
+    }
     const text = input.sourceText(file)
-    if (text === undefined) { skippedFiles += 1; continue }
+    if (text === undefined) {
+      skippedBreakdown.unreadable += 1
+      skippedFiles += 1
+      continue
+    }
     const bytes = Buffer.byteLength(text, 'utf8')
-    if (bytes > limits.maxFileBytes || totalBytes + bytes > limits.maxSourceBytes) { skippedFiles += 1; continue }
+    if (bytes > limits.maxFileBytes || totalBytes + bytes > limits.maxSourceBytes) {
+      skippedBreakdown.too_large += 1
+      skippedFiles += 1
+      continue
+    }
     totalBytes += bytes
     scannedFiles += 1
 
-    const lines = text.split('\n')
-    const markerIndex = lines.findIndex(line => CLOUD_ONLY_MARKER.test(line))
+    const scanText = sourceScanContent(file, text, capabilities)
+    const lines = scanText.split('\n')
+    let markerIndex = -1
+    for (const [index, line] of lines.entries()) {
+      if (markers.some(marker => marker.regex.test(line))) {
+        markerIndex = index
+        break
+      }
+    }
     if (markerIndex >= 0) {
-      const found = declarations(text)
+      const found = declarations(scanText)
       const symbol = surfaceSymbol(file, found)
       // Only the page's own identity contributes anchors. Scanning every declaration in the
       // file would add an unrelated class (a `telemetry` const next to a cluster module) and
@@ -424,7 +495,7 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
     // Lexicon-gap pass: identifiers the scanner does not classify yet. Bounded and reported;
     // the marker path never depends on it. A cheap vocabulary prefilter keeps a large SDK tree
     // from paying the regex scan on every line of every file.
-    if (!/\b(?:cloud|zilliz|project|cluster|region|volume|telemetry|session|import)\b/i.test(text)) continue
+    if (!/\b(?:cloud|zilliz|project|cluster|region|volume|telemetry|session|import)\b/i.test(scanText)) continue
     const seen = new Set<string>()
     for (const line of lines) {
       if (!line.trim() || /^\s*(?:\/\/|#|\*|\/\*|--)/.test(line)) continue
@@ -438,19 +509,27 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
         if (!gap.files.includes(file)) gap.files.push(file)
         gaps.set(identifier, gap)
       }
-      if (gaps.size >= limits.maxLexiconGaps * 4) break
+      if (gaps.size >= limits.maxLexiconGaps * 4) { lexiconGapsScanCapped = true; break }
     }
   }
   surfaces.sort((left, right) => (left.action < right.action ? -1 : left.action > right.action ? 1 : left.file < right.file ? -1 : 1))
-  const lexiconGaps = [...gaps.values()]
+  const sortedGaps = [...gaps.values()]
     .sort((left, right) => right.occurrences - left.occurrences || (left.identifier < right.identifier ? -1 : 1))
-    .slice(0, limits.maxLexiconGaps)
+  const lexiconGaps = sortedGaps.slice(0, limits.maxLexiconGaps)
+  const omittedCandidates = Math.max(0, surfaces.length - limits.maxSurfaceCandidates)
   return {
     scanned_files: scannedFiles,
     skipped_files: skippedFiles,
-    truncated: skippedFiles > 0,
+    truncated: skippedFiles > 0 || omittedCandidates > 0 || lexiconGapsScanCapped,
+    total_candidates: surfaces.length,
+    omitted_candidates: omittedCandidates,
+    skipped_breakdown: skippedBreakdown,
+    filtered_files: filtered,
     candidates: surfaces.slice(0, limits.maxSurfaceCandidates),
     lexiconGaps,
+    lexiconGapsTotal: sortedGaps.length,
+    lexiconGapsOmitted: Math.max(0, sortedGaps.length - lexiconGaps.length),
+    lexiconGapsScanCapped,
   }
 }
 
@@ -620,15 +699,25 @@ export function planCloudSourceProposal(input: CloudDiscoveryInput, surfaces: re
  */
 export function discoverCloudSurfaces(input: CloudDiscoveryInput): CloudDiscoveryReport {
   const limits = limitsOf(input)
+  const capabilities = normalizeCloudCapabilities(input.capabilities)
   const bodies = new Map<string, string | undefined>()
   const pages = scanPages(input, limits, bodies)
-  const surfaces = scanSurfaces(input, limits)
+  const surfaces = scanSurfaces(input, limits, capabilities)
   const planned = planCloudSourceProposal(input, surfaces.candidates)
   const notes: string[] = []
   if (input.source === null) notes.push('no source checkout was supplied; only local page prose was scanned')
   else notes.push('the source ref is unpinned: cloud-source.lock.yaml does not exist yet, so the report records the exact commit')
   if (input.configPresent) notes.push('cloud-source.yaml exists; discovery reports but never rewrites it')
-  if (surfaces.truncated) notes.push('the source scan hit its file/byte cap; the report is not an all-clear')
+  if (surfaces.truncated) notes.push('the source scan hit its file/byte/candidate cap; the report is not an all-clear')
+  if (pages.truncated) {
+    notes.push(`the page scan hit its cap: ${pages.omitted_candidates} candidate(s) omitted, ${pages.unscanned_pages} page(s) not scanned`)
+  }
+  if (surfaces.omitted_candidates > 0) {
+    notes.push(`the source scan omitted ${surfaces.omitted_candidates} of ${surfaces.total_candidates} surface candidate(s) beyond its cap`)
+  }
+  if (surfaces.lexiconGapsOmitted > 0 || surfaces.lexiconGapsScanCapped) {
+    notes.push(`the lexicon-gap list omitted ${surfaces.lexiconGapsOmitted} of ${surfaces.lexiconGapsTotal} identifier(s) beyond its cap`)
+  }
   if (planned.proposal?.watchers.some(watcher => watcher.pin !== input.source?.sha)) {
     notes.push('a watcher pin precedes the scanned head so the first refresh sees the files that introduced the surface; those watchers are path-only (symbols omitted) because the layer-2 anchor gate probes at the pin')
   }
@@ -641,14 +730,28 @@ export function discoverCloudSurfaces(input: CloudDiscoveryInput): CloudDiscover
     group: input.group,
     config_present: input.configPresent,
     source: input.source,
-    pages,
+    pages: {
+      scanned: pages.scanned,
+      skipped: pages.skipped,
+      candidates: pages.candidates,
+      total_candidates: pages.total_candidates,
+      omitted_candidates: pages.omitted_candidates,
+      unscanned_pages: pages.unscanned_pages,
+      truncated: pages.truncated,
+    },
     surfaces: {
       scanned_files: surfaces.scanned_files,
       skipped_files: surfaces.skipped_files,
       truncated: surfaces.truncated,
+      total_candidates: surfaces.total_candidates,
+      omitted_candidates: surfaces.omitted_candidates,
+      skipped_breakdown: surfaces.skipped_breakdown,
+      filtered_files: surfaces.filtered_files,
       candidates: surfaces.candidates,
     },
     lexicon_gaps: surfaces.lexiconGaps,
+    lexicon_gaps_total: surfaces.lexiconGapsTotal,
+    lexicon_gaps_omitted: surfaces.lexiconGapsOmitted,
     proposal: exited !== null ? null : planned.proposal,
     proposal_skipped: exited !== null
       ? (planned.skipped === null ? exited : `${planned.skipped}; ${exited}`)
@@ -677,9 +780,12 @@ export function renderCloudDiscoveryMarkdown(report: CloudDiscoveryReport): stri
     'Upstream pages (or manual metadata) whose prose the cloud lexicon recognizes but that no transform, exclusion or cloud page owns.',
     '',
     ...table(['page', 'presence', 'classes'], report.pages.candidates.map(candidate => [candidate.page, candidate.presence, candidate.classes.join(', ')])),
+    ...(report.pages.truncated
+      ? [`> **Truncated**: ${report.pages.omitted_candidates} page candidate(s) omitted over the cap; ${report.pages.unscanned_pages} page(s) not scanned.`, '']
+      : []),
     '## Source surfaces',
     '',
-    'SDK files that declare themselves `Zilliz Cloud only`. `new-cloud-page` is the only action that can enter a config proposal.',
+    'SDK files that declare themselves Cloud-only through a configured marker (`capabilities.markers` in `lane.yaml`). `new-cloud-page` is the only action that can enter a config proposal.',
     '',
     ...table(['file:line', 'symbol', 'classes', 'mapped pages', 'action'],
       report.surfaces.candidates.map(surface => [
@@ -689,11 +795,16 @@ export function renderCloudDiscoveryMarkdown(report: CloudDiscoveryReport): stri
         surface.mapped_pages.join(', ') || '(none)',
         surface.action,
       ])),
+    `Scanned ${report.surfaces.scanned_files} file(s), skipped ${report.surfaces.skipped_files} (cap ${report.surfaces.skipped_breakdown.cap}, too large ${report.surfaces.skipped_breakdown.too_large}, unreadable ${report.surfaces.skipped_breakdown.unreadable}), filtered ${report.surfaces.filtered_files.test} test / ${report.surfaces.filtered_files.generated} generated / ${report.surfaces.filtered_files.excluded} excluded file(s); ${report.surfaces.omitted_candidates} of ${report.surfaces.total_candidates} candidate(s) omitted; truncated=${report.surfaces.truncated}.`,
+    '',
     '## Lexicon gaps',
     '',
     'Identifiers the scanner does not classify yet; a human may extend `cloud-param-lexicon.yaml`.',
     '',
     ...table(['identifier', 'occurrences', 'files'], report.lexicon_gaps.map(gap => [gap.identifier, String(gap.occurrences), gap.files.slice(0, 3).join(', ')])),
+    ...(report.lexicon_gaps_omitted > 0
+      ? [`> **Truncated**: ${report.lexicon_gaps_omitted} of ${report.lexicon_gaps_total} lexicon-gap identifier(s) omitted beyond the cap.`, '']
+      : []),
     '## Proposed config',
     '',
   ]

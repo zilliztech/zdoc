@@ -1,5 +1,9 @@
 import type { ManualConfig } from './types'
 import { isRepositoryPath } from './yaml'
+import {
+  upstreamContributionPolicyErrors,
+  type CloudUpstreamContributionCapability,
+} from './cloud-capabilities'
 
 /**
  * Closed set of cloud-content proposal kinds (design 12 §2).
@@ -90,6 +94,13 @@ export interface CloudProposalsDocument {
   model: string
   degraded: boolean
   degraded_reason?: string
+  /** Explicit truncation/omission accounting when a cap or the audit artifact cut candidates. */
+  truncation?: {
+    omittedPages?: number
+    auditTruncated?: boolean
+    auditOmittedProposals?: number
+    auditSkippedFiles?: number
+  }
   items: CloudProposalItem[]
 }
 
@@ -102,6 +113,10 @@ export interface CloudProposalValidationContext {
   transformContentFilesByPage?:
     | ReadonlyMap<string, ReadonlySet<string> | readonly string[]>
     | Record<string, ReadonlySet<string> | readonly string[]>
+  /** Lane-level D2 policy (`capabilities.upstream_contribution`). When present, marker proposals
+   * are validated against it: cloud-only content stays disabled and upstream marker requests
+   * must target the configured repository only when marker delivery is enabled. */
+  upstreamContribution?: CloudUpstreamContributionCapability
 }
 
 const TRANSFORM_OPERATIONS: readonly UpstreamMarkerTransformDraft['operation'][] = ['add', 'replace', 'remove']
@@ -349,6 +364,21 @@ export function validateCloudProposalItem(
     errors.push('upstream_marker_request is required for propose_upstream_marker')
   }
 
+  if (kind === 'propose_upstream_marker' && context.upstreamContribution !== undefined) {
+    const policy = context.upstreamContribution
+    errors.push(...upstreamContributionPolicyErrors(policy))
+    const markers = policy.markers ?? {}
+    if ((markers.mode ?? 'disabled') === 'disabled') {
+      errors.push('propose_upstream_marker is disabled by capabilities.upstream_contribution.markers.mode')
+    }
+    const target = markers.target_repository
+    if (typeof target === 'string' && target.length > 0 && isPlainObject(item.upstream_marker_request)
+      && typeof item.upstream_marker_request.repository === 'string'
+      && item.upstream_marker_request.repository !== target) {
+      errors.push(`upstream_marker_request.repository must equal capabilities.upstream_contribution.markers.target_repository (${target})`)
+    }
+  }
+
   if (item.new_page !== undefined && typeof item.new_page !== 'boolean') {
     errors.push('new_page must be a boolean')
   }
@@ -428,6 +458,20 @@ export function renderCloudProposalsMarkdown(document: CloudProposalsDocument): 
     `- Model: ${inlineCode(document.model)}`,
     `- Proposals: ${document.items.length}`,
   )
+  if (document.truncation) {
+    const parts: string[] = []
+    if ((document.truncation.omittedPages ?? 0) > 0) {
+      parts.push(`${document.truncation.omittedPages} changed page(s) omitted over the cap`)
+    }
+    if (document.truncation.auditTruncated) parts.push('the audit artifact was truncated')
+    if ((document.truncation.auditOmittedProposals ?? 0) > 0) {
+      parts.push(`${document.truncation.auditOmittedProposals} audit proposal(s) omitted`)
+    }
+    if ((document.truncation.auditSkippedFiles ?? 0) > 0) {
+      parts.push(`${document.truncation.auditSkippedFiles} audit source file(s) skipped`)
+    }
+    if (parts.length > 0) lines.push(`- Truncated: ${parts.join('; ')}.`)
+  }
 
   if (document.items.length === 0) {
     lines.push('', 'No cloud-content proposals.')

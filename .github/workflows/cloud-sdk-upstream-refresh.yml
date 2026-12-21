@@ -185,9 +185,10 @@ jobs:
           CLOUD_SDK_UPSTREAM_AGENT_MODE: ${{ steps.agent.outputs.mode }}
           CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           CLOUD_SDK_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
-          # The exact provisioned gateway chain of the REST refresh; the key
-          # enters the environment only when the resolved mode is non-empty.
-          AGENTIC_PROVIDER_API_KEY: ${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}
+          # The exact provisioned gateway chain of the REST refresh; both the
+          # zh-CN summary translation stage and the optional agent stage read
+          # the key by its AGENTIC_PROVIDER_API_KEY name from this environment.
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
         run: |
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi

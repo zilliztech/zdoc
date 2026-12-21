@@ -3548,6 +3548,7 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').env.REST_UPSTREAM_AGENT_BASE_URL = '${{ vars.DEEPSEEK_BASE_URL }}' }), 'same provisioned gateway chain as the REST refresh'],
     [source => source.replace('shared-docs-manual-decide.js', 'decide-batches.js'), 'gated decide script'],
     [source => source.replace('--api-key-env AGENTIC_PROVIDER_API_KEY', '--api-key-env OTHER_KEY'), 'gated decide script'],
+    [source => source.replace('--audit-dir "$out/cloud-param-audit"', '--audit-dir "$out/audit"'), 'the cloud-content stage must pass the prose-only audit output directory through --audit-dir'],
     [source => source.replace('shared-docs-manual-merge-proposals.js', 'merge.js'), 'deterministic and absent'],
     [source => source.replace('[ -f "$out/proposals.jsonl" ]', 'true'), 'deterministic and absent'],
     [source => source.replace('if [ -f "$out/manual.yaml" ]', 'if false'), 'exclusion pairing and the decision ledger atomically'],
@@ -4502,14 +4503,14 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
   }
 })
 
-test('the cloud-sdk refresh agent stage rides the provisioned gateway chain with a gated key environment', () => {
+test('the cloud-sdk refresh stages ride the provisioned gateway chain with a whitelisted agent mode', () => {
   const sourceDirectory = path.join(process.cwd(), '.github/workflows')
   const file = path.join(process.cwd(), '.github/workflows/cloud-sdk-upstream-refresh.yml')
   const mutations = [
-    ['an always-on gateway key', source => source.replace(
-      "AGENTIC_PROVIDER_API_KEY: ${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}",
-      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}'),
-      'cloud-sdk-upstream-refresh.yml: the gateway key enters the environment only when the resolved mode is non-empty, via the exact provisioned chain'],
+    ['an unconditional lane-private secret', source => source.replace(
+      "AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}",
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.LANE_PRIVATE_KEY }}'),
+      'cloud-sdk-upstream-refresh.yml: the gateway key rides the exact provisioned chain for the translation and agent stages'],
     ['a lane-private model variable', source => source.replace(
       'CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}',
       'CLOUD_SDK_AGENT_MODEL: ${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODEL }}'),

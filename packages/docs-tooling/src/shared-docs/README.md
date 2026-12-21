@@ -226,8 +226,11 @@ SDK enters them separately.
 `transforms` nor `cloud-source.yaml` is invisible to both proposal layers, which is every new SDK
 before its first cloud page exists. `shared-docs-cloud-discovery.yml` (weekly, and on demand)
 enumerates every registered manual group through `discover-manual-groups.js`, scans the pinned
-upstream pages with the shared cloud lexicon, and scans the SDK default branch for explicit
-`Zilliz Cloud only` markers. The SDK repository is resolved without per-group configuration:
+upstream pages with the shared cloud lexicon, and scans the SDK default branch for the marker
+patterns declared in the group's `lane.yaml` (`Zilliz Cloud only`, `Zilliz Cloud-only`, and Java's
+`@zillizCloudOnly`), skipping lane-configured test/generated paths and Rust inline `#[cfg(test)]`
+blocks. The report records truncation and omitted counts when scan caps are reached. The SDK
+repository is resolved without per-group configuration:
 `milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` as the one override;
 `guides` has no SDK repository and is skipped. The run writes a read-only report
 (`cloud-discovery.json` / `.md`). For a group with no `cloud-source.yaml`, an unambiguous new-page
