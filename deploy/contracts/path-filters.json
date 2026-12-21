@@ -183,7 +183,11 @@
         ".github/workflows/shared-docs-cloud-pages-register.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-register*",
         "scripts/docs-workflow/replay-shared-docs-cloud-pages*",
-        "scripts/lib/cloud-adjudication-state.js"
+        "scripts/lib/cloud-adjudication-state.js",
+        "scripts/docs-workflow/migrate-decisions*",
+        "scripts/docs-workflow/shared-docs-decisions*",
+        "scripts/docs-workflow/shared-docs-deliver-marker-pr*",
+        "scripts/lib/shared-docs-decisions*"
       ],
       "checks": [
         "build:en",

@@ -1208,6 +1208,22 @@ test('an absent audit artifact yields no marker items and leaves the run unchang
     } finally { await cleanup() }
 })
 
+
+test('agent.missing_key fail from lane.yaml stops the cloud-propose stage before any paid turn', async() => {
+    const { root, cleanup } = await temp('cloud-propose-missing-key-fail-')
+    try {
+        const fixture = await writeFixture(root)
+        const laneConfig = readFileSync(path.join(__dirname, '../../shared-docs/node/lane.yaml'), 'utf8')
+            .replaceAll('missing_key: degrade', 'missing_key: fail')
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'lane.yaml'), laneConfig)
+        delete process.env.CLOUD_PROPOSE_ABSENT_KEY
+        await assert.rejects(run(fixture, {
+            apiKeyEnv: 'CLOUD_PROPOSE_ABSENT_KEY',
+            runThread: async() => { throw new Error('must not be called') },
+        }), /missing API key: --api-key-env CLOUD_PROPOSE_ABSENT_KEY is not set and agent\.missing_key is fail/)
+    } finally { await cleanup() }
+})
+
 const PROPOSE_LANE_YAML = ({ repository = 'milvus-io/web-content', mode = 'propose-pr', target = 'milvus-io/web-content', approval = 'required', markerOnly = true, draftPr = true } = {}) => [
     'schema_version: 1',
     'id: node',

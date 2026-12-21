@@ -50,3 +50,17 @@ for (const {file, job, step} of DELIVERY_STEPS) {
     assert.equal(delivery.env.GH_TOKEN, '${{ github.token }}')
   })
 }
+
+test('register workflow delivers a Draft PR with the shared cloud-pages label through the shared rearm helper', () => {
+  const workflow = loadWorkflow('shared-docs-cloud-pages-register.yml')
+  const register = stepNamed(workflow, 'register', 'Register the staged pages that are still missing from manual.yaml')
+  const run = String(register.run || '')
+  assert.match(run, /gh label create shared-docs-cloud-pages/)
+  const create = /gh pr create[\s\S]*?--body-file "\$RUNNER_TEMP\/registration-pr-body-\$group\.md"[\s\S]*?--label 'shared-docs-cloud-pages'/.exec(run)
+  assert.ok(create, 'registration PR must be created with the shared label')
+  assert.match(run, /gh pr create[^\n]*--draft|--draft[\s\S]*?gh pr create/, 'registration PR must be a Draft PR')
+  const rearm = run.indexOf('packages/docs-tooling/src/reference/common/upstream/delivery.js rearm')
+  const push = run.indexOf('git push "$push_url" "HEAD:refs/heads/$branch"')
+  assert.ok(rearm >= 0 && push > rearm, 'shared rearm must run before the registration branch push')
+  assert.doesNotMatch(run, /gh pr merge|--auto\b/, 'registration delivery must never auto-merge')
+})
