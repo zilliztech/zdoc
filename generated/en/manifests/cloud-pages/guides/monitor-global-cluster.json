@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "monitor-global-cluster",
-  "master_sha": "7ffa72eb044a198b1ac322a4d838bd850b3c45e2",
-  "dev_commit": "4f7b96f03ded231e2e269f7cd223452ef1114031",
+  "master_sha": "000558d11cca21a15f1507946f96bc2c231babef",
+  "dev_commit": "603ad58d214bb439fdc885bd1dc8b67db067ef4b",
   "channel": null,
   "source_sha256": "4fccd7a6ef38fe0a7e0013da68c5736f8b37e052bdbd2f1dff8aff72b72a8cba",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
