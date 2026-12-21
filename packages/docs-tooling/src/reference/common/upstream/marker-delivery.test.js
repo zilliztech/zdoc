@@ -8,15 +8,20 @@ const test = require('node:test')
 
 const { createSharedDocsDecisionRecord } = require('./decision-store')
 const {
+  closedUnmergedIssueContent,
   commitMarkerDeliveryPlan,
+  deliverMarkerBatchPullRequest,
   deliverMarkerPullRequest,
   insertMarkerLines,
   isHumanApprovedMarkerDecision,
   loadMarkerState,
   markerKey,
   markerTransformGate,
+  notifyRejectedMarkers,
   planMarkerDelivery,
+  planMarkerDeliveryBatch,
   recordMarkerPullRequestOutcome,
+  refreshOpenMarkerEntries,
   validateMarkerOnlyDiff,
   validateMarkerOnlyFileDiff,
 } = require('./marker-delivery')
@@ -363,6 +368,338 @@ test('marker delivery uses the shared rearm helper before a non-forceful push an
     })
     fs.writeFileSync(file, `${BASE_TEXT}\nCloud-only edit\n`)
     assert.throws(() => deliverMarkerPullRequest({plan: drifted, upstreamRepoDir: repo, token: 'x', spawn: fakeSpawn}), /MARKER_BASE_DRIFT/)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+const SECOND_FILE = 'API_Reference/milvus-sdk-node/v3.0.x/Collections/dropCollection.md'
+const SECOND_BASE_TEXT = [
+  '# dropCollection()',
+  '',
+  'Drops a collection.',
+  '',
+  '## Parameters',
+  '',
+  '- `collection_name` (*string*) -',
+  '',
+].join('\n')
+
+function secondDecision(overrides = {}) {
+  const req = {
+    repository: 'milvus-io/web-content',
+    file: SECOND_FILE,
+    anchor_heading: 'dropCollection()',
+    proposed_block_id: 'cloud-drop-collection',
+    transform_draft: {operation: 'add', position: 'after'},
+    ...overrides.request,
+  }
+  return createSharedDocsDecisionRecord({
+    group: 'node',
+    kind: 'propose_upstream_marker',
+    page: 'Collections/dropCollection.md',
+    outcome: 'accepted',
+    actor: {type: 'human', id: 'docs-reviewer'},
+    reason: 'Approved to add a stable upstream injection point',
+    inputHash: 'b'.repeat(64),
+    decidedAt: '2026-12-21T00:00:00.000Z',
+    details: {upstream_marker_request: req},
+  })
+}
+
+test('same-upstream approved markers are batched onto one deterministic branch with one whitelist-validated diff', () => {
+  const decisions = [markerDecision(), secondDecision()]
+  const plan = planMarkerDeliveryBatch({
+    decisions,
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {
+      [SOURCE_FILE]: BASE_TEXT,
+      [SECOND_FILE]: SECOND_BASE_TEXT,
+    },
+    now: '2026-12-21T01:00:00.000Z',
+  })
+  assert.equal(plan.blocked.length, 0)
+  assert.equal(plan.deliveries.length, 1)
+  const delivery = plan.deliveries[0]
+  assert.equal(delivery.batch, true)
+  assert.match(delivery.batch_id, /^batch-[0-9a-f]{10}$/)
+  assert.match(delivery.branch, /^cloud-marker\/batch-[0-9a-f]{10}$/)
+  // Deterministic: the same inputs always map to the same branch.
+  const replay = planMarkerDeliveryBatch({
+    decisions: [secondDecision(), markerDecision()],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT, [SECOND_FILE]: SECOND_BASE_TEXT},
+  })
+  assert.equal(replay.deliveries[0].branch, delivery.branch)
+  assert.equal(delivery.files.length, 2)
+  assert.deepEqual(delivery.files.map(file => file.path), [SOURCE_FILE, SECOND_FILE].sort())
+  assert.ok(delivery.prArgs.includes('--draft'))
+  assert.deepEqual(delivery.prArgs.slice(delivery.prArgs.indexOf('--label'), delivery.prArgs.indexOf('--label') + 2), ['--label', 'cloud-marker'])
+  assert.ok(!delivery.prArgs.some(arg => /--auto|--merge/.test(arg)))
+  for (const file of delivery.files) {
+    const inserted = file.nextText.split('\n').filter(line => !line.includes('doc:block:'))
+    assert.equal(inserted.join('\n'), file.path === SOURCE_FILE ? BASE_TEXT : SECOND_BASE_TEXT, 'batch diff must only insert markers')
+  }
+  assert.equal(delivery.entries.length, 2)
+  for (const entry of delivery.entries) {
+    assert.equal(entry.status, 'planned')
+    assert.equal(entry.batch_id, delivery.batch_id)
+    assert.equal(entry.batch_branch, delivery.branch)
+    assert.equal(entry.branch, delivery.branch)
+  }
+  // A single pending marker keeps the historical per-marker branch.
+  const single = planMarkerDeliveryBatch({
+    decisions: [markerDecision()],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT},
+  })
+  assert.equal(single.deliveries.length, 1)
+  assert.equal(single.deliveries[0].batch, false)
+  assert.equal(single.deliveries[0].branch, 'cloud-marker/cloud-create-collection')
+})
+
+test('batch planning blocks non-approved decisions, dedupes handled markers, and rejects marker mismatches', () => {
+  const plan = planMarkerDeliveryBatch({
+    decisions: [
+      markerDecision({actor: {type: 'agent', id: 'agent:propose'}}),
+      markerDecision({outcome: 'deferred'}),
+      markerDecision({request: {repository: 'other-owner/other-repo'}}),
+      markerDecision(),
+      secondDecision(),
+    ],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {
+      [SOURCE_FILE]: insertMarkerLines(BASE_TEXT, request()).text,
+      [SECOND_FILE]: insertMarkerLines(SECOND_BASE_TEXT, {
+        repository: 'milvus-io/web-content',
+        file: SECOND_FILE,
+        anchor_heading: 'dropCollection()',
+        proposed_block_id: 'cloud-drop-collection',
+        transform_draft: {operation: 'add', position: 'after'},
+      }).text,
+    },
+  })
+  assert.deepEqual(plan.blocked.map(entry => entry.reason), ['APPROVAL_REQUIRED', 'APPROVAL_REQUIRED', 'MARKER_REPOSITORY_MISMATCH'])
+  assert.equal(plan.blocked.every(entry => entry.decision_id), true)
+  assert.equal(plan.deliveries.length, 0, 'an already-present marker must not be re-planned')
+  const alreadyPresent = plan.handled.find(entry => entry.status === 'already-present')
+  assert.equal(alreadyPresent.deduped, true)
+  assert.equal(alreadyPresent.entry.status, 'already-present')
+
+  const withState = planMarkerDeliveryBatch({
+    decisions: [markerDecision(), secondDecision()],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT, [SECOND_FILE]: SECOND_BASE_TEXT},
+    stateEntries: [
+      {...planMarkerDelivery({decision: markerDecision(), sourceRepository: 'milvus-io/web-content', group: 'node', upstreamFileText: BASE_TEXT}).entry, status: 'open', pr_url: 'https://github.com/milvus-io/web-content/pull/811'},
+    ],
+  })
+  assert.equal(withState.deliveries.length, 1, 'only the marker without prior state is planned')
+  assert.equal(withState.deliveries[0].markers[0].block_id, 'cloud-drop-collection')
+  const open = withState.handled.find(entry => entry.status === 'open')
+  assert.equal(open.deduped, true)
+  assert.equal(open.pr_url, 'https://github.com/milvus-io/web-content/pull/811')
+
+  const rejected = planMarkerDeliveryBatch({
+    decisions: [markerDecision()],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT},
+    stateEntries: [{key: markerKey({repository: 'milvus-io/web-content', file: SOURCE_FILE, proposed_block_id: 'cloud-create-collection'}), status: 'rejected', no_auto_reopen: true}],
+  })
+  assert.equal(rejected.deliveries.length, 0)
+  assert.equal(rejected.handled[0].noAutoReopen, true, 'a closed-unmerged marker must never be re-planned')
+
+  // Two approved decisions naming the same marker deliver exactly one marker.
+  const duplicated = planMarkerDeliveryBatch({
+    decisions: [markerDecision(), secondDecision()],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT, [SECOND_FILE]: SECOND_BASE_TEXT},
+  })
+  assert.equal(duplicated.blocked.length, 0)
+  assert.equal(duplicated.deliveries.length, 1)
+  assert.equal(duplicated.deliveries[0].markers.length, 2, 'distinct markers still batch together')
+  const twiceApproved = planMarkerDeliveryBatch({
+    decisions: [markerDecision(), markerDecision({inputHash: 'c'.repeat(64)})],
+    sourceRepository: 'milvus-io/web-content',
+    group: 'node',
+    upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT},
+  })
+  assert.equal(twiceApproved.deliveries.length, 1, 'a marker approved twice delivers once')
+  assert.equal(twiceApproved.deliveries[0].markers.length, 1)
+  assert.deepEqual(twiceApproved.handled.map(entry => entry.status), ['duplicate-decision'])
+  assert.equal(twiceApproved.handled[0].deduped, true)
+})
+
+test('batch delivery pushes one commit with exactly the whitelisted files and persists batch identity on every entry', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marker-batch-exec-'))
+  try {
+    const repo = path.join(dir, 'upstream')
+    for (const [file, text] of [[SOURCE_FILE, BASE_TEXT], [SECOND_FILE, SECOND_BASE_TEXT]]) {
+      const filePath = path.join(repo, file)
+      fs.mkdirSync(path.dirname(filePath), {recursive: true})
+      fs.writeFileSync(filePath, text)
+    }
+    const statePath = path.join(dir, 'upstream-markers.json')
+    const plan = planMarkerDeliveryBatch({
+      decisions: [markerDecision(), secondDecision()],
+      sourceRepository: 'milvus-io/web-content',
+      group: 'node',
+      upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT, [SECOND_FILE]: SECOND_BASE_TEXT},
+      remoteBranchExists: true,
+      now: '2026-12-21T01:00:00.000Z',
+    })
+    const calls = []
+    const fakeSpawn = (command, args) => {
+      calls.push({command, args: [...args]})
+      const joined = `${command} ${args.join(' ')}`
+      if (joined.includes('gh pr list') && args.includes('length')) return {status: 0, stdout: '0\n', stderr: ''}
+      if (joined.includes('git ls-remote --exit-code --heads')) return {status: 0, stdout: '', stderr: ''}
+      if (joined.includes('diff --cached --name-only')) return {status: 0, stdout: `${SOURCE_FILE}\n${SECOND_FILE}\n`, stderr: ''}
+      if (joined.includes('rev-parse HEAD')) return {status: 0, stdout: `${'f'.repeat(40)}\n`, stderr: ''}
+      if (joined.includes('gh pr create')) return {status: 0, stdout: 'https://github.com/milvus-io/web-content/pull/9002\n', stderr: ''}
+      return {status: 0, stdout: '', stderr: ''}
+    }
+    const opened = deliverMarkerBatchPullRequest({
+      delivery: plan.deliveries[0],
+      upstreamRepoDir: repo,
+      token: 'test-token',
+      statePath,
+      spawn: fakeSpawn,
+    })
+    assert.equal(opened.status, 'opened')
+    assert.equal(opened.batch, true)
+    assert.equal(opened.prUrl, 'https://github.com/milvus-io/web-content/pull/9002')
+    for (const file of plan.deliveries[0].files) {
+      assert.equal(fs.readFileSync(path.join(repo, file.path), 'utf8'), file.nextText)
+    }
+    const addIndex = calls.findIndex(call => call.command === 'git' && call.args.includes('add'))
+    assert.ok(addIndex >= 0)
+    assert.deepEqual(calls[addIndex].args.slice(calls[addIndex].args.indexOf('add') + 1).filter(arg => arg !== '--'), [SOURCE_FILE, SECOND_FILE].sort(), 'only the whitelisted batch files may be staged')
+    const createIndex = calls.findIndex(call => call.command === 'gh' && call.args[0] === 'pr' && call.args[1] === 'create')
+    assert.ok(createIndex > calls.findIndex(call => call.command === 'git' && call.args.includes('push') && !call.args.includes('--delete')))
+    assert.ok(!calls.some(call => call.command === 'git' && call.args.some(arg => arg === '--force' || arg === '-f')))
+    const state = loadMarkerState(statePath).state
+    assert.equal(state.entries.length, 2)
+    for (const entry of state.entries) {
+      assert.equal(entry.status, 'open')
+      assert.equal(entry.pr_url, opened.prUrl)
+      assert.equal(entry.head_sha, 'f'.repeat(40))
+      assert.equal(entry.batch_id, plan.deliveries[0].batch_id)
+      assert.equal(entry.branch, plan.deliveries[0].branch)
+    }
+
+    // Drift in ONE file aborts the whole batch before any write or push.
+    fs.writeFileSync(path.join(repo, SECOND_FILE), `${SECOND_BASE_TEXT}\nCloud-only edit\n`)
+    const replanned = planMarkerDeliveryBatch({
+      decisions: [markerDecision()],
+      sourceRepository: 'milvus-io/web-content',
+      group: 'node',
+      upstreamFileTexts: {[SOURCE_FILE]: BASE_TEXT},
+      stateEntries: loadMarkerState(statePath).state.entries,
+    })
+    assert.equal(replanned.deliveries.length, 0, 'the open batch marker must dedupe, not re-plan')
+    assert.throws(() => deliverMarkerBatchPullRequest({
+      delivery: {
+        ...plan.deliveries[0],
+        files: plan.deliveries[0].files.map(file => file.path === SECOND_FILE ? {...file, baseText: SECOND_BASE_TEXT} : file),
+        entries: plan.deliveries[0].entries,
+        markers: plan.deliveries[0].markers,
+      },
+      upstreamRepoDir: repo,
+      token: 'x',
+      spawn: fakeSpawn,
+    }), /MARKER_BASE_DRIFT/)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+test('refresh transitions open upstream PRs to merged or rejected and notification issues are idempotent and deduped', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marker-notify-'))
+  try {
+    const statePath = path.join(dir, 'upstream-markers.json')
+    const key = markerKey({repository: 'milvus-io/web-content', file: SOURCE_FILE, proposed_block_id: 'cloud-create-collection'})
+    const firstPlan = planMarkerDelivery({
+      decision: markerDecision(),
+      sourceRepository: 'milvus-io/web-content',
+      group: 'node',
+      upstreamFileText: BASE_TEXT,
+    })
+    commitMarkerDeliveryPlan({plan: firstPlan, statePath, now: '2026-12-21T01:00:00.000Z'})
+    const opened = recordMarkerPullRequestOutcome({
+      statePath,
+      key,
+      outcome: 'open',
+      prUrl: 'https://github.com/milvus-io/web-content/pull/950',
+      prNumber: 950,
+      headSha: 'c'.repeat(40),
+    })
+    const repository = opened.entry.repository
+    let prState = {state: 'CLOSED', mergedAt: null, url: 'https://github.com/milvus-io/web-content/pull/950', mergeCommit: null}
+    const fakeSpawn = (_command, args) => {
+      assert.ok(args.some(arg => ['950', '951'].includes(String(arg))))
+      return {status: 0, stdout: `${JSON.stringify(prState)}\n`, stderr: ''}
+    }
+    const rejected = refreshOpenMarkerEntries({statePath, spawn: fakeSpawn, now: '2026-12-21T02:00:00.000Z'})
+    assert.equal(rejected.rejected.length, 1)
+    const entry = loadMarkerState(statePath).state.entries[0]
+    assert.equal(entry.status, 'rejected')
+    assert.equal(entry.no_auto_reopen, true)
+    assert.equal(entry.reason, 'UPSTREAM_PR_CLOSED_UNMERGED')
+
+    const created = []
+    const deduped = []
+    const github = {
+      findOpenIssueByTitle: title => (deduped.includes(title) ? {url: `https://github.com/zilliztech/zdoc/issues/41`, number: 41} : null),
+      createIssue: ({title, body}) => {
+        created.push({title, body})
+        deduped.push(title)
+        return {url: 'https://github.com/zilliztech/zdoc/issues/41', number: 41}
+      },
+    }
+    const content = closedUnmergedIssueContent(entry)
+    assert.equal(content.title, '[shared-docs] upstream marker PR closed unmerged: milvus-io/web-content cloud-create-collection')
+    assert.match(content.body, /never reopens, re-pushes or merges/)
+
+    const first = notifyRejectedMarkers({statePath, github, now: '2026-12-21T02:05:00.000Z'})
+    assert.equal(first.length, 1)
+    assert.equal(first[0].created, true)
+    assert.equal(created.length, 1)
+    assert.equal(loadMarkerState(statePath).state.entries[0].notification.issue_url, 'https://github.com/zilliztech/zdoc/issues/41')
+
+    // Second run: the notification is recorded, so nothing is created again (no spam).
+    const second = notifyRejectedMarkers({statePath, github, now: '2026-12-21T02:10:00.000Z'})
+    assert.equal(second.length, 0)
+    assert.equal(created.length, 1)
+
+    // A rejected entry whose notification was never recorded converges onto the existing issue.
+    const secondKey = markerKey({repository: 'milvus-io/web-content', file: SECOND_FILE, proposed_block_id: 'cloud-drop-collection'})
+    const secondPlan = planMarkerDelivery({
+      decision: secondDecision(),
+      sourceRepository: 'milvus-io/web-content',
+      group: 'node',
+      upstreamFileText: SECOND_BASE_TEXT,
+    })
+    commitMarkerDeliveryPlan({plan: secondPlan, statePath, now: '2026-12-21T02:55:00.000Z'})
+    recordMarkerPullRequestOutcome({statePath, key: secondKey, outcome: 'open', prUrl: 'https://github.com/milvus-io/web-content/pull/951', prNumber: 951, headSha: 'd'.repeat(40)})
+    prState = {state: 'CLOSED', mergedAt: null, url: '', mergeCommit: null}
+    refreshOpenMarkerEntries({statePath, spawn: fakeSpawn, now: '2026-12-21T03:00:00.000Z'})
+    // The issue for this second marker already exists (e.g. posted by an earlier run whose
+    // state write failed); the adapter finds it, so no duplicate issue is created.
+    deduped.push(closedUnmergedIssueContent(loadMarkerState(statePath).state.entries[1]).title)
+    const third = notifyRejectedMarkers({statePath, github, now: '2026-12-21T03:05:00.000Z'})
+    assert.equal(third.length, 1)
+    assert.equal(third[0].created, false, 'an existing open issue is reused, not duplicated')
+    assert.equal(third[0].deduped, true)
+    assert.equal(created.length, 1)
+    assert.equal(loadMarkerState(statePath).state.entries[1].notification.issue_url, 'https://github.com/zilliztech/zdoc/issues/41')
   } finally {
     fs.rmSync(dir, {recursive: true, force: true})
   }

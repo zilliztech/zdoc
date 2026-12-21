@@ -253,6 +253,59 @@ bot-authored PR triggers no `pull_request` workflows, so the delivery step dispa
 only reads public SDK repositories; a private SDK would need its own read-only credential (D9),
 never the delivery token.
 
+## Upstream marker delivery (H.9, D2)
+
+A `propose_upstream_marker` advisory never writes upstream by itself. The loop is:
+
+1. A shared-docs candidate PR carries the advisory item with its validated marker request
+   (`repository`, upstream `.md` `file`, `anchor_heading`, `proposed_block_id`,
+   `transform_draft`). A human accepts it with the normal PR-comment adjudication command;
+   the executor records the canonical decision (actor `human`, outcome `accepted`) **with the
+   marker request in `details`** and the apply job queues the dispatch-only
+   `shared-docs-deliver-marker-pr.yml` workflow for that exact candidate branch.
+2. The delivery workflow replans from the canonical decision store alone (never from the
+   comment or the dispatch payload), re-checks the human-approval gate, resolves the upstream
+   repository from the group's credential-free `source.yaml`, and clones it anonymously.
+3. Approved, still-pending markers of one upstream repository are batched onto **one**
+   deterministic branch/PR: `cloud-marker/<block-id>` for a single marker,
+   `cloud-marker/batch-<sha10>` for several. The diff whitelist admits only the paired
+   `<!-- doc:block:start/end id="..." -->` lines at their declared anchors — validated across
+   the whole batch before anything is staged.
+4. Only the deliver step holds `UPSTREAM_MARKER_PAT` (a dedicated minimal upstream-write PAT
+   provided by the user). No PAT → the run fails closed: no branch, no push, no PR. The PR is
+   a **Draft** with the `cloud-marker` label; this automation never merges it.
+5. Durable state (upstream PR URL/head, batch identity, `rejected` records and their
+   notification records) lives in the retained `shared-docs-marker-state-<group>` artifact
+   (90 days) and is merged back into the next run; nothing is ever committed to this
+   repository's branches by the delivery workflow.
+6. An upstream PR closed without merging is recorded `rejected` (`no_auto_reopen`) and one
+   deduplicated issue notifies the user (`[shared-docs] upstream marker PR closed unmerged:
+   <repo> <block-id>`); the notification is recorded in the state, so later runs never repost
+   it. A rejected marker is never re-planned, reopened or re-pushed — if the marker is still
+   wanted, handle it upstream manually or record a **new** human-approved decision.
+7. After the upstream PR merges, the local transform still waits for the group's pin to catch
+   up to the merge commit with the marker present at that pin (`markerTransformGate`); the
+   delivery workflow does not apply any local transform.
+
+Operators can run the same flow by hand:
+`node scripts/docs-workflow/shared-docs-deliver-marker-pr.js --shared-docs shared-docs/<group> --all-approved`
+plans (no token needed); add `--repo <upstream checkout> --execute --token-env UPSTREAM_MARKER_PAT`
+to deliver, `--refresh-open-state` to reconcile upstream PR states, and `--notify-rejected` to
+post the deduplicated closed-unmerged issues. There is no Agent `revise` step (H.8): only
+deterministic approved markers are delivered.
+
+Two operational edges to know:
+
+- The apply job dispatches `shared-docs-deliver-marker-pr.yml` **on the candidate branch ref**,
+  because the canonical decision lives on that branch until the PR merges. A candidate branch
+  cut before the delivery workflow existed cannot dispatch (the file is not on the ref); the
+  apply run fails loudly at the dispatch step. Deliver manually with the CLI (or rebase the
+  candidate branch on master and re-run the dispatch step).
+- The delivery workflow requires the `UPSTREAM_MARKER_PAT` repository secret (a dedicated,
+  minimal upstream-write PAT provided by the user). Every other step — planning, upstream PR
+  state refresh, evidence retention, issue notification — runs on the read-only repository
+  token, so an unconfigured secret is a clean fail-closed stop with no upstream side effects.
+
 ## Boundaries
 
 - Discovery never writes `manual.yaml`, `content/`, an authored `cloud-source.yaml`, the lexicon,
@@ -264,4 +317,6 @@ never the delivery token.
   content, pages or fragments are never written to upstream `web-content`; `markers.mode: propose-pr`
   requires `marker_only: true`, `approval: required` and `draft_pr: true`. The manual-update lanes
   only emit advisory `propose_upstream_marker` requests (including host-composed audit candidates)
-  and never open an upstream PR automatically.
+  and never open an upstream PR automatically. The only upstream write is the approved,
+  marker-only Draft PR delivery in
+  [Upstream marker delivery](#upstream-marker-delivery-h9-d2).

@@ -540,6 +540,12 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
             kind: item.kind,
             summary: typeof item.summary === 'string' ? item.summary : item.kind,
             matched_by: matchedByForPage(proposeReport, item.page),
+            // D2: carry the validated marker request of a `propose_upstream_marker` advisory into
+            // the snapshot so a human-approved canonical decision is deliverable; the parser
+            // re-validates the shape fail-closed.
+            ...(item.kind === 'propose_upstream_marker' && item.upstream_marker_request !== undefined
+                ? { upstream_marker_request: item.upstream_marker_request }
+                : {}),
         })
     }
     const adjudicatedPages = new Set(items.map(item => item.page))

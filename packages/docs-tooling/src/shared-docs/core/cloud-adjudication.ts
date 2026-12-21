@@ -211,6 +211,76 @@ export interface AdjudicationAdvisory {
   kind: string
   summary: string
   matched_by?: string
+  /** D2: the marker-only upstream injection request carried by `propose_upstream_marker`
+   * items so a human-approved decision can be delivered without re-trusting any agent text.
+   * Validated fail-closed at snapshot parse time. */
+  upstream_marker_request?: UpstreamMarkerRequest
+}
+
+/** The narrow upstream-injection request a `propose_upstream_marker` advisory carries. */
+export interface UpstreamMarkerRequest {
+  repository: string
+  file: string
+  anchor_heading: string
+  proposed_block_id: string
+  transform_draft: { operation: 'add' | 'replace' | 'remove'; position?: 'before' | 'after' }
+}
+
+const UPSTREAM_MARKER_BLOCK_ID = /^[a-z0-9][a-z0-9-]*$/
+const UPSTREAM_MARKER_REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/
+const UPSTREAM_MARKER_FILE = /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.md$/
+
+/** Fail-closed shape validation for an advisory `upstream_marker_request`. Returns the
+ * normalized request, or pushes one error per violation and returns undefined. */
+export function parseUpstreamMarkerRequest(
+  value: unknown,
+  label: string,
+  errors: string[],
+): UpstreamMarkerRequest | undefined {
+  if (!isPlainObject(value)) {
+    errors.push(`${label} must be an object`)
+    return undefined
+  }
+  checkUnknownKeys(value, new Set(['repository', 'file', 'anchor_heading', 'proposed_block_id', 'transform_draft']), label, errors)
+  const problem = (message: string): undefined => {
+    errors.push(`${label}: ${message}`)
+    return undefined
+  }
+  if (!isNonEmptyString(value.repository) || !UPSTREAM_MARKER_REPOSITORY.test(value.repository)) {
+    return problem('repository must be an owner/repo slug')
+  }
+  if (!isNonEmptyString(value.file) || !UPSTREAM_MARKER_FILE.test(value.file) ||
+      value.file.split('/').some(part => part === '.' || part === '..')) {
+    return problem('file must be a repository-relative .md path without traversal')
+  }
+  if (!isNonEmptyString(value.anchor_heading)) return problem('anchor_heading must be a nonempty string')
+  if (!isNonEmptyString(value.proposed_block_id) || !UPSTREAM_MARKER_BLOCK_ID.test(value.proposed_block_id)) {
+    return problem('proposed_block_id must match /^[a-z0-9][a-z0-9-]*$/')
+  }
+  const draft = value.transform_draft
+  if (!isPlainObject(draft)) return problem('transform_draft must be an object')
+  checkUnknownKeys(draft, new Set(['operation', 'position']), `${label}.transform_draft`, errors)
+  const operation = draft.operation
+  if (operation !== 'add' && operation !== 'replace' && operation !== 'remove') {
+    return problem('transform_draft.operation must be add, replace or remove')
+  }
+  const position = draft.position
+  if (operation === 'add' && position !== 'before' && position !== 'after') {
+    return problem('transform_draft.position must be before or after for add')
+  }
+  if (operation !== 'add' && position !== undefined) {
+    return problem('transform_draft.position is only allowed for add')
+  }
+  return {
+    repository: value.repository,
+    file: value.file,
+    anchor_heading: value.anchor_heading,
+    proposed_block_id: value.proposed_block_id,
+    transform_draft: {
+      operation,
+      ...(position === 'before' || position === 'after' ? { position } : {}),
+    },
+  }
 }
 
 /** Append-only ledger entry. `base_pin`/`head_pin` are recorded on `defer` so the next lane run
@@ -775,7 +845,7 @@ const ITEM_ALLOWED_KEYS = new Set([
   ...ITEM_ALLOWED_KEYS_V1,
   'metadata_draft', 'placement',
 ])
-const ADVISORY_ALLOWED_KEYS = new Set(['id', 'page', 'kind', 'summary', 'matched_by'])
+const ADVISORY_ALLOWED_KEYS = new Set(['id', 'page', 'kind', 'summary', 'matched_by', 'upstream_marker_request'])
 const DECISION_ALLOWED_KEYS = new Set([
   'comment_id', 'decided_at', 'proposals_sha256', 'pr_head', 'id', 'page', 'kind', 'action',
   'reason', 'target_file', 'content_file', 'channel', 'base_pin', 'head_pin',
@@ -947,10 +1017,17 @@ export function parseAdjudicationSnapshot(
         seenProposalIds.add(entry.id)
       }
       if (entry.matched_by !== undefined && !isNonEmptyString(entry.matched_by)) errors.push(`${label}.matched_by must be a nonempty string`)
+      if (entry.upstream_marker_request !== undefined && entry.kind !== 'propose_upstream_marker') {
+        errors.push(`${label}.upstream_marker_request is only allowed on propose_upstream_marker advisories`)
+      }
+      const markerRequest = entry.upstream_marker_request === undefined
+        ? undefined
+        : parseUpstreamMarkerRequest(entry.upstream_marker_request, `${label}.upstream_marker_request`, errors)
       advisory.push({
         id: String(entry.id), page: String(entry.page), kind: String(entry.kind),
         summary: String(entry.summary),
         ...(entry.matched_by !== undefined ? { matched_by: String(entry.matched_by) } : {}),
+        ...(markerRequest !== undefined ? { upstream_marker_request: markerRequest } : {}),
       })
     }
   }

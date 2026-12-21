@@ -134,11 +134,13 @@ jobs:
     # A reusable workflow cannot request more than its caller grants: without these grants
     # GitHub rejects the run at startup ("requesting 'pull-requests: read', but is only allowed
     # 'pull-requests: none'") and no job ever starts. The called workflow's own `permissions`
-    # block must stay a subset of this one.
+    # block must stay a subset of this one. `actions: write` queues the H.9 marker-delivery
+    # workflow after an approved upstream-marker decision; it carries no branch write here.
     permissions:
       contents: read
       pull-requests: read
       issues: read
+      actions: write
     uses: ./.github/workflows/_shared-docs-adjudicate-apply.yml
     with:
       mode: ${{ needs.gate.outputs.mode }}
