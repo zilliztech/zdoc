@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-translation-overlay.schema.json",
+  "title": "Cloud SDK Translation Overlay",
+  "description": "Localized prose overlay for the cloud-sdk reference (meta/i18n/<locale>.json, locales zh-CN and ja-JP). The legacy summary-only shape (`{locale, summaries}`) stays readable; the P3b full scope adds curated docstrings, per-parameter descriptions keyed by stable method+parameter identity and the shared transport-parameters prose. Summaries are keyed by page slug (the single source per D8; the retired `methodSummaries` section is tolerated on read and ignored/never written back). Overlay values are localized prose strings; source binding and stale detection live in the per-locale provenance sidecar (`<locale>.provenance.json`). Examples, titles, h1/sidebar labels, synopsis and static UI labels are never stored or altered here; the mechanical fragment fields and parameter identities stay invariant. Unknown top-level or entry fields fail closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["locale", "summaries"],
+  "properties": {
+    "locale": {
+      "enum": ["zh-CN", "ja-JP"]
+    },
+    "summaries": {
+      "description": "Page summaries keyed by page slug (landing, client hub and method pages alike), matching the English overlay key model.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "docstrings": {
+      "description": "Localized curated docstring bodies keyed by stable page identity: `<mount>#<name>` for method pages and `<mount>` for client hub pages. Landing pages are generator-curated and rejected.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*(?:#[a-z][a-z0-9_]*)?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "paramDescriptions": {
+      "description": "Localized per-parameter descriptions keyed by method identity `<mount>#<name>` and then visible parameter name. Plumbing parameters are covered by the shared transport fragment and rejected here.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "transportParameters": {
+      "description": "Localized prose for the shared transport-parameters fragment included on every method page.",
+      "type": "string",
+      "minLength": 1
+    },
+    "methodSummaries": {
+      "description": "Retired D8 section tolerated on read for legacy compatibility and ignored; never written back and never able to satisfy a missing `summaries[slug]`.",
+      "type": "object"
+    }
+  }
+}

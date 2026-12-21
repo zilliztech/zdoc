@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-english-proposals.schema.json",
+  "title": "Cloud SDK English Prose Proposals (non-reviewed staging channel)",
+  "description": "Non-reviewed English prose proposals written by the cloud-sdk English polish agent stage to meta/i18n/en.proposals.json. This file is a staging/review channel only: the renderer, resolver, parity gate and derivation manifest never read it, and its entries are always provenance `agent_proposed`. Only an explicit human promotion re-validates an entry against the current fragment facts and source hashes and writes it into the reviewed meta/i18n/en.json overlay (`provenance: reviewed`). The schema is closed: unknown fields, an `examples`/`transportParameters` section, `methodSummaries` or any provenance other than `agent_proposed` fail closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "locale", "proposals"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "const": "en"
+    },
+    "proposals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summaries", "docstrings", "paramDescriptions"],
+      "properties": {
+        "summaries": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/summaryEntry"
+          }
+        },
+        "docstrings": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*(?:#[a-z][a-z0-9_]*)?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/docstringEntry"
+          }
+        },
+        "paramDescriptions": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/paramDescriptionEntry"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "proposedProvenance": {
+      "const": "agent_proposed"
+    },
+    "summaryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceHash", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceHash": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/proposedProvenance" }
+      }
+    },
+    "docstringEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceDocstringSha256", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceDocstringSha256": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/proposedProvenance" }
+      }
+    },
+    "paramDescriptionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sourceHash", "provenance"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "sourceHash": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/proposedProvenance" }
+      }
+    }
+  }
+}

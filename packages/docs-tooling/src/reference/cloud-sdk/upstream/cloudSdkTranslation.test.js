@@ -520,3 +520,615 @@ test('translation report exposes pending keys and the fail-closed code', async (
         fs.rmSync(root, {recursive: true, force: true})
     }
 })
+
+// ---------------------------------------------------------------------------
+// PR-7 P3b translation contract: all narrative fields except examples, both
+// locales, reviewed-English-only source (H.11), grouped pending artifact and
+// section-keyed provenance.
+
+const {
+    evaluateCloudSdkP3bCompleteness,
+    validateSectionTranslation,
+} = require('../cloudSdkTranslationContract')
+const {
+    englishOverlayPath,
+    englishProvenancePath,
+    loadEnglishOverlay,
+    loadTranslationProvenance,
+    loadTranslations,
+    overlayDocstringSourceHash,
+    sha256Text,
+} = require('../cloudSdkFragments')
+const {
+    promoteEnglishProposals,
+    writeEnglishProposalDocument,
+} = require('./cloudSdkEnglishProposals')
+const {
+    buildFullTranslations,
+    buildReviewedEnglishOverlay,
+    writeEnglishProvenance,
+    writeFullTranslations,
+    writeJson,
+    writeReviewedEnglishOverlay,
+} = require('./fixtures/minimalSdkP3bFixture')
+const {
+    assertCloudSdkTranslationComplete: assertGate,
+    planCloudSdkP3bTranslation,
+    readTranslationProvenance: readP3bProvenance,
+    runCloudSdkTranslation,
+} = require('./cloudSdkTranslation')
+
+const P3B_LIMITS = {maxItems: 1000}
+
+function p3bFakeClient({calls = [], fail = false, translationFor = null, model = 'fake-p3b-model'} = {}) {
+    return {
+        model,
+        async decide({user}) {
+            const payload = JSON.parse(user)
+            calls.push(payload.items.map(item => item.id))
+            if (fail) throw new Error('gateway down')
+            const translations = payload.items.map(item => ({
+                id: item.id,
+                translation: typeof translationFor === 'function'
+                    ? translationFor(item)
+                    : `译文：${item.text}`,
+            }))
+            return JSON.stringify({translations})
+        },
+    }
+}
+
+function prepareP3bReviewedEnglish(root, options = {}) {
+    const pages = loadPages(root).pages
+    const overlay = buildReviewedEnglishOverlay(pages, options)
+    writeReviewedEnglishOverlay(root, overlay)
+    return {pages, overlay}
+}
+
+test('P3b report lists pending-english-review sections with zero calls and writes; no ja file yet reports pending and gates fail closed', async () => {
+    const root = copyMeta()
+    try {
+        // No en.json / no reviewed English curation at all: every covered
+        // field is pending-english-review for both locales, and the missing
+        // ja-JP overlay file is reported as pending rather than crashing.
+        for (const locale of ['zh-CN', 'ja-JP']) {
+            const beforeOverlay = fs.existsSync(overlayPath(root, locale)) ? fs.readFileSync(overlayPath(root, locale), 'utf8') : null
+            const calls = []
+            const stage = await runCloudSdkTranslation({
+                metaDir: root,
+                locale,
+                translationScope: 'full',
+                mode: 'report',
+                client: p3bFakeClient({calls}),
+            })
+            assert.equal(calls.length, 0, `${locale}: report mode never calls a model`)
+            assert.equal(stage.pending.locale, locale)
+            assert.equal(stage.pending.scope, 'full')
+            assert.equal(stage.pending.complete, false)
+            assert.equal(stage.pending.counts.pendingEnglishReview, stage.pending.pending.length - 1)
+            assert.ok(stage.pending.pending.filter(entry => entry.key !== 'transportParameters').every(entry => entry.reason === 'pending-english-review'))
+            assert.equal(stage.pending.pending.find(entry => entry.key === 'transportParameters').reason, 'missing')
+            const keys = stage.pending.pending.map(entry => entry.key)
+            assert.ok(keys.includes('summary:/cloud-sdk'))
+            assert.ok(keys.includes('docstring:notebooks#clone'))
+            assert.ok(keys.includes('param:clusters#list_clusters#page_size'))
+            assert.ok(keys.includes('transportParameters'))
+            assert.ok(stage.pending.sections.summaries.pendingEnglishReview > 0)
+            assert.equal(stage.pending.sections.paramDescriptions.pendingEnglishReview > 0, true)
+            assert.deepEqual(
+                {total: stage.pending.sections.transportParameters.total, pending: stage.pending.sections.transportParameters.pending, complete: stage.pending.sections.transportParameters.complete},
+                {total: 1, pending: 1, complete: 0},
+            )
+            for (const mode of ['stage', 'apply', 'publish']) {
+                assert.throws(
+                    () => assertGate({pending: stage.pending, mode}),
+                    /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+                )
+            }
+            if (locale === 'zh-CN') {
+                assert.equal(fs.readFileSync(overlayPath(root, locale), 'utf8'), beforeOverlay, 'report writes nothing')
+            } else {
+                assert.equal(fs.existsSync(overlayPath(root, locale)), false, 'no ja overlay file is created by report')
+            }
+        }
+        // apply/proposals with pending English review make zero model calls and
+        // write no overlay/provenance.
+        const beforeZh = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const calls = []
+        const blocked = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(calls.length, 0, 'blocked English review never calls a model')
+        assert.equal(blocked.result.status, 'blocked-english-review')
+        assert.equal(blocked.result.counts.calls, 0)
+        assert.equal(blocked.pending.complete, false)
+        assert.equal(fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8'), beforeZh)
+        assert.equal(fs.existsSync(provenancePath(root, 'zh-CN')), false)
+        assert.throws(
+            () => assertGate({pending: blocked.pending, mode: 'apply'}),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b reviewed English + complete overlays: report is complete, apply writes both locales and provenance, second apply makes zero calls', async () => {
+    const root = copyMeta()
+    try {
+        const pages = loadPages(root).pages
+        const englishOverlay = buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true})
+        writeReviewedEnglishOverlay(root, englishOverlay)
+
+        // reviewed English complete => pending is only missing translations.
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'ja-JP',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(report.pending.complete, false)
+        assert.equal(report.pending.counts.pendingEnglishReview, 0)
+        assert.ok(report.pending.pending.every(entry => entry.reason === 'missing'))
+        assert.equal(fs.existsSync(overlayPath(root, 'ja-JP')), false)
+
+        for (const locale of ['zh-CN', 'ja-JP']) {
+            const calls = []
+            const applied = await runCloudSdkTranslation({
+                metaDir: root,
+                locale,
+                translationScope: 'full',
+                mode: 'apply',
+                limits: P3B_LIMITS,
+                client: p3bFakeClient({calls}),
+            })
+            assert.ok(calls.length >= 1, `${locale}: model called for missing translations`)
+            assert.equal(applied.pending.complete, true)
+            assert.equal(applied.pending.pending.length, 0)
+            assert.equal(applied.pending.locale, locale)
+            assert.deepEqual(applied.pending.sections.summaries.pending, 0)
+            assert.equal(applied.pending.sections.transportParameters.complete, 1)
+            const overlay = loadTranslations(root, locale)
+            assert.equal(overlay.locale, locale)
+            assert.ok(overlay.summaries['/cloud-sdk'].startsWith(`[${locale}]`) || overlay.summaries['/cloud-sdk'].startsWith('译文：'))
+            assert.ok(typeof overlay.docstrings['notebooks#clone'] === 'string')
+            assert.ok(typeof overlay.paramDescriptions['clusters#list_clusters'].page_size === 'string')
+            assert.ok(typeof overlay.transportParameters === 'string')
+            assert.equal(Object.hasOwn(overlay, 'methodSummaries'), false)
+            const provenance = loadTranslationProvenance(root, locale)
+            assert.equal(provenance.exists, true)
+            assert.ok(provenance.entries['summary:/cloud-sdk'])
+            assert.equal(provenance.entries['summary:/cloud-sdk'].sourceKind, 'reviewed_english')
+            assert.equal(provenance.entries['summary:/cloud-sdk'].provenance, 'translated')
+            assert.equal(provenance.entries['summary:/cloud-sdk'].sourceHash, sha256Text(englishOverlay.summaries['/cloud-sdk'].text))
+            assert.ok(provenance.entries['docstring:notebooks#clone'])
+            assert.ok(provenance.entries['param:clusters#list_clusters#page_size'])
+            assert.ok(provenance.entries.transportParameters)
+            // Complete second apply needs no model call and rewrites nothing invalid.
+            const secondCalls = []
+            const second = await runCloudSdkTranslation({
+                metaDir: root,
+                locale,
+                translationScope: 'full',
+                mode: 'apply',
+                limits: P3B_LIMITS,
+                client: p3bFakeClient({calls: secondCalls, fail: true}),
+            })
+            assert.equal(secondCalls.length, 0, `${locale}: complete overlay avoids model calls`)
+            assert.equal(second.pending.complete, true)
+            assert.equal(second.result.counts.calls, 0)
+        }
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b English provenance sidecar marks seed/agent-proposed entries pending-english-review and blocks apply', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root)
+        writeFullTranslations(root, {locale: 'zh-CN'})
+        assert.equal(
+            (await runCloudSdkTranslation({metaDir: root, locale: 'zh-CN', translationScope: 'full', mode: 'report'})).pending.complete,
+            true,
+        )
+        const summarySlug = '/cloud-sdk/services/clusters'
+        writeEnglishProvenance(root, {
+            [`summary:${summarySlug}`]: {provenance: 'agent_proposed', origin: 'english-polish-agent'},
+            'param:clusters#list_clusters#page_size': {provenance: 'seed'},
+        })
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(report.pending.complete, false)
+        assert.deepEqual(
+            report.pending.pending.map(entry => [entry.key, entry.reason]).sort(),
+            [
+                ['param:clusters#list_clusters#page_size', 'pending-english-review'],
+                [`summary:${summarySlug}`, 'pending-english-review'],
+            ].sort(),
+        )
+        const agentEntry = report.pending.pending.find(entry => entry.key === `summary:${summarySlug}`)
+        assert.equal(agentEntry.sourceKind, 'agent_proposed')
+        assert.equal(agentEntry.detail, 'english-source-agent-proposed')
+        const seedEntry = report.pending.pending.find(entry => entry.key === 'param:clusters#list_clusters#page_size')
+        assert.equal(seedEntry.sourceKind, 'seed_english')
+        assert.equal(seedEntry.detail, 'english-source-seed')
+        const before = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const calls = []
+        const blocked = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(calls.length, 0)
+        assert.equal(blocked.result.status, 'blocked-english-review')
+        assert.equal(fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8'), before)
+        assert.throws(() => assertGate({pending: blocked.pending, mode: 'publish'}), /CLOUD_SDK_TRANSLATION_PENDING/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b missing reviewed English curation (seed fallback) reports pending-english-review for the exact missing fields', async () => {
+    const root = copyMeta()
+    try {
+        const pages = loadPages(root).pages
+        const omitted = [
+            'summary:/cloud-sdk',
+            'docstring:notebooks#clone',
+            'param:clusters#list_clusters#page_size',
+        ]
+        writeReviewedEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {omitKeys: omitted, includeSingleLineDocstrings: true}))
+        const partial = buildFullTranslations(root, {locale: 'zh-CN'})
+        writeJson(overlayPath(root, 'zh-CN'), partial.overlay)
+        writeJson(provenancePath(root, 'zh-CN'), partial.provenance)
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.deepEqual(new Set(report.pending.pending.map(entry => entry.key)), new Set(omitted))
+        assert.ok(report.pending.pending.every(entry => entry.reason === 'pending-english-review'))
+        assert.equal(report.pending.counts.pendingEnglishReview, omitted.length)
+        const applyCalls = []
+        const blocked = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls: applyCalls}),
+        })
+        assert.equal(applyCalls.length, 0)
+        assert.equal(blocked.pending.complete, false)
+        assert.throws(() => assertGate({pending: blocked.pending, mode: 'stage'}), /CLOUD_SDK_TRANSLATION_PENDING/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b stale reviewed English source hash triggers changed pending and only that key retranslates', async () => {
+    const root = copyMeta()
+    try {
+        const {overlay: englishOverlay} = prepareP3bReviewedEnglish(root, {includeSingleLineDocstrings: true})
+        writeFullTranslations(root, {locale: 'zh-CN'})
+        const hubSlug = '/cloud-sdk/services/clusters'
+        englishOverlay.summaries[hubSlug].text = 'Reviewed English clusters summary, revised for P3b.'
+        writeReviewedEnglishOverlay(root, englishOverlay)
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(report.pending.complete, false)
+        assert.deepEqual(report.pending.pending.map(entry => [entry.key, entry.reason]), [[`summary:${hubSlug}`, 'changed']])
+        const calls = []
+        const applied = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({
+                calls,
+                translationFor: item => (item.id === `summary:${hubSlug}` ? `已更新：${item.text}` : `译文：${item.text}`),
+            }),
+        })
+        assert.ok(calls.length >= 1)
+        assert.ok(calls.flat().includes(`summary:${hubSlug}`))
+        assert.ok(!calls.flat().includes('summary:/cloud-sdk'), 'unchanged keys are not retranslated')
+        assert.equal(applied.pending.complete, true)
+        const provenance = loadTranslationProvenance(root, 'zh-CN')
+        assert.equal(provenance.entries[`summary:${hubSlug}`].sourceHash, sha256Text(englishOverlay.summaries[hubSlug].text))
+        assert.equal(loadTranslations(root, 'zh-CN').summaries[hubSlug], `已更新：${englishOverlay.summaries[hubSlug].text}`)
+
+        // Transport markdown drift is also a source-hash change.
+        const transportPath = path.join(root, 'fragments', 'transport-parameters.md')
+        fs.writeFileSync(transportPath, `${fs.readFileSync(transportPath, 'utf8')}\nRevised transport note.\n`)
+        const transportReport = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.deepEqual(transportReport.pending.pending.map(entry => [entry.key, entry.reason]), [['transportParameters', 'changed']])
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b seed provenance and missing provenance never count as complete translations', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root)
+        writeFullTranslations(root, {locale: 'zh-CN'})
+        const provFile = provenancePath(root, 'zh-CN')
+        const doc = readJson(provFile)
+        doc.entries['summary:/cloud-sdk'].provenance = 'seed'
+        delete doc.entries['param:clusters#list_clusters#page_size']
+        fs.writeFileSync(provFile, `${JSON.stringify(doc, null, 2)}\n`)
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(report.pending.complete, false)
+        assert.deepEqual(
+            report.pending.pending.map(entry => [entry.key, entry.reason]).sort(),
+            [
+                ['param:clusters#list_clusters#page_size', 'pending-unreviewed'],
+                ['summary:/cloud-sdk', 'seed-unreviewed'],
+            ].sort(),
+        )
+        assert.throws(() => assertGate({pending: report.pending, mode: 'apply'}), /CLOUD_SDK_TRANSLATION_PENDING/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('PR-2 English proposal channel is never a P3b translation source until explicit human promotion', async () => {
+    const root = copyMeta()
+    try {
+        const {pages} = loadPages(root)
+        const summaries = {}
+        const docstrings = {}
+        const paramDescriptions = {}
+        for (const page of pages) {
+            summaries[page.slug] = {
+                text: `Curated summary: ${page.summary}`,
+                sourceHash: sha256Text(page.summary),
+                provenance: 'agent_proposed',
+            }
+            if (page.kind === 'service' || (page.kind === 'method' && typeof page.docstring === 'string' && page.docstring.length > 0)) {
+                const identity = page.kind === 'method' ? `${page.mount}#${page.name}` : page.mount
+                docstrings[identity] = {
+                    text: `Curated docstring: ${page.kind === 'method' ? page.docstring : page.summary}`,
+                    sourceDocstringSha256: overlayDocstringSourceHash(page),
+                    provenance: 'agent_proposed',
+                }
+            }
+            if (page.kind === 'method') {
+                const identity = `${page.mount}#${page.name}`
+                for (const param of page.params.filter(candidate => !candidate.plumbing)) {
+                    if (!paramDescriptions[identity]) paramDescriptions[identity] = {}
+                    paramDescriptions[identity][param.name] = {
+                        text: `Curated paramDescription: ${param.description ?? param.name}`,
+                        sourceHash: sha256Text(param.description ?? ''),
+                        provenance: 'agent_proposed',
+                    }
+                }
+            }
+        }
+        writeEnglishProposalDocument(root, {summaries, docstrings, paramDescriptions}, {pages})
+        assert.equal(fs.existsSync(englishOverlayPath(root)), false, 'proposal channel is not reviewed en.json')
+
+        const beforePromotion = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(beforePromotion.pending.complete, false)
+        assert.ok(beforePromotion.pending.pending
+            .filter(entry => entry.key !== 'transportParameters')
+            .every(entry => entry.reason === 'pending-english-review'), 'agent proposals never count as reviewed English')
+
+        const promoted = promoteEnglishProposals({metaDir: root})
+        assert.ok(promoted.promoted.length > 0)
+        assert.equal(fs.existsSync(englishOverlayPath(root)), true, 'explicit promotion writes reviewed en.json')
+        const afterPromotion = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(afterPromotion.pending.counts.pendingEnglishReview, 0, 'promoted reviewed English becomes a P3b source')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b provenance sidecar requires sourceKind on section keys while legacy summary entries stay readable', () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root)
+        writeFullTranslations(root, {locale: 'zh-CN'})
+        const provFile = provenancePath(root, 'zh-CN')
+        const doc = readJson(provFile)
+        delete doc.entries['summary:/cloud-sdk'].sourceKind
+        fs.writeFileSync(provFile, `${JSON.stringify(doc, null, 2)}\n`)
+        const {pages} = loadPages(root)
+        assert.throws(
+            () => loadTranslationProvenance(root, 'zh-CN', {pages}),
+            /CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID/,
+        )
+        // Legacy summary-only sidecars (bare page slug keys) stay readable.
+        fs.writeFileSync(provFile, `${JSON.stringify({
+            schemaVersion: '1.0',
+            locale: 'zh-CN',
+            entries: {'/cloud-sdk': {sourceHash: 'a'.repeat(64), provenance: 'translated'}},
+        }, null, 2)}\n`)
+        assert.equal(loadTranslationProvenance(root, 'zh-CN', {pages}).entries['/cloud-sdk'].provenance, 'translated')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b apply with missing translated overlay and degraded model writes neither overlay nor provenance', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root)
+        const calls = []
+        const stage = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'ja-JP',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls, fail: true}),
+        })
+        assert.ok(calls.length >= 1, 'reviewed English with missing translations attempts the model')
+        assert.equal(stage.pending.complete, false)
+        assert.equal(fs.existsSync(overlayPath(root, 'ja-JP')), false)
+        assert.equal(fs.existsSync(provenancePath(root, 'ja-JP')), false)
+        assert.throws(() => assertGate({pending: stage.pending, mode: 'apply'}), /CLOUD_SDK_TRANSLATION_PENDING/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b validator rejects placeholder/code-token/MDX hazards and never writes invalid prose', async () => {
+    const root = copyMeta()
+    try {
+        const pages = loadPages(root).pages
+        const overlay = buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false})
+        const hubSlug = '/cloud-sdk/services/clusters'
+        overlay.summaries[hubSlug].text = 'Use `client` with {name} for clusters.'
+        writeReviewedEnglishOverlay(root, overlay)
+        const calls = []
+        const stage = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({
+                calls,
+                translationFor: item => item.id === `summary:${hubSlug}`
+                    ? '使用 client 和 name 完成操作。'
+                    : `译文：${item.text}`,
+            }),
+        })
+        assert.ok(calls.length >= 1)
+        assert.equal(stage.pending.complete, false)
+        assert.ok(stage.pending.pending.some(entry => entry.key === `summary:${hubSlug}`))
+        assert.ok(stage.result.unresolved.some(entry => entry.key === `summary:${hubSlug}` && entry.detail === 'code-token-mismatch'))
+        const written = loadTranslations(root, 'zh-CN')
+        assert.equal(written.summaries[hubSlug], undefined, 'invalid translation is never written back')
+
+        // MDX raw JSX hazard is rejected by the section validator.
+        assert.deepEqual(validateSectionTranslation({
+            section: 'docstrings',
+            sourceText: 'Plain source.',
+            translation: 'Raw <Tabs>JSX</Tabs> is not prose.',
+        }), {ok: false, reason: 'raw-jsx-html'})
+        assert.equal(validateSectionTranslation({
+            section: 'transportParameters',
+            sourceText: 'Use `x` at https://example.com/a for {name}.',
+            translation: '使用 `x` 访问 https://example.com/a 和 {name}。',
+        }).ok, true)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b deterministic completeness evaluator fails closed on missing/changed/stale source bindings', () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root)
+        const {overlay, provenance} = buildFullTranslations(root, {locale: 'zh-CN'})
+        const pages = loadPages(root).pages
+        const englishOverlay = loadEnglishOverlay(root, {pages})
+        const complete = evaluateCloudSdkP3bCompleteness({
+            fragmentRoot: root,
+            locale: 'zh-CN',
+            translations: overlay,
+            provenance,
+            pages,
+            englishOverlay,
+        })
+        assert.equal(complete.complete, true)
+        assert.equal(complete.counts.pending, 0)
+        assert.equal(complete.sections.summaries.total > 0, true)
+        const missing = evaluateCloudSdkP3bCompleteness({
+            fragmentRoot: root,
+            locale: 'zh-CN',
+            translations: overlay,
+            provenance: {exists: true, entries: {}},
+            pages,
+            englishOverlay,
+        })
+        assert.equal(missing.complete, false)
+        assert.ok(missing.pending.every(entry => entry.reason === 'pending-unreviewed' && entry.detail === 'missing-provenance'))
+        const staleProvenance = structuredClone(provenance)
+        staleProvenance.entries['summary:/cloud-sdk'].sourceHash = '0'.repeat(64)
+        const stale = evaluateCloudSdkP3bCompleteness({
+            fragmentRoot: root,
+            locale: 'zh-CN',
+            translations: overlay,
+            provenance: staleProvenance,
+            pages,
+            englishOverlay,
+        })
+        assert.equal(stale.complete, false)
+        assert.deepEqual(stale.pending.map(entry => [entry.key, entry.reason, entry.detail]), [
+            ['summary:/cloud-sdk', 'changed', 'source-hash-mismatch'],
+        ])
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('legacy summary-only mode stays byte-identical and does not require reviewed English or ja-JP files', async () => {
+    const root = copyMeta()
+    try {
+        const before = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const stage = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'summaries',
+            mode: 'report',
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(stage.pending.complete, true)
+        assert.equal(stage.pending.scope, 'summaries')
+        assert.equal(stage.pending.locale, 'zh-CN')
+        assert.equal(stage.pending.sections, undefined)
+        assert.equal(fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8'), before)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})

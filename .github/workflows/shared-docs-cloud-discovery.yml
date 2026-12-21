@@ -47,6 +47,9 @@ permissions:
   issues: write
   actions: write
 
+# Workflow-level serialization is distinct from the unified per-group lock
+# (`shared-docs-group-<group>`) each discover matrix job joins so it never self-deadlocks and
+# distinct groups remain parallel.
 concurrency:
   group: shared-docs-cloud-discovery-${{ inputs.group || 'all' }}
   cancel-in-progress: false
@@ -120,7 +123,7 @@ jobs:
       max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     concurrency:
-      group: shared-docs-cloud-discovery-${{ matrix.group }}
+      group: shared-docs-group-${{ matrix.group }}
       cancel-in-progress: false
     env:
       GROUP: ${{ matrix.group }}

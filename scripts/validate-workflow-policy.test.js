@@ -3494,7 +3494,8 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
     [objectMutation(w => { w.jobs.lane.needs = [] }), 'wired to discover outputs'],
     [objectMutation(w => { w.jobs.lane.strategy['fail-fast'] = true }), 'fail-fast: false'],
     [objectMutation(w => { w.jobs.lane.strategy.matrix.group = ['node'] }), 'discovered groups with fail-fast: false'],
-    [objectMutation(w => { w.jobs.lane.concurrency.group = 'shared-docs-manual-lane' }), 'serialize per matrix group'],
+    [objectMutation(w => { w.jobs.lane.concurrency.group = 'shared-docs-manual-lane-${{ matrix.group }}' }), 'unified shared-docs-group lock'],
+    [objectMutation(w => { w.jobs.lane.concurrency.group = 'shared-docs-group-${{ github.run_id }}' }), 'unified shared-docs-group lock'],
     [objectMutation(w => { w.jobs.lane.concurrency['cancel-in-progress'] = true }), 'serialize per matrix group'],
     [objectMutation(w => { w.jobs.lane.concurrency.queue = 'max' }), 'serialize per matrix group'],
     [objectMutation(w => { step(w, 'discover', 'Check out pinned master for group discovery').with['persist-credentials'] = true }), 'credential persistence'],
@@ -4081,6 +4082,7 @@ test('shared-docs-promote-guides policy rejects trigger, dry_run, privilege-spli
     [mutateObject(w => { w.on.schedule = [{cron: '0 0 * * *'}] }), 'exclusively by workflow_dispatch'],
     [mutateObject(w => { w.on.workflow_dispatch.inputs.dry_run.default = false }), 'dry_run defaulting to true'],
     [mutateObject(w => { w.permissions.contents = 'write' }), 'top-level permissions read-only'],
+    [mutateObject(w => { w.concurrency.group = 'shared-docs-promote-guides' }), 'shared-docs-group-guides'],
     [mutateObject(w => { w.concurrency['cancel-in-progress'] = true }), 'serialize dispatches'],
     [mutateObject(w => { w.jobs.prepare_promotion.permissions.contents = 'write' }), 'prepare_promotion must hold contents: read only'],
     [mutateObject(w => { w.jobs.prepare_promotion.steps[0].env.GH_TOKEN = '${{ github.token }}' }), 'must not receive GitHub tokens'],
@@ -4605,6 +4607,68 @@ test('the CLI and Terraform prose agent refresh wiring rejects default-on, priva
       } finally {
         fs.rmSync(directory, { recursive: true, force: true })
       }
+    }
+  }
+})
+
+test('the cloud-sdk English curation workflow rejects default-on, private-credential, delivery and Draft-PR mutations', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github', 'workflows')
+  const file = 'cloud-sdk-english-curation.yml'
+  const mutations = [
+    ['a default-on mode input', source => source.replace(
+      "      mode:\n        description: 'English polish stage mode: default follows vars.CLOUD_SDK_ENGLISH_POLISH_MODE (unset = off); off disables it; proposals reports only; apply writes the staged proposal channel'\n        required: false\n        default: 'default'",
+      "      mode:\n        description: 'English polish stage mode: default follows vars.CLOUD_SDK_ENGLISH_POLISH_MODE (unset = off); off disables it; proposals reports only; apply writes the staged proposal channel'\n        required: false\n        default: 'apply'"),
+      'cloud-sdk-english-curation.yml: mode must be a choice input with options [default, off, proposals, apply] defaulting to default'],
+    ['a missing max_items input', source => source.replace(
+      "      max_items:\n        description: 'English polish item cap override (positive integer; default follows vars.CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS; unset = lane default 60)'\n        required: false\n        default: 'default'\n        type: string\n",
+      ''),
+      'cloud-sdk-english-curation.yml: max_items must be an optional string input defaulting to default'],
+    ['a lane-private provider key', source => source.replace(
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}',
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.CLOUD_SDK_POLISH_KEY }}'),
+      'cloud-sdk-english-curation.yml: the gateway key rides the exact provisioned chain (AGENTIC_PROVIDER_API_KEY || DEEPSEEK_API_KEY)'],
+    ['a mode resolver without the off fallback', source => source.replace(
+      "''|default) mode='off' ;;",
+      "''|default) mode='apply' ;;"),
+      'cloud-sdk-english-curation.yml: the mode resolver must default to off when the input is default and the repo variable is unset'],
+    ['a mode resolver without the whitelist glob', source => source.replace(
+      'off|proposals|apply) ;;',
+      "*) mode='off' ;;"),
+      'cloud-sdk-english-curation.yml: the mode value must be whitelisted by a whole-value case glob before anything echoes it'],
+    ['a delivery that would copy reviewed en.json', source => source.replace(
+      'cp "$staged/i18n/en.proposals.json" "$META/i18n/en.proposals.json"',
+      'cp "$staged/i18n/en.json" "$META/i18n/en.json"'),
+      'cloud-sdk-english-curation.yml: delivery must copy only the non-reviewed proposal overlay from the staged tree'],
+    ['a delivery without the publication contract gate', source => source.replace(
+      '          pnpm test:cloud-sdk-publication-contract\n',
+      ''),
+      'cloud-sdk-english-curation.yml: delivery must run the cloud-sdk publication contract and upstream gates before committing'],
+    ['a non-draft curation PR', source => source.replace(
+      '            --label \'cloud-sdk-english-curation\' \\\n            --draft\n',
+      '            --label \'cloud-sdk-english-curation\'\n'),
+      'cloud-sdk-english-curation.yml: the curation PR must be opened as a Draft PR'],
+    ['an auto-merge curation PR', source => source.replace(
+      '            --draft\n',
+      '            --draft\n          gh pr merge --auto\n'),
+      'cloud-sdk-english-curation.yml: the curation PR must never auto-merge'],
+    ['an automatic promotion into reviewed en.json', source => source.replace(
+      '          node scripts/cloud-sdk-upstream/english-polish.js "${args[@]}"\n',
+      '          node scripts/cloud-sdk-upstream/english-polish.js "${args[@]}"\n          node scripts/cloud-sdk-upstream/english-polish.js --promote\n'),
+      'cloud-sdk-english-curation.yml: the curation workflow must never promote proposals into reviewed en.json'],
+  ]
+  for (const [name, mutate, expected] of mutations) {
+    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cloud-sdk-curation-policy-'))
+    try {
+      fs.cpSync(sourceDirectory, directory, { recursive: true })
+      const destination = path.join(directory, file)
+      const original = fs.readFileSync(path.join(process.cwd(), '.github', 'workflows', file), 'utf8')
+      const mutated = mutate(original)
+      assert.notEqual(mutated, original, `${name} mutation must change source`)
+      fs.writeFileSync(destination, mutated)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(errors.some(error => error.includes(expected)), `${name}: expected "${expected}"; got:\n${errors.join('\n')}`)
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true })
     }
   }
 })

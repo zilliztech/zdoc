@@ -34,8 +34,15 @@ pages:
   model: fragments-skeleton
   pubspec: packages/docs-tooling/src/reference/cloud-sdk/meta
 translation:
+  # H.13/H.14: zh-CN and ja-JP are both supported same-batch locales; the
+  # legacy summary-only overlay stays the default until reviewed English
+  # curation and both locale overlays are ready, then `overlay.scope: full`
+  # enables the P3b all-narrative-fields-except-examples contract (and
+  # generator/publication completeness checks fail closed on any missing
+  # reviewed English source, translation or provenance binding).
   locales:
     - zh-CN
+    - ja-JP
   primary: zh-CN
   pipeline: shared-translation
   surface: summary-overlay
@@ -43,6 +50,11 @@ translation:
     files:
       - packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/zh-CN.json
     scope: summaries
+    schema: contracts/cloud-sdk-translation-overlay.schema.json
+    provenance_required_keys:
+      - sourceHash
+      - provenance
+      - sourceKind
   gate:
     report: pending-list
     stage: fail-closed
@@ -54,10 +66,23 @@ translation:
     applies_to:
       - new-pages
       - new-methods
-  future_scope:
-    docstrings: P3b
-    params: P3b
-    examples: P3b
+curation:
+  english:
+    stage: english-polish
+    workflow: cloud-sdk-english-curation.yml
+    mode: off
+    mode_var: CLOUD_SDK_ENGLISH_POLISH_MODE
+    limits_var: CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS
+    candidate_set: new-or-changed
+    candidate_set_var: CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET
+    paths: []
+    paths_var: CLOUD_SDK_ENGLISH_POLISH_PATHS
+    reviewed_overlay:
+      file: packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/en.json
+      schema: packages/docs-tooling/src/reference/cloud-sdk/contracts/cloud-sdk-english-overlay.schema.json
+    proposal_overlay:
+      file: packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/en.proposals.json
+      schema: packages/docs-tooling/src/reference/cloud-sdk/contracts/cloud-sdk-english-proposals.schema.json
 agent:
   runtime: shared
   missing_key: degrade
@@ -66,6 +91,11 @@ agent:
       adapter: cloud-sdk-narrative
       mode_var: CLOUD_SDK_UPSTREAM_AGENT_MODE
       limits_var: CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS
+      missing_key: degrade
+    - id: english-polish
+      adapter: cloud-sdk-english-polish
+      mode_var: CLOUD_SDK_ENGLISH_POLISH_MODE
+      limits_var: CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS
       missing_key: degrade
   limits:
     max_items: 60
@@ -81,10 +111,12 @@ decisions:
   legacy_readers: []
   appliers:
     - apply_narrative_new_nodes
+    - apply_english_polish_proposals
   artifacts:
     - agent-candidates.json
     - agent-report.json
     - agent-decisions.jsonl
+    - english-polish.proposals.json
   policy:
     zero_auto_adoption: true
 staging:

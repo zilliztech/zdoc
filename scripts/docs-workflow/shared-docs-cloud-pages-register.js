@@ -32,8 +32,10 @@ const { parseGroupManual } = require('./shared-docs-manual-decide')
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
-const { adjudication, readAdjudication } =
+const { readAdjudication } =
     require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
+const { insertCloudPageRegistration } =
+    require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'decision-appliers.js'))
 
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 const MODE = 'cloud-pages'
@@ -78,11 +80,12 @@ function classifyItem({ item, manual, groupDir, manualText }) {
             ? { ...base, action: 'registered', reason: 'manual.yaml already registers this page and file' }
             : { ...base, action: 'skipped', reason: `manual.yaml already registers the page as ${JSON.stringify(registered.file)}` }
     }
-    const inserted = adjudication.insertCloudPageRegistration(manualText, { logical: page, file, channel: base.channel })
-    if ('error' in inserted) {
-        return { ...base, action: 'failed', reason: inserted.error }
+    try {
+        const inserted = insertCloudPageRegistration(manualText, { logical: page, file, channel: base.channel })
+        return { ...base, action: 'planned', manualText: inserted.text }
+    } catch (error) {
+        return { ...base, action: 'failed', reason: error instanceof Error ? error.message : String(error) }
     }
-    return { ...base, action: 'planned', manualText: inserted.text }
 }
 
 /**

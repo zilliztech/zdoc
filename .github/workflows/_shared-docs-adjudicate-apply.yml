@@ -5,10 +5,10 @@ name: shared docs adjudicate proposals apply
 # the `issue_comment` event does not expose the pull request's head branch at workflow-parse time.
 #
 # Separated from the gate for one reason only: `concurrency` is evaluated before any step runs,
-# and the group must be the scheduled lane's own per-group lock
-# (`shared-docs-manual-lane-<group>` / `shared-docs-cloud-pages-lane-<group>`) so an adjudication
-# never races a staging run on the same files (design rev 6). A reusable workflow can take that
-# group from its inputs; a single workflow cannot compute it.
+# and the group must be the unified per-group lock (`shared-docs-group-<group>`) every writer of
+# the group's files holds, so an adjudication never races a staging/discovery/registration run on
+# the same files (design rev 6, H.6). A reusable workflow can take that group from its inputs; a
+# single workflow cannot compute it.
 
 on:
   workflow_call:
@@ -22,7 +22,7 @@ on:
         required: true
         type: string
       concurrency_group:
-        description: 'The scheduled lane lock this command must join'
+        description: 'The unified shared-docs-group-<group> lock this command must join'
         required: true
         type: string
       branch:

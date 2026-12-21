@@ -1,22 +1,21 @@
 'use strict'
 
-// L1 pending-addition snapshot items and legacy ledger helpers for the shared-docs adjudication
-// contract (schema v2). Everything here is host-derived and deterministic: the snapshot builder
-// feeds ledger.json + the lane report into `manual_items`, and the executor updates the
-// candidate ledger classification alongside the shared deterministic applier and canonical
-// decisions.jsonl. No model call, network access or production write happens here.
+// L1 pending-addition snapshot items for the shared-docs adjudication contract (schema v2).
+// Everything here is host-derived and deterministic: the snapshot builder feeds ledger.json +
+// the lane report into `manual_items`. The legacy ledger.json is a read-only compatibility input;
+// human decisions are applied only through the shared deterministic appliers and recorded only
+// in canonical decisions.jsonl. No model call, network access or production write happens here.
 
 const path = require('node:path')
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
 const adjudication = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-adjudication.ts'))
-const { parseManualLedger, serializeManualLedger } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'ledger.ts'))
+const { parseManualLedger } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'ledger.ts'))
 const { DOC_HEADING_TAGS } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-ui', 'src', 'shared', 'utils', 'docHeadingTags.ts'))
 const { parseGroupManual, validateMetadataDraft } = require(path.join(REPOSITORY_ROOT, 'scripts', 'docs-workflow', 'shared-docs-manual-decide'))
 
 const COMMIT_HEX = /^[a-f0-9]{40}$/
-const DATE = /^\d{4}-\d{2}-\d{2}$/
 const ACTIONS = ['accept', 'reject', 'defer']
 
 function isPlainObject(value) {
@@ -165,36 +164,8 @@ function buildManualSnapshotItems({ groupDir, group, manualText, ledgerText, lan
     return items
 }
 
-/** Update one candidate ledger entry classification deterministically (adopt/ reject). */
-function updateCandidateLedgerEntry({ ledgerText, page, classification, reason, decidedAt } = {}) {
-    if (typeof ledgerText !== 'string' || ledgerText.trim() === '') return { text: ledgerText, changed: false }
-    if (!['adopted', 'excluded', 'deferred'].includes(classification)) {
-        throw new Error(`unsupported ledger classification: ${JSON.stringify(classification)}`)
-    }
-    const ledger = readLedger(ledgerText)
-    const index = ledger.entries.findIndex(entry => entry.file === page)
-    if (index < 0) return { text: ledgerText, changed: false }
-    const current = ledger.entries[index]
-    const date = typeof decidedAt === 'string' && DATE.test(decidedAt.slice(0, 10)) ? decidedAt.slice(0, 10) : current.decided_at
-    const nextReason = typeof reason === 'string' && reason.trim() ? reason.trim() : current.reason
-    const next = {
-        ...current,
-        classification,
-        reason: nextReason,
-        decided_at: date,
-    }
-    if (next.classification === current.classification && next.reason === current.reason && next.decided_at === current.decided_at) {
-        return { text: ledgerText, changed: false }
-    }
-    const entries = [...ledger.entries]
-    entries[index] = next
-    const text = serializeManualLedger({ schema_version: 1, entries })
-    return { text, changed: text !== ledgerText }
-}
-
 module.exports = {
     buildManualSnapshotItems,
     readLedger,
-    updateCandidateLedgerEntry,
     recommendedActionOf,
 }

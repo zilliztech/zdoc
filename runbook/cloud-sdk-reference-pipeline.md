@@ -22,6 +22,7 @@ commit and the lock pins that commit.
 |---|---|---|
 | `cloud-sdk-upstream-drift-watchdog.yml` | daily `57 5 * * *` UTC (disjoint from REST `17 4`, CLI `43 4` and Terraform `31 5`) + manual | Runs the lane suite, compares the newest **stable** `zilliz-sdk-v*` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-runs the vendored extractor on the pinned commit to prove the committed skeleton is reproducible. |
 | `cloud-sdk-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Sparse-checks out the target commit, re-runs the extractor, diffs the skeleton semantically, regenerates the fragments and the inventory with the curated layer mirrored back, and opens one Draft PR against `master`. |
+| `cloud-sdk-english-curation.yml` | dispatch only (optional, default off) | Runs the shared-runtime English prose polish agent stage (`proposals`/`apply`, default `off`), writes run artifacts + `english-curation.md`, and in `apply` mode opens a Draft PR carrying only the non-reviewed `meta/i18n/en.proposals.json` channel and canonical `decisions.jsonl` results for human review. |
 
 Unlike the Terraform lane there is no verified no-op refresh: the skeleton's
 `source` block names the release and commit, so it moves with every bump. A
@@ -244,6 +245,65 @@ applied); Needs human and Degraded items keep their seeder defaults and are
 the reviewer's curation queue. A green run with everything degraded is a
 configuration signal, not a content failure.
 
+## English prose curation (optional, default off)
+
+The optional English polish stage (`packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkEnglishPolishAgent.js`)
+rides the shared runtime/provider chain and covers every narrative field
+except examples: page summaries, method/hub docstrings and visible parameter
+descriptions. It never touches `title`/`h1`/`sidebarLabel`, examples,
+synopsis, static labels, the mechanical fragment `docstring` field, shared
+transport prose (`meta/fragments/transport-parameters.md`) or generated
+pages. Its default mode is `off` (lane config + repo variable
+`CLOUD_SDK_ENGLISH_POLISH_MODE`); `proposals`/`apply` make model calls only
+when the gateway is configured (the D6 `AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY`
+and `REST_UPSTREAM_AGENT_MODEL`/`REST_UPSTREAM_AGENT_BASE_URL` chain).
+Item caps follow `CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS` / `max_items` (default
+60; over-cap items are explicit `pending-over-cap` pending entries),
+`CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET` / `candidate_set` selects
+`new-or-changed` (unreviewed or stale reviewed fields) or `backfill`
+(re-polish reviewed fields too), and `CLOUD_SDK_ENGLISH_POLISH_PATHS` /
+`paths` limits a batch to slugs, mounts, method identities or candidate ids
+(for example a pilot client hub and its methods). Replay with
+`--agent-decisions` re-validates a recorded `agent-decisions.jsonl` at zero
+model calls and never overwrites the input artifact.
+
+The agent is proposal-only. Its deterministic validator rejects stale source
+hashes, invented numbers/identifiers/endpoints/parameters/defaults, dropped
+code spans or links, placeholders, markdown headings and MDX hazards; it
+cannot emit `reviewed`. `apply` writes only the isolated staged tree's
+non-reviewed `meta/i18n/en.proposals.json` (`provenance: agent_proposed`) and
+appends final outcomes to canonical `meta/upstream/decisions.jsonl`; the
+renderer, parity gate and derivation manifest ignore the proposal channel, so
+generated pages/sidebars/manifests stay byte-identical until a human review
+PR explicitly promotes entries into reviewed `meta/i18n/en.json`
+(`provenance: reviewed`) via:
+
+```bash
+node scripts/cloud-sdk-upstream/english-polish.js --meta packages/docs-tooling/src/reference/cloud-sdk/meta --promote
+```
+
+Dispatch the curation workflow by hand (default off; empty/unset runs exit
+without model calls or writes):
+
+```bash
+gh workflow run cloud-sdk-english-curation.yml \
+  -f mode=proposals \
+  -f candidate_set=new-or-changed \
+  -f paths=notebooks#clone \
+  -f max_items=10
+```
+
+`apply` opens a Draft PR (never auto-merged) containing only the proposal
+channel and decision results after `pnpm test:cloud-sdk-publication-contract`
+and `pnpm test:cloud-sdk-upstream` pass; reviewing it is the human gate, and
+promoting proposals into `en.json` is a separate explicit human action.
+Long-term final outcomes (`applied`/`accepted`/`rejected`/`deferred` with
+candidate id, input hash, actor, scope, reason/evidence and field identity —
+never raw proposal text) live in `meta/upstream/decisions.jsonl`; short-term
+`agent-candidates.json`, `agent-report.json`, `agent-decisions.jsonl`,
+`english-polish.proposals.json` and `english-curation.md` stay in the
+`cloud-sdk-english-curation-<run_id>` run artifact.
+
 ## Chinese publication
 
 The reference publishes zh-CN from the same fragments; `meta/i18n/zh-CN.json`
@@ -261,7 +321,21 @@ completes missing or changed `summaries[slug]` keys in the staged overlay
 smoke generates both `en` and `zh-CN`, and `stage`/`apply`/`publish` fail closed
 on any pending summary key (`CLOUD_SDK_TRANSLATION_PENDING`). `report` mode
 writes nothing and lists the exact pending keys in `translation-pending.json`.
-ja-JP stays deferred and independent of the zh-CN gate.
+
+The offline P3b contract (PR-7) extends the overlay beyond `summaries` to
+curated docstrings, per-parameter descriptions keyed by stable
+method/parameter identity and the shared `transportParameters` prose for both
+`zh-CN` and `ja-JP`. It is opt-in through `translation.overlay.scope: full`
+(lane config default, overridable with `--translation-scope` /
+`CLOUD_SDK_TRANSLATION_SCOPE`) and only translates merged reviewed English:
+missing curation or `seed`/`agent_proposed` entries are reported as
+`pending-english-review` and block `stage`/`apply`/`publish`. Translation
+provenance is section-keyed with `sourceHash`/`sourceKind` stale detection;
+pending artifacts carry per-section counts, and multi-locale runs also write
+`translation-pending.ja-JP.json`. The staging smoke generates `en`, `zh-CN`
+and `ja-JP` when full scope is enabled. The manual registry still publishes
+zh-CN only (`localizedSites: ['zh-CN']`); ja-JP publication is a separate
+activation step, and no live model call is enabled by the offline contract.
 
 ## When the watchdog fails
 

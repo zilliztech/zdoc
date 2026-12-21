@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-english-provenance.schema.json",
+  "title": "Cloud SDK English Source Provenance Sidecar",
+  "description": "Optional provenance sidecar for the reviewed English prose overlay (meta/i18n/en.provenance.json). The reviewed overlay file (`meta/i18n/en.json`) only carries reviewed entries; this strict sidecar lets a later curation/agent stage record that a specific entry is still only `agent_proposed` or `seed` so P3b translation never derives localized prose from unreviewed English (H.11). Absent sidecar means every en.json entry is reviewed (the PR-1 contract). Non-reviewed entries are reported as `pending-english-review` and block stage/apply/publish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "locale", "entries"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "const": "en"
+    },
+    "entries": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(?:summary:/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?|docstring:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*(?:#[a-z][a-z0-9_]*)?|param:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*#[A-Za-z_][A-Za-z0-9_]*)$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provenance"],
+        "properties": {
+          "provenance": {
+            "enum": ["reviewed", "agent_proposed", "seed"]
+          },
+          "sourceHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

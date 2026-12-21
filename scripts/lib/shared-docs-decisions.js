@@ -75,9 +75,12 @@ function recordSharedDocsDecision({groupDir, group, ...input} = {}) {
  * carry enough structured subject details to map back to the adjudication suppression key.
  */
 function mergeCanonicalIntoAdjudicationState({groupDir, group, mode, snapshot}) {
+  // The snapshot's own legacy decisions[] entries are already the base list; read only the
+  // canonical store here so frozen legacy ledger/adjudication files can never add stale
+  // duplicate or malformed rows to the adjudication state.
   const view = readDecisions({
     storePath: decisionStorePath(groupDir),
-    legacyFiles: legacyFilesForGroup(groupDir),
+    legacyFiles: [],
     lane: `shared-docs/${group}`,
     scope: group,
     group,
