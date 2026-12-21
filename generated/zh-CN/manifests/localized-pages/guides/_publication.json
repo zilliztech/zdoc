@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "8d97e52d826b317b04af0e44fb53dbd989715e5f885c18fb1aaa66309feeae20",
+  "effective_sha256": "d3483033722fc6e219dbb9332cf9f6f1304bff5b7976347091ae37f1c7e42a49",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1569,7 +1569,7 @@
       "page": "release-notes-2612",
       "page_url": "tutorials/get-started/release-notes/release-notes-2612",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
-      "output_sha256": "4fd65f3a518f8633c4ae04b74e192760c66942500ea75cb56a61f4c619e90a12"
+      "output_sha256": "04e9b041f848aac5566a94b60937b3217183e710c96b6b711d97bb3891ef1e51"
     },
     {
       "page": "release-notes-270",

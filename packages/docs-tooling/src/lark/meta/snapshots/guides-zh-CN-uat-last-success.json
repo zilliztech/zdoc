@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-21T08:42:59.459Z",
+  "generated_at": "2026-12-21T11:19:33.211Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1741,7 +1741,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "abc69a06de1386f381d643d50d2d04865ad797f0095903a386e2e7c60bc7fe45",
+        "inputs_sha256": "be0a3391a8c3ccabb5b7f514a43fc6d966b1bec010ac3bfc516da6a6e2ee103a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {
@@ -27984,7 +27984,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "abc69a06de1386f381d643d50d2d04865ad797f0095903a386e2e7c60bc7fe45",
+        "inputs_sha256": "be0a3391a8c3ccabb5b7f514a43fc6d966b1bec010ac3bfc516da6a6e2ee103a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {
