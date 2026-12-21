@@ -153,6 +153,13 @@ test('P3 locales include zh-CN with the committed zh-CN overlay', () => {
   assert.ok(overlay && overlay.locale === 'zh-CN')
   assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
   assert.equal(Object.hasOwn(overlay, 'methodSummaries'), false)
+  // Publication contract completeness: every page, method pages included, has
+  // a non-empty summary under `summaries[slug]` — the single source (D8).
+  const {pages} = loadPages(META_DIR)
+  for (const page of pages) {
+    assert.equal(typeof overlay.summaries[page.slug], 'string', `${page.slug} summary`)
+    assert.ok(overlay.summaries[page.slug].trim().length > 0, `${page.slug} summary is not empty`)
+  }
 })
 
 test('a legacy methodSummaries section in an overlay is tolerated and ignored', () => {

@@ -35,8 +35,11 @@ const {
     runRefresh,
 } = require(path.join(DEFAULT_ROOT, 'upstream', 'cloudSdkUpstreamRefresh'))
 const {createGatewayAgentClient, resolveAgentWiring} = require('./agent-gateway')
+const {resolveProviderConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'agent-provider'))
 
 const AGENT_MODES = new Set(['off', 'proposals', 'apply'])
+const REFRESH_MODES = new Set(['report', 'stage', 'apply'])
+const TRANSLATION_MODES = new Set(['off', 'report', 'proposals', 'apply'])
 
 function parseArgs(argv) {
     const args = {
@@ -60,6 +63,11 @@ function parseArgs(argv) {
         'agent-retries': undefined,
         'agent-deadline-ms': undefined,
         'agent-min-confidence': undefined,
+        mode: undefined,
+        'translation-mode': undefined,
+        'translation-model': undefined,
+        'translation-base-url': undefined,
+        'translation-api-key-env': undefined,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -90,6 +98,11 @@ function parseArgs(argv) {
             case '--agent-retries': args['agent-retries'] = next(); break
             case '--agent-deadline-ms': args['agent-deadline-ms'] = next(); break
             case '--agent-min-confidence': args['agent-min-confidence'] = next(); break
+            case '--mode': args.mode = next(); break
+            case '--translation-mode': args['translation-mode'] = next(); break
+            case '--translation-model': args['translation-model'] = next(); break
+            case '--translation-base-url': args['translation-base-url'] = next(); break
+            case '--translation-api-key-env': args['translation-api-key-env'] = next(); break
             case '--help': args.help = true; break
             default: throw new Error(`unknown argument: ${arg}`)
         }
@@ -112,13 +125,56 @@ function resolveAgentMode(explicit) {
     return mode
 }
 
+function resolveRefreshMode(args = {}) {
+    const mode = args.mode ?? (args.apply ? 'apply' : 'report')
+    if (!REFRESH_MODES.has(mode)) {
+        fail('CLOUD_SDK_REFRESH_MODE_INVALID', `mode must be one of ${[...REFRESH_MODES].join(', ')}; got ${JSON.stringify(mode).slice(0, 60)}`)
+    }
+    return mode
+}
+
+function resolveTranslationMode(args = {}, refreshMode = 'report', env = process.env) {
+    if (refreshMode === 'report') return 'report'
+    const explicit = args['translation-mode'] ?? env.CLOUD_SDK_TRANSLATION_MODE
+    if (explicit === undefined || explicit === null || explicit === '') return 'apply'
+    if (!TRANSLATION_MODES.has(explicit)) {
+        fail('CLOUD_SDK_TRANSLATION_MODE_INVALID', `translation mode must be one of ${[...TRANSLATION_MODES].join(', ')}; got ${JSON.stringify(explicit).slice(0, 60)}`)
+    }
+    return explicit
+}
+
+// Cloud-sdk zh-CN summaries translation stage wiring (US-08B, D1/D6): the
+// shared stage resolves the D6 provider chain (`AGENTIC_PROVIDER_API_KEY` ->
+// `DEEPSEEK_API_KEY`, model/base-URL fallback). When configured this adapter
+// builds the same chat-completions gateway client as the agent stage; when
+// absent the stage degrades and the fail-closed gate reports pending keys.
+function resolveTranslationStage(args, translationMode, {env = process.env, createClient = createGatewayAgentClient} = {}) {
+    if (translationMode === 'off' || translationMode === 'report') {
+        return {translationClient: null, translationEnv: env, translationLimits: {}}
+    }
+    const explicitApiKeyEnv = args['translation-api-key-env']
+    const wiring = resolveProviderConfig({
+        env,
+        model: args['translation-model'] ?? args['agent-model'],
+        baseUrl: args['translation-base-url'] ?? args['agent-base-url'],
+        ...(explicitApiKeyEnv ? {apiKeyEnv: explicitApiKeyEnv} : {}),
+    })
+    if (!wiring.configured) {
+        process.stderr.write(`::warning::the zh-CN summary translation stage degrades (${wiring.reason}); missing summaries will fail closed\n`)
+        return {translationClient: null, translationEnv: env, translationLimits: {}}
+    }
+    const translationClient = createClient({model: wiring.model, baseUrl: wiring.baseUrl, apiKey: wiring.apiKey})
+    return {translationClient, translationEnv: env, translationLimits: {}}
+}
+
 // The agent stage options for this run. A gateway that is not configured is a
 // degrade, not an error (plan §5.3): the stage reports gateway-not-configured
 // with zero calls and the deterministic seeders stay the floor. Everything
 // else here is wiring and fails the run.
 function resolveAgentStage(args, agentMode) {
     if (agentMode === 'off') return {agentClient: null, replayContent: null, limits: {}}
-    if (!args.apply) fail('CLOUD_SDK_AGENT_WIRING', '--agent-mode needs --apply: the stage runs on the staged tree only')
+    const stagesTree = args.apply === true || args.mode === 'stage' || args.mode === 'apply'
+    if (!stagesTree) fail('CLOUD_SDK_AGENT_WIRING', '--agent-mode needs --apply or --mode stage: the stage runs on the staged tree only')
     const replayPath = args['agent-decisions']
     if (replayPath) {
         let content
@@ -158,7 +214,7 @@ function agentLimitsFrom(args) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F] [--mode report|stage|apply] [--translation-mode off|report|proposals|apply] [--translation-model ID] [--translation-base-url URL] [--translation-api-key-env NAME]\n')
         return 0
     }
     // The private-repo fallback chain (design/14 §3.5, the CLI lane reuse):
@@ -172,6 +228,11 @@ async function main(argv) {
         || null
     const agentMode = resolveAgentMode(args['agent-mode'])
     const stage = resolveAgentStage(args, agentMode)
+    const mode = resolveRefreshMode(args)
+    const translationMode = resolveTranslationMode(args, mode)
+    const translationStage = mode === 'report'
+        ? {translationClient: null, translationEnv: process.env, translationLimits: {}}
+        : resolveTranslationStage(args, translationMode)
     const report = await runRefresh({
         lockPath: args.lock,
         ...(args.meta ? {metaDir: args.meta} : {}),
@@ -179,6 +240,7 @@ async function main(argv) {
         ...(args['rest-meta'] ? {restMetaDir: args['rest-meta']} : {}),
         targetVersion: args.release,
         apply: args.apply,
+        mode,
         outDir: args.out,
         pythonBin: args['python-bin'],
         gitBin: args['git-bin'],
@@ -187,6 +249,10 @@ async function main(argv) {
         ...(stage.agentClient ? {agentClient: stage.agentClient} : {}),
         ...(Object.keys(stage.limits).length > 0 ? {agentLimits: stage.limits} : {}),
         ...(stage.replayContent ? {agentReplayContent: stage.replayContent} : {}),
+        translationMode,
+        ...(translationStage.translationClient ? {translationClient: translationStage.translationClient} : {}),
+        translationEnv: translationStage.translationEnv,
+        ...(Object.keys(translationStage.translationLimits).length > 0 ? {translationLimits: translationStage.translationLimits} : {}),
     })
     process.stdout.write(`${renderRefreshReportMarkdown(report)}\n`)
     if (report.status === 'refresh-available') return 1
@@ -205,4 +271,14 @@ if (require.main === module) {
         })
 }
 
-module.exports = {DEFAULT_LOCK, DEFAULT_ROOT, main, parseArgs, resolveAgentMode, resolveAgentStage}
+module.exports = {
+    DEFAULT_LOCK,
+    DEFAULT_ROOT,
+    main,
+    parseArgs,
+    resolveAgentMode,
+    resolveAgentStage,
+    resolveRefreshMode,
+    resolveTranslationMode,
+    resolveTranslationStage,
+}

@@ -9,7 +9,7 @@ const test = require('node:test')
 
 const yaml = require('js-yaml')
 
-const {DEFAULT_LOCK, main, parseArgs, resolveAgentMode, resolveAgentStage} = require('./refresh')
+const {DEFAULT_LOCK, main, parseArgs, resolveAgentMode, resolveAgentStage, resolveRefreshMode, resolveTranslationMode, resolveTranslationStage} = require('./refresh')
 
 const WORKFLOW = path.join(__dirname, '..', '..', '.github', 'workflows', 'cloud-sdk-upstream-refresh.yml')
 const META = 'packages/docs-tooling/src/reference/cloud-sdk/meta'
@@ -40,6 +40,11 @@ test('the committed lock is the default target and the defaults match the lane t
         'agent-retries': undefined,
         'agent-deadline-ms': undefined,
         'agent-min-confidence': undefined,
+        mode: undefined,
+        'translation-mode': undefined,
+        'translation-model': undefined,
+        'translation-base-url': undefined,
+        'translation-api-key-env': undefined,
         help: false,
     })
     assert.equal(parseArgs(['--apply']).apply, true, 'the lane is read-only unless --apply is passed')
@@ -135,13 +140,90 @@ test('the refresh workflow resolves the agent mode through the whitelisting step
     assert.equal(resolve.env.CLOUD_SDK_AGENT_BASE_URL, '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}')
     assert.equal(
         resolve.env.AGENTIC_PROVIDER_API_KEY,
-        "${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}",
-        'the gateway key enters the environment only when the stage will run',
+        '${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}',
+        'the gateway key rides the exact provisioned chain for the translation and agent stages',
     )
     assert.match(resolve.run, /--agent-mode "\$\{CLOUD_SDK_UPSTREAM_AGENT_MODE:-off\}"/)
     assert.match(resolve.run, /--api-key-env AGENTIC_PROVIDER_API_KEY/)
     assert.match(resolve.run, /--agent-model "\$CLOUD_SDK_AGENT_MODEL"/)
     assert.match(resolve.run, /--agent-base-url "\$CLOUD_SDK_AGENT_BASE_URL"/)
+})
+
+test('staging and translation modes parse, default safely and whitelist values', () => {
+    assert.equal(resolveRefreshMode(parseArgs([])), 'report')
+    assert.equal(resolveRefreshMode(parseArgs(['--apply'])), 'apply')
+    assert.equal(resolveRefreshMode(parseArgs(['--mode', 'stage'])), 'stage')
+    assert.equal(resolveRefreshMode(parseArgs(['--mode', 'apply'])), 'apply')
+    assert.throws(() => resolveRefreshMode(parseArgs(['--mode', 'publish'])), /CLOUD_SDK_REFRESH_MODE_INVALID/)
+    assert.equal(resolveTranslationMode(parseArgs([]), 'report', {}), 'report')
+    assert.equal(resolveTranslationMode(parseArgs(['--apply']), 'apply', {}), 'apply')
+    assert.equal(resolveTranslationMode(parseArgs(['--mode', 'stage']), 'stage', {}), 'apply')
+    assert.equal(resolveTranslationMode(parseArgs(['--apply', '--translation-mode', 'off']), 'apply', {}), 'off')
+    assert.equal(resolveTranslationMode(parseArgs(['--apply']), 'apply', {CLOUD_SDK_TRANSLATION_MODE: 'proposals'}), 'proposals')
+    assert.throws(() => resolveTranslationMode(parseArgs(['--apply', '--translation-mode', 'always']), 'apply', {}), /CLOUD_SDK_TRANSLATION_MODE_INVALID/)
+    const parsed = parseArgs([
+        '--apply', '--mode', 'stage', '--translation-mode', 'apply',
+        '--translation-model', 'm', '--translation-base-url', 'https://gateway.invalid/v1',
+        '--translation-api-key-env', 'DEEPSEEK_API_KEY',
+    ])
+    assert.equal(parsed.mode, 'stage')
+    assert.equal(parsed['translation-mode'], 'apply')
+    assert.equal(parsed['translation-model'], 'm')
+    assert.equal(parsed['translation-base-url'], 'https://gateway.invalid/v1')
+    assert.equal(parsed['translation-api-key-env'], 'DEEPSEEK_API_KEY')
+})
+
+test('resolveTranslationStage uses the shared D6 chain and never builds a client for report/off', () => {
+    const originalWrite = process.stderr.write.bind(process.stderr)
+    let warnings = ''
+    process.stderr.write = chunk => {
+        warnings += chunk
+        return true
+    }
+    try {
+        const report = resolveTranslationStage(parseArgs(['--apply']), 'report', {env: {DEEPSEEK_API_KEY: 'k'}})
+        assert.equal(report.translationClient, null, 'report mode never needs a gateway client')
+        const off = resolveTranslationStage(parseArgs(['--apply']), 'off', {env: {DEEPSEEK_API_KEY: 'k'}})
+        assert.equal(off.translationClient, null)
+        const missing = resolveTranslationStage(parseArgs(['--apply']), 'apply', {env: {}})
+        assert.equal(missing.translationClient, null, 'an unconfigured gateway degrades and the gate fails closed')
+        assert.match(warnings, /translation stage degrades/)
+        const created = []
+        const wired = resolveTranslationStage(
+            parseArgs(['--apply', '--translation-model', 'deepseek-model', '--translation-base-url', 'https://gateway.invalid/v1']),
+            'apply',
+            {
+                env: {DEEPSEEK_API_KEY: 'secret-key'},
+                createClient: options => {
+                    created.push(options)
+                    return {model: options.model, async decide() { return '{}' }}
+                },
+            },
+        )
+        assert.equal(created.length, 1)
+        assert.deepEqual(created[0], {model: 'deepseek-model', baseUrl: 'https://gateway.invalid/v1', apiKey: 'secret-key'})
+        assert.equal(wired.translationClient.model, 'deepseek-model')
+        const envChain = resolveTranslationStage(
+            parseArgs(['--apply']),
+            'apply',
+            {
+                env: {
+                    AGENTIC_PROVIDER_API_KEY: 'agentic-key',
+                    DEEPSEEK_API_KEY: 'deepseek-key',
+                    REST_UPSTREAM_AGENT_MODEL: 'chain-model',
+                    AGENTIC_BASE_URL: 'https://agentic.invalid/v1',
+                },
+                createClient: options => {
+                    created.push(options)
+                    return {model: options.model, async decide() { return '{}' }}
+                },
+            },
+        )
+        assert.deepEqual(created[1], {model: 'chain-model', baseUrl: 'https://agentic.invalid/v1', apiKey: 'agentic-key'})
+        assert.equal(envChain.translationClient.model, 'chain-model')
+    } finally {
+        process.stderr.write = originalWrite
+    }
 })
 
 test('--help prints the usage and exits 0', async () => {

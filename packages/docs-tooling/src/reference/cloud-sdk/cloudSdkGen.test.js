@@ -439,6 +439,62 @@ test('a missing summary for a method page still fails closed (summaries is the s
   }
 })
 
+test('a legacy methodSummaries entry cannot satisfy a missing summaries[slug]', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-legacy-substitute-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    const overlay = writeZhOverlay(root)
+    const methodPage = overlay.pages.find(page => page.kind === 'method')
+    delete overlay.summaries[methodPage.slug]
+    fs.writeFileSync(path.join(root, 'i18n', 'zh-CN.json'),
+      JSON.stringify({
+        locale: 'zh-CN',
+        summaries: overlay.summaries,
+        methodSummaries: {[`${methodPage.mount}#${methodPage.name}`]: '旧方法摘要'},
+      }, null, 2))
+    assert.throws(
+      () => generateReference({
+        outputRoot: path.join(root, 'out'),
+        fragmentRoot: root,
+        locales: ['zh-CN'],
+        localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+        sidebarLocales: ['zh-CN'],
+        toolingSha: TOOLING_SHA,
+        generatedAt: GENERATED_AT,
+      }),
+      new RegExp(`CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN: ${methodPage.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} summary`),
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('an empty summary string fails the zh-CN completeness gate', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-empty-summary-'))
+  try {
+    fs.cpSync(META_DIR, root, {recursive: true})
+    const overlay = writeZhOverlay(root)
+    const page = overlay.pages.find(candidate => candidate.kind === 'service')
+    overlay.summaries[page.slug] = '   '
+    fs.writeFileSync(path.join(root, 'i18n', 'zh-CN.json'),
+      JSON.stringify({locale: 'zh-CN', summaries: overlay.summaries}, null, 2))
+    assert.throws(
+      () => generateReference({
+        outputRoot: path.join(root, 'out'),
+        fragmentRoot: root,
+        locales: ['zh-CN'],
+        localeRoots: {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+        sidebarLocales: ['zh-CN'],
+        toolingSha: TOOLING_SHA,
+        generatedAt: GENERATED_AT,
+      }),
+      new RegExp(`CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN: ${page.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} summary`),
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
 test('a legacy methodSummaries section is tolerated and ignored', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-zh-legacy-'))
   try {
