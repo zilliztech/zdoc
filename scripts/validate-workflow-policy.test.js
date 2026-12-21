@@ -140,6 +140,64 @@ test('reusable workflows never reacquire the production dev queue', () => {
   }
 })
 
+test('the marker delivery workflow stays dispatch-only, PAT-isolated and fail-closed', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'marker-delivery-policy-'))
+  const mutations = [
+    {
+      mutate: source => source.replace(/\n  workflow_dispatch:\n(?:    .+\n)+/, '\n  schedule:\n    - cron: "0 6 * * *"\n'),
+      expected: 'shared-docs-deliver-marker-pr.yml: marker delivery must be dispatch-only: no schedule, push, pull_request or issue trigger may deliver upstream',
+    },
+    {
+      mutate: source => source.replace('            echo \'::error::UPSTREAM_MARKER_PAT is not configured; the approved marker cannot be delivered (fail closed, nothing was pushed)\'\n            exit 1\n', '            echo \'::error::UPSTREAM_MARKER_PAT is not configured; the approved marker cannot be delivered (fail closed, nothing was pushed)\'\n            exit 0\n'),
+      expected: 'shared-docs-deliver-marker-pr.yml: marker delivery delivery must fail closed with no PAT before any branch, push or PR',
+    },
+    {
+      mutate: source => source.replace('          GH_TOKEN: ${{ secrets.UPSTREAM_MARKER_PAT }}\n          UPSTREAM_MARKER_PAT: ${{ secrets.UPSTREAM_MARKER_PAT }}', '          GH_TOKEN: ${{ github.token }}\n          UPSTREAM_MARKER_PAT: ${{ secrets.UPSTREAM_MARKER_PAT }}'),
+      expected: 'shared-docs-deliver-marker-pr.yml: marker delivery only the deliver step may receive UPSTREAM_MARKER_PAT (as GH_TOKEN for the upstream gh call)',
+    },
+    {
+      mutate: source => source.replace('  group: shared-docs-marker-delivery-${{ inputs.group }}', '  group: docs-production-dev'),
+      expected: 'shared-docs-deliver-marker-pr.yml: only production dev queue owners may use docs-production-dev',
+    },
+  ]
+  try {
+    for (const {mutate, expected} of mutations) {
+      fs.cpSync(sourceDirectory, directory, {recursive: true})
+      const file = path.join(directory, 'shared-docs-deliver-marker-pr.yml')
+      const source = fs.readFileSync(file, 'utf8')
+      const mutated = mutate(source)
+      assert.notEqual(mutated, source, `mutation must change the workflow: ${expected}`)
+      fs.writeFileSync(file, mutated)
+      assert.ok(validateWorkflowPolicies(directory).includes(expected))
+      fs.rmSync(directory, {recursive: true, force: true})
+      fs.mkdirSync(directory, {recursive: true})
+    }
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('the adjudication apply job dispatches the marker delivery workflow with repository-token-only inputs', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'marker-dispatch-policy-'))
+  try {
+    // The caller must grant the reusable apply job its actions: write ceiling.
+    const caller = yaml.load(fs.readFileSync('.github/workflows/shared-docs-proposals-adjudicate.yml', 'utf8'))
+    assert.equal(caller.jobs.adjudicate.permissions.actions, 'write')
+    // A mutated dispatch that smuggles an extra input (e.g. a branch or PR number) fails policy.
+    fs.cpSync(sourceDirectory, directory, {recursive: true})
+    const file = path.join(directory, '_shared-docs-adjudicate-apply.yml')
+    const source = fs.readFileSync(file, 'utf8')
+    const mutated = source.replace('            -f request_id="marker-$COMMENT_ID"', '            -f request_id="marker-$COMMENT_ID" \\\n            -f decision_id="forged"')
+    assert.notEqual(mutated, source)
+    fs.writeFileSync(file, mutated)
+    assert.ok(validateWorkflowPolicies(directory).includes('_shared-docs-adjudicate-apply.yml: marker dispatch must dispatch the delivery workflow for the exact branch with only group/flag/request inputs'))
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
 test('workflow policy rejects durable production dev queue regressions', () => {
   const sourceDirectory = path.join(process.cwd(), '.github/workflows')
   const fixtures = [

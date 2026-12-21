@@ -1,0 +1,262 @@
+name: shared docs deliver marker pr
+run-name: shared-docs-deliver-marker-pr ${{ inputs.request_id || inputs.group }}
+
+# Controlled marker-only upstream Draft PR delivery (PR-6, D2 + H.9).
+#
+# A human approves a `propose_upstream_marker` decision on a shared-docs candidate PR; the
+# adjudication executor records the canonical decision (with its validated marker request) on
+# the candidate branch and dispatches this workflow for that exact branch. This workflow never
+# trusts a comment or a PR body: it plans from the canonical decision store alone, re-checks
+# the human-approval gate (`isHumanApprovedMarkerDecision`), and only a single whitelisted
+# step — with the dedicated minimal upstream write PAT — can push the deterministic branch and
+# open the Draft PR. It never merges, never reopens a closed-unmerged upstream PR, and never
+# carries Cloud-only prose upstream: the diff whitelist admits only paired
+# `<!-- doc:block:start/end id="..." -->` marker lines at the declared anchors, batched per
+# upstream repository with a deterministic branch name when several markers share one upstream.
+#
+# Security shape:
+#   - dispatch-only; there is no automatic trigger from proposals, and raw/agent decisions are
+#     reported `blocked` by the planner, never delivered.
+#   - analysis, planning, state refresh and issue notification run with the read-only
+#     `github.token`; the upstream PAT (`UPSTREAM_MARKER_PAT`) exists only in the deliver step
+#     and fails closed (no PAT → no branch, push or PR).
+#   - single-flight: one run per group at a time; the shared rearm helper deletes a stale
+#     deterministic branch only when no open PR points at it.
+#   - durable state (upstream PR URL/head/batch identity, closed-unmerged rejections and their
+#     notification records) lives in the retained per-group state artifact, merged back into
+#     the next run — never into this repository's branches.
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'shared-docs group whose approved upstream markers are delivered'
+        required: true
+        type: string
+      deliver_all_approved:
+        description: 'Deliver every approved, not-yet-delivered marker decision of the group (batched per upstream repository)'
+        required: false
+        default: true
+        type: boolean
+      decision_id:
+        description: 'Deliver exactly one canonical decision id instead of the pending set'
+        required: false
+        default: ''
+        type: string
+      request_id:
+        description: 'Discoverable request id for the run name'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+# Marker and upstream writes use their own lock (E.3): one delivery run per group, never the
+# production dev queue, never a shared-docs group lock (the upstream PR is independent of the
+# candidate-branch writers).
+concurrency:
+  group: shared-docs-marker-delivery-${{ inputs.group }}
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the pinned tooling
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      # Immutable dispatch identities: the group must be a real shared-docs group, the decision
+      # id (when given) a canonical decision id, and exactly one delivery mode must be selected.
+      # Fail before any read or write.
+      - name: Validate dispatch inputs
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::group must be a lowercase slug"; exit 1; }
+          test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP is not a shared-docs group"; exit 1; }
+          if [ -n "$DECISION_ID" ]; then
+            [[ "$DECISION_ID" =~ ^[A-Za-z0-9._:-]+$ ]] || { echo "::error::decision_id has unsupported characters"; exit 1; }
+          elif [ "$DELIVER_ALL_APPROVED" != "true" ]; then
+            echo "::error::set deliver_all_approved=true or pass decision_id; the workflow never delivers without an explicit mode"
+            exit 1
+          fi
+        env:
+          GROUP: ${{ inputs.group }}
+          DECISION_ID: ${{ inputs.decision_id }}
+          DELIVER_ALL_APPROVED: ${{ inputs.deliver_all_approved }}
+
+      # The upstream repository comes from the group's own source.yaml (D9: a credential-free
+      # public GitHub HTTPS URL), cloned anonymously — analysis carries no write token.
+      - name: Read the group source configuration
+        id: source
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const { loadTypeScript } = require('./scripts/lib/load-typescript')
+          const { parseSourceConfig } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/config.ts'))
+          const group = process.env.GROUP
+          const parsed = parseSourceConfig(fs.readFileSync(`shared-docs/${group}/source.yaml`, 'utf8'), { file: `shared-docs/${group}/source.yaml` })
+          if ('errors' in parsed) throw new Error(parsed.errors.map(error => `${error.code}: ${error.message}`).join('; '))
+          const { repository, track } = parsed.config
+          if (!/^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+(?:\.git)?$/.test(repository)) {
+            throw new Error(`source.yaml for ${group} must name a credential-free GitHub HTTPS repository`)
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `repository=${repository}\ntrack=${track}\n`)
+          NODE
+        env:
+          GROUP: ${{ inputs.group }}
+
+      - name: Clone the docs upstream
+        run: |
+          set -euo pipefail
+          git clone --quiet --single-branch --branch "$TRACK" --no-tags "$REPOSITORY" "$RUNNER_TEMP/upstream/$GROUP"
+          test "$(git -C "$RUNNER_TEMP/upstream/$GROUP" rev-parse --is-shallow-repository)" = false
+        env:
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+          GROUP: ${{ inputs.group }}
+
+      # Durable marker state lives in the previous successful run's retained artifact. The
+      # restored entries carry open/rejected/merged statuses, batch identity and notification
+      # records, so dedupe and closed-unmerged no-spam notifications survive across runs.
+      - name: Restore the previous marker delivery state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ inputs.group }}
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/marker-state-restore"
+          mkdir -p "$RUNNER_TEMP/marker-state-restore"
+          for run_id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow shared-docs-deliver-marker-pr.yml --status success --limit 20 --json databaseId --jq '.[].databaseId' 2>/dev/null || true); do
+            if [ "$run_id" = "$GITHUB_RUN_ID" ]; then continue; fi
+            if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "shared-docs-marker-state-$GROUP" --dir "$RUNNER_TEMP/marker-state-restore" 2>/dev/null; then
+              echo "restored marker state from run $run_id"
+              break
+            fi
+          done
+          if [ ! -f "$RUNNER_TEMP/marker-state-restore/marker-state/upstream-markers.json" ]; then
+            echo 'no previous marker state artifact found; starting from an empty state'
+          fi
+
+      # Read-only upstream PR state refresh + planning. No PAT exists yet in this run.
+      - name: Plan the approved marker deliveries
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ inputs.group }}
+          DECISION_ID: ${{ inputs.decision_id }}
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/marker-state" "$RUNNER_TEMP/marker-out"
+          state_args=(--state "$RUNNER_TEMP/marker-state/upstream-markers.json")
+          if [ -f "$RUNNER_TEMP/marker-state-restore/marker-state/upstream-markers.json" ]; then
+            state_args+=(--state-restore "$RUNNER_TEMP/marker-state-restore/marker-state/upstream-markers.json")
+          fi
+          mode_args=(--all-approved)
+          if [ -n "$DECISION_ID" ]; then
+            mode_args=(--decision-id "$DECISION_ID")
+          fi
+          node scripts/docs-workflow/shared-docs-deliver-marker-pr.js \
+            --shared-docs "shared-docs/$GROUP" \
+            "${mode_args[@]}" \
+            --source-repository "$(printf '%s' "$REPOSITORY" | sed -E 's#^https://github.com/##; s#\.git$##')" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --base-ref "$TRACK" \
+            --refresh-open-state \
+            "${state_args[@]}" \
+            --report-out "$RUNNER_TEMP/marker-out/report.json"
+          jq '{blocked, handled, deliveries: [.deliveries[] | {batch_id, branch, markers}]}' "$RUNNER_TEMP/marker-out/report.json"
+          if [ "$(jq '[.deliveries[]] | length' "$RUNNER_TEMP/marker-out/report.json")" -gt 0 ]; then
+            echo 'has_deliverable=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'has_deliverable=false' >> "$GITHUB_OUTPUT"
+            echo '::notice::no approved marker decision is currently deliverable (none pending, already present, open, merged or rejected); nothing to do'
+          fi
+
+      # The ONLY step holding the upstream write credential. Fails closed without the PAT:
+      # no branch is created, nothing is pushed, no PR is opened. The Draft PR carries only
+      # the whitelisted marker lines; this automation never merges it.
+      - name: Deliver the marker-only upstream Draft PR
+        if: steps.plan.outputs.has_deliverable == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_MARKER_PAT }}
+          UPSTREAM_MARKER_PAT: ${{ secrets.UPSTREAM_MARKER_PAT }}
+          GROUP: ${{ inputs.group }}
+          DECISION_ID: ${{ inputs.decision_id }}
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+        run: |
+          set -euo pipefail
+          if [ -z "$UPSTREAM_MARKER_PAT" ]; then
+            echo '::error::UPSTREAM_MARKER_PAT is not configured; the approved marker cannot be delivered (fail closed, nothing was pushed)'
+            exit 1
+          fi
+          mode_args=(--all-approved)
+          if [ -n "$DECISION_ID" ]; then
+            mode_args=(--decision-id "$DECISION_ID")
+          fi
+          node scripts/docs-workflow/shared-docs-deliver-marker-pr.js \
+            --shared-docs "shared-docs/$GROUP" \
+            "${mode_args[@]}" \
+            --source-repository "$(printf '%s' "$REPOSITORY" | sed -E 's#^https://github.com/##; s#\.git$##')" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --base-ref "$TRACK" \
+            --refresh-open-state \
+            --state "$RUNNER_TEMP/marker-state/upstream-markers.json" \
+            --execute --token-env UPSTREAM_MARKER_PAT \
+            --report-out "$RUNNER_TEMP/marker-out/delivery.json"
+          jq '.results' "$RUNNER_TEMP/marker-out/delivery.json"
+
+      - name: Retain the marker delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: shared-docs-marker-state-${{ inputs.group }}
+          path: |
+            ${{ runner.temp }}/marker-state
+            ${{ runner.temp }}/marker-out
+          if-no-files-found: warn
+          retention-days: 90
+
+      # H.9: an upstream PR closed without merging is recorded rejected and never reopened;
+      # the user learns about it through this idempotent, deduplicated issue (one issue per
+      # rejected marker, recorded in the state artifact so later runs never re-post).
+      - name: Notify closed-unmerged marker requests
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ inputs.group }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          node scripts/docs-workflow/shared-docs-deliver-marker-pr.js \
+            --shared-docs "shared-docs/$GROUP" \
+            --notify-rejected \
+            --state "$RUNNER_TEMP/marker-state/upstream-markers.json" \
+            --report-out "$RUNNER_TEMP/marker-out/notify.json"
+          jq '.notifications' "$RUNNER_TEMP/marker-out/notify.json"
