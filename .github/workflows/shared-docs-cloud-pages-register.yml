@@ -14,6 +14,11 @@ run-name: shared-docs-cloud-pages-register ${{ github.event_name == 'workflow_di
 #     executor uses (no rename, no re-slug, no content edit);
 #   - it opens one registration PR per group and never pushes master.
 #
+# Groups are discovered once and then fan out as a matrix: each group's registration job holds
+# the unified `shared-docs-group-<group>` lock so it never races another writer of the same
+# group while distinct groups stay parallel. The workflow-level concurrency is distinct from the
+# group lock to avoid self-deadlock.
+#
 # A merged PR that did not touch a cloud-pages snapshot is a no-op: the discovery step finds no
 # group and the run completes without installing or writing anything.
 
@@ -34,21 +39,19 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: shared-docs-cloud-page-registration
+  group: shared-docs-cloud-pages-register-${{ github.event.pull_request.number || inputs.group || 'dispatch' }}
   cancel-in-progress: false
 
 jobs:
-  register:
+  discover:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
-      # The registration PR is delivered with the built-in GITHUB_TOKEN (PR author
-      # github-actions[bot], same contract as the refresh lane), and the validation
-      # workflows are dispatched explicitly for it.
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
+    outputs:
+      has_groups: ${{ steps.groups.outputs.has_groups }}
+      groups: ${{ steps.groups.outputs.groups }}
     steps:
       - name: Check out master
         uses: actions/checkout@v5
@@ -79,131 +82,155 @@ jobs:
           fi
           if [ "${#groups[@]}" -eq 0 ]; then
             echo 'has_groups=false' >> "$GITHUB_OUTPUT"
+            echo 'groups=["_none"]' >> "$GITHUB_OUTPUT"
             echo 'No group carries a committed cloud-pages snapshot; nothing to reconcile.'
             exit 0
           fi
           sorted=$(printf '%s\n' "${groups[@]}" | sort -u)
+          json=$(printf '%s\n' "$sorted" | jq -R -s -c 'split("\n") | map(select(length > 0))')
           {
             echo 'has_groups=true'
-            echo 'groups<<GROUPS_EOF'
-            printf '%s\n' "$sorted"
-            echo 'GROUPS_EOF'
+            echo "groups=$json"
           } >> "$GITHUB_OUTPUT"
           echo "Groups with a committed snapshot: $(printf '%s' "$sorted" | tr '\n' ' ')"
 
+  register:
+    needs: discover
+    if: needs.discover.outputs.has_groups == 'true'
+    name: register (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.discover.outputs.groups) }}
+    concurrency:
+      group: shared-docs-group-${{ matrix.group }}
+      cancel-in-progress: false
+    permissions:
+      # The registration PR is delivered with the built-in GITHUB_TOKEN (PR author
+      # github-actions[bot], same contract as the refresh lane), and the validation
+      # workflows are dispatched explicitly for it.
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Install pnpm
-        if: steps.groups.outputs.has_groups == 'true'
         uses: pnpm/action-setup@v5
 
       - name: Set up Node.js
-        if: steps.groups.outputs.has_groups == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '22'
 
       - name: Install tooling
-        if: steps.groups.outputs.has_groups == 'true'
         run: pnpm install --frozen-lockfile
 
       # One registration PR per group. The write credential is the built-in
       # GITHUB_TOKEN (PR author github-actions[bot]); the analysis step is a plain
       # Node process over the checkout and `content/` files.
       - name: Register the staged pages that are still missing from manual.yaml
-        if: steps.groups.outputs.has_groups == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           MERGED_PR: ${{ github.event.pull_request.number || '' }}
-          SNAPSHOT_GROUPS: ${{ steps.groups.outputs.groups }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
           suffix=$(git rev-parse --short=12 HEAD)
+          group="$GROUP"
+          [ -n "$group" ] || { echo '::error::matrix group is empty'; exit 1; }
+          out="$RUNNER_TEMP/registration/$group"
+          node scripts/docs-workflow/shared-docs-cloud-pages-register.js \
+            --shared-docs "shared-docs/$group" --out "$out" --stage 2>&1 | tee "$RUNNER_TEMP/registration-$group.log"
+          report="$out/cloud-pages-registration.json"
+          failed=$(jq -r '.counts.failed' "$report")
           failures=0
-          while IFS= read -r group; do
-            [ -n "$group" ] || continue
-            out="$RUNNER_TEMP/registration/$group"
-            node scripts/docs-workflow/shared-docs-cloud-pages-register.js \
-              --shared-docs "shared-docs/$group" --out "$out" --stage 2>&1 | tee "$RUNNER_TEMP/registration-$group.log"
-            report="$out/cloud-pages-registration.json"
-            failed=$(jq -r '.counts.failed' "$report")
-            if [ "$failed" != 0 ]; then
-              echo "::warning::shared-docs/$group has $failed page(s) that could not be registered; see $report"
-              failures=$((failures + failed))
-            fi
-            planned=$(jq -r '.counts.planned' "$report")
-            if [ "$planned" = 0 ]; then
-              echo "No unregistered new page for $group; nothing to deliver."
-              continue
-            fi
+          if [ "$failed" != 0 ]; then
+            echo "::warning::shared-docs/$group has $failed page(s) that could not be registered; see $report"
+            failures=$failed
+          fi
+          planned=$(jq -r '.counts.planned' "$report")
+          if [ "$planned" = 0 ]; then
+            echo "No unregistered new page for $group; nothing to deliver."
+          else
             branch="shared-docs-registration/$group-$suffix"
             open_for_group=$(gh pr list --repo "$REPOSITORY" --state open --limit 500 \
               --json headRefName --jq '[.[] | select(.headRefName | startswith("shared-docs-registration/'"$group"'-"))] | length')
             if [ "$open_for_group" != 0 ]; then
               echo "::notice::An open registration PR already exists for $group; the next merge or dispatch retries after it closes."
-              continue
-            fi
-            git switch --quiet master
-            git switch --quiet -c "$branch"
-            git add -- "shared-docs/$group/manual.yaml"
-            if git diff --cached --quiet; then
-              echo "The registration already matches master for $group; nothing to deliver."
-              continue
-            fi
-            git commit -m "chore(shared-docs): register staged $group cloud page(s)"
-            # Shared delivery/rearm: a deterministic branch name is reused after its PR closes;
-            # with no open PR for this branch, replace the stale remote branch before pushing.
-            node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
-              --repository "$GITHUB_REPOSITORY" \
-              --branch "$branch" \
-              --mode delete-stale-when-no-open-pr \
-              --token-env GITHUB_TOKEN
-            git push "$push_url" "HEAD:refs/heads/$branch"
-            {
-              echo "## Register staged Cloud page(s) for \`$group\`"
-              echo ''
-              if [ -n "$MERGED_PR" ]; then
-                echo "Pull request #$MERGED_PR merged with new Cloud page content that its \`manual.yaml\` registration never received. The content files are already on \`master\`; this PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+            else
+              git switch --quiet master
+              git switch --quiet -c "$branch"
+              git add -- "shared-docs/$group/manual.yaml"
+              if git diff --cached --quiet; then
+                echo "The registration already matches master for $group; nothing to deliver."
               else
-                echo "The committed adjudication snapshot still lists new Cloud pages whose \`manual.yaml\` registration is missing. This PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+                git commit -m "chore(shared-docs): register staged $group cloud page(s)"
+                # Shared delivery/rearm: a deterministic branch name is reused after its PR closes;
+                # with no open PR for this branch, replace the stale remote branch before pushing.
+                node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+                  --repository "$GITHUB_REPOSITORY" \
+                  --branch "$branch" \
+                  --mode delete-stale-when-no-open-pr \
+                  --token-env GITHUB_TOKEN
+                git push "$push_url" "HEAD:refs/heads/$branch"
+                {
+                  echo "## Register staged Cloud page(s) for \`$group\`"
+                  echo ''
+                  if [ -n "$MERGED_PR" ]; then
+                    echo "Pull request #$MERGED_PR merged with new Cloud page content that its \`manual.yaml\` registration never received. The content files are already on \`master\`; this PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+                  else
+                    echo "The committed adjudication snapshot still lists new Cloud pages whose \`manual.yaml\` registration is missing. This PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+                  fi
+                  echo ''
+                  echo 'The filenames are the ones the merged draft carried; renaming a page here would change its published URL, so review that choice before merging.'
+                  echo ''
+                  cat "$out/cloud-pages-registration.md"
+                } > "$RUNNER_TEMP/registration-pr-body-$group.md"
+                # Label/Draft delivery contract (US-06): registration PRs follow the shared
+                # Draft-PR + label shape, created with the built-in GITHUB_TOKEN.
+                gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-pages lane' --repo "$REPOSITORY" > /dev/null 2>&1 || true
+                gh pr create --repo "$REPOSITORY" --base master --head "$branch" --draft \
+                  --title "chore(shared-docs): register staged $group cloud page(s)" \
+                  --body-file "$RUNNER_TEMP/registration-pr-body-$group.md" \
+                  --label 'shared-docs-cloud-pages'
+                # A bot-authored PR gets no native pull_request runs when GitHub holds
+                # them: dispatch the substantive validation plus both required master
+                # checks (same contract as rest-upstream-refresh.yml).
+                pr_number=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+                test -n "$pr_number" || {
+                  echo "the registration PR for ${branch} could not be queried back after creation" >&2
+                  exit 1
+                }
+                node scripts/docs-workflow/dispatch-pr-validation.js \
+                  --pr "$pr_number" \
+                  --repo "$REPOSITORY" \
+                  --out tmp/shared-docs-registration-dispatch.json \
+                  --execute
+                read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+                gh workflow run localized-docs-validate.yml \
+                  --repo "$REPOSITORY" \
+                  --ref "$branch" \
+                  -f pr_number="$pr_number" \
+                  -f source_sha="$pr_head_sha" \
+                  -f base_sha="$pr_base_sha"
+                echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
               fi
-              echo ''
-              echo 'The filenames are the ones the merged draft carried; renaming a page here would change its published URL, so review that choice before merging.'
-              echo ''
-              cat "$out/cloud-pages-registration.md"
-            } > "$RUNNER_TEMP/registration-pr-body-$group.md"
-            # Label/Draft delivery contract (US-06): registration PRs follow the shared
-            # Draft-PR + label shape, created with the built-in GITHUB_TOKEN.
-            gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-pages lane' --repo "$REPOSITORY" > /dev/null 2>&1 || true
-            gh pr create --repo "$REPOSITORY" --base master --head "$branch" --draft \
-              --title "chore(shared-docs): register staged $group cloud page(s)" \
-              --body-file "$RUNNER_TEMP/registration-pr-body-$group.md" \
-              --label 'shared-docs-cloud-pages'
-            # A bot-authored PR gets no native pull_request runs when GitHub holds
-            # them: dispatch the substantive validation plus both required master
-            # checks (same contract as rest-upstream-refresh.yml).
-            pr_number=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
-            test -n "$pr_number" || {
-              echo "the registration PR for ${branch} could not be queried back after creation" >&2
-              exit 1
-            }
-            node scripts/docs-workflow/dispatch-pr-validation.js \
-              --pr "$pr_number" \
-              --repo "$REPOSITORY" \
-              --out tmp/shared-docs-registration-dispatch.json \
-              --execute
-            read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
-            gh workflow run localized-docs-validate.yml \
-              --repo "$REPOSITORY" \
-              --ref "$branch" \
-              -f pr_number="$pr_number" \
-              -f source_sha="$pr_head_sha" \
-              -f base_sha="$pr_base_sha"
-            echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
-          done <<< "$SNAPSHOT_GROUPS"
+            fi
+          fi
           if [ "$failures" != 0 ]; then
             echo "::error::$failures new page(s) could not be registered; see the run report and the step log."
             exit 1
@@ -212,7 +239,7 @@ jobs:
       - name: Summarize the reconciliation
         if: always()
         env:
-          HAS_GROUPS: ${{ steps.groups.outputs.has_groups }}
+          HAS_GROUPS: ${{ needs.discover.outputs.has_groups }}
         run: |
           set -euo pipefail
           if [ "$HAS_GROUPS" = true ]; then

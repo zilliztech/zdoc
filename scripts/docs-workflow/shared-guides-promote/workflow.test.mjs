@@ -153,7 +153,7 @@ test('workflow YAML enforces workflow_dispatch-only, dry_run default true, privi
   assert.equal(workflow.on.workflow_dispatch.inputs.dry_run.default, true)
   assert.equal(workflow.on.workflow_dispatch.inputs.pages.default, 'all-eligible')
   assert.deepEqual(workflow.permissions, { contents: 'read' })
-  assert.equal(workflow.concurrency.group, 'shared-docs-promote-guides')
+  assert.equal(workflow.concurrency.group, 'shared-docs-group-guides')
   assert.equal(workflow.concurrency['cancel-in-progress'], false)
   assert.deepEqual(Object.keys(workflow.jobs), ['prepare_promotion', 'authenticate_publication', 'open_promotion_pr'])
   const verify = workflow.jobs.authenticate_publication

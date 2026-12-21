@@ -81,12 +81,14 @@ permissions:
 #   (`...-dispatch-<group>`), while letting a scheduled multi-group run and
 #   single-group dispatches (or dispatches for distinct groups) coexist without
 #   cancelling each other's pending slot.
-# - Job-level concurrency on `lane` (`shared-docs-manual-lane-<group>`) is keyed
+# - Job-level concurrency on `lane` (`shared-docs-group-<group>`) is keyed
 #   strictly by `matrix.group` (distinct from the workflow group prefix to prevent
-#   self-deadlock) with `cancel-in-progress: false`. It encloses both the
-#   single-flight open-PR check and candidate PR delivery in one per-group
-#   critical section across schedule, update, and promote — so distinct groups run
-#   in parallel while overlapping schedule/dispatch or update/promote runs for the
+#   self-deadlock) with `cancel-in-progress: false`. It is the unified group lock
+#   every writer of shared-docs/<group>/ files joins (manual, cloud-pages, discovery,
+#   registration, adjudication, guides) so one group's candidate writers serialize
+#   while distinct groups remain parallel. It encloses both the single-flight open-PR
+#   check and candidate PR delivery in one per-group critical section across schedule,
+#   update, and promote — overlapping schedule/dispatch or update/promote runs for the
 #   same group queue cleanly and observe any PR opened by the predecessor.
 concurrency:
   group: shared-docs-manual-update-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.group) || 'schedule' }}
@@ -158,7 +160,7 @@ jobs:
       matrix:
         group: ${{ fromJSON(needs.discover.outputs.groups) }}
     concurrency:
-      group: shared-docs-manual-lane-${{ matrix.group }}
+      group: shared-docs-group-${{ matrix.group }}
       cancel-in-progress: false
     permissions:
       # Delivery (branch push, PR creation, validation dispatch) runs on the

@@ -163,11 +163,12 @@ jobs:
       fail-fast: false
       matrix:
         group: ${{ fromJSON(needs.discover.outputs.groups) }}
-    # Keyed strictly by `matrix.group` (a different prefix from the workflow-level group to
-    # avoid self-deadlock) so distinct groups run in parallel while overlapping runs of the same
+    # Keyed strictly by `matrix.group` on the unified group lock (a different prefix from the
+    # workflow-level group to avoid self-deadlock): every writer of shared-docs/<group>/ files
+    # joins the same lock, so distinct groups run in parallel while overlapping runs of the same
     # group queue and observe any PR opened by the predecessor.
     concurrency:
-      group: shared-docs-cloud-pages-lane-${{ matrix.group }}
+      group: shared-docs-group-${{ matrix.group }}
       cancel-in-progress: false
     permissions:
       # Delivery (branch push, PR creation, validation dispatch) runs on the
