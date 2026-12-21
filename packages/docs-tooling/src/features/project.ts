@@ -14,22 +14,28 @@ function dependsOn(feature: Feature, id: string, catalog: FeatureCatalog, seen =
   return feature.depends_on.some(parent => parent === id || dependsOn(catalog.get(parent)!, id, catalog, seen))
 }
 
-// A removed row and an added row may never coexist in either published view.
-// Keep both for the structural check and ask the same Markdown parser as merge
-// which paragraphs and tables would be edited as one unit.
-function checkConflicts(source: string, blocks: FeatureBlock[], catalog: FeatureCatalog) {
+function currentBody(block: FeatureBlock): string {
+  if (block.successor?.feature.stage === 'current') return block.successor.text
+  return block.feature.stage === 'current' ? block.after : block.before
+}
+
+function nextBody(block: FeatureBlock): string {
+  return block.successor?.text ?? block.after
+}
+
+function checkConflicts(source: string, blocks: FeatureBlock[], catalog: FeatureCatalog, select: (block: FeatureBlock) => string) {
   const owners = new Map<number, Feature[]>()
   let markdown = ''
   let cursor = 0
   let line = 0
   for (const block of blocks) {
     const prefix = source.slice(cursor, block.start)
-    const body = block.after || block.before
+    const body = select(block)
     markdown += prefix + body
     line += prefix.split('\n').length - 1
     const start = line
     line += body.split('\n').length - 1
-    const end = body.endsWith('\n') ? line : line + 1
+    const end = !body || body.endsWith('\n') ? line : line + 1
     for (let i = start; i < end; i++) {
       const features = owners.get(i) ?? []
       features.push(block.feature)
@@ -77,7 +83,12 @@ export function projectFeatures(source: string, catalog: FeatureCatalog, site: F
   }
 
   const blocks = parseFeatureBlocks(normalized, masked, catalog, site)
-  if (blocks.length > 1) checkConflicts(normalized, blocks, catalog)
+  if (blocks.length > 1) {
+    checkConflicts(normalized, blocks, catalog, currentBody)
+    checkConflicts(normalized, blocks, catalog, nextBody)
+    // Added and removed rows may never coexist in either individual layout.
+    checkConflicts(normalized, blocks, catalog, block => block.after || block.before)
+  }
   const ids = new Set<string>()
   let currentMarkdown = ''
   let nextMarkdown = ''
@@ -86,10 +97,8 @@ export function projectFeatures(source: string, catalog: FeatureCatalog, site: F
     const prefix = normalized.slice(cursor, block.start)
     ids.add(block.feature.id)
     if (block.successor) ids.add(block.successor.feature.id)
-    const current = block.successor?.feature.stage === 'current' ? block.successor.text
-      : block.feature.stage === 'current' ? block.after : block.before
-    currentMarkdown += prefix + current
-    nextMarkdown += prefix + (block.successor?.text ?? block.after)
+    currentMarkdown += prefix + currentBody(block)
+    nextMarkdown += prefix + nextBody(block)
     cursor = block.end
   }
   currentMarkdown += normalized.slice(cursor)

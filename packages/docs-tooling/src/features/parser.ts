@@ -138,10 +138,19 @@ export function parseFeatureBlocks(source: string, masked: string, catalog: Feat
     const standalone = !source.slice(lineStart, open.start).trim() && !source.slice(close.end, lineEnd).trim()
     const start = standalone ? lineStart : open.start
     const end = standalone ? (newline < 0 ? lineEnd : newline + 1) : close.end
-    if (standalone && newline >= 0) {
-      if (before) before += '\n'
-      if (after) after += '\n'
-      if (successor) successor.text += '\n'
+    if (standalone) {
+      const indent = source.slice(lineStart, open.start)
+      const unwrap = (text: string) => {
+        if (!text) return ''
+        const lines = text.split('\n')
+        // Retain the list item's position for inline bodies. Already indented
+        // multiline bodies keep the whitespace they carried inside the tags.
+        const nested = indent && lines.every(line => !line || line.startsWith(indent))
+        return (nested ? text : lines.map(line => line && indent + line).join('\n')) + (newline < 0 ? '' : '\n')
+      }
+      before = unwrap(before)
+      after = unwrap(after)
+      if (successor) successor.text = unwrap(successor.text)
     }
     blocks.push({ start, end, feature, before, after, successor })
   }

@@ -98,3 +98,18 @@ describe('feature projection', () => {
     }
   })
 })
+
+it('checks ownership in the current and successor layouts when replacements split a table', () => {
+  const other = '<Feature id="c"><Current>| c | c |</Current><Next>## Heading</Next></Feature>'
+  expect(() => project(table + rows + other)).toThrow(/FEATURE_CONFLICT_UNORDERED/)
+  const successor = chain.replace('OAB', '| a | b |').replace('OA', '## Separate')
+  expect(() => project(table + successor + '\n<Feature id="c">| c | c |</Feature>')).toThrow(/FEATURE_CONFLICT_UNORDERED/)
+})
+
+it('keeps a replacement inside the same numbered list item', () => {
+  const source = '1. Open.\n\n   ' + chain + '\n\n   Confirm.\n\n2. Finish.'
+  expect(project(source)).toMatchObject({
+    currentMarkdown: source.replace(chain, 'O'),
+    nextMarkdown: source.replace(chain, 'OAB'),
+  })
+})
