@@ -519,6 +519,10 @@ jobs:
           SOURCE: ${{ inputs.source }}
           UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
           SPEC_SHA256: ${{ steps.upstream-spec.outputs.spec_sha256 }}
+          MODE: ${{ inputs.mode }}
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
         run: |
           node <<'NODE'
           const fs = require('node:fs')
@@ -527,25 +531,6 @@ jobs:
           const restMeta = 'packages/docs-tooling/src/reference/rest/meta'
           for (const file of applied.changedFiles) {
             fs.copyFileSync(path.join(process.env.RUNNER_TEMP, process.env.APPLIED, file), path.join(restMeta, 'openapi', file))
-          }
-          // The schema-attribution inventory (conformance/inventory/schema-
-          // inventory.json) derives from the fragment bytes — its sha256 table
-          // pins every fragment — and the change-scoped union below runs its
-          // hermetic drift gate, which demands the committed file equal a
-          // byte-identical regeneration. Regenerate with the very command the
-          // gate runs so a fragment refresh can never strand the inventory
-          // outside the atomic commit (the 11-17/11-19 dispatches failed
-          // exactly there: fragments moved, inventory trailed, PR never
-          // opened). Fragment bytes always move the table (per-fragment
-          // sha256), so a zero-diff regeneration is impossible here.
-          if (applied.changedFiles.length > 0) {
-            const {status, stderr} = require('node:child_process').spawnSync(
-              process.execPath,
-              ['packages/docs-tooling/src/reference/rest/conformance/inventory/generate-inventory.mjs'],
-              {encoding: 'utf8'},
-            )
-            if (status !== 0) throw new Error(`schema-inventory regeneration failed: ${stderr}`)
-            console.log('schema-attribution inventory regenerated from the landed fragments')
           }
           if (applied.titleLog.length > 0) {
             fs.copyFileSync(path.join(process.env.RUNNER_TEMP, process.env.APPLIED, 'titles.json'), path.join(restMeta, 'titles.json'))
@@ -560,6 +545,68 @@ jobs:
               }
             }
           }
+          // PR-9 (H13): surface missing zh-CN titles.json mappings as
+          // same-refresh proposals instead of a late build:zh-CN failure.
+          // Deterministic mappings (operations that already carry an
+          // x-i18n.zh-CN summary) need no model; genuinely untranslated
+          // summaries are proposed by the shared translation stage. Merging
+          // the refresh PR is the human approval of every proposal.
+          let titlesRun = null
+          if (process.env.MODE && process.env.MODE !== 'report') {
+            // PR-9 (H13): surface missing zh-CN titles.json mappings as
+            // same-refresh proposals instead of a late build:zh-CN failure.
+            // Deterministic mappings (operations that already carry an
+            // x-i18n.zh-CN summary) need no model; genuinely untranslated
+            // summaries are proposed by the shared translation stage. The
+            // stage runs as a synchronous child (the land script is CJS) and
+            // any titles failure throws before a single byte is committed.
+            // Merging the refresh PR is the human approval of every proposal.
+            const titlesArgs = [
+              'scripts/rest-upstream/titles-proposals.js',
+              '--mode', process.env.MODE,
+              '--openapi-dir', path.join(restMeta, 'openapi'),
+              '--titles', path.join(restMeta, 'titles.json'),
+              '--report', path.join(process.env.RUNNER_TEMP, process.env.STAGING, 'titles-proposals-report.json'),
+              '--pending', path.join(process.env.RUNNER_TEMP, process.env.STAGING, 'titles-pending.json'),
+              '--api-key-env', 'AGENTIC_PROVIDER_API_KEY',
+              '--source', process.env.SOURCE,
+            ]
+            if (process.env.REST_UPSTREAM_AGENT_BASE_URL) titlesArgs.push('--base-url', process.env.REST_UPSTREAM_AGENT_BASE_URL)
+            if (process.env.REST_UPSTREAM_AGENT_MODEL) titlesArgs.push('--model', process.env.REST_UPSTREAM_AGENT_MODEL)
+            const {status, stdout, stderr} = require('node:child_process').spawnSync(
+              process.execPath,
+              titlesArgs,
+              {encoding: 'utf8'},
+            )
+            if (status !== 0) throw new Error(`titles proposals failed: ${stderr || stdout}`)
+            console.log(stdout.trim())
+            const titlesReportPath = path.join(process.env.RUNNER_TEMP, process.env.STAGING, 'titles-proposals-report.json')
+            titlesRun = JSON.parse(fs.readFileSync(titlesReportPath, 'utf8'))
+          }
+          // The schema-attribution inventory (conformance/inventory/schema-
+          // inventory.json) derives from the fragment bytes — its sha256 table
+          // pins every fragment — and the change-scoped union below runs its
+          // hermetic drift gate, which demands the committed file equal a
+          // byte-identical regeneration. Regenerate with the very command the
+          // gate runs so a fragment refresh can never strand the inventory
+          // outside the atomic commit (the 11-17/11-19 dispatches failed
+          // exactly there: fragments moved, inventory trailed, PR never
+          // opened). Fragment bytes always move the table (per-fragment
+          // sha256), so a zero-diff regeneration is impossible here. Titles
+          // proposals (H13) can update fragments too (model-proposed
+          // x-i18n.zh-CN summaries), so the fragment-changed condition covers
+          // both sources and runs after the titles block above.
+          const fragmentsChanged = applied.changedFiles.length > 0
+            || (titlesRun ? titlesRun.writtenFragments.length > 0 : false)
+          if (fragmentsChanged) {
+            const {status, stderr} = require('node:child_process').spawnSync(
+              process.execPath,
+              ['packages/docs-tooling/src/reference/rest/conformance/inventory/generate-inventory.mjs'],
+              {encoding: 'utf8'},
+            )
+            if (status !== 0) throw new Error(`schema-inventory regeneration failed: ${stderr}`)
+            console.log('schema-attribution inventory regenerated from the landed fragments')
+          }
           // The lifecycle-evidence bootstrap pins an inventory hash over the
           // fragment bytes; a refresh legitimately changes those bytes while
           // every lifecycle value stays frozen (the applier refuses x-*
@@ -569,7 +616,7 @@ jobs:
           // mirror/addition coordinate); any other lifecycle drift still
           // fails closed right here instead of as an opaque digest mismatch
           // at the gate.
-          if (applied.changedFiles.length > 0) {
+          if (fragmentsChanged) {
             const {refreshLifecycleEvidenceInventory} = require('./scripts/rest-upstream/refresh-lifecycle-inventory')
             const appliedFile = path.join(process.env.RUNNER_TEMP, process.env.APPLIED, 'applied.json')
             const inventory = refreshLifecycleEvidenceInventory({root: process.cwd(), restMeta, appliedFile})

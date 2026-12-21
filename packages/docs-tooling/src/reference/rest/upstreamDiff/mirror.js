@@ -832,9 +832,15 @@ function undescribedNodes(value) {
     return nodes
 }
 
-// The three-locale invariant (PR #964 review): any prose a mirror/addition
-// introduces must carry zh-CN AND ja-JP before the applier touches a fragment.
-function isTranslationComplete(value) {
+// Per-locale prose invariant (PR-9 / H13-H14): a mirror/addition subtree must
+// carry zh-CN before anything lands (the zh gate is the fail-closed primary);
+// ja-JP is produced in the same translation stage run but stays an independent
+// locale — its pending keys are reported per locale and never block a zh
+// landing. Call with no locale (or `null`) to require both, which keeps the
+// legacy three-locale invariant available to publish-time checks.
+function isTranslationComplete(value, locale = null) {
+    if (locale === 'zh-CN') return proseNodes(value).every(node => hasLanguage(node, 'zh-CN'))
+    if (locale === 'ja-JP') return proseNodes(value).every(node => hasLanguage(node, 'ja-JP'))
     return proseNodes(value).every(node => hasLanguage(node, 'zh-CN') && hasLanguage(node, 'ja-JP'))
 }
 

@@ -39,6 +39,17 @@ translation:
     files:
       - packages/docs-tooling/src/reference/terraform/meta/i18n/zh-CN.json
     scope: full
+    # PR-9 (H13): attribute descriptions are keyed by the stable
+    # `<page-slug>#<attribute-path>` identity instead of the English source
+    # string; legacy string-key overlays stay readable and migrate on the
+    # first stage/apply run. The English source stays bound per key through
+    # the provenance sidecar's sourceHash. Examples/import code blocks and
+    # the generator's static section labels are locale-invariant. ja-JP
+    # (H14) is a follow-up slice: the translation module is
+    # locale-parameterized, and the ja publication surfaces (generator
+    # locales, section labels, derivation manifests, sync-candidate paths)
+    # must land with it.
+    descriptions_key: identity
   gate:
     report: pending-list
     stage: fail-closed

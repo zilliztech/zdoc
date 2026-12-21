@@ -195,11 +195,28 @@ function loadTranslations(fragmentRoot, locale) {
   if (value.descriptions !== undefined && (typeof value.descriptions !== 'object' || Array.isArray(value.descriptions))) {
     fail('TERRAFORM_TRANSLATION_DESCRIPTIONS', file)
   }
+  if (value.identityDescriptions !== undefined && typeof value.identityDescriptions !== 'boolean') {
+    fail('TERRAFORM_TRANSLATION_DESCRIPTIONS', `${file}: identityDescriptions must be a boolean`)
+  }
   return value
+}
+
+// PR-9 (H13): attribute descriptions are keyed by the stable
+// `<page-slug>#<attribute-path>` identity instead of the English source
+// string. Overlays without `identityDescriptions` keep the legacy
+// English-string keying and stay readable (the next stage/apply run migrates
+// them into the identity format).
+function isIdentityDescriptions(translations) {
+  return translations?.identityDescriptions === true
+}
+
+function descriptionIdentityKey(pageSlug, attributePath) {
+  return `${pageSlug}#${attributePath}`
 }
 
 function assertTranslationsComplete(pages, translations, locale) {
   if (!translations) fail('TERRAFORM_TRANSLATION_MISSING', locale)
+  const identity = isIdentityDescriptions(translations)
   const summaries = translations.summaries ?? {}
   const descriptions = translations.descriptions ?? {}
   const missing = []
@@ -207,9 +224,11 @@ function assertTranslationsComplete(pages, translations, locale) {
     if (typeof summaries[page.slug] !== 'string' || summaries[page.slug].trim() === '') {
       missing.push(`${page.slug} summary`)
     }
-    walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], attribute => {
-      if (attribute.description && typeof descriptions[attribute.description] !== 'string') {
-        missing.push(`${page.name}.${attribute.name} description`)
+    walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], (attribute, attributePath) => {
+      if (!attribute.description) return
+      const key = identity ? descriptionIdentityKey(page.slug, attributePath) : attribute.description
+      if (typeof descriptions[key] !== 'string') {
+        missing.push(identity ? `${page.name}.${attributePath} description` : `${page.name}.${attribute.name} description`)
       }
     })
   }
@@ -221,6 +240,13 @@ function assertTranslationsComplete(pages, translations, locale) {
 function pageSummary(page, locale, translations) {
   if (locale === 'en') return page.summary
   return translations.summaries[page.slug]
+}
+
+function attributeDescription(attribute, locale, translations, identity = null) {
+  if (locale === 'en') return attribute.description
+  if (!attribute.description) return ''
+  if (identity !== null) return translations.descriptions[identity] ?? ''
+  return translations.descriptions[attribute.description] ?? ''
 }
 
 // Release-channel vocabulary for the per-page gate (fragment `nextChannel`),
@@ -252,11 +278,6 @@ function readTerraformLandingGate(fragmentRoot = META_DIR) {
   const page = JSON.parse(fs.readFileSync(providerPath, 'utf8'))
   assertPageShape(page, 'provider.json')
   return resolveNextChannel(page)
-}
-
-function attributeDescription(attribute, locale, translations) {
-  if (locale === 'en') return attribute.description
-  return attribute.description ? translations.descriptions[attribute.description] : ''
 }
 
 function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
@@ -315,7 +336,9 @@ module.exports = {
   assertTranslationsComplete,
   attributeDescription,
   buildInventory,
+  descriptionIdentityKey,
   fragmentPathFor,
+  isIdentityDescriptions,
   loadCategories,
   loadPages,
   loadTranslations,

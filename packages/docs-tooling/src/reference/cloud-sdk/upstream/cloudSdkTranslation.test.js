@@ -1132,3 +1132,240 @@ test('legacy summary-only mode stays byte-identical and does not require reviewe
         fs.rmSync(root, {recursive: true, force: true})
     }
 })
+
+// ---------------------------------------------------------------------------
+// PR-8 production enablement: the P3b run controls (pilot scope, budget and
+// deadline caps, replay artifact, preservation guarantees). Every test uses
+// injected fake clients; zero network and zero real model calls.
+
+test('P3b pilot page subset consumes a deterministic subset, gates only its universe and preserves out-of-scope bytes', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root, {includeSingleLineDocstrings: true})
+        const beforeZh = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const pilot = {pageSlugs: ['/cloud-sdk/services/alerts']}
+        const calls = []
+        // Report: only the alerts-page fields are pending; every other field
+        // (including transportParameters) stays out of the declared universe.
+        const report = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'report',
+            pilot,
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(calls.length, 0)
+        assert.equal(report.pending.complete, false)
+        assert.ok(report.pending.pending.length > 0)
+        const alertKeys = report.pending.pending.filter(entry => entry.key.includes('alerts'))
+        assert.equal(alertKeys.length + 1, report.pending.pending.length, 'the pilot universe is exactly the alerts-page subset plus the shared transport prose')
+        assert.equal(report.pending.sections.transportParameters.total, 1, 'transport stays in every pilot universe (the sections allowlist governs it)')
+        assert.equal(report.pending.sections.paramDescriptions.pending, report.pending.pending.filter(entry => entry.section === 'paramDescriptions').length)
+        assert.deepEqual(report.pilot, {pageSlugs: ['/cloud-sdk/services/alerts'], sections: []})
+        // Stage gate passes when only the pilot universe is complete? No:
+        // the pilot universe still needs translating first, so apply runs.
+        const applied = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            pilot,
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls}),
+        })
+        const requested = calls.flat()
+        assert.ok(requested.length > 0)
+        assert.ok(requested.every(key => key.includes('alerts') || key === 'transportParameters'), `the pilot consumes only alerts keys plus transport: ${requested.join(', ')}`)
+        assert.equal(applied.pending.complete, true, 'the pilot universe completes in one run')
+        assert.throws(() => assertGate({pending: report.pending, mode: 'apply'}), /TRANSLATION_INCOMPLETE/, 'the pre-apply report gate still fails closed')
+        assert.doesNotThrow(() => assertGate({pending: applied.pending, mode: 'apply'}), 'the post-apply pilot universe gates clean')
+        const overlay = readJson(overlayPath(root, 'zh-CN'))
+        const before = JSON.parse(beforeZh)
+        assert.equal(overlay.summaries['/cloud-sdk/services/alerts'], `译文：Reviewed English summary for /cloud-sdk/services/alerts.`)
+        assert.equal(overlay.summaries['/cloud-sdk/services/clusters'], before.summaries['/cloud-sdk/services/clusters'], 'out-of-pilot summaries keep their committed bytes')
+        assert.ok(typeof overlay.transportParameters === 'string', 'the shared transport prose is translated with every pilot')
+        assert.ok(overlay.paramDescriptions['alerts#create_alert_rule'], 'in-pilot params are written')
+        assert.equal(overlay.paramDescriptions['clusters#list_clusters'], undefined, 'out-of-pilot params are not written')
+        assert.equal(fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8') === beforeZh, false, 'the pilot apply wrote the alerts subset')
+        const provenance = readP3bProvenance(root, 'zh-CN')
+        assert.ok(provenance.entries.transportParameters)
+        assert.ok(provenance.entries['param:alerts#create_alert_rule#rule_name'])
+        assert.equal(provenance.entries['param:clusters#list_clusters#page_size'], undefined, 'out-of-pilot provenance is not invented')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b pilot sections restriction retranslates only that section and preserves every other overlay byte and provenance binding', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root, {includeSingleLineDocstrings: true})
+        // Phase 1: complete full-scope zh overlay + provenance.
+        const first = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls: []}),
+        })
+        assert.equal(first.pending.complete, true)
+        const overlayAfterFull = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const provenanceAfterFull = fs.readFileSync(provenancePath(root, 'zh-CN'), 'utf8')
+        // Phase 2: retranslate one docstring under a docstrings-only pilot.
+        const changedKey = 'docstring:alerts#create_alert_rule'
+        const calls = []
+        const second = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            pilot: {sections: ['docstrings']},
+            changedKeys: [changedKey],
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls, translationFor: item => `改译：${item.text}`}),
+        })
+        assert.deepEqual(calls.flat(), [changedKey], 'only the pilot section key is consumed')
+        assert.equal(second.pending.complete, true)
+        const overlayAfter = readJson(overlayPath(root, 'zh-CN'))
+        const overlayBefore = JSON.parse(overlayAfterFull)
+        assert.notEqual(overlayAfter.docstrings['alerts#create_alert_rule'], overlayBefore.docstrings['alerts#create_alert_rule'], 'the changed docstring retranslated')
+        for (const section of ['summaries', 'paramDescriptions', 'transportParameters']) {
+            assert.deepEqual(overlayAfter[section], overlayBefore[section], `the ${section} bytes are preserved verbatim by the pilot rewrite`)
+        }
+        const provenanceAfter = readP3bProvenance(root, 'zh-CN')
+        const provenanceBefore = JSON.parse(provenanceAfterFull)
+        assert.equal(provenanceAfter.entries[changedKey].sourceHash, provenanceBefore.entries[changedKey].sourceHash, 'the changed key rebinds to the same reviewed English source hash')
+        for (const key of Object.keys(provenanceBefore.entries)) {
+            if (key === changedKey) continue
+            assert.deepEqual(provenanceAfter.entries[key], provenanceBefore.entries[key], `provenance binding ${key} is preserved by the pilot apply`)
+        }
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b budget cap degrades to budget-exhausted pending with zero model calls and no writes', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root, {includeSingleLineDocstrings: true})
+        const beforeZh = fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8')
+        const calls = []
+        const stage = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: {maxCostUsd: 0},
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(calls.length, 0, 'an exhausted budget makes zero model calls')
+        assert.equal(stage.result.status, 'degraded')
+        assert.ok(stage.result.counts.calls === 0)
+        assert.equal(stage.pending.complete, false)
+        assert.ok(stage.pending.pending.length > 0)
+        assert.equal(fs.readFileSync(overlayPath(root, 'zh-CN'), 'utf8'), beforeZh, 'a degraded apply writes no overlay')
+        // The staged overlay already exists, so its existing entries are
+        // provenance-tracked exactly like a healthy apply — but no reviewed or
+        // translated binding may be invented for translations that never ran.
+        const provenance = readP3bProvenance(root, 'zh-CN')
+        assert.equal(provenance.exists, true)
+        for (const entry of Object.values(provenance.entries)) {
+            assert.ok(!['reviewed', 'translated'].includes(entry.provenance), 'a degraded apply invents no reviewed/translated binding')
+        }
+        for (const mode of ['stage', 'apply', 'publish']) {
+            assert.throws(() => assertGate({pending: stage.pending, mode}), /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/)
+        }
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b deadline cap degrades to deadline pending with zero model calls', async () => {
+    const root = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(root, {includeSingleLineDocstrings: true})
+        const calls = []
+        const stage = await runCloudSdkTranslation({
+            metaDir: root,
+            locale: 'ja-JP',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: {deadlineMs: 0},
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(calls.length, 0, 'an exhausted deadline makes zero model calls')
+        assert.equal(stage.result.status, 'degraded')
+        assert.equal(stage.result.reason, 'deadline')
+        assert.equal(stage.pending.complete, false)
+        assert.throws(() => assertGate({pending: stage.pending, mode: 'apply'}), /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('P3b replay from a recorded decisions artifact re-validates offline with zero model calls', async () => {
+    const first = copyMeta()
+    const second = copyMeta()
+    try {
+        prepareP3bReviewedEnglish(first, {includeSingleLineDocstrings: true})
+        prepareP3bReviewedEnglish(second, {includeSingleLineDocstrings: true})
+        // Record a run's accepted decisions into the replay artifact shape
+        // (one JSONL line per accepted key: {id, translation}).
+        const calls = []
+        const recorded = await runCloudSdkTranslation({
+            metaDir: first,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            client: p3bFakeClient({calls}),
+        })
+        assert.equal(recorded.pending.complete, true)
+        const accepted = recorded.result.applied
+        const artifact = path.join(first, 'translation-decisions.jsonl')
+        writeJson(artifact, null)
+        fs.writeFileSync(artifact, `${accepted.map(entry => JSON.stringify({id: entry.key, translation: entry.translation})).join('\n')}\n`)
+        // Replay on an identical staged tree at zero cost reproduces the same
+        // overlay bytes.
+        const replayCalls = []
+        const replayed = await runCloudSdkTranslation({
+            metaDir: second,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            replayDecisionsPath: artifact,
+            client: p3bFakeClient({calls: replayCalls, fail: true}),
+        })
+        assert.equal(replayCalls.length, 0, 'replay never calls a model')
+        assert.equal(replayed.result.mode, 'apply')
+        assert.equal(replayed.result.runtime.replay.used, true)
+        assert.equal(replayed.pending.complete, true)
+        assert.equal(
+            fs.readFileSync(overlayPath(second, 'zh-CN'), 'utf8'),
+            fs.readFileSync(overlayPath(first, 'zh-CN'), 'utf8'),
+            'replay reproduces the recorded overlay bytes',
+        )
+        // An invalid recorded translation (here: an empty text) is rejected
+        // and its key stays pending.
+        const invalidArtifact = path.join(first, 'invalid-decisions.jsonl')
+        fs.writeFileSync(invalidArtifact, `${JSON.stringify({id: 'transportParameters', translation: ''})}\n`)
+        const invalid = await runCloudSdkTranslation({
+            metaDir: second,
+            locale: 'zh-CN',
+            translationScope: 'full',
+            mode: 'apply',
+            limits: P3B_LIMITS,
+            changedKeys: ['transportParameters'],
+            replayDecisionsPath: invalidArtifact,
+            client: p3bFakeClient({calls: replayCalls, fail: true}),
+        })
+        assert.equal(invalid.pending.complete, false, 'an invalid replay decision is rejected and stays pending')
+        assert.equal(invalid.pending.pending.find(entry => entry.key === 'transportParameters').reason, 'changed', 'the explicitly changed transport key reports pending after the rejected replay')
+    } finally {
+        fs.rmSync(first, {recursive: true, force: true})
+        fs.rmSync(second, {recursive: true, force: true})
+    }
+})

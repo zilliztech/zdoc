@@ -538,7 +538,10 @@ test('enabled Terraform prose-patch agent applies on staged pages, renders the P
         assert.equal(installed.attributes.find(attribute => attribute.name === 'name').description, 'The cluster display name.')
         const overlay = JSON.parse(fs.readFileSync(path.join(metaDir, 'i18n', 'zh-CN.json'), 'utf8'))
         assert.equal(overlay.summaries['/terraform/resources/zillizcloud_cluster'], '译:Managed Zilliz Cloud cluster.')
-        assert.equal(overlay.descriptions['The cluster display name.'], '译:The cluster display name.')
+        // PR-9 (H13): apply migrates the overlay to identity keys; the
+        // agent-updated attribute follows its stable page/attribute identity.
+        assert.equal(overlay.identityDescriptions, true)
+        assert.equal(overlay.descriptions['/terraform/resources/zillizcloud_cluster#name'], '译:The cluster display name.')
         const decisionsPath = path.join(metaDir, 'upstream', 'decisions.jsonl')
         const records = fs.readFileSync(decisionsPath, 'utf8').trim().split('\n').map(line => JSON.parse(line))
         assert.equal(records.length, 1)

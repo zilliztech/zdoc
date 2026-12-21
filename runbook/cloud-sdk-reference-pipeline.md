@@ -344,6 +344,63 @@ and `ja-JP` when full scope is enabled. The manual registry still publishes
 zh-CN only (`localizedSites: ['zh-CN']`); ja-JP publication is a separate
 activation step, and no live model call is enabled by the offline contract.
 
+### P3b production enablement (PR-8)
+
+The enablement switch is **off unless explicitly configured**. Three layers,
+highest precedence first: the `--p3b-translation true` refresh flag, the
+`CLOUD_SDK_P3B_TRANSLATION_ENABLED` variable (workflow var or env), and the
+lane config `translation.p3b.enabled`. An enabled run activates the full
+scope, processes zh-CN + ja-JP in the same refresh (H.13/H.14), and fails
+closed on any pending key exactly like PR-7; an explicit
+`--translation-scope summaries` together with the switch is a conflict error.
+With the switch off, every run stays on the legacy summaries-only behavior
+byte-identically, and P3b limits/pilot/replay never apply.
+
+Per-run controls (lane config `translation.p3b`, env vars
+`CLOUD_SDK_P3B_TRANSLATION_*`, or the matching CLI flags):
+
+- `max_items` — deterministic per-run item cap; over the cap processes a
+  deterministic prefix and lists the rest as pending
+  (`process-partial-with-pending`).
+- `budget_usd` — per-run USD cost cap through the shared D6 account
+  (`AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY` chain; no new credentials).
+  There is no committed budget: a real paid run must set one explicitly for
+  that dispatch, and tests/CI never authorize cost.
+- `deadline_ms`, `max_concurrency`, `retry_attempts`, `retry_delay_ms`,
+  `overflow` — shared runtime execution caps; every degrade lands in the
+  pending artifact and the fail-closed gate.
+- `pilot.sections` / `pilot.page_slugs` — the deterministic in-scope subset
+  shared with the generator completeness gate. A pilot run translates (and
+  requires) exactly the declared subset; out-of-scope fields keep their
+  already-published localized bytes (or render their English source when no
+  translation exists yet). `examples`, titles and static labels are never
+  valid pilot sections (H.12/H.16).
+- `--translation-replay <artifact>` — re-validate a recorded translation
+  decisions JSONL artifact at zero cost (`--agent-decisions` equivalent);
+  replay never overwrites its input artifact.
+
+The workflow (`cloud-sdk-upstream-refresh.yml`) exposes the switch and the
+caps as validated dispatch inputs; invalid values warn and fall back to the
+lane config instead of reaching the CLI.
+
+#### ja-JP publication activation
+
+ja-JP output rides the English site publication (the CLI-lane
+docusaurus-i18n model): while `translation.overlay.scope: full` is committed,
+`publish-group --site en --group cloud-sdk` also generates
+`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk` and
+`generated/ja-JP/manifests/cloud-sdk-derivation.json`, both gated by the same
+fail-closed completeness check. Activation checklist (one reviewed PR):
+
+1. Land complete reviewed English curation and complete zh/ja overlays plus
+   provenance (P3b `report` must be complete for both locales).
+2. Flip `translation.overlay.scope` to `full` in the cloud-sdk lane config,
+   and add the two ja-JP paths above to `deploy/contracts/master-tooling-sync.json`
+   (`devOwnedPaths`/derived sets) in the same change.
+3. Verify `pnpm test:cloud-sdk-publication-contract`, `pnpm test:cloud-sdk-upstream`,
+   and the en/zh/ja publish-group validations, then let the master→dev sync
+   propagate. Until the flip, every build stays byte-identical.
+
 ## When the watchdog fails
 
 1. Read `gh run view <run_id> --log-failed` for the failing step.

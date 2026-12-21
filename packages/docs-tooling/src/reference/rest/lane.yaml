@@ -24,7 +24,11 @@ source:
       repository: milvus-io/milvus
       track: master
       api_surface: data-plane
-      agents: []
+      agents:
+        # PR-9 (H13): the data plane no longer keeps a legacy translation
+        # path — its mirrors/additions run the same shared zh-CN/ja-JP
+        # translation stage as the control plane in the same refresh/PR.
+        - translate-additions
   settlement:
     branch_prefix: rest-upstream-refresh
     pr_label: rest-upstream-refresh

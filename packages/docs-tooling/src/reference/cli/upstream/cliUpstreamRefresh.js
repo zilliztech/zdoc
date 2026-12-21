@@ -162,6 +162,12 @@ function writeRefreshReport(report, outDir) {
     if (report.narrative?.translationPending) {
         fs.writeFileSync(path.join(outDir, 'translation-pending.json'), `${JSON.stringify(report.narrative.translationPending, null, 2)}\n`)
     }
+    // PR-9 (H14): locale-scoped pending artifacts — the ja-JP gate is
+    // independent, so its exact pending list rides the run evidence too.
+    for (const [locale, entry] of Object.entries(report.narrative?.translations ?? {})) {
+        if (locale === 'zh-CN' || !entry.pending) continue
+        fs.writeFileSync(path.join(outDir, `translation-pending.${locale}.json`), `${JSON.stringify(entry.pending, null, 2)}\n`)
+    }
     return report
 }
 
@@ -221,12 +227,17 @@ function renderRefreshReportMarkdown(report) {
         list('seeded options', seededOptions)
         list('skipped hidden commands', skippedHiddenCommands)
         const translation = report.narrative.translation
-        lines.push(`- pending zh-CN x-i18n keys (shared translation stage; report lists pending, stage/apply/publish fail closed): ${pendingTranslations.length}`)
+        lines.push(`- pending zh-CN x-i18n keys (shared translation stage; report lists pending per locale, stage/apply/publish fail closed): ${pendingTranslations.length}`)
         list('pending translations', pendingTranslations)
         lines.push(`- zh-CN translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        for (const [locale, entry] of Object.entries(report.narrative.translations ?? {})) {
+            if (locale === 'zh-CN') continue
+            lines.push(`- ${locale} translations complete: ${entry.translationsComplete ? 'yes' : 'no'} (${entry.pendingTranslations.length} pending)`)
+            list(`pending ${locale} translations`, entry.pendingTranslations)
+        }
         if (translation) lines.push(`- translation stage: mode ${translation.mode}${translation.complete ? ', complete' : ', pending'}`)
         if (report.narrative.legacySeedTranslations?.length > 0) {
-            lines.push(`- ja-JP legacy seeds (provenance=seed, independent of the zh-CN gate): ${report.narrative.legacySeedTranslations.length}`)
+            lines.push(`- ja-JP seeds re-translated in the same run (seeds never count as reviewed): ${report.narrative.legacySeedTranslations.length}`)
         }
         if (generation) lines.push(`- generation smoke gate: ${generation.pages} English/zh pages`)
     }
@@ -241,7 +252,7 @@ function renderRefreshReportMarkdown(report) {
     lines.push('- [ ] the target tag is the intended release and the provenance PR is the version bump')
     lines.push('- [ ] `--verify-skeleton` reproduces the committed baseline at the new pin')
     lines.push('- [ ] seeded commands and options above are curated; hidden commands stay ledger-gated')
-    lines.push('- [ ] pending zh-CN x-i18n keys listed above are completed by the shared translation stage; do not merge untranslated mechanical ja-JP seeds as zh-CN')
+    lines.push('- [ ] pending per-locale x-i18n keys listed above are completed by the shared translation stage; seeds and pending entries in either locale never merge as reviewed')
     if (report.narrative?.agent && report.narrative.agent.status !== 'off') {
         lines.push(report.narrative.agent.mode === 'apply'
             ? '- [ ] re-read the prose-patch agent applied entries above; model-drafted prose is validated, not human-written'

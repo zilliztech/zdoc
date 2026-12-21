@@ -864,7 +864,7 @@ test('P3b full generation renders localized prose for zh-CN and ja-JP while titl
     assert.ok(zhMethod.includes('from zilliz_sdk import ZillizCloudClient'), 'example code stays invariant')
     assert.ok(!zhMethod.includes('【中文】from zilliz_sdk'), 'examples are never translated')
 
-    const jaRoot = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk'
+    const jaRoot = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk'
     const jaMethod = fs.readFileSync(path.join(out, jaRoot, 'services/notebooks/clone.md'), 'utf8')
     assert.ok(jaMethod.includes('【日本語】'))
     assert.ok(jaMethod.includes(ja.overlay.docstrings['notebooks#clone']))
@@ -910,6 +910,169 @@ test('P3b full generation rejects orphan translation overlay keys fail-closed', 
       () => generateP3bWith(root, path.join(root, 'out'), ['zh-CN']),
       /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY: zh-CN: docstring:clusters#list_clusters/,
     )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+// ---------------------------------------------------------------------------
+// PR-8 P3b pilot scope: the generator completeness gate and the render-time
+// resolver share the translation stage's deterministic pilot filter, so a
+// pilot-authorized build is fail-closed inside its declared subset while
+// out-of-scope fields keep their already-published localized bytes (or fall
+// back to English when no translation exists yet).
+
+function generatePilotWith(root, outputRoot, locales, translationPilot) {
+  return generateReference({
+    locales,
+    outputRoot,
+    fragmentRoot: root,
+    sidebarLocales: locales,
+    translationScope: 'full',
+    ...(translationPilot !== undefined ? {translationPilot} : {}),
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+  })
+}
+
+test('P3b pilot sections gate requires exactly the declared subset and renders it localized', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    writeReviewedEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+    // Only the transport section is declared in scope; zh-CN keeps its
+    // committed summaries and gains the localized transport prose, while no
+    // docstring/param translation is required.
+    writeJson(translationsPath(root, 'zh-CN'), {
+      locale: 'zh-CN',
+      summaries: Object.fromEntries(loadPages(root).pages.map(page => [page.slug, `中文摘要 ${page.slug}`])),
+      transportParameters: `中文：${loadTransportParametersFragment(root)}`,
+    })
+    writeJson(translationProvenancePath(root, 'zh-CN'), {
+      schemaVersion: '1.0',
+      locale: 'zh-CN',
+      entries: {
+        transportParameters: {
+          sourceHash: sha256Text(loadTransportParametersFragment(root)),
+          provenance: 'translated',
+          sourceKind: 'reviewed_english',
+          section: 'transportParameters',
+          key: 'transportParameters',
+        },
+      },
+    })
+    const out = path.join(root, 'out')
+    const result = generatePilotWith(root, out, ['zh-CN'], {sections: ['transportParameters']})
+    assert.equal(result.files.length, PAGE_COUNT)
+    const method = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/services/clusters/list_clusters.md'), 'utf8')
+    assert.match(method, /中文：/, 'the in-scope transport section renders localized')
+    assert.match(method, /中文摘要 \/cloud-sdk\/services\/clusters\/list_clusters/, 'the committed zh summary keeps rendering (pilot never regresses published bytes)')
+    assert.match(method, /Reviewed English description for clusters#list_clusters page_size/, 'out-of-scope params fall back to their reviewed English source bytes, never a partial translation')
+    assert.doesNotMatch(method, /中文Reviewed English description for clusters/, 'out-of-scope params are not partially translated')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('P3b pilot gate fails closed when an in-scope key lacks its translation or provenance binding', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    writeReviewedEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+    writeJson(translationsPath(root, 'zh-CN'), {
+      locale: 'zh-CN',
+      summaries: Object.fromEntries(loadPages(root).pages.map(page => [page.slug, `中文摘要 ${page.slug}`])),
+      transportParameters: `中文：${loadTransportParametersFragment(root)}`,
+    })
+    // No provenance at all: the in-scope transport key is pending-unreviewed.
+    assert.throws(
+      () => generatePilotWith(root, path.join(root, 'out'), ['zh-CN'], {sections: ['transportParameters']}),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN: transportParameters/,
+    )
+    // The same tree still fails closed without the pilot (full universe),
+    // naming the out-of-scope fields first — the pilot genuinely narrows the
+    // gate instead of silently passing a partial overlay.
+    assert.throws(
+      () => generatePilotWith(root, path.join(root, 'out'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN: summary:\/cloud-sdk \(pending-unreviewed: missing-provenance\)/,
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('P3b pilot page subset requires only those pages and renders uncovered pages in English fallback', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    writeReviewedEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+    const alerts = '/cloud-sdk/services/alerts'
+    const fields = {}
+    const collected = require('./cloudSdkTranslationContract').collectCloudSdkP3bFields({fragmentRoot: root, pages})
+    for (const field of collected.fields.filter(entry => entry.sourceStatus === 'reviewed')) {
+      const pageSlug = field.pageSlug ?? ''
+      if (pageSlug !== alerts && pageSlug !== '/cloud-sdk/services/alerts/create_alert_rule' && pageSlug !== '/cloud-sdk/services/alerts/list_alert_rules') continue
+      if (field.section === 'summaries') fields[`${field.key}`] = `中文${field.sourceText}`
+      else if (field.section === 'transportParameters') continue
+      else if (field.section === 'docstrings') fields[`${field.key}`] = `中文${field.sourceText}`
+      else fields[`${field.key}`] = `中文${field.sourceText}`
+    }
+    // Seed from the committed zh overlay (the real backfill flow preserves
+    // out-of-scope entries; nothing rewrites them), then add the alerts-page
+    // translations the pilot authorized.
+    const committedZh = JSON.parse(fs.readFileSync(translationsPath(root, 'zh-CN'), 'utf8'))
+    const overlay = {locale: 'zh-CN', summaries: {...committedZh.summaries}}
+    const provenance = {schemaVersion: '1.0', locale: 'zh-CN', entries: {}}
+    for (const page of pages) {
+      provenance.entries[`summary:${page.slug}`] = {
+        sourceHash: collected.fields.find(entry => entry.key === `summary:${page.slug}`).sourceHash,
+        provenance: 'translated',
+        sourceKind: 'reviewed_english',
+        section: 'summaries',
+        key: page.slug,
+      }
+    }
+    for (const [key, value] of Object.entries(fields)) {
+      const section = require('./cloudSdkTranslationContract').sectionForCanonicalKey(key)
+      if (section === 'summaries') overlay.summaries[key.slice('summary:'.length)] = value
+      else if (section === 'docstrings') {
+        overlay.docstrings = overlay.docstrings ?? {}
+        overlay.docstrings[key.slice('docstring:'.length)] = value
+      } else if (section === 'paramDescriptions') {
+        const rest = key.slice('param:'.length)
+        const sep = rest.lastIndexOf('#')
+        overlay.paramDescriptions = overlay.paramDescriptions ?? {}
+        overlay.paramDescriptions[rest.slice(0, sep)] = overlay.paramDescriptions[rest.slice(0, sep)] ?? {}
+        overlay.paramDescriptions[rest.slice(0, sep)][rest.slice(sep + 1)] = value
+      }
+      provenance.entries[key] = {
+        sourceHash: collected.fields.find(entry => entry.key === key).sourceHash,
+        provenance: 'translated',
+        sourceKind: 'reviewed_english',
+        section,
+        key,
+      }
+    }
+    // The shared transport prose is in every pilot universe (the sections
+    // allowlist governs it), so the fixture translates it too.
+    overlay.transportParameters = `中文：${loadTransportParametersFragment(root)}`
+    provenance.entries.transportParameters = {
+      sourceHash: collected.fields.find(entry => entry.key === 'transportParameters').sourceHash,
+      provenance: 'translated',
+      sourceKind: 'reviewed_english',
+      section: 'transportParameters',
+      key: 'transportParameters',
+    }
+    writeJson(translationsPath(root, 'zh-CN'), overlay)
+    writeJson(translationProvenancePath(root, 'zh-CN'), provenance)
+    const out = path.join(root, 'out')
+    const result = generatePilotWith(root, out, ['zh-CN'], {pageSlugs: ['/cloud-sdk/services/alerts']})
+    assert.equal(result.files.length, PAGE_COUNT, 'every page still generates; the pilot only narrows the required subset')
+    const covered = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/services/alerts/create_alert_rule.md'), 'utf8')
+    assert.match(covered, /中文Reviewed English description for alerts#create_alert_rule rule_name/, 'the covered page renders its localized params')
+    const uncovered = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/services/clusters/list_clusters.md'), 'utf8')
+    assert.match(uncovered, /中文摘要 /, 'committed summaries keep rendering outside the pilot')
+    assert.doesNotMatch(uncovered, /中文Reviewed English description for clusters/, 'uncovered params render their English source, not a partial translation')
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }

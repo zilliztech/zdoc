@@ -482,6 +482,120 @@
             },
             "provenance_required_keys": {
               "$ref": "#/$defs/stringList"
+            },
+            "descriptions_key": {
+              "enum": [
+                "source-string",
+                "identity"
+              ]
+            }
+          }
+        },
+        "p3b": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "enabled_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "locales": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "zh-CN",
+                  "ja-JP"
+                ]
+              }
+            },
+            "max_items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_items_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "budget_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "budget_usd_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "deadline_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deadline_ms_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "max_concurrency": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_concurrency_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "retry_attempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "retry_attempts_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "retry_delay_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retry_delay_ms_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "overflow": {
+              "enum": [
+                "process-partial-with-pending",
+                "pending-only"
+              ]
+            },
+            "overflow_var": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "replay_artifact": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "pilot": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sections": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "summaries",
+                      "docstrings",
+                      "paramDescriptions",
+                      "transportParameters"
+                    ]
+                  }
+                },
+                "page_slugs": {
+                  "$ref": "#/$defs/stringList"
+                },
+                "sections_var": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "page_slugs_var": {
+                  "$ref": "#/$defs/nonEmptyString"
+                }
+              }
             }
           }
         },
@@ -568,6 +682,24 @@
               "type": "boolean"
             }
           }
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "translatable"
+          ],
+          "properties": {
+            "translatable": {
+              "$ref": "#/$defs/stringList"
+            },
+            "invariant": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "provenance_sidecar": {
+          "$ref": "#/$defs/nonEmptyString"
         }
       }
     },

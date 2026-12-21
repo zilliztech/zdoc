@@ -157,13 +157,46 @@ gates), with the pinned SDK source as the capability truth.
   in multi-locale runs) and the shared translation stage accepts `ja-JP`
   beside its `zh-CN` default. `cloudSdkGen` renders localized prose for both
   locales when `translationScope: 'full'` (ja-JP output root
-  `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk`)
+  `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk`)
   and fails closed on missing reviewed English, translations or provenance;
   derivation manifests hash `i18n/*.json` and `i18n/*.provenance.json`.
   No model call is enabled by this contract; the refresh CLI exposes
   `--translation-scope summaries|full` and `--translation-locales`
   (`CLOUD_SDK_TRANSLATION_SCOPE`/`CLOUD_SDK_TRANSLATION_LOCALES`) with the
   lane config scope as the default.
+
+- **PR-8 (production enablement wiring, still zero live calls):** the P3b
+  run controls are wired end to end but stay **off unless explicitly
+  configured**. The enablement switch (`--p3b-translation` flag >
+  `CLOUD_SDK_P3B_TRANSLATION_ENABLED` env/var > lane
+  `translation.p3b.enabled`) activates the full scope for one run and
+  defaults the locale set to zh-CN + ja-JP (H.13/H.14); an explicit non-full
+  scope together with the switch is a conflict error, and the off state keeps
+  the legacy summaries-only behavior byte-identical. Per-lane limits —
+  `max_items` (deterministic prefix + pending overflow), `budget_usd`
+  (per-run cost cap on the shared D6 account; no committed budget, so a real
+  paid run needs an explicit per-dispatch value), `deadline_ms`,
+  `max_concurrency`, `retry_attempts`/`retry_delay_ms` and `overflow` —
+  resolve with flag > env var > lane-config precedence and fail closed on
+  invalid values. The deterministic pilot scope (`pilot.sections` /
+  `pilot.page_slugs`, e.g. one client hub or only the transport section) is
+  shared by the translation stage, the refresh gate, the generator
+  completeness gate and the render-time resolver: a pilot run translates and
+  requires exactly its declared subset while out-of-scope fields keep their
+  published localized bytes (or render their English source when none exists
+  yet), and out-of-scope overlay/provenance entries are preserved verbatim on
+  apply. `--translation-replay <artifact>` re-validates a recorded
+  translation decisions JSONL at zero cost. The refresh workflow exposes
+  validated dispatch inputs (`translation_p3b`, `translation_max_items`,
+  `translation_budget_usd`, `translation_pilot_sections`,
+  `translation_pilot_page_slugs`). ja-JP publication is activation-gated on
+  the same lane scope flip: while `translation.overlay.scope: full` is
+  committed, the English site publication also owns
+  `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk` and
+  `generated/ja-JP/manifests/cloud-sdk-derivation.json` (see
+  `runbook/cloud-sdk-reference-pipeline.md` for the activation checklist).
+  Tests use fake/injected clients only; no real provider call, pilot run or
+  cost authorization happens in tests or CI.
 
 - **PR-2 landed (2026-12-21, offline fake-client only): English prose polish
   agent stage.** `upstream/cloudSdkEnglishPolishAgent.js` runs on the shared

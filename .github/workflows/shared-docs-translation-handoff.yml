@@ -1,0 +1,139 @@
+name: shared-docs translation handoff
+
+# PR-9 / H15: close the brief English-only translation window that opens when
+# a shared-docs self-production PR merges to master. The workflow parses the
+# push diff for affected shared-docs groups, dispatches the existing
+# `fetch-docs.yml` (group=<affected>, publish=true, target_branch=dev) and —
+# only after that Fetch run succeeds — dispatches the existing
+# `translation-dispatcher.yml` WITHOUT the `dispatch` input, so the
+# repository's TRANSLATION_DISPATCHER_DISPATCH armed setting, selection,
+# budget and single-flight controls decide whether any paid producer run
+# actually starts. The handoff never dispatches `translate-codex.yml`
+# directly and never bypasses the `docs-production-dev` queue: the dispatched
+# Fetch run enqueues there like any other Fetch.
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - shared-docs/**
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: 'Base SHA for the group diff (empty: HEAD~1)'
+        type: string
+        default: ''
+      head_sha:
+        description: 'Head SHA for the group diff (empty: HEAD)'
+        type: string
+        default: ''
+      dry_run:
+        description: 'Plan only; dispatch nothing'
+        type: boolean
+        default: false
+
+# Single flight: one handoff at a time, queued pushes run after the current
+# one finishes. The dispatched Fetch and dispatcher workflows carry their own
+# production queue/concurrency; this workflow only orchestrates them.
+concurrency:
+  group: shared-docs-translation-handoff
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  FEISHU_NOTIFICATIONS_DISABLED: ${{ vars.FEISHU_NOTIFICATIONS_DISABLED || '' }}
+
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Compute the affected shared-docs groups
+        id: groups
+        env:
+          BASE_SHA: ${{ github.event_name == 'push' && github.event.before || inputs.base_sha }}
+          HEAD_SHA: ${{ github.event_name == 'push' && github.event.after || inputs.head_sha }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          head_sha="${HEAD_SHA:-$(git rev-parse HEAD)}"
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" = "0000000000000000000000000000000000000000" ]]; then
+            base_sha="$(git rev-parse "$head_sha~1")"
+          else
+            base_sha="$BASE_SHA"
+          fi
+          echo "diffing $base_sha..$head_sha"
+          mkdir -p "$RUNNER_TEMP/handoff"
+          # Plan first (always safe): parse the diff into affected groups. An
+          # unknown shared-docs directory fails closed here instead of
+          # dispatching a Fetch run that cannot resolve the group.
+          node scripts/docs-workflow/shared-docs-translation-handoff.js \
+            --repository "$GITHUB_REPOSITORY" \
+            --base-sha "$base_sha" \
+            --head-sha "$head_sha" \
+            --dry-run \
+            --out "$RUNNER_TEMP/handoff/plan.json"
+          affected_groups=$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8')).groups.join(',')" "$RUNNER_TEMP/handoff/plan.json")
+          echo "groups=$affected_groups" >> "$GITHUB_OUTPUT"
+          if [[ -z "$affected_groups" ]]; then
+            echo 'No shared-docs group changes; nothing to dispatch'
+          fi
+      - name: Dispatch Fetch and chain the translation dispatcher
+        if: ${{ steps.groups.outputs.groups != '' && inputs.dry_run != true }}
+        id: handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          AFFECTED_GROUPS: ${{ steps.groups.outputs.groups }}
+          FETCH_TIMEOUT_SECONDS: '3600'
+          POLL_INTERVAL_SECONDS: '60'
+        run: |
+          set -euo pipefail
+          node scripts/docs-workflow/shared-docs-translation-handoff.js \
+            --repository "$GITHUB_REPOSITORY" \
+            --groups "$AFFECTED_GROUPS" \
+            --fetch-timeout-seconds "$FETCH_TIMEOUT_SECONDS" \
+            --poll-interval-seconds "$POLL_INTERVAL_SECONDS" \
+            --out "$RUNNER_TEMP/handoff/report.json"
+          cat "$RUNNER_TEMP/handoff/report.json"
+      - name: Report the handoff state
+        if: ${{ !cancelled() }}
+        env:
+          AFFECTED_GROUPS: ${{ steps.groups.outputs.groups }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          {
+            echo '## shared-docs translation handoff'
+            echo ''
+            if [[ "$DRY_RUN" = 'true' ]]; then
+              echo "\`translation-handoff: pending\` — dry run, nothing dispatched"
+              echo ''
+              echo "Planned groups: ${AFFECTED_GROUPS:-none}"
+            elif [[ -z "$AFFECTED_GROUPS" ]]; then
+              echo "\`translation-handoff: pending\` — no shared-docs group changes; nothing dispatched"
+            elif [[ -f "$RUNNER_TEMP/handoff/report.json" ]]; then
+              node scripts/docs-workflow/shared-docs-translation-handoff.js --summary < "$RUNNER_TEMP/handoff/report.json"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the handoff evidence
+        if: ${{ !cancelled() && steps.groups.outputs.groups != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: shared-docs-translation-handoff
+          path: ${{ runner.temp }}/handoff/*.json
+          retention-days: 7
+      - name: Fail the run when the handoff stays pending after dispatch
+        if: ${{ inputs.dry_run != true && steps.groups.outputs.groups != '' && steps.handoff.outcome == 'failure' }}
+        run: |
+          echo '::error::translation-handoff stayed pending (Fetch watch timeout or failure). The hourly translation-dispatcher schedule still owns the work; inspect the handoff report artifact for the run links.' >&2
+          exit 1

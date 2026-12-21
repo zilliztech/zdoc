@@ -453,8 +453,8 @@ function applyFragmentEntry(document, entry, cited, denylist, normalizations, ex
         if (cited.requiresConfirmation && !entry.override) {
             fail('REST_UPSTREAM_APPLY_CONFIRMATION_REQUIRED', `${label}: drift is flagged ${cited.requiresConfirmation}; apply only with override after R&D confirmation`)
         }
-        if (!isTranslationComplete(entry.value)) {
-            fail('REST_UPSTREAM_APPLY_TRANSLATION_INCOMPLETE', `${label}: the mirrored subtree carries prose without zh-CN/ja-JP; run the translation stage`)
+        if (!isTranslationComplete(entry.value, 'zh-CN')) {
+            fail('REST_UPSTREAM_APPLY_TRANSLATION_INCOMPLETE', `${label}: the mirrored subtree carries prose without zh-CN; run the translation stage`)
         }
         const {parent, leaf, tokens} = resolveParent(document, entry.opPath, label)
         // The mirror's opPath leaf IS the cited field (…/properties/<field>).
@@ -492,8 +492,8 @@ function applyFragmentEntry(document, entry, cited, denylist, normalizations, ex
     }
     // --- assembled structural lane: additions ------------------------------
     if (kind === 'addition') {
-        if (!isTranslationComplete(entry.value)) {
-            fail('REST_UPSTREAM_APPLY_TRANSLATION_INCOMPLETE', `${label}: the added subtree carries prose without zh-CN/ja-JP; run the translation stage`)
+        if (!isTranslationComplete(entry.value, 'zh-CN')) {
+            fail('REST_UPSTREAM_APPLY_TRANSLATION_INCOMPLETE', `${label}: the added subtree carries prose without zh-CN; run the translation stage`)
         }
         if (cited.category === 'upstream-added-param') {
             if (cited.change?.kind !== 'param-uncovered') {

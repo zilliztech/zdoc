@@ -122,14 +122,20 @@ test('the refresh land step writes fragments, inventories, and ledger drafts bef
   assert.ok(land, 'the land step must exist')
   const run = land.run
   const fragments = run.indexOf('fs.copyFileSync(path.join(process.env.RUNNER_TEMP, process.env.APPLIED, file)')
-  const inventory = run.indexOf('generate-inventory.mjs')
   const titles = run.indexOf("applied.titleLog.length > 0")
+  const titlesProposals = run.indexOf('titles-proposals.js')
+  const inventory = run.indexOf('generate-inventory.mjs')
   const lifecycle = run.indexOf('refreshLifecycleEvidenceInventory')
   const ledger = run.indexOf('applied.ledgerDrafts.length > 0')
   const lock = run.indexOf('fs.writeFileSync(lockPath')
-  assert.ok(fragments >= 0 && inventory > fragments, 'schema inventory regenerates after fragments land')
-  assert.ok(titles > inventory, 'titles land after the fragment inventory')
-  assert.ok(lifecycle > titles, 'lifecycle evidence refreshes after titles')
+  assert.ok(fragments >= 0, 'fragments land first')
+  assert.ok(titles > fragments, 'applied titles land after the fragments')
+  // PR-9 (H13): titles proposals can update fragments too (model-proposed
+  // x-i18n.zh-CN summaries), so they must run before both inventory
+  // regenerations, which have to see every landed fragment byte.
+  assert.ok(titlesProposals > titles, 'titles proposals run after applied titles land')
+  assert.ok(inventory > titlesProposals, 'schema inventory regenerates after the titles proposals')
+  assert.ok(lifecycle > inventory, 'lifecycle evidence refreshes after the fragment inventory')
   assert.ok(ledger > lifecycle, 'ledger drafts land after lifecycle evidence')
   assert.ok(lock > ledger, 'the lock pin is the last file written')
 })

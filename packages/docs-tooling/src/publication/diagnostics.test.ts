@@ -21,6 +21,7 @@ import {
   publicationAnchorPath,
   createPublicationDiagnostics,
   cloudSdkDerivationManifestTargets,
+  cloudSdkP3bJaPublicationEnabled,
   localizedRestTargets,
   publicationOwnedTargets,
   restDerivationManifestTargets,
@@ -61,6 +62,37 @@ describe('cloud-sdk derivation manifest targets', () => {
     expect(publicationOwnedTargets('en', publication).filter(target => target.includes('derivation')))
       .toEqual(['generated/en/manifests/cloud-sdk-derivation.json']);
     expect(cloudSdkDerivationManifestTargets('en', {sidebarPath: 'generated/en/sidebars/python.sidebar.js'} as never)).toEqual([]);
+  });
+
+  it('adds the ja-JP manifest and i18n output only while the P3b full scope is enabled (PR-8)', () => {
+    // The PR-8 activation gate: the committed lane config (summaries scope)
+    // keeps the target set byte-identical; tests pin the gate explicitly so
+    // the enabled case is deterministic without mutating the lane file.
+    const {publication} = resolveManualPublication('cloud-sdk', 'en');
+    const enabled = {cloudSdkP3bJaEnabled: true};
+    const manifests = cloudSdkDerivationManifestTargets('en', publication, enabled);
+    expect(manifests).toEqual([
+      {locale: 'en', manifestPath: 'generated/en/manifests/cloud-sdk-derivation.json'},
+      {locale: 'ja-JP', manifestPath: 'generated/ja-JP/manifests/cloud-sdk-derivation.json'},
+    ]);
+    expect(localizedRestTargets('en', publication, enabled)).toEqual([
+      {lang: 'ja-JP', outputDir: 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk'},
+    ]);
+    const owned = publicationOwnedTargets('en', publication, enabled);
+    expect(owned).toContain('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk');
+    expect(owned).toContain('generated/ja-JP/manifests/cloud-sdk-derivation.json');
+    // The committed default (no option, summaries lane scope) stays off.
+    expect(cloudSdkDerivationManifestTargets('en', publication)).toHaveLength(1);
+    expect(localizedRestTargets('en', publication)).toEqual([]);
+    // A zh-CN or non-en site never gains the ja target.
+    const zhCn = resolveManualPublication('cloud-sdk', 'zh-CN').publication;
+    expect(cloudSdkDerivationManifestTargets('zh-CN', zhCn, enabled)).toEqual([
+      {locale: 'zh-CN', manifestPath: 'generated/zh-CN/manifests/cloud-sdk-derivation.json'},
+    ]);
+    expect(localizedRestTargets('zh-CN', zhCn, enabled)).toEqual([]);
+    // The activation gate reads the committed lane config: the summaries
+    // default resolves to disabled, and an unreadable lane keeps it off.
+    expect(cloudSdkP3bJaPublicationEnabled()).toBe(false);
   });
 });
 

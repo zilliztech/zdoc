@@ -78,17 +78,25 @@ Absorption is not a rubber-stamp merge; work through:
 2. **Curate seeded pages.** New pages are mechanically seeded from the schema
    and, when needed, from the tagged provider docs/examples. The shared
    translation stage fills missing zh-CN overlay keys in the same staged tree.
-3. **Feed the zh overlay in the same PR.** Schema `MarkdownDescription`
-   strings are the zh translation keys (verbatim English). Any new or changed
-   description needs the matching entry in `meta/i18n/zh-CN.json` in the same
-   change; the shared translation stage completes missing or changed zh-CN
-   keys into the staged overlay (existing reviewed values kept, removed keys
-   cleaned, provenance sidecar) while `report` mode lists pending keys in
+3. **Feed the zh overlay in the same PR.** Attribute descriptions are keyed
+   by the stable `<page-slug>#<attribute-path>` identity
+   (`identityDescriptions: true`, PR-9/H13), not the English source string,
+   so two contexts that share a description can carry different translations
+   and an English edit no longer orphans its translation; the English source
+   stays bound per key through the provenance sidecar's `sourceHash`, so an
+   edited description flips its key back to pending. Legacy string-key
+   overlays stay readable and migrate to the identity format on the first
+   `stage`/`apply` run. The shared translation stage completes missing or
+   changed zh-CN keys into the staged overlay (existing reviewed values
+   kept, removed keys cleaned) while `report` mode lists pending keys in
    `translation-pending.json` and `stage`/`apply`/`publish` fail closed. A
    committed overlay that is still incomplete after generation fails closed
    with `TERRAFORM_TRANSLATION_INCOMPLETE`; that is the designed guardrail, not
-   a build bug — do not weaken the keying. ja-JP stays independent of the
-   zh-CN gate.
+   a build bug — do not weaken the keying. Examples/import code blocks and
+   the generator's static section labels are locale-invariant. ja-JP is a
+   follow-up slice: the translation adapter is locale-parameterized, and the
+   ja publication surfaces (generator locales, section labels, derivation
+   manifests, sync-candidate paths) land with its enablement.
 4. **Gate the schema face**: `node scripts/verify-terraform-schema-parity.mjs`
    (add `--schema <providers schema -json>` to re-derive the skeleton first, so
    a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`

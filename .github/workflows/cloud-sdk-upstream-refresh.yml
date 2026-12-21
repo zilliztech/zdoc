@@ -52,6 +52,35 @@ on:
         required: false
         default: 'default'
         type: string
+      translation_p3b:
+        description: 'P3b translation switch (PR-8): default follows vars.CLOUD_SDK_P3B_TRANSLATION_ENABLED (unset = off); on activates the full-scope zh-CN+ja-JP translation for this run; off keeps the summaries-only lane default. No cost is authorized by this switch alone: a paid run needs a budget cap.'
+        required: false
+        default: 'default'
+        type: choice
+        options:
+          - default
+          - 'off'
+          - 'on'
+      translation_max_items:
+        description: 'P3b per-run item cap override (positive integer; default follows vars.CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS; unset = lane default 40; over the cap processes a deterministic prefix and lists the rest as pending)'
+        required: false
+        default: 'default'
+        type: string
+      translation_budget_usd:
+        description: 'P3b per-run USD cost cap override (positive decimal; default follows vars.CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD; unset = no committed cap, and a real paid run must set one explicitly). Tests and CI never authorize cost.'
+        required: false
+        default: ''
+        type: string
+      translation_pilot_sections:
+        description: 'P3b pilot scope: comma-separated subset of summaries,docstrings,paramDescriptions,transportParameters (empty = full universe; the generator gate requires exactly this subset)'
+        required: false
+        default: ''
+        type: string
+      translation_pilot_page_slugs:
+        description: 'P3b pilot scope: comma-separated page-slug prefixes restricting summaries/docstrings/params to those pages (empty = no page restriction)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -206,6 +235,98 @@ jobs:
             echo "max_items=$raw" >> "$GITHUB_OUTPUT"
           fi
 
+      # P3b translation enablement (PR-8): dispatch input overrides the repo
+      # variable; whole-value boolean validation rejects multi-line values
+      # before anything echoes them. Off (the committed default) keeps the
+      # lane on the legacy summaries-only behavior byte-identically.
+      - name: Resolve the P3b translation switch
+        id: translation_p3b
+        env:
+          P3B_INPUT: ${{ inputs.translation_p3b || 'default' }}
+          P3B_VAR: ${{ vars.CLOUD_SDK_P3B_TRANSLATION_ENABLED || '' }}
+        run: |
+          p3b="$P3B_INPUT"
+          if [ "$p3b" = 'default' ]; then p3b="$P3B_VAR"; fi
+          case "$p3b" in
+            ''|false|0|off) p3b='false';;
+            true|1|on) p3b='true';;
+            *)
+              echo '::warning::CLOUD_SDK_P3B_TRANSLATION_ENABLED is not a boolean (true/false/1/0/on/off); the P3b translation switch stays off' >&2
+              p3b='false';;
+          esac
+          echo "enabled=$p3b" >> "$GITHUB_OUTPUT"
+
+      # P3b per-run limits and pilot scope (PR-8): the item cap is a positive
+      # integer, the budget a positive decimal — anything else falls back to
+      # the lane config with a warning instead of injecting argv. The pilot
+      # sections are subset-checked so a typo fails visibly rather than
+      # narrowing the run to nothing.
+      - name: Resolve the P3b translation limits and pilot scope
+        id: translation_limits
+        env:
+          MAX_ITEMS_INPUT: ${{ inputs.translation_max_items || 'default' }}
+          MAX_ITEMS_VAR: ${{ vars.CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS || '' }}
+          BUDGET_INPUT: ${{ inputs.translation_budget_usd || '' }}
+          BUDGET_VAR: ${{ vars.CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD || '' }}
+          PILOT_SECTIONS_INPUT: ${{ inputs.translation_pilot_sections || '' }}
+          PILOT_PAGE_SLUGS_INPUT: ${{ inputs.translation_pilot_page_slugs || '' }}
+        run: |
+          raw_items="$MAX_ITEMS_INPUT"
+          if [ "$raw_items" = 'default' ]; then raw_items="$MAX_ITEMS_VAR"; fi
+          case "$raw_items" in
+            '') ;;
+            *[!0-9]*)
+              echo '::warning::CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS must be a positive integer; using the lane default (40)' >&2
+              raw_items='';;
+            *)
+              normalized=$(printf '%s' "$raw_items" | sed 's/^0*//')
+              if [ -n "$normalized" ] && [ "$normalized" -gt 0 ] 2>/dev/null; then
+                raw_items="$normalized"
+              else
+                echo '::warning::CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS must be a positive integer; using the lane default (40)' >&2
+                raw_items=''
+              fi;;
+          esac
+          if [ -n "$raw_items" ]; then
+            echo "max_items=$raw_items" >> "$GITHUB_OUTPUT"
+          fi
+          budget="$BUDGET_INPUT"
+          if [ -z "$budget" ]; then budget="$BUDGET_VAR"; fi
+          case "$budget" in
+            '') ;;
+            *)
+              if printf '%s' "$budget" | grep -qE '^[0-9]+(\.[0-9]+)?$' && awk "BEGIN{exit !($budget > 0)}"; then
+                echo "budget_usd=$budget" >> "$GITHUB_OUTPUT"
+              else
+                echo '::warning::CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD must be a positive decimal number; ignoring the value (a paid run without an explicit cap is not authorized)' >&2
+                budget=''
+              fi;;
+          esac
+          sections=$(printf '%s' "$PILOT_SECTIONS_INPUT" | tr -d ' ' | sed 's/,$//')
+          if [ -n "$sections" ]; then
+            ok=true
+            IFS=',' read -r -a section_list <<< "$sections"
+            for section in "${section_list[@]}"; do
+              case "$section" in
+                summaries|docstrings|paramDescriptions|transportParameters) ;;
+                *) ok=false; break;;
+              esac
+            done
+            if [ "$ok" = 'true' ]; then
+              echo "pilot_sections=$sections" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::pilot sections must be a subset of summaries,docstrings,paramDescriptions,transportParameters; ignoring '$PILOT_SECTIONS_INPUT'" >&2
+            fi
+          fi
+          slugs=$(printf '%s' "$PILOT_PAGE_SLUGS_INPUT" | tr -d ' ')
+          if [ -n "$slugs" ]; then
+            case "$slugs" in
+              *[!A-Za-z0-9._/,-]*)
+                echo '::warning::pilot page slugs must be plain slug prefixes separated by commas; ignoring the value' >&2;;
+              *) echo "pilot_page_slugs=$slugs" >> "$GITHUB_OUTPUT";;
+            esac
+          fi
+
       # Sparse-checks out the target tag commit from the private monorepo,
       # re-runs the vendored extractor, diffs the skeleton semantically, and
       # only then regenerates the fragments and the inventory in a staging
@@ -226,6 +347,16 @@ jobs:
           # zh-CN summary translation stage and the optional agent stage read
           # the key by its AGENTIC_PROVIDER_API_KEY name from this environment.
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          # P3b translation enablement (PR-8): the switch activates the full
+          # scope for this run and every value passed here was validated above.
+          # No cost is authorized in CI: the budget stays empty unless an
+          # operator explicitly passes one for a single dispatch.
+          CLOUD_SDK_P3B_TRANSLATION_ENABLED: ${{ steps.translation_p3b.outputs.enabled }}
+          CLOUD_SDK_TRANSLATION_SCOPE: ${{ steps.translation_p3b.outputs.enabled == 'true' && 'full' || '' }}
+          CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS: ${{ steps.translation_limits.outputs.max_items }}
+          CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD: ${{ steps.translation_limits.outputs.budget_usd }}
+          CLOUD_SDK_P3B_TRANSLATION_PILOT_SECTIONS: ${{ steps.translation_limits.outputs.pilot_sections }}
+          CLOUD_SDK_P3B_TRANSLATION_PILOT_PAGE_SLUGS: ${{ steps.translation_limits.outputs.pilot_page_slugs }}
         run: |
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi

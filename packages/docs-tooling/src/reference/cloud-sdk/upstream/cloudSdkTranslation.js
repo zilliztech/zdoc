@@ -55,8 +55,11 @@ const {
 } = require('../cloudSdkFragments')
 const {
   SECTIONS,
+  applyCanonicalOverlayEntries,
+  applyP3bPilotFilter,
   collectCloudSdkP3bFields,
   evaluateP3bField,
+  normalizeP3bPilot,
   overlayToTranslationMap,
   unknownP3bTranslationKeys,
   validateSectionTranslation,
@@ -392,13 +395,16 @@ function canonicalChangedKey(fields, key) {
 
 /** Plan P3b keys for a staged meta tree. Returns the reviewed-English source
  * entries (eligible for model translation), the English-review-blocked keys
- * (`pending-english-review`), stage inputs and the exact field descriptors. */
-function planCloudSdkP3bTranslation({metaDir, locale = TRANSLATION_LOCALE, changedKeys = [], translationScope = FULL_SCOPE} = {}) {
+ * (`pending-english-review`), stage inputs and the exact field descriptors.
+ * An optional `pilot` (PR-8) restricts the planned universe to the
+ * deterministic in-scope subset shared with the generator/gates. */
+function planCloudSdkP3bTranslation({metaDir, locale = TRANSLATION_LOCALE, changedKeys = [], translationScope = FULL_SCOPE, pilot = undefined} = {}) {
   if (!nonEmptyString(metaDir)) fail('CLOUD_SDK_TRANSLATION_META_REQUIRED', 'metaDir is required')
   const effectiveLocale = normalizeLocale(locale)
   const scope = normalizeTranslationScope(translationScope)
   if (scope !== FULL_SCOPE) fail('CLOUD_SDK_TRANSLATION_SCOPE_INVALID', `P3b planning requires full scope, got ${scope}`)
   if (!Array.isArray(changedKeys)) fail('CLOUD_SDK_TRANSLATION_CHANGED_KEYS_INVALID', 'changedKeys must be an array')
+  const normalizedPilot = normalizeP3bPilot(pilot)
   const pages = loadPages(metaDir).pages
   const englishOverlay = loadEnglishOverlay(metaDir, {pages})
   const englishProvenance = loadEnglishProvenance(metaDir, {pages})
@@ -412,11 +418,20 @@ function planCloudSdkP3bTranslation({metaDir, locale = TRANSLATION_LOCALE, chang
     englishOverlay,
     englishProvenance,
   })
-  const fields = collected.fields
+  const fields = applyP3bPilotFilter(collected.fields, normalizedPilot)
   const translationMap = overlayToTranslationMap(overlay)
   // Unknown P3b keys are tolerated on read; apply prunes them when the overlay
   // is rewritten. The generator full-mode gate fails closed on orphan keys.
-  const unknownKeys = unknownP3bTranslationKeys(overlay, fields)
+  const unknownKeys = unknownP3bTranslationKeys(overlay, collected.fields)
+  // Out-of-pilot translation bytes are preserved verbatim when apply rewrites
+  // the overlay: a narrowed pilot never drops translations outside its scope.
+  const preservedOutOfScope = {}
+  if (normalizedPilot) {
+    const inScopeKeys = new Set(fields.map(field => field.key))
+    for (const [key, value] of Object.entries(translationMap)) {
+      if (!inScopeKeys.has(key)) preservedOutOfScope[key] = value
+    }
+  }
   const blockedEntries = []
   const sourceEntries = []
   const existingTranslations = {}
@@ -483,7 +498,9 @@ function planCloudSdkP3bTranslation({metaDir, locale = TRANSLATION_LOCALE, chang
     overlayExists,
     provenance,
     fields,
+    pilot: normalizedPilot,
     unknownKeys,
+    preservedOutOfScope,
     sourceEntries,
     existingTranslations,
     provenanceByKey,
@@ -551,11 +568,21 @@ function finalizeP3bPending({artifact, fields, blockedEntries, locale}) {
   return validateTranslationPendingArtifact(document)
 }
 
-function buildP3bOverlayDocument({locale, fields, existingOverlay, acceptedByKey, reusableKeys}) {
+function buildP3bOverlayDocument({locale, fields, existingOverlay, acceptedByKey, reusableKeys, preservedOutOfScope = null}) {
   const summaries = {}
   const docstrings = {}
   const paramDescriptions = {}
   let transportParameters
+  // Out-of-pilot translations are restored verbatim before the in-scope
+  // entries (PR-8 pilot preservation).
+  if (preservedOutOfScope && Object.keys(preservedOutOfScope).length > 0) {
+    const preserved = {summaries, docstrings, paramDescriptions, transportParameters: undefined}
+    applyCanonicalOverlayEntries(preserved, preservedOutOfScope)
+    for (const [identity, params] of Object.entries(preserved.paramDescriptions ?? {})) {
+      paramDescriptions[identity] = {...params}
+    }
+    transportParameters = preserved.transportParameters
+  }
   for (const field of fields) {
     const accepted = acceptedByKey.get(field.key)
     const existing = reusableKeys && reusableKeys.has(field.key)
@@ -588,11 +615,18 @@ function buildP3bOverlayDocument({locale, fields, existingOverlay, acceptedByKey
   return document
 }
 
-function buildP3bProvenanceDocument({locale, fields, overlayDocument, appliedEntries, previousProvenance}) {
+function buildP3bProvenanceDocument({locale, fields, overlayDocument, appliedEntries, previousProvenance, preservedEntries = null}) {
   const appliedByKey = new Map(appliedEntries.map(entry => [entry.key, entry]))
   const previousEntries = previousProvenance?.entries ?? {}
   const overlayMap = overlayToTranslationMap(overlayDocument)
   const entries = {}
+  // Out-of-pilot provenance bindings are carried verbatim: a narrowed pilot
+  // apply never drops the reviewed source bindings outside its scope (PR-8).
+  if (preservedEntries) {
+    for (const [key, entry] of Object.entries(preservedEntries)) {
+      entries[key] = entry
+    }
+  }
   for (const field of fields) {
     if (field.sourceStatus !== 'reviewed') continue
     const prior = field.section === 'summaries' && previousEntries[field.key] === undefined
@@ -686,6 +720,7 @@ async function runCloudSdkP3bTranslation({
   translationScope = FULL_SCOPE,
   mode = 'report',
   changedKeys = [],
+  pilot = undefined,
   client,
   createClient,
   env,
@@ -697,6 +732,8 @@ async function runCloudSdkP3bTranslation({
   pricing,
   totalBudgetUsd,
   scopeBudgetsUsd,
+  replayContent,
+  replayDecisionsPath,
   now,
   sleep,
   hooks,
@@ -704,11 +741,15 @@ async function runCloudSdkP3bTranslation({
   missingKey = 'degrade',
   stageId = STAGE_ID,
 } = {}) {
-  const plan = planCloudSdkP3bTranslation({metaDir, locale, changedKeys, translationScope})
+  const plan = planCloudSdkP3bTranslation({metaDir, locale, changedKeys, translationScope, pilot})
   const effectiveLocale = plan.locale
   const fieldsByKey = fieldMapFor(plan.fields)
   let documented = plan.overlay
   const written = {done: false}
+  const replayOptions = {
+    ...(replayContent !== undefined && replayContent !== null ? {replayContent} : {}),
+    ...(replayDecisionsPath !== undefined && replayDecisionsPath !== null ? {replayDecisionsPath} : {}),
+  }
 
   if (mode === 'off') {
     const stageResult = await runTranslationStage({
@@ -747,6 +788,7 @@ async function runCloudSdkP3bTranslation({
       cache: result.cache,
       changedKeys: plan.changedKeys,
       sourceEntries: plan.sourceEntries,
+      pilot: plan.pilot,
       overlayPath: overlayPath(metaDir, effectiveLocale),
       provenancePath: provenancePath(metaDir, effectiveLocale),
       wroteOverlay: false,
@@ -779,6 +821,7 @@ async function runCloudSdkP3bTranslation({
       ...stageResult,
       complete: pending.complete,
       pending,
+      pilot: plan.pilot,
       counts: {...stageResult.counts, sourceKeys: plan.fields.length, pending: pending.pending.length, pendingEnglishReview: pending.counts.pendingEnglishReview},
     }
     return {
@@ -787,6 +830,7 @@ async function runCloudSdkP3bTranslation({
       cache: result.cache,
       changedKeys: plan.changedKeys,
       sourceEntries: plan.sourceEntries,
+      pilot: plan.pilot,
       overlayPath: overlayPath(metaDir, effectiveLocale),
       provenancePath: provenancePath(metaDir, effectiveLocale),
       wroteOverlay: false,
@@ -816,26 +860,30 @@ async function runCloudSdkP3bTranslation({
       blockedEntries: plan.blockedEntries,
       locale: effectiveLocale,
     })
-    const result = emptyStageResult({
-      locale: effectiveLocale,
-      mode,
-      stageId,
-      status: 'blocked-english-review',
-      reason: 'pending-english-review',
-      pending,
-      counts: {
-        sourceKeys: plan.fields.length,
-        pendingBefore: pending.pending.length,
-        pending: pending.pending.length,
-        pendingEnglishReview: pending.counts.pendingEnglishReview,
-      },
-    })
+    const result = {
+      ...emptyStageResult({
+        locale: effectiveLocale,
+        mode,
+        stageId,
+        status: 'blocked-english-review',
+        reason: 'pending-english-review',
+        pending,
+        counts: {
+          sourceKeys: plan.fields.length,
+          pendingBefore: pending.pending.length,
+          pending: pending.pending.length,
+          pendingEnglishReview: pending.counts.pendingEnglishReview,
+        },
+      }),
+      pilot: plan.pilot,
+    }
     return {
       result,
       pending,
       cache: result.cache,
       changedKeys: plan.changedKeys,
       sourceEntries: plan.sourceEntries,
+      pilot: plan.pilot,
       overlayPath: overlayPath(metaDir, effectiveLocale),
       provenancePath: provenancePath(metaDir, effectiveLocale),
       wroteOverlay: false,
@@ -852,6 +900,7 @@ async function runCloudSdkP3bTranslation({
       existingOverlay: plan.overlay,
       acceptedByKey,
       reusableKeys: plan.reusableKeys,
+      preservedOutOfScope: plan.preservedOutOfScope,
     })
     writeJsonAtomic(overlayPath(metaDir, effectiveLocale), document)
     documented = document
@@ -872,6 +921,7 @@ async function runCloudSdkP3bTranslation({
     missingKey,
     validateTranslation: buildP3bStageValidator(fieldsByKey),
     writeBack,
+    ...replayOptions,
     ...(client !== undefined ? {client} : {}),
     ...(createClient !== undefined ? {createClient} : {}),
     ...(env !== undefined ? {env} : {}),
@@ -894,12 +944,24 @@ async function runCloudSdkP3bTranslation({
     const overlayDocument = written.done
       ? documented
       : loadTranslations(metaDir, effectiveLocale, {pages: plan.pages})
+    // Provenance keys not owned by an in-scope field (out-of-pilot entries and
+    // legacy bare-slug summary keys) are preserved verbatim.
+    const inScopeProvenanceKeys = new Set()
+    for (const field of plan.fields) {
+      inScopeProvenanceKeys.add(field.key)
+      if (field.section === 'summaries') inScopeProvenanceKeys.add(field.sectionKey)
+    }
+    const preservedProvenanceEntries = {}
+    for (const [key, entry] of Object.entries(plan.provenance.entries ?? {})) {
+      if (!inScopeProvenanceKeys.has(key)) preservedProvenanceEntries[key] = entry
+    }
     const provenanceDocument = buildP3bProvenanceDocument({
       locale: effectiveLocale,
       fields: plan.fields,
       overlayDocument: overlayDocument ?? {locale: effectiveLocale, summaries: {}},
       appliedEntries,
       previousProvenance: plan.provenance,
+      preservedEntries: plan.pilot ? preservedProvenanceEntries : null,
     })
     writeJsonAtomic(provenancePath(metaDir, effectiveLocale), provenanceDocument)
   }
@@ -914,6 +976,7 @@ async function runCloudSdkP3bTranslation({
     ...stageResult,
     complete: pending.complete,
     pending,
+    pilot: plan.pilot,
     counts: {...stageResult.counts, sourceKeys: plan.fields.length, pending: pending.pending.length, pendingEnglishReview: pending.counts.pendingEnglishReview},
   }
   return {
@@ -922,6 +985,7 @@ async function runCloudSdkP3bTranslation({
     cache: result.cache,
     changedKeys: plan.changedKeys,
     sourceEntries: plan.sourceEntries,
+    pilot: plan.pilot,
     overlayPath: overlayPath(metaDir, effectiveLocale),
     provenancePath: provenancePath(metaDir, effectiveLocale),
     wroteOverlay: written.done,
@@ -985,6 +1049,8 @@ function buildTranslationReport({result, pending, gate = null, gateMode = 'repor
     gate: evaluated,
     counts: result?.counts ?? null,
     sections: pending?.sections ?? null,
+    pilot: result?.pilot ?? null,
+    runtime: result?.runtime ?? null,
     pendingEnglishReview: pending?.counts?.pendingEnglishReview ?? 0,
     pending: Array.isArray(pending?.pending) ? pending.pending : [],
     artifact: pending ?? null,

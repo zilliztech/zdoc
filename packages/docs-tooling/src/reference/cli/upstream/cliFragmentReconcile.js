@@ -23,12 +23,14 @@ const {assertInventoryMatches, buildInventory, loadFragmentGroups} = require('..
 const {generateReference} = require('../cliGen')
 const {DEFAULT_POLICY} = require('./cliUpstreamDiff')
 const {
+    I18N_PROVENANCE_SIDECAR,
     collectCliTranslationState,
+    planCliTranslationRun,
     runCliTranslation,
 } = require('./cliTranslation')
 const {runCliProsePatchStage} = require('./cliProsePatchAgent')
 const {resolveTranslationMode} = require('../../common/upstream/lane-translation')
-const {buildTranslationPendingArtifact, evaluateTranslationGate, planPendingTranslations} = require('../../common/upstream/translation-stage')
+const {evaluateTranslationGate, planPendingTranslations} = require('../../common/upstream/translation-stage')
 
 const OPTION_TYPES = new Set(['string', 'boolean', 'integer', 'array', 'json', 'path', 'object'])
 const GLOBAL_OPTIONS = new Set(DEFAULT_POLICY.globalOptions)
@@ -97,13 +99,16 @@ function mechanicalLocale(command) {
     return locale
 }
 
-/** Legacy-pending ja-JP seed only. Mechanical English text is never seeded as
- * zh-CN: zh-CN missing/changed keys go through the shared translation stage.
- * The seed provenance is explicit so it can never be counted as reviewed. */
+/** Legacy-pending mechanical seed for brand-new commands, ja-JP only. The
+ * English text is never a reviewed translation in any locale: zh-CN missing
+ * keys stay missing for the shared translation stage, and the ja-JP seed
+ * carries provenance=seed so the shared stage re-translates it in the same
+ * refresh/PR (PR-9: ja is not a seed-only legacy path). */
 function seedI18n(command, _pending = null) {
     if (_pending && Array.isArray(_pending.translations)) {
         // Keep ja-only seed accounting visible to callers that still inspect
-        // the legacy pending shape; zh-CN is tracked by the translation stage.
+        // the legacy pending shape; both locales are tracked by the dual-locale
+        // translation stage.
         _pending.translations.push(`${command.command} ja-JP summary`)
     }
     return {
@@ -394,10 +399,25 @@ function documentable(node, documented, decisions) {
 function translationReportFields(translationRun, mode) {
     if (!translationRun) return {}
     const result = translationRun.result
+    const perLocale = {}
+    for (const [locale, entry] of Object.entries(translationRun.results ?? {})) {
+        perLocale[locale] = {
+            pendingTranslations: entry.pendingTranslations,
+            translationsComplete: entry.translationsComplete,
+            pending: entry.result.pending,
+            counts: entry.result.pending?.counts ?? null,
+            provenance: entry.result.pending?.provenance ?? null,
+        }
+    }
+    const localesStatus = Object.fromEntries(Object.entries(perLocale).map(([locale, entry]) => [locale, {
+        complete: entry.translationsComplete,
+        counts: entry.counts,
+    }]))
     return {
         pendingTranslations: translationRun.pendingTranslations,
         translationsComplete: translationRun.translationsComplete,
         translationPending: result.pending,
+        translations: perLocale,
         translation: {
             mode,
             status: result.status,
@@ -405,8 +425,9 @@ function translationReportFields(translationRun, mode) {
             counts: result.pending?.counts ?? null,
             provenance: result.pending?.provenance ?? null,
             statusReason: result.stage?.reason ?? null,
+            locales: localesStatus,
         },
-        legacySeedTranslations: translationRun.state.seedEntries,
+        legacySeedTranslations: translationRun.state?.seedEntries ?? [],
     }
 }
 
@@ -472,33 +493,12 @@ function prepareCliReconciliation({
     return {loaded, documented, pending, groups}
 }
 
-function syncTranslationRun(groups, mode, changedKeys) {
-    const state = collectCliTranslationState({groups, changedKeys})
-    const plan = planPendingTranslations({
-        sourceEntries: state.sourceEntries,
-        existingTranslations: state.existingTranslations,
-        provenanceByKey: state.provenanceByKey,
-        changedKeys: state.changedKeys,
-        locale: 'zh-CN',
-        scope: 'x-i18n',
-    })
-    const artifact = buildTranslationPendingArtifact({lane: 'cli', scope: 'x-i18n', plan})
-    const gate = evaluateTranslationGate({mode, pending: artifact, lane: 'cli'})
-    if (mode === 'publish' && !gate.ok) {
-        const error = new Error(`TRANSLATION_INCOMPLETE: cli zh-CN x-i18n has ${gate.pendingCount} pending key(s); mode publish is fail-closed`)
-        error.code = 'TRANSLATION_INCOMPLETE'
-        error.pending = artifact
-        error.gate = gate
-        error.mode = mode
-        throw error
+function syncTranslationRun(groups, mode, changedKeys, {sidecar = null} = {}) {
+    const plan = planCliTranslationRun({groups, mode, changedKeys, sidecar})
+    if (mode === 'publish' && plan.publishError) {
+        throw plan.publishError
     }
-    const pendingTranslations = artifact.pending.map(entry => entry.key).sort()
-    return {
-        state,
-        result: {mode, status: mode, complete: plan.complete, pending: artifact, gate},
-        pendingTranslations,
-        translationsComplete: plan.complete,
-    }
+    return plan
 }
 
 function finalizeCliReconciliation({
@@ -527,6 +527,13 @@ function finalizeCliReconciliation({
         }
         if (isDeepStrictEqual(group.previous, group.commands) && fs.existsSync(file)) continue
         writeJsonIfChanged(file, payload)
+    }
+    // Per-key provenance sidecar (PR-9): written with the staged fragments in
+    // stage/apply modes so the installed meta tree carries the sourceHash
+    // binding that flips changed English prose back to pending. report/publish
+    // never write.
+    if ((mode === 'stage' || mode === 'apply') && translationRun?.sidecar) {
+        writeJsonIfChanged(path.join(stageRoot, I18N_PROVENANCE_SIDECAR), translationRun.sidecar)
     }
 
     const complete = translationRun.translationsComplete === true
@@ -565,6 +572,16 @@ function finalizeCliReconciliation({
 function prepareStageRoot(metaRoot, stageRoot) {
     copyDir(metaRoot, stageRoot)
     return path.join(stageRoot, 'commands')
+}
+
+function loadI18nProvenanceSidecar(metaRoot) {
+    const sidecarPath = path.join(metaRoot, I18N_PROVENANCE_SIDECAR)
+    if (!fs.existsSync(sidecarPath)) return null
+    try {
+        return JSON.parse(fs.readFileSync(sidecarPath, 'utf8'))
+    } catch (error) {
+        fail('CLI_I18N_PROVENANCE_SIDECAR_INVALID', `${sidecarPath}: ${error.message}`)
+    }
 }
 
 function writeTextAtomicIfChanged(filePath, text) {
@@ -638,7 +655,7 @@ function reconcileCliFragments({
     if (mode === 'report' || mode === 'publish') {
         try {
             const prepared = prepareCliReconciliation({metaRoot, skeleton, ledger, version})
-            const translationRun = syncTranslationRun(prepared.groups, mode, normalizedChangedKeys)
+            const translationRun = syncTranslationRun(prepared.groups, mode, normalizedChangedKeys, {sidecar: loadI18nProvenanceSidecar(metaRoot)})
             prepareStageRoot(metaRoot, stageRoot)
             return finalizeCliReconciliation({prepared, skeleton, version, generatedAt, stageRoot, translationRun, mode})
         } catch (error) {
@@ -662,6 +679,7 @@ function reconcileCliFragments({
             groups: prepared.groups,
             mode,
             changedKeys: agentRun.changedKeys,
+            sidecar: loadI18nProvenanceSidecar(metaRoot),
             ...translationOptions,
         })
         return finalizeCliReconciliation({
@@ -690,6 +708,10 @@ function installCliMetaTree({from, to, lockPath, lock}) {
     }
     writeJsonIfChanged(path.join(to, 'fragment-inventory.json'), JSON.parse(fs.readFileSync(path.join(from, 'fragment-inventory.json'), 'utf8')))
     writeJsonAtomic(path.join(to, 'upstream', 'cli-upstream-skeleton.json'), JSON.parse(fs.readFileSync(path.join(from, 'upstream', 'cli-upstream-skeleton.json'), 'utf8')))
+    const stagedProvenance = path.join(from, I18N_PROVENANCE_SIDECAR)
+    if (fs.existsSync(stagedProvenance)) {
+        writeJsonIfChanged(path.join(to, I18N_PROVENANCE_SIDECAR), JSON.parse(fs.readFileSync(stagedProvenance, 'utf8')))
+    }
     const stagedDecisions = path.join(from, 'upstream', 'decisions.jsonl')
     if (fs.existsSync(stagedDecisions)) {
         writeTextAtomicIfChanged(path.join(to, 'upstream', 'decisions.jsonl'), fs.readFileSync(stagedDecisions, 'utf8'))

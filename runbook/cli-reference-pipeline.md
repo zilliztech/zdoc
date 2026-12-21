@@ -101,10 +101,19 @@ the shared translation stage into the staged fragments; existing reviewed
 values are kept, and `CLI_UPSTREAM_AGENT_*` does not control translation. The
 refresh CLI's `--mode report|stage|apply|publish` (and `--agent-mode`,
 `--agent-max-items`, `--agent-decisions` for local runs) maps to the lane
-contract: `report` lists pending keys in `translation-pending.json` without
-writing or calling a model, while `stage`/`apply`/`publish` fail closed while
-any zh-CN key remains pending. ja-JP legacy seeds stay independent
-(`provenance: seed`, never counted as reviewed zh-CN).
+contract: `report` lists pending keys per locale in
+`translation-pending.json` (`translation-pending.ja-JP.json` for the ja-JP
+gate) without writing or calling a model, while `stage`/`apply`/`publish`
+fail closed per locale. PR-9 (H14): ja-JP is translated by the shared stage
+in the same batch — the mechanical English seed written for brand-new
+commands stays `provenance: seed`, never counts as reviewed in any locale,
+and is re-translated in the same run instead of surviving the refresh. A
+per-key provenance sidecar (`meta/upstream/i18n-provenance.json`, installed
+with the meta tree) binds each translated key to its English `sourceHash`,
+so English prose that changes outside a reconciliation run flips its key to
+`changed` and is re-translated even without explicit `changedKeys`.
+`title`/`h1`/`sidebarLabel` are command names and `synopsis`/`examples` are
+command grammar: all stay locale-invariant (H13/H16).
 
 ### The optional prose-patch agent stage
 

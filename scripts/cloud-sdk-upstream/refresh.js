@@ -35,6 +35,7 @@ const {
     runRefresh,
 } = require(path.join(DEFAULT_ROOT, 'upstream', 'cloudSdkUpstreamRefresh'))
 const {createGatewayAgentClient, resolveAgentWiring} = require('./agent-gateway')
+const {resolveP3bTranslationConfig} = require('./translation-config')
 const {resolveProviderConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'agent-provider'))
 const {laneConfigPath, loadLaneConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'lane-config'))
 
@@ -71,6 +72,17 @@ function parseArgs(argv) {
         'translation-model': undefined,
         'translation-base-url': undefined,
         'translation-api-key-env': undefined,
+        'p3b-translation': undefined,
+        'translation-max-items': undefined,
+        'translation-budget-usd': undefined,
+        'translation-deadline-ms': undefined,
+        'translation-max-concurrency': undefined,
+        'translation-retry-attempts': undefined,
+        'translation-retry-delay-ms': undefined,
+        'translation-overflow': undefined,
+        'translation-replay': undefined,
+        'translation-pilot-sections': undefined,
+        'translation-pilot-page-slugs': undefined,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -108,6 +120,17 @@ function parseArgs(argv) {
             case '--translation-model': args['translation-model'] = next(); break
             case '--translation-base-url': args['translation-base-url'] = next(); break
             case '--translation-api-key-env': args['translation-api-key-env'] = next(); break
+            case '--p3b-translation': args['p3b-translation'] = next(); break
+            case '--translation-max-items': args['translation-max-items'] = next(); break
+            case '--translation-budget-usd': args['translation-budget-usd'] = next(); break
+            case '--translation-deadline-ms': args['translation-deadline-ms'] = next(); break
+            case '--translation-max-concurrency': args['translation-max-concurrency'] = next(); break
+            case '--translation-retry-attempts': args['translation-retry-attempts'] = next(); break
+            case '--translation-retry-delay-ms': args['translation-retry-delay-ms'] = next(); break
+            case '--translation-overflow': args['translation-overflow'] = next(); break
+            case '--translation-replay': args['translation-replay'] = next(); break
+            case '--translation-pilot-sections': args['translation-pilot-sections'] = next(); break
+            case '--translation-pilot-page-slugs': args['translation-pilot-page-slugs'] = next(); break
             case '--help': args.help = true; break
             default: throw new Error(`unknown argument: ${arg}`)
         }
@@ -252,7 +275,7 @@ function agentLimitsFrom(args) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F] [--mode report|stage|apply] [--translation-mode off|report|proposals|apply] [--translation-scope summaries|full] [--translation-locales zh-CN,ja-JP] [--translation-model ID] [--translation-base-url URL] [--translation-api-key-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F] [--mode report|stage|apply] [--translation-mode off|report|proposals|apply] [--translation-scope summaries|full] [--translation-locales zh-CN,ja-JP] [--translation-model ID] [--translation-base-url URL] [--translation-api-key-env NAME] [--p3b-translation true|false] [--translation-max-items N] [--translation-budget-usd N] [--translation-deadline-ms MS] [--translation-max-concurrency N] [--translation-retry-attempts N] [--translation-retry-delay-ms MS] [--translation-overflow process-partial-with-pending|pending-only] [--translation-replay PATH] [--translation-pilot-sectionS a,b] [--translation-pilot-page-slugs a,b]\n')
         return 0
     }
     // The private-repo fallback chain (design/14 §3.5, the CLI lane reuse):
@@ -269,8 +292,21 @@ async function main(argv) {
     const mode = resolveRefreshMode(args)
     const translationMode = resolveTranslationMode(args, mode)
     const laneConfig = loadLaneConfig(laneConfigPath('cloud-sdk'), {expectedId: 'cloud-sdk'})
-    const translationScope = resolveTranslationScope(args, process.env, {defaultScope: laneConfig.translation.overlay.scope ?? 'summaries'})
+    const laneDefaultScope = laneConfig.translation.overlay.scope ?? 'summaries'
+    const explicitScope = args['translation-scope'] ?? process.env.CLOUD_SDK_TRANSLATION_SCOPE
     const translationLocales = resolveTranslationLocales(args)
+    const p3b = resolveP3bTranslationConfig({
+        args,
+        env: process.env,
+        laneConfig,
+        ...(explicitScope !== undefined ? {explicitScope} : {}),
+        laneDefaultScope,
+    })
+    // The P3b switch activates the full scope for this run; an explicit
+    // non-full scope together with the switch is rejected by the resolver so
+    // the run never silently translates a scope it did not enable.
+    const effectiveTranslationScope = p3b.translationScope
+    const effectiveTranslationLocales = translationLocales ?? p3b.translationLocales
     const translationStage = mode === 'report'
         ? {translationClient: null, translationEnv: process.env, translationLimits: {}}
         : resolveTranslationStage(args, translationMode)
@@ -292,11 +328,16 @@ async function main(argv) {
         ...(stage.replayContent ? {agentReplayContent: stage.replayContent} : {}),
         ...(stage.replayPath ? {agentReplayPath: stage.replayPath} : {}),
         translationMode,
-        translationScope,
-        ...(translationLocales ? {translationLocales} : {}),
+        translationScope: effectiveTranslationScope,
+        ...(effectiveTranslationLocales ? {translationLocales: effectiveTranslationLocales} : {}),
+        ...(p3b.enabled ? {translationPilot: p3b.translationPilot} : {}),
+        ...(p3b.enabled && p3b.translationLimitsMeta ? {translationLimitsMeta: p3b.translationLimitsMeta} : {}),
+        ...(p3b.enabled && p3b.translationReplayContent ? {translationReplayContent: p3b.translationReplayContent} : {}),
+        ...(p3b.enabled && p3b.translationReplayPath ? {translationReplayPath: p3b.translationReplayPath} : {}),
         ...(translationStage.translationClient ? {translationClient: translationStage.translationClient} : {}),
         translationEnv: translationStage.translationEnv,
         ...(Object.keys(translationStage.translationLimits).length > 0 ? {translationLimits: translationStage.translationLimits} : {}),
+        ...(p3b.enabled && Object.keys(p3b.translationLimits).length > 0 ? {translationLimits: p3b.translationLimits} : {}),
     })
     process.stdout.write(`${renderRefreshReportMarkdown(report)}\n`)
     if (report.status === 'refresh-available') return 1

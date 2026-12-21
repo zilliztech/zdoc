@@ -23,11 +23,13 @@ const path = require('node:path')
 
 const {
   TRANSLATED_LOCALES,
+  applyP3bPilotFilter,
   docstringBody,
   englishOverlayPath,
   loadEnglishOverlay,
   loadEnglishProvenance,
   loadPages,
+  normalizeP3bPilot,
   normalizeTranslationScope,
   pageDocstringIdentity,
   proseMdxIssue,
@@ -118,6 +120,14 @@ function classifyEnglishSource({overlayText, sidecar, seedText, key}) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// P3b pilot scope (PR-8 production enablement).
+//
+// The pilot primitives (`normalizeP3bPilot`, `applyP3bPilotFilter`) live in
+// `cloudSdkFragments.js` — this module imports from it, so the primitives
+// stay there to avoid a require cycle — and are re-exported below for the
+// translation stage and the generator.
+
 function readTransportParameters(fragmentRoot) {
   const file = path.join(fragmentRoot, TRANSPORT_FRAGMENT)
   if (!fs.existsSync(file)) fail('CLOUD_SDK_GEN_FRAGMENT_MISSING', TRANSPORT_FRAGMENT)
@@ -157,6 +167,7 @@ function collectCloudSdkP3bFields({
       key: summaryKey(slug),
       section: 'summaries',
       sectionKey: slug,
+      pageSlug: slug,
       pageKind: page.kind,
       ...summarySource,
     })
@@ -177,6 +188,7 @@ function collectCloudSdkP3bFields({
           section: 'docstrings',
           sectionKey: identity,
           identity,
+          pageSlug: slug,
           pageKind: page.kind,
           ...docSource,
         })
@@ -198,6 +210,8 @@ function collectCloudSdkP3bFields({
           sectionKey: `${methodIdentity}#${param.name}`,
           identity: methodIdentity,
           param: param.name,
+          pageSlug: slug,
+          pageKind: page.kind,
           ...paramSource,
         })
       }
@@ -253,6 +267,35 @@ function unknownP3bTranslationKeys(translations, fields) {
     }
   }
   return unknown.sort()
+}
+
+/** Write canonical overlay entries (`summary:<slug>`, `docstring:<identity>`,
+ * `param:<identity>#<param>`, `transportParameters`) into an overlay document.
+ * Used to preserve out-of-pilot translation bytes when a pilot-scoped apply
+ * rewrites the document (PR-8): a narrowed pilot never drops existing
+ * translations outside its declared scope. */
+function applyCanonicalOverlayEntries(document, entries) {
+  for (const [key, value] of Object.entries(entries ?? {})) {
+    if (typeof value !== 'string' || value.trim().length === 0) continue
+    const section = sectionForCanonicalKey(key)
+    if (section === 'summaries') {
+      document.summaries[key.slice('summary:'.length)] = value
+    } else if (section === 'docstrings') {
+      if (!document.docstrings) document.docstrings = {}
+      document.docstrings[key.slice('docstring:'.length)] = value
+    } else if (section === 'paramDescriptions') {
+      const rest = key.slice('param:'.length)
+      const separator = rest.lastIndexOf('#')
+      if (separator <= 0 || separator === rest.length - 1) continue
+      const identity = rest.slice(0, separator)
+      const param = rest.slice(separator + 1)
+      if (!document.paramDescriptions) document.paramDescriptions = {}
+      if (!document.paramDescriptions[identity]) document.paramDescriptions[identity] = {}
+      document.paramDescriptions[identity][param] = value
+    } else if (section === 'transportParameters') {
+      document.transportParameters = value
+    }
+  }
 }
 
 function validateSectionTranslation({section, sourceText, translation}) {
@@ -343,7 +386,9 @@ function evaluateP3bField({field, translation, provenanceEntry}) {
 /** Deterministic completeness evaluation used by the generator and refresh
  * smoke gate when P3b (`translationScope: 'full'`) is enabled. Every covered
  * field must have a reviewed English source, a valid localized translation
- * and matching reviewed source provenance. */
+ * and matching reviewed source provenance. An optional pilot (PR-8) restricts
+ * the required universe to the same deterministic subset the translation
+ * stage planned; out-of-pilot fields are neither required nor reported. */
 function evaluateCloudSdkP3bCompleteness({
   fragmentRoot,
   locale,
@@ -354,10 +399,12 @@ function evaluateCloudSdkP3bCompleteness({
   englishProvenance,
   transportParameters,
   translationScope = 'full',
+  pilot = undefined,
 } = {}) {
   if (!TRANSLATED_LOCALES.includes(locale)) fail('CLOUD_SDK_TRANSLATION_LOCALE', String(locale))
   normalizeTranslationScope(translationScope)
   if (translationScope !== 'full') fail('CLOUD_SDK_TRANSLATION_SCOPE_INVALID', `completeness requires full scope, got ${translationScope}`)
+  const normalizedPilot = normalizeP3bPilot(pilot)
   const collected = collectCloudSdkP3bFields({
     fragmentRoot,
     pages,
@@ -365,10 +412,12 @@ function evaluateCloudSdkP3bCompleteness({
     ...(englishProvenance !== undefined ? {englishProvenance} : {}),
     ...(transportParameters !== undefined ? {transportParameters} : {}),
   })
-  const {fields} = collected
+  const fields = applyP3bPilotFilter(collected.fields, normalizedPilot)
+  // Orphan translation keys are still identity-checked against the full
+  // universe so a stale out-of-pilot entry can never hide behind the pilot.
   const translationMap = overlayToTranslationMap(translations)
   if (translations) {
-    const unknown = unknownP3bTranslationKeys(translations, fields)
+    const unknown = unknownP3bTranslationKeys(translations, collected.fields)
     if (unknown.length > 0) {
       fail('CLOUD_SDK_TRANSLATION_UNKNOWN_KEY', `${locale}: ${unknown[0]}${unknown.length > 1 ? ` (+${unknown.length - 1})` : ''}`)
     }
@@ -420,18 +469,21 @@ function evaluateCloudSdkP3bCompleteness({
     pendingEnglishReview: pending.filter(entry => entry.reason === 'pending-english-review').length,
     complete: fields.length - pending.length,
   }
-  return {complete: pending.length === 0, counts, sections, pending, fields}
+  return {complete: pending.length === 0, counts, sections, pending, fields, pilot: normalizedPilot}
 }
 
 module.exports = {
   SECTIONS,
   TRANSPORT_FRAGMENT,
   TRANSPORT_KEY,
+  applyCanonicalOverlayEntries,
+  applyP3bPilotFilter,
   canonicalKeyFor,
   collectCloudSdkP3bFields,
   docstringKey,
   evaluateCloudSdkP3bCompleteness,
   evaluateP3bField,
+  normalizeP3bPilot,
   overlayToTranslationMap,
   paramKey,
   readTransportParameters,
