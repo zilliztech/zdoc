@@ -16,6 +16,8 @@ const {
   loadGeneratedLaneConfigs,
   normalizeLaneConfig,
   parseLaneConfig,
+  resolveAgentMissingKeyPolicy,
+  resolveMissingKeyPolicyForGroup,
 } = require('./lane-config')
 const {LANE_CONFIGS, LANES, projectLaneRegistryEntry} = require('./lanes')
 
@@ -326,4 +328,27 @@ test('laneConfigPath resolves every declared config under its documented root', 
     assert.match(laneConfigPath(id), new RegExp(`/shared-docs/${id}/lane\\.yaml$`))
   }
   assert.throws(() => laneConfigPath('guides'), /UPSTREAM_LANE_CONFIG_UNKNOWN/)
+})
+
+
+test('agent missing_key policy resolves from lane.yaml with degrade default and fail-closed malformed config', () => {
+  const config = loadAllLaneConfigs().node
+  assert.equal(resolveAgentMissingKeyPolicy(config, 'manual-decide'), 'degrade')
+  assert.equal(resolveAgentMissingKeyPolicy(config, 'cloud-propose'), 'degrade')
+  const failConfig = structuredClone(config)
+  failConfig.agent.missing_key = 'fail'
+  assert.equal(resolveAgentMissingKeyPolicy(failConfig, 'unknown-stage'), 'fail')
+  failConfig.agent.stages[0].missing_key = 'degrade'
+  assert.equal(resolveAgentMissingKeyPolicy(failConfig, failConfig.agent.stages[0].id), 'degrade')
+
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'lane-config-policy-'))
+  try {
+    assert.equal(resolveMissingKeyPolicyForGroup(dir, 'cloud-propose', {expectedId: 'node'}), 'degrade')
+    fs.writeFileSync(path.join(dir, 'lane.yaml'), fs.readFileSync(path.join(ROOT, 'shared-docs/node/lane.yaml'), 'utf8').replaceAll('missing_key: degrade', 'missing_key: fail'))
+    assert.equal(resolveMissingKeyPolicyForGroup(dir, 'cloud-propose', {expectedId: 'node'}), 'fail')
+    fs.writeFileSync(path.join(dir, 'lane.yaml'), 'schema_version: 1\n__unknown__: true\n')
+    assert.throws(() => resolveMissingKeyPolicyForGroup(dir, 'cloud-propose', {expectedId: 'node'}), /LANE_CONFIG/)
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
 })

@@ -483,3 +483,21 @@ test('degrades safely without calling the model when maxPromptBytes cannot fit a
         assert.ok(!existsSync(path.join(root, 'proposals.jsonl')))
     } finally { await cleanup() }
 })
+
+
+test('honors agent.missing_key from lane.yaml: degrade reports, fail stops the stage', async() => {
+    const { root, cleanup } = await temp('decide-missing-key-policy-')
+    try {
+        const fixture = await writeFixture(root)
+        const laneConfig = await readFile(path.join(__dirname, '../../shared-docs/node/lane.yaml'), 'utf8')
+        await writeFile(path.join(fixture.sharedDocs, 'lane.yaml'), laneConfig.replaceAll('missing_key: degrade', 'missing_key: fail'))
+        delete process.env.DECIDE_TEST_ABSENT_KEY
+        await assert.rejects(decideManualAdditions({
+            laneReportPath: fixture.laneReportPath, sharedDocsPath: fixture.sharedDocs, repoPath: fixture.repo,
+            outPath: path.join(root, 'proposals.jsonl'), reportPath: path.join(root, 'decide-report.json'),
+            baseUrl: 'https://gateway.example/v1', apiKeyEnv: 'DECIDE_TEST_ABSENT_KEY', model: 'test-model' }),
+            /missing API key: --api-key-env DECIDE_TEST_ABSENT_KEY is not set and agent\.missing_key is fail/)
+        assert.equal(existsSync(path.join(root, 'proposals.jsonl')), false)
+        assert.equal(existsSync(path.join(root, 'decide-report.json')), false)
+    } finally { await cleanup() }
+})

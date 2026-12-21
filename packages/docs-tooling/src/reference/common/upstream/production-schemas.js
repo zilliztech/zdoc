@@ -294,6 +294,7 @@ function createDecisionStoreRecord({
   decidedAt = new Date().toISOString(),
   appliedAt,
   evidence,
+  details,
 } = {}) {
   const record = {
     schemaVersion,
@@ -311,6 +312,7 @@ function createDecisionStoreRecord({
       ['reason', reason],
       ['appliedAt', appliedAt],
       ['evidence', evidence],
+      ['details', details],
     ]),
   }
   return validateDecisionStoreRecord(record)
