@@ -136,6 +136,40 @@ gates), with the pinned SDK source as the capability truth.
   refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
   P3b docstrings/params/examples remain out of scope.
 
+- **PR-2 landed (2026-12-21, offline fake-client only): English prose polish
+  agent stage.** `upstream/cloudSdkEnglishPolishAgent.js` runs on the shared
+  agent runtime/provider (`common/upstream/agent-runtime.js`,
+  `agent-provider.js`, production schemas) with a closed candidate input
+  schema (`contracts/cloud-sdk-english-polish-input.schema.json`), a closed
+  decision schema (`contracts/cloud-sdk-english-polish-decisions.schema.json`),
+  default mode `off`, modes `proposals|apply`, limits/budget/deadline/
+  max-items/partial overflow/replay (`--agent-decisions`)/missing-key degrade,
+  and run artifacts (`agent-candidates.json`, `agent-report.json`,
+  `agent-decisions.jsonl`, `english-polish.proposals.json`). Candidates cover
+  page summaries, curated method/hub docstrings and visible parameter
+  descriptions only — never `title`/`h1`/`sidebarLabel`, examples, synopsis,
+  static labels, plumbing parameters, the mechanical fragment `docstring`
+  field or shared `meta/fragments/transport-parameters.md` prose. The
+  deterministic validator (`upstream/cloudSdkEnglishPolishValidator.js`,
+  outside the model) enforces source hashes, MDX safety, code-span/link and
+  placeholder protection and fact-token grounding (numbers, identifiers,
+  endpoints, HTTP methods, enums, URLs); invented facts or unknown fields fail
+  closed and degrade that item to pending. The agent is proposal-only and can
+  never emit `reviewed`: `apply` writes only the isolated staged tree's
+  non-reviewed proposal channel `meta/i18n/en.proposals.json` (strict schema
+  `contracts/cloud-sdk-english-proposals.schema.json`, every entry
+  `provenance: agent_proposed`) and appends final outcomes to canonical
+  `meta/upstream/decisions.jsonl`; the renderer, parity gate and derivation
+  manifest ignore the proposal channel, so output stays byte-identical until a
+  human review PR explicitly promotes entries into reviewed `meta/i18n/en.json`
+  via `promoteEnglishProposals` / `english-polish.js --promote`. The refresh
+  lane accepts an optional `englishPolishMode` hook (default `off`, byte-
+  identical when off) and renders proposals/pending; the optional dispatch-only
+  `.github/workflows/cloud-sdk-english-curation.yml` (default off via
+  `CLOUD_SDK_ENGLISH_POLISH_MODE`, inputs `max_items`/`candidate_set`/`paths`,
+  vars `CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS`/`_CANDIDATE_SET`/`_PATHS`) opens a
+  Draft PR with only the proposal channel + decisions store for human review.
+  Tests inject fake clients only (zero network/paid calls).
 - **US-11 landed (2026-12-21): agent completeness + fixture decoupling.**
   The describe+triage stage's default `maxItems=60` overflow is
   `process-partial-with-pending` (configurable `pending-only`): over the cap it
@@ -292,10 +326,12 @@ sidebar nests plane → client → method with `()` labels on method entries.
   entries for `en` and fall back to the fragment/upstream values when an entry
   (or the whole file) is absent, so the default tree stays byte-identical.
   Shared transport prose remains single-sourced in
-  `meta/fragments/transport-parameters.md` (not duplicated into JSON). zh-CN
-  P3b translation from merged reviewed English, promotion of unreviewed
-  proposals and the polish agent are later PRs; PR-1 only establishes the
-  reviewed-English source/provenance layer. `meta/i18n/en.json` is already a
+  `meta/fragments/transport-parameters.md` (not duplicated into JSON). PR-2
+  adds the offline polish agent that writes only a separate non-reviewed
+  `meta/i18n/en.proposals.json` channel (`provenance: agent_proposed`) plus
+  explicit human promotion into reviewed `en.json`; the proposal channel is
+  ignored by rendering/parity/manifest generation. zh-CN P3b translation from
+  merged reviewed English remains a later PR. `meta/i18n/en.json` is a
   derivation input when present, so any overlay edit moves the manifest hash.
 - zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by slug,
   covering every page including method pages; the retired

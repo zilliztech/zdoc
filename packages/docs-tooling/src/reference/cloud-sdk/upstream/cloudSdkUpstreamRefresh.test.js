@@ -1432,3 +1432,157 @@ test('runRefresh validation failure fails closed and writes no invalid prose', a
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
 })
+
+// ---------------------------------------------------------------------------
+// English prose polish stage (plan PR-2, H.10-H.12/H.16).
+
+function scriptedPolishDecisions(user) {
+    const payload = JSON.parse(user)
+    return JSON.stringify({
+        decisions: payload.items.map(item => ({
+            id: item.id,
+            kind: item.kind,
+            sourceHash: item.sourceHash,
+            text: `Curated ${item.kind}: ${item.seedText}`,
+            evidence: [{source: 'identity'}],
+            confidence: 0.88,
+            reason: 'grounded rewrite from staged facts',
+        })),
+    })
+}
+
+test('runRefresh: English polish off keeps every byte and plan identical and makes no calls', async () => {
+    const baseline = setupFixture()
+    const explicit = setupFixture()
+    try {
+        const withoutPolish = await runRefresh(runOptions(baseline, {apply: true}))
+        const withOff = await runRefresh(runOptions(explicit, {
+            apply: true,
+            englishPolishMode: 'off',
+            englishPolishClient: {model: 'must-not-call', decide() { throw new Error('off must not call') }},
+        }))
+        assert.deepEqual(treeDigest(explicit.metaDir), treeDigest(baseline.metaDir))
+        assert.equal(
+            fs.readFileSync(path.join(explicit.outDir, 'refresh-plan.md'), 'utf8'),
+            fs.readFileSync(path.join(baseline.outDir, 'refresh-plan.md'), 'utf8'),
+        )
+        assert.equal(withoutPolish.englishPolish, undefined)
+        assert.equal(withOff.englishPolish, undefined)
+        assert.equal(fs.existsSync(path.join(explicit.outDir, 'english-polish')), false)
+        assert.equal(fs.existsSync(path.join(explicit.metaDir, 'i18n', 'en.proposals.json')), false)
+    } finally {
+        fs.rmSync(baseline.root, {recursive: true, force: true})
+        fs.rmSync(explicit.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: English polish proposals mode reports proposals/pending in the plan and writes no tree state', async () => {
+    const fixture = setupFixture()
+    try {
+        const calls = []
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            englishPolishMode: 'proposals',
+            englishPolishPaths: ['notebooks#clone'],
+            englishPolishClient: {
+                model: 'fake-polish-model',
+                decide({user}) {
+                    calls.push(user)
+                    return scriptedPolishDecisions(user)
+                },
+            },
+        }))
+        assert.equal(report.status, 'applied')
+        assert.equal(report.englishPolish.report.status, 'proposals')
+        assert.equal(report.englishPolish.report.counts.applied, 0)
+        assert.ok(report.englishPolish.report.counts.accepted > 0)
+        assert.equal(calls.length, 1)
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'en.proposals.json')), false)
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'en.json')), false)
+        for (const artifact of ['agent-candidates.json', 'agent-report.json', 'agent-decisions.jsonl', 'english-polish.proposals.json']) {
+            assert.equal(fs.existsSync(path.join(fixture.outDir, 'english-polish', artifact)), true, artifact)
+        }
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### English curation proposals \(agent_proposed — NOT reviewed\)/)
+        assert.match(markdown, /#### Proposed \(proposal channel only/)
+        assert.match(markdown, /Review the English curation proposals in `meta\/i18n\/en\.proposals\.json`/)
+        assert.doesNotMatch(markdown, /### Decision store \(long-term results\)/, 'proposals mode does not write the canonical store')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: English polish apply installs only the staged proposal channel + canonical decisions, never reviewed en.json or fragments', async () => {
+    const fixture = setupFixture()
+    try {
+        const calls = []
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            englishPolishMode: 'apply',
+            englishPolishPaths: ['notebooks#clone'],
+            englishPolishClient: {
+                model: 'fake-polish-model',
+                decide({user}) {
+                    calls.push(user)
+                    return scriptedPolishDecisions(user)
+                },
+            },
+        }))
+        assert.equal(report.status, 'applied')
+        assert.equal(report.englishPolish.report.status, 'apply')
+        assert.equal(report.englishPolish.proposalOverlayPath, 'i18n/en.proposals.json')
+        assert.equal(calls.length, 1)
+        assert.equal(report.englishPolish.decisionStore.appended, report.englishPolish.report.counts.items)
+        const proposalPath = path.join(fixture.metaDir, 'i18n', 'en.proposals.json')
+        assert.equal(fs.existsSync(proposalPath), true)
+        const proposalText = fs.readFileSync(proposalPath, 'utf8')
+        assert.equal(proposalText.includes('"provenance": "agent_proposed"'), true)
+        assert.equal(proposalText.includes('"reviewed"'), false)
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'en.json')), false, 'apply never authors reviewed en.json')
+        const clone = readJson(path.join(fixture.metaDir, 'services', 'notebooks', 'clone.json'))
+        const committedClone = readJson(path.join(COMMITTED_META, 'services', 'notebooks', 'clone.json'))
+        assert.equal(clone.docstring, committedClone.docstring, 'mechanical docstring fragment field is unchanged')
+        assert.equal(clone.example, committedClone.example, 'examples are never rewritten')
+        assert.equal(clone.title, committedClone.title, 'titles are never rewritten')
+        assert.equal(
+            fs.readFileSync(path.join(fixture.metaDir, 'fragments', 'transport-parameters.md'), 'utf8'),
+            fs.readFileSync(path.join(COMMITTED_META, 'fragments', 'transport-parameters.md'), 'utf8'),
+            'shared transport prose is never rewritten',
+        )
+        const {parseDecisionStoreJsonl} = require('../../common/upstream/production-schemas')
+        const records = parseDecisionStoreJsonl(fs.readFileSync(path.join(fixture.metaDir, 'upstream', 'decisions.jsonl'), 'utf8'))
+        const polish = records.filter(record => record.stage === 'english-polish')
+        assert.equal(polish.length, report.englishPolish.report.counts.items)
+        assert.ok(polish.every(record => record.outcome === 'applied' && record.details.provenance === 'agent_proposed'))
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### English curation proposals \(agent_proposed — NOT reviewed\)/)
+        assert.match(markdown, /decision store: `meta\/upstream\/decisions\.jsonl`/)
+        assert.match(markdown, /Review the English curation proposals in `meta\/i18n\/en\.proposals\.json`/)
+        assert.match(markdown, /pnpm test:cloud-sdk-publication-contract/)
+        assert.equal(report.translation?.complete, true, 'the polish proposal overlay never becomes a zh-CN translation source')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: English polish missing key degrades to pending without failing the pin bump', async () => {
+    const fixture = setupFixture()
+    try {
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            englishPolishMode: 'proposals',
+            englishPolishPaths: ['notebooks#clone'],
+            englishPolishEnv: {},
+        }))
+        assert.equal(report.status, 'applied')
+        assert.equal(report.englishPolish.report.status, 'degraded')
+        assert.equal(report.englishPolish.report.counts.calls, 0)
+        assert.ok(report.englishPolish.report.results.pending.every(entry => entry.reason === 'missing-provider-key'))
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'en.proposals.json')), false)
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /status: \*\*degraded\*\* \(missing-provider-key\)/)
+        assert.match(markdown, /#### Pending/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})

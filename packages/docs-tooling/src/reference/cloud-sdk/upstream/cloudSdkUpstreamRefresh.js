@@ -51,6 +51,7 @@ const {
     runAgentStage,
 } = require('./cloudSdkNarrativeAgent')
 const {persistCloudSdkDecisionResults} = require('./cloudSdkDecisionStore')
+const {renderEnglishPolishSection, runEnglishPolishStage} = require('./cloudSdkEnglishPolishAgent')
 const {createAgentProposalsArtifact} = require('../../common/upstream/production-schemas')
 
 const LANE_ROOT = path.resolve(__dirname, '..')
@@ -536,6 +537,9 @@ function renderRefreshReportMarkdown(report) {
         if (report.agent && report.agent.status !== 'off') {
             lines.push(...renderAgentSection(report.agent, {collapsed}))
         }
+        if (report.englishPolish) {
+            lines.push(...renderEnglishPolishSection(report.englishPolish, {collapsed}))
+        }
         if (report.decisionStore) {
             lines.push('', '### Decision store (long-term results)', '')
             lines.push(`- appended ${report.decisionStore.appended} record(s) · ${report.decisionStore.total} total in \`meta/upstream/decisions.jsonl\` (candidate/proposal id, input hash, actor, outcome, reason/evidence); raw transcripts stay in the run artifact`)
@@ -574,6 +578,9 @@ function renderRefreshReportMarkdown(report) {
             if (report.agent?.status === 'apply') {
                 lines.push('- [ ] Re-read the Adopted list in the agent stage; that prose is model-drafted and validated, not human-written.')
             }
+            if (report.englishPolish) {
+                lines.push('- [ ] Review the English curation proposals in `meta/i18n/en.proposals.json` (all `agent_proposed`, never rendered or reviewed; promote accepted entries into `meta/i18n/en.json` only after human review).')
+            }
             lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
         }
         if (report.status === 'refresh-available') {
@@ -587,7 +594,9 @@ function renderRefreshReportMarkdown(report) {
         return `${lines.join('\n')}\n`
     }
     const full = render(false)
-    if (!report.agent || report.agent.status === 'off' || full.length <= AGENT_BODY_BUDGET) return full
+    const hasAgentSections = (report.agent && report.agent.status !== 'off')
+        || (report.englishPolish && report.englishPolish.report?.status !== 'off')
+    if (!hasAgentSections || full.length <= AGENT_BODY_BUDGET) return full
     const collapsed = render(true)
     if (collapsed.length <= AGENT_BODY_HARD_CAP) return collapsed
     const note = '\n- warning: the plan body exceeded the hard cap and was truncated; the full plan and agent-report.json are in the run artifact\n'
@@ -649,6 +658,20 @@ async function runRefresh({
     translationHooks = undefined,
     translationModel = undefined,
     translationMissingKey = 'degrade',
+    // English prose polish stage (PR-2): default `off`; proposals/apply runs
+    // only on the isolated staged tree and never writes reviewed `en.json`,
+    // fragments or generated pages.
+    englishPolishMode = 'off',
+    englishPolishClient = null,
+    englishPolishLimits = {},
+    englishPolishSelection = null,
+    englishPolishPaths = null,
+    englishPolishEnv = undefined,
+    englishPolishReplayContent = null,
+    englishPolishReplayPath = null,
+    englishPolishNow = undefined,
+    englishPolishSleep = undefined,
+    englishPolishHooks = undefined,
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     const effectiveMode = mode ?? (apply ? 'apply' : 'report')
@@ -775,6 +798,7 @@ async function runRefresh({
 
         let narrative = null
         let agent = null
+        let englishPolish = null
         let decisionStore = null
         let parity = null
         let generation = null
@@ -862,6 +886,39 @@ async function runRefresh({
                     const recorded = (agent.transcript ?? []).map(entry => entry.content).join('\n')
                     if (recorded && writable('agent-decisions.jsonl')) {
                         writeJsonAtomic(artifactPath('agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
+                    }
+                }
+            }
+            // Optional English prose polish stage (PR-2, H.10-H.12): runs on
+            // the staged tree after the narrative mirror/describe-triage stage
+            // and before every gate. Apply writes only the non-reviewed
+            // `i18n/en.proposals.json` channel plus staged canonical decision
+            // results; reviewed `en.json`, fragments, examples, titles and
+            // static labels stay untouched and translation/parity/generation
+            // see the same bytes as a run with the stage off.
+            if (englishPolishMode !== 'off') {
+                const polishResult = await runEnglishPolishStage({
+                    stagedMeta,
+                    committedMeta,
+                    mode: englishPolishMode,
+                    ...(englishPolishClient !== null && englishPolishClient !== undefined ? {client: englishPolishClient} : {}),
+                    ...(englishPolishLimits && Object.keys(englishPolishLimits).length > 0 ? {limits: englishPolishLimits} : {}),
+                    ...(englishPolishSelection ? {candidateSet: englishPolishSelection} : {}),
+                    ...(englishPolishPaths !== null && englishPolishPaths !== undefined ? {paths: englishPolishPaths} : {}),
+                    ...(englishPolishEnv !== undefined ? {env: englishPolishEnv} : {}),
+                    ...(englishPolishReplayContent !== null && englishPolishReplayContent !== undefined ? {replayContent: englishPolishReplayContent} : {}),
+                    ...(englishPolishReplayPath ? {replayDecisionsPath: englishPolishReplayPath} : {}),
+                    ...(englishPolishNow !== undefined ? {now: englishPolishNow} : {}),
+                    ...(englishPolishSleep !== undefined ? {sleep: englishPolishSleep} : {}),
+                    ...(englishPolishHooks !== undefined ? {hooks: englishPolishHooks} : {}),
+                    artifactDir: outDir ? path.join(outDir, 'english-polish') : null,
+                    generatedAt,
+                })
+                if (polishResult.report) {
+                    englishPolish = {
+                        report: polishResult.report,
+                        decisionStore: polishResult.decisionStore,
+                        proposalOverlayPath: polishResult.proposalOverlayPath,
                     }
                 }
             }
@@ -954,6 +1011,7 @@ async function runRefresh({
             diff,
             ...(narrative ? {narrative} : {}),
             ...(agent ? {agent} : {}),
+            ...(englishPolish ? {englishPolish} : {}),
             ...(decisionStore ? {decisionStore: {relativePath: decisionStore.relativePath, appended: decisionStore.appended, total: decisionStore.total}} : {}),
             ...(translation ? {translation} : {}),
             ...(parity ? {parity, generation} : {}),

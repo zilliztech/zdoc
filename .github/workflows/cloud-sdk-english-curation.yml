@@ -1,0 +1,278 @@
+name: cloud-sdk English prose curation
+
+# Optional dispatch-only English polish/curation stage for the cloud-sdk
+# reference (plan PR-2; H.10-H.12/H.16). Default off: the mode follows
+# vars.CLOUD_SDK_ENGLISH_POLISH_MODE (unset = off) and an unset/off run makes
+# no model calls and no repository writes. `proposals` mode only produces run
+# artifacts + a Markdown report; `apply` mode stages validated proposals in an
+# isolated tree and delivers ONLY the non-reviewed proposal channel
+# `meta/i18n/en.proposals.json` (provenance agent_proposed) plus final
+# canonical decision results into a Draft PR for human review. The agent never
+# writes reviewed en.json, fragments, examples, titles, static labels or
+# dev-owned generated pages, and never merges/auto-merges anything. A human
+# promotes reviewed entries into en.json explicitly.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'English polish stage mode: default follows vars.CLOUD_SDK_ENGLISH_POLISH_MODE (unset = off); off disables it; proposals reports only; apply writes the staged proposal channel'
+        required: false
+        default: 'default'
+        type: choice
+        options:
+          - default
+          - off
+          - proposals
+          - apply
+      max_items:
+        description: 'English polish item cap override (positive integer; default follows vars.CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS; unset = lane default 60)'
+        required: false
+        default: 'default'
+        type: string
+      candidate_set:
+        description: 'Candidate selection: default follows vars.CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET (unset = new-or-changed); new-or-changed targets unreviewed/stale fields; backfill can re-polish reviewed fields too'
+        required: false
+        default: 'default'
+        type: choice
+        options:
+          - default
+          - new-or-changed
+          - backfill
+      paths:
+        description: 'Optional comma-separated page slugs, client mounts, method identities or candidate ids to limit the batch (empty follows vars.CLOUD_SDK_ENGLISH_POLISH_PATHS)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: cloud-sdk-english-curation
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Resolve the English curation mode
+        id: curation_mode
+        env:
+          CURATION_MODE_INPUT: ${{ inputs.mode || 'default' }}
+          CURATION_MODE_VAR: ${{ vars.CLOUD_SDK_ENGLISH_POLISH_MODE || '' }}
+        run: |
+          mode="$CURATION_MODE_INPUT"
+          if [ "$mode" = 'default' ]; then mode="$CURATION_MODE_VAR"; fi
+          case "$mode" in
+            ''|default) mode='off' ;;
+            off|proposals|apply) ;;
+            *)
+              echo '::warning::CLOUD_SDK_ENGLISH_POLISH_MODE is not off, proposals or apply; the English curation stage runs disabled' >&2
+              mode='off';;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve the English curation item cap
+        id: curation_max_items
+        env:
+          CURATION_MAX_ITEMS_INPUT: ${{ inputs.max_items || 'default' }}
+          CURATION_MAX_ITEMS_VAR: ${{ vars.CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS || '' }}
+        run: |
+          raw="$CURATION_MAX_ITEMS_INPUT"
+          if [ "$raw" = 'default' ]; then raw="$CURATION_MAX_ITEMS_VAR"; fi
+          case "$raw" in
+            '') ;;
+            *[!0-9]*)
+              echo '::warning::CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS must be a positive integer; using the lane default (60)' >&2
+              raw='';;
+            *)
+              normalized=$(printf '%s' "$raw" | sed 's/^0*//')
+              if [ -n "$normalized" ] && [ "$normalized" -gt 0 ] 2>/dev/null; then
+                raw="$normalized"
+              else
+                echo '::warning::CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS must be a positive integer; using the lane default (60)' >&2
+                raw=''
+              fi;;
+          esac
+          if [ -n "$raw" ]; then
+            echo "max_items=$raw" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve the English curation candidate set
+        id: curation_candidate_set
+        env:
+          CURATION_CANDIDATE_SET_INPUT: ${{ inputs.candidate_set || 'default' }}
+          CURATION_CANDIDATE_SET_VAR: ${{ vars.CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET || '' }}
+        run: |
+          raw="$CURATION_CANDIDATE_SET_INPUT"
+          if [ "$raw" = 'default' ]; then raw="$CURATION_CANDIDATE_SET_VAR"; fi
+          case "$raw" in
+            ''|default) raw='new-or-changed' ;;
+            new-or-changed|backfill) ;;
+            *)
+              echo '::warning::CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET is not new-or-changed or backfill; using new-or-changed' >&2
+              raw='new-or-changed';;
+          esac
+          echo "candidate_set=$raw" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve the English curation paths
+        id: curation_paths
+        env:
+          CURATION_PATHS_INPUT: ${{ inputs.paths || '' }}
+          CURATION_PATHS_VAR: ${{ vars.CLOUD_SDK_ENGLISH_POLISH_PATHS || '' }}
+        run: |
+          raw="$CURATION_PATHS_INPUT"
+          if [ -z "$raw" ]; then raw="$CURATION_PATHS_VAR"; fi
+          if [ -n "$raw" ]; then
+            case "$raw" in
+              *[!A-Za-z0-9_./,#-]*)
+                echo '::error::paths must be comma-separated slugs, mounts, method identities or candidate ids (letters, digits, dot, slash, underscore, hash, dash, comma)' >&2
+                exit 1;;
+            esac
+            printf 'paths=%s\n' "$raw" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the curation base
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the English polish stage
+        id: curate_run
+        if: ${{ steps.curation_mode.outputs.mode != 'off' }}
+        env:
+          CURATION_MODE: ${{ steps.curation_mode.outputs.mode }}
+          CURATION_MAX_ITEMS: ${{ steps.curation_max_items.outputs.max_items }}
+          CURATION_CANDIDATE_SET: ${{ steps.curation_candidate_set.outputs.candidate_set }}
+          CURATION_PATHS: ${{ steps.curation_paths.outputs.paths }}
+          CLOUD_SDK_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          CLOUD_SDK_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+        run: |
+          args=(--mode "$CURATION_MODE" --out tmp/cloud-sdk-english-curation --api-key-env AGENTIC_PROVIDER_API_KEY)
+          if [ -n "$CURATION_MAX_ITEMS" ]; then args+=(--max-items "$CURATION_MAX_ITEMS"); fi
+          if [ -n "$CURATION_CANDIDATE_SET" ]; then args+=(--candidate-set "$CURATION_CANDIDATE_SET"); fi
+          if [ -n "$CURATION_PATHS" ]; then args+=(--paths "$CURATION_PATHS"); fi
+          node scripts/cloud-sdk-upstream/english-polish.js "${args[@]}"
+
+      # `apply` delivers ONLY the staged proposal overlay and canonical
+      # decision results (never reviewed en.json, fragments or generated
+      # state). Gates run on the staged/installed tree before anything commits.
+      - name: Stage the English curation delivery and run gates
+        id: delivery
+        if: ${{ steps.curation_mode.outputs.mode == 'apply' }}
+        env:
+          META: packages/docs-tooling/src/reference/cloud-sdk/meta
+        run: |
+          staged=tmp/cloud-sdk-english-curation/stage/meta
+          if [ ! -f "$staged/i18n/en.proposals.json" ]; then
+            echo '::notice::No validated English proposals were produced; nothing to deliver.'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p "$META/i18n" "$META/upstream"
+          cp "$staged/i18n/en.proposals.json" "$META/i18n/en.proposals.json"
+          if [ -f "$staged/upstream/decisions.jsonl" ]; then
+            cp "$staged/upstream/decisions.jsonl" "$META/upstream/decisions.jsonl"
+          fi
+          if [ -z "$(git status --porcelain -- "$META")" ]; then
+            echo '::notice::The staged English proposals match the base; nothing to deliver.'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cloud-sdk/meta/'; then
+            echo "the English curation delivery changed paths outside $META:" >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          pnpm test:cloud-sdk-publication-contract
+          pnpm test:cloud-sdk-upstream
+          git add "$META"
+          if git -c status.renames=false status --porcelain -- "$META" | grep -qv '^[AMD]  '; then
+            echo "files under $META remain unstaged or untracked after git add:" >&2
+            git status --porcelain -- "$META" >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META")" ]; then
+            echo "files under $META are ignored and would be missing from the commit:" >&2
+            git ls-files --others --ignored --exclude-standard -- "$META" >&2
+            exit 1
+          fi
+          git diff --cached --check
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      # Draft PR only, never auto-merge. The proposal channel is inert until a
+      # human reviews and explicitly promotes entries into reviewed en.json.
+      - name: Open the English curation Draft PR
+        if: ${{ steps.curation_mode.outputs.mode == 'apply' && steps.delivery.outputs.changed == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="cloud-sdk-english-curation/${GITHUB_RUN_ID}"
+          git config user.name 'zdoc cloud-sdk-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git commit -m "docs(cloud-sdk): stage English prose curation proposals (agent_proposed)"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create cloud-sdk-english-curation --color 0E8A16 --description 'Automated cloud-sdk English prose curation proposals (agent_proposed; Draft PR)' 2>/dev/null || true
+          gh pr create \
+            --base master \
+            --head "$branch" \
+            --title "docs(cloud-sdk): English prose curation proposals (${GITHUB_RUN_ID})" \
+            --body-file tmp/cloud-sdk-english-curation/english-curation.md \
+            --label 'cloud-sdk-english-curation' \
+            --draft
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the English curation PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/cloud-sdk-english-curation/dispatch.json \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
+
+      - name: Upload English curation evidence
+        if: ${{ always() && hashFiles('tmp/cloud-sdk-english-curation/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-sdk-english-curation-${{ github.run_id }}
+          path: tmp/cloud-sdk-english-curation
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append the English curation report to the step summary
+        if: ${{ always() }}
+        run: |
+          if [ ! -f tmp/cloud-sdk-english-curation/english-curation.md ]; then
+            echo '::notice::No English curation report was produced; the stage is off or no candidates were processed.'
+            exit 0
+          fi
+          cat tmp/cloud-sdk-english-curation/english-curation.md >> "$GITHUB_STEP_SUMMARY"
