@@ -2,7 +2,7 @@
 title: "listSnapshots() | Java"
 slug: /java/java/Snapshots-listSnapshots
 sidebar_label: "listSnapshots()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

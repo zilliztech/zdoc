@@ -12,7 +12,7 @@
       "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
     },
     "tools": {
-      "zdoc": "000558d11cca21a15f1507946f96bc2c231babef"
+      "zdoc": "ce5cb09ee9553ab9cb6fc87368439e74f3383603"
     },
     "config": {
       "files": [
@@ -70,7 +70,7 @@
         },
         {
           "path": "manual.yaml",
-          "sha256": "2d6e2aec46389a3db744e22a04962cc1aa0899f2975c76c48e3000586008f5cb"
+          "sha256": "0df5c786e2f2b15ec0dc2a42f99900d76148f0707e80034ab487c3839ab13d67"
         },
         {
           "path": "product-names.yaml",
@@ -2693,7 +2693,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-createSnapshot.md",
-        "sha256": "3279161d54552e993a0bb7dec2ccb17a8521491762ab68a9ce7a79aedc1ca71a"
+        "sha256": "72e204d01a5f0875fc9f9a70c8c249e3ef0bea43c2ca32c53a6295525a0fca36"
       }
     },
     {
@@ -2707,7 +2707,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-describeSnapshot.md",
-        "sha256": "4bf88ee33b4271b9f6533f3822a68360c0f458a7a7decc0a21d8a33d2bb34f64"
+        "sha256": "865f7fabea1885851d946d6df550c75ddbad693c122476ceedc15264df3cc877"
       }
     },
     {
@@ -2721,7 +2721,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-dropSnapshot.md",
-        "sha256": "8bc14c45ba1b46180b9ad48fc086410e915f896b1b00d5e34b9b68df70893da0"
+        "sha256": "379f9d88bd94b542a39e179a48da07b19582df18b2b3d33ecc9b3e33fbfae141"
       }
     },
     {
@@ -2735,7 +2735,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-getRestoreSnapshotState.md",
-        "sha256": "3831cd898e7a29d3583124294c3dc007a9afc8ae1a77c811336be0c30f93e4e3"
+        "sha256": "5e81e22a0389c881214fb98ff8f08ae9cd35a7a0de162e4143d7c1e0fcf11a30"
       }
     },
     {
@@ -2749,7 +2749,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-listRestoreSnapshotJobs.md",
-        "sha256": "a671bade8ae65e969d39d3f89957156dddec0f5ed3003c201954f12419ed2a9d"
+        "sha256": "c35e478595693659a128b4208cd928155203940cddab1241caa217d9f571c2bd"
       }
     },
     {
@@ -2763,7 +2763,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-listSnapshots.md",
-        "sha256": "fc7ae842eb5bc64e53b5204b1b92137545df7a08c4cb2d8ec47d58a0d6b454c9"
+        "sha256": "a906b0c99de6418fc687edccf5cec0eb775e233baa4c1c83adfa00ae67d159a4"
       }
     },
     {
@@ -2777,7 +2777,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-pinSnapshotData.md",
-        "sha256": "0d76774297a5a259d4000db97c53cae740cc088e1d226dad43170d798ea71e87"
+        "sha256": "16bf5600d6b102fa7d972bb2b5f062358493f53a411357b10eb1f82915cf244d"
       }
     },
     {
@@ -2791,7 +2791,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-restoreSnapshot.md",
-        "sha256": "d71b2e3eb97af6e9b0f61e1df29f66348f74c50614a59cfb775046459abf1175"
+        "sha256": "58305a447c21d448c46e95e68f7e6b6eb9bb8f53813cabd46756f37f89de82f4"
       }
     },
     {
@@ -2805,7 +2805,7 @@
       "channel": "current",
       "output": {
         "path": "java/Snapshots/Snapshots-unpinSnapshotData.md",
-        "sha256": "cb03656bd87c0fdbf590a79d8637cbf4ee2481091f104e67cb84bbb10a8e3d84"
+        "sha256": "f839de6ef7ba6d79241ef03c62e7b8f451f8d4899319f46f3c27b11925f1b17c"
       }
     },
     {
@@ -4115,39 +4115,39 @@
     },
     {
       "path": "java/Snapshots/Snapshots-createSnapshot.md",
-      "sha256": "3279161d54552e993a0bb7dec2ccb17a8521491762ab68a9ce7a79aedc1ca71a"
+      "sha256": "72e204d01a5f0875fc9f9a70c8c249e3ef0bea43c2ca32c53a6295525a0fca36"
     },
     {
       "path": "java/Snapshots/Snapshots-describeSnapshot.md",
-      "sha256": "4bf88ee33b4271b9f6533f3822a68360c0f458a7a7decc0a21d8a33d2bb34f64"
+      "sha256": "865f7fabea1885851d946d6df550c75ddbad693c122476ceedc15264df3cc877"
     },
     {
       "path": "java/Snapshots/Snapshots-dropSnapshot.md",
-      "sha256": "8bc14c45ba1b46180b9ad48fc086410e915f896b1b00d5e34b9b68df70893da0"
+      "sha256": "379f9d88bd94b542a39e179a48da07b19582df18b2b3d33ecc9b3e33fbfae141"
     },
     {
       "path": "java/Snapshots/Snapshots-getRestoreSnapshotState.md",
-      "sha256": "3831cd898e7a29d3583124294c3dc007a9afc8ae1a77c811336be0c30f93e4e3"
+      "sha256": "5e81e22a0389c881214fb98ff8f08ae9cd35a7a0de162e4143d7c1e0fcf11a30"
     },
     {
       "path": "java/Snapshots/Snapshots-listRestoreSnapshotJobs.md",
-      "sha256": "a671bade8ae65e969d39d3f89957156dddec0f5ed3003c201954f12419ed2a9d"
+      "sha256": "c35e478595693659a128b4208cd928155203940cddab1241caa217d9f571c2bd"
     },
     {
       "path": "java/Snapshots/Snapshots-listSnapshots.md",
-      "sha256": "fc7ae842eb5bc64e53b5204b1b92137545df7a08c4cb2d8ec47d58a0d6b454c9"
+      "sha256": "a906b0c99de6418fc687edccf5cec0eb775e233baa4c1c83adfa00ae67d159a4"
     },
     {
       "path": "java/Snapshots/Snapshots-pinSnapshotData.md",
-      "sha256": "0d76774297a5a259d4000db97c53cae740cc088e1d226dad43170d798ea71e87"
+      "sha256": "16bf5600d6b102fa7d972bb2b5f062358493f53a411357b10eb1f82915cf244d"
     },
     {
       "path": "java/Snapshots/Snapshots-restoreSnapshot.md",
-      "sha256": "d71b2e3eb97af6e9b0f61e1df29f66348f74c50614a59cfb775046459abf1175"
+      "sha256": "58305a447c21d448c46e95e68f7e6b6eb9bb8f53813cabd46756f37f89de82f4"
     },
     {
       "path": "java/Snapshots/Snapshots-unpinSnapshotData.md",
-      "sha256": "cb03656bd87c0fdbf590a79d8637cbf4ee2481091f104e67cb84bbb10a8e3d84"
+      "sha256": "f839de6ef7ba6d79241ef03c62e7b8f451f8d4899319f46f3c27b11925f1b17c"
     },
     {
       "path": "java/Vector/FunctionChain/FunctionChain-FunctionChain.md",
