@@ -380,6 +380,8 @@
         "node --test packages/docs-tooling/src/reference/common/upstream/report.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/watchdog.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/dispatch.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/delivery.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/mode.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lanes.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/github.test.js",
@@ -400,7 +402,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; delivery stays per-lane workflow YAML."
+      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; shared delivery/rearm semantics (`delete-stale-when-no-open-pr`), Draft PR/label/validation-dispatch argument builders, and the report/stage/apply mode skeleton live in `delivery.js` and `mode.js`, and every lane refresh workflow plus the shared-docs git-writing lanes invoke the shared rearm helper before their non-forceful branch push."
     },
     {
       "id": "cli-upstream-pipeline",
@@ -1868,11 +1870,12 @@
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js",
         "scripts/docs-workflow/shared-docs-manual-merge-proposals.js",
         "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js",
-        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js"
+        "scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js",
+        "scripts/docs-workflow/shared-docs-delivery-workflow.test.js"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
-        "node --test scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
+        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -1892,6 +1895,7 @@
         "scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
         "scripts/docs-workflow/shared-docs-cloud-param-audit.js",
         "scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
+        "scripts/docs-workflow/shared-docs-delivery-workflow.test.js",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         "shared-docs/node/cloud-source.yaml",
         "shared-docs/node/cloud-source.lock.yaml",
@@ -1912,7 +1916,8 @@
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-propose.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-param-audit.test.js",
         "node --test scripts/lib/agent-writing-unit.test.js",
-        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js"
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-stage.test.js",
+        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js"
       ],
       "harnesses": [
         "pnpm test:replay"
@@ -1953,12 +1958,14 @@
       "paths": [
         "scripts/docs-workflow/shared-docs-cloud-pages-register.js",
         "scripts/docs-workflow/shared-docs-cloud-pages-register.test.js",
+        "scripts/docs-workflow/shared-docs-delivery-workflow.test.js",
         ".github/workflows/shared-docs-cloud-pages-register.yml"
       ],
       "focusedTests": [
         "pnpm test:shared-docs",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-register.test.js",
-        "node --test scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js"
+        "node --test scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js",
+        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js"
       ],
       "harnesses": [],
       "gates": [
