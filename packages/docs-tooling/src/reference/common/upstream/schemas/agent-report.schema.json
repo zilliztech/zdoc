@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/agent-report.schema.json",
+  "title": "Shared agent runtime report (agent-report.json)",
+  "description": "Short-term run report emitted by the shared agent runtime for one stage execution. Contains counts, usage/cost, call events, replay metadata and per-item results. Never contains provider credentials or raw transcripts; long-term decisions belong in the repository decisions.store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lane",
+    "stage",
+    "mode",
+    "status",
+    "reason",
+    "model",
+    "replayed",
+    "counts",
+    "usage",
+    "deadline",
+    "results",
+    "decisions",
+    "callEvents",
+    "replay",
+    "accounting"
+  ],
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens", "costUsd"],
+      "properties": {
+        "inputTokens": { "type": "integer", "minimum": 0 },
+        "cachedInputTokens": { "type": "integer", "minimum": 0 },
+        "outputTokens": { "type": "integer", "minimum": 0 },
+        "totalTokens": { "type": "integer", "minimum": 0 },
+        "costUsd": { "type": "number", "minimum": 0 }
+      }
+    },
+    "accountingUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"],
+      "properties": {
+        "inputTokens": { "type": "integer", "minimum": 0 },
+        "cachedInputTokens": { "type": "integer", "minimum": 0 },
+        "outputTokens": { "type": "integer", "minimum": 0 },
+        "totalTokens": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "reason"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "rejected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "reason"],
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "detail": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "lane": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["off", "proposals", "apply"] },
+    "status": { "enum": ["off", "skipped", "degraded", "proposals", "apply"] },
+    "reason": { "type": ["string", "null"] },
+    "model": { "type": ["string", "null"] },
+    "replayed": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "batches", "calls", "accepted", "applied", "proposals", "rejected", "pending"],
+      "properties": {
+        "items": { "type": "integer", "minimum": 0 },
+        "batches": { "type": "integer", "minimum": 0 },
+        "calls": { "type": "integer", "minimum": 0 },
+        "accepted": { "type": "integer", "minimum": 0 },
+        "applied": { "type": "integer", "minimum": 0 },
+        "proposals": { "type": "integer", "minimum": 0 },
+        "rejected": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "usage": { "$ref": "#/$defs/usage" },
+    "deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deadlineMs", "exhausted"],
+      "properties": {
+        "deadlineMs": { "type": "integer", "minimum": 0 },
+        "exhausted": { "type": "boolean" }
+      }
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "applied", "proposals", "pending", "rejected"],
+      "properties": {
+        "accepted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "decision"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "decision": { "type": "object", "additionalProperties": true }
+            }
+          }
+        },
+        "applied": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["id"],
+            "properties": { "id": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["id"],
+            "properties": { "id": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pending" }
+        },
+        "rejected": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rejected" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id"],
+        "properties": { "id": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "callEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "scope", "batchIndex", "attempt", "startedAt", "durationMs", "status", "model", "error", "usage", "costUsd"],
+        "properties": {
+          "stage": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "batchIndex": { "type": "integer", "minimum": 0 },
+          "attempt": { "type": "integer", "minimum": 1 },
+          "startedAt": { "$ref": "#/$defs/timestamp" },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "status": { "enum": ["ok", "error", "timeout"] },
+          "model": { "type": ["string", "null"] },
+          "error": { "type": ["string", "null"] },
+          "usage": { "$ref": "#/$defs/usage" },
+          "costUsd": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["used", "source", "lineCount"],
+      "properties": {
+        "used": { "type": "boolean" },
+        "source": { "type": ["string", "null"] },
+        "lineCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accountId", "budgets", "totals", "scopes"],
+      "properties": {
+        "accountId": { "type": "string", "minLength": 1 },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["totalUsd", "byScope"],
+          "properties": {
+            "totalUsd": { "type": ["number", "null"], "minimum": 0 },
+            "byScope": {
+              "type": "object",
+              "additionalProperties": { "type": ["number", "null"], "minimum": 0 }
+            }
+          }
+        },
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["calls", "usage", "costUsd"],
+          "properties": {
+            "calls": { "type": "integer", "minimum": 0 },
+            "usage": { "$ref": "#/$defs/accountingUsage" },
+            "costUsd": { "type": "number", "minimum": 0 }
+          }
+        },
+        "scopes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["calls", "usage", "costUsd", "budgetUsd", "remainingUsd"],
+            "properties": {
+              "calls": { "type": "integer", "minimum": 0 },
+              "usage": { "$ref": "#/$defs/accountingUsage" },
+              "costUsd": { "type": "number", "minimum": 0 },
+              "budgetUsd": { "type": ["number", "null"], "minimum": 0 },
+              "remainingUsd": { "type": ["number", "null"], "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
