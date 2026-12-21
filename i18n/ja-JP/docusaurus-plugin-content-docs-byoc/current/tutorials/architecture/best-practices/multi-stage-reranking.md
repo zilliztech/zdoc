@@ -95,7 +95,7 @@ Zilliz Cloud はコレクションのデータをセグメントに分割し、Q
 
 ### 事前準備\{#before-you-start}
 
-この機能を使用する前に、Zilliz Cloud クラスターが Milvus 3.0.x（Public Preview）にアップグレードされていることを確認してください。
+この機能を使用する前に、Zilliz Cloud クラスターが Milvus 3.0.x にアップグレードされていることを確認してください。
 
 ### コレクションを作成する\{#create-a-collection}
 

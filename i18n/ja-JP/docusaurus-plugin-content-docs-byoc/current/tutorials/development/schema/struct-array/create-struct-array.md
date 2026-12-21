@@ -1,7 +1,7 @@
 ---
 title: "StructArray フィールドを作成する | BYOC"
 slug: /create-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -1651,7 +1651,7 @@ curl --request POST \
 
 `milvus-table` の外部コレクションでは、StructArray の親定義がソーススナップショットのスキーマと一致している必要がありますが、選択したサブフィールドはソースの子フィールドのサブセットにできます。詳細については、[Expose snapshot data as an external コレクション](https://milvus.io/docs/snapshot-use-cases.md) を参照してください。
 
-コレクションを作成した後、[Create an External コレクション](./create-external-collection) の説明に従ってインデックスを作成し、リフレッシュします。後でソースフィールドを追加で公開するには、[Alter External コレクション Schema](./alter-external-collection-schema) を参照してください。
+After the コレクション is created, create indexes and refresh it as described in [Create an External コレクション](./create-external-collection). To expose additional source fields later, see [Alter External コレクション Schema](./alter-external-collection-schema).
 
 
 ## 既存のコレクションに StructArray フィールドを追加する\{#add-a-structarray-field-to-an-existing-collection}

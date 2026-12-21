@@ -1,7 +1,7 @@
 ---
 title: "テキストフィールド | BYOC"
 slug: /use-text-field
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

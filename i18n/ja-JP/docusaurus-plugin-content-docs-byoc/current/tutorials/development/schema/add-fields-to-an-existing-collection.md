@@ -474,7 +474,7 @@ curl --request POST \
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### StructArray フィールドの追加 | PUBLIC\{#add-structarray-fields}
+### StructArray フィールドの追加\{#add-structarray-fields}
 
 `add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順に従います。
 
@@ -716,7 +716,7 @@ StructArray フィールドが追加されると、コレクションにすで�
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### 既存の StructArray フィールドへのサブフィールドの追加 | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
+### 既存の StructArray フィールドへのサブフィールドの追加\{#add-a-sub-field-to-an-existing-structarray-field}
 
 データがすでに格納されている StructArray フィールドにサブフィールドを追加するには、フィールド名としてサブフィールドのパスを指定して `add_collection_field()` を使用します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。サブフィールドを追加するには、次の手順に従います。
 
@@ -1116,7 +1116,7 @@ curl --request POST \
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドの追加 | PUBLIC\{#add-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの追加\{#add-a-function-and-its-generated-vector-field}
 
 Zilliz Cloud が既存のコレクションにすでに格納されているデータから新しいベクトルフィールドを生成する必要がある場合は、このワークフローを使用します。この操作では、関連する 3 つのスキーマ要素を追加します。
 
@@ -1371,7 +1371,7 @@ Zilliz Cloud は、近似重複検出用の MinHash Function とその生成バ�
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### ユーザー定義フィールドの削除 | PUBLIC\{#drop-user-defined-fields}
+### ユーザー定義フィールドの削除\{#drop-user-defined-fields}
 
 コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除するには、`drop_collection_field()` を使用します。
 
@@ -1672,7 +1672,7 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### StructArray のサブフィールドの削除 | PUBLIC\{#drop-a-structarray-sub-field}
+### StructArray サブフィールドの削除\{#drop-a-structarray-sub-field}
 
 Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドのパスを渡して `drop_collection_field()` を使用することで、StructArray フィールドから個々のサブフィールドを削除できます。この機能は、オンデマンドクラスターではまだ利用できません。Zilliz Cloud は、スキーマからサブフィールドをそのインデックスとともに削除します。そのデータは、[フィールドの削除後にストレージ容量が再利用されるのはいつですか？](#when-is-storage-space-reclaimed-after-dropping-a-field) で説明されているように再利用されます。
 
@@ -1754,7 +1754,7 @@ StructArray フィールドの最後のサブフィールド、コレクショ�
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドの削除 | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの削除\{#drop-a-function-and-its-generated-vector-field}
 
 Function やその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
 
