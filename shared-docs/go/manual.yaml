@@ -2467,7 +2467,7 @@ metadata:
       - ReleasePartitions
       - gov230
   Snapshot/CreateSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation creates a point-in-time snapshot of a collection. Use snapshots to back up collection data and metadata for disaster recovery or migration.
@@ -2487,7 +2487,7 @@ metadata:
       - CreateSnapshot()
       - gov230
   Snapshot/DescribeSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation retrieves detailed metadata about a specific snapshot, including the source collection, partition names, creation timestamp, and storage location.
@@ -2507,7 +2507,7 @@ metadata:
       - DescribeSnapshot()
       - gov230
   Snapshot/DropSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation permanently deletes a snapshot. Once dropped, the snapshot data cannot be recovered.
@@ -2527,7 +2527,7 @@ metadata:
       - DropSnapshot()
       - gov230
   Snapshot/GetExportSnapshotState.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation queries the status and progress of an asynchronous snapshot export job.
@@ -2547,7 +2547,7 @@ metadata:
       - GetExportSnapshotState
       - gov230
   Snapshot/GetRestoreSnapshotState.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation queries the status and progress of an asynchronous restore snapshot job.
@@ -2567,7 +2567,7 @@ metadata:
       - GetRestoreSnapshotState()
       - gov230
   Snapshot/ListRestoreSnapshotJobs.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists all restore snapshot jobs. Optionally filter by collection name or database name.
@@ -2587,7 +2587,7 @@ metadata:
       - ListRestoreSnapshotJobs()
       - gov230
   Snapshot/ListSnapshots.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists all snapshot names for a specified collection.
@@ -2607,7 +2607,7 @@ metadata:
       - ListSnapshots()
       - gov230
   Snapshot/PinSnapshotData.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.0
     description: This operation pins snapshot data for a collection, preventing it from being garbage collected. Returns a pin ID that can be used to unpin the data later.
@@ -2627,7 +2627,7 @@ metadata:
       - PinSnapshotData()
       - gov230
   Snapshot/RestoreExternalSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: 'This operation restores an external snapshot to a target collection. The restore runs asynchronously — use `GetRestoreSnapshotState()` to monitor progress.'
@@ -2647,7 +2647,7 @@ metadata:
       - RestoreExternalSnapshot
       - gov230
   Snapshot/RestoreSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: 'This operation restores a snapshot to a target collection. The restore runs asynchronously — use `GetRestoreSnapshotState()` to monitor progress.'
@@ -2667,7 +2667,7 @@ metadata:
       - RestoreSnapshot()
       - gov230
   Snapshot/UnpinSnapshotData.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.0
     description: This operation unpins previously pinned snapshot data, allowing garbage collection to reclaim the files.

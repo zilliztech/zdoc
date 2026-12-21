@@ -16,6 +16,7 @@ source:
       api_surface: control-plane
       agents:
         - decide-batches
+        - branch-plan
         - describe-additions
         - describe-backfill
         - translate-additions
@@ -69,6 +70,9 @@ agent:
   stages:
     - id: decide-batches
       adapter: rest-decide-batches
+      missing_key: degrade
+    - id: branch-plan
+      adapter: rest-branch-plan
       missing_key: degrade
     - id: describe-additions
       adapter: rest-describe-additions

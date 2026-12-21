@@ -133,3 +133,52 @@ test('the refresh workflow stages the whole CLI meta tree after the publication 
   assert.match(stage.run, /packages\/docs-tooling\/src\/reference\/cli\/meta/)
   assert.ok(indexOfStep(refreshJob.steps, 'Run the CLI publication contract') < indexOfStep(refreshJob.steps, 'Stage the pin bump and check whitespace'))
 })
+
+test('the CLI refresh script parses the agent mode, limits and replay artifact flags', () => {
+  const {parseArgs} = require('./refresh')
+  const parsed = parseArgs([
+    '--agent-mode', 'proposals',
+    '--agent-max-items', '7',
+    '--agent-deadline-ms', '9000',
+    '--agent-decisions', 'tmp/cli-upstream-refresh/agent-decisions.jsonl',
+  ])
+  assert.equal(parsed.agentMode, 'proposals')
+  assert.equal(parsed.agentMaxItems, '7')
+  assert.equal(parsed.agentDeadlineMs, '9000')
+  assert.equal(parsed.agentDecisions, 'tmp/cli-upstream-refresh/agent-decisions.jsonl')
+})
+
+test('the refresh workflow exposes the prose agent mode/max-items inputs, vars and shared provider chain', () => {
+  const refreshJob = refresh.jobs.refresh
+  const inputs = refresh.on.workflow_dispatch.inputs
+  assert.equal(inputs.agent_mode.type, 'choice')
+  assert.equal(inputs.agent_mode.default, 'default')
+  assert.deepEqual(inputs.agent_mode.options, ['default', 'off', 'proposals', 'apply'])
+  assert.equal(inputs.agent_max_items.type, 'string')
+  assert.equal(inputs.agent_max_items.default, '')
+
+  const resolver = stepNamed(refreshJob, 'Resolve the agent stage mode')
+  assert.equal(resolver.id, 'agent')
+  assert.equal(resolver.env.AGENT_MODE_INPUT, "${{ inputs.agent_mode || 'default' }}")
+  assert.equal(resolver.env.AGENT_MODE_VAR, "${{ vars.CLI_UPSTREAM_AGENT_MODE || '' }}")
+  assert.equal(resolver.env.AGENT_MAX_ITEMS_INPUT, "${{ inputs.agent_max_items || '' }}")
+  assert.equal(resolver.env.AGENT_MAX_ITEMS_VAR, "${{ vars.CLI_UPSTREAM_AGENT_MAX_ITEMS || '' }}")
+  assert.match(resolver.run, /''\|default\) mode="\$\{AGENT_MODE_VAR:-off\}"/)
+  assert.match(resolver.run, /off\|proposals\|apply\)/)
+  assert.doesNotMatch(resolver.run, /\$\{\{/)
+  assert.ok(indexOfStep(refreshJob.steps, 'Resolve the agent stage mode') < indexOfStep(refreshJob.steps, 'Resolve and apply the pin bump'))
+
+  const apply = stepNamed(refreshJob, 'Resolve and apply the pin bump')
+  assert.equal(apply.env.CLI_UPSTREAM_AGENT_MODE, '${{ steps.agent.outputs.mode }}')
+  assert.equal(apply.env.CLI_UPSTREAM_AGENT_MAX_ITEMS, '${{ steps.agent.outputs.max_items }}')
+  assert.equal(apply.env.AGENTIC_PROVIDER_API_KEY, '${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}')
+  assert.equal(apply.env.REST_UPSTREAM_AGENT_MODEL, '${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}')
+  assert.equal(apply.env.REST_UPSTREAM_AGENT_BASE_URL, '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}')
+  assert.match(apply.run, /--agent-mode "\$\{CLI_UPSTREAM_AGENT_MODE:-off\}"/)
+  assert.match(apply.run, /args\+=\(--agent-max-items "\$CLI_UPSTREAM_AGENT_MAX_ITEMS"\)/)
+  assert.doesNotMatch(apply.run, /\$\{\{\s*inputs\./)
+  // Agent artifacts stay in the existing 14-day refresh evidence artifact.
+  const upload = stepNamed(refreshJob, 'Upload refresh evidence')
+  assert.equal(upload.with.path, 'tmp/cli-upstream-refresh')
+  assert.equal(upload.with['retention-days'], 14)
+})

@@ -18,10 +18,25 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const TOOLING_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest')
+const COMMON_ROOT = path.join(TOOLING_ROOT, '..', 'common', 'upstream')
 const {proseNodes, isTranslationComplete} = require(path.join(TOOLING_ROOT, 'upstreamDiff', 'mirror'))
 const {chatCompletionsUrl, parseModelContent, parseArgs} = require('./decide-batches')
-const {runLaneTranslation} = require(path.join(TOOLING_ROOT, '..', 'common', 'upstream', 'lane-translation'))
-const {createGatewayClient} = require(path.join(TOOLING_ROOT, '..', 'common', 'upstream', 'gateway-client'))
+const {runLaneTranslation} = require(path.join(COMMON_ROOT, 'lane-translation'))
+const {createGatewayClient} = require(path.join(COMMON_ROOT, 'gateway-client'))
+const {createProviderAccount, resolveProviderConfig} = require(path.join(COMMON_ROOT, 'agent-provider'))
+const {
+    assertLegacyKeyPresentForWriteMode,
+    assertOutputsDoNotOverwriteReplay,
+    assertRestStageEnabledForSource,
+    buildProviderOptions,
+    resolveRestLimits,
+    resolveTranslationMode,
+    restStageEnabledForSource,
+    restStageConfig,
+    runRestAgentStage,
+    writeRestAgentArtifacts,
+} = require(path.join(TOOLING_ROOT, 'upstreamDiff', 'restAgentRuntime'))
+const {serializeAgentDecisionArtifactJsonl} = require(path.join(COMMON_ROOT, 'production-schemas'))
 
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000
 const DEFAULT_RETRIES = 3
@@ -31,7 +46,7 @@ const REST_TRANSLATION_SCOPE = 'x-i18n'
 const DATA_PLANE_SOURCE = 'milvus-data-plane'
 
 function usage() {
-    return 'Usage: node scripts/rest-upstream/translate-additions.js --change-set <path> --out <file> [--mode report|stage|apply|publish] --base-url <url> --api-key-env <NAME> --model <id> [--report <path>] [--pending <path>] [--timeout-ms 300000] [--retries 3]'
+    return 'Usage: node scripts/rest-upstream/translate-additions.js --change-set <path> --out <file> [--mode report|stage|apply|publish] [--base-url <url>] [--api-key-env <NAME>] [--model <id>] [--report <path>] [--pending <path>] [--timeout-ms 300000] [--retries 3] [--agent-decisions <path>] [--agent-decisions-out <path>] [--agent-artifacts-dir <dir>] [--max-items N] [--max-batches N] [--deadline-ms N] [--batch-size N] [--max-concurrency N] [--max-cost-usd N] [--source <id>]'
 }
 
 function fail(message) {
@@ -234,43 +249,120 @@ function parseJaTranslations(content, batch) {
     return byId
 }
 
-async function translateMissingJapanese({state, client, retries = DEFAULT_RETRIES}) {
-    const pending = state.orderedNodes.filter(descriptor => missingLanguage(descriptor.node, 'ja-JP'))
-    const result = {translated: new Set(), entries: new Map(), lastError: null}
-    if (pending.length === 0) return result
-    const items = pending.map(descriptor => ({id: descriptor.key, text: descriptor.node.description}))
-    const system = jaTranslationPrompt()
-    const user = `\n\n${JSON.stringify({items})}`
-    let byId = null
-    for (let attempt = 0; attempt < retries && !byId; attempt += 1) {
-        try {
-            const content = await client.decide({system, user})
-            byId = parseJaTranslations(content, items)
+function buildJaTranslationStage({state, account}) {
+    return {
+        id: 'translate-additions-ja',
+        defaultMode: 'apply',
+        missingKey: 'degrade',
+        renderPrompt: ({batch}) => ({
+            system: jaTranslationPrompt(),
+            user: `\n\n${JSON.stringify({items: batch.map(item => ({id: item.id, text: item.text}))})}`,
+        }),
+        parse: async (content, parseContext) => {
+            if (parseContext.replay) {
+                const decisions = []
+                for (const [index, line] of String(content ?? '').split('\n').entries()) {
+                    if (!line.trim()) continue
+                    let parsed
+                    try {
+                        parsed = JSON.parse(line)
+                    } catch (error) {
+                        throw new Error(`REST_UPSTREAM_REPLAY_MALFORMED_JSON: ${index + 1}: ${error.message}`)
+                    }
+                    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && typeof parsed.id === 'string') {
+                        decisions.push(parsed)
+                    }
+                }
+                return {decisions, rejected: []}
+            }
+            const byId = parseJaTranslations(content, parseContext.batch ?? [])
             if (byId.size === 0) throw new Error('model returned no Japanese translations')
-        } catch (error) {
-            result.lastError = error.message
-            byId = null
-        }
+            return {
+                decisions: [...byId.entries()].map(([id, translation]) => ({id, translation})),
+                rejected: [],
+            }
+        },
+        decisionId: decision => decision?.id,
+        validateDecision: (decision, validationContext) => {
+            if (!decision || typeof decision !== 'object' || Array.isArray(decision)) return {ok: false, reason: 'invalid-translation-decision'}
+            if (decision.id !== validationContext.item.id) return {ok: false, reason: 'id-mismatch'}
+            const translation = typeof decision.translation === 'string' ? decision.translation : null
+            if (!translation || !translation.trim()) return {ok: false, reason: 'invalid-translation'}
+            return {ok: true, decision: {id: decision.id, translation: translation.trim()}}
+        },
+        apply: ({accepted}) => {
+            let translated = 0
+            for (const entry of accepted) {
+                const descriptor = state.descriptors.get(entry.id)
+                if (!descriptor) continue
+                const translation = entry.decision?.translation
+                if (typeof translation !== 'string' || !translation.trim()) continue
+                descriptor.node['x-i18n'] = descriptor.node['x-i18n'] || {}
+                const existing = descriptor.node['x-i18n']['ja-JP'] && typeof descriptor.node['x-i18n']['ja-JP'] === 'object'
+                    ? descriptor.node['x-i18n']['ja-JP'] : {}
+                descriptor.node['x-i18n']['ja-JP'] = {...existing, description: translation}
+                translated += 1
+            }
+            return {applied: accepted.map(entry => ({id: entry.id, translated: translated > 0})), proposals: []}
+        },
     }
-    if (!byId) return result
-    for (const descriptor of pending) {
-        const translation = byId.get(descriptor.key)
-        if (!translation) continue
-        descriptor.node['x-i18n'] = descriptor.node['x-i18n'] || {}
-        const existing = descriptor.node['x-i18n']['ja-JP'] && typeof descriptor.node['x-i18n']['ja-JP'] === 'object' ? descriptor.node['x-i18n']['ja-JP'] : {}
-        descriptor.node['x-i18n']['ja-JP'] = {...existing, description: translation}
-        result.translated.add(descriptor.key)
-        result.entries.set(descriptor.entry.diffEntryId, true)
-    }
-    return result
 }
 
-function resolveRestClient({client, baseUrl, apiKeyEnv, model, timeoutMs, fetchImpl}) {
-    if (client) return client
-    if (!baseUrl || !apiKeyEnv || !model) fail(usage())
-    const apiKey = process.env[apiKeyEnv]
-    if (!apiKey) fail(`REST_UPSTREAM_TRANSLATE_API_KEY_MISSING: --api-key-env ${apiKeyEnv} is not set`)
-    return createGatewayClient({model, baseUrl, apiKey, timeoutMs, fetchImpl})
+function splitReplayDecisionsByLocale(rawText) {
+    const zhLines = []
+    const jaLines = []
+    let lineCount = 0
+    for (const line of String(rawText ?? '').split('\n')) {
+        if (!line.trim()) continue
+        lineCount += 1
+        let parsed = null
+        try { parsed = JSON.parse(line) } catch { parsed = null }
+        const locale = parsed && typeof parsed === 'object'
+            ? (parsed.locale ?? parsed.localeId ?? parsed.locale_id ?? 'zh-CN')
+            : 'zh-CN'
+        if (locale === 'ja-JP') jaLines.push(line)
+        else zhLines.push(line)
+    }
+    const join = lines => (lines.length > 0 ? `${lines.join('\n')}\n` : '')
+    return {
+        lineCount,
+        zhContent: join(zhLines),
+        jaContent: join(jaLines),
+    }
+}
+
+function compactRuntimeSummary(report) {
+    if (!report) return null
+    return {
+        stage: report.stage ?? null,
+        lane: report.lane ?? null,
+        scope: report.scope ?? null,
+        mode: report.mode ?? null,
+        status: report.status ?? null,
+        reason: report.reason ?? null,
+        model: report.model ?? null,
+        replayed: report.replayed === true,
+        counts: report.counts ?? null,
+        usage: report.usage ?? null,
+        deadline: report.deadline ?? null,
+        replay: report.replay ?? null,
+        accounting: report.accounting ?? null,
+    }
+}
+
+function translationArtifactDecisions(zhRuntime, jaRuntime) {
+    const zh = (zhRuntime?.decisions ?? []).map(decision => ({
+        id: decision.id ?? decision.key,
+        translation: decision.translation ?? decision.text,
+        locale: 'zh-CN',
+        ...(decision.provenance ? {provenance: decision.provenance} : {}),
+    })).filter(decision => typeof decision.id === 'string' && typeof decision.translation === 'string' && decision.translation.length > 0)
+    const ja = (jaRuntime?.decisions ?? []).map(decision => ({
+        id: decision.id,
+        translation: decision.translation,
+        locale: 'ja-JP',
+    })).filter(decision => typeof decision.id === 'string' && typeof decision.translation === 'string' && decision.translation.length > 0)
+    return [...zh, ...ja]
 }
 
 async function translateChangeSetControlPlane({
@@ -282,17 +374,61 @@ async function translateChangeSetControlPlane({
     retries = DEFAULT_RETRIES,
     fetchImpl = globalThis.fetch,
     client = null,
+    createClient = null,
     mode = 'apply',
     changedKeys = [],
-}) {
-    const state = collectRestTranslationState(changeSet, {changedKeys})
-    const translatableEntries = changeSet.entries
-        .filter(entry => TRANSLATABLE_KINDS.has(entry.kind) && entry.value && typeof entry.value === 'object')
-    if (mode === 'report' || mode === 'publish') {
+    sourceId = null,
+    agentDecisions = null,
+    replayDecisionsPath = null,
+    agentDecisionsOut = null,
+    agentArtifactsDir = null,
+    limits = null,
+    limitArgs = null,
+    env = process.env,
+    now,
+    sleep,
+    hooks = {},
+    pricing = null,
+    totalBudgetUsd = null,
+    scopeBudgetsUsd = null,
+    account = null,
+    accountId = null,
+    estimateCostUsd = 0,
+    providerOptions = null,
+} = {}) {
+    const effectiveMode = resolveTranslationMode(mode, {fallback: 'apply'})
+    if (sourceId && !restStageEnabledForSource(sourceId, 'translate-additions')) {
+        if (effectiveMode !== 'report') assertRestStageEnabledForSource(sourceId, 'translate-additions')
+        const state = collectRestTranslationState(changeSet, {changedKeys})
         const result = await runLaneTranslation({
             lane: REST_TRANSLATION_LANE,
             scope: REST_TRANSLATION_SCOPE,
-            mode,
+            mode: 'report',
+            sourceEntries: state.sourceEntries,
+            existingTranslations: state.existingTranslations,
+            provenanceByKey: state.provenanceByKey,
+            changedKeys: state.changedKeys,
+        })
+        return {
+            changeSet,
+            report: {
+                model: model ?? null, mode: effectiveMode, skipped: true, reason: 'stage-not-enabled-for-source',
+                translatedEntries: 0, translatedNodes: 0, degraded: [], complete: result.complete,
+                pending: result.pending, pendingJa: [],
+            },
+            pending: result.pending,
+            complete: result.complete,
+            skipped: true,
+        }
+    }
+    const state = collectRestTranslationState(changeSet, {changedKeys})
+    const translatableEntries = changeSet.entries
+        .filter(entry => TRANSLATABLE_KINDS.has(entry.kind) && entry.value && typeof entry.value === 'object')
+    if (effectiveMode === 'report' || effectiveMode === 'publish') {
+        const result = await runLaneTranslation({
+            lane: REST_TRANSLATION_LANE,
+            scope: REST_TRANSLATION_SCOPE,
+            mode: effectiveMode,
             sourceEntries: state.sourceEntries,
             existingTranslations: state.existingTranslations,
             provenanceByKey: state.provenanceByKey,
@@ -300,7 +436,7 @@ async function translateChangeSetControlPlane({
         })
         const report = {
             model: model ?? client?.model ?? null,
-            mode,
+            mode: effectiveMode,
             translatedEntries: 0,
             translatedNodes: 0,
             degraded: [],
@@ -310,27 +446,104 @@ async function translateChangeSetControlPlane({
                 .filter(descriptor => missingLanguage(descriptor.node, 'ja-JP'))
                 .map(descriptor => descriptor.key)
                 .sort(),
+            replay: {used: false, source: null, lineCount: 0},
         }
         return {changeSet, report, pending: result.pending, complete: result.complete}
     }
 
-    const activeClient = resolveRestClient({client, baseUrl, apiKeyEnv, model, timeoutMs, fetchImpl})
+    const stageConfig = restStageConfig('translate-additions')
+    const resolvedLimits = resolveRestLimits({
+        stageId: 'translate-additions',
+        args: limitArgs,
+        env,
+        overrides: limits ?? {},
+        legacy: {retries, timeoutMs},
+    })
+    const replayPath = replayDecisionsPath ?? agentDecisions ?? null
+    const replaySplit = replayPath ? splitReplayDecisionsByLocale(fs.readFileSync(replayPath, 'utf8')) : null
+    let activeClient = client
+    if (!activeClient && !replayPath) {
+        assertLegacyKeyPresentForWriteMode({
+            mode: effectiveMode,
+            apiKeyEnv,
+            env,
+            client: null,
+            legacyCode: 'REST_UPSTREAM_TRANSLATE_API_KEY_MISSING',
+        })
+        const wiring = resolveProviderConfig({
+            env,
+            scopeConfig: stageConfig,
+            ...buildProviderOptions({model, baseUrl, apiKeyEnv, providerOptions}),
+        })
+        if (!wiring.configured) {
+            const code = wiring.missing === 'key' ? 'AGENT_PROVIDER_KEY_MISSING' : 'AGENT_PROVIDER_UNCONFIGURED'
+            const error = new Error(`${code}: ${wiring.reason}`)
+            error.code = code
+            throw error
+        }
+        activeClient = typeof createClient === 'function'
+            ? await createClient({model: wiring.model, baseUrl: wiring.baseUrl, apiKey: wiring.apiKey, timeoutMs, account: 'shared'})
+            : createGatewayClient({model: wiring.model, baseUrl: wiring.baseUrl, apiKey: wiring.apiKey, timeoutMs, fetchImpl})
+    }
+    const effectiveAccount = account ?? createProviderAccount({
+        accountId: accountId ?? 'rest',
+        totalBudgetUsd,
+        scopeBudgetsUsd: scopeBudgetsUsd ?? (resolvedLimits.maxCostUsd !== null ? {rest: resolvedLimits.maxCostUsd} : {}),
+        pricing,
+        scope: 'rest',
+        ...(now ? {now} : {}),
+    })
     const result = await runLaneTranslation({
         lane: REST_TRANSLATION_LANE,
         scope: REST_TRANSLATION_SCOPE,
-        mode,
+        mode: effectiveMode,
+        stageId: 'translate-additions',
+        missingKey: 'fail',
         sourceEntries: state.sourceEntries,
         existingTranslations: state.existingTranslations,
         provenanceByKey: state.provenanceByKey,
         changedKeys: state.changedKeys,
-        client: activeClient,
-        model: model ?? activeClient.model ?? null,
-        limits: {batchSize: 10, attempts: retries},
+        ...(activeClient ? {client: activeClient} : {}),
+        model: model ?? activeClient?.model ?? null,
+        limits: resolvedLimits,
+        account: effectiveAccount,
+        pricing,
+        totalBudgetUsd,
+        scopeBudgetsUsd,
+        replayContent: replayPath ? replaySplit.zhContent : null,
+        replayDecisionsPath: null,
+        ...(now ? {now} : {}),
+        ...(sleep ? {sleep} : {}),
+        hooks,
+        estimateCostUsd,
         buildPrompt: ({batch}) => ({
             system: translationPrompt(),
             user: `\n\n${JSON.stringify({items: batch.map((item, index) => ({i: index, id: item.id, text: item.text}))})}`,
         }),
         parseResponse: (content, parseContext) => {
+            if (parseContext?.replay) {
+                const decisions = []
+                const rejected = []
+                for (const [index, line] of String(content ?? '').split('\n').entries()) {
+                    if (!line.trim()) continue
+                    let parsed
+                    try {
+                        parsed = JSON.parse(line)
+                    } catch (error) {
+                        throw new Error(`REST_UPSTREAM_REPLAY_MALFORMED_JSON: ${index + 1}: ${error.message}`)
+                    }
+                    const id = typeof parsed?.id === 'string' && parsed.id ? parsed.id
+                        : typeof parsed?.key === 'string' && parsed.key ? parsed.key : null
+                    const translation = typeof parsed?.translation === 'string' ? parsed.translation
+                        : typeof parsed?.text === 'string' ? parsed.text : null
+                    if (!id || typeof translation !== 'string' || !translation.trim()) {
+                        rejected.push({id, reason: 'invalid-translation-line'})
+                        continue
+                    }
+                    decisions.push({id, translation})
+                }
+                return {decisions, rejected}
+            }
             const parsed = parseModelContent(content)
             if (!parsed) return {decisions: [], rejected: [{id: null, reason: 'response-shape'}]}
             const rawBatch = parseContext?.batch
@@ -360,21 +573,53 @@ async function translateChangeSetControlPlane({
             return {appliedKeys: accepted.map(entry => entry.key), applied}
         },
     })
-    const jaResult = await translateMissingJapanese({state, client: activeClient, retries})
+    const zhRuntime = result.stage?.runtime ?? null
+    if (replayPath && zhRuntime) {
+        zhRuntime.replay = {used: true, source: replayPath, lineCount: replaySplit.lineCount}
+    }
+    const jaPendingDescriptors = state.orderedNodes.filter(descriptor => missingLanguage(descriptor.node, 'ja-JP'))
+    const jaItems = jaPendingDescriptors.map(descriptor => ({id: descriptor.key, text: descriptor.node.description}))
+    let jaRuntimeReport = null
+    if (jaItems.length > 0) {
+        jaRuntimeReport = await runRestAgentStage({
+            stage: buildJaTranslationStage({state}),
+            stageId: 'translate-additions',
+            items: jaItems,
+            context: {scope: 'rest', translationScope: REST_TRANSLATION_SCOPE, locale: 'ja-JP'},
+            mode: effectiveMode,
+            sourceId,
+            env,
+            client: activeClient,
+            limits: resolvedLimits,
+            account: effectiveAccount,
+            pricing,
+            totalBudgetUsd,
+            scopeBudgetsUsd,
+            replayContent: replayPath ? replaySplit.jaContent : null,
+            replayDecisionsPath: null,
+            ...(now ? {now} : {}),
+            ...(sleep ? {sleep} : {}),
+            hooks,
+            estimateCostUsd,
+        })
+        if (replayPath && jaRuntimeReport) {
+            jaRuntimeReport.replay = {used: true, source: replayPath, lineCount: replaySplit.lineCount}
+        }
+    }
+    const jaTranslated = new Set((jaRuntimeReport?.results?.applied ?? []).map(entry => entry.id))
     const touchedNodes = new Set([
         ...(result.stage?.applied ?? []).map(entry => entry.key),
-        ...jaResult.translated,
+        ...jaTranslated,
     ])
-    const report = {
-        model: model ?? activeClient.model ?? null,
-        mode,
-        translatedEntries: 0,
-        translatedNodes: touchedNodes.size,
-        degraded: [],
-        complete: true,
-        pending: result.pending,
+    const jaPendingEntries = jaRuntimeReport?.results?.pending ?? []
+    let jaError = null
+    if (jaPendingEntries.length > 0) {
+        const first = jaPendingEntries[0]
+        jaError = first.reason === 'omitted-by-model'
+            ? 'model returned incomplete translations'
+            : (first.detail ?? first.reason ?? 'model returned incomplete translations')
     }
-    const touchedEntries = new Set()
+    const reportDegraded = []
     for (const entry of translatableEntries) {
         if (!entry.value || typeof entry.value !== 'object') continue
         const nodes = proseNodes(entry.value)
@@ -386,23 +631,49 @@ async function translateChangeSetControlPlane({
             }
         }
         if (!missing) continue
-        report.degraded.push({diffEntryId: entry.diffEntryId, kind: entry.kind, opPath: entry.opPath ?? null,
-            pendingNodes: nodes.length, reason: jaResult.lastError ?? 'model returned incomplete translations'})
+        reportDegraded.push({
+            diffEntryId: entry.diffEntryId, kind: entry.kind, opPath: entry.opPath ?? null,
+            pendingNodes: nodes.length, reason: jaError ?? 'model returned incomplete translations',
+        })
     }
     const translated = []
+    const touchedEntries = new Set()
+    const descriptorsByEntry = new Map()
+    for (const descriptor of state.descriptors.values()) {
+        if (!descriptorsByEntry.has(descriptor.entry)) descriptorsByEntry.set(descriptor.entry, [])
+        descriptorsByEntry.get(descriptor.entry).push(descriptor)
+    }
     for (const entry of changeSet.entries) {
         if (!TRANSLATABLE_KINDS.has(entry.kind) || !entry.value || typeof entry.value !== 'object') {
             translated.push(entry)
             continue
         }
-        const degraded = report.degraded.some(item => item.diffEntryId === entry.diffEntryId)
+        const degraded = reportDegraded.some(item => item.diffEntryId === entry.diffEntryId)
         if (degraded) continue
-        const nodes = proseNodes(entry.value)
-        const touched = nodes.some(node => [...state.descriptors.values()].some(descriptor => descriptor.entry === entry && descriptor.node === node && touchedNodes.has(descriptor.key)))
+        const touched = (descriptorsByEntry.get(entry) ?? []).some(descriptor => touchedNodes.has(descriptor.key))
         if (touched) touchedEntries.add(entry.diffEntryId)
         translated.push(entry)
     }
-    report.translatedEntries = touchedEntries.size
+    const report = {
+        model: model ?? activeClient?.model ?? null,
+        mode: effectiveMode,
+        translatedEntries: touchedEntries.size,
+        translatedNodes: touchedNodes.size,
+        degraded: reportDegraded,
+        complete: true,
+        pending: result.pending,
+        pendingJa: state.orderedNodes
+            .filter(descriptor => missingLanguage(descriptor.node, 'ja-JP'))
+            .map(descriptor => descriptor.key)
+            .sort(),
+        replay: replayPath
+            ? {used: true, source: replayPath, lineCount: replaySplit.lineCount}
+            : {used: false, source: null, lineCount: 0},
+        agent: {
+            zh: compactRuntimeSummary(zhRuntime),
+            ja: compactRuntimeSummary(jaRuntimeReport),
+        },
+    }
     if (translatableEntries.length > 0 && report.translatedEntries === 0 && report.degraded.length > 0) {
         fail('REST_UPSTREAM_TRANSLATE_ALL_DEGRADED: every mirror/addition entry failed translation; the translate report artifact lists the pending entries — restore the gateway and re-run')
     }
@@ -411,6 +682,34 @@ async function translateChangeSetControlPlane({
         if (!isTranslationComplete(entry.value)) {
             fail(`REST_UPSTREAM_TRANSLATE_INCOMPLETE: ${entry.diffEntryId} still carries untranslated prose after the translation stage`)
         }
+    }
+    const artifactDecisions = translationArtifactDecisions(zhRuntime, jaRuntimeReport)
+    assertOutputsDoNotOverwriteReplay({replayPath, outputs: [agentDecisionsOut]})
+    if (agentArtifactsDir) {
+        if (zhRuntime) {
+            writeRestAgentArtifacts({
+                outDir: path.join(agentArtifactsDir, 'zh-CN'),
+                stageId: 'translate-additions',
+                report: zhRuntime,
+                replaySourcePath: replayPath,
+            })
+        }
+        if (jaRuntimeReport) {
+            writeRestAgentArtifacts({
+                outDir: path.join(agentArtifactsDir, 'ja-JP'),
+                stageId: 'translate-additions-ja',
+                report: jaRuntimeReport,
+                replaySourcePath: replayPath,
+            })
+        }
+        const combinedPath = path.join(agentArtifactsDir, 'agent-decisions.jsonl')
+        assertOutputsDoNotOverwriteReplay({replayPath, outputs: [combinedPath]})
+        fs.mkdirSync(agentArtifactsDir, {recursive: true})
+        fs.writeFileSync(combinedPath, serializeAgentDecisionArtifactJsonl(artifactDecisions))
+    }
+    if (agentDecisionsOut) {
+        fs.mkdirSync(path.dirname(path.resolve(agentDecisionsOut)), {recursive: true})
+        fs.writeFileSync(agentDecisionsOut, serializeAgentDecisionArtifactJsonl(artifactDecisions))
     }
     return {changeSet: {...changeSet, entries: translated}, report, pending: result.pending, complete: true}
 }
@@ -429,13 +728,18 @@ async function translateChangeSet(options = {}) {
 
 async function main() {
     const args = parseArgs(process.argv.slice(2))
-    const mode = args.get('mode') || 'apply'
+    const mode = resolveTranslationMode(args.get('mode'), {fallback: 'apply'})
     if (!args.get('change-set')) fail(usage())
     if (mode === 'report' || mode === 'publish') {
         if (!args.has('report') && !args.has('pending')) fail(usage())
-    } else if (!args.get('out') || !args.get('base-url') || !args.get('api-key-env') || !args.get('model')) {
+    } else if (!args.get('out')) {
         fail(usage())
     }
+    const replayPath = args.get('agent-decisions') ?? null
+    assertOutputsDoNotOverwriteReplay({
+        replayPath,
+        outputs: [args.get('out'), args.get('report'), args.get('pending'), args.get('agent-decisions-out')],
+    })
     const changeSet = JSON.parse(fs.readFileSync(args.get('change-set'), 'utf8'))
     const {changeSet: translated, report, pending} = await translateChangeSet({
         changeSet,
@@ -445,6 +749,11 @@ async function main() {
         timeoutMs: args.has('timeout-ms') ? Number(args.get('timeout-ms')) : DEFAULT_TIMEOUT_MS,
         retries: args.has('retries') ? Number(args.get('retries')) : DEFAULT_RETRIES,
         mode,
+        sourceId: args.get('source') ?? null,
+        agentDecisions: replayPath,
+        agentDecisionsOut: args.get('agent-decisions-out') ?? null,
+        agentArtifactsDir: args.get('agent-artifacts-dir') ?? null,
+        limitArgs: args,
     })
     if (mode !== 'report' && mode !== 'publish') {
         fs.mkdirSync(path.dirname(path.resolve(args.get('out'))), {recursive: true})

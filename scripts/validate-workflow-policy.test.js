@@ -4539,3 +4539,72 @@ test('the cloud-sdk refresh stages ride the provisioned gateway chain with a whi
     }
   }
 })
+
+test('the CLI and Terraform prose agent refresh wiring rejects default-on, private-credential and derailed-mode mutations', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const cases = [
+    {
+      file: 'cli-upstream-refresh.yml',
+      mutations: [
+        ['a missing max_items input', source => source.replace(
+          `      agent_max_items:\n        description: 'Optional prose-patch max-items override (positive integer; empty follows CLI_UPSTREAM_AGENT_MAX_ITEMS/limits)'\n        required: false\n        default: ''\n        type: string\n`,
+          ''),
+          'cli-upstream-refresh.yml: agent_max_items must be an optional string input defaulting to empty'],
+        ['default-on agent mode input', source => source.replace(
+          "      agent_mode:\n        description: 'Optional prose-patch agent mode (default follows CLI_UPSTREAM_AGENT_MODE; off when unset)'\n        required: false\n        default: 'default'",
+          "      agent_mode:\n        description: 'Optional prose-patch agent mode (default follows CLI_UPSTREAM_AGENT_MODE; off when unset)'\n        required: false\n        default: 'apply'"),
+          'cli-upstream-refresh.yml: agent_mode must be a choice input with options [default, off, proposals, apply] defaulting to default'],
+        ['a lane-private provider key', source => source.replace(
+          'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}',
+          'AGENTIC_PROVIDER_API_KEY: ${{ secrets.CLI_PRIVATE_KEY }}'),
+          'cli-upstream-refresh.yml: the gateway key rides the exact provisioned chain for the translation and prose-patch agent stages'],
+        ['a direct input substitution for the agent mode', source => source.replace(
+          'CLI_UPSTREAM_AGENT_MODE: ${{ steps.agent.outputs.mode }}',
+          'CLI_UPSTREAM_AGENT_MODE: ${{ inputs.agent_mode }}'),
+          'cli-upstream-refresh.yml: the lane agent mode must come from the resolved step output'],
+        ['a mode resolver without the whitelist glob', source => source.replace(
+          'off|proposals|apply) mode="$AGENT_MODE_INPUT" ;;',
+          '*) mode="x" ;;'),
+          'cli-upstream-refresh.yml: the agent mode value must be whitelisted by a whole-value case glob before anything echoes it'],
+      ],
+    },
+    {
+      file: 'terraform-upstream-refresh.yml',
+      mutations: [
+        ['a missing max_items var', source => source.replace(
+          "AGENT_MAX_ITEMS_VAR: ${{ vars.TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS || '' }}",
+          "AGENT_MAX_ITEMS_VAR: ${{ vars.TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS_LIMIT || '' }}"),
+          'terraform-upstream-refresh.yml: the lane agent max-items repo variable must reach the resolver through env'],
+        ['a lane-private model variable', source => source.replace(
+          'REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}',
+          'REST_UPSTREAM_AGENT_MODEL: ${{ vars.TERRAFORM_UPSTREAM_AGENT_MODEL }}'),
+          'terraform-upstream-refresh.yml: the agent model must ride the exact provisioned chain'],
+        ['a missing max-items CLI flag', source => source.replace(
+          'args+=(--agent-max-items "$TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS"); fi',
+          ':; fi'),
+          'terraform-upstream-refresh.yml: the CLI must receive the optional max-items override through the resolved env value'],
+        ['a default-on mode resolver', source => source.replace(
+          'mode="${AGENT_MODE_VAR:-off}"',
+          'mode="${AGENT_MODE_VAR:-proposals}"'),
+          'terraform-upstream-refresh.yml: the agent mode resolver must default to off when the dispatch input is default and the repo var is unset'],
+      ],
+    },
+  ]
+  for (const fixture of cases) {
+    for (const [name, mutate, expected] of fixture.mutations) {
+      const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'prose-agent-policy-'))
+      try {
+        fs.cpSync(sourceDirectory, directory, { recursive: true })
+        const destination = path.join(directory, fixture.file)
+        const original = fs.readFileSync(path.join(process.cwd(), '.github/workflows', fixture.file), 'utf8')
+        const mutated = mutate(original)
+        assert.notEqual(mutated, original, `${name} mutation must change source`)
+        fs.writeFileSync(destination, mutated)
+        const errors = validateWorkflowPolicies(directory)
+        assert.ok(errors.some(error => error.includes(expected)), `${name}: expected "${expected}"; got:\n${errors.join('\n')}`)
+      } finally {
+        fs.rmSync(directory, { recursive: true, force: true })
+      }
+    }
+  }
+})

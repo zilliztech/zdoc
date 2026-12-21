@@ -526,6 +526,140 @@ test('migration covers REST/CLI legacy files and creates empty Terraform/cloud-s
   }
 })
 
+test('shared-docs six-group fixtures dual-read and migrate each legacy file format deterministically', () => {
+  const root = tempDir('decision-store-six-groups-')
+  try {
+    const sharedPageAdjudication = {
+      ...legacyAdjudicationFixture(),
+      group: 'java',
+      mode: 'shared-page',
+      staged: false,
+      decisions: [{
+        comment_id: '9101',
+        decided_at: '2026-12-04T09:00:00.000Z',
+        proposals_sha256: 'e'.repeat(64),
+        pr_head: 'b'.repeat(40),
+        id: 'cf-update',
+        page: 'DataImport/Existing.md',
+        kind: 'update_metadata',
+        action: 'accept',
+        reason: 'metadata draft accepted',
+        target_file: 'Existing.md',
+      }],
+      items: [{
+        id: 'cf-update',
+        page: 'DataImport/Existing.md',
+        kind: 'update_metadata',
+        target_file: 'Existing.md',
+        channel: 'both',
+        new_page: false,
+      }],
+      advisory: [],
+      not_proposed: [],
+    }
+    const cloudPagesFor = group => ({
+      ...legacyAdjudicationFixture(),
+      group,
+      mode: 'cloud-pages',
+    })
+    const fixtures = {
+      node: {
+        'ledger.json': legacyLedgerFixture(),
+        'cloud-pages-adjudication.json': cloudPagesFor('node'),
+      },
+      cpp: {
+        'cloud-pages-adjudication.json': cloudPagesFor('cpp'),
+      },
+      python: {},
+      java: {
+        'cloud-proposals-adjudication.json': sharedPageAdjudication,
+      },
+      go: {},
+      rust: {
+        'ledger.json': legacyLedgerFixture(),
+      },
+    }
+    const expectedCounts = {node: 4, cpp: 2, python: 0, java: 1, go: 0, rust: 2}
+
+    for (const group of ['node', 'cpp', 'python', 'java', 'go', 'rust']) {
+      const groupDir = path.join(root, 'shared-docs', group)
+      fs.mkdirSync(groupDir, {recursive: true})
+      const legacyBefore = {}
+      for (const [name, value] of Object.entries(fixtures[group])) {
+        writeJson(path.join(groupDir, name), value)
+        legacyBefore[name] = fs.readFileSync(path.join(groupDir, name), 'utf8')
+      }
+      const storePath = path.join(groupDir, 'decisions.jsonl')
+      const files = fs.readdirSync(groupDir).filter(name => name.endsWith('.json')).sort()
+      const options = {
+        lane: `shared-docs/${group}`,
+        scope: group,
+        group,
+        storePath,
+        legacyFiles: files.map(name => path.join(groupDir, name)),
+      }
+
+      const planned = planDecisionMigration(options)
+      assert.equal(planned.total, expectedCounts[group], `${group}: migration record count`)
+      assert.equal(planned.legacyRecords, expectedCounts[group], `${group}: legacy records`)
+      assert.equal(fs.existsSync(storePath), false, `${group}: dry-run must not write`)
+      if (files.length === 0) {
+        const noop = migrateDecisionStore({...options, write: true})
+        assert.equal(noop.written, false, `${group}: no legacy data must not grow an empty store`)
+        assert.equal(fs.existsSync(storePath), false, `${group}: empty store stays absent`)
+      } else {
+        const written = migrateDecisionStore({...options, write: true})
+        assert.equal(written.written, true, `${group}: migration write`)
+        assert.equal(fs.readFileSync(storePath, 'utf8'), written.text, `${group}: deterministic store bytes`)
+        for (const [name, text] of Object.entries(legacyBefore)) {
+          assert.equal(fs.readFileSync(path.join(groupDir, name), 'utf8'), text, `${group}: legacy ${name} stays read-only`)
+        }
+        const rerun = migrateDecisionStore({...options, write: true})
+        assert.equal(rerun.changed, false, `${group}: rerun is stable`)
+        assert.equal(rerun.written, false, `${group}: rerun writes nothing`)
+        assert.equal(rerun.deduped, expectedCounts[group], `${group}: canonical/legacy duplicates collapse`)
+        assert.equal(fs.readFileSync(storePath, 'utf8'), written.text, `${group}: rerun bytes identical`)
+        const view = readSharedDocsDecisions({groupDir, group})
+        assert.equal(view.records.length, expectedCounts[group], `${group}: dual-read sees each decision once`)
+        assert.equal(view.store.exists, true, `${group}: canonical store exists`)
+        assert.ok(view.legacy.every(entry => entry.records >= 0), `${group}: legacy summaries`)
+      }
+      assert.equal(readSharedDocsDecisions({groupDir, group}).records.length, expectedCounts[group],
+        `${group}: dual-read without canonical store still sees legacy decisions`)
+    }
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('migration CLI resolves a shared-docs group outside a shared-docs path and skips empty writes', () => {
+  const root = tempDir('decision-store-cli-groups-')
+  try {
+    const script = path.join(ROOT, 'scripts', 'docs-workflow', 'migrate-decisions.js')
+    const groupDir = path.join(root, 'custom', 'node')
+    writeJson(path.join(groupDir, 'ledger.json'), legacyLedgerFixture())
+    const dry = spawnSync(process.execPath, [script, '--shared-docs', groupDir], {encoding: 'utf8'})
+    assert.equal(dry.status, 0, dry.stderr)
+    assert.equal(JSON.parse(dry.stdout).legacyRecords, 2)
+    const write = spawnSync(process.execPath, [script, '--shared-docs', groupDir, '--write'], {encoding: 'utf8'})
+    assert.equal(write.status, 0, write.stderr)
+    assert.equal(JSON.parse(write.stdout).written, true)
+
+    const emptyDir = path.join(root, 'custom', 'python')
+    fs.mkdirSync(emptyDir, {recursive: true})
+    const emptyWrite = spawnSync(process.execPath, [script, '--shared-docs', emptyDir, '--write'], {encoding: 'utf8'})
+    assert.equal(emptyWrite.status, 0, emptyWrite.stderr)
+    assert.equal(JSON.parse(emptyWrite.stdout).written, false)
+    assert.equal(fs.existsSync(path.join(emptyDir, 'decisions.jsonl')), false)
+    const createEmpty = spawnSync(process.execPath, [script, '--shared-docs', emptyDir, '--write', '--create-empty'], {encoding: 'utf8'})
+    assert.equal(createEmpty.status, 0, createEmpty.stderr)
+    assert.equal(JSON.parse(createEmpty.stdout).written, true)
+    assert.equal(fs.readFileSync(path.join(emptyDir, 'decisions.jsonl'), 'utf8'), '')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
 test('migration CLI defaults to dry-run and writes only with --write', () => {
   const root = tempDir('decision-store-cli-')
   try {
