@@ -142,6 +142,8 @@ test('eligible Shared bodies can be independently verified under new release inp
     assert.deepEqual(output.bytes, fs.readFileSync(path.join(options.out, forced.file)))
   }
   assert.deepEqual(fs.readFileSync(previousFile), previousBytes)
+  assert.equal(git(options.baselineRoot, ['rev-parse', 'HEAD']).toString().trim(), options.devCommit)
+  assert.equal(git(options.baselineRoot, ['status', '--porcelain', '--untracked-files=all']).length, 0)
   finalize(options, full)
   receipt.inputs.fetch.navigation = reused.navigation
   assert.deepEqual(JSON.parse(fs.readFileSync(previousFile)), receipt)
