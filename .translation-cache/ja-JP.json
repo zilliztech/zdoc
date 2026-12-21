@@ -4321,44 +4321,44 @@
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-CreateSnapshot.md": {
-      "sourceHash": "a04c3e86ff3388cfe7fc2685a47c92542fd25f4f62ff17dd4e3eeb9b18257e08",
+      "sourceHash": "dd25e1899586a70f9a493c0710ecfe59f3bd8cd7894b2102878e3dca3602594a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-CreateSnapshot.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DescribeSnapshot.md": {
-      "sourceHash": "87520d4599fa712880091477e45ba233743f1fda20e1f046707e68845eb882c7",
+      "sourceHash": "8015f454d75b0ac2b84224763086152b844807b7634017bce73bf70c3bf6f44c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-DescribeSnapshot.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DropSnapshot.md": {
-      "sourceHash": "4365fb3ad84196fbc5868d9667ac59d06c30e4d4efbb9ced5fd8259eb211c740",
+      "sourceHash": "359242a3b3d819511b0e259b20c9a37d8a1334b64e86e4c1a3b1694c66093d6d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-DropSnapshot.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-GetRestoreSnapshotState.md": {
-      "sourceHash": "7acc3b34869e01ee1d6cdeeaaa05544383332ba5e591cb28e1e61feabd4e04ba",
+      "sourceHash": "da67b69d483373c3ee412eb9493990b32204b55b7409268945073de0717b304f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-GetRestoreSnapshotState.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListRestoreSnapshotJobs.md": {
-      "sourceHash": "395741ff57300201eace43785facdafd4ecf8d6a67c7e8765ac90334f86686ff",
+      "sourceHash": "7b2e708e280fd509529f5d1905d1d1da513fb3ad5fe2d64195a83223d42f2203",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-ListRestoreSnapshotJobs.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListSnapshots.md": {
-      "sourceHash": "33f4a850cac06122c979ce659c4ade112c49546a9ed37630e8e4f40c15fae9b5",
+      "sourceHash": "fb63b04fa44afa19eeb1cf0b7cdf48c5f0874ca9fa7bdc09a75206d8dd43b464",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-ListSnapshots.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-PinSnapshotData.md": {
-      "sourceHash": "ba9e7ecd1013d00ed4ed9437e6088312d2f3b96fdea1147f3e1315f5d8124bad",
+      "sourceHash": "f8cb20ff102542800261d56a951c5f107cd571358a8e90ad7251a6928b28d4f6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-PinSnapshotData.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshot.md": {
-      "sourceHash": "656f7ca6c4e470b77da9918b9a9d4e958e519c36f1eaab5fd1d86948a338d9c9",
+      "sourceHash": "6e9030773ed9bfaaadf111c9a9340fffd8b9e270cc95d31912d64f7204fbf701",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshot.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotJobInfo.md": {
       "sourceHash": "0cb09628e60b6c8bb1f054002d3c3ff59954aa910ccee90af2a9b215506b7359",
@@ -4371,9 +4371,9 @@
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
     "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData.md": {
-      "sourceHash": "aa2d686f5ceacbb2d44f95cc196c2750c4bab8467dc866437e5ab530f2d4c88f",
+      "sourceHash": "83600144248643c17f54532a04e83618a14d159126d248126768d18f60f319fb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-21T09:46:13.097Z"
     },
     "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChain.md": {
       "sourceHash": "36ee3a4726a1887c20f25197e813cdb817f374762905d805a66170603d1ed452",
