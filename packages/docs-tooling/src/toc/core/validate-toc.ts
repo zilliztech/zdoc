@@ -75,18 +75,23 @@ function stripBlockquoteMarkers(line: string, maxDepth?: number): { bqDepth: num
 // in one reverse pass, bounded by the blockquote that contains the opener.
 function pairedFenceLines(lines: string[]): Set<number> {
   const paired = new Set<number>()
-  const closers: Array<{ ticks: number; tildes: number }> = []
+  const closers: Array<{ ticks: Set<number>; tildes: Set<number> }> = []
   for (let i = lines.length - 1; i >= 0; i--) {
     const { bqDepth, rest } = stripBlockquoteMarkers(lines[i])
     closers.length = bqDepth + 1
-    const lengths = closers[bqDepth] ??= { ticks: 0, tildes: 0 }
+    const lengths = closers[bqDepth] ??= { ticks: new Set<number>(), tildes: new Set<number>() }
     const fence = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
     if (!fence) continue
     const key = fence[1][0] === '`' ? 'ticks' : 'tildes'
-    if (lengths[key] >= fence[1].length) paired.add(i)
-    // A separate top-level example owns its closing marker.
-    if (/^ {0,3}\S/.test(rest) && fence[2].trim()) lengths[key] = 0
-    if (!fence[2].trim()) lengths[key] = Math.max(lengths[key], fence[1].length)
+    if (lengths[key].has(fence[1].length)) paired.add(i)
+    // An independent example owns its closer. Shorter markers inside a
+    // longer fence remain literal. Work is bounded by the marker bytes.
+    const closing = !fence[2].trim()
+    if (!closing && !/^ {0,3}\S/.test(rest)) continue
+    for (let size = 3; size <= fence[1].length; size++) {
+      if (closing) lengths[key].add(size)
+      else lengths[key].delete(size)
+    }
   }
   return paired
 }

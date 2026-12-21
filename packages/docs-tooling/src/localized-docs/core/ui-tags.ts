@@ -1081,7 +1081,7 @@ function findFenceCloseLine(
       // a later independent example. JSX and nested Markdown have their own bounds.
       if (!inJsx && !targetDepth && !openFence.is0to3 && /^ {0,3}\S/.test(rest)) {
         const next = matchIndentedFenceOpener(rest)
-        if (next?.markerChar === markerChar && !matchFenceCloserAtDepth(rest, 0)) return -1
+        if (next?.markerChar === markerChar && next.markerLen >= markerLen && !matchFenceCloserAtDepth(rest, 0)) return -1
       }
       const closeFence = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(rest)
       if (closeFence && closeFence[1][0] === markerChar && closeFence[1].length >= markerLen) {
