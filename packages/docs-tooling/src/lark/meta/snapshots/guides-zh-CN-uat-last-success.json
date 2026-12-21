@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-21T03:09:49.929Z",
+  "generated_at": "2026-12-21T04:46:50.903Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -295,7 +295,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "4265bf4e7137b12612e36df1b8bd97e831d4da1b4b6377c7d15222bce4d1b3fa",
+        "inputs_sha256": "0ebe420b5060517c7b03b73d27a231e02675247445fa575f3a132c2e884cdee5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       }
     },
@@ -381,7 +381,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "900b66c98eff025b72a0de6d7593fff6e136b761a77f505c65e1a5dd0789cc0e",
+        "inputs_sha256": "32f004bc4030248be6f5604044fe9142fe6a7d09093cef391220ff5e60828c49",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -786,7 +786,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "43866c3242865de28638abf4d3a670b911100076658cf3297f572bbabdfa05f0",
+        "inputs_sha256": "04b921cffa62f9b3d01265effd35e9662c954edc6e6670c787652f2c251a3db7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       }
     },
@@ -2387,7 +2387,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "609e3de4a364ab2cbf13277fa54a1b997ade7480cdd08d3327836c7e75a47bbf",
+        "inputs_sha256": "59e9f90624a09b8a4a72ec23ad3d0434252a78894b9cbbe7c4b77c2ef023f274",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -4208,7 +4208,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "c5c426d0f5ddfa55ca7d25170dc6ebd2bc8d2173b0d293f49867796fb7fb61b9",
+        "inputs_sha256": "ca12462a2a62318f89ace0ffe171779ae7524d3565e8703bc353e82ec5576b83",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -5308,7 +5308,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f00ee09d210ae2956e91d80de4c0e357e069649e13c88f888294e4824e194329",
+        "inputs_sha256": "f34fa3ba3278acac0911f06d88fed86cd387e4595df8090799c6a9c3096f0f12",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -5482,7 +5482,7 @@
         "group": "guides",
         "page": "jieba-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
-        "inputs_sha256": "141c2c45dfa23c2c3ad6e0ecb38a24692d7b4da6eee786fbd0220a4328f25f25",
+        "inputs_sha256": "862f329af9a0b68842dc51d7e639795e61df3f82308a9f5243b902f37cdc9f10",
         "record": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json"
       }
     },
@@ -6586,7 +6586,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "abf30a37d749fac16823cc406cdfe6cb0e9cdb90ddb960ac91877b214f9d3d5c",
+        "inputs_sha256": "eff7e2c68737f91a3fe15b065c6d2d941e6a062e2a7f448f6d2ffe6f7fd3324a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -8845,7 +8845,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "a7639199772f46fa0df9ebadc42a9ee0d1d44a5d5bb042d70873162e52de8b82",
+        "inputs_sha256": "784746f2c3018ce9360cc12bdd1e33d8982eba63a8700965e0a5a504531b45a7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -10967,7 +10967,7 @@
         "group": "guides",
         "page": "multi-stage-reranking",
         "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
-        "inputs_sha256": "321bb2f1e33c1dd2ff164acaeb13a4e15d99253df31785f800bea56e1f8f2f46",
+        "inputs_sha256": "3433c171c8e02a1c3c45ead955b63fb167666e0d3b4746e02664f5b33e30796c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
         "publish": [
           {
@@ -11110,7 +11110,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "8c7cc03dd62c6700b975cbe94c79e4363e4445e13211c227b17f7e8f81727af4",
+        "inputs_sha256": "a72323dd320b846369a2cb1d64add65dd11714628b51212af1df471358f686ce",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -12732,7 +12732,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "1a00bf056e3b81fa5f89fe4ddf654e01d4c8d634d49b42bc1d3bd7b3e17188a7",
+        "inputs_sha256": "ea66b9fa0477cad5e5efba9b3d5b63098898c27734e534f6c3a40a5a3f2fc385",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -13738,7 +13738,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "fa599af6838d1daa6c7db4af612304fc5d0e5985d8876246df5050a007910619",
+        "inputs_sha256": "24cac660d572a42cf56a039d22b5db66eaebb954e1eb97d9a8329c31ac9304a2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -17632,7 +17632,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "1a00bf056e3b81fa5f89fe4ddf654e01d4c8d634d49b42bc1d3bd7b3e17188a7",
+        "inputs_sha256": "ea66b9fa0477cad5e5efba9b3d5b63098898c27734e534f6c3a40a5a3f2fc385",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -18774,7 +18774,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "8c7cc03dd62c6700b975cbe94c79e4363e4445e13211c227b17f7e8f81727af4",
+        "inputs_sha256": "a72323dd320b846369a2cb1d64add65dd11714628b51212af1df471358f686ce",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -19226,7 +19226,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "609e3de4a364ab2cbf13277fa54a1b997ade7480cdd08d3327836c7e75a47bbf",
+        "inputs_sha256": "59e9f90624a09b8a4a72ec23ad3d0434252a78894b9cbbe7c4b77c2ef023f274",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -19438,7 +19438,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "abf30a37d749fac16823cc406cdfe6cb0e9cdb90ddb960ac91877b214f9d3d5c",
+        "inputs_sha256": "eff7e2c68737f91a3fe15b065c6d2d941e6a062e2a7f448f6d2ffe6f7fd3324a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -20246,7 +20246,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f00ee09d210ae2956e91d80de4c0e357e069649e13c88f888294e4824e194329",
+        "inputs_sha256": "f34fa3ba3278acac0911f06d88fed86cd387e4595df8090799c6a9c3096f0f12",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -20277,7 +20277,7 @@
         "group": "guides",
         "page": "jieba-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
-        "inputs_sha256": "141c2c45dfa23c2c3ad6e0ecb38a24692d7b4da6eee786fbd0220a4328f25f25",
+        "inputs_sha256": "862f329af9a0b68842dc51d7e639795e61df3f82308a9f5243b902f37cdc9f10",
         "record": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json"
       }
     },
@@ -20864,7 +20864,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "43866c3242865de28638abf4d3a670b911100076658cf3297f572bbabdfa05f0",
+        "inputs_sha256": "04b921cffa62f9b3d01265effd35e9662c954edc6e6670c787652f2c251a3db7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       }
     },
@@ -21308,7 +21308,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "4265bf4e7137b12612e36df1b8bd97e831d4da1b4b6377c7d15222bce4d1b3fa",
+        "inputs_sha256": "0ebe420b5060517c7b03b73d27a231e02675247445fa575f3a132c2e884cdee5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       }
     },
@@ -21886,7 +21886,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "a7639199772f46fa0df9ebadc42a9ee0d1d44a5d5bb042d70873162e52de8b82",
+        "inputs_sha256": "784746f2c3018ce9360cc12bdd1e33d8982eba63a8700965e0a5a504531b45a7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -22573,7 +22573,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "900b66c98eff025b72a0de6d7593fff6e136b761a77f505c65e1a5dd0789cc0e",
+        "inputs_sha256": "32f004bc4030248be6f5604044fe9142fe6a7d09093cef391220ff5e60828c49",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -22960,7 +22960,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "fa599af6838d1daa6c7db4af612304fc5d0e5985d8876246df5050a007910619",
+        "inputs_sha256": "24cac660d572a42cf56a039d22b5db66eaebb954e1eb97d9a8329c31ac9304a2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -23269,7 +23269,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "c5c426d0f5ddfa55ca7d25170dc6ebd2bc8d2173b0d293f49867796fb7fb61b9",
+        "inputs_sha256": "ca12462a2a62318f89ace0ffe171779ae7524d3565e8703bc353e82ec5576b83",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -23640,7 +23640,7 @@
         "group": "guides",
         "page": "multi-stage-reranking",
         "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
-        "inputs_sha256": "321bb2f1e33c1dd2ff164acaeb13a4e15d99253df31785f800bea56e1f8f2f46",
+        "inputs_sha256": "3433c171c8e02a1c3c45ead955b63fb167666e0d3b4746e02664f5b33e30796c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
         "publish": [
           {

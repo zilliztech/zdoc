@@ -1560,7 +1560,7 @@ zilliz vector search \
 </TabItem>
 </Tabs>
 
-## 按标量字段对搜索结果排序 | PUBLIC\{#sort-search-results-by-scalar-fields-or-public}
+## 按标量字段对搜索结果排序\{#sort-search-results-by-scalar-fields-or-public}
 
 默认情况下，Zilliz Cloud 会按照与查询向量的相似度分数对搜索结果进行排序。如果您希望返回的 Entity 按标量字段排序，请在搜索请求中添加 `order_by_fields`。
 

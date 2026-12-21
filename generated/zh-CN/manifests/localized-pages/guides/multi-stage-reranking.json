@@ -5,8 +5,8 @@
   "page": "multi-stage-reranking",
   "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
   "inputs": {
-    "master_commit": "4859eebb3be061c2da47c3cc7df10fc54685daf5",
-    "dev_commit": "a5e963ee7cd64a88afddfb26c40747fde42a1385",
+    "master_commit": "1498e7bb78675ff141caefb004246ae4a32db4dd",
+    "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/.baseline.json",
-        "sha256": "4039bbd13158151cba2f3e8bbfacdb7f247b9208c09583f408bd1b3f81ccb682"
+        "sha256": "d32635856b9d26e7d52a730482d8d679342547cd81a2342225a2c64f82328b9b"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/multi-stage-reranking/source.md",
-        "sha256": "23e32246350c9cf40de7123d9ef47afc6a6829332276ab35d8c0d7b1e8f45743"
+        "sha256": "d0563b3de41ba378273aeef05f7855c1fc1a0fa335575429252c8e45edb2b4a4"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-    "sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
+    "sha256": "82a1a44bd6fa432af0645bc7b4a9b9582b64b17034ee81f448da7f47ed1bba05"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-      "sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
+      "sha256": "82a1a44bd6fa432af0645bc7b4a9b9582b64b17034ee81f448da7f47ed1bba05"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-stage-reranking.md",
-      "sha256": "e8d74963a24c472b852cf8b218c27c8ef04067bfac328ffb55dacc3e84447b70"
+      "sha256": "69d8caa4243b132dfc5af6aef6035615281c69d5b14ac95dcc49216dd2f9cf04"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50713140332",
+  "fetch_run_id": "50714336044",
   "reference_record_id": "toca1f1d7f86b1ed6a53d25dd43"
 }

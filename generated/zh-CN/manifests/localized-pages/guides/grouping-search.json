@@ -5,8 +5,8 @@
   "page": "grouping-search",
   "page_url": "tutorials/development/search-and-query/grouping-search",
   "inputs": {
-    "master_commit": "4859eebb3be061c2da47c3cc7df10fc54685daf5",
-    "dev_commit": "a5e963ee7cd64a88afddfb26c40747fde42a1385",
+    "master_commit": "1498e7bb78675ff141caefb004246ae4a32db4dd",
+    "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/grouping-search/.baseline.json",
-        "sha256": "b080f97aa018a1dcf4d6a0f642b1fb5278ee155c64355b31055eb7653a488076"
+        "sha256": "a1a5e9544303ce5794ae84b8471a838546abe48f90df2cffd646222032ece399"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/grouping-search/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/grouping-search/source.md",
-        "sha256": "3ff138f6bb2179f1397f8f7bf40c0345e7ebeeab053ae1ab69a28575272b3d0d"
+        "sha256": "7cb6cbabf99767fad55ef8305f1275e305fbca79b16acf3fc77e4e35d4b846b5"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/grouping-search.md",
-    "sha256": "3fcebb7fbd83681921b18259e15e1357be8d9465572f6ec722e694ee47070ebb"
+    "sha256": "10caa67129d2951f52b683a9851a6c6c3a612957c48cecf1b0eb478dcca8a263"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/grouping-search.md",
-      "sha256": "3fcebb7fbd83681921b18259e15e1357be8d9465572f6ec722e694ee47070ebb"
+      "sha256": "10caa67129d2951f52b683a9851a6c6c3a612957c48cecf1b0eb478dcca8a263"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/grouping-search.md",
-      "sha256": "825d08817c14ccb2eb69cd004c6342e3cb0d5138fb4447d3e7de0e68a698ab93"
+      "sha256": "2b1788a5d281a453b908bcb54025f78d19b61fbba91d1245b0aa3c0ea6621f23"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50713140332",
+  "fetch_run_id": "50714336044",
   "reference_record_id": "toc7d78a4a71d9f0757dc2d8bb3"
 }

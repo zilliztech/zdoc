@@ -95,7 +95,7 @@ Zilliz Cloud 将 Collection 中的数据划分为多个 Segment，并在 Query N
 
 ### 开始之前\{#before-you-start}
 
-使用此功能前，请确保你的 Zilliz Cloud 集群已升级至 Milvus 3.0.x 版本（Public Preview）。
+使用此功能前，请确保你的 Zilliz Cloud 集群已升级至 Milvus 3.0.x 版本。
 
 ### 创建 Collection\{#create-a-collection}
 

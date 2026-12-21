@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "8135719dbd8d3e4bb6d825b0a4dd6063cf9fb2f4abd4346664bf24141f435c1d",
+  "effective_sha256": "f81930a4b1649f177bc6f1f7280b22fd813b31704537892bd3ec913a51a0e0d3",
   "pages": [
     {
       "page": "access-control-overview",
@@ -27,7 +27,7 @@
       "page": "add-fields-to-an-existing-collection",
       "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json",
-      "output_sha256": "c389653dee125ed1a1b997194cfef0699e62700d38322673c9f55736e6446489"
+      "output_sha256": "cec393a425f79defee46f987e52f21485ba5781fe81f4382cbc0a0f1815fd194"
     },
     {
       "page": "agent-plugins-and-extensions",
@@ -171,7 +171,7 @@
       "page": "basic-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json",
-      "output_sha256": "3fb6d5444e4733db7274887cc3b3f81a9c2e9d9360d7d5491e208262811f0357"
+      "output_sha256": "322cbd2b3ad72fe75b1a97b916d7deacfe796f83fa7d9e1da74e419da5c0a927"
     },
     {
       "page": "batch-jobs",
@@ -687,7 +687,7 @@
       "page": "feature-availability",
       "page_url": "tutorials/get-started/feature-availability",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
-      "output_sha256": "a34a55cd35b14f18937d9df0c315e6d76574be2449fa6e2946bab021b3649db7"
+      "output_sha256": "b32f64fa55faeb49b26563b8d58b53cc885b5ebb36aeb84ed8bcc369cf6f4e3b"
     },
     {
       "page": "filtered-search",
@@ -747,7 +747,7 @@
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
-      "output_sha256": "b1aaeca4d72a92516126d5a1a7cc72f39d69d6f2acfd88c7b67499395ffd9f39"
+      "output_sha256": "a2a6efda8663c54818f33a9e568eef7f5a6d258fad138b6dfe375fda69a4a42d"
     },
     {
       "page": "global-cluster-explained",
@@ -765,7 +765,7 @@
       "page": "grouping-search",
       "page_url": "tutorials/development/search-and-query/grouping-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json",
-      "output_sha256": "3fcebb7fbd83681921b18259e15e1357be8d9465572f6ec722e694ee47070ebb"
+      "output_sha256": "10caa67129d2951f52b683a9851a6c6c3a612957c48cecf1b0eb478dcca8a263"
     },
     {
       "page": "grouping-search-with-struct-array",
@@ -885,7 +885,7 @@
       "page": "jieba-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json",
-      "output_sha256": "350a8f036dbb2db3da492ab392dc43fabcef37158d261e51ce9fe89a8894ab04"
+      "output_sha256": "3cd37f92311d07afe82e41d2971bd9170c88cd3fe6787c6b6601fd9bb43edfb6"
     },
     {
       "page": "job-center",
@@ -1119,7 +1119,7 @@
       "page": "manage-snapshots-console",
       "page_url": "tutorials/development/snapshots/manage-snapshots-console",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
-      "output_sha256": "ca17469b4e5391a225ee7e09815ec9fbd048fdc5716010c4e6e7a0c8ebfde535"
+      "output_sha256": "5611e19855866378345b8f9f5b6e86e1153de4f58b62b8614a06c5e87bc378ee"
     },
     {
       "page": "managed-volume",
@@ -1209,7 +1209,7 @@
       "page": "modify-collections",
       "page_url": "tutorials/development/collection/modify-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json",
-      "output_sha256": "6108f86c4778e31b9068be6b2940ba82082882fd3d3e4b7e78a5418a5beac7cc"
+      "output_sha256": "e4a20765f4d7f0f6d3e4a203ba417c434dce5c77e8e0f386dc24505f267c0bd7"
     },
     {
       "page": "monitor-billing-alerts",
@@ -1245,7 +1245,7 @@
       "page": "multi-stage-reranking",
       "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
-      "output_sha256": "458bdd799a863c2c423bb8886bcb3479852323f87e7dee19054fd2c0ab543a71"
+      "output_sha256": "82a1a44bd6fa432af0645bc7b4a9b9582b64b17034ee81f448da7f47ed1bba05"
     },
     {
       "page": "multi-tenancy",
@@ -1287,7 +1287,7 @@
       "page": "pattern-match",
       "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json",
-      "output_sha256": "89284b9d47e8f7eaefaacb668af4bf460280f218b9fdd9ccaa2730957444bf6a"
+      "output_sha256": "af5d4bdc0fe687bc46e8f9b74a548a4f708514376b28e60020a6d3593ccd79bd"
     },
     {
       "page": "payment-billing",
@@ -1719,7 +1719,7 @@
       "page": "set-collection-ttl",
       "page_url": "tutorials/development/collection/set-collection-ttl",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json",
-      "output_sha256": "d79fbcd3007ebc2048e043eae100fac7b288e3371744be0076e1d501ca3c9c1f"
+      "output_sha256": "07ba6317f69f8501e0e1a67ff85ddecb0ffd07b6ca0e08eabc31c5c1a282e032"
     },
     {
       "page": "setup-a-private-link-aws",
@@ -1767,7 +1767,7 @@
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
-      "output_sha256": "2dc817bcd9895af26a9edfe5420de05b257647c7f28fd92b2351a9dbcdfa2003"
+      "output_sha256": "1a8df4f42c9716512a8a92672a0efa33a22402d4fe3f726df8b43d0f1906a0f8"
     },
     {
       "page": "slow-log-reference",
@@ -1863,7 +1863,7 @@
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
-      "output_sha256": "acbf5b945ad855a8946a923c8830b9477531cf93bf88df9f282f22b124b20083"
+      "output_sha256": "2af23fb4261f31e88c22b54c3e5bfef5b1cadfa9dc1d91c1d90b3fba763427a9"
     },
     {
       "page": "thai-analyzer",

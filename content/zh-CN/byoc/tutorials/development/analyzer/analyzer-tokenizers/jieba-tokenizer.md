@@ -255,7 +255,7 @@ export analyzerParams='{
 
 关于 Analyzer 参数的更多配置，可以参考[自定义配置](./jieba-tokenizer)。
 
-### 自定义配置 | PUBLIC\{#custom-configuration}
+### 自定义配置\{#custom-configuration}
 
 为了更好地控制 Analyzer 参数，您可以自定义相关参数。例如，您可以参考如下示例为 Analyzer 提供自定义字典、选择文本切分方式，并选择是否开启隐式马尔科夫模型（HMM）等。
 

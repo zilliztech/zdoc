@@ -2,7 +2,7 @@
 title: "管理 Snapshot（控制台） | Cloud"
 slug: /manage-snapshots-console
 sidebar_label: "管理 Snapshot（控制台）"
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

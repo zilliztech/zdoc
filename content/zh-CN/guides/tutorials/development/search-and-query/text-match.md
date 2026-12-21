@@ -752,7 +752,7 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(tex
     </TabItem>
     </Tabs>
 
-### TEXT_MATCH_FUZZY 表达式语法 | PUBLIC\{#textmatchfuzzy-expression-syntax-or-public}
+### TEXT_MATCH_FUZZY 表达式语法\{#textmatchfuzzy-expression-syntax-or-public}
 
 使用 `TEXT_MATCH_FUZZY` 可容忍查询分词与已索引分词之间的拼写差异。Zilliz Cloud 会使用该字段的 Analyzer 分析查询文本，并对生成的每个分词应用模糊匹配。如果查询生成了多个分词，则当任意一个分词满足配置的编辑距离时，表达式即匹配相应 Entity。
 
@@ -852,7 +852,7 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH_FUZ
 
 `TEXT_MATCH_FUZZY` 属于过滤表达式语法的一部分，因此客户端 SDK 无需专用的模糊匹配方法。请在 search 或 query 操作中，通过同一个 `filter` 参数（该参数用于 `TEXT_MATCH`）传递该表达式。
 
-### TEXT_MATCH_FUZZY 表达式语法 | PUBLIC \{#text-match-fuzzy-expression-syntax}
+### TEXT_MATCH_FUZZY 表达式语法\{#text-match-fuzzy-expression-syntax}
 
 使用 `TEXT_MATCH_FUZZY` 可容忍查询 token 与已建立索引的 token 之间的拼写差异。Zilliz Cloud 会使用该字段的 Analyzer 分析查询文本，并对生成的每个 token 执行模糊匹配。如果查询生成多个 token，只要其中任意一个 token 满足配置的编辑距离，该表达式就会匹配相应实体。
 

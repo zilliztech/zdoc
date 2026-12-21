@@ -5,8 +5,8 @@
   "page": "modify-collections",
   "page_url": "tutorials/development/collection/modify-collections",
   "inputs": {
-    "master_commit": "4859eebb3be061c2da47c3cc7df10fc54685daf5",
-    "dev_commit": "a5e963ee7cd64a88afddfb26c40747fde42a1385",
+    "master_commit": "1498e7bb78675ff141caefb004246ae4a32db4dd",
+    "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/modify-collections/.baseline.json",
-        "sha256": "20c70d8b660b08d7a9bbcc2bac8c6a7a0b59809ba4fb659f9e5fe411a88a7a05"
+        "sha256": "25b9d7b2b74f6793c07cc08cdea1f3c7ef0372e5bf6d0ef25f6a2f2deb152fb9"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/modify-collections/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/modify-collections/source.md",
-        "sha256": "d2d7741a8c72d03b37a17ab3e08df6dbe04929e5f3d4194ca2933c0ad2439757"
+        "sha256": "a1a70feb5ef2be45a440df0b08720a71428a4155cb63f58dae42097f0e237821"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/modify-collections.md",
-    "sha256": "6108f86c4778e31b9068be6b2940ba82082882fd3d3e4b7e78a5418a5beac7cc"
+    "sha256": "e4a20765f4d7f0f6d3e4a203ba417c434dce5c77e8e0f386dc24505f267c0bd7"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/collection/modify-collections.md",
-      "sha256": "6108f86c4778e31b9068be6b2940ba82082882fd3d3e4b7e78a5418a5beac7cc"
+      "sha256": "e4a20765f4d7f0f6d3e4a203ba417c434dce5c77e8e0f386dc24505f267c0bd7"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/collection/modify-collections.md",
-      "sha256": "863a8a41a632e5861ea164332dac8c30d19837f13b6ce9a89830889d5c98362d"
+      "sha256": "f100fa37d10cef56fc90be988cf6920134cadfbc64c66b06ccdc971df593dab4"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50713140332",
+  "fetch_run_id": "50714336044",
   "reference_record_id": "toc0bbe9a652c8fea627d8c5512"
 }
