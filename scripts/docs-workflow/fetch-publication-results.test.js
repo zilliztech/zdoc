@@ -142,7 +142,36 @@ test('Reference-only Fetch verifies every source unit but hands off only transla
   assert.deepEqual(handoff.units.map(target), expected.map(target))
   assert.deepEqual(translationUnitsForFetch(selected).map(target), expected.map(target))
   assert.equal(translationGroupForFetch('all'), 'all')
-  assert.throws(() => translationUnitsForFetch(selection('java,rest')), /Unsupported translation selection/)
+})
+
+test('mixed Fetch selections hand off only translatable groups while Translation selection stays strict', () => {
+  const {sourceCheckpointsFromFetchResults, translationGroupForFetch, translationUnitsForFetch} = require('./fetch-reconciliation-plans')
+  const {buildTranslationHandoffFromFetchResults} = require('./translation-handoff')
+  const {buildTranslationSelection} = require('../translation/selection')
+  const mixed = selection('python,java,node,go,cpp,rest')
+  const input = {selection: mixed, results: results(mixed)}
+  const group = translationGroupForFetch(mixed.inputs.selectedGroup)
+  const units = translationUnitsForFetch(mixed)
+  const target = unit => [unit.target, unit.group]
+
+  assert.equal(group, 'python,java,node,go,cpp')
+  assert.deepEqual(units.map(target), buildTranslationSelection({locale: 'all', group}).map(target))
+  assert.deepEqual(Object.keys(sourceCheckpointsFromFetchResults(input)), ['python', 'java', 'node', 'go', 'cpp'])
+  assert.deepEqual(
+    buildTranslationHandoffFromFetchResults({...input, locale: 'all', group}).units.map(target),
+    units.map(target),
+  )
+  assert.equal(translationGroupForFetch('java,rest'), 'java')
+  assert.equal(translationGroupForFetch('rest,java'), 'java')
+  assert.equal(translationGroupForFetch('guides,rest'), 'guides')
+  assert.deepEqual(translationUnitsForFetch(selection('java,rest')).map(target), [
+    ['ja-JP', 'java'],
+    ['zh-CN-reference', 'java'],
+  ])
+  assert.throws(() => translationUnitsForFetch(selection('rest')), /Unsupported translation selection/)
+  assert.throws(() => translationUnitsForFetch(selection('cloud-sdk,rest')), /Unsupported translation selection/)
+  assert.throws(() => buildTranslationSelection({locale: 'all', group: 'java,rest'}), /Unsupported translation selection/)
+  assert.throws(() => translationUnitsForFetch({inputs: {selectedGroup: 'java,unknown'}}), /Unsupported translation selection/)
 })
 
 test('requires every selected Fetch unit to succeed before barrier or handoff projection', () => {
