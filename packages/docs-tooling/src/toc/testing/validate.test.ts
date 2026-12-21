@@ -367,6 +367,15 @@ pages:
 
   it('detects RETIRE_IN_NEXT_WITH_NEXT_CHANNEL for prose <NextChannel> and fenced code directives while ignoring inline backticks and handling CommonMark fences', () => {
     const samples: Array<[string, boolean]> = [
+      ['    <Feature id="f">\n    sample\n    </Feature>', false],
+      ['Paragraph\n    ```\n\n<Feature id="f">\ntext\n</Feature>', true],
+      ['    ```\n\n<Feature id="f">\ntext\n</Feature>', true],
+      ['    ```\n<Feature id="f">\ntext\n</Feature>\n    ```', false],
+      ['\t<Feature id="f">\n\tsample\n\t</Feature>', false],
+      ['>     <Feature id="f">', false],
+      ['Paragraph\n    <Feature id="f">', true],
+      ['- item\n\n    <Feature id="f">', true],
+      ['<Tabs>\n\n    <Feature id="f">\n\n</Tabs>', true],
       ['# Title\n\n<NextChannel action="include">\nNew\n</NextChannel>\n', true],
       ['# Title\n\n```python\n# next-channel-next-line\nx = 1\n```\n', true],
       ['# Title\n\n```js\n// current-channel-start\ny = 2\n// current-channel-end\n```\n', true],
