@@ -80,6 +80,8 @@ const { parseProductNames, checkProductNames } = loadTypeScript(path.join(REPOSI
 const { planTransforms } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'transforms', 'index.ts'))
 const { RealMd2md } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'md2md.ts'))
 const { MANUAL_TABS_RULES } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'manual-page.ts'))
+const { resolveMissingKeyPolicyForGroup } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config'))
+const { mergeCanonicalIntoAdjudicationState } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-decisions'))
 
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000
 const DEFAULT_RETRIES = 3
@@ -712,6 +714,7 @@ async function proposeCloudContent({
     // Prose-only cloud-param audit artifact directory; when present, its candidate rows are
     // composed into host-authored propose_upstream_marker advisory items (no model turn).
     auditDirPath = null,
+    missingKeyPolicy = null,
 } = {}) {
     if (!laneReportPath || !repoPath || !outDir || !baseUrl || !model) fail(usage())
     if (!Number.isFinite(maxPromptBytes) || maxPromptBytes <= 0) fail(`${usage()}\n--max-prompt-bytes must be a positive number`)
@@ -820,6 +823,10 @@ async function proposeCloudContent({
     const rulesText = `${renderProductRules({ productNames: productNames.rules, milvusValues: manual.milvus_values })}\n`
 
     const apiKey = process.env[apiKeyEnv]
+    const resolvedMissingKeyPolicy = missingKeyPolicy ?? resolveMissingKeyPolicyForGroup(groupDir, 'cloud-propose', {expectedId: groupName})
+    if (apiKey === undefined && resolvedMissingKeyPolicy === 'fail') {
+        throw new Error(`missing API key: --api-key-env ${apiKeyEnv} is not set and agent.missing_key is fail`)
+    }
     const runThread = injectedRunThread ?? (async input => runAgentThread({
         ...input,
         model,
@@ -837,6 +844,10 @@ async function proposeCloudContent({
     let adjudicationState
     try {
         adjudicationState = readAdjudication({ groupDir, group: groupName, mode: 'shared-page' }).state
+        const mergedDecisions = mergeCanonicalIntoAdjudicationState({
+            groupDir, group: groupName, mode: 'shared-page', snapshot: { decisions: adjudicationState.decisions },
+        }).decisions
+        adjudicationState = { ...adjudicationState, decisions: mergedDecisions }
     } catch (error) {
         if (error instanceof CloudAdjudicationError) fail(error.message)
         throw error
