@@ -6,22 +6,29 @@ const path = require('node:path')
 const {spawnSync} = require('node:child_process')
 const {buildTranslationSelection} = require('../translation/selection')
 const {loadTypeScript} = require('../lib/load-typescript')
-const {referenceGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+const {parseSelectedGroups, sourcePublicationGroups} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
 const {prepareReconciliationPlan} = require('../translation/prepare-reconciliation-plan')
 const {sourcePublicationsFromFetchResults} = require('./fetch-publication-results')
 const {readPublicationDocument} = require('./publication-contracts')
 
 const SHA = /^[0-9a-f]{40}$/u
 
-// In Git mode, a full Fetch records the canonical Reference list in its
-// immutable selection. Derive the translation subset from that recorded scope
-// even on replay after rollback. Explicit partial selections stay strict.
+// Fetch records source publication groups, including spec-generated references
+// that never enter Translation. Derive the translatable subset from any recorded
+// Fetch scope so mixed selections such as python,java,rest can still record
+// pending reconciliation. Unknown tokens stay unchanged so Translation
+// selection remains strict.
 function translationGroupForFetch(selectedGroup) {
-  if (selectedGroup !== referenceGroupIds().join(',')) return selectedGroup
-  const references = new Set(referenceGroupIds())
-  const eligible = buildTranslationSelection({locale: 'all', group: 'all'})
-    .map(unit => unit.sourceGroup).filter(group => references.has(group))
-  return [...new Set(eligible)].join(',')
+  if (selectedGroup === 'all') return selectedGroup
+  let requested
+  try {
+    requested = new Set(parseSelectedGroups(selectedGroup))
+  } catch {
+    return selectedGroup
+  }
+  const translatable = new Set(buildTranslationSelection({locale: 'all', group: 'all'}).map(unit => unit.sourceGroup))
+  const eligible = sourcePublicationGroups().filter(group => requested.has(group) && translatable.has(group))
+  return eligible.length > 0 ? eligible.join(',') : selectedGroup
 }
 
 function translationUnitsForFetch(selection) {
