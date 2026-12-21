@@ -29,6 +29,7 @@ import {
   type AdjudicationAdvisory,
   type AdjudicationDecisionEntry,
   type AdjudicationItem,
+  type AdjudicationManualItem,
   type AdjudicationSnapshot,
 } from '../../core/cloud-adjudication'
 import { CLOUD_PAGE_CHANNELS } from '../../core/cloud-proposals'
@@ -58,6 +59,20 @@ const advisory = (overrides: Partial<AdjudicationAdvisory> = {}): AdjudicationAd
   kind: 'flag_cloud_incompatibility',
   summary: 'VolumeManager is deprecated on Cloud.',
   matched_by: 'path-only',
+  ...overrides,
+})
+
+const manualItem = (overrides: Partial<AdjudicationManualItem> = {}): AdjudicationManualItem => ({
+  id: 'manual-adopt-new-page-1234567890ab',
+  page: 'Client/NewPage.md',
+  kind: 'adopt_new_page',
+  summary: 'Pending upstream addition.',
+  recommended_action: 'accept',
+  action_options: ['accept', 'reject', 'defer'],
+  metadata_draft: { description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 3 },
+  evidence: [{ source: 'ledger.json', ref: 'Client/NewPage.md (deferred)' }],
+  base_pin: BASE_PIN,
+  head_pin: HEAD_PIN,
   ...overrides,
 })
 
@@ -419,7 +434,7 @@ it('renders a confirmation that is recognisably executor output', () => {
     { id: 'cp-002', page: 'Volume/VolumeManager.md', kind: 'update_cloud_page', action: 'reject' as const, target_file: 'Other.md', outcome: 'removed' as const },
     { id: 'cf-001', page: 'Volume/VolumeManager.md', kind: 'flag_cloud_incompatibility', action: 'reject' as const, outcome: 'suppressed' as const },
   ]
-  expect(countAdjudicationOutcomes(outcomes)).toEqual({ reviewed: 4, removed: 1, deferred: 0, unchanged: 2, failed: 0, accepted: 1 })
+  expect(countAdjudicationOutcomes(outcomes)).toEqual({ reviewed: 4, removed: 1, deferred: 0, unchanged: 2, failed: 0, pending: 0, accepted: 1 })
   const text = renderAdjudicationConfirmation({
     applied: true, commentId: '42', snapshotPath: 'shared-docs/node/cloud-pages-adjudication.json',
     proposalsSha256: 'f'.repeat(64), prHead: HEAD, newHead: 'd'.repeat(40), outcomes,
@@ -435,6 +450,129 @@ it('renders a confirmation that is recognisably executor output', () => {
   })
   expect(refused.startsWith(ADJUDICATION_REJECTION_PREFIX)).toBe(true)
   expect(refused).toContain('unknown id')
+})
+
+it('schema v2 carries manual_items with a stable identity hash and strict v1 compatibility', () => {
+  const built = buildAdjudicationSnapshot({
+    group: 'node', mode: 'shared-page', staged: true, prHead: HEAD,
+    items: [], advisory: [], manualItems: [manualItem()], bodies: {},
+  })
+  expect('snapshot' in built).toBe(true)
+  if (!('snapshot' in built)) return
+  const snapshot = built.snapshot
+  expect(snapshot.schema_version).toBe(2)
+  expect(snapshot.manual_items).toHaveLength(1)
+  expect(snapshot.manual_items?.[0]).toMatchObject(manualItem())
+  expect(snapshot.manual_items?.[0].input_sha256).toMatch(/^[a-f0-9]{64}$/)
+  const parsed = parseAdjudicationSnapshot(JSON.parse(serializeAdjudicationSnapshot(snapshot)), { group: 'node', mode: 'shared-page' })
+  expect('snapshot' in parsed).toBe(true)
+
+  // Display wording, evidence and advisory placement do not change the identity tuple.
+  const presentation = {
+    items: [], advisory: [],
+    manual_items: [manualItem({
+      summary: 'Reworded.',
+      evidence: [],
+      recommended_action: 'defer',
+      placement: { group: 'rust', mode: 'exclude' as const, reasons: ['looks internal'] },
+    })],
+  }
+  expect(computeProposalsSha256(presentation)).toBe(computeProposalsSha256({ items: [], advisory: [], manual_items: [manualItem()] }))
+  // The metadata draft the accept applies does change it.
+  expect(computeProposalsSha256({
+    items: [], advisory: [],
+    manual_items: [manualItem({ metadata_draft: { description: 'Different.' } })],
+  })).not.toBe(computeProposalsSha256({ items: [], advisory: [], manual_items: [manualItem()] }))
+  // Without manual items the v1 hash shape is preserved byte-for-byte.
+  expect(computeProposalsSha256({ items: [bodyItem()], advisory: [] }))
+    .toBe(computeProposalsSha256({ items: [bodyItem()], advisory: [], manual_items: [] }))
+
+  // v1 snapshots stay strictly readable but reject every v2 field.
+  const v1 = snapshotOf()
+  expect(v1.schema_version).toBe(1)
+  expect('snapshot' in parseAdjudicationSnapshot(JSON.parse(serializeAdjudicationSnapshot(v1)), { group: 'node', mode: 'cloud-pages' })).toBe(true)
+  const v1WithManual = { ...v1, manual_items: [manualItem()] }
+  expect('errors' in parseAdjudicationSnapshot(v1WithManual, { group: 'node', mode: 'cloud-pages' })).toBe(true)
+  const v1WithMetadata = { ...v1, items: [{ ...bodyItem(), metadata_draft: { description: 'x' } }] }
+  expect('errors' in parseAdjudicationSnapshot(v1WithMetadata, { group: 'node', mode: 'cloud-pages' })).toBe(true)
+})
+
+it('rejects malformed manual items, metadata drafts, placements and duplicates', () => {
+  const base = buildAdjudicationSnapshot({
+    group: 'node', mode: 'shared-page', staged: true, prHead: HEAD,
+    items: [], advisory: [], manualItems: [manualItem()], bodies: {},
+  })
+  expect('snapshot' in base).toBe(true)
+  if (!('snapshot' in base)) return
+  const serialize = value => JSON.parse(serializeAdjudicationSnapshot(value))
+  const mutate = mutateSnapshot => {
+    const snapshot = serialize(base.snapshot)
+    const manual = snapshot.manual_items[0]
+    const replacement = mutateSnapshot({ ...snapshot, manual_items: [{ ...manual }] })
+    return parseAdjudicationSnapshot(replacement, { group: 'node', mode: 'shared-page' })
+  }
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], kind: 'unknown_kind' }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], metadata_draft: { unknown_field: 'x' } }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], metadata_draft: { sidebar_position: 'first' } }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], placement: { group: 'rust', mode: 'bogus' } }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], placement: { group: '../escape', mode: 'cloud_page' } }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], manual_sha256: 'nope' }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0], action_options: ['accept', 'accept'] }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, manual_items: [{ ...s.manual_items[0] }, { ...s.manual_items[0] }] }))).toBe(true)
+  expect('errors' in mutate(s => ({ ...s, items: [{ ...bodyItem({ kind: 'update_cloud_page' }), id: s.manual_items[0].id }] }))).toBe(true)
+
+  // Malformed L2 metadata/placement suggestions fail closed as well.
+  const badItem = buildAdjudicationSnapshot({
+    group: 'node', mode: 'cloud-pages', staged: true, prHead: HEAD,
+    items: [{ ...bodyItem(), metadata_draft: { description: '"quoted"' } }],
+    advisory: [], bodies: { 'cp-001': '# VolumeManager\n\nBody.\n' },
+  })
+  expect('errors' in badItem).toBe(true)
+})
+
+it('parses manual item decisions without new-page fields and pre-fills actionable defaults', () => {
+  const built = buildAdjudicationSnapshot({
+    group: 'node', mode: 'shared-page', staged: true, prHead: HEAD,
+    items: [], advisory: [],
+    manualItems: [
+      manualItem(),
+      manualItem({ id: 'manual-no-meta', page: 'Client/NoMeta.md', metadata_draft: undefined }),
+      manualItem({ id: 'manual-cross', page: 'Client/Cross.md', placement: { group: 'rust', mode: 'exclude' } }),
+    ],
+    bodies: {},
+  })
+  expect('snapshot' in built).toBe(true)
+  if (!('snapshot' in built)) return
+  const snapshot = built.snapshot
+  const accepted = parseAdjudicationReply(reply([{ id: manualItem().id, action: 'accept' }], { schema_version: 2 }, snapshot.proposals_sha256), {
+    snapshot: { ...snapshot, schema_version: 2 },
+  })
+  expect('decisions' in accepted).toBe(true)
+  if ('decisions' in accepted) {
+    expect(accepted.decisions[0]).toMatchObject({ id: manualItem().id, action: 'accept', manual: true, body: false })
+    expect(accepted.decisions[0].content_file).toBeUndefined()
+  }
+  const badField = parseAdjudicationReply(reply([{ id: manualItem().id, action: 'accept', content_file: 'x.md' }], { schema_version: 2 }, snapshot.proposals_sha256), {
+    snapshot: { ...snapshot, schema_version: 2 },
+  })
+  expect('errors' in badField && badField.errors.join(' ')).toMatch(/content_file is only allowed when accepting a new page item/)
+  const badChannel = parseAdjudicationReply(reply([{ id: manualItem().id, action: 'accept', channel: 'next' }], { schema_version: 2 }, snapshot.proposals_sha256), {
+    snapshot: { ...snapshot, schema_version: 2 },
+  })
+  expect('errors' in badChannel).toBe(true)
+  const oldSchema = parseAdjudicationReply(reply([{ id: manualItem().id, action: 'accept' }], { schema_version: 1 }, snapshot.proposals_sha256), {
+    snapshot: { ...snapshot, schema_version: 2 },
+  })
+  expect('errors' in oldSchema && oldSchema.errors.join(' ')).toMatch(/schema version 2/)
+
+  const template = renderAdjudicationTemplate(snapshot)
+  expect(template).toContain('## Pending upstream additions — manual.yaml')
+  expect(template).toMatch(new RegExp(`"id": "${manualItem().id}",\\n\\s+"action": "accept"`))
+  expect(template).toMatch(/"id": "manual-no-meta",\n\s+"action": "defer"/)
+  expect(template).toMatch(/"id": "manual-cross",\n\s+"action": "defer"/)
+  expect(template).toContain('cross-group — advisory only, not executed')
+  expect(template).toContain('Metadata draft: none')
+  expect(template).toContain('Source range:')
 })
 
 it('declares one adjudication file per lane mode', () => {

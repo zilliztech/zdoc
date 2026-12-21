@@ -32,6 +32,7 @@ const {
 } = require('./shared-docs-adjudicate-proposals')
 const { adjudication, readAdjudication } = require('../../scripts/lib/cloud-adjudication-state')
 const { stageCloudPatches } = require('./shared-docs-manual-stage-cloud-patches')
+const { buildManualSnapshotItems } = require('../../scripts/lib/shared-docs-manual-adjudication')
 
 const SHA = character => character.repeat(40)
 const DECIDED_AT = '2026-12-05T00:00:00.000Z'
@@ -128,6 +129,8 @@ async function makeFixture(root, {
     decisions = [],
     extraProjects = {},
     notProposed = [],
+    manualItems = [],
+    snapshotTransform = undefined,
 } = {}) {
     const repo = path.join(root, 'repo')
     const group = path.join(repo, 'shared-docs', 'node')
@@ -152,26 +155,28 @@ async function makeFixture(root, {
         prHead: base,
         items,
         advisory: advisoryEntries,
+        ...(manualItems.length > 0 ? { manualItems } : {}),
         bodies,
         decisions,
         notProposed,
     })
     if (!('snapshot' in built)) throw new Error(`fixture snapshot failed: ${built.errors.join('; ')}`)
+    const snapshot = snapshotTransform === undefined ? built.snapshot : snapshotTransform(built.snapshot)
     const snapshotPath = path.join(group, adjudication.adjudicationFileName(mode))
-    await writeFile(snapshotPath, adjudication.serializeAdjudicationSnapshot(built.snapshot))
+    await writeFile(snapshotPath, adjudication.serializeAdjudicationSnapshot(snapshot))
     git(repo, ['add', '.'])
     git(repo, ['commit', '--quiet', '-m', 'proposals'])
     const head = git(repo, ['rev-parse', 'HEAD'])
     return {
         repo, group, base, head, snapshotPath,
-        snapshot: built.snapshot,
+        snapshot,
         branch: mode === 'cloud-pages' ? BRANCH : MANUAL_BRANCH,
     }
 }
 
 const reply = (fixture, decisions, overrides = {}) => {
     const payload = {
-        schema_version: 1,
+        schema_version: fixture.snapshot.schema_version ?? adjudication.ADJUDICATION_SCHEMA_VERSION,
         group: 'node',
         proposals_sha256: fixture.snapshot.proposals_sha256,
         decisions,
@@ -758,6 +763,347 @@ test('the committed command is pushed to the candidate branch non-forcefully', a
     } finally { await cleanup() }
 })
 
+// ---------------------------------------------------------------------------------------
+// Schema v2: L1 pending upstream additions / manual_items
+// ---------------------------------------------------------------------------------------
+
+const L1_PAGE = 'Client/NewPage.md'
+const L1_META = { description: 'Adds a new page.', keywords: ['newPage', 'sdk'], sidebar_position: 3 }
+const MANUAL_WITH_PENDING = [
+    '# Hand-maintained manual.',
+    'schema_version: 1',
+    'source:',
+    '  dir: "API_Reference/node"',
+    '',
+    'publish:',
+    '  manual: node',
+    '',
+    'exclude:',
+    `  - ${L1_PAGE}`,
+    '  - Client/Other.md',
+    '',
+].join('\n')
+const L1_LEDGER = `${JSON.stringify({
+    schema_version: 1,
+    entries: [{
+        file: L1_PAGE,
+        first_seen_pin: SHA('c'),
+        first_seen_at: '2026-12-20',
+        classification: 'deferred',
+        reason: 'Upstream addition staged behind an exclude entry.',
+        owner: 'shared-docs-manual-lane',
+        decided_at: '2026-12-20',
+        proposal: { action: 'adopt', reason: 'Public reference page.', metadata_draft: L1_META },
+    }],
+}, null, 2)}\n`
+
+const manualItemL1 = overrides => ({
+    id: adjudication.manualItemId({ kind: 'adopt_new_page', page: L1_PAGE }),
+    page: L1_PAGE,
+    kind: 'adopt_new_page',
+    summary: 'Public reference page.',
+    recommended_action: 'accept',
+    action_options: ['accept', 'reject', 'defer'],
+    metadata_draft: L1_META,
+    evidence: [{ source: 'ledger.json', ref: `${L1_PAGE} (deferred)` }],
+    base_pin: SHA('c'),
+    head_pin: SHA('d'),
+    manual_sha256: adjudication.sha256Hex(MANUAL_WITH_PENDING),
+    ...overrides,
+})
+
+async function makeL1Fixture(root, { manualItems = [manualItemL1()], ledger = L1_LEDGER, extra = {} } = {}) {
+    return makeFixture(root, {
+        mode: 'shared-page',
+        staged: true,
+        items: [],
+        advisoryEntries: [],
+        bodies: {},
+        baseManual: MANUAL_WITH_PENDING,
+        extraProjects: { 'shared-docs/node/ledger.json': ledger },
+        manualItems,
+        ...extra,
+    })
+}
+
+const ledgerEntryOf = (fixture, page = L1_PAGE) => JSON.parse(fs.readFileSync(path.join(fixture.group, 'ledger.json'), 'utf8')).entries.find(entry => entry.file === page)
+const canonicalRecordsOf = fixture => {
+    const file = path.join(fixture.group, 'decisions.jsonl')
+    if (!fs.existsSync(file)) return []
+    return fs.readFileSync(file, 'utf8').split('\n').filter(line => line.trim()).map(line => JSON.parse(line))
+}
+
+test('L1 accept with metadata_draft removes exclude, writes metadata via the shared applier, proves the build and records canonical', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-accept-')
+    try {
+        const item = manualItemL1({ placement: { group: 'node', page: L1_PAGE, mode: 'cloud_page', reasons: ['fits this group'] } })
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const template = adjudication.renderAdjudicationTemplate(fixture.snapshot)
+        assert.match(template, /## Pending upstream additions — manual.yaml/)
+        assert.match(template, /Placement suggestion: node\/Client\/NewPage\.md \(cloud_page\)/)
+        let proves = 0
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'accept' }]), {
+            mode: 'shared-page',
+            actor: 'alice',
+            buildProver: () => { proves += 1; return okBuild() },
+        })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        assert.equal(resultReport(result).counts.accepted, 1)
+        assert.equal(resultReport(result).committed, true)
+        assert.equal(proves, 1)
+        const manualAfter = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        assert.doesNotMatch(manualAfter, new RegExp(`- ${L1_PAGE.replace(/[.]/g, '\\.')}`))
+        assert.match(manualAfter, /  - Client\/Other\.md/)
+        assert.match(manualAfter, /metadata:\n  Client\/NewPage\.md:\n    description: "Adds a new page\."\n    keywords:\n      - "newPage"\n      - "sdk"\n    sidebar_position: 3/)
+        assert.equal(ledgerEntryOf(fixture).classification, 'adopted')
+        const decisions = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'shared-page' }).state.decisions
+        assert.equal(decisions.length, 1)
+        assert.equal(decisions[0].action, 'accept')
+        assert.equal(decisions[0].kind, 'adopt_new_page')
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical.length, 1)
+        assert.equal(canonical[0].outcome, 'accepted')
+        assert.equal(canonical[0].stage, 'adopt_new_page')
+        assert.equal(canonical[0].details.metadata.description, 'Adds a new page.')
+        assert.equal(canonical[0].details.legacy.comment_id, '101')
+        assert.equal(canonical[0].actor.id, 'alice')
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD^']), fixture.head)
+        assert.match(result.confirmation, /written and the exclusion removed/)
+
+        // Re-delivering the same comment is a no-op and does not duplicate the canonical record.
+        const head = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const duplicate = await adjudicateProposals({
+            workdir: fixture.repo, group: 'node', mode: 'shared-page', branch: fixture.branch,
+            headSha: head, baseSha: fixture.base, commentId: '101',
+            commentBody: reply(fixture, [{ id: item.id, action: 'accept' }]),
+            upstreamRepo: '.', devPath: '.', outDir: path.join(root, 'out-dup'),
+            commit: true, decidedAt: DECIDED_AT, buildProver: okBuild,
+        })
+        assert.equal(duplicate.status, 'duplicate')
+        assert.equal(duplicate.report.committed, false)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), head)
+        assert.equal(canonicalRecordsOf(fixture).length, 1)
+    } finally { await cleanup() }
+})
+
+test('L1 accept without metadata_draft stays pending with no partial write', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-nometa-')
+    try {
+        const item = manualItemL1({ metadata_draft: undefined })
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const ledgerBefore = await readFile(path.join(fixture.group, 'ledger.json'), 'utf8')
+        const headBefore = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'accept' }]), { mode: 'shared-page' })
+        assert.equal(result.status, 'applied')
+        assert.equal(resultReport(result).counts.pending, 1)
+        assert.equal(resultReport(result).counts.accepted, 0)
+        assert.equal(resultReport(result).committed, false)
+        assert.equal(resultReport(result).outcomes[0].outcome, 'pending')
+        assert.equal(resultReport(result).outcomes[0].pending_reason, 'metadata_required')
+        assert.equal(resultReport(result).outcomes[0].needs_metadata, true)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(await readFile(path.join(fixture.group, 'ledger.json'), 'utf8'), ledgerBefore)
+        assert.equal(readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'shared-page' }).state.decisions.length, 0)
+        assert.equal(canonicalRecordsOf(fixture).length, 0)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), headBefore)
+        assert.match(result.confirmation, /pending 1/)
+        assert.match(result.confirmation, /metadata_required/)
+    } finally { await cleanup() }
+})
+
+test('L1 reject keeps the page excluded, records suppression and updates ledger + canonical', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-reject-')
+    try {
+        const item = manualItemL1()
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'reject', reason: 'internal utility page' }]), { mode: 'shared-page' })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        assert.equal(resultReport(result).counts.reviewed, 1)
+        assert.equal(resultReport(result).outcomes[0].outcome, 'suppressed')
+        assert.equal(resultReport(result).committed, true)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        const ledger = ledgerEntryOf(fixture)
+        assert.equal(ledger.classification, 'excluded')
+        assert.equal(ledger.reason, 'internal utility page')
+        const state = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'shared-page' }).state
+        assert.equal(state.decisions[0].action, 'reject')
+        assert.equal(adjudication.isSuppressed(state, { page: L1_PAGE, kind: 'adopt_new_page' }), true)
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical.length, 1)
+        assert.equal(canonical[0].outcome, 'rejected')
+        assert.equal(canonical[0].stage, 'adopt_new_page')
+        assert.equal(canonical[0].reason, 'internal utility page')
+        // A re-run of the snapshot builder drops the rejected page.
+        const reproposed = buildManualSnapshotItems({
+            groupDir: fixture.group, group: 'node', manualText: manualBefore,
+            ledgerText: fs.readFileSync(path.join(fixture.group, 'ledger.json'), 'utf8'),
+            laneReport: { addedPending: [L1_PAGE], from: SHA('c'), to: SHA('d') },
+            state,
+        })
+        assert.deepEqual(reproposed, [])
+    } finally { await cleanup() }
+})
+
+test('L1 defer keeps the page excluded, preserves the source range and re-proposes next round', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-defer-')
+    try {
+        const item = manualItemL1()
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'defer' }]), { mode: 'shared-page' })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        assert.equal(resultReport(result).counts.deferred, 1)
+        assert.equal(resultReport(result).outcomes[0].outcome, 'deferred')
+        assert.equal(resultReport(result).committed, true)
+        assert.match(resultReport(result).outcomes[0].detail, /source range/)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(ledgerEntryOf(fixture).classification, 'deferred')
+        const state = readAdjudication({ groupDir: fixture.group, group: 'node', mode: 'shared-page' }).state
+        assert.equal(state.decisions[0].base_pin, SHA('c'))
+        assert.equal(state.decisions[0].head_pin, SHA('d'))
+        const deferred = adjudication.deferredEntries(state)
+        assert.equal(deferred.length, 1)
+        assert.equal(deferred[0].page, L1_PAGE)
+        assert.equal(deferred[0].base_pin, SHA('c'))
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical[0].outcome, 'deferred')
+        assert.equal(canonical[0].details.legacy.base_pin, SHA('c'))
+        // Even when the lane report carries a later range, the deferred range is preserved and
+        // the item is re-proposed with its metadata draft intact.
+        const reproposed = buildManualSnapshotItems({
+            groupDir: fixture.group, group: 'node', manualText: manualBefore,
+            ledgerText: fs.readFileSync(path.join(fixture.group, 'ledger.json'), 'utf8'),
+            laneReport: { addedPending: [L1_PAGE], from: SHA('e'), to: SHA('f') },
+            state,
+        })
+        assert.equal(reproposed.length, 1)
+        assert.equal(reproposed[0].base_pin, SHA('c'))
+        assert.equal(reproposed[0].head_pin, SHA('d'))
+        assert.equal(reproposed[0].metadata_draft.description, 'Adds a new page.')
+    } finally { await cleanup() }
+})
+
+test('cross-group placement is advisory only: template defers it and accept stays pending without writes', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-placement-')
+    try {
+        const item = manualItemL1({ placement: { group: 'rust', mode: 'exclude', reasons: ['belongs to another group'] } })
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const template = adjudication.renderAdjudicationTemplate(fixture.snapshot)
+        assert.match(template, /cross-group — advisory only, not executed/)
+        assert.match(template, new RegExp(`"id": "${item.id}",\\n\\s+"action": "defer"`))
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const headBefore = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'accept' }]), { mode: 'shared-page' })
+        assert.equal(result.status, 'applied')
+        assert.equal(resultReport(result).counts.pending, 1)
+        assert.equal(resultReport(result).outcomes[0].pending_reason, 'cross_group_placement')
+        assert.equal(resultReport(result).committed, false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(canonicalRecordsOf(fixture).length, 0)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), headBefore)
+    } finally { await cleanup() }
+})
+
+test('L1 accept build failure rolls every byte back and records nothing', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-rollback-')
+    try {
+        const item = manualItemL1()
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const ledgerBefore = await readFile(path.join(fixture.group, 'ledger.json'), 'utf8')
+        const snapshotBefore = await readFile(fixture.snapshotPath, 'utf8')
+        const headBefore = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'accept' }]), {
+            mode: 'shared-page', buildProver: failBuild,
+        })
+        assert.equal(result.status, 'applied')
+        assert.equal(resultReport(result).counts.failed, 1)
+        assert.match(resultReport(result).outcomes[0].detail, /build failed/)
+        assert.equal(resultReport(result).committed, false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(await readFile(path.join(fixture.group, 'ledger.json'), 'utf8'), ledgerBefore)
+        assert.equal(await readFile(fixture.snapshotPath, 'utf8'), snapshotBefore)
+        assert.equal(canonicalRecordsOf(fixture).length, 0)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), headBefore)
+    } finally { await cleanup() }
+})
+
+test('L2 new page accept applies a metadata_draft suggestion and rejects a cross-group placement without writes', async () => {
+    const { root, cleanup } = await temp('adjudicate-l2-metadata-')
+    try {
+        const newPage = item({
+            id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true,
+            target_file: 'VolumeSnapshot.md', channel: 'next',
+            metadata_draft: { description: 'Snapshot API.', keywords: ['snapshot'], sidebar_position: 4 },
+            placement: { group: 'node', mode: 'cloud_page', reasons: ['same group'] },
+        })
+        const fixture = await makeFixture(root, {
+            items: [newPage],
+            bodies: { 'cp-new': '# VolumeSnapshot\n\nSnapshot API.\n' },
+            tipFiles: {},
+        })
+        let proves = 0
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-new', action: 'accept', content_file: 'volume-snapshot.md' }]), {
+            mode: 'cloud-pages', buildProver: () => { proves += 1; return okBuild() },
+        })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        assert.equal(resultReport(result).counts.accepted, 1)
+        assert.equal(proves, 1)
+        const manualAfter = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        assert.match(manualAfter, /  Volume\/VolumeSnapshot\.md:\n    file: volume-snapshot\.md\n    channel: next/)
+        assert.match(manualAfter, /metadata:\n  Volume\/VolumeSnapshot\.md:\n    description: "Snapshot API\."\n    keywords:\n      - "snapshot"\n    sidebar_position: 4/)
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical.length, 1)
+        assert.equal(canonical[0].details.metadata.description, 'Snapshot API.')
+
+        const crossRoot = path.join(root, 'cross')
+        await mkdir(crossRoot, { recursive: true })
+        const crossPage = item({
+            id: 'cp-cross', page: 'Volume/VolumeCross.md', new_page: true,
+            target_file: 'VolumeCross.md', channel: 'next',
+            metadata_draft: { description: 'Cross group.' },
+            placement: { group: 'rust', mode: 'cloud_page', reasons: ['other group'] },
+        })
+        const crossFixture = await makeFixture(crossRoot, {
+            items: [crossPage],
+            bodies: { 'cp-cross': '# VolumeCross\n\nCross.\n' },
+            tipFiles: {},
+        })
+        const manualBefore = await readFile(path.join(crossFixture.group, 'manual.yaml'), 'utf8')
+        const pending = await run(crossFixture, reply(crossFixture, [{ id: 'cp-cross', action: 'accept', content_file: 'volume-cross.md' }]), { mode: 'cloud-pages' })
+        assert.equal(pending.report.counts.pending, 1)
+        assert.equal(pending.report.outcomes[0].pending_reason, 'cross_group_placement')
+        assert.equal(pending.report.committed, false)
+        assert.equal(await readFile(path.join(crossFixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(fs.existsSync(path.join(crossFixture.group, 'content', 'volume-cross.md')), false)
+        assert.equal(canonicalRecordsOf(crossFixture).length, 0)
+    } finally { await cleanup() }
+})
+
+test('legacy v1 snapshots stay readable and keep their schema version when the executor writes decisions', async () => {
+    const { root, cleanup } = await temp('adjudicate-v1-compat-')
+    try {
+        const fixture = await makeFixture(root, {
+            snapshotTransform: snapshot => ({
+                ...snapshot,
+                schema_version: 1,
+                proposals_sha256: adjudication.computeProposalsSha256({ items: snapshot.items, advisory: snapshot.advisory }),
+            }),
+        })
+        assert.equal(fixture.snapshot.schema_version, 1)
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-001', action: 'reject', reason: 'no' }]))
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        assert.equal(resultReport(result).counts.removed, 1)
+        const written = JSON.parse(await readFile(fixture.snapshotPath, 'utf8'))
+        assert.equal(written.schema_version, 1)
+        assert.equal(written.manual_items, undefined)
+        assert.equal(written.decisions.length, 1)
+        assert.equal(canonicalRecordsOf(fixture).length, 1)
+    } finally { await cleanup() }
+})
+
 test('both lanes place the adjudication template before any truncatable appendix, in both modes', () => {
     // A truncated reply block would be a malformed command, so the structural contract is that
     // the template append precedes the budgeted `append_pr_section` helper, and that it is not
@@ -783,6 +1129,10 @@ test('both lanes place the adjudication template before any truncatable appendix
     const manual = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-manual-update.yml'), 'utf8')
     assert.ok(/-candidate|--candidate/.test(manual), 'the manual stage step must mark the delivered candidate')
     assert.ok(manual.includes('git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"'), 'the snapshot must be added in both modes')
+    assert.ok(manual.includes('if [ -f "$out/cloud-proposals.json" ] || [ -f "$out/ledger.json" ]'), 'manual-only pending additions must still build the snapshot')
+    assert.ok(manual.includes('--ledger "$out/ledger.json"'), 'the ledger feeds L1 manual_items')
+    assert.ok(manual.includes('--lane-report "$out/report.json"'), 'the lane report supplies the pending pages and source range')
+    assert.ok(manual.includes('manual_items'), 'the candidate PR body explains the manual_items decision block')
     const cloud = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-cloud-pages-refresh.yml'), 'utf8')
     assert.ok(cloud.includes('--pr-head'), 'the cloud-pages snapshot must bind to the head it is written on top of')
     // The snapshot's `staged` flag is derived from the effective stage mode at the only call
@@ -792,7 +1142,7 @@ test('both lanes place the adjudication template before any truncatable appendix
     assert.ok(cloudStage.includes('if (effectiveStage && selection.staged.length + selection.newPages.length > 0)'))
     assert.ok(cloudStage.includes('staged: effectiveStage'))
     const manualStage = fs.readFileSync(path.join(__dirname, 'shared-docs-manual-stage-cloud-patches.js'), 'utf8')
-    assert.ok(manualStage.includes('if ((stage || candidate) && accepted.length > 0)'))
+    assert.ok(manualStage.includes('if ((stage || candidate) && (accepted.length > 0 || manualItems.length > 0))'))
     assert.ok(manualStage.includes('staged,'))
     const adjudicate = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-proposals-adjudicate.yml'), 'utf8')
     assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(adjudicate), 'the adjudicate workflow must carry no model credential')
@@ -801,5 +1151,8 @@ test('both lanes place the adjudication template before any truncatable appendix
     assert.match(adjudicate, /--comment-file/)
     const apply = fs.readFileSync(path.join(__dirname, '../../.github/workflows/_shared-docs-adjudicate-apply.yml'), 'utf8')
     assert.match(apply, /concurrency:\n  group: \$\{\{ inputs\.concurrency_group \}\}/)
+    assert.match(adjudicate, /actor: \$\{\{ steps\.gate\.outputs\.actor \}\}/)
+    assert.match(adjudicate, /actor: \$\{\{ needs\.gate\.outputs\.actor \}\}/)
+    assert.match(apply, /actor_args=\(--actor "\$ACTOR"\)/)
     assert.ok(!/AGENTIC|DEEPSEEK|OPENAI/.test(apply), 'the writer must carry no model credential')
 })

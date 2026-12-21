@@ -59,6 +59,7 @@ jobs:
       head_sha: ${{ steps.gate.outputs.head_sha }}
       base_sha: ${{ steps.gate.outputs.base_sha }}
       pr_number: ${{ steps.gate.outputs.pr_number }}
+      actor: ${{ steps.gate.outputs.actor }}
     steps:
       - name: Check out the pinned tooling
         uses: actions/checkout@v5
@@ -125,7 +126,7 @@ jobs:
           for key in mode group concurrency_group; do
             printf '%s=%s\n' "$key" "$(jq -r ".${key}" <<< "$verdict")" >> "$GITHUB_OUTPUT"
           done
-          printf 'branch=%s\nhead_sha=%s\nbase_sha=%s\npr_number=%s\n' "$branch" "$head_sha" "$base_sha" "$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          printf 'branch=%s\nhead_sha=%s\nbase_sha=%s\npr_number=%s\nactor=%s\n' "$branch" "$head_sha" "$base_sha" "$PR_NUMBER" "$COMMENT_AUTHOR" >> "$GITHUB_OUTPUT"
 
   adjudicate:
     needs: gate
@@ -148,6 +149,7 @@ jobs:
       base_sha: ${{ needs.gate.outputs.base_sha }}
       pr_number: ${{ needs.gate.outputs.pr_number }}
       comment_id: ${{ github.event.comment.id }}
+      actor: ${{ needs.gate.outputs.actor }}
     # The only write credential in the pipeline. It is passed to exactly one reusable workflow
     # and used in exactly one step there.
     secrets:

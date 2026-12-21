@@ -143,6 +143,53 @@ function legacyAdjudicationFixture() {
   }
 }
 
+test('schema v2 adjudication snapshots normalize manual_items decisions and metadata drafts', () => {
+  const id = 'manual-adopt-new-page-1234567890ab'
+  const records = normalizeSharedDocsAdjudication({
+    text: JSON.stringify({
+      schema_version: 2,
+      kind: 'shared-docs-cloud-proposals-snapshot',
+      group: 'node',
+      mode: 'shared-page',
+      staged: true,
+      pr_head: 'b'.repeat(40),
+      proposals_sha256: 'e'.repeat(64),
+      decisions: [{
+        comment_id: '9100',
+        decided_at: '2026-12-21T10:00:00.000Z',
+        proposals_sha256: 'e'.repeat(64),
+        pr_head: 'b'.repeat(40),
+        id,
+        page: 'Client/NewPage.md',
+        kind: 'adopt_new_page',
+        action: 'accept',
+        base_pin: 'c'.repeat(40),
+        head_pin: 'd'.repeat(40),
+      }],
+      items: [],
+      advisory: [],
+      manual_items: [{
+        id,
+        page: 'Client/NewPage.md',
+        kind: 'adopt_new_page',
+        summary: 'Pending upstream addition.',
+        action_options: ['accept', 'reject', 'defer'],
+        metadata_draft: {description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 3},
+      }],
+      not_proposed: [],
+    }),
+    legacyPath: 'shared-docs/node/cloud-proposals-adjudication.json',
+    group: 'node',
+    mode: 'shared-page',
+  })
+  assert.equal(records.length, 1)
+  assert.equal(records[0].stage, 'adopt_new_page')
+  assert.equal(records[0].outcome, 'accepted')
+  assert.equal(records[0].details.metadata.description, 'Adds a page.')
+  assert.equal(records[0].details.legacy.mode, 'shared-page')
+  assert.equal(records[0].details.legacy.base_pin, 'c'.repeat(40))
+})
+
 test('canonical shared-docs decision records validate, append idempotently, and fail closed on conflict', () => {
   const dir = tempDir('decision-store-canonical-')
   try {

@@ -522,6 +522,8 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
             summary: item.summary ?? 'New Cloud-only page.',
             evidence: Array.isArray(item.evidence) ? item.evidence : [],
             gate: 'build-proven in the sandbox; content staged, manual.yaml registration pending',
+            ...(isPlainObject(item.metadata_draft) ? { metadata_draft: item.metadata_draft } : {}),
+            ...(isPlainObject(item.placement) ? { placement: item.placement } : {}),
             ...pinsForPage(item.page),
         })
         bodies.set(item.id, item.proposed_content)
