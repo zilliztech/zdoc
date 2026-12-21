@@ -1,7 +1,7 @@
 ---
 title: "StructArray フィールドへのデータの挿入 | Cloud"
 slug: /insert-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -1084,7 +1084,7 @@ curl --request POST \
 
 </Tabs>
 
-NULL 以外の StructArray 値では、必須のすべてのサブフィールドに有効な値を指定します。同じエンティティ内で、NULL のサブフィールド配列と存在するサブフィールド配列を混在させないでください。
+NULL 以外の StructArray 値では、必須のすべてのサブフィールドに有効な値を指定します。同じエンティティ内で、NULL のサブフィールド配列と値を持つサブフィールド配列を混在させないでください。
 
 Struct 要素自体を null にすることはできません。次のセクションで説明するように、要素単位で null を許容するサブフィールドは、個々の Struct 要素内で null 値を保持できます。
 
@@ -1097,7 +1097,7 @@ Struct 要素自体を null にすることはできません。次のセクシ�
 
 ## 個々の Struct 要素に null 値を挿入する\{#insert-null-values-for-individual-struct-elements}
 
-要素単位で null を許容するサブフィールドは、一部の Struct 要素では null 値を保持し、他の Struct 要素では有効な値を保持できます。次の例では、`chunks` Struct スキーマで、`nullable=True` を指定した `lang` VARCHAR サブフィールドと、`nullable=True` および `element_nullable=True` を指定した `tags` 配列サブフィールドが定義されていることを前提としています。スキーマ定義の完全な例については、[Struct 要素で null 値を許可する](./create-struct-array) を参照してください。
+要素単位で null を許容するサブフィールドは、一部の Struct 要素では null 値を保持し、他の Struct 要素では有効な値を保持できます。次の例では、`chunks` Struct スキーマで、`nullable=True` を指定した `lang` VARCHAR サブフィールドと、`nullable=True` および `element_nullable=True` を指定した `tags` 配列サブフィールドが定義されていることを前提としています。完全なスキーマ定義については、[Struct 要素で null 値を許可する](./create-struct-array) を参照してください。
 
 
 Struct 要素内で、要素単位で null を許容するサブフィールドを `None` に設定するか、省略します。どちらも null 値を保存します。
@@ -1139,7 +1139,7 @@ client.insert(
 )
 ```
 
-2 番目の Struct 要素では、`lang` が明示的に null に設定され、`tags` が省略されているため、Zilliz Cloud はその要素で両方に null を保存します。その他のサブフィールドでは、引き続きすべての Struct 要素で値が必要です。また、Struct 要素自体を null にすることはできません。配列サブフィールドでは、`None` は null の内部配列を保存し、`[]` は空の内部配列を保存します。
+2 番目の Struct 要素では、`lang` が明示的に null に設定され、`tags` が省略されているため、Zilliz Cloud はその要素で両方に null を保存します。その他のサブフィールドには、引き続きすべての Struct 要素で値が必要です。また、Struct 要素自体を null にすることはできません。配列サブフィールドでは、`None` は null の内部配列を保存し、`[]` は空の内部配列を保存します。
 
 
 後続の操作では、null のサブフィールド値は次のように動作します。

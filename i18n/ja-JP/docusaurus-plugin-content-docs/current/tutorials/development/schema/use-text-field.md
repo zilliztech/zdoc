@@ -1,7 +1,7 @@
 ---
 title: "テキストフィールド | Cloud"
 slug: /use-text-field
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -158,19 +158,19 @@ export contentField='{
 
 <Admonition type="info" icon="📘" title="Notes">
 
-`TEXT` フィールドは null 値をサポートしています。この機能を有効にするには、`nullable` を `True` に設定します。詳細については、[Nullable フィールド](./nullable-fields) を参照してください。
+`TEXT` フィールドは null 値をサポートしています。この機能を有効にするには、`nullable` を `True` に設定します。詳細については、[Null 許容フィールド](./nullable-fields) を参照してください。
 
 </Admonition>
 
 ## 制限事項\{#limits}
 
-- `TEXT` フィールドは、主フィールド、パーティションキー、またはクラスタリングキーとして使用できません。
+- `TEXT` フィールドは、プライマリフィールド、パーティションキー、またはクラスタリングキーとして使用できません。
 - `TEXT` は、`StructArray` 内のスカラーサブフィールドを含め、`ARRAY` フィールドの要素型として使用できません。
 - `TEXT` フィールドはデフォルト値をサポートしていません。
 - `TEXT` フィールドは外部コレクションではサポートされていません。
 - `TEXT` フィールドにはスカラーインデックスを作成できません。`enable_match=True` の場合、Zilliz Cloud はテキスト一致用のシステム管理テキストインデックスを構築します。この内部インデックスは、ユーザーが作成したスカラーインデックスではありません。
 - `TEXT` フィールドには、一般的なスカラーフィルター演算子を直接適用できません。これには、`==` や `!=` などの比較演算子、`>`、`>=`、`<`、`<=` などの範囲演算子、さらに `IN`、`LIKE`、正規表現演算子（`=~` と `!~`）、`IS NULL` または `IS NOT NULL` が含まれます。分析済みの用語でフィルタリングするには、フィールドを `enable_analyzer=True` および `enable_match=True` で定義し、[`TEXT_MATCH` または `TEXT_MATCH_FUZZY`](./text-match) を使用します。関連性でランク付けされた全文検索には、BM25 を使用します。
-- `TEXT` フィールドを入力として使用する BM25 または MinHash 関数は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、`add_function_field` または `AlterCollectionSchema` を使用して後から追加することはできません。これは、Zilliz Cloud が保存済みの `TEXT` 値から関数の出力をバックフィルできないためです。このような関数を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、関数をスキーマに含めてコレクションを再作成してください。関数の追加と、関数によって生成されるベクトルフィールドの詳細については、[Alter コレクション スキーマ](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field) を参照してください。
+- `TEXT` フィールドを入力として使用する BM25 または MinHash 関数は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、`add_function_field` または `AlterCollectionSchema` を使用して後から追加することはできません。これは、Zilliz Cloud が保存済みの `TEXT` 値から関数の出力をバックフィルできないためです。このような関数を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、関数をスキーマに含めてコレクションを再作成してください。関数の追加と、関数によって生成されるベクトルフィールドの詳細については、[コレクションスキーマの変更](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field) を参照してください。
 - テキスト埋め込み関数も、コレクションの作成時に定義する必要があります。実行時の追加はサポートされていません。
 
 ## TEXT または VARCHAR を選択する\{#choose-text-or-varchar}
@@ -182,7 +182,7 @@ export contentField='{
 | 最適な用途              | エンティティを識別、分類、またはフィルタリングするために使用する、`title`、`tag`、`category`、`external_id` などの短いメタデータ     | LLM またはエージェントのワークフローで使用される、`content`、`passage`、`article_body`、`log_message` などのより長いソースコンテンツ                                  |
 | 長さの設定        | `max_length` が必要です。これは、フィールドが保存できる最大バイト数を定義します。最大値は `65,535` バイトです。値がこの上限を超える可能性がある場合は、`TEXT` を使用します。 | `max_length` は不要なため、スキーマでテキスト値の固定バイト制限を設定する必要はありません。 |
 | ストレージの動作      | 各値をフィールドに設定された `max_length` 内に保存します。                                                              | より大きなテキスト値には、自動ストレージ選択を使用します。                                                                                               |
-| 主フィールドのサポート | 主フィールドとして使用できます。                                                                                            | 主フィールドとして使用できません。                                                                                                                     |
+| プライマリフィールドのサポート | プライマリフィールドとして使用できます。                                                                                            | プライマリフィールドとして使用できません。                                                                                                                     |
 | フィルタリング             | `category == "news"` や `tag in ["ai", "database"]` など、フィルタ式に含める必要がある短い文字列メタデータに使用します。 | 一般的なスカラーフィルター演算子はサポートしていません。分析済みの用語によるフィルタリングにはマッチング対応テキスト演算子を、関連性でランク付けされた全文検索には BM25 を使用します。 |
 
 `VARCHAR` フィールドの詳細については、[VarChar フィールド](./use-string-field) を参照してください。
@@ -540,7 +540,7 @@ export schema='{
 
 ## ステップ 2: スパースベクトルインデックスを作成する\{#step-2-create-a-sparse-vector-index}
 
-BM25 関数によって生成されたスパースベクトルフィールドにインデックスを作成します。メトリックタイプは `BM25` に設定する必要があります。
+BM25 関数によって生成されたスパースベクトルフィールドにインデックスを作成します。メトリクスタイプは `BM25` に設定する必要があります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -985,7 +985,7 @@ curl --request POST \
 
 ## ステップ 4: BM25 全文検索を実行する\{#step-4-perform-bm25-full-text-search}
 
-未加工のクエリテキストを検索データとして使用し、スパースベクトルフィールドに対して検索します。Zilliz Cloud はクエリテキストをスパースベクトルに変換し、BM25 で一致結果をランク付けし、要求された `TEXT` フィールドを `output_fields` に返します。
+生のクエリテキストを検索データとして使用し、スパースベクトルフィールドに対して検索します。Zilliz Cloud はクエリテキストをスパースベクトルに変換し、BM25 で一致結果をランク付けし、`output_fields` で要求した `TEXT` フィールドを返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

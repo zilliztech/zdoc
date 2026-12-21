@@ -77,7 +77,7 @@ ANN 検索に加えて、Zilliz Cloud はクエリによるメタデータフィ
 
 ## Get の使用\{#use-get}
 
-プライマリキーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という 3 つのフィールドがあることを前提としています。
+主キーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という 3 つのフィールドがあることを前提としています。
 
 ```plaintext
 [
@@ -501,7 +501,7 @@ curl --request POST \
 
 <a id="Sort-Query-Results"></a>
 
-### クエリ結果の並べ替え | PUBLIC\{#sort-query-results}
+### クエリ結果の並べ替え\{#sort-query-results}
 
 デフォルトでは、Query は結果を未指定の順序で返します。`order_by` パラメーターを使用すると、1 つ以上のスカラーフィールドで結果を並べ替えられます。`order_by` を使用する際は、以下の点に注意してください。
 
@@ -1130,7 +1130,7 @@ curl --request POST \
 
 </Tabs>
 
-### クエリ結果の集計 | PUBLIC\{#aggregate-query-results}
+### クエリ結果の集計\{#aggregate-query-results}
 
 クエリ結果を 1 つ以上のスカラーフィールドでグループ化し、グループごとに集計を計算できます。サポートされている集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
 
@@ -2266,7 +2266,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-詳細な使用方法、高度な例、ベストプラクティスについては、[Random Sampling](./ramdom-sampling) を参照してください。
+詳細な使用方法、高度な例、ベストプラクティスについては、[ランダムサンプリング](./ramdom-sampling) を参照してください。
 
 </Admonition>
 
@@ -2524,7 +2524,7 @@ curl --request POST \
 
 コレクションに `TIMESTAMPTZ` フィールドがある場合は、クエリ呼び出しで `timezone` パラメーターを設定することで、単一の操作に対してデータベースまたはコレクションのデフォルトタイムゾーンを一時的に上書きできます。これは、操作中に `TIMESTAMPTZ` 値がどのように表示され、比較されるかを制御します。
 
-`timezone` の値は、有効な [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
+`timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
 
 以下の例では、クエリ操作のタイムゾーンを一時的に設定する方法を示します。
 
@@ -2687,4 +2687,3 @@ QueryResp results = await client.QueryAsync(new QueryReq
 </TabItem>
 
 </Tabs>
-

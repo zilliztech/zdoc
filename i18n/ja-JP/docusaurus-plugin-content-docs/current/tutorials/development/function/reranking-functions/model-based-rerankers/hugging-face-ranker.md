@@ -1,7 +1,7 @@
 ---
 title: "Hugging Face Ranker | Cloud"
 slug: /hugging-face-ranker
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -848,7 +848,7 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/search" \
 
 ## トラブルシューティング\{#troubleshooting}
 
-### sentence similarity に使用できるモデルがない場合\{#the-model-is-unavailable-for-sentence-similarity}
+### 文の類似度に使用できるモデルがない場合\{#the-model-is-unavailable-for-sentence-similarity}
 
 Hugging Face でモデルのページを開き、**Inference Providers** セクションを確認します。`hf-inference` が `sentence-similarity` タスク用にそのモデルを提供していることを確認してください。そうでない場合は、このタスクをサポートする別のモデルを選択します。
 
@@ -864,4 +864,4 @@ Hugging Face でモデルのページを開き、**Inference Providers** セク�
 
 - モデルランカーに共通する動作と制限については、[Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
 - ホスト型 Hugging Face Inference Providers を介して埋め込みを生成するには、[Hugging Face](./hugging-face) を参照してください。
-- ランカーをハイブリッド検索に適用するには、[Multi-ベクトル Hybrid Search](./hybrid-search) を参照してください。
+- ランカーをハイブリッド検索に適用するには、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。

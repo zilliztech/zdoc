@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "既存のコレクションスキーマを変更して、ユーザー定義フィールドや、生成ベクトルフィールドを持つ Function を追加または削除します。 | Cloud"
+description: "ユーザー定義フィールド、または生成ベクトルフィールドを持つ Function を追加または削除して、既存のコレクションスキーマを変更します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-add-fields-to-an-existing-collection
@@ -22,100 +22,100 @@ import TabItem from '@theme/TabItem';
 
 # コレクションスキーマの変更
 
-コレクションが開発段階から本番環境へ移行するにつれて、そのスキーマはしばしば変化します。フィルタリングやアプリケーションロジック用に `source_uri` や `review_status` などのスカラーフィールドを追加したり、アプリケーションが生成した埋め込み用に新しいベクトルフィールドを追加したり、既存テキストに対する字句検索用に BM25 Function とその生成スパースベクトルフィールドを追加したり、不要になったフィールドや Function を削除したりすることがあります。コレクションスキーマの変更を使用すると、コレクションを再作成せずに、サポートされているフィールドと Function の変更をインプレースで適用できます。
+コレクションが開発から本番環境へ移行するにつれて、そのスキーマは頻繁に変更されます。フィルタリングやアプリケーションロジック用に `source_uri` や `review_status` などのスカラーフィールドを追加したり、アプリケーションが生成する埋め込み用に新しいベクトルフィールドを追加したり、既存のテキストに対する語彙検索用に BM25 Function とその生成スパースベクトルフィールドを追加したり、不要になったフィールドや Function を削除したりします。コレクションスキーマの変更機能を使用すると、コレクションを再作成するのではなく、サポート対象のフィールドと Function の変更をインプレースで実行できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このガイドでは、マネージドコレクションにおけるユーザー定義フィールドと、生成ベクトルフィールドを持つ Function のスキーマ変更について説明します。外部コレクションにフィールドを追加する場合は、[外部コレクションスキーマの変更](./alter-external-collection-schema) を参照してください。`VARCHAR` フィールドの `max_length` や `ARRAY` フィールドの `max_capacity` を変更するなど、フィールドプロパティを変更する場合は、[コレクションフィールドの変更](./alter-collection-field) を参照してください。ダイナミックフィールドの動作については、[ダイナミックフィールド](./enable-dynamic-field) と [コレクションの変更](https://milvus.io/docs/modify-collection.md) を参照してください。
+このガイドでは、マネージドコレクション内のユーザー定義フィールドと、生成ベクトルフィールドを持つ Function のスキーマ変更について説明します。外部コレクションにフィールドを追加する場合は、[外部コレクションスキーマの変更](./alter-external-collection-schema) を参照してください。`VARCHAR` フィールドの `max_length` や `ARRAY` フィールドの `max_capacity` の変更など、フィールドプロパティの変更については、[コレクションフィールドの変更](./alter-collection-field) を参照してください。動的フィールドの動作については、[動的フィールド](./enable-dynamic-field) と [コレクションの変更](https://milvus.io/docs/modify-collection.md) を参照してください。
 
 </Admonition>
 
-## 制限事項\{#limits}
+## 制限\{#limits}
 
-**ユーザー定義フィールドを追加する**
+**ユーザー定義フィールドの追加**
 
-- 追加するユーザー定義フィールドは nullable である必要があります。`add_collection_field()` を呼び出すときは、`nullable=True` を設定します。既存のエンティティでは、`default_value` を指定したスカラーフィールドを追加しない限り、追加したフィールドは `NULL` になります。
+- 追加するユーザー定義フィールドは Null 許容である必要があります。`add_collection_field()` を呼び出すときに `nullable=True` を設定してください。既存のエンティティでは、`default_value` を持つスカラーフィールドを追加しない限り、追加したフィールドは `NULL` になります。
 
-- ユーザー定義スカラーフィールドの追加は、Milvus 2.6.x 以降でサポートされています。ユーザー定義ベクトルフィールドの追加は、Milvus 2.6.18 以降でサポートされています。
+- ユーザー定義スカラーフィールドの追加は Milvus 2.6.x 以降でサポートされています。ユーザー定義ベクトルフィールドの追加は Milvus 2.6.18 以降でサポートされています。
 
-- Nullable な StructArray フィールド、および StructArray フィールドの動的追加は、Dedicated クラスターと On-Demand クラスターでサポートされています。動的に追加する StructArray フィールドは nullable である必要があります。
+- Null 許容の StructArray フィールド、および動的な StructArray フィールドの追加は、Dedicated クラスターとオンデマンドクラスターでサポートされています。動的に追加する StructArray フィールドは Null 許容である必要があります。
 
-- 既存の StructArray フィールドへのサブフィールドの追加は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。On-Demand クラスターではまだ利用できません。追加するサブフィールドは、要素レベルの null を許可する必要があり（スカラーまたはベクトルのサブフィールドでは `nullable=True`、配列サブフィールドでは `element_nullable=True`）、デフォルト値を持てず、同じリクエスト内でインデックスにバインドすることもできません。
+- 既存の StructArray フィールドへのサブフィールドの追加は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。追加するサブフィールドでは、要素レベルの null を許可する必要があり（スカラーまたはベクトルのサブフィールドでは `nullable=True`、配列のサブフィールドでは `element_nullable=True`）、デフォルト値を持たせることはできず、同じリクエストでインデックスにバインドすることもできません。
 
 - フィールド名は、コレクション内のフィールド間で一意である必要があります。
 
-**Function とその生成ベクトルフィールドを追加する**
+**Function とその生成ベクトルフィールドの追加**
 
-- スキーマの更新ごとに追加できる Function と生成ベクトルフィールドは、それぞれ 1 つだけです。
+- 各スキーマ更新で追加できる Function と生成ベクトルフィールドはそれぞれ 1つだけです。
 
-- サポートされている Function によって、生成されるベクトルフィールドの型が決まります。`BM25` は `SPARSE_FLOAT_VECTOR` フィールドを生成し、`MINHASH` は `BINARY_VECTOR` フィールドを生成します。
+- サポートされる Function によって、生成されるベクトルフィールドの型が決まります。`BM25` は `SPARSE_FLOAT_VECTOR` フィールドを生成し、`MINHASH` は `BINARY_VECTOR` フィールドを生成します。
 
-- 生成されるベクトルフィールドは新しいフィールドである必要があります。コレクションスキーマにすでに存在するフィールドを指すことはできません。
+- 生成されるベクトルフィールドは新しいフィールドである必要があります。コレクションスキーマにすでに存在するフィールドを指定することはできません。
 
-- 生成されるベクトルフィールドは nullable にできません。
+- 生成されるベクトルフィールドは Null 許容にできません。
 
-- Function が使用する入力フィールドは、あらかじめコレクションに存在している必要があります。
+- Function が使用する入力フィールドは、すでにコレクションに存在している必要があります。
 
-- 既存のコレクションに BM25 または MinHash Function を追加する場合、Function の入力は `VARCHAR` フィールドである必要があります。このワークフローでは `TEXT` 入力はサポートされていません。これは、Zilliz Cloud がその入力型から既存のエンティティ向けの生成出力をバックフィルできないためです。
+- 既存のコレクションに BM25 または MinHash Function を追加する場合、Function の入力は `VARCHAR` フィールドである必要があります。このワークフローでは `TEXT` 入力をサポートしていません。Zilliz Cloud は、この入力タイプから既存のエンティティに対して生成出力をバックフィルできないためです。
 
-**ユーザー定義フィールドを削除する**
+**ユーザー定義フィールドの削除**
 
 - コレクション内の主キーフィールド、パーティションキーフィールド、クラスタリングキーフィールド、または最後のベクトルフィールドは削除できません。
 
-- ARRAY&lt;STRUCT&gt; フィールド全体を削除できます。Milvus v3.0.x と互換性のある Dedicated クラスターでは、ARRAY&lt;STRUCT&gt; フィールドの最後のサブフィールドを除き、`chunks[lang]` などのパスを指定して個々のサブフィールドも削除できます。この機能は On-Demand クラスターではまだ利用できません。
+- ARRAY&lt;STRUCT&gt; フィールド全体を削除できます。Milvus v3.0.x と互換性のある Dedicated クラスターでは、`chunks[lang]` などのパスを指定して個々のサブフィールドを削除することもできます。ただし、ARRAY&lt;STRUCT&gt; フィールドの最後のサブフィールドは削除できません。この機能は、オンデマンドクラスターではまだ利用できません。
 
-- Function の入力フィールドとして使用されているフィールド、または Function の出力として生成されたフィールドは、直接削除できません。Function の出力フィールドを削除するには、そのフィールドを生成する Function を削除します。
+- Function の入力フィールドとして使用されているフィールドや、Function の出力として生成されるフィールドを直接削除することはできません。Function の出力フィールドを削除するには、そのフィールドを生成する Function を削除してください。
 
-**Function とその生成ベクトルフィールドを削除する**
+**Function とその生成ベクトルフィールドの削除**
 
-- このスキーマ変更ワークフローでは、Function を削除すると、その Function、生成ベクトルフィールド、および関連するインデックスが削除されます。Function の入力フィールドはコレクションスキーマに残ります。
+- このスキーマ変更ワークフローでは、Function を削除すると、Function、その生成ベクトルフィールド、および関連するインデックスが削除されます。Function の入力フィールドはコレクションスキーマに残ります。
 
-- 生成ベクトルフィールドを削除するとコレクションにベクトルフィールドがなくなってしまう場合、その Function の削除は拒否されます。
+- 生成ベクトルフィールドを削除した結果、コレクションにベクトルフィールドが 1 つも残らなくなる場合、Function の削除は拒否されます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-サポートされている追加および削除操作以外のスキーマ変更については、コレクションを再作成または移行してください。
+サポート対象の追加・削除操作以外のスキーマ変更を行う場合は、コレクションを再作成または移行してください。
 
 </Admonition>
 
 <a id="add-fields-to-an-existing-collection"></a>
 
-## 既存コレクションにフィールドと Function を追加する\{#add-fields-and-functions-to-an-existing-collection}
+## 既存コレクションへのフィールドと Function の追加\{#add-fields-and-functions-to-an-existing-collection}
 
-ユーザー定義フィールドを追加するか、ベクトルフィールドを生成する Function を追加するかに応じて、ワークフローを選択します：
+ユーザー定義フィールドを追加するか、ベクトルフィールドを生成する Function を追加するかに応じて、ワークフローを選択してください。
 
-- [ユーザー定義スカラーフィールドを追加する](#add-user-defined-scalar-fields) は、フィルタリング、クエリ出力、またはアプリケーションロジック用の新しいメタデータが必要な場合に使用します。
+- フィルタリング、クエリ出力、またはアプリケーションロジック用の新しいメタデータが必要な場合は、[ユーザー定義スカラーフィールドの追加](#add-user-defined-scalar-fields) を使用します。
 
-- [StructArray フィールドを追加する](#add-structarray-fields) は、要素が同じ Struct スキーマを共有する配列フィールドが必要な場合に使用します。
+- 要素が同じ Struct スキーマを共有する配列フィールドが必要な場合は、[StructArray フィールドの追加](#add-structarray-fields) を使用します。
 
-- [ユーザー定義ベクトルフィールドを追加する](#add-user-defined-vector-fields) は、アプリケーションが埋め込みを生成し、ベクトル値を Zilliz Cloud に書き込む場合に使用します。
+- アプリケーションが埋め込みを生成し、ベクトル値を Zilliz Cloud に書き込む場合は、[ユーザー定義ベクトルフィールドの追加](#add-user-defined-vector-fields) を使用します。
 
-- [Function とその生成ベクトルフィールドを追加する](#add-a-function-and-its-generated-vector-field) は、Zilliz Cloud が既存のフィールドからベクトル値を生成する必要がある場合に使用します。たとえば、テキストから BM25 スパースベクトルや MinHash シグネチャを生成する場合です。
+- Zilliz Cloud が既存のフィールドから、テキストから生成される BM25 スパースベクトルや MinHash シグネチャなどのベクトル値を生成する必要がある場合は、[Function とその生成ベクトルフィールドの追加](#add-a-function-and-its-generated-vector-field) を使用します。
 
-- [既存の StructArray フィールドにサブフィールドを追加する](#add-a-sub-field-to-an-existing-structarray-field) は、既存の Struct 要素に新しい属性が必要な場合に使用します。Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、On-Demand クラスターではまだ利用できません。
+- 既存の Struct 要素に新しい属性が必要な場合は、[既存の StructArray フィールドへのサブフィールドの追加](#add-a-sub-field-to-an-existing-structarray-field) を使用します。Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。
 
-いずれの場合も、新しいフィールド名はコレクション内にまだ存在していてはならず、フィールドの総数は Zilliz Cloud のフィールド数上限を超えることはできません。詳細については、[Zilliz Cloud の制限事項](./limits) を参照してください。
+いずれの場合も、新しいフィールド名はコレクション内にまだ存在していない必要があり、フィールドの総数は Zilliz Cloud のフィールド数上限を超えることはできません。詳細は、[Zilliz Cloud の制限](./limits) を参照してください。
 
 <a id="add-user-defined-scalar-fields-milvus-26x"></a>
 <a id="add-user-defined-scalar-fields--milvus-26x"></a>
 
-### ユーザー定義スカラーフィールドを追加する\{#add-user-defined-scalar-fields}
+### ユーザー定義スカラーフィールドの追加\{#add-user-defined-scalar-fields}
 
-既存のコレクションにユーザー定義スカラーフィールドを追加するには、`add_collection_field()` を使用します。
+`add_collection_field()` を使用して、既存のコレクションにユーザー定義スカラーフィールドを追加します。
 
-これは、動的フィールドに任意のキーを保存する場合とは異なります。スキーマ更新が利用可能になった後、新しいスカラーフィールドはコレクションスキーマの通常の一部になります。このフィールドに値を挿入または upsert し、サポートされている場合はインデックスを作成し、クエリや検索フィルターで使用し、クエリまたは検索の出力で返すことができます。
+これは、動的フィールドに任意のキーを格納する場合とは異なります。スキーマ更新が反映されると、新しいスカラーフィールドはコレクションスキーマの通常の一部になります。値の挿入または upsert、サポートされている場合のインデックスの作成、クエリや検索フィルターでの使用、クエリまたは検索出力での返却が可能です。
 
-既存のエンティティは新しいフィールドが存在する前に挿入されているため、追加するすべてのユーザー定義スカラーフィールドは nullable である必要があります：
+既存のエンティティは新しいフィールドが存在する前に挿入されているため、追加するすべてのユーザー定義スカラーフィールドは Null 許容である必要があります。
 
-- `nullable=True` を指定し、`default_value` を指定せずにスカラーフィールドを追加した場合、既存のエンティティでは新しいフィールドに対して `NULL` が返されます。
+- `nullable=True` を指定し、`default_value` を指定せずにスカラーフィールドを追加した場合、既存のエンティティは新しいフィールドに対して `NULL` を返します。
 
-- `nullable=True` と `default_value` を指定してスカラーフィールドを追加した場合、既存のエンティティでは `NULL` の代わりにデフォルト値が返されます。
+- `nullable=True` と `default_value` を指定してスカラーフィールドを追加した場合、既存のエンティティは `NULL` ではなくデフォルト値を返します。
 
-スカラーフィルター式は `NULL` のスカラー値と一致しません。詳細については、[Nullable Fields](./nullable-fields) を参照してください。
+スカラーフィルター式は `NULL` のスカラー値に一致しません。詳細は、[Null 許容フィールド](./nullable-fields) を参照してください。
 
-**例：nullable なスカラーフィールドを追加する**
+**例：Null 許容スカラーフィールドの追加**
 
-次の例では、`product_catalog` という名前の既存のコレクションに、nullable な `source` フィールドを追加します。
+次の例では、`product_catalog` という名前の既存のコレクションに Null 許容の `source` フィールドを追加します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -321,11 +321,11 @@ curl --request POST \
 
 </Tabs>
 
-フィールドの追加後、コレクションにすでに存在していたエンティティでは、`source` に対して `NULL` が返されます。新しいエンティティでは、insert または upsert の際に `source` を設定できます。
+フィールドが追加されると、コレクションにすでに存在していたエンティティは `source` に対して `NULL` を返します。新しいエンティティは、挿入または upsert 時に `source` を設定できます。
 
-**例：デフォルト値を持つスカラーフィールドを追加する**
+**例：デフォルト値を持つスカラーフィールドの追加**
 
-既存のエンティティで `NULL` の代わりに具体的な値を返す必要がある場合は、スカラーフィールドを追加するときに `default_value` を指定します。次の例では、`review_status` フィールドを追加し、デフォルト値として `"unreviewed"` を使用します。
+既存のエンティティが `NULL` ではなく具体的な値を返す必要がある場合は、スカラーフィールドを追加するときに `default_value` を指定します。次の例では、`review_status` フィールドを追加し、デフォルト値として `"unreviewed"` を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -469,22 +469,22 @@ curl --request POST \
 
 </Tabs>
 
-フィールドの追加後、コレクションにすでに存在していたエンティティでは、`review_status` に対して `"unreviewed"` が返されます。新しいエンティティでは、別の値を設定するか、値が指定されていない場合にデフォルト値を使用できます。
+フィールドが追加されると、コレクションにすでに存在していたエンティティは `review_status` に対して `"unreviewed"` を返します。新しいエンティティは、別の値を設定することも、値を指定しない場合にデフォルト値を使用することもできます。
 
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### StructArray フィールドを追加する | PUBLIC\{#add-structarray-fields}
+### StructArray フィールドの追加\{#add-structarray-fields}
 
-`add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順を実行します：
+`add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順に従います。
 
-1. サポートされているデータ型の必要なサブフィールドを含む Struct スキーマを作成します。該当するデータ型については、[StructArray の制限事項](./struct-array-limits#supported-subfield-data-types) を参照してください。
+1. サポートされているデータ型の必要なサブフィールドを含む Struct スキーマを作成します。該当するデータ型については、[StructArray の制限](./struct-array-limits#supported-subfield-data-types) を参照してください。
 
 1. 上で作成した Struct スキーマを参照し、`add_collection_struct_field()` でフィールドの最大容量を設定します。
 
 1. リクエストで `nullable=True` を設定します。
 
-**例：nullable な StructArray フィールドを追加する**
+**例：Null 許容 StructArray フィールドの追加**
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -710,23 +710,23 @@ await client.AddCollectionStructFieldAsync(new AddCollectionStructFieldReq
 
 </Tabs>
 
-StructArray フィールドを追加すると、コレクションにすでに存在するエンティティでは、すべてのサブフィールドにわたって `chunks` に対して `NULL` が返されます。新しいエンティティを挿入する場合、各 Struct 要素はすべてのサブフィールドに値を指定する必要があり、Struct 要素自体を `NULL` にすることはできません。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルの null を許可するサブフィールドに、個々の Struct 要素内で `NULL` を保持できます。詳細については、[StructArray フィールドの作成](./create-struct-array) を参照してください。
+StructArray フィールドが追加されると、コレクションにすでに存在するエンティティは、`chunks` のすべてのサブフィールドに対して `NULL` を返します。新しいエンティティを挿入する場合、すべての Struct 要素はすべてのサブフィールドに値を指定する必要があり、Struct 要素自体を `NULL` にすることはできません。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで Null 許容のサブフィールドは個々の Struct 要素で `NULL` を保持できます。詳細は、[StructArray フィールドの作成](./create-struct-array) を参照してください。
 
 
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### 既存の StructArray フィールドにサブフィールドを追加する | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
+### 既存の StructArray フィールドへのサブフィールドの追加\{#add-a-sub-field-to-an-existing-structarray-field}
 
-`add_collection_field()` でフィールド名にサブフィールドパスを指定して、すでにデータを保持している StructArray フィールドにサブフィールドを追加します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。On-Demand クラスターではまだ利用できません。サブフィールドを追加するには、次の手順を実行します：
+データがすでに格納されている StructArray フィールドにサブフィールドを追加するには、フィールド名としてサブフィールドのパスを指定して `add_collection_field()` を使用します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。サブフィールドを追加するには、次の手順に従います。
 
 1. フィールド名には、`chunks[lang]` などのパス `structArrayField[subField]` を指定します。
 
 1. StructArray でサポートされているスカラー、ベクトル、またはスカラー配列のデータ型を選択します。
 
-1. 追加するサブフィールドには `nullable=True` を設定します。これは、追加するすべてのサブフィールドに必要であり、要素レベルの null を許可するための設定です。配列のサブフィールドでは、内部配列内の null 値を許可するために `element_nullable=True` も設定します。サブフィールドは、行レベルの `nullable` 設定と StructArray フィールドの `max_capacity` を継承します。
+1. 追加するサブフィールドに `nullable=True` を設定します。これは、追加するすべてのサブフィールドに必要であり、要素レベルの null を許可するための設定です。配列のサブフィールドでは、内側の配列で null 値を許可するために、さらに `element_nullable=True` を設定します。サブフィールドは、StructArray フィールドの行レベルの `nullable` 設定と `max_capacity` を継承します。
 
-**例：要素レベルの null を許可するサブフィールドを追加する**
+**例：要素レベルの null を許容するサブフィールドの追加**
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -809,33 +809,33 @@ curl --request POST \
 
 </Tabs>
 
-サブフィールドを追加すると、既存のエンティティでは、各 Struct 要素の `chunks[lang]` に対して `NULL` が返され、`chunks` フィールドが `NULL` であるエンティティは `NULL` のままになります。新しいエンティティでは、サブフィールドを省略するか、任意の Struct 要素で `NULL` に設定できます。
+サブフィールドを追加すると、既存のエンティティは各 Struct 要素の `chunks[lang]` に対して `NULL` を返し、`chunks` フィールドが `NULL` であるエンティティは `NULL` のままです。新しいエンティティでは、サブフィールドを省略するか、任意の Struct 要素で `NULL` に設定できます。
 
-次のルールが適用されます：
+次のルールが適用されます。
 
-- 追加するサブフィールドは `nullable=True` を指定して作成する必要があり、配列のサブフィールドを追加する場合は、内部配列内の null 値を許可するために `element_nullable=True` も指定します。デフォルト値は設定できません。
+- 追加するサブフィールドは `nullable=True` を指定して作成する必要があります。さらに、追加する配列のサブフィールドでは、内側の配列で null 値を許可するために `element_nullable=True` を指定します。デフォルト値を持つことはできません。
 
-- You cannot bind an インデックス while adding the sub-field. Create the インデックス with a separate `create_index()` call. An added ベクトル sub-field supports element-level metrics only, not `MAX_SIM*`, and the コレクション must have an インデックス on it before you load the コレクション with the new sub-field included.
+- サブフィールドの追加中にインデックスをバインドすることはできません。インデックスは、別途 `create_index()` を呼び出して作成します。追加されたベクトルサブフィールドでは要素レベルのメトリクスのみをサポートし、`MAX_SIM*` はサポートしません。また、新しいサブフィールドを含めてコレクションをロードする前に、コレクションにそのインデックスが存在している必要があります。
 
-- 履歴セグメントは、スキーマバージョンの Compaction を通じて、追加されたサブフィールドとそのインデックスを受け取ります。`dataCoord.compaction.bumpSchemaVersion.enabled` を `true` に設定してください（デフォルトは `false` です）。そうでない場合、追加したサブフィールドのインデックスは履歴セグメントをカバーしません。
+- 履歴セグメントは、スキーマバージョン Compaction を通じて、追加されたサブフィールドとそのインデックスを受け取ります。`dataCoord.compaction.bumpSchemaVersion.enabled` を `true` に設定してください（デフォルトは `false` です）。設定しない場合、追加されたサブフィールドのインデックスは履歴セグメントをカバーしません。
 
-- ロード済みのコレクションにサブフィールドを追加しても、コレクションはリリースされません。インデックスが存在する前に、クエリが新しいサブフィールドを返す場合があります。
+- ロード済みのコレクションにサブフィールドを追加しても、コレクションは解放されません。クエリは、インデックスが作成される前に新しいサブフィールドを返すことができます。
 
 
-- スキーマのタイムスタンプを固定しているクライアントは、スキーマ不一致エラーを受け取るため、他の追加フィールドの場合と同様に、スキーマを更新する必要があります。
+- スキーマのタイムスタンプを固定しているクライアントはスキーマ不一致エラーを受け取るため、他の追加フィールドの場合と同様に、スキーマを更新する必要があります。
 
 <a id="add-user-defined-vector-fields-milvus-2618"></a>
 <a id="add-user-defined-vector-fields--milvus-2618"></a>
 
-### ユーザー定義ベクトルフィールドを追加する\{#add-user-defined-vector-fields}
+### ユーザー定義ベクトルフィールドの追加\{#add-user-defined-vector-fields}
 
 アプリケーションが埋め込みを生成し、ベクトル値を Zilliz Cloud に書き込む場合は、`add_collection_field()` を使用してユーザー定義ベクトルフィールドを追加します。
 
-追加するすべてのユーザー定義ベクトルフィールドは nullable である必要があります。既存のエンティティは、upsert またはバックフィルワークフローを通じてベクトル値を書き込むまで、新しいベクトルフィールドに対して `NULL` を持ちます。新しいエンティティは、insert の際にベクトルフィールドを含めることができます。ベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。詳細については、[Nullable Fields](./nullable-fields) を参照してください。
+追加するすべてのユーザー定義ベクトルフィールドは Null 許容である必要があります。既存のエンティティは、upsert またはバックフィルワークフローを通じてベクトル値を書き込むまで、新しいベクトルフィールドに対して `NULL` を持ちます。新しいエンティティは、挿入時にベクトルフィールドを含めることができます。ベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。詳細は、[Null 許容フィールド](./nullable-fields) を参照してください。
 
-**例：nullable なベクトルフィールドを追加する**
+**例：Null 許容ベクトルフィールドの追加**
 
-次の例では、`embedding_v2` という名前の nullable な密ベクトルフィールドを既存のコレクションに追加します。`dim` には、アプリケーションが生成する埋め込みの次元数を設定します。
+次の例では、`embedding_v2` という名前の Null 許容の密ベクトルフィールドを既存のコレクションに追加します。`dim` には、アプリケーションが生成する埋め込みの次元数を設定します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -975,7 +975,7 @@ curl --request POST \
 
 </Tabs>
 
-フィールドの追加後、新しいベクトルフィールドを検索する前に、そのフィールドにインデックスを作成します：
+フィールドが追加されたら、新しいベクトルフィールドを検索する前にインデックスを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1108,7 +1108,7 @@ curl --request POST \
 
 </Tabs>
 
-既存のエンティティは `embedding_v2` に `NULL` を持ち、このフィールドで検索するとスキップされます。既存のエンティティを `embedding_v2` で検索可能にするには、upsert またはバックフィルワークフローを通じて NULL 以外のベクトル値を書き込みます。新しいエンティティでは、挿入時に `embedding_v2` を含めることができます。
+既存のエンティティは `embedding_v2` に対して `NULL` を持ち、このフィールドで検索するとスキップされます。既存のエンティティを `embedding_v2` で検索可能にするには、upsert またはバックフィルワークフローを通じて NULL 以外のベクトル値を書き込みます。新しいエンティティは、挿入時に `embedding_v2` を含めることができます。
 
 <a id="add-vector-fields-generated-by-functions-milvus-30x"></a>
 <a id="add-vector-fields-generated-by-functions--milvus-30x"></a>
@@ -1116,32 +1116,32 @@ curl --request POST \
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを追加する | PUBLIC\{#add-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの追加\{#add-a-function-and-its-generated-vector-field}
 
-このワークフローは、Zilliz Cloud が既存のコレクションにすでに保存されているデータから新しいベクトルフィールドを生成する場合に使用します。この操作では、関連する 3 つのスキーマ要素が追加されます：
+Zilliz Cloud が既存のコレクションにすでに格納されているデータから新しいベクトルフィールドを生成する必要がある場合は、このワークフローを使用します。この操作では、関連する 3 つのスキーマ要素を追加します。
 
-- 既存の 1 つ以上の入力フィールドから読み取る Function 定義。
+- 1 つ以上の既存の入力フィールドから読み取る Function 定義。
 
 - Function の出力を格納する新しいベクトルフィールド。
 
 - 新しいベクトルフィールドにバインドされたインデックス定義。
 
-たとえば、BM25 Function は既存の `VARCHAR` フィールドを読み取り、字句検索用の `SPARSE_FLOAT_VECTOR` フィールドを生成します。MinHash Function は、ほぼ重複するデータの検出用に `BINARY_VECTOR` フィールドを生成します。このワークフローでは、Function の入力フィールドを追加または置換しません。
+たとえば、BM25 Function は既存の `VARCHAR` フィールドを読み取り、語彙検索用の `SPARSE_FLOAT_VECTOR` フィールドを生成します。MinHash Function は、近似重複検出用の `BINARY_VECTOR` フィールドを生成します。このワークフローは、Function の入力フィールドを追加または置換するものではありません。
 
-このスキーマ変更ワークフローは、Zilliz Cloud の On-Demand クラスターで利用できます。
+このスキーマ変更ワークフローは、Zilliz Cloud のオンデマンドクラスターで利用できます。
 
-サポートされている Function によって、生成されるベクトルフィールドの型が決まります：
+サポートされる Function によって、生成されるベクトルフィールドの型が決まります。
 
-| Function | 生成ベクトルフィールドの型 | 一般的な入力フィールド | 一般的なユースケース |
+| Function | 生成されるベクトルフィールドの型 | 一般的な入力フィールド | 一般的なユースケース |
 | --- | --- | --- | --- |
-| `BM25` | `SPARSE_FLOAT_VECTOR` | アナライザーが有効な `VARCHAR` フィールド | 字句検索とキーワードの関連性 |
-| `MINHASH` | `BINARY_VECTOR` | `VARCHAR` フィールド | ほぼ重複するデータの検出 |
+| `BM25` | `SPARSE_FLOAT_VECTOR` | アナライザーが有効な `VARCHAR` フィールド | 語彙検索とキーワードの関連性 |
+| `MINHASH` | `BINARY_VECTOR` | `VARCHAR` フィールド | 近似重複の検出 |
 
 各 Function の動作の詳細については、[BM25 Function](./bm25-function) と [MinHash Function](./minhash-function) を参照してください。
 
-生成されるベクトルフィールドはコレクション内にまだ存在してはならず、nullable にすることもできません。Function の入力フィールドはすでに存在している必要があります。
+生成されるベクトルフィールドはコレクションにまだ存在していてはならず、Null 許容にすることもできません。Function の入力フィールドは、すでに存在している必要があります。
 
-**例：BM25 Function とその生成スパースベクトルフィールドを追加する**
+**例：BM25 Function とその生成スパースベクトルフィールドの追加**
 
 次の例では、`text_bm25` という名前の BM25 Function と、その生成スパースベクトルフィールドである `text_sparse` を既存のコレクションに追加します。コレクションには、アナライザーが有効な `text` という名前の `VARCHAR` フィールドがすでに存在している必要があります。
 
@@ -1336,9 +1336,9 @@ await client.AddFunctionFieldAsync(new AddFunctionFieldReq
 
 </Tabs>
 
-`index_params` オブジェクトには、新しい Function 出力フィールドのインデックス定義を 1 つだけ含める必要があります。Zilliz Cloud は、同じスキーマ変更で Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を追加します。`add_function_field()` の後に `create_index()` を別途呼び出さないでください。
+`index_params` オブジェクトには、新しい Function 出力フィールドのインデックス定義を正確に 1 つ含める必要があります。Zilliz Cloud は、Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加します。`add_function_field()` の後に `create_index()` を別途呼び出さないでください。
 
-概念的には、この操作では次の Function、生成出力フィールド、およびバインドされたインデックス定義を追加します：
+概念的には、この操作は次の Function、生成出力フィールド、およびバインドされたインデックスの定義を追加します。
 
 ```plaintext
 New Function:
@@ -1358,34 +1358,34 @@ Bound index:
   metric_type: BM25
 ```
 
-リクエストが成功すると、`describe_collection()` はコレクションスキーマ内の新しい `text_bm25` Function と、その生成ベクトルフィールドである `text_sparse` の両方を返します。Zilliz Cloud は、新しいエンティティが書き込まれるときに Function の出力を生成します。既存のエンティティについては、Zilliz Cloud がバックグラウンドの Compaction を通じて生成ベクトルフィールドを非同期で設定します。スキーマの可視性はスキーマ更新が成功したことを確認しますが、すべての既存エンティティでバックフィルが完了したことを示すものではありません。BM25 検索の完全なワークフローについては、[全文検索](./full-text-search) を参照してください。
+リクエストが成功すると、`describe_collection()` は新しい `text_bm25` Function とその生成された `text_sparse` ベクトルフィールドの両方をコレクションスキーマに返します。Zilliz Cloud は、新しいエンティティが書き込まれるときにその Function 出力を生成します。既存のエンティティについては、Zilliz Cloud がバックグラウンド Compaction を通じて生成ベクトルフィールドを非同期に設定します。スキーマの可視性はスキーマ更新が成功したことを示しますが、すべての既存エンティティのバックフィルが完了したことを示すものではありません。BM25 検索の完全なワークフローについては、[全文検索](./full-text-search) を参照してください。
 
-Zilliz Cloud は、ほぼ重複するデータの検出用に MinHash Function とその生成バイナリベクトルフィールドもサポートしています。MinHash Function は `FunctionType.MINHASH` を使用し、新しい `BINARY_VECTOR` 出力フィールドに書き込みます。設定の詳細については、[MinHash Function](./minhash-function) を参照してください。
+Zilliz Cloud は、近似重複検出用の MinHash Function とその生成バイナリベクトルフィールドもサポートしています。MinHash Function は `FunctionType.MINHASH` を使用し、新しい `BINARY_VECTOR` 出力フィールドに書き込みます。設定の詳細については、[MinHash Function](./minhash-function) を参照してください。
 
 <a id="drop-fields-from-an-existing-collection"></a>
 
-## 既存コレクションからフィールドと Function を削除する\{#drop-fields-and-functions-from-an-existing-collection}
+## 既存コレクションからのフィールドと Function の削除\{#drop-fields-and-functions-from-an-existing-collection}
 
-ユーザー定義フィールドがコレクションモデルの一部でなくなった場合は、そのフィールドを直接削除できます。Function とその生成ベクトルフィールドを削除するには、Function を削除します。Zilliz Cloud は、同じスキーマ変更で生成フィールドとそのインデックスを削除します。
+ユーザー定義フィールドは、コレクションモデルの一部でなくなったときに直接削除できます。Function とその生成ベクトルフィールドを削除するには、Function を削除します。Zilliz Cloud は、同じスキーマ変更で生成フィールドとそのインデックスを削除します。
 
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### ユーザー定義フィールドを削除する | PUBLIC\{#drop-user-defined-fields}
+### ユーザー定義フィールドの削除\{#drop-user-defined-fields}
 
-`drop_collection_field()` を使用して、コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除します。
+コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除するには、`drop_collection_field()` を使用します。
 
-フィールドを削除すると、まずコレクションスキーマとフィールドの可視性が変更されます：
+フィールドを削除すると、まずコレクションスキーマとフィールドの可視性が変更されます。
 
-- `drop_collection_field()` が成功すると、コレクションスキーマが更新されます。`describe_collection()` は削除されたフィールドを返さなくなり、クエリや検索では、そのフィールドを `output_fields` で返したり、式で使用したりできなくなります。
+- `drop_collection_field()` が成功すると、コレクションスキーマが更新されます。`describe_collection()` は削除されたフィールドを返さなくなり、クエリや検索では `output_fields` でそのフィールドを返したり、式で使用したりできなくなります。
 
 - 削除されたフィールドに構築されたインデックスは、スキーマ更新の一部としてクリーンアップされます。
 
-ストレージのクリーンアップは、スキーマのクリーンアップとは別に処理されます。詳細については、[フィールドを削除した後、ストレージ容量はいつ解放されますか？](#when-is-storage-space-reclaimed-after-dropping-a-field) を参照してください。
+ストレージのクリーンアップは、スキーマのクリーンアップとは別に処理されます。詳細は、[フィールドの削除後にストレージ容量が再利用されるのはいつですか？](#when-is-storage-space-reclaimed-after-dropping-a-field) を参照してください。
 
-**例：ユーザー定義スカラーフィールドを削除する**
+**例：ユーザー定義スカラーフィールドの削除**
 
-次の例では、`experiment_tag` が `product_catalog` 内のユーザー定義スカラーフィールドであることを前提とし、これをコレクションから削除します。
+次の例では、`experiment_tag` が `product_catalog` のユーザー定義スカラーフィールドであると想定し、コレクションから削除します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -1478,9 +1478,9 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 
 フィールドを削除した後、`describe_collection()` を呼び出して、そのフィールドがスキーマの一部でなくなったことを確認できます。
 
-**例：StructArray フィールドを削除する**
+**例：StructArray フィールドの削除**
 
-次の例では、`chunks` が `my_collection` 内の StructArray フィールドであることを前提とし、そのフィールドをコレクションから削除します。
+次の例では、`chunks` が `my_collection` の StructArray フィールドであると想定し、コレクションから削除します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -1571,11 +1571,11 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 
 </Tabs>
 
-**例：ユーザー定義ベクトルフィールドを削除する**
+**例：ユーザー定義ベクトルフィールドの削除**
 
-同じ `drop_collection_field()` メソッドでベクトルフィールドを削除できますが、削除後もコレクションに少なくとも 1 つのベクトルフィールドが含まれている必要があります。これは、一時的に複数のベクトル表現を保持し、後でそのうちの 1 つに統一するコレクションに役立ちます。
+同じ `drop_collection_field()` メソッドでベクトルフィールドを削除できますが、削除後もコレクションに少なくとも 1つのベクトルフィールドが含まれている必要があります。これは、一時的に複数のベクトル表現を持ち、後でそのうちの 1つに統一するコレクションに役立ちます。
 
-次の例では、`image_vector` が `hybrid_catalog` 内のユーザー定義ベクトルフィールドであり、コレクションに `text_vector` などの別のベクトルフィールドがまだ残っていることを前提としています。
+次の例では、`image_vector` が `hybrid_catalog` のユーザー定義ベクトルフィールドであり、コレクションに `text_vector` などの別のベクトルフィールドがまだ残っていると想定しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -1672,11 +1672,11 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### StructArray のサブフィールドを削除する | PUBLIC\{#drop-a-structarray-sub-field}
+### StructArray のサブフィールドの削除\{#drop-a-structarray-sub-field}
 
-Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドパスを渡すことで、`drop_collection_field()` を使用して StructArray フィールドから個々のサブフィールドを削除できます。この機能は On-Demand クラスターではまだ利用できません。Zilliz Cloud は、そのインデックスとともにサブフィールドをスキーマから削除します。データは、[フィールドを削除した後、ストレージ容量はいつ解放されますか？](#when-is-storage-space-reclaimed-after-dropping-a-field) の説明に従って解放されます。
+Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドのパスを渡して `drop_collection_field()` を使用することで、StructArray フィールドから個々のサブフィールドを削除できます。この機能は、オンデマンドクラスターではまだ利用できません。Zilliz Cloud は、スキーマからサブフィールドをそのインデックスとともに削除します。そのデータは、[フィールドの削除後にストレージ容量が再利用されるのはいつですか？](#when-is-storage-space-reclaimed-after-dropping-a-field) で説明されているように再利用されます。
 
-次の例では、`chunks` が `my_collection` 内の `lang` サブフィールドを持つ StructArray フィールドであることを前提とし、そのサブフィールドのみを削除します。
+次の例では、`chunks` が `my_collection` の `lang` サブフィールドを持つ StructArray フィールドであると想定し、そのサブフィールドのみを削除します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1743,9 +1743,9 @@ curl --request POST \
 
 </Tabs>
 
-StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または Function で使用されているサブフィールドは削除できません。StructArray フィールド全体を削除するには、前の例に示すように、名前で削除します。サブフィールドを削除した後、そのサブフィールドを引き続き含む insert および upsert リクエストは拒否されます。
+StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または Function で使用されているサブフィールドは削除できません。StructArray フィールド全体を削除するには、前の例に示すように、フィールド名を指定して削除します。サブフィールドを削除した後、そのサブフィールドをまだ含む挿入リクエストおよび upsert リクエストは拒否されます。
 
-サブフィールドに対するクエリがまだ実行されている間にそのサブフィールドを削除すると、一時的に失敗する場合があります。古いスキーマに基づいて作成されたクエリプランは短時間実行され続け、内部エラーで失敗します。サブフィールドを削除する前に、そのサブフィールドに対するクエリを完了するか、実行中のクエリが終了した後に削除を再試行してください。
+そのサブフィールドに対してクエリがまだ実行されている間に削除すると、一時的に失敗する場合があります。古いスキーマに基づいて構築されたクエリプランは、短時間引き続き実行され、内部エラーで失敗します。サブフィールドを削除する前に、そのサブフィールドに対するクエリを完了するか、実行中のクエリが終了した後に削除を再試行してください。
 
 
 <a id="drop-vector-fields-generated-by-functions-milvus-30x"></a>
@@ -1754,15 +1754,15 @@ StructArray フィールドの最後のサブフィールド、コレクショ�
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを削除する | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの削除\{#drop-a-function-and-its-generated-vector-field}
 
-Function またはその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
+Function やその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
 
 Function 名を指定して `drop_function_field()` を呼び出します。Zilliz Cloud は、Function の入力フィールドを保持したまま、Function、その生成ベクトルフィールド、および関連するインデックスを削除します。
 
-**例：BM25 Function とその生成スパースベクトルフィールドを削除する**
+**例：BM25 Function とその生成スパースベクトルフィールドの削除**
 
-次の例では、`text_bm25` が `product_catalog` 内の BM25 Function であり、`text_sparse` という名前のスパースベクトル出力フィールドを生成することを前提としています。
+次の例では、`text_bm25` が `product_catalog` の BM25 Function であり、`text_sparse` という名前のスパースベクトル出力フィールドを生成すると想定しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"}]}>
 <TabItem value='python'>
@@ -1853,64 +1853,64 @@ await client.DropFunctionFieldAsync(new DropFunctionFieldReq
 
 </Tabs>
 
-操作が成功すると、`describe_collection()` は削除された Function またはその生成ベクトルフィールドを返さなくなります。Function の入力フィールドはスキーマに残ります。
+操作が成功すると、`describe_collection()` は削除された Function やその生成ベクトルフィールドを返さなくなります。Function の入力フィールドはスキーマに残ります。
 
-Function 出力フィールドを削除するとコレクションにベクトルフィールドがなくなってしまう場合、その操作は拒否されます。
+Function の出力フィールドを削除した結果、コレクションにベクトルフィールドが 1つも残らなくなる場合、操作は拒否されます。
 
-## FAQ\{#faq}
+## よくある質問\{#faq}
 
-### フィールドまたは Function を追加するにはどの方法を使用すればよいですか？\{#which-method-should-i-use-to-add-a-field-or-function}
+### フィールドまたは Function を追加するには、どのメソッドを使用すればよいですか？\{#which-method-should-i-use-to-add-a-field-or-function}
 
 ユーザー定義のスカラーまたはベクトルフィールドを追加するには、`add_collection_field()` を使用します。
 
 要素が同じ Struct スキーマを共有する配列フィールドが必要な場合は、`add_collection_struct_field()` を使用して StructArray フィールドを追加します。
 
-同じスキーマ変更で Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を追加するには、`add_function_field()` を使用します。
+Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加するには、`add_function_field()` を使用します。
 
-### 追加するユーザー定義フィールドはなぜ nullable である必要がありますか？\{#why-must-added-user-defined-fields-be-nullable}
+### 追加するユーザー定義フィールドを Null 許容にする必要があるのはなぜですか？\{#why-must-added-user-defined-fields-be-nullable}
 
-既存のエンティティは新しいフィールドが存在する前に挿入されているため、そのフィールドの値を持っていません。`nullable=True` を設定すると、アプリケーションが値を書き込むまで、またはスカラーフィールドの場合はデフォルト値が適用されるまで、Zilliz Cloud は欠落値を `NULL` として表すことができます。
+既存のエンティティは新しいフィールドが存在する前に挿入されているため、そのフィールドの値を持っていません。`nullable=True` を設定すると、アプリケーションが値を書き込むまで、またはスカラーフィールドの場合はデフォルト値が適用されるまで、Zilliz Cloud は欠損値を `NULL` として表現できます。
 
-このルールは、`add_collection_field()` で追加するユーザー定義のスカラーフィールドとユーザー定義のベクトルフィールド、および `add_collection_struct_field()` で追加する StructArray フィールドに適用されます。nullable にできない Function の生成ベクトルフィールドには適用されません。
+このルールは、`add_collection_field()` で追加するユーザー定義スカラーフィールドとユーザー定義ベクトルフィールド、および `add_collection_struct_field()` で追加する StructArray フィールドに適用されます。Null 許容にできない Function の生成ベクトルフィールドには適用されません。
 
-### ユーザー定義フィールドを追加した後、既存のエンティティはどうなりますか？\{#what-happens-to-existing-entities-after-i-add-a-user-defined-field}
+### ユーザー定義フィールドを追加すると、既存のエンティティはどうなりますか？\{#what-happens-to-existing-entities-after-i-add-a-user-defined-field}
 
-ユーザー定義スカラーフィールドの場合、`default_value` を設定しない限り、既存のエンティティは `NULL` を返します。`default_value` を設定した場合は、既存のエンティティはそのデフォルト値を返します。
+ユーザー定義スカラーフィールドの場合、`default_value` を設定しない限り、既存のエンティティは `NULL` を返します。`default_value` を設定すると、既存のエンティティはそのデフォルト値を返します。
 
-ユーザー定義ベクトルフィールドの場合、既存のエンティティは新しいベクトルフィールドに `NULL` を持ちます。追加したフィールドでのベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。既存のエンティティを新しいベクトルフィールドで検索可能にするには、upsert またはバックフィルワークフローを使用して NULL 以外のベクトル値を書き込みます。新しいエンティティは、insert 時に新しいベクトルフィールドを含めることができます。
+ユーザー定義ベクトルフィールドの場合、既存のエンティティは新しいベクトルフィールドに対して `NULL` を持ちます。追加されたフィールドでのベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。既存のエンティティを新しいベクトルフィールドで検索可能にするには、upsert またはバックフィルワークフローを通じて NULL 以外のベクトル値を書き込みます。新しいエンティティは、挿入時に新しいベクトルフィールドを含めることができます。
 
-StructArray フィールドの場合、既存のエンティティは、新しい StructArray フィールドのすべてのサブフィールドに対して `NULL` を返します。新しいエンティティは、フィールド全体に `NULL` を指定するか、すべての Struct 要素内のすべてのサブフィールドに有効な値を指定する必要があります。ただし、Milvus v3.0.x と互換性のある Dedicated クラスターで要素レベルの null を許可するサブフィールド（On-Demand クラスターではまだ利用できません）は除きます。既存の StructArray フィールドに追加されたサブフィールドの場合、既存のエンティティは各 Struct 要素内のそのサブフィールドに対して `NULL` を返します。
+StructArray フィールドの場合、既存のエンティティは新しい StructArray フィールドのすべてのサブフィールドに対して `NULL` を返します。新しいエンティティは、フィールド全体に `NULL` を指定するか、すべての Struct 要素のすべてのサブフィールドに有効な値を指定する必要があります。ただし、Milvus v3.0.x と互換性のある Dedicated クラスターの要素レベルで Null 許容のサブフィールドは除きます（オンデマンドクラスターではまだ利用できません）。既存の StructArray フィールドに追加されたサブフィールドの場合、既存のエンティティは各 Struct 要素のそのサブフィールドに対して `NULL` を返します。
 
-### 既存のコレクションに BM25 字句検索を追加できますか？\{#can-i-add-bm25-lexical-search-to-an-existing-collection}
+### 既存のコレクションに BM25 語彙検索を追加できますか？\{#can-i-add-bm25-lexical-search-to-an-existing-collection}
 
-はい。コレクションにアナライザーが有効な `VARCHAR` フィールドがすでに存在する場合は、BM25 Function とその生成スパースベクトルフィールドを字句検索用に追加できます。このワークフローでは、Zilliz Cloud は同じスキーマ変更で Function、新しい `SPARSE_FLOAT_VECTOR` 出力フィールド、およびバインドされたインデックス定義を追加します。このスキーマ変更ワークフローでは、既存の `TEXT` フィールドを BM25 の入力として使用できません。`TEXT` 入力を使用するには、コレクションの作成時にフィールドと BM25 Function を定義します。
+はい。コレクションにアナライザーが有効な `VARCHAR` フィールドがすでに存在する場合、語彙検索用の BM25 Function とその生成スパースベクトルフィールドを追加できます。このワークフローでは、Zilliz Cloud が Function、新しい `SPARSE_FLOAT_VECTOR` 出力フィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加します。このスキーマ変更ワークフローでは、既存の `TEXT` フィールドを BM25 の入力として使用できません。`TEXT` 入力を使用するには、コレクションの作成時にフィールドと BM25 Function を定義してください。
 
-`add_function_field()` を呼び出すときは、新しい出力フィールド用に、`metric_type="BM25"` を指定した `SPARSE_INVERTED_INDEX` インデックスを 1 つ含む `index_params` オブジェクトを指定します。Zilliz Cloud は、同じスキーマ変更の一部として、インデックス定義を生成フィールドにバインドします。
+`add_function_field()` を呼び出すときは、新しい出力フィールド用に、`metric_type="BM25"` を指定した 1 つの `SPARSE_INVERTED_INDEX` インデックスを含む `index_params` オブジェクトを指定します。Zilliz Cloud は、同じスキーマ変更の一部としてインデックス定義を生成フィールドにバインドします。
 
 ### Function とその生成ベクトルフィールドを削除するにはどうすればよいですか？\{#how-do-i-drop-a-function-and-its-generated-vector-field}
 
-Function 名を指定して `drop_function_field()` を呼び出します。このスキーマ変更ワークフローでは、Zilliz Cloud は Function の入力フィールドを保持したまま、Function、その生成ベクトルフィールド、および関連するインデックスをまとめて削除します。
+Function 名を指定して `drop_function_field()` を呼び出します。このスキーマ変更ワークフローでは、Zilliz Cloud が Function の入力フィールドを保持したまま、Function、その生成ベクトルフィールド、および関連するインデックスをまとめて削除します。
 
 ### コレクションスキーマを変更した後、待機する必要がありますか？\{#do-i-need-to-wait-after-altering-a-collection-schema}
 
-通常、手動で待機する必要はありません。次の操作が更新後のスキーマに依存する場合は、まず `describe_collection()` を呼び出して、Zilliz Cloud が現在返すスキーマを確認できます。
+通常、手動で待機する必要はありません。次の操作が更新されたスキーマに依存する場合は、先に `describe_collection()` を呼び出して、Zilliz Cloud が現在返すスキーマを確認できます。
 
-分散デプロイでは、Zilliz Cloud のコンポーネントがコレクションメタデータを更新する間、短い伝播期間が発生することがあります。スキーマ変更直後の操作がスキーマ関連のエラーで失敗した場合は、スキーマを更新して操作を再試行してください。
+分散デプロイメントでは、Zilliz Cloud のコンポーネントがコレクションメタデータを更新する間、短い伝播期間が発生することがあります。スキーマ変更直後の操作がスキーマ関連のエラーで失敗する場合は、スキーマを更新して操作を再試行してください。
 
 
 ### 追加したベクトルサブフィールドが FieldNotLoaded エラーで失敗するのはなぜですか？\{#why-does-an-added-vector-sub-field-fail-with-a-fieldnotloaded-error}
 
-ベクトルサブフィールドを追加してそのインデックスを作成した後も、コレクションが準備完了を報告していても、新しいサブフィールドに対するクエリがエラー 2027（`FieldNotLoaded`）で失敗する場合があります。コレクションをリリースしてから再度ロードしてください。クエリはその後、新しいサブフィールドを対象とするようになります。
+ベクトルサブフィールドを追加してそのインデックスを作成した後も、コレクションが準備完了を報告していても、新しいサブフィールドに対するクエリはエラー 2027（`FieldNotLoaded`）で失敗する場合があります。コレクションを解放して再ロードしてください。その後、クエリは新しいサブフィールドを対象にするようになります。
 
 
-### フィールドを削除した後、ストレージ容量はいつ解放されますか？\{#when-is-storage-space-reclaimed-after-dropping-a-field}
+### フィールドの削除後にストレージ容量が再利用されるのはいつですか？\{#when-is-storage-space-reclaimed-after-dropping-a-field}
 
-フィールドを削除すると、そのフィールドは現在のスキーマおよび通常の query/search の可視性から削除されますが、そのフィールドの履歴データがオブジェクトストレージから直ちに物理削除されるわけではありません。
+フィールドを削除すると、そのフィールドは現在のスキーマおよび通常のクエリ/search 可視性から削除されますが、そのフィールドの履歴データがオブジェクトストレージから直ちに物理削除されるわけではありません。
 
-ストレージ容量は、後で Compaction 中に解放される場合があります。Compaction は、既存のデータファイルを再編成して新しい、よりコンパクトなファイルにするバックグラウンドプロセスです。フィールドを削除した後、新しく Compaction されたファイルは現在のスキーマに従い、削除されたフィールドを除外します。Zilliz Cloud は、フィールド削除後にストレージ容量が即座に、または一定時間で削減されることを保証しません。
+ストレージ容量は、後で Compaction 中に再利用されることがあります。Compaction は、既存のデータファイルを新しくよりコンパクトなファイルに再編成するバックグラウンドプロセスです。フィールドが削除されると、新しく Compaction されたファイルは現在のスキーマに従い、削除されたフィールドを含めません。Zilliz Cloud は、フィールドの削除後にストレージ容量が直ちに、または一定時間内に削減されることを保証しません。
 
-### ダイナミックフィールドのキーと同じ名前のスカラーフィールドを追加するとどうなりますか？\{#what-happens-if-i-add-a-scalar-field-with-the-same-name-as-a-dynamic-field-key}
+### 動的フィールドのキーと同じ名前のスカラーフィールドを追加するとどうなりますか？\{#what-happens-if-i-add-a-scalar-field-with-the-same-name-as-a-dynamic-field-key}
 
-ダイナミックフィールドが有効な場合、既存のダイナミックフィールドキーと同じ名前のスカラーフィールドを追加できます。新しいスカラーフィールドは通常のクエリ出力でダイナミックフィールドキーをマスクしますが、元のダイナミックデータは `$meta` に保持されます。
+動的フィールドが有効な場合、既存の動的フィールドキーと同じ名前のスカラーフィールドを追加できます。新しいスカラーフィールドは通常のクエリ出力で動的フィールドキーをマスクしますが、元の動的データは `$meta` に保持されます。
 
-たとえば、既存のエンティティが `source` という名前のダイナミックキーを格納しており、その後で `source` という名前のスカラーフィールドを追加すると、`source` の通常の出力はスカラーフィールドを指します。元のダイナミック値を取得するには、`$meta["source"]` などの `$meta` パス構文を使用します。
+たとえば、既存のエンティティが `source` という名前の動的キーを格納しており、後で `source` という名前のスカラーフィールドを追加するとします。この場合、`source` の通常の出力はスカラーフィールドを参照します。元の動的値にアクセスするには、`$meta["source"]` などの `$meta` パス構文を使用します。
