@@ -572,6 +572,10 @@ test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-ru
   assert.ok(events.every(e => e.attempt === 1 && e.outcome === 'completed' &&
     Number.isInteger(e.elapsedMs) && e.elapsedMs >= 0))
   assert.equal(events.some(e => e.stage === 'push'), false)
+  for (const site of ['en', 'zh-CN']) {
+    const stages = events.filter(e => e.stage.startsWith(`validation.${site}.`)).map(e => e.stage)
+    assert.equal(stages[0], `validation.${site}.setup`)
+  }
   assert.equal(events.filter(e => e.stage.startsWith('validation.en.check-')).length, 4)
   assert.equal(events.filter(e => e.stage.startsWith('validation.zh-CN.check-')).length, 4)
   assert.doesNotMatch(JSON.stringify(events), /FIXTURE_ROOT|GH_TOKEN|never-sent|test -z/)
@@ -1246,7 +1250,9 @@ test('[WP4a-4] Routing separation skips tooling-only (Nginx 301 & SDK shared-doc
     { 'generated/en/sidebars/guides.sidebar.js': 'module.exports = []\n' },
     'bad: touch dev-owned sidebar on master',
   )
+  const planningEvents = []
   const forbiddenRes = await publishPureGitGuides({
+    onTiming: event => planningEvents.push(event),
     repositoryRoot: fx.masterRoot,
     remote: 'replay',
     targetBranch: 'dev',
@@ -1257,6 +1263,8 @@ test('[WP4a-4] Routing separation skips tooling-only (Nginx 301 & SDK shared-doc
     environment: cleanLarkEnv(),
     dependencies: offlineDeps(),
   })
+  assert.equal(planningEvents.at(-1).stage, 'plan')
+  assert.equal(planningEvents.at(-1).outcome, 'failed')
   assert.equal(forbiddenRes.status, 'publish_failed')
   assert.equal(forbiddenRes.failure.code, 'FORBIDDEN_DEV_OWNED_PATH')
   assert.equal(syncDevCheckout(fx), devAfterZero)

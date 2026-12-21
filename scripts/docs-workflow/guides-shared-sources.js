@@ -296,6 +296,15 @@ function createPagePlanner(options, data, imageBaseUrl) {
 // For isolated replay of a trusted, freshly synthesized candidate only.
 // This never selects an execution path or authenticates an external artifact.
 async function inspectSharedReuse(options) {
+  try {
+    return await inspectPreparedPages(options)
+  } catch {
+    // The preparation and its errors may include internal paths or tokens.
+    throw new Error('Unable to verify Shared reuse inputs')
+  }
+}
+
+async function inspectPreparedPages(options) {
   const {repositoryRoot, baselineRoot, preparation: data} = options
   fetch.pinnedCommit(repositoryRoot, data.master_commit)
   fetch.pinnedCommit(baselineRoot, data.dev_commit)
@@ -316,7 +325,12 @@ async function inspectSharedReuse(options) {
     if (decision.reuse) {
       regeneration.validateRegenerationEvidence(decision.reuse.proof, previousReceipt)
       if (!engineMatches) result.reason = 'engine'
-      else result.outputs = previousReceipt.outputs.map(({manual, path, sha256}) => ({manual, path, sha256}))
+      else {
+        const outputs = previousReceipt.outputs.map(({manual, path, sha256}) => [manual, path, sha256])
+        outputs.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+        result.outputCount = outputs.length
+        result.outputDigest = fetch.digest(JSON.stringify(outputs))
+      }
     }
     results.push(result)
   }

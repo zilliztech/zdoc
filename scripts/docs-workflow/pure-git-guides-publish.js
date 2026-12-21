@@ -793,6 +793,7 @@ function attemptTimer(attempt, observe) {
 
 function runCallerValidationCommands({ commands, worktree, dependencyRoot, site, environment, timing }) {
   if (!Array.isArray(commands) || commands.length === 0) return
+  timing(`validation.${site}.setup`)
   if (dependencyRoot && fs.existsSync(path.join(dependencyRoot, 'node_modules'))) {
     linkWorkspaceDependencies(dependencyRoot, worktree)
   }
@@ -1962,6 +1963,7 @@ async function publishPureGitGuides(options = {}) {
       })
 
       if (plan.forbiddenDevOwned.length > 0) {
+        timing(null, 'failed')
         return makeResult(
           {
             status: 'publish_failed',
@@ -2030,6 +2032,7 @@ async function publishPureGitGuides(options = {}) {
 
       if (production) {
         phase = 'validation'
+        timing('validation.preflight')
         for (const [site, affected] of [['en', plan.en.affected], ['zh-CN', plan.zh.affected]]) {
           if (!affected) continue
           const commands = siteValidationCommands[site]

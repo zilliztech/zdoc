@@ -277,17 +277,20 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
       assert.equal(result.page, 'sample')
       if (label === 3) {
         assert.equal(result.reason, 'eligible')
-        assert.equal(result.outputs.length, 2)
+        assert.equal(result.outputCount, 2)
+        assert.equal(result.engineMatches, true)
+        assert.doesNotMatch(JSON.stringify(report), /content\/en|rec0|receipt\.json/)
         const forced = await generateSharedSources({...options, candidate: structuredClone(options.candidate),
           plan: structuredClone(options.plan), preparation: structuredClone(options.preparation),
           forceRebuild: true, out: options.out + '-full', scratch: options.scratch + '-full'}, {fetchOld})
         assert.equal(forced.outcomes[0].status, 'success')
-        const outputs = forced.outcomes[0].outputs.map(({manual, path, sha256}) => ({manual, path, sha256}))
-        assert.deepEqual(result.outputs, outputs)
-        await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /not prepared/)
+        const outputs = forced.outcomes[0].outputs.map(({manual, path, sha256}) => [manual, path, sha256])
+        outputs.sort(([a], [b]) => a.localeCompare(b))
+        assert.equal(result.outputDigest, adapter.digest(JSON.stringify(outputs)))
+        await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /^Error: Unable to verify Shared reuse inputs$/)
       } else {
         assert.equal(result.reason, label === 5 ? 'identity' : 'record')
-        assert.equal(result.outputs, undefined)
+        assert.equal(result.outputDigest, undefined)
       }
     }
     logs.length = 0

@@ -658,6 +658,9 @@ describe('toc control-plane', () => {
   it('reads pinned multi-byte page bodies in order and stops on a missing listed object', async () => {
     const repo = makeTempDir('toc-cp-batch-')
     buildEnFixture(repo)
+    // Put the page definition and its body on opposite sides of a 128-blob batch.
+    writeFileTree(repo, Object.fromEntries(Array.from({ length: 127 }, (_, i) =>
+      [`cloud-docs/guides/pages/aaa-${i}/source.md`, `# 见出し ${i}\n`])))
     const source = 'cloud-docs/guides/pages/cloud-guide/source.md'
     writeFileSync(join(repo, source), '# 测试指南\n\n## More details\n')
     const masterCommit = initGitCommit(repo)
