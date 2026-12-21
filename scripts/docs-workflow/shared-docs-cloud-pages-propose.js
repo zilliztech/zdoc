@@ -1296,7 +1296,9 @@ async function proposeCloudPages({
                 continue
             }
             owners.set(watcher.name, entry.base_pin)
-            syntheticLock.watchers[watcher.name] = { ...(lock.watchers[watcher.name] ?? {}), commit: entry.base_pin }
+            // The synthetic lock re-reads the recorded deferral base explicitly: a pending
+            // retry range on the real lock must not override that base pin.
+            syntheticLock.watchers[watcher.name] = { commit: entry.base_pin }
         }
         if (owners.size > 0) {
             let revivalDiff

@@ -20,13 +20,14 @@ test('package scripts expose stable focused and aggregate replay harness entrypo
     'test:replay:translation': 'node --test scripts/docs-workflow/replay-translation-publication-fifo.test.js scripts/docs-workflow/replay-translation-monitor-artifacts.test.js',
     'test:replay:shared-pages': 'node --test --test-concurrency=4 scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js',
     'test:replay:cloud-pages': 'node --test scripts/docs-workflow/replay-cloud-pages.test.js',
+    'test:replay:shared-docs-cloud-pages': 'node --test scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js',
     'test:replay:git-toc': 'node --test scripts/docs-workflow/replay-git-toc.test.js',
     'test:replay:pure-git-publish': 'node --test scripts/docs-workflow/replay-pure-git-publish.test.js',
     'test:replay:localized-pages': 'node --test scripts/docs-workflow/replay-localized-pages.test.js',
     'test:replay:requested': 'node --test scripts/docs-workflow/replay-requested-guides.test.js',
     'test:workflow-matrix': 'node --test scripts/docs-workflow/select-tests-for-changes.test.js',
     'test:for-change': 'node scripts/docs-workflow/select-tests-for-changes.js',
-    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js',
+    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js',
     'test:replay:all': 'pnpm run test:replay && pnpm run test:replay:translation',
   }
   for (const [name, command] of Object.entries(expected)) assert.equal(scripts[name], command, name)
@@ -119,7 +120,7 @@ test('operator and agent prose name the replay harness selection contract', () =
   assert.match(readme, /master-tooling-sync\.json/u)
   assert.match(agents, /^### Replay harness selection$/mu)
   assert.match(agents, /^### Master\/dev branch ownership$/mu)
-  for (const command of ['pnpm test:replay:fetch', 'pnpm test:replay:recovery', 'pnpm test:replay:translation', 'pnpm test:replay:cloud-pages', 'pnpm test:replay:git-toc', 'pnpm test:replay:pure-git-publish', 'pnpm test:replay:all']) {
+  for (const command of ['pnpm test:replay:fetch', 'pnpm test:replay:recovery', 'pnpm test:replay:translation', 'pnpm test:replay:cloud-pages', 'pnpm test:replay:shared-docs-cloud-pages', 'pnpm test:replay:git-toc', 'pnpm test:replay:pure-git-publish', 'pnpm test:replay:all']) {
     assert.equal(agents.includes(command), true, command)
   }
   assert.equal(agents.includes('pnpm test:for-change'), true)
