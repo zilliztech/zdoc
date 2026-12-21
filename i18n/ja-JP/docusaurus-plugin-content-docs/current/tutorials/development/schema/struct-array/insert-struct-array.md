@@ -1,16 +1,16 @@
 ---
-title: "StructArray フィールドへのデータの挿入 | Cloud"
+title: "StructArray フィールドへのデータ挿入 | Cloud"
 slug: /insert-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "各エンティティに構造化要素の順序付きリストが含まれる場合は、StructArray フィールドにデータを挿入します。挿入ペイロードでは、StructArray フィールドはオブジェクトの配列として表されます。各オブジェクトは 1 つの Struct 要素を表し、コレクションスキーマで定義された Struct サブフィールド名を使用します。 | Cloud"
+description: "各エンティティが構造化要素の順序付きリストを含む場合に、StructArray フィールドへデータを挿入します。挿入ペイロードでは、StructArray フィールドはオブジェクトの配列で表されます。各オブジェクトは 1 つの Struct 要素を表し、コレクションスキーマで定義されている Struct サブフィールド名を使用します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-insert-struct-array
-sidebar_label: "StructArray フィールドへのデータの挿入"
+sidebar_label: "StructArray フィールドへのデータ挿入"
 sidebar_position: 3
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/insert-data-into-structarray-fields.md"
 
@@ -20,39 +20,39 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# StructArray フィールドへのデータの挿入
+# StructArray フィールドへのデータ挿入
 
-各エンティティに構造化要素の順序付きリストが含まれる場合は、StructArray フィールドにデータを挿入します。挿入ペイロードでは、StructArray フィールドはオブジェクトの配列として表されます。各オブジェクトは 1 つの Struct 要素を表し、コレクションスキーマで定義された Struct サブフィールド名を使用します。
+各エンティティが構造化要素の順序付きリストを含む場合に、StructArray フィールドへデータを挿入します。挿入ペイロードでは、StructArray フィールドはオブジェクトの配列で表されます。各オブジェクトは 1 つの Struct 要素を表し、コレクションスキーマで定義されている Struct サブフィールド名を使用します。
 
-このページでは、[StructArray フィールドの作成](./create-struct-array) で作成する `tech_articles` コレクションを使用します。各エンティティは技術記事で、`chunks` フィールドには記事のチャンクが Struct 要素として保存されます。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。各エンティティは技術記事であり、`chunks` フィールドには記事のチャンクが Struct 要素として格納されます。
 
 ## 事前準備\{#before-you-begin}
 
 コレクションスキーマに `chunks` StructArray フィールドがすでに含まれていることを確認してください。
 
-| フィールド | 型 | 挿入値 |
+| フィールド | 型 | 挿入する値 |
 | --- | --- | --- |
-| `doc_id` | `INT64` | 記事 ID。 |
-| `title` | `VARCHAR` | 記事タイトル。 |
-| `category` | `VARCHAR` | 記事カテゴリ。 |
-| `title_vector` | `FLOAT_VECTOR` | 記事レベルのエンベディング。 |
-| `chunks` | `ARRAY` | チャンクオブジェクトのリスト。 |
+| `doc_id` | `INT64` | 記事 ID |
+| `title` | `VARCHAR` | 記事のタイトル |
+| `category` | `VARCHAR` | 記事のカテゴリ |
+| `title_vector` | `FLOAT_VECTOR` | 記事レベルの埋め込み |
+| `chunks` | `ARRAY` | チャンクオブジェクトのリスト |
 
 `chunks` 内の各オブジェクトは、Struct スキーマに従う必要があります。
 
-| サブフィールド | 型 | 挿入値 |
+| サブフィールド | 型 | 挿入する値 |
 | --- | --- | --- |
-| `text` | `VARCHAR` | チャンクのテキスト。 |
-| `section` | `VARCHAR` | `index`、`search`、`filter` などのセクション名。 |
-| `page` | `INT64` | ページ番号または論理位置。 |
-| `quality_score` | `FLOAT` | チャンクレベルのスコア。 |
-| `has_code` | `BOOL` | チャンクにコードが含まれているかどうか。 |
-| `emb_list_vector` | `FLOAT_VECTOR` | EmbeddingList 検索用に書き込まれるベクトル。 |
-| `emb` | `FLOAT_VECTOR` | 要素レベルの検索用に書き込まれるベクトル。 |
+| `text` | `VARCHAR` | チャンクのテキスト |
+| `section` | `VARCHAR` | セクション名（`index`、`search`、`filter` など） |
+| `page` | `INT64` | ページ番号または論理位置 |
+| `quality_score` | `FLOAT` | チャンクレベルのスコア |
+| `has_code` | `BOOL` | チャンクにコードが含まれているかどうか |
+| `emb_list_vector` | `FLOAT_VECTOR` | EmbeddingList 検索用に書き込むベクトル |
+| `emb` | `FLOAT_VECTOR` | 要素レベルの検索用に書き込むベクトル |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-挿入ペイロードでは、`chunks` は通常のフィールドであり、その値は Struct オブジェクトの配列です。各オブジェクト内では、`text` や `emb` などのサブフィールド名を使用します。`chunks[text]` や `chunks[emb]` などのパス構文は、挿入後にインデックスを作成する場合、検索を実行する場合、フィルターを作成する場合、または出力フィールドを指定する場合にのみ使用します。
+挿入ペイロードでは、`chunks` は値が Struct オブジェクトの配列である通常のフィールドです。各オブジェクト内では、`text` や `emb` などのサブフィールド名を使用します。`chunks[text]` や `chunks[emb]` などのパス構文は、挿入後にインデックスを作成する、検索を実行する、フィルターを作成する、または出力フィールドを指定する場合にのみ使用します。
 
 </Admonition>
 
@@ -89,11 +89,11 @@ import TabItem from '@theme/TabItem';
 }
 ```
 
-`emb_list_vector` と `emb` は、異なる検索モードをサポートするため、別々のベクトルサブフィールドです。EmbeddingList 検索では、StructArray フィールド内のすべてのベクトルを 1 つのエンベディングリストとして扱い、`MAX_SIM*` メトリクスを使用してエンティティレベルの結果を返します。要素レベルの検索では、各 Struct 要素を個別に検索し、一致した要素のオフセットを返すことができます。この例では、簡潔にするために同じベクトル値を両方のフィールドに保存しています。本番アプリケーションでは、両方の検索モードで同じチャンクエンベディングを使用する場合は両方のサブフィールドに同じエンベディングを保存でき、2 つの検索モードで異なる表現を使用する場合は異なるエンベディングを保存できます。
+`emb_list_vector` と `emb` は、異なる検索モードをサポートするため、別々のベクトルサブフィールドです。EmbeddingList 検索では、StructArray フィールド内のすべてのベクトルを 1 つの埋め込みリストとして扱い、`MAX_SIM*` メトリクスを使用してエンティティレベルの結果を返します。要素レベルの検索では、各 Struct 要素を個別に検索し、一致した要素のオフセットを返すことができます。この例では、簡便のため、同じベクトル値を両方のフィールドに格納しています。本番アプリケーションでは、両方の検索モードが同じチャンク埋め込みを使用する場合は同じ埋め込みを両方のサブフィールドに格納でき、2 つの検索モードが異なる表現を使用する場合は異なる埋め込みを格納できます。
 
 ## 行を挿入する\{#insert-rows}
 
-挿入操作を使用して、次の 3 つのエンティティを書き込みます。各エンティティには、必要な Struct サブフィールドがすべて含まれます。Go の例では列ベースの入力を使用します。各マップは、1 つのエンティティのサブフィールド配列をグループ化します。
+次の 3 つのエンティティを書き込むには、挿入操作を使用します。各エンティティには、必須の Struct サブフィールドがすべて含まれます。Go の例では列ベースの入力を使用します。各マップが 1 つのエンティティのサブフィールド配列をまとめます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -903,9 +903,9 @@ curl --request POST \
 
 </Tabs>
 
-## null 許容の StructArray フィールドへの挿入\{#insert-into-nullable-structarray-fields}
+## NULL 許容の StructArray フィールドに挿入する\{#insert-into-nullable-structarray-fields}
 
-このオプションの例は、親の `chunks` フィールドが null 許容を有効にして作成された場合にのみ実行します。NULL はフィールド全体に適用され、個々の Struct 要素やサブフィールドには適用されません。空の配列は存在する値であり、NULL ではありません。
+親の `chunks` フィールドが NULL 許容で作成されている場合にのみ、この任意の例を実行します。NULL はフィールド全体に適用され、個々の Struct 要素やサブフィールドには適用されません。空の配列は存在する値であり、NULL ではありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1084,23 +1084,23 @@ curl --request POST \
 
 </Tabs>
 
-NULL 以外の StructArray 値では、必須のすべてのサブフィールドに有効な値を指定します。同じエンティティ内で、NULL のサブフィールド配列と存在するサブフィールド配列を混在させないでください。
+NULL でない StructArray 値の場合、必須のすべてのサブフィールドに有効な値を指定します。同じエンティティ内で、NULL のサブフィールド配列と値が存在するサブフィールド配列を混在させないでください。
 
-Struct 要素自体を null にすることはできません。次のセクションで説明するように、要素単位で null を許容するサブフィールドは、個々の Struct 要素内で null 値を保持できます。
+Struct 要素自体を NULL にすることはできません。要素単位で NULL を許容するサブフィールドは、次のセクションで説明するように、個々の Struct 要素内で NULL 値を保持できます。
 
 
 <Admonition type="info" icon="📘" title="Notes">
 
-バージョンとデプロイの可用性については、[StructArray の制限](./struct-array-limits) を参照してください。既存のコレクションに追加する StructArray フィールドは null 許容である必要があり、既存のエンティティでは追加されたフィールド全体が NULL になります。
+バージョンおよびデプロイでの利用可否については、[StructArray の制限](./struct-array-limits) を参照してください。既存のコレクションに追加する StructArray フィールドは NULL 許容である必要があります。既存のエンティティでは、追加されたフィールド全体が NULL になります。
 
 </Admonition>
 
-## 個々の Struct 要素に null 値を挿入する\{#insert-null-values-for-individual-struct-elements}
+## 個々の Struct 要素に NULL 値を挿入する\{#insert-null-values-for-individual-struct-elements}
 
-要素単位で null を許容するサブフィールドは、一部の Struct 要素では null 値を保持し、他の Struct 要素では有効な値を保持できます。次の例では、`chunks` Struct スキーマで、`nullable=True` を指定した `lang` VARCHAR サブフィールドと、`nullable=True` および `element_nullable=True` を指定した `tags` 配列サブフィールドが定義されていることを前提としています。スキーマ定義の完全な例については、[Struct 要素で null 値を許可する](./create-struct-array) を参照してください。
+要素単位で NULL を許容するサブフィールドは、一部の Struct 要素では NULL 値を保持し、他の要素では有効な値を保持できます。次の例では、`chunks` Struct スキーマが、`nullable=True` を持つ `lang` VARCHAR サブフィールドと、`nullable=True` および `element_nullable=True` を持つ `tags` 配列サブフィールドを定義していることを前提としています。完全なスキーマ定義については、[Struct 要素で NULL 値を許可する](./create-struct-array) を参照してください。
 
 
-Struct 要素内で、要素単位で null を許容するサブフィールドを `None` に設定するか、省略します。どちらも null 値を保存します。
+Struct 要素内で、要素単位で NULL を許容するサブフィールドを `None` に設定するか、省略します。どちらの場合も NULL 値が格納されます。
 
 ```python
 client.insert(
@@ -1139,20 +1139,20 @@ client.insert(
 )
 ```
 
-2 番目の Struct 要素では、`lang` が明示的に null に設定され、`tags` が省略されているため、Zilliz Cloud はその要素で両方に null を保存します。その他のサブフィールドでは、引き続きすべての Struct 要素で値が必要です。また、Struct 要素自体を null にすることはできません。配列サブフィールドでは、`None` は null の内部配列を保存し、`[]` は空の内部配列を保存します。
+2 つ目の Struct 要素では、`lang` が明示的に NULL であり、`tags` が省略されているため、Zilliz Cloud はその要素内の両方に NULL を格納します。その他のサブフィールドには引き続きすべての Struct 要素で値が必要であり、Struct 要素自体を NULL にすることはできません。配列サブフィールドでは、`None` は NULL の内部配列を格納し、`[]` は空の内部配列を格納します。
 
 
-後続の操作では、null のサブフィールド値は次のように動作します。
+NULL のサブフィールド値は、後続の操作で次のように動作します。
 
 - クエリ結果では、その要素のサブフィールド値として `null` が返されます。
 
-- フィルターでは、null 値により要素の述語は false ではなく unknown になります。これをテストするには、`element_filter` または `MATCH_*` 内で `$[lang] is null` または `$[lang] is not null` を使用します。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
+- フィルターでは、NULL 値によって要素の述語が false ではなく unknown になります。`element_filter` または `MATCH_*` 内で `$[lang] is null` または `$[lang] is not null` を使用してテストします。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
-- 要素単位で null を許容するベクトルサブフィールドの null ベクトルは、検索の対象になりません。
+- 要素単位で NULL を許容するベクトルサブフィールド内の NULL ベクトルは、検索の対象になりません。
 
-## 挿入されたデータを検証する\{#validate-inserted-data}
+## 挿入したデータを検証する\{#validate-inserted-data}
 
-コレクションをロードする前に、[StructArray フィールドのインデックス作成](./index-struct-array) の説明に従って、必要なベクトルインデックスを作成してください。以下の例では、ロードが完了するのを待ってから、選択したサブフィールドをクエリします。cURL の場合は、ロード状態のレスポンスを確認するために `jq` をインストールしてください。bounded-staleness 整合性では、挿入直後のクエリに新しい行が含まれない場合があります。書き込みが可視になった後でクエリを繰り返すか、サンプルコレクションの作成時に strong 整合性を構成してください。
+コレクションをロードする前に、[StructArray フィールドにインデックスを作成する](./index-struct-array) の説明に従って、必要なベクトルインデックスを作成します。次の例では、ロードの完了を待ってから、選択したサブフィールドをクエリします。cURL の場合は、ロード状態のレスポンスを確認するために `jq` をインストールします。Bounded 一貫性では、挿入直後のクエリに新しい行が含まれない場合があります。書き込みが可視になった後にクエリを再実行するか、サンプルコレクションの作成時に Strong 一貫性を設定してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1356,41 +1356,41 @@ curl --request POST \
 
 </Tabs>
 
-`chunks[text]` などの StructArray フィールドパスは、クエリ、検索、フィルター、またはインデックスの作成時にのみ使用します。挿入ペイロードでは、引き続き `chunks` の下にネストされたオブジェクトを使用してください。
+`chunks[text]` などの StructArray フィールドパスは、クエリ、検索、フィルター、またはインデックス作成の際にのみ使用します。挿入ペイロードでは、引き続き `chunks` の下にネストされたオブジェクトを使用する必要があります。
 
-## 挿入のルール\{#insert-rules}
+## 挿入ルール\{#insert-rules}
 
 | ルール | 説明 |
 | --- | --- |
-| StructArray フィールドにはオブジェクトの配列を使用します。 | `chunks` の値はリストで、リスト内の各項目は Struct 要素です。 |
-| 各 Struct 要素の内部ではサブフィールド名を使用します。 | `chunks` の内部には `{"text": "...", "emb": [...]}` を挿入し、`{"chunks[text]": "..."}` は挿入しません。 |
-| Struct スキーマに一致させます。 | 各 Struct 要素は、Struct スキーマで定義されたサブフィールドを使用する必要があります。要素単位で null を許容するサブフィールドは、Struct 要素内で省略するか、`None` に設定できます。 |
-| ベクトルの次元を一致させます。 | ベクトル値は、それぞれのベクトルサブフィールドに設定された `dim` と一致する必要があります。 |
+| StructArray フィールドにはオブジェクトの配列を使用します。 | `chunks` の値はリストであり、リスト内の各項目は Struct 要素です。 |
+| 各 Struct 要素内ではサブフィールド名を使用します。 | `chunks` 内には `{"text": "...", "emb": [...]}` を挿入し、`{"chunks[text]": "..."}` は挿入しません。 |
+| Struct スキーマに一致させます。 | 各 Struct 要素は、Struct スキーマで定義されたサブフィールドを使用する必要があります。要素単位で NULL を許容するサブフィールドは、Struct 要素内で省略するか `None` に設定できます。 |
+| ベクトルの次元を一致させます。 | ベクトル値は、そのベクトルサブフィールドに構成された `dim` と一致する必要があります。 |
 | `max_capacity` を守ります。 | 1 つのエンティティ内の Struct 要素数は、StructArray フィールドの `max_capacity` を超えてはなりません。 |
 | 検索モードごとに別々のベクトルサブフィールドを使用します。 | EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、両方のベクトルサブフィールドにベクトル値を書き込みます。 |
-| `null` は、フィールドが null 許容の場合にのみ使用します。 | null を許容しない StructArray フィールドには、有効な StructArray 値が必要です。 |
+| `null` はフィールドが NULL 許容の場合にのみ使用します。 | NULL 非許容の StructArray フィールドには、有効な StructArray 値が必要です。 |
 
 
 ## よくある間違い\{#common-mistakes}
 
-- 挿入ペイロードで `chunks[text]` などのフィールドパスを使用することです。
+- 挿入ペイロードで `chunks[text]` などのフィールドパスを使用しています。
 
-- Struct 要素から、要素単位で null を許容しないサブフィールドを省略することです。
+- 要素単位で NULL を許容しないサブフィールドを Struct 要素から省略しています。
 
-- 次元が正しくないベクトルを挿入することです。
+- 次元が正しくないベクトルを挿入しています。
 
-- `max_capacity` で許可される数を超える Struct 要素を挿入することです。
+- `max_capacity` で許可される数を超える Struct 要素を挿入しています。
 
-- サブフィールドが要素単位で null を許容しない場合に、Struct 要素内でそのサブフィールドを `None` に設定すること、または `[None, {...}]` のような null の Struct 要素を挿入することです。
+- サブフィールドが要素単位で NULL を許容しないのに、Struct 要素内でそのサブフィールドを `None` に設定したり、`[None, {...}]` のような NULL の Struct 要素を挿入したりしています。
 
-- `emb_list_vector` にのみベクトルを書き込み、その後 `chunks[emb]` に対して要素レベルの検索を実行しようとすることです。
+- ベクトルを `emb_list_vector` にのみ書き込んだ後、`chunks[emb]` で要素レベルの検索を実行しようとしています。
 
-- `emb` にのみベクトルを書き込み、その後 `chunks[emb_list_vector]` に対して EmbeddingList 検索を実行しようとすることです。
+- ベクトルを `emb` にのみ書き込んだ後、`chunks[emb_list_vector]` で EmbeddingList 検索を実行しようとしています。
 
 ## 次のステップ\{#next-steps}
 
-1. `chunks[emb_list_vector]`、`chunks[emb]`、およびスカラーサブフィールドのインデックスを作成するには、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
+1. `chunks[emb_list_vector]`、`chunks[emb]`、およびスカラーサブフィールドのインデックスを作成するには、[StructArray フィールドにインデックスを作成する](./index-struct-array) を参照してください。
 
-2. StructArray のベクトルサブフィールドを検索するには、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
+2. StructArray のベクトルサブフィールドを検索するには、[StructArray での基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
-3. null 許容の動作とバージョン固有の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。
+3. NULL 許容の動作とバージョン固有の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。

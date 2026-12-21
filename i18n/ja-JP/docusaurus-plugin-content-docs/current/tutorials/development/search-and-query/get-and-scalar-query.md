@@ -32,7 +32,7 @@ ANN 検索に加えて、Zilliz Cloud はクエリによるメタデータフィ
 
 ## 概要\{#overview}
 
-コレクションには、さまざまな型のスカラーフィールドを格納できます。Zilliz Cloud では、1 つ以上のスカラーフィールドに基づいてエンティティをフィルタリングできます。Zilliz Cloud は、Query、Get、QueryIterator の 3 種類のクエリを提供しています。以下の表では、これら 3 種類のクエリを比較しています。
+コレクションには、さまざまな型のスカラーフィールドを格納できます。Zilliz Cloud では、1つ以上のスカラーフィールドに基づいてエンティティをフィルタリングできます。Zilliz Cloud は、Query、Get、QueryIterator の 3 種類のクエリを提供しています。以下の表では、これら 3 種類のクエリを比較しています。
 
 <table>
    <tr>
@@ -77,7 +77,7 @@ ANN 検索に加えて、Zilliz Cloud はクエリによるメタデータフィ
 
 ## Get の使用\{#use-get}
 
-プライマリキーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という 3 つのフィールドがあることを前提としています。
+主キーでエンティティを検索する必要がある場合は、**Get** メソッドを使用できます。以下のコード例では、コレクションに `id`、`vector`、`color` という 3つのフィールドがあることを前提としています。
 
 ```plaintext
 [
@@ -321,7 +321,7 @@ curl --request POST \
 
 ### 基本的な Query\{#basic-query}
 
-カスタムのフィルタリング条件でエンティティを検索する必要がある場合は、**Query** メソッドを使用します。以下のコード例では、コレクションに `id`、`vector`、`color` という 3 つのフィールドがあることを前提とし、`red` で始まる `color` 値を持つ指定した数のエンティティを返します。
+カスタムのフィルタリング条件でエンティティを検索する必要がある場合は、**Query** メソッドを使用します。以下のコード例では、コレクションに `id`、`vector`、`color` という 3つのフィールドがあることを前提とし、`red` で始まる `color` 値を持つ指定した数のエンティティを返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -501,9 +501,9 @@ curl --request POST \
 
 <a id="Sort-Query-Results"></a>
 
-### クエリ結果の並べ替え | PUBLIC\{#sort-query-results}
+### クエリ結果の並べ替え\{#sort-query-results}
 
-デフォルトでは、Query は結果を未指定の順序で返します。`order_by` パラメーターを使用すると、1 つ以上のスカラーフィールドで結果を並べ替えられます。`order_by` を使用する際は、以下の点に注意してください。
+デフォルトでは、Query は結果を未指定の順序で返します。`order_by` パラメーターを使用すると、1つ以上のスカラーフィールドで結果を並べ替えられます。`order_by` を使用する際は、以下の点に注意してください。
 
 - `order_by` は `limit` と組み合わせて使用する必要があります。
 
@@ -681,7 +681,7 @@ curl --request POST \
 
 #### 複数フィールドによる並べ替え\{#multi-field-sort}
 
-複数のフィールドで一度に並べ替えることができます。結果はまず、リストの最初のフィールドで並べ替えられます。2 つの行でそのフィールドの値が同じ場合、2 番目のフィールドによって順序が決まり、以降も同様です。
+複数のフィールドで一度に並べ替えることができます。結果はまず、リストの最初のフィールドで並べ替えられます。2つの行でそのフィールドの値が同じ場合、2 番目のフィールドによって順序が決まり、以降も同様です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1130,9 +1130,9 @@ curl --request POST \
 
 </Tabs>
 
-### クエリ結果の集計 | PUBLIC\{#aggregate-query-results}
+### クエリ結果の集計\{#aggregate-query-results}
 
-クエリ結果を 1 つ以上のスカラーフィールドでグループ化し、グループごとに集計を計算できます。サポートされている集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
+クエリ結果を 1つ以上のスカラーフィールドでグループ化し、グループごとに集計を計算できます。サポートされている集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
 
 `group_by_fields` を使用する際は、以下の点に注意してください。
 
@@ -1763,7 +1763,7 @@ curl --request POST \
 
 ## QueryIterator の使用\{#use-queryiterator}
 
-ページネーションされたクエリでカスタムのフィルタリング条件に一致するエンティティを検索する必要がある場合は、**QueryIterator** を作成し、その **next()** メソッドを使用してすべてのエンティティを反復処理し、フィルタリング条件を満たすエンティティを検索します。以下のコード例では、コレクションに `id`、`vector`、`color` という 3 つのフィールドがあることを前提とし、`red` で始まる `color` 値を持つすべてのエンティティを返します。
+ページネーションされたクエリでカスタムのフィルタリング条件に一致するエンティティを検索する必要がある場合は、**QueryIterator** を作成し、その **next()** メソッドを使用してすべてのエンティティを反復処理し、フィルタリング条件を満たすエンティティを検索します。以下のコード例では、コレクションに `id`、`vector`、`color` という 3つのフィールドがあることを前提とし、`red` で始まる `color` 値を持つすべてのエンティティを返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1933,7 +1933,7 @@ await foreach (IReadOnlyList<FieldData> batch in client.QueryIteratorAsync(new Q
 
 ## パーティション内でのクエリ\{#queries-in-partitions}
 
-Get、Query、または QueryIterator のリクエストにパーティション名を含めることで、1 つまたは複数のパーティション内でクエリを実行することもできます。以下のコード例では、コレクションに **PartitionA** という名前のパーティションがあることを前提としています。
+Get、Query、または QueryIterator のリクエストにパーティション名を含めることで、1つまたは複数のパーティション内でクエリを実行することもできます。以下のコード例では、コレクションに **PartitionA** という名前のパーティションがあることを前提としています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2266,7 +2266,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-詳細な使用方法、高度な例、ベストプラクティスについては、[Random Sampling](./ramdom-sampling) を参照してください。
+詳細な使用方法、高度な例、ベストプラクティスについては、[ランダムサンプリング](./ramdom-sampling) を参照してください。
 
 </Admonition>
 
@@ -2524,7 +2524,7 @@ curl --request POST \
 
 コレクションに `TIMESTAMPTZ` フィールドがある場合は、クエリ呼び出しで `timezone` パラメーターを設定することで、単一の操作に対してデータベースまたはコレクションのデフォルトタイムゾーンを一時的に上書きできます。これは、操作中に `TIMESTAMPTZ` 値がどのように表示され、比較されるかを制御します。
 
-`timezone` の値は、有効な [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
+`timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
 
 以下の例では、クエリ操作のタイムゾーンを一時的に設定する方法を示します。
 
@@ -2687,4 +2687,3 @@ QueryResp results = await client.QueryAsync(new QueryReq
 </TabItem>
 
 </Tabs>
-

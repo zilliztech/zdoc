@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud は、エンティティをフィルタリングするための比較演算子、範囲演算子、算術演算子、論理演算子、NULL 演算子を提供します。各演算子は特定のフィールド型をサポートしています。 | Cloud"
+description: "Zilliz Cloud は、エンティティをフィルタリングするための比較演算子、範囲演算子、算術演算子、論理演算子、NULL 演算子を提供します。各演算子は特定のフィールド型をサポートします。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-basic-filtering-operators
@@ -26,15 +26,15 @@ Zilliz Cloud は、エンティティをフィルタリングするための比�
 
 <Admonition type="info" icon="📘" title="Notes">
 
-左オペランドには、`status` などのコレクションフィールド、または `struct[0][subfield] > 10` のような特定の要素インデックスにある StructArray のサブフィールドを指定できます。[StructArray 演算子](./struct-array-filtering) を参照してください。
+左辺には、`status` などのコレクションフィールド、または `struct[0][subfield] > 10` のように特定の要素インデックスにある StructArray サブフィールドを指定できます。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
 </Admonition>
 
 ## 比較演算子\{#comparison-operators}
 
-比較演算子は、等しいかどうか、等しくないかどうか、または大小関係に基づいてデータをフィルタリングするために使用します。数値フィールドとテキストフィールドに適用できます。
+比較演算子は、等価性、不等価性、または大小関係に基づいてデータをフィルタリングするために使用します。数値フィールドとテキストフィールドに適用できます。
 
-### サポートされる比較演算子\{#supported-comparison-operators}
+### サポートされている比較演算子\{#supported-comparison-operators}
 
 - `==`（等しい）
 
@@ -48,9 +48,9 @@ Zilliz Cloud は、エンティティをフィルタリングするための比�
 
 - `<=`（以下）
 
-### 例 1: 等しい（`==`）でフィルタリング\{#example-1-filtering-with-equal-to}
+### 例 1：等価（`==`）によるフィルタリング\{#example-1-filtering-with-equal-to}
 
-`status` という名前のフィールドがあり、`status` が "active" であるすべてのエンティティを検索する場合について考えます。等しい演算子 `==` を使用できます。
+`status` という名前のフィールドがあり、`status` が "active" であるすべてのエンティティを検索するとします。この場合は、等価演算子 `==` を使用できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -119,9 +119,9 @@ filter='status == "active"'
 
 </Tabs>
 
-### 例 2: 等しくない（`!=`）でフィルタリング\{#example-2-filtering-with-not-equal-to}
+### 例 2：等しくない（`!=`）によるフィルタリング\{#example-2-filtering-with-not-equal-to}
 
-`status` が "inactive" ではないエンティティを検索するには、次のようにします。
+`status` が "inactive" でないエンティティを検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -190,7 +190,7 @@ filter='status != "inactive"'
 
 </Tabs>
 
-### 例 3: より大きい（`>`）でフィルタリング\{#example-3-filtering-with-greater-than-greater}
+### 例 3：より大きい（`>`）によるフィルタリング\{#example-3-filtering-with-greater-than-greater}
 
 `age` が 30 より大きいすべてのエンティティを検索する場合は、次のようにします。
 
@@ -261,7 +261,7 @@ filter='age > 30'
 
 </Tabs>
 
-### 例 4: より小さいでフィルタリング\{#example-4-filtering-with-less-than}
+### 例 4：より小さい値によるフィルタリング\{#example-4-filtering-with-less-than}
 
 `price` が 100 より小さいエンティティを検索するには、次のようにします。
 
@@ -332,9 +332,9 @@ filter='price < 100'
 
 </Tabs>
 
-### 例 5: 以上（`>=`）でフィルタリング\{#example-5-filtering-with-greater-than-or-equal-to-greater}
+### 例 5：以上（`>=`）によるフィルタリング\{#example-5-filtering-with-greater-than-or-equal-to-greater}
 
-`rating` が 4 以上のすべてのエンティティを検索する場合は、次のようにします。
+`rating` が 4 以上であるすべてのエンティティを検索する場合は、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -403,9 +403,9 @@ filter='rating >= 4'
 
 </Tabs>
 
-### 例 6: 以下でフィルタリング\{#example-6-filtering-with-less-than-or-equal-to}
+### 例 6：以下によるフィルタリング\{#example-6-filtering-with-less-than-or-equal-to}
 
-`discount` が 10% 以下のエンティティを検索するには、次のようにします。
+`discount` が 10% 以下であるエンティティを検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -476,9 +476,9 @@ filter='discount <= 10'
 
 ## 範囲演算子\{#range-operators}
 
-範囲演算子は、特定の値のセットに基づいてデータをフィルタリングするのに役立ちます。Zilliz Cloud は、セットのメンバーシップを確認するための `IN` をサポートしています。
+範囲演算子は、特定の値のセットに基づいてデータをフィルタリングするのに役立ちます。Zilliz Cloud は、セットのメンバーシップチェックに `IN` をサポートしています。
 
-`color` が "red"、"green"、または "blue" のいずれかであるすべてのエンティティを検索する場合は、次のようにします。
+`color` が "red"、"green"、"blue" のいずれかであるすべてのエンティティを検索する場合は、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -547,15 +547,15 @@ filter='color in ["red", "green", "blue"]'
 
 </Tabs>
 
-## パターン一致演算子\{#pattern-matching-operators}
+## パターンマッチング演算子\{#pattern-matching-operators}
 
-パターン一致演算子は、ワイルドカードパターンまたは正規表現に基づいて文字列値をフィルタリングするのに役立ちます。
+パターンマッチング演算子は、ワイルドカードパターンまたは正規表現に基づいて文字列値をフィルタリングするのに役立ちます。
 
-- `LIKE`: 文字列値に対して単純なワイルドカードパターンを一致させるために使用します。たとえば、`name LIKE "Prod%"` は `Prod` で始まる値に一致します。
+- `LIKE`：文字列値に対して単純なワイルドカードパターンを照合するために使用します。たとえば、`name LIKE "Prod%"` は `Prod` で始まる値に一致します。
 
-- `=~`: RE2 正規表現を使用して文字列値を一致させるために使用します。たとえば、`code =~ "E[0-9]{4}"` は `E1001` などのエラーコードを含む値に一致します。
+- `=~`：文字列値を RE2 正規表現と照合するために使用します。たとえば、`code =~ "E[0-9]{4}"` は `E1001` などのエラーコードを含む値に一致します。
 
-- `!~`: RE2 正規表現に一致する文字列値を除外するために使用します。これは `NOT (field =~ "pattern")` と同等です。
+- `!~`：RE2 正規表現に一致する文字列値を除外するために使用します。これは `NOT (field =~ "pattern")` と同等です。
 
 `name` が `Prod` で始まるエンティティを検索するには、次のようにします。
 
@@ -764,13 +764,13 @@ filter='message !~ "^DEBUG"'
 
 </Tabs>
 
-構文、エスケープ、フィールドのサポート、および `NGRAM` などの高速化オプションについては、[パターン一致](./pattern-match) を参照してください。
+構文、エスケープ、フィールドのサポート、および `NGRAM` などの高速化オプションについては、[パターンマッチング](./pattern-match) を参照してください。
 
 ## 算術演算子\{#arithmetic-operators}
 
 算術演算子を使用すると、数値フィールドを含む計算に基づいて条件を作成できます。
 
-### サポートされる算術演算子\{#supported-arithmetic-operators}
+### サポートされている算術演算子\{#supported-arithmetic-operators}
 
 - `+`（加算）
 
@@ -784,9 +784,9 @@ filter='message !~ "^DEBUG"'
 
 - `**`（べき乗）
 
-### 例 1: 剰余（`%`）の使用\{#example-1-using-modulus-percent}
+### 例 1：剰余（`%`）の使用\{#example-1-using-modulus-percent}
 
-`id` が偶数（つまり 2 で割り切れる）であるエンティティを検索するには、次のようにします。
+`id` が偶数（つまり、2 で割り切れる）であるエンティティを検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -855,9 +855,9 @@ filter='id % 2 == 0'
 
 </Tabs>
 
-### 例 2: べき乗（`**`）の使用\{#example-2-using-exponentiation}
+### 例 2：べき乗（`**`）の使用\{#example-2-using-exponentiation}
 
-`price` を 2 乗した値が 1000 より大きいエンティティを検索するには、次のようにします。
+`price` の 2 乗が 1000 より大きいエンティティを検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -928,27 +928,27 @@ filter='price ** 2 > 1000'
 
 <Admonition type="info" icon="📘" title="Notes">
 
-算術演算子は、**単一のフィールドと定数**を含む式のみをサポートします。`price * quantity > 100` のように 2 つのフィールドを算術的に組み合わせる式は現在サポートされておらず、エラーが返されます。複数のフィールドから計算される派生値でフィルタリングする必要がある場合は、挿入時に事前計算した値を別のスカラーフィールドとして保存することを検討してください。
+算術演算子は、**単一のフィールドと定数**を含む式のみをサポートします。`price * quantity > 100` のように 2 つのフィールドを算術的に組み合わせる式は現在サポートされておらず、エラーが返されます。複数のフィールドから計算された派生値でフィルタリングする必要がある場合は、挿入時に計算済みの値を別のスカラーフィールドとして保存することを検討してください。
 
 </Admonition>
 
-## ビット演算子 | PUBLIC\{#bitwise-operators}
+## ビット演算子\{#bitwise-operators}
 
-ビット演算子は、整数フィールドが権限、機能フラグ、ステータスビットなどの複数のフラグをエンコードしている場合に便利です。これらの演算子をフィルタ式で使用すると、整数値内の個々のビットを確認、結合、または比較できます。
+ビット演算子は、整数フィールドが権限、機能フラグ、ステータスビットなどの複数のフラグをエンコードしている場合に便利です。これらの演算子をフィルタ式で使用すると、整数値の個々のビットを確認、結合、または比較できます。
 
-スカラーフィールドでは、ビット演算子は `INT8`、`INT16`、`INT32`、`INT64` などの整数フィールド型に適用されます。
+スカラーフィールドの場合、ビット演算子は `INT8`、`INT16`、`INT32`、`INT64` などの整数フィールド型に適用されます。
 
-### サポートされるビット演算子\{#supported-bitwise-operators}
+### サポートされているビット演算子\{#supported-bitwise-operators}
 
-| 演算子 | 名前 | 一般的な用途 |
+| 演算子 | 名前 | 主な用途 |
 | --- | --- | --- |
-| `&` | ビット単位 AND | 特定のビットが設定されているかどうかを確認します。 |
-| <code>&#124;</code> | ビット単位 OR | 比較する前にビットを結合します。 |
-| `^` | ビット単位 XOR | 2 つの値間のビットの差異を比較します。 |
+| `&` | ビット単位の AND | 特定のビットが設定されているかどうかを確認します。 |
+| <code>&#124;</code> | ビット単位の OR | 比較の前にビットを結合します。 |
+| `^` | ビット単位の XOR | 2 つの値のビットの違いを比較します。 |
 
-### 例: 権限ビットによるフィルタリング\{#example-filtering-by-permission-bits}
+### 例：権限ビットによるフィルタリング\{#example-filtering-by-permission-bits}
 
-`permissions` という名前の整数フィールドがあり、整数内の各ビットが権限フラグを表している場合について考えます。
+`permissions` という名前の整数フィールドがあり、整数内の各ビットが権限フラグを表すとします。
 
 | 権限フラグ | ビット値 |
 | --- | --- |
@@ -959,7 +959,7 @@ filter='price ** 2 > 1000'
 
 たとえば、`permissions = 5` は `READ` ビットと `SHARE` ビットが設定されていることを意味します。これは `5 = 1 + 4` であるためです。
 
-`SHARE` ビットが設定されているエンティティを検索するには、ビット単位 AND（`&`）を使用します。
+`SHARE` ビットが設定されているエンティティを検索するには、ビット単位の AND（`&`）を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1028,7 +1028,7 @@ filter='(permissions & 4) == 4'
 
 </Tabs>
 
-`WRITE` ビットを設定すると `READ + WRITE + SHARE` の権限セットになるエンティティを検索するには、ビット単位 OR（`|`）を使用します。
+`WRITE` ビットを設定すると `READ + WRITE + SHARE` の権限セットになるエンティティを検索するには、ビット単位の OR（`|`）を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1097,7 +1097,7 @@ filter='(permissions | 2) == 7'
 
 </Tabs>
 
-権限ビットが `READ + WRITE + SHARE` と `WRITE` ビットだけ異なるエンティティを検索するには、ビット単位 XOR（`^`）を使用します。
+権限ビットが `READ + WRITE + SHARE` と `WRITE` ビットだけ異なるエンティティを検索するには、ビット単位の XOR（`^`）を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1168,29 +1168,29 @@ filter='(permissions ^ 7) == 2'
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ビット演算の結果を比較する前に、必ず `(permissions & 4) == 4` のようにビット演算をかっこで囲んでください。Zilliz Cloud は、フィルタ式で `&`、`|`、`^` をサポートしています。ビット単位 NOT（`~`）およびシフト演算子（`<<` と `>>`）はサポートされていません。
+結果を比較する前に、`(permissions & 4) == 4` のように、必ずビット演算を括弧で囲んでください。Zilliz Cloud はフィルタ式で `&`、`|`、`^` をサポートしています。ビット単位の NOT（`~`）およびシフト演算子（`<<`、`>>`）はサポートされていません。
 
 </Admonition>
 
 ## 論理演算子\{#logical-operators}
 
-論理演算子は、複数の条件をより複雑なフィルタ式に結合するために使用します。`AND`、`OR`、`NOT` があります。
+論理演算子は、複数の条件を組み合わせて、より複雑なフィルタ式を作成するために使用します。これらには `AND`、`OR`、`NOT` が含まれます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-各条件は、それぞれ対象となるインデックスまたはスキャンパスを使用できます。1 つのインデックスタイプが式全体を処理する必要はありません。[スカラーインデックス](./scalar-index-overview) を参照してください。
+各条件は、それぞれ使用可能なインデックスまたはスキャンパスを使用できます。1つのインデックスタイプで式全体を処理する必要はありません。詳細については、[スカラーインデックス](./scalar-index-overview) を参照してください。
 
 </Admonition>
 
-### サポートされる論理演算子\{#supported-logical-operators}
+### サポートされている論理演算子\{#supported-logical-operators}
 
-- `AND`: すべてが真である必要がある複数の条件を結合します。
+- `AND`：複数の条件を結合し、すべてが true である必要があります。
 
-- `OR`: 少なくとも 1 つが真である必要がある条件を結合します。
+- `OR`：条件を結合し、少なくとも 1 つが true である必要があります。
 
-- `NOT`: 条件を否定します。
+- `NOT`：条件を否定します。
 
-### 例 1: `AND` を使用して条件を組み合わせる\{#example-1-using-and-to-combine-conditions}
+### 例 1：`AND` を使用した条件の組み合わせ\{#example-1-using-and-to-combine-conditions}
 
 `price` が 100 より大きく、`stock` が 50 より大きいすべての商品を検索するには、次のようにします。
 
@@ -1261,9 +1261,9 @@ filter='price > 100 AND stock > 50'
 
 </Tabs>
 
-### 例 2: `OR` を使用して条件を組み合わせる\{#example-2-using-or-to-combine-conditions}
+### 例 2：`OR` を使用した条件の組み合わせ\{#example-2-using-or-to-combine-conditions}
 
-`color` が "red" または "blue" のいずれかであるすべての商品を検索するには、次のようにします。
+`color` が "red" または "blue" であるすべての商品を検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1332,9 +1332,9 @@ filter='color == "red" OR color == "blue"'
 
 </Tabs>
 
-### 例 3: `NOT` を使用して条件を除外する\{#example-3-using-not-to-exclude-a-condition}
+### 例 3：`NOT` を使用した条件の除外\{#example-3-using-not-to-exclude-a-condition}
 
-`color` が "green" ではないすべての商品を検索するには、次のようにします。
+`color` が "green" でないすべての商品を検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1405,22 +1405,22 @@ filter='NOT color == "green"'
 
 ## IS NULL 演算子と IS NOT NULL 演算子\{#is-null-and-is-not-null-operators}
 
-`IS NULL` と `IS NOT NULL` を使用して、フィールド値が存在しないエンティティまたは存在するエンティティを検索できます。たとえば、カテゴリのない商品や、検索可能な埋め込みを持つエンティティを検索できます。どちらの演算子も、サポートされるスカラーフィールドとベクトルフィールドに対して同じ意味で機能します。
+`IS NULL` と `IS NOT NULL` を使用して、フィールド値が見つからないエンティティまたは利用可能なエンティティを検索します。たとえば、カテゴリのない商品や、検索の準備ができた埋め込みを持つエンティティを検索できます。どちらの演算子も、サポートされているスカラーフィールドとベクトルフィールドで同じ意味で動作します。
 
-| 演算子 | 一致するもの |
+| 演算子 | 一致する対象 |
 | --- | --- |
 | `<field> IS NULL` | 指定したフィールドに NULL 値があるエンティティ |
 | `<field> IS NOT NULL` | 指定したフィールドに NULL 以外の値があるエンティティ |
 
-サポートされるスカラーフィールドには、Boolean、数値、`VARCHAR`、`JSON`、`ARRAY` の各フィールドが含まれます。これらの演算子は [TEXT フィールド](./use-text-field) をサポートしていません。
+サポートされているスカラーフィールドには、Boolean、数値、`VARCHAR`、`JSON`、`ARRAY` フィールドが含まれます。これらの演算子は [TEXT フィールド](./use-text-field) をサポートしていません。
 
 Milvus 3.0.3 以降、これらの演算子は通常のベクトルフィールド（`FLOAT_VECTOR`、`BINARY_VECTOR`、`FLOAT16_VECTOR`、`BFLOAT16_VECTOR`、`SPARSE_FLOAT_VECTOR`、`INT8_VECTOR`）もサポートしています。
 
-これらの演算子では大文字と小文字が区別されません。`IS NULL` と `is null`、および `IS NOT NULL` と `is not null` はそれぞれ同等です。
+演算子では大文字と小文字が区別されません。`IS NULL` と `is null`、および `IS NOT NULL` と `is not null` はそれぞれ同等です。
 
-### 例: 値が存在しないエンティティまたは存在するエンティティの検索\{#example-find-entities-with-missing-or-available-values}
+### 例：値が見つからない、または利用可能なエンティティを検索する\{#example-find-entities-with-missing-or-available-values}
 
-`products` という名前のコレクションがインデックス化され、ロードされている場合について考えます。このコレクションには、`id` という名前の `INT64` 主キー、`category` という名前の NULL 許容 `VARCHAR` フィールド、および `embedding` という名前の NULL 許容 3 次元 `FLOAT_VECTOR` フィールドがあります。すでに次のエンティティが含まれています。
+`products` という名前のコレクションがインデックス化され、ロードされているとします。コレクションには、`id` という名前の `INT64` 主キー、`category` という名前の NULL 許容 `VARCHAR` フィールド、および `embedding` という名前の NULL 許容の 3 次元 `FLOAT_VECTOR` フィールドがあります。すでに次のエンティティが含まれています。
 
 | `id` | `category` | `embedding` |
 | --- | --- | --- |
@@ -1430,7 +1430,7 @@ Milvus 3.0.3 以降、これらの演算子は通常のベクトルフィール�
 
 コレクションの作成とデータの挿入は省略します。これらの手順については、[NULL 許容フィールド](./nullable-fields) を参照してください。
 
-まだ埋め込みが必要なエンティティを検索するには、`embedding IS NULL` でクエリを実行します。使用するサーバーに合わせて接続設定を調整してください。
+まだ埋め込みが必要なエンティティを検索するには、`embedding IS NULL` でクエリを実行します。サーバーに合わせて接続設定を調整してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1644,15 +1644,15 @@ curl -X 'POST' \
 
 </Tabs>
 
-同じクエリ内の `filter` を置き換えると、いずれかのフィールドを確認したり、条件を組み合わせたりできます。
+同じクエリ内の `filter` を置き換えて、いずれかのフィールドを確認するか、条件を組み合わせます。
 
 | フィルタ式 | 一致する ID | 目的 |
 | --- | --- | --- |
 | `category IS NULL` | `2` | カテゴリのないエンティティを検索します。 |
-| `category IS NOT NULL` | `1`, `3` | カテゴリのあるエンティティを検索します。 |
+| `category IS NOT NULL` | `1`、`3` | カテゴリのあるエンティティを検索します。 |
 | `embedding IS NULL` | `3` | 埋め込みのないエンティティを検索します。 |
-| `embedding IS NOT NULL` | `1`, `2` | 埋め込みのあるエンティティを検索します。 |
-| `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 両方の値があるエンティティを検索します。 |
+| `embedding IS NOT NULL` | `1`、`2` | 埋め込みのあるエンティティを検索します。 |
+| `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 両方の値を持つエンティティを検索します。 |
 
 <a id="regular-scalar-fields-with-null-values"></a>
 <a id="Regular-scalar-fields-with-null-values"></a>
@@ -1663,40 +1663,40 @@ curl -X 'POST' \
 
 ### フィールド値の扱い\{#how-field-values-are-treated}
 
-これらの演算子は、保存されているフィールド値を確認します。デフォルト値のない NULL 許容フィールドでは、挿入時にフィールドを省略するか、明示的に NULL を設定すると、NULL が保存されます。デフォルト値が設定されている場合は、保存される内容が変わる可能性があります。詳細については、[NULL 許容フィールド](./nullable-fields) および [デフォルト値](./default-fields) を参照してください。
+演算子は、保存されているフィールド値を確認します。デフォルト値のない NULL 許容フィールドでは、挿入時にフィールドを省略するか、明示的に NULL に設定すると、NULL が保存されます。設定されたデフォルト値によって、保存される内容が変わる場合があります。詳細については、[NULL 許容フィールド](./nullable-fields) および [デフォルト値](./default-fields) を参照してください。
 
 | フィールド型 | NULL の動作 |
 | --- | --- |
 | `VARCHAR` | 空文字列 `""` は NULL 以外の値です。 |
-| `JSON` | フィールド全体の NULL 値は `IS NULL` に一致します。`{"category": null}` のような JSON オブジェクトは、内部の値が NULL でも NULL 以外の値です。 |
-| `ARRAY` | フィールド全体の NULL 値は `IS NULL` に一致します。個々の要素は NULL にできません。また、`IS NULL` / `IS NOT NULL` は `tags[0]` のような配列要素へのアクセスをサポートしていません。[配列フィールド](./use-array-fields) を参照してください。 |
+| `JSON` | フィールド全体の NULL 値は `IS NULL` に一致します。`{"category": null}` のような JSON オブジェクトは、内部の値が NULL であっても NULL 以外です。 |
+| `ARRAY` | フィールド全体の NULL 値は `IS NULL` に一致します。個々の要素を NULL にすることはできず、`IS NULL` / `IS NOT NULL` は `tags[0]` のような配列要素へのアクセスをサポートしていません。[配列フィールド](./use-array-fields) を参照してください。 |
 | 通常のベクトル型 | NULL はベクトル値が存在しないことを意味します。成分がゼロのベクトルは NULL ではありません。 |
 
-`nullable=False` で定義されたサポート対象のフィールドでは、`IS NULL` はどのエンティティにも一致せず、`IS NOT NULL` は表示可能なすべてのエンティティに一致します。フィルタ内のその他の条件は引き続き適用されます。
+`nullable=False` で定義されたサポート対象のフィールドでは、`IS NULL` はどのエンティティにも一致せず、`IS NOT NULL` は表示可能なすべてのエンティティに一致します。フィルタ内の他の条件も引き続き適用されます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-スカラー NULL フィルタは、対象となるインデックスまたはフィールドデータの有効性情報を使用します。特定のスカラーインデックスタイプを必要としません。NULL 非許容フィールドは、定数結果を生成できます。
+スカラー NULL フィルタは、使用可能なインデックスまたはフィールドデータの有効性情報を使用します。特定のスカラーインデックスタイプを必要としません。NULL 非許容フィールドでは、定数結果が得られる場合があります。
 
 </Admonition>
 
 ### ベクトル検索での NULL フィルタの使用\{#use-null-filters-in-vector-search}
 
-同じ演算子を検索フィルタでも使用できますが、類似検索に参加するには、検索対象フィールドにベクトルを持つエンティティである必要があります。
+同じ演算子を検索フィルタで使用できますが、類似検索に参加するには、検索対象のフィールドにベクトルを持つエンティティである必要もあります。
 
-上記の例のデータを使用して、`anns_field="embedding"` を指定した検索について考えます。
+上記の例のデータを使用して、`anns_field="embedding"` を指定した検索を考えます。
 
 | フィルタ式 | 類似検索の対象となるエンティティ | 理由 |
 | --- | --- | --- |
-| `category IS NULL` | `2` | エンティティ `2` にはカテゴリはありませんが、`embedding` ベクトルがあります。 |
-| `embedding IS NULL` | なし | エンティティ `3` はフィルタに一致しますが、クエリベクトルと比較する `embedding` ベクトルがありません。 |
-| `embedding IS NOT NULL` | `1`, `2` | どちらのエンティティにも `embedding` ベクトルがあります。 |
+| `category IS NULL` | `2` | エンティティ `2` にはカテゴリがありませんが、`embedding` ベクトルがあります。 |
+| `embedding IS NULL` | なし | エンティティ `3` はフィルタに一致しますが、クエリベクトルと比較するための `embedding` ベクトルがありません。 |
+| `embedding IS NOT NULL` | `1`、`2` | どちらのエンティティにも `embedding` ベクトルがあります。 |
 
-埋め込みがないエンティティを取得するには、`query()` を使用します。`embedding` に対して `embedding IS NULL` を指定した検索は有効ですが、ヒットは返されません。ベクトル検索では NULL の埋め込みがすでにスキップされるため、`embedding IS NOT NULL` を指定しても候補はさらに絞り込まれません。ランキング、その他のフィルタ、および検索件数の上限によって、返されるヒットは引き続き決まります。
+埋め込みがないエンティティを取得するには、`query()` を使用します。`embedding IS NULL` を指定して `embedding` を検索することは有効ですが、ヒットは返されません。ベクトル検索では NULL の埋め込みがすでにスキップされるため、`embedding IS NOT NULL` を指定しても候補はさらに絞り込まれません。返されるヒットは、ランキング、他のフィルタ、検索制限によって決まります。
 
-## JSON フィールドおよび ARRAY フィールドで基本演算子を使用する際のヒント\{#tips-on-using-basic-operators-with-json-and-array-fields}
+## JSON フィールドと ARRAY フィールドで基本演算子を使用するためのヒント\{#tips-on-using-basic-operators-with-json-and-array-fields}
 
-式内で JSON キーまたは ARRAY 要素を直接参照します。たとえば、`product` という名前の JSON フィールドの `price` キーでフィルタリングするには、次のようにします。
+式では、JSON のキーまたは ARRAY の要素を直接参照します。たとえば、`product` という名前の JSON フィールドの `price` キーをフィルタリングするには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1765,7 +1765,7 @@ filter='product["price"] > 1000'
 
 </Tabs>
 
-記録された気温の配列の最初の気温が特定の値を超えるレコードを検索するには、次のようにします。
+記録された気温の配列のうち、最初の気温が特定の値を超えるレコードを検索するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1839,7 +1839,7 @@ filter='history_temperatures[0] > 30'
 
 ## FAQ\{#faq}
 
-**フィルタ条件（例: filter='color in ["red", "green", "blue"]'）の一致値リストには長さの制限がありますか？リストが長すぎる場合はどうすればよいですか？**
+**フィルタ条件の一致値リスト（例：filter='color in ["red", "green", "blue"]'）の長さに制限はありますか？リストが長すぎる場合はどうすればよいですか？**
 
-Zilliz Cloud は、フィルタ条件の一致値リストに長さの制限を設けていません。ただし、リストが極端に長いと、クエリのパフォーマンスに大きな影響を与える可能性があります。
-フィルタ条件に長い一致値リストや多数の要素を含む複雑な式が含まれる場合は、[フィルタテンプレート](./filtering-templating) を使用してクエリのパフォーマンスを向上させることをお勧めします。
+Zilliz Cloud は、フィルタ条件の一致値リストに長さの制限を設けていません。ただし、リストが過度に長いと、クエリのパフォーマンスに大きく影響する可能性があります。
+フィルタ条件に長い一致値リストまたは多数の要素を含む複雑な式が含まれる場合は、クエリのパフォーマンスを向上させるために [フィルターテンプレート](./filtering-templating) の使用をお勧めします。

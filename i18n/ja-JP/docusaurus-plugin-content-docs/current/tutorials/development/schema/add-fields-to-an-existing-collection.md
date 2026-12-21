@@ -26,7 +26,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このガイドでは、マネージドコレクションにおけるユーザー定義フィールドと、生成ベクトルフィールドを持つ Function のスキーマ変更について説明します。外部コレクションにフィールドを追加する場合は、[外部コレクションスキーマの変更](./alter-external-collection-schema) を参照してください。`VARCHAR` フィールドの `max_length` や `ARRAY` フィールドの `max_capacity` を変更するなど、フィールドプロパティを変更する場合は、[コレクションフィールドの変更](./alter-collection-field) を参照してください。ダイナミックフィールドの動作については、[ダイナミックフィールド](./enable-dynamic-field) と [コレクションの変更](https://milvus.io/docs/modify-collection.md) を参照してください。
+このガイドでは、マネージドコレクションにおけるユーザー定義フィールドと、生成ベクトルフィールドを持つ Function のスキーマ変更について説明します。外部コレクションにフィールドを追加する場合は、[外部コレクションスキーマの変更](./alter-external-collection-schema) を参照してください。`VARCHAR` フィールドの `max_length` や `ARRAY` フィールドの `max_capacity` を変更するなど、フィールドプロパティを変更する場合は、[コレクションフィールドの変更](./alter-collection-field) を参照してください。動的フィールドの動作については、[動的フィールド](./enable-dynamic-field) と [コレクションの変更](https://milvus.io/docs/modify-collection.md) を参照してください。
 
 </Admonition>
 
@@ -103,7 +103,7 @@ import TabItem from '@theme/TabItem';
 
 既存のコレクションにユーザー定義スカラーフィールドを追加するには、`add_collection_field()` を使用します。
 
-これは、動的フィールドに任意のキーを保存する場合とは異なります。スキーマ更新が利用可能になった後、新しいスカラーフィールドはコレクションスキーマの通常の一部になります。このフィールドに値を挿入または upsert し、サポートされている場合はインデックスを作成し、クエリや検索フィルターで使用し、クエリまたは検索の出力で返すことができます。
+これは、動的フィールドに任意のキーを保存する場合とは異なります。スキーマ更新が反映された後、新しいスカラーフィールドはコレクションスキーマの通常の一部になります。このフィールドに値を挿入または upsert し、サポートされている場合はインデックスを作成し、クエリや検索フィルターで使用し、クエリまたは検索の出力で返すことができます。
 
 既存のエンティティは新しいフィールドが存在する前に挿入されているため、追加するすべてのユーザー定義スカラーフィールドは nullable である必要があります：
 
@@ -111,7 +111,7 @@ import TabItem from '@theme/TabItem';
 
 - `nullable=True` と `default_value` を指定してスカラーフィールドを追加した場合、既存のエンティティでは `NULL` の代わりにデフォルト値が返されます。
 
-スカラーフィルター式は `NULL` のスカラー値と一致しません。詳細については、[Nullable Fields](./nullable-fields) を参照してください。
+スカラーフィルター式は `NULL` のスカラー値と一致しません。詳細については、[Null 許容フィールド](./nullable-fields) を参照してください。
 
 **例：nullable なスカラーフィールドを追加する**
 
@@ -474,7 +474,7 @@ curl --request POST \
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### StructArray フィールドを追加する | PUBLIC\{#add-structarray-fields}
+### StructArray フィールドを追加する\{#add-structarray-fields}
 
 `add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順を実行します：
 
@@ -716,7 +716,7 @@ StructArray フィールドを追加すると、コレクションにすでに�
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### 既存の StructArray フィールドにサブフィールドを追加する | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
+### 既存の StructArray フィールドにサブフィールドを追加する\{#add-a-sub-field-to-an-existing-structarray-field}
 
 `add_collection_field()` でフィールド名にサブフィールドパスを指定して、すでにデータを保持している StructArray フィールドにサブフィールドを追加します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。On-Demand クラスターではまだ利用できません。サブフィールドを追加するには、次の手順を実行します：
 
@@ -815,7 +815,7 @@ curl --request POST \
 
 - 追加するサブフィールドは `nullable=True` を指定して作成する必要があり、配列のサブフィールドを追加する場合は、内部配列内の null 値を許可するために `element_nullable=True` も指定します。デフォルト値は設定できません。
 
-- You cannot bind an インデックス while adding the sub-field. Create the インデックス with a separate `create_index()` call. An added ベクトル sub-field supports element-level metrics only, not `MAX_SIM*`, and the コレクション must have an インデックス on it before you load the コレクション with the new sub-field included.
+- サブフィールドの追加時にインデックスをバインドすることはできません。別途 `create_index()` を呼び出してインデックスを作成します。追加したベクトルサブフィールドでサポートされるのは要素レベルのメトリクスのみであり、`MAX_SIM*` はサポートされません。また、新しいサブフィールドを含むコレクションをロードする前に、そのサブフィールドにインデックスを作成しておく必要があります。
 
 - 履歴セグメントは、スキーマバージョンの Compaction を通じて、追加されたサブフィールドとそのインデックスを受け取ります。`dataCoord.compaction.bumpSchemaVersion.enabled` を `true` に設定してください（デフォルトは `false` です）。そうでない場合、追加したサブフィールドのインデックスは履歴セグメントをカバーしません。
 
@@ -831,7 +831,7 @@ curl --request POST \
 
 アプリケーションが埋め込みを生成し、ベクトル値を Zilliz Cloud に書き込む場合は、`add_collection_field()` を使用してユーザー定義ベクトルフィールドを追加します。
 
-追加するすべてのユーザー定義ベクトルフィールドは nullable である必要があります。既存のエンティティは、upsert またはバックフィルワークフローを通じてベクトル値を書き込むまで、新しいベクトルフィールドに対して `NULL` を持ちます。新しいエンティティは、insert の際にベクトルフィールドを含めることができます。ベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。詳細については、[Nullable Fields](./nullable-fields) を参照してください。
+追加するすべてのユーザー定義ベクトルフィールドは nullable である必要があります。既存のエンティティは、upsert またはバックフィルワークフローを通じてベクトル値を書き込むまで、新しいベクトルフィールドに対して `NULL` を持ちます。新しいエンティティは、insert の際にベクトルフィールドを含めることができます。ベクトル検索では、ベクトル値が `NULL` のエンティティはスキップされます。詳細については、[Null 許容フィールド](./nullable-fields) を参照してください。
 
 **例：nullable なベクトルフィールドを追加する**
 
@@ -1116,7 +1116,7 @@ curl --request POST \
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを追加する | PUBLIC\{#add-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドを追加する\{#add-a-function-and-its-generated-vector-field}
 
 このワークフローは、Zilliz Cloud が既存のコレクションにすでに保存されているデータから新しいベクトルフィールドを生成する場合に使用します。この操作では、関連する 3 つのスキーマ要素が追加されます：
 
@@ -1137,7 +1137,7 @@ curl --request POST \
 | `BM25` | `SPARSE_FLOAT_VECTOR` | アナライザーが有効な `VARCHAR` フィールド | 字句検索とキーワードの関連性 |
 | `MINHASH` | `BINARY_VECTOR` | `VARCHAR` フィールド | ほぼ重複するデータの検出 |
 
-各 Function の動作の詳細については、[BM25 Function](./bm25-function) と [MinHash Function](./minhash-function) を参照してください。
+各 Function の動作の詳細については、[BM25 関数](./bm25-function) と [MinHash 関数](./minhash-function) を参照してください。
 
 生成されるベクトルフィールドはコレクション内にまだ存在してはならず、nullable にすることもできません。Function の入力フィールドはすでに存在している必要があります。
 
@@ -1358,9 +1358,9 @@ Bound index:
   metric_type: BM25
 ```
 
-リクエストが成功すると、`describe_collection()` はコレクションスキーマ内の新しい `text_bm25` Function と、その生成ベクトルフィールドである `text_sparse` の両方を返します。Zilliz Cloud は、新しいエンティティが書き込まれるときに Function の出力を生成します。既存のエンティティについては、Zilliz Cloud がバックグラウンドの Compaction を通じて生成ベクトルフィールドを非同期で設定します。スキーマの可視性はスキーマ更新が成功したことを確認しますが、すべての既存エンティティでバックフィルが完了したことを示すものではありません。BM25 検索の完全なワークフローについては、[全文検索](./full-text-search) を参照してください。
+リクエストが成功すると、`describe_collection()` はコレクションスキーマ内の新しい `text_bm25` Function と、その生成ベクトルフィールドである `text_sparse` の両方を返します。Zilliz Cloud は、新しいエンティティが書き込まれるときに Function の出力を生成します。既存のエンティティについては、Zilliz Cloud がバックグラウンドの Compaction を通じて生成ベクトルフィールドを非同期で設定します。スキーマの可視性からスキーマ更新が成功したことは確認できますが、すべての既存エンティティでバックフィルが完了したことを示すものではありません。BM25 検索の完全なワークフローについては、[全文検索](./full-text-search) を参照してください。
 
-Zilliz Cloud は、ほぼ重複するデータの検出用に MinHash Function とその生成バイナリベクトルフィールドもサポートしています。MinHash Function は `FunctionType.MINHASH` を使用し、新しい `BINARY_VECTOR` 出力フィールドに書き込みます。設定の詳細については、[MinHash Function](./minhash-function) を参照してください。
+Zilliz Cloud は、ほぼ重複するデータの検出用に MinHash Function とその生成バイナリベクトルフィールドもサポートしています。MinHash Function は `FunctionType.MINHASH` を使用し、新しい `BINARY_VECTOR` 出力フィールドに書き込みます。設定の詳細については、[MinHash 関数](./minhash-function) を参照してください。
 
 <a id="drop-fields-from-an-existing-collection"></a>
 
@@ -1371,7 +1371,7 @@ Zilliz Cloud は、ほぼ重複するデータの検出用に MinHash Function �
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### ユーザー定義フィールドを削除する | PUBLIC\{#drop-user-defined-fields}
+### ユーザー定義フィールドを削除する\{#drop-user-defined-fields}
 
 `drop_collection_field()` を使用して、コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除します。
 
@@ -1672,7 +1672,7 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### StructArray のサブフィールドを削除する | PUBLIC\{#drop-a-structarray-sub-field}
+### StructArray のサブフィールドを削除する\{#drop-a-structarray-sub-field}
 
 Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドパスを渡すことで、`drop_collection_field()` を使用して StructArray フィールドから個々のサブフィールドを削除できます。この機能は On-Demand クラスターではまだ利用できません。Zilliz Cloud は、そのインデックスとともにサブフィールドをスキーマから削除します。データは、[フィールドを削除した後、ストレージ容量はいつ解放されますか？](#when-is-storage-space-reclaimed-after-dropping-a-field) の説明に従って解放されます。
 
@@ -1754,7 +1754,7 @@ StructArray フィールドの最後のサブフィールド、コレクショ�
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを削除する | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドを削除する\{#drop-a-function-and-its-generated-vector-field}
 
 Function またはその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
 
@@ -1909,8 +1909,8 @@ Function 名を指定して `drop_function_field()` を呼び出します。こ�
 
 ストレージ容量は、後で Compaction 中に解放される場合があります。Compaction は、既存のデータファイルを再編成して新しい、よりコンパクトなファイルにするバックグラウンドプロセスです。フィールドを削除した後、新しく Compaction されたファイルは現在のスキーマに従い、削除されたフィールドを除外します。Zilliz Cloud は、フィールド削除後にストレージ容量が即座に、または一定時間で削減されることを保証しません。
 
-### ダイナミックフィールドのキーと同じ名前のスカラーフィールドを追加するとどうなりますか？\{#what-happens-if-i-add-a-scalar-field-with-the-same-name-as-a-dynamic-field-key}
+### 動的フィールドのキーと同じ名前のスカラーフィールドを追加するとどうなりますか？\{#what-happens-if-i-add-a-scalar-field-with-the-same-name-as-a-dynamic-field-key}
 
-ダイナミックフィールドが有効な場合、既存のダイナミックフィールドキーと同じ名前のスカラーフィールドを追加できます。新しいスカラーフィールドは通常のクエリ出力でダイナミックフィールドキーをマスクしますが、元のダイナミックデータは `$meta` に保持されます。
+動的フィールドが有効な場合、既存の動的フィールドキーと同じ名前のスカラーフィールドを追加できます。新しいスカラーフィールドは通常のクエリ出力で動的フィールドキーをマスクしますが、元の動的データは `$meta` に保持されます。
 
-たとえば、既存のエンティティが `source` という名前のダイナミックキーを格納しており、その後で `source` という名前のスカラーフィールドを追加すると、`source` の通常の出力はスカラーフィールドを指します。元のダイナミック値を取得するには、`$meta["source"]` などの `$meta` パス構文を使用します。
+たとえば、既存のエンティティが `source` という名前の動的キーを格納しており、その後で `source` という名前のスカラーフィールドを追加すると、`source` の通常の出力はスカラーフィールドを指します。元の動的値を取得するには、`$meta["source"]` などの `$meta` パス構文を使用します。

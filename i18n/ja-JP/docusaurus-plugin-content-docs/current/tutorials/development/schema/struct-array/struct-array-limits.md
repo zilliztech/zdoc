@@ -1,7 +1,7 @@
 ---
 title: "StructArray の制限 | Cloud"
 slug: /struct-array-limits
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -58,7 +58,7 @@ StructArray スキーマには、次の制限があります。
 | サブフィールドではテキスト分析はサポートされていません。 | Struct サブフィールドに `enable_match` または `enable_analyzer` を設定すると拒否されます。テキストインデックスはトップレベルのフィールドにのみ構築されます。 |
 
 
-スキーマ作成の例については、[Create a StructArray Field](./create-struct-array) を参照してください。
+スキーマ作成の例については、[StructArray フィールドの作成](./create-struct-array) を参照してください。
 
 ## サポートされるサブフィールドのデータ型\{#supported-subfield-data-types}
 
@@ -112,7 +112,7 @@ Zilliz Cloud では、NULL を許容する StructArray フィールドと Struct
 これらの機能は、On-Demand クラスターではまだ利用できません。
 
 
-NULL を許容する StructArray フィールドの挿入例については、[Insert Data into StructArray Fields](./insert-struct-array) を参照してください。
+NULL を許容する StructArray フィールドの挿入例については、[StructArray フィールドへのデータの挿入](./insert-struct-array) を参照してください。
 
 ## 挿入時の制限\{#insert-limits}
 
@@ -146,7 +146,7 @@ StructArray フィールドは、デフォルトが 256 のコレクションレ
 要素単位で NULL を許容するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。要素単位で NULL を許容するベクトルサブフィールドでは、`MAX_SIM*` メトリクス、EmbeddingList インデックス、EmbeddingList 検索は拒否され、`AUTOINDEX` はそれらに `MAX_SIM*` メトリクスを選択しません。NULL のベクトルは検索に参加しません。要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。
 
 
-サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
+サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
 
 ## 検索の制限\{#search-limits}
 
@@ -163,7 +163,7 @@ StructArray の検索動作には、次の制限があります。
 
 ## フィルターと演算子の制限\{#filter-and-operator-limits}
 
-StructArray のスカラーフィルタリングは、`element_filter` や `MATCH_*` ファミリーなどの StructArray 演算子によって処理されます。述語の詳細なサポートマトリックスは、[StructArray Operators](./struct-array-filtering) にあります。
+StructArray のスカラーフィルタリングは、`element_filter` や `MATCH_*` ファミリーなどの StructArray 演算子によって処理されます。述語の詳細なサポートマトリックスは、[StructArray 演算子](./struct-array-filtering) にあります。
 
 概要は次のとおりです。
 
@@ -178,7 +178,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 - StructArray の要素レベル述語では、JSON パス構文、JSON 関数、テキストマッチ関数、Geometry / GIS 関数、Timestamptz 式はサポートされていません。スカラー `ARRAY` サブフィールドでは、`$[subfield]` に対して `array_contains`、`array_contains_any`、`array_contains_all`、`array_length` がサポートされ、すべてのサブフィールド型で `$[subfield] is null` / `is not null` がサポートされています。
 
 
-- Struct 要素内のサブフィールド値が NULL の場合、要素の述語は false ではなく unknown になります。`element_filter` は述語が true の要素のみを保持し、`MATCH_*` は unknown の要素を一致なしとしてカウントします。詳細については、[StructArray Operators](./struct-array-filtering) を参照してください。
+- Struct 要素内のサブフィールド値が NULL の場合、要素の述語は false ではなく unknown になります。`element_filter` は述語が true の要素のみを保持し、`MATCH_*` は unknown の要素を一致なしとしてカウントします。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
 
 - 裸のブール式ではなく、`$[has_code] == true` などの明示的なブール比較を使用してください。
@@ -190,7 +190,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 | 制限 | 詳細 |
 | --- | --- |
-| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルは StructArray フィールドを保持できます。NumPy ファイルはトップレベルのフィールドごとに 1 つのファイルを保持し、StructArray データを提供できません。StructArray フィールドを含むコレクションには JSON、CSV、または Parquet ファイルを使用してください。ファイルの形式については、[Prepare Source Data](./use-bulkwriter#structarray-fields-in-source-files) を参照してください。 |
+| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルは StructArray フィールドを保持できます。NumPy ファイルはトップレベルのフィールドごとに 1 つのファイルを保持し、StructArray データを提供できません。StructArray フィールドを含むコレクションには JSON、CSV、または Parquet ファイルを使用してください。ファイルの形式については、[ソースデータの準備](./use-bulkwriter#structarray-fields-in-source-files) を参照してください。 |
 | バックアップとスナップショットのインポート | バックアップの復元などの Binlog インポートと、スナップショットソースのインポートは、要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドを含むコレクションでは拒否されます。 |
 
 ## クラスタータイプ別の StructArray 機能\{#structarray-features-across-cluster-types}
@@ -278,10 +278,10 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 ## 関連ページ\{#related-pages}
 
-1. StructArray フィールドを作成するには、[Create a StructArray Field](./create-struct-array) を参照してください。
+1. StructArray フィールドを作成するには、[StructArray フィールドの作成](./create-struct-array) を参照してください。
 
-2. データを挿入するには、[Insert Data into StructArray Fields](./insert-struct-array) を参照してください。
+2. データを挿入するには、[StructArray フィールドへのデータの挿入](./insert-struct-array) を参照してください。
 
-3. ベクトルインデックスとスカラーインデックスを作成するには、[Index StructArray Fields](./index-struct-array) を参照してください。
+3. ベクトルインデックスとスカラーインデックスを作成するには、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
 
-4. StructArray のフィルター構文を確認するには、[StructArray Operators](./struct-array-filtering) を参照してください。
+4. StructArray のフィルター構文を確認するには、[StructArray 演算子](./struct-array-filtering) を参照してください。
