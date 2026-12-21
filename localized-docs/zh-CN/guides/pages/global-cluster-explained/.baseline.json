@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "global-cluster-explained",
-    "dev_commit": "06099ccbc081eaa4c575a775c05dd3b532bb29f1",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
-    "file_sha256": "744c11f662ef65c51d6bf7f3768f85a6b9a51cf2bad741b7118ef2126eeac44a",
+    "file_sha256": "c43a605cc00decc3e16c5337937694e24be9f2b495feae1c4f5efdf581670272",
     "channels": {
-      "current_sha256": "8d01d689fe9762e01c87a4f6e3a1cc696ffd83f99726fc866287460056371546",
+      "current_sha256": "2df89a012f3a81725240580fb7939ffdc1d35927b0c3dfaf0c805149587586e8",
       "next_sha256": "2df89a012f3a81725240580fb7939ffdc1d35927b0c3dfaf0c805149587586e8"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "4ff21f4350677ac624d95c5738c3599cae8ef77b8451428cb03d8d891eeacf2a",
+    "source_sha256": "a9907fb0ef506c3e6a4bf281e5269e61942bc7b1ea69e314f0af6df05244aad4",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -41,19 +41,19 @@
     {
       "anchor": "switchover-and-failover",
       "en_sha256": "ba8f409cf5ea34439fb425ba988700de424b20eb57290f6314e03e40cd34b201",
-      "zh_sha256": "0ec2c444455c6997630f93047873f724bd672ac1a1e6070c95ff73469091774a",
+      "zh_sha256": "4d269c882267b3c0a445d39879e0620b0149ef2783cacfbf466e692fd95319ac",
       "code_blocks": []
     },
     {
       "anchor": "billing",
       "en_sha256": "233c98adc0a509306d1b27e68c275aa767f8b95d4a34e48b0dd70917fea957bf",
-      "zh_sha256": "9d9523d29b385d9e8e58e5845932a850fe8b2efe3c8d39d591c3b30c8113545e",
+      "zh_sha256": "9579573868723da37964969aa59c95a023d266ec2cb060fd1f95e1760dc40558",
       "code_blocks": []
     },
     {
       "anchor": "considerations",
-      "en_sha256": "c1ca8ee614fa96b15a1aa0c39f535f4a410655b1e689b9b5240f737595f21f5f",
-      "zh_sha256": "32444325aaf1a66ec4765742addd31df1e24d460792c8e2971acb2c552789792",
+      "en_sha256": "d412a9eddd6a924a2d19ece079398c84c5f07b33306a7df28e45820ed4c2dcd9",
+      "zh_sha256": "58062685b51bb51cc1476fc7bae5a780cb0d9cb53c8232fb7667f87f20ff3681",
       "code_blocks": []
     }
   ]
