@@ -1,19 +1,25 @@
 {
   "schema_version": 1,
   "page_id": "use-collection-from-a-dedicated-cluster-as-data-source",
-  "master_sha": "ce5cb09ee9553ab9cb6fc87368439e74f3383603",
-  "dev_commit": "1ae75b6c0c7a134d95dd7073e9067bd5bcc1f524",
+  "master_sha": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
+  "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
   "channel": null,
-  "source_sha256": "27f2128dd4a3f3a693ffcaf2ffeaaeaf77e5baa4e5b1647aa4dc9e89607c1df6",
-  "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
+  "source_sha256": "34038b03229d7f13f5bf638907127c6aa476e853e76940174136323519a57a74",
+  "shared_config_sha256": "67910174c212c7518ba4fdbe01bf9387fe8d18e6fa07ac2f72c19da64353e226",
+  "active_features": {
+    "current": [],
+    "next": [
+      "external-collection-structarray-projection"
+    ]
+  },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
       "sha256": "43f518bad7a8939043c62f4c1cba8a1c857bf450360bc323b173ea30ba9e5b2b",
       "channels": {
-        "current_sha256": "56d61e59c4fd2a2f39c994556995b5048993e3e9da7fbd2afc9417f6933876c6",
-        "next_sha256": "d9200a332c54a4f97bbfd636240579bf7cac4f20a4118db893aa0bd5f59ec1be"
+        "current_sha256": "3efea7119e8e35ff9a3aadae8516610bf198ac3fd6db66ffb91c46b8579c86d6",
+        "next_sha256": "8b8ed1b81dffcf189d6837e03055ff4384eb4075ffb2196d3c1917ccaf6ef2a8"
       }
     },
     {
@@ -21,8 +27,8 @@
       "path": "content/en/byoc/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
       "sha256": "29b471ca0d3ccf0f5ef80a34050b68d08ac551c1af3f0c307bbd96c4c09a73e6",
       "channels": {
-        "current_sha256": "78f98efe21b86a033ac6ec6eed8570dcfce10dd3bd6afb3d266e8d4cf9c18787",
-        "next_sha256": "4b9763719bc320a8816113aebda58a02d326b45e6b65d3e764884eec3125aff3"
+        "current_sha256": "765d0dad94bc6c168e5075b2538b93f7d4c78f1ac03d7eb3c1702b8fca3b82af",
+        "next_sha256": "51c754ca8b1ca43a73cc335f7660e2fbc95a8ac790dca67e35e8c0acf1fc6418"
       }
     }
   ],

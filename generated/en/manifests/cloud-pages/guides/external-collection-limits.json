@@ -1,28 +1,34 @@
 {
   "schema_version": 1,
   "page_id": "external-collection-limits",
-  "master_sha": "ce5cb09ee9553ab9cb6fc87368439e74f3383603",
-  "dev_commit": "1ae75b6c0c7a134d95dd7073e9067bd5bcc1f524",
+  "master_sha": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
+  "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
   "channel": null,
-  "source_sha256": "645c225ac8878f5d2c15c3d33fb3e95183014de183541fcd60fe020a3c9097af",
-  "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
+  "source_sha256": "a03809ace3f4b8e8d5392ff871fa60a16af3b784a503c9e460c753bf8bfd76d3",
+  "shared_config_sha256": "67910174c212c7518ba4fdbe01bf9387fe8d18e6fa07ac2f72c19da64353e226",
+  "active_features": {
+    "current": [],
+    "next": [
+      "external-collection-structarray-projection"
+    ]
+  },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
       "sha256": "cb2a4115c267473b4976252e3fe00a9da4cd04683e7a31f64061d40c8399e9be",
       "channels": {
-        "current_sha256": "2f77fae1e8025db4136a6ba3e1ffc60a65fdca6840c2fe5e5b9372f430362ac2",
-        "next_sha256": "af4bc670117c0b83abc77eae7b2e20d13903555d3aa32281e97a3f08c9a78a52"
+        "current_sha256": "3da999aae3692cf05df405de985df513e0e28d4bfc8166d6beec5e49ef514726",
+        "next_sha256": "845098507dd3b36897afcaac3725f795c3fa611ab374f67ca48d71a15ee1ef86"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "481c30cad877617c5c92c0690c6378bc4fc7cb40cfb95540576ebfe6204d0ee2",
+      "sha256": "5d9e631c48db157580c91ac53fda0556093fa7bc4bdbdd4593618f35f858ceb3",
       "channels": {
-        "current_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4",
-        "next_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4"
+        "current_sha256": "a3df67bcbda045785c9e589068261c661a86cdeb64c57f7b180e4e4be5cac1ad",
+        "next_sha256": "7e8c7b5e24afb40c3dd33d4f505f7e6a3a985ab9a042aea221eb3ecc4879cfc7"
       }
     }
   ],

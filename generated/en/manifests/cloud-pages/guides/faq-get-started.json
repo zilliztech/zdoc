@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "faq-get-started",
-  "master_sha": "ce5cb09ee9553ab9cb6fc87368439e74f3383603",
-  "dev_commit": "1ae75b6c0c7a134d95dd7073e9067bd5bcc1f524",
+  "master_sha": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
+  "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
   "channel": null,
   "source_sha256": "084ec4b4f8184956d9fd4dee4f8a16fd168e146ddf08f8f1f1ce252a8d2c6591",
-  "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
+  "shared_config_sha256": "67910174c212c7518ba4fdbe01bf9387fe8d18e6fa07ac2f72c19da64353e226",
   "outputs": [
     {
       "manual": "guides",
