@@ -1,16 +1,16 @@
 ---
-title: "StructArray を使用したフィルタリング検索 | Cloud"
+title: "StructArray でのフィルタ検索 | Cloud"
 slug: /filtered-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このページでは、StructArray フィールドのベクトル検索にスカラーフィルタリングを追加する方法について説明します。StructArray のフィルタリングには 2 つのレベルがあります。行レベルのフィルターは親エンティティを選択し、要素レベルのフィルターは、要素レベルのベクトル検索に参加する Struct 要素を制限します。 | Cloud"
+description: "このページでは、StructArray フィールドのベクトル検索にスカラーフィルタリングを追加する方法を説明します。StructArray フィルタリングには 2 つのレベルがあります。行レベルのフィルタは親エンティティを選択し、要素レベルのフィルタは要素レベルのベクトル検索に参加する Struct 要素を制限します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-filtered-search-with-struct-arrays
-sidebar_label: "フィルタリング検索"
+sidebar_label: "フィルタ検索"
 sidebar_position: 2
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/filtered-search-with-structarray.md"
 
@@ -20,32 +20,32 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# StructArray を使用したフィルタリング検索
+# StructArray でのフィルタ検索
 
-このページでは、StructArray フィールドのベクトル検索にスカラーフィルタリングを追加する方法について説明します。StructArray のフィルタリングには 2 つのレベルがあります。行レベルのフィルターは親エンティティを選択し、要素レベルのフィルターは、要素レベルのベクトル検索に参加する Struct 要素を制限します。
+このページでは、StructArray フィールドのベクトル検索にスカラーフィルタリングを追加する方法を説明します。StructArray フィルタリングには 2 つのレベルがあります。行レベルのフィルタは親エンティティを選択し、要素レベルのフィルタは要素レベルのベクトル検索に参加する Struct 要素を制限します。
 
-このページでは、[StructArray フィールドの作成](./create-struct-array) で作成する `tech_articles` コレクションを使用します。このコレクションには、`section`、`page`、`quality_score`、`has_code` などのスカラーサブフィールドと、検索用のベクトルサブフィールドを持つ `chunks` という名前の StructArray フィールドがあります。
+このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。コレクションには、`chunks` という名前の StructArray フィールドがあり、`section`、`page`、`quality_score`、`has_code` などのスカラーサブフィールドと、検索用のベクトルサブフィールドがあります。
 
-これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元のベクトルを使用します。各コードブロックは、同じ言語の先行する例の接続と変数を前提としています（コードブロック内で再定義されている場合を除きます）。
+これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元ベクトルを使用します。各コードブロックは、改めて定義されていない限り、同じ言語の前の例で定義された接続と変数を使用することを前提としています。
 
-## フィルタータイプを選択する\{#choose-a-filter-type}
+## フィルタタイプを選択する\{#choose-a-filter-type}
 
-| 目的 | 使用するもの | 結果の動作 |
+| 目的 | 使用する機能 | 結果の動作 |
 | --- | --- | --- |
-| トップレベルのスカラーフィールド（`category` など）でフィルタリングします。 | 通常のフィルター式。 | 検索前または検索中に親エンティティを選択します。 |
-| 要素レベルのベクトル検索を、スカラー条件に一致する Struct 要素に制限します。 | `element_filter`。 | 一致する Struct 要素のみを検索し、一致した要素のオフセットを返すことができます。 |
-| いずれか、すべて、または特定の数の Struct 要素が述語に一致するかどうかでエンティティを選択します。 | `MATCH_ANY`、`MATCH_ALL`、`MATCH_LEAST`、`MATCH_MOST`、または `MATCH_EXACT`。 | 行レベルのフィルタリングです。これらの演算子自体はオフセットを返しません。 |
-| 1 つの要素位置をテストする場合、Struct 要素をカウントする場合、または `$[...]` を使用せずに複数の要素にわたってサブフィールド値を確認する場合に使用します。 | `chunks[0][section]`、`array_length(chunks)`、`array_contains(chunks[section], ...)` などの行レベルの StructArray パス。 | 行レベルのフィルタリングです。構文については、[StructArray 演算子](./struct-array-filtering) を参照してください。 |
+| トップレベルのスカラーフィールド（`category` など）によるフィルタ | 通常のフィルタ式 | 検索前または検索中に親エンティティを選択します。 |
+| スカラー条件に一致する Struct 要素に要素レベルのベクトル検索を制限する | `element_filter` | 一致する Struct 要素のみを検索し、一致した要素のオフセットを返すことができます。 |
+| いずれか、すべて、または指定数の Struct 要素が述語に一致するかどうかでエンティティを選択する | `MATCH_ANY`、`MATCH_ALL`、`MATCH_LEAST`、`MATCH_MOST`、`MATCH_EXACT` | 行レベルのフィルタリングです。これらの演算子自体はオフセットを返しません。 |
+| `$[...]` を使用せずに、1 つの要素の位置をテストする、Struct 要素をカウントする、または要素全体でサブフィールドの値を確認する | `chunks[0][section]`、`array_length(chunks)`、`array_contains(chunks[section], ...)` などの行レベルの StructArray パス | 行レベルのフィルタリングです。構文については、[StructArray 演算子](./struct-array-filtering) を参照してください。 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-このページでは、検索ワークフローで StructArray フィルターを使用する方法について説明します。構文規則の詳細、サポートされる述語の種類、サポートされない述語のマトリックスについては、[StructArray 演算子](./struct-array-filtering) を参照してください。
+このページでは、検索ワークフローで StructArray フィルタを使用する方法を説明します。完全な構文規則、サポートされる述語の種類、およびサポートされない述語のマトリックスについては、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
 </Admonition>
 
-## トップレベルのフィールドでフィルタリングする\{#filter-by-top-level-fields}
+## トップレベルのフィールドでフィルタする\{#filter-by-top-level-fields}
 
-条件が個々の Struct 要素ではなく親エンティティに属する場合は、通常のフィルター式を使用します。これは、EmbeddingList 検索と要素レベルの検索の両方で機能します。
+条件が個々の Struct 要素ではなく親エンティティに属する場合は、通常のフィルタ式を使用します。これは EmbeddingList 検索と要素レベルの検索の両方で機能します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -303,9 +303,9 @@ curl --request POST \
 
 </Tabs>
 
-上記のフィルターは、トップレベルの `category` フィールドが `"search"` であるエンティティのみを選択します。一致した 1 つの Struct 要素を特定するものではありません。
+上記のフィルタは、トップレベルの `category` フィールドが `"search"` であるエンティティのみを選択します。一致した 1 つの Struct 要素を特定するものではありません。
 
-## 要素レベルのベクトル検索をフィルタリングする\{#filter-element-level-vector-search}
+## 要素レベルのベクトル検索をフィルタする\{#filter-element-level-vector-search}
 
 スカラー条件を、要素レベルのベクトル検索に参加する同じ Struct 要素に適用する必要がある場合は、`element_filter(structArrayField, predicate)` を使用します。述語内では、`$[subfield]` を使用して現在の Struct 要素のスカラーサブフィールドを参照します。
 
@@ -569,27 +569,27 @@ curl --request POST \
 
 </Tabs>
 
-この例では、トップレベルの述語 `category == "search"` が候補エンティティを選択し、`element_filter` によって要素レベルのベクトル検索が、`section`、`quality_score`、`has_code` がすべて同じ Struct 要素内で一致するチャンクに制限されます。
+この例では、トップレベルの述語 `category == "search"` が候補エンティティを選択し、`element_filter` が要素レベルのベクトル検索を、`section`、`quality_score`、`has_code` がすべて同じ Struct 要素内で一致するチャンクに制限します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
 警告
 
-トップレベルの述語と `element_filter` を組み合わせる場合は、`element_filter` を式の末尾に配置します。フィルター式に含めることができる `element_filter` は 1 つだけです。また、`element_filter` または `MATCH_*` を別の StructArray 演算子の内部に入れ子にすることはできません。
+トップレベルの述語と `element_filter` を組み合わせる場合は、`element_filter` を式の末尾に配置してください。フィルタ式には `element_filter` を 1 つだけ含めることができ、別の StructArray 演算子の内側に `element_filter` または `MATCH_*` をネストすることはできません。
 
 </Admonition>
 
-## MATCH 演算子でエンティティをフィルタリングする\{#filter-entities-with-match-operators}
+## MATCH 演算子でエンティティをフィルタする\{#filter-entities-with-match-operators}
 
-Struct 要素に基づいて親エンティティが条件を満たすかどうかをフィルターで判断する場合は、`MATCH_*` 演算子を使用します。これらの演算子は行レベルのフィルターです。エンティティを選択しますが、演算子自体は要素のオフセットを返しません。
+`MATCH_*` 演算子は、Struct 要素に基づいて親エンティティが条件を満たすかどうかをフィルタで判定する場合に使用します。これらの演算子は行レベルのフィルタであり、エンティティを選択しますが、オフセット自体は返しません。
 
-| 演算子 | 使用する場合 | 例 |
+| 演算子 | 使用する条件 | 例 |
 | --- | --- | --- |
 | `MATCH_ANY` | 少なくとも 1 つの Struct 要素が述語を満たす必要があります。 | `MATCH_ANY(chunks, $[section] == "index")` |
 | `MATCH_ALL` | すべての Struct 要素が述語を満たす必要があります。 | `MATCH_ALL(chunks, $[quality_score] > 0.5)` |
 | `MATCH_LEAST` | 少なくとも `N` 個の Struct 要素が述語を満たす必要があります。 | `MATCH_LEAST(chunks, $[has_code] == true, threshold=2)` |
 | `MATCH_MOST` | 最大 `N` 個の Struct 要素が述語を満たす必要があります。 | `MATCH_MOST(chunks, $[section] == "appendix", threshold=1)` |
-| `MATCH_EXACT` | 正確に `N` 個の Struct 要素が述語を満たす必要があります。 | `MATCH_EXACT(chunks, $[section] == "summary", threshold=1)` |
+| `MATCH_EXACT` | ちょうど `N` 個の Struct 要素が述語を満たす必要があります。 | `MATCH_EXACT(chunks, $[section] == "summary", threshold=1)` |
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -846,11 +846,11 @@ curl --request POST \
 
 </Tabs>
 
-ここでは EmbeddingList の検索結果がエンティティレベルであるため、`MATCH_ANY` を使用します。フィルターでは、エンティティ内の少なくとも 1 つのチャンクが高品質の `"index"` チャンクである必要がありますが、検索結果自体は引き続き親エンティティを表します。
+`MATCH_ANY` をここで使用するのは、EmbeddingList 検索の結果がエンティティレベルであるためです。このフィルタでは、エンティティ内の少なくとも 1 つのチャンクが高品質の `"index"` チャンクである必要がありますが、検索結果自体は引き続き親エンティティを表します。
 
-## ハイブリッド検索でフィルターを使用する\{#use-filters-in-hybrid-search}
+## ハイブリッド検索でフィルタを使用する\{#use-filters-in-hybrid-search}
 
-ハイブリッド検索では、条件を反映させる必要がある場所に StructArray フィルターを適用します。親エンティティの条件は、その条件を満たす必要がある各サブリクエストに適用します。`element_filter` は、要素レベルの制約が必要な StructArray の要素レベルリクエストにのみ、親エンティティの条件の後に付加します。
+ハイブリッド検索では、条件を適用する必要がある場所に StructArray フィルタを適用します。親エンティティの条件を満たす必要がある各サブリクエストに、その条件を適用します。`element_filter` は、要素レベルの制約が必要な StructArray の要素レベルリクエストにのみ、親エンティティの条件の後に付加します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1167,11 +1167,11 @@ curl --request POST \
 
 </Tabs>
 
-両方のサブリクエストに `category == "search"` を適用します。`chunk_req` の式は、ベクトル検索に参加する Struct 要素も制限します。サポートされるハイブリッド検索の組み合わせとバージョン固有の制限については、[StructArray を使用したハイブリッド検索](./hybrid-search-with-struct-array) および [StructArray の制限](./struct-array-limits) を参照してください。
+両方のサブリクエストで `category == "search"` を適用します。`chunk_req` 式は、そのベクトル検索に参加する Struct 要素も制限します。サポートされているハイブリッド検索の組み合わせとバージョン固有の制限については、[StructArray でのハイブリッド検索](./hybrid-search-with-struct-array) および [StructArray の制限](./struct-array-limits) を参照してください。
 
-## 述語のサポート状況の概要\{#predicate-support-summary}
+## 述語サポートの概要\{#predicate-support-summary}
 
-StructArray の述語ではスカラーサブフィールドを使用します。ベクトルサブフィールドはスカラー述語の入力ではありません。
+StructArray の述語ではスカラーサブフィールドを使用します。ベクトルサブフィールドはスカラー述語の入力として使用できません。
 
 | サブフィールドの種類 | 一般的な述語の例 |
 | --- | --- |
@@ -1179,31 +1179,31 @@ StructArray の述語ではスカラーサブフィールドを使用します�
 | 整数型 | `$[page] >= 2`, `$[page] in [1, 2, 3]` |
 | `FLOAT`, `DOUBLE` | `$[quality_score] > 0.9`, `0.7 < $[quality_score] < 0.95` |
 | `VARCHAR` | `$[section] == "index"`, `$[text] like "range%"` |
-| ベクトルサブフィールド | `$[...]` のスカラー述語入力としてはサポートされません。代わりに、ベクトル検索を通じてベクトルサブフィールドを使用してください。 |
+| ベクトルサブフィールド | `$[...]` スカラー述語の入力としてはサポートされていません。代わりに、ベクトルサブフィールドはベクトル検索で使用してください。 |
 
-JSON パス、テキストマッチ関数、Geometry 関数、Timestamptz 式、汎用関数呼び出しなど、サポートされていないケースと、`$[...]` がサポートする配列コンテナ関数および null 述語については、[StructArray 演算子](./struct-array-filtering) を参照してください。
+JSON パス、テキスト一致関数、Geometry 関数、Timestamptz 式、汎用関数呼び出しなど、サポートされていないケースと、`$[...]` がサポートする配列コンテナー関数および null 述語については、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
 
-## よくある誤り\{#common-mistakes}
+## よくある間違い\{#common-mistakes}
 
-- `$[subfield]` を `element_filter` または `MATCH_*` の外で使用しています。
+- `element_filter` または `MATCH_*` の外側で `$[subfield]` を使用しています。
 
-- `element_filter(chunks, $[section] == "index")` などの StructArray 演算子構文の代わりに、`chunks.section` を使用しています。
+- `element_filter(chunks, $[section] == "index")` などの StructArray 演算子構文ではなく、`chunks.section` を使用しています。
 
-- 行レベルのフィルタリングのみが必要な場合に `element_filter` を使用しています。エンティティを選択するだけでよい場合は、代わりに `MATCH_ANY` を使用してください。
+- 行レベルのフィルタリングのみが必要な場合に `element_filter` を使用しています。エンティティを選択するだけの場合は、代わりに `MATCH_ANY` を使用してください。
 
-- `MATCH_*` が要素のオフセットを返すことを期待しています。これらの演算子はエンティティを選択しますが、それ自体で一致した 1 つの要素を特定するものではありません。
+- `MATCH_*` が要素のオフセットを返すことを期待しています。これらの演算子はエンティティを選択しますが、一致した 1 つの要素を単独で特定するものではありません。
 
-- `$[has_code]` のような裸のブール述語を記述しています。`$[has_code] == true` のような明示的な比較を使用してください。
+- `$[has_code]` のように比較演算子を付けないブール述語を記述しています。`$[has_code] == true` のような明示的な比較を使用してください。
 
-- 同じフィルター式内で、トップレベルの述語より前に `element_filter` を配置しています。
+- 同じフィルタ式内で、トップレベルの述語の前に `element_filter` を配置しています。
 
 ## 次のステップ\{#next-steps}
 
-1. StructArray フィルターの完全な構文を確認するには、[StructArray 演算子](./struct-array-filtering) を参照してください。
+1. 完全な StructArray フィルタ構文を確認するには、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
-2. 最初にフィルターなしのベクトル検索を実行するには、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
+2. まずフィルタなしのベクトル検索を実行するには、[StructArray での基本ベクトル検索](./search-with-struct-array) を参照してください。
 
-3. 頻繁に使用する StructArray フィルターのスカラーインデックスを作成するには、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
+3. 頻繁に使用する StructArray フィルタ用のスカラーインデックスを作成するには、[StructArray フィールドのインデックス](./index-struct-array) を参照してください。
 
-4. バージョン固有のフィルターと検索の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。
+4. バージョン固有のフィルタおよび検索の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。

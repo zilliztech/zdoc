@@ -1,7 +1,7 @@
 ---
 title: "スナップショットの管理（コンソール） | Cloud"
 slug: /manage-snapshots-console
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
@@ -22,7 +22,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # スナップショットの管理（コンソール）
 
-SDK を使用してプログラムからスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの構成方法について説明します。
+SDK を使用してプログラムからスナップショットを管理する代わりに、Zilliz Cloud コンソールでもスナップショットを管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの構成方法について説明します。
 
 <Admonition type="info" title="Note">
 
@@ -34,7 +34,7 @@ SDK を使用してプログラムからスナップショットを管理する�
 
 ## スナップショットを作成する\{#create-a-snapshot}
 
-このデモでは、**Dedicated-02** という Dedicated クラスター内の **medium_articles** というコレクションのスナップショットを作成します。
+このデモでは、**Dedicated-02** という名前の Dedicated クラスターにある **medium_articles** という名前のコレクションのスナップショットを作成します。
 
 <Supademo id="cmwlhd6h70406qmp5nxi8f8p5" title=""  />
 
@@ -56,7 +56,7 @@ SDK を使用してプログラムからスナップショットを管理する�
 
 ## スナップショットを復元する\{#restore-a-snapshot}
 
-一覧に表示されたスナップショットから、新しいコレクションに復元できます。
+一覧に表示されたスナップショットは、新しいコレクションに復元できます。
 
 <Supademo id="cmwlhrk0n0001qmbeoz4dmv8n" title=""  />
 

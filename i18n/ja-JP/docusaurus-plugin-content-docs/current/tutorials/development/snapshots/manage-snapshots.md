@@ -1,7 +1,7 @@
 ---
 title: "スナップショットの管理 | Cloud"
 slug: /manage-snapshots
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
