@@ -484,7 +484,8 @@ function generateReference(options) {
     // (fail-closed, terraform TERRAFORM_TRANSLATION_INCOMPLETE precedent).
     const missing = []
     for (const page of pages) {
-      if (typeof (translations.summaries ?? {})[page.slug] !== 'string') missing.push(`${page.slug} summary`)
+      const value = (translations.summaries ?? {})[page.slug]
+      if (typeof value !== 'string' || value.trim().length === 0) missing.push(`${page.slug} summary`)
     }
     if (missing.length > 0) {
       throw new Error(`CLOUD_SDK_TRANSLATION_INCOMPLETE: ${locale}: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` (+${missing.length - 5})` : ''}`)

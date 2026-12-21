@@ -4439,14 +4439,14 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
   }
 })
 
-test('the cloud-sdk refresh agent stage rides the provisioned gateway chain with a gated key environment', () => {
+test('the cloud-sdk refresh stages ride the provisioned gateway chain with a whitelisted agent mode', () => {
   const sourceDirectory = path.join(process.cwd(), '.github/workflows')
   const file = path.join(process.cwd(), '.github/workflows/cloud-sdk-upstream-refresh.yml')
   const mutations = [
-    ['an always-on gateway key', source => source.replace(
-      "AGENTIC_PROVIDER_API_KEY: ${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}",
-      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}'),
-      'cloud-sdk-upstream-refresh.yml: the gateway key enters the environment only when the resolved mode is non-empty, via the exact provisioned chain'],
+    ['an unconditional lane-private secret', source => source.replace(
+      "AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}",
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.LANE_PRIVATE_KEY }}'),
+      'cloud-sdk-upstream-refresh.yml: the gateway key rides the exact provisioned chain for the translation and agent stages'],
     ['a lane-private model variable', source => source.replace(
       'CLOUD_SDK_AGENT_MODEL: ${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}',
       'CLOUD_SDK_AGENT_MODEL: ${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODEL }}'),

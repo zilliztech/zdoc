@@ -3737,11 +3737,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
 }
 
 // The cloud-sdk refresh's agent describe + triage stage (plan 2026-12-19 §7)
-// must ride the exact provisioned gateway chain the REST refresh and the
-// shared-docs advisory lane already use, resolve its mode through the
-// dedicated whitelisting step, and admit the gateway key only when the stage
-// will actually run. These pins keep a second lane from growing its own
-// secret names or an always-on key environment.
+// and the US-08B zh-CN summary translation stage must ride the exact
+// provisioned gateway chain the REST refresh and the shared-docs advisory lane
+// already use, resolve the agent mode through the dedicated whitelisting step,
+// and expose the gateway key only through that shared chain.
 function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: ${message}`)
   const inputs = workflow.on?.workflow_dispatch?.inputs ?? {}
@@ -3789,8 +3788,8 @@ function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
   if (env.CLOUD_SDK_AGENT_BASE_URL !== "${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}") {
     fail('the agent base URL must ride the exact provisioned chain')
   }
-  if (env.AGENTIC_PROVIDER_API_KEY !== "${{ steps.agent.outputs.mode != '' && (secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY) || '' }}") {
-    fail('the gateway key enters the environment only when the resolved mode is non-empty, via the exact provisioned chain')
+  if (env.AGENTIC_PROVIDER_API_KEY !== "${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}") {
+    fail('the gateway key rides the exact provisioned chain for the translation and agent stages')
   }
   const runSource = resolve.run || ''
   if (runSource.includes('${{')) fail('no GitHub expression is substituted inside the resolve script')
