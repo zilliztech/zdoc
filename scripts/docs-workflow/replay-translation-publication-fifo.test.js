@@ -225,6 +225,27 @@ function reconcileSnapshotRetirementRegistry(registry, previousTranslationManife
   })
 }
 
+// The replay checkout can be a master/tooling tree, whose tracked dev-owned
+// publication state predates the cloud-sdk/terraform/REST/CLI candidate-derived
+// inputs regenerated on dev and the sync candidate. Seed the fixture's own dev
+// baseline with minimal stand-ins so validation exercises the replay's real
+// state instead of failing on the master checkout's incomplete publication state.
+function seedCandidateDerivedPublicationInputs(repository) {
+  const contractPath = path.join(repository, 'deploy/contracts/master-tooling-sync.json')
+  if (!fs.existsSync(contractPath)) return
+  const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'))
+  for (const relative of contract.candidateDerivedPaths ?? []) {
+    const absolute = path.join(repository, relative)
+    if (fs.existsSync(absolute)) continue
+    if (/\.[a-z0-9]+$/iu.test(relative)) {
+      put(repository, relative, relative.endsWith('.js') ? 'module.exports = [];\n' : '{}\n')
+    } else {
+      fs.mkdirSync(absolute, {recursive: true})
+      fs.writeFileSync(path.join(absolute, '.gitkeep'), '')
+    }
+  }
+}
+
 function refreshReferencePublicationState(repository, sourceCommit) {
   const sourceManifestPath = path.join(repository, 'generated/en/manifests/reference.json')
   const translationManifestPath = path.join(repository, 'generated/zh-CN/manifests/reference-translations.json')
@@ -421,6 +442,7 @@ async function realFaultFixture(t) {
   put(sourceRepository, '.translation-cache/ja-JP.json', '{"files":{}}\n')
   put(sourceRepository, 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/python.md', 'old\n')
   put(sourceRepository, 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java/java/java.md', 'old\n')
+  seedCandidateDerivedPublicationInputs(sourceRepository)
   refreshReferencePublicationState(sourceRepository, checkoutSha)
   git(sourceRepository, 'add', '.')
   git(sourceRepository, 'commit', '-m', 'seed')
@@ -592,8 +614,9 @@ async function realReplayFixture(t) {
   git(root, 'clone', process.cwd(), targetRepository)
   git(targetRepository, 'config', 'user.name', 'Replay Test')
   git(targetRepository, 'config', 'user.email', 'replay@example.com')
+  seedCandidateDerivedPublicationInputs(targetRepository)
   refreshReferencePublicationState(targetRepository, checkoutSha)
-  git(targetRepository, 'add', 'generated/en/manifests/reference.json', 'config/reference-retirements.json')
+  git(targetRepository, 'add', '.')
   git(targetRepository, 'commit', '-m', 'refresh Reference publication state')
   const targetBaselineSha = git(targetRepository, 'rev-parse', 'HEAD')
   // The replayed tooling commit is the seeded state rather than the checkout
