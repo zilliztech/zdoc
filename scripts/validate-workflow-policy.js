@@ -1704,6 +1704,130 @@ function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
   }
 }
 
+function validateSharedDocsMarkerDeliveryWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: marker delivery ${message}`)
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  const jobs = workflow.jobs || {}
+  const stepsOf = job => jobs[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const run = (job, name) => String(step(job, name)?.run || '')
+  const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
+
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'workflow_dispatch') {
+    fail('must be dispatch-only: no schedule, push, pull_request or issue trigger may deliver upstream')
+  }
+  if (inputs.group?.type !== 'string' || inputs.group?.required !== true) fail('must require the group input')
+  if (inputs.deliver_all_approved?.type !== 'boolean' || inputs.deliver_all_approved?.required !== false) {
+    fail('must expose the optional deliver_all_approved batch switch')
+  }
+  if (inputs.decision_id?.type !== 'string' || inputs.decision_id?.required !== false || inputs.decision_id?.default !== '') {
+    fail('must expose the optional decision_id input with an empty default')
+  }
+  if (workflow.concurrency?.group !== 'shared-docs-marker-delivery-${{ inputs.group }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(job => job.concurrency !== undefined)) {
+    fail('must use the per-group single-flight marker delivery lock without cancellation')
+  }
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read', issues: 'write'})) {
+    fail('workflow permissions must be exactly contents: read + issues: write (the upstream write is the secret PAT, not the token)')
+  }
+  if (Object.keys(jobs).join(',') !== 'deliver') fail('must keep the single deliver job')
+  if (jobs.deliver?.['timeout-minutes'] !== 20) fail('deliver job must keep its 20-minute timeout')
+  const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  if (checkouts.length !== 1 || checkouts[0].uses !== 'actions/checkout@v5' ||
+      checkouts[0].with?.ref !== '${{ github.sha }}' || checkouts[0].with?.['persist-credentials'] !== false) {
+    fail('must check out the pinned dispatch SHA once, without credential persistence')
+  }
+  const sourceConfig = run('deliver', 'Read the group source configuration')
+  if (!sourceConfig.includes('parseSourceConfig') || !sourceConfig.includes('credential-free GitHub HTTPS repository') ||
+      !sourceConfig.includes('shared-docs/${group}/source.yaml')) {
+    fail('must resolve the upstream repository from the credential-free group source.yaml')
+  }
+  const planIndex = stepsOf('deliver').findIndex(item => item.name === 'Plan the approved marker deliveries')
+  const deliverIndex = stepsOf('deliver').findIndex(item => item.name === 'Deliver the marker-only upstream Draft PR')
+  const notifyIndex = stepsOf('deliver').findIndex(item => item.name === 'Notify closed-unmerged marker requests')
+  const restoreIndex = stepsOf('deliver').findIndex(item => item.name === 'Restore the previous marker delivery state')
+  if (restoreIndex < 0 || planIndex < 0 || deliverIndex < 0 || notifyIndex < 0 ||
+      !(restoreIndex < planIndex && planIndex < deliverIndex && deliverIndex < notifyIndex)) {
+    fail('must restore state, then plan, then deliver, then notify, in that order')
+  }
+  const plan = run('deliver', 'Plan the approved marker deliveries')
+  if (!plan.includes('shared-docs-deliver-marker-pr.js') || !plan.includes('--refresh-open-state') ||
+      !plan.includes('--report-out') || /UPSTREAM_MARKER_PAT/.test(plan)) {
+    fail('planning must run without the upstream PAT and retain a machine-readable report')
+  }
+  const validateInputs = run('deliver', 'Validate dispatch inputs')
+  if (!/group must be a lowercase slug/.test(validateInputs) ||
+      !/not a shared-docs group/.test(validateInputs) ||
+      !/never delivers without an explicit mode/.test(validateInputs)) {
+    fail('must validate the group slug, the group layout and the explicit delivery mode before any read or write')
+  }
+  const deliver = run('deliver', 'Deliver the marker-only upstream Draft PR')
+  const deliverStep = step('deliver', 'Deliver the marker-only upstream Draft PR')
+  if (deliverStep?.if !== "steps.plan.outputs.has_deliverable == 'true'") fail('delivery must be gated on a planned deliverable')
+  if (deliverStep?.env?.UPSTREAM_MARKER_PAT !== '${{ secrets.UPSTREAM_MARKER_PAT }}' ||
+      deliverStep?.env?.GH_TOKEN !== '${{ secrets.UPSTREAM_MARKER_PAT }}') {
+    fail('only the deliver step may receive UPSTREAM_MARKER_PAT (as GH_TOKEN for the upstream gh call)')
+  }
+  if (!/if \[ -z "\$UPSTREAM_MARKER_PAT" \]; then/.test(deliver) ||
+      !/UPSTREAM_MARKER_PAT is not configured/.test(deliver) || !/exit 1/.test(deliver)) {
+    fail('delivery must fail closed with no PAT before any branch, push or PR')
+  }
+  if (!deliver.includes('--execute --token-env UPSTREAM_MARKER_PAT') || !deliver.includes('--state-restore') && !deliver.includes('--state "$RUNNER_TEMP/marker-state/upstream-markers.json"')) {
+    fail('delivery must execute through the CLI with the durable state file')
+  }
+  const notify = run('deliver', 'Notify closed-unmerged marker requests')
+  const notifyStep = step('deliver', 'Notify closed-unmerged marker requests')
+  if (notifyStep?.if !== 'always()' || notifyStep?.env?.GH_TOKEN !== '${{ github.token }}') {
+    fail('notification must always run and use the repository token, never the upstream PAT')
+  }
+  if (!notify.includes('--notify-rejected') || !notify.includes('--state "$RUNNER_TEMP/marker-state/upstream-markers.json"')) {
+    fail('notification must reconcile rejected markers through the durable state')
+  }
+  const upload = allSteps.find(item => item.uses === 'actions/upload-artifact@v6')
+  if (upload === undefined || upload.with?.name !== 'shared-docs-marker-state-${{ inputs.group }}' ||
+      upload.with?.['retention-days'] !== 90) {
+    fail('must retain the per-group marker state artifact for 90 days')
+  }
+  allSteps.forEach(item => {
+    if (item.uses === undefined && /git push|gh pr merge|gh pr edit|gh pr reopen|auto-merge/.test(String(item.run || ''))) {
+      fail('must never push, merge, edit or reopen from the workflow shell — delivery goes through the CLI only')
+    }
+  })
+}
+
+// H.9 wiring: the adjudication executor only records the canonical decision; the apply job
+// queues the dispatch-only delivery workflow for the exact candidate branch with the
+// repository token. The dispatch carries no marker payload: the delivery workflow replans
+// from the canonical store.
+function validateSharedDocsMarkerDispatchWiring(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: marker dispatch ${message}`)
+  const stepsOf = job => workflow.jobs?.[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const applyStep = step('apply', 'Apply the adjudication command')
+  const dispatchStep = step('apply', 'Dispatch approved upstream marker deliveries')
+  if (!applyStep || !dispatchStep) fail('must keep the apply step and the marker dispatch step')
+  if (dispatchStep?.if !== "steps.apply.outputs.marker_dispatch == 'true'") {
+    fail('must dispatch only when an upstream marker decision was approved')
+  }
+  const dispatchRun = String(dispatchStep?.run || '')
+  if (dispatchStep?.env?.GH_TOKEN !== '${{ github.token }}' || /write_pat|secrets\./.test(dispatchRun)) {
+    fail('the dispatch step must use the repository token and never the write PAT')
+  }
+  if (!dispatchRun.includes('gh workflow run shared-docs-deliver-marker-pr.yml') ||
+      !dispatchRun.includes('--ref "$BRANCH"') ||
+      !dispatchRun.includes('-f deliver_all_approved=true') ||
+      /-f (?!group=|deliver_all_approved=|request_id=)/.test(dispatchRun)) {
+    fail('must dispatch the delivery workflow for the exact branch with only group/flag/request inputs')
+  }
+  const appliedRun = String(applyStep?.run || '')
+  if (!appliedRun.includes('marker_dispatch') ||
+      !/kind == "propose_upstream_marker" and \.action == "accept"/.test(appliedRun)) {
+    fail('must derive marker_dispatch from accepted propose_upstream_marker outcomes only')
+  }
+  if (workflow.jobs?.apply?.permissions?.actions !== 'write') fail('the apply job needs actions: write to queue the delivery workflow')
+}
+
 function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const errors = []
   const files = fs.readdirSync(directory).filter(file => /\.ya?ml$/.test(file)).sort()
@@ -1832,6 +1956,8 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'cloud-docs-image-offload.yml') validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors)
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
+    if (file === 'shared-docs-deliver-marker-pr.yml') validateSharedDocsMarkerDeliveryWorkflow(workflow, source, file, errors)
+    if (file === '_shared-docs-adjudicate-apply.yml') validateSharedDocsMarkerDispatchWiring(workflow, source, file, errors)
     if (file === 'cloud-sdk-upstream-refresh.yml') validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
     if (file === 'cloud-sdk-english-curation.yml') validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors)
     if (file === 'cli-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'CLI_UPSTREAM_AGENT'})

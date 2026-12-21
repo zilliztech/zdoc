@@ -14,7 +14,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Shared Guides generation](runbook/shared-guides-generation.md) — source generation, publication evidence, requirement accounting
 - [Release Channel gating](runbook/release-channel-gating.md) — CURRENT / NEXT / RETIRE-IN-NEXT and `<NextChannel>`
 - [Shared-docs variants](runbook/shared-docs-variants.md) — adopting unmerged upstream PR content, the adoption workflow, pin drift watchdog and reconciliation
-- [Shared-docs cloud discovery](runbook/shared-docs-cloud-discovery.md) — finding an SDK's Cloud-only surfaces, the read-only report, and the draft `cloud-source.yaml` proposal PR
+- [Shared-docs cloud discovery](runbook/shared-docs-cloud-discovery.md) — finding an SDK's Cloud-only surfaces, the read-only report, the draft `cloud-source.yaml` proposal PR, the decision store, and the human-approved marker-only upstream Draft PR delivery
 - [Analytics](runbook/analytics.md) — GA4 reports and console reconciliation
 - [Content production recipes](runbook/content-production.md) — adding a new reference manual (`shared-docs` and Lark Drive onboarding, sync-before-fetch rollout, troubleshooting)
 - [Screenshot and illustration spec](runbook/screenshot-spec.md) — capture configuration, partial-shot canvas rules, QA guards, refresh triggers
