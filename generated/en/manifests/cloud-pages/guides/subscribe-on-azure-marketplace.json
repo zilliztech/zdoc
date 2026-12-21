@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-on-azure-marketplace",
-  "master_sha": "639b954c2ade84e5d7c508671d2555c9768d96a9",
-  "dev_commit": "f945c2753e96a753c3d0c2943c267f27e2f19ae1",
+  "master_sha": "37c655770d67c59662dab26f7378eb9b6905c488",
+  "dev_commit": "1eb46e2696f755aa4de955d80d955b2f4b63583f",
   "channel": null,
   "source_sha256": "7c783b4f0cfbe00837018a16e1458d1d519f72d2a52df34f2d4b2962e689dd30",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",

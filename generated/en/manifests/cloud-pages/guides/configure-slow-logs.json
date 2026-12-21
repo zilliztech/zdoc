@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "configure-slow-logs",
-  "master_sha": "639b954c2ade84e5d7c508671d2555c9768d96a9",
-  "dev_commit": "f945c2753e96a753c3d0c2943c267f27e2f19ae1",
+  "master_sha": "37c655770d67c59662dab26f7378eb9b6905c488",
+  "dev_commit": "1eb46e2696f755aa4de955d80d955b2f4b63583f",
   "channel": null,
   "source_sha256": "7487bc28ce9cf8c20ec98ac22b655d70dcf8b434d67753317aaa628982994e4a",
   "shared_config_sha256": "da651b1097d63b44c1e59b14eafe61d83ffe7160c389f2d27634a768e3145728",
