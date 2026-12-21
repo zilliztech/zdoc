@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "billing",
+  "file": "services/billing.md",
+  "slug": "/cloud-sdk/services/billing",
+  "title": "billing",
+  "order": 7,
+  "plane": "global",
+  "clientClass": "BillingClient",
+  "module": "zilliz_sdk.control.billing",
+  "summary": "Billing control-plane client.",
+  "nextChannel": "include"
+}

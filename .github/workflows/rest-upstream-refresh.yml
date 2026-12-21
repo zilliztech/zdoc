@@ -441,9 +441,11 @@ jobs:
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
         run: |
           node scripts/rest-upstream/translate-additions.js \
+            --mode apply \
             --change-set "$RUNNER_TEMP/$STAGING/change-set-described.json" \
             --out "$RUNNER_TEMP/$STAGING/change-set-translated.json" \
             --report "$RUNNER_TEMP/$STAGING/translate-report.json" \
+            --pending "$RUNNER_TEMP/$STAGING/translation-pending.json" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"

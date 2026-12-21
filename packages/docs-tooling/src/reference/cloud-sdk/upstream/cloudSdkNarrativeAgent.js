@@ -30,15 +30,52 @@ const SCHEMA_PATH = path.join(__dirname, '..', 'contracts', 'cloud-sdk-agent-dec
 const AGENT_BODY_BUDGET = 60000
 const AGENT_BODY_HARD_CAP = 65000
 
+const OVERFLOW_POLICIES = Object.freeze(['process-partial-with-pending', 'pending-only'])
+
 const DEFAULT_LIMITS = Object.freeze({
     maxItems: 60,
+    maxBatches: null,
     batchRecords: 10,
     batchBytes: 40 * 1024,
     attempts: 2,
     deadlineMs: 10 * 60 * 1000,
     minConfidence: 0.6,
     acceptedFloor: 0.5,
+    overflow: 'process-partial-with-pending',
 })
+
+/** Normalize stage limits from either the camelCase CLI spelling or the
+ * declarative lane.yaml snake_case spelling. Overflow defaults to the shared
+ * runtime policy `process-partial-with-pending` (D3/P1-1): a cap larger than
+ * maxItems never silently skips the whole stage. */
+function normalizeStageLimits(limits = {}) {
+    if (limits === null || limits === undefined) limits = {}
+    if (typeof limits !== 'object' || Array.isArray(limits)) {
+        fail('CLOUD_SDK_AGENT_LIMITS_INVALID', 'limits must be an object')
+    }
+    const caps = {...DEFAULT_LIMITS}
+    const aliases = [
+        ['maxItems', ['maxItems', 'max_items'], value => Number.isInteger(value) && value > 0, 'positive integer'],
+        ['maxBatches', ['maxBatches', 'max_batches'], value => value === null || (Number.isInteger(value) && value > 0), 'positive integer or null'],
+        ['batchRecords', ['batchRecords', 'batch_records'], value => Number.isInteger(value) && value > 0, 'positive integer'],
+        ['batchBytes', ['batchBytes', 'batch_bytes'], value => Number.isInteger(value) && value > 0, 'positive integer'],
+        ['attempts', ['attempts', 'retries'], value => Number.isInteger(value) && value > 0, 'positive integer'],
+        ['deadlineMs', ['deadlineMs', 'deadline_ms'], value => typeof value === 'number' && Number.isFinite(value), 'number'],
+        ['minConfidence', ['minConfidence', 'min_confidence'], value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1, 'number between 0 and 1'],
+        ['acceptedFloor', ['acceptedFloor', 'accepted_floor'], value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1, 'number between 0 and 1'],
+        ['overflow', ['overflow'], value => OVERFLOW_POLICIES.includes(value), `one of ${OVERFLOW_POLICIES.join(', ')}`],
+    ]
+    for (const [key, names, valid, label] of aliases) {
+        const supplied = names.find(name => Object.hasOwn(limits, name) && limits[name] !== undefined)
+        if (supplied === undefined) continue
+        const value = limits[supplied]
+        if (!valid(value)) {
+            fail('CLOUD_SDK_AGENT_LIMITS_INVALID', `${key} must be a ${label}; got ${JSON.stringify(value).slice(0, 60)}`)
+        }
+        caps[key] = value
+    }
+    return caps
+}
 
 const RECORD_CAPS = Object.freeze({
     docstring: 2000,
@@ -388,7 +425,7 @@ function summaryProposalRecord({stagedMeta, nextSkeleton, mount, methodName}) {
  * then params) and split at the record and byte caps. Pure: reads the staged
  * and committed meta trees and the REST meta dir, writes nothing. */
 function buildAgentCandidates({previous, next, narrative, stagedMeta, committedMeta, restMetaDir, repositoryRoot, limits = DEFAULT_LIMITS}) {
-    const caps = {...DEFAULT_LIMITS, ...limits}
+    const caps = normalizeStageLimits(limits)
     const seen = new Set()
     const records = []
     const push = record => {
@@ -802,6 +839,8 @@ function applyAgentDecisions({stagedMeta, validated, mode}) {
                 id: candidate.id,
                 confidence: decision.confidence,
                 evidence: (decision.evidence ?? []).map(entry => entry.source),
+                evidenceRefs: (decision.evidence ?? []).map(entry => ({source: entry.source, ...(entry.ref !== undefined ? {ref: entry.ref} : {})})),
+                reason: decision.reason ?? null,
             })
         } else {
             unchanged.push(candidate.id)
@@ -848,24 +887,85 @@ async function runAgentStage({
     if (mode === 'off' && (replayContent !== null || client !== null && client !== undefined)) {
         fail('CLOUD_SDK_AGENT_WIRING', 'mode off takes neither a gateway client nor a replay recording')
     }
-    const caps = {...DEFAULT_LIMITS, ...limits}
+    const caps = normalizeStageLimits(limits)
     const counts = {
         candidates: candidates.records.length,
         hubs: candidates.records.filter(record => record.kind === 'hub').length,
         methods: candidates.records.filter(record => record.kind === 'method').length,
         params: candidates.records.filter(record => record.kind === 'param').length,
         summaryProposals: candidates.records.filter(record => record.kind === 'summary-proposal').length,
+        pending: 0,
     }
     const base = {mode, model: client?.model ?? null, counts}
-    const emptyLists = {adopted: [], unchanged: [], proposals: [], needsHuman: [], degraded: [], skipped: [], parseErrors: []}
+    const emptyLists = {adopted: [], unchanged: [], proposals: [], needsHuman: [], degraded: [], skipped: [], pending: [], parseErrors: []}
     if (mode === 'off') return {...base, status: 'off', calls: 0}
-    if (!client) return {...base, status: 'degraded', reason: 'gateway-not-configured', calls: 0, ...emptyLists}
     if (counts.candidates === 0) return {...base, status: 'skipped', reason: 'no-candidates', calls: 0, ...emptyLists}
-    if (counts.candidates > caps.maxItems) return {...base, status: 'skipped', reason: 'over-item-cap', calls: 0, ...emptyLists}
+
+    // Deterministic overflow selection (shared runtime `selectBatches`
+    // semantics): process the first maxItems candidates in the candidate
+    // table's stable order and list every remaining candidate as explicit
+    // pending-over-cap; `pending-only` makes zero calls instead. Never the
+    // old whole-stage zero-call `over-item-cap` skip.
+    const pendingOverflow = []
+    let selectedRecords = candidates.records
+    if (counts.candidates > caps.maxItems) {
+        if (caps.overflow === 'pending-only') {
+            selectedRecords = []
+            for (const record of candidates.records) {
+                pendingOverflow.push({id: record.id, reason: 'pending-over-cap', detail: 'pending-only'})
+            }
+        } else {
+            selectedRecords = candidates.records.slice(0, caps.maxItems)
+            for (const record of candidates.records.slice(caps.maxItems)) {
+                pendingOverflow.push({id: record.id, reason: 'pending-over-cap'})
+            }
+        }
+    }
+    let selectedIds = new Set(selectedRecords.map(record => record.id))
+    let batches = candidates.batches
+        .map(batch => batch.filter(record => selectedIds.has(record.id)))
+        .filter(batch => batch.length > 0)
+    if (caps.maxBatches !== null && batches.length > caps.maxBatches) {
+        for (const batch of batches.slice(caps.maxBatches)) {
+            for (const record of batch) {
+                if (!pendingOverflow.some(entry => entry.id === record.id)) {
+                    pendingOverflow.push({id: record.id, reason: 'pending-over-cap', detail: 'maxBatches'})
+                }
+            }
+        }
+        batches = batches.slice(0, caps.maxBatches)
+        selectedRecords = batches.flat()
+        selectedIds = new Set(selectedRecords.map(record => record.id))
+    }
+
+    counts.pending = pendingOverflow.length
+    if (selectedRecords.length === 0) {
+        return {
+            ...base,
+            status: 'skipped',
+            reason: caps.overflow === 'pending-only' ? 'pending-only-over-cap' : 'over-item-cap',
+            calls: 0,
+            ...emptyLists,
+            pending: pendingOverflow,
+        }
+    }
+
+    const hasReplayContent = replayContent !== null && replayContent !== undefined
+    if (!client && !hasReplayContent) {
+        return {
+            ...base,
+            status: 'degraded',
+            reason: 'gateway-not-configured',
+            calls: 0,
+            ...emptyLists,
+            degraded: selectedRecords.map(record => ({id: record.id, reason: 'gateway-not-configured'})),
+            pending: pendingOverflow,
+        }
+    }
 
     const fragmentsBefore = fragmentsDigest(stagedMeta)
     const snapshots = new Map()
-    for (const record of candidates.records) {
+    for (const record of selectedRecords) {
         if (record.kind === 'summary-proposal') continue
         const file = stagedPagePath(stagedMeta, record.kind === 'hub'
             ? {kind: 'hub', mount: record.mount}
@@ -875,6 +975,7 @@ async function runAgentStage({
     }
 
     const system = agentSystemPrompt()
+    const selectedById = new Map(selectedRecords.map(record => [record.id, record]))
     const seenIds = new Set()
     const degradedIds = new Set()
     const validated = []
@@ -932,22 +1033,24 @@ async function runAgentStage({
         validated.push({decision, candidate})
     }
 
-    if (replayContent !== null && replayContent !== undefined) {
+    if (hasReplayContent) {
         // Offline replay of a recorded agent-decisions.jsonl (plan §7.3):
         // every line is re-accepted and re-validated exactly as a live
         // response would be, at zero cost — the acceptance floor does not
-        // apply to a recording that is already batched output.
+        // apply to a recording that is already batched output. A replay
+        // needs no gateway client; only the selected candidates (within the
+        // current item cap) are eligible.
         const {lines, errors} = parseDecisionLines(replayContent)
         parseErrors.push(...errors)
         transcript.push({batchIndex: -1, content: String(replayContent)})
         for (const line of lines) {
-            const accepted = acceptLine(line, candidates.candidatesById, {seenIds})
+            const accepted = acceptLine(line, selectedById, {seenIds})
             if (accepted.ok) handleDecision(accepted.decision, accepted.candidate)
         }
-    } else for (const [batchIndex, batch] of candidates.batches.entries()) {
+    } else for (const [batchIndex, batch] of batches.entries()) {
         if (Date.now() > deadline) {
             for (const record of batch) degradeOnce(record.id, 'deadline')
-            for (const rest of candidates.batches.slice(batchIndex + 1)) {
+            for (const rest of batches.slice(batchIndex + 1)) {
                 for (const record of rest) degradeOnce(record.id, 'deadline')
             }
             break
@@ -974,7 +1077,7 @@ async function runAgentStage({
             parseErrors.push(...errors)
             acceptedLines = []
             for (const line of lines) {
-                const accepted = acceptLine(line, candidates.candidatesById, {seenIds})
+                const accepted = acceptLine(line, selectedById, {seenIds})
                 if (accepted.ok) acceptedLines.push(accepted)
             }
             if (acceptedLines.length >= Math.ceil(batch.length * caps.acceptedFloor)) break
@@ -991,8 +1094,9 @@ async function runAgentStage({
             handleDecision(decision, candidate)
         }
     }
-    // Omitted ids count as needs-human (prompt rule 6).
-    for (const record of candidates.records) {
+    // Omitted ids count as needs-human (prompt rule 6), only among the
+    // candidates this run selected to process.
+    for (const record of selectedRecords) {
         if (seenIds.has(record.id)) continue
         if (degraded.some(entry => entry.id === record.id) || skipped.some(entry => entry.id === record.id) || needsHuman.some(entry => entry.id === record.id)) continue
         needsHuman.push({id: record.id, triageTag: 'other', reason: 'omitted by the model'})
@@ -1002,7 +1106,7 @@ async function runAgentStage({
     assertTouchedPagesMechanicallyUnchanged({stagedMeta, snapshots, touchedFiles: new Set(snapshots.keys())})
     assertMetaFragmentsUntouched({before: fragmentsBefore, stagedMeta})
 
-    const status = degraded.length === counts.candidates && counts.candidates > 0
+    const status = degraded.length === selectedRecords.length && selectedRecords.length > 0
         ? 'degraded'
         : mode
     return {
@@ -1015,6 +1119,14 @@ async function runAgentStage({
         needsHuman,
         degraded,
         skipped,
+        pending: pendingOverflow,
+        accepted: validated.map(({decision, candidate}) => ({
+            id: candidate.id,
+            verdict: decision.verdict,
+            reason: decision.reason ?? null,
+            confidence: decision.confidence ?? null,
+            evidence: decision.evidence ?? [],
+        })),
         parseErrors,
         transcript,
     }
@@ -1031,13 +1143,21 @@ function renderAgentSection(agent, {collapsed = false} = {}) {
     const proposals = agent.proposals ?? []
     const degraded = agent.degraded ?? []
     const skipped = agent.skipped ?? []
+    const pending = agent.pending ?? []
     const {counts} = agent
     lines.push(`- status: **${agent.status}**${agent.reason ? ` (${agent.reason})` : ''}${agent.model ? ` · model \`${agent.model}\`` : ''} · ${counts.candidates} candidate(s): ${counts.hubs} hub, ${counts.methods} method, ${counts.params} param, ${counts.summaryProposals} summary-proposal`)
-    lines.push(`- adopted ${applied.length} · proposed ${proposals.length} · needs human ${needsHuman.length} · degraded ${degraded.length} · skipped by triage ${skipped.length}`)
+    lines.push(`- adopted ${applied.length} · proposed ${proposals.length} · pending ${pending.length} · needs human ${needsHuman.length} · degraded ${degraded.length} · skipped by triage ${skipped.length}`)
     if (collapsed) {
         if (needsHuman.length > 0) lines.push(`- needs human review (first 10): ${needsHuman.slice(0, 10).map(entry => `\`${entry.id}\``).join(', ')}`)
+        if (pending.length > 0) lines.push(`- pending over cap (first 10): ${pending.slice(0, 10).map(entry => `\`${entry.id}\``).join(', ')}`)
         lines.push('- full per-item lists are in `agent-report.json` in the run artifact (collapsed: the plan hit the PR-body budget)')
         return lines
+    }
+    if (pending.length > 0) {
+        lines.push('', '#### Pending (over item cap; deterministic prefix processed)')
+        for (const entry of pending) {
+            lines.push(`- \`${entry.id}\` — ${entry.reason}${entry.detail ? ` (${entry.detail})` : ''}`)
+        }
     }
     if (applied.length > 0) {
         lines.push('', '#### Adopted (applied to new nodes)')
@@ -1079,6 +1199,7 @@ module.exports = {
     AGENT_BODY_HARD_CAP,
     DEFAULT_LIMITS,
     FIELD_BOUNDS,
+    OVERFLOW_POLICIES,
     RECORD_CAPS,
     acceptLine,
     agentSystemPrompt,
@@ -1089,6 +1210,7 @@ module.exports = {
     buildAgentCandidates,
     exampleCase,
     fragmentsDigest,
+    normalizeStageLimits,
     parseDecisionLines,
     renderAgentSection,
     restOperationEvidence,

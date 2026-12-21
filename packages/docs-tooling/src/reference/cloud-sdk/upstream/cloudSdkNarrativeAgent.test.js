@@ -29,10 +29,10 @@ const {
     validateProse,
 } = require('./cloudSdkNarrativeAgent')
 
+const {REST_META_DIR: REST_META} = require('./fixtures/minimalSdkFixture')
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..', '..', '..')
-const REST_META = path.join(REPO_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'meta', 'openapi')
 const REST_ANCHOR = {
-    fragment: path.relative(REPO_ROOT, path.join(REST_META, '34-cloud-access-control-operations-v2.json')),
+    fragment: path.relative(REPO_ROOT, path.join(REST_META, 'minimal-sdk.openapi.json')),
     method: 'GET',
     path: '/v2/groups',
 }
@@ -499,20 +499,77 @@ test('runAgentStage: a missing gateway client degrades without a single call', a
     }
 })
 
-test('runAgentStage: above the item cap the whole stage is skipped with zero calls', async () => {
+test('runAgentStage: above the item cap processes a deterministic prefix and lists the rest pending', async () => {
     const fixture = setupFixture()
     try {
         const candidates = candidatesOf(fixture)
-        const report = await runAgentStage({
-            candidates, stagedMeta: fixture.stagedMeta,
-            client: scriptedClient('fake', () => { throw new Error('must not be called') }),
-            mode: 'apply', limits: {maxItems: 2},
+        assert.deepEqual(candidates.records.map(record => record.id), [
+            'param:acl#list_acl_groups.q_filter',
+            'summary-proposal:method:acl#list_acl_groups',
+            'hub:widgets',
+            'method:widgets#create_widget',
+        ])
+        const seenBatches = []
+        const client = scriptedClient('fake', ({user, batchIndex}) => {
+            seenBatches.push(batchIndex)
+            return scriptedDecisions(user)
         })
-        assert.equal(report.status, 'skipped')
-        assert.equal(report.reason, 'over-item-cap')
-        assert.equal(report.calls, 0)
+        const report = await runAgentStage({
+            candidates, stagedMeta: fixture.stagedMeta, client, mode: 'proposals', limits: {maxItems: 2},
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        })
+        assert.equal(report.status, 'proposals', 'partial processing is not a whole-stage skip')
+        assert.equal(report.calls, 1, 'the selected two candidates fit one batch')
+        assert.deepEqual(seenBatches, [0])
+        assert.deepEqual(report.pending, [
+            {id: 'hub:widgets', reason: 'pending-over-cap'},
+            {id: 'method:widgets#create_widget', reason: 'pending-over-cap'},
+        ])
+        assert.deepEqual(report.accepted.map(entry => entry.id), [
+            'param:acl#list_acl_groups.q_filter',
+            'summary-proposal:method:acl#list_acl_groups',
+        ])
+        assert.deepEqual(report.needsHuman, [], 'over-cap candidates are pending, not omitted-by-model needs-human')
+        assert.deepEqual(report.degraded, [])
+        const markdown = renderAgentSection(report).join('\n')
+        assert.match(markdown, /pending 2/)
+        assert.match(markdown, /#### Pending \(over item cap; deterministic prefix processed\)/)
+        assert.match(markdown, /`hub:widgets` — pending-over-cap/)
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runAgentStage: overflow pending-only makes zero calls and lists every candidate as pending', async () => {
+    const fixture = setupFixture()
+    try {
+        let called = 0
+        const report = await runAgentStage({
+            candidates: candidatesOf(fixture), stagedMeta: fixture.stagedMeta,
+            client: {model: 'fake', async decide() { called += 1; throw new Error('must not be called') }},
+            mode: 'apply', limits: {maxItems: 2, overflow: 'pending-only'},
+        })
+        assert.equal(called, 0)
+        assert.equal(report.status, 'skipped')
+        assert.equal(report.reason, 'pending-only-over-cap')
+        assert.equal(report.pending.length, 4)
+        assert.ok(report.pending.every(entry => entry.reason === 'pending-over-cap' && entry.detail === 'pending-only'))
+        assert.deepEqual(report.adopted, [])
+        assert.equal(readStaged(fixture.stagedMeta, 'services/widgets.json').summary, 'Widgets client.', 'nothing was written')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('normalizeStageLimits accepts config/CLI spellings and rejects invalid values', () => {
+    const {normalizeStageLimits} = require('./cloudSdkNarrativeAgent')
+    const normalized = normalizeStageLimits({max_items: 12, max_batches: 3, overflow: 'pending-only'})
+    assert.equal(normalized.maxItems, 12)
+    assert.equal(normalized.maxBatches, 3)
+    assert.equal(normalized.overflow, 'pending-only')
+    assert.equal(normalizeStageLimits({}).overflow, 'process-partial-with-pending')
+    for (const bad of [{maxItems: 0}, {maxItems: -1}, {maxItems: 1.5}, {overflow: 'skip-all'}, {attempts: 0}]) {
+        assert.throws(() => normalizeStageLimits(bad), /CLOUD_SDK_AGENT_LIMITS_INVALID/)
     }
 })
 
@@ -741,12 +798,12 @@ test('runAgentStage: the decisions replay re-validates a recording at zero cost'
         ].join('\n')
         const report = await runAgentStage({
             candidates: candidatesOf(fixture), stagedMeta: fixture.stagedMeta,
-            client: scriptedClient('fake', () => { throw new Error('must not be called') }),
+            client: null,
             mode: 'apply', replayContent: recording,
             exampleValidator: () => ({status: 0, stdout: ''}),
         })
         assert.equal(report.status, 'apply')
-        assert.equal(report.calls, 0, 'a replay makes zero gateway calls')
+        assert.equal(report.calls, 0, 'a replay makes zero gateway calls and needs no client')
         assert.deepEqual(report.adopted.map(entry => entry.id), ['hub:widgets'])
         assert.equal(report.parseErrors.length, 1, 'the garbage line is reported')
         // Omitted candidates count as needs-human, invented ids are dropped.
@@ -844,7 +901,7 @@ test('renderAgentSection renders every outcome and collapses under the body budg
     const rendered = renderAgentSection(agent).join('\n')
     assert.match(rendered, /### Agent stage \(describe \+ triage\)/)
     assert.match(rendered, /status: \*\*apply\*\* · model `m` · 4 candidate\(s\): 1 hub, 1 method, 1 param, 1 summary-proposal/)
-    assert.match(rendered, /adopted 1 · proposed 1 · needs human 1 · degraded 1 · skipped by triage 1/)
+    assert.match(rendered, /adopted 1 · proposed 1 · pending 0 · needs human 1 · degraded 1 · skipped by triage 1/)
     assert.match(rendered, /#### Adopted/)
     assert.match(rendered, /#### Needs human review/)
     assert.match(rendered, /#### Proposals — NOT applied/)

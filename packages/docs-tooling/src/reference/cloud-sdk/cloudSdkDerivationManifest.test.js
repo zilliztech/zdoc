@@ -21,10 +21,13 @@ const GENERATED_AT = '2026-12-16T00:00:00.000Z'
 test('fragment hashes cover landing, services, shared markdown fragments and i18n overlays only', () => {
   const hashes = fragmentHashes(META_DIR)
   const files = Object.keys(hashes)
+  const {pages} = require('./cloudSdkFragments').loadPages(META_DIR)
+  const hub = pages.find(page => page.kind === 'service')
+  const method = pages.find(page => page.kind === 'method')
   assert.ok(files.includes('landing.json'))
-  assert.ok(files.includes('services/clusters.json'))
+  assert.ok(files.includes(`services/${hub.mount.replace(/\./gu, '/')}.json`), 'hub fragments are hashed')
   assert.ok(
-    files.includes('services/clusters/list_clusters.json'),
+    files.includes(`services/${method.mount.replace(/\./gu, '/')}/${method.name}.json`),
     'method-page fragments are hashed at their nested path',
   )
   assert.ok(files.includes('fragments/transport-parameters.md'), 'shared markdown fragments are derivation inputs')
@@ -71,8 +74,12 @@ test('validate fails closed on fragment drift', () => {
   assert.equal(validateCloudSdkDerivationManifest({fragmentRoot: META_DIR, manifestPath: target, locale: 'en'}).locale, 'en')
   const drifted = path.join(root, 'meta-copy')
   fs.cpSync(META_DIR, drifted, {recursive: true})
-  const fragmentPath = path.join(drifted, 'services/acl.json')
-  fs.writeFileSync(fragmentPath, `${fs.readFileSync(fragmentPath, 'utf8').replace('"order": 1,', '"order": 1, "drift": true,')}`)
+  const {pages} = require('./cloudSdkFragments').loadPages(META_DIR)
+  const hub = pages.find(page => page.kind === 'service')
+  const fragmentPath = path.join(drifted, `services/${hub.mount.replace(/\./gu, '/')}.json`)
+  const fragment = JSON.parse(fs.readFileSync(fragmentPath, 'utf8'))
+  fragment.drift = true
+  fs.writeFileSync(fragmentPath, `${JSON.stringify(fragment, null, 2)}\n`)
   assert.throws(
     () => validateCloudSdkDerivationManifest({fragmentRoot: drifted, manifestPath: target, locale: 'en'}),
     /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,

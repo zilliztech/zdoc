@@ -126,6 +126,10 @@ jobs:
         env:
           TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          # Shared D6 provider chain for the zh-CN translation stage.
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
           RELEASE_INPUT: ${{ inputs.release }}
         run: |
           args=()
@@ -156,15 +160,7 @@ jobs:
 
       - name: Run the terraform publication contract
         if: ${{ steps.refresh.outputs.changed == 'true' }}
-        run: |
-          pending=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').narrative?.translationsComplete === false")
-          if [ "$pending" = 'true' ]; then
-            echo "pending zh overlay keys are listed in the refresh plan; publication stays fail-closed until review fills them"
-            node scripts/verify-terraform-schema-parity.mjs
-            node --test packages/docs-tooling/src/reference/terraform/terraformParity.test.mjs
-          else
-            pnpm test:terraform-publication-contract
-          fi
+        run: pnpm test:terraform-publication-contract
 
       - name: Stage the pin bump and check whitespace
         if: ${{ steps.refresh.outputs.changed == 'true' }}

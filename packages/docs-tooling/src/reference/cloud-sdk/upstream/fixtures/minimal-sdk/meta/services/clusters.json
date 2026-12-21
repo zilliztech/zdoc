@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "clusters",
+  "file": "services/clusters.md",
+  "slug": "/cloud-sdk/services/clusters",
+  "title": "clusters",
+  "order": 10,
+  "plane": "global",
+  "clientClass": "ClustersClient",
+  "module": "zilliz_sdk.control.clusters",
+  "summary": "Global cluster control-plane client.",
+  "nextChannel": "include"
+}

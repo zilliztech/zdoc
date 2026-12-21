@@ -117,6 +117,20 @@ test('fragment loader rejects incomplete x-i18n', () => {
   assert.throws(() => loadFragmentGroups(root), /CLI_FRAGMENT_I18N_INCOMPLETE/)
 })
 
+test('fragment loader rejects zh-CN seed/pending provenance but allows independent ja-JP seeds', () => {
+  const root = tempDir('cli-fragments-zh-seed-')
+  const zhSeed = validCommand()
+  zhSeed['x-i18n']['zh-CN'].provenance = 'seed'
+  writeGroup(root, 'CloudManagement-Backup.json', validGroup([zhSeed]))
+  assert.throws(() => loadFragmentGroups(root), /CLI_FRAGMENT_I18N_UNREVIEWED/)
+
+  const root2 = tempDir('cli-fragments-ja-seed-')
+  const jaSeed = validCommand()
+  jaSeed['x-i18n']['ja-JP'] = {...jaSeed['x-i18n']['ja-JP'], provenance: 'seed'}
+  writeGroup(root2, 'CloudManagement-Backup.json', validGroup([jaSeed]))
+  assert.doesNotThrow(() => loadFragmentGroups(root2))
+})
+
 test('fragment loader rejects option descriptions missing for a locale', () => {
   const root = tempDir('cli-fragments-option-i18n-')
   const command = validCommand()

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "alerts",
+  "name": "list_alert_rules",
+  "file": "services/alerts/list_alert_rules.md",
+  "slug": "/cloud-sdk/services/alerts/list_alert_rules",
+  "title": "list_alert_rules",
+  "order": 6,
+  "clientClass": "AlertsClient",
+  "summary": "List alert rules (GET /v2/alert-rules).",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.alerts.list_alert_rules(page_size=10)",
+  "signatureClass": "GeneratedAlertsClient",
+  "generated": true,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/alert-rules"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/minimal-sdk.openapi.json",
+    "method": "GET",
+    "path": "/v2/alert-rules"
+  },
+  "params": [
+    {
+      "name": "page_size",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Number of items to return per page."
+    },
+    {
+      "name": "extra_query",
+      "variadic": false,
+      "annotation": "Mapping[str, Any] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "extra_headers",
+      "variadic": false,
+      "annotation": "Mapping[str, str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "return_raw",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": {
+    "mode": "page_number",
+    "page_param": "current_page",
+    "size_param": "page_size",
+    "items_field": "rules",
+    "count_field": "count"
+  },
+  "iterVariant": null,
+  "returns": "Any"
+}

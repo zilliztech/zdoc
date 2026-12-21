@@ -435,3 +435,72 @@ test('the GitHub reads send Accept and bearer only, and a page that is not a lis
         {message: `CLI_UPSTREAM_GITHUB_API_FAILED: ${COMMITS_URL} -> 403`},
     )
 })
+
+test('refresh report lists pending zh-CN keys, apply translates them, and missing provider fails closed', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-translate-'))
+    const metaRoot = path.join(root, 'meta')
+    const lockPath = path.join(metaRoot, 'upstream', 'cli-upstream-lock.json')
+    const skeletonPath = path.join(metaRoot, 'upstream', 'cli-upstream-skeleton.json')
+    const fragmentsRoot = path.join(metaRoot, 'commands')
+    fs.mkdirSync(path.join(metaRoot, 'upstream'), {recursive: true})
+    fs.mkdirSync(fragmentsRoot, {recursive: true})
+    fs.writeFileSync(lockPath, `${JSON.stringify({schemaVersion: '1.0', sources: [BASE_SOURCE]}, null, 2)}\n`)
+    fs.writeFileSync(path.join(metaRoot, 'categories.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        landing: {documentId: 'cli/cli/Overview', labels: {en: 'Overview', 'zh-CN': '概述'}},
+        categories: [{label: 'Cloud Management', dir: 'CloudManagement', groups: [{label: 'Cluster', dir: 'CloudManagement-Cluster'}]}],
+    }, null, 2)}\n`)
+    const fragmentPath = path.join(fragmentsRoot, 'CloudManagement-Cluster.json')
+    fs.writeFileSync(fragmentPath, `${JSON.stringify({
+        schemaVersion: '1.0',
+        category: 'CloudManagement',
+        group: 'Cluster',
+        commands: [{
+            command: 'zilliz cluster list', h1: 'list', dir: 'CloudManagement/CloudManagement-Cluster',
+            baseName: 'Cluster-list', slug: '/cli/cli/Cluster-list', sidebarLabel: 'list', title: 'list | Cloud',
+            order: 1, lifecycle: {addedSince: 'v2.0.x', lastModified: false, deprecatedSince: false, beta: false},
+            summary: 'Lists clusters.', synopsis: 'zilliz cluster list', examples: 'zilliz cluster list',
+            'x-i18n': {'zh-CN': {summary: '列出集群。'}, 'ja-JP': {summary: 'クラスターを一覧します。'}},
+        }],
+    }, null, 2)}\n`)
+    const skeletonWithNew = source => skeletonFor(source, [
+        commandNode('list', ['zilliz', 'cluster']),
+        commandNode('describe', ['zilliz', 'cluster']),
+    ])
+    const opts = {
+        lockPath, skeletonPath, fragmentsRoot,
+        fetchImpl: fakeFetch({versions: versionsFixture(), pulls: {[BUMP]: [{number: 12000}]}}),
+        tokens: {private: 't'},
+        extract: ({source}) => skeletonWithNew(source),
+        now: () => '2026-12-05T01:02:03Z',
+    }
+    try {
+        const reportOut = path.join(root, 'report-out')
+        const report = await runRefresh({...opts, mode: 'report', outDir: reportOut})
+        assert.equal(report.status, 'refresh-available')
+        assert.equal(report.narrative.translationsComplete, false)
+        assert.ok(report.narrative.pendingTranslations.includes('zilliz cluster describe zh-CN summary'))
+        assert.equal(fs.existsSync(path.join(reportOut, 'translation-pending.json')), true)
+        assert.equal(JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands.length, 1, 'report mode does not install')
+
+        await assert.rejects(() => runRefresh({...opts, apply: true, translation: {env: {}}}), /TRANSLATION_INCOMPLETE/)
+        assert.equal(JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands.length, 1, 'failed apply leaves the meta tree untouched')
+
+        const client = {
+            model: 'test-model',
+            async decide({user}) {
+                const items = JSON.parse(user).items || []
+                return JSON.stringify({translations: items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+            },
+        }
+        const applied = await runRefresh({...opts, apply: true, outDir: path.join(root, 'apply-out'), translation: {client}})
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.narrative.translationsComplete, true)
+        const commands = JSON.parse(fs.readFileSync(fragmentPath, 'utf8')).commands
+        const seeded = commands.find(item => item.command === 'zilliz cluster describe')
+        assert.equal(seeded['x-i18n']['zh-CN'].summary, '译:zilliz cluster describe command.')
+        assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
