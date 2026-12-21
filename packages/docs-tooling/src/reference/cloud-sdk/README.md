@@ -136,6 +136,28 @@ gates), with the pinned SDK source as the capability truth.
   refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
   P3b docstrings/params/examples remain out of scope.
 
+- **US-11 landed (2026-12-21): agent completeness + fixture decoupling.**
+  The describe+triage stage's default `maxItems=60` overflow is
+  `process-partial-with-pending` (configurable `pending-only`): over the cap it
+  processes the deterministic candidate prefix and lists every remaining
+  candidate as `pending-over-cap` in the report/PR body instead of a
+  zero-call `over-item-cap` skip. The refresh workflow exposes dispatch input
+  `agent_max_items` over repository variable
+  `CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS` with safe positive-integer validation
+  and fallback to the lane default. Final outcomes
+  (`accepted`/`rejected`/`deferred`/`needs_human`/`applied` with candidate id,
+  input hash, actor, scope, reason/evidence) are appended to the canonical
+  long-term store `meta/upstream/decisions.jsonl` (D3 normalized schema via the
+  narrow `upstream/cloudSdkDecisionStore.js` adapter until the shared decision
+  store lands), while `agent-candidates.json`, `agent-report.json`,
+  `agent-decisions.jsonl` and `describe-triage.proposals.json` remain
+  short-term run artifacts; `--agent-decisions` replay works from the artifact
+  at zero gateway calls and never overwrites the recording. The refresh,
+  translation and generator test suites now run against a frozen minimal
+  synthetic SDK fixture under `upstream/fixtures/minimal-sdk/` instead of the
+  495-page committed skeleton; the publication-contract parity/fragment suites
+  still validate the real committed tree.
+
 ## Measured surface (pin zilliz-sdk-v0.1.2)
 
 | plane | clients (hub pages) | unique HTTP ops |

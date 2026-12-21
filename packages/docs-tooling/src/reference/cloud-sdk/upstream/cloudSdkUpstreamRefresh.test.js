@@ -2,9 +2,11 @@
 
 // cloud-sdk refresh lane tests. git, python and the network are injected the
 // same way as the reproducibility-gate suite: nothing here runs the real
-// toolchain. The fixtures are the committed meta tree and skeleton, so the
-// regeneration under test is the real bootstrap + parity + generator stack
-// against a realistically shaped next release.
+// toolchain. The fixture is the frozen minimal synthetic SDK metadata tree
+// under `fixtures/minimal-sdk/` (US-11), so the regeneration under test runs
+// the real bootstrap + narrative mirror + agent + translation + parity +
+// generator stack without depending on the current 495-page committed
+// skeleton's mounts.
 
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
@@ -30,9 +32,8 @@ const {restUniverse} = require('../cloudSdkParity')
 const {assertInventoryMatches, loadPages} = require('../cloudSdkFragments')
 
 const LANE_ROOT = path.join(__dirname, '..')
-const COMMITTED_META = path.join(LANE_ROOT, 'meta')
+const {META_DIR: COMMITTED_META, REST_META_DIR: REST_META} = require('./fixtures/minimalSdkFixture')
 const REPO_ROOT = path.resolve(LANE_ROOT, '..', '..', '..', '..', '..')
-const REST_META = path.join(REPO_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'meta', 'openapi')
 
 const COMMITTED_LOCK = JSON.parse(fs.readFileSync(path.join(COMMITTED_META, 'upstream', 'cloud-sdk-upstream-lock.json'), 'utf8'))
 const COMMITTED_SKELETON = JSON.parse(fs.readFileSync(path.join(COMMITTED_META, 'upstream', 'cloud-sdk-upstream-skeleton.json'), 'utf8'))
@@ -49,11 +50,13 @@ const PINNED_METHODS = COMMITTED_SKELETON.services.reduce((sum, service) => sum 
 // page, so the pinned page count is landing + clients + methods.
 const PINNED_HUBS = COMMITTED_SKELETON.services.length
 const PINNED_PAGES = 1 + PINNED_HUBS + PINNED_METHODS
-// Guarded at load: these are scenario inputs, and upstream may remove them.
+// The frozen minimal synthetic SDK fixture (US-11) guarantees these mounts;
+// the scenario no longer depends on whatever the committed 495-page skeleton
+// carries at the current pin.
 const ALERTS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'alerts')
 const CREDENTIALS_SERVICE = COMMITTED_SKELETON.services.find(service => service.mount === 'models.credentials')
 if (!ALERTS_SERVICE || !CREDENTIALS_SERVICE) {
-    throw new Error('the refresh fixture scenario assumes the committed skeleton still carries `alerts` and `models.credentials`; update the scenario mounts in this file when upstream removes them')
+    throw new Error('the frozen minimal SDK fixture under upstream/fixtures/minimal-sdk must carry `alerts` and `models.credentials`')
 }
 const ALERTS_METHODS = ALERTS_SERVICE.methods.length
 const CREDENTIALS_METHODS = CREDENTIALS_SERVICE.methods.length
@@ -71,12 +74,12 @@ const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 // instead of crashing deep inside `structuredClone`.
 const requireService = (skeleton, mount) => {
     const service = serviceOf(skeleton, mount)
-    if (!service) throw new Error(`the refresh fixture scenario assumes the committed skeleton still carries \`${mount}\`; update the scenario mounts in this file when upstream removes it`)
+    if (!service) throw new Error(`the frozen minimal SDK fixture must carry \`${mount}\``)
     return service
 }
 const requireMethod = (service, name) => {
     const method = service.methods.find(candidate => candidate.name === name)
-    if (!method) throw new Error(`the refresh fixture scenario assumes \`${service.mount}\` still carries the method \`${name}\`; update the scenario mounts in this file when upstream renames or removes it`)
+    if (!method) throw new Error(`the frozen minimal SDK fixture must have \`${service.mount}\` method \`${name}\``)
     return method
 }
 const alertsOf = metaDir => readJson(path.join(metaDir, 'services', 'alerts.json'))
@@ -481,7 +484,7 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
         // bootstrap output: the mirror rewrites nothing it did not have to.
         // Every name must be a real fragment, or the comparison is vacuous.
         const after = treeDigest(fixture.metaDir)
-        const untouched = ['landing.json', 'categories.json', 'services/clusters.json', 'services/clusters/list_clusters.json', 'services/volumes.json', 'services/projects.json']
+        const untouched = ['landing.json', 'categories.json', 'services/alerts.json', 'services/alerts/list_alert_rules.json', 'services/alerts/create_alert_rule.json', 'services/clusters.json', 'services/notebooks/clone.json']
         for (const file of untouched) {
             assert.ok(Object.hasOwn(committedDigest, file), `${file} exists in the committed meta tree`)
             assert.equal(after[file], committedDigest[file], `${file} is untouched`)
@@ -694,8 +697,8 @@ test('runRefresh: a regeneration that cannot pass the staged gates installs noth
         // An orphaned sub-client: the bootstrap refuses a nested mount whose
         // parent fragment does not exist.
         const broken = structuredClone(fixture.next)
-        const jobs = serviceOf(broken, 'spark.jobs')
-        broken.services.push({...structuredClone(jobs), key: 'kids', mount: 'ghost.kids', root: false})
+        const invoices = serviceOf(broken, 'billing.invoices')
+        broken.services.push({...structuredClone(invoices), key: 'kids', mount: 'ghost.kids', root: false})
         const brokenFile = path.join(fixture.root, 'broken-skeleton.json')
         fs.writeFileSync(brokenFile, `${JSON.stringify(broken, null, 2)}\n`)
         const before = treeDigest(fixture.metaDir)
@@ -1023,7 +1026,19 @@ test('runRefresh: a failing gateway degrades the stage and installs the seeder b
         assert.equal(report.agent.status, 'degraded')
         assert.ok(report.agent.degraded.length > 0)
         assert.equal(report.agent.adopted.length, 0)
-        assert.deepEqual(treeDigest(fixture.metaDir), treeDigest(baseline.metaDir), 'a fully degraded stage installs the seeder bytes of a run without the stage')
+        const withoutDecisions = digest => {
+            const {['upstream/decisions.jsonl']: _decisions, ...rest} = digest
+            return rest
+        }
+        assert.deepEqual(
+            withoutDecisions(treeDigest(fixture.metaDir)),
+            withoutDecisions(treeDigest(baseline.metaDir)),
+            'a fully degraded stage installs the seeder bytes of a run without the stage',
+        )
+        const {parseDecisionStoreJsonl} = require('../../common/upstream/production-schemas')
+        const degradedStore = parseDecisionStoreJsonl(fs.readFileSync(path.join(fixture.metaDir, 'upstream', 'decisions.jsonl'), 'utf8'))
+        assert.equal(degradedStore.length, report.agent.counts.candidates, 'the degraded outcomes are explicit deferred decision results')
+        assert.ok(degradedStore.every(record => record.outcome === 'deferred' && /^degraded: /.test(record.reason)))
         const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
         assert.match(markdown, /status: \*\*degraded\*\*/)
         assert.doesNotMatch(markdown, /Re-read the Adopted list/, 'no adopted checklist line when nothing was adopted')
@@ -1102,6 +1117,165 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
     assert.match(applied, /- \[ \] Preserved summaries over a changed upstream docstring/)
     assert.match(applied, /docstring-only methods: `models#list`/)
     assert.match(applied, /pnpm test:cloud-sdk-publication-contract/)
+})
+
+// ---------------------------------------------------------------------------
+// Long-term decision store + short-term artifacts + replay (US-11 / PR-11, D3 + D4).
+
+function priorDecisionRecord() {
+    return {
+        schemaVersion: '1.0',
+        id: 'describe-triage:prior:accepted:0123456789abcdef',
+        lane: 'cloud-sdk',
+        scope: 'zilliz-sdk',
+        stage: 'describe-triage',
+        proposalId: 'prior',
+        candidateId: 'prior',
+        inputHash: 'c'.repeat(64),
+        actor: {type: 'human', id: 'docs-reviewer'},
+        outcome: 'accepted',
+        reason: 'prior reviewed decision',
+        decidedAt: '2026-12-20T00:00:00.000Z',
+    }
+}
+
+test('runRefresh: agent outcomes persist to the canonical repo decisions store while artifacts stay in the run dir', async () => {
+    const fixture = setupFixture()
+    try {
+        const {serializeDecisionStoreJsonl, parseDecisionStoreJsonl, validateDecisionStoreRecord} = require('../../common/upstream/production-schemas')
+        const prior = priorDecisionRecord()
+        validateDecisionStoreRecord(prior)
+        const storeFile = path.join(fixture.metaDir, 'upstream', 'decisions.jsonl')
+        fs.writeFileSync(storeFile, serializeDecisionStoreJsonl([prior]))
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            agentMode: 'apply',
+            agentClient: {model: 'fake-model', decide: ({user}) => scriptedAgentDecisions(user)},
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        assert.equal(report.status, 'applied')
+        const records = parseDecisionStoreJsonl(fs.readFileSync(storeFile, 'utf8'))
+        assert.deepEqual(records[0], prior, 'existing long-term decision result preserved')
+        const appended = records.slice(1)
+        assert.equal(appended.length, report.agent.counts.candidates)
+        assert.equal(report.decisionStore.appended, appended.length)
+        assert.equal(report.decisionStore.total, records.length)
+        for (const record of appended) {
+            validateDecisionStoreRecord(record)
+            assert.equal(record.lane, 'cloud-sdk')
+            assert.equal(record.scope, 'zilliz-sdk')
+            assert.equal(record.stage, 'describe-triage')
+            assert.equal(record.actor.type, 'agent')
+            assert.equal(record.actor.id, 'fake-model')
+            assert.match(record.inputHash, /^[0-9a-f]{64}$/u)
+            assert.ok(record.reason.length > 0)
+            assert.ok(record.evidence.length > 0)
+            assert.equal(Object.hasOwn(record, 'transcript'), false)
+            assert.equal(Object.hasOwn(record, 'callEvents'), false)
+        }
+        assert.ok(appended.some(record => record.outcome === 'applied'))
+        assert.ok(appended.some(record => record.outcome === 'deferred' && /^proposal-only:/u.test(record.reason)))
+        // Short-term artifacts stay in the run directory (never in meta/).
+        for (const artifact of ['agent-candidates.json', 'agent-report.json', 'agent-decisions.jsonl', 'describe-triage.proposals.json']) {
+            assert.equal(fs.existsSync(path.join(fixture.outDir, artifact)), true, `${artifact} is a run artifact`)
+            assert.equal(fs.existsSync(path.join(fixture.metaDir, artifact)), false, `${artifact} is not committed into meta/`)
+        }
+        const {validateAgentProposalsArtifact} = require('../../common/upstream/production-schemas')
+        validateAgentProposalsArtifact(readJson(path.join(fixture.outDir, 'describe-triage.proposals.json')))
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### Decision store \(long-term results\)/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: replay from the artifact path makes zero gateway calls and never overwrites the recording', async () => {
+    const first = setupFixture()
+    const second = setupFixture()
+    try {
+        await runRefresh(runOptions(first, {
+            apply: true,
+            agentMode: 'apply',
+            agentClient: {decide: ({user}) => scriptedAgentDecisions(user)},
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        const recording = fs.readFileSync(path.join(first.outDir, 'agent-decisions.jsonl'), 'utf8')
+        assert.ok(recording.trim().length > 0)
+        fs.mkdirSync(second.outDir, {recursive: true})
+        const replayPath = path.join(second.outDir, 'agent-decisions.jsonl')
+        fs.writeFileSync(replayPath, recording)
+        const report = await runRefresh(runOptions(second, {
+            apply: true,
+            agentMode: 'apply',
+            agentClient: null,
+            agentReplayContent: recording,
+            agentReplayPath: replayPath,
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        assert.equal(report.agent.calls, 0, 'replay makes zero gateway calls and needs no client')
+        assert.equal(report.agent.status, 'apply')
+        assert.equal(fs.readFileSync(replayPath, 'utf8'), recording, 'the replay input artifact is never overwritten')
+        assert.deepEqual(treeDigest(second.metaDir), treeDigest(first.metaDir), 'a replay reproduces the same applied tree and decision results')
+        assert.equal(fs.existsSync(path.join(second.outDir, 'agent-report.json')), true)
+        assert.equal(fs.existsSync(path.join(second.outDir, 'describe-triage.proposals.json')), true)
+    } finally {
+        fs.rmSync(first.root, {recursive: true, force: true})
+        fs.rmSync(second.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: agent mode with no client records deferred decisions without calling a gateway', async () => {
+    const fixture = setupFixture()
+    try {
+        const report = await runRefresh(runOptions(fixture, {apply: true, agentMode: 'proposals', agentClient: null}))
+        assert.equal(report.status, 'applied')
+        assert.equal(report.agent.status, 'degraded')
+        assert.equal(report.agent.reason, 'gateway-not-configured')
+        assert.equal(report.agent.calls, 0)
+        assert.deepEqual(report.agent.pending, [])
+        const {parseDecisionStoreJsonl} = require('../../common/upstream/production-schemas')
+        const records = parseDecisionStoreJsonl(fs.readFileSync(path.join(fixture.metaDir, 'upstream', 'decisions.jsonl'), 'utf8'))
+        assert.equal(records.length, report.agent.counts.candidates)
+        assert.ok(records.every(record => record.outcome === 'deferred' && record.reason === 'degraded: gateway-not-configured'))
+        // Proposals mode wrote no page prose (seeder bytes only).
+        assert.equal(readJson(path.join(fixture.metaDir, 'services', 'widgets.json')).summary, 'Widgets client.')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: over the item cap processes a deterministic prefix and lists remaining candidates as pending', async () => {
+    const fixture = setupFixture()
+    try {
+        let calls = 0
+        const report = await runRefresh(runOptions(fixture, {
+            apply: true,
+            agentMode: 'apply',
+            agentLimits: {maxItems: 2},
+            agentClient: {
+                model: 'fake-model',
+                decide({user}) {
+                    calls += 1
+                    return scriptedAgentDecisions(user)
+                },
+            },
+            exampleValidator: () => ({status: 0, stdout: ''}),
+        }))
+        assert.equal(report.status, 'applied')
+        assert.ok(calls >= 1, 'the capped prefix is processed, never a zero-call whole-stage skip')
+        assert.equal(report.agent.status, 'apply')
+        assert.equal(report.agent.counts.candidates > 2, true)
+        assert.equal(report.agent.pending.length, report.agent.counts.candidates - 2)
+        assert.ok(report.agent.pending.every(entry => entry.reason === 'pending-over-cap'))
+        const {parseDecisionStoreJsonl} = require('../../common/upstream/production-schemas')
+        const records = parseDecisionStoreJsonl(fs.readFileSync(path.join(fixture.metaDir, 'upstream', 'decisions.jsonl'), 'utf8'))
+        assert.equal(records.length, report.agent.counts.candidates)
+        assert.equal(records.filter(record => record.reason === 'pending-over-cap').length, report.agent.pending.length)
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /#### Pending \(over item cap; deterministic prefix processed\)/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
 })
 
 // ---------------------------------------------------------------------------

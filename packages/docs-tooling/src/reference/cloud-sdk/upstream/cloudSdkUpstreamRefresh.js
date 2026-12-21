@@ -50,6 +50,8 @@ const {
     renderAgentSection,
     runAgentStage,
 } = require('./cloudSdkNarrativeAgent')
+const {persistCloudSdkDecisionResults} = require('./cloudSdkDecisionStore')
+const {createAgentProposalsArtifact} = require('../../common/upstream/production-schemas')
 
 const LANE_ROOT = path.resolve(__dirname, '..')
 const REPO_ROOT = path.resolve(LANE_ROOT, '..', '..', '..', '..', '..')
@@ -461,6 +463,13 @@ function installMetaTree({from, to, skeletonPath, lockPath, lock}) {
     copyMetaFragments(from, to)
     copyMetaI18n(from, to)
     writeJsonAtomic(skeletonPath, fs.readFileSync(path.join(from, 'upstream', SKELETON_NAME)))
+    // Long-term decision results (D3/D4) travel with the meta tree and land
+    // before the lock; the committed store is only replaced when this refresh
+    // staged a merged store (agent off keeps the existing store untouched).
+    const stagedDecisions = path.join(from, 'upstream', 'decisions.jsonl')
+    if (fs.existsSync(stagedDecisions)) {
+        writeJsonAtomic(path.join(to, 'upstream', 'decisions.jsonl'), fs.readFileSync(stagedDecisions))
+    }
     writeJsonAtomic(lockPath, lock)
 }
 
@@ -526,6 +535,10 @@ function renderRefreshReportMarkdown(report) {
         }
         if (report.agent && report.agent.status !== 'off') {
             lines.push(...renderAgentSection(report.agent, {collapsed}))
+        }
+        if (report.decisionStore) {
+            lines.push('', '### Decision store (long-term results)', '')
+            lines.push(`- appended ${report.decisionStore.appended} record(s) · ${report.decisionStore.total} total in \`meta/upstream/decisions.jsonl\` (candidate/proposal id, input hash, actor, outcome, reason/evidence); raw transcripts stay in the run artifact`)
         }
         if (report.translation) {
             const {complete, counts, pending = [], mode, status, reason} = report.translation
@@ -614,6 +627,7 @@ async function runRefresh({
     // `--agent-decisions` replay: re-validate a recorded agent-decisions.jsonl
     // at zero cost instead of calling the gateway (plan §7.3).
     agentReplayContent = null,
+    agentReplayPath = null,
     // Staging mode (US-01/03/08B): `report` is read-only, `stage` writes only
     // the isolated staging tree, `apply` installs after every gate. Omitted
     // keeps the legacy `--apply` behavior (apply=true -> apply, else report).
@@ -761,6 +775,7 @@ async function runRefresh({
 
         let narrative = null
         let agent = null
+        let decisionStore = null
         let parity = null
         let generation = null
         let translation = null
@@ -814,11 +829,40 @@ async function runRefresh({
                     ...(exampleValidator ? {exampleValidator} : {}),
                     ...(agentReplayContent ? {replayContent: agentReplayContent} : {}),
                 })
+                // D3/D4: final outcomes go into the canonical repository
+                // decisions store (staged; installed before the lock on apply);
+                // raw candidates/report/transcript/proposals stay short-term
+                // run artifacts and are never committed.
+                decisionStore = persistCloudSdkDecisionResults({
+                    committedMeta,
+                    stagedMeta,
+                    report: agent,
+                    candidates,
+                    scope: source.id,
+                    decidedAt: generatedAt,
+                })
                 if (outDir) {
-                    writeJsonAtomic(path.join(scratch, 'agent-candidates.json'), candidates.records)
-                    writeJsonAtomic(path.join(scratch, 'agent-report.json'), agent)
+                    const replayTarget = agentReplayPath ? path.resolve(agentReplayPath) : null
+                    const artifactPath = name => path.join(scratch, name)
+                    const writable = name => !replayTarget || replayTarget !== path.resolve(artifactPath(name))
+                    // Never overwrite the operator's replay input artifact; the
+                    // other short-term artifacts still capture this run.
+                    if (writable('agent-candidates.json')) {
+                        writeJsonAtomic(artifactPath('agent-candidates.json'), candidates.records)
+                    }
+                    if (writable('agent-report.json')) {
+                        writeJsonAtomic(artifactPath('agent-report.json'), agent)
+                    }
+                    if (writable('describe-triage.proposals.json')) {
+                        writeJsonAtomic(
+                            artifactPath('describe-triage.proposals.json'),
+                            createAgentProposalsArtifact({lane: 'cloud-sdk', stage: 'describe-triage', proposals: agent.proposals ?? []}),
+                        )
+                    }
                     const recorded = (agent.transcript ?? []).map(entry => entry.content).join('\n')
-                    if (recorded) writeJsonAtomic(path.join(scratch, 'agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
+                    if (recorded && writable('agent-decisions.jsonl')) {
+                        writeJsonAtomic(artifactPath('agent-decisions.jsonl'), recorded.endsWith('\n') ? recorded : `${recorded}\n`)
+                    }
                 }
             }
             // Shared zh-CN summary translation stage (US-08B, D1): runs on the
@@ -910,6 +954,7 @@ async function runRefresh({
             diff,
             ...(narrative ? {narrative} : {}),
             ...(agent ? {agent} : {}),
+            ...(decisionStore ? {decisionStore: {relativePath: decisionStore.relativePath, appended: decisionStore.appended, total: decisionStore.total}} : {}),
             ...(translation ? {translation} : {}),
             ...(parity ? {parity, generation} : {}),
         }, outDir)
