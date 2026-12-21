@@ -1,0 +1,221 @@
+'use strict'
+
+// Contract tests for the shared-docs post-merge translation handoff (PR-9 /
+// H15): fake gh runners only, zero network, zero paid producer dispatches.
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+const yaml = require('js-yaml')
+
+const {
+    DISPATCHER_WORKFLOW,
+    FETCH_WORKFLOW,
+    affectedSharedDocsGroups,
+    buildHandoffPlan,
+    renderReportMarkdown,
+    runSharedDocsTranslationHandoff,
+} = require('./shared-docs-translation-handoff')
+
+const WORKFLOW_PATH = path.resolve(__dirname, '..', '..', '.github', 'workflows', 'shared-docs-translation-handoff.yml')
+
+function ghRecorder() {
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: JSON.stringify([{databaseId: 4242, createdAt: new Date().toISOString(), status: 'queued'}]), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'view') {
+            return {status: 0, stdout: JSON.stringify({status: 'completed', conclusion: 'success'}), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    return {calls, runner}
+}
+
+test('affectedSharedDocsGroups maps shared-docs paths to groups and ignores everything else', () => {
+    assert.deepEqual(
+        affectedSharedDocsGroups({paths: [
+            'shared-docs/python/manual.yaml',
+            'shared-docs/java/content/Client.md',
+            'shared-docs/node/lane.yaml',
+            'packages/docs-tooling/src/reference/cli/meta/commands/x.json',
+            'README.md',
+            'content/en/guides/x.md',
+        ]}),
+        ['java', 'node', 'python'],
+    )
+})
+
+test('affectedSharedDocsGroups fails closed on an unknown shared-docs directory', () => {
+    assert.throws(
+        () => affectedSharedDocsGroups({paths: ['shared-docs/haskell/manual.yaml']}),
+        /HANDOFF_GROUP_UNKNOWN.*haskell/,
+    )
+    assert.throws(
+        () => affectedSharedDocsGroups({paths: ['shared-docs/core/cloud-adjudication.ts']}),
+        /HANDOFF_GROUP_UNKNOWN.*core/,
+    )
+})
+
+test('the plan dispatches fetch with publish=true and target_branch=dev, and never arms the dispatcher', () => {
+    const plan = buildHandoffPlan({groups: ['python', 'java']})
+    assert.equal(plan.translationHandoff, 'pending')
+    assert.deepEqual(plan.groups, ['java', 'python'])
+    assert.equal(plan.fetch.workflow, FETCH_WORKFLOW)
+    assert.deepEqual(plan.fetch.inputs, {group: 'java,python', publish: 'true', target_branch: 'dev'})
+    assert.equal(plan.dispatcher.workflow, DISPATCHER_WORKFLOW)
+    assert.deepEqual(Object.keys(plan.dispatcher.inputs).sort(), ['budget', 'guides_max_files'])
+    assert.equal('dispatch' in plan.dispatcher.inputs, false, 'the dispatcher armed variable must stay the only paid-run control')
+    assert.equal(plan.dispatcher.inputs.budget, '300')
+})
+
+test('the plan is a no-op without group changes', () => {
+    const plan = buildHandoffPlan({groups: []})
+    assert.equal(plan.state, 'no-op')
+    assert.equal(plan.fetch, null)
+    assert.equal(plan.dispatcher, null)
+    assert.throws(() => buildHandoffPlan({groups: ['unknown-lane']}), /HANDOFF_GROUP_UNKNOWN/)
+})
+
+test('runSharedDocsTranslationHandoff dispatches fetch, waits for success, then chains the dispatcher', () => {
+    const {calls, runner} = ghRecorder()
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['python'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+    })
+    assert.equal(report.translationHandoff, 'dispatched')
+    assert.equal(report.state, 'dispatched')
+    assert.equal(report.fetchRun.runId, 4242)
+    assert.equal(report.dispatcherRun.runId, 4242)
+    assert.match(report.fetchRun.url, /actions\/runs\/4242$/)
+    const runArgs = calls.filter(call => call.startsWith('workflow run'))
+    assert.equal(runArgs.length, 2, 'exactly two workflow dispatches')
+    assert.match(runArgs[0], /run fetch-docs\.yml --repo zilliztech\/zdoc --ref master -f group=python -f publish=true -f target_branch=dev/)
+    // The dispatcher dispatch must NOT carry -f dispatch=true.
+    assert.match(runArgs[1], /run translation-dispatcher\.yml --repo zilliztech\/zdoc --ref master/)
+    assert.doesNotMatch(runArgs[1], /-f dispatch=/)
+    const markdown = renderReportMarkdown(report)
+    assert.match(markdown, /translation-handoff: dispatched/)
+    assert.match(markdown, /Fetch \(fetch-docs\.yml\): https:\/\/github\.com\/zilliztech\/zdoc\/actions\/runs\/4242/)
+})
+
+test('a no-op push dispatches nothing (idempotency)', () => {
+    const {calls, runner} = ghRecorder()
+    const report = runSharedDocsTranslationHandoff({
+        groups: [],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+    })
+    assert.equal(report.translationHandoff, 'pending')
+    assert.equal(report.state, 'no-op')
+    assert.equal(calls.length, 0, 'no gh calls at all')
+})
+
+test('a failed Fetch run stops before any dispatcher dispatch and the handoff stays pending', () => {
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'view') {
+            return {status: 0, stdout: JSON.stringify({status: 'completed', conclusion: 'failure'}), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: JSON.stringify([{databaseId: 43, createdAt: new Date().toISOString(), status: 'queued'}]), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['node'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+    })
+    assert.equal(report.translationHandoff, 'pending')
+    assert.equal(report.state, 'fetch-failed')
+    assert.equal(report.dispatcherRun, null)
+    assert.equal(calls.filter(call => call.includes('workflow run')).length, 1, 'no dispatcher dispatch after a failed Fetch')
+    assert.match(renderReportMarkdown(report), /translation-handoff: pending/)
+})
+
+test('a Fetch watch timeout keeps the handoff pending and defers to the hourly dispatcher', () => {
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'view') {
+            return {status: 0, stdout: JSON.stringify({status: 'in_progress', conclusion: null}), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: JSON.stringify([{databaseId: 44, createdAt: new Date().toISOString(), status: 'in_progress'}]), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['node'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+        fetchTimeoutSeconds: 0.05,
+        pollIntervalSeconds: 0.01,
+    })
+    assert.equal(report.translationHandoff, 'pending')
+    assert.equal(report.state, 'fetch-watch-timeout')
+    assert.equal(report.dispatcherRun, null)
+    assert.equal(calls.filter(call => call.includes('workflow run')).length, 1)
+    assert.match(report.reason, /hourly translation-dispatcher schedule still owns the work/)
+})
+
+test('a gh dispatch failure fails closed without chaining', () => {
+    const runner = () => ({status: 1, stdout: '', stderr: 'gh: not authorized'})
+    assert.throws(
+        () => runSharedDocsTranslationHandoff({groups: ['go'], repository: 'zilliztech/zdoc', runner}),
+        /HANDOFF_GH_FAILED.*not authorized/,
+    )
+})
+
+test('the handoff workflow stays single-flight, least-privilege, and never arms paid runs', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8'))
+    assert.deepEqual(workflow.concurrency, {group: 'shared-docs-translation-handoff', 'cancel-in-progress': false})
+    assert.deepEqual(workflow.permissions, {contents: 'read', actions: 'write'})
+    assert.deepEqual(workflow['on'].push.branches, ['master'])
+    assert.match(workflow['on'].push.paths[0], /shared-docs/)
+    const source = fs.readFileSync(WORKFLOW_PATH, 'utf8')
+    // The workflow must never RUN the codex producer directly (mentioning it
+    // in a comment is fine — dispatching it is not) and must not create its
+    // own production queue reference.
+    assert.doesNotMatch(source, /workflow run.*translate-codex|gh workflow run.*translate-codex/)
+    const handoffStep = workflow.jobs.handoff.steps.find(step => step.id === 'handoff')
+    assert.ok(handoffStep, 'the dispatch step must exist')
+    assert.doesNotMatch(handoffStep.run, /translate-codex/)
+    assert.doesNotMatch(handoffStep.run, /docs-production-dev/)
+    assert.match(source, /fetch-docs\.yml/)
+    assert.match(source, /translation-dispatcher\.yml/)
+    assert.match(source, /TRANSLATION_DISPATCHER_DISPATCH/, 'the armed variable is documented in the workflow')
+    assert.doesNotMatch(handoffStep.run, /-f dispatch/)
+    // Dispatch inputs reach gh through env, never through shell interpolation.
+    assert.doesNotMatch(handoffStep.run, /\$\{\{ inputs\./)
+    assert.doesNotMatch(handoffStep.run, /\$\{\{ github\.event\./)
+})
+
+test('the CLI plans a dry run without gh and writes the report artifact', () => {
+    const {spawnSync} = require('node:child_process')
+    const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-cli-')), 'report.json')
+    const run = spawnSync(process.execPath, [
+        path.join(__dirname, 'shared-docs-translation-handoff.js'),
+        '--repository', 'zilliztech/zdoc',
+        '--groups', 'python,java',
+        '--dry-run',
+        '--out', out,
+    ], {encoding: 'utf8'})
+    assert.equal(run.status, 0, run.stderr)
+    const report = JSON.parse(fs.readFileSync(out, 'utf8'))
+    assert.equal(report.translationHandoff, 'pending')
+    assert.deepEqual(report.groups, ['java', 'python'])
+    assert.deepEqual(report.fetch.inputs, {group: 'java,python', publish: 'true', target_branch: 'dev'})
+    assert.equal(report.fetchRun, null)
+})

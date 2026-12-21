@@ -22,6 +22,8 @@ const {
   LOCALE_ROOTS,
   NEXT_CHANNEL_VOCABULARY,
   SUPPORTED_LOCALES,
+  descriptionIdentityKey,
+  isIdentityDescriptions,
   loadCategories,
   loadPages,
   loadTranslations,
@@ -194,13 +196,20 @@ function convertCalloutBlockquotes(text) {
 // space. Every description line stays indented inside the item, and nested
 // attributes indent one level under their parent. No Nested Schema sections,
 // no cross-links.
-function renderAttributeRows(attributes, locale, translations, depth) {
+function renderAttributeRows(attributes, locale, translations, depth, pageSlug, prefix = '') {
   const indent = '    '.repeat(depth)
+  const identity = isIdentityDescriptions(translations)
   return [...attributes]
     .sort((left, right) => left.name.localeCompare(right.name, 'en'))
     .map(attribute => {
+      const attributePath = prefix ? `${prefix}.${attribute.name}` : attribute.name
       const marker = attributeMarker(attribute, locale)
-      const description = mdxSafeText(convertCalloutBlockquotes(attributeDescription(attribute, locale, translations)))
+      const description = mdxSafeText(convertCalloutBlockquotes(attributeDescription(
+        attribute,
+        locale,
+        translations,
+        identity ? descriptionIdentityKey(pageSlug, attributePath) : null,
+      )))
       const hasDescription = description.trim() !== ''
       const row = `${indent}- \`${attribute.name}\` (${formatAttributeType(attribute, locale)})${marker ? ` **${marker}**` : ''}${hasDescription ? '\\' : ''}`
       const parts = [row]
@@ -213,7 +222,7 @@ function renderAttributeRows(attributes, locale, translations, depth) {
           .replace(/\n{3,}/g, '\n\n'))
       }
       const children = [...(attribute.attributes ?? []), ...(attribute.blocks ?? [])]
-      if (children.length > 0) parts.push(renderAttributeRows(children, locale, translations, depth + 1))
+      if (children.length > 0) parts.push(renderAttributeRows(children, locale, translations, depth + 1, pageSlug, attributePath))
       return parts.join('\n')
     })
     .join('\n')
@@ -221,7 +230,7 @@ function renderAttributeRows(attributes, locale, translations, depth) {
 
 function renderSchema(page, locale, translations) {
   const attributes = [...(page.attributes ?? []), ...(page.blocks ?? [])]
-  return `${sectionHeading(2, SECTION_LABELS[locale].schema, 'schema')}\n\n${renderAttributeRows(attributes, locale, translations, 0)}`
+  return `${sectionHeading(2, SECTION_LABELS[locale].schema, 'schema')}\n\n${renderAttributeRows(attributes, locale, translations, 0, page.slug)}`
 }
 
 function codeBlock(language, content) {
