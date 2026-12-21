@@ -16,8 +16,20 @@
 
 const test = require('node:test')
 const assert = require('node:assert')
-const { spawnSync } = require('node:child_process')
-const { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } = require('node:fs')
+const { execFileSync, spawnSync } = require('node:child_process')
+const { createHash } = require('node:crypto')
+const {
+    cpSync,
+    existsSync,
+    mkdirSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    statSync,
+    symlinkSync,
+    writeFileSync,
+} = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
@@ -168,6 +180,52 @@ const KNOWN_UNREGISTERED = {}
  * the configuration contract closed (the D7 cpp session pages were bound instead of skipped). */
 const UNBOUND_CLOUD_PAGE_ALLOWLIST = {}
 
+/** Pure D7 binding checker: every registered `manual.yaml` cloud page needs a watcher unless
+ * an explicit allowlist entry carries an owner and reason; stale allowlist entries fail too. */
+function cloudPageBindingErrors({ group, registeredPages, watchers, allowlist = {} }) {
+    const errors = []
+    const boundPages = new Set((watchers ?? []).flatMap(watcher => watcher.cloud_pages ?? []))
+    const unbound = [...registeredPages].sort().filter(page => !boundPages.has(page))
+    for (const page of unbound) {
+        const exception = allowlist[page]
+        if (!exception || typeof exception.owner !== 'string' || exception.owner.trim() === ''
+            || typeof exception.reason !== 'string' || exception.reason.trim() === '') {
+            errors.push(`${group}: registered cloud page ${page} has no watcher binding; bind it in cloud-source.yaml or add an explicit {owner, reason} allowlist entry`)
+        }
+    }
+    const stale = Object.keys(allowlist).filter(page => !unbound.includes(page)).sort()
+    if (stale.length > 0) {
+        errors.push(`${group}: allowlisted unbound cloud pages are stale (now bound or not registered): ${stale.join(', ')}`)
+    }
+    return errors
+}
+
+test('D7 cloud-page allowlist accepts explicit owner/reason exceptions and rejects missing or stale entries', () => {
+    const registeredPages = ['Client/a.md', 'Client/b.md']
+    const watchers = [{ name: 'w', cloud_pages: ['Client/a.md'] }]
+    const missing = cloudPageBindingErrors({ group: 'demo', registeredPages, watchers })
+    assert.deepEqual(missing.length, 1)
+    assert.match(missing[0], /Client\/b\.md has no watcher binding/)
+    const malformed = cloudPageBindingErrors({
+        group: 'demo', registeredPages, watchers, allowlist: {'Client/b.md': {owner: 'docs-team', reason: '   '}},
+    })
+    assert.deepEqual(malformed.length, 1)
+    const allowed = cloudPageBindingErrors({
+        group: 'demo', registeredPages, watchers,
+        allowlist: {'Client/b.md': {owner: 'docs-team', reason: 'manually maintained reference page'}},
+    })
+    assert.deepEqual(allowed, [])
+    const stale = cloudPageBindingErrors({
+        group: 'demo', registeredPages, watchers,
+        allowlist: {
+            'Client/b.md': {owner: 'docs-team', reason: 'manually maintained reference page'},
+            'Client/a.md': {owner: 'docs-team', reason: 'now bound'},
+        },
+    })
+    assert.deepEqual(stale.length, 1)
+    assert.match(stale[0], /stale.*Client\/a\.md/)
+})
+
 test('real shared-docs groups parse cleanly and have canonical, collision-free cloud bindings', () => {
     const root = REPOSITORY_ROOT
     const { parseSourceConfig } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/config.ts'))
@@ -191,7 +249,8 @@ test('real shared-docs groups parse cleanly and have canonical, collision-free c
             && existsSync(path.join(root, 'shared-docs', group, 'cloud-source.yaml')))
         .sort()
 
-    assert.ok(groups.includes('node'), `expected the real node group in ${JSON.stringify(groups)}`)
+    assert.deepEqual(groups, ['cpp', 'go', 'java', 'node', 'python', 'rust'],
+        `expected the six real manual cloud-source groups in ${JSON.stringify(groups)}`)
     for (const group of groups) {
         const directory = path.join(root, 'shared-docs', group)
         const read = name => readFileSync(path.join(directory, name), 'utf8')
@@ -231,18 +290,36 @@ test('real shared-docs groups parse cleanly and have canonical, collision-free c
         // Every registered cloud page must be covered by at least one watcher unless an
         // explicit owner/reason allowlist entry says it is manually maintained. A missing
         // binding fails closed: a registered page with no watcher would never refresh.
-        const boundPages = new Set(config.config.watchers.flatMap(watcher => watcher.cloud_pages))
-        const unbound = Object.keys(manual.config.cloud_pages ?? {}).sort().filter(page => !boundPages.has(page))
-        const allowlist = UNBOUND_CLOUD_PAGE_ALLOWLIST[group] ?? {}
-        for (const page of unbound) {
-            const exception = allowlist[page]
-            assert.ok(exception && typeof exception.owner === 'string' && exception.owner.trim() !== ''
-                && typeof exception.reason === 'string' && exception.reason.trim() !== '',
-            `${group}: registered cloud page ${page} has no watcher binding; bind it in cloud-source.yaml or add an explicit {owner, reason} allowlist entry`)
+        assert.deepEqual(cloudPageBindingErrors({
+            group,
+            registeredPages: Object.keys(manual.config.cloud_pages ?? {}),
+            watchers: config.config.watchers,
+            allowlist: UNBOUND_CLOUD_PAGE_ALLOWLIST[group] ?? {},
+        }), [], `${group}: D7 cloud page binding contract`)
+
+        // Lane capabilities and decision-store configuration must point at the real files.
+        const { loadAllLaneConfigs } = require(path.join(root, 'packages/docs-tooling/src/reference/common/upstream/lane-config'))
+        const lane = loadAllLaneConfigs()[group]
+        assert.equal(lane.id, group, `${group}: lane id`)
+        assert.equal(lane.kind, 'shared-docs-manual', `${group}: lane kind`)
+        assert.equal(lane.translation.pipeline, 'fetch-manual', `${group}: shared-docs keeps the Fetch translation chain`)
+        assert.equal(lane.decisions.store, `shared-docs/${group}/decisions.jsonl`, `${group}: canonical decision store`)
+        const legacyFiles = ['ledger.json', 'cloud-proposals-adjudication.json', 'cloud-pages-adjudication.json']
+            .filter(name => existsSync(path.join(directory, name)))
+            .map(name => `shared-docs/${group}/${name}`)
+            .sort()
+        assert.deepEqual([...lane.decisions.legacy_readers].sort(), legacyFiles,
+            `${group}: legacy decision readers must match the legacy files actually present`)
+        assert.equal(lane.capabilities.upstream_contribution.content, 'disabled', `${group}: D2 content disabled`)
+        assert.equal(lane.capabilities.upstream_contribution.markers.mode, 'propose-pr', `${group}: D2 marker mode`)
+        assert.equal(lane.capabilities.upstream_contribution.markers.marker_only, true, `${group}: D2 marker-only`)
+        assert.equal(lane.capabilities.upstream_contribution.markers.approval, 'required', `${group}: D2 approval required`)
+        assert.equal(lane.capabilities.upstream_contribution.markers.draft_pr, true, `${group}: D2 draft PR`)
+        if (existsSync(path.join(directory, 'cloud-state.yaml'))) {
+            const { parseCloudStateConfig } = loadTypeScript(path.join(root, 'packages/docs-tooling/src/shared-docs/core/cloud-state.ts'))
+            const state = parseCloudStateConfig(read('cloud-state.yaml'), {file: file('cloud-state.yaml')})
+            assert.ok(!('errors' in state), `${group}: cloud-state.yaml must parse: ${JSON.stringify(state.errors ?? [])}`)
         }
-        const stale = Object.keys(allowlist).filter(page => !unbound.includes(page)).sort()
-        assert.deepEqual(stale, [],
-            `${group}: allowlisted unbound cloud pages are stale (now bound or not registered): ${stale.join(', ')}`)
     }
     assert.deepEqual(Object.keys(UNBOUND_CLOUD_PAGE_ALLOWLIST).filter(group => !groups.includes(group)), [],
         'UNBOUND_CLOUD_PAGE_ALLOWLIST must only name real manual cloud-source groups')
@@ -347,5 +424,248 @@ test('runbook shared-docs onboarding status table matches lane and cloud-source 
     for (const page of ['Client/Session.md', 'Client/MilvusClientV2Session.md']) {
         assert.ok(cppPages.has(page), `cpp must keep the D7 watcher page ${page}`)
         assert.ok(cpp.notes.includes(page), `cpp status notes must document the D7 watcher page ${page}`)
+    }
+})
+
+const REAL_GROUPS = ['node', 'cpp', 'python', 'java', 'go', 'rust']
+
+const GIT_ENV = {
+    ...process.env,
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_AUTHOR_NAME: 'Fixture',
+    GIT_AUTHOR_EMAIL: 'fixture@example.test',
+    GIT_COMMITTER_NAME: 'Fixture',
+    GIT_COMMITTER_EMAIL: 'fixture@example.test',
+}
+
+function git(repository, args) {
+    return execFileSync('git', ['-C', repository, ...args], {env: GIT_ENV, encoding: 'utf8'}).trim()
+}
+
+function hashTree(root) {
+    const files = []
+    const walk = directory => {
+        for (const entry of readdirSync(directory, {withFileTypes: true}).sort((left, right) => left.name.localeCompare(right.name))) {
+            const current = path.join(directory, entry.name)
+            if (entry.isDirectory()) walk(current)
+            else if (entry.isFile()) files.push(current)
+        }
+    }
+    walk(root)
+    const digest = createHash('sha256')
+    for (const file of files) {
+        digest.update(path.relative(root, file))
+        digest.update('\0')
+        digest.update(readFileSync(file))
+        digest.update('\0')
+    }
+    return digest.digest('hex')
+}
+
+test('the refresh configuration step derives the SDK checkout for every real group', () => {
+    const expected = {
+        node: {repository: 'milvus-io/milvus-sdk-node', tracks: ['main']},
+        cpp: {repository: 'milvus-io/milvus-sdk-cpp', tracks: ['master']},
+        python: {repository: 'milvus-io/pymilvus', tracks: ['master']},
+        java: {repository: 'milvus-io/milvus-sdk-java', tracks: ['master']},
+        go: {repository: 'milvus-io/milvus', tracks: ['master']},
+        rust: {repository: 'milvus-io/milvus-sdk-rust', tracks: ['main']},
+    }
+    for (const [group, binding] of Object.entries(expected)) {
+        const {status, stderr, outputs} = runConfigStep({group})
+        assert.equal(status, 0, `${group}: ${stderr}`)
+        assert.equal(outputs.sdk_repository, binding.repository, `${group}: sdk repository`)
+        assert.deepEqual(JSON.parse(outputs.sdk_tracks), binding.tracks, `${group}: sdk tracks`)
+        assert.equal(outputs.repository, 'https://github.com/milvus-io/web-content', `${group}: docs repository`)
+        assert.equal(outputs.track, 'master', `${group}: docs track`)
+    }
+})
+
+test('all six real groups run cloud discovery read-only against a fixture upstream', () => {
+    const yaml = require('js-yaml')
+    const root = mkdtempSync(path.join(os.tmpdir(), 'shared-docs-real-discover-'))
+    try {
+        for (const group of REAL_GROUPS) {
+            const workspace = path.join(root, group)
+            const groupDir = path.join(workspace, 'shared-docs', group)
+            mkdirSync(path.dirname(groupDir), {recursive: true})
+            cpSync(path.join(REPOSITORY_ROOT, 'shared-docs', group), groupDir, {recursive: true})
+            const manual = yaml.load(readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'))
+            const upstream = path.join(workspace, 'upstream')
+            mkdirSync(upstream, {recursive: true})
+            git(upstream, ['init', '--quiet', '--initial-branch=master'])
+            const page = path.join(upstream, manual.source.dir, 'Overview.md')
+            mkdirSync(path.dirname(page), {recursive: true})
+            writeFileSync(page, '# Overview\n\nThis SDK page documents a Zilliz Cloud only capability.\n')
+            git(upstream, ['add', '.'])
+            git(upstream, ['commit', '--quiet', '-m', 'fixture upstream'])
+            const commit = git(upstream, ['rev-parse', 'HEAD'])
+            writeFileSync(path.join(groupDir, 'lock.yaml'), `schema_version: 1\ncurrent: ${commit}\nnext: ${commit}\n`)
+            const before = hashTree(groupDir)
+            const out = path.join(workspace, 'discovery')
+            // Run the real CLI in a child so its captured stderr does not pollute the test log
+            // when the synthetic upstream omits metadata-named pages.
+            const run = spawnSync(process.execPath, [
+                path.join(REPOSITORY_ROOT, 'scripts', 'docs-tooling.js'),
+                'shared-docs', 'cloud-discover',
+                '--shared-docs', groupDir,
+                '--repo', upstream,
+                '--out', out,
+                '--emit-config',
+            ], {cwd: REPOSITORY_ROOT, encoding: 'utf8', timeout: 120_000})
+            assert.equal(run.status, 0, `${group}: ${run.stderr}\n${run.stdout}`)
+            assert.match(run.stdout, new RegExp(`shared-docs-cloud-discovery: ${group}`))
+            const report = JSON.parse(readFileSync(path.join(out, 'cloud-discovery.json'), 'utf8'))
+            assert.equal(report.group, group)
+            assert.equal(report.read_only, true)
+            assert.equal(report.config_present, true)
+            assert.equal(report.source, null)
+            assert.equal(report.proposal, null, `${group}: an already-configured group is never rewritten`)
+            assert.equal(report.pages.truncated, false)
+            assert.equal(report.surfaces.truncated, false)
+            assert.equal(hashTree(groupDir), before, `${group}: discovery must not mutate the group`)
+        }
+    } finally {
+        rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('all six real groups load complete manual build inputs with registered content and lane gates', async() => {
+    const {readManualSharedDocs} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages/docs-tooling/src/shared-docs/commands/build.ts'))
+    const {loadAllLaneConfigs} = require(path.join(REPOSITORY_ROOT, 'packages/docs-tooling/src/reference/common/upstream/lane-config'))
+    const configs = loadAllLaneConfigs()
+    for (const group of REAL_GROUPS) {
+        const groupDir = path.join(REPOSITORY_ROOT, 'shared-docs', group)
+        const shared = await readManualSharedDocs(groupDir, REPOSITORY_ROOT, {requireRegisteredContent: true})
+        assert.ok(!('errors' in shared), `${group}: build inputs: ${JSON.stringify(shared.errors ?? [])}`)
+        assert.equal(shared.manualConfig.publish.manual, group)
+        const cloudPages = shared.manualConfig.cloud_pages ?? {}
+        assert.equal(shared.cloudFiles.size, Object.keys(cloudPages).length, `${group}: every cloud page reads its content file`)
+        const transformFiles = new Set()
+        for (const rules of Object.values(shared.manualConfig.transforms ?? {})) {
+            for (const rule of rules ?? []) if (typeof rule?.content?.file === 'string') transformFiles.add(rule.content.file)
+        }
+        assert.equal(shared.transformContentFiles.size, transformFiles.size, `${group}: every transform fragment resolves`)
+        const lane = configs[group]
+        const buildGate = lane.staging.gates.find(gate => gate.id === 'build')
+        assert.ok(buildGate && typeof buildGate.command === 'string', `${group}: build gate`)
+        assert.match(buildGate.command, new RegExp(`--shared-docs shared-docs/${group}\\b`))
+        assert.match(buildGate.command, /--repo "\$UPSTREAM" --dev \. --out "\$OUT"/)
+        assert.ok(lane.staging.install_order.includes('content') && lane.staging.install_order.at(-1) === 'lock',
+            `${group}: content before lock, lock last`)
+    }
+})
+
+test('all six real groups run cloud-pages staging in report mode with zero writes', async() => {
+    const yaml = require('js-yaml')
+    const {stageCloudPages} = require('./shared-docs-cloud-pages-stage')
+    const root = mkdtempSync(path.join(os.tmpdir(), 'shared-docs-real-report-'))
+    try {
+        for (const group of REAL_GROUPS) {
+            const workspace = path.join(root, group)
+            const groupDir = path.join(workspace, 'shared-docs', group)
+            mkdirSync(path.dirname(groupDir), {recursive: true})
+            cpSync(path.join(REPOSITORY_ROOT, 'shared-docs', group), groupDir, {recursive: true})
+            const manual = yaml.load(readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'))
+            const lock = yaml.load(readFileSync(path.join(groupDir, 'cloud-source.lock.yaml'), 'utf8'))
+            const watcherNames = Object.keys(lock.watchers).sort()
+            const page = Object.keys(manual.cloud_pages)[0]
+            const contentFile = manual.cloud_pages[page].file
+            const proposalsPath = path.join(workspace, 'cloud-pages-proposals.json')
+            const reportPath = path.join(workspace, 'cloud-pages-propose-report.json')
+            mkdirSync(workspace, {recursive: true})
+            writeFileSync(proposalsPath, `${JSON.stringify({
+                schema_version: 1,
+                group,
+                mode: 'cloud-pages',
+                base_pin: lock.watchers[watcherNames[0]].commit,
+                head_pin: lock.watchers[watcherNames[0]].commit,
+                items: [{
+                    id: `cp-contract-${group}`,
+                    kind: 'update_cloud_page',
+                    page,
+                    target_file: contentFile,
+                    confidence: 'high',
+                    validation: {passed: true, errors: []},
+                    proposed_content: '# Contract page\n\nReport-mode bytes never land.\n',
+                    summary: 'Configuration contract report-mode fixture.',
+                    channel: 'both',
+                }],
+            }, null, 2)}\n`)
+            writeFileSync(reportPath, `${JSON.stringify({
+                schema_version: 1,
+                kind: 'shared-docs-cloud-pages-propose',
+                group,
+                heads: watcherNames.map(name => ({
+                    name,
+                    head: lock.watchers[name].commit,
+                    from: lock.watchers[name].pending?.from ?? lock.watchers[name].commit,
+                })),
+                pages: [],
+                units: [],
+            }, null, 2)}\n`)
+            const before = hashTree(groupDir)
+            const staged = await stageCloudPages({
+                proposalsPath,
+                reportPath,
+                sharedDocsPath: groupDir,
+                outDir: path.join(workspace, 'staging'),
+                mode: 'report',
+            })
+            assert.equal(staged.report.mode, 'report', `${group}: mode`)
+            assert.equal(staged.report.stage, false, `${group}: report is not a stage`)
+            assert.equal(staged.report.counts.items, 1, `${group}: item count`)
+            assert.equal(staged.report.counts.staged, 1, `${group}: classified as stageable`)
+            assert.deepEqual(staged.report.written, [], `${group}: report writes nothing`)
+            assert.equal(staged.report.lock.advanced, false, `${group}: report leaves the lock`)
+            assert.equal(hashTree(groupDir), before, `${group}: report mode must not mutate the group`)
+            assert.equal(existsSync(staged.jsonPath), true)
+            assert.equal(existsSync(staged.markdownPath), true)
+            assert.equal(existsSync(path.join(workspace, 'staging', 'adjudication-template.md')), false)
+        }
+    } finally {
+        rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('real shared-docs groups have deterministic migrated decision stores that dual-read cleanly', () => {
+    const {planDecisionMigration} = require(path.join(REPOSITORY_ROOT, 'packages/docs-tooling/src/reference/common/upstream/decision-store'))
+    const {readSharedDocsDecisions} = require(path.join(REPOSITORY_ROOT, 'scripts/lib/shared-docs-decisions'))
+    const legacyNames = ['ledger.json', 'cloud-proposals-adjudication.json', 'cloud-pages-adjudication.json']
+    for (const group of REAL_GROUPS) {
+        const groupDir = path.join(REPOSITORY_ROOT, 'shared-docs', group)
+        const legacyFiles = legacyNames
+            .map(name => path.join(groupDir, name))
+            .filter(file => existsSync(file))
+        const storePath = path.join(groupDir, 'decisions.jsonl')
+        const plan = planDecisionMigration({
+            lane: `shared-docs/${group}`,
+            scope: group,
+            group,
+            storePath,
+            legacyFiles,
+        })
+        if (legacyFiles.length > 0) {
+            assert.equal(existsSync(storePath), true, `${group}: migrated decisions.jsonl is committed`)
+            assert.equal(readFileSync(storePath, 'utf8'), plan.text,
+                `${group}: decisions.jsonl must equal the deterministic migration plan (rerun the migrate-decisions CLI to regenerate)`)
+            assert.equal(plan.changed, false, `${group}: committed store needs no pending migration`)
+        } else {
+            assert.equal(existsSync(storePath), false, `${group}: groups without legacy decisions keep no empty store`)
+        }
+        const view = readSharedDocsDecisions({groupDir, group})
+        assert.equal(view.records.length, plan.total, `${group}: dual-read sees every decision once`)
+        const relativeGroupDir = path.relative(REPOSITORY_ROOT, groupDir)
+        const relativeView = readSharedDocsDecisions({groupDir: relativeGroupDir, group})
+        assert.deepEqual(relativeView.records, view.records, `${group}: absolute and relative group paths dual-read identically`)
+        assert.equal(relativeView.records.some(record => record.lane !== `shared-docs/${group}`), false,
+            `${group}: decisions stay scoped to the group lane`)
+        for (const record of view.records) {
+            assert.doesNotMatch(JSON.stringify(record), /\/Users\/|\\Users\\|\/private\/var\//,
+                `${group}: migrated decision details must not embed an absolute checkout path`)
+            assert.match(record.details?.legacy?.path ?? record.evidence?.[0]?.ref ?? '', new RegExp(`^shared-docs/${group}/`),
+                `${group}: legacy evidence uses a repository-relative reference`)
+        }
     }
 })
