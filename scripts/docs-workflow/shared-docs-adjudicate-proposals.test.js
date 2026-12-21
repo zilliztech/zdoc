@@ -614,6 +614,77 @@ test('advisory decisions never touch bytes and record only what the design says'
     } finally { await cleanup() }
 })
 
+test('an approved upstream marker advisory persists its validated request in the canonical decision (H.9)', async () => {
+    const { root, cleanup } = await temp('adjudicate-marker-')
+    try {
+        const markerRequest = {
+            repository: 'milvus-io/web-content',
+            file: 'API_Reference/milvus-sdk-node/v3.0.x/Collections/createCollection.md',
+            anchor_heading: 'createCollection()',
+            proposed_block_id: 'cloud-create-collection',
+            transform_draft: { operation: 'add', position: 'after' },
+        }
+        const fixture = await makeFixture(root, {
+            advisoryEntries: [
+                advisory({
+                    id: 'cf-marker',
+                    kind: 'propose_upstream_marker',
+                    summary: 'Cloud-only note needs a stable upstream injection point.',
+                    upstream_marker_request: markerRequest,
+                }),
+                advisory({ id: 'cf-plain' }),
+            ],
+        })
+        const result = await run(fixture, reply(fixture, [
+            { id: 'cf-marker', action: 'accept' },
+            { id: 'cf-plain', action: 'accept' },
+        ]))
+        assert.equal(result.status, 'applied')
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical.length, 2)
+        const marker = canonical.find(record => record.proposalId === 'cf-marker')
+        assert.equal(marker.stage, 'propose_upstream_marker')
+        assert.equal(marker.outcome, 'accepted')
+        assert.equal(marker.actor.type, 'human')
+        assert.deepEqual(marker.details.upstream_marker_request, markerRequest)
+        const plain = canonical.find(record => record.proposalId === 'cf-plain')
+        assert.equal(plain.details.upstream_marker_request, undefined)
+        // The recorded decision is directly plannable by the delivery helper, end to end.
+        const { planMarkerDelivery } = require('../../packages/docs-tooling/src/reference/common/upstream/marker-delivery')
+        const plan = planMarkerDelivery({
+            decision: marker,
+            sourceRepository: 'milvus-io/web-content',
+            group: 'node',
+            upstreamFileText: '# createCollection()\n\nBody.\n',
+        })
+        assert.equal(plan.status, 'approved')
+        assert.equal(plan.request.proposed_block_id, 'cloud-create-collection')
+    } finally { await cleanup() }
+})
+
+test('a marker advisory without a request still records, but cannot be planned for delivery', async () => {
+    const { root, cleanup } = await temp('adjudicate-marker-norequest-')
+    try {
+        const fixture = await makeFixture(root, {
+            advisoryEntries: [advisory({ id: 'cf-marker', kind: 'propose_upstream_marker' })],
+        })
+        const result = await run(fixture, reply(fixture, [{ id: 'cf-marker', action: 'accept' }]))
+        assert.equal(result.status, 'applied')
+        const canonical = canonicalRecordsOf(fixture)
+        assert.equal(canonical.length, 1)
+        const { extractMarkerRequestFromDecision, planMarkerDelivery } = require('../../packages/docs-tooling/src/reference/common/upstream/marker-delivery')
+        assert.throws(() => extractMarkerRequestFromDecision(canonical[0]), /repository must be an owner\/repo slug/)
+        const record = canonical[0]
+        // Fail-closed: an approved decision without a deliverable request can never plan an
+        // upstream PR (the batch planner converts the same error into a blocked entry).
+        assert.throws(() => planMarkerDelivery({
+            decision: record,
+            group: 'node',
+            upstreamFileText: '# x\n',
+        }), /MARKER_REQUEST_INVALID/)
+    } finally { await cleanup() }
+})
+
 test('a duplicate delivery of the same comment is a no-op', async () => {
     const { root, cleanup } = await temp('adjudicate-idem-')
     try {

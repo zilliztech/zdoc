@@ -179,6 +179,7 @@
         "scripts/docs-workflow/shared-docs-proposal-reminders*",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
         ".github/workflows/_shared-docs-adjudicate-apply.yml",
+        ".github/workflows/shared-docs-deliver-marker-pr.yml",
         "scripts/docs-workflow/shared-docs-adjudicate-proposals*",
         ".github/workflows/shared-docs-cloud-pages-register.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-register*",
@@ -269,6 +270,7 @@
         "scripts/translation/**",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
         ".github/workflows/_shared-docs-adjudicate-apply.yml",
+        ".github/workflows/shared-docs-deliver-marker-pr.yml",
         ".github/workflows/shared-docs-cloud-pages-register.yml"
       ],
       "checks": [

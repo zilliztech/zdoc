@@ -504,6 +504,12 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, accepted, o
             page: item.page,
             kind: item.kind,
             summary: item.summary,
+            // D2: a `propose_upstream_marker` advisory carries its validated marker request into
+            // the snapshot so the human-approved canonical decision can be delivered without
+            // re-trusting any agent prose. The snapshot parser re-validates the shape.
+            ...(item.kind === 'propose_upstream_marker' && item.upstream_marker_request !== undefined
+                ? { upstream_marker_request: item.upstream_marker_request }
+                : {}),
         }))
     const basePin = typeof document.base_pin === 'string' ? document.base_pin : fallbackPins.base_pin
     const headPin = typeof document.head_pin === 'string' ? document.head_pin : fallbackPins.head_pin

@@ -547,11 +547,12 @@ async function adjudicateProposals({
         ordinal: canonicalHashCounter++,
     }))
 
-    const queueCanonicalDecision = (decision, entry, metadata = undefined) => {
+    const queueCanonicalDecision = (decision, entry, metadata = undefined, extraDetails = undefined) => {
         canonicalRequests.push({
             entry,
             decisionKind: entry.kind,
             metadata,
+            ...(extraDetails !== undefined ? { extraDetails } : {}),
             inputHash: canonicalInputHash(decision, entry, metadata),
         })
     }
@@ -822,9 +823,20 @@ async function adjudicateProposals({
             })
             return true
         }
+        // D2/H.9: an accepted `propose_upstream_marker` advisory must persist its validated
+        // marker request in the canonical decision, so the controlled marker-delivery workflow
+        // can plan a marker-only upstream Draft PR from the store alone. The request travels
+        // through the snapshot parser, never raw comment text.
+        const markerRequest = decision.target.kind === 'propose_upstream_marker'
+            && decision.action === 'accept'
+            && decision.target.upstream_marker_request !== undefined
+            ? decision.target.upstream_marker_request
+            : undefined
         const entry = entryFor(decision)
         decisionEntries.push(entry)
-        queueCanonicalDecision(decision, entry)
+        queueCanonicalDecision(decision, entry, undefined, markerRequest !== undefined
+            ? { upstream_marker_request: markerRequest }
+            : undefined)
         outcomes.push({
             id: decision.target.id, page: decision.target.page, kind: decision.target.kind,
             action: decision.action,
@@ -1269,6 +1281,10 @@ async function adjudicateProposals({
                     details: {
                         action: entry.action,
                         ...(request.decisionKind !== entry.kind ? { proposal_kind: request.decisionKind } : {}),
+                        // D2/H.9: an approved `propose_upstream_marker` decision must carry the
+                        // validated marker request so the controlled delivery workflow can open
+                        // the marker-only upstream Draft PR without re-trusting any other text.
+                        ...(request.extraDetails ?? {}),
                         ...(entry.base_pin !== undefined ? { base_pin: entry.base_pin } : {}),
                         ...(entry.head_pin !== undefined ? { head_pin: entry.head_pin } : {}),
                         legacy: {
