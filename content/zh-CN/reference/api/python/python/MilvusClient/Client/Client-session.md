@@ -2,7 +2,7 @@
 title: "session() | Python"
 slug: /python/python/Client-session
 sidebar_label: "session()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

@@ -2,7 +2,7 @@
 title: "list_file_resources() | Python"
 slug: /python/python/FileResource-list_file_resources
 sidebar_label: "list_file_resources()"
-beta: PRIVATE
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false

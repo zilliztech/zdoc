@@ -2,7 +2,7 @@
 title: "list_refresh_external_collection_jobs() | Python"
 slug: /python/python/Collections-list_refresh_external_collection_jobs
 sidebar_label: "list_refresh_external_collection_jobs()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

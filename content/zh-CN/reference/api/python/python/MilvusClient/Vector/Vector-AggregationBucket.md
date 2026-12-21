@@ -2,7 +2,7 @@
 title: "AggregationBucket | Python"
 slug: /python/python/Vector-AggregationBucket
 sidebar_label: "AggregationBucket"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

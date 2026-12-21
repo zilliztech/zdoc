@@ -2,7 +2,7 @@
 title: "SearchAggregation | Python"
 slug: /python/python/Vector-SearchAggregation
 sidebar_label: "SearchAggregation"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
