@@ -151,7 +151,7 @@ export async function runTocPrDiff(
 
     let headResult
     try {
-      headResult = await readTocSite(resolvedTocRoot, targetSite, { allowFlatFallback: false })
+      headResult = await readTocSite(resolvedTocRoot, targetSite, { repositoryRoot: repoRoot, allowFlatFallback: false })
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error)
       writeError(`[toc pr-diff] Skipping head ${targetSite}: ${detail}\n`)

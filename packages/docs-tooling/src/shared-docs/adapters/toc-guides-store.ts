@@ -151,10 +151,11 @@ export async function loadTocGuidesControlPlaneFromStore(
   options: LoadTocGuidesControlPlaneFromStoreOptions,
 ): Promise<LoadedTocGuidesControlPlane> {
   const { store, masterCommit, devStore = store, devCommit, checkOrphans = false } = options
-  const [tocEntries, sharedEntries, cloudEntries, activeEntry] = await Promise.all([
+  const [tocEntries, sharedEntries, cloudEntries, featureEntries, activeEntry] = await Promise.all([
     store.inventory(masterCommit, GUIDES_TOC_DIR),
     store.inventory(masterCommit, 'shared-docs/guides/pages'),
     store.inventory(masterCommit, 'cloud-docs/guides/pages'),
+    store.inventory(masterCommit, 'releases/features'),
     devCommit ? devStore.optionalFile(devCommit, GUIDES_SHARED_ACTIVE_PATH) : Promise.resolve(null),
   ])
 
@@ -175,8 +176,16 @@ export async function loadTocGuidesControlPlaneFromStore(
     ...tocYamlEntries.map(e => e.oid),
     ...sharedPageEntries.map(e => e.oid),
     ...cloudPageEntries.map(e => e.oid),
+    ...featureEntries.map(e => e.oid),
   ]
   const blobs = await store.readVerifiedBlobs(oids)
+
+  const featureFiles = new Map<string, string>()
+  for (const entry of featureEntries) {
+    const bytes = blobs.get(entry.oid)
+    if (!bytes) throw new Error(`Missing verified feature blob: ${entry.path}`)
+    featureFiles.set(entry.path, bytes.toString('utf8'))
+  }
 
   const tocYamlBlobs = new Map<string, Buffer>()
   for (const entry of tocYamlEntries) {
@@ -211,6 +220,7 @@ export async function loadTocGuidesControlPlaneFromStore(
   return buildTocGuidesControlPlaneFromBlobs({
     site: 'en',
     tocYamlBlobs,
+    featureFiles,
     sharedPageFiles,
     cloudPageFiles,
     baselineActive,

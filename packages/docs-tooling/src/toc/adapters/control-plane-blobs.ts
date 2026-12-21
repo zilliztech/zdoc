@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { parseFeatureCatalog } from '../../features/schema.ts'
 import { parseLocalizedPageConfig } from '../../localized-docs/core/config.ts'
 import { englishGuidesPublish, resolveLocalizedPublish } from '../../localized-docs/core/publish.ts'
 import type { EnSourceConfig } from '../../localized-docs/core/types.ts'
@@ -326,6 +327,7 @@ export function assertMountedPagesResolvable(
 export interface BuildTocGuidesControlPlaneFromBlobsOptions {
   readonly site: TocSite
   readonly tocYamlBlobs: ReadonlyMap<string, Buffer>
+  readonly featureFiles?: ReadonlyMap<string, string>
   readonly sharedPageFiles?: ReadonlyMap<string, { pageYaml: string; sourceMd?: string }>
   readonly cloudPageFiles?: ReadonlyMap<string, { pageYaml: string; sourceMd?: string }>
   readonly localizedPageFiles?: ReadonlyMap<string, { pageYaml: string; sourceMd?: string }>
@@ -341,6 +343,7 @@ export function buildTocTreeFromYamlBlobs(
   site: TocSite,
   tocYamlBlobs: ReadonlyMap<string, Buffer>,
   sourceLabel: string,
+  featureFiles: ReadonlyMap<string, string> = new Map(),
 ): { tree: TocTreeDocument; tocTreeSha256: string } {
   const prefix = `toc/${site}/guides`
   const yamlFiles = [...tocYamlBlobs.keys()]
@@ -364,6 +367,7 @@ export function buildTocTreeFromYamlBlobs(
     throw formatDiagnosticsError(`Failed to parse ${prefix}/index.yaml at ${sourceLabel}`, parsedIndex.errors)
   }
 
+  const catalog = parseFeatureCatalog(featureFiles)
   const indexDoc = parsedIndex.index
   const sections = new Map<string, TocSectionDocument>()
   const extraSidebars = new Map<string, TocSectionDocument>()
@@ -377,7 +381,7 @@ export function buildTocTreeFromYamlBlobs(
   for (const fileName of yamlFiles) {
     if (fileName === 'index.yaml') continue
     if (!sectionFiles.has(fileName) && !extraFiles.has(fileName)) continue
-    const parsedSection = parseTocSectionYaml(fileName, textsByFile.get(fileName)!, { site, file: fileName })
+    const parsedSection = parseTocSectionYaml(fileName, textsByFile.get(fileName)!, { site, file: fileName }, catalog)
     if ('errors' in parsedSection) {
       errors.push(...parsedSection.errors)
       continue
@@ -402,7 +406,7 @@ export function buildTocTreeFromYamlBlobs(
   assertTreeSectionCompleteness(tree)
   return {
     tree,
-    tocTreeSha256: frameHashEntries(hashPairs),
+    tocTreeSha256: frameHashEntries([...hashPairs, ...featureFiles]),
   }
 }
 
@@ -434,7 +438,7 @@ export function buildTocGuidesControlPlaneFromBlobs(
     detectInlineChannelDirectives = hasInlineChannelDirectivesLite,
   } = options
 
-  const { tree, tocTreeSha256 } = buildTocTreeFromYamlBlobs(site, tocYamlBlobs, 'blob input')
+  const { tree, tocTreeSha256 } = buildTocTreeFromYamlBlobs(site, tocYamlBlobs, 'blob input', options.featureFiles)
   const pages = new Map<string, TocPageMetadata>()
 
   if (site === 'en') {

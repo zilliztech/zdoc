@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs'
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { readFeatureFiles } from '../../features/adapters/catalog.ts'
+import { parseFeatureCatalog } from '../../features/schema.ts'
 import { formatChannelRoutesFile } from '../core/channel-routes.ts'
 import { parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
 import type {
@@ -87,7 +89,11 @@ export interface ReadTocSiteResult {
 export async function readTocSite(
   tocRoot: string,
   site: TocSite,
-  options: { allowFlatFallback?: boolean } = {},
+  options: {
+    allowFlatFallback?: boolean
+    repositoryRoot?: string
+    featureFiles?: ReadonlyMap<string, string>
+  } = {},
 ): Promise<ReadTocSiteResult> {
   const dir = resolveTocSiteDir(tocRoot, site, options)
   const errors: TocDiagnostic[] = []
@@ -162,6 +168,8 @@ export async function readTocSite(
     return { dir: realDir, errors }
   }
 
+  const repositoryRoot = options.repositoryRoot ?? dirname(resolve(tocRoot))
+  const catalog = parseFeatureCatalog(options.featureFiles ?? readFeatureFiles(repositoryRoot))
   const indexDoc = parsedIndex.index
   const sections = new Map<string, TocSectionDocument>()
   const extraSidebars = new Map<string, TocSectionDocument>()
@@ -176,7 +184,7 @@ export async function readTocSite(
     if (file === 'index.yaml') continue
     if (!sectionFiles.has(file) && !extraFiles.has(file)) continue
     const text = await readFile(join(realDir, file), 'utf8')
-    const parsedSection = parseTocSectionYaml(file, text, { site, file })
+    const parsedSection = parseTocSectionYaml(file, text, { site, file }, catalog)
     if ('errors' in parsedSection) {
       errors.push(...parsedSection.errors)
       continue

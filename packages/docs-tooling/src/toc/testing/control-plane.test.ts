@@ -3,9 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { loadTocGuidesControlPlaneFromStore } from '../../shared-docs/adapters/toc-guides-store.ts'
+import { BatchGitStore, batchBudget } from '../../shared-docs/adapters/updates/batch-source.ts'
+import { readTocSiteFromGitRef } from '../adapters/git-reader.ts'
 import { buildTocGuidesControlPlaneFromBlobs, localizedPagePublish, parsePageYamlMeta } from '../adapters/control-plane-blobs.ts'
 import {
   assertZeroUnmigratedPages,
+  computeTocTreeSha256,
+  computeTocTreeSha256FromGit,
   createTocIdFactory,
   loadTocGuidesControlPlane,
   loadTocGuidesControlPlaneFromGit,
@@ -355,6 +360,58 @@ describe('toc control-plane', () => {
       'shared-intro',
     ])
     expect(loaded.tocTreeSha256).toMatch(/^[a-f0-9]{64}$/)
+  })
+
+  it('pins page visibility and tree hashes to feature manifests in every reader', async () => {
+    const repositoryRoot = makeTempDir('toc-features-')
+    const site = 'en'
+    const path = 'releases/features/launch.yaml'
+    const yaml = 'id: launch\nstage: next\nsummary: Launch\n'
+    const section = 'toc/en/guides/start.yaml'
+    const pages = 'pages: [{ page: new, feature: launch }, { page: old, retired_by: launch }]'
+    writeFileTree(repositoryRoot, {
+      [path]: yaml,
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      [section]: pages,
+      'shared-docs/guides/pages/new/page.yaml': 'publish: [{ manual: guides, path: tutorials/new }]',
+      'cloud-docs/guides/pages/old/page.yaml': 'publish: [{ manual: guides, path: tutorials/old }]',
+      'cloud-docs/guides/pages/old/source.md': 'Example: `<Feature id="launch">`',
+    })
+    const masterCommit = initGitCommit(repositoryRoot)
+    const load = () => loadTocGuidesControlPlane({ site, repositoryRoot })
+    const before = await load()
+    expect(before.view.expectedChannelRoutes).toEqual({ nextRoutes: ['/docs/new'], retiredRoutes: ['/docs/old'] })
+    writeFileTree(repositoryRoot, { [path]: yaml.replace('next', 'current') })
+    const after = await load()
+    expect(toGuidesRecords(after.view)).toMatchObject([{ slug: 'new', release_channel: 'CURRENT' }])
+    expect(JSON.stringify(after.view.compiled.guidesSidebar)).not.toContain('tutorials/old')
+    expect(after.view.expectedChannelRoutes).toEqual({ nextRoutes: [], retiredRoutes: [] })
+    expect(after.tocTreeSha256).not.toBe(before.tocTreeSha256)
+    expect(await computeTocTreeSha256(join(repositoryRoot, 'toc'), site)).toBe(after.tocTreeSha256)
+    expect(computeTocTreeSha256FromGit(repositoryRoot, masterCommit, site)).toBe(before.tocTreeSha256)
+    expect(readTocSiteFromGitRef({ repositoryRoot, baseCommitSha: masterCommit, site }).tree).toEqual(before.tree)
+    const store = await BatchGitStore.open(repositoryRoot, batchBudget())
+    for (const loaded of [
+      await loadTocGuidesControlPlaneFromGit({ site, masterRepository: repositoryRoot, masterCommit }),
+      await loadTocGuidesControlPlaneFromStore({ store, masterCommit, checkOrphans: true }),
+    ]) {
+      expect(loaded.tocTreeSha256).toBe(before.tocTreeSha256)
+      expect(loaded.tree).toEqual(before.tree)
+    }
+
+    writeFileTree(repositoryRoot, { [section]: pages.replace('new, feature', 'old, feature') })
+    await expect(load()).rejects.toThrow(/TOC_DUPLICATE_SLUG/)
+    writeFileTree(repositoryRoot, { [section]: 'pages: [{ page: old, retired_by: launch }]' })
+    await expect(load()).rejects.toThrow(/TOC_ORPHAN_PAGE.*new/)
+    writeFileTree(repositoryRoot, {
+      [section]: pages,
+      [path]: yaml,
+      'cloud-docs/guides/pages/old/source.md': '<Feature id="launch">\nAdded\n</Feature>',
+    })
+    await expect(load()).rejects.toThrow(/RETIRE_IN_NEXT_WITH_NEXT_CHANNEL/)
+    const bad = initGitCommit(repositoryRoot)
+    await expect(loadTocGuidesControlPlaneFromStore({ store, masterCommit: bad }))
+      .rejects.toThrow(/RETIRE_IN_NEXT_WITH_NEXT_CHANNEL/)
   })
 
   it('writes staged sidebars and synthesizes fetch inputs with zero Lark credentials while preserving active shared record IDs', async () => {

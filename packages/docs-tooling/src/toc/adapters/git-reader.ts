@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { isAbsolute, relative, resolve } from 'node:path'
+import { loadFeatureCatalog } from '../../features/adapters/catalog.ts'
 import { parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
 import type {
   TocDiagnostic,
@@ -125,6 +126,7 @@ export function readTocSiteFromGitRef(options: {
     return { exists: true, errors: parsedIndex.errors }
   }
 
+  const catalog = loadFeatureCatalog(repositoryRoot, baseCommitSha)
   const indexDoc = parsedIndex.index
   const sections = new Map<string, TocSectionDocument>()
   const extraSidebars = new Map<string, TocSectionDocument>()
@@ -152,7 +154,7 @@ export function readTocSiteFromGitRef(options: {
       )
       continue
     }
-    const parsedSection = parseTocSectionYaml(fileName, text, { site, file: fileName })
+    const parsedSection = parseTocSectionYaml(fileName, text, { site, file: fileName }, catalog)
     if ('errors' in parsedSection) {
       errors.push(...parsedSection.errors)
       continue

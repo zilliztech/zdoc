@@ -73,7 +73,7 @@ function stripBlockquoteMarkers(line: string, maxDepth?: number): { bqDepth: num
 
 /**
  * Pure zero-dependency check for whether a Markdown source body contains either
- * block-level `<NextChannel>` tags (outside inline code, code fences, and HTML/JSX
+ * block-level `<NextChannel>` or `<Feature>` tags (outside inline code, code fences, and HTML/JSX
  * comments) or fenced-code channel directives (`# next-channel-*`, `// current-channel-*`, etc.).
  * Keeps `validateToc` and `control-plane-blobs` free of external `markdown-it` imports
  * for isolated esbuild contract bundles while enforcing `RETIRE_IN_NEXT_WITH_NEXT_CHANNEL`.
@@ -183,7 +183,7 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
       i += 1
     }
 
-    if (/<NextChannel(?=$|[\s/>])/.test(visible)) {
+    if (/<(?:NextChannel|Feature)(?=$|[\s/>])/.test(visible)) {
       return true
     }
   }
@@ -377,7 +377,7 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
       errors.push(
         tocError(
           'RETIRE_IN_NEXT_WITH_NEXT_CHANNEL',
-          `Page "${pageId}" has effective channel "retire-in-next" but contains block-level <NextChannel> tags or channel code directives`,
+          `Page "${pageId}" has effective channel "retire-in-next" but contains block-level <NextChannel> or <Feature> tags or channel code directives`,
           { site, file, page: pageId },
           line,
         ),
