@@ -16,22 +16,31 @@ describe('evidence group authority', () => {
     expect(group.contentRoots).toContain('content/zh-CN/guides/tutorials');
     expect(group.contentRoots).toContain('content/zh-CN/byoc/tutorials');
     expect(group.contentRoots).toContain('content/zh-CN/onpremise');
-    // Only python still resolves a Lark source among the English SDK references:
-    // cpp, rust, go and node moved to the shared-docs Git producer, so their
-    // content is not fetch-owned here (the shared-docs gate carries them). The
-    // assertion is pinned in both directions so a future migration back to a
-    // Lark source cannot pass silently.
-    expect(group.contentRoots).toContain('content/en/reference/api/python/python');
-    for (const shared of ['cpp', 'rust', 'go', 'node']) {
+    // Every English SDK reference now resolves through the shared-docs Git
+    // producer (cpp, rust, go, java, node, and python since 2026-12-20), so none
+    // of their content is fetch-owned here (the shared-docs gate carries them).
+    // The assertion is pinned in both directions so a future migration back to
+    // a Lark source cannot pass silently.
+    for (const shared of [
+      'content/en/reference/api/cpp/cpp',
+      'content/en/reference/api/go/go',
+      'content/en/reference/api/java/java',
+      'content/en/reference/api/nodejs/nodejs',
+      'content/en/reference/api/python/python',
+      'content/en/reference/api/rust/rust',
+    ]) {
       expect(group.contentRoots, `${shared} is shared-docs sourced, not fetch-owned`)
-        .not.toContain(`content/en/reference/api/${shared}/${shared}`);
+        .not.toContain(shared);
     }
     // CLI left the Lark family with the fragment cutover; it is spec-derived now.
     expect(group.contentRoots).not.toContain('content/en/reference/cli/cli');
     // Translated Chinese Reference output is not fetch-owned.
     expect(group.contentRoots.some(root => root.startsWith('content/zh-CN/reference'))).toBe(false);
     expect(group.evidenceManifests).toContain('generated/en/manifests/lark-revisions/guides.json');
-    expect(group.evidenceManifests).toContain('generated/en/manifests/lark-revisions/python.json');
+    for (const shared of ['cpp', 'go', 'java', 'node', 'python', 'rust']) {
+      expect(group.evidenceManifests, `${shared} has no Lark revision inventory in the fetch group`)
+        .not.toContain(`generated/en/manifests/lark-revisions/${shared}.json`);
+    }
     expect(group.evidenceManifests).toContain('generated/zh-CN/manifests/guides-source-publication.json');
     expect(group.sidebars).toContain('generated/en/sidebars/guides.sidebar.js');
     expect(group.sidebars).toContain('generated/zh-CN/sidebars/guides.sidebar.js');
@@ -72,9 +81,9 @@ describe('evidence group authority', () => {
 
   it('classifies published files into their owning groups with documented overlaps', () => {
     // Pure fetch files.
-    expect(classifyEvidencePath('content/en/reference/api/python/python/python.md')).toEqual(['fetch']);
+    expect(classifyEvidencePath('content/zh-CN/onpremise/overview.md')).toEqual(['fetch']);
     expect(classifyEvidencePath('content/en/guides/tutorials/home.md')).toEqual(['fetch']);
-    expect(classifyEvidencePath('generated/en/manifests/lark-revisions/java.json')).toEqual(['fetch']);
+    expect(classifyEvidencePath('generated/en/manifests/lark-revisions/guides.json')).toEqual(['fetch']);
     // Pure translation files.
     expect(classifyEvidencePath('content/zh-CN/reference/api/nodejs/nodejs/foo.md')).toEqual(['translation']);
     expect(classifyEvidencePath('i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/a.md')).toEqual(['translation']);
@@ -93,6 +102,8 @@ describe('evidence group authority', () => {
 
   it('leaves unrelated paths unclassified', () => {
     expect(classifyEvidencePath('content/zh-CN/guides/README.md')).toEqual([]);
+    // Shared-docs English Reference output is not modeled by the Lark/derivation groups.
+    expect(classifyEvidencePath('content/en/reference/api/python/python/python.md')).toEqual([]);
     expect(classifyEvidencePath('packages/docs-tooling/src/reference/rest/meta/openapi/01-basic-v2.json')).toEqual([]);
     expect(classifyEvidencePath('scripts/build/write-provenance.mjs')).toEqual([]);
     expect(classifyEvidencePath('generated/zh-CN/sidebars/tools.sidebar.js')).toEqual([]);
