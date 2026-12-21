@@ -2,7 +2,7 @@
 title: "RestoreSnapshot() | C++"
 slug: /cpp/cpp/Snapshots-RestoreSnapshot
 sidebar_label: "RestoreSnapshot()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: FALSE
 deprecate_since: false
