@@ -297,7 +297,7 @@ allow:
   - "upgrading your cluster Milvus version"
   - "running an older version of Milvus."
   - "Upgrade your cluster Milvus version"
-  - "cluster is upgraded to Milvus 3.0.x (Public Preview)."
+  - "cluster is upgraded to Milvus 3.0.x."
   - "Local URL: http://localhost:8501"
   - "To export the data from Milvus, use the query iterator"
   - "collection is compatible with Milvus v3.0.x or above"

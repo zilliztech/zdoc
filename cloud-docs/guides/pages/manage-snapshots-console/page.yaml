@@ -3,7 +3,6 @@ publish:
   - manual: guides
     path: tutorials/development/snapshots/manage-snapshots-console
 metadata:
-  beta: ON REQUEST
   deprecate_since: false
 legacy_feishu:
   doc_token: "PSK1wxf6Qi2EENkCjc2cyNBSn0g"
