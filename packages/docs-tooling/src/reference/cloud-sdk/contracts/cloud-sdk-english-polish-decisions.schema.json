@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-english-polish-decisions.schema.json",
+  "title": "Cloud SDK English polish agent decision",
+  "description": "One closed model decision for the cloud-sdk English prose polish stage. Each decision rewrites exactly one candidate narrative field (`summary`, `docstring` or `paramDescription`), echoes the candidate id/kind/source hash and carries evidence, confidence and a reason. Titles, sidebar labels, examples, synopsis, static labels, mechanical fragment fields and the source document structure are never decision fields; provenance is assigned deterministically by the applier (`agent_proposed` in the proposal overlay) and can never be set by the model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "sourceHash", "text", "evidence", "confidence", "reason"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": ["summary", "docstring", "paramDescription"]
+    },
+    "sourceHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source"],
+        "properties": {
+          "source": {
+            "enum": ["summary", "docstring", "signature", "parameter", "http", "returns", "pagination", "identity"]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500
+    }
+  }
+}

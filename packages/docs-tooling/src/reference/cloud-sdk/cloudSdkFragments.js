@@ -537,6 +537,7 @@ module.exports = {
   PLANE_CATEGORIES,
   SUPPORTED_LOCALES,
   TRANSLATED_LOCALES,
+  assertCuratedProse,
   assertInventoryMatches,
   assertInventoryShape,
   buildInventory,
