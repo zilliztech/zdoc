@@ -1586,3 +1586,225 @@ test('runRefresh: English polish missing key degrades to pending without failing
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
 })
+
+// ---------------------------------------------------------------------------
+// PR-7 P3b refresh integration: grouped pending report, reviewed-English-only
+// fail-closed gates, both locales in staging smoke, zero model calls in report.
+
+const p3bHelpers = require('./fixtures/minimalSdkP3bFixture')
+const {englishOverlayPath, translationsPath, translationProvenancePath} = require('../cloudSdkFragments')
+
+function setupP3bFixture() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-p3b-refresh-test-'))
+    const metaDir = path.join(root, 'meta')
+    fs.cpSync(COMMITTED_META, metaDir, {recursive: true})
+    const next = structuredClone(COMMITTED_SKELETON)
+    next.source = {...next.source, version: NEXT_VERSION, tag: NEXT_TAG, commit: NEXT_COMMIT}
+    const nextFile = path.join(root, 'next-skeleton.json')
+    fs.writeFileSync(nextFile, `${JSON.stringify(next, null, 2)}\n`)
+    return {
+        root,
+        metaDir,
+        next,
+        lockPath: path.join(metaDir, 'upstream', 'cloud-sdk-upstream-lock.json'),
+        outDir: path.join(root, 'out'),
+        fetchImpl: tagsFetch([pinnedTag(), nextTag()]),
+        pythonBin: fakePython(root, nextFile),
+        gitBin: fakeGit(root),
+        checkoutRootFactory: () => path.join(root, 'checkout'),
+    }
+}
+
+function p3bRunOptions(fixture, overrides = {}) {
+    return {
+        lockPath: fixture.lockPath,
+        metaDir: fixture.metaDir,
+        restMetaDir: REST_META,
+        outDir: fixture.outDir,
+        fetchImpl: fixture.fetchImpl,
+        pythonBin: fixture.pythonBin,
+        gitBin: fixture.gitBin,
+        checkoutRootFactory: fixture.checkoutRootFactory,
+        translationScope: 'full',
+        now: NOW,
+        ...overrides,
+    }
+}
+
+test('runRefresh P3b full report lists grouped pending-english-review keys for zh-CN and ja-JP with zero calls and no writes', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        let calls = 0
+        const report = await runRefresh(p3bRunOptions(fixture, {
+            translationClient: {
+                model: 'fake-report-client',
+                async decide() {
+                    calls += 1
+                    throw new Error('report mode must never call a model')
+                },
+            },
+        }))
+        assert.equal(calls, 0)
+        assert.equal(report.status, 'refresh-available')
+        assert.equal(report.translation.complete, false)
+        assert.equal(report.translation.code, 'CLOUD_SDK_TRANSLATION_PENDING')
+        assert.deepEqual(Object.keys(report.translation.locales).sort(), ['ja-JP', 'zh-CN'])
+        for (const locale of ['zh-CN', 'ja-JP']) {
+            const localeReport = report.translation.locales[locale]
+            assert.equal(localeReport.complete, false)
+            assert.equal(localeReport.locale, locale)
+            assert.equal(localeReport.scope, 'full')
+            assert.ok(localeReport.counts.pendingEnglishReview > 0)
+            assert.ok(localeReport.pending.every(entry => entry.reason === 'pending-english-review' || entry.reason === 'missing'))
+            assert.ok(localeReport.sections.summaries.pendingEnglishReview > 0)
+        }
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'report mode never writes the committed meta tree')
+        assert.equal(fs.existsSync(path.join(fixture.metaDir, 'i18n', 'ja-JP.json')), false)
+        const zhPending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
+        const jaPending = readJson(path.join(fixture.outDir, 'translation-pending.ja-JP.json'))
+        assert.equal(zhPending.locale, 'zh-CN')
+        assert.equal(jaPending.locale, 'ja-JP')
+        assert.ok(zhPending.sections.summaries)
+        assert.ok(jaPending.pending.some(entry => entry.reason === 'pending-english-review'))
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### Translation \(P3b full: zh-CN, ja-JP\)/)
+        assert.match(markdown, /pending-english-review/)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b stage/apply fail closed with zero model calls while reviewed English is missing', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const before = treeDigest(fixture.metaDir)
+        let calls = 0
+        const client = {
+            model: 'fake-blocked-client',
+            async decide() {
+                calls += 1
+                throw new Error('blocked English review must never call a model')
+            },
+        }
+        await assert.rejects(
+            () => runRefresh(p3bRunOptions(fixture, {apply: true, translationClient: client})),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+        assert.equal(calls, 0)
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending P3b gate installs nothing')
+        assert.equal(readJson(path.join(fixture.outDir, 'translation-pending.json')).complete, false)
+        assert.equal(readJson(path.join(fixture.outDir, 'translation-pending.ja-JP.json')).complete, false)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b full stage succeeds with reviewed English + complete zh/ja translations, generates en+zh+ja smoke and detects stale English source', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const {pages} = loadPages(fixture.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
+        p3bHelpers.writeFullTranslations(fixture.metaDir, {locale: 'zh-CN', translate: text => `【中文】${text}`})
+        p3bHelpers.writeFullTranslations(fixture.metaDir, {locale: 'ja-JP', translate: text => `【日本語】${text}`})
+        const before = treeDigest(fixture.metaDir)
+        let calls = 0
+        const report = await runRefresh(p3bRunOptions(fixture, {
+            mode: 'stage',
+            translationClient: {
+                model: 'fake-complete-client',
+                async decide() {
+                    calls += 1
+                    throw new Error('complete translations should not call a model')
+                },
+            },
+        }))
+        assert.equal(calls, 0)
+        assert.equal(report.status, 'staged')
+        assert.equal(report.translation.complete, true)
+        assert.equal(report.translation.code, null)
+        assert.deepEqual(Object.keys(report.translation.locales).sort(), ['ja-JP', 'zh-CN'])
+        assert.equal(report.translation.locales['zh-CN'].complete, true)
+        assert.equal(report.translation.locales['ja-JP'].complete, true)
+        assert.deepEqual(report.generation, {pages: PINNED_PAGES, manifests: ['en', 'ja-JP', 'zh-CN']})
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'stage mode never installs into the committed tree')
+        const stagedZh = readJson(path.join(fixture.outDir, 'stage', 'meta', 'i18n', 'zh-CN.json'))
+        const stagedJa = readJson(path.join(fixture.outDir, 'stage', 'meta', 'i18n', 'ja-JP.json'))
+        assert.ok(stagedZh.paramDescriptions['clusters#list_clusters'].page_size.startsWith('【中文】'))
+        assert.ok(stagedJa.paramDescriptions['clusters#list_clusters'].page_size.startsWith('【日本語】'))
+        assert.ok(stagedZh.transportParameters.startsWith('【中文】'))
+        assert.ok(stagedJa.transportParameters.startsWith('【日本語】'))
+        const markdown = fs.readFileSync(path.join(fixture.outDir, 'refresh-plan.md'), 'utf8')
+        assert.match(markdown, /### Translation \(P3b full: zh-CN, ja-JP\)/)
+
+        // A reviewed English change makes only that key stale across both
+        // locales; report lists it, stage fails closed before install.
+        const enPath = englishOverlayPath(fixture.metaDir)
+        const en = readJson(enPath)
+        en.summaries['/cloud-sdk/services/clusters'].text = 'Revised reviewed English clusters summary.'
+        fs.writeFileSync(enPath, `${JSON.stringify(en, null, 2)}\n`)
+        const staleReport = await runRefresh(p3bRunOptions(fixture, {translationLocales: ['zh-CN']}))
+        assert.equal(staleReport.translation.complete, false)
+        assert.deepEqual(
+            staleReport.translation.locales['zh-CN'].pending.map(entry => [entry.key, entry.reason]),
+            [['summary:/cloud-sdk/services/clusters', 'changed']],
+        )
+        await assert.rejects(
+            () => runRefresh(p3bRunOptions(fixture, {mode: 'stage', translationLocales: ['zh-CN']})),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh P3b full apply installs zh/ja overlays and provenance, and fails closed on missing translations', async () => {
+    const fixture = setupP3bFixture()
+    try {
+        const {pages} = loadPages(fixture.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
+        p3bHelpers.writeFullTranslations(fixture.metaDir, {locale: 'zh-CN', translate: text => `【中文】${text}`})
+        p3bHelpers.writeFullTranslations(fixture.metaDir, {locale: 'ja-JP', translate: text => `【日本語】${text}`})
+        const applied = await runRefresh(p3bRunOptions(fixture, {apply: true}))
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.translation.complete, true)
+        assert.equal(applied.translation.locales['zh-CN'].complete, true)
+        assert.equal(applied.translation.locales['ja-JP'].complete, true)
+        const installedJa = readJson(path.join(fixture.metaDir, 'i18n', 'ja-JP.json'))
+        assert.ok(installedJa.paramDescriptions['clusters#list_clusters'].page_size.startsWith('【日本語】'))
+        const installedZhProv = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.provenance.json'))
+        const installedJaProv = readJson(path.join(fixture.metaDir, 'i18n', 'ja-JP.provenance.json'))
+        assert.equal(installedZhProv.entries['summary:/cloud-sdk'].sourceKind, 'reviewed_english')
+        assert.equal(installedJaProv.entries['summary:/cloud-sdk'].sourceKind, 'reviewed_english')
+        assert.equal(installedZhProv.entries['summary:/cloud-sdk'].provenance, 'translated')
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+
+    const failing = setupP3bFixture()
+    try {
+        const {pages} = loadPages(failing.metaDir)
+        p3bHelpers.writeReviewedEnglishOverlay(failing.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
+        const before = treeDigest(failing.metaDir)
+        let calls = 0
+        await assert.rejects(
+            () => runRefresh(p3bRunOptions(failing, {
+                apply: true,
+                translationClient: {
+                    model: 'fake-missing-translations',
+                    async decide() {
+                        calls += 1
+                        throw new Error('gateway down')
+                    },
+                },
+            })),
+            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
+        )
+        assert.ok(calls >= 1, 'reviewed English without translations attempts the model before failing closed')
+        assert.deepEqual(treeDigest(failing.metaDir), before, 'missing translations install nothing')
+        assert.equal(fs.existsSync(path.join(failing.metaDir, 'i18n', 'ja-JP.json')), false)
+        assert.equal(fs.existsSync(path.join(failing.metaDir, 'i18n', 'ja-JP.provenance.json')), false)
+    } finally {
+        fs.rmSync(failing.root, {recursive: true, force: true})
+    }
+})

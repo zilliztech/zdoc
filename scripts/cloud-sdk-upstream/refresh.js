@@ -36,6 +36,7 @@ const {
 } = require(path.join(DEFAULT_ROOT, 'upstream', 'cloudSdkUpstreamRefresh'))
 const {createGatewayAgentClient, resolveAgentWiring} = require('./agent-gateway')
 const {resolveProviderConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'agent-provider'))
+const {laneConfigPath, loadLaneConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'lane-config'))
 
 const AGENT_MODES = new Set(['off', 'proposals', 'apply'])
 const REFRESH_MODES = new Set(['report', 'stage', 'apply'])
@@ -65,6 +66,8 @@ function parseArgs(argv) {
         'agent-min-confidence': undefined,
         mode: undefined,
         'translation-mode': undefined,
+        'translation-scope': undefined,
+        'translation-locales': undefined,
         'translation-model': undefined,
         'translation-base-url': undefined,
         'translation-api-key-env': undefined,
@@ -100,6 +103,8 @@ function parseArgs(argv) {
             case '--agent-min-confidence': args['agent-min-confidence'] = next(); break
             case '--mode': args.mode = next(); break
             case '--translation-mode': args['translation-mode'] = next(); break
+            case '--translation-scope': args['translation-scope'] = next(); break
+            case '--translation-locales': args['translation-locales'] = next(); break
             case '--translation-model': args['translation-model'] = next(); break
             case '--translation-base-url': args['translation-base-url'] = next(); break
             case '--translation-api-key-env': args['translation-api-key-env'] = next(); break
@@ -143,6 +148,32 @@ function resolveTranslationMode(args = {}, refreshMode = 'report', env = process
     return explicit
 }
 
+const TRANSLATION_SCOPES = new Set(['summaries', 'full'])
+const TRANSLATION_LOCALE_IDS = new Set(['zh-CN', 'ja-JP'])
+
+function resolveTranslationScope(args = {}, env = process.env, {defaultScope = 'summaries'} = {}) {
+    const explicit = args['translation-scope'] ?? env.CLOUD_SDK_TRANSLATION_SCOPE ?? defaultScope
+    if (explicit === undefined || explicit === null || explicit === '') return 'summaries'
+    if (!TRANSLATION_SCOPES.has(explicit)) {
+        fail('CLOUD_SDK_TRANSLATION_SCOPE_INVALID', `translation scope must be one of ${[...TRANSLATION_SCOPES].join(', ')}; got ${JSON.stringify(explicit).slice(0, 60)}`)
+    }
+    return explicit
+}
+
+function resolveTranslationLocales(args = {}, env = process.env) {
+    const raw = args['translation-locales'] ?? env.CLOUD_SDK_TRANSLATION_LOCALES
+    if (raw === undefined || raw === null || raw === '') return null
+    const locales = String(raw).split(',').map(value => value.trim()).filter(Boolean)
+    if (locales.length === 0) fail('CLOUD_SDK_TRANSLATION_LOCALE', '--translation-locales must list at least one of zh-CN, ja-JP')
+    for (const locale of locales) {
+        if (!TRANSLATION_LOCALE_IDS.has(locale)) {
+            fail('CLOUD_SDK_TRANSLATION_LOCALE', `unsupported translation locale ${JSON.stringify(locale).slice(0, 40)}`)
+        }
+    }
+    if (new Set(locales).size !== locales.length) fail('CLOUD_SDK_TRANSLATION_LOCALE', 'translation locales must be unique')
+    return locales
+}
+
 // Cloud-sdk zh-CN summaries translation stage wiring (US-08B, D1/D6): the
 // shared stage resolves the D6 provider chain (`AGENTIC_PROVIDER_API_KEY` ->
 // `DEEPSEEK_API_KEY`, model/base-URL fallback). When configured this adapter
@@ -160,7 +191,7 @@ function resolveTranslationStage(args, translationMode, {env = process.env, crea
         ...(explicitApiKeyEnv ? {apiKeyEnv: explicitApiKeyEnv} : {}),
     })
     if (!wiring.configured) {
-        process.stderr.write(`::warning::the zh-CN summary translation stage degrades (${wiring.reason}); missing summaries will fail closed\n`)
+        process.stderr.write(`::warning::the cloud-sdk translation stage degrades (${wiring.reason}); missing translations will fail closed\n`)
         return {translationClient: null, translationEnv: env, translationLimits: {}}
     }
     const translationClient = createClient({model: wiring.model, baseUrl: wiring.baseUrl, apiKey: wiring.apiKey})
@@ -221,7 +252,7 @@ function agentLimitsFrom(args) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F] [--mode report|stage|apply] [--translation-mode off|report|proposals|apply] [--translation-model ID] [--translation-base-url URL] [--translation-api-key-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--meta DIR] [--skeleton PATH] [--rest-meta DIR] [--python-bin BIN] [--git-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-model ID] [--agent-base-url URL] [--api-key-env NAME] [--agent-decisions PATH] [--agent-max-items N] [--agent-timeout-ms MS] [--agent-retries N] [--agent-deadline-ms MS] [--agent-min-confidence F] [--mode report|stage|apply] [--translation-mode off|report|proposals|apply] [--translation-scope summaries|full] [--translation-locales zh-CN,ja-JP] [--translation-model ID] [--translation-base-url URL] [--translation-api-key-env NAME]\n')
         return 0
     }
     // The private-repo fallback chain (design/14 §3.5, the CLI lane reuse):
@@ -237,6 +268,9 @@ async function main(argv) {
     const stage = resolveAgentStage(args, agentMode)
     const mode = resolveRefreshMode(args)
     const translationMode = resolveTranslationMode(args, mode)
+    const laneConfig = loadLaneConfig(laneConfigPath('cloud-sdk'), {expectedId: 'cloud-sdk'})
+    const translationScope = resolveTranslationScope(args, process.env, {defaultScope: laneConfig.translation.overlay.scope ?? 'summaries'})
+    const translationLocales = resolveTranslationLocales(args)
     const translationStage = mode === 'report'
         ? {translationClient: null, translationEnv: process.env, translationLimits: {}}
         : resolveTranslationStage(args, translationMode)
@@ -258,6 +292,8 @@ async function main(argv) {
         ...(stage.replayContent ? {agentReplayContent: stage.replayContent} : {}),
         ...(stage.replayPath ? {agentReplayPath: stage.replayPath} : {}),
         translationMode,
+        translationScope,
+        ...(translationLocales ? {translationLocales} : {}),
         ...(translationStage.translationClient ? {translationClient: translationStage.translationClient} : {}),
         translationEnv: translationStage.translationEnv,
         ...(Object.keys(translationStage.translationLimits).length > 0 ? {translationLimits: translationStage.translationLimits} : {}),
@@ -287,6 +323,8 @@ module.exports = {
     resolveAgentMode,
     resolveAgentStage,
     resolveRefreshMode,
+    resolveTranslationLocales,
     resolveTranslationMode,
+    resolveTranslationScope,
     resolveTranslationStage,
 }

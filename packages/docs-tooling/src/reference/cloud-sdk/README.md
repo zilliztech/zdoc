@@ -116,7 +116,8 @@ gates), with the pinned SDK source as the capability truth.
   publishes zh-CN via the `chineseTranslation` source, the fetch pipeline
   regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
   the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
-  ja-JP remains deferred and independent of the zh-CN gate (D1).
+  ja-JP publication under the manual registry remains a separate activation
+  step (H.13/H.14 keep both locales in the translation contract).
 - **PR-8a / US-08B landed (2026-12-21):** cloud-sdk zh-CN `summaries` land in
   the same refresh/PR as English through the shared translation stage
   (`common/upstream/translation-stage.js`) and shared D6 provider chain
@@ -134,7 +135,35 @@ gates), with the pinned SDK source as the capability truth.
   page and per method from `summaries` (missing overlay still
   `CLOUD_SDK_TRANSLATION_MISSING`, legacy `methodSummaries` ignored), and the
   refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
-  P3b docstrings/params/examples remain out of scope.
+  The P3b full-body schema/validator/generator landed offline in PR-7 below;
+  examples, titles, sidebar labels and static UI labels stay invariant.
+- **PR-7 (offline P3b translation contract):** the overlay schema now covers
+  every narrative field except examples — `summaries` (the D8 single source),
+  curated `docstrings` keyed by stable page identity, `paramDescriptions`
+  keyed by `<mount>#<name>` + visible parameter, and the shared
+  `transportParameters` prose — for `zh-CN` and `ja-JP`
+  (`contracts/cloud-sdk-translation-overlay.schema.json`). The legacy
+  summary-only shape stays readable and the default scope still renders
+  byte-identically. Only merged reviewed English (`meta/i18n/en.json` with
+  reviewed provenance; an optional `meta/i18n/en.provenance.json` can mark
+  `seed`/`agent_proposed` entries) is a translation source: missing curation
+  or non-reviewed English is reported as `pending-english-review` and blocks
+  `stage`/`apply`/`publish` for changed fields. `cloudSdkTranslationContract.js`
+  performs the deterministic completeness evaluation; the translation adapter
+  writes section-keyed provenance (`summary:`, `docstring:`, `param:`,
+  `transportParameters`) with `sourceHash`, `sourceKind` and stale detection
+  (`contracts/cloud-sdk-translation-provenance.schema.json`), grouped pending
+  sections (`translation-pending.json`, plus `translation-pending.ja-JP.json`
+  in multi-locale runs) and the shared translation stage accepts `ja-JP`
+  beside its `zh-CN` default. `cloudSdkGen` renders localized prose for both
+  locales when `translationScope: 'full'` (ja-JP output root
+  `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk`)
+  and fails closed on missing reviewed English, translations or provenance;
+  derivation manifests hash `i18n/*.json` and `i18n/*.provenance.json`.
+  No model call is enabled by this contract; the refresh CLI exposes
+  `--translation-scope summaries|full` and `--translation-locales`
+  (`CLOUD_SDK_TRANSLATION_SCOPE`/`CLOUD_SDK_TRANSLATION_LOCALES`) with the
+  lane config scope as the default.
 
 - **PR-2 landed (2026-12-21, offline fake-client only): English prose polish
   agent stage.** `upstream/cloudSdkEnglishPolishAgent.js` runs on the shared
@@ -326,13 +355,17 @@ sidebar nests plane → client → method with `()` labels on method entries.
   entries for `en` and fall back to the fragment/upstream values when an entry
   (or the whole file) is absent, so the default tree stays byte-identical.
   Shared transport prose remains single-sourced in
-  `meta/fragments/transport-parameters.md` (not duplicated into JSON). PR-2
-  adds the offline polish agent that writes only a separate non-reviewed
-  `meta/i18n/en.proposals.json` channel (`provenance: agent_proposed`) plus
-  explicit human promotion into reviewed `en.json`; the proposal channel is
-  ignored by rendering/parity/manifest generation. zh-CN P3b translation from
-  merged reviewed English remains a later PR. `meta/i18n/en.json` is a
-  derivation input when present, so any overlay edit moves the manifest hash.
+  `meta/fragments/transport-parameters.md` (not duplicated into JSON). PR-7
+  adds the offline P3b translation contract from merged reviewed English
+  (see the PR-7 bullet above); it only reads reviewed `en.json`, so PR-2's
+  non-reviewed proposal channel is never a translation source until explicit
+  human promotion writes reviewed `en.json`. PR-2 adds the offline polish
+  agent that writes only the separate non-reviewed `meta/i18n/en.proposals.json`
+  channel (`provenance: agent_proposed`) plus explicit human promotion into
+  reviewed `en.json`; the proposal channel is ignored by
+  rendering/parity/manifest generation. `meta/i18n/en.json` and
+  `meta/i18n/en.provenance.json` are derivation inputs when present, so any
+  overlay edit moves the manifest hash.
 - zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by slug,
   covering every page including method pages; the retired
   `methodSummaries` section from old overlays is ignored, D8), registry
@@ -340,8 +373,8 @@ sidebar nests plane → client → method with `()` labels on method entries.
   and the spec-generated exclusion lists include the fourth lane (`cloud-sdk`).
   Generation fails closed (`CLOUD_SDK_TRANSLATION_MISSING` /
   `CLOUD_SDK_TRANSLATION_INCOMPLETE`) on a missing or partial overlay. P3b
-  docstring/parameter/transport translation from the reviewed English source
-  is intentionally not enabled yet.
+  docstring/parameter/transport translation is available behind the opt-in
+  `translationScope: 'full'` contract (default remains summary-only).
 - `cloudSdkUpstreamRefresh`'s staging smoke gate generates both `en` and
   `zh-CN`; missing or changed zh summary keys are completed in the same
   refresh/PR by the shared translation stage into the staged
@@ -349,8 +382,11 @@ sidebar nests plane → client → method with `()` labels on method entries.
   source hashes in `meta/i18n/zh-CN.provenance.json`). `report` mode lists the
   exact pending keys in `translation-pending.json` and writes nothing;
   `stage`/`apply`/`publish` fail closed while any zh summary remains pending.
-- ja-JP stays deferred and independent of the zh-CN gate (D1): no
-  `localizedSites` entry, so every ja selector returns no targets.
+- ja-JP is supported by the offline P3b overlay/generator contract
+  (`meta/i18n/ja-JP.json` + `ja-JP.provenance.json`) and the refresh staging
+  smoke generates `en`+`zh-CN`+`ja-JP` when full scope is enabled; the manual
+  registry still publishes zh-CN only (`localizedSites: ['zh-CN']`) until the
+  separate publication activation step adds ja-JP targets.
 
 ## Commands
 
