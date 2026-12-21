@@ -2209,3 +2209,75 @@ test('Guides feature release promotes and withdraws A across pages and routes wh
   await publish({ [declaration]: pending }, '4803')
   assert.deepEqual(await check(false), before)
 })
+
+test('Guides feature impact compares a body-only stage edit against the full publication', { timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  const { featureImpact } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/features/impact.ts'))
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  const source = 'cloud-docs/guides/pages/cloud-guide/source.md'
+  const base = commitMasterChange(fx, {
+    [declaration]: pending,
+    [source]: '# Cloud Guide\n\nStable.\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview accounts')
+  const initial = await publishPureGitGuides(featureReplayOptions(fx, base, '4901'))
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: current') }, 'docs: release accounts')
+  const impact = featureImpact(fx.masterRoot, base, head)
+  assert.equal(impact.experiment, 'english-body-only')
+  assert.deepEqual(impact.bodies, [source])
+
+  // Fork the local bare remote before either run. Only the offline replay
+  // accepts a changedPaths override. Production always uses the actual diff.
+  const shadow = path.join(fx.root, 'comparison.git')
+  git(fx.root, 'clone', '--bare', fx.remoteGit, shadow)
+  git(fx.masterRoot, 'remote', 'add', 'comparison', shadow)
+  async function run(remote, changedPaths) {
+    const start = performance.now()
+    const result = await publishPureGitGuides({
+      ...featureReplayOptions(fx, head, '4902'), remote, changedPaths,
+    })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    assert.equal(result.baseMasterSha, base)
+    const state = JSON.parse(git(fx.masterRoot, 'show', result.resultSha + ':' + PUBLISH_STATE_PATH))
+    assert.equal(state.last_published_master_sha, head)
+    assert.equal(state.dev_baseline_sha, initial.resultSha)
+    t.diagnostic(JSON.stringify({ remote, elapsedMs: Math.round(performance.now() - start), sites: state.sites }))
+    return result
+  }
+  const full = await run('replay')
+  const candidate = await run('comparison', impact.bodies)
+  assert.equal(full.plan.en.rebuildAll, true)
+  assert.equal(full.plan.zh.rebuildAll, true)
+  assert.equal(candidate.plan.en.rebuildAll, false)
+  assert.equal(candidate.sites.en.sharedSkipped, true)
+  assert.equal(candidate.sites['zh-CN'], null)
+  const diff = git(fx.masterRoot, 'diff', '--name-only', full.resultSha, candidate.resultSha)
+  // The same global catalog digest still invalidates all three Cloud pages.
+  assert.deepEqual(candidate.sites.en.cloudOutcomes, full.sites.en.cloudOutcomes)
+  assert.deepEqual(full.sites.en.cloudOutcomes, { success: 3 })
+  const metadata = 'packages/docs-tooling/src/lark/meta'
+  const zhSnapshot = metadata + '/snapshots/guides-zh-CN-uat-last-success.json'
+  const sharedReceipt = 'generated/en/manifests/shared-pages/guides/shared-intro.json'
+  const readAt = (sha, file) => JSON.parse(git(fx.masterRoot, 'show', sha + ':' + file))
+  const fingerprint = sha => readAt(sha, zhSnapshot).toc_tree_sha256
+  assert.equal(fingerprint(candidate.resultSha), fingerprint(initial.resultSha))
+  assert.notEqual(fingerprint(full.resultSha), fingerprint(candidate.resultSha))
+  assert.equal(readAt(full.resultSha, sharedReceipt).inputs.zdoc.commit, head)
+  assert.equal(readAt(candidate.resultSha, sharedReceipt).inputs.zdoc.commit, base)
+  // Require byte parity everywhere else, including bodies, sidebars, Cloud
+  // receipts, translation caches and localization inventory. Keep the observed
+  // evidence mismatch visible as a blocker, never a production allowlist.
+  const differences = diff.split('\n')
+  t.diagnostic(JSON.stringify({ decision: 'retain-full', differences }))
+  assert.deepEqual(differences, [
+    'generated/en/manifests/shared-pages/guides/_publication.json',
+    sharedReceipt,
+    PUBLISH_STATE_PATH,
+    ...['_publication', 'quick-start', 'release-notes-2604', 'terraform-provider']
+      .map(id => 'generated/zh-CN/manifests/localized-pages/guides/' + id + '.json'),
+    metadata + '/reports/guides-en-incremental-fetch-plan.json',
+    metadata + '/snapshots/guides-uat-last-success.json',
+    zhSnapshot,
+  ])
+})

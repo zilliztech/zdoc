@@ -43,6 +43,14 @@ Use this pilot for English Cloud Guides prose and individual page entries in the
 
 For a withdrawal, return the stage to `next` in a reviewed PR and check dependents. Rebuild and repeat acceptance. If urgent, restore the previously accepted image through the existing operational process. Keep legacy pages on their existing channel workflow until migrated deliberately.
 
+### Compare a feature change offline
+
+Run `pnpm docs-tooling features impact --base <full-sha> --head <full-sha>` with two local commit IDs. Use the last published master commit as the base and the proposed master commit as the head. The base must be an ancestor. The command reads both committed trees and ignores uncommitted changes. Invalid declarations or missing objects stop the comparison. Keep the full build if the comparison fails.
+
+Review `featureIds`, `bodies`, and `navigation` for references from either revision, including dependent features and removed mounts. Check `changedPaths` for unrelated changes. Only a stage change confined to English Cloud bodies can select the `english-body-only` offline experiment. Other changes return `full` with `fallbackReasons`. Both manuals, links, translations, and localization still require validation.
+
+Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It exercises a fixed fixture, independently of the commits passed to the CLI. Compare the actual page counts and retained evidence in the diagnostics. The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
+
 ## Staging and promoting a split or restructure (RETIRE-IN-NEXT)
 
 To split one legacy page into two new pages (or restructure a section) without disturbing production URLs:
