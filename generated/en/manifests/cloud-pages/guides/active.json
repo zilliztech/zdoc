@@ -4725,7 +4725,11 @@
         "BYOC encryption, storage, and migration": "byoc-encryption-storage-and-migration",
         "byoc-encryption-storage-and-migration": "byoc-encryption-storage-and-migration",
         "Enhancements": "enhancements",
-        "enhancements": "enhancements"
+        "enhancements": "enhancements",
+        "Milvus 3.0 is generally available for Dedicated clusters": "milvus-30-is-generally-available-for-dedicated-clusters",
+        "milvus-30-is-generally-available-for-dedicated-clusters": "milvus-30-is-generally-available-for-dedicated-clusters",
+        "Milvus 3.0 backups include built index files": "milvus-30-backups-include-built-index-files",
+        "milvus-30-backups-include-built-index-files": "milvus-30-backups-include-built-index-files"
       },
       "last_seen_record_id": "toc2c424409cf8a398f97af1b33",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",

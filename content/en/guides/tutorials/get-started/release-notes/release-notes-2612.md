@@ -16,9 +16,56 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Grid from '@site/src/components/Grid';
 
 # December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-21**
+
+    </div>
+
+    <div>
+
+        ## Milvus 3.0 is generally available for Dedicated clusters
+
+        Milvus 3.0 is now the only version you can select when you create an eligible Dedicated cluster on Zilliz Cloud.
+
+        <Admonition type="info" title="Note">
+
+        Clusters compatible with Milvus 3.0.x do not yet support [customer-managed encryption keys (CMEK)](./cmek).
+
+        </Admonition>
+
+        - **All Milvus 3.0 Public Preview features are now generally available.** For details, see the [October 29](./release-notes-2610#milvus-v30x-public-preview) and [December 7](#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview) release notes.
+
+        - **Collection snapshots.** You can take a snapshot manually or set a schedule. You can restore a snapshot to a new collection in the same cluster. For details, see [Manage Snapshots (Console)](./manage-snapshots-console).
+
+        - **Global Cluster conversion.** You can convert an eligible Dedicated cluster compatible with Milvus 3.0.x to a Global Cluster for cross-region disaster recovery. Your existing cluster becomes the primary, and you can add read-only secondary clusters in other regions. For details, see [Convert to a Global Cluster](./manage-cluster#convert-to-a-global-cluster).
+
+        <Admonition type="warning" title="Before you convert">
+
+        You can convert a cluster that has snapshots. After conversion, you can no longer access those snapshots or perform any snapshot operations on the Global Cluster.
+
+        </Admonition>
+
+        ## Milvus 3.0 backups include built index files
+
+        Every new backup of a cluster running Milvus 3.0 includes your data, index definitions, and built index files. You cannot exclude the index files.
+
+        - **Restores can be faster.** During a restore, Zilliz Cloud can reuse compatible index files from the backup instead of rebuilding those indexes. The time saved depends on your workload and index types.
+
+        - **Backup storage charges may increase.** The price per GB-month in your region stays the same. Index files count toward billable backup storage, so charges may increase even if your data volume and retention period stay the same. For details, see [Storage Cost](./storage-cost).
+
+        Existing Milvus 2.6 backups are unchanged. They contain only data and index definitions.
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="20,80">
 
