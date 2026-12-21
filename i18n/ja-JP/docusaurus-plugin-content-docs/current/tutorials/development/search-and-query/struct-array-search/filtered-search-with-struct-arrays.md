@@ -1,7 +1,7 @@
 ---
 title: "StructArray を使用したフィルタリング検索 | Cloud"
 slug: /filtered-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

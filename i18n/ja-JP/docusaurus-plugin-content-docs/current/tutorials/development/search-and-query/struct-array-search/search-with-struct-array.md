@@ -1,7 +1,7 @@
 ---
 title: "StructArray を使用した基本ベクトル検索 | Cloud"
 slug: /search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

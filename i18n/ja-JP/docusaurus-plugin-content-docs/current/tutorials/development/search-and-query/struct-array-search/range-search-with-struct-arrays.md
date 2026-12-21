@@ -1,7 +1,7 @@
 ---
 title: "StructArray での範囲検索 | Cloud"
 slug: /range-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
