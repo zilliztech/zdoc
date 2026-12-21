@@ -23,6 +23,7 @@ const {
     runRefresh,
 } = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh')
 const {extractUpstreamSkeleton} = require('../../packages/docs-tooling/src/reference/cli/upstream/cliUpstream')
+const {createGatewayClient} = require('../../packages/docs-tooling/src/reference/common/upstream/gateway-client')
 
 const DEFAULT_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'cli')
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'meta', 'upstream', 'cli-upstream-lock.json')
@@ -38,6 +39,7 @@ function parseArgs(argv) {
         ledger: DEFAULT_LEDGER,
         out: null,
         release: null,
+        mode: null,
         apply: false,
         python: process.env.CLI_UPSTREAM_PYTHON || 'python3',
         git: 'git',
@@ -58,6 +60,7 @@ function parseArgs(argv) {
             case '--ledger': args.ledger = next(); break
             case '--out': args.out = next(); break
             case '--release': args.release = next(); break
+            case '--mode': args.mode = next(); break
             case '--python': args.python = next(); break
             case '--git': args.git = next(); break
             case '--token-env': args.tokenEnv = next(); break
@@ -72,11 +75,12 @@ function parseArgs(argv) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--fragments DIR] [--python BIN] [--git BIN] [--token-env NAME]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--mode report|stage|apply|publish] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--fragments DIR] [--python BIN] [--git BIN] [--token-env NAME]\n')
         return 0
     }
     const privateToken = process.env[args.tokenEnv] || process.env.REST_UPSTREAM_GITHUB_TOKEN || process.env.PRODUCT_DOC_LINKS_GITHUB_TOKEN || null
     const ledger = fs.existsSync(args.ledger) ? JSON.parse(fs.readFileSync(args.ledger, 'utf8')) : null
+    const mode = args.mode || (args.apply ? 'apply' : undefined)
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
@@ -85,6 +89,11 @@ async function main(argv) {
         tokens: {private: privateToken, public: process.env.GITHUB_TOKEN || null},
         targetVersion: args.release,
         apply: args.apply,
+        ...(mode ? {mode} : {}),
+        translation: {
+            env: process.env,
+            createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
+        },
         extract: ({source}) => extractUpstreamSkeleton({source, pythonBin: args.python, gitBin: args.git, token: privateToken}),
         outDir: args.out,
     })

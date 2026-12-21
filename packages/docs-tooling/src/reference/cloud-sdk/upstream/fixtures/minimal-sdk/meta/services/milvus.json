@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "milvus",
+  "file": "services/milvus.md",
+  "slug": "/cloud-sdk/services/milvus",
+  "title": "milvus",
+  "order": 19,
+  "plane": "data",
+  "clientClass": "MilvusDataClient",
+  "module": "zilliz_sdk.data.milvus",
+  "summary": "Data-plane Milvus client.",
+  "nextChannel": "include"
+}

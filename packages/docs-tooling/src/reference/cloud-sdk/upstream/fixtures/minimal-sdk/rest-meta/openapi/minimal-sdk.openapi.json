@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Minimal synthetic cloud-sdk fixture",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v2/groups": {
+      "get": {
+        "summary": "List SCIM groups",
+        "description": "List SCIM groups in the organization.",
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of items to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "group_name",
+            "in": "query",
+            "description": "Substring to match against group display names.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v2/groups/{group_name}/roles": {
+      "post": {
+        "summary": "Add a role to an ACL group",
+        "description": "Assign a role to a SCIM group.",
+        "parameters": [
+          {
+            "name": "group_name",
+            "in": "path",
+            "description": "SCIM group name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v2/clusters": {
+      "get": {
+        "summary": "List clusters",
+        "description": "List Zilliz Cloud clusters.",
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of items to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v2/alert-rules": {
+      "get": {
+        "summary": "List alert rules",
+        "description": "List alert rules in the project."
+      },
+      "post": {
+        "summary": "Create alert rule",
+        "description": "Create an alert rule."
+      }
+    },
+    "/v2/models": {
+      "get": {
+        "summary": "List models",
+        "description": "List model endpoints."
+      }
+    },
+    "/v2/credentials": {
+      "post": {
+        "summary": "Create credential",
+        "description": "Create a model provider credential."
+      }
+    },
+    "/v2/invoices": {
+      "get": {
+        "summary": "List invoices",
+        "description": "List billing invoices."
+      }
+    }
+  }
+}

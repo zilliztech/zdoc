@@ -152,6 +152,15 @@
         "summary"
       ],
       "properties": {
+        "provenance": {
+          "enum": [
+            "reviewed",
+            "translated",
+            "seed",
+            "pending"
+          ],
+          "description": "Translation provenance for this locale object. Absence on legacy fragments means reviewed; seed/pending never count as reviewed zh-CN translations."
+        },
         "summary": {
           "type": "string",
           "minLength": 1
@@ -298,10 +307,7 @@
         "x-i18n": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "zh-CN",
-            "ja-JP"
-          ],
+          "description": "Locale translations. zh-CN and ja-JP are both required by the strict publication contract; staging for a pending refresh may carry only ja-JP until the zh translation stage completes.",
           "properties": {
             "zh-CN": {
               "$ref": "#/$defs/i18nCommand"

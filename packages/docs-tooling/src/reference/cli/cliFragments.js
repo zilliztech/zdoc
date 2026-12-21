@@ -64,11 +64,24 @@ function optionFlagSet(command) {
   return new Set((command.options || []).map(option => option.flag))
 }
 
-function assertI18nCompleteness(command, label) {
+function assertI18nCompleteness(command, label, {allowIncomplete = false} = {}) {
   const flags = optionFlagSet(command)
   for (const locale of TRANSLATED_LOCALES) {
     const i18n = command['x-i18n'][locale]
+    if (!i18n || typeof i18n !== 'object' || Array.isArray(i18n)) {
+      if (locale === 'zh-CN' && allowIncomplete) continue
+      fail('CLI_FRAGMENT_I18N_INCOMPLETE', `${label} ${locale}: missing locale translations`)
+    }
+    if (locale === 'zh-CN' && (i18n.provenance === 'seed' || i18n.provenance === 'pending')) {
+      // Legacy English-machine seeds and pending entries never count as
+      // reviewed zh-CN translations (D1); ja-JP keeps its independent legacy
+      // provenance and is not gated by the zh translation stage.
+      if (!allowIncomplete) {
+        fail('CLI_FRAGMENT_I18N_UNREVIEWED', `${label} zh-CN: provenance=${i18n.provenance} never counts as reviewed`)
+      }
+    }
     if (command.description !== undefined && i18n.description === undefined) {
+      if (locale === 'zh-CN' && allowIncomplete) continue
       fail('CLI_FRAGMENT_I18N_INCOMPLETE', `${label} ${locale}: missing description`)
     }
     if (command.description === undefined && i18n.description !== undefined) {
@@ -77,6 +90,7 @@ function assertI18nCompleteness(command, label) {
     const localized = i18n.options || {}
     const localizedFlags = new Set(Object.keys(localized))
     if (flags.size !== localizedFlags.size) {
+      if (locale === 'zh-CN' && allowIncomplete) continue
       fail(
         'CLI_FRAGMENT_I18N_OPTION_COVERAGE',
         `${label} ${locale}: expected ${flags.size} option descriptions, found ${localizedFlags.size}`,
@@ -84,6 +98,7 @@ function assertI18nCompleteness(command, label) {
     }
     for (const flag of flags) {
       if (!localizedFlags.has(flag)) {
+        if (locale === 'zh-CN' && allowIncomplete) continue
         fail('CLI_FRAGMENT_I18N_OPTION_COVERAGE', `${label} ${locale}: missing option description for ${flag}`)
       }
     }
@@ -93,6 +108,7 @@ function assertI18nCompleteness(command, label) {
       }
     }
     if (command.shellCompletion !== undefined && i18n.shellCompletion === undefined) {
+      if (locale === 'zh-CN' && allowIncomplete) continue
       fail('CLI_FRAGMENT_I18N_INCOMPLETE', `${label} ${locale}: missing shell completion section`)
     }
     if (command.shellCompletion === undefined && i18n.shellCompletion !== undefined) {
@@ -101,7 +117,7 @@ function assertI18nCompleteness(command, label) {
   }
 }
 
-function assertGroupConsistency(group, label) {
+function assertGroupConsistency(group, label, options = {}) {
   const expectedFileName = fragmentFileName(group.category, group.group)
   if (path.basename(label) !== expectedFileName) {
     fail('CLI_FRAGMENT_FILE_NAME', `${label}: expected ${expectedFileName}`)
@@ -124,7 +140,7 @@ function assertGroupConsistency(group, label) {
         if (option.flag.startsWith('--')) fail('CLI_FRAGMENT_OPTION_KIND', `${label_}: ${option.flag} must be kind argument`)
       }
     }
-    assertI18nCompleteness(command, label_)
+    assertI18nCompleteness(command, label_, options)
   }
   const orders = new Set()
   for (const command of group.commands) {
@@ -133,7 +149,7 @@ function assertGroupConsistency(group, label) {
   }
 }
 
-function loadFragmentGroups(fragmentRoot) {
+function loadFragmentGroups(fragmentRoot, {allowIncompleteI18n = false} = {}) {
   if (!fs.existsSync(fragmentRoot)) fail('CLI_FRAGMENT_ROOT_MISSING', fragmentRoot)
   const files = fs.readdirSync(fragmentRoot).filter(name => name.endsWith('.json')).sort()
   if (files.length === 0) fail('CLI_FRAGMENT_ROOT_EMPTY', fragmentRoot)
@@ -149,7 +165,7 @@ function loadFragmentGroups(fragmentRoot) {
     const label = path.join(fragmentRoot, file)
     const group = JSON.parse(fs.readFileSync(label, 'utf8'))
     assertFragmentGroupShape(group, label)
-    assertGroupConsistency(group, file)
+    assertGroupConsistency(group, file, allowIncompleteI18n ? {allowIncomplete: true} : {})
     for (const command of group.commands) {
       const duplicateChecks = [
         [commandsByPath, command.command, 'CLI_FRAGMENT_COMMAND_DUPLICATE'],
@@ -223,6 +239,7 @@ module.exports = {
   TRANSLATED_LOCALES,
   assertInventoryMatches,
   assertInventoryShape,
+  assertI18nCompleteness,
   buildInventory,
   filePathFor,
   fragmentFileName,
