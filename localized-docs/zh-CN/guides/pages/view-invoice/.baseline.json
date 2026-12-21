@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "view-invoice",
-    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/view-invoice.json",
-    "file_sha256": "816e562f7069d5662ae295f03ccfd9f4d411431176ff0aebaf6b6cb5abc0b6da",
+    "file_sha256": "3aa8b21672a1e9fcd12586c273edd97f3b3eb4109d871de9f7038e0e411ae174",
     "channels": {
-      "current_sha256": "2b7eb8658aa7e768b56cbd38101f2227473857cbad38f6f351cae38929d10496",
+      "current_sha256": "c0a47b00332aa316a814f0d99825240da9f474e5592be84589e05555db270ed2",
       "next_sha256": "c0a47b00332aa316a814f0d99825240da9f474e5592be84589e05555db270ed2"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "d24a5d2b1d00cfa9549e948bd3f87cbaf195c6aaf8c06db02057f0d114872373",
+    "source_sha256": "de8da75fc2a2be7a1f1e4950fb81503936cbdef2a234c43736d3fc5e7da5dfd5",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -29,12 +29,12 @@
     {
       "anchor": "understand-your-invoices",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "70899381879b7549418680586745c82fba4c5d2aadf82d7ad132df2c49f42747",
+      "zh_sha256": "db71bf7ae89721e085b9ea2c6848101ed94f0cb4a8688068977bedfa28d9aa90",
       "code_blocks": []
     },
     {
       "anchor": "billing-cycle",
-      "en_sha256": "eaa2f78efeb0e2a47d7099f44bd52bbb62bd0f99df28381350c5e2880cc14929",
+      "en_sha256": "fd3fc881443c1e1ab8df4302034cd0006e66837a66b24030fea3bc3a95828c73",
       "zh_sha256": "8afd82e193ac414e91ab1a7c369de10698424f4931189c71a1b27670b7ce7e42",
       "code_blocks": []
     },
@@ -46,7 +46,7 @@
     },
     {
       "anchor": "invoice-summary",
-      "en_sha256": "e28fa7f40bce703c5db11bff716c4a4d59775fb75eadad3b747da8597780078e",
+      "en_sha256": "adb882b44f159a284a2235cbc988a8496f5c9f7a99ff9e34bd11a7f0b645fcf2",
       "zh_sha256": "451ef968308f29be1bf04b6c727b566691fae943ffe1953c30f3b4222c3c628c",
       "code_blocks": []
     },
@@ -59,7 +59,7 @@
     {
       "anchor": "invoice-details",
       "en_sha256": "47efad1190ddcca6cab784ddc3a5be2969bb8df7d2e3a402a1c7660a464e6dab",
-      "zh_sha256": "e07651822e99f1d334e860354e3fcad23a515fb4a390eae392183350ffb0d4d0",
+      "zh_sha256": "02a53d4880b4b1b03ddafda44a2e2a9979345d131273c3dc48aa93c016f1cb9c",
       "code_blocks": []
     },
     {
@@ -89,7 +89,7 @@
     {
       "anchor": "view-the-details-of-a-specific-invoice",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "40a20c8c7216ae51aa0a4fdf2775fd804ba197e97ebe1a5901fece395c1c3622",
+      "zh_sha256": "9df2ef1ff805e8828ade7d0f8718985d105eb401d46800240da67b2f3f3b4b89",
       "code_blocks": [
         {
           "lang": "bash",
@@ -101,7 +101,7 @@
     {
       "anchor": "confirm-invoice",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "a28e3f146fdd6690597ee56741dfed871133a19ea3422a815a80e1607abf2109",
+      "zh_sha256": "0bc2b48124971075a9803c820e0836d92cf176a9b8ae564dce300b96f0888951",
       "code_blocks": []
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "anchor": "troubleshooting-faq",
-      "en_sha256": "4b2fc4065bbf614b5baff27812fa59fd60b75fb8c8828e5b84331aa00ce78e92",
+      "en_sha256": "ccf39f382530b52d3c4e7b221da6dda36a5242c87385b54ca8d18249782d37f2",
       "zh_sha256": "5c54bd6a92667c6d653a27936a4782bff8b280de249f6c06a1a0321b85458810",
       "code_blocks": []
     }
