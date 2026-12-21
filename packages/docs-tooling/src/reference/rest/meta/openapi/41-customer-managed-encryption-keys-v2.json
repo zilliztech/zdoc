@@ -1765,7 +1765,7 @@
           "en-US",
           "ja-JP"
         ],
-        "description": "Returns cloud-specific authorization materials. AWS initializes or reuses the project's stable External ID. GCP prepares or reuses a dedicated CMEK service account within the organization, project and region; retries reuse an existing preparation. Optionally supply externalCred.gcpProjectId and externalCred.serviceAccountEmail to reuse a prepared identity. Azure returns federation metadata resolved from the project and region. Cloud IAM authorization remains customer-managed. Your API key needs the customer-managed encryption key create permission. CMEK is available to Business Critical projects in supported regions.",
+        "description": "Returns cloud-specific authorization materials. AWS initializes or reuses the project's stable External ID. GCP prepares or reuses a dedicated CMEK service account within the organization, project and region; retries reuse an existing preparation. Optionally supply externalCred.gcpProjectId and externalCred.serviceAccountEmail to reuse a prepared identity. Azure returns federation metadata resolved from the project and region. GCP returns recommendedRoles; grant roles on the target CryptoKey, or use equivalent custom roles. Cloud IAM authorization remains customer-managed. Your API key needs the customer-managed encryption key create permission. CMEK is available to Business Critical projects in supported regions.",
         "tags": [
           "Customer Managed Encryption Key Operations (V2)"
         ],
@@ -2100,11 +2100,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "生成 Customer Managed Encryption Key 授权材料",
-            "description": "返回云厂商特定的授权材料。AWS 会初始化或复用项目稳定的 External ID；GCP 会在组织、项目和地域内准备或复用专用的 CMEK 服务账号，重试将复用已准备的凭据；可传入 externalCred.gcpProjectId 与 externalCred.serviceAccountEmail 以复用已准备的身份。Azure 返回由项目与地域解析出的联合身份验证材料。云 IAM 授权始终由客户管理。 API 密钥需具备客户托管加密密钥创建权限。CMEK 面向已开通 CMEK、项目支持地域内的 Business Critical 项目。"
+            "description": "返回云厂商特定的授权材料。AWS 会初始化或复用项目稳定的 External ID；GCP 会在组织、项目和地域内准备或复用专用的 CMEK 服务账号，重试将复用已准备的凭据；可传入 externalCred.gcpProjectId 与 externalCred.serviceAccountEmail 以复用已准备的身份。Azure 返回由项目与地域解析出的联合身份验证材料。GCP 会返回 recommendedRoles；请在目标 CryptoKey 上授予相应角色，或使用等效的自定义角色。云 IAM 授权始终由客户管理。 API 密钥需具备客户托管加密密钥创建权限。CMEK 面向已开通 CMEK、项目支持地域内的 Business Critical 项目。"
           },
           "ja-JP": {
             "summary": "Customer Managed Encryption Key 認証材料の準備",
-            "description": "クラウド固有の認証材料を返します。AWS はプロジェクトの安定した External ID を初期化または再利用し、GCP は組織・プロジェクト・リージョン内に専用の CMEK サービスアカウントを準備または再利用します（再試行は既存の準備を再利用）。externalCred.gcpProjectId と externalCred.serviceAccountEmail を指定すると準備済みの ID を再利用できます。Azure はプロジェクトとリージョンから解決されたフェデレーション資料を返します。クラウド IAM 認可は引き続きお客様が管理します。 API キーにはカスタマー管理暗号キーの作成権限が必要です。CMEK は CMEK が有効で、プロジェクトが対応リージョン内の Business Critical プロジェクトで利用できます。"
+            "description": "クラウド固有の認証材料を返します。AWS はプロジェクトの安定した External ID を初期化または再利用し、GCP は組織・プロジェクト・リージョン内に専用の CMEK サービスアカウントを準備または再利用します（再試行は既存の準備を再利用）。externalCred.gcpProjectId と externalCred.serviceAccountEmail を指定すると準備済みの ID を再利用できます。Azure はプロジェクトとリージョンから解決されたフェデレーション資料を返します。GCP は recommendedRoles を返します。対象の CryptoKey にロールを付与するか、同等のカスタムロールを使用してください。クラウド IAM 認可は引き続きお客様が管理します。 API キーにはカスタマー管理暗号キーの作成権限が必要です。CMEK は CMEK が有効で、プロジェクトが対応リージョン内の Business Critical プロジェクトで利用できます。"
           }
         },
         "requestBody": {

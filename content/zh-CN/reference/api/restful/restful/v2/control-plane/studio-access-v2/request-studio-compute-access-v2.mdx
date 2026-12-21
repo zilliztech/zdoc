@@ -1,0 +1,33 @@
+---
+displayed_sidebar: restfulSidebar
+sidebar_position: 1
+slug: /restful/request-studio-compute-access-v2
+beta: FALSE
+channel: next
+title: "申请 Studio 计算权限 (V2) | RESTful"
+description: "需要 compute:usage。为组织下所有项目申请 Spark 和 Ray，复用待审申请。审批后重新查询准入状态。 | RESTful"
+hide_table_of_contents: true
+sidebar_label: "申请 Studio 计算权限 (V2)"
+sidebar_custom_props:
+  badges:
+    - "post"
+  channel: next
+keywords: 
+  - zilliz cloud
+  - zilliz
+  - cloud
+  - "申请 Studio 计算权限 (V2)"
+  - "post"
+  - RESTful
+  - API
+---
+
+# 申请 Studio 计算权限 (V2)
+
+import RestSpecs from '@site/src/components/RestSpecs';
+
+<RestSpecs specs={specs} endpoint={endpoint} method={method} target="zilliz" lang="zh-CN" />
+
+export const specs = {"summary":"Request Studio compute access","description":"Requires compute:usage. Explicitly request Spark and Ray for all projects in the organization. Pending requests are reused. Check Studio access again after approval.","x-next-channel":"include","tags":["Studio Access (V2)"],"parameters":[{"name":"Authorization","in":"header","description":"The authentication token should be an API key with appropriate privileges.","required":true,"schema":{"type":"string"},"example":"Bearer {{TOKEN}}","x-i18n":{"zh-CN":{"description":"认证令牌，应为具备适当权限的 API 密钥。"},"ja-JP":{"description":"認証トークンには、適切な権限を持つ API key を使用する必要があります。"}},"x-i18n-langs":["zh-CN"]},{"name":"projectId","in":"path","description":"Target project ID.","required":true,"schema":{"type":"string"},"example":"proj-xxxxxxxxxxxxxxxxxxxxxx","x-i18n":{"zh-CN":{"description":"目标项目 ID。"},"ja-JP":{"description":"対象プロジェクト ID。"}}}],"requestBody":{"description":"Submission key for this application.","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"description":"Request organization-wide Studio access to both Spark and Ray.","required":["idempotencyKey"],"x-i18n":{"zh-CN":{"description":"为组织下所有项目申请 Studio 访问权限，同时开通 Spark 和 Ray。"},"ja-JP":{"description":"組織全体で Spark と Ray の両方に対する Studio アクセスを申請します。"}},"properties":{"idempotencyKey":{"type":"string","description":"Unique key for this submission. Reuse it only for the same request.","example":"studio-82c01599","pattern":"[A-Za-z0-9_-]{1,64}","x-i18n":{"zh-CN":{"description":"本次提交的唯一键。仅在同一请求重试时复用。"},"ja-JP":{"description":"この送信の一意キー。同じリクエストにのみ再利用してください。"}}}}},"examples":{"request":{"summary":"Request Studio compute access","value":{"idempotencyKey":"studio-82c01599"}}}}},"required":true,"x-i18n":{"zh-CN":{"description":"本次提交的幂等键。"},"ja-JP":{"description":"この申請の送信用キー。"}}},"responses":{"200":{"description":"New or existing application progress.","x-i18n":{"zh-CN":{"description":"新建或已有申请的进度。"},"ja-JP":{"description":"新規または既存の申請の進捗。"}},"content":{"application/json":{"schema":{"oneOf":[{"x-tab-label":"success","type":"object","description":"A successful response.","x-i18n":{"zh-CN":{"description":"成功响应。"},"ja-JP":{"description":"成功したレスポンス。"}},"properties":{"code":{"type":"integer","format":"int32","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}},"example":0},"data":{"type":"object","description":"Progress of the organization's Studio compute access application.","x-i18n":{"zh-CN":{"description":"组织级 Studio 计算权限申请的进度。"},"ja-JP":{"description":"組織全体の Studio コンピュートアクセス申請の進捗。"}},"properties":{"applicationId":{"type":"string","description":"Application ID.","example":"studio-app-xxxxxxxx","x-i18n":{"zh-CN":{"description":"申请 ID。"},"ja-JP":{"description":"申請 ID。"}}},"status":{"type":"string","description":"Application status. Check allowed before using Studio compute.","enum":["PENDING","PROVISIONING","ACTIVE","REJECTED","REVOKED"],"example":"PENDING","x-i18n":{"zh-CN":{"description":"申请状态。使用 Studio 计算前请检查 allowed。"},"ja-JP":{"description":"申請ステータス。Studio コンピュートを使用する前に allowed を確認してください。"}}},"createdAt":{"type":"string","format":"date-time","description":"Submission time in UTC.","example":"2026-12-21T00:00:00Z","x-i18n":{"zh-CN":{"description":"UTC 提交时间。"},"ja-JP":{"description":"UTC の送信日時。"}}},"updatedAt":{"type":"string","format":"date-time","description":"Last update time in UTC.","example":"2026-12-21T00:00:00Z","x-i18n":{"zh-CN":{"description":"UTC 最近更新时间。"},"ja-JP":{"description":"UTC の最終更新日時。"}}}}}}},{"x-tab-label":"failure","type":"object","description":"A failure response.","x-i18n":{"zh-CN":{"description":"失败响应。"},"ja-JP":{"description":"失敗レスポンス。"}},"properties":{"code":{"type":"integer","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}}},"message":{"type":"string","description":"The error message.","x-i18n":{"zh-CN":{"description":"错误消息。"},"ja-JP":{"description":"エラーメッセージ。"}}}},"required":["code","message"]}]},"examples":{"success":{"summary":"Success","x-target-response":"OPTION 1","value":{"code":0,"data":{"applicationId":"studio-app-xxxxxxxx","status":"PENDING","createdAt":"2026-12-21T00:00:00Z","updatedAt":"2026-12-21T00:00:00Z"}}},"failure":{"summary":"Authentication failure","x-target-response":"OPTION 2","value":{"code":1800,"message":"User hasn't authenticated"}}}}}}},"x-i18n":{"zh-CN":{"summary":"申请 Studio 计算权限","description":"需要 compute:usage。为组织下所有项目申请 Spark 和 Ray，复用待审申请。审批后重新查询准入状态。"},"ja-JP":{"summary":"Studio コンピュートアクセスの申請","description":"compute:usage が必要です。組織内のすべてのプロジェクトに対して Spark と Ray を明示的に申請します。保留中の申請は再利用されます。承認後に Studio アクセス状態を再確認してください。"}}}
+export const endpoint = "/v2/projects/{projectId}/studio/compute-access-requests"
+export const method = "post"

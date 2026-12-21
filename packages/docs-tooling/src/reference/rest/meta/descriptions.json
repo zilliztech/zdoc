@@ -553,5 +553,17 @@
         "description": "AWS KMS、GCP Cloud KMS、Azure Key Vault にわたるカスタマー管理暗号化キー（CMEK）構成を登録・検証するエンドポイント。"
       }
     }
+  },
+  {
+    "name": "studio-access-v2",
+    "description": "Endpoints for checking Studio access and requesting Studio compute access.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "查询 Studio 准入状态并申请 Studio 计算权限的接口。"
+      },
+      "ja-JP": {
+        "description": "Studio へのアクセス状態を確認し、Studio のコンピュートアクセスを申請するためのエンドポイント。"
+      }
+    }
   }
 ]

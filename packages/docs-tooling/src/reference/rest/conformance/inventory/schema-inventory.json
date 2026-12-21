@@ -37,14 +37,15 @@
   "33-on-demand-cluster-operations-v2.json": "f9e936df425d",
   "34-cloud-access-control-operations-v2.json": "bcb5a900abea",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
-  "36-private-endpoint-operations-v2.json": "049729f6e45d",
+  "36-private-endpoint-operations-v2.json": "c990af3e5373",
   "37-file-resource-operations-v2.json": "d784ea094593",
   "38-snapshot-operations-v2.json": "3f5e32f777de",
   "39-service-account-operations-v2.json": "f86fd7421414",
   "40-model-integration-operations-v2.json": "3db60d0ae709",
-  "41-customer-managed-encryption-keys-v2.json": "e56161340a33"
+  "41-customer-managed-encryption-keys-v2.json": "3692776839ca",
+  "42-studio-access.json": "948706cb50fe"
  },
- "operationCount": 281,
+ "operationCount": 283,
  "operations": [
   {
    "fragment": "01-import-operations.json",
@@ -57640,6 +57641,343 @@
       "value": {
        "code": 27,
        "message": "Incorrect parameter: keyIdentifier."
+      }
+     }
+    ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "42-studio-access.json",
+   "path": "/v2/projects/{projectId}/studio/access",
+   "method": "get",
+   "summary": "Check Studio access",
+   "tags": [
+    "Studio Access (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "capability",
+     "in": "query",
+     "required": false,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": null,
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [
+          "allowed",
+          "code"
+         ],
+         "fields": [
+          {
+           "name": "orgId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "allowed",
+           "in": "body",
+           "type": "boolean",
+           "required": true
+          },
+          {
+           "name": "code",
+           "in": "body",
+           "type": "integer",
+           "required": true,
+           "format": "int32"
+          },
+          {
+           "name": "reasonCode",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ORG_FROZEN",
+            "PAYMENT_REQUIRED",
+            "ENTERPRISE_CERTIFICATION_REQUIRED",
+            "COMPUTE_ALLOWLIST_REQUIRED",
+            "STUDIO_ACCESS_UNAVAILABLE"
+           ]
+          },
+          {
+           "name": "nextAction",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "requestId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "application",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "applicationId",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "status",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "enum": [
+              "PENDING",
+              "PROVISIONING",
+              "ACTIVE",
+              "REJECTED",
+              "REVOKED"
+             ]
+            },
+            {
+             "name": "createdAt",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "format": "date-time"
+            },
+            {
+             "name": "updatedAt",
+             "in": "body",
+             "type": "string",
+             "required": false,
+             "format": "date-time"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "orgId": "org-xxxxxxxxxxxxxxxxxxxx",
+        "allowed": true,
+        "code": 0,
+        "requestId": "req-xxxxxxxxxxxxxxxx"
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
+      }
+     }
+    ]
+   },
+   "int64Rendering": "number-by-default (Accept-Type-Allow-Int64: false -> string)"
+  },
+  {
+   "fragment": "42-studio-access.json",
+   "path": "/v2/projects/{projectId}/studio/compute-access-requests",
+   "method": "post",
+   "summary": "Request Studio compute access",
+   "tags": [
+    "Studio Access (V2)"
+   ],
+   "parameters": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "projectId",
+     "in": "path",
+     "required": true,
+     "schemaType": "string"
+    }
+   ],
+   "requestBody": {
+    "required": true,
+    "shape": {
+     "type": "object",
+     "fields": [
+      {
+       "name": "idempotencyKey",
+       "in": "body",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "required": [
+      "idempotencyKey"
+     ]
+    }
+   },
+   "response": {
+    "shape": {
+     "type": "oneOf",
+     "branches": [
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "applicationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "PENDING",
+            "PROVISIONING",
+            "ACTIVE",
+            "REJECTED",
+            "REVOKED"
+           ]
+          },
+          {
+           "name": "createdAt",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "updatedAt",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": true
+        },
+        {
+         "name": "message",
+         "in": "body",
+         "type": "string",
+         "required": true
+        }
+       ],
+       "required": [
+        "code",
+        "message"
+       ]
+      }
+     ]
+    },
+    "examples": [
+     {
+      "key": "success",
+      "summary": "Success",
+      "value": {
+       "code": 0,
+       "data": {
+        "applicationId": "studio-app-xxxxxxxx",
+        "status": "PENDING",
+        "createdAt": "2026-12-21T00:00:00Z",
+        "updatedAt": "2026-12-21T00:00:00Z"
+       }
+      }
+     },
+     {
+      "key": "failure",
+      "summary": "Authentication failure",
+      "value": {
+       "code": 1800,
+       "message": "User hasn't authenticated"
       }
      }
     ]
