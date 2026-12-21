@@ -1,0 +1,4 @@
+id: external-collection-structarray-projection
+summary: Project selected StructArray subfields into an external collection
+stage: next
+sites: [en]
