@@ -117,4 +117,6 @@ For details, see [Switchover and Failover](./switchover-and-failover).
     - Customer-managed encryption key ([CMEK](/docs/byoc/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
 
 
+    - Clusters compatible with Milvus 3.0.x cannot be created as or converted to a Global Cluster.
+
     - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.

@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "manage-cluster",
-  "master_sha": "f79dc4991936e8ba38affe1f628e297f8b269a6e",
-  "dev_commit": "09fda6d2a4e3a96bf957e480932dffb8b4694634",
+  "master_sha": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+  "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
   "channel": null,
-  "source_sha256": "d09374859897d0c11ff68eff6ca4c359d2dc55db46a2004db496af4c0f026087",
-  "shared_config_sha256": "e03ed97ad53a5f8c77a08a46f18813478fd9c0d0937fe404e7ec1d9de6465f03",
+  "source_sha256": "421151bb1553ab653c5a35b6b9adccca02f2c158c67b0c6ab48b0f580495d84a",
+  "shared_config_sha256": "b1821cfc7e9daf5215e2d0d69e6ca6f6a575d99ed478084cf5257ff30989c03d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b",
+      "sha256": "10a15e6b0666430813edcf077c9c52cbec7f52cc5622fab05a1b15d69f9b81f9",
       "channels": {
-        "current_sha256": "88668c57ae1fb7149b8aba7e2c1961b340fd071406af5181788c0b2cb61a7eb0",
-        "next_sha256": "88668c57ae1fb7149b8aba7e2c1961b340fd071406af5181788c0b2cb61a7eb0"
+        "current_sha256": "c9a94a6f5efc346351c7d3321f0fcf33b50305e6511549e9383da8721e11fb91",
+        "next_sha256": "c9a94a6f5efc346351c7d3321f0fcf33b50305e6511549e9383da8721e11fb91"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679",
+      "sha256": "a34774bb3afcd904b8ba2726b6849cc6ec6b55f4ce9f54d12dd126940903ec9d",
       "channels": {
-        "current_sha256": "5b9405a9dc1a7cf0eb96ba0eb8f81b493818caed1c69012f50c17a4d95435881",
-        "next_sha256": "5b9405a9dc1a7cf0eb96ba0eb8f81b493818caed1c69012f50c17a4d95435881"
+        "current_sha256": "4f7912d83013548609d424c14668a0029ca37d0bfa72657e5dfdf4c3f4a2ea54",
+        "next_sha256": "4f7912d83013548609d424c14668a0029ca37d0bfa72657e5dfdf4c3f4a2ea54"
       }
     }
   ],

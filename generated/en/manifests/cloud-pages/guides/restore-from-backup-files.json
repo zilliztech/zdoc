@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "restore-from-backup-files",
-  "master_sha": "f79dc4991936e8ba38affe1f628e297f8b269a6e",
-  "dev_commit": "09fda6d2a4e3a96bf957e480932dffb8b4694634",
+  "master_sha": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+  "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
   "channel": null,
-  "source_sha256": "52c826db3cc92827ef180b9aa8c43b75c5c1666d44c01aa737687811e535465c",
-  "shared_config_sha256": "e03ed97ad53a5f8c77a08a46f18813478fd9c0d0937fe404e7ec1d9de6465f03",
+  "source_sha256": "1ce8c9961b3f1bc17c9a7faa48fd9b63628fda18f26592f6e511ba93fd09de23",
+  "shared_config_sha256": "b1821cfc7e9daf5215e2d0d69e6ca6f6a575d99ed478084cf5257ff30989c03d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "3e2aaa2907220b856cacbcc7fd16bb18274a61edee22f1b3eb55cc424a9a7046",
+      "sha256": "eb5396e81a8d6bd9ffebd176c437f28094c4844007aa30d72a7d4e87a1e1b058",
       "channels": {
-        "current_sha256": "001b35f206b3262e3994d0622adc2698a77be05aee046069e2b2b6a39fb1ba1f",
-        "next_sha256": "001b35f206b3262e3994d0622adc2698a77be05aee046069e2b2b6a39fb1ba1f"
+        "current_sha256": "4c2867e8fc3cf88c6acbfdd1a2d10bf5bb5cd98dc824558fc4c76b389c9cd57c",
+        "next_sha256": "4c2867e8fc3cf88c6acbfdd1a2d10bf5bb5cd98dc824558fc4c76b389c9cd57c"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "fa61c94e44f37abbbfb903726807ef1f35163c3d07681e7f7b65419b5aece0ab",
+      "sha256": "13c62e1fa6536939ffb92eb1884847d0277d9db6e349e0492f13d8567255e5ca",
       "channels": {
-        "current_sha256": "70f3475474b9104e2864ce4a283720dab872b3711d8985378fb7b554c8ce67c1",
-        "next_sha256": "70f3475474b9104e2864ce4a283720dab872b3711d8985378fb7b554c8ce67c1"
+        "current_sha256": "0a2f7b9353d00c7e118f7258330443e14ef4b8b731ee675ab0b5ea94453ba95d",
+        "next_sha256": "0a2f7b9353d00c7e118f7258330443e14ef4b8b731ee675ab0b5ea94453ba95d"
       }
     }
   ],

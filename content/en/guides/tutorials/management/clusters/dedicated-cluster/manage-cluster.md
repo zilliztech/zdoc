@@ -200,13 +200,11 @@ Once the resume operation is successful, a job record will be generated. You can
 
 ## Upgrade cluster for preview features\{#upgrade-cluster-for-preview-features}
 
-To try the latest public preview features on an existing Dedicated cluster, upgrade the cluster’s compatible Milvus version by following the demo below.
+To upgrade the compatible Milvus version of an existing Dedicated cluster, follow the demo below. The console currently labels this action **Try Preview Features**.
 
-If you are creating a new Dedicated cluster, you can select a public preview Milvus version during creation without upgrading afterward. For details, see [Create Cluster](/docs/create-cluster).
+If you are creating a new Dedicated cluster, Milvus 3.0 is selected by default for eligible clusters, so you do not need to upgrade afterward. For details, see [Create Cluster](/docs/create-cluster).
 
 <Admonition type="info" title="Notes">
-
-- Public preview features are suitable for evaluation and non-critical production workloads. Features may change before general availability.
 
 - You cannot downgrade a cluster to an earlier Milvus version.
 
@@ -238,7 +236,7 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 
 <Admonition type="info" title="Note">
 
-- Global clusters are compatible with Milvus 3.0.x.
+- Clusters compatible with Milvus 3.0.x cannot be converted to a Global Cluster.
 
 - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 

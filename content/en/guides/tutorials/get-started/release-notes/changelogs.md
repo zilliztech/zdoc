@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Last updated Dec 7, 2026 | Cloud"
+description: "Last updated Dec 21, 2026 | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-changelogs
@@ -20,7 +20,7 @@ import Grid from '@site/src/components/Grid';
 
 # Changelogs
 
-Last updated: Dec 7, 2026
+Last updated: Dec 21, 2026
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -39,6 +39,24 @@ Last updated: Dec 7, 2026
 </Grid>
 
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
+        **[Dec 21, 2026](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**
+
+    </div>
+
+    <div>
+
+        - 🚀 **[Milvus 3.0 is generally available for Dedicated clusters](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**: Milvus 3.0 is now the only version you can select when you create an eligible Dedicated cluster. All Milvus 3.0 Public Preview features are now generally available, including collection snapshots.
+
+        - 💾 **[Milvus 3.0 backups include built index files](./release-notes-2612#milvus-30-backups-include-built-index-files)**: Every new backup of a cluster running Milvus 3.0 includes built index files, which can shorten restores and increase backup storage charges.
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -200,7 +218,7 @@ Last updated: Dec 7, 2026
 
         - [Entity-level TTL](/docs/set-collection-ttl#set-entity-level-ttl)
 
-        - [Dropping fields and functions](/docs/add-fields-to-an-existing-collection#drop-fields-and-functions-from-an-existing-collection) from existing collections
+        - [Dropping fields and functions](/docs/add-fields-to-an-existing-collection#drop-fields-from-an-existing-collection) from existing collections
 
     </div>
 

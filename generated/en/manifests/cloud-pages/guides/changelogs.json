@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "changelogs",
-  "master_sha": "f79dc4991936e8ba38affe1f628e297f8b269a6e",
-  "dev_commit": "09fda6d2a4e3a96bf957e480932dffb8b4694634",
+  "master_sha": "ab5830d7ba56bc870c85da4aa168037b5820139b",
+  "dev_commit": "5cdc8bfc93f09bc347647765ed5bc8d7196b9bcc",
   "channel": null,
-  "source_sha256": "a0c2b3f396edb3cebb16f471fb4393a52d18c945436d00f2453ffec6408d2521",
-  "shared_config_sha256": "e03ed97ad53a5f8c77a08a46f18813478fd9c0d0937fe404e7ec1d9de6465f03",
+  "source_sha256": "95d257572995a38229bf54155433b0cf3c7c2dc523b7416b28bae7fcadc78197",
+  "shared_config_sha256": "b1821cfc7e9daf5215e2d0d69e6ca6f6a575d99ed478084cf5257ff30989c03d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "68d237f35d61f2dd50538ea0fcf888b68e4fc6ee979cae55f0fb1ee747886806",
+      "sha256": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2",
       "channels": {
-        "current_sha256": "f3648ec8c48e03d1bbe8b0393c012cce19311aa57c88513538b2d3d128f3332c",
-        "next_sha256": "f3648ec8c48e03d1bbe8b0393c012cce19311aa57c88513538b2d3d128f3332c"
+        "current_sha256": "74233de568280fb24103d6c02978b6d4512f22f9b99a822e3dab925ecaae74f8",
+        "next_sha256": "74233de568280fb24103d6c02978b6d4512f22f9b99a822e3dab925ecaae74f8"
       }
     }
   ],

@@ -69,7 +69,7 @@ The following demo shows how to create a **Dedicated** cluster.
     | --- | --- |
     | **Cluster Name** | Assign a unique identifier for your cluster. |
     | **Cluster Description (optional)** | Enter the description of your cluster, up to 255 characters. |
-    | **Milvus Version** | Select a Milvus version for your Dedicated cluster. The stable (**GA**) version is selected by default and is recommended for production workloads. To try new features, select a version labeled **Public Preview**, which is suitable for evaluation and non-critical production workloads. Features may change before general availability. Customer-managed encryption keys (CMEK) are not supported on clusters running Milvus 3.0.x. |
+    | **Milvus Version** | Select a Milvus version for your Dedicated cluster. For an eligible Dedicated cluster, Milvus 3.0 is the only version you can select and is selected by default. Customer-managed encryption keys (CMEK) are not supported on clusters running Milvus 3.0.x. |
     | **Cluster Type** | Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right Cluster Type](./cu-types-explained). |
     | **Query CU** | Select the number of query CUs of the cluster. For organizations created with a personal email address, the maximum query CU size for a Dedicated cluster is 32, even if a payment method is configured.<br/>If you are creating a cluster in an Enterprise project, auto-scaling is enabled by default. You can configure the minimum and maximum number of Query CUs for auto-scaling by entering values in the input boxes or dragging the slider. For details about auto-scaling, see [Auto-scaling](./auto-scaling). |
     | **Backup Policy (optional)** | Decide the automatic backup policy for the cluster to create. For more details about the backup policy, see [Schedule Automatic Backups](./schedule-automatic-backups). |
@@ -77,13 +77,11 @@ The following demo shows how to create a **Dedicated** cluster.
 
     <Admonition type="info" title="Notes">
 
-    - The stable (GA) Milvus version is selected by default. To try new features, select a public preview version. After creation, the cluster cannot be downgraded to an earlier Milvus version.
+    - Milvus 3.0 is selected by default for eligible Dedicated clusters. After creation, the cluster cannot be downgraded to an earlier Milvus version.
 
     - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
 
-    - Milvus 3.0 clusters cannot be converted to [global clusters](./global-cluster-explained). If you plan to convert the cluster to a global cluster, select Milvus 2.6.
-
-    - Public preview versions are suitable for evaluation and non-critical production workloads. Features may change before general availability.
+    - Clusters compatible with Milvus 3.0.x cannot be converted to [global clusters](./global-cluster-explained).
 
     </Admonition>
 
@@ -158,7 +156,7 @@ When the cluster status turns into "Running", the cluster is created successfull
 
 - **Create a Dedicated cluster with a specific Milvus version**
 
-    To try new features available in a public preview version or match the Milvus version of a source cluster for data migration, you can select a specific Milvus version when creating a Dedicated cluster.
+    To match the Milvus version of a source cluster for data migration, you can specify a Milvus version when creating a Dedicated cluster.
 
     <Procedures>
 
@@ -182,8 +180,7 @@ When the cluster status turns into "Running", the cluster is created successfull
             {
               "regionId": "gcp-us-west1",
               "versions": [
-                {"milvusVersion": "2.6.x", "channel": "GA"},
-                {"milvusVersion": "3.0.x", "channel": "PUBLIC_PREVIEW"}
+                {"milvusVersion": "3.0.x", "channel": "GA"}
               ]
             }
           ]
@@ -199,7 +196,7 @@ When the cluster status turns into "Running", the cluster is created successfull
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
-               "clusterName": "my-preview-cluster",
+               "clusterName": "my-cluster",
                "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
                "regionId": "gcp-us-west1",
                "plan": "Enterprise",
@@ -207,26 +204,24 @@ When the cluster status turns into "Running", the cluster is created successfull
                "cuSize": 1,
                "version": {
                  "milvusVersion": "3.0.x",
-                 "channel": "PUBLIC_PREVIEW"
+                 "channel": "GA"
                }
              }'
         ```
 
         - `version.milvusVersion`: The Milvus version family returned by the query, with `x` as the patch placeholder, for example `3.0.x`.
 
-        - `version.channel`: The release channel returned by the query: `GA` or `PUBLIC_PREVIEW`.
+        - `version.channel`: The release channel returned by the query.
 
     </Procedures>
 
     <Admonition type="info" title="Notes">
 
-    - The stable (GA) Milvus version is selected by default. To try new features, select a public preview version. After creation, the cluster cannot be downgraded to an earlier Milvus version.
+    - Milvus 3.0 is selected by default for eligible Dedicated clusters. After creation, the cluster cannot be downgraded to an earlier Milvus version.
 
     - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
 
-    - Milvus 3.0 clusters cannot be converted to [global clusters](./global-cluster-explained). If you plan to convert the cluster to a global cluster, select Milvus 2.6.
-
-    - Public preview versions are suitable for evaluation and non-critical production workloads. Features may change before general availability.
+    - Clusters compatible with Milvus 3.0.x cannot be converted to [global clusters](./global-cluster-explained).
 
     </Admonition>
 
@@ -276,8 +271,8 @@ Once you have added a KMS key, you can create an encrypted cluster as follows:
 
 **Can I specify the Milvus version when creating a cluster?**
 
-Yes. When multiple Milvus versions are available, you can select a version when creating a Dedicated cluster. The stable (GA) version is selected by default.
+Yes. For eligible Dedicated clusters, Milvus 3.0 is the only version you can select, and it is selected by default.
 
 Version selection is not available for Free or Serverless clusters.
 
-To upgrade an existing Dedicated cluster for public preview features, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
+To upgrade an existing Dedicated cluster, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).

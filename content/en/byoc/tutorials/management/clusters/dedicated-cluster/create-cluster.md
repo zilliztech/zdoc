@@ -188,8 +188,8 @@ The following is an example output.
 
 **Can I specify the Milvus version when creating a cluster?**
 
-Yes. When multiple Milvus versions are available, you can select a version when creating a Dedicated cluster. The stable (GA) version is selected by default.
+Yes. For eligible Dedicated clusters, Milvus 3.0 is the only version you can select, and it is selected by default.
 
 Version selection is not available for Free or Serverless clusters.
 
-To upgrade an existing Dedicated cluster for public preview features, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
+To upgrade an existing Dedicated cluster, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
