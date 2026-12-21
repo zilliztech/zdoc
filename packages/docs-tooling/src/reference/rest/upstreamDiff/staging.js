@@ -42,7 +42,7 @@ function assertStagingIsolation(stagingDir, repositoryRoot) {
 // context, and only diff-touched fragment copies are staged. The isolation
 // sweep runs over the finished tree; the manifest is written after it, so the
 // manifest itself is exempt from the sweep.
-function prepareRestUpstreamStaging({stagingDir, repositoryRoot, diff, diffMarkdown, specSha256, upstreamCommit, fragments, fragmentFiles, rulesPath, titlesPath, ledgerPath, lockPath, adjudicationsPath = null}) {
+function prepareRestUpstreamStaging({stagingDir, repositoryRoot, diff, diffMarkdown, specSha256, upstreamCommit, fragments, fragmentFiles, rulesPath, titlesPath, ledgerPath, lockPath, adjudicationsPath = null, decisionsStorePath = null}) {
     if (fs.existsSync(stagingDir) && fs.readdirSync(stagingDir).length > 0) fail('REST_UPSTREAM_STAGING_EXISTS', stagingDir)
     const layout = {
         'diff/diff.json': serializeDocument(diff),
@@ -55,6 +55,9 @@ function prepareRestUpstreamStaging({stagingDir, repositoryRoot, diff, diffMarkd
         // records them: pre-adoption checkpoints and rehearsal stagings without
         // the file keep the downstream citation gate and grounding inert.
         ...(adjudicationsPath ? {'meta/adjudications.json': fs.readFileSync(adjudicationsPath, 'utf8')} : {}),
+        // US-09: canonical REST decisions ride the staged meta for dual-read
+        // consumers only when the repository already has the store.
+        ...(decisionsStorePath && fs.existsSync(decisionsStorePath) ? {'meta/decisions.jsonl': fs.readFileSync(decisionsStorePath, 'utf8')} : {}),
     }
     for (const fileName of fragmentFiles) {
         layout[path.join('fragments', fileName)] = serializeDocument(fragments.get(fileName))

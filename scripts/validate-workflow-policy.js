@@ -1824,6 +1824,8 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
     if (file === 'cloud-sdk-upstream-refresh.yml') validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
+    if (file === 'cli-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'CLI_UPSTREAM_AGENT'})
+    if (file === 'terraform-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'TERRAFORM_UPSTREAM_AGENT'})
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
     const primaryJobs = Object.values(workflow.jobs || {}).filter(job => job?.['runs-on'])
     if (primaryJobs.some(job => !Number.isFinite(job?.['timeout-minutes']))) {
@@ -3825,6 +3827,86 @@ function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
     fail('the CLI must pass the resolved base URL through env')
   }
   if (source.includes('REST_UPSTREAM_REFRESH_PAT')) fail('the refresh job never reads the dispatch PAT')
+}
+
+// The CLI and Terraform refresh lanes' prose-patch agent stage (US-10, PR-10)
+// must default off, resolve its mode through a whitelisted step fed by the
+// dispatch input and lane repo variable, apply the optional max-items override,
+// and share the exact D6 provider chain the translation stage already uses.
+function validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix}) {
+  const fail = message => errors.push(`${file}: ${message}`)
+  const inputs = workflow.on?.workflow_dispatch?.inputs ?? {}
+  const agentMode = inputs.agent_mode
+  if (!agentMode || agentMode.type !== 'choice' || agentMode.default !== 'default' ||
+      JSON.stringify(agentMode.options) !== JSON.stringify(['default', 'off', 'proposals', 'apply'])) {
+    fail('agent_mode must be a choice input with options [default, off, proposals, apply] defaulting to default')
+  }
+  if (!inputs.agent_max_items || inputs.agent_max_items.type !== 'string' || inputs.agent_max_items.default !== '') {
+    fail('agent_max_items must be an optional string input defaulting to empty')
+  }
+  const steps = workflow.jobs?.refresh?.steps ?? []
+  const byName = name => steps.find(step => step.name === name)
+  const modeStep = byName('Resolve the agent stage mode')
+  if (!modeStep || modeStep.id !== 'agent') {
+    fail('the agent stage mode must be resolved by the dedicated "Resolve the agent stage mode" step with id agent')
+  } else {
+    const env = modeStep.env ?? {}
+    if (env.AGENT_MODE_INPUT !== "${{ inputs.agent_mode || 'default' }}") {
+      fail('the agent_mode dispatch input must reach the resolver through env, never a direct substitution')
+    }
+    if (env.AGENT_MODE_VAR !== `\${{ vars.${laneVarPrefix}_MODE || '' }}`) {
+      fail('the lane agent mode repo variable must reach the resolver through env')
+    }
+    if (env.AGENT_MAX_ITEMS_INPUT !== "${{ inputs.agent_max_items || '' }}") {
+      fail('the agent_max_items dispatch input must reach the resolver through env')
+    }
+    if (env.AGENT_MAX_ITEMS_VAR !== `\${{ vars.${laneVarPrefix}_MAX_ITEMS || '' }}`) {
+      fail('the lane agent max-items repo variable must reach the resolver through env')
+    }
+    const run = modeStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the agent mode resolver script')
+    if (!run.includes("''|default)")) {
+      fail('the agent mode default value must be handled by a whole-value case glob')
+    }
+    if (!run.includes("''|default) mode=\"${AGENT_MODE_VAR:-off}\" ;;")) {
+      fail('the agent mode resolver must default to off when the dispatch input is default and the repo var is unset')
+    }
+    if (!run.includes('off|proposals|apply) mode="$AGENT_MODE_INPUT" ;;')) {
+      fail('the agent mode value must be whitelisted by a whole-value case glob before anything echoes it')
+    }
+    if (!run.includes('AGENT_MAX_ITEMS_VAR')) {
+      fail('the agent max-items resolver must read the lane repo variable through env')
+    }
+  }
+  const resolve = byName('Resolve and apply the pin bump')
+  if (!resolve) {
+    fail('the refresh job keeps the "Resolve and apply the pin bump" step')
+    return
+  }
+  const env = resolve.env ?? {}
+  if (env[`${laneVarPrefix}_MODE`] !== '${{ steps.agent.outputs.mode }}') {
+    fail('the lane agent mode must come from the resolved step output')
+  }
+  if (env[`${laneVarPrefix}_MAX_ITEMS`] !== '${{ steps.agent.outputs.max_items }}') {
+    fail('the lane agent max-items override must come from the resolved step output')
+  }
+  if (env.AGENTIC_PROVIDER_API_KEY !== "${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}") {
+    fail('the gateway key rides the exact provisioned chain for the translation and prose-patch agent stages')
+  }
+  if (env.REST_UPSTREAM_AGENT_MODEL !== '${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}') {
+    fail('the agent model must ride the exact provisioned chain')
+  }
+  if (env.REST_UPSTREAM_AGENT_BASE_URL !== '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}') {
+    fail('the agent base URL must ride the exact provisioned chain')
+  }
+  const run = resolve.run || ''
+  if (run.includes('${{')) fail('no GitHub expression is substituted inside the refresh resolver script')
+  if (!run.includes(`--agent-mode "\${${laneVarPrefix}_MODE:-off}"`)) {
+    fail('the CLI must receive the resolved agent mode with the off default')
+  }
+  if (!run.includes(`--agent-max-items "\$${laneVarPrefix}_MAX_ITEMS"`)) {
+    fail('the CLI must receive the optional max-items override through the resolved env value')
+  }
 }
 
 function main() {

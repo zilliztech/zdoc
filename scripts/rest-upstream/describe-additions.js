@@ -31,12 +31,26 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const {undescribedNodes, hasDescription} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'mirror'))
-const {applicableAdjudications, canonicalKey, loadRestUpstreamAdjudications} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest', 'upstreamDiff', 'adjudications'))
+const TOOLING_ROOT = path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'rest')
+const {undescribedNodes, hasDescription} = require(path.join(TOOLING_ROOT, 'upstreamDiff', 'mirror'))
+const {applicableAdjudications, canonicalKey, loadRestUpstreamAdjudications} = require(path.join(TOOLING_ROOT, 'upstreamDiff', 'adjudications'))
+const {
+    assertLegacyKeyPresentForWriteMode,
+    assertOutputsDoNotOverwriteReplay,
+    assertRestStageEnabledForSource,
+    resolveRestLimits,
+    resolveRestMode,
+    restStageEnabledForSource,
+    runRestAgentStage,
+    writeJsonFile,
+    writeRestAgentArtifacts,
+} = require(path.join(TOOLING_ROOT, 'upstreamDiff', 'restAgentRuntime'))
+const {serializeAgentDecisionArtifactJsonl} = require(path.join(TOOLING_ROOT, '..', 'common', 'upstream', 'production-schemas'))
 const {chatCompletionsUrl, parseModelContent, parseArgs} = require('./decide-batches')
 
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1000
 const DEFAULT_RETRIES = 3
+const STAGE_ID = 'describe-additions'
 const DESCRIBABLE_KINDS = new Set(['mirror', 'addition'])
 const MAX_DESCRIPTION_LENGTH = 500
 const REFERENCE_LIMIT = 2
@@ -45,7 +59,7 @@ const REFERENCE_LIMIT = 2
 const PLACEHOLDER_PATTERNS = /\b(to be added|tbd|todo|coming soon|placeholder)\b/i
 
 function usage() {
-    return 'Usage: node scripts/rest-upstream/describe-additions.js --change-set <path> --out <file> --base-url <url> --api-key-env <NAME> --model <id> [--report <path>] [--diff <path>] [--adjudications <path>] [--fragments <dir>] [--timeout-ms 300000] [--retries 3]'
+    return 'Usage: node scripts/rest-upstream/describe-additions.js --change-set <path> --out <file> [--mode report|stage|apply] [--base-url <url>] [--api-key-env <NAME>] [--model <id>] [--report <path>] [--diff <path>] [--adjudications <path>] [--fragments <dir>] [--timeout-ms 300000] [--retries 3] [--agent-decisions <path>] [--agent-decisions-out <path>] [--agent-artifacts-dir <dir>] [--max-items N] [--max-batches N] [--deadline-ms N] [--batch-size N] [--max-concurrency N] [--max-cost-usd N] [--source <id>]'
 }
 
 function fail(message) {
@@ -235,13 +249,109 @@ function entrySubtree(entry) {
     return {subtree: entry.value[keys[0]], field: keys[0]}
 }
 
+function pendingReason(pending, fallback = 'model returned no usable descriptions') {
+    if (!pending) return fallback
+    if (pending.reason === 'omitted-by-model') return fallback
+    if (typeof pending.detail === 'string' && pending.detail.trim()) return pending.detail
+    return pending.reason ?? fallback
+}
+
+function buildDescribeStage({pendingByItemId, context}) {
+    return {
+        id: STAGE_ID,
+        defaultMode: 'apply',
+        missingKey: 'degrade',
+        renderPrompt: ({batch}) => {
+            const items = batch.flatMap(item => pendingByItemId.get(item.id).pending.map(entry => entry.evidence))
+            const contexts = batch.map(item => pendingByItemId.get(item.id).context)
+            const contextText = contexts.length === 1 ? contexts[0] : contexts.join('; ')
+            return {
+                system: descriptionSystemPrompt(),
+                user: `Draft descriptions for these ${items.length} schema field(s). Context: ${contextText}\n\n${items.map(item => JSON.stringify(item)).join('\n')}`,
+            }
+        },
+        parse: async (content, parseContext) => {
+            if (parseContext.replay) {
+                const decisions = []
+                for (const [index, line] of String(content ?? '').split('\n').entries()) {
+                    if (!line.trim()) continue
+                    let parsed
+                    try {
+                        parsed = JSON.parse(line)
+                    } catch (error) {
+                        throw new Error(`REST_UPSTREAM_REPLAY_MALFORMED_JSON: ${index + 1}: ${error.message}`)
+                    }
+                    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) decisions.push(parsed)
+                }
+                return {decisions, rejected: []}
+            }
+            const byPath = parseDescriptions(content)
+            const batchItems = parseContext.batch ?? []
+            return {
+                decisions: batchItems.map(item => {
+                    const record = pendingByItemId.get(item.id)
+                    const descriptions = record.pending
+                        .map(entry => ({p: entry.path, en: byPath.get(entry.path)}))
+                        .filter(entry => typeof entry.en === 'string')
+                    return {id: item.id, descriptions}
+                }),
+                rejected: [],
+            }
+        },
+        decisionId: decision => decision?.id,
+        validateDecision: (decision, validationContext) => {
+            if (!decision || typeof decision !== 'object' || Array.isArray(decision)) return {ok: false, reason: 'invalid-decision'}
+            if (decision.id !== validationContext.item.id) return {ok: false, reason: 'id-mismatch'}
+            if (!Array.isArray(decision.descriptions)) return {ok: false, reason: 'descriptions-required'}
+            const descriptions = decision.descriptions
+                .filter(entry => entry && typeof entry === 'object' && typeof entry.p === 'string' && typeof entry.en === 'string')
+                .map(entry => ({p: entry.p, en: entry.en}))
+            return {ok: true, decision: {id: decision.id, descriptions}}
+        },
+        apply: ({accepted}) => ({applied: accepted.map(entry => ({id: entry.id})), proposals: []}),
+    }
+}
+
 // Returns {changeSet, report}: the change set with descriptions filled on
 // prose-less mirror/addition nodes, minus nothing — degraded nodes simply stay
 // undescribed and ride the report back to the PR body.
-async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, adjudicationsPath = null, baseUrl, apiKeyEnv, model, timeoutMs = DEFAULT_TIMEOUT_MS, retries = DEFAULT_RETRIES, fetchImpl = globalThis.fetch}) {
-    if (!changeSet || !baseUrl || !apiKeyEnv || !model) fail(usage())
-    const apiKey = process.env[apiKeyEnv]
-    if (!apiKey) fail(`REST_UPSTREAM_DESCRIBE_API_KEY_MISSING: --api-key-env ${apiKeyEnv} is not set`)
+async function describeChangeSet({
+    changeSet,
+    diff = null,
+    fragmentsDir = null,
+    adjudicationsPath = null,
+    baseUrl,
+    apiKeyEnv,
+    model,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    retries = DEFAULT_RETRIES,
+    fetchImpl = globalThis.fetch,
+    client = null,
+    mode = 'apply',
+    sourceId = null,
+    agentDecisions = null,
+    replayDecisionsPath = null,
+    agentDecisionsOut = null,
+    agentArtifactsDir = null,
+    limits = null,
+    limitArgs = null,
+    env = process.env,
+    now,
+    sleep,
+    hooks = {},
+    pricing = null,
+    totalBudgetUsd = null,
+    scopeBudgetsUsd = null,
+    account = null,
+    estimateCostUsd = 0,
+} = {}) {
+    const effectiveMode = resolveRestMode(mode, {fallback: 'apply'})
+    if (!changeSet) fail(usage())
+    if (sourceId && !restStageEnabledForSource(sourceId, STAGE_ID)) {
+        if (effectiveMode !== 'report') assertRestStageEnabledForSource(sourceId, STAGE_ID)
+        const skippedReport = {model: model ?? null, mode: effectiveMode, skipped: true, reason: 'stage-not-enabled-for-source', describedEntries: 0, describedNodes: 0, degraded: [], pending: [], grounding: {upstreamCommentsUsed: 0, referencesUsed: 0, upstreamValidationUsed: 0, priorAdjudicationsUsed: 0}}
+        return {changeSet, report: skippedReport}
+    }
     const upstreamCommentsByEntry = new Map((diff?.entries ?? []).map(entry => [entry.id, entry.upstreamComments ?? {}]))
     const upstreamValidationByEntry = new Map((diff?.entries ?? []).map(entry => [entry.id, entry.upstreamValidation ?? []]))
     // Change-set entries carry opPath but not opKey; the diff entry has it.
@@ -256,9 +366,20 @@ async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, a
         ? diff.entries.map(entry => [entry.id, applicableAdjudications(adjudications, changeSet.source, entry).fresh])
         : [])
     const referenceIndex = buildReferenceIndex(fragmentsDir)
-    const report = {model, describedEntries: 0, describedNodes: 0, degraded: [], grounding: {upstreamCommentsUsed: 0, referencesUsed: 0, upstreamValidationUsed: 0, priorAdjudicationsUsed: 0}}
-
-    for (const entry of changeSet.entries) {
+    const report = {
+        model: model ?? null,
+        mode: effectiveMode,
+        describedEntries: 0,
+        describedNodes: 0,
+        degraded: [],
+        pending: [],
+        replay: {used: false, source: null, lineCount: 0},
+        grounding: {upstreamCommentsUsed: 0, referencesUsed: 0, upstreamValidationUsed: 0, priorAdjudicationsUsed: 0},
+    }
+    const items = []
+    const pendingByItemId = new Map()
+    const usedItemIds = new Set()
+    for (const [entryIndex, entry] of changeSet.entries.entries()) {
         if (!DESCRIBABLE_KINDS.has(entry.kind)) continue
         const located = entrySubtree(entry)
         if (!located) continue
@@ -266,14 +387,13 @@ async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, a
         // onto these nodes, no splice-back step.
         const nodes = undescribedNodes(located.subtree)
         if (nodes.length === 0) continue
-
+        let itemId = typeof entry.diffEntryId === 'string' && entry.diffEntryId ? entry.diffEntryId : `entry-${entryIndex}`
+        if (usedItemIds.has(itemId)) itemId = `${itemId}#${entryIndex}`
+        usedItemIds.add(itemId)
         const pending = nodes.map(({node, path: nodePath}) => {
             const fieldName = pathFieldName(nodePath) || located.field || nodePath
             const upstreamComment = upstreamCommentsByEntry.get(entry.diffEntryId)?.[nodePath]
             const references = referencesFor(referenceIndex, fieldName)
-            // Entry-level validation vocabulary applies to every node of the
-            // entry: it documents the request struct's accepted values and
-            // policies, not one field's comment.
             const upstreamValidation = upstreamValidationByEntry.get(entry.diffEntryId) ?? []
             const priorAdjudications = priorAdjudicationsByEntry.get(entry.diffEntryId) ?? []
             if (upstreamComment) report.grounding.upstreamCommentsUsed += 1
@@ -289,37 +409,115 @@ async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, a
                     key: canonicalKey(record), decision: record.decision, facts: record.facts, decidedAt: record.decidedAt,
                 }))
             }
-            return {node, evidence}
+            return {node, path: nodePath, evidence}
         })
-
         const opKey = opKeyByEntry.get(entry.diffEntryId) ?? null
         const summary = operationSummary(fragmentsDir, opKey)
         const context = `operation ${opKey ?? 'unknown'}${summary ? ` (${summary})` : ''}`
-        let byPath = null
-        let lastError = null
-        for (let attempt = 0; attempt < retries && !byPath; attempt++) {
-            try {
-                byPath = parseDescriptions(await callModel({items: pending.map(item => item.evidence), context, baseUrl, apiKey, model, timeoutMs, fetchImpl}))
-            } catch (error) {
-                lastError = error.message
-            }
-        }
+        items.push({id: itemId, diffEntryId: entry.diffEntryId, kind: entry.kind, context})
+        pendingByItemId.set(itemId, {entry, located, pending, context})
+    }
+    const resolvedLimits = resolveRestLimits({
+        stageId: STAGE_ID,
+        args: limitArgs,
+        env,
+        overrides: limits ?? {},
+        legacy: {retries, timeoutMs},
+    })
+    const replayPath = replayDecisionsPath ?? agentDecisions ?? null
+    const replayInput = replayPath ? fs.readFileSync(replayPath, 'utf8') : null
+    const context = {
+        diff,
+        changeSet,
+        sourceId: sourceId ?? changeSet.source,
+        scope: 'rest',
+    }
+    const runtimeReport = await runRestAgentStage({
+        stage: buildDescribeStage({pendingByItemId, context}),
+        stageId: STAGE_ID,
+        items,
+        context,
+        mode: effectiveMode,
+        sourceId,
+        env,
+        client,
+        fetchImpl,
+        baseUrl,
+        apiKeyEnv,
+        model,
+        limits: resolvedLimits,
+        replayContent: replayInput,
+        replayDecisionsPath: null,
+        now,
+        sleep,
+        hooks,
+        pricing,
+        totalBudgetUsd,
+        scopeBudgetsUsd,
+        account,
+        estimateCostUsd,
+        ensure: ({mode: effectiveModeCheck}) => assertLegacyKeyPresentForWriteMode({
+            mode: effectiveModeCheck,
+            apiKeyEnv,
+            env,
+            client,
+            replay: Boolean(replayPath),
+            legacyCode: 'REST_UPSTREAM_DESCRIBE_API_KEY_MISSING',
+        }),
+    })
+    if (runtimeReport.skipped) return {changeSet, report: {...report, skipped: true, reason: 'stage-not-enabled-for-source'}}
+    if (replayPath) {
+        runtimeReport.replay = {used: true, source: replayPath, lineCount: replayInput.split('\n').filter(line => line.trim().length > 0).length}
+    }
+    const pendingById = new Map(runtimeReport.results.pending.map(entry => [entry.id, entry]))
+    const acceptedById = new Map(runtimeReport.results.accepted.map(entry => [entry.id, entry.decision]))
+    report.model = runtimeReport.model ?? model ?? null
+    report.pending = runtimeReport.results.pending
+    report.replay = runtimeReport.replay
+    report.agent = {
+        status: runtimeReport.status,
+        reason: runtimeReport.reason,
+        replayed: runtimeReport.replayed,
+        counts: runtimeReport.counts,
+        usage: runtimeReport.usage,
+        deadline: runtimeReport.deadline,
+        accounting: runtimeReport.accounting,
+    }
+    assertOutputsDoNotOverwriteReplay({replayPath, outputs: [agentDecisionsOut]})
+    if (agentArtifactsDir) {
+        writeRestAgentArtifacts({
+            outDir: agentArtifactsDir,
+            stageId: STAGE_ID,
+            report: runtimeReport,
+            replaySourcePath: replayPath,
+        })
+    }
+    if (agentDecisionsOut) {
+        fs.mkdirSync(path.dirname(path.resolve(agentDecisionsOut)), {recursive: true})
+        fs.writeFileSync(agentDecisionsOut, serializeAgentDecisionArtifactJsonl(runtimeReport.decisions))
+    }
+    for (const item of items) {
+        const record = pendingByItemId.get(item.id)
+        const pending = pendingById.get(item.id)
+        const decision = acceptedById.get(item.id)
         let filled = 0
-        if (byPath) {
-            for (const item of pending) {
-                const en = byPath.get(item.evidence.p)
-                const rejection = en === undefined ? 'no line for this path' : descriptionRejection({node: item.node, en})
-                if (rejection) {
-                    report.degraded.push({diffEntryId: entry.diffEntryId, kind: entry.kind, path: item.evidence.p, reason: rejection})
-                    continue
-                }
-                item.node.description = en.trim()
-                filled += 1
+        if (pending || !decision) {
+            const reason = pendingReason(pending, decision ? 'model returned no usable descriptions' : 'model returned no usable descriptions')
+            for (const entry of record.pending) {
+                report.degraded.push({diffEntryId: record.entry.diffEntryId, kind: record.entry.kind, path: entry.path, reason})
             }
-        } else {
-            for (const item of pending) {
-                report.degraded.push({diffEntryId: entry.diffEntryId, kind: entry.kind, path: item.evidence.p, reason: lastError ?? 'model returned no usable descriptions'})
+            continue
+        }
+        const byPath = new Map((decision.descriptions ?? []).map(line => [line.p, line.en]))
+        for (const entry of record.pending) {
+            const en = byPath.get(entry.path)
+            const rejection = en === undefined ? 'no line for this path' : descriptionRejection({node: entry.node, en})
+            if (rejection) {
+                report.degraded.push({diffEntryId: record.entry.diffEntryId, kind: record.entry.kind, path: entry.path, reason: rejection})
+                continue
             }
+            entry.node.description = en.trim()
+            filled += 1
         }
         if (filled === 0) continue
         report.describedEntries += 1
@@ -329,8 +527,9 @@ async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, a
     // All-degraded guard, same shape as the translate stage: every pending
     // node failing while none was described is a gateway/contract problem, not
     // content judgment — fail loudly instead of shipping a silent no-op.
+    // `report` mode degrades to an explicit pending list instead.
     const pendingNodes = report.describedNodes + report.degraded.length
-    if (pendingNodes > 0 && report.describedNodes === 0) {
+    if (pendingNodes > 0 && report.describedNodes === 0 && effectiveMode !== 'report') {
         fail('REST_UPSTREAM_DESCRIBE_ALL_DEGRADED: every mirror/addition node failed description; the describe report artifact lists them — restore the gateway and re-run')
     }
     return {changeSet, report}
@@ -338,7 +537,14 @@ async function describeChangeSet({changeSet, diff = null, fragmentsDir = null, a
 
 async function main() {
     const args = parseArgs(process.argv.slice(2))
-    if (!args.get('change-set') || !args.get('out') || !args.get('base-url') || !args.get('api-key-env') || !args.get('model')) fail(usage())
+    const mode = resolveRestMode(args.get('mode'), {fallback: 'apply'})
+    if (!args.get('change-set')) fail(usage())
+    if (mode !== 'report' && !args.get('out')) fail(usage())
+    const replayPath = args.get('agent-decisions') ?? null
+    assertOutputsDoNotOverwriteReplay({
+        replayPath,
+        outputs: [args.get('out'), args.get('report'), args.get('agent-decisions-out')],
+    })
     const changeSet = JSON.parse(fs.readFileSync(args.get('change-set'), 'utf8'))
     const diff = args.get('diff') ? JSON.parse(fs.readFileSync(args.get('diff'), 'utf8')) : null
     const {changeSet: described, report} = await describeChangeSet({
@@ -351,14 +557,19 @@ async function main() {
         model: args.get('model'),
         timeoutMs: args.has('timeout-ms') ? Number(args.get('timeout-ms')) : DEFAULT_TIMEOUT_MS,
         retries: args.has('retries') ? Number(args.get('retries')) : DEFAULT_RETRIES,
+        mode,
+        sourceId: args.get('source') ?? null,
+        agentDecisions: replayPath,
+        agentDecisionsOut: args.get('agent-decisions-out') ?? null,
+        agentArtifactsDir: args.get('agent-artifacts-dir') ?? null,
+        limitArgs: args,
     })
-    fs.mkdirSync(path.dirname(path.resolve(args.get('out'))), {recursive: true})
-    fs.writeFileSync(args.get('out'), `${JSON.stringify(described, null, 2)}\n`)
-    if (args.get('report')) {
-        fs.mkdirSync(path.dirname(path.resolve(args.get('report'))), {recursive: true})
-        fs.writeFileSync(args.get('report'), `${JSON.stringify(report, null, 2)}\n`)
+    if (mode !== 'report' && args.get('out')) {
+        fs.mkdirSync(path.dirname(path.resolve(args.get('out'))), {recursive: true})
+        fs.writeFileSync(args.get('out'), `${JSON.stringify(described, null, 2)}\n`)
     }
-    console.log(`describe: ${report.describedNodes} node(s) across ${report.describedEntries} entr(ies); ${report.degraded.length} degraded to human review -> ${args.get('out')}`)
+    if (args.get('report')) writeJsonFile(args.get('report'), report)
+    console.log(`describe: ${report.describedNodes} node(s) across ${report.describedEntries} entr(ies); ${report.degraded.length} degraded to human review -> ${mode === 'report' ? (args.get('report') ?? '(report only)') : args.get('out')}`)
 }
 
 if (require.main === module) {

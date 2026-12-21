@@ -466,3 +466,115 @@ test('install writes fragments and inventory before the lock', () => {
     assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).schemaVersion, '1.0')
     assert.ok(fs.existsSync(path.join(to, 'fragment-inventory.json')))
 })
+
+function treeBytes(root) {
+    const entries = {}
+    const visit = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+            const full = path.join(directory, entry.name)
+            if (entry.isDirectory()) visit(full)
+            else entries[path.relative(root, full).split(path.sep).join('/')] = fs.readFileSync(full, 'utf8')
+        }
+    }
+    visit(root)
+    return entries
+}
+
+test('agent stage off is byte-identical to an absent agent stage and enabled proposals never mutate the tree', async () => {
+    const metaRoot = tempDir('cli-reconcile-agent-off-')
+    writeMeta(metaRoot)
+    const skeletonValue = skeleton([
+        leaf('list', ['zilliz', 'cluster']),
+        leaf('describe', ['zilliz', 'cluster']),
+    ])
+    const plainRoot = path.join(tempDir('cli-reconcile-agent-plain-'), 'meta')
+    const offRoot = path.join(tempDir('cli-reconcile-agent-off-stage-'), 'meta')
+    const common = {
+        metaRoot,
+        skeleton: skeletonValue,
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+    }
+    const plain = reconcileCliFragments({...common, stageRoot: plainRoot})
+    const off = await reconcileCliFragments({...common, stageRoot: offRoot, agent: {env: {}, artifactDir: path.join(tempDir('cli-reconcile-agent-off-art-'), 'out')}})
+    assert.equal(off.agent, undefined)
+    assert.equal(off.agentDecisionStore, undefined)
+    assert.deepEqual(off, plain)
+    assert.deepEqual(treeBytes(offRoot), treeBytes(plainRoot))
+
+    let called = 0
+    const client = {
+        model: 'test-agent-model',
+        async decide({user}) {
+            called += 1
+            const id = JSON.parse(user).items[0].id
+            return JSON.stringify({decisions: [{id, summary: 'Proposed summary.'}]})
+        },
+    }
+    const proposalsRoot = path.join(tempDir('cli-reconcile-agent-proposals-'), 'meta')
+    const artifactDir = tempDir('cli-reconcile-agent-proposals-out-')
+    const proposals = await reconcileCliFragments({
+        ...common,
+        stageRoot: proposalsRoot,
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient()},
+        agent: {mode: 'proposals', client, artifactDir},
+    })
+    assert.equal(called, 1)
+    assert.equal(proposals.agent.status, 'proposals')
+    assert.equal(proposals.agent.counts.proposals, 1)
+    assert.equal(fs.existsSync(path.join(proposalsRoot, 'upstream', 'decisions.jsonl')), false)
+    assert.equal(fs.readFileSync(path.join(artifactDir, 'agent-report.json'), 'utf8').includes('"status": "proposals"'), true)
+    const seeded = loadFragmentGroups(path.join(proposalsRoot, 'commands'), {allowIncompleteI18n: true}).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(seeded.summary, 'describe help', 'proposals mode does not write the staged tree')
+})
+
+test('enabled agent apply writes the staged decision store, changes only prose, and feeds translation', async () => {
+    const metaRoot = tempDir('cli-reconcile-agent-apply-')
+    writeMeta(metaRoot)
+    const stageRoot = path.join(tempDir('cli-reconcile-agent-apply-stage-'), 'meta')
+    const artifactDir = tempDir('cli-reconcile-agent-apply-out-')
+    const agentCalls = []
+    const agentClient = {
+        model: 'test-agent-model',
+        async decide({user}) {
+            agentCalls.push(user)
+            const id = JSON.parse(user).items[0].id
+            return JSON.stringify({decisions: [{id, summary: 'Describes a cluster in detail.'}]})
+        },
+    }
+    const translationCalls = []
+    const translationClient = {
+        model: 'test-translate-model',
+        async decide({user}) {
+            translationCalls.push(user)
+            const parsed = JSON.parse(user)
+            return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+        },
+    }
+    const report = await reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([
+            leaf('list', ['zilliz', 'cluster']),
+            leaf('describe', ['zilliz', 'cluster']),
+        ]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {client: translationClient},
+        agent: {mode: 'apply', client: agentClient, artifactDir},
+    })
+    assert.equal(agentCalls.length, 1)
+    assert.equal(report.agent.status, 'apply')
+    assert.equal(report.agent.counts.applied, 1)
+    assert.equal(report.agentDecisionStore.written, 1)
+    const staged = loadFragmentGroups(path.join(stageRoot, 'commands')).groups[0].commands.find(item => item.command === 'zilliz cluster describe')
+    assert.equal(staged.summary, 'Describes a cluster in detail.')
+    assert.equal(staged['x-i18n']['zh-CN'].summary, '译:Describes a cluster in detail.')
+    assert.ok(translationCalls.some(call => call.includes('zilliz cluster describe zh-CN summary')))
+    const records = fs.readFileSync(path.join(stageRoot, 'upstream', 'decisions.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line))
+    assert.equal(records.length, 1)
+    assert.equal(records[0].lane, 'cli')
+    assert.equal(records[0].outcome, 'applied')
+})

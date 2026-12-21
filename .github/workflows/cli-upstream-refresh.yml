@@ -33,6 +33,21 @@ on:
         required: true
         default: true
         type: boolean
+      agent_mode:
+        description: 'Optional prose-patch agent mode (default follows CLI_UPSTREAM_AGENT_MODE; off when unset)'
+        required: false
+        default: 'default'
+        type: choice
+        options:
+          - default
+          - off
+          - proposals
+          - apply
+      agent_max_items:
+        description: 'Optional prose-patch max-items override (positive integer; empty follows CLI_UPSTREAM_AGENT_MAX_ITEMS/limits)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -131,6 +146,35 @@ jobs:
             exit 1
           }
 
+      - name: Resolve the agent stage mode
+        id: agent
+        env:
+          AGENT_MODE_INPUT: ${{ inputs.agent_mode || 'default' }}
+          AGENT_MODE_VAR: ${{ vars.CLI_UPSTREAM_AGENT_MODE || '' }}
+          AGENT_MAX_ITEMS_INPUT: ${{ inputs.agent_max_items || '' }}
+          AGENT_MAX_ITEMS_VAR: ${{ vars.CLI_UPSTREAM_AGENT_MAX_ITEMS || '' }}
+        run: |
+          case "$AGENT_MODE_INPUT" in
+            ''|default) mode="${AGENT_MODE_VAR:-off}" ;;
+            off|proposals|apply) mode="$AGENT_MODE_INPUT" ;;
+            *) echo "agent_mode must be one of default, off, proposals, apply" >&2; exit 1 ;;
+          esac
+          case "$mode" in
+            off|proposals|apply) ;;
+            *) echo "CLI_UPSTREAM_AGENT_MODE must be off, proposals or apply" >&2; exit 1 ;;
+          esac
+          max_items="${AGENT_MAX_ITEMS_INPUT:-$AGENT_MAX_ITEMS_VAR}"
+          if [ -n "$max_items" ]; then
+            case "$max_items" in
+              *[!0-9]*) echo "agent_max_items must be a positive integer" >&2; exit 1 ;;
+            esac
+            if [ "$max_items" -le 0 ]; then echo "agent_max_items must be a positive integer" >&2; exit 1; fi
+          fi
+          {
+            echo "mode=$mode"
+            echo "max_items=$max_items"
+          } >> "$GITHUB_OUTPUT"
+
       # Resolves the release tag to its monorepo version-bump commit, checks out
       # exactly that commit, re-extracts the Click skeleton, diffs it against
       # the committed fragments, and only then reconciles the meta tree in a
@@ -141,16 +185,19 @@ jobs:
         env:
           CLI_UPSTREAM_GITHUB_TOKEN: ${{ secrets.CLI_UPSTREAM_GITHUB_TOKEN || secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-          # Shared D6 provider chain for the zh-CN translation stage: the same
-          # provisioned credentials/model the REST translation stage uses.
+          # Shared D6 provider chain for the zh-CN translation and prose-patch
+          # agent stages: the same provisioned credentials/model the REST lane uses.
           AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
           REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          CLI_UPSTREAM_AGENT_MODE: ${{ steps.agent.outputs.mode }}
+          CLI_UPSTREAM_AGENT_MAX_ITEMS: ${{ steps.agent.outputs.max_items }}
           RELEASE_INPUT: ${{ inputs.release }}
         run: |
           args=()
           if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
-          node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh "${args[@]}"
+          if [ -n "${CLI_UPSTREAM_AGENT_MAX_ITEMS:-}" ]; then args+=(--agent-max-items "$CLI_UPSTREAM_AGENT_MAX_ITEMS"); fi
+          node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh --agent-mode "${CLI_UPSTREAM_AGENT_MODE:-off}" "${args[@]}"
           meta=packages/docs-tooling/src/reference/cli/meta
           changed=false
           pin=''

@@ -62,7 +62,8 @@ agent:
   stages:
     - id: prose-patch
       adapter: cli-prose-patch
-      mode: proposals
+      mode_var: CLI_UPSTREAM_AGENT_MODE
+      limits_var: CLI_UPSTREAM_AGENT_MAX_ITEMS
       missing_key: degrade
   limits:
     max_items: 60
@@ -77,6 +78,11 @@ decisions:
   legacy_readers:
     - packages/docs-tooling/src/reference/cli/meta/upstream/ledger.json
   appliers: []
+  artifacts:
+    - agent-candidates.json
+    - agent-report.json
+    - agent-decisions.jsonl
+    - prose-patch.proposals.json
   policy:
     zero_auto_adoption: true
 staging:
