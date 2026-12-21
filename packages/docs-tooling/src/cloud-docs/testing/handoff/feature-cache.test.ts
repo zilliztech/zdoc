@@ -30,7 +30,7 @@ function fixture(mixed = false) {
     put('toc/' + site + '/guides/test.yaml', 'pages: [accounts, backup]')
   }
   put('releases/features/b.yaml', 'id: b\nstage: next\nsummary: B\nsites: [en]\ndepends_on: [c]')
-  put('releases/features/c.yaml', 'id: c\nstage: next\nsummary: C\nsites: [en]')
+  put('releases/features/c.yaml', 'id: c\nstage: next\nsummary: C\nsites: [zh-CN]')
   for (const [page, id] of [['accounts', 'a'], ['backup', 'b']]) {
     const root = 'cloud-docs/guides/pages/' + page
     put(root + '/page.yaml', 'schema_version: 1\npublish: [{manual: guides, path: tutorials/' + page + '}, {manual: guides-byoc, path: tutorials/' + page + '}]')
@@ -60,10 +60,10 @@ function fixture(mixed = false) {
       outcomes: [{ page: 'backup', status: 'success', receipt: { sha256 } }],
     }
   }
-  return { plan, warm, candidate: input(head), siteIndex }
+  return { plan, warm, candidate: input(head), siteIndex, input }
 }
 
-it('keeps independent B pending and regenerates the exact full receipt without sharing mutable output', async () => {
+it('accepts a cross-site prerequisite of B and regenerates the exact full receipt without sharing mutable output', async () => {
   const { plan, warm, candidate } = fixture()
   const cache = await prepareFeatureCache(plan, warm)
   const full = await buildCloudFetchPage(candidate)
@@ -73,6 +73,9 @@ it('keeps independent B pending and regenerates the exact full receipt without s
     reason: 'hit', compiled: { master: plan.base }, published: { master: plan.head, dev: plan.dev },
   })
   expect(cache.audit[0].compiled?.receipt).not.toEqual(cache.audit[0].published?.receipt)
+  candidate.siteIndex!.routes.get('/docs')!.anchors = new Set(['after-hit'])
+  await cache.buildPageFn(candidate)
+  expect(cache.audit[1].reason).toBe('inputs-changed')
   await expect(cache.buildPageFn({ ...candidate, devCommit: plan.base })).rejects.toThrow('revision mismatch')
   await expect(cache.buildPageFn({ ...candidate, masterSha: plan.base })).rejects.toThrow('revision mismatch')
 })
@@ -96,6 +99,19 @@ it('does not seal a partial, failed or inconsistent baseline', async () => {
     bundle.outcomes[0].receipt.sha256 = '0'.repeat(64)
     return bundle
   })).rejects.toThrow('inconsistent')
+})
+
+it('rejects an unfinished warm-up even if its reported subset is consistent', async () => {
+  const { plan, warm, input } = fixture()
+  let pending: ReturnType<typeof buildCloudFetchPage> | undefined
+  await expect(prepareFeatureCache(plan, async build => {
+    const bundle = await warm(build)
+    const other = input(plan.base)
+    const pinned = computePinnedCloudInputs({ repositoryRoot: plan.repositoryRoot, masterCommit: plan.base, pages: ['accounts'] })
+    pending = build({ ...other, pageId: 'accounts', pageUrl: 'tutorials/accounts', pinnedInput: pinned.byPageId.get('accounts')! })
+    return bundle
+  })).rejects.toThrow('inconsistent')
+  expect((await pending!)?.ok).toBe(true)
 })
 
 it.each(['anchors', 'redirects', 'navigation', 'fragments', 'channel', 'dependency', 'source', 'beta', 'index', 'manuals', 'yaml', 'variables', 'tree'])(

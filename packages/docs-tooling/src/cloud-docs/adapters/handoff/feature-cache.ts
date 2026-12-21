@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 import { featureImpact } from '../../../features/impact.ts'
 import { projectFeatures } from '../../../features/project.ts'
-import { requireFeature } from '../../../features/schema.ts'
 import { validateSourceShell } from '../../../localized-docs/core/assemble.ts'
 import { parseCloudPageConfig } from '../../core/config.ts'
 import { validateCloudHandoffReceipt } from '../../core/handoff/receipt.ts'
@@ -24,25 +23,17 @@ type WarmBundle = {
 const hash = (bytes: string) => createHash('sha256').update(bytes).digest('hex')
 const receiptDigest = (receipt: CloudPageReceipt) => hash(JSON.stringify(receipt, null, 2) + '\n')
 
-// generateCloudSources constructs one read-only index per invocation. Never
-// share this memo between warm and candidate, even for the same Map instance.
-function indexHasher() {
-  const memo = new WeakMap<ZdocSiteIndex, string>()
-  return (index: ZdocSiteIndex) => {
-    let digest = memo.get(index)
-    if (!digest) {
-      digest = hash(JSON.stringify({
-        routes: Array.from(index.routes, ([key, route]) =>
-          [key, route.route, route.anchors ? [...route.anchors] : null]),
-        redirects: [...(index.redirects ?? [])],
-      }))
-      memo.set(index, digest)
-    }
-    return digest
-  }
+// Index objects contain mutable Maps and Sets. Recheck their contents even
+// when a caller passes the same object to consecutive compiler calls.
+function indexHash(index: ZdocSiteIndex) {
+  return hash(JSON.stringify({
+    routes: Array.from(index.routes, ([key, route]) =>
+      [key, route.route, route.anchors ? [...route.anchors] : null]),
+    redirects: [...(index.redirects ?? [])],
+  }))
 }
 
-function pageIdentity(input: CloudFetchBuildInput, indexHash: ReturnType<typeof indexHasher>) {
+function pageIdentity(input: CloudFetchBuildInput) {
   const { configTexts: config, pinnedInput: page, pageId, siteIndex } = input
   if (!siteIndex || !config.features || page.page !== pageId) return null
   const betaValues = input.betaValues ?? loadDefaultBetaValues(input.repositoryRoot)
@@ -51,8 +42,13 @@ function pageIdentity(input: CloudFetchBuildInput, indexHash: ReturnType<typeof 
   if ('errors' in parsed || 'errors' in shell) return null
   const { featureIds } = projectFeatures(shell.bodyText, config.features, 'en')
   const ids = new Set(featureIds)
+  // projectFeatures validates the site of direct references. Prerequisites
+  // can belong to another site and still invalidate this page.
+  const catalog = config.features
   for (const id of ids) {
-    for (const dependency of requireFeature(config.features, id, 'en').depends_on) ids.add(dependency)
+    const declaration = catalog.get(id)
+    if (!declaration) return null
+    for (const dependency of declaration.depends_on) ids.add(dependency)
   }
   // pinnedInput.inputsSha256 and sharedConfigSha256 include the entire
   // catalog. Keep those publication identities out of the compiler key.
@@ -62,7 +58,7 @@ function pageIdentity(input: CloudFetchBuildInput, indexHash: ReturnType<typeof 
     publish: page.publish, betaValues, index: indexHash(siteIndex),
     variables: config.variablesJsonText, products: config.productNamesYamlText,
     tabs: config.tabsRulesYamlText, fragments: [...config.fragments],
-    declarations: [...ids].sort().map(id => config.features!.get(id)),
+    declarations: [...ids].sort().map(id => catalog.get(id)),
   }))
   return { key, config: parsed.config, featureIds }
 }
@@ -117,42 +113,42 @@ export async function prepareFeatureCache(
     if (input.masterSha !== expected || input.devCommit !== dev) throw new Error('Feature cache revision mismatch')
   }
   if (impact.experiment === 'english-body-only') {
-    const indexHash = indexHasher()
+    const started = new Set<string>()
     let sealed = false
     const bundle = await warm(async input => {
       check(input, base)
-      if (sealed || entries.has(input.pageId)) throw new Error('Unexpected Cloud warm-up entry')
+      if (sealed || started.has(input.pageId)) throw new Error('Unexpected Cloud warm-up entry')
+      started.add(input.pageId)
+      const key = pageIdentity(input)?.key
       const result = await buildCloudFetchPage(input)
-      if (result.ok) entries.set(input.pageId, {
-        key: pageIdentity(input, indexHash)?.key, result: structuredClone(result),
-      })
+      if (!sealed && result.ok) entries.set(input.pageId, { key, result: structuredClone(result) })
       return result
     })
     sealed = true
     const pages = new Set(bundle.outcomes.map(out => out.page))
     if (bundle.master_sha !== base || bundle.dev_baseline_commit !== dev || !bundle.cache_eligible ||
-        !pages.size || pages.size !== entries.size || pages.size !== bundle.outcomes.length ||
+        !pages.size || pages.size !== started.size || pages.size !== entries.size || pages.size !== bundle.outcomes.length ||
         bundle.outcomes.some(out => {
           const entry = entries.get(out.page)
           return out.status !== 'success' || !entry || out.receipt?.sha256 !== receiptDigest(entry.result.receipt)
         })) throw new Error('Incomplete or inconsistent Cloud cache warm-up')
   }
 
-  const candidateIndex = indexHasher()
   const buildPageFn: Builder = async input => {
     check(input, head)
     const page = input.pageId
     const entry = entries.get(page)
-    const identity = entry && pageIdentity(input, candidateIndex)
+    const changed = affected.has('cloud-docs/guides/pages/' + page + '/source.md')
+    const identity = entry && pageIdentity(input)
     const key = identity?.key
-    if (identity && entry && key === entry.key && !affected.has('cloud-docs/guides/pages/' + page + '/source.md')) {
+    if (identity && entry && key === entry.key && !changed) {
       const result = reissue(input, identity, entry.result)
       audit.push({ page, key, reason: 'hit', compiled: evidence(entry.result.receipt), published: evidence(result.receipt) })
       return result
     }
     const result = await buildCloudFetchPage(input)
     const reason = impact.experiment === 'full' ? 'full' : !entry ? 'cold' :
-      affected.has('cloud-docs/guides/pages/' + page + '/source.md') ? 'affected' : 'inputs-changed'
+      changed ? 'affected' : 'inputs-changed'
     const origin = result.ok ? evidence(result.receipt) : undefined
     audit.push({ page, key, reason, compiled: origin, published: origin })
     return result
