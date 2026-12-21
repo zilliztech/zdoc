@@ -279,6 +279,16 @@ test('runRefresh: apply with a real meta tree reconciles fragments and writes th
     fs.writeFileSync(path.join(metaDir, 'resources', 'zillizcloud_cluster.json'), `${JSON.stringify({...page('resource', 'zillizcloud_cluster', projected.resources.zillizcloud_cluster, 1), summary: 'Reviewed cluster summary'}, null, 2)}\n`)
     fs.writeFileSync(path.join(metaDir, 'data-sources', 'zillizcloud_cluster.json'), `${JSON.stringify(page('data-source', 'zillizcloud_cluster', projected.dataSources.zillizcloud_cluster, 1), null, 2)}\n`)
     fs.writeFileSync(path.join(metaDir, 'fragment-inventory.json'), `${JSON.stringify({schemaVersion: '1.0', pageCount: 0, locales: {}, pages: []}, null, 2)}\n`)
+    fs.mkdirSync(path.join(metaDir, 'i18n'), {recursive: true})
+    fs.writeFileSync(path.join(metaDir, 'i18n', 'zh-CN.json'), `${JSON.stringify({
+        locale: 'zh-CN',
+        summaries: {
+            '/terraform': '提供商概览。',
+            '/terraform/resources/zillizcloud_cluster': '集群资源。',
+            '/terraform/data-sources/zillizcloud_cluster': '集群数据源。',
+        },
+        descriptions: {},
+    }, null, 2)}\n`)
     fs.writeFileSync(skeletonPath, `${JSON.stringify(projection.skeletonFromProjection(projected), null, 2)}\n`)
     try {
         const report = await runRefresh({
@@ -301,9 +311,64 @@ test('runRefresh: apply with a real meta tree reconciles fragments and writes th
         })
         assert.equal(report.status, 'applied')
         assert.equal(JSON.parse(fs.readFileSync(path.join(metaDir, 'resources', 'zillizcloud_cluster.json'), 'utf8')).summary, 'Reviewed cluster summary')
+        assert.equal(JSON.parse(fs.readFileSync(path.join(metaDir, 'i18n', 'zh-CN.json'), 'utf8')).summaries['/terraform'], '提供商概览。')
         const lockStat = fs.statSync(lockPath)
         const fragmentStat = fs.statSync(path.join(metaDir, 'resources', 'zillizcloud_cluster.json'))
         assert.ok(lockStat.mtimeMs >= fragmentStat.mtimeMs)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
+test('runRefresh: apply fails closed when zh overlay is missing and leaves the meta tree untouched', async () => {
+    const fixture = await setupFixture({nextResources: ['zillizcloud_cluster']})
+    const metaDir = path.join(fixture.root, 'meta')
+    const lockPath = path.join(metaDir, 'upstream', 'terraform-upstream-lock.json')
+    const skeletonPath = path.join(metaDir, 'upstream', 'terraform-upstream-skeleton.json')
+    fs.mkdirSync(path.dirname(lockPath), {recursive: true})
+    fs.copyFileSync(fixture.lockPath, lockPath)
+    fs.copyFileSync(fixture.skeletonPath, skeletonPath)
+    const projection = await loadProjection()
+    const schema = makeSchema(['zillizcloud_cluster'])
+    schema.provider_schemas['registry.terraform.io/zilliztech/zillizcloud'].data_source_schemas = {
+        zillizcloud_cluster: {version: 0, block: {attributes: {id: {type: 'string', computed: true}}}},
+    }
+    const projected = projection.projectSchema(schema)
+    const page = (kind, name, entry, order) => ({
+        schemaVersion: '1.0', kind, name,
+        title: kind === 'provider' ? 'zillizcloud Provider' : kind === 'resource' ? `${name} (Resource)` : `${name} (Data Source)`,
+        slug: kind === 'provider' ? '/terraform' : `/terraform/${kind === 'resource' ? 'resources' : 'data-sources'}/${name}`,
+        file: kind === 'provider' ? 'index.md' : `${kind === 'resource' ? 'resources' : 'data-sources'}/${name}.md`,
+        order, summary: `${name} summary`, lifecycle: {beta: false, addedSince: false}, attributes: entry.attributes,
+        ...(entry.blocks ? {blocks: entry.blocks} : {}),
+    })
+    fs.mkdirSync(path.join(metaDir, 'resources'), {recursive: true})
+    fs.mkdirSync(path.join(metaDir, 'data-sources'), {recursive: true})
+    fs.writeFileSync(path.join(metaDir, 'categories.json'), `${JSON.stringify({
+        schemaVersion: '1.0',
+        landing: {documentId: 'terraform/index', labels: {en: 'zillizcloud Provider', 'zh-CN': 'zillizcloud Provider'}},
+        categories: [
+            {dir: 'resources', labels: {en: 'Resources', 'zh-CN': '资源'}},
+            {dir: 'data-sources', labels: {en: 'Data Sources', 'zh-CN': '数据源'}},
+        ],
+    }, null, 2)}\n`)
+    fs.writeFileSync(path.join(metaDir, 'provider.json'), `${JSON.stringify(page('provider', 'zillizcloud', projected.provider, 0), null, 2)}\n`)
+    fs.writeFileSync(path.join(metaDir, 'resources', 'zillizcloud_cluster.json'), `${JSON.stringify(page('resource', 'zillizcloud_cluster', projected.resources.zillizcloud_cluster, 1), null, 2)}\n`)
+    fs.writeFileSync(path.join(metaDir, 'data-sources', 'zillizcloud_cluster.json'), `${JSON.stringify(page('data-source', 'zillizcloud_cluster', projected.dataSources.zillizcloud_cluster, 1), null, 2)}\n`)
+    fs.writeFileSync(path.join(metaDir, 'fragment-inventory.json'), `${JSON.stringify({schemaVersion: '1.0', pageCount: 0, locales: {}, pages: []}, null, 2)}\n`)
+    fs.writeFileSync(skeletonPath, `${JSON.stringify(projection.skeletonFromProjection(projected), null, 2)}\n`)
+    const lockBefore = fs.readFileSync(lockPath, 'utf8')
+    try {
+        await assert.rejects(
+            () => runRefresh({
+                lockPath, skeletonPath, metaDir, outDir: fixture.outDir, apply: true,
+                platform: 'linux_amd64', fetchImpl: fixture.fetchImpl, exec: fixture.exec,
+                now: new Date('2026-12-14T00:00:00Z'),
+                translation: {env: {}},
+            }),
+            /TRANSLATION_INCOMPLETE/,
+        )
+        assert.equal(fs.readFileSync(lockPath, 'utf8'), lockBefore)
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }

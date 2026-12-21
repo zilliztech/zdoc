@@ -258,9 +258,10 @@ function generateReference(options) {
     toolingSha,
     generatedAt,
     writeManifests = true,
+    allowIncompleteI18n = false,
   } = options
   if (!outputRoot) throw new Error('CLI_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
-  const {groups} = loadFragmentGroups(fragmentRoot)
+  const {groups} = loadFragmentGroups(fragmentRoot, {allowIncompleteI18n})
   const categories = loadCategories(categoriesPath)
   viewGroups(groups, categories) // fail early on category/fragment drift
 

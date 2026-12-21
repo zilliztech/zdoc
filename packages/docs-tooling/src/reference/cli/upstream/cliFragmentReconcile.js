@@ -7,11 +7,13 @@
 // are seeded from Click help and listed for curation. Hidden commands stay
 // ledger-gated. A new command whose group has no existing mapping fails closed.
 //
-// The fragment schema requires zh-CN / ja-JP x-i18n. Missing keys are listed
-// in the refresh plan; this module never machine-translates and never starts
-// paid translation. Schema-required strings on a new or expanded command are
-// mechanical English seeds so the fragment remains loadable; they are not
-// reviewed translations.
+// zh-CN translation (US-08C / PR-8b, D1): missing or changed zh-CN x-i18n keys
+// are collected from the staged fragments and completed by the shared
+// translation stage in the same refresh/PR; `report` lists the exact pending
+// keys, `stage`/`apply`/`publish` fail closed while any key remains pending.
+// Mechanical English seed text is never written as zh-CN. ja-JP keeps its own
+// independent legacy-pending strategy: its mechanical fallback seed carries
+// provenance=seed and never counts as a reviewed translation.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -20,6 +22,12 @@ const {isDeepStrictEqual} = require('node:util')
 const {assertInventoryMatches, buildInventory, loadFragmentGroups} = require('../cliFragments')
 const {generateReference} = require('../cliGen')
 const {DEFAULT_POLICY} = require('./cliUpstreamDiff')
+const {
+    collectCliTranslationState,
+    runCliTranslation,
+} = require('./cliTranslation')
+const {resolveTranslationMode} = require('../../common/upstream/lane-translation')
+const {buildTranslationPendingArtifact, evaluateTranslationGate, planPendingTranslations} = require('../../common/upstream/translation-stage')
 
 const OPTION_TYPES = new Set(['string', 'boolean', 'integer', 'array', 'json', 'path', 'object'])
 const GLOBAL_OPTIONS = new Set(DEFAULT_POLICY.globalOptions)
@@ -88,18 +96,17 @@ function mechanicalLocale(command) {
     return locale
 }
 
-function seedI18n(command, pending) {
-    const locale = mechanicalLocale(command)
-    pending.translations.push(`${command.command} zh-CN summary`, `${command.command} ja-JP summary`)
-    if (locale.description) {
-        pending.translations.push(`${command.command} zh-CN description`, `${command.command} ja-JP description`)
-    }
-    for (const flag of Object.keys(locale.options || {})) {
-        pending.translations.push(`${command.command} zh-CN ${flag}`, `${command.command} ja-JP ${flag}`)
+/** Legacy-pending ja-JP seed only. Mechanical English text is never seeded as
+ * zh-CN: zh-CN missing/changed keys go through the shared translation stage.
+ * The seed provenance is explicit so it can never be counted as reviewed. */
+function seedI18n(command, _pending = null) {
+    if (_pending && Array.isArray(_pending.translations)) {
+        // Keep ja-only seed accounting visible to callers that still inspect
+        // the legacy pending shape; zh-CN is tracked by the translation stage.
+        _pending.translations.push(`${command.command} ja-JP summary`)
     }
     return {
-        'zh-CN': JSON.parse(JSON.stringify(locale)),
-        'ja-JP': JSON.parse(JSON.stringify(locale)),
+        'ja-JP': {...JSON.parse(JSON.stringify(mechanicalLocale(command))), provenance: 'seed'},
     }
 }
 
@@ -203,33 +210,63 @@ function reconcileOptions(command, node, pending) {
 
 function syncI18nOptions(command, pending, previousCommand = command) {
     const flags = new Set((command.options || []).map(option => option.flag))
-    for (const locale of ['zh-CN', 'ja-JP']) {
-        const i18n = command['x-i18n'][locale]
-        const previous = i18n.options || {}
-        const localized = {}
-        for (const flag of Object.keys(previous)) {
-            if (flags.has(flag)) localized[flag] = previous[flag]
-        }
-        for (const option of command.options || []) {
-            if (typeof localized[option.flag] !== 'string' || localized[option.flag].trim() === '') {
-                localized[option.flag] = option.description
-                pending.translations.push(`${command.command} ${locale} ${option.flag}`)
+    command['x-i18n'] = command['x-i18n'] || {}
+    // zh-CN: only prune option rows that no longer exist in English. Missing
+    // zh-CN keys stay missing and are completed by the shared translation
+    // stage — never by copying English text into zh-CN.
+    const zh = command['x-i18n']['zh-CN']
+    if (zh && typeof zh === 'object') {
+        if (zh.options && typeof zh.options === 'object') {
+            const localized = {}
+            for (const flag of Object.keys(zh.options)) {
+                if (flags.has(flag)) localized[flag] = zh.options[flag]
             }
+            if (flags.size === 0) delete zh.options
+            else zh.options = localized
         }
-        const hadOptions = Object.prototype.hasOwnProperty.call(previousCommand['x-i18n'][locale] || {}, 'options')
-        if (flags.size === 0 && !hadOptions) delete i18n.options
-        else i18n.options = localized
-        if (command.description && (typeof i18n.description !== 'string' || i18n.description.trim() === '')) {
-            i18n.description = command.description
-            pending.translations.push(`${command.command} ${locale} description`)
-        }
-        if (!command.description) delete i18n.description
-        if (command.shellCompletion && (typeof i18n.shellCompletion !== 'string' || i18n.shellCompletion.trim() === '')) {
-            i18n.shellCompletion = command.shellCompletion
-            pending.translations.push(`${command.command} ${locale} shellCompletion`)
-        }
-        if (!command.shellCompletion) delete i18n.shellCompletion
+        if (!command.description) delete zh.description
+        if (!command.shellCompletion) delete zh.shellCompletion
     }
+    // ja-JP keeps the independent legacy-pending behavior: missing sections
+    // fall back to mechanical English marked provenance=seed (never reviewed).
+    const ja = command['x-i18n']['ja-JP'] || {}
+    const previousJa = previousCommand['x-i18n']?.['ja-JP'] || {}
+    let seeded = false
+    const previousOptions = previousJa.options || ja.options || {}
+    const localizedJa = {}
+    for (const flag of Object.keys(previousOptions)) {
+        if (flags.has(flag)) localizedJa[flag] = previousOptions[flag] ?? ja.options?.[flag]
+    }
+    for (const option of command.options || []) {
+        if (typeof localizedJa[option.flag] !== 'string' || localizedJa[option.flag].trim() === '') {
+            localizedJa[option.flag] = option.description
+            seeded = true
+            pending.seedTranslations?.push(`${command.command} ja-JP ${option.flag}`)
+        }
+    }
+    const hadOptions = Object.prototype.hasOwnProperty.call(previousJa, 'options') || Object.prototype.hasOwnProperty.call(ja, 'options')
+    if (flags.size === 0 && !hadOptions) delete ja.options
+    else ja.options = localizedJa
+    if (command.description) {
+        if (typeof ja.description !== 'string' || ja.description.trim() === '') {
+            ja.description = command.description
+            seeded = true
+            pending.seedTranslations?.push(`${command.command} ja-JP description`)
+        }
+    } else {
+        delete ja.description
+    }
+    if (command.shellCompletion) {
+        if (typeof ja.shellCompletion !== 'string' || ja.shellCompletion.trim() === '') {
+            ja.shellCompletion = command.shellCompletion
+            seeded = true
+            pending.seedTranslations?.push(`${command.command} ja-JP shellCompletion`)
+        }
+    } else {
+        delete ja.shellCompletion
+    }
+    if (ja.provenance === 'seed' || seeded) ja.provenance = 'seed'
+    command['x-i18n']['ja-JP'] = ja
 }
 
 function synopsisFor(command, options) {
@@ -353,17 +390,39 @@ function documentable(node, documented, decisions) {
     return !(node.hidden || node.hiddenByAncestor)
 }
 
-function reconcileCliFragments({metaRoot, skeleton, ledger = null, version, generatedAt, stageRoot}) {
+function translationReportFields(translationRun, mode) {
+    if (!translationRun) return {}
+    const result = translationRun.result
+    return {
+        pendingTranslations: translationRun.pendingTranslations,
+        translationsComplete: translationRun.translationsComplete,
+        translationPending: result.pending,
+        translation: {
+            mode,
+            status: result.status,
+            complete: result.complete,
+            counts: result.pending?.counts ?? null,
+            provenance: result.pending?.provenance ?? null,
+            statusReason: result.stage?.reason ?? null,
+        },
+        legacySeedTranslations: translationRun.state.seedEntries,
+    }
+}
+
+function prepareCliReconciliation({
+    metaRoot,
+    skeleton,
+    ledger = null,
+    version,
+}) {
     const commandsRoot = path.join(metaRoot, 'commands')
     if (!fs.existsSync(commandsRoot)) fail('CLI_FRAGMENT_ROOT_MISSING', commandsRoot)
-    copyDir(metaRoot, stageRoot)
-    const stagedCommands = path.join(stageRoot, 'commands')
-    const loaded = loadFragmentGroups(stagedCommands)
+    const loaded = loadFragmentGroups(commandsRoot, {allowIncompleteI18n: true})
     const decisions = ledgerMap(ledger)
     const leaves = collectLeaves(skeleton.cli.commands[0])
     const leafByPath = new Map(leaves.map(node => [commandKey(node), node]))
     const documented = new Set(loaded.groups.flatMap(group => group.commands.map(command => command.command)))
-    const pending = {commands: [], options: [], translations: [], removed: [], skippedHidden: []}
+    const pending = {commands: [], options: [], translations: [], seedTranslations: [], removed: [], skippedHidden: []}
     const usedBaseNames = new Set(loaded.groups.flatMap(group => group.commands.map(command => command.baseName.toLowerCase())))
     const groups = loaded.groups.map(group => ({
         schemaVersion: '1.0',
@@ -409,7 +468,49 @@ function reconcileCliFragments({metaRoot, skeleton, ledger = null, version, gene
         index.byCommand.set(key, group)
         index.byPrefix.set(key, group)
     }
+    return {loaded, documented, pending, groups}
+}
 
+function syncTranslationRun(groups, mode, changedKeys) {
+    const state = collectCliTranslationState({groups, changedKeys})
+    const plan = planPendingTranslations({
+        sourceEntries: state.sourceEntries,
+        existingTranslations: state.existingTranslations,
+        provenanceByKey: state.provenanceByKey,
+        changedKeys: state.changedKeys,
+        locale: 'zh-CN',
+        scope: 'x-i18n',
+    })
+    const artifact = buildTranslationPendingArtifact({lane: 'cli', scope: 'x-i18n', plan})
+    const gate = evaluateTranslationGate({mode, pending: artifact, lane: 'cli'})
+    if (mode === 'publish' && !gate.ok) {
+        const error = new Error(`TRANSLATION_INCOMPLETE: cli zh-CN x-i18n has ${gate.pendingCount} pending key(s); mode publish is fail-closed`)
+        error.code = 'TRANSLATION_INCOMPLETE'
+        error.pending = artifact
+        error.gate = gate
+        error.mode = mode
+        throw error
+    }
+    const pendingTranslations = artifact.pending.map(entry => entry.key).sort()
+    return {
+        state,
+        result: {mode, status: mode, complete: plan.complete, pending: artifact, gate},
+        pendingTranslations,
+        translationsComplete: plan.complete,
+    }
+}
+
+function finalizeCliReconciliation({
+    prepared,
+    skeleton,
+    version,
+    generatedAt,
+    stageRoot,
+    translationRun,
+    mode,
+}) {
+    const {documented, groups, pending} = prepared
+    const stagedCommands = path.join(stageRoot, 'commands')
     for (const group of groups) {
         const file = path.join(stagedCommands, group.file)
         if (group.commands.length === 0) {
@@ -426,7 +527,9 @@ function reconcileCliFragments({metaRoot, skeleton, ledger = null, version, gene
         writeJsonIfChanged(file, payload)
     }
 
-    const reloaded = loadFragmentGroups(stagedCommands)
+    const complete = translationRun.translationsComplete === true
+    const bilingual = complete && (mode === 'stage' || mode === 'apply' || mode === 'publish')
+    const reloaded = loadFragmentGroups(stagedCommands, complete || bilingual ? {} : {allowIncompleteI18n: true})
     const inventory = buildInventory(reloaded.groups)
     writeJsonIfChanged(path.join(stageRoot, 'fragment-inventory.json'), inventory)
     writeJsonAtomic(path.join(stageRoot, 'upstream', 'cli-upstream-skeleton.json'), skeleton)
@@ -436,24 +539,71 @@ function reconcileCliFragments({metaRoot, skeleton, ledger = null, version, gene
         outputRoot: path.join(path.dirname(stageRoot), 'generated'),
         fragmentRoot: stagedCommands,
         categoriesPath: path.join(stageRoot, 'categories.json'),
-        locales: ['en'],
-        sidebarLocales: ['en'],
+        locales: bilingual ? ['en', 'zh-CN'] : ['en'],
+        sidebarLocales: bilingual ? ['en', 'zh-CN'] : ['en'],
         toolingSha: '0'.repeat(40),
         generatedAt,
         writeManifests: false,
+        allowIncompleteI18n: !complete,
     })
 
-    const pendingTranslations = [...new Set(pending.translations)].sort()
     return {
         preservedCommands: documented.size - pending.removed.length,
         seededCommands: pending.commands.sort(),
         removedCommands: pending.removed.sort(),
         seededOptions: pending.options.sort(),
         skippedHiddenCommands: pending.skippedHidden.sort(),
-        pendingTranslations,
-        translationsComplete: pendingTranslations.length === 0,
+        ...translationReportFields(translationRun, mode),
         generation: {pages: generated.files.length},
     }
+}
+
+function prepareStageRoot(metaRoot, stageRoot) {
+    copyDir(metaRoot, stageRoot)
+    return path.join(stageRoot, 'commands')
+}
+
+function reconcileCliFragments({
+    metaRoot,
+    skeleton,
+    ledger = null,
+    version,
+    generatedAt,
+    stageRoot,
+    translation: translationOptions = {},
+    translationMode = undefined,
+    changedKeys = [],
+    ...options
+}) {
+    const mode = resolveTranslationMode(
+        {translationMode, translation: translationOptions, mode: options.mode},
+        {defaultMode: 'report'},
+    )
+    const normalizedChangedKeys = changedKeys ?? translationOptions.changedKeys ?? []
+    // Report/publish are pure planning modes: build the pending list without
+    // awaiting a provider so callers can inspect pending synchronously.
+    if (mode === 'report' || mode === 'publish') {
+        try {
+            const prepared = prepareCliReconciliation({metaRoot, skeleton, ledger, version})
+            const translationRun = syncTranslationRun(prepared.groups, mode, normalizedChangedKeys)
+            prepareStageRoot(metaRoot, stageRoot)
+            return finalizeCliReconciliation({prepared, skeleton, version, generatedAt, stageRoot, translationRun, mode})
+        } catch (error) {
+            if (mode === 'publish') return Promise.reject(error)
+            throw error
+        }
+    }
+    return (async () => {
+        const prepared = prepareCliReconciliation({metaRoot, skeleton, ledger, version})
+        prepareStageRoot(metaRoot, stageRoot)
+        const translationRun = await runCliTranslation({
+            groups: prepared.groups,
+            mode,
+            changedKeys: normalizedChangedKeys,
+            ...translationOptions,
+        })
+        return finalizeCliReconciliation({prepared, skeleton, version, generatedAt, stageRoot, translationRun, mode})
+    })()
 }
 
 function installCliMetaTree({from, to, lockPath, lock}) {
@@ -475,4 +625,7 @@ function installCliMetaTree({from, to, lockPath, lock}) {
 module.exports = {
     installCliMetaTree,
     reconcileCliFragments,
+    seedI18n,
+    syncI18nOptions,
+    collectCliTranslationState,
 }
