@@ -354,6 +354,13 @@ allow:
   - "Milvus 3.0 Public Preview"
   - "Milvus v3.0.x Public Preview"
 
+  # December 2026 release notes for Dedicated clusters.
+  - "## Milvus 3.0 is generally available for Dedicated clusters"
+  - "Milvus 3.0 is now the only version you can select when you create an eligible Dedicated cluster"
+  - "## Milvus 3.0 backups include built index files"
+  - "Every new backup of a cluster running Milvus 3.0 includes your data, index definitions, and built index files."
+  - "Existing Milvus 2.6 backups are unchanged."
+
   # Release notes engine compatibility declarations.
   - "This release is compatible with **Milvus 2.1.x**."
   - "This release is compatible with **Milvus 2.2.x**"
