@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadTocGuidesControlPlaneFromStore } from '../../shared-docs/adapters/toc-guides-store.ts'
 import { BatchGitStore, batchBudget } from '../../shared-docs/adapters/updates/batch-source.ts'
+import { decodeGitBlobs } from '../adapters/git-blobs.ts'
 import { readTocSiteFromGitRef } from '../adapters/git-reader.ts'
 import { buildTocGuidesControlPlaneFromBlobs, localizedPagePublish, parsePageYamlMeta } from '../adapters/control-plane-blobs.ts'
 import {
@@ -833,4 +834,15 @@ describe('Chinese page configuration across TOC readers', () => {
   it.each(['[]', 'null', '[{ manual: guides, path: ../unsafe }]'])('rejects invalid publish: %s instead of treating it as omitted', value => {
     expect(() => parsePageYamlMeta(`schema_version: 1\nmode: zh_only\npublish: ${value}\n`, 'example')).toThrow(/CONFIG_/)
   })
+})
+
+it('rejects a missing, misbound, truncated or surplus Git batch frame', () => {
+  const oid = 'a'.repeat(40)
+  const frame = Buffer.from(oid + ' blob 4\n文\n\n')
+  const expected = [{ path: 'a.md', oid }]
+  expect(decodeGitBlobs(frame, expected)[0].bytes.toString()).toBe('文\n')
+  expect(() => decodeGitBlobs(frame, [{ path: 'a.md', oid: 'b'.repeat(40) }])).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(frame.subarray(0, -1), expected)).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(Buffer.from(oid + ' missing\n'), expected)).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(Buffer.concat([frame, frame]), expected)).toThrow(/trailing Git/)
 })

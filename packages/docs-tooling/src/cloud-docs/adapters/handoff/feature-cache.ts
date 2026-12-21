@@ -90,8 +90,17 @@ export function reissue(input: CloudFetchBuildInput, identity: NonNullable<Retur
   }
 }
 
-function evidence(receipt: CloudPageReceipt) {
+export function evidence(receipt: CloudPageReceipt) {
   return { master: receipt.master_sha, dev: receipt.dev_commit, receipt: receiptDigest(receipt) }
+}
+
+// Both the same-process comparison and the retained run must invalidate a
+// changed source even when its projected compiler identity happens to match.
+export function reuseDecision(page: string, affected: ReadonlySet<string>, key: string | undefined,
+  entry: { key?: string } | undefined, miss: string) {
+  if (!entry) return miss
+  if (affected.has('cloud-docs/guides/pages/' + page + '/source.md')) return 'affected'
+  return key && entry.key === key ? 'hit' : 'inputs-changed'
 }
 
 type Evidence = ReturnType<typeof evidence>
@@ -139,17 +148,15 @@ export async function prepareFeatureCache(
     check(input, head)
     const page = input.pageId
     const entry = entries.get(page)
-    const changed = affected.has('cloud-docs/guides/pages/' + page + '/source.md')
     const identity = entry && pageIdentity(input)
     const key = identity?.key
-    if (identity && entry && key === entry.key && !changed) {
+    const reason = reuseDecision(page, affected, key, entry, impact.experiment === 'full' ? 'full' : 'cold')
+    if (identity && entry && reason === 'hit') {
       const result = reissue(input, identity, entry.result)
       audit.push({ page, key, reason: 'hit', compiled: evidence(entry.result.receipt), published: evidence(result.receipt) })
       return result
     }
     const result = await buildCloudFetchPage(input)
-    const reason = impact.experiment === 'full' ? 'full' : !entry ? 'cold' :
-      changed ? 'affected' : 'inputs-changed'
     const origin = result.ok ? evidence(result.receipt) : undefined
     audit.push({ page, key, reason, compiled: origin, published: origin })
     return result

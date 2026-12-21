@@ -358,7 +358,12 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       for (const key of Object.keys(options)) {
         if (key !== 'base' && key !== 'head') throw new Error(`Unknown features impact option: --${key}`);
       }
-      const {featureImpact} = await import('./features/impact.ts');
+      // The pinned TOC reader also loads extensionless Shared adapter imports.
+      // Use the workspace loader for both native and wrapped CLI invocations.
+      const {loadTypeScript} = requireFromDocsTooling('../../../scripts/lib/load-typescript.js') as {
+        loadTypeScript: (file: string) => typeof import('./features/impact.ts');
+      };
+      const {featureImpact} = loadTypeScript(requireFromDocsTooling.resolve('./features/impact.ts'));
       const impact = featureImpact(repositoryRoot, requiredOption(options, 'base'), requiredOption(options, 'head'));
       process.stdout.write(JSON.stringify(impact, null, 2) + '\n');
       return true;

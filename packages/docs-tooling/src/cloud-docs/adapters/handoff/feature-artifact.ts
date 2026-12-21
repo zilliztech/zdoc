@@ -11,7 +11,7 @@ import { featureImpact } from '../../../features/impact.ts'
 import { validateCloudHandoffReceipt } from '../../core/handoff/receipt.ts'
 import type { CloudPageReceipt } from '../../core/types.ts'
 import { buildCloudFetchPage } from './fetch-build.ts'
-import { pageIdentity, receiptDigest, reissue, type Success } from './feature-cache.ts'
+import { evidence, pageIdentity, receiptDigest, reissue, reuseDecision, type Success } from './feature-cache.ts'
 
 const format = 'zdoc-cloud-compiler-v1'
 export const maxArtifactBytes = 32 * 1024 * 1024
@@ -136,11 +136,7 @@ function restore(root: string, prior: PriorPublication, base: string, dev: strin
   return entries
 }
 
-function origin(receipt: CloudPageReceipt) {
-  return { master: receipt.master_sha, dev: receipt.dev_commit, receipt: receiptDigest(receipt) }
-}
-
-type Audit = { page: string; reason: string; compiled: ReturnType<typeof origin>; published: ReturnType<typeof origin> }
+type Audit = { page: string; reason: string; compiled: ReturnType<typeof evidence>; published: ReturnType<typeof evidence> }
 
 // The stage planner stays authoritative. A cache rejection never suppresses
 // source validation or a failure of the real compiler.
@@ -174,15 +170,14 @@ export function createFeatureRun(options: {
     started.add(page)
     const identity = pageIdentity(input)
     const old = previous.get(page)
-    const changed = affected.has('cloud-docs/guides/pages/' + page + '/source.md')
-    const hit = old && identity && identity.key === old.key && !changed
+    const reason = reuseDecision(page, affected, identity?.key, old, status)
+    const hit = old && identity && reason === 'hit'
     const result = hit
       ? reissue(input, identity, old)
       : await buildCloudFetchPage(input)
     if (result.ok) {
       const compiled = hit ? old.compiled : result.receipt
-      const reason = hit ? 'hit' : !old ? status : changed ? 'affected' : 'inputs-changed'
-      audit.push({ page, reason, compiled: origin(compiled), published: origin(result.receipt) })
+      audit.push({ page, reason, compiled: evidence(compiled), published: evidence(result.receipt) })
       if (identity && !sealed) next.set(page, structuredClone({
         key: identity.key, compiled, receipt: result.receipt, outputs: result.outputs,
       }))

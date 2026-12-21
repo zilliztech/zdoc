@@ -66,10 +66,21 @@ it('keeps both sides of a rename and includes removed bindings and deleted sourc
   const head = commit({ [a]: null, [b]: pending.replace('id: a', 'id: b'), [body]: null, [toc]: null })
   expect(featureImpact(root, base, head)).toMatchObject({
     experiment: 'full', featureIds: ['a', 'b'], bodies: [body], navigation: [toc],
+    mounts: { base: [{ featureId: 'a', file: toc, page: 'old', binding: 'retired_by' }], head: [] },
     fallbackReasons: expect.arrayContaining(['added-or-removed', 'navigation', 'site-scope', 'other-files-changed']),
   })
   const removed = commit({ [b]: null })
   expect(featureImpact(root, head, removed).fallbackReasons).toContain('added-or-removed')
+})
+
+it('keeps old and new mounts in the same table distinct', () => {
+  const { root, commit } = fixture()
+  const base = commit({ [a]: pending.replace('[en]', '[en, zh-CN]'), [toc]: 'pages: [{page: old, retired_by: a}]' })
+  const head = commit({ [toc]: 'pages: [{page: new, feature: a}]' })
+  expect(featureImpact(root, base, head).mounts).toEqual({
+    base: [{ featureId: 'a', file: toc, page: 'old', binding: 'retired_by' }],
+    head: [{ featureId: 'a', file: toc, page: 'new', binding: 'feature' }],
+  })
 })
 
 it('walks old and new dependencies transitively and keeps full checks for site changes', () => {

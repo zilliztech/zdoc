@@ -1,3 +1,4 @@
+import { decodeGitBlobs } from './git-blobs.ts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readFileSync } from 'node:fs'
@@ -481,18 +482,7 @@ function* readPageBlobs(repository: string, blobs: TreeBlob[]): Generator<[strin
       }
       continue
     }
-    let offset = 0
-    for (const blob of group) {
-      const end = bytes.indexOf(10, offset)
-      const header = bytes.toString('ascii', offset, end).match(/^([a-f0-9]{40}) blob ([0-9]+)$/u)
-      const next = end + 1 + Number(header?.[2])
-      if (end < 0 || header?.[1] !== blob.oid || !Number.isSafeInteger(next) || bytes[next] !== 10) {
-        throw new Error(`Invalid pinned Git page blob: ${blob.path}`)
-      }
-      yield [blob.path, bytes.toString('utf8', end + 1, next)]
-      offset = next + 1
-    }
-    if (offset !== bytes.length) throw new Error('Unexpected trailing Git page data')
+    for (const file of decodeGitBlobs(bytes, group)) yield [file.path, file.bytes.toString('utf8')]
   }
 }
 

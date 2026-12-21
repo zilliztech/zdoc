@@ -111,7 +111,7 @@ function copyRealConfigAssets(targetRoot) {
   }
 }
 
-function createIsolatedPureGitFixture(t, { sharedImage = false } = {}) {
+function createIsolatedPureGitFixture(t, { sharedImage = false, historicalAlias = false } = {}) {
   const root = makeTempDir(t, 'replay-pure-git-publish-')
   const remoteGit = path.join(root, 'remote.git')
   const masterRoot = path.join(root, 'master')
@@ -405,6 +405,15 @@ function createIsolatedPureGitFixture(t, { sharedImage = false } = {}) {
       ],
     }, null, 2)}\n`,
   )
+  if (historicalAlias) {
+    const { tocRecordId } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts'))
+    const snapshot = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+    const legacy = { record_id: tocRecordId('en', 'shared-intro'), slug: 'shared-intro',
+      doc_token: 'legacy-doc', node_token: 'legacy-node' }
+    writeRel(devRoot, snapshot, JSON.stringify({
+      schema_version: 3, manual: 'guides', build_env: 'uat', records: [legacy],
+    }) + '\n')
+  }
   const initialDevSha = commitAll(devRoot, 'seed dev baseline fixture')
   git(devRoot, 'push', 'replay', 'dev')
 
@@ -2320,6 +2329,40 @@ test('Guides feature impact compares a body-only stage edit against the full pub
   ])
 })
 
+// Linux runners expose accumulated CPU time for reaped children, including
+// Git, in clock ticks. A missing counter must not be reported as zero.
+function replayMeter() {
+  let ticks
+  if (process.platform === 'linux') {
+    const result = spawnSync('getconf', ['CLK_TCK'], { encoding: 'utf8' })
+    if (result.status === 0) ticks = Number(result.stdout)
+  }
+  function childrenMs() {
+    if (!Number.isSafeInteger(ticks) || ticks < 1) return null
+    try {
+      const stat = fs.readFileSync('/proc/self/stat', 'utf8')
+      // Field 3 follows the final parenthesis. cutime and cstime are 16 and 17.
+      const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
+      const value = Number(fields[13]) + Number(fields[14])
+      return Number.isSafeInteger(value) ? value * 1000 / ticks : null
+    } catch {
+      return null
+    }
+  }
+  return () => {
+    const children = childrenMs()
+    const cpu = process.cpuUsage()
+    const start = performance.now()
+    return () => {
+      const ms = Math.round(performance.now() - start)
+      const used = process.cpuUsage(cpu)
+      const end = childrenMs()
+      return { ms, nodeCpuMs: Math.round((used.user + used.system) / 1000),
+        childCpuMs: children === null || end === null ? null : Math.round(end - children) }
+    }
+  }
+}
+
 function checkSharedCandidate(fx, sha, head, dev) {
   const root = 'generated/en/manifests/shared-pages/guides/'
   const read = file => execFileSync('git', ['show', sha + ':' + file], { cwd: fx.masterRoot })
@@ -2358,7 +2401,7 @@ function forkReplayRemote(fx, remote) {
 }
 
 test('Guides feature replay retains accepted image bytes on a full-render miss', { timeout: 2 * timeout }, async t => {
-  const fx = createIsolatedPureGitFixture(t, { sharedImage: true })
+  const fx = createIsolatedPureGitFixture(t, { sharedImage: true, historicalAlias: true })
   const declaration = 'releases/features/account.yaml'
   const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
   const image = Buffer.from([137, 80, 78, 71, 1, 2, 3])
@@ -2383,6 +2426,9 @@ test('Guides feature replay retains accepted image bytes on a full-render miss',
   assert.deepEqual(audit, [{ page: 'shared-intro', reason: 'images' }])
   assert.equal(git(fx.masterRoot, 'diff', '--name-only', full, shadow), '')
   const receipt = checkSharedCandidate(fx, shadow, head, devTip)
+  const shared = 'generated/en/manifests/shared-pages/guides/'
+  const active = JSON.parse(git(fx.masterRoot, 'show', shadow + ':' + shared + 'active.json'))
+  assert.deepEqual(active.pages[0].feishu_aliases, ['legacy-doc', 'legacy-node'])
   assert.deepEqual(receipt.inputs.images.map(row => row.sha256),
     [require('node:crypto').createHash('sha256').update(image).digest('hex')])
 })
@@ -2426,24 +2472,43 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
   assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
   let dev = initial.resultSha
   let prior = retain(cold, seed, dev)
+  const startMeter = replayMeter()
   for (const [stage, runId] of [['current', '4951'], ['next', '4952']]) {
     const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: ' + stage) }, 'docs: ' + stage)
     const remote = 'cache-' + stage
     forkReplayRemote(fx, remote)
-    if (stage === 'current') forkReplayRemote(fx, 'invalid-cache')
-    const start = performance.now()
+    if (stage === 'current') {
+      forkReplayRemote(fx, 'invalid-cache')
+      forkReplayRemote(fx, 'invalid-render')
+    }
+    const endRestore = startMeter()
     const current = producer(head, dev, runId)
     const cache = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current, prior })
     assert.equal(cache.status, 'verified')
-    const restoreMs = Math.round(performance.now() - start)
+    const restore = endRestore()
     // The TOC snapshot includes wall time in the authenticated Shared and
     // localized digests. Pin Date in the test only. Keep performance.now real.
     t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
     async function run(options) {
-      const before = performance.now()
-      const cpu = process.cpuUsage()
+      const events = []
+      const checks = [
+        'node "$REPLAY_TOOLING/scripts/validate-generated-sidebars.js" --site "$ZDOC_SITE"',
+        `node --input-type=module -e '
+          import assert from "node:assert/strict"
+          import { readFileSync } from "node:fs"
+          import { pathToFileURL } from "node:url"
+          const module = pathToFileURL(process.env.REPLAY_TOOLING + "/scripts/build/write-provenance.mjs")
+          const { localizationInputInventoryFile, localizationInputInventoryPaths } = await import(module)
+          const inventory = JSON.parse(readFileSync(localizationInputInventoryFile))
+          assert.deepEqual(inventory, { schemaVersion: 1, paths: localizationInputInventoryPaths(process.cwd()) })
+        '`,
+      ]
+      const endPublish = startMeter()
       const result = await publishPureGitGuides({
         ...featureReplayOptions(fx, head, runId), ...options,
+        environment: cleanLarkEnv({ REPLAY_TOOLING: repoRoot }),
+        siteValidationCommands: { en: checks, 'zh-CN': checks },
+        onTiming: event => events.push(event),
       })
       assert.equal(result.status, 'published', JSON.stringify(result.failure))
       const sha = result.resultSha
@@ -2456,9 +2521,12 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       }
       assert.equal(state.sites.en.shared_skipped, false)
       assert.deepEqual(state.sites.en.cloud_outcomes, { success: 3 })
-      const used = process.cpuUsage(cpu)
-      return { sha, en: result.enCommitSha, ms: Math.round(performance.now() - before),
-        nodeCpuMs: Math.round((used.user + used.system) / 1000) }
+      const usage = endPublish()
+      for (const site of ['en', 'zh-CN']) {
+        assert.ok(events.some(e => e.stage === 'validation.' + site + '.check-2' && e.outcome === 'completed'))
+      }
+      const validationMs = events.filter(e => e.stage.startsWith('validation.')).reduce((sum, e) => sum + e.elapsedMs, 0)
+      return { sha, en: result.enCommitSha, ...usage, validationMs }
     }
     const shared = []
     const full = await run({ remote })
@@ -2467,6 +2535,23 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       sharedDependencies: { replayFirstRender: createFirstRenderReplay(shared) },
     }) })
     if (stage === 'current') {
+      let pushes = 0
+      const verified = createFirstRenderReplay([])
+      const stopped = await publishPureGitGuides({
+        ...featureReplayOptions(fx, head, runId), remote: 'invalid-render',
+        dependencies: offlineDeps({
+          pushCandidate() { pushes++ },
+          sharedDependencies: { replayFirstRender(input) {
+            const pages = verified(input)
+            pages[0].mdx += 'unverified change'
+            return pages
+          } },
+        }),
+      })
+      assert.equal(stopped.failure?.code, 'GUIDES_FALLBACK_ABORT')
+      assert.match(stopped.failure.message, /PUBLISH_REGEN_MISMATCH/)
+      assert.equal(pushes, 0)
+      assert.equal(git(path.join(fx.root, 'invalid-render.git'), 'rev-parse', 'dev'), dev)
       const rejected = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current,
         prior: { ...prior, read: limit => ({ ...prior.read(limit), signature: Buffer.alloc(64) }) } })
       assert.equal(rejected.status, 'rejected')
@@ -2504,10 +2589,10 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
         git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
     }
-    const exportStart = performance.now()
+    const endExport = startMeter()
     prior = retain(cache, current, incremental.sha, prior)
-    const exportMs = Math.round(performance.now() - exportStart)
-    t.diagnostic('[feature-replay] ' + JSON.stringify({ stage, restoreMs, exportMs, full, incremental, shared,
+    const retained = endExport()
+    t.diagnostic('[feature-replay] ' + JSON.stringify({ stage, restore, retained, full, incremental, shared,
       cloud: cache.audit.map(({ page, reason }) => ({ page, reason })) }))
     base = head
     dev = incremental.sha

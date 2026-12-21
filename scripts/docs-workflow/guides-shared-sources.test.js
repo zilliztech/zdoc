@@ -252,7 +252,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     options.baselineRoot = workspace
     return published[published.length - 1]
   }
-  const round = async label => {
+  const round = async (label, expectedReuse) => {
     const prepared = adapter.prepareSharedSources({records: options.records, repositoryRoot: options.repositoryRoot,
       baselineRoot: options.baselineRoot, masterCommit: options.masterCommit, devCommit: published.at(-1)?.devCommit || options.devCommit,
       sourceDir: options.sourceDir})
@@ -266,7 +266,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     options.plan = {mode: 'incremental', affected_tables: [], changed_records: structuredClone(options.candidate.records)}
     options.out = path.join(options.root, `bundle-${label}`)
     options.scratch = path.join(options.root, `scratch-${label}`)
-    if ([3, 5, 6].includes(label)) {
+    if (expectedReuse) {
       const frozen = JSON.stringify([options.preparation, options.candidate])
       const report = await inspectSharedReuse({...options, forceRebuild: true})
       assert.equal(JSON.stringify([options.preparation, options.candidate]), frozen)
@@ -276,8 +276,8 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
       assert.equal(report.results.length, 1)
       const [result] = report.results
       assert.equal(result.page, 'sample')
-      if (label === 3) {
-        assert.equal(result.reason, 'eligible')
+      assert.equal(result.reason, expectedReuse)
+      if (expectedReuse === 'eligible') {
         assert.equal(result.outputCount, 2)
         assert.equal(result.engineMatches, true)
         assert.doesNotMatch(JSON.stringify(report), /content\/en|rec0|receipt\.json/)
@@ -307,7 +307,6 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
         assert.equal(mismatch.outcomes[0].code, 'PUBLISH_REGEN_MISMATCH')
         await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /^Error: Unable to verify Shared reuse inputs$/)
       } else {
-        assert.equal(result.reason, label === 5 ? 'identity' : 'record')
         assert.equal(result.outputDigest, undefined)
       }
     }
@@ -332,7 +331,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
   const receipt2Bytes = fs.readFileSync(path.join(published[1].workspace, 'generated/en/manifests/shared-pages/guides/sample.json'))
   const receipt2 = JSON.parse(receipt2Bytes)
   // Round 3: zero drift replays the pinned receipt; no build or activation runs.
-  const third = await round(3)
+  const third = await round(3, 'eligible')
   const outcome3 = third.bundle.outcomes[0]
   assert.equal(outcome3.status, 'reused', JSON.stringify(third.bundle.outcomes))
   assert.ok(third.lines.some(line => line.includes('[shared-reuse]')), third.lines.join('\n'))
@@ -387,14 +386,14 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
   await write(options.repositoryRoot, 'config/guides/en/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED'}))
   await git(options.repositoryRoot, 'add', '.'); await git(options.repositoryRoot, 'commit', '--quiet', '-m', 'Variables change')
   options.masterCommit = await git(options.repositoryRoot, 'rev-parse', 'HEAD')
-  const fifth = await round(5)
+  const fifth = await round(5, 'identity')
   assert.equal(fifth.bundle.outcomes[0].status, 'success', JSON.stringify(fifth.bundle.outcomes))
   assert.ok(fifth.lines.some(line => line.includes('[shared-regen] page=sample')), fifth.lines.join('\n'))
   await publishRound('r5')
   // Round 6: a canonical row change outside the identity (Base display name)
   // blocks reuse, because the published receipt navigation could not authenticate.
   options.records[0].fields.Docs = {text: 'Renamed display', link: options.records[0].fields.Docs.link}
-  const sixth = await round(6)
+  const sixth = await round(6, 'record')
   assert.equal(sixth.bundle.outcomes[0].status, 'success', JSON.stringify(sixth.bundle.outcomes))
   assert.ok(sixth.lines.some(line => line.includes('[shared-regen] page=sample')), sixth.lines.join('\n'))
   assert.ok(sixth.lines.every(line => !line.includes('[shared-reuse]')), sixth.lines.join('\n'))

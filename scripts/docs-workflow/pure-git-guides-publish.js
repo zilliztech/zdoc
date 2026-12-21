@@ -1902,8 +1902,7 @@ async function publishPureGitGuides(options = {}) {
     let devBaselineSha = null
     let plan = null
     let diffBaseInfo = null
-    const timing = attemptTimer(attempt, options.onTiming ?? (production
-      ? event => console.info('[guides-timing]', JSON.stringify(event)) : null))
+    const timing = attemptTimer(attempt, options.onTiming)
     let phase = 'fetch_baseline'
     timing('fetch_baseline')
 

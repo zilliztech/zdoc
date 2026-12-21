@@ -214,6 +214,34 @@ function run(repositoryRoot: string, provider?: string) {
 }
 
 describe('docs-tooling executable composition root', () => {
+  it('reports pinned feature impact as JSON and rejects incomplete or unknown flags', () => {
+    const root = temporaryRoot();
+    try {
+      initGitRepository(root);
+      const head = () => spawnSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).stdout.trim();
+      const feature = {id: 'sample', summary: 'Sample', sites: ['en']};
+      writeJson(root, 'releases/features/sample.yaml', {...feature, stage: 'next'});
+      commitGitRepository(root, 'preview');
+      const base = head();
+      writeJson(root, 'releases/features/sample.yaml', {...feature, stage: 'current'});
+      commitGitRepository(root, 'release');
+      const args = ['features', 'impact', '--base', base, '--head', head()];
+      const result = runCli(root, args);
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout)).toMatchObject({base, head: head(), featureIds: ['sample'], experiment: 'full'});
+      for (const [flags, error] of [
+        [args.slice(0, -2), '--head is required'],
+        [[...args, '--unexpected'], 'Unknown features impact option'],
+      ] as const) {
+        const invalid = runCli(root, [...flags]);
+        expect(invalid.status).not.toBe(0);
+        expect(invalid.stderr).toContain(error);
+      }
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  }, 30000);
+
   it('preflights the Chinese publication validator while leaving English provider-free', () => {
     const repositoryRoot = temporaryRoot();
     mkdirSync(path.join(repositoryRoot, 'providers'), {recursive: true});
