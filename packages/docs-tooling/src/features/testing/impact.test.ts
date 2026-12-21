@@ -10,6 +10,13 @@ const a = 'releases/features/a.yaml'
 const b = 'releases/features/b.yaml'
 const body = 'cloud-docs/guides/pages/accounts/source.md'
 const toc = 'toc/zh-CN/guides/accounts.yaml'
+const inputs = {
+  'cloud-docs/guides/pages/accounts/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/accounts}]',
+  'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+  'toc/en/guides/access.yaml': 'pages: [accounts]',
+  'toc/zh-CN/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+  'toc/zh-CN/guides/access.yaml': 'pages: [accounts]',
+}
 const pending = 'id: a\nsummary: Accounts\nstage: next\nsites: [en]\n'
 const current = pending.replace('stage: next', 'stage: current')
 
@@ -36,7 +43,7 @@ function fixture() {
 
 it('pins both inputs, including UTF-8 bodies, and never uses a dirty working copy', () => {
   const { root, commit, write } = fixture()
-  const base = commit({ [a]: pending, [body]: '# 文档\n\n<Feature id="a">Preview.</Feature>' })
+  const base = commit({ ...inputs, [a]: pending, [body]: '# 文档\n\n<Feature id="a">Preview.</Feature>' })
   const head = commit({ [a]: current })
   const back = commit({ [a]: pending })
   write(a, 'invalid')
@@ -44,11 +51,12 @@ it('pins both inputs, including UTF-8 bodies, and never uses a dirty working cop
   for (const [from, to] of [[base, head], [head, back]]) {
     expect(featureImpact(root, from, to)).toMatchObject({
       base: from, head: to, experiment: 'english-body-only', fallbackReasons: [],
+      bodyManuals: [{ file: body, manuals: ['guides'] }],
       bodies: [body], featureIds: ['a'], navigation: [], production: 'unchanged',
     })
   }
   expect(() => featureImpact(root, 'HEAD', head)).toThrow(/pinned commit/)
-  expect(() => featureImpact(root, head, base)).toThrow()
+  expect(() => featureImpact(root, head, base)).toThrow(/ancestor/)
 })
 
 it('keeps both sides of a rename and includes removed bindings and deleted sources', () => {
@@ -80,4 +88,26 @@ it('walks old and new dependencies transitively and keeps full checks for site c
   expect(featureImpact(root, detached, multi).fallbackReasons).toContain('site-scope')
   const invalid = commit({ [a]: 'id: a' })
   expect(() => featureImpact(root, multi, invalid)).toThrow(/FEATURE_SCHEMA_INVALID/)
+})
+
+it('keeps the full build for incomplete inputs and ignores nested archives as live pages', () => {
+  const { root, commit } = fixture()
+  const nested = 'cloud-docs/guides/pages/accounts/archive/source.md'
+  const text = '<Feature id="a">Preview.</Feature>'
+  const base = commit({ [a]: pending, [body]: text, [nested]: text })
+  const head = commit({ [a]: current })
+  expect(featureImpact(root, base, head)).toMatchObject({
+    experiment: 'full', bodies: [body],
+    fallbackReasons: ['missing-page-config', 'missing-toc-index', 'unsupported-page-path'],
+  })
+})
+
+it('reports both sides of a manual change without treating it as a stage edit', () => {
+  const { root, commit } = fixture()
+  const config = 'cloud-docs/guides/pages/accounts/page.yaml'
+  const base = commit({ ...inputs, [a]: pending, [body]: '<Feature id="a">Preview.</Feature>' })
+  const head = commit({ [config]: inputs[config].replace('manual: guides,', 'manual: guides-byoc,') })
+  expect(featureImpact(root, base, head)).toMatchObject({
+    experiment: 'full', featureIds: ['a'], bodyManuals: [{ file: body, manuals: ['guides', 'guides-byoc'] }],
+  })
 })

@@ -2151,10 +2151,11 @@ test('Guides feature release promotes and withdraws A across pages and routes wh
       const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
       for (const [markdown, preview] of [[currentMarkdown, false], [nextMarkdown, true]]) {
         assert.match(markdown, /Public correction/)
-        assert.equal(markdown.includes('Account instructions'), promoted || preview)
-        assert.equal(markdown.includes('Old instructions'), !promoted && !preview)
-        assert.equal(markdown.includes('Backup preview'), preview)
-        assert.equal(markdown.includes('SaaS note'), saas && (promoted || preview))
+        const count = text => markdown.split(text).length - 1
+        assert.equal(count('Account instructions'), Number(promoted || preview))
+        assert.equal(count('Old instructions'), Number(!promoted && !preview))
+        assert.equal(count('Backup preview'), Number(preview))
+        assert.equal(count('SaaS note'), Number(saas && (promoted || preview)))
         assert.deepEqual(collectHeadings(markdown).filter(h => h.level === 2).map(h => h.cloud), ['account-settings'])
         views.push(markdown)
       }
@@ -2165,14 +2166,19 @@ test('Guides feature release promotes and withdraws A across pages and routes wh
       assert.equal(find('cloud-guide')?.label, 'Cloud Guide')
       assert.equal(Boolean(find('new-cloud')), saas)
       assert.equal(Boolean(find('second-cloud')), saas && !promoted)
-      if (saas) {
+      if (!saas) {
+        for (const page of ['new-cloud', 'second-cloud']) {
+          assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/en/byoc/tutorials/get-started', page + '.md')), false)
+        }
+      } else {
         assert.equal(find('new-cloud').customProps?.channel, promoted ? undefined : 'next')
         if (!promoted) assert.equal(find('second-cloud').customProps.channel, 'retire-in-next')
       }
     }
     const notes = projectCurrentNext(read('content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md'))
-    assert.equal(notes.currentMarkdown.includes('Account launch'), promoted)
-    assert.match(notes.nextMarkdown, /Account launch/)
+    assert.equal(notes.currentMarkdown.split('Account launch').length - 1, Number(promoted))
+    assert.equal(notes.nextMarkdown.split('Account launch').length - 1, 1)
+    views.push(notes.currentMarkdown, notes.nextMarkdown)
     assert.equal(read('content/en/guides/tutorials/get-started/shared-intro.mdx'), shared)
     const legacy = projectCurrentNext(read('content/en/guides/tutorials/get-started/legacy-cloud.md'))
     assert.doesNotMatch(legacy.currentMarkdown, /Legacy preview/)
@@ -2261,6 +2267,8 @@ test('Guides feature impact compares a body-only stage edit against the full pub
   const sharedReceipt = 'generated/en/manifests/shared-pages/guides/shared-intro.json'
   const readAt = (sha, file) => JSON.parse(git(fx.masterRoot, 'show', sha + ':' + file))
   const fingerprint = sha => readAt(sha, zhSnapshot).toc_tree_sha256
+  assert.equal(fingerprint(initial.resultSha), impact.tocFingerprints.base['zh-CN'])
+  assert.equal(fingerprint(full.resultSha), impact.tocFingerprints.head['zh-CN'])
   assert.equal(fingerprint(candidate.resultSha), fingerprint(initial.resultSha))
   assert.notEqual(fingerprint(full.resultSha), fingerprint(candidate.resultSha))
   assert.equal(readAt(full.resultSha, sharedReceipt).inputs.zdoc.commit, head)
