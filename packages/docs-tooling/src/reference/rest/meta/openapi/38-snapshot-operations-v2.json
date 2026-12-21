@@ -17,8 +17,7 @@
         "zh-CN": {
           "name": "快照 (V2)"
         }
-      },
-      "x-beta": "ON REQUEST"
+      }
     }
   ],
   "servers": [],
