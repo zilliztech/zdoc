@@ -768,38 +768,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      # dev_compat routes dev's real cloud-pages snapshot through this PR's
-      # harness, but the master-to-dev sync composes dev's full tree with the
-      # tooling SHA and regenerates every candidate-derived group before any
-      # other gate sees the combination - the first place a cross-boundary
-      # break surfaces (2026-12-18: #2439's generated cloud-sdk pages tripped
-      # the publication integrity gate exactly there, and the vitest gates
-      # never execute the CLI boundary suites that could have caught it). This
-      # check is BLOCKING by design: it rehearses that composition against the
-      # pull request's merge preview - dev's tip merged with the tree master
-      # would have after merging this PR, master-authoritative paths forced,
-      # every candidate-derived group regenerated through the same
-      # publish-group lanes, the candidate verified with the sync's contract
-      # tooling and inventories, every regenerated Markdown page MDX
-      # compiled (the first real compile in the pipeline - the 2026-12-19
-      # #2460 sync failed exactly there on prose the structure gates never
-      # execute), and `pnpm test:translation` run against the composed tree
-      # (the 2026-12-20 #2486 sync failed after merge because PR tooling
-      # checks still saw master's leftover generated Python pages). The
-      # preview (github.sha) rather than the PR
-      # head is the tooling identity, because the sync merges exact master
-      # commits: a stale PR base must not count stale master state against the
-      # candidate. Nothing is pushed and no production state is touched. When
-      # the rehearsal fails, the attribution step recomposes with origin's
-      # master tip in a separate worktree: a PR-attributable failure (master
-      # rehearses clean) is fixed in the PR, while a dev-side failure (master
-      # fails the same way) still blocks the merge because landing it would
-      # strand the next sync - land the repair on master first (its own PR
-      # rehearses clean), let the sync carry it to dev, then rebase.
+      # A delayed run keeps the event's old merge commit. Pin both remote tips
+      # once and compose master with the exact reviewed head, never a branch tip.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           filter: blob:none
+      - name: Prepare local sync preview
+        id: preview
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$(git rev-parse HEAD^2)" != "$PR_HEAD_SHA" ]]; then
+            echo "::error::Event head does not match the checked-out PR preview." >&2
+            exit 1
+          fi
+          git fetch --atomic --no-tags --filter=blob:none origin \
+            refs/heads/master:refs/remotes/origin/master \
+            refs/heads/dev:refs/remotes/origin/dev
+          master_sha=$(git rev-parse origin/master)
+          dev_sha=$(git rev-parse origin/dev)
+          # Stacked PRs target a different branch. Preserve their event preview.
+          tooling_sha=$GITHUB_SHA
+          if [[ "$BASE_REF" == master ]]; then
+            tree=$(git merge-tree --write-tree "$master_sha" "$PR_HEAD_SHA") || {
+              status=$?
+              if [[ "$status" == 1 ]]; then
+                echo "::error::Merge conflict between master $master_sha and PR head $PR_HEAD_SHA. Resolve it on the PR branch." >&2
+              fi
+              exit "$status"
+            }
+            tooling_sha=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+              commit-tree "$tree" -p "$master_sha" -p "$PR_HEAD_SHA" -m "Local PR sync preview")
+            git checkout --detach "$tooling_sha"
+          fi
+          echo "Event $GITHUB_SHA, PR $PR_HEAD_SHA, master $master_sha, dev $dev_sha, preview $tooling_sha"
+          printf 'master_sha=%s\ndev_sha=%s\ntooling_sha=%s\n' "$master_sha" "$dev_sha" "$tooling_sha" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
@@ -808,7 +815,8 @@ jobs:
       - name: Rehearse the sync candidate with this pull request's merge preview
         id: candidate
         env:
-          TOOLING_SHA: ${{ github.sha }}
+          TOOLING_SHA: ${{ steps.preview.outputs.tooling_sha }}
+          DEV_SHA: ${{ steps.preview.outputs.dev_sha }}
           # The Chinese REST lane runs the zh-CN publication adapters, whose
           # Aliyun image validator needs the provider module and image-bed
           # origin even though spec-generated REST pages carry no images.
@@ -816,14 +824,14 @@ jobs:
           IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
           set -euo pipefail
-          git fetch --no-tags origin dev
-          dev_sha=$(git rev-parse origin/dev)
           node scripts/docs-workflow/rehearse-sync-candidate.js \
-            --dev-sha "$dev_sha" \
+            --dev-sha "$DEV_SHA" \
             --tooling-sha "$TOOLING_SHA"
       - name: Attribute a candidate failure and block the merge
-        if: failure()
+        if: failure() && steps.candidate.outcome == 'failure'
         env:
+          MASTER_SHA: ${{ steps.preview.outputs.master_sha }}
+          DEV_SHA: ${{ steps.preview.outputs.dev_sha }}
           # The Chinese REST lane runs the zh-CN publication adapters, whose
           # Aliyun image validator needs the provider module and image-bed
           # origin even though spec-generated REST pages carry no images.
@@ -832,22 +840,16 @@ jobs:
         run: |
           set -euo pipefail
           echo "The sync candidate rehearsal failed with this PR's merge preview against the dev tip."
-          git fetch --no-tags origin master
-          master_tip=$(git rev-parse origin/master)
-          dev_sha=$(git rev-parse origin/dev)
           worktree="$RUNNER_TEMP/sync-candidate-rehearsal-attribution"
-          git worktree add --detach "$worktree" "$dev_sha"
-          # Run the rehearsal script from this checkout (it carries the
-          # harness) but compose and regenerate inside the fresh attribution
-          # worktree, so the failed primary attempt's uncommitted state is
-          # left untouched.
-          if node scripts/docs-workflow/rehearse-sync-candidate.js \
+          # Use master's own harness and the same two inputs, even if refs moved.
+          git worktree add --detach "$worktree" "$MASTER_SHA"
+          if node "$worktree/scripts/docs-workflow/rehearse-sync-candidate.js" \
             --cwd "$worktree" \
-            --dev-sha "$dev_sha" \
-            --tooling-sha "$master_tip"; then
-            echo "::error::PR-attributable sync-candidate break: master's tooling composes with the dev tip and regenerates cleanly, but this PR's does not. Merging this PR would fail the master-to-dev sync. Fix this PR."
+            --dev-sha "$DEV_SHA" \
+            --tooling-sha "$MASTER_SHA"; then
+            echo "::error::PR preview failed the sync rehearsal. Pinned master passed against the same dev snapshot. Inspect the first failure."
           else
-            echo "::error::Dev-side drift: master's tooling fails the rehearsal exactly like this PR's does, so this PR is not the cause - but the check is blocking by design: merging any tooling that cannot compose with dev's current state would fail the sync. Land the repair on master first (its own PR passes this check), let the sync carry it to dev, then rebase this PR."
+            echo "::error::Both the PR preview and pinned master failed against the same dev snapshot. Check both logs before attributing the failure."
           fi
           exit 1
 
