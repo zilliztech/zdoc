@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "create-backup",
-    "dev_commit": "9df7b8f3e7fc33242190f817ac34d5842f9af814",
+    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
     "en_path": "content/en/guides/tutorials/management/backup-and-restore/create-backup.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/create-backup.json",
-    "file_sha256": "682f64945346da16a70b0441206b5fdfb0f6e19264251cc98131f0de3c512e22",
+    "file_sha256": "da28deffa93bf491cea1a5570b371688134edcc4d547f07735e399b67f6335ca",
     "channels": {
-      "current_sha256": "ca7d6c70ddc25c4f8a56d95f5ec14957fdbcbfa4efdeb895e468cb37f5cb468c",
+      "current_sha256": "05442f2d691c4092127f4412f7427a43a1d7cc4e213d58c3e497a0049530e2c6",
       "next_sha256": "05442f2d691c4092127f4412f7427a43a1d7cc4e213d58c3e497a0049530e2c6"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "b2b959156dbe26a335a31900d6e4178fa95f4d46d64a7cec0d774bccf9962ee5",
+    "source_sha256": "72a3767e8e107117e34128fbaf88d8e3aa2ac5b83a2d8dca51ad69d9cf3c995a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-19T14:46:39.000Z"
+    "updated_at": "2026-12-21T00:11:51.231Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "e7e5a4be5b0ac2e75555804828d5362318087f580c8524a7648ca211a14f37d8",
-      "zh_sha256": "7e91b96d4cb77bce2d99e154a2ba7f7afb961ad24cf074ae7267fbb8f5d36abe",
+      "en_sha256": "15de8222318e42b4a0ad3ada122a4f815b65cd3ee1496e77360f197bcf93f8a4",
+      "zh_sha256": "47c817022f4a4a1e00df93dc8106cba188308aa6698bdb9e907689863bd2523c",
       "code_blocks": []
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "create-cluster-backup",
-      "en_sha256": "3af3174abba26e9c4c75dabfc5a473b404d27a860215da4b330f1750173679f7",
+      "en_sha256": "2949936e1edaca0bdf66ee5397c8f6a908cec81b4d3e5bff33376b2f791a2960",
       "zh_sha256": "a51c2c9401f9b61a2494650e3feddcc77d6238a0a1f8e785f7ccbc467524a24a",
       "code_blocks": []
     },
@@ -46,7 +46,7 @@
     },
     {
       "anchor": "via-restful-api",
-      "en_sha256": "e16132d2b7fceaf6bda44e6b571b5eec84a96c91e3ae49ea456b551338c49d0b",
+      "en_sha256": "128c96af8e05c635866e87dd8902ea38969ffaad08b8df09f65019635f0ae6b7",
       "zh_sha256": "f6e48454df219e4b5a25280dcae0d4095550317902abdb640d800a2f916858f9",
       "code_blocks": [
         {
@@ -63,7 +63,7 @@
     },
     {
       "anchor": "create-collection-backup",
-      "en_sha256": "8d063260492363a567d7bb4d6392592caf8125efe4c1941da11f51153c0e3b6a",
+      "en_sha256": "654b81374f91c5312051b4d9bae74365b5795acb8e4ea1827f07c5ac9540b9c5",
       "zh_sha256": "7e05b74942b9121aaceb643911a061fa73b2849b4c0ecac6d48c50f580d9f76e",
       "code_blocks": []
     },
@@ -75,7 +75,7 @@
     },
     {
       "anchor": "via-restful-api-1",
-      "en_sha256": "64ea022598306114056f5b0f92b25d7e8dcffd2f080199f6728bbdfda09d839e",
+      "en_sha256": "a6cda76411d672bc63cc064f5a1bf2b6d47967971294536d90efff035447125f",
       "zh_sha256": "a5f65ff4bd1adbcc32418b84b409a10cb25a91a4ca46bcf9ba14a854cd549348",
       "code_blocks": [
         {

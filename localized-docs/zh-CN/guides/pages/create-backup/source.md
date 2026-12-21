@@ -16,6 +16,8 @@ description: "在 Zilliz Cloud 中，备份指的是数据副本，用于在发�
 本文将介绍如何**手动创建备份**。如需自动创建备份，请参见[创建自动备份](./schedule-automatic-backups)。
 <include target="saas">
 
+对于运行 Milvus 3.0.x 的集群，备份包含已构建的索引文件。创建备份时，您无法排除这些文件。其大小计入备份存储费用。
+
 <Admonition type="info" title="说明">
 
 此功能仅限 **Dedicated** 集群使用。
